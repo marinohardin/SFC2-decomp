@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E8000.cpp
 // Functions: 0x006e8090 to 0x006e8fb0, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006CF290_TEXT_MEMBERS
 #include "unsorted/fn_006e4ef0_tree.h"
@@ -24,10 +24,6 @@ template<> inline void std::string::_Tidy( bool _Built )
 }
 
 // The library's erase of one node, for the tree of 0x006e4ef0.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00 and 0x006e96a0: after the test of
-// the right sibling's two children the original falls into the rotation (0x006e8261) and jumps to the
-// recolouring it shares with the other side (0x006e830c); VC6 places the rotation after the loop's end
-// here. No order or nesting of the two halves' tests, and no other form of the loop, changes it.
 // FUNCTION: STARFLEETOP 0x006e8090
 fn_006e4ef0_tree::iterator fn_006e4ef0_tree::fn_006e8090( iterator where )
 {

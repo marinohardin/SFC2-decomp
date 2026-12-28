@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006D5000.cpp
 // Functions: 0x006d5090 to 0x006d5fe0, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: 0x006d5920 calls the game's std::wstring::erase (0x0055d0ee)

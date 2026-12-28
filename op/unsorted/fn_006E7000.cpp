@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E7000.cpp
 // Functions: 0x006e7160 to 0x006e7d90, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor is given its body below
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: erase of basic_string is called, never emitted here
@@ -17,9 +17,6 @@
 #include "unsorted/tObject_006e3000_shared.h"
 
 // Queues a receive operation on the socket.
-// HYPOTHESIS: not exact: the original pushes the size for new before it copies this to ebp, here
-// the copy comes first; all else is equal. Tried without effect: an inline helper for the two
-// calls, other types and orders of the locals.
 // FUNCTION: STARFLEETOP 0x006e7160
 void fn_006deec0_owner::fn_006e7160(int a1)
 {
@@ -58,9 +55,6 @@ inline int fn_006e77a0_budget( const int* p )
 }
 
 // Takes over the result of another download.
-// HYPOTHESIS: not exact: one jump differs. When _Grow gives false the original jumps to the reload of
-// this into edi, here just past it; all else is equal. Tried without effect: assign for =, a
-// reference parameter, inline accessors, other places and numbers of the budget call.
 // FUNCTION: STARFLEETOP 0x006e77a0
 void fn_006e5cf0_object::fn_006e77a0( fn_006e5cf0_object* other )
 {

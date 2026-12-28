@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E9000.cpp
 // Functions: 0x006e9190 to 0x006e9b60, 12 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <new>
 #include <set>
@@ -213,10 +213,6 @@ fn_006e9640_list::iterator fn_006e9640_list::fn_006e9640( iterator _P )
 
 // HYPOTHESIS: the library's single-element tree erase (<xtree>), for the tree of that value.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
-// children the original falls into the rotation (0x006e9871) and jumps to the recolouring it shares
-// with the other side (0x006e991c); VC6 places the rotation after the loop's end here. The same
-// source is exact at 0x00712f90.
 // FUNCTION: STARFLEETOP 0x006e96a0
 template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase( iterator _P )
 {

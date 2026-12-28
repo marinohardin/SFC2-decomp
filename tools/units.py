@@ -72,7 +72,12 @@ PROFILE = 'sdk-release'
 # (toolchain/calibration/game_flags.md).
 GAME_PROFILE = 'game-release'
 GAME_END = 0x0060f600
-DERIVED = (PROFILE, GAME_PROFILE)   # the profiles an address range gives
+# The network library's objects lie together from NETWORK_FIRST up to NETWORK_END. They were built
+# with the same flags by another VC6 back end, the Processor Pack's (toolchain/calibration/network_library.md).
+NETWORK_PROFILE = 'network-release'
+NETWORK_FIRST = 0x006cdb50
+NETWORK_END = 0x006f3000
+DERIVED = (PROFILE, GAME_PROFILE, NETWORK_PROFILE)   # the profiles an address range gives
 PAGE = 0x1000
 COLUMNS = ('unit', 'first', 'last', 'functions', 'evidence', 'profile', 'header')
 MARKER = '// Placeholder written by tools/units.py.'
@@ -468,17 +473,24 @@ def crossings(rows, starts):
 
 
 def _page(address):
-    """The page an unsorted function is grouped by; no page runs across GAME_END."""
-    return (address // PAGE, address >= GAME_END)
+    """The page an unsorted function is grouped by; no page runs across an address where the
+    profile changes."""
+    return (address // PAGE, sum(address >= a for a in (GAME_END, NETWORK_FIRST, NETWORK_END)))
 
 
 def profile_of(first, last, unit=''):
     """The compile profile of a unit from its address range: the game's own for one below
-    GAME_END, the SDK's for one at or above it. A unit on both sides is an error in the map."""
-    if first < GAME_END <= last:
-        raise ValueError(f'{unit} (0x{first:08x} to 0x{last:08x}) runs across 0x{GAME_END:08x}, '
-                         'the end of the game\'s own code')
-    return GAME_PROFILE if last < GAME_END else PROFILE
+    GAME_END, the network library's for one in its range, the SDK's for the others. A unit on both
+    sides of such an address is an error in the map."""
+    for address, what in ((GAME_END, "the end of the game's own code"),
+                          (NETWORK_FIRST, 'the start of the network library'),
+                          (NETWORK_END, 'the end of the network library')):
+        if first < address <= last:
+            raise ValueError(f'{unit} (0x{first:08x} to 0x{last:08x}) runs across '
+                             f'0x{address:08x}, {what}')
+    if last < GAME_END:
+        return GAME_PROFILE
+    return NETWORK_PROFILE if NETWORK_FIRST <= first < NETWORK_END else PROFILE
 
 
 def _fill(n, fns, labels, taken=None):

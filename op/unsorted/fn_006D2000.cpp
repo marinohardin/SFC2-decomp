@@ -120,10 +120,6 @@ public:
 };
 
 // HYPOTHESIS: takes the object out of the arrays, moving the last entry of each to its place.
-// Not exact by one reload: the original reloads this once, where the two ways of index >= 0 meet
-// (0x006d244b); VC6 here reloads it early in the block that lowers the counts as well and jumps over
-// the other reload. Tried: continue, an inline member for the loop's body, index outside the loop,
-// references to the two arrays (they move the base of the loop's pointer from +0x94 to +0x70).
 // FUNCTION: STARFLEETOP 0x006d2360
 void fn_006d2360_thread::fn_006d2360( fn_006d2360_object *object, int which )
 {
@@ -187,9 +183,6 @@ inline fn_006d3290_tree::_Pairib fn_006d3290_tree::insert(const value_type& _V)
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
-// Not exact, as 0x006e3bc0: the original's first return of _Insert (_Multi) jumps to the block of
-// the last one, VC6 here repeats that block; the rest is the same. One shared block in the source (a
-// goto, a joined test, a loop left by break) changes the registers of the whole function.
 // FUNCTION: STARFLEETOP 0x006d2920
 fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
 {
@@ -278,8 +271,7 @@ std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<
 	return where;
 }
 
-// HYPOTHESIS: the range erase of the list above. Not exact: the original leaves the loop into the one
-// return; VC6 here repeats that return after the loop.
+// HYPOTHESIS: the range erase of the list above.
 // FUNCTION: STARFLEETOP 0x006d2b70
 template<> std::list<tElement_006dbc40>::iterator std::list<tElement_006dbc40>::erase( iterator _F, iterator _L )
 {
@@ -345,13 +337,6 @@ struct fn_006d2bf0_access : public fn_006d3b10_tree
 };
 
 // HYPOTHESIS: the library's insert(const value_type&) (<xtree>), with the first _Insert expanded.
-// Not exact, as 0x006d3290: the original's two later returns of _Insert share one whole block, VC6
-// here repeats it; and the last two returns store the pair's bool before its iterator, here after.
-// One shared return in the source (a goto or a joined test) changes the registers of the whole
-// function; the results held in locals for one return at the end put the bool in a register.
-// The library's own std::set<unsigned long> tree, its insert emitted out of line, differs in the
-// same two places. A pair that takes its iterator by value and stores its bool first gives the
-// store order of all three returns, but the repeated block stays.
 // FUNCTION: STARFLEETOP 0x006d2bf0
 fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 {
@@ -458,13 +443,6 @@ fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 
 
 
-// HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
-// children the original falls into the rotation (0x006d2fd1) and jumps to the recolouring it shares
-// with the other side (0x006d307c); VC6 places the rotation after the loop here. The same source is
-// exact at 0x007064b0, 0x00712f90 and 0x0072b7c0; 0x006e96a0 differs as this one does. Tried, none
-// gives the original's order: for and while loops with each half's test plain, negated, with continue
-// or nested; one recolouring after both halves; a do loop, an endless loop, a goto loop and a flag
-// for the loop's end; the sides tested in the other order; the breaks as a goto.
 // FUNCTION: STARFLEETOP 0x006d2e00
 fn_006d2e00_Tree::iterator fn_006d2e00_Tree::fn_006d2e00( iterator _P )
 {

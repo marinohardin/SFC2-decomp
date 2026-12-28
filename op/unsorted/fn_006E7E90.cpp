@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E7E90.cpp
 // Functions: 0x006e7e90 to 0x006e7fa0, 3 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include "unsorted/fn_006e0520_owner.h"

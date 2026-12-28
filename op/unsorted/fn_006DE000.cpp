@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DE000.cpp
 // Functions: 0x006de0c0 to 0x006deef0, 25 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <new>
 
@@ -103,10 +103,7 @@ struct fn_006de100_pair
 	std::wstring second;
 };
 
-// HYPOTHESIS: the library's _Construct(pointer, value). One instruction differs: after _Grow the
-// original tests the source's buffer pointer with test edi, edi, this build with cmp edi, ebp, which
-// holds 0. The pointer read by itself, _P and _M as parameters or variables, and the range check
-// left out give the same.
+// HYPOTHESIS: the library's _Construct(pointer, value).
 // FUNCTION: STARFLEETOP 0x006de100
 void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V )
 {
@@ -333,8 +330,7 @@ void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
 	m_98 = a3;
 }
 
-// HYPOTHESIS: same class as 0x006de910, which writes these two members. In these three the
-// original jumps to 0x006e0920 for its second call; this build calls it and returns.
+// HYPOTHESIS: same class as 0x006de910, which writes these two members.
 // FUNCTION: STARFLEETOP 0x006de940
 unsigned int fn_006de910_owner::fn_006de940()
 {
@@ -387,8 +383,6 @@ void fn_006de910_owner::fn_006deaf0(fn_006deaf0_object* object)
 	m_d0 = object;
 }
 
-// HYPOTHESIS: not exact in one place only: the original pushes a1 before it copies this to edi;
-// VC6 here copies first. A cast, a local pointer to the base and an inline wrapper give the same.
 // FUNCTION: STARFLEETOP 0x006deb50
 void fn_006de910_owner::fn_006deb50(int a1)
 {

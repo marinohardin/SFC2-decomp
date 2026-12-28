@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006CF000.cpp
 // Functions: 0x006cf0e0 to 0x006cff90, 31 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <string.h>
 #include <stdlib.h>
@@ -99,8 +99,6 @@ fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 }
 
 // Takes the host as a dotted address or a name; false when the name is not known.
-// HYPOTHESIS: not exact: the original clears eax before it copies this to esi and stores the first
-// zero before it saves edi; VC6 here copies this first.
 // FUNCTION: STARFLEETOP 0x006cf410
 bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short port) throw()
 {

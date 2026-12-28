@@ -2,7 +2,7 @@
 # Run a VC6 tool in the sfcop-msvc6 container: msvc-run <cl|link|lib|dumpbin|editbin> [args...]
 # The SFCOP root (parent of the repo, holding work/ and tools/) and the current directory are
 # mounted at their host paths, so absolute and relative paths in arguments work unchanged.
-# Env: MSVC_VERSION=6.4 (VC6 SP4, default) or 6.5 (SP5); MSVC_EXTRA_INCLUDE=dir;dir prepended to
+# Env: MSVC_VERSION=6.4 (VC6 SP4, default) 6.5 (SP5) or 6.5pp (its Processor Pack); MSVC_EXTRA_INCLUDE=dir;dir prepended to
 # the compiler's INCLUDE; SFCOP_MSVC_IMAGE overrides the image tag; SFCOP_MSVC_NAME names the
 # container (so a caller can docker kill it on timeout); SFCOP_MSVC_MOUNTS="host:ctr;host:ctr"
 # adds bind mounts (wibo maps C:\x and Z:\x to /x, so a mount at /Projects lets a source be
