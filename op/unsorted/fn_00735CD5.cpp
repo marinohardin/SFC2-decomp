@@ -3,27 +3,6 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-extern "C" void _cfltcvt();
-extern "C" void _fassign();
-void fn_0073b21f();
-void fn_0073b279();
-void fn_0073b2c7();
-
-extern void (*g_0088f130[6])();
-
-// HYPOTHESIS: the instructions are the original's; the original is not padded to the next
-// 16 bytes and this unit's profile pads the rebuilt function.
-// FUNCTION: STARFLEETOP 0x00735d07
-void fn_00735d07()
-{
-	g_0088f130[0] = _cfltcvt;
-	g_0088f130[1] = fn_0073b279;
-	g_0088f130[2] = _fassign;
-	g_0088f130[3] = fn_0073b21f;
-	g_0088f130[4] = fn_0073b2c7;
-	g_0088f130[5] = _cfltcvt;
-}
-
 // MATCH-ONLY: the original has no epilogue after the final jump, and VC6 SP4 writes one for a
 // function that is not naked, so the prologue is written out. [ebp+8] is the target, [ebp+0xc]
 // the registration record and [ebp-4] the frame pointer to restore. __declspec stands above the
