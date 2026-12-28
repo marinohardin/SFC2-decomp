@@ -153,31 +153,34 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
     unsigned int color = m18;
     unsigned char started = 0;
     void *dest;
-    int i = 0;
-    while ( ch != 0 && i < count )
+    for ( int i = 0; ch != 0 && i < count; i++ )
     {
         // "&&" draws one '&'; a single '&' underlines the character after it.
         if ( !flags && ch == '&' && i + 1 < count )
         {
             if ( wide )
             {
-                if ( *(const unsigned short *)text != '&' )
+                if ( *(const unsigned short *)text == '&' )
                 {
-                    underline = 1;
-                    goto next;
+                    i++;
+                    text = (const unsigned short *)text + 1;
                 }
-                i++;
-                text = (const unsigned short *)text + 1;
+                else
+                    goto prefix;
             }
             else
             {
-                if ( *(const unsigned char *)text != '&' )
+                if ( *(const unsigned char *)text == '&' )
                 {
+                    i++;
+                    text = (const unsigned char *)text + 1;
+                }
+                else
+                {
+prefix:
                     underline = 1;
                     goto next;
                 }
-                i++;
-                text = (const unsigned char *)text + 1;
             }
         }
 
@@ -187,15 +190,17 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
             {
                 if ( !started )
                 {
-                    if ( x + info->field_4 < clip.left )
+                    if ( x + info->field_4 >= clip.left )
                     {
-                        x += info->field_4;
-                        goto drawn;
+                        started = 1;
+                        dest = base + bits / 8 * x;
                     }
-                    started = 1;
-                    dest = base + bits / 8 * x;
+                    else
+                        x += info->field_4;
                 }
 
+                if ( started )
+                {
                 if ( underline )
                 {
                     int line = info->field_c + 1;
@@ -261,9 +266,9 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
 lined:
                 dest = tFontDraw::mDrawGlyphClipped( clip, x, y, color, bits, pitch, dest, *info );
                 x += info->field_4;
+                }
             }
         }
-drawn:
         underline = 0;
 next:
         if ( wide )
@@ -276,7 +281,6 @@ next:
             ch = *(const unsigned char *)text;
             text = (const unsigned char *)text + 1;
         }
-        i++;
     }
 
     surface->mUnlock();
