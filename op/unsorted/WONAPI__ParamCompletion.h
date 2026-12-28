@@ -1,5 +1,5 @@
 //	WONAPI__ParamCompletion.h: the lobby service's completion with a parameter, shared by
-//	fn_006D0000.cpp, fn_006D4000.cpp and fn_006D5000.cpp.
+//	fn_006CF000.cpp, fn_006D0000.cpp, fn_006D4000.cpp and fn_006D5000.cpp.
 // Evidence:  class (RTTI: WONAPI::ParamCompletion<...>; original file unknown)
 
 #ifndef WONAPI__ParamCompletion_h
@@ -115,6 +115,12 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 		ParamCompletion( iHandler handler, tnParam param ) :
 			m_handler( handler ),
 			m_param( param )
+		{
+		}
+#elif defined( WONAPI_PARAMCOMPLETION_BY_VALUE )	// MATCH-ONLY: the same for unsorted/fn_006CF000.cpp, which calls the copy's constructor
+		ParamCompletion( iHandler handler, tnParam param ) :
+			m_handler( handler ),
+			m_param( reinterpret_cast< const SmartPtr< fn_006dbaf0_Value >& >( param ) )
 		{
 		}
 #else
