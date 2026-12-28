@@ -20,6 +20,31 @@ template<> void std::basic_ios<unsigned short, std::char_traits<unsigned short> 
 		_Addstd();
 }
 
+#include <streambuf>
+
+// HYPOTHESIS: the get pointers in the wide stream buffer move in two-byte steps.
+// FUNCTION: STARFLEETOP 0x0074e444
+template<> void std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::gbump(int amount)
+{
+	*_IGcnt -= amount;
+	*_IGnext += amount;
+}
+
+// MATCH-ONLY: never called. Require the four buffer accessors above
+// without instantiating unrelated stream operations.
+struct fn_0074e444_use : std::wstreambuf
+{
+	void apply(int amount);
+};
+
+void fn_0074e444_use::apply(int amount)
+{
+	gbump(amount);
+	_Gndec();
+	pbump(amount);
+	_Pninc();
+}
+
 // MATCH-ONLY: never called. Reach the protected init member at
 // 0x0074e3fa without instantiating every member of basic_ios.
 struct fn_0074e3fa_use : std::wios
