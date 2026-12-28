@@ -72,3 +72,14 @@ extern "C" double __cdecl difftime(time_t time1, time_t time0)
 {
 	return (double)(time1 - time0);
 }
+
+#include <stddef.h>
+
+// FUNCTION: STARFLEETOP 0x007391e7
+extern "C" size_t __cdecl wcslen(const wchar_t* text)
+{
+	const wchar_t* end = text;
+	while (*end++)
+		;
+	return end - text - 1;
+}
