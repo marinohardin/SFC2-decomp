@@ -17,7 +17,7 @@ int __stdcall fn_0058a544(char *name, char **names, int count, int defaultIndex)
 extern char* g_0083e2ec[];
 
 // FUNCTION: STARFLEETOP 0x0058a522
-int tFighterSpecEntry::fn_0058a522(const std::string &name)
+int tFighterSpecEntry::fn_0058a522(const std::string& name)
 {
 	return fn_0058a544((char *)name.c_str(), g_0083e2ec, 26, 0);
 }

@@ -11,7 +11,7 @@ class tSFCStream;
 // 0x0079590c = tListMember); the size is 0x6ac. Member types follow how the constructor
 // initialises each field (a single zero byte for a char array, fldz for a float).
 class fn_004082c3_Source;
-
+class fn_004021d1_Checksum;
 class tShipSpecs : public tListMember
 {
 	public:
@@ -19,7 +19,7 @@ class tShipSpecs : public tListMember
 		virtual ~tShipSpecs();
 		tShipSpecs *fn_00408bc8( fn_004082c3_Source *source );
 		// 0x004085c2 passes the tShipSpecs it reads into; the result is a 32-bit value.
-		long fn_00407e2a( class fn_004021d1_Checksum *checksum );
+		long fn_00407e2a( fn_004021d1_Checksum *checksum );
 		// HYPOTHESIS: 0x0045c2be passes a message's stream and 2; the return type is unknown.
 		void fn_00408ff5(tSFCStream *aStream, int a2);
 		long m_0c;

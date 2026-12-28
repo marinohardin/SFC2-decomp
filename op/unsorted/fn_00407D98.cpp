@@ -125,7 +125,7 @@ long fn_00407db2_Object::fn_00407e23()
 // Feeds the ship's fields to the running checksum and returns the complement of its value. The
 // three values of each entry at +0x3c8 go through copies, as in the original.
 // FUNCTION: STARFLEETOP 0x00407e2a
-long tShipSpecs::fn_00407e2a( fn_004021d1_Checksum* checksum )
+long tShipSpecs::fn_00407e2a( fn_004021d1_Checksum *checksum )
 {
 	tShipSpecs* specs = this;
 	int i;
