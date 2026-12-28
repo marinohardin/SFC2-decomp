@@ -38,6 +38,14 @@ template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits
 	return --*_IGnext;
 }
 
+// HYPOTHESIS: 0x0074dd78 advances the put area by a wide character count.
+// FUNCTION: STARFLEETOP 0x0074e479
+template<> void std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::pbump(int amount)
+{
+	*_IPcnt -= amount;
+	*_IPnext += amount;
+}
+
 // MATCH-ONLY: never called. Require the four buffer accessors above
 // without instantiating unrelated stream operations.
 struct fn_0074e444_use : std::wstreambuf
