@@ -24,3 +24,45 @@ int fn_0073908a(const char* path)
 		return 0;
 	return 1;
 }
+
+#include <windows.h>
+#include <time.h>
+
+extern SYSTEMTIME g_00c7feb8;
+extern int g_00c7feb0;
+time_t fn_0073fccf(int year, int month, int day, int hour, int minute, int second, int dst);
+
+// HYPOTHESIS: the cached daylight-saving flag is valid within one UTC minute.
+// FUNCTION: STARFLEETOP 0x007390fa
+extern "C" time_t __cdecl time(time_t* out)
+{
+	SYSTEMTIME local;
+	SYSTEMTIME utc;
+	TIME_ZONE_INFORMATION zone;
+	GetLocalTime(&local);
+	GetSystemTime(&utc);
+	int dst;
+	if (utc.wMinute == g_00c7feb8.wMinute && utc.wHour == g_00c7feb8.wHour &&
+		utc.wDay == g_00c7feb8.wDay && utc.wMonth == g_00c7feb8.wMonth &&
+		utc.wYear == g_00c7feb8.wYear)
+		dst = g_00c7feb0;
+	else
+	{
+		DWORD state = GetTimeZoneInformation(&zone);
+		if (state != TIME_ZONE_ID_INVALID)
+		{
+			if (state == TIME_ZONE_ID_DAYLIGHT && zone.DaylightDate.wMonth && zone.DaylightBias)
+				dst = 1;
+			else
+				dst = 0;
+		}
+		else
+			dst = -1;
+		g_00c7feb8 = utc;
+		g_00c7feb0 = dst;
+	}
+	time_t result = fn_0073fccf(local.wYear, local.wMonth, local.wDay, local.wHour, local.wMinute, local.wSecond, dst);
+	if (out)
+		*out = result;
+	return result;
+}
