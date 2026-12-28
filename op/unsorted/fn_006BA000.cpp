@@ -265,11 +265,13 @@ int fn_006ba840(void **connection, const char *text, const char *key, char *valu
 	if (!start)
 		return 0;
 	start += strlen(key);
+	--length;
 	int i;
-	for (i = 0; i < length - 1; ++i) {
-		if (!start[i] || start[i] == delimiter)
+	for (i = 0; i < length; ++i) {
+		char c = start[i];
+		if (!c || c == delimiter)
 			break;
-		value[i] = start[i];
+		value[i] = c;
 	}
 	value[i] = 0;
 	return 1;

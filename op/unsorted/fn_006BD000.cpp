@@ -385,9 +385,8 @@ int fn_006bdec0(void **connection, const char *nick, const char *email, int **ou
 	search.out = out;
 	search.found = 0;
 	fn_006bdfb0(connection, fn_006bdf10, &search);
-	if (search.found)
-		return search.found;
-	*out = NULL;
+	if (!search.found)
+		*out = NULL;
 	return 0;
 }
 
