@@ -505,3 +505,103 @@ int fn_00738d17(unsigned int attributes, const char* path)
 	mode |= (mode >> 6) & 07;
 	return mode;
 }
+
+#include <time.h>
+
+char* fn_0073fef4(const char* text, const char* chars);
+int fn_0073fe79(int ch);
+int fn_0073fe36();
+char* fn_0073fd91(char* dest, const char* path, size_t capacity);
+int fn_0073908a(const char* path);
+time_t fn_0073fccf(int year, int month, int day, int hour, int minute, int second, int dst);
+
+// HYPOTHESIS: a drive or share root can succeed when FindFirstFile fails.
+// Its three timestamps all use midnight on 1 January 1980.
+// FUNCTION: STARFLEETOP 0x00738dcf
+int fn_00738dcf(const char* path, struct _stat* info)
+{
+	int drive;
+	if (fn_0073fef4(path, "?*"))
+	{
+		errno = ENOENT;
+		*fn_00737762() = ERROR_FILE_NOT_FOUND;
+		return -1;
+	}
+	if (path[1] == ':')
+	{
+		if (path[0] && !path[2])
+		{
+			errno = ENOENT;
+			*fn_00737762() = ERROR_FILE_NOT_FOUND;
+			return -1;
+		}
+		drive = fn_0073fe79(path[0]) - 'a' + 1;
+	}
+	else
+		drive = fn_0073fe36();
+	WIN32_FIND_DATAA data;
+	HANDLE handle = FindFirstFileA(path, &data);
+	SYSTEMTIME parts;
+	FILETIME local;
+	if (handle == INVALID_HANDLE_VALUE)
+	{
+		char buffer[MAX_PATH];
+		char* full;
+		if (fn_0073fef4(path, "./\\") &&
+			(full = fn_0073fd91(buffer, path, MAX_PATH)) &&
+			(strlen(full) == 3 || fn_0073908a(full)) && GetDriveTypeA(full) > 1)
+		{
+			data.dwFileAttributes = FILE_ATTRIBUTE_DIRECTORY;
+			data.nFileSizeLow = data.nFileSizeHigh = 0;
+			data.cFileName[0] = 0;
+			info->st_ctime = info->st_atime = info->st_mtime = fn_0073fccf(1980, 1, 1, 0, 0, 0, -1);
+		}
+		else
+		{
+			errno = ENOENT;
+			*fn_00737762() = ERROR_FILE_NOT_FOUND;
+			return -1;
+		}
+	}
+	else
+	{
+		if (!FileTimeToLocalFileTime(&data.ftLastWriteTime, &local) || !FileTimeToSystemTime(&local, &parts))
+		{
+			fn_007376e6(GetLastError());
+			FindClose(handle);
+			return -1;
+		}
+		info->st_mtime = fn_0073fccf(parts.wYear, parts.wMonth, parts.wDay, parts.wHour, parts.wMinute, parts.wSecond, -1);
+		if (data.ftLastAccessTime.dwLowDateTime || data.ftLastAccessTime.dwHighDateTime)
+		{
+			if (!FileTimeToLocalFileTime(&data.ftLastAccessTime, &local) || !FileTimeToSystemTime(&local, &parts))
+			{
+				fn_007376e6(GetLastError());
+				FindClose(handle);
+				return -1;
+			}
+			info->st_atime = fn_0073fccf(parts.wYear, parts.wMonth, parts.wDay, parts.wHour, parts.wMinute, parts.wSecond, -1);
+		}
+		else
+			info->st_atime = info->st_mtime;
+		if (data.ftCreationTime.dwLowDateTime || data.ftCreationTime.dwHighDateTime)
+		{
+			if (!FileTimeToLocalFileTime(&data.ftCreationTime, &local) || !FileTimeToSystemTime(&local, &parts))
+			{
+				fn_007376e6(GetLastError());
+				FindClose(handle);
+				return -1;
+			}
+			info->st_ctime = fn_0073fccf(parts.wYear, parts.wMonth, parts.wDay, parts.wHour, parts.wMinute, parts.wSecond, -1);
+		}
+		else
+			info->st_ctime = info->st_mtime;
+		FindClose(handle);
+	}
+	info->st_mode = (unsigned short)fn_00738d17(data.dwFileAttributes, path);
+	info->st_size = data.nFileSizeLow;
+	info->st_rdev = info->st_dev = drive - 1;
+	info->st_nlink = 1;
+	info->st_uid = info->st_gid = info->st_ino = 0;
+	return 0;
+}
