@@ -76,6 +76,61 @@ int fn_006bb700(void **connection, int *profile, void *param)
 }
 
 struct fn_006bf930_request;
+struct fn_006c06e0_object;
+struct fn_006c06e0_connection;
+int fn_006bea90(void **connection, void *buffer, int value);
+int fn_006bebe0(void **connection, SOCKET socket, void *buffer, int *closed, int flag, const char *tag);
+void fn_006bfa60(void **connection, fn_006bf930_request *request);
+void fn_006c0540(fn_006c06e0_object **handle, fn_006c06e0_connection *connection);
+int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void *param);
+
+// FUNCTION: STARFLEETOP 0x006bb790
+void fn_006bb790(void **connection, int flag)
+{
+	int *state = (int *)*connection;
+	if (state[0x1bc / 4] == 4)
+		return;
+	if (state[0x1bc / 4]) {
+		int closed;
+		if (flag && state[0x1bc / 4] == 3) {
+			void *buffer = state + 0x1d8 / 4;
+			fn_006bea60(connection, buffer, "\\logout\\\\sesskey\\");
+			fn_006bea90(connection, buffer, state[0x180 / 4]);
+			fn_006bea60(connection, buffer, "\\final\\");
+		}
+		fn_006bebe0(connection, state[0x1b8 / 4], state + 0x1d8 / 4, &closed, 1, "CM");
+		shutdown(state[0x1b8 / 4], 2);
+		closesocket(state[0x1b8 / 4]);
+		shutdown(state[0x1e8 / 4], 2);
+		closesocket(state[0x1e8 / 4]);
+		state[0x1bc / 4] = 4;
+		state[0x184 / 4] = 0;
+		state[0x188 / 4] = 0;
+	}
+	free((void *)state[0x1c0 / 4]);
+	state[0x1c0 / 4] = 0;
+	free((void *)state[0x1d0 / 4]);
+	state[0x1d0 / 4] = 0;
+	free((void *)state[0x1d8 / 4]);
+	state[0x1d8 / 4] = 0;
+	free((void *)state[0x424 / 4]);
+	state[0x424 / 4] = 0;
+	free((void *)state[0x434 / 4]);
+	state[0x434 / 4] = 0;
+	while (state[0x408 / 4])
+		fn_006bfa60(connection, (fn_006bf930_request *)state[0x408 / 4]);
+	state[0x408 / 4] = 0;
+	int *next = (int *)state[0x418 / 4];
+	while (next) {
+		int *peer = next;
+		next = (int *)next[0x50 / 4];
+		fn_006c0540((fn_006c06e0_object **)connection, (fn_006c06e0_connection *)peer);
+	}
+	state[0x418 / 4] = 0;
+	while (!fn_006bdfb0(connection, fn_006bb700, 0))
+		;
+}
+
 void fn_006baac0(void **connection, const char *message);
 int fn_006bf590(SOCKET socket, unsigned long blocking);
 
@@ -237,8 +292,6 @@ int fn_006bbd10(void **connection, const char *email, int blocking, void *callba
 	return fn_006bbb40(connection, data, blocking, callback, param);
 }
 
-int fn_006bea90(void **connection, void *buffer, int value);
-int fn_006bebe0(void **connection, SOCKET socket, void *buffer, int *closed, int flag, const char *tag);
 int fn_006beac0(void **connection, SOCKET socket, void *buffer, int *count, int *closed, const char *tag);
 void fn_006bf550(int milliseconds);
 int fn_006ba780(void **connection, const char *text, int flag);
