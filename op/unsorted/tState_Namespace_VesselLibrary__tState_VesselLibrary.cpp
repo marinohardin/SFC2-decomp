@@ -4,6 +4,7 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/fn_0040a621_List.h"
 #include "unsorted/tObject_0090b730.h"
+#include "unsorted/fn_00488e86_owner.h"
 
 extern fn_0040a621_List g_008949a0;
 long __fastcall fn_005c7fb3( char* param_1 );
@@ -541,8 +542,48 @@ bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a38f()
 	return true;
 }
 
-// HYPOTHESIS: true when this race has a ship type of this hull class. It does not read this; no
-// caller is known, so its being a member rests on its place among this state's functions.
+// HYPOTHESIS: lists the hull classes in the order they are shown, each with whether this race has a
+// ship type of it. The original's last loop is empty; that it counted the shown ones, in a count
+// nothing reads, is a guess that gives the same bytes.
+// FUNCTION: STARFLEETOP 0x0048a3e8
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a3e8()
+{
+	tState_VesselLibrary_hull hull;
+	// 0x00488e86 is the vector's push_back, claimed on the stand-in class.
+	hull.m_00 = 0;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 2;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 3;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 4;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 8;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 7;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 6;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	hull.m_00 = 5;
+	hull.m_04 = fn_0048a52c( hull.m_00 ) ? true : false;
+	( (fn_00488e86_owner *)&m_1154 )->fn_00488e86( (int)&hull );
+	int count = 0;
+	for ( tState_VesselLibrary_hulls::iterator it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin(); it != ( (tState_VesselLibrary_hulls &)m_1154 ).end(); ++it )
+	{
+		if ( it->m_04 )
+			count++;
+	}
+}
+
+// HYPOTHESIS: true when this race has a ship type of this hull class. It does not read
+// this, but 0x0048a3e8 passes the state in ecx.
 // FUNCTION: STARFLEETOP 0x0048a52c
 bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a52c( int filter )
 {
