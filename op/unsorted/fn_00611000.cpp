@@ -82,10 +82,10 @@ public:
 	friend class walker;
 };
 
-// MATCH-ONLY: the insert the original calls for the map at +0x11c (0x0061b7f0), under the type
-// 0x00615140 calls it with.
-typedef std::map<long, fn_006141b0_class *>::_Imp fn_0061b7f0_tree;
-template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V );
+// The insert the original calls for the map at +0x11c (0x0061b7f0).
+#include "unsorted/fn_0061b7f0_tree.h"
+
+// Empty lines keep the line numbers.
 
 // MATCH-ONLY: map's operator[], written on that insert.
 class fn_006111e0_map : public std::map<long, long>::_Imp

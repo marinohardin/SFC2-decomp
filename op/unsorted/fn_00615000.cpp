@@ -69,10 +69,10 @@ fn_0060f640_str fn_006173a0( long hr );
 // HYPOTHESIS: the player callback 0x00615140 hands to EnumPlayers.
 int __stdcall fn_0061a180( unsigned long player, unsigned long type, const void* pName, unsigned long flags, void* pContext );
 
-// MATCH-ONLY: the insert the original calls for the map at +0x80 (0x0061b7f0), declared so that
-// VC6 calls it and emits no copy.
-typedef std::map<long, fn_006141b0_class *>::_Imp fn_0061b7f0_tree;
-template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V );
+// The insert the original calls for the maps at +0x80 and +0x11c (0x0061b7f0).
+#include "unsorted/fn_0061b7f0_tree.h"
+
+// Empty lines keep the line numbers.
 
 // HYPOTHESIS: the map at +0x80 holds a record for each player, by its id.
 // MATCH-ONLY: map's operator[], written on that insert.

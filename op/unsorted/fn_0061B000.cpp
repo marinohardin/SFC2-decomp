@@ -27,9 +27,9 @@ void fn_006123b0( const char* pText );
 // MATCH-ONLY: the log function takes printf's arguments, but is claimed with its first one only.
 typedef void (*fn_0061b050_Print)( const char* pText, ... );
 
-// MATCH-ONLY: the insert the original calls for the map at +0x11c (0x0061b7f0), under the type
-// 0x00615140 calls it with, declared so that VC6 calls it and emits no copy.
-typedef std::map<long, fn_006141b0_class *>::_Imp fn_0061b7f0_tree;
+// The insert the original calls for the map at +0x11c (0x0061b7f0); defined below.
+#define fn_0061b7f0_tree_LIBRARY
+#include "unsorted/fn_0061b7f0_tree.h"
 template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V );
 
 // HYPOTHESIS: the map at +0x11c holds the time a message takes to each player, by its id.
