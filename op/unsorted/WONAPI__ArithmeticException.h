@@ -36,12 +36,13 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~
 #endif
 
 // MATCH-ONLY: the library's copy constructor with its assign written out: 0x006ebc80 expands it, and the
-// constructor from a string below calls it (0x00403b49).
+// constructor from a string below calls it (0x00403b49). _P and _M are plain variables, as assign's
+// parameters are: as constants they change the registers of the expanded erase.
 inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& _X )
 	: allocator( _X.allocator )
 {
-	const size_type _P = 0;
-	const size_type _M = (size_type)-1;
+	size_type _P = 0;
+	size_type _M = (size_type)-1;
 	_Tidy();
 	if ( _X.size() < _P )
 		_Xran();

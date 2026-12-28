@@ -467,9 +467,6 @@ void fn_006ebad0( fn_006eaa00_object* to, const fn_006eaa00_object* left, const 
 }
 
 // The compiler's own copy constructor, for the throw in 0x006ebad0.
-// HYPOTHESIS: not exact in registers only: the original keeps `this` in ebp and reads it back into
-// eax for the vftable, this build uses edi for both. Tried without effect: the constructor written
-// out, inline or not; a destructor of its own; the string's _Grow and _Freeze without their bodies.
 // FUNCTION: STARFLEETOP 0x006ebc80 ??0ArithmeticException@WONAPI@@QAE@ABV01@@Z
 
 // Multiplies two signed numbers through 0x006eb380, which needs working room: `buffer`, or its own
