@@ -8,13 +8,37 @@
 #include <string>
 
 #include "unsorted/fn_005bc3de_tree.h"
-#include "unsorted/fn_005fb14e_tree.h"
 #include "unsorted/tObject_00529e0f.h"
 
 // The library members the constructor calls, claimed in unsorted/fn_00533000.cpp.
-template<> int& std::map<char, int>::operator[]( const char& _Kv );	// 0x00533ce4
-template<> std::string& std::map<char, std::string>::operator[]( const char& _Kv );	// 0x00533d0d
-template<> fn_0055dd78_tree::_Tree( const fn_0055dd78_less& _Parg, bool _Marg, const std::allocator<int>& _Al );	// 0x00533da0
+// MATCH-ONLY: whole classes, since VC6 emits or expands a member the library defines in its class
+// even where a specialization of that member is declared, and with it copies of the tree's insert
+// and rotations. The third tree is the one unsorted/fn_005fb14e_tree.h names fn_0055dd78_tree.
+struct fn_0055dd78_less : public std::less<std::string> {};
+namespace std
+{
+template<> class map<char, int, less<char>, allocator<int> >
+{
+public:
+	int& operator[]( const char& _Kv );	// 0x00533ce4
+};
+template<> class map<char, string, less<char>, allocator<string> >
+{
+public:
+	string& operator[]( const char& _Kv );	// 0x00533d0d
+};
+template<> class map<string, int, fn_0055dd78_less, allocator<int> >
+{
+public:
+	struct _Kfn;
+};
+template<> class _Tree<string, pair<const string, int>, map<string, int, fn_0055dd78_less, allocator<int> >::_Kfn, fn_0055dd78_less, allocator<int> >
+{
+public:
+	_Tree( const fn_0055dd78_less& _Parg, bool _Marg, const allocator<int>& _Al );	// 0x00533da0
+};
+}
+typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> > fn_0055dd78_tree;
 
 // MATCH-ONLY: the first tree's out-of-line constructor is 0x005bc3de, shared by every tree of this
 // layout and claimed as fn_005bc3de_tree's, so this calls it.
