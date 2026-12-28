@@ -30,6 +30,23 @@ int GetWindowHeight( void *pWndPtr )
     return r.bottom - r.top;
 }
 
+// HYPOTHESIS: a function of its own, expanded in _mTextOut; the name is descriptive.
+static inline unsigned int NextChar( const void *&text, unsigned char wide )
+{
+    unsigned int ch;
+    if ( wide )
+    {
+        ch = *(const unsigned short *)text;
+        text = (const unsigned short *)text + 1;
+    }
+    else
+    {
+        ch = *(const unsigned char *)text;
+        text = (const unsigned char *)text + 1;
+    }
+    return ch;
+}
+
 // HYPOTHESIS: a function of its own, expanded in _mTextOut, its only caller; the name is
 // descriptive and the parameters are tFontDraw::mDrawGlyphClipped's. It fills one clipped row of
 // pixels under the glyph; dest addresses ( x, y ).
@@ -37,8 +54,7 @@ static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned i
 {
     unsigned char *p = (unsigned char *)dest;
     int line = info.field_c + 1;
-    y += line;
-    if ( y < clip.top || y >= clip.bottom )
+    if ( y + line < clip.top || y + line >= clip.bottom )
         return;
     int width = info.field_4;
     if ( x >= clip.right )
@@ -96,6 +112,9 @@ static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned i
 
 // Align bits, from their use here: 0x01 draw at the current position and move it, 0x02 right,
 // 0x06 centre, 0x08 bottom, 0x18 baseline, 0x38 vertical centre.
+// HYPOTHESIS: 94.31%, not exact. The blocks agree; before the loop the original keeps this in
+// ebx, y in ebp and bottom in esi with clip on the stack, here this is in esi, y in ebx and clip
+// in ebp with bottom on the stack, which also moves four stack slots.
 // FUNCTION: STARFLEETOP 0x006b50c0
 unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, const void *text, unsigned char wide, int count)
 {
@@ -123,9 +142,8 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
         }
     }
 
-    tUniFont &font = m68;
-    int wd = ComputeBoundingWidth( font, text, count, wide, flags );
-    int ht = font.mGetFontHeight( ' ' );
+    int wd = ComputeBoundingWidth( m68, text, count, wide, flags );
+    int ht = m68.mGetFontHeight( ' ' );
 
     if ( align & 0x01 )
     {
@@ -152,7 +170,7 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
         y -= ht / 2;
     else if ( ( align & 0x18 ) == 0x18 )
     {
-        const tCharInfo *info = font.mGetCharInfo( ' ' );
+        const tCharInfo *info = m68.mGetCharInfo( ' ' );
         if ( info )
             y -= info->field_c;
         else
@@ -183,13 +201,13 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
         r.top = y;
         r.right = right;
         r.bottom = bottom;
-        if ( r.left < clip.left )
+        if ( x < clip.left )
             r.left = clip.left;
-        if ( r.top < clip.top )
+        if ( y < clip.top )
             r.top = clip.top;
-        if ( r.right > clip.right )
+        if ( right > clip.right )
             r.right = clip.right;
-        if ( r.bottom > clip.bottom )
+        if ( bottom > clip.bottom )
             r.bottom = clip.bottom;
 
         unsigned long save = m18;
@@ -202,18 +220,7 @@ unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, con
     long pitch = surface->mGetPitch();
     unsigned char *base = (unsigned char *)surface->mGetBitsPtr() + pitch * y;
     int underline = 0;
-    unsigned int ch;
-    if ( wide )
-    {
-        ch = *(const unsigned short *)text;
-        text = (const unsigned short *)text + 1;
-    }
-    else
-    {
-        ch = *(const unsigned char *)text;
-        text = (const unsigned char *)text + 1;
-    }
-
+    unsigned int ch = NextChar( text, wide );
     unsigned int color = m18;
     unsigned char started = 0;
     void *dest;
@@ -249,41 +256,33 @@ prefix:
         }
 
         {
-            const tCharInfo *info = font.mGetCharInfo( ch );
+            const tCharInfo *info = m68.mGetCharInfo( ch );
             if ( info )
             {
                 if ( !started )
                 {
-                    if ( x + info->field_4 >= clip.left )
+                    int nextX = x + info->field_4;
+                    if ( nextX >= clip.left )
                     {
                         started = 1;
                         dest = base + bits / 8 * x;
                     }
                     else
-                        x += info->field_4;
+                        x = nextX;
                 }
 
                 if ( started )
                 {
-                if ( underline )
-                    DrawUnderline( clip, x, y, color, bits, pitch, dest, *info );
-                dest = tFontDraw::mDrawGlyphClipped( clip, x, y, color, bits, pitch, dest, *info );
-                x += info->field_4;
+                    if ( underline )
+                        DrawUnderline( clip, x, y, color, bits, pitch, dest, *info );
+                    dest = tFontDraw::mDrawGlyphClipped( clip, x, y, color, bits, pitch, dest, *info );
+                    x += info->field_4;
                 }
             }
         }
         underline = 0;
 next:
-        if ( wide )
-        {
-            ch = *(const unsigned short *)text;
-            text = (const unsigned short *)text + 1;
-        }
-        else
-        {
-            ch = *(const unsigned char *)text;
-            text = (const unsigned char *)text + 1;
-        }
+        ch = NextChar( text, wide );
     }
 
     surface->mUnlock();
