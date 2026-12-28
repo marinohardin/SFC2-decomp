@@ -6,22 +6,52 @@
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #define FN_005DA180_STRING_COPY_CONSTRUCTOR	// MATCH-ONLY: for 0x006f20b0
 #define FN_005DA180_STRING_FN_006F2000	// MATCH-ONLY: _Grow as 0x006f21b0 expands it
+#define FN_005DA180_STRING_LIBRARY_ALLOCATOR	// MATCH-ONLY: for <set>, which 0x006f23c0 needs
 #include <windows.h>
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_006f1ae0_object.h"
+#include "unsorted/fn_006d2e00_tree.h"
+#include "unsorted/WONAPI__SocketThreadEx.h"
+#include "unsorted/fn_0060b3f4_Object.h"
 
 extern "C" int atexit(void (*func)(void));
 
 class fn_006e0520_owner;
+class fn_006d1450_object;
 
+int fn_006cdfe0();
 int fn_006ce010();
+void fn_006d12d0( bool start, fn_006d1450_object* object );
+void fn_006d1310( void* object );
 void fn_006d1450();
 void fn_006d14a0( unsigned long milliseconds );
+void fn_006e0f00();
 void fn_006e0f70();
 void fn_006e0fb0( fn_006e0520_owner* object );
+void fn_006e2670( bool start );
 void fn_006e26f0();
 void fn_006e2740();
 unsigned long fn_006e2750();
+// MATCH-ONLY: C linkage, as a C library function (unsorted/fn_006E2000.cpp).
+extern "C" unsigned long __cdecl fn_0073a7ea( void (__cdecl* start)( void* ), unsigned int stack, void* param );
+
+// The set's _Buynode (0x00687790), which the original shares between the trees with 4-byte values.
+template<> fn_006dc680_tree::_Nodeptr fn_006dc680_tree::_Buynode( _Nodeptr _Parg, char _Carg );
+
+// MATCH-ONLY: 0x006f23c0 expands the constructor (0x006d1e00).
+inline WONAPI::Thread::Thread() { m_stopped = true; }
+
+// Name from the exe's RTTI; 0x006f23c0 stores its vftable. HYPOTHESIS: the member: a set of 4-byte
+// elements, by the name the symbol table has for its _Buynode.
+namespace WONAPI { class SocketThreadSimple : public WONAPI::SocketThread
+	{
+	public:
+		SocketThreadSimple() {}
+		virtual ~SocketThreadSimple();	// 0x006d1540
+
+		std::set< tSmartPtr<tLanguageTag> > field_30;
+	};
+}
 
 // HYPOTHESIS: an event of an unnamed class (vftable 0x007b9d7c).
 class fn_006f2630_event
@@ -46,6 +76,16 @@ public:
 	virtual void vfunction1();
 	virtual ~fn_006f2630_base();
 	virtual void vfunction3();
+
+	// HYPOTHESIS: the inline start of WONAPI::Thread, as 0x006e2670 expands it.
+	void start()
+	{
+		if( field_14 )
+		{
+			field_14 = false;
+			field_c = (HANDLE)fn_0073a7ea( fn_006d1310, 0, this );
+		}
+	}
 
 	fn_006f2630_event field_4;
 	HANDLE field_c;
@@ -140,6 +180,26 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 		_Eos(_N);
 	}
 	return (*this);
+}
+
+// Starts the sockets, the socket thread, the timer thread and, when asked to, a thread that polls.
+// FUNCTION: STARFLEETOP 0x006f23c0
+fn_006f23c0_object::fn_006f23c0_object( bool start, bool threaded, bool extended )
+{
+	fn_006cdfe0();
+	fn_006e0f00();
+	if( extended )
+		fn_006d12d0( threaded, reinterpret_cast< fn_006d1450_object* >( new WONAPI::SocketThreadEx ) );
+	else
+		fn_006d12d0( threaded, reinterpret_cast< fn_006d1450_object* >( new WONAPI::SocketThreadSimple ) );
+	fn_006e2670( threaded );
+	field_0 = 0;
+	field_4 = threaded;
+	if( start )
+	{
+		field_0 = new fn_006f2630_object( (int)this );
+		field_0->start();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006f2560

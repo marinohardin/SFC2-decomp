@@ -16,6 +16,18 @@ void operator delete(void*) throw();
 #include <xmemory>
 #endif
 
+// MATCH-ONLY: the switch is for unsorted/fn_006F2000.cpp, which also includes <set>: the allocator is
+// then the library's own, but char_traits stays the one below, as 0x006f21b0 and 0x006f2290 fill with
+// its loop and not with memset. The library's is seen under another name, and _STRING_ keeps out
+// <string>, whose streams need that one's types.
+#ifdef FN_005DA180_STRING_LIBRARY_ALLOCATOR
+#define _STRING_
+#define _XSTRING_
+#define char_traits fn_005da180_library_traits
+#include <xmemory>
+#undef char_traits
+#endif
+
 // HYPOTHESIS: this copy's empty string, one zero character.
 extern const char g_007b4be4;
 
@@ -64,6 +76,8 @@ namespace std
 			return (_Ans);
 		}
 	};
+#endif
+#if !defined(FN_005DA180_STRING_LIBRARY_TRAITS) && !defined(FN_005DA180_STRING_LIBRARY_ALLOCATOR)
 	template <class T> class allocator
 	{
 	public:
@@ -137,7 +151,7 @@ namespace std
 		// HYPOTHESIS: assign( string, position, count ).
 		basic_string& fn_006dbde0(const basic_string& _X, unsigned int _P, unsigned int _M);
 #endif
-#ifdef FN_005DA180_STRING_LIBRARY_TRAITS
+#if defined(FN_005DA180_STRING_LIBRARY_TRAITS) || defined(FN_005DA180_STRING_LIBRARY_ALLOCATOR)
 		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
 #endif
 #ifdef FN_005DA180_STRING_DEFAULT_CONSTRUCTOR
