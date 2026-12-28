@@ -31,6 +31,24 @@ namespace WONAPI { template<> class SmartPtr< RefCount >
 	};
 }
 
+// The counted pointer whose copy constructor (0x006dbaf0) is claimed in unsorted/fn_006DB000.cpp.
+// MATCH-ONLY: a specialization that only declares it, so that these units emit no copy.
+class fn_006dbaf0_Value;
+namespace WONAPI { template<> class SmartPtr< fn_006dbaf0_Value >
+	{
+	public:
+		SmartPtr( const SmartPtr& other );	// 0x006dbaf0
+		~SmartPtr()
+		{
+			if( m_value )
+				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+		}
+
+	private:
+		fn_006dbaf0_Value* m_value;
+	};
+}
+
 // Names from the exe's RTTI. HYPOTHESIS: the members' names; the second slot's name and arguments.
 namespace WONAPI { template< class tnResult > class CompletionBase : public WONAPI::RefCount
 	{
@@ -55,7 +73,7 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 
 		ParamCompletion( iHandler handler, const tnParam& param ) :
 			m_handler( handler ),
-			m_param( param )
+			m_param( reinterpret_cast< const SmartPtr< fn_006dbaf0_Value >& >( param ) )
 		{
 		}
 		virtual ~ParamCompletion();
@@ -63,7 +81,7 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 
 	private:
 		iHandler m_handler;
-		tnParam m_param;
+		SmartPtr< fn_006dbaf0_Value > m_param;	// MATCH-ONLY: tnParam, under the name its copy is claimed with
 	};
 }
 
