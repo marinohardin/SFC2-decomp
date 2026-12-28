@@ -161,7 +161,7 @@ bool tSWView3D::vfunction100(int mode, int count)
 // first endpoint's, and the depth is interpolated from the two reciprocals of w.
 // HYPOTHESIS: not exact by registers, frame slots and scheduling. x1 and y1 become the two deltas
 // and then count the pixels, which the original's registers show. MATCH-ONLY: colour and depth are
-// volatile because the original keeps both in the frame; what kept them there is not known.
+// read as volatile: the original keeps both in the frame; what kept them there is not known.
 // FUNCTION: STARFLEETOP 0x006b1660
 bool tSWView3D::vfunction99(int mode)
 {
@@ -190,7 +190,7 @@ bool tSWView3D::vfunction99(int mode)
 			((float *)v.field_0x14)[1] += kFloatToInt;
 		}
 	}
-	volatile unsigned long color = PointColor(*first, field_5f6c);
+	unsigned long color =PointColor(*first, field_5f6c);
 	int x0 = *(short *)first->field_0x14;
 	int y0 = *(short *)(first->field_0x14 + 4);
 	int x1 = *(short *)last->field_0x14;
@@ -207,7 +207,7 @@ bool tSWView3D::vfunction99(int mode)
 	union { double d; long l; } start, end;
 	start.d = first->field_0x20 + g_007b96e8;
 	end.d = last->field_0x20 + g_007b96e8;
-	volatile long depth = start.l;
+	long depth =start.l;
 	x1 -= x0;
 	y1 -= y0;
 	if (!x1 && !y1)
@@ -241,14 +241,14 @@ bool tSWView3D::vfunction99(int mode)
 			{
 				for (; x1 > 0; --x1)
 				{
-					long pixel = depth >> 3;
+					long pixel = *(volatile long *)&depth >> 3;
 					if ((unsigned long)pixel > *(unsigned short *)z) {
 						*(unsigned short *)z = (unsigned short)pixel;
-						*(unsigned short *)dst = (unsigned short)color;
+						*(unsigned short *)dst = *(volatile unsigned short *)&color;
 					}
+					depth += dz;
 					z += xStep * 2;
 					dst += xStep * 2;
-					depth += dz;
 					if (error < 0)
 						error += straight;
 					else {
@@ -262,13 +262,13 @@ bool tSWView3D::vfunction99(int mode)
 			{
 				for (; x1 > 0; --x1)
 				{
-					long pixel = depth >> 3;
+					long pixel = *(volatile long *)&depth >> 3;
 					if ((unsigned long)pixel > *(unsigned short *)z) {
-						*(unsigned short *)dst = (unsigned short)color;
+						*(unsigned short *)dst = *(volatile unsigned short *)&color;
 					}
+					depth += dz;
 					z += xStep * 2;
 					dst += xStep * 2;
-					depth += dz;
 					if (error < 0)
 						error += straight;
 					else {
@@ -283,7 +283,7 @@ bool tSWView3D::vfunction99(int mode)
 		{
 			for (; x1 > 0; --x1)
 			{
-				*(unsigned short *)dst = (unsigned short)color;
+				*(unsigned short *)dst = *(volatile unsigned short *)&color;
 				dst += xStep * 2;
 				if (error < 0)
 					error += straight;
@@ -307,10 +307,10 @@ bool tSWView3D::vfunction99(int mode)
 			{
 				for (; y1 > 0; --y1)
 				{
-					long pixel = depth >> 3;
+					long pixel = *(volatile long *)&depth >> 3;
 					if ((unsigned long)pixel > *(unsigned short *)z) {
 						*(unsigned short *)z = (unsigned short)pixel;
-						*(unsigned short *)dst = (unsigned short)color;
+						*(unsigned short *)dst = *(volatile unsigned short *)&color;
 					}
 					z += zRow;
 					dst += row;
@@ -328,9 +328,9 @@ bool tSWView3D::vfunction99(int mode)
 			{
 				for (; y1 > 0; --y1)
 				{
-					long pixel = depth >> 3;
+					long pixel = *(volatile long *)&depth >> 3;
 					if ((unsigned long)pixel > *(unsigned short *)z) {
-						*(unsigned short *)dst = (unsigned short)color;
+						*(unsigned short *)dst = *(volatile unsigned short *)&color;
 					}
 					z += zRow;
 					dst += row;
@@ -349,7 +349,7 @@ bool tSWView3D::vfunction99(int mode)
 		{
 			for (; y1 > 0; --y1)
 			{
-				*(unsigned short *)dst = (unsigned short)color;
+				*(unsigned short *)dst = *(volatile unsigned short *)&color;
 				dst += row;
 				if (error < 0)
 					error += straight;
