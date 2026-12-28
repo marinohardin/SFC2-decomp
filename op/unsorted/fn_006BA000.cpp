@@ -319,25 +319,31 @@ int fn_006ba9e0(void **connection, const char *text, int *offset, char *key, cha
 	const char *start = text;
 	int ch, count;
 	if (*text++ != '\\') {
-failed:
 		fn_006baa90(connection, 1, "Parse Error.");
 		fn_006bfbb0(connection, 3, 1);
 		return 3;
 	}
-	count = 0;
-	while ((ch = *text++) != '\\') {
-		if (!ch || count == 511)
-			goto failed;
+	for (count = 0; (ch = *text++) != '\\'; ++count) {
+		if (!ch) {
+			fn_006baa90(connection, 1, "Parse Error.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (count == 511) {
+			fn_006baa90(connection, 1, "Parse Error.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
 		*key++ = ch;
-		++count;
 	}
 	*key = 0;
-	count = 0;
-	while ((ch = *text++) != '\\' && ch) {
-		if (count == 511)
-			goto failed;
+	for (count = 0; (ch = *text++) != '\\' && ch; ++count) {
+		if (count == 511) {
+			fn_006baa90(connection, 1, "Parse Error.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
 		*value++ = ch;
-		++count;
 	}
 	*value = 0;
 	*offset += text - start - 1;
@@ -375,6 +381,7 @@ int fn_006bab30(void **connection, fn_006bf930_request *request)
 	int *state = (int *)*connection;
 	sockaddr_in address;
 	hostent *host;
+	int size;
 	if (!state[0x108 / 4]) {
 		state[0x1e8 / 4] = socket(AF_INET, SOCK_STREAM, 0);
 		if (state[0x1e8 / 4] == -1) {
@@ -399,7 +406,7 @@ int fn_006bab30(void **connection, fn_006bf930_request *request)
 			fn_006bfbb0(connection, 3, 1);
 			return 3;
 		}
-		int size = sizeof(address);
+		size = sizeof(address);
 		if (getsockname(state[0x1e8 / 4], (sockaddr *)&address, &size) == SOCKET_ERROR) {
 			fn_006baa90(connection, 5, "There was an error getting a socket's addres.");
 			fn_006bfbb0(connection, 3, 1);
