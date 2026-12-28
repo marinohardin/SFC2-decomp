@@ -131,3 +131,49 @@ unsigned short fn_0075a86e(unsigned short ch, FILE* stream)
 	fn_0073aa41(stream);
 	return result;
 }
+
+extern unsigned char* g_00c81a20[];
+extern unsigned char g_0088f5c0[];
+int fn_00746f7f(char* dest, unsigned short ch);
+int fn_0073c1e1(int ch, FILE* stream);
+int fn_0075abec(int ch, FILE* stream);
+
+// HYPOTHESIS: output on a text descriptor can require a pair of bytes.
+// The raw path writes one wide character at a time.
+// FUNCTION: STARFLEETOP 0x0075a898
+unsigned short fn_0075a898(unsigned short ch, FILE* stream)
+{
+	if (!(stream->_flag & 0x40) &&
+		((stream->_file != -1 ? g_00c81a20[stream->_file >> 5] +
+			(stream->_file & 31) * 36 : g_0088f5c0)[4] & 0x80))
+	{
+		char bytes[4];
+		int n = fn_00746f7f(bytes, ch);
+		if (n == -1)
+		{
+			errno = EILSEQ;
+			return 0xffff;
+		}
+		if (n == 1)
+		{
+			if ((--stream->_cnt >= 0 ? (unsigned char)(*stream->_ptr++ = bytes[0]) :
+				fn_0073c1e1(bytes[0], stream)) == EOF)
+				return 0xffff;
+			return ch;
+		}
+		else
+		{
+			if ((--stream->_cnt >= 0 ? (unsigned char)(*stream->_ptr++ = bytes[0]) :
+				fn_0073c1e1(bytes[0], stream)) == EOF)
+				return 0xffff;
+			if ((--stream->_cnt >= 0 ? (unsigned char)(*stream->_ptr++ = bytes[1]) :
+				fn_0073c1e1(bytes[1], stream)) == EOF)
+				return 0xffff;
+		}
+		return ch;
+	}
+	else
+		return (stream->_cnt -= 2) >= 0 ?
+			(*(unsigned short*)stream->_ptr = ch, stream->_ptr += 2, ch) :
+			(unsigned short)fn_0075abec(ch, stream);
+}
