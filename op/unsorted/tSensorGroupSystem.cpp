@@ -123,7 +123,7 @@ void tSensorGroupSystem::fn_0043e0ed(int param_1)
 }
 #include "unsorted/tEntityMgr.h"
 extern tEntityMgr g_008e1060;
-// HYPOTHESIS: not exact: the original keeps entity at [ebp-8] and its vtable in ebx, and the zeros in eax.
+// HYPOTHESIS: not exact: the original keeps entity at [ebp-8] and its vtable in ebx, and the zeros in eax. Tried without effect: one shared shift with continue, inline helpers for the test and the call, int 0, entity declared before the loop.
 // FUNCTION: STARFLEETOP 0x0043e201
 void tSensorGroupSystem::fn_0043e201(float param_1)
 {
