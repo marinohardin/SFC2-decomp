@@ -231,3 +231,38 @@ void fn_007395b4(char* first, char* second, unsigned int width)
 			*second++ = saved;
 		}
 }
+
+extern long g_00c81d4c;
+extern int g_00c81d48;
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+extern unsigned long g_00c7ffdc;
+unsigned short fn_007399e7(unsigned short wc);
+
+// HYPOTHESIS: the same locale lock as 0x0073825e, with wide-character input.
+// FUNCTION: STARFLEETOP 0x0073996d
+unsigned short fn_0073996d(unsigned short wc)
+{
+	if (wc == 0xffff)
+		return 0xffff;
+	if (!g_00c7ffdc)
+	{
+		if (wc >= 'A' && wc <= 'Z')
+			wc += 'a' - 'A';
+		return wc;
+	}
+	int locked = 0;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	wc = fn_007399e7(wc);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return wc;
+}
