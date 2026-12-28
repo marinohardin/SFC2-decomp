@@ -18,20 +18,20 @@ tSettings* fn_005d481f();
 int __fastcall fn_0054c645( const void* pObject );
 int __fastcall fn_0054c64a( const void* pObject );
 
-// Name from the exe's RTTI.
-namespace nAsyncMapProcedures { class tRequestMapData : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tRequestMapData( void* MapCtlrS );
-		virtual ~tRequestMapData();
+#include "unsorted/nAsyncMapProcedures__tRequestMapData.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-		void fn_005b2e77( const nDataStore::tBuffer* pBuffer );
 
-		// +0x44, named by the assertion in 0x005b2e77.
-		// HYPOTHESIS: the map controller; the type is the one its first call is claimed on.
-		fn_005b7740_owner* fpMapCtlrS;
-	};
-}
+
+
+
+
+
+
+
+
+
+
 
 template< typename tnMemberClass, typename tnResult >
 tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
