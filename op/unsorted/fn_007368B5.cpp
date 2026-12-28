@@ -263,3 +263,30 @@ int fn_00736cf2(FILE* stream)
 		return fn_0073c984(stream->_file) ? EOF : 0;
 	return 0;
 }
+
+// HYPOTHESIS: flush a buffered writer and reset the buffer even on a short write.
+// FUNCTION: STARFLEETOP 0x00736d20
+int fn_00736d20(FILE* stream)
+{
+	int result = 0;
+	if ((stream->_flag & 3) == 2 && (stream->_flag & 0x108))
+	{
+		int length = stream->_ptr - stream->_base;
+		if (length > 0)
+		{
+			if (fn_0073c2f9(stream->_file, stream->_base, length) == length)
+			{
+				if (stream->_flag & 0x80)
+					stream->_flag &= ~2;
+			}
+			else
+			{
+				stream->_flag |= 0x20;
+				result = EOF;
+			}
+		}
+	}
+	stream->_ptr = stream->_base;
+	stream->_cnt = 0;
+	return result;
+}
