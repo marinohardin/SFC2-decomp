@@ -157,3 +157,26 @@ int fn_00753413(Cursor& first, Cursor& last, size_t count, const Character* text
 }
 template int fn_00753413<unsigned short, std::istreambuf_iterator<unsigned short> >(
 	std::istreambuf_iterator<unsigned short>&, std::istreambuf_iterator<unsigned short>&, size_t, const unsigned short*);
+
+#include <string.h>
+
+unsigned short fn_00756f8d(int c);
+
+namespace std
+{
+// Both calls from 0x007537d6 pass a null type tag and a string to this
+// wide specialization. The copy includes the terminating zero.
+// FUNCTION: STARFLEETOP 0x007535df
+template<> unsigned short* __cdecl _Maklocstr(const char* text, unsigned short*)
+{
+	unsigned int n = strlen(text) + 1;
+	unsigned short* dest = new unsigned short[n];
+	unsigned short* next = dest;
+	for (; n > 0; --n)
+	{
+		*next++ = fn_00756f8d(*text);
+		++text;
+	}
+	return dest;
+}
+}
