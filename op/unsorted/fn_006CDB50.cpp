@@ -187,6 +187,16 @@ int fn_006cdfe0()
 
 #include "unsorted/fn_00727a30_owner.h"
 
+// HYPOTHESIS: ends the use of Winsock. It lies in the page of unsorted/fn_006CE000.cpp.
+// FUNCTION: STARFLEETOP 0x006ce010
+int fn_006ce010()
+{
+	if (::WSACleanup() != 0) {
+		return fn_006cdf60();
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the functions below lie in the address page of unsorted/fn_006CE000.cpp but were
 // compiled in this file: the original gives the lock's stack room to other locals, which the
 // compiler does only when it has seen the body of fn_006cdf60.

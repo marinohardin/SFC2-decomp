@@ -8,12 +8,29 @@
 #include <winsock2.h>
 
 // MATCH-ONLY: the original calls the game's copies of these members of basic_string; none is emitted here.
-#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
 #define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87
 #define XSTRING_OUT_OF_LINE_GROW	// 0x00403dae
 #define XSTRING_OUT_OF_LINE_SUBSTR	// 0x004029e8
 #define XSTRING_OUT_OF_LINE_TIDY	// 0x005da20a
 #include <string>
+
+// MATCH-ONLY: the library's destructor with _Tidy( true ) written out, stepping a pointer of its own
+// back to the count byte: the original holds that pointer in eax and the count in cl; without the
+// copy of this VC6 takes ecx and al. 0x006cf6a0 calls the game's _Tidy.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+{
+	std::string *_Self = this;
+	unsigned char *_P = (unsigned char *)_Self->_Ptr;
+	if( _P != 0 )
+	{
+		--_P;
+		if( *_P == 0 || *_P == _FROZEN )
+			allocator.deallocate( (char *)_P, _Res + 2 );
+		else
+			--*_P;
+	}
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
 
 // MATCH-ONLY: the original holds npos as the constant -1; the compiler folds it once it is defined,
 // and selectany lets the copies of other units link beside it.
@@ -82,20 +99,15 @@ fn_006cf290_object::fn_006cf290_object(const std::string &text)
 }
 
 // The address of this machine, or an empty one when its name is not known.
-// HYPOTHESIS: not exact: the original keeps 0 in ebx from the start and has one epilogue, VC6 here
-// writes the epilogue three times; the string's count byte is read into cl there, into al here.
-// The same with the branches the other way round and with the string as a temporary.
+// The result in a local gives the one epilogue: tested in the condition itself, VC6 writes out three.
 // FUNCTION: STARFLEETOP 0x006cf310
 fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 {
 	char name[1024];
-	if (gethostname(name, sizeof(name)) == 0)
-	{
-		std::string host(name);
-		return fn_006cf2d0_object(host, 0);
-	}
-	else
-		return fn_006cf2d0_object();
+	int error = gethostname(name, sizeof(name));
+	if (error == 0)
+		return fn_006cf2d0_object(name, 0);
+	return fn_006cf2d0_object();
 }
 
 // Takes the host as a dotted address or a name; false when the name is not known.
@@ -122,7 +134,7 @@ bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short por
 
 // Reads a text of the form "host:port".
 // HYPOTHESIS: not exact: the original pushes the find's 1 before it copies this to ebx, here after,
-// as at 0x006cf2f0; and the strings' count bytes are read into cl there, into al here.
+// as at 0x006cf2f0. The same with this in a local after the find, and with the find in an inline helper.
 // FUNCTION: STARFLEETOP 0x006cf490
 bool fn_006cf290_object::fn_006cf490(const std::string &text)
 {
@@ -170,6 +182,51 @@ bool fn_006cf290_object::fn_006cf600(const std::string &text, unsigned short por
 	return fn_006cf490(text);
 }
 
+// MATCH-ONLY: for 0x006cf6a0, the library's constructor from a text with _Grow( _N, true ) expanded,
+// where the one in 0x006cf310 calls it; written on the constructor from two iterators, which nothing
+// here uses, so that both forms stand in one unit. The second iterator is not read.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const char* _F, const char* _L, const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy();
+	size_type _N = _Tr::length( _F );
+	if( max_size() < _N )
+		_Xlen();
+	_Len = 0;
+	if( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+	{
+		if( _N == 0 )
+		{
+			_Tidy( true );
+			return;
+		}
+		_Copy( _N );
+	}
+	else if( _N == 0 )
+	{
+		_Tidy( true );
+		return;
+	}
+	else if( _MIN_SIZE < _Res || _Res < _N )
+	{
+		_Tidy( true );
+		_Copy( _N );
+	}
+	_Tr::copy( _Ptr, _F, _N );
+	_Eos( _N );
+}
+
+// The address as dotted text.
+// HYPOTHESIS: not exact: before the call of _Copy the original loads ecx and then pushes the length,
+// VC6 here the other way round. The same with one call of _Copy for both cases, through a local copy
+// of this, and through an inline member.
+// FUNCTION: STARFLEETOP 0x006cf6a0
+std::string fn_006cf2d0_object::FUN_006cf6a0() const
+{
+	const char *text = inet_ntoa(((const sockaddr_in *)m_00)->sin_addr);
+	return std::string(text, text);
+}
+
 // FUNCTION: STARFLEETOP 0x006cf770
 char fn_006cf770_owner::fn_006cf770()
 {
@@ -189,6 +246,11 @@ bool fn_006cf780_object::fn_006cf780(const fn_006cf780_object &other) const
 #include "unsorted/tObject_006e3000_shared.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "unsorted/WONAPI__QueueSocket.h"
+#define FN_006D0110_OWNER_MEMBERS
+#include "unsorted/fn_006d0110_owner.h"
+#include "unsorted/fn_006cdf80_owner.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/sfcstreams.h"
 
 // HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
 // members.
@@ -206,15 +268,6 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
-// Sets the operation that receives and starts it.
-// FUNCTION: STARFLEETOP 0x006cfee0
-void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
-{
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
-	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
-	fn_006cff90();
-}
-
 // Names and bases from the exe's RTTI; the members are what 0x006cff90 stores.
 // HYPOTHESIS: the count belongs to RefCount, whose shared declaration does not hold it.
 namespace WONAPI { template< class T > class CompletionBase : public WONAPI::RefCount
@@ -228,6 +281,109 @@ namespace WONAPI { template< class T > class CompletionBase : public WONAPI::Ref
 	private:
 		long m_count;
 	};
+}
+
+// Name and vftable (0x007b4bcc) from the exe's RTTI; 0x006cfc90 allocates 0x54 bytes.
+// HYPOTHESIS: the base; the constructor calls SocketOp's.
+namespace WONAPI { class CloseOp : public WONAPI::SocketOp
+	{
+	public:
+		CloseOp( long socket ) : SocketOp( socket ) {}
+		virtual ~CloseOp();
+	};
+}
+
+// HYPOTHESIS: an operation that has run; slot 5 returns the operation that follows it.
+class fn_006cfc90_operation
+{
+public:
+	virtual ~fn_006cfc90_operation();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual fn_006e0520_owner* vfunction6();
+};
+
+// MATCH-ONLY: the inline getters the original's registers show: with the members read directly VC6
+// keeps InterlockedDecrement in ebp, where the original has the operation.
+class fn_006cfc90_ref : public fn_006e7f40_ref
+{
+public:
+	fn_006e0520_owner* get() const { return mPtr; }
+};
+
+static inline long fn_006cfc90_result( WONAPI::AsyncOp* op )
+{
+	return op->field_30;
+}
+
+// Ends an operation of the socket: starts the next one of its kind, runs the completion, and closes
+// the socket when the operation failed or the connection is gone.
+// HYPOTHESIS: not exact: the original loads the vftable for the call of slot 5 into eax, here edx.
+// The same with the call through a getter, an inline helper or a named pointer.
+// FUNCTION: STARFLEETOP 0x006cfc90
+void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006d0110_owner* self = reinterpret_cast<fn_006d0110_owner*>(this);
+	bool done = op->field_30 == 0;
+	bool closed = !done || !(char)reinterpret_cast<fn_006cdf80_owner*>(this)->fn_006cdf80();
+
+	SmartPtr<fn_0046de63_Object> completion;
+	if (op == self->field_60)
+	{
+		reinterpret_cast<fn_005d91cc_object&>(completion) = self->field_50.m00;
+		self->field_50 = 0;
+		reinterpret_cast<fn_006e7f40_ref&>(self->field_60).fn_006e7f40(0);
+		if (done)
+			self->fn_006d0270();
+	}
+	else if (reinterpret_cast<fn_006e0520_owner*>(op) == reinterpret_cast<fn_006cfc90_ref&>(field_5c).get())
+	{
+		reinterpret_cast<fn_005d91cc_object&>(completion) = reinterpret_cast<fn_005d91cc_object&>(field_54).get();
+		if (done)
+		{
+			fn_006e0520_owner* next = reinterpret_cast<fn_006cfc90_operation*>(field_5c)->vfunction6();
+			reinterpret_cast<fn_006e7f40_ref&>(field_5c).fn_006e7f40(next);
+			fn_006cff90();
+		}
+		else
+			reinterpret_cast<fn_006e7f40_ref&>(field_5c).fn_006e7f40(0);
+	}
+
+	SmartPtr<fn_0046de63_Object> closeCompletion;
+	if (closed)
+		reinterpret_cast<fn_005d91cc_object&>(closeCompletion) = field_58;
+	lock.fn_unlock();
+
+	// MATCH-ONLY: the smart pointer's access is folded with tSFCStream::mGetVersionNumber
+	// (0x006d2800), the name the linked program's call has.
+	if (completion.get())
+		reinterpret_cast<CompletionBase< SmartPtr<AsyncOp> >*>(
+			reinterpret_cast<tSFCStream&>(completion).mGetVersionNumber())->vfunction2(SmartPtr<AsyncOp>(*op));
+
+	if (closed)
+	{
+		reinterpret_cast<fn_006d03e0_object*>(this)->vfunction2();
+		if (closeCompletion.get())
+		{
+			SmartPtr<fn_0046de63_Object> closeOp(reinterpret_cast<fn_0046de63_Object*>(
+				new CloseOp(reinterpret_cast<long>(this))));
+			reinterpret_cast<AsyncOp*>(closeOp.get())->field_20 =
+				reinterpret_cast<fn_0046de63_object*>(closeCompletion.get());
+			reinterpret_cast<fn_006e0520_owner*>(closeOp.get())->fn_006e0530(fn_006cfc90_result(op));
+		}
+	}
+}
+
+// Sets the operation that receives and starts it.
+// FUNCTION: STARFLEETOP 0x006cfee0
+void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
+	fn_006cff90();
 }
 
 // HYPOTHESIS: the copy constructor of SmartPtr< RefCount >, which the original calls here.
@@ -299,7 +455,9 @@ public:
 // HYPOTHESIS: not exact: while the temporary pointer is released the original's unwind state is 1,
 // the new's memory only; here it is 5, the finished completion, and is stored before the pointer's
 // test, not after it. A constructor called on the memory from another class gives state 1, but
-// then VC6 loads the pointer before it stores the vftable.
+// then VC6 loads the pointer before it stores the vftable. The same two instructions, and nothing
+// else, are left with the argument by value: a class with a destructor and no copy constructor,
+// given a reference to the pointer in a class without a destructor, which VC6 expands in place.
 // FUNCTION: STARFLEETOP 0x006cff90
 void WONAPI::QueueSocket::fn_006cff90()
 {

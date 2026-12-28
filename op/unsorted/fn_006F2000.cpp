@@ -14,7 +14,7 @@ extern "C" int atexit(void (*func)(void));
 
 class fn_006e0520_owner;
 
-void fn_006ce010();
+int fn_006ce010();
 void fn_006d1450();
 void fn_006d14a0( unsigned long milliseconds );
 void fn_006e0f70();
