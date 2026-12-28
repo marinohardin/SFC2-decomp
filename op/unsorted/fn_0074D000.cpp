@@ -234,3 +234,23 @@ std::ios_base::Init::Init()
 		g_00c80350.tie(&g_00c803e0);
 	}
 }
+
+#include <ostream>
+
+// HYPOTHESIS: the last Init instance flushes the three standard output streams.
+// Keep their addresses until each stream's identity is confirmed.
+// FUNCTION: STARFLEETOP 0x0074d59e
+std::ios_base::Init::~Init()
+{
+	bool last;
+	{
+		std::_Lockit lock;
+		last = --_Init_cnt == 0;
+	}
+	if (last)
+	{
+		g_00c803e0.flush();
+		g_00c80508.flush();
+		g_00c80350.flush();
+	}
+}
