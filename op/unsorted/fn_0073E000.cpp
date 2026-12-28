@@ -534,3 +534,16 @@ finished:
 		text = next + 1;
 	}
 }
+
+void fn_007364c0(char* dest, const char* source);
+
+// HYPOTHESIS: language, country and code page start at offsets 0, 64 and 128.
+// FUNCTION: STARFLEETOP 0x0073eb68
+void fn_0073eb68(char* dest, const char* fields)
+{
+	fn_007364c0(dest, fields);
+	if (fields[64])
+		fn_0073ea77(dest, 2, "_", fields + 64);
+	if (fields[128])
+		fn_0073ea77(dest, 2, ".", fields + 128);
+}
