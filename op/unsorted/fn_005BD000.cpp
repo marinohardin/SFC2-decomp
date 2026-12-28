@@ -554,3 +554,41 @@ tIdiom __stdcall fn_005bdc65( std::string empire, tMetaMapHex hex )
 
 	return idiom;
 }
+
+#include "unsorted/tMapRelayS.h"
+
+// HYPOTHESIS: the same kind of text for a map hex the first empire has lost to the second. It adds
+// a sentence for a lost capital (the value 7 of 0x0053a33c), for any other lost planet and for a
+// lost starbase. The class is the one the caller (0x005b1ce0) uses; nothing in the body reads ecx.
+// FUNCTION: STARFLEETOP 0x005bde4e
+tIdiom fn_005c19a3_Object::fn_005bde4e( std::string param_1, tMetaMapHex hex, std::string param_3 )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	bool planet = hex.fn_0053a33c() > 0;
+	bool capital = hex.fn_0053a33c() == 7;
+	bool starbase = hex.fn_0053a35c() > 0;
+
+	fn_00404e8a( fn_00404e8a( stream << "The ", param_1 ) << " has lost control of sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") due to the successful attack by the ", param_3 ) << ".";
+	if( capital )
+		fn_00404e8a( fn_00404e8a( stream << "  As a result, the ", param_1 ) << " has lost their capital to the ", param_3 ) << "!";
+	else if( planet )
+		fn_00404e8a( fn_00404e8a( stream << "  The ", param_3 ) << " have successfully taken the planet from the ", param_1 ) << ".";
+	if( starbase )
+		fn_00404e8a( fn_00404e8a( stream << "  In addition, the ", param_1 ) << " has lost their starbase at sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") to the ", param_3 ) << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( fn_00404e8a( stream << "Die ", param_1 ) << " hat die Kontrolle \xfc" "ber Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") durch den erfolgreichen Angriff der ", param_3 ) << " verloren.";
+	if( capital )
+		fn_00404e8a( fn_00404e8a( stream << "  Dadurch haben die ", param_1 ) << " ihre Hauptstadt an die ", param_3 ) << " verloren!";
+	else if( planet )
+		fn_00404e8a( fn_00404e8a( stream << "  Die ", param_3 ) << " haben den Planeten der ", param_1 ) << " erobert.";
+	if( starbase )
+		fn_00404e8a( fn_00404e8a( stream << "  Des weiteren haben die ", param_1 ) << " ihre Raumbasis im Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") an die ", param_3 ) << " verloren.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
