@@ -30,6 +30,11 @@ class fn_005efe60_object;
 #include "unsorted/nAsyncClientMissionProcedures__tReceiveMissionLists.h"
 #include "unsorted/nAsyncClientMissionProcedures__tDisplayCampaignEvent.h"
 #include "unsorted/fn_00727690_objm30.h"
+#include "Common/Exceptions/Validate.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tMissionCompleteResults.h"
+#include "unsorted/tObject_0092deb4.h"
 
 
 
@@ -69,6 +74,38 @@ inline tOptex::~tOptex() throw()
 			::UnmapViewOfFile(fpSharedInfo);
 			::CloseHandle(fFileMapping);
 		}
+	}
+}
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// PlayerRelayC.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol. The original's two
+// validates are spelled out with their __FILE__ and __LINE__.
+// FUNCTION: STARFLEETOP 0x005efd2a
+tMissionRelayC::tMissionRelayC( void* param_1 ) :
+	field_d0( (int32u)param_1 ),
+	field_16c( new tMissionCompleteResults )
+{
+	if( !( field_d0 ) )
+	{
+		nException::tValidationFailed failed( "fControl",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Source\\MetaClient\\MetaClientMission\\MissionRelayC.cpp", 48 );
+		failed.ReportException();
+	}
+	fn_0042a480_object* character = &(fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2();
+	if( !( character ) )
+	{
+		nException::tValidationFailed failed( "character",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Source\\MetaClient\\MetaClientMission\\MissionRelayC.cpp", 51 );
+		failed.ReportException();
 	}
 }
 

@@ -7,10 +7,36 @@
 
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tObject_00583828.h"
 #include "unsorted/tRelay.h"
 
 class fn_005efe60_object;
 namespace nStoredProcedureArguments { class tPushMatchedMission; }
+
+// MATCH-ONLY: the wrapper of the mission's results (tSingleAccessWrapper<fn_005efe60_object>). The
+// exe folds its constructor from a pointer with the one claimed as tObject_00583828's, so the member
+// is built through that name (which builds the optex too) and destroyed as the SDK's is, as
+// fn_005c8efd_wrapper in unsorted/tChatCtlrS.h does.
+// HYPOTHESIS: the pointee; a type of its own, so the wrapper's destructor is not 0x0042c72f's.
+class fn_005efd2a_wrapper
+{
+public:
+	class tLock
+	{
+	public:
+		tLock( void* pointer ) { ( (tObject_00583828*)( (void**)this - 1 ) )->tObject_00583828::tObject_00583828( pointer ); }
+		__forceinline ~tLock() { ( (tOptex*)this )->~tOptex(); }
+
+		char	m_00[sizeof( tOptex )];
+	};
+
+	fn_005efd2a_wrapper( void* pointer ) : m_04( pointer ) {}
+	__forceinline ~fn_005efd2a_wrapper() { Delete(); }
+	void Delete() { ( (tSingleAccessWrapper<fn_005efe60_object>*)this )->Delete(); }
+
+	void*	m_00;
+	tLock	m_04;
+};
 
 class tMissionRelayC : public tRelay
 {
@@ -45,8 +71,7 @@ protected:
 	int32u field_11c;
 	nSwitch::tAddress field_120;
 	int32u field_168;
-	// HYPOTHESIS: the pointee; a type of its own, so the wrapper's destructor is not 0x0042c72f's.
-	tSingleAccessWrapper<fn_005efe60_object> field_16c;
+	fn_005efd2a_wrapper field_16c;
 };
 
 typedef char tMissionRelayC_size_is_0x184[sizeof(tMissionRelayC) == 0x184 ? 1 : -1];
