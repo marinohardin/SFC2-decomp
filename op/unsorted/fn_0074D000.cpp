@@ -79,3 +79,12 @@ extern "C" double __cdecl _Stod(const char* text, char** end, long power)
 	}
 	return value;
 }
+
+extern "C" double __cdecl _Stod(const char*, char**, long);
+
+// The float overload at 0x004055d4 calls _Stof and stores the x87 result.
+// FUNCTION: STARFLEETOP 0x0074d173
+extern "C" float __cdecl _Stof(const char* text, char** end, long power)
+{
+	return (float)_Stod(text, end, power);
+}
