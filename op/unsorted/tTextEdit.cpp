@@ -295,6 +295,13 @@ void tTextEdit::vfunction44( tPoint pt )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00697d80
+void tTextEdit::vfunction45( tPoint pt )
+{
+	if ( (unsigned char)vfunction10() )
+		field_1dd = false;
+}
+
 // FUNCTION: STARFLEETOP 0x00697da0
 void tTextEdit::vfunction46( tPoint pt )
 {

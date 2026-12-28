@@ -343,6 +343,12 @@ unsigned char tApplication::fn_0069a9a0(const char *title)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069a9e0
+bool tApplication::fn_0069a9e0(int)
+{
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0069aa00
 int tApplication::fn_0069aa00()
 {

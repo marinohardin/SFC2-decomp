@@ -72,6 +72,13 @@ void tStageBase::fn_00693950()
 		g_00c69828.vfunction4( (fn_006932f0_Event *)&event );
 }
 
+// FUNCTION: STARFLEETOP 0x00693990
+bool tStageBase::fn_00693990()
+{
+	g_00c69828.fn_00693150( 0, true );
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x006939b0
 void tStageBase::fn_006939b0()
 {
@@ -121,6 +128,12 @@ bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 
 // HYPOTHESIS: the callee's real class and parameter types are not recovered.
 void fn_006969c0( int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, char l, char m );
+
+// FUNCTION: STARFLEETOP 0x00693fb0
+bool tStageBase::fn_00693fb0()
+{
+	return ( (fn_00693ef0_Owner *)this )->fn_00693ef0( 0 );
+}
 
 // FUNCTION: STARFLEETOP 0x00693fc0
 void fn_00693ef0_Owner::fn_00693fc0( int a, int b, int c, int d, short *r, int m )

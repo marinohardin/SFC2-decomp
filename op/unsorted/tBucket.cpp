@@ -366,6 +366,12 @@ int tBucket::fn_00699530()
     return 2;
 }
 
+// FUNCTION: STARFLEETOP 0x00699560
+int tBucket::fn_00699560()
+{
+	return field_40;
+}
+
 // FUNCTION: STARFLEETOP 0x00699570
 int tBucket::fn_00699570( unsigned int index )
 {

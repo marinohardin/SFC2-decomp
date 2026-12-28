@@ -45,6 +45,8 @@ public:
 	void fn_00693950();
 	void fn_006939b0();
 	void fn_004d3c51();	// 0x004d3c51
+	bool fn_00693990();	// 0x00693990
+	bool fn_00693fb0();	// 0x00693fb0
 	void fn_00694130();	// 0x00694130: slot 46 of the vftable 0x007b8924
 
 	char field_60[ 4 ];	// HYPOTHESIS: a pointer to an object the stage owns (0x006935b0)

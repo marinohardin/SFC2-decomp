@@ -16,6 +16,11 @@ short tHTMLLine::vfunction6( tPoint point )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0068eee0
+void tHTMLLine::vfunction9( int a, int b, tString &c )
+{
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x0068eef0
 tHTMLLine *tHTMLLine::fn_0068eef0( unsigned char flags )

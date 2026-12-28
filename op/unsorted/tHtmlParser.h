@@ -115,8 +115,10 @@ class tHtmlParserBase
 public:
 	// Expanded in tHtmlParser's constructor (0x0068f9c0).
 	tHtmlParserBase() { f_04 = 0; f_08 = 0; }
-	virtual	~tHtmlParserBase() {}
+	virtual	~tHtmlParserBase();
 	void*	scalar_deleting_destructor(unsigned char flags);
+	// HYPOTHESIS: starts reading a wide text. The original may declare it virtual.
+	void	fn_0068fae0( unsigned short *text );
 
 	// HYPOTHESIS: the text fn_006904d0 hands to the browser it finds.
 	char	*f_04;
@@ -124,6 +126,11 @@ public:
 	unsigned short	*f_08;
 	int	f_0c;
 };
+
+// FUNCTION: STARFLEETOP 0x0068fad0
+inline tHtmlParserBase::~tHtmlParserBase()
+{
+}
 
 class tHtmlParser: public tHtmlParserBase
 {
