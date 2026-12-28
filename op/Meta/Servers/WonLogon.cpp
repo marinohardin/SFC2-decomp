@@ -6,6 +6,7 @@
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
+#include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_005d479b_owner.h"
 #include "unsorted/fn_005d4ecf_Object.h"
 #include "unsorted/fn_005d4ee3_class.h"

@@ -22,9 +22,8 @@ template<>
 tInput& operator>>( tInput& input, std::vector< tChatChannel >& value );
 };
 
-// The specializations defined further down, declared before their first use.
-template<> void std::wstring::_Freeze();
-template<> std::wstring&
+#include "unsorted/fn_0055d1a4_string.h"
+// The wide string's erase (0x0055d0ee) and the class are in that header; empty lines keep the line numbers.
 
 
 
@@ -36,7 +35,8 @@ template<> std::wstring&
 
 
 
- std::wstring::erase( size_type _P0, size_type _M );
+
+
 
 // FUNCTION: STARFLEETOP 0x0055d00d
 template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type _P, size_type _M )
@@ -68,23 +68,23 @@ template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type
 // MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
 std::wstring& (std::wstring::*g_fn_0055d00d)( const std::wstring&, std::wstring::size_type, std::wstring::size_type ) = &std::wstring::assign;
 
-// FUNCTION: STARFLEETOP 0x0055d0ee
-template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M )
-{
-	if( _Len < _P0 )
-		_Xran();
-	if( _Len - _P0 < _M )
-		_M = _Len - _P0;
-	if( 0 < _M )
-	{
-		_Freeze();
-		std::char_traits<wchar_t>::move( _Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M );
-		size_type _N;
-		if( _Grow( _N = _Len - _M ) )
-			_Eos( _N );
-	}
-	return (*this);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
 std::wstring& (std::wstring::*g_fn_0055d0ee)( std::wstring::size_type, std::wstring::size_type ) = &std::wstring::erase;
@@ -103,12 +103,12 @@ extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, s
 }
 
 // FUNCTION: STARFLEETOP 0x0055d1a4
-template<> void std::wstring::_Freeze()
+void fn_0055d1a4_string::fn_0055d1a4()
 {
-	if( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
-		_Grow( _Len );
-	if( _Ptr != 0 )
-		_Refcnt( _Ptr ) = _FROZEN;
+	if ( f_04 != 0 && f_04[-1] != 0 )
+		fn_0046eb99( f_08, false );
+	if ( f_04 != 0 )
+		f_04[-1] = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0055d1cb
