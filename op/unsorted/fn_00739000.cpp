@@ -125,3 +125,81 @@ void fn_00739231(unsigned long value, char* text, unsigned int radix, int negati
 		++first;
 	} while (first < text);
 }
+
+#include <stdlib.h>
+
+void fn_007395b4(char* first, char* second, unsigned int width);
+void fn_00739566(char* low, char* high, unsigned int width,
+	int (__cdecl *compare)(const void*, const void*));
+
+// The 0x78 bytes between the stack bases allow 30 pending ranges.
+// Each high pointer denotes the last element of its range.
+// FUNCTION: STARFLEETOP 0x00739412
+extern "C" void __cdecl qsort(void* base, size_t count, size_t width,
+	int (__cdecl *compare)(const void*, const void*))
+{
+	char* lows[30];
+	char* highs[30];
+	if (count < 2 || !width)
+		return;
+	int level = 0;
+	char* low = (char*)base;
+	char* high = low + (count - 1) * width;
+	for (;;)
+	{
+		size_t n = (high - low) / width + 1;
+		if (n <= 8)
+			fn_00739566(low, high, width, compare);
+		else
+		{
+			fn_007395b4(low + (n / 2) * width, low, width);
+			char* left = low;
+			char* right = high + width;
+			for (;;)
+			{
+				do
+					left += width;
+				while (left <= high && compare(left, low) <= 0);
+				do
+					right -= width;
+				while (right > low && compare(right, low) >= 0);
+				if (right < left)
+					break;
+				fn_007395b4(left, right, width);
+			}
+			fn_007395b4(low, right, width);
+			if (right - low - 1 >= high - left)
+			{
+				if (low + width < right)
+				{
+					lows[level] = low;
+					highs[level] = right - width;
+					++level;
+				}
+				if (left < high)
+				{
+					low = left;
+					continue;
+				}
+			}
+			else
+			{
+				if (left < high)
+				{
+					lows[level] = left;
+					highs[level] = high;
+					++level;
+				}
+				if (low + width < right)
+				{
+					high = right - width;
+					continue;
+				}
+			}
+		}
+		if (--level < 0)
+			return;
+		low = lows[level];
+		high = highs[level];
+	}
+}
