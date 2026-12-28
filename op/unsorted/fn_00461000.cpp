@@ -198,11 +198,11 @@ tCallback<tnResult>::~tCallback()
 template class tCallback< const tServerListAquisition::tServerInfo& >;
 
 // MATCH-ONLY: the SDK's template destructor, written out as this instance's explicit
-// specialization so that its annotations name the one instance. Its body (storing the base
+// specialization so that its annotations name the one instance; inline, as other units expand it. Its body (storing the base
 // vtable) is the same as ~tCallback's, which the analysis names at 0x00461312.
 // FUNCTION: STARFLEETOP 0x00461450
 // FUNCTION: STARFLEETOP 0x00461312
-template<>
+template<> inline
 tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >::~tMemberCallback()
 {}
 
