@@ -229,3 +229,34 @@ fn_006cf2d0_object fn_006e87b0_object::fn_006e87b0() const
 		address.fn_006cf5a0( block.bytes() );
 	return address;
 }
+
+// FUNCTION: STARFLEETOP 0x006e8800
+int fn_006e8800( unsigned long flags )
+{
+	return (~flags >> 1) & 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006e8810
+int fn_006e8810( unsigned long flags )
+{
+	return (flags & 5) == 0;
+}
+
+// HYPOTHESIS: the class is not known; only the two members written here.
+class fn_006e8e00_object
+{
+public:
+	void fn_006e8e00();
+
+	char m00[0x8c];
+	unsigned char m8c;
+	char m8d[0x4f];
+	unsigned long mdc;
+};
+
+// FUNCTION: STARFLEETOP 0x006e8e00
+void fn_006e8e00_object::fn_006e8e00()
+{
+	m8c = 4;
+	mdc = 0x6020837;
+}

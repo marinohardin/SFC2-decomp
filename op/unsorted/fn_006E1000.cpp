@@ -306,6 +306,17 @@ public:
 	}
 };
 
+// Starts reading a block of bytes.
+// HYPOTHESIS: only the name of the callee differs. 0x006e1d10 zeroes the first dword and the table
+// knows it as the default constructor closure of CryptoPP::member_ptr, which source cannot call.
+// FUNCTION: STARFLEETOP 0x006e16e0
+void fn_006e19b0_object::fn_006e16e0(const void* data, long size)
+{
+	m04 = static_cast<const char*>(data);
+	m08 = size;
+	fn_006e1d10();
+}
+
 // Takes the next bytes of the data and returns where they are.
 // FUNCTION: STARFLEETOP 0x006e1700
 const void* fn_006e19b0_object::fn_006e1700(unsigned long size)
@@ -320,6 +331,31 @@ const void* fn_006e19b0_object::fn_006e1700(unsigned long size)
 
 // The compiler's implicit copy constructor, which the throw above names.
 // FUNCTION: STARFLEETOP 0x006e1840 ??0ReadBufferException@WONAPI@@QAE@ABV01@@Z
+
+// Reads a byte as a yes or no.
+// FUNCTION: STARFLEETOP 0x006e19a0
+int fn_006e19b0_object::fn_006e19a0()
+{
+	return fn_006e19b0() != 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e19b0
+unsigned char fn_006e19b0_object::fn_006e19b0()
+{
+	return *static_cast<const unsigned char*>(fn_006e1700(1));
+}
+
+// FUNCTION: STARFLEETOP 0x006e19c0
+short fn_006e19b0_object::fn_006e19c0()
+{
+	return *static_cast<const short*>(fn_006e1700(2));
+}
+
+// FUNCTION: STARFLEETOP 0x006e19d0
+unsigned long fn_006e19b0_object::fn_006e19d0()
+{
+	return *static_cast<const unsigned long*>(fn_006e1700(4));
+}
 
 // Reads a number of one, two or four bytes, with its sign.
 // FUNCTION: STARFLEETOP 0x006e19e0

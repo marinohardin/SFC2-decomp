@@ -14,6 +14,7 @@
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/tLock_006e3000.h"
 #include "unsorted/tObject_006e36a0.h"
+#include "unsorted/tObject_006e3000.h"
 #include "unsorted/WONAPI__Thread.h"
 
 // 0x006e24f0; the name is the SDK library's.
@@ -284,6 +285,18 @@ void fn_006e26f0()
 	reinterpret_cast< fn_006e26f0_view* >( object )->fn_vfunction1( 1 );
 }
 
+// FUNCTION: STARFLEETOP 0x006e2740
+void fn_006e2740()
+{
+	reinterpret_cast< tObject_006e3000* >( g_00c7ef5c )->FUN_006e3000();
+}
+
+// FUNCTION: STARFLEETOP 0x006e2750
+unsigned long fn_006e2750()
+{
+	return reinterpret_cast< tObject_006e3000* >( g_00c7ef5c )->FUN_006e31b0();
+}
+
 // FUNCTION: STARFLEETOP 0x006e2760
 void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 {
@@ -293,6 +306,13 @@ void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 		return;
 	}
 	owner->fn_006e0520();
+}
+
+// FUNCTION: STARFLEETOP 0x006e2790
+void fn_006e2790( fn_006e0520_owner* owner )
+{
+	if ( g_00c7ef5c )
+		g_00c7ef5c->fn_006e2e90( owner );
 }
 
 // FUNCTION: STARFLEETOP 0x006e27b0
