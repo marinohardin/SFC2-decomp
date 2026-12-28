@@ -189,3 +189,15 @@ unsigned short fn_0075a991(unsigned short ch, FILE* stream)
 	fn_0073aa41(stream);
 	return result;
 }
+
+unsigned short fn_0075aacb(FILE* stream);
+
+// HYPOTHESIS: 0x0074e0e5 tests the returned word against the wide EOF sentinel.
+// FUNCTION: STARFLEETOP 0x0075aaa8
+unsigned short fn_0075aaa8(FILE* stream)
+{
+	fn_0073a9ef(stream);
+	unsigned short result = fn_0075aacb(stream);
+	fn_0073aa41(stream);
+	return result;
+}
