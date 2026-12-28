@@ -5,6 +5,11 @@
 
 #include "unsorted/tCastMgr.h"
 
+// HYPOTHESIS: the cast manager at 0x00c69100. Other units declare the object as
+// c_00c69100_Object; only tCastMgr's constructor, which its initializer calls, gives this class.
+// FUNCTION: STARFLEETOP 0x00675d60
+tCastMgr g_00c69100;
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00675d80 is not defined in a unit yet.
