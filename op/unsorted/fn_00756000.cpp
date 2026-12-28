@@ -36,5 +36,29 @@ template<> void std::_Mpunct<char>::_Makpat(std::money_base::pattern& pat,
 	memcpy(&pat, source, 4);
 }
 
+// HYPOTHESIS: the allocation and virtual table identify the locale facet.
+// The registration at 0x0075690d supplies the fallback for the classic locale.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00756191
+template<> const std::messages<char>& use_facet(const std::locale& loc, const std::messages<char>*, bool classic)
+{
+	static const std::locale::facet* saved = 0;
+	std::_Lockit lock;
+	size_t id = std::messages<char>::id;
+	const std::locale::facet* facet = loc._Getfacet(id, true);
+	if (!facet)
+	{
+		if (!classic || !loc._Iscloc())
+			throw std::bad_cast("missing locale facet");
+		if (saved)
+			facet = saved;
+		else
+			facet = saved = (const std::locale::facet*)fn_0075690d((fn_00402b90_Obj*)new std::messages<char>);
+	}
+	return *static_cast<const std::messages<char>*>(facet);
+}
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
