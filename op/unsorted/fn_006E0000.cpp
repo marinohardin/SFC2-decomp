@@ -591,18 +591,18 @@ void fn_006e0fb0(fn_006e0520_owner* object)
 
 // The counted pointer whose copy constructor (0x006dbaf0) is defined in unsorted/fn_006DB000.cpp.
 // MATCH-ONLY: a specialization that only declares, so that this unit emits no copy of it.
-class fn_006dbaf0_Value;
-namespace WONAPI
-{
-template<> class SmartPtr< fn_006dbaf0_Value >
-{
-public:
-	SmartPtr( const SmartPtr& other );
+#include "unsorted/fn_006dbaf0_Value.h"
 
-private:
-	fn_006dbaf0_Value* m_value;
-};
-}
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the value of the table's second tree, fn_005d9441_tree::value_type, with the copy of
 // its key and its destructor (0x005d6a66) out of line.

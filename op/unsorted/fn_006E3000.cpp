@@ -105,20 +105,20 @@ inline tObject_006e3000_shared* tRef_006e3000::operator->() const
 
 typedef fn_0060ac82_tree tTimerMap_006e3000;
 
-class tObject_006e3000
-{
-public:
-	void FUN_006e3000();
-	unsigned long FUN_006e31b0();
+#include "unsorted/tObject_006e3000.h"
 
-	char m00[0x18];
-	CRITICAL_SECTION mSection;
-	tObject_006e36a0 m30;
-	char m58[0x4];
-	tObject_006e36a0 m5c;
-	char m84[0x4];
-	unsigned long mLastTick;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an object holding a tree of the same layout as the timer table
 // and a flag at +0x28; FUN_006e3830 copies another one into it entry by entry,

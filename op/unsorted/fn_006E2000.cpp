@@ -14,6 +14,7 @@
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/tLock_006e3000.h"
 #include "unsorted/tObject_006e36a0.h"
+#include "unsorted/tObject_006e3000.h"
 #include "unsorted/WONAPI__Thread.h"
 
 // 0x006e24f0; the name is the SDK library's.
@@ -114,6 +115,17 @@ wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length )
 	if ( src )
 		::MultiByteToWideChar( CP_ACP, 0, src, length, dest, length );
 	return dest;
+}
+
+// Returns the text in lower case.
+// FUNCTION: STARFLEETOP 0x006e2520
+std::string fn_006e2520( const std::string& text )
+{
+	std::string result;
+	result.reserve( text.length() );
+	for ( unsigned int i = 0; i < text.length(); i++ )
+		result += tolower( text[i] );
+	return result;
 }
 
 // HYPOTHESIS: the library's tree (<xtree>), as far as the timer table's constructor and destructor
@@ -284,6 +296,18 @@ void fn_006e26f0()
 	reinterpret_cast< fn_006e26f0_view* >( object )->fn_vfunction1( 1 );
 }
 
+// FUNCTION: STARFLEETOP 0x006e2740
+void fn_006e2740()
+{
+	reinterpret_cast< tObject_006e3000* >( g_00c7ef5c )->FUN_006e3000();
+}
+
+// FUNCTION: STARFLEETOP 0x006e2750
+unsigned long fn_006e2750()
+{
+	return reinterpret_cast< tObject_006e3000* >( g_00c7ef5c )->FUN_006e31b0();
+}
+
 // FUNCTION: STARFLEETOP 0x006e2760
 void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 {
@@ -293,6 +317,13 @@ void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 		return;
 	}
 	owner->fn_006e0520();
+}
+
+// FUNCTION: STARFLEETOP 0x006e2790
+void fn_006e2790( fn_006e0520_owner* owner )
+{
+	if ( g_00c7ef5c )
+		g_00c7ef5c->fn_006e2e90( owner );
 }
 
 // FUNCTION: STARFLEETOP 0x006e27b0
@@ -353,6 +384,11 @@ public:
 // 0x006e2bd0 (fn_006e2bd0) is not written yet. It adds a timer as 0x006e38a0 does, to m5c when the
 // tick count would wrap and to m30 otherwise. HYPOTHESIS: the original keeps a value in edx across
 // its call of 0x006e04e0, so its compiler saw that function's body, which another unit has here.
+// Tried: with that body in this unit, not inline, VC6 does keep the value in edx and the frame is the
+// original's 0x2c bytes. The registers of the first half are right when the m30 insert takes
+// now + time by value and the m5c insert takes time - left (in a local) by reference. Still open: the
+// original spills this and holds the unwind state 4 in bl, which moves the stack slots; VC6 here
+// keeps this in ebx and merges the ends of the two inserts.
 
 // FUNCTION: STARFLEETOP 0x006e2e90
 void WONAPI::TimerThread::fn_006e2e90( fn_006e0520_owner* owner )

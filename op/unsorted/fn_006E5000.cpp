@@ -205,10 +205,6 @@ extern const char* g_008893c4[4];
 long fn_006e6050( const char* text, int param_2 );
 
 // Reads one header line of a reply.
-// HYPOTHESIS: not exact: the same instructions, but the original orders a few otherwise (ecx before
-// _Copy's argument, as in 0x006e5cf0; this after strchr's), turns the inner loop's end round, tests
-// the first character in memory and gives the expanded _Tidy other registers. No closer:
-// inline helpers for the comparison and the spaces, goto for the flag, assign for =.
 // FUNCTION: STARFLEETOP 0x006e5e90
 bool fn_006e5cf0_object::fn_006e5e90( const char* line )
 {
@@ -231,9 +227,9 @@ bool fn_006e5cf0_object::fn_006e5e90( const char* line )
 		if( match )
 			break;
 	}
-	const char* value;
-	for( value = ++colon; *value == ' '; value++ )
-		;
+	const char* value = colon + 1;
+	while( *value == ' ' )
+		value++;
 	switch( field )
 	{
 	case 0:
@@ -243,7 +239,7 @@ bool fn_006e5cf0_object::fn_006e5e90( const char* line )
 		m_f8 = value;
 		break;
 	case 2:
-		m_ec = fn_006e6050( colon, 1 );
+		m_ec = fn_006e6050( colon + 1, 1 );
 		break;
 	case 3:
 		return fn_006e5cf0( value );

@@ -11,7 +11,9 @@ class fn_0046de63_Object
 {
 public:
 	virtual ~fn_0046de63_Object();
-#if defined( FN_0046DE63_EXPANDED_2 )	// MATCH-ONLY: volatile, for a second unit that emits a copy: each needs a name of its own
+#if defined( FN_0046DE63_EXPANDED_3 )	// MATCH-ONLY: const volatile, for a third such unit
+	void fn_0046de63() const volatile;
+#elif defined( FN_0046DE63_EXPANDED_2 )	// MATCH-ONLY: volatile, for a second unit that emits a copy: each needs a name of its own
 	void fn_0046de63() volatile;
 #elif defined( FN_0046DE63_EXPANDED )	// MATCH-ONLY: const gives the copy such a unit emits a name of its own
 	void fn_0046de63() const;
@@ -26,7 +28,15 @@ private:
 	LONG fRefCount;
 };
 
-#if defined( FN_0046DE63_EXPANDED_2 )	// MATCH-ONLY: the same body for the second unit
+#if defined( FN_0046DE63_EXPANDED_3 )	// MATCH-ONLY: the same body for the third unit
+inline void fn_0046de63_Object::fn_0046de63() const volatile
+{
+	if( ::InterlockedDecrement( const_cast< LONG* >( &fRefCount ) ) <= 0 )
+	{
+		delete const_cast< fn_0046de63_Object* >( this );
+	}
+}
+#elif defined( FN_0046DE63_EXPANDED_2 )	// MATCH-ONLY: the same body for the second unit
 inline void fn_0046de63_Object::fn_0046de63() volatile
 {
 	if( ::InterlockedDecrement( const_cast< LONG* >( &fRefCount ) ) <= 0 )

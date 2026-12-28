@@ -246,16 +246,16 @@ WONAPI::RecvBytesOp::RecvBytesOp( long param_1, fn_0046de63_Object* param_2 ) :
 	reinterpret_cast< long& >( field_88[ 4 ] ) = 0;
 }
 
-// HYPOTHESIS: the owner is unknown; only these two members are read or written.
-class fn_006d0780_owner
-{
-public:
-	void fn_006d0780( fn_0046de63_object* object, long value );
+#include "unsorted/fn_006d0780_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char field_00[ 0x90 ];
-	fn_0046de63_object* field_90;
-	long field_94;
-};
+
+
+
+
+
+
+
 
 // Takes a reference on the new object in place of the old one.
 // FUNCTION: STARFLEETOP 0x006d0780

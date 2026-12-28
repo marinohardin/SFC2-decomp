@@ -48,20 +48,22 @@ public:
 	bool fn_006e5cf0( const char* url );
 	bool fn_006e5e90( const char* line );
 	bool fn_006e6460();
+	bool fn_006e65a0();
 	void fn_006e77a0( fn_006e5cf0_object* other );
 
 	char m_3c[0x44];
 	fn_006d0110_owner* m_80;
 	std::string m_84;	// HYPOTHESIS: a host, used with port 80 when m_b8 is empty
-	char m_94[0x10];
-	std::string m_a4;	// HYPOTHESIS: handed on to the download that follows a redirect
+	std::string m_94;	// HYPOTHESIS: the path the request names
+	std::string m_a4;	// HYPOTHESIS: the stored file's name; handed on to the download that follows a redirect
 	char m_b4[4];
 	std::string m_b8;	// HYPOTHESIS: a host, with its port behind it
 	unsigned short m_c8;
 	std::string m_cc;
 	std::string m_dc;
 	long m_ec;
-	char m_f0[8];
+	long m_f0;	// the stored file's time, and its size (0x006e65a0)
+	long m_f4;
 	std::string m_f8;
 	int m_108;
 	fn_006e5be0_ref m_10c;
