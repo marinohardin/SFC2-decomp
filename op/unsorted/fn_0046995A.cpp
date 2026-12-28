@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tTigerQ3Glue.h"
+#include <list>
 #include "unsorted/fn_0090db88_owner.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_0045849e_Object.h"
@@ -73,6 +74,10 @@ void fn_0090db88_owner::fn_00469979(int param_1)
 // FUNCTION: STARFLEETOP 0x00469a6e
 tTigerQ3Glue g_0090db70;
 
+// HYPOTHESIS: a global string at 0x0090db48; its name is not known.
+// FUNCTION: STARFLEETOP 0x00469a98
+tString g_0090db48;
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00469aae is not defined in a unit yet.
@@ -110,6 +115,10 @@ bool fn_00469ab8(tString *a)
 		gNetControl.fn_0043453c();
 	return false;
 }
+
+// HYPOTHESIS: a global list at 0x0090db38; its name is not known.
+// FUNCTION: STARFLEETOP 0x00469bbd
+std::list<int> g_0090db38;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00469bef is not defined in a unit yet.
 void fn_00469bef();
