@@ -26,7 +26,8 @@ public:
 	// HYPOTHESIS: these five are this class's, from their place in the unit; each makes one mission
 	// procedure under the relay's lock. The parameter is the result type of the class's callback
 	// (RTTI: tMemberCallback<tMissionRelayC,nSwitch::tAsyncProcedure**>).
-	void fn_005f00a7( nSwitch::tAsyncProcedure** result );
+	void fn_005f003d( nSwitch::tAsyncProcedure** result );
+	void fn_005f00a7(nSwitch::tAsyncProcedure** result );
 	void fn_005f0111( nSwitch::tAsyncProcedure** result );
 	void fn_005f017b( nSwitch::tAsyncProcedure** result );
 	void fn_005f01df( nSwitch::tAsyncProcedure** result );

@@ -116,6 +116,39 @@ void tMapCtlrS::fn_005b9980( unsigned long param_1 )
 	guard.Leave();
 }
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only, and its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. With the body in view the compiler knows Leave cannot
+// throw, so the function below keeps no unwind state for the matrix it returns.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005b9ec0
+tPoliticalTensionMatrix tMapCtlrS::fn_005b9ec0()
+{
+	tOptex::tGuard guard( &m_18 );
+	return m_574;
+}
+
 // FUNCTION: STARFLEETOP 0x005b9f12
 void tMapCtlrS::fn_005b9f12( unsigned long param_1 )
 {

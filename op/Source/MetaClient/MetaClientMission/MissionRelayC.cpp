@@ -28,8 +28,8 @@ class fn_005efe60_object;
 #include "unsorted/nAsyncClientMissionProcedures__tPlayNewMissionMsg.h"
 #include "unsorted/nAsyncClientMissionProcedures__tReadyToPlayResponseMsg.h"
 #include "unsorted/nAsyncClientMissionProcedures__tReceiveMissionLists.h"
-
-
+#include "unsorted/nAsyncClientMissionProcedures__tDisplayCampaignEvent.h"
+#include "unsorted/fn_00727690_objm30.h"
 
 
 
@@ -116,6 +116,14 @@ inline void tOptex::Leave()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005f003d
+void tMissionRelayC::fn_005f003d( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	*result = new nAsyncClientMissionProcedures::tDisplayCampaignEvent( this, (void*)field_d0 );
+}
+
 // FUNCTION: STARFLEETOP 0x005f00a7
 void tMissionRelayC::fn_005f00a7( nSwitch::tAsyncProcedure** result )
 {
@@ -154,6 +162,16 @@ void tMissionRelayC::fn_005f023e( nSwitch::tAsyncProcedure** result )
 	tOptex::tGuard guard( &field_b8 );
 
 	*result = new nAsyncClientMissionProcedures::tReadyToPlayResponseMsg( this, (void*)field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005f02a8
+void tMissionRelayC::fn_005f02a8( nSwitch::tAddress address )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	( (fn_00727690_objm30*)&field_120 )->fn_00716ff0( (int)&address );
+
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005f0306
