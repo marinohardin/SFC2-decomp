@@ -72,7 +72,9 @@ struct fn_0050ac31_Object
 // Writes the surface to the next screenshot file as a bitmap, then deletes the surface.
 // HYPOTHESIS: not exact in the loop over the rows: the original keeps the line size in edi and the
 // counter and the height in memory, and loads the row's pointer into esi in each pass; here the
-// counter and the height take the registers, and the stack slots move with them. The symbol table
+// counter and the height take the registers, and the stack slots move with them. With the step of
+// bits, pad and y = 0 all written before lineSize and padSize, the line size stays in edi and the
+// counter and the height in memory as in the original, but padSize then keeps esi. The symbol table
 // lists the second handler (from 0x0050ab5c) as a function of its own, so the score leaves it out.
 // FUNCTION: STARFLEETOP 0x0050a745
 unsigned long __stdcall fn_0050a745(void* param)
@@ -185,11 +187,10 @@ unsigned long __stdcall fn_0050a745(void* param)
 					bits +=(height - 1) * pitch;
 					unsigned long padSize = rowSize - lineSize;
 					unsigned char pad[4] = { 0, 0, 0, 0 };
-					for (int y = 0; y < height; y++) {
+					for (int y = 0; y < height; y++, bits -= pitch) {
 						stream.mPut(bits, lineSize);
 						if (padSize != 0)
 							stream.mPut(pad, padSize);
-						bits -=pitch;
 					}
 
 					surface->mUnlock();

@@ -126,7 +126,7 @@ public:
 	// HYPOTHESIS: the defensive officer's mode and value, as 0x0051e613 hands them over.
 	int field_0x6c;               // +0x6c
 	int field_0x70;               // +0x70
-	char field_0x74[0x8];         // +0x74
+	int field_0x74[2];            // +0x74, the two above as 0x0051729a last used them
 	int field_0x7c;               // +0x7c
 	// HYPOTHESIS: a point 0x00515ea9 reads for that entity through the global at 0x0096eca8.
 	tPoint3 field_0x80;           // +0x80
@@ -141,10 +141,14 @@ public:
 	bool field_0x128;             // +0x128
 	char field_0x129[0x3];        // +0x129
 	// HYPOTHESIS: timers or weights 0x005169e0 compares with 0 before it turns the ship.
+#ifdef tAIHelmOfficer_ROWS	// MATCH-ONLY: only fn_00517000.cpp indexes them as a row of four headings
+	float field_0x12c[4];         // +0x12c
+#else
 	float field_0x12c;            // +0x12c
 	float field_0x130;            // +0x130
 	float field_0x134;            // +0x134
 	float field_0x138;            // +0x138
+#endif
 	int field_0x13c;              // +0x13c
 	// HYPOTHESIS: an object 0x00515f27 asks for the ID of the entity to follow.
 	tObject_00525081 *field_0x140; // +0x140
