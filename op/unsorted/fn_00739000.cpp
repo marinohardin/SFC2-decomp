@@ -371,3 +371,71 @@ extern "C" long __cdecl ftell(FILE* stream)
 	fn_0073aa41(stream);
 	return offset;
 }
+
+#include <errno.h>
+
+extern unsigned char* g_00c81a20[];
+long fn_0073c7c1(int fd, long offset, int origin);
+
+// HYPOTHESIS: 0x00739b8b reports a byte offset in the file. Count the
+// removed carriage returns on text streams, including a partial last block.
+// FUNCTION: STARFLEETOP 0x00739bad
+long fn_00739bad(FILE* stream)
+{
+	int fd = stream->_file;
+	if (stream->_cnt < 0)
+		stream->_cnt = 0;
+	long pos = fn_0073c7c1(fd, 0, SEEK_CUR);
+	if (pos < 0)
+		return -1;
+	if (!(stream->_flag & 0x108))
+		return pos - stream->_cnt;
+	long offset = stream->_ptr - stream->_base;
+	if (stream->_flag & 3)
+	{
+		if (g_00c81a20[fd >> 5][(fd & 31) * 36 + 4] & 0x80)
+			for (char* p = stream->_base; p < stream->_ptr; ++p)
+				if (*p == '\n')
+					++offset;
+	}
+	else if (!(stream->_flag & 0x80))
+	{
+		errno = EINVAL;
+		return -1;
+	}
+	if (!pos)
+		return offset;
+	if (stream->_flag & 1)
+	{
+		if (!stream->_cnt)
+			offset = 0;
+		else
+		{
+			unsigned int buffered = stream->_ptr - stream->_base + stream->_cnt;
+			if (g_00c81a20[fd >> 5][(fd & 31) * 36 + 4] & 0x80)
+			{
+				if (fn_0073c7c1(fd, 0, SEEK_END) == pos)
+				{
+					char* end = stream->_base + buffered;
+					for (char* p = stream->_base; p < end; ++p)
+						if (*p == '\n')
+							++buffered;
+					if (stream->_flag & 0x2000)
+						++buffered;
+				}
+				else
+				{
+					fn_0073c7c1(fd, pos, SEEK_SET);
+					if (buffered <= 512 && (stream->_flag & 8) && !(stream->_flag & 0x400))
+						buffered = 512;
+					else
+						buffered = stream->_bufsiz;
+					if (g_00c81a20[fd >> 5][(fd & 31) * 36 + 4] & 4)
+						++buffered;
+				}
+			}
+			pos -= buffered;
+		}
+	}
+	return pos + offset;
+}
