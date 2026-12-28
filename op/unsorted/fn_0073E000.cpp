@@ -577,3 +577,32 @@ double fn_0073ee0a(int operation, double value, unsigned int control)
 	fn_0073f623(control, 0xffff);
 	return value;
 }
+
+#include <fpieee.h>
+
+int fn_0073f1a9(int flags, double* result, unsigned int control);
+void fn_0073eef6(_FPIEEE_RECORD* record, unsigned int* control, int flags,
+	int operation, double* operand, double* result);
+int fn_0073f495(int flags);
+double fn_0073f3c0(int kind, int operation, double first, double second,
+	double result, unsigned int control);
+void fn_0073f448(int kind);
+
+// HYPOTHESIS: report one floating-point operand, leaving the second invalid.
+// The handler can replace the result and the control word.
+// FUNCTION: STARFLEETOP 0x0073ee5e
+double fn_0073ee5e(int flags, int operation, double value, double result, unsigned int control)
+{
+	if (!fn_0073f1a9(flags, &result, control))
+	{
+		_FPIEEE_RECORD record;
+		record.Operand2.OperandValid = 0;
+		fn_0073eef6(&record, &control, flags, operation, &value, &result);
+	}
+	int type = fn_0073f495(flags);
+	if (!g_0088ffc8 && type)
+		return fn_0073f3c0(type, operation, value, 0.0, result, control);
+	fn_0073f448(type);
+	fn_0073f623(control, 0xffff);
+	return result;
+}
