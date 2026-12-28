@@ -27,30 +27,30 @@ void fn_004d3306( long arg1 );
 
 
 
-// HYPOTHESIS: +0xd4 is a control name. The constructor stores its first argument at +0xf4.
-class tShuttleConversionEntry : public tVisGroup
-{
-public:
-	// HYPOTHESIS: the object kept at +0xf4, the parent control, the row's number (the control is
-	// named by it), and the position handed to 0x0048e947.
-	tShuttleConversionEntry( void *param_1, tObjBase *parent, short index, int x, int y );
-	virtual ~tShuttleConversionEntry();
-	// HYPOTHESIS: a member (the destructor calls it with this still in place).
-	void fn_0048e947( int x, int y );
-	// HYPOTHESIS: a member: it puts the percentage in the gauge and says whether it is 100.
-	bool fn_0048e98b();
+#include "unsorted/tShuttleConversionEntry.h"
 
-	char m_szD4[0x20];
-	void *field_f4;
-	// HYPOTHESIS: the first object takes a position through slot 6, the second supplies its origin.
-	tObjBase *field_f8;
-	tObjBase *field_fc;
-	tGauge *field_100;	// the first gauge among the children of field_f8
-	bool field_104;
-	int field_108;
-	int field_10c;
-	char pad_110[4];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048e7be
 tShuttleConversionEntry::tShuttleConversionEntry( void *param_1, tObjBase *parent, short index, int x, int y )
