@@ -417,6 +417,119 @@ void tMapCtlrS::fn_005b9980( unsigned long param_1 )
 	guard.Leave();
 }
 
+#include "unsorted/fn_005c478f_Holder.h"
+
+// Sets each tension of the empire's vector from the settings' lists for that empire: the value
+// beside the other empire's name, or 400 when the list does not name it.
+// FUNCTION: STARFLEETOP 0x005b99ca
+void tMapCtlrS::fn_005b99ca( tPoliticalTensionMatrix::tPoliticalTensionVector& tensions )
+{
+	const std::vector< std::string >* names;
+	const std::vector< int32 >* values;
+
+	switch( tensions.field_0xc )
+	{
+		case 0:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c488c();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c48a9();
+			break;
+		case 1:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c48c6();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c48e6();
+			break;
+		case 2:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4906();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4926();
+			break;
+		case 3:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4946();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4966();
+			break;
+		case 4:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4986();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c49a6();
+			break;
+		case 5:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c49c6();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c49e6();
+			break;
+		case 6:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4a06();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4a26();
+			break;
+		case 7:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4a46();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4a66();
+			break;
+		case 16:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4c86();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4ca6();
+			break;
+		case 8:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4a86();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4aa6();
+			break;
+		case 9:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4ac6();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4ae6();
+			break;
+		case 10:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4b06();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4b26();
+			break;
+		case 11:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4b46();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4b66();
+			break;
+		case 12:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4b86();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4ba6();
+			break;
+		case 13:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4bc6();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4be6();
+			break;
+		case 14:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4c06();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4c26();
+			break;
+		case 15:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4c46();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4c66();
+			break;
+		case 17:
+			names = (const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4cc6();
+			values = (const std::vector< int32 >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4ce6();
+			break;
+		default:
+			return;
+	}
+
+	for( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator tension = tensions.field_0x10.begin(); tension != tensions.field_0x10.end(); ++tension )
+	{
+		int race = tension->field_0xc;
+		int index = 0;
+		bool found = false;
+		for( std::vector< std::string >::const_iterator name = names->begin(); name != names->end(); ++name )
+		{
+			if( race == fn_005baa25( *name ) )
+			{
+				found = true;
+				break;
+			}
+			++index;
+		}
+		if( found )
+		{
+			tension->field_0x10 = (*values)[index];
+		}
+		else
+		{
+			tension->field_0x10 = 400;
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005b9ec0
 tPoliticalTensionMatrix tMapCtlrS::fn_005b9ec0()
 {

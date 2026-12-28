@@ -124,6 +124,8 @@ public:
 	// matrix to the hex terrain response.
 	fn_0054dc44_list fn_005b9779( tHexPoint location );
 	void fn_005b9980( unsigned long param_1 );
+	// HYPOTHESIS: taken to be this class's: it reads the settings at +0xd0 and calls 0x005baa25.
+	void fn_005b99ca( tPoliticalTensionMatrix::tPoliticalTensionVector& tensions );
 	// HYPOTHESIS: taken to be this class's: the map initialize procedure (0x005ad971) calls it on
 	// the controller between 0x005b9980 and 0x005b9ec0, with no arguments.
 	void fn_005b9c7a();
