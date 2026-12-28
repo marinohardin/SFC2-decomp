@@ -347,3 +347,47 @@ char* fn_0073e542(int category, const char* spec)
 	--g_00c81d48;
 	return result;
 }
+
+extern char g_0088f1a0[];
+extern unsigned long g_00c7ffd4[];
+extern unsigned short g_00c8025c[][3];
+extern unsigned int g_00c7ffec;
+extern unsigned int g_00c7fff0;
+
+// HYPOTHESIS: the old six-byte ID is saved on entry. The failure arm
+// restores the name, handle and character page, but does not copy it back.
+// FUNCTION: STARFLEETOP 0x0073e788
+char* fn_0073e788(int category, const char* spec)
+{
+	char name[132];
+	unsigned short ids[3];
+	unsigned int page;
+	if (!fn_0073e95c(spec, name, ids, &page, category))
+		return 0;
+	char* value = (char*)malloc(strlen(name) + 1);
+	if (!value)
+		return 0;
+	char* previous = g_0088f2b0[category].field_4;
+	unsigned long oldHandle = g_00c7ffd4[category];
+	unsigned short oldIds[3];
+	memcpy(oldIds, g_00c8025c[category], 6);
+	unsigned int oldPage = g_00c7ffec;
+	g_0088f2b0[category].field_4 = strcpy(value, name);
+	g_00c7ffd4[category] = ids[0];
+	memcpy(g_00c8025c[category], ids, 6);
+	if (category == 2)
+		g_00c7ffec = page;
+	if (category == 1)
+		g_00c7fff0 = page;
+	if (g_0088f2b0[category].field_8())
+	{
+		g_0088f2b0[category].field_4 = previous;
+		free(value);
+		g_00c7ffd4[category] = oldHandle;
+		g_00c7ffec = oldPage;
+		return 0;
+	}
+	if (previous != g_0088f1a0)
+		free(previous);
+	return g_0088f2b0[category].field_4;
+}
