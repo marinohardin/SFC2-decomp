@@ -429,3 +429,46 @@ char* fn_0073e8a3()
 	g_0088f2b0[0].field_4 = 0;
 	return g_0088f2b0[2].field_4;
 }
+
+// HYPOTHESIS: the last parameter supplied by both callers is unused.
+// A successful expansion caches the spelling and its canonical form.
+// FUNCTION: STARFLEETOP 0x0073e95c
+char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int* page, int)
+{
+	if (!spec)
+		return 0;
+	if (spec[0] == 'C' && !spec[1])
+	{
+		out[0] = 'C';
+		out[1] = 0;
+		if (ids)
+		{
+			ids[0] = 0;
+			ids[1] = 0;
+			ids[2] = 0;
+		}
+		if (page)
+			*page = 0;
+		return out;
+	}
+	if (strcmp(g_0088f228, spec) && strcmp(g_0088f1a4, spec))
+	{
+		char parts[136];
+		if (fn_0073ea9c(parts, spec))
+			return 0;
+		if (!fn_0074850a(parts, g_00c7ffc8, parts))
+			return 0;
+		g_00c7ffd0 = g_00c7ffc8[2];
+		fn_0073eb68(g_0088f228, parts);
+		if (*spec)
+			strcpy(g_0088f1a4, spec);
+		else
+			strcpy(g_0088f1a4, g_0088f228);
+	}
+	if (ids)
+		memcpy(ids, g_00c7ffc8, 6);
+	if (page)
+		memcpy(page, &g_00c7ffd0, 4);
+	strcpy(out, g_0088f228);
+	return g_0088f228;
+}
