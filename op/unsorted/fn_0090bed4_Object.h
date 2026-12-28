@@ -40,7 +40,7 @@ public:
 	void fn_00522d1f();
 	// HYPOTHESIS: forgets an entity; tEntity's destructor (0x0040ffc9) calls it when the
 	// entity's +0x64 is set.
-	void fn_005229b9(class tEntity *pEntity);
+	char fn_005229b9(tEntity *pEntity);
 	// HYPOTHESIS: gives the team of the record an admiral when it has none.
 	char fn_00522a09(void *pTeam);
 	// HYPOTHESIS: forgets an entity for a new team; 0x00410243 calls it.
