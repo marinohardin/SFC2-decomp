@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <time.h>
 #include <winsock.h>
 #include "fn_006be190_info.h"
 #include "fn_006bbda0_callback.h"
@@ -509,6 +510,246 @@ int fn_006bece0(void *connection, char **buffer, char **message)
 			*end = '\n';
 			*message = NULL;
 		}
+	}
+	return 0;
+}
+
+void fn_006ba750(char *dest, const char *src, int size);
+
+// HYPOTHESIS: the records handed to the callbacks; only their offsets and sizes are proved.
+struct fn_006bee50_message {
+	int id, date;
+	char *text;
+};
+
+struct fn_006bee50_request {
+	int id, date;
+	char reason[1028];
+};
+
+struct fn_006bee50_status {
+	int id, date, index;
+};
+
+struct fn_006bee50_reply {
+	int id, value;
+};
+
+// HYPOTHESIS: a buddy's status, held at +8 of its profile entry.
+struct fn_006bee50_buddy {
+	int index;
+	int status;
+	char *statusText;
+	char *location;
+	unsigned int address;
+	int port;
+};
+
+// The callbacks are pairs from +0x190 in the connection.
+// FUNCTION: STARFLEETOP 0x006bee50
+int fn_006bee50(void **connection, char *message)
+{
+	int *state = (int *)*connection;
+	char text[4096];
+	char value[16];
+	char string[256];
+	fn_006bbda0_callback callback;
+	int *profile;
+	fn_006bee50_buddy *buddy;
+	char *found;
+	int type;
+	int id;
+	int date;
+	int port;
+	int result;
+
+	if (!fn_006ba840(connection, message, "\\bm\\", text, sizeof(text))) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	type = atoi(text);
+	if (!fn_006ba840(connection, message, "\\f\\", text, sizeof(text))) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	id = atoi(text);
+	if (!fn_006ba840(connection, message, "\\date\\", text, sizeof(text)))
+		date = time(NULL);
+	else
+		date = atoi(text);
+	switch (type) {
+	case 1:
+		callback = ((fn_006bbda0_callback *)(state + 0x190 / 4))[3];
+		if (callback.function) {
+			fn_006bee50_message *arg = (fn_006bee50_message *)malloc(sizeof(fn_006bee50_message));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			if (!fn_006ba840(connection, message, "\\msg\\", text, sizeof(text))) {
+				fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			arg->text = (char *)malloc(strlen(text) + 1);
+			if (!arg->text) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			strcpy(arg->text, text);
+			arg->id = id;
+			arg->date = date;
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, 0, 2);
+			if (result)
+				return result;
+		}
+		break;
+	case 2:
+		profile = fn_006bdd80(connection, id);
+		if (!profile) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		if (!fn_006ba840(connection, message, "\\msg\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		found = strstr(text, "|signed|");
+		if (!found) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		*found = 0;
+		found += 8;
+		if (strlen(found) != 32) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		free((void *)profile[4]);
+		profile[4] = 0;
+		profile[4] = (int)_strdup(found);
+		profile[5]++;
+		callback = ((fn_006bbda0_callback *)(state + 0x190 / 4))[1];
+		if (callback.function) {
+			fn_006bee50_request *arg = (fn_006bee50_request *)malloc(sizeof(fn_006bee50_request));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			fn_006ba750(arg->reason, text, 1025);
+			arg->id = id;
+			arg->date = date;
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, 0, 6);
+			if (result)
+				return result;
+		}
+		break;
+	case 100:
+		profile = fn_006bdd80(connection, id);
+		if (!profile) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		if (!profile[2]) {
+			profile[2] = (int)malloc(sizeof(fn_006bee50_buddy));
+			if (!profile[2]) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			memset((void *)profile[2], 0, sizeof(fn_006bee50_buddy));
+			((fn_006bee50_buddy *)profile[2])->index = state[0x414 / 4]++;
+		}
+		buddy = (fn_006bee50_buddy *)profile[2];
+		if (!fn_006ba840(connection, message, "\\msg\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (!fn_006ba840(connection, text, "|s|", value, sizeof(value))) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		buddy->status = atoi(value);
+		free(buddy->statusText);
+		buddy->statusText = NULL;
+		if (!fn_006ba840(connection, text, "|ss|", string, sizeof(string)))
+			string[0] = 0;
+		buddy->statusText = _strdup(string);
+		if (!buddy->statusText) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		free(buddy->location);
+		buddy->location = NULL;
+		if (!fn_006ba840(connection, text, "|ls|", string, sizeof(string)))
+			string[0] = 0;
+		buddy->location = _strdup(string);
+		if (!buddy->location) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		if (!fn_006ba840(connection, text, "|ip|", value, sizeof(value)))
+			buddy->address = 0;
+		else
+			buddy->address = htonl(atoi(value));
+		if (!fn_006ba840(connection, text, "|p|", value, sizeof(value)))
+			buddy->port = 0;
+		else
+			buddy->port = htons((unsigned short)atoi(value));
+		callback = ((fn_006bbda0_callback *)(state + 0x190 / 4))[2];
+		if (callback.function) {
+			fn_006bee50_status *arg = (fn_006bee50_status *)malloc(sizeof(fn_006bee50_status));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->id = id;
+			arg->index = buddy->index;
+			arg->date = date;
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, 0, 5);
+			if (result)
+				return result;
+		}
+		break;
+	case 101:
+		if (!fn_006ba840(connection, message, "\\msg\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		found = strstr(text, "|p|");
+		if (!found) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		found += 3;
+		if (!found[0]) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		port = atoi(found);
+		callback = ((fn_006bbda0_callback *)(state + 0x190 / 4))[4];
+		if (callback.function) {
+			fn_006bee50_reply *arg = (fn_006bee50_reply *)malloc(sizeof(fn_006bee50_reply));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->id = id;
+			arg->value = port;
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, 0, 0);
+			if (result)
+				return result;
+		}
+		break;
 	}
 	return 0;
 }
