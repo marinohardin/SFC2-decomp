@@ -76,7 +76,7 @@ namespace nSwitch
 		// Slot 21 is the exe's pure-virtual stub in this class's table (0x00737f86);
 		// tCentralObjectDirectory (0x00722940) and tProxyObjectDirectory (0x00724250) fill it.
 		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 ) = 0;
-		// Slot 22 (0x007299b0) and slot 23 (0x00729cc0, which takes a pointer).
+		// Slot 22 (0x007299b0) and slot 23 (0x00729cc0): takes a handler that closes off the table.
 		virtual void	fn_slot22( int32u arg );
 		virtual void	fn_slot23( int32u *arg );
 		// Slot 24 (0x0072a2c0): returns the smart pointer at +0xe0.

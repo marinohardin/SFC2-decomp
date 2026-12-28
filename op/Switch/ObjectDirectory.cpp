@@ -11,6 +11,7 @@
 #include "Common/Log/LogStream.h"
 #include "Common/OSVersion.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_0042a0e4_guard.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_00717300_owner.h"
 #include "unsorted/fn_00725570_owner.h"
@@ -159,6 +160,7 @@ namespace std { template<> void _Construct( pair< const nSwitch::tUniqueName, fn
 
 // Declared only: the original calls the game's copy (0x00461164).
 namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
+namespace std { template<> basic_ostream<char, char_traits<char> >& basic_ostream<char, char_traits<char> >::operator<<( const void* _X ); }	// 0x005ca5da
 
 // MATCH-ONLY: the SDK's inline tAccessPointer and tSingleAccessWrapper members,
 // which their headers only declare; the original expands some of their calls.
@@ -319,6 +321,23 @@ private:
 	tnPtrType*	fPointer;
 };
 
+// MATCH-ONLY: the same pointer where the original calls both the guard's constructor (0x0042a0e4)
+// and its destructor.
+template< typename tnPtrType >
+class fn_00729cc0_pointer
+{
+public:
+	__forceinline tnPtrType* operator->()
+	{
+		fn_0042a0e4_guard lock( (tOptex*)fAccess );
+		return fPointer;
+	}
+
+private:
+	int32u		fAccess[ sizeof( tOptex ) / 4 ];
+	tnPtrType*	fPointer;
+};
+
 // MATCH-ONLY: as fn_00729480_pointer, but the guard in its destructor is the SDK's, whose
 // constructor and destructor the original calls there.
 template< typename tnPtrType >
@@ -382,6 +401,41 @@ template<> inline tAccessPointer< iMessages, tSingleAccessWrapper< iMessages > >
 {
 	reinterpret_cast<iJobs::iPtr*>(this)->Done();
 }
+
+// MATCH-ONLY: leaves no code, as fn_00729480_budget; small enough that VC6 expands it at the last
+// place in 0x00729cc0, where nothing of its inline budget is left.
+inline void fn_00729cc0_budget()
+{
+}
+
+// MATCH-ONLY: the handlers' access pointer as 0x00729cc0 has it: the early return calls the shared
+// Done (0x0072cae0) and the end expands it, with the guard's constructor (0x0042a0e4) a call.
+class fn_00729cc0_handlers
+{
+public:
+	fn_00729cc0_handlers( fn_00729cc0_handlers* )
+	{
+	}
+	~fn_00729cc0_handlers()
+	{
+		( (iJobs::iPtr*)this )->Done();
+		fn_00729cc0_budget();
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+
+	tAccess		fAccess;
+	void*		fPointer;
+	const void*	fPointerGuard;
+};
 
 // HYPOTHESIS: the element of the addresses' vector as 0x0072a110 uses it, a smart pointer to a
 // tAddress; its assignment (0x0072d370) and deleting destructor (0x0072d210) are calls.
@@ -825,6 +879,62 @@ void tObjectDirectory::fn_slot27( fn_00727a40_owner* entry )
 	tMessageCache* messageCache = new tMessageCache;
 	fn_slot15( *(const tUniqueName*)( (fn_00727a30_owner*)entry )->fn_00727a30(), (int32u)messageCache, true, NULL );
 	fn_00716040( nLog::info, (int32u*)( (fn_00727a30_owner*)entry )->fn_00727a30() ) << " closed" << nLog::report;
+}
+
+// Takes a handler that closes off the table and hands its name's entry to slot 27.
+// The casts name the callees by the classes that claim them.
+// MATCH-ONLY: the budget calls leave no code; with them the early return calls both pointers' Done
+// (0x0072cae0) and the end expands it. The goto gives the end one copy of the handlers' destructor.
+// FUNCTION: STARFLEETOP 0x00729cc0
+void tObjectDirectory::fn_slot23( int32u *arg )
+{
+	tDataHandler* handler = (tDataHandler*)arg;
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
+	typedef tSingleAccessWrapper< std::vector< tDataHandler* > >::iPtr iHandlersPtr;
+
+	handler->fn_0071d170();
+
+	// MATCH-ONLY: Lock returns its pointer through a hidden argument; written out here, it can build
+	// the pointer class above in place.
+	typedef fn_00729cc0_handlers* (iJobs::*iHandlersLock)( fn_00729cc0_handlers* );
+	iJobs::iPtr (iJobs::*lock)() = &iJobs::Lock;
+	fn_00729cc0_handlers handlers = ( ( (iJobs&)f_114 ).*(iHandlersLock)lock )( &handlers );
+	for( int32u i = 0; i < ( (iHandlersPtr&)handlers )->size(); i++ )
+	{
+		if( ( (iHandlersPtr&)handlers )->begin()[i] == handler )
+		{
+			( (iHandlersPtr&)handlers )->begin()[i] = NULL;
+			tAddress address( ( (const fn_007226f0_owner&)f_c0 ).fn_007226f0(), i, false );
+
+			iJobs::iPtr names = ( (iJobs&)f_e4 ).Lock();
+			for( iNames::iterator it = ( (fn_007299b0_pointer< iNames >&)names )->begin(); it != ( (fn_00729cc0_pointer< iNames >&)names )->end(); it++ )
+			{
+				fn_00727a40_owner* pNameInfo = it->second;
+				if( !pNameInfo )
+				{
+					nException::tValidationFailed failed( "pNameInfo", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 571 );
+					failed.ReportException();
+				}
+
+				if( pNameInfo->fn_00727a40()->fn_00718030( address ) )
+				{
+					fn_slot27( it->second );
+					fn_0072a110_budget( (const int*)this );
+					fn_00729480_budget( (const int*)this );
+					return;
+				}
+			}
+			( (iNamesPtr&)names ).Done();
+
+			if( !fn_slot30( (int32u)&address ) )
+				fn_00716040( nLog::warning << "tObjectDirectory::ObjectClosed called for ", handler->fn_slot8() ) << "(" << (const void*)handler << ") but it is not in any of the local caches" << nLog::report;
+			goto done;
+		}
+	}
+	fn_00716040( nLog::warning << "tObjectDirectory::ObjectClosed called for ", handler->fn_slot8() ) << "(" << (const void*)handler << ") but it is not in the local object list" << nLog::report;
+done:
+	;
 }
 
 // Takes an address off the list at +0xfc; false when the list does not hold it.
