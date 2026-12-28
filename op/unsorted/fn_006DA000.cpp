@@ -89,6 +89,7 @@ template<> inline std::basic_string<unsigned char>& std::basic_string<unsigned c
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006da080 expands the release in some places and calls it in one
 #define fn_006e19b0_object_ALL_MEMBERS
 #define FN_006ED560_OBJECT_BYTE_STRINGS
+#define FN_006D9A90_OBJECT_EXPANDED_KEYS	// MATCH-ONLY: 0x006da980 expands the keyed objects' destructor
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006d9a90_object.h"
 #include "unsorted/fn_006ef570_block.h"
@@ -111,6 +112,10 @@ inline void fn_006da080_assign( fn_006d9a90_ref& ref, WONAPI::AuthSession* sessi
 inline void fn_006da080_nothing()
 {
 }
+
+// MATCH-ONLY: the member by its own class in 0x006da080, see FN_006D9A90_OBJECT_EXPANDED_KEYS; an
+// inline conversion stays a call there.
+#define field_10bc reinterpret_cast< fn_006ed560_object& >( field_10bc )
 
 // Takes the last answer apart: a negative number with its texts, or a keyed block that must hold the
 // key of the object at +0x08 behind its length; then makes the session, unless the kind is 3.
@@ -155,10 +160,13 @@ int fn_006d9a90_object::fn_006da080( fn_006e19b0_object& reader )
 	return 0;
 }
 
+#undef field_10bc
+
 // The keyed object's implicit copy constructor, which 0x006da080 above calls for the session's argument.
 // FUNCTION: STARFLEETOP 0x006da2e0 ??0fn_006ed560_object@@QAE@ABV0@@Z
 
 #include "unsorted/WONAPI__SocketOp.h"
+#define TREF_006E15B0_EXPANDED	// MATCH-ONLY: 0x006da6f0 and 0x006dae70 expand the release
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_006d43f0_object.h"
 
@@ -210,6 +218,51 @@ tRef_006e15b0 fn_006d9a90_object::fn_006da560( fn_006d7360_owner* owner, int kin
 	return reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570();
 }
 
+#include "unsorted/WONAPI__ReadBufferException.h"
+
+// Takes a message of the other side: the answer to the first one, or the last answer.
+// HYPOTHESIS: WONAPI::fn_006e16c0_object and fn_006e19b0_object are one class, the reader, as in
+// 0x006d9740.
+// FUNCTION: STARFLEETOP 0x006da6f0
+int fn_006d9a90_object::fn_006da6f0( const void* data, long size, tRef_006e15b0& message )
+{
+	message = (tObject_006e15b0*)0;
+	try
+	{
+		WONAPI::fn_006e16c0_object buffer( data, size );
+		fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+		unsigned long service = reader.fn_006e19d0();
+		unsigned long type = reader.fn_006e19d0();
+		if( service != 203 )
+			return 100029;
+		if( type == 53 )
+			return fn_006da080( reader );
+		if( type == 51 )
+		{
+			if( field_217c != 1 )
+				return 100030;
+			return fn_006d9b20( reader, message );
+		}
+		return 100031;
+	}
+	catch( WONAPI::ReadBufferException& )
+	{
+		return 100032;
+	}
+}
+
+inline fn_006d9a90_ref::~fn_006d9a90_ref()
+{
+	if( m00 )
+		static_cast< fn_0046de63_Object* >( m00 )->fn_0046de63();
+}
+
+// The members' destructors only: both references, both keyed objects and the owner.
+// FUNCTION: STARFLEETOP 0x006da980
+fn_006d9a90_object::~fn_006d9a90_object()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x006dae50
 bool fn_006e0520_owner::fn_006dae50(int a1)
 {
@@ -217,4 +270,18 @@ bool fn_006e0520_owner::fn_006dae50(int a1)
 		return false;
 	fn_006e0530(a1);
 	return true;
+}
+
+#include "unsorted/fn_006db040_owner.h"
+
+// Connects, and makes the first message of the session.
+// HYPOTHESIS: the member at +0xb8 is a fn_006d9a90_object, by the call; the cast names it.
+// FUNCTION: STARFLEETOP 0x006dae70
+void fn_006db040_owner::fn_006dae70()
+{
+	m_b0 = -4;
+	fn_006db040();
+	fn_006d7360_owner* session = m_b4;
+	fn_006daf10( reinterpret_cast< fn_0046de63_Object* >(
+		reinterpret_cast< fn_006d9a90_object& >( m_b8 ).fn_006da560( session, m_88, m_8c ).get() ) );
 }
