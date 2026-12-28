@@ -262,3 +262,35 @@ int fn_00738748(const char* path)
 	}
 	return 0;
 }
+
+int fn_0073c52d(FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00738772
+extern "C" char* __cdecl fgets(char* dest, int count, FILE* stream)
+{
+	char* next = dest;
+	char* result = dest;
+	if (count <= 0)
+		return 0;
+	fn_0073a9ef(stream);
+	while (--count)
+	{
+		int ch = --stream->_cnt >= 0 ? (unsigned char)*stream->_ptr++ : fn_0073c52d(stream);
+		if (ch == EOF)
+		{
+			if (next == dest)
+			{
+				result = 0;
+				goto unlock;
+			}
+			break;
+		}
+		*next++ = (char)ch;
+		if ((char)ch == '\n')
+			break;
+	}
+	*next = 0;
+unlock:
+	fn_0073aa41(stream);
+	return result;
+}
