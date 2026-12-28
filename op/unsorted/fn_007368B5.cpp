@@ -152,3 +152,31 @@ extern "C" int __cdecl fseek(FILE* stream, long offset, int origin)
 	fn_0073aa41(stream);
 	return result;
 }
+
+#include <errno.h>
+
+long fn_00739bad(FILE* stream);
+long fn_0073c7c1(int fd, long offset, int origin);
+
+// HYPOTHESIS: the unlocked fseek path resolves relative seeks before flushing.
+// FUNCTION: STARFLEETOP 0x00736b6f
+int fn_00736b6f(FILE* stream, long offset, int origin)
+{
+	if (!(stream->_flag & 0x83) || (origin != SEEK_SET && origin != SEEK_CUR && origin != SEEK_END))
+	{
+		errno = EINVAL;
+		return -1;
+	}
+	stream->_flag &= ~0x10;
+	if (origin == SEEK_CUR)
+	{
+		offset += fn_00739bad(stream);
+		origin = SEEK_SET;
+	}
+	fn_00736d20(stream);
+	if (stream->_flag & 0x80)
+		stream->_flag &= ~3;
+	else if ((stream->_flag & 1) && (stream->_flag & 8) && !(stream->_flag & 0x400))
+		stream->_bufsiz = 512;
+	return fn_0073c7c1(stream->_file, offset, origin) == -1 ? -1 : 0;
+}
