@@ -12,6 +12,7 @@
 
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/fn_0074d41f_Object.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -58,6 +59,10 @@ void fn_0071e990_class::fn_0071ea00( tSmartPtr< tRefCount > object )
 		field_0c.erase( found );
 	}
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb5; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071eaa0
+fn_0074d41f_Object g_00c7fdb5;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eac0 is not defined in a unit yet.
 void fn_0071eac0();
