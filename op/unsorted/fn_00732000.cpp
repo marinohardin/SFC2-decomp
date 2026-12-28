@@ -353,6 +353,39 @@ unsigned long fn_00732710()
 	return g_00c7fe50;
 }
 
+// HYPOTHESIS: the name of this cached allocation unit.
+extern unsigned long g_00c7fe98;
+
+// HYPOTHESIS: reads one byte of every page of the range; a fault gives 0. The third argument is
+// not used in this build. Not exact: at 0x007327bd the original computes the mask before the sum,
+// this source the sum first. The analysis also ends the function at its jump over the __except
+// filter and handler (0x007327db, 0x007327e1) to 0x007327eb, so the rest is not compared.
+// FUNCTION: STARFLEETOP 0x00732740
+int __fastcall fn_00732740(char *start, unsigned long size, unsigned long flags)
+{
+	int readable = 1;
+	char *current = start;
+	long amount = size;
+	if ((unsigned long)start < 0x10000)
+		return 0;
+	__try
+	{
+		do
+		{
+			volatile char probe = *current;
+			char *next = (char *)((unsigned long)(current + (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()))) &
+			                      ~((g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1));
+			amount -= next - current;
+			current = next;
+		} while (amount > 0);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		readable = 0;
+	}
+	return readable;
+}
+
 // HYPOTHESIS: __fastcall, the parameter type and the int result.
 // FUNCTION: STARFLEETOP 0x00732810
 int __fastcall fn_00732810(FARPROC proc)
@@ -375,6 +408,96 @@ void __fastcall fn_007330b0(char* record);
 int fn_00733560();
 char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long count, DWORD *ids);
 void fn_00734990(char *pool, unsigned long reserved, unsigned long committed);
+
+char* fn_00733170();
+int __fastcall fn_00732a40(char *pool, int mode);
+
+// HYPOTHESIS: attaches to a shared pool, by its address or by its mapping's name. The shared
+// header keeps the size and address of the mapping at +0x7c and +0x78 of the view, and the pool
+// follows 16 bytes in. The meaning of the third argument is not recovered.
+// MATCH-ONLY: 0x00733170 takes the pool in ecx; its declaration, which the exact callers below
+// share, has no parameter, so the calls here cast it.
+// HYPOTHESIS: not recorded exact because the analysis counts the __except filter and handler
+// (0x007328d3, 0x007328d9) apart and so ends the function 37 bytes early, at 0x00732a0c; every
+// instruction before that agrees, and the two epilogues after it are not compared.
+// FUNCTION: STARFLEETOP 0x00732830
+char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *existed)
+{
+	typedef char *(__fastcall *Find)(char *);
+	HANDLE mapping = 0;
+	char *record = 0;
+	if (param_3)
+		return pool;
+	if (!pool || !(record = ((Find)fn_00733170)(pool)))
+	{
+		if (!name)
+		{
+			if (!pool)
+				return 0;
+			__try
+			{
+				if (!fn_00732740(pool, 0x5fc, 0x102) ||
+				    *(unsigned short *)(pool + 0x28) != 0xbead || !(pool[0x2a] & 0x10))
+					return 0;
+			}
+			__except (EXCEPTION_EXECUTE_HANDLER)
+			{
+				return 0;
+			}
+		}
+		else
+		{
+			mapping = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, name);
+			if (!mapping)
+				return 0;
+			char *view = (char *)MapViewOfFile(mapping, FILE_MAP_ALL_ACCESS, 0, 0, 0x10000);
+			if (!view)
+				goto failed;
+			void *address;
+			unsigned long size;
+			size = *(unsigned long *)(view + 0x7c);
+			address = *(void **)(view + 0x78);
+			pool = view + 16;
+			UnmapViewOfFile(view);
+			record = ((Find)fn_00733170)(pool);
+			if (record)
+			{
+				CloseHandle(mapping);
+				mapping = *(HANDLE *)(record + 8);
+			}
+			else
+			{
+				view = (char *)MapViewOfFileEx(mapping, FILE_MAP_ALL_ACCESS, 0, 0, size, address);
+				if (!view)
+					goto failed;
+				pool = view + 16;
+			}
+		}
+	}
+	if (!record && !(record = ((Find)fn_00733170)(pool)))
+	{
+		record = fn_00732fa0(pool, (unsigned long)mapping);
+		if (!record)
+			goto failed;
+		if (existed)
+			*existed = 0;
+	}
+	else if (existed)
+		*existed = 1;
+	if (!*(HANDLE *)(record + 0x0c) && (pool[0x2a] & 2))
+	{
+		*(HANDLE *)(record + 0x0c) = OpenMutexA(MUTEX_ALL_ACCESS, FALSE, pool + 0x5c);
+		if (!*(HANDLE *)(record + 0x0c))
+			goto failed;
+	}
+	return pool;
+failed:
+	if (pool)
+		fn_00732a40(pool, 0);
+	if (mapping && !record)
+		CloseHandle(mapping);
+	return 0;
+}
 
 // HYPOTHESIS: the named pool is distinct from any existing mapping.
 // The callback at 0x00732f60 ignores its inputs and returns 1 in this

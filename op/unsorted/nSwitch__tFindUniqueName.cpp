@@ -12,6 +12,12 @@ nSwitch::tFindUniqueName::tFindUniqueName()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0072eb40
+nSwitch::tFindUniqueName::tFindUniqueName( tSmartPtr<tAddress> replyAddress, int32 param_2 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0072ebd0
 void nSwitch::tFindUniqueName::StreamOut( nDataStore::tOutput& output ) const
 {
