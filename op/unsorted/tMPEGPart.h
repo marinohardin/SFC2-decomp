@@ -7,13 +7,15 @@
 #include "Tiger/tpart.h"
 
 class c_00c692fc_Object;
+class tString;
 
-// HYPOTHESIS: only the virtual slots up to the one 0x0067fc40 calls; the last takes the object at
-// 0x00c692fc, which its caller forgets afterwards.
+// HYPOTHESIS: only the virtual slots up to the one 0x0067fc40 calls; slot 6 makes the object of a
+// file's name (0x0067f830), and the last takes the object at 0x00c692fc, which its caller forgets
+// afterwards.
 class tMPEGPart : public tPart
 {
 public:
-	virtual void vfunction6();
+	virtual c_00c692fc_Object *vfunction6( const tString &name );
 	virtual void vfunction7( c_00c692fc_Object *object );
 
 	GenAbstractBinding( tMPEGPart );
