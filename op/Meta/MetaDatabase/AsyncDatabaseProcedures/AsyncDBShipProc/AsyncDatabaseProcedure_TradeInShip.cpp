@@ -18,8 +18,8 @@
 // name the SDK library gives the address; the casts below reach the body under it.
 #line 16
 
-using namespace nAsyncDatabaseProcedure;
-
+namespace nAsyncDatabaseProcedure
+{
 // The SDK's inline destructor of the reader, expanded into the function below as in the
 // original; Close itself is called out of line (0x0056027f).
 // (DataStoreInput.h defines it.)
@@ -43,7 +43,7 @@ void tTradeInShip::fn_0056964b( const nDataStore::tBuffer* pBuffer )
 	validate( characters.size() == 1 );
 	// HYPOTHESIS: fn_005430ad_owner is the placeholder class unsorted/fn_00543000.cpp gives the
 	// character record.
-	fn_005430ad_owner* character = (fn_005430ad_owner*)&characters[0];
+	fn_005430ad_owner* character = (fn_005430ad_owner*)&*characters.begin();
 
 	fn_0042c709_ptr shipCaches = character->fn_005434f7();
 	nDatabase::tID shipID;
@@ -85,8 +85,11 @@ void tTradeInShip::fn_0056964b( const nDataStore::tBuffer* pBuffer )
 				character->fn_005437a5( m_224 );
 				character->fn_005430d3( -price );
 				fpAsyncDatabase->vfunction52( ship );
-				tNotifierAgent notifier;
-				notifier.fn_005cba6e( m_224 );
+				// MATCH-ONLY: the block lets the notifier share its stack slot with the trade-in rate.
+				{
+					tNotifierAgent notifier;
+					notifier.fn_005cba6e( m_224 );
+				}
 			}
 		}
 	}
@@ -96,4 +99,6 @@ void tTradeInShip::fn_0056964b( const nDataStore::tBuffer* pBuffer )
 	nStoredProcedureArguments::tUpdateCharactersRequest update( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0xe ) );
 	update.fn_00553ba5( characters );
 	field_1c->fn_00714020( m_48, 0xa, &update );
+}
+
 }
