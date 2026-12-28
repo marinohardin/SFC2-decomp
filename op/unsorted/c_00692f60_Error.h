@@ -24,7 +24,7 @@ class c_00c690d0_Strings
 public:
 	const tString &fn_006740f0( int id );
 	void fn_00674090();
-	void fn_00673b20( const tString &name, int a );	// HYPOTHESIS: reads the strings of a file
+	void fn_00673b20( const tString &name, bool namesOnly );	// HYPOTHESIS: reads the strings of a file; set, only their names
 
 	char pad_000[ 0x4b4 ];
 	std::vector< tString * > m4b4;	// HYPOTHESIS: the error texts, by the id less one (0x006740f0)
