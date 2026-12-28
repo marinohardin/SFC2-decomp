@@ -18,9 +18,6 @@ void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex,
 std::basic_string<unsigned char> fn_006f1f50( int size );
 
 // Turns the string's bytes into the block's sixteen words and empties the string.
-// HYPOTHESIS: not exact in two places, as 0x006f0280: before the call to 0x005da242 the original
-// loads ecx and then pushes the size, this body the other way round, and it loads that ecx once,
-// ahead of the branch that leads to this call or to the call of 0x005da20a.
 // FUNCTION: STARFLEETOP 0x006f1980
 void fn_006f0760_object::fn_006f1980()
 {

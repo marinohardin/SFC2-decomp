@@ -3,13 +3,16 @@
 #ifndef fn_0060b3f4_Object_h
 #define fn_0060b3f4_Object_h 1
 
+class fn_006f2630_object;	// in unsorted/fn_006F2000.cpp
+
 // HYPOTHESIS: an unnamed 8-byte class; its constructor is 0x006f23c0, its destructor 0x006f2560.
 class fn_006f23c0_object {
 public:
-	fn_006f23c0_object(int, int, int);
+	fn_006f23c0_object( bool start, bool threaded, bool extended );
 	~fn_006f23c0_object();
 
-	char m_00[8];
+	fn_006f2630_object *field_0;
+	bool field_4;
 };
 
 // HYPOTHESIS: the object 0x0060b3f4 returns, updated through 0x005d80e0.

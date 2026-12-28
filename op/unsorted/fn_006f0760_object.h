@@ -22,10 +22,10 @@ public:
 	void fn_006f07b0();
 	void fn_006f0ef0();
 	fn_006f0760_bytes fn_006f07e0();
-	fn_006f0760_bytes fn_006f0910( const fn_006f0760_bytes& bytes, unsigned int size );
+	fn_006f0760_bytes fn_006f0910( const fn_006f0760_bytes& bytes, int size );
 	fn_006f0760_bytes fn_006f08e0( const fn_006f0760_bytes& bytes );
 	void fn_006f0bd0( const fn_006f0760_bytes& bytes );
-	void fn_006f0bf0( const char* data, unsigned int size );
+	void fn_006f0bf0( const char* data, int size );
 	void fn_006f0f10( const unsigned long* x );
 	void fn_006f1980();
 
@@ -33,7 +33,7 @@ public:
 	unsigned long	field_10[16];	// HYPOTHESIS: a 64-byte block as words
 	unsigned long	field_50[4];
 	unsigned char	field_60[0x40];
-	unsigned long	field_a0[2];
+	__int64			field_a0;	// the count of bits
 };
 
 #endif	// fn_006f0760_object_h

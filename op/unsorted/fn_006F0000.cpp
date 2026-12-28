@@ -11,7 +11,11 @@
 #include "unsorted/fn_006eed00_Object.h"
 #include "unsorted/fn_006f0280_object.h"
 #include "unsorted/fn_006f0760_object.h"
+#include <string.h>
 #include <vector>
+
+// HYPOTHESIS: packs the bytes into count words.
+void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
 
 extern WONAPI::BigInteger g_00c7f388;	// HYPOTHESIS: the number zero
 
@@ -55,9 +59,6 @@ public:
 };
 
 // Copies the bytes; with the flag it also steps over a sequence's tag (0x30) and its length.
-// HYPOTHESIS: not exact in two places: before the call to 0x005da242 the original loads ecx and then
-// pushes the size, this body the other way round, and it loads that ecx once, ahead of the branch
-// that leads to this call or to the first call of 0x005da20a.
 // FUNCTION: STARFLEETOP 0x006f0280
 fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bool flag )
 	: m_0x00( (const char*)data, size ), m_0x10( 0 ), m_0x14( true )
@@ -69,8 +70,6 @@ fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bo
 }
 
 // Returns the next byte and steps over it; 0 at the end, which clears m_0x14.
-// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
-// loads ecx and then pushes the size, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f0370
 unsigned char fn_006f04c0_object::fn_006f0370()
 {
@@ -82,7 +81,6 @@ unsigned char fn_006f04c0_object::fn_006f0370()
 }
 
 // Returns the next byte without stepping over it; 0 at the end, which clears m_0x14.
-// HYPOTHESIS: not exact in the same pair of instructions as 0x006f0370.
 // FUNCTION: STARFLEETOP 0x006f0420
 unsigned char fn_006f0280_object::fn_006f0420()
 {
@@ -96,12 +94,11 @@ unsigned char fn_006f0280_object::fn_006f0420()
 	return 0;
 }
 
-// HYPOTHESIS: the test of the first byte's sign differs in one instruction (jge for the exe's jns).
 // FUNCTION: STARFLEETOP 0x006f04c0
 char fn_006f04c0_object::fn_006f04c0()
 {
-	char first = fn_006f0370();
-	if (first < 0)
+	unsigned char first = fn_006f0370();
+	if (first & 0x80)
 	{
 		int count = first & 0x7f;
 		if ((unsigned int)(field_8 - field_10) >= (unsigned int)count)
@@ -176,8 +173,7 @@ fn_006f0760_object::fn_006f0760_object()
 void fn_006f0760_object::fn_006f07b0()
 {
 	field_50[0] = 0x67452301;
-	field_a0[0] = 0;
-	field_a0[1] = 0;
+	field_a0 = 0;
 	field_50[1] = 0xefcdab89;
 	field_50[2] = 0x98badcfe;
 	field_50[3] = 0x10325476;
@@ -214,10 +210,86 @@ fn_006f0760_bytes fn_006f0760_object::fn_006f08e0( const fn_006f0760_bytes& byte
 	return fn_006f07e0();
 }
 
+// Pads the last block, puts the count of bits at its end and returns the sixteen bytes of the state.
+// FUNCTION: STARFLEETOP 0x006f0910
+fn_006f0760_bytes fn_006f0760_object::fn_006f0910( const fn_006f0760_bytes& bytes, int size )
+{
+	if ( size != 0 )
+		memcpy( field_60, bytes.c_str(), size );
+	field_60[size++] = 0x80;
+	if ( size > 56 )
+	{
+		for ( ; size < 64; size++ )
+			field_60[size] = 0;
+		fn_006f1a80( (const char*)field_60, 0, field_10, 0, 16 );
+		fn_006f0f10( field_10 );
+		size = 0;
+	}
+	for ( ; size < 56; size++ )
+		field_60[size] = 0;
+	fn_006f1a80( (const char*)field_60, 0, field_10, 0, 14 );
+	field_10[14] = (unsigned long)field_a0;
+	field_10[15] = (unsigned long)( field_a0 >> 32 );
+	fn_006f0f10( field_10 );
+	fn_006f0760_bytes digest( fn_006f0760_bytes::_tidyCalled, 16, 0 );
+	int next = 0;
+	for ( int i = 0; i < 4; i++ )
+	{
+		int word = field_50[i];
+		digest[next++] = (char)word;
+		digest.fn_006dc010_at( next++ ) = (char)( word >> 8 );
+		digest[next++] = (char)( word >> 16 );
+		digest.fn_006dc010_at( next++ ) = (char)( word >> 24 );
+	}
+	fn_006f07b0();
+	return fn_006f0760_bytes( fn_006f0760_bytes::_tidyCalled, digest );
+}
+
 // FUNCTION: STARFLEETOP 0x006f0bd0
 void fn_006f0760_object::fn_006f0bd0( const fn_006f0760_bytes& bytes )
 {
 	fn_006f0bf0( bytes.c_str(), bytes.size() );
+}
+
+// Counts the bytes and takes them in, block by block; what is left waits in the string.
+// HYPOTHESIS: not exact in one pair of loads, in each of the four appends: the original loads the
+// string's pointer and then adds its length, this body the length and then the pointer. The order of
+// the operands in the source, locals for either and other copy loops do not change it.
+// FUNCTION: STARFLEETOP 0x006f0bf0
+void fn_006f0760_object::fn_006f0bf0( const char* data, int size )
+{
+	int left = size;
+	__int64 count = field_a0 & 0xffffffff;
+	int i = 0;
+	field_a0 += size * 8;
+	int index = (int)( count >> 3 ) & 0x3f;
+	if ( index != 0 )
+	{
+		if ( index + size >= 64 )
+		{
+			field_0._AppendCalls( data, 64 - index );
+			fn_006f0ef0();
+			i += 64 - index;
+			left = index + size - 64;
+		}
+		else
+		{
+			field_0._AppendCalls( data, size );
+			return;
+		}
+	}
+	if ( left >= 64 )
+	{
+		do
+		{
+			field_0._AppendCalls( data + i, 64 );
+			fn_006f0ef0();
+			i += 64;
+			left -= 64;
+		}
+		while ( left >= 64 );
+	}
+	field_0._AppendCalls( data + i, left );
 }
 
 // The four steps of MD5's rounds: 0x006f0df0, 0x006f0e30, 0x006f0e70 and 0x006f0eb0.
