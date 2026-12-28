@@ -11,16 +11,34 @@ inline tOptex::tGuard::~tGuard()
     }
 }
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 #include "unsorted/fn_00600035_owner.h"
 
-
-
-
-
-
-
-
-// HYPOTHESIS: the rebuild resets the unwind state before the Leave call; the original does not.
 // FUNCTION: STARFLEETOP 0x00600035
 void fn_00600035_owner::fn_00600035(tMetaClientCreator **out)
 {
@@ -28,7 +46,6 @@ void fn_00600035_owner::fn_00600035(tMetaClientCreator **out)
     *out = reinterpret_cast<tMetaClientCreator *>(new nAsyncClientPlayerProcedures::tCharacterRankChanged);
 }
 
-// HYPOTHESIS: the rebuild resets the unwind state before the Leave call; the original does not.
 // FUNCTION: STARFLEETOP 0x00600094
 void fn_00600035_owner::fn_00600094(tMetaClientCreator **out)
 {

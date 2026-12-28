@@ -281,19 +281,18 @@ void fn_006032e7_object::fn_00603575( int* character )
 	guard.Leave();
 }
 
-// HYPOTHESIS: the object at +8 of the entry (a tClientCharacter) is destroyed before the entry
-// is freed; its destructor has no shared header yet, so only the free is written here.
+// The entry is a record, whose character is destroyed before the record is freed.
+// MATCH-ONLY: the cast names the vector of pointers whose erase the linker kept (0x00603dee).
 // FUNCTION: STARFLEETOP 0x00603713
 void fn_006032e7_object::fn_00603713( fn_0042a480_object* character )
 {
 	void** it = fn_006033e7( character->FUN_0042a9ba() );
 	if ( it != field_158 )
 	{
-		void* entry = *it;
-		( (fn_00603351_vector*)&field_150 )->fn_00603dee( it );
+		fn_00603575_record* entry = (fn_00603575_record*)*it;
+		( (std::vector<void*>*)&field_150 )->erase( it );
 		fn_00603978( entry );
-		if ( entry )
-			delete entry;
+		delete entry;
 	}
 }
 
