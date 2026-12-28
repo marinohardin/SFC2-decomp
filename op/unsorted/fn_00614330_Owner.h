@@ -23,6 +23,7 @@ public:
 	virtual ~fn_00614330_Owner();	// slot 0: 0x00610000 deletes the global through it
 	long fn_00614330();
 	long fn_00614380();
+	void fn_006143a0( long a );	// HYPOTHESIS: the type is from 0x0061b050's push only
 	void fn_006143c0( int a, int b, int c );	// HYPOTHESIS: the types are from 0x006118a0's pushes only
 
 	// HYPOTHESIS: a timer: +0x10 holds the performance counter's frequency.

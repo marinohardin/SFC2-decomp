@@ -16,6 +16,10 @@ public:
 	// Expanded in 0x006111e0 and 0x0061a6f0; defined below for the units that set the switch.
 	fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
 		int a, int b, int c, bool d, GUID guid, long e, long f, const char* data );
+#ifdef fn_00612a20_class_DEFAULT_CONSTRUCTOR
+	// Expanded in 0x0061b050 only; defined below for the unit that sets the switch.
+	fn_00612a20_class();
+#endif
 	virtual ~fn_00612a20_class();
 
 	char				m08[6];	// the class is aligned to 8, so that the vtable pointer takes 8 bytes
@@ -52,6 +56,22 @@ inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f
 	m24.m_0 = guid;
 	m54 = e;
 	m58 = f;
+}
+#endif
+
+#ifdef fn_00612a20_class_DEFAULT_CONSTRUCTOR
+inline fn_00612a20_class::fn_00612a20_class()
+	: m24( fn_kInlineTwin )
+{
+	m38 = 0;
+	m10.fn_0060f810( 0 );
+	m40.fn_0060f810( 0 );
+	m4c = 0;
+	m50 = 0;
+	m1c = 0;
+	m20 = false;
+	m54 = 0;
+	m58 = 0;
 }
 #endif
 
