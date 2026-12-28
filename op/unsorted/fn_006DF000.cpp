@@ -278,25 +278,25 @@ void fn_006df920_vector::fn_006df920()
 	m_end = 0;
 }
 
-// HYPOTHESIS: a library vector of 0x14-byte elements; the element is not known.
-class fn_006dfc10_elem
-{
-public:
-	char	pad00[0x14];
-};
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006dfc10_vector.h"
 
-class fn_006dfc10_vector
-{
-public:
-	int fn_006dfc10();
-	void fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
-		fn_006dfc10_elem* dest);
 
-	char				m_allocator;
-	fn_006dfc10_elem*	m_first;
-	fn_006dfc10_elem*	m_last;
-	fn_006dfc10_elem*	m_end;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the vector's capacity() (end - first) in the ternary form.
 // FUNCTION: STARFLEETOP 0x006dfc10

@@ -25,7 +25,7 @@
 #include "unsorted/fn_006cf770_owner.h"
 #include "unsorted/fn_006dbd80_Value.h"
 #include "unsorted/fn_006e0530_lock.h"
-
+#include "unsorted/fn_006dc5c0_tree.h"	// above every function, or VC6 expands begin()
 
 
 
@@ -311,6 +311,141 @@ bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 	return false;
 }
 
+#include <algorithm>
+#include <stdlib.h>
+#include <time.h>
+#include <vector>
+#include "unsorted/fn_005d6b60_tree.h"
+#include "unsorted/fn_006724f0_pair.h"
+#include "unsorted/fn_006dfc10_vector.h"
+
+// MATCH-ONLY: the library functions 0x006de4b0 calls, by the names the symbol table has for the
+// copies the original shares; declared as specializations, so that this unit emits none of them.
+class tCoopThread;
+typedef std::vector< fn_006e0250_block > fn_006de4b0_blocks;
+typedef std::vector< tCoopThread* > fn_006de4b0_pointers;
+typedef std::vector< fn_006cf290_object > fn_006de4b0_vector;
+template<> fn_006de4b0_blocks::size_type fn_006de4b0_blocks::size() const;	// 0x0067c710
+template<> fn_006de4b0_blocks::iterator fn_006de4b0_blocks::insert( iterator _P, const fn_006e0250_block& _X );	// 0x006dfc40
+template<> void fn_006de4b0_pointers::_Destroy( iterator _F, iterator _L );	// 0x006dfe40
+template<> std::list< int >::iterator std::list< int >::erase( iterator _F, iterator _L );	// 0x00450bff
+template<> std::list< fn_006cf290_object >& std::list< fn_006cf290_object >::operator=( const std::list< fn_006cf290_object >& _X );	// 0x006df850
+namespace std { template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L, int* ); }	// 0x006e0290
+
+struct fn_006de4b0_destroy : public fn_006de4b0_pointers
+{
+	void destroyRange( void* _F, void* _L ) { _Destroy( (iterator)_F, (iterator)_L ); }
+};
+
+// MATCH-ONLY: the members of the vector of addresses that forward to those copies.
+template<> __forceinline void fn_006de4b0_vector::_Destroy( iterator _F, iterator _L )
+{
+	( (fn_006de4b0_destroy*)this )->destroyRange( _F, _L );
+}
+template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::size() const
+{
+	return ( (const fn_006de4b0_blocks*)this )->size();
+}
+template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::capacity() const
+{
+	return ( (fn_006dfc10_vector*)this )->fn_006dfc10();
+}
+template<> __forceinline void fn_006de4b0_vector::reserve( size_type _N )
+{
+	if ( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		( (fn_006dfc10_vector*)this )->fn_006dfe50( (const fn_006dfc10_elem*)_First, (const fn_006dfc10_elem*)_Last, (fn_006dfc10_elem*)_S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+template<> __forceinline fn_006de4b0_vector::iterator fn_006de4b0_vector::insert( iterator _P, const fn_006cf290_object& _X )
+{
+	return ( (iterator)( (fn_006de4b0_blocks*)this )->insert( (fn_006e0250_block*)_P, (const fn_006e0250_block&)_X ) );
+}
+
+int* __stdcall fn_005d6b3c( int* a, int* b );
+
+// MATCH-ONLY: the library's clear and insert (<list>), with the shared copies by their names.
+class fn_006de4b0_list : public std::list< fn_006cf290_object >
+{
+public:
+	void clearAll()
+	{
+		std::list< int >* shared = (std::list< int >*)this;
+		shared->erase( shared->begin(), shared->end() );
+	}
+	iterator insertAt( iterator _P, const fn_006cf290_object& _X )
+	{
+		// The list's _Buynode is a member, so ecx holds the list; its claimed copy is a plain function.
+		union
+		{
+			int* ( __stdcall *plain )( int*, int* );
+			_Nodeptr ( fn_006de4b0_list::*member )( _Nodeptr, _Nodeptr );
+		} buynode;
+		buynode.plain = fn_005d6b3c;
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Prev( _S ) = ( this->*buynode.member )( _S, _Acc::_Prev( _S ) );
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		std::_Construct( (fn_006e0250_block*)&_Acc::_Value( _S ), (const fn_006e0250_block&)_X );
+		++_Size;
+		return ( iterator( _S ) );
+	}
+};
+
+// MATCH-ONLY: the library's clear, insert and operator[] (<map>), with the shared copies by their
+// names.
+class fn_006de4b0_map : public fn_006df940_tree
+{
+public:
+	// The shared begin() through a pointer to the member, or VC6 expands it.
+	void clearAll()
+	{
+		typedef fn_006dc5c0_tree::iterator ( fn_006dc5c0_tree::*iBegin )();
+		iBegin begin = &fn_006dc5c0_tree::begin;
+		( (fn_005d6b60_tree*)this )->fn_005d6b60(
+			*(fn_005d6b60_tree::iterator*)&( ( (fn_006dc5c0_tree*)this )->*begin )(),
+			fn_005d6b60_tree::iterator( (fn_005d6b60_node*)_Head ) );
+	}
+	fn_006724f0_pair insertValue( const value_type& _X )
+	{
+		_Pairib _Ans = fn_006df940( _X );
+		return ( fn_006724f0_pair( *(fn_006dc5c0_tree::iterator*)&_Ans.first, _Ans.second ) );
+	}
+	std::list< fn_006cf290_object >::iterator& operator[]( const fn_006cf290_object& _Kv )
+	{
+		fn_006dc5c0_tree::iterator _P = insertValue( value_type( _Kv, std::list< fn_006cf290_object >::iterator() ) ).first;
+		return ( ( *(iterator*)&_P )->second );
+	}
+};
+
+// Copies the addresses out, after shuffling them when that is still to be done.
+// FUNCTION: STARFLEETOP 0x006de4b0
+void fn_006de3a0_owner::fn_006de4b0( std::list< fn_006cf290_object >& addresses )
+{
+	fn_006e0530_lock lock( &m_0c );
+	if ( m_08 )
+	{
+		std::vector< fn_006cf290_object > shuffled;
+		shuffled.reserve( m_38.size() );
+		for ( std::list< fn_006cf290_object >::iterator it = m_38.begin(); it != m_38.end(); ++it )
+			shuffled.push_back( *it );
+		srand( time( 0 ) );
+		std::random_shuffle( shuffled.begin(), shuffled.end() );
+		( (fn_006de4b0_map&)m_24 ).clearAll();
+		( (fn_006de4b0_list&)m_38 ).clearAll();
+		for ( std::vector< fn_006cf290_object >::iterator next = shuffled.begin(); next != shuffled.end(); ++next )
+			( (fn_006de4b0_map&)m_24 )[ *next ] = ( (fn_006de4b0_list&)m_38 ).insertAt( m_38.end(), *next );
+		m_08 = false;
+	}
+	addresses = m_38;
+}
+
 // FUNCTION: STARFLEETOP 0x006de710
 void fn_006de3a0_owner::fn_006de710( const fn_006cf290_object& address )
 {
@@ -415,6 +550,66 @@ bool fn_006de910_owner::fn_006debc0()
 	fn_006d0110_owner* target = m_80;
 	bool connected = target->fn_006ceb80(*(const fn_006cf290_object*)m_b4, fn_006de940()) == 0;
 	return connected;
+}
+
+#include "unsorted/WONAPI__PeerAuthOp.h"
+#include "unsorted/fn_006cefc0_ref.h"
+#include "unsorted/tObject_006e3000_shared.h"
+
+// MATCH-ONLY: the body of 0x0046de63, which 0x006ded20 expands twice and calls twice.
+inline void fn_0046de63_Object::fn_0046de63()
+{
+	if( ::InterlockedDecrement( &fRefCount ) <= 0 )
+		delete this;
+}
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the first
+// two releases in 0x006ded20 stay calls and the last two are expanded, as in the original; what used
+// that budget is not recovered.
+inline int fn_006ded20_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// MATCH-ONLY: never called. The listing names this file again only before a function without unwind
+// data, and without that record the verifier does not find 0x006ded20 after the functions
+// CryptTransform.h leaves here.
+void fn_006ded20_listing()
+{
+}
+
+// MATCH-ONLY: through inline functions 0x006ded20 loads these two pointers before the other arguments,
+// and the operation's result into eax.
+inline fn_006d5300_store* fn_006ded20_store( fn_006d5300_store* store ) { return store; }
+inline fn_006d0110_owner* fn_006ded20_socket( fn_006d0110_owner* socket ) { return socket; }
+inline int fn_006ded20_result( int result ) { return result; }
+
+// Opens a session with the peer and keeps what the operation got from it.
+// HYPOTHESIS: not exact by one instruction: in the last release the original pushes the constant 1,
+// where VC6 here pushes ebp, which still holds a 1.
+// FUNCTION: STARFLEETOP 0x006ded20
+bool fn_006de910_owner::fn_006ded20()
+{
+	WONAPI::SmartPtr< WONAPI::PeerAuthOp > op( new WONAPI::PeerAuthOp( *(const fn_006cf290_object*)m_b4, fn_006ded20_store( m_84 ), m_88, fn_006ded20_socket( m_80 ), m_c8 ) );
+	((fn_006de910_owner*)op.get())->fn_006de9d0(this);
+	if (m_2c == 1) {
+		((fn_006deec0_owner*)this)->fn_006e13f0(reinterpret_cast<int>(op.get()), 2);
+		((tObject_006e3000_shared*)op.get())->fn_006e08f0(-1);
+		return true;
+	}
+	if ((unsigned char)((fn_006e0520_owner*)op.get())->fn_006e0900(((fn_006e0520_owner*)this)->fn_006e0920())) {
+		reinterpret_cast<fn_006cefc0_ref&>(m_ac) = op.get()->field_2230;
+		fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this);
+		fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this);
+		fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this);
+		fn_006ded20_budget((const int*)this); fn_006ded20_budget((const int*)this);
+		return true;
+	}
+	if (op.get()->field_30 == 0x186d0) {
+		m_cc = fn_006ded20_result( op.get()->field_b0 );
+		((fn_006e0520_owner*)this)->fn_006e0530(0x186d8);
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x006deec0
