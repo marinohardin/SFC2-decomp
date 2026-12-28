@@ -29,6 +29,164 @@ tShipSystemMask &tShipSystemMask::operator=(const tShipSystemMask &other)
 	return *this;
 }
 
+// MATCH-ONLY: inline writers for the weapon loop of 0x00445a8c. The index goes by reference, which
+// keeps it on the stack as in the original.
+// HYPOTHESIS: the original had such members on tDamageState; their names are not known.
+inline void fn_inline_set3e(tDamageState *&damage, const int &i, int8u value) { damage->field_0x3e[i] = value; }
+inline void fn_inline_set57(tDamageState *&damage, const int &i, int8u value) { damage->field_0x57[i] = value; }
+
+// Takes the two levels of each weapon and system of the ship into tDamageState, the reverse of
+// 0x00445fe1. Entry 13 is written twice, as in the original.
+// FUNCTION: STARFLEETOP 0x00445a8c
+void tShipSystemMask::fn_00445a8c(tObject_0042496f *ship)
+{
+	if (ship && ship->field_0xad4)
+	{
+		tShipSystems *systems = (tShipSystems *) ship->field_0xad4;
+		tDamageState *&damage = (tDamageState *&) field_0xe4;
+		tIndividualShipSystem **weapons = (tIndividualShipSystem **) systems->vfunction58();
+		for (int i = 0; i < 25; i++)
+		{
+			if (weapons[i])
+			{
+				fn_inline_set3e(damage, i, weapons[i]->vfunction11());
+				fn_inline_set57(damage, i, weapons[i]->vfunction10());
+			}
+		}
+
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction59())
+		{
+			damage->field_0xc[0] = system->vfunction11();
+			damage->field_0x25[0] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction60())
+		{
+			damage->field_0xc[1] = system->vfunction11();
+			damage->field_0x25[1] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction61())
+		{
+			damage->field_0xc[2] = system->vfunction11();
+			damage->field_0x25[2] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction62())
+		{
+			damage->field_0xc[3] = system->vfunction11();
+			damage->field_0x25[3] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction63())
+		{
+			damage->field_0xc[4] = system->vfunction11();
+			damage->field_0x25[4] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction64())
+		{
+			damage->field_0xc[5] = system->vfunction11();
+			damage->field_0x25[5] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction68())
+		{
+			damage->field_0xc[6] = system->vfunction11();
+			damage->field_0x25[6] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction69())
+		{
+			damage->field_0xc[7] = system->vfunction11();
+			damage->field_0x25[7] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction71())
+		{
+			damage->field_0xc[8] = system->vfunction11();
+			damage->field_0x25[8] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction72())
+		{
+			damage->field_0xc[9] = system->vfunction11();
+			damage->field_0x25[9] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction73())
+		{
+			damage->field_0xc[10] = system->vfunction11();
+			damage->field_0x25[10] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction74())
+		{
+			damage->field_0xc[11] = system->vfunction11();
+			damage->field_0x25[11] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction75())
+		{
+			damage->field_0xc[12] = system->vfunction11();
+			damage->field_0x25[12] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction76())
+		{
+			damage->field_0xc[13] = system->vfunction11();
+			damage->field_0x25[13] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction87())
+		{
+			damage->field_0xc[14] = system->vfunction11();
+			damage->field_0x25[14] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction88())
+		{
+			damage->field_0xc[15] = system->vfunction11();
+			damage->field_0x25[15] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction76())
+		{
+			damage->field_0xc[13] = system->vfunction11();
+			damage->field_0x25[13] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction89())
+		{
+			damage->field_0xc[16] = system->vfunction11();
+			damage->field_0x25[16] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction91())
+		{
+			damage->field_0xc[17] = system->vfunction11();
+			damage->field_0x25[17] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction92())
+		{
+			damage->field_0xc[18] = system->vfunction11();
+			damage->field_0x25[18] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction93())
+		{
+			damage->field_0xc[19] = system->vfunction11();
+			damage->field_0x25[19] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction95())
+		{
+			damage->field_0xc[20] = system->vfunction11();
+			damage->field_0x25[20] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction96())
+		{
+			damage->field_0xc[21] = system->vfunction11();
+			damage->field_0x25[21] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction97())
+		{
+			damage->field_0xc[22] = system->vfunction11();
+			damage->field_0x25[22] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction99())
+		{
+			damage->field_0xc[23] = system->vfunction11();
+			damage->field_0x25[23] = system->vfunction10();
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction100())
+		{
+			damage->field_0xc[24] = system->vfunction11();
+			damage->field_0x25[24] = system->vfunction10();
+		}
+	}
+}
+
 // Gives each weapon and system of the ship the two levels tDamageState holds for it. Entry 8
 // takes the constant 6 in place of its own first level.
 // HYPOTHESIS: the levels are signed here; tDamageState declares its four arrays unsigned.
