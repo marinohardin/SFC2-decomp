@@ -74,6 +74,12 @@ void twView3DMgrDLL::mActivate( void )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006a6680
+void twView3DMgrDLL::mDeactivate( void )
+{
+	gDLLMgr.mDone();
+}
+
 // FUNCTION: STARFLEETOP 0x006a6690
 unsigned char twView3DMgrDLL::mEnumerate( unsigned char (*param_1)( tView3DInfo *, void * ), void *param_2 )
 {

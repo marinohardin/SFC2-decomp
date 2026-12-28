@@ -325,6 +325,18 @@ tView3D *dmpGetD3DView3D()
 	return tD3DViewMgr::fTheMgr;
 }
 
+// FUNCTION: STARFLEETOP 0x0069f160
+void tGLSurfMgr::mTrueRelease()
+{
+	delete this;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f170
+int tGLSurfMgr::mAddRef()
+{
+	return ++field_0008;
+}
+
 // FUNCTION: STARFLEETOP 0x0069f1a0
 unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, void *), void *)
 {

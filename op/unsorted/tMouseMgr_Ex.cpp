@@ -241,6 +241,12 @@ void tMouseMgr_Ex::mEnterCriticalSection()
 		;
 }
 
+// FUNCTION: STARFLEETOP 0x006a3750
+void tMouseMgr_Ex::mLeaveCriticalSection()
+{
+	m_lock.mRelease();
+}
+
 // Moves the cursor's image to the mouse position. When mEraseOldSaveNew sets its flag, the image
 // is put together in m_80 first and copied to the surface in one step.
 // FUNCTION: STARFLEETOP 0x006a4140
