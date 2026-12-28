@@ -131,3 +131,13 @@ int fn_00736a82(int ch, FILE* stream)
 	stream->_flag |= 1;
 	return ch & 0xff;
 }
+
+__int64 fn_0073c609(FILE* stream);
+
+// HYPOTHESIS: a 64-bit file position, with all bits set on failure.
+// FUNCTION: STARFLEETOP 0x00736b21
+int fn_00736b21(FILE* stream, fpos_t* position)
+{
+	*position = fn_0073c609(stream);
+	return *position == -1 ? -1 : 0;
+}
