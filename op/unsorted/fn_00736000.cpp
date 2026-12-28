@@ -58,3 +58,9 @@ long fn_0073641f(const char* text)
 		return -value;
 	return value;
 }
+
+// FUNCTION: STARFLEETOP 0x007364aa
+extern "C" int __cdecl atoi(const char* text)
+{
+	return (int)fn_0073641f(text);
+}
