@@ -39,6 +39,44 @@ char *fn_00735190(char *pool)
 
 #include <windows.h>
 
+extern int g_00c7fe54;
+extern CRITICAL_SECTION g_00c81980;
+extern char g_0088e800[];
+extern char *g_0088e804;
+char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *existed);
+int __fastcall fn_00735900(char *pool);
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+char *fn_00732f70();
+
+// HYPOTHESIS: attaches to a shared pool and links a newly attached one into the shared state's list.
+// MATCH-ONLY: the claimed declarations of 0x00735900 and 0x00732f70 lack the register arguments
+// this caller sets (a zero in edx, the pool in ecx), so the calls cast them.
+// FUNCTION: STARFLEETOP 0x007351c0
+char *fn_007351c0(char *pool, const char *name)
+{
+	typedef int (__fastcall *Release)(char *, int);
+	typedef char *(__fastcall *Link)(char *);
+	int existed = 0;
+	pool = fn_00732830(pool, name, 0, &existed);
+	if (pool && !existed)
+	{
+		if (!g_0088e800)
+		{
+			((Release)fn_00735900)(pool, 0);
+			pool = 0;
+		}
+		else
+		{
+			if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+				return 0;
+			*((pool[0x2a] & 1) ? (char **)((Link)fn_00732f70)(pool) : (char **)(pool + 0x58)) = g_0088e804;
+			g_0088e804 = pool;
+			LeaveCriticalSection(&g_00c81980);
+		}
+	}
+	return pool;
+}
+
 extern int g_00c7fe7c;
 void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
 void fn_00733610(char *pool);

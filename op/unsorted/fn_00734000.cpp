@@ -170,6 +170,117 @@ char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsign
 	return result;
 }
 
+extern int g_0088e7e4;
+char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long flags, int extend);
+char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, unsigned long flags);
+int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
+int fn_00734ee0(char *pool, char *start, unsigned long size, unsigned long *requested, unsigned long flags);
+
+// HYPOTHESIS: resize a segment in place: shrink it and free the tail, commit more of its own
+// reservation, or join it with the free region that follows. Flag 0x100 clears the added bytes.
+// HYPOTHESIS: not exact: from 0x007346ee this source keeps a zero in edx for the test of the link,
+// the empty node and the test of 0x0088e7e4; the original loads each value and tests it. That makes
+// the rest two bytes shorter; everything before it agrees.
+// FUNCTION: STARFLEETOP 0x007344b0
+int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags)
+{
+	char *region = block - 16;
+	unsigned long span = *(unsigned long *)region & ~1UL;
+	unsigned long original = size;
+	unsigned long committed = *(unsigned long *)(region + 8);
+	int result = 0;
+	if (pool)
+		pool = (pool[0x2a] & 0x11) ? *(char **)(pool + 0xd0) : 0;
+	if ((flags & 0x1000) && size > 0xfff0)
+		size = 0xfff0;
+	size += 16;
+	size = (size + (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1) &
+	       ~((g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1);
+	unsigned long newSpan = (size + 0xffff) & 0xffff0000;
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	if (*(unsigned long *)(region + 0xc) == 16)
+	{
+		result = fn_00734ee0(pool, region, committed, &size, flags | 0x2000);
+		if (result)
+		{
+			*(unsigned long *)(region + 8) = size;
+			*(unsigned long *)region = size | 1;
+			size -= 16;
+			if ((flags & 0x100) && size > original)
+				memset(block + original, 0, size - original);
+		}
+	}
+	else if (size <= committed)
+	{
+		if (newSpan < span)
+		{
+			*(unsigned long *)region = newSpan | 1;
+			char *tail = region + newSpan;
+			if (*(char **)(region + 4))
+			{
+				*(char **)(tail + 4) = *(char **)(region + 4);
+				*(char **)(region + 4) = 0;
+				**(char ***)(tail + 4) = tail;
+			}
+			else
+				*(char **)(tail + 4) = 0;
+			*(unsigned long *)tail = (span - newSpan) | 1;
+			*(unsigned long *)(tail + 8) = committed - newSpan;
+			*(long *)(tail + 0xc) = 0;
+			fn_00734160(pool, tail + 16);
+			*(unsigned long *)(region + 8) = committed = newSpan;
+		}
+		if (size < committed && !fn_00734d70(pool, region, size, 0))
+			size = *(unsigned long *)(region + 8);
+		size -= 16;
+		if ((flags & 0x100) && size > original)
+			memset(block + original, 0, size - original);
+		result = 1;
+	}
+	else
+	{
+		if (committed < span)
+			fn_00734e10(region, *(unsigned long *)(region + 8), size < span ? size : span, 0);
+		if (*(unsigned long *)(region + 8) >= size)
+			result = 1;
+		else if (*(unsigned long *)(region + 8) == span)
+		{
+			char *base = region;
+			char **link = (char **)(base + 4);
+			region = *(char **)(region + 4) ? 0 : region + span;
+			char *node;
+			if (region)
+				node = (*(unsigned long *)region & 1) ? 0 : *(char **)region;
+			else if (g_0088e7e4)
+				node = fn_00734a20(pool, base + span, *link, newSpan - span, 0);
+			else
+				node = 0;
+			char *extra;
+			if (node && *(unsigned long *)(node + 0xc) >= newSpan - span &&
+			    (extra = fn_00733ea0(pool, &node, size - span - 16, flags, 1)) != 0)
+			{
+				extra -= 16;
+				*(unsigned long *)base += *(unsigned long *)extra & ~1UL;
+				*(unsigned long *)(base + 8) += *(unsigned long *)(extra + 8);
+				if (*(char **)(extra + 4))
+				{
+					*link = *(char **)(extra + 4);
+					*(char **)(extra + 4) = 0;
+					**(char ***)link = base;
+				}
+				if (flags & 0x100)
+					memset(extra, 0, 16);
+				result = 1;
+			}
+			else if (committed < *(unsigned long *)(base + 8))
+				fn_00734d70(pool, base, committed, 0);
+		}
+	}
+	LeaveCriticalSection(&g_00c81980);
+	return result;
+}
+
 // HYPOTHESIS: the allocation size includes a 16-byte header. The pointer arrives in ecx.
 // FUNCTION: STARFLEETOP 0x00734810
 unsigned long __fastcall fn_00734810(void *memory)
