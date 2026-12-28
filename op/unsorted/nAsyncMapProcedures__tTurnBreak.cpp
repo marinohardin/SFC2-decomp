@@ -38,19 +38,17 @@
 
 #include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
 // The class is in unsorted/nAsyncMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
+#line 42 "nAsyncMapProcedures__tTurnBreak.cpp"
+// The vector's destructor is out of line (0x0045275f, in unsorted/fn_0045275F.cpp).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
 
-
-
-
+// FUNCTION: STARFLEETOP 0x005b446b
+// FUNCTION: STARFLEETOP 0x005b4487
+nAsyncMapProcedures::tTurnBreak::~tTurnBreak()
+{
+}
 
 namespace nAsyncMapProcedures {
-
-
-
-
-
-
-
 
 
 
