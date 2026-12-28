@@ -472,3 +472,18 @@ char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int
 	strcpy(out, g_0088f228);
 	return g_0088f228;
 }
+
+#include <stdarg.h>
+
+void fn_007364d0(char* dest, const char* source);
+
+// HYPOTHESIS: 0x0073e8a3 passes the number of source pointers to append.
+// FUNCTION: STARFLEETOP 0x0073ea77
+void fn_0073ea77(char* dest, int count, ...)
+{
+	va_list sources;
+	va_start(sources, count);
+	for (int i = count; i > 0; --i)
+		fn_007364d0(dest, va_arg(sources, const char*));
+	va_end(sources);
+}
