@@ -352,7 +352,7 @@ void tShipUI::fn_004cd739()
 		fn_004cbe85( "VesselStats", 8, "auxiliary", specs.m_5ec, line );
 		stats += line;
 		stats += "\n";
-		fn_004cbe85( "VesselStats", 9, "engine", specs.m_5e8 + specs.m_5ec + specs.m_5d0 + specs.m_5d4 + specs.m_5d8, line );
+		fn_004cbe85( "VesselStats", 9, "engine", specs.m_5d0 + specs.m_5d4 + specs.m_5d8 + specs.m_5e8 + specs.m_5ec, line );
 		stats += line;
 		stats += "\n";
 		fn_004cbe85( "VesselStats", 10, "battary", specs.m_5f0, line );
@@ -400,7 +400,8 @@ void tShipUI::fn_004cd739()
 		for( i = 0; i < 6; i++ )
 		{
 			tString value;
-			value.mAppendInt32s( specs.m_3ac[i] + specs.m_3ac[i]);
+			long shield = specs.m_3ac[i];
+			value.mAppendInt32s( shield + shield );
 			g_00925548[i] = value;
 		}
 	}
