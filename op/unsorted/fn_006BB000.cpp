@@ -322,6 +322,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 	int count;
 	char key[512];
 	char value[512];
+	fn_006bbda0_callback callback;
 
 	do {
 		result = fn_006bebe0(connection, data[1], buffer, &closed, 1, "SM");
@@ -482,7 +483,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		if (!strcmp(key, "more") && strcmp(value, "0"))
 			arg.more = 0x600;
 		int more = arg.more;
-		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
 		if (callback.function)
 			((void (*)(void **, void *, void *))callback.function)(connection, &arg, callback.param);
 		if (more == 0x600 && arg.more == 0x600) {
@@ -496,7 +497,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		free(arg.matches);
 	}
 	else if (data[0] == 2) {
-		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
 		if (callback.function) {
 			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
 			if (result)
@@ -523,7 +524,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		}
 	}
 	else if (data[0] == 3) {
-		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
 		if (callback.function) {
 			fn_006bbda0_nicks *arg = (fn_006bbda0_nicks *)malloc(sizeof(fn_006bbda0_nicks));
 			if (!arg) {
@@ -576,7 +577,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		}
 	}
 	else if (data[0] == 4) {
-		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
 		if (callback.function) {
 			fn_006bbda0_player *player;
 			fn_006bbda0_players *arg = (fn_006bbda0_players *)malloc(sizeof(fn_006bbda0_players));
@@ -631,7 +632,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		}
 	}
 	else if (data[0] == 5) {
-		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
 		if (callback.function) {
 			int id;
 			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
@@ -668,7 +669,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		}
 	}
 	else if (data[0] == 6) {
-		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
 		if (callback.function) {
 			int id;
 			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
