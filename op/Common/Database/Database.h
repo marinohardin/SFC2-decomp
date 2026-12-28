@@ -168,7 +168,7 @@ typedef char tStreamDatabaseStorage_size_is_0x40[sizeof( tStreamDatabaseStorage 
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
 // slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. UnLock( const tID& ),
 // GetObjectA, Lock, RecordLock and CompactLocks are slots 5, 8, 9, 11 and 12 of the vtable at
-// 0x007bb4a4, Flush is slot 1 and the two Stores slots 3 and 4. Slot 10 is not named here yet.
+// 0x007bb4a4, Flush is slot 1 and the two Stores slots 3 and 4. Slot 10 has no known name.
 // The members are those the constructor (0x00703940) initializes, up to the size New allocates (0x68).
 class tDatabase
 {
@@ -205,7 +205,7 @@ public:
 protected:
 	virtual const tDatabaseObject* GetObjectA( const tID& id ) const;	// 0x00704120
 	virtual void Lock( tDatabaseObject* pObject );	// 0x00704a10
-	virtual void vfunction10();
+	virtual void fn_00704b70( std::vector< tDatabaseObject* >& objects, bool wait );	// 0x00704b70
 	virtual void RecordLock( int32u lockID, tDatabaseObject* pObject );	// 0x00704fa0
 	virtual void CompactLocks();	// 0x00705690
 
