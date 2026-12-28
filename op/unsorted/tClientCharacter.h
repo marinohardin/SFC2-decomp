@@ -13,8 +13,6 @@
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
 
-class tObject_00429f17;
-
 // HYPOTHESIS: the 0xd0-byte object the member at +0xcc points to is a tMetaMapHex, built by
 // 0x005391b0 with 0; the guarded pointer keeps this stand-in for it until its users move.
 class tObject_005391b0 {
@@ -73,9 +71,6 @@ public:
 	virtual ~tClientCharacter();
 	tClientCharacter &fn_0042984d(const tClientCharacter &other);
 	void fn_00429d06(const tObject_00543551 *source);
-	void fn_00429f0d(tObject_00429f17 *stream);
-	// HYPOTHESIS: vtable slot 1 is 0x00429f0d, which the unit still holds as fn_00429f0d with an
-	// unrecovered stream type; declared so that the class can be a member of another.
 	void StreamOut(nDataStore::tOutput &output) const;
 	void StreamIn(nDataStore::tInput &input);
 	std::string m_0c;
