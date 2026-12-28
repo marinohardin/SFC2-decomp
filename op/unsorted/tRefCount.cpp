@@ -5,6 +5,12 @@
 
 #include "Common/SmartPtr.h"
 
+// FUNCTION: STARFLEETOP 0x00702d50
+tRefCount::tRefCount()
+	: fRefCount( 0 )
+{
+}
+
 // The deleting destructor's call to 0x00702d80 does not verify: the library matches also name that
 // address as another class's destructor.
 // FUNCTION: STARFLEETOP 0x00702d60

@@ -76,6 +76,22 @@ inline nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAdd
 	return fObject;
 }
 
+// MATCH-ONLY: the SDK's smart pointer destructor, which the original expands in the compiler's
+// ~tSmartPtr (0x00729470); Release is named on tRefCount, where it is claimed.
+template<>
+inline tConstSmartPtr<tLanguageTag>::~tConstSmartPtr()
+{
+	if( fObject )
+		( (tRefCount*)fObject )->Release();
+}
+
+// MATCH-ONLY: nothing else in this unit keeps a reference to the compiler's ~tSmartPtr, so without
+// this array delete, which takes its address, the unit would not emit it.
+void fn_00729470_emit( tSmartPtr<tLanguageTag>* pointers )
+{
+	delete [] pointers;
+}
+
 // The assignment 0x007296c0 calls, defined in unsorted/fn_0072D000.cpp.
 template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguageTag* pPtr );
 
@@ -593,6 +609,8 @@ void tObjectDirectory::fn_slot18( const tAddress& dest, int32 arg2, const nDataS
 	else
 		fn_slot17( packet.Get() );
 }
+
+// FUNCTION: STARFLEETOP 0x00729470 ??1?$tSmartPtr@VtLanguageTag@@@@QAE@XZ
 
 // The casts name the callees by the classes that claim them.
 // FUNCTION: STARFLEETOP 0x00729480

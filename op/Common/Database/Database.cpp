@@ -247,6 +247,12 @@ tDatabase::tLockInfo::tLockInfo( int32u lockID, long param_2, tDatabaseObject* p
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00703900
+bool tDatabase::tLockInfo::operator<( const tLockInfo& other ) const
+{
+	return field_04 < other.field_04;
+}
+
 // FUNCTION: STARFLEETOP 0x00703940
 tDatabase::tDatabase( tDatabaseStorage* storage )
 	: fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() ),
