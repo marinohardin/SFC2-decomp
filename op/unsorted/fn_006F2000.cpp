@@ -124,10 +124,10 @@ void fn_006f2270_holder::fn_006f2270()
 		delete field_4;
 }
 
-// HYPOTHESIS: append( count, character ). Not exact in three places: the original loads the length and
-// adds the count to it, this body copies the count and adds the length; before the call to 0x005da242
-// the original loads ecx and then pushes the size, this body the other way round; and for the first new
-// character the original adds the pointer to the length, this body the length to the pointer.
+// HYPOTHESIS: append( count, character ). Not exact in one pair of loads: for the address of the first
+// new character the original loads the length and adds the pointer, this body the pointer and then the
+// length. The order of the operands, integer arithmetic, a local, unsigned char, _Grow with its _Trim
+// parameter and a template member instead of this specialization do not change it.
 // FUNCTION: STARFLEETOP 0x006f2290
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f2290(unsigned int _M, char _C)
 {
