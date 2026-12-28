@@ -314,6 +314,9 @@ void tTaskDetermineMissionList::fn_00580266( int index )
 // the other casts name the classes the settings' accessors and the folded functions are claimed on.
 // HYPOTHESIS: not exact by one instruction: where the other profile's mission is loaded (0x005804e7)
 // the original has eax as the base and ecx as the index, and here the two are the other way round.
+// Tried for that load: begin() + j (turns the load at 0x005803f1 round too); with field_10[i] there,
+// begin() + j, j + begin() and [j] on a vector of tMissionProfile (all the same as now), and a
+// reference to the other profile (adds first, one byte longer).
 // FUNCTION: STARFLEETOP 0x005802a7
 bool tTaskDetermineMissionList::fn_005802a7( int index, int preferred )
 {
