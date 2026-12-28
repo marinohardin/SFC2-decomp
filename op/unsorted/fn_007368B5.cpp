@@ -75,3 +75,15 @@ size_t fn_00736914(const void* buffer, size_t size, size_t count, FILE* stream)
 	}
 	return count;
 }
+
+// 0x0040350a uses the low byte on success and tests against EOF.
+// FUNCTION: STARFLEETOP 0x00736a1e
+int fn_00736a1e(int ch, FILE* stream)
+{
+	fn_0073a9ef(stream);
+	int result = --stream->_cnt >= 0
+		? (unsigned char)(*stream->_ptr++ = (char)ch)
+		: fn_0073c1e1(ch, stream);
+	fn_0073aa41(stream);
+	return result;
+}
