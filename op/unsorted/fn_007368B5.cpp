@@ -290,3 +290,9 @@ int fn_00736d20(FILE* stream)
 	stream->_cnt = 0;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00736d7c
+int fn_00736d7c()
+{
+	return fn_00736d85(1);
+}
