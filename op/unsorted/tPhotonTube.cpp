@@ -4,6 +4,7 @@
 
 #include "unsorted/tPhotonTube.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tHeavyPhotonTube.h"
 
 // FUNCTION: STARFLEETOP 0x004e65a5
 unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
@@ -11,6 +12,28 @@ unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int a
 	static fn_0040ce21_type marker("tPhotonTube::mStreamOutSystemSpecificData");
 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
+// HYPOTHESIS: a float constant; name not known.
+extern float g_007a8a28;
+
+int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// FUNCTION: STARFLEETOP 0x004e65ea
+tPhotonTube::tPhotonTube(int param_1, fn_004e1e99_arg* param_2)
+	: tBaseWeapon(param_1)
+{
+	static fn_0040ce21_type marker("My Cannons to the right of me!");
+	fWeaponType = param_2->field_00;
+	field_100 = param_2->field_04;
+	field_104 = param_2->field_08;
+	field_108 = param_2->field_0c;
+	vfunction65(0);
+	field_18 = fn_00453c60("PhotonTube", 46270, 0);
+	// MATCH-ONLY: the original calls the body at 0x004e0094, claimed as tHeavyPhotonTube's.
+	((tHeavyPhotonTube*)this)->tHeavyPhotonTube::vfunction124(0);
+	vfunction148();
+	field_470 = (unsigned char)field_148.fn_004d7099(g_007a8a28);
 }
 
 extern unsigned char g_00857058[];
@@ -154,8 +177,6 @@ float tPhotonTube::vfunction118(unsigned char param_1)
 	}
 }
 
-// HYPOTHESIS: a float constant; name not known.
-extern float g_007a8a28;
 extern const float g_007a8a2c;
 extern const float g_007a8a30;
 

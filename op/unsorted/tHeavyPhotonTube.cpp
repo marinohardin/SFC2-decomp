@@ -322,6 +322,7 @@ float tHeavyPhotonTube::vfunction142(char param_1, unsigned char param_2)
 	return result;
 }
 
+// MATCH-ONLY: 0x004e0534 keeps separate 0 and 3 arms for VC6 to fold into the shared return.
 // FUNCTION: STARFLEETOP 0x004e0534
 float tHeavyPhotonTube::vfunction143(char param_1, unsigned char param_2)
 {
@@ -331,13 +332,16 @@ float tHeavyPhotonTube::vfunction143(char param_1, unsigned char param_2)
 	float result = 0.0f;
 	switch (param_2)
 	{
-	case 1:
-		result = 8.0f;
-		break;
 	case 0:
+		result = 4.0f;
+		goto L_return;
 	case 3:
 		result = 4.0f;
-		break;
+	default:
+	L_return:
+		return result;
+	case 1:
+		result = 8.0f;
+		goto L_return;
 	}
-	return result;
 }
