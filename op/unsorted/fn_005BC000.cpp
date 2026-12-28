@@ -223,17 +223,17 @@ fn_005bc1d5_tree::iterator fn_005bc1d5_tree::FUN_005bc1d5(iterator _F, iterator 
 		return (begin()); }
 }
 
-// HYPOTHESIS: an STL vector of 20-byte elements laid out like
-// fn_005bc018_vector.
-struct fn_005bc249_vector
-{
-	char m00;
-	fn_005bc249_elem *_First;
-	fn_005bc249_elem *_Last;
-	fn_005bc249_elem *_End;
+#include "unsorted/fn_005bc249_vector.h"
 
-	fn_005bc249_elem *FUN_005bc249(fn_005bc249_elem *_F, fn_005bc249_elem *_L);
-};
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the STL's copy(_F, _L, _X) and _Destroy(_F, _L), written out
 // for this element because its assignment operator is not yet named.

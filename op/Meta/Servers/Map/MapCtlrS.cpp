@@ -88,6 +88,79 @@ void tMapCtlrS::fn_005b8e01( fn_005430ad_owner& character )
 	guard.Leave();
 }
 
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_005bbcab_owner.h"
+#include "unsorted/fn_005bc249_vector.h"
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// Finds the hex of the number with the highest planet or star base type.
+// HYPOTHESIS: the map's value is an integer word, as in 0x005b8e01.
+// MATCH-ONLY: the casts name the mask's bit position (0x005bb7d9) and the iterator's increment
+// (0x0052e144) by their claims.
+// FUNCTION: STARFLEETOP 0x005b8f68
+bool tMapCtlrS::fn_005b8f68( int id, tHexPoint& point )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	int count = m_40 * m_44;
+	bool found = false;
+	int best = 0;
+	for( int i = 0; i < count; i++ )
+	{
+		tMetaMapHex& hex = m_30[i];
+		for( std::map< int32, float >::iterator it = hex.fn_0053a2fc().begin(); it != hex.fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+		{
+			if( *(const int32*)&it->second == id )
+			{
+				int base = hex.fn_0053a35c();
+				int planet = hex.fn_0053a33c();
+				if( ( planet >= ( (fn_005bbcab_owner*)this )->fn_005bb7d9( 1 ) && planet < ( (fn_005bbcab_owner*)this )->fn_005bb7d9( 0x1000 ) ) ||
+					( base >= ( (fn_005bbcab_owner*)this )->fn_005bb7d9( 1 ) && base < ( (fn_005bbcab_owner*)this )->fn_005bb7d9( 0x20 ) ) )
+				{
+					if( best < base && best < planet )
+					{
+						best = base > planet ? base : planet;
+						point = hex.fn_00539f9c();
+						found = true;
+					}
+				}
+			}
+		}
+	}
+
+	guard.Leave();
+	return found;
+}
+
+// Sorts the points of the hexes that have a planet or a star base into the vectors at +0x650, by
+// the hex's value under the key 0.
+// MATCH-ONLY: the vector's range erase is called by the name it is claimed under (0x005bc249).
+// FUNCTION: STARFLEETOP 0x005b90b4
+void tMapCtlrS::fn_005b90b4()
+{
+	tOptex::tGuard guard( &m_18 );
+
+	int count = m_40 * m_44;
+	int i;
+	for( i = 0; i < 0x19; i++ )
+	{
+		( (fn_005bc249_vector*)&m_650[i] )->FUN_005bc249( (fn_005bc249_elem*)m_650[i].begin(), (fn_005bc249_elem*)m_650[i].end() );
+	}
+	for( i = 0; i < count; i++ )
+	{
+		tMetaMapHex& hex = m_30[i];
+		if( hex.fn_0053a35c() != 0 || hex.fn_0053a33c() != 0 )
+		{
+			m_650[*(int32*)&( *hex.fn_0053a2fc().find( 0 ) ).second].push_back( hex.fn_00539f9c() );
+		}
+	}
+
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005b9549
 void tMapCtlrS::fn_005b9549( tMetaMapHex hex )
 {
