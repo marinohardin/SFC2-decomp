@@ -160,6 +160,15 @@ int fn_005d4ee3_class::fn_005d5d03()
 	return ( (fn_005d479b_owner*)&field_124 )->fn_005d479b();
 }
 
+// MATCH-ONLY: the cast reaches the callee on the class it is claimed on.
+// FUNCTION: STARFLEETOP 0x005d5d47
+void fn_005d4ee3_class::fn_005d5d47()
+{
+	tGuard guard( this );
+	field_164 = true;
+	reinterpret_cast< fn_005d6617_owner* >( this )->fn_005d63de();
+}
+
 // Starts the operation that reads the directory; its completion is field_048.
 // MATCH-ONLY: the casts: the members are placed on fn_005d4ee3_class, another view of this object.
 // FUNCTION: STARFLEETOP 0x005d5d88
