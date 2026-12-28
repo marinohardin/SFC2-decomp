@@ -401,14 +401,14 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(f
 
 // The library's use_facet for num_put<char>, as the header writes it, by a name of its own as the ones
 // for ctype<char> (0x00404b5e) and numpunct<char> (0x004060d8): other units carry copies under the
-// library's name, and those name the library's _Save, which is claimed as fn_0041b253. MATCH-ONLY: the
-// last of the file, so that the compiler reaches num_put's vftable after the members above.
+// library's name, and those name the library's _Save, which is claimed as fn_0041b253. MATCH-ONLY:
+// a template, for the reason given at fn_0041a1c9_use.
 // FUNCTION: STARFLEETOP 0x0041a7d6
-const std::num_put<char, fn_0041af9d_Iter>& fn_0041a7d6(const std::locale& _L, const std::num_put<char, fn_0041af9d_Iter>*, bool _Cfacet)
+template<class _Facet> const _Facet& fn_0041a7d6(const std::locale& _L, const _Facet*, bool _Cfacet)
 {
 	static const std::locale::facet* _Psave = 0;
 	std::_Lockit _Lk;
-	size_t _Id = std::num_put<char, fn_0041af9d_Iter>::id;
+	size_t _Id = _Facet::id;
 	const std::locale::facet* _Pf = _L._Getfacet(_Id, true);
 	if (_Pf != 0)
 		;
@@ -417,6 +417,7 @@ const std::num_put<char, fn_0041af9d_Iter>& fn_0041a7d6(const std::locale& _L, c
 	else if (_Psave != 0)
 		_Pf = _Psave;
 	else
-		_Pf = _Psave = (const std::locale::facet*)fn_0041b253((fn_00402b90_Obj*)new std::num_put<char, fn_0041af9d_Iter>);
-	return *(const std::num_put<char, fn_0041af9d_Iter>*)_Pf;
+		_Pf = _Psave = (const std::locale::facet*)fn_0041b253((fn_00402b90_Obj*)new _Facet);
+	return *(const _Facet*)_Pf;
 }
+template const std::num_put<char, fn_0041af9d_Iter>& fn_0041a7d6(const std::locale& _L, const std::num_put<char, fn_0041af9d_Iter>*, bool _Cfacet);
