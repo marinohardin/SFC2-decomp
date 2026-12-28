@@ -21,65 +21,82 @@ int __fastcall fn_00732110(char *region);
 
 // HYPOTHESIS: a free block links to the next and previous free blocks
 // at offsets 2 and 6. The word before its successor repeats its size.
-static __forceinline void UnlinkAdjacent(char *page, char *block)
+static __forceinline void UnlinkAdjacent(char **first, char *block)
 {
-	if (*(char **)(page + 0x1c) == block)
-		*(char **)(page + 0x1c) = *(char **)(block + 2);
+	if (block == *first)
+		*first = *(char **)(block + 2);
 	*(char **)(*(char **)(block + 6) + 2) = *(char **)(block + 2);
 	*(char **)(*(char **)(block + 2) + 6) = *(char **)(block + 6);
 }
 
 // HYPOTHESIS: resize in place, splitting off a free tail if it
 // meets the page's minimum or the tagged-block minimum of 16.
+// HYPOTHESIS: not exact. The blocks are in the original's order, but page
+// takes ebx here. The original spills page when growing, reloads it in edx for
+// the split, and keeps the next block's size in ebx.
 // FUNCTION: STARFLEETOP 0x007310b0
 int __fastcall fn_007310b0(char *block, unsigned long size)
 {
-	unsigned short &tag = *(unsigned short *)block;
-	unsigned short old = tag & 0x7ffc;
+	unsigned short old = *(unsigned short *)block & 0x7ffc;
 	unsigned short need = (unsigned short)((size + 9) & 0xfff8);
+	unsigned short left;
+	char *next;
+	char *page;
+	char *base;
+	char *head;
+	int least;
 	if (need <= 16)
 		need = 16;
-	char *page = (char *)((unsigned long)block & 0xffff0000);
-	char *next = block + old;
-	unsigned short left;
 	if (need <= old)
 	{
+		least = (*(unsigned short *)block & 0x8000) ? 16 : *(unsigned short *)(((unsigned long)block & 0xffff0000) + 0x24);
 		left = old - need;
-		if (left < ((tag & 0x8000) ? 16 : *(unsigned short *)(page + 0x24)))
-			return 1;
-		if (!(*next & 1))
+		if (left >= least)
 		{
-			left += *(unsigned short *)next & 0xfffc;
-			UnlinkAdjacent(page, next);
+			next = block + old;
+			if (!(*(unsigned short *)next & 1))
+			{
+				left += *(unsigned short *)next & 0xfffc;
+				UnlinkAdjacent((char **)(((unsigned long)block & 0xffff0000) + 0x1c), next);
+			}
+			page = (char *)((unsigned long)block & 0xffff0000);
+			if (left > **(unsigned short **)(page + 0x14))
+				**(unsigned short **)(page + 0x14) = left;
+			goto split;
 		}
-		unsigned short *largest = *(unsigned short **)(page + 0x14);
-		if (left > *largest)
-			*largest = left;
 	}
 	else
 	{
-		if ((*next & 1) || need > old + (*(unsigned short *)next & 0xfffc))
+		next = block + old;
+		if ((*(unsigned short *)next & 1) || need > old + (*(unsigned short *)next & 0xfffc))
 			return 0;
-		UnlinkAdjacent(page, next);
-		unsigned short adjacent = *(unsigned short *)next & 0xfffc;
-		left = old + adjacent - need;
-		if (left < ((tag & 0x8000) ? 16 : *(unsigned short *)(page + 0x24)))
+		base = (char *)((unsigned long)block & 0xffff0000);
+		page = base;
+		UnlinkAdjacent((char **)(base + 0x1c), next);
+		least = (*(unsigned short *)block & 0x8000) ? 16 : *(unsigned short *)(base + 0x24);
+		left = (*(unsigned short *)next & 0xfffc) - need + old;
+		if (left >= least)
 		{
-			tag += adjacent;
-			next[*(unsigned short *)next & 0xfffc] |= 2;
-			return 1;
+		split:
+			*(unsigned short *)block = (*(unsigned short *)block & 0x8003) | need;
+			block += need;
+			*(unsigned short *)block = left | 2;
+			head = *(char **)(page + 0x20);
+			*(char **)(block + 6) = head;
+			*(char **)(block + 2) = *(char **)(head + 2);
+			*(char **)(*(char **)(head + 2) + 6) = block;
+			*(char **)(head + 2) = block;
+			block += left;
+			*(unsigned short *)block &= 0xfffd;
+			*(unsigned short *)(block - 2) = left;
+		}
+		else
+		{
+			*(unsigned short *)block += *(unsigned short *)next & 0xfffc;
+			next += *(unsigned short *)next & 0xfffc;
+			*(unsigned short *)next |= 2;
 		}
 	}
-	tag = (tag & 0x8003) | need;
-	char *tail = block + need;
-	*(unsigned short *)tail = left | 2;
-	char *head = *(char **)(page + 0x20);
-	*(char **)(tail + 6) = head;
-	*(char **)(tail + 2) = *(char **)(head + 2);
-	*(char **)(*(char **)(head + 2) + 6) = tail;
-	*(char **)(head + 2) = tail;
-	*(unsigned short *)(tail + left) &= 0xfffd;
-	*(unsigned short *)(tail + left - 2) = left;
 	return 1;
 }
 

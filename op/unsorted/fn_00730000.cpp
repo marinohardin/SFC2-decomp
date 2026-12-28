@@ -560,20 +560,19 @@ char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsign
 int __fastcall fn_00730f10(char *page, char **result, unsigned long size, unsigned long flags)
 {
 	int ok = 1;
+	int held = *(long *)(page + 0xc) != 0;
 	char *entry = *(char **)(page + 4);
 	char *pool = *(char **)page;
-	int held = *(long *)(page + 0xc) != 0;
 	unsigned long previous = fn_00734810(page);
 	size += 0x28;
-	unsigned short lockFlags = *(unsigned short *)(pool + 0x2a);
-	unsigned long mode = lockFlags | ((flags & 5) << 8);
-	if (!held && (lockFlags & 2))
+	flags = ((flags & 5) << 8) | *(unsigned short *)(pool + 0x2a);
+	if (!held && (*(unsigned short *)(pool + 0x2a) & 2))
 	{
 		int spins = 50;
 		while (!g_00c7fe7c)
 		{
 			void **busy = (void **)(pool + 0xc0);
-			if (*busy && poolTakeToken(busy))
+			if (*(void *volatile *)busy && poolTakeToken(busy))
 				break;
 			if (!spins--)
 			{
@@ -585,36 +584,30 @@ int __fastcall fn_00730f10(char *page, char **result, unsigned long size, unsign
 	char *block;
 	if (result)
 	{
-		mode |= 0x2000;
-		block = fn_00734420(pool, page, size, mode);
-		while (!block && fn_00733b80(pool, 2))
-			block = fn_00734420(pool, page, size, mode);
-		if (block)
+		while (!(block = fn_00734420(pool, page, size, flags | 0x2000)))
 		{
-			if (block != page)
-			{
-				*(char **)(entry + 4) = block;
-				*result = block + 0x28;
-			}
+			if (!fn_00733b80(pool, 2))
+				break;
 		}
-		else
+		if (!block)
 		{
 			*result = block;
 			ok = 0;
-			goto done;
 		}
 	}
-	else
-	{
-		if (!fn_007344b0(pool, page, size, mode | 0x2000))
-		{
-			ok = 0;
-			goto done;
-		}
+	else if (fn_007344b0(pool, page, size, flags | 0x2000))
 		block = page;
+	else
+		ok = 0;
+	if (ok)
+	{
+		if (block != page)
+		{
+			*(char **)(entry + 4) = block;
+			*result = block + 0x28;
+		}
+		*(unsigned long *)(pool + 0x34) += fn_00734810(block) - previous;
 	}
-	*(unsigned long *)(pool + 0x34) += fn_00734810(block) - previous;
-done:
 	if (!held && !*(long *)(pool + 0xc4))
 	{
 		if (*(char **)(pool + 0xc8))
