@@ -6,6 +6,7 @@
 #include "Common/SmartPtr.h"
 #include "Switch/Switch.h"
 
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -40,6 +41,10 @@ void nSwitch::tSwitch::fn_00714b90( int32 type, void* message )
 }
 
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fd81; its name is not known.
+// FUNCTION: STARFLEETOP 0x00714c40
+fn_0074d41f_Object g_00c7fd81;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00714c60 is not defined in a unit yet.
 void fn_00714c60();
