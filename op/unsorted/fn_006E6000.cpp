@@ -306,3 +306,60 @@ bool fn_006e5cf0_object::fn_006e65a0()
 	fn_006e65a0_budget( &m_ec ); fn_006e65a0_budget( &m_ec ); fn_006e65a0_budget( &m_ec ); fn_006e65a0_budget( &m_ec );
 	return true;
 }
+
+// The names of the months.
+extern const char* g_00889394[];
+
+// Writes a time as an HTTP date ("Sun, 06 Nov 1994 08:49:37 GMT").
+// FUNCTION: STARFLEETOP 0x006e6ba0
+std::string fn_006e6ba0( long time )
+{
+	tm date = *localtime( &time );
+	std::string text;
+	switch( date.tm_wday )
+	{
+	case 0:
+		text = "Sun";
+		break;
+	case 1:
+		text = "Mon";
+		break;
+	case 2:
+		text = "Tue";
+		break;
+	case 3:
+		text = "Wed";
+		break;
+	case 4:
+		text = "Thu";
+		break;
+	case 5:
+		text = "Fri";
+		break;
+	default:
+		text = "Sat";
+		break;
+	}
+	text += ", ";
+	text += (char)( date.tm_mday / 10 % 10 + '0' );
+	text += (char)( date.tm_mday % 10 + '0' );
+	text += " ";
+	text += g_00889394[date.tm_mon % 12];
+	text += " ";
+	unsigned short year = date.tm_year + 1900;
+	text += (char)( year / 1000 % 10 + '0' );
+	text += (char)( year / 100 % 10 + '0' );
+	text += (char)( year / 10 % 10 + '0' );
+	text += (char)( year % 10 + '0' );
+	text += " ";
+	text += (char)( date.tm_hour / 10 % 10 + '0' );
+	text += (char)( date.tm_hour % 10 + '0' );
+	text += ":";
+	text += (char)( date.tm_min / 10 % 10 + '0' );
+	text += (char)( date.tm_min % 10 + '0' );
+	text += ":";
+	text += (char)( date.tm_sec / 10 % 10 + '0' );
+	text += (char)( date.tm_sec % 10 + '0' );
+	text += " GMT";
+	return text;
+}
