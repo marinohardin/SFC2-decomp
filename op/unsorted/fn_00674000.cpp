@@ -227,6 +227,14 @@ void tMainStage::fn_006749a0( long arg1 )
 	}
 }
 
+// HYPOTHESIS: a free function; no caller is known.
+// FUNCTION: STARFLEETOP 0x006749f0
+void __stdcall fn_006749f0( tObjBase *object )
+{
+	if ( object )
+		object->fn_0067cee0();
+}
+
 // FUNCTION: STARFLEETOP 0x00674a00
 void tMainStage::fn_00674a00( tVisObject *object )
 {
@@ -246,6 +254,7 @@ void tMainStage::fn_00674a00( tVisObject *object )
 // HYPOTHESIS: the tree at +0x48c of the stage: the notifiees that wait for the object of an id. The
 // constructor (0x004d3b9f) sets its multi flag, and the key is compared unsigned.
 typedef std::multimap< unsigned int, tNotifiee * > fn_00674a30_map;
+template<> fn_00674a30_map::_Imp::iterator fn_00674a30_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
 typedef std::map< char, long > fn_006d40d0_map;
 
 // The original shares the iterator's _Dec (0x006d40d0) between the trees with 8-byte values.
@@ -319,4 +328,84 @@ bool fn_00674c20( tNotifiee *aNotifiee, const char *aName )
 		return true;
 	}
 	return false;
+}
+
+// The library's _Insert (<xtree>) for the tree of the waiting notifiees; the linker shares it with
+// other trees of 8-byte values (0x0061b7f0 calls it).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb1c2;
+// _Construct (0x00692790), which the original calls, has the name of the map of two longs.
+namespace std {
+template<> void _Construct( pair<const long, long>* _P, const pair<const long, long>& _V );
+}
+// FUNCTION: STARFLEETOP 0x00674d90
+template<> fn_00674a30_map::_Imp::iterator fn_00674a30_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	std::_Construct( (std::pair<const long, long> *)&_Value( _Z ), *(const std::pair<const long, long> *)&_V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return iterator( _Z );
 }

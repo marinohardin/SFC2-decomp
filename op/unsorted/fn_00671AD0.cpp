@@ -3,6 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
+// one in the later ones, as the original's 0x00671ad0 does. The stream initializer that this header
+// defines is compiled before it.
+#include <iostream>
 #include "Tiger/tstring.h"
 #include <map>
 
@@ -17,8 +21,6 @@ typedef std::map<tString, int, less_ss> fn_00c68b98_map;
 // MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
 template<> fn_00c68b98_map::_Imp::_Nodeptr fn_00c68b98_map::_Imp::_Lbound( const tString& _Kv ) const;
 
-// HYPOTHESIS: 91.79%; only the two returns differ. The original shares one epilogue between them,
-// the rebuilt one writes it out twice.
 // FUNCTION: STARFLEETOP 0x00671ad0
 bool tConnectManager::fn_00671ad0( tNotifiee *aNotifiee, const char *aName )
 {

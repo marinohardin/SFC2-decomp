@@ -11,7 +11,10 @@
 #include "unsorted/tSeqScene.h"
 #include "unsorted/c_00c692fc_Object.h"
 #include "unsorted/tMPEGPart.h"
+#include "unsorted/tBrowser.h"
+#include <string.h>
 
+void fn_0068b8a0( void *value, const char *page, tBrowser *browser );
 void fn_00676a00( unsigned short* p );
 int fn_00675ec0( const tString& name );
 
@@ -99,6 +102,51 @@ tSeqScene* fn_0067f7a0( const char* name )
 		}
 	}
 	return 0;
+}
+
+// Opens a file by its extension: a page goes to the browser given, an MPEG file replaces the
+// object at 0x00c692fc, which takes the frame's rectangle and is returned.
+// HYPOTHESIS: the last two parameters are the addresses of three words each; 0 means three zeros.
+// FUNCTION: STARFLEETOP 0x0067f830
+c_00c692fc_Object *fn_0067f830( tVisObject *object, const char *name, tVisObject *frame, const int *a, const int *b )
+{
+	c_00c692fc_Object *result = 0;
+	int none[3] = { 0, 0, 0 };
+	if ( !a )
+		a = none;
+	if ( !b )
+		b = none;
+
+	const char *extension = strchr( name, '.' );
+	if ( !extension )
+		return 0;
+	extension++;
+
+	if ( strcmp( extension, "htm" ) == 0 || strcmp( extension, "html" ) == 0 )
+	{
+		fn_0068b8a0( object, name, dynamic_cast< tBrowser * >( frame ) );
+	}
+	else if ( strcmp( extension, "snd" ) == 0 )
+	{
+	}
+	else if ( strcmp( extension, "mpg" ) == 0 || strcmp( extension, "mpeg" ) == 0
+		|| strcmp( extension, "mp2" ) == 0 || strcmp( extension, "mpa" ) == 0 )
+	{
+		tRect area( 0x70, 0x3c, 0x1b0, 0x12c );
+		if ( frame )
+			area = frame->field_34;
+		if ( g_00c692fc )
+			BindPart( tMPEGPart )->vfunction7( g_00c692fc );
+		tString file( name );
+		g_00c692fc = BindPart( tMPEGPart )->vfunction6( file );
+		if ( g_00c692fc )
+		{
+			g_00c692fc->vfunction2( area );
+			g_00c692fc->vfunction3( a, b );
+		}
+		result = g_00c692fc;
+	}
+	return result;
 }
 
 // For a name with an MPEG extension, hands the object at 0x00c692fc to the part and

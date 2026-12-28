@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TDEBUGPART_OWN_UNIT	// MATCH-ONLY: for 0x0062a9e0
 #include "Tiger/tsay.h"
 
 // MATCH-ONLY: the original calls the destructor out of line, so the inline one is not expanded here.

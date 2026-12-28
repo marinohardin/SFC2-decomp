@@ -13,9 +13,13 @@
 class fn_00612a20_class
 {
 public:
-	// Expanded in 0x006111e0 and 0x00615520, the places that use it; defined below.
+	// Expanded in 0x006111e0, 0x00615520, 0x0061a6f0 and 0x0061b050, the places that use it; defined below.
 	fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
 		int a, int b, int c, bool d, GUID guid, long e, long f, const char* data );
+#ifdef fn_00612a20_class_DEFAULT_CONSTRUCTOR
+	// Expanded in 0x0061b050 only; defined below for the unit that sets the switch.
+	fn_00612a20_class();
+#endif
 	virtual ~fn_00612a20_class();
 
 	char				m08[6];	// the class is aligned to 8, so that the vtable pointer takes 8 bytes
@@ -32,9 +36,11 @@ public:
 };
 
 #ifdef fn_00612a20_class_CONSTRUCTOR
-// MATCH-ONLY: for the units that expand the constructor (0x006111e0, 0x00615520), which define this
-// switch and fn_00432c88_Object_INLINE_TWIN above the include.
+// MATCH-ONLY: for the units that expand the constructor (0x006111e0, 0x00615520, 0x0061a6f0,
+// 0x0061b050), which define this switch and fn_00432c88_Object_INLINE_TWIN above the include.
+#include <string.h>
 #include "unsorted/Integer.h"
+
 inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
 	int a, int b, int c, bool d, GUID guid, long e, long f, const char* data )
 	: m24( fn_kInlineTwin )
@@ -55,9 +61,25 @@ inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f
 }
 #endif
 
+#ifdef fn_00612a20_class_DEFAULT_CONSTRUCTOR
+inline fn_00612a20_class::fn_00612a20_class()
+	: m24( fn_kInlineTwin )
+{
+	m38 = 0;
+	m10.fn_0060f810( 0 );
+	m40.fn_0060f810( 0 );
+	m4c = 0;
+	m50 = 0;
+	m1c = 0;
+	m20 = false;
+	m54 = 0;
+	m58 = 0;
+}
+#endif
+
 #ifdef fn_00612a20_class_INLINE_DESTRUCTOR
-// MATCH-ONLY: for the unit that expands the destructor (0x00615520) and the one that holds its
-// out-of-line copy; the others only call it.
+// MATCH-ONLY: for the units that expand the destructor (0x00615520, 0x0061a6f0, 0x0061b050) and the
+// one that holds its out-of-line copy; the others only call it.
 // FUNCTION: STARFLEETOP 0x00612a20
 __forceinline fn_00612a20_class::~fn_00612a20_class() {}
 #endif
