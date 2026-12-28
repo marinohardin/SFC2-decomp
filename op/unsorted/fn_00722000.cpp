@@ -400,6 +400,27 @@ inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlocke
 
 template class tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >;
 
+// The smart pointer's constructor from a plain pointer (SmartPtr.h).
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x007227b0
+template<>
+inline tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject ) :
+	fObject( const_cast< tLanguageTag* >( pObject ) )
+{
+	if( fObject )
+	{
+		fObject->AddRef();
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the constructor above.
+#pragma inline_depth(0)
+void fn_007227b0_use( void* memory, const tLanguageTag* pObject )
+{
+	new( memory ) tConstSmartPtr<tLanguageTag>( pObject );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

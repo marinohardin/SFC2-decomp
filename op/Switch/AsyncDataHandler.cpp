@@ -13,6 +13,7 @@ inline T& tAccessPointer<T, Guard>::operator*()
 }
 
 #include "unsorted/tObject_007197c0.h"
+#include "unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.h"
 
 
 
@@ -23,11 +24,14 @@ inline T& tAccessPointer<T, Guard>::operator*()
 
 
 
+// The compiler's implicit copy constructor of the class's exception.
+// FUNCTION: STARFLEETOP 0x0071af70 ??0tAsyncDataHandlerExcpetion@tImpl@tAsyncDataHandler@nSwitch@@QAE@ABV0123@@Z
 
-
-
-
-
+// MATCH-ONLY: never called; makes VC6 emit the copy constructor above.
+void fn_0071af70_use( const nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion& source )
+{
+	throw source;
+}
 
 // FUNCTION: STARFLEETOP 0x0071afa0
 void nSwitch::tAsyncDataHandler::tImpl::fn_0071afa0( nSwitch::tObject_007197c0* procedure )
