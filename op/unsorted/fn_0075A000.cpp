@@ -201,3 +201,54 @@ unsigned short fn_0075aaa8(FILE* stream)
 	fn_0073aa41(stream);
 	return result;
 }
+
+int fn_0073c52d(FILE* stream);
+int fn_00736a59(int ch, FILE* stream);
+int fn_00746e39(unsigned short* dest, const char* src, size_t size);
+unsigned int fn_0075ad13(FILE* stream);
+
+// HYPOTHESIS: a missing trail byte pushes the lead byte back.
+// A conversion error instead sets the illegal-sequence error.
+// FUNCTION: STARFLEETOP 0x0075aacb
+unsigned short fn_0075aacb(FILE* stream)
+{
+	if (!(stream->_flag & 0x40) &&
+		((stream->_file != -1 ? g_00c81a20[stream->_file >> 5] +
+			(stream->_file & 31) * 36 : g_0088f5c0)[4] & 0x80))
+	{
+		unsigned short value;
+		char bytes[4];
+		int n = 1;
+		int ch = --stream->_cnt >= 0 ? (unsigned char)*stream->_ptr++ : fn_0073c52d(stream);
+		if (ch == EOF)
+			return 0xffff;
+		bytes[0] = (char)ch;
+		if (g_0088ebd0[(unsigned char)bytes[0]] & 0x8000)
+		{
+			ch = --stream->_cnt >= 0 ? (unsigned char)*stream->_ptr++ : fn_0073c52d(stream);
+			if (ch == EOF)
+			{
+				fn_00736a59(bytes[0], stream);
+				return 0xffff;
+			}
+			bytes[1] = (char)ch;
+			n = 2;
+		}
+		if (fn_00746e39(&value, bytes, n) == -1)
+		{
+			errno = EILSEQ;
+			return 0xffff;
+		}
+		return value;
+	}
+	else
+	{
+		if ((stream->_cnt -= 2) >= 0)
+		{
+			unsigned short value = *(unsigned short*)stream->_ptr;
+			stream->_ptr += 2;
+			return value;
+		}
+		return fn_0075ad13(stream);
+	}
+}
