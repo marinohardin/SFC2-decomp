@@ -13,7 +13,7 @@
 class fn_00612a20_class
 {
 public:
-	// Expanded in 0x006111e0, the one place that uses it; defined there.
+	// Expanded in 0x006111e0 and 0x0061a6f0; defined below for the units that set the switch.
 	fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
 		int a, int b, int c, bool d, GUID guid, long e, long f, const char* data );
 	virtual ~fn_00612a20_class();
@@ -30,5 +30,37 @@ public:
 	long				m54;
 	long				m58;
 };
+
+#ifdef fn_00612a20_class_CONSTRUCTOR
+#include <string.h>
+#include "unsorted/Integer.h"
+
+inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
+	int a, int b, int c, bool d, GUID guid, long e, long f, const char* data )
+	: m24( fn_kInlineTwin )
+{
+	if ( data )
+		memcpy( m08, data, sizeof( m08 ) );
+	m38 = id;
+	// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+	*(CryptoPP::Integer*)&m10 = *(const CryptoPP::Integer*)&name;
+	*(CryptoPP::Integer*)&m40 = *(const CryptoPP::Integer*)&other;
+	m4c = a;
+	m50 = b;
+	m1c = c;
+	m20 = d;
+	m24.m_0 = guid;
+	m54 = e;
+	m58 = f;
+}
+#endif
+
+// MATCH-ONLY: the original expands the destructor (0x00612a20) in 0x0061a6f0; a unit that expands
+// it defines fn_00612a20_class_INLINE_DESTRUCTOR.
+#ifdef fn_00612a20_class_INLINE_DESTRUCTOR
+inline fn_00612a20_class::~fn_00612a20_class()
+{
+}
+#endif
 
 #endif	// fn_00612a20_class_h
