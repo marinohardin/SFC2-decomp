@@ -54,11 +54,6 @@
 
 
 
-
-
-
-
-
 // FUNCTION: STARFLEETOP 0x004961be
 tString tEntityConnector::fn_004961be(long val)
 {
@@ -72,6 +67,11 @@ int tEntityConnector::fn_00496214( tString s )
 	return atoi(s.mCharStr());
 }
 
+// HYPOTHESIS: the original steps the item (ebx) after the store, this source before the call.
+// Tried: an indexed for loop (with and without a local for the record), `*value++` with an
+// indexed item, both pointers stepped in the for header or after the store in this do loop. Each
+// gives an ebp frame with the counter on the stack (79 bytes), where the original has the
+// counter in ebp and no frame.
 // FUNCTION: STARFLEETOP 0x00496253
 void tEntityConnector::fn_00496253()
 {
