@@ -235,3 +235,115 @@ FILE* fn_0073e47a()
 	fn_0073b191(2);
 	return stream;
 }
+
+#include <string.h>
+
+// HYPOTHESIS: the table at 0x0088f2b0 has a 12-byte stride. The first
+// word addresses a category name, the second its locale string, and
+// the final word the initializer called at 0x0073e859.
+struct fn_0073e788_Category
+{
+	const char* field_0;
+	char* field_4;
+	int (__cdecl *field_8)();
+};
+
+extern fn_0073e788_Category g_0088f2b0[];
+extern int g_00c81d48;
+extern volatile long g_00c81d4c;
+char* fn_007484d0(const char* text, const char* delimiters);
+char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int* page, int category);
+char* fn_0073e788(int category, const char* spec);
+char* fn_0073e8a3();
+
+// HYPOTHESIS: a category of zero selects the whole locale. A malformed
+// LC_* list unlocks early. Successful list changes query the collector.
+// FUNCTION: STARFLEETOP 0x0073e542
+char* fn_0073e542(int category, const char* spec)
+{
+	if (category < 0 || category > 5)
+		return 0;
+	fn_0073b130(19);
+	++g_00c81d48;
+	while (g_00c81d4c)
+		Sleep(1);
+	char* result;
+	if (category)
+		result = spec ? fn_0073e788(category, spec) : g_0088f2b0[category].field_4;
+	else
+	{
+		char name[132];
+		int complete = 1;
+		int count = 0;
+		if (spec)
+		{
+			if (spec[0] == 'L' && spec[1] == 'C' && spec[2] == '_')
+			{
+				const char* cursor = spec;
+				do
+				{
+					char* value = fn_007484d0(cursor, "=;");
+					size_t namelen;
+					if (!value || !(namelen = value - cursor) || *value == ';')
+					{
+						fn_0073b191(19);
+						--g_00c81d48;
+						return 0;
+					}
+					int i;
+					for (i = 1; i <= 5; ++i)
+						if (!strncmp(g_0088f2b0[i].field_0, cursor, namelen) &&
+							namelen == strlen(g_0088f2b0[i].field_0))
+							break;
+					++value;
+					size_t length = strcspn(value, ";");
+					if (!length && *value != ';')
+					{
+						fn_0073b191(19);
+						--g_00c81d48;
+						return 0;
+					}
+					if (i <= 5)
+					{
+						strncpy(name, value, length);
+						name[length] = 0;
+						if (fn_0073e788(i, name))
+							++count;
+					}
+					cursor = value + length;
+				} while (*cursor && *++cursor);
+				if (!count)
+					result = 0;
+				else
+					result = fn_0073e8a3();
+			}
+			else if ((result = fn_0073e95c(spec, name, 0, 0, 0)) != 0)
+			{
+				for (int i = 0; i <= 5; ++i)
+				{
+					if (!i)
+						continue;
+					if (!strcmp(name, g_0088f2b0[i].field_4) || fn_0073e788(i, name))
+						++count;
+					else
+						complete = 0;
+				}
+				if (complete)
+				{
+					result = fn_0073e8a3();
+					free(g_0088f2b0[0].field_4);
+					g_0088f2b0[0].field_4 = 0;
+				}
+				else if (!count)
+					result = 0;
+				else
+					result = fn_0073e8a3();
+			}
+		}
+		else
+			result = fn_0073e8a3();
+	}
+	fn_0073b191(19);
+	--g_00c81d48;
+	return result;
+}
