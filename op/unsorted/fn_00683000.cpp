@@ -35,6 +35,10 @@ typedef std::map< tString, int, less_ss > fn_00683b30_shared;
 
 // MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
 template<> fn_00683b30_map::_Imp::_Pairib fn_00683b30_map::_Imp::insert( const value_type& _V );	// 0x00683ef0
+namespace std
+{
+template<> void _Construct( std::pair< const tString, fn_00683b30_factory >* _P, const std::pair< const tString, fn_00683b30_factory >& _V );	// 0x00684890
+}
 
 // Files a control factory under a name; false when the name is taken.
 // MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
@@ -254,11 +258,12 @@ struct fn_00683590_access : public fn_006373b0_tree
 	void	rotateRight( _Nodeptr _X ) { ( (fn_00683590_rotate*)this )->right( _X ); }
 	// MATCH-ONLY: made public for a tree of the same shape with another mapped type.
 	using fn_006373b0_tree::_Insert;
-	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+	// The last argument only gives the pair whose _Construct the map has a copy of.
+	template<class _Pair> iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V, const _Pair* )
 	{
 		_Nodeptr _Z = _Buynode( _Y, _Red );
 		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-		_Consval( &_Value( _Z ), _V );
+		std::_Construct( (_Pair*)&_Value( _Z ), *(const _Pair*)&_V );
 		++_Size;
 		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
 		{
@@ -346,7 +351,7 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 	else if ( _P == begin() )
 	{
 		if ( key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
-			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V ) );
+			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const value_type*)0 ) );
 	}
 	else if ( _P == end() )
 	{
@@ -549,7 +554,7 @@ template<> fn_00683b30_map::_Imp::_Pairib fn_00683b30_map::_Imp::insert( const v
 		_X = _Ans ? _Left( _X ) : _Right( _X );
 	}
 	if ( _Multi )
-		return ( _Pairib( *(iterator*)&( (fn_00683590_access*)this )->insertNode( (fn_00683590_access::_Nodeptr)_X, (fn_00683590_access::_Nodeptr)_Y, *(const fn_00683590_access::value_type*)&_V ), true ) );
+		return ( _Pairib( *(iterator*)&( (fn_00683590_access*)this )->insertNode( (fn_00683590_access::_Nodeptr)_X, (fn_00683590_access::_Nodeptr)_Y, *(const fn_00683590_access::value_type*)&_V, (const value_type*)0 ), true ) );
 	iterator _P = iterator( _Y );
 	if ( !_Ans )
 		;
