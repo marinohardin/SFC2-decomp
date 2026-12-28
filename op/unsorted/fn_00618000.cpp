@@ -75,17 +75,17 @@ long fn_006181d0_owner::fn_006181d0( const fn_0060f640_str& name )
 // HYPOTHESIS: the thread procedure 0x006182b0 starts with its this.
 unsigned long __stdcall fn_0061a550( void* pArg );
 
-// HYPOTHESIS: the owner is not known: two events and the thread started with this.
-class fn_006182b0_owner
-{
-public:
-	void fn_006182b0();
-	void fn_00618320();
-	char fPad[0x15c];
-	HANDLE f15c;
-	HANDLE f160;
-	HANDLE f164;
-};
+#include "unsorted/fn_006182b0_owner.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006182b0
 void fn_006182b0_owner::fn_006182b0()

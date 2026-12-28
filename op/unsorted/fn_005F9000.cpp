@@ -17,11 +17,14 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_00403d05_String.h"
 #include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_0042cfaf_string.h"
 #include "unsorted/fn_0046180d_Vector.h"
+#include "unsorted/fn_004d2b75_map.h"
 #include "unsorted/fn_00556ae8_tree.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005c8eb0_owner.h"
+#include "unsorted/fn_005c95e7_str.h"
 #include "unsorted/fn_005f745f_object.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tMetaClientChatCtlrC.h"
@@ -187,6 +190,9 @@ const std::string* FUN_005fba75( const std::pair<const std::string*, const std::
 template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::operator[]( const int& _Kv );
 #include "unsorted/fn_005fb3df_tree.h"	// what the insert the map emits here calls
 
+std::string fn_0042d100( const std::string& a1 );
+std::string fn_005d11f8( const std::string& text );
+
 // The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 template<> std::string std::stringstream::str() const;
@@ -215,6 +221,58 @@ unsigned long __stdcall fn_005f90e9( const std::string& name )
 	unsigned long result = crc.UpdateCRC( tCRC32::kDefaultSeed, buffer, name.size() );
 	delete[] buffer;
 	return result;
+}
+
+// Whether the client may enter the channel named: it must be one of the channels, and its first
+// word either no known name or the one of the client's own empire.
+// HYPOTHESIS: the owner is tMetaClientChatCtlrC, whose channels are at +0x58, the string at +0x68
+// and the map from a lower-case name to a number at +0x100.
+// MATCH-ONLY: the casts name the folded and placeholder members by the classes they are claimed on.
+// The goto puts the first return's cleanup where the original has it. Two plain returns, an else
+// if, a flag and a loop all put that cleanup after the second test instead.
+// HYPOTHESIS: not exact. The instructions are the original's, but its epilogue is after the last
+// return; here it follows the first one.
+// FUNCTION: STARFLEETOP 0x005f916d
+bool fn_005fa6cb_owner::fn_005f916d(const std::string & a1)
+{
+	tOptex::tGuard guard( &m_16c );
+
+	{
+		typedef std::map< std::string, int > tMap;
+
+		fn_0042cfaf_string text( (const fn_0042cfaf_string&)fn_0042d100( *(std::string*)( pad00 + 0x68 ) ) );
+		std::string name = ( (fn_005c95e7_str&)text ).fn_0042d171( a1 );
+		fn_004d2b75_map::fn_iterator it = ( (fn_004d2b75_map*)( pad00 + 0x100 ) )->fn_005d0e94( fn_005d11f8( name ) );
+
+		std::vector< tChatChannel >& channels = *(std::vector< tChatChannel >*)( pad00 + 0x58 );
+		std::vector< tChatChannel >::iterator channel = channels.begin();
+		for( ; channel != channels.end(); ++channel )
+		{
+			if( fn_005d11f8( *(const std::string*)( (c_00427db2*)channel )->fn_0055e60f() ) == fn_005d11f8( "#" + a1 ) )
+			{
+				break;
+			}
+		}
+		bool result;
+		if( channel == channels.end() )
+		{
+			result = false;
+		}
+		else
+		{
+			result = (tMap::iterator&)it == ( (tMap*)( pad00 + 0x100 ) )->end()
+				|| ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa2b() == ( *(tMap::iterator&)it ).second;
+			if( !result )
+			{
+				goto refused;
+			}
+		}
+		return result;
+	}
+
+refused:
+	guard.Leave();
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005f935d

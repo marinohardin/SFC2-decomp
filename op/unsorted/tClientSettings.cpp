@@ -22,3 +22,8 @@ tClientSettings* tClientSettings::scalar_deleting_destructor( unsigned char flag
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x00607359
+tClientSettings::~tClientSettings()
+{
+}

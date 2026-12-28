@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_0060b3f4_Object.h"
+#include "unsorted/fn_006f2560_object.h"
+
+extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c3a698;
@@ -15,6 +18,37 @@ public:
 	void fn_0060b3be();
 };
 
+// HYPOTHESIS: the atexit registrations of two globals; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0060b398
+void fn_0060b398()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0060b3a4
+void fn_0060b3a4()
+{
+	atexit(fn_004bd431);
+}
+
+#include "unsorted/tPanelMgr.h"
+
+// MATCH-ONLY: the element's first slot, called through a view; its class is not known.
+class fn_0060b3b0_slots
+{
+public:
+	virtual void vfunction1();
+};
+
+// HYPOTHESIS: forwards to the element's first virtual function.
+// FUNCTION: STARFLEETOP 0x0060b3b0
+void fn_0060b3b0_element::fn_0060b3b0()
+{
+	((fn_0060b3b0_slots*)this)->vfunction1();
+}
+
 // FUNCTION: STARFLEETOP 0x0060b3be
 void fn_0060b3be_owner::fn_0060b3be()
 {
@@ -22,11 +56,13 @@ void fn_0060b3be_owner::fn_0060b3be()
 	g_00c3a69c = 0;
 }
 
-// HYPOTHESIS: an unnamed class; only its destructor at 0x0060b464 is used here.
+// HYPOTHESIS: an unnamed class that owns the object its destructor (0x0060b464) ends and frees.
 class fn_0060b464_object
 {
 public:
 	~fn_0060b464_object();
+
+	fn_006f2560_object* m_00;
 };
 
 // HYPOTHESIS: the layout and body of fn_005ef80b_holder (0x005ef80b), those of std::auto_ptr.
@@ -57,6 +93,23 @@ fn_0060b3f4_Object* fn_0060b3f4()
 		((fn_0060b529_holder*)&g_00c3a698)->fn_0060b4df(
 			fn_0060b529_holder((fn_0060b464_object*)new fn_0060b3f4_Object));
 	return (fn_0060b3f4_Object*)g_00c3a69c;
+}
+
+// FUNCTION: STARFLEETOP 0x0060b45e
+fn_0060b3f4_Object::fn_0060b3f4_Object()
+	: field_00(0)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0060b464
+fn_0060b464_object::~fn_0060b464_object()
+{
+	fn_006f2560_object* object = m_00;
+	if (object != 0)
+	{
+		object->fn_006f2560();
+		operator delete(object);
+	}
 }
 
 // Creates the owned object on first use.

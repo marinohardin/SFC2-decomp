@@ -18,6 +18,15 @@ class tHelpTopic : public tHelpItem
 {
 public:
 	tHelpTopic( const std::string& param_1, const std::string& param_2 );	// 0x00604e68
+#ifdef THELPTOPIC_EXPANDED_CONSTRUCTOR
+	// MATCH-ONLY: the constructor above as 0x0060497b expands it, while tLiveHelpTopic's in the same
+	// unit calls it. The third parameter, unused, only tells the two apart.
+	__forceinline tHelpTopic( const std::string& param_1, const std::string& param_2, int ) :
+		field_04( param_1 ),
+		field_14( param_2 )
+	{
+	}
+#endif
 	virtual int vfunction1();	// 0x00402fa5, a shared body: returns 0
 
 	// HYPOTHESIS: public, since 0x0060556c passes the address of +0x4 on.

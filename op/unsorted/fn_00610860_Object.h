@@ -3,12 +3,13 @@
 #ifndef fn_00610860_Object_h
 #define fn_00610860_Object_h 1
 
-// HYPOTHESIS: the object at +0xbc; only its slot 3 is known, which takes a message number.
+// HYPOTHESIS: the object at +0xbc; only two slots are known: 3 takes a message number, and 1 a
+// message number and the message's data (0x00615520).
 class fn_00610860_Object
 {
 public:
 	virtual void v0();
-	virtual void v1();
+	virtual void v1( int message, void* data );
 	virtual void v2();
 	virtual void v3( int message );
 };

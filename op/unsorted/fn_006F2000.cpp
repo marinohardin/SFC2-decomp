@@ -61,16 +61,16 @@ public:
 	virtual ~fn_006f2630_object();
 };
 
-// HYPOTHESIS: the owner of the thread object; 0x006f25c0 is taken to be its member too.
-class fn_006f2560_object
-{
-public:
-	void fn_006f2560();
-	void fn_006f25c0( unsigned long milliseconds );
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_006f2560_object.h"
 
-	fn_006f2630_object* field_0;
-	bool field_4;
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a holder with an ownership flag at +0x00, as fn_00607364_holder; the object it deletes has
 // two virtual functions before its destructor. The names are unknown.

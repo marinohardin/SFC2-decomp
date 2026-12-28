@@ -6,6 +6,13 @@
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/fn_0060a5d6_owner.h"
 #include "unsorted/tCurrentTime.h"
+#include "unsorted/tCompassRose.h"
+
+// FUNCTION: STARFLEETOP 0x006076f0
+long tCompassRose::vfunction2()
+{
+	return 800;
+}
 
 // HYPOTHESIS: its class is not known; it takes no argument and does not use this.
 class fn_006076f6_owner

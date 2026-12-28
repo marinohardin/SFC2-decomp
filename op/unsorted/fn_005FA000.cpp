@@ -251,6 +251,31 @@ void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& valu
 	guard.Leave();
 }
 
+// MATCH-ONLY: 0x005f90e9 is claimed as a free __stdcall function that does not read ecx; the bytes
+// here load the controller into ecx, so the original called a member. The cast keeps the claimed
+// name: __fastcall takes the controller in ecx, and a structure is always passed on the stack.
+unsigned long __stdcall fn_005f90e9( const std::string& name );
+struct fn_005f90e9_name
+{
+	const std::string*	field_0;
+};
+typedef unsigned long (__fastcall *fn_005f90e9_call)( tMetaClientChatCtlrC*, fn_005f90e9_name );
+
+// Claimed in unsorted/fn_0053F000.cpp (0x0053f34e).
+template<> std::ostream& std::ostream::operator<<( unsigned long _X );
+
+// Stores a name, and the text of its checksum behind it.
+// FUNCTION: STARFLEETOP 0x005fa5a8
+void tMetaClientChatCtlrC::fn_005fa5a8( const std::string& name )
+{
+	field_68 = name;
+
+	std::stringstream stream;
+	fn_005f90e9_name argument = { &field_68 };
+	stream << ( (fn_005f90e9_call)fn_005f90e9 )( this, argument );
+	field_78 = stream.str();
+}
+
 // FUNCTION: STARFLEETOP 0x005fa649
 void tMetaClientChatCtlrC::fn_005fa649( bool value )
 {
@@ -269,15 +294,15 @@ void tMetaClientChatCtlrC::fn_005fa649( bool value )
 	fn_005fa117( text );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005fa6c4_owner
-{
-public:
-	char fn_005fa6c4();
+#include "unsorted/fn_005fa6c4_owner.h"
+// The class is in unsorted/fn_005fa6c4_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0xfc];
-	char	m_fc;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fa6c4
 char fn_005fa6c4_owner::fn_005fa6c4()

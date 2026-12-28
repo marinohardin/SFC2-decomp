@@ -174,6 +174,39 @@ void tMetaClientSupplyDockPanel::fn_005f5462( nSwitch::tAsyncProcedure** procedu
 
 // HYPOTHESIS: the name pointer at 0x00878970, initially pointing to "Spacedock".
 extern const char* g_00878970;
+// HYPOTHESIS: the name pointer beside it, the radio group's name.
+extern const char* g_00878974;
+
+#include <sstream>
+#include "unsorted/fn_00487f9d_owner.h"
+#include "unsorted/fn_004d2797_owner.h"
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_005f58f4_object.h"
+#include "unsorted/fn_005f6799_owner.h"
+#include "unsorted/tSupplyDockShipInfo.h"
+
+// HYPOTHESIS: control names in writable data, as in tState_Namespace_SupplyDock__tState_SupplyDock.cpp.
+extern char g_0084bb04[];
+extern char g_0084bafc[];
+extern char g_0084baf4[];
+extern char g_0084badc[];
+
+fn_0060810e_entry* fn_00607dce();
+
+// MATCH-ONLY: the casts name each callee by the class it is claimed with.
+// FUNCTION: STARFLEETOP 0x005f54c6
+void tMetaClientSupplyDockPanel::fn_slot18( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	( (fn_004d2797_owner*)&field_d8 )->fn_004d2797( 0x11000, g_0084bb04, 0 );
+	( (fn_004d27fa_owner*)&field_d8 )->fn_004d27fa( g_0084badc );
+	( (fn_004d2797_owner*)&field_d8 )->fn_004d2797( 0x11001, g_0084bafc, 0 );
+	( (fn_004d2797_owner*)&field_d8 )->fn_004d2797( 0x11002, g_0084baf4, 0 );
+	fn_004d31ed( g_00878970, 1, fn_00607dce(), fn_slot17(), fn_slot16() );
+	fn_004d3564( g_00878970, g_00878974, field_168 );
+	( (fn_005f6799_owner*)this )->fn_005f6799();
+	guard.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x005f5594
 void tMetaClientSupplyDockPanel::fn_slot19( void )
@@ -183,4 +216,90 @@ void tMetaClientSupplyDockPanel::fn_slot19( void )
 	fn_004d32c4( g_00878970 );
 	fn_00607d61()->fn_0060a672();
 	guard.Leave();
+}
+
+// Handles a message of the panel's controls; the eight words are the message, whose first is its id.
+// MATCH-ONLY: the casts name each callee by the class it is claimed with.
+// FUNCTION: STARFLEETOP 0x005f55f4
+void tMetaClientSupplyDockPanel::fn_slot14( long id, long, long, long, long, long, long, long )
+{
+	tOptex::tGuard guard( &field_b8 );
+	switch( id )
+	{
+	case 0x100:
+		break;
+	case 0x11002:
+		fn_005f6364();
+		break;
+	case 0x11001:
+		if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
+			field_144[field_148]->fn_00487cb9();
+		break;
+	case 0x11000:
+		if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
+			field_168 = field_144[field_148]->fn_00487de4( fn_004d3551( (long)g_00878970, (long)g_00878974 ) - 1 );
+		break;
+	case 0x11004:
+	case 0x11005:
+	case 0x11006:
+		( (fn_005f58f4_object*)this )->fn_005f59f7( id - 0x11004 );
+		break;
+	case 0x1100d:
+	case 0x1100e:
+	case 0x1100f:
+		( (fn_005f58f4_object*)this )->fn_005f59f7( id - 0x1100d );
+		fn_005f61db();
+		break;
+	case 0x1100a:
+	case 0x1100b:
+	case 0x1100c:
+		( (fn_005f58f4_object*)this )->fn_005f59f7( id - 0x1100a );
+		fn_005f6055();
+		break;
+	case 0x11007:
+	case 0x11008:
+	case 0x11009:
+		( (fn_005f58f4_object*)this )->fn_005f59f7( id - 0x11007 );
+		break;
+	default:
+		if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
+			( (fn_00487f9d_owner*)field_144[field_148] )->fn_00487f9d( (int)&id );
+		break;
+	}
+	if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
+	{
+		std::stringstream stream;
+		long cost = field_144[field_148]->fn_00487cd1();
+
+		stream << cost;
+		if( cost > ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aaab() )
+			stream << " !";
+		( (fn_004d27fa_owner*)&field_d8 )->fn_004d288f( g_0084badc )->fn_004d2573( stream.str() );
+	}
+	guard.Leave();
+}
+
+#include "unsorted/fn_005580fe_Container.h"
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as above.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// Calls 0x005f5b18 when the flag at +0x1b4 asks for it or the container at +0x150 is empty.
+// HYPOTHESIS: the flag's type, a bool, and the container's count at +0x10.
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709), operator* (0x00604259) and Done
+// (0x005f4352) by their one symbol.
+// FUNCTION: STARFLEETOP 0x005f5848
+void tMetaClientSupplyDockPanel::fn_slot15( void )
+{
+	tSingleAccessWrapper< std::vector< int > >::iPtr changed = ( (tSingleAccessWrapper< std::vector< int > >&)field_1b4 ).Lock();
+	if( (bool&)*(tAccessPointer< int, int >&)changed
+		|| ( (fn_005580fe_Container&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)field_150 ).Lock() ).field_10 == 0 )
+	{
+		(bool&)*(tAccessPointer< int, int >&)changed = false;
+		fn_005f5b18();
+	}
+	( (tAccessPointer_0060422e&)changed ).Done();
 }

@@ -150,6 +150,106 @@ template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std:
 	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
 }
 
+#include <sstream>
+#include "Tiger/tstring.h"
+#include "unsorted/tObject_0090b730.h"
+
+void fn_004d33d4( long arg1, tString arg2 );
+// Defined in unsorted/fn_004D2000.cpp; no header declares it.
+int __stdcall fn_004d269b( int a, int b, char c );
+
+// Declared only: the original calls the game's copies (0x0041a2f0, 0x00461164, 0x0042d292,
+// 0x005ed7ac, 0x00604259), and 0x005f3b8e, defined below.
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X );
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
+template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
+template<> const char* std::string::c_str() const;
+template<> std::vector<nDatabase::tID>::reference std::vector<nDatabase::tID>::at( size_type _P );
+template<> int& tAccessPointer< int, int >::operator*();
+
+// HYPOTHESIS: for each of the four bid buttons, the kind of bid it places, the text of its label
+// and the name 0x004d269b switches it by.
+extern int g_00877fac[4];
+extern const char* g_00877fbc[4];
+extern const char* g_00877fcc[4];
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
+// stream's `vbase destructor' (0x00401fd2) is expanded, as in the original; what used that budget
+// is not recovered.
+inline int fn_005f34de_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// Sets the texts of the bid buttons (or, outside state 5, only the one that buys) for the selected
+// ship, and switches on those the character can pay for.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) by its one symbol and the map's
+// operator[] by the class it is claimed with.
+// FUNCTION: STARFLEETOP 0x005f34de
+void tMetaClientShipPanel::fn_005f34de()
+{
+	// MATCH-ONLY: 0x004d269b ignores the object the original loads into ecx for it, and is
+	// claimed as a plain function.
+	union { int ( __stdcall *plain )( int, int, char ); int ( fn_004d2636_object::*member )( int, int, char ); } enable;
+	enable.plain = ::fn_004d269b;
+
+	tOptex::tGuard guard( &field_b8 );
+
+	bool selected = field_1c8 > -1 && field_1c8 < field_194.size();
+
+	if( gObject_0090b730.fn_0060ca4f() == 5 )
+	{
+		int i;
+		for( i = 0; i < 4; ++i )
+		{
+			fn_004d33d4( 0x11411 + i, g_00877fbc[i] );
+		}
+		for( i = 0; i < 4; ++i )
+		{
+			fn_004d33d4( 0x1140d + i, "" );
+			( field_e0.*enable.member )( field_160, (int)g_00877fcc[i], false );
+		}
+
+		if( selected )
+		{
+			nDatabase::tID shipID = field_194.at( field_1c8 );
+			tAuctionItem& item = ( (fn_00557334_map&)field_168 ).fn_00557334( shipID );
+			for( int j = 0; j < 4; ++j )
+			{
+				std::stringstream stream;
+				int32u bid = item.fn_005454c1( g_00877fac[j], ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+				int32u cost = item.fn_00545451( g_00877fac[j], ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+				bool canPay = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aaab() >= cost;
+				stream << (long)bid;
+				if( canPay )
+				{
+					stream << " (" << (long)cost << ")";
+				}
+				fn_004d33d4( 0x1140d + j, stream.str().c_str() );
+				( field_e0.*enable.member )( field_160, (int)g_00877fcc[j], canPay );
+			}
+		}
+	}
+	else
+	{
+		( field_e0.*enable.member )( field_160, (int)"BuyShip", false );
+
+		if( selected )
+		{
+			nDatabase::tID shipID = field_194.at( field_1c8 );
+			tAuctionItem& item = ( (fn_00557334_map&)field_168 ).fn_00557334( shipID );
+			int32u cost = item.fn_00545451( 0, ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+			bool canPay = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aaab() >= cost;
+			( field_e0.*enable.member )( field_160, (int)"BuyShip", canPay );
+		}
+	}
+	fn_005f34de_budget( (const int*)this ); fn_005f34de_budget( (const int*)this );
+	fn_005f34de_budget( (const int*)this ); fn_005f34de_budget( (const int*)this );
+	fn_005f34de_budget( (const int*)this ); fn_005f34de_budget( (const int*)this );
+	fn_005f34de_budget( (const int*)this ); fn_005f34de_budget( (const int*)this );
+	fn_005f34de_budget( (const int*)this ); fn_005f34de_budget( (const int*)this );
+}
+
 // Passes slot 20 whether the character's hex lists the character's number (or the character's own
 // test holds) and has a planet or a star base, and 0x0042a3f3 says no.
 // HYPOTHESIS: the map's value is an integer word, as in 0x005b8bb0.
@@ -289,6 +389,13 @@ fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterato
 	m_head->parent = m_nil, m_size = 0;
 	m_head->left = m_head, m_head->right = m_head;
 	return iterator(m_head->left);
+}
+
+// HYPOTHESIS: empties the tree; a second body beside the destructor's (0x005f3c4f).
+// FUNCTION: STARFLEETOP 0x005f3da6
+void fn_005f3c4f_tree::fn_005f3da6()
+{
+	fn_005f3d32(iterator(m_head->left), iterator(m_head));
 }
 
 // FUNCTION: STARFLEETOP 0x005f3dba

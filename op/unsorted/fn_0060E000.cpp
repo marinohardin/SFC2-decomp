@@ -3,7 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string.h>
 #include <vector>
+#include "unsorted/C_0060e11e.h"
 
 #include "Tiger/tstring.h"
 #include "unsorted/fn_0060d7c1_Object.h"
@@ -98,6 +100,21 @@ const char* fn_0060e0cf(short aIndex)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0060e11e
+C_0060e11e* fn_0060e11e()
+{
+	return (C_0060e11e*)g_00c3ac40;
+}
+
+// HYPOTHESIS: 8 is the answer when there is no current entry.
+// FUNCTION: STARFLEETOP 0x0060e124
+int fn_0060e124()
+{
+	if (g_00c3ac40)
+		return ((fn_0060d7c1_Object*)g_00c3ac40)->m_44;
+	return 8;
+}
+
 // FUNCTION: STARFLEETOP 0x0060e135
 void fn_0060e135()
 {
@@ -134,6 +151,13 @@ const char* fn_0060e219(const tString& name)
 			return ((fn_0060d7c1_Object*)g_00c3abe8[i])->m_04.c_str();
 	}
 	return 0;
+}
+
+// HYPOTHESIS: the original narrows the result in al (sbb al,al; inc al); this build uses eax.
+// FUNCTION: STARFLEETOP 0x0060e2a9
+bool fn_0060e2a9(const char* a, const char* b)
+{
+	return !stricmp(a, b);
 }
 
 // HYPOTHESIS: makes the entry the current one and loads the script library of its name.
