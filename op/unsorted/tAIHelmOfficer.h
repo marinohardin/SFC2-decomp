@@ -141,10 +141,14 @@ public:
 	bool field_0x128;             // +0x128
 	char field_0x129[0x3];        // +0x129
 	// HYPOTHESIS: timers or weights 0x005169e0 compares with 0 before it turns the ship.
+#ifdef tAIHelmOfficer_ROWS	// MATCH-ONLY: only fn_00517000.cpp indexes them as a row of four headings
+	float field_0x12c[4];         // +0x12c
+#else
 	float field_0x12c;            // +0x12c
 	float field_0x130;            // +0x130
 	float field_0x134;            // +0x134
 	float field_0x138;            // +0x138
+#endif
 	int field_0x13c;              // +0x13c
 	// HYPOTHESIS: an object 0x00515f27 asks for the ID of the entity to follow.
 	tObject_00525081 *field_0x140; // +0x140
