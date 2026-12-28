@@ -8,6 +8,7 @@
 
 #include "unsorted/tDataFactory.h"
 #include "unsorted/fn_005b56d5_owner.h"
+#include "unsorted/fn_00406003_append.h"
 
 // The names of the four data sizes (unsorted/fn_005B5000.cpp).
 extern const char* g_0086fea4[4];
