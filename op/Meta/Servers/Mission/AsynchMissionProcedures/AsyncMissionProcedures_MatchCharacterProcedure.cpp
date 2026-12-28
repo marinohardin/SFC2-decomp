@@ -1,10 +1,12 @@
 #define TMETAMAPHEXTERRAINRESPONSE_TYPED_MEMBERS	// MATCH-ONLY: see the response's header
 #define PERFORMANCECOUNTER_NO_CONSTRUCTOR_BODY	// MATCH-ONLY: see Common/Timer/PerformanceCounter.h
+#include <sstream>
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest__tResponse.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
+#include "Common/Thread/AccessPointer.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tUpdatePreparedMissionRequest.h"
@@ -15,6 +17,7 @@
 #include "unsorted/fn_0057a5f6_list.h"
 #include "unsorted/fn_00585e0e_owner.h"
 #include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
@@ -30,10 +33,116 @@
 #include "unsorted/fn_005430ad_owner.h"
 
 #include "unsorted/nAsyncMissionProcedures__tMatchCharacter.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 
 using nException::tBaseException;
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// Defined in unsorted/fn_0057BF84.cpp.
+extern std::string g_00c38778;
+
+// Defined in unsorted/fn_0053F000.cpp, unsorted/fn_00540000.cpp, unsorted/fn_0042D000.cpp and
+// unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
+template<> std::vector< tServCharacter >::~vector();
+template<> void std::vector< tServCharacter >::push_back( const tServCharacter& _X );
+template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the assignment from another smart pointer, defined here because SmartPtr.h only
+// declares it; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>& tSmartPtr<tnPtr>::operator=( const tSmartPtr<tnPtr>& copy )
+{
+	operator=( copy.Get() );
+	return *this;
+}
+
+// MATCH-ONLY: leaves no code. Its calls at the end of 0x0057c6bb change the shares of VC6's inline
+// budget, so that the stream's first `vbase destructor' (0x00401fd2) is expanded and the second
+// stays a call, as in the original; what changed that budget there is not recovered.
+inline int fn_0057c6bb_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// HYPOTHESIS: the callback for the character the database sends: gives the match up when the
+// character no longer exists, has no ships or no position, or is an AI; else makes the prefix of
+// this procedure's log lines, registers for the status changes of the player's address, keeps the
+// character and its position and asks the map for the terrain.
+// HYPOTHESIS: fn_005430ad_owner is the placeholder class unsorted/fn_00543000.cpp gives the
+// character record, and fn_0053f25c_owner is tPreparedMissions.
+// MATCH-ONLY: validate() written out, and the casts reach the folded getters under the names the
+// symbol table has (0x006fd600, 0x00719490, 0x0058c2e1, 0x00604259).
+// FUNCTION: STARFLEETOP 0x0057c6bb
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057c6bb( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	if( ( (tBaseException&)response ).tBaseException::GetFile() )
+	{
+		nLog::info << "MM (" << (int32u)( (tBaseException&)field_320.GetCharacterID() ).tBaseException::GetFile() << "): No longer exists" << nLog::report;
+		fn_0057de99();
+		return;
+	}
+
+	if( !( ( (std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->size() > 0 ) )
+	{
+		nException::tValidationFailed failed( "response.GetCharacterVector().size() > 0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_MatchCharacterProcedure.cpp", 171 );
+		failed.ReportException();
+	}
+
+	tServCharacter* character = ( (std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->begin();
+	if( ( (const std::vector< fn_005419e4_entry >&)*(tAccessPointer< int, int >&)( (fn_005430ad_owner*)character )->fn_005434f7() ).size() == 0
+		|| ( (fn_005430ad_owner*)character )->fn_005434b1().fn_0055f269() == -1
+		|| ( (fn_005430ad_owner*)character )->fn_005434b1().fn_005e8f21() == -1 )
+	{
+		nLog::info << "MM (" << (int32u)( (tBaseException&)field_320.GetCharacterID() ).tBaseException::GetFile() << "): Is somehow missing ships!" << nLog::report;
+		fn_0057de99();
+		return;
+	}
+
+	std::stringstream stream;
+	fn_00404e8a( stream << "MM (" << (int32u)( (tBaseException&)character->GetID() ).tBaseException::GetFile() << ":", ( (fn_005430ad_owner*)character )->fn_00543459() ) << "): ";
+	field_1ac = stream.str();
+
+	if( !character->fn_0054340c() )
+	{
+		fn_00404e8a( nLog::error, field_1ac ) << "Mission match was received for an AI!!" << nLog::report;
+		fn_0057de99();
+		return;
+	}
+
+	fn_00404e8a( nLog::info, field_1ac ) << "Received player info from db" << nLog::report;
+
+	field_1c0 = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38778, ( (fn_005430ad_owner*)character )->fn_005433a7() ) );
+	field_1c4 = field_1c0.Get()->fn_00717bf0( field_1bc, false );
+
+	long x = ( (fn_005430ad_owner*)character )->fn_005434b1().fn_0055f269();
+	long y = ( (fn_005430ad_owner*)character )->fn_005434b1().fn_005e8f21();
+	if( !( x != -1 && y != -1 ) )
+	{
+		nException::tValidationFailed failed( "x != -1 && y != - 1", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_MatchCharacterProcedure.cpp", 220 );
+		failed.ReportException();
+	}
+
+	field_4c = *character;
+	( (fn_0053f25c_owner&)field_320 ).fn_0053f2d6( 0 );
+	( (fn_0053f25c_owner&)field_320 ).fn_0053f2e3( x );
+	( (fn_0053f25c_owner&)field_320 ).fn_0053f2f0( y );
+	( (std::vector< tServCharacter >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f264() )->push_back( *character );
+
+	fn_00719050();
+	nStoredProcedureArguments::tMetaMapHexTerrainRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 5 ), x, y, field_320.GetCharacterID() );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 5, &request );
+	fn_0057c6bb_budget( (const int*)this );
+	fn_0057c6bb_budget( (const int*)this );
+	fn_0057c6bb_budget( (const int*)this );
+	fn_0057c6bb_budget( (const int*)this );
+}
 
 // HYPOTHESIS: the callback for the hex terrain: keeps the hex, the political tensions and the news
 // of the response, then asks the database for the characters logged on near this one.
