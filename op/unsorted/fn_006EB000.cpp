@@ -162,6 +162,71 @@ int fn_006eb310( const unsigned long* a, const unsigned long* b, int countA, int
 	return 0;
 }
 
+// Multiplies two numbers of `count` words by halves (Karatsuba): three products of half the length
+// instead of four. An odd last word is multiplied separately.
+// FUNCTION: STARFLEETOP 0x006eb380
+void fn_006eb380( unsigned long* to, unsigned long* work, const unsigned long* a, const unsigned long* b, int count, int countA, int countB )
+{
+	if( count <= 16 )
+	{
+		fn_006eb200( to, a, b, count, count );
+		return;
+	}
+	int half = count >> 1;
+	int total = count * 2;
+	const unsigned long* highA = a + half;
+	const unsigned long* highB = b + half;
+	unsigned long* upper = to + half * 2;
+	unsigned long* rest = work + count;
+	if( countB <= half )
+	{
+		memset( to, 0, total * sizeof( unsigned long ) );
+		fn_006eb380( to + half, rest, highA, b, half, half, countB );
+		fn_006eb380( work, rest, a, b, half, half, countB );
+		fn_006eb080( to, to, work, half + count, count );
+	}
+	else
+	{
+		bool negative = false;
+		if( fn_006eb310( highA, a, half, half ) > 0 )
+			fn_006eb140( to, highA, a, half, half );
+		else
+		{
+			fn_006eb140( to, a, highA, half, half );
+			negative = true;
+		}
+		if( fn_006eb310( highB, b, half, half ) > 0 )
+		{
+			fn_006eb140( upper, highB, b, half, half );
+			negative = !negative;
+		}
+		else
+			fn_006eb140( upper, b, highB, half, half );
+		fn_006eb380( work, rest, to, upper, half, half, half );
+		fn_006eb380( to, rest, a, b, half, half, half );
+		fn_006eb380( upper, rest, highA, highB, half, half, half );
+		int used = fn_006eb080( rest, to, upper, half * 2, half * 2 );
+		if( negative )
+			fn_006eb140( rest, rest, work, used, half * 2 );
+		else
+			used = fn_006eb080( rest, rest, work, used, half * 2 );
+		fn_006eb080( to + half, to + half, rest, half + count, used );
+	}
+	if( count & 1 )
+	{
+		if( b[count - 1] != 0 )
+		{
+			fn_006eb2b0( work, a, b[count - 1], count - 1 );
+			fn_006eb080( to + count - 1, to + count - 1, work, count, count );
+		}
+		fn_006eb2b0( rest, b, a[count - 1], count - 1 );
+		fn_006eb080( to + count - 1, to + count - 1, rest, count, count );
+		unsigned __int64 value = a[count - 1] * b[count - 1] + to[total - 2];
+		to[total - 2] = (unsigned long)value;
+		to[total - 1] = (unsigned long)( value >> 32 );
+	}
+}
+
 // Returns how many of the words are in use: the zero words at the top do not count.
 // FUNCTION: STARFLEETOP 0x006eb5f0
 int fn_006eb5f0( const unsigned long* words, int count )
