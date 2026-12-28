@@ -4,7 +4,7 @@
 #include "unsorted/tNetControl.h"
 #include "Tiger/tcglue.h"
 #include "unsorted/tObject_0040ce21.h"
-#include <string.h>
+#include "unsorted/fn_005e49e3_Object.h"
 
 extern float g_00799ed0;
 extern float g_0079d528;
@@ -96,22 +96,28 @@ tShipSystemsExt::tShipSystemsExt( unsigned long param_1 )
     value->vfunction3( 1.0f );
     m740 = -1;
 
-    clib::memset( m584, 0, sizeof( m584 ) );
-    m938 = g_0090bef0;
-    m6b0 = g_00c7c148;
+    // the whole block from m584 to m6ac, m5cc and m5d0 included
+    clib::memset( m584, 0, 0x128 );
+    double now = g_0090bef0;
+    m938 = now;
+    now = g_00c7c148;
+    m6b0 = now;
 
     // HYPOTHESIS: the call fills the value through the pointer it is given; the header types
     // the argument as an integer. The exe reuses the argument's slot for it and converts it
-    // as unsigned.
+    // as unsigned; a local variable gets a slot of its own.
     param_1 = 0;
     gNetControl.fn_00431808( (int)&param_1 );
-    m6b8 = ( param_1 * g_007977d0 + 1.0f ) * g_0079d524 + g_00c7c148;
+    now = g_00c7c148;
+    m6b8 = now + ( param_1 * g_007977d0 + 1.0f ) * g_0079d524;
     m944 = 1;
     m948 = 1;
     m940 = 0;
     m941 = 0;
     m9a0 = 0;
-    memset( m9a4, 0, sizeof( m9a4 ) );
+    int i;
+    for( i = 0; i < 3; i++ )
+        m9a4[i] = 0;
     m9b8 = 0.0f;
     m950 = -1;
     m94c = 0;
@@ -123,9 +129,11 @@ tShipSystemsExt::tShipSystemsExt( unsigned long param_1 )
     m95c = 0;
     m960 = 0;
     m964 = 0;
-    m968.fn_005e4a72( m6ac );
-    m984.fn_005e4a72( m6ac );
-    memset( m9bc, 5, sizeof( m9bc ) );
+    // Both managers' setter is one body, claimed as fn_005e49e3_Object's.
+    ((fn_005e49e3_Object*)&m968)->fn_005e4a72( m6ac );
+    ((fn_005e49e3_Object*)&m984)->fn_005e4a72( m6ac );
+    for( i = 0; i < 5; i++ )
+        m9bc[i] = 5;
     m9c1 = 1;
     ma04 = 0;
     ma05 = 0;

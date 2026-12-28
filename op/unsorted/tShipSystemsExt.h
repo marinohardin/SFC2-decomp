@@ -12,16 +12,6 @@
 #include "unsorted/tShipSystemManager.h"
 #include "unsorted/tTacticalStoresManager.h"
 
-// HYPOTHESIS: a string; 0x0044d343 assigns one to it. The constructor builds four of them at
-// +0x9c4 with the constructor at 0x00401fe6 and the destructor at 0x005f762d, the game's
-// copies of the string's. The class stays separate so those two addresses keep their own names.
-class c_00401fe6 : public std::string
-{
-public:
-    c_00401fe6();
-    ~c_00401fe6();
-};
-
 // HYPOTHESIS: the ship's shield group (tShieldGroup, whose slot 84 at 0x00440664 returns a
 // float). Its shared header does not build against the current tIndividualShipSystem.h, so
 // this view declares only the slots up to the one 0x00448baa calls.
@@ -391,7 +381,9 @@ public:
     float m9b8;
     char m9bc[5];
     char m9c1;
-    c_00401fe6 m9c4[4];
+    // The constructor builds these with the string's constructor closure at 0x00401fe6 and
+    // destroys them with 0x005f762d; 0x0044d343 assigns to one.
+    std::string m9c4[4];
     char ma04;
     char ma05;
     char ma06;
