@@ -56,3 +56,125 @@ void fn_0073e2e0(int temporary, FILE* stream)
 		stream->_base = 0;
 	}
 }
+
+#include <fcntl.h>
+
+extern int g_00c8023c;
+int fn_007475f9(const char* name, int flags, int share, ...);
+
+// HYPOTHESIS: parse an fopen mode, stopping at the first unrecognized
+// or duplicate modifier. The shared open helper receives the file mode 0644.
+// FUNCTION: STARFLEETOP 0x0073e30a
+FILE* fn_0073e30a(const char* name, const char* mode, int share, FILE* stream)
+{
+	int flags;
+	int state = g_00c8023c;
+	int commit = 0;
+	int access = 0;
+	switch (*mode)
+	{
+	case 'r':
+		flags = _O_RDONLY;
+		state |= 1;
+		break;
+	case 'w':
+		flags = _O_WRONLY | _O_CREAT | _O_TRUNC;
+		state |= 2;
+		break;
+	case 'a':
+		flags = _O_WRONLY | _O_CREAT | _O_APPEND;
+		state |= 2;
+		break;
+	default:
+		return 0;
+	}
+	int more = 1;
+	while (*++mode && more)
+	{
+		switch (*mode)
+		{
+		case '+':
+			if (flags & _O_RDWR)
+				more = 0;
+			else
+			{
+				flags = (flags & ~_O_WRONLY) | _O_RDWR;
+				state = (state & ~3) | 0x80;
+			}
+			break;
+		case 't':
+			if (flags & (_O_BINARY | _O_TEXT))
+				more = 0;
+			else
+				flags |= _O_TEXT;
+			break;
+		case 'b':
+			if (flags & (_O_BINARY | _O_TEXT))
+				more = 0;
+			else
+				flags |= _O_BINARY;
+			break;
+		case 'c':
+			if (commit)
+				more = 0;
+			else
+			{
+				commit = 1;
+				state |= 0x4000;
+			}
+			break;
+		case 'n':
+			if (commit)
+				more = 0;
+			else
+			{
+				commit = 1;
+				state &= ~0x4000;
+			}
+			break;
+		case 'S':
+			if (access)
+				more = 0;
+			else
+			{
+				access = 1;
+				flags |= _O_SEQUENTIAL;
+			}
+			break;
+		case 'R':
+			if (access)
+				more = 0;
+			else
+			{
+				access = 1;
+				flags |= _O_RANDOM;
+			}
+			break;
+		case 'T':
+			if (flags & _O_SHORT_LIVED)
+				more = 0;
+			else
+				flags |= _O_SHORT_LIVED;
+			break;
+		case 'D':
+			if (flags & _O_TEMPORARY)
+				more = 0;
+			else
+				flags |= _O_TEMPORARY;
+			break;
+		default:
+			more = 0;
+		}
+	}
+	int fd = fn_007475f9(name, flags, share, 0644);
+	if (fd < 0)
+		return 0;
+	++g_00c7fee0;
+	stream->_flag = state;
+	stream->_cnt = 0;
+	stream->_ptr = 0;
+	stream->_base = 0;
+	stream->_tmpfname = 0;
+	stream->_file = fd;
+	return stream;
+}
