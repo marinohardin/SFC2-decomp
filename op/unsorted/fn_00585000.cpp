@@ -1225,14 +1225,14 @@ int fn_00585ece_owner::fn_00585ece()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a float at +0x78; its name is not known.
-class fn_00585ee6_owner {
-public:
-	float fn_00585ee6();
-	tOptex fAccess;
-	char fn_00585ee6_pad0[0x78 - sizeof(tOptex)];
-	float fValue;
-};
+// The class is in unsorted/fn_00585ee6_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585ee6_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585ee6
 float fn_00585ee6_owner::fn_00585ee6()
@@ -1243,14 +1243,14 @@ float fn_00585ee6_owner::fn_00585ee6()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a float at +0x7c; its name is not known.
-class fn_00585f05_owner {
-public:
-	float fn_00585f05();
-	tOptex fAccess;
-	char fn_00585f05_pad0[0x7c - sizeof(tOptex)];
-	float fValue;
-};
+// The class is in unsorted/fn_00585f05_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585f05_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585f05
 float fn_00585f05_owner::fn_00585f05()
@@ -1261,14 +1261,14 @@ float fn_00585f05_owner::fn_00585f05()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x80; its name is not known.
-class fn_00585f24_owner {
-public:
-	int fn_00585f24();
-	tOptex fAccess;
-	char fn_00585f24_pad0[0x80 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585f24_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585f24_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585f24
 int fn_00585f24_owner::fn_00585f24()
@@ -1279,14 +1279,14 @@ int fn_00585f24_owner::fn_00585f24()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x84; its name is not known.
-class fn_00585f3f_owner {
-public:
-	int fn_00585f3f();
-	tOptex fAccess;
-	char fn_00585f3f_pad0[0x84 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585f3f_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585f3f_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585f3f
 int fn_00585f3f_owner::fn_00585f3f()
