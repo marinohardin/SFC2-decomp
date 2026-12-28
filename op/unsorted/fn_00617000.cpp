@@ -159,9 +159,9 @@ public:
 };
 
 // The values fit DirectPlay's results (0x88770000 + n), turned into other codes.
-// HYPOTHESIS: the tests and the order of the cases match. The original's default reads the
-// argument from the stack again, once, and every other way to it jumps there; the rebuilt code
-// keeps the argument in eax, so its table lookups use another register.
+// A code that is not listed leaves result unset, as the original does: the compiler keeps result
+// in the argument's stack slot, so such a code comes back unchanged only by that accident.
+// With a default that returns hr, the table lookups use another register.
 // FUNCTION: STARFLEETOP 0x00617960
 long fn_00617cd0_owner::fn_00617960( long hr )
 {
@@ -221,9 +221,6 @@ long fn_00617cd0_owner::fn_00617960( long hr )
 	case 0x88770168:
 	case 0x88770816:
 		result = 0x1451;
-		break;
-	default:
-		result = hr;
 		break;
 	}
 	return result;
