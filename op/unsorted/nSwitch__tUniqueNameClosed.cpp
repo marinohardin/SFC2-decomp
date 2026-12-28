@@ -9,3 +9,9 @@
 nSwitch::tUniqueNameClosed::tUniqueNameClosed()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0072e820
+nSwitch::tUniqueNameClosed::tUniqueNameClosed( const tUniqueName& name )
+	: field_0c( name )
+{
+}
