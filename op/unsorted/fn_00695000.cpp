@@ -156,6 +156,8 @@ void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 // HYPOTHESIS: not exact (94%): in the last loop, which blends a run of different pixels, the original
 // loads the opacity through cx, then the source pixel, then the old one; this loads the opacity
 // through si and the old pixel first. The rest of the function is the same.
+// Tried, no better: the pixels read directly in each term (89.7%, or 93.6% with dst++ first), the sums'
+// operands swapped, either share in locals or added with +=, src declared before dst.
 // FUNCTION: STARFLEETOP 0x00695510
 void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
@@ -425,9 +427,6 @@ unsigned int g_00c69c54;
 void fn_00695e10( unsigned int color );
 
 // Draws an 8-bit image in one colour: each pixel says how far the colour is darkened.
-// HYPOTHESIS: not exact (76%): the steps are the same, but the registers differ. The original keeps the
-// top row in edi, the image and then the pixel in edx, and the source's step in ebx through both loops,
-// with the first loop's row count in memory; this uses ebx, esi and edx, and spills the source's step.
 // FUNCTION: STARFLEETOP 0x00695d00
 void fn_00695d00( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip, int c )
@@ -442,13 +441,15 @@ void fn_00695d00( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 		stride = -stride;
 	}
 
-	unsigned char *src = (unsigned char *)image + 0x214 + ( top - y ) * image->field_00 - x + left;
+	int skip = image->field_00;
+	unsigned char *src = (unsigned char *)image + 0x214 + ( top - y ) * skip - x + left;
 	unsigned short *dst = (unsigned short *)( (char *)pixels + row * pitch ) + left;
 	int i, j;
+	unsigned short pixel;
 
 	int width = right - left;
-	int skip = image->field_00 - width;
 	stride -= width;
+	skip -= width;
 	switch ( image->field_0e )
 	{
 	case 1:
@@ -458,7 +459,10 @@ void fn_00695d00( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 			while ( i-- )
 			{
 				if ( *src )
-					*dst = (unsigned short)g_00c69854[ *src ];
+				{
+					pixel = (unsigned short)g_00c69854[ *src ];
+					*dst = pixel;
+				}
 				dst++;
 				src++;
 			}
@@ -471,7 +475,10 @@ void fn_00695d00( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 		{
 			i = width;
 			while ( i-- )
-				*dst++ = (unsigned short)g_00c69854[ *src++ ];
+			{
+				pixel = (unsigned short)g_00c69854[ *src++ ];
+				*dst++ = pixel;
+			}
 			dst += stride;
 			src += skip;
 		}
