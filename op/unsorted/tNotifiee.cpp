@@ -1095,3 +1095,170 @@ bool fn_006824c0( tString &name, tString &prefix, tString &suffix )
 	suffix = name.substr( split + 1, length - split );
 	return true;
 }
+
+// Runs an operation on the two typed values on top of the stack, prints one (0x4a), or reads or
+// sets the member that "object.member" names, on an object or on a value object.
+// FUNCTION: STARFLEETOP 0x006825b0
+void tInterpreter::fn_006825b0( int op )
+{
+	tString name;
+	tString member;
+	if ( op <= 6 && op >= 0 )
+	{
+		int leftType = fn_00680570();
+		int left = fn_00680570();
+		int rightType = fn_00680570();
+		int right = fn_00680570();
+		if ( rightType != leftType )
+		{
+			if ( rightType == 7 )
+				delete (tString *)right;
+			if ( leftType == 7 )
+				delete (tString *)left;
+			fn_00680710_WARN( ( "opValueOp: type mismatch %d != %d (op: %d)\n", rightType, leftType, op ) )
+			fn_00680550( 0 );
+			fn_00680550( 1 );
+		}
+		else if ( rightType == 7 )
+		{
+			iTruth compared = fn_00681aa0( op, (tString *)right, (tString *)left );
+			if ( op != 0 && compared )
+				fn_00680550( 1 );
+			else
+				fn_00680550( 7 );
+		}
+		else if ( rightType == 1 )
+		{
+			switch ( op )
+			{
+			case 0:
+				fn_00680550( right + left );
+				break;
+			case 1:
+				fn_00680550( left - right );
+				break;
+			case 3:
+				fn_00680550( right / left );
+				break;
+			case 2:
+				fn_00680550( right * left );
+				break;
+			case 4:
+				fn_00680550( right == left );
+				break;
+			case 5:
+				fn_00680550( right < left );
+				break;
+			case 6:
+				fn_00680550( right > left );
+				break;
+			}
+			fn_00680550( 1 );
+		}
+		return;
+	}
+
+	if ( op == 0x4a )
+	{
+		switch ( fn_00680570() )
+		{
+		case 1:
+		{
+			int number = fn_00680570();
+			fn_00680710_WARN( ( "%d", number ) )
+			break;
+		}
+		case 7:
+		{
+			tString *text = (tString *)fn_00680570();
+			if ( text )
+			{
+				fn_00680710_WARN( ( "%s", text->mCharStr() ) )
+				delete text;
+			}
+			break;
+		}
+		default:
+			fn_00680570();
+			break;
+		}
+		return;
+	}
+
+	if ( op == 0x49 )
+	{
+		int type = fn_00680570();
+		if ( type == 1 )
+			op = 9;
+		else if ( type == 7 )
+			op = 0x14;
+	}
+	tString *path;
+	if ( op == 0x14 || op == 9 )
+	{
+		int value = fn_00680570();
+		path = (tString *)fn_00680570();
+		fn_00680550( value );
+	}
+	else
+		path = (tString *)fn_00680570();
+
+	if ( !fn_006824c0( *path, name, member ) )
+		return;
+
+	tObjBase *object = 0;
+	int id = 0;
+	if ( name == "my" )
+		object = (tObjBase *)field_FC8;
+	else
+		id = fn_00675ec0( name );
+
+	bool done = false;
+	if ( !object && !id )
+	{
+		tVisNotifiee *user = new tVisNotifiee;
+		user->fn_00684900( path->mCharStr() );
+		if ( user->field_0x4 )
+			done = fn_006822c0( user->field_0x4, op );
+	}
+	else
+	{
+		if ( !object )
+			object = (tObjBase *)fn_00680710_find( id );
+		if ( object )
+			done = fn_00681fa0( object, op, member );
+	}
+	if ( done )
+		return;
+
+	if ( op == 0x49 )
+	{
+		switch ( fn_00680570() )
+		{
+		case 1:
+			op = 9;
+			break;
+		case 7:
+			op = 0x14;
+			break;
+		}
+	}
+	switch ( op )
+	{
+	case 7:
+	case 0x48:
+		fn_00680550( 0 );
+		if ( op == 0x48 )
+			fn_00680550( 1 );
+		break;
+	case 9:
+		fn_00680570();
+		break;
+	case 0x13:
+		fn_00680550( (int)new tString );
+		break;
+	case 0x14:
+		delete (tString *)fn_00680570();
+		break;
+	}
+}
