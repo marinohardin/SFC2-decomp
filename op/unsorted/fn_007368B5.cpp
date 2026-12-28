@@ -98,3 +98,36 @@ int fn_00736a59(int ch, FILE* stream)
 	fn_0073aa41(stream);
 	return result;
 }
+
+void fn_0073c4e9(FILE* stream);
+
+// HYPOTHESIS: unlocked byte pushback for 0x00736a59. A string stream can
+// only back up over the same byte, since its input may be read-only.
+// FUNCTION: STARFLEETOP 0x00736a82
+int fn_00736a82(int ch, FILE* stream)
+{
+	if (ch == EOF || !(stream->_flag & 1) && (!(stream->_flag & 0x80) || stream->_flag & 2))
+		return EOF;
+	if (!stream->_base)
+		fn_0073c4e9(stream);
+	if (stream->_ptr == stream->_base)
+	{
+		if (stream->_cnt)
+			return EOF;
+		++stream->_ptr;
+	}
+	if (stream->_flag & 0x40)
+	{
+		if (*--stream->_ptr != (char)ch)
+		{
+			++stream->_ptr;
+			return EOF;
+		}
+	}
+	else
+		*--stream->_ptr = (char)ch;
+	++stream->_cnt;
+	stream->_flag &= ~0x10;
+	stream->_flag |= 1;
+	return ch & 0xff;
+}
