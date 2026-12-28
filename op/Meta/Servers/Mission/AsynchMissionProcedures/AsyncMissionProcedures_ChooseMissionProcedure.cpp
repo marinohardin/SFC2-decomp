@@ -14,6 +14,7 @@
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
 #include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
 #include "Switch/Switch.h"
+#include "unsorted/c_00546027.h"
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "unsorted/fn_00483376_owner.h"
 #include "unsorted/fn_00488e86_owner.h"
@@ -21,12 +22,15 @@
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0054340c_owner.h"
+#include "unsorted/fn_00550344_owner.h"
+#include "unsorted/fn_005505f1_Record.h"
 #include "unsorted/fn_0055139d_owner.h"
 #include "unsorted/fn_0057a69e_vector.h"
 #include "unsorted/fn_0057a96e_owner.h"
 #include "unsorted/fn_0057abc5_range.h"
 #include "unsorted/fn_0057e0d4_relay.h"
 #include "unsorted/fn_00581aaf_object.h"
+#include "unsorted/fn_00585718_owner.h"
 #include "unsorted/fn_00585c60_owner.h"
 #include "unsorted/fn_00598e8d_owner.h"
 #include "unsorted/fn_005d2a41_Object.h"
@@ -68,7 +72,86 @@ template<> std::vector<tServCharacter>::~vector();
 template<> std::vector<tShip>::~vector();
 template<> std::vector<nDatabase::tID>::~vector();
 
+namespace std {
+// MATCH-ONLY: the definition is the one in unsorted/fn_0057A000.cpp (0x0057aa2e); declared here so
+// this unit does not instantiate a second copy from the library header's template.
+string operator+( const char* _L, const string& _R );
+}
+
 using nException::tBaseException;
+
+// Assigns the mission's teams, then sends each other human of the teams the mission to accept, and
+// starts the timer that waits for their answers; without other humans the procedure goes on at once.
+// HYPOTHESIS: the meaning of 0x00585718's value (1 sends the mission's own string after "R-", in
+// place of the team's) and of 0x00585c60's (the time the humans have, in milliseconds).
+// MATCH-ONLY: validate() written out, and the casts reach the folded getters (0x006fd600,
+// 0x00719490, 0x0055e60f), the vectors' erase (0x0042b0fd) and push_back (0x00550344) and the
+// selection's assignment (0x005505f1) under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005783e5
+void nAsyncMissionProcedures::tChooseMission::fn_005783e5()
+{
+	fn_00404e8a( nLog::info, field_1e4 ) << "Assigning teams" << nLog::report;
+
+	tTaskAssignTeams assignTeams( (int32)&field_580, (int32)field_44, (int32)this, (int32)&field_4f8 );
+	assignTeams.fn_0057ea5b();
+	( (fn_0042b0fd_owner&)field_528 ).clear();
+
+	if( ( (fn_0053f25c_owner&)field_580 ).fn_0053f26c() <= 1 )
+	{
+		fn_00404e8a( nLog::info, field_1e4 ) << "No other humans, so will skip sending mission lists" << nLog::report;
+		fn_00578cc7();
+	}
+	else
+	{
+		fn_00404e8a( nLog::info, field_1e4 ) << "Sending mission lists to other humans" << nLog::report;
+
+		fn_00719360( 7 );
+		field_568 = ( (fn_0053f25c_owner&)field_580 ).fn_0053f26c() - 1;
+		int32 missionsSent = 0;
+		int32 timeout = ( (fn_00585c60_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585c60();
+		for( std::vector< tTeamInfo >::iterator team = field_340.field_0c.field_10.begin(); team != field_340.field_0c.field_10.end(); ++team )
+		{
+			nDatabase::tID id = team->field_60.field_0x1c;
+			if( id.IsValid() && id != field_580.GetCharacterID() )
+			{
+				tServCharacter* character = fn_0057a3c5( id );
+				if( !character )
+				{
+					nException::tValidationFailed failed( "iChar", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 370 );
+					failed.ReportException();
+				}
+				else if( character->fn_0054340c() )
+				{
+					field_538.push_back( id );
+					tSmartPtr<nSwitch::tAddress> address = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38768, ( (fn_005430ad_owner*)character )->fn_005433a7() ) );
+
+					std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection > selections;
+					nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection selection;
+					if( ( (fn_00585718_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585718() == 1 )
+						( (fn_005505f1_Record&)selection ).fn_005505f1( (const fn_005505f1_Record*)&nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection( "R-" +field_340.field_0c.field_20, true ) );
+					else
+						( (fn_005505f1_Record&)selection ).fn_005505f1( (const fn_005505f1_Record*)&nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection( team->field_50, true ) );
+
+					fn_00404e8a( fn_00404e8a( nLog::info, field_1e4 ) << "-> Sending to human " << (int32u)( (tBaseException&)id ).tBaseException::GetFile()
+						<< " mission ", *(const std::string*)( (c_00427db2&)selection ).fn_0055e60f() ) << nLog::report;
+					( (fn_00550344_owner&)selections ).fn_00550344( (int)&selection );
+
+					nStoredProcedureArguments::tChooseMissionRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 7 ), selections, timeout, true );
+					field_1c->fn_00714020( address.Get(), 4, &request );
+					++missionsSent;
+				}
+			}
+		}
+
+		if( missionsSent != field_568 )
+		{
+			nException::tValidationFailed failed( "missionsSent == fNumOtherHumanTeams", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 406 );
+			failed.ReportException();
+		}
+
+		field_570->StartTimer( timeout, 0, field_574, 0 );
+	}
+}
 
 // HYPOTHESIS: the callback of the timer at +0x570: the wait for the other humans is over. Those of
 // the mission's teams that have not accepted (their IDs are not in the vector at +0x528) are
