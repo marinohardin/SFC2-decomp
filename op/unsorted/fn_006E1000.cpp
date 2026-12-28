@@ -507,11 +507,6 @@ unsigned long fn_006e1db0_object::fn_006e1eb0(const std::string &name, unsigned 
 	return ::RegQueryValueExA(m04, name.c_str(), 0, &type, reinterpret_cast<BYTE*>(m1c), &length) == ERROR_SUCCESS ? type : 0;
 }
 
-// Closes the key and opens the one named by path; create makes it when it does not exist.
-// HYPOTHESIS: the original loads the path's pointer once, before the branch on create; this build
-// loads it in each arm, and from there on the registers of the string's assignment change places.
-// With the option written in the call the load is shared, but the option is then worked out after
-// the path's text. Setting m08 in each arm gives the registers of the erase, with one return less.
 // Opens the key under the root key of the number given.
 // FUNCTION: STARFLEETOP 0x006e1f60
 bool fn_006e1db0_object::fn_006e1f60(int root, const std::string &path, bool create, bool keep)
@@ -519,23 +514,22 @@ bool fn_006e1db0_object::fn_006e1f60(int root, const std::string &path, bool cre
 	return fn_006e1f90(fn_006e1d20(root), path, create, keep);
 }
 
+// Closes the key and opens the one named by path; create makes it when it does not exist.
 // FUNCTION: STARFLEETOP 0x006e1f90
 bool fn_006e1db0_object::fn_006e1f90(HKEY root, const std::string &path, bool create, bool keep)
 {
 	fn_006e1e90();
 	if (path.size() > 0)
 	{
-		LONG status;
 		if (create)
 		{
 			char className[1];	// HYPOTHESIS: passed without a value, as the original does
 			DWORD disposition;
 			DWORD options = keep ? REG_OPTION_NON_VOLATILE : REG_OPTION_VOLATILE;
-			status = ::RegCreateKeyExA(root, path.c_str(), 0, className, options, KEY_ALL_ACCESS, 0, &m04, &disposition);
+			m08 = ::RegCreateKeyExA(root, path.c_str(), 0, className, options, KEY_ALL_ACCESS, 0, &m04, &disposition) == ERROR_SUCCESS;
 		}
 		else
-			status = ::RegOpenKeyExA(root, path.c_str(), 0, KEY_ALL_ACCESS, &m04);
-		m08 = status == ERROR_SUCCESS;
+			m08 = ::RegOpenKeyExA(root, path.c_str(), 0, KEY_ALL_ACCESS, &m04) == ERROR_SUCCESS;
 		if (m08)
 			m0c = path;
 	}
