@@ -660,7 +660,7 @@ char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long coun
 	if (!start)
 	{
 		unsigned long half = (high - low) / 2;
-		start = low + half + (rand() * rand()) % half;
+		start = (rand() * rand()) % half + half + low;
 	}
 	start = (char *)((unsigned long)start & 0xffff0000);
 	{
@@ -676,18 +676,16 @@ char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long coun
 			do
 			{
 				address = fn_00732ef0(*process++, cursor, size, high, &found);
-				if (!address)
-					goto advance;
-				span -= address - cursor;
-				cursor = address;
-				if (span >= found)
-					span = found;
-				if (span < size)
-					break;
-			} while (--left);
+				if (address)
+				{
+					span += cursor - address;
+					cursor = address;
+					if (span >= found)
+						span = found;
+				}
+			} while (address && span >= size && --left);
 			if (address && span >= size)
 				result = address;
-		advance:
 			cursor += span;
 			if (cursor >= high && first != low)
 			{

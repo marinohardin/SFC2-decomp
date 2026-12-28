@@ -279,21 +279,24 @@ static inline void *poolCompareExchange(void **slot, void *value, void *expected
 // FUNCTION: STARFLEETOP 0x00733580
 int fn_00733580(char *pool, char *block)
 {
-	if (g_00c7fe7c)
-		return 0;
-	void **busy = (void **)(pool + 0xc0);
-	if (*busy && poolCompareExchange(busy, 0, (void *)1))
-		return 0;
-	if (*(DWORD *)(pool + 0xc4) && *(DWORD *)(pool + 0xc4) == GetCurrentThreadId())
-		return 0;
-	void **head = (void **)(pool + 0xc8);
-	void *old;
-	do
+	void **item = (void **)block;
+	if (!g_00c7fe7c)
 	{
-		old = *head;
-		*(void **)block = old;
-	} while (poolCompareExchange(head, block, old) != old);
-	return 1;
+		void **busy = (void **)(pool + 0xc0);
+		if ((!*(void *volatile *)busy || !poolTakeToken(busy)) &&
+		    (!*(DWORD *)(pool + 0xc4) || *(DWORD *)(pool + 0xc4) != GetCurrentThreadId()))
+		{
+			void **head = (void **)(pool + 0xc8);
+			void *old;
+			do
+			{
+				old = *head;
+				*item = old;
+			} while (poolCompareExchange(head, item, old) != old);
+			return 1;
+		}
+	}
+	return 0;
 }
 
 int __stdcall fn_00730740(char *block);
