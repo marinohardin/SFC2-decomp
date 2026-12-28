@@ -24,6 +24,9 @@ public:
 		this->tTableBox::~tTableBox();
 	}
 	tTableBox *scalar_deleting_destructor( unsigned char flags );
+	// HYPOTHESIS: slot 36 of the vftable 0x007b7e84 (tVisObject::vfunction37): makes the objects of
+	// the table's cells and places them. Not virtual here, as tVisObject's own is not.
+	void fn_00689a50( tAsset *asset );
 };
 
 #endif	// tTableBox_h
