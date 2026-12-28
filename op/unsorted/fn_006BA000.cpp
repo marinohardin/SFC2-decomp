@@ -8,7 +8,7 @@
 
 struct fn_006bf5f0_table;
 void fn_006bf660(fn_006bf5f0_table *table);
-int fn_006bb790(void **connection, int flag);
+void fn_006bb790(void **connection, int flag);
 int fn_006bdc30(void **connection);
 
 // MATCH-ONLY: this diagnostic shares the folded return at 0x006c9980.
@@ -265,11 +265,13 @@ int fn_006ba840(void **connection, const char *text, const char *key, char *valu
 	if (!start)
 		return 0;
 	start += strlen(key);
+	--length;
 	int i;
-	for (i = 0; i < length - 1; ++i) {
-		if (!start[i] || start[i] == delimiter)
+	for (i = 0; i < length; ++i) {
+		char c = start[i];
+		if (!c || c == delimiter)
 			break;
-		value[i] = start[i];
+		value[i] = c;
 	}
 	value[i] = 0;
 	return 1;
@@ -319,25 +321,31 @@ int fn_006ba9e0(void **connection, const char *text, int *offset, char *key, cha
 	const char *start = text;
 	int ch, count;
 	if (*text++ != '\\') {
-failed:
 		fn_006baa90(connection, 1, "Parse Error.");
 		fn_006bfbb0(connection, 3, 1);
 		return 3;
 	}
-	count = 0;
-	while ((ch = *text++) != '\\') {
-		if (!ch || count == 511)
-			goto failed;
+	for (count = 0; (ch = *text++) != '\\'; ++count) {
+		if (!ch) {
+			fn_006baa90(connection, 1, "Parse Error.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (count == 511) {
+			fn_006baa90(connection, 1, "Parse Error.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
 		*key++ = ch;
-		++count;
 	}
 	*key = 0;
-	count = 0;
-	while ((ch = *text++) != '\\' && ch) {
-		if (count == 511)
-			goto failed;
+	for (count = 0; (ch = *text++) != '\\' && ch; ++count) {
+		if (count == 511) {
+			fn_006baa90(connection, 1, "Parse Error.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
 		*value++ = ch;
-		++count;
 	}
 	*value = 0;
 	*offset += text - start - 1;
@@ -375,6 +383,7 @@ int fn_006bab30(void **connection, fn_006bf930_request *request)
 	int *state = (int *)*connection;
 	sockaddr_in address;
 	hostent *host;
+	int size;
 	if (!state[0x108 / 4]) {
 		state[0x1e8 / 4] = socket(AF_INET, SOCK_STREAM, 0);
 		if (state[0x1e8 / 4] == -1) {
@@ -399,7 +408,7 @@ int fn_006bab30(void **connection, fn_006bf930_request *request)
 			fn_006bfbb0(connection, 3, 1);
 			return 3;
 		}
-		int size = sizeof(address);
+		size = sizeof(address);
 		if (getsockname(state[0x1e8 / 4], (sockaddr *)&address, &size) == SOCKET_ERROR) {
 			fn_006baa90(connection, 5, "There was an error getting a socket's addres.");
 			fn_006bfbb0(connection, 3, 1);
@@ -512,5 +521,67 @@ int fn_006bad30(void **connection, const char *nick, const char *email, const ch
 		if (result)
 			return result;
 	}
+	return 0;
+}
+
+#include <stdio.h>
+
+void fn_006c14c0(unsigned char *input, unsigned int inputLen, char *output);
+int fn_006bdec0(void **connection, const char *nick, const char *email, int **out);
+int fn_006bea60(void **connection, void *buffer, const char *text);
+int fn_006bea90(void **connection, void *buffer, int value);
+
+// MATCH-ONLY: the compiler pops pending arguments before a call it knows to be variadic, and the
+// original does not pop here: as in C with no prototype in scope, the call has fixed arguments.
+typedef int (*fn_006baf20_format)(char *, const char *, const char *, const char *, const char *,
+	const char *, const char *, const char *, const char *);
+
+// HYPOTHESIS: the operation data holds the server's challenge, then this side's at +0x80 and the
+// password's digest at +0xa1.
+// FUNCTION: STARFLEETOP 0x006baf20
+int fn_006baf20(void **connection, char *data)
+{
+	int *state = (int *)*connection;
+	void *buffer;
+	char text[512];
+	char response[33];
+	int *profile;
+	char *challenge = data + 0x80;
+	fn_006baae0(challenge, 32);
+	fn_006c14c0((unsigned char *)state + 0x15e, strlen((char *)state + 0x15e), data + 0xa1);
+	((fn_006baf20_format)sprintf)(text, "%s%s%s@%s%s%s%s", data + 0xa1, "                                                ",
+		(char *)state + 0x10c, (char *)state + 0x12b, challenge, data, data + 0xa1);
+	fn_006c14c0((unsigned char *)text, strlen(text), response);
+	if (state[0x100 / 4]) {
+		fn_006bdec0(connection, (char *)state + 0x10c, (char *)state + 0x12b, &profile);
+		if (profile) {
+			state[0x184 / 4] = profile[1];
+			state[0x188 / 4] = profile[0];
+		}
+	}
+	buffer = state + 0x1d8 / 4;
+	fn_006bea60(connection, buffer, "\\login\\");
+	fn_006bea60(connection, buffer, "\\challenge\\");
+	fn_006bea60(connection, buffer, challenge);
+	fn_006bea60(connection, buffer, "\\user\\");
+	fn_006bea60(connection, buffer, (char *)state + 0x10c);
+	fn_006bea60(connection, buffer, "@");
+	fn_006bea60(connection, buffer, (char *)state + 0x12b);
+	if (state[0x184 / 4]) {
+		fn_006bea60(connection, buffer, "\\userid\\");
+		fn_006bea90(connection, buffer, state[0x184 / 4]);
+	}
+	if (state[0x188 / 4]) {
+		fn_006bea60(connection, buffer, "\\profileid\\");
+		fn_006bea90(connection, buffer, state[0x188 / 4]);
+	}
+	fn_006bea60(connection, buffer, "\\response\\");
+	fn_006bea60(connection, buffer, response);
+	if (state[0x108 / 4] == 1)
+		fn_006bea60(connection, buffer, "\\firewall\\1");
+	fn_006bea60(connection, buffer, "\\port\\");
+	fn_006bea90(connection, buffer, (short)ntohs((unsigned short)state[0x1ec / 4]));
+	fn_006bea60(connection, buffer, "\\id\\1");
+	fn_006bea60(connection, buffer, "\\final\\");
 	return 0;
 }
