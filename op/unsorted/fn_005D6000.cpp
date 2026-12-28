@@ -380,15 +380,15 @@ public:
 	long m_size;
 };
 
+#define FN_005D6A66_VALUE_INLINE	// MATCH-ONLY: this unit holds the claimed copy
 #include "unsorted/fn_005d6a66_value.h"
 
-// HYPOTHESIS: releases the counted pointer the value holds.
-// FUNCTION: STARFLEETOP 0x005d6a66
-void fn_005d6a66_value::fn_005d6a66()
-{
-	if( m_00 )
-		m_00->fn_0046de63();
-}
+// MATCH-ONLY: a pointer to the member, so that the inline function (0x005d6a66, claimed in the
+// header) is emitted.
+void ( fn_005d6a66_value::*g_fn_005d6a66 )() = &fn_005d6a66_value::fn_005d6a66;
+
+
+
 
 // Defined in unsorted/fn_0045092A.cpp (0x00450bff).
 template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );

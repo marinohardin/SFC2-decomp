@@ -18,6 +18,7 @@
 #include "Common/Log/LogStream.h"
 #include "unsorted/WONAPI__QueueSocket.h"
 #include "unsorted/fn_0057a4ab_Ostream.h"
+#define FN_005D6A66_VALUE_INLINE	// MATCH-ONLY: 0x005d8afc expands the body
 #include "unsorted/fn_005d6a66_value.h"
 #include "unsorted/fn_005d8ab2_owner.h"
 #include "unsorted/fn_005d8e6f_owner.h"
@@ -61,19 +62,19 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// MATCH-ONLY: for 0x005d8afc. HYPOTHESIS: 0x005d6a66, claimed by address in unsorted/fn_005D6000.cpp,
-// is the destructor of this counted pointer. The early return of 0x005d8afc calls it and the end of
-// the function expands it. VC6 weighs a body before it expands it: with the two locals it does
-// that, and with a plain test of m_00 it expands both.
-inline void fn_005d6a66_value::fn_005d6a66()
-{
-	fn_0046de63_Object* object = m_00;
-	fn_0046de63_Object* none = NULL;
-	if( object != none )
-	{
-		object->fn_0046de63();
-	}
-}
+// MATCH-ONLY: for 0x005d8afc. HYPOTHESIS: 0x005d6a66, inline in unsorted/fn_005d6a66_value.h, is the
+// destructor of this counted pointer. The early return of 0x005d8afc calls it and the end of the
+// function expands it.
+
+
+
+
+
+
+
+
+
+
 
 template<> inline WONAPI::SmartPtr< WONAPI::AsyncOp >::~SmartPtr()
 {
