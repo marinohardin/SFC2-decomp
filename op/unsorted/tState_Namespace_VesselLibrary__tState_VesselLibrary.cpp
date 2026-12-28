@@ -36,6 +36,7 @@ std::string fn_00469d46();
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_00469d7b( const std::string &s );
 void fn_004896f7();
+void __stdcall fn_00488e97( int a, int b );
 char fn_0046a713();
 
 extern const char g_0079fec8[];
@@ -580,6 +581,16 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a3e8()
 		if ( it->m_04 )
 			count++;
 	}
+}
+
+// HYPOTHESIS: empties the list of hull classes.
+// FUNCTION: STARFLEETOP 0x0048a517
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a517()
+{
+	// MATCH-ONLY: the original loads the vector into ecx for the call to 0x00488e97, whose symbol is a free function's.
+	union { void (__stdcall *plain)( int, int ); void (fn_005717f7_vector::*member)( int, int ); } erase;
+	erase.plain = fn_00488e97;
+	(m_1154.*erase.member)( (int)m_1154.m_first, (int)m_1154.m_last );
 }
 
 // HYPOTHESIS: true when this race has a ship type of this hull class. It does not read
