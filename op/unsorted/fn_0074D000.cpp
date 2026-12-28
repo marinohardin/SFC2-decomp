@@ -116,3 +116,40 @@ int fn_0074d188(char* out, unsigned short wc, mbstate_t*, const _Cvtvec* locale)
 		InterlockedDecrement(&g_00c81d4c);
 	return result;
 }
+
+#include <errno.h>
+
+// HYPOTHESIS: the C locale maps single bytes directly. Reject a substituted character.
+// FUNCTION: STARFLEETOP 0x0074d1e7
+int fn_0074d1e7(char* out, unsigned short wc, mbstate_t*, const _Cvtvec* locale)
+{
+	unsigned long handle;
+	unsigned int page;
+	if (!locale)
+	{
+		handle = g_00c7ffdc;
+		page = g_00c7ffec;
+	}
+	else
+	{
+		handle = locale->_Hand;
+		page = locale->_Page;
+	}
+	if (!handle)
+	{
+		if (wc <= 255)
+		{
+			*out = (char)wc;
+			return 1;
+		}
+	}
+	else
+	{
+		BOOL substituted = FALSE;
+		int result = WideCharToMultiByte(page, 0x220, &wc, 1, out, g_0088eddc, 0, &substituted);
+		if (result && !substituted)
+			return result;
+	}
+	errno = EILSEQ;
+	return -1;
+}
