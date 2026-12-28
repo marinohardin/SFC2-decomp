@@ -41,3 +41,9 @@ FILE* fn_00738166(const char* path, const char* mode, int sharing)
 	fn_0073aa41(stream);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00738197
+extern "C" FILE* __cdecl fopen(const char* path, const char* mode)
+{
+	return fn_00738166(path, mode, 0x40);
+}
