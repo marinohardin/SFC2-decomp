@@ -105,3 +105,27 @@ extern "C" unsigned long __cdecl strtoul(const char* text, char** end, int base)
 {
 	return fn_007374ca(text, end, base, 1);
 }
+
+// HYPOTHESIS: 45 pairs of OS errors and CRT errors occupy 0x0088e928 to 0x0088ea90.
+extern unsigned long g_0088e928[45][2];
+unsigned long* fn_00737762();
+
+// FUNCTION: STARFLEETOP 0x007376e6
+void fn_007376e6(unsigned long error)
+{
+	*fn_00737762() = error;
+	for (unsigned int i = 0; i < 45; ++i)
+	{
+		if (error == g_0088e928[i][0])
+		{
+			errno = (int)g_0088e928[i][1];
+			return;
+		}
+	}
+	if (error >= 19 && error <= 36)
+		errno = EACCES;
+	else if (error >= 188 && error <= 202)
+		errno = ENOEXEC;
+	else
+		errno = EINVAL;
+}
