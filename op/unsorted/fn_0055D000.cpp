@@ -22,21 +22,21 @@ template<>
 tInput& operator>>( tInput& input, std::vector< tChatChannel >& value );
 };
 
-// HYPOTHESIS: another instantiation's basic_string::_Freeze, with its _Grow at 0x0046eb99; the
-// character type and traits are not known.
-class fn_0055d1a4_string
-{
-public:
-	void fn_0055d1a4();
-	bool fn_0046eb99( unsigned int aCount, bool aTrim );
+// The specializations defined further down, declared before their first use.
+template<> void std::wstring::_Freeze();
+template<> std::wstring&
 
-	char			f_00[4];
-	unsigned char	*f_04;
-	unsigned int	f_08;
-};
 
-// The specialization defined further down, declared before its first use.
-template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M );
+
+
+
+
+
+
+
+
+
+ std::wstring::erase( size_type _P0, size_type _M );
 
 // FUNCTION: STARFLEETOP 0x0055d00d
 template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type _P, size_type _M )
@@ -77,7 +77,7 @@ template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M )
 		_M = _Len - _P0;
 	if( 0 < _M )
 	{
-		((fn_0055d1a4_string*)this)->fn_0055d1a4();
+		_Freeze();
 		std::char_traits<wchar_t>::move( _Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M );
 		size_type _N;
 		if( _Grow( _N = _Len - _M ) )
@@ -103,12 +103,12 @@ extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, s
 }
 
 // FUNCTION: STARFLEETOP 0x0055d1a4
-void fn_0055d1a4_string::fn_0055d1a4()
+template<> void std::wstring::_Freeze()
 {
-	if ( f_04 != 0 && f_04[-1] != 0 )
-		fn_0046eb99( f_08, false );
-	if ( f_04 != 0 )
-		f_04[-1] = 0;
+	if( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+		_Grow( _Len );
+	if( _Ptr != 0 )
+		_Refcnt( _Ptr ) = _FROZEN;
 }
 
 // FUNCTION: STARFLEETOP 0x0055d1cb
