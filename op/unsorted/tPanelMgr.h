@@ -182,12 +182,8 @@ struct fn_0060abb1_vector {
         for (; first != last; ++first)
             first->fn_0060b3b0();
     }
-    // HYPOTHESIS: calls 0x0060b3b0 on every element, then erases them all.
-    void clear()
-    {
-        fn_inline_each(begin(), end());
-        fn_0060abb1(begin(), end());
-    }
+    void clear() { fn_0060abb1(begin(), end()); }
+
     std::allocator<fn_0060b3b0_element> m_allocator;
     fn_0060b3b0_element *m_first;
     fn_0060b3b0_element *m_last;
