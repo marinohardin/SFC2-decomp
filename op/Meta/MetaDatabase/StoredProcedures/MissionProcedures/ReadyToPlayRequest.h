@@ -1,8 +1,8 @@
 //	ReadyToPlayRequest.h
 //
 //	Name from the exe's RTTI (.?AVtReadyToPlayRequest@nStoredProcedureArguments@@). Its StreamIn
-//	slot is defined in ReadyToPlayRequest.cpp, its response in
-//	unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.cpp.
+//	slot and its response are defined in ReadyToPlayRequest.cpp, the response class declared in
+//	unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h.
 //
 #if !defined( ReadyToPlayRequest_h )
 #define ReadyToPlayRequest_h
