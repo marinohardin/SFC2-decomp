@@ -18,6 +18,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -40,6 +41,32 @@ void fn_0073b191( int lock );
 void fn_0073a9ef( FILE* stream );
 void fn_0073aa41( FILE* stream );
 int fn_0073cb5b( FILE* stream, const char* format, va_list args );
+
+
+// The two thread start routines use different calling conventions for the
+// entry at +0x48. Both creators allocate 0x74 bytes.
+struct fn_0073c023_Data
+{
+	DWORD field_00;
+	HANDLE field_04;
+	char field_08[0x10];
+	unsigned char* field_18;
+	char field_1c[0x24];
+	tm* field_40;
+	char field_44[4];
+	union
+	{
+		void (__cdecl *field_48)( void* );
+		unsigned (__stdcall *field_48ex)( void* );
+	};
+	void* field_4c;
+	char field_50[0x24];
+};
+
+fn_0073c023_Data* fn_0073c023();
+void fn_0073c08a( fn_0073c023_Data* data );
+extern "C" void __cdecl _amsg_exit( int code );
+extern void (__cdecl *g_0088e908)();
 
 // FUNCTION: STARFLEETOP 0x0073a3cd
 void fn_0073a3cd( int error )
@@ -122,4 +149,17 @@ void fn_0073aa70( int index, FILE* stream )
 long fn_0073aa93( tm* value )
 {
 	return fn_0073aaa1( value, 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073af59
+void fn_0073af59( unsigned int code )
+{
+	if ( g_0088e908 )
+		g_0088e908();
+
+	fn_0073c023_Data* data = fn_0073c023();
+	if ( !data )
+		_amsg_exit( 16 );
+	fn_0073c08a( data );
+	ExitThread( code );
 }
