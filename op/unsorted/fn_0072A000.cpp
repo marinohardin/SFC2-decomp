@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 
@@ -11,6 +12,10 @@
 class fn_00727a40_owner;
 
 extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fde1; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072a360
+fn_0074d41f_Object g_00c7fde1;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072a380 is not defined in a unit yet.
 void fn_0072a380();
