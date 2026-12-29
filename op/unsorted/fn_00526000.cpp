@@ -2,6 +2,15 @@
 #include "unsorted/tRealitiveFlightPath.h"
 #include "unsorted/fn_00527b07_Holder.h"
 
+// HYPOTHESIS: the shared cleanup registered at exit, as at 0x005fbc4c.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00526101
+void fn_00526101()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x00526128
 fn_00526128_Type* fn_00526128_Type::fn_00526128()
 {
