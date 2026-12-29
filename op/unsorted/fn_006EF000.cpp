@@ -186,12 +186,13 @@ WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void
 	return reinterpret_cast< tObject_006e3240& >( buffer );
 }
 
-// Reads a number from the bytes of a digest, no longer than m_0xf8: what is over is shifted out.
+// Reads a number from the bytes of a digest. When they have as many bits as m_0xf8 or more, only as
+// many bytes as m_0xf8 has are read, and the bits over are shifted out.
 // FUNCTION: STARFLEETOP 0x006ef9c0
 bool fn_006eed00_Object::fn_006ef9c0( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
 {
-	const WONAPI::BigInteger& order = m_0xf8;
 	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	const WONAPI::BigInteger& order = m_0xf8;
 	int size = data.size();
 	if ( (unsigned int)( size * 8 ) < order.fn_006ed100() )
 	{
@@ -207,7 +208,17 @@ bool fn_006eed00_Object::fn_006ef9c0( const std::basic_string<unsigned char>& da
 	return true;
 }
 
-// Verifies the signature of a block of bytes: two numbers, each as long as m_0xf8, of its MD5 digest.
+// MATCH-ONLY: the end of 0x006efb00 as an inline function: the original has the stack order and the
+// call of _Tidy that the compiler gives when the two numbers are the locals of an expanded function.
+inline bool fn_006efb00_verify( fn_006eed00_Object* self, const WONAPI::BigInteger& value, const std::basic_string<char>& first, const std::basic_string<char>& second )
+{
+	WONAPI::BigInteger r( reinterpret_cast< const fn_006eaa30_string& >( first ) );
+	WONAPI::BigInteger s( reinterpret_cast< const fn_006eaa30_string& >( second ) );
+	return self->fn_006f00d0( value, r, s );
+}
+
+// Verifies the signature of a block of bytes against its MD5 digest. The signature is two numbers,
+// each in as many bytes as m_0xf8 has; it is refused when no key is set or its size is another.
 // HYPOTHESIS: this class and fn_006eed00_Object are one class under two names, as above.
 // FUNCTION: STARFLEETOP 0x006efb00
 bool fn_006efb00_object::fn_006efb00( char* begin, unsigned int used, char* current, unsigned int left )
@@ -230,9 +241,7 @@ bool fn_006efb00_object::fn_006efb00( char* begin, unsigned int used, char* curr
 	std::basic_string<char> second( self->m_0xf8.fn_006ea9e0(), 0 );
 	first._AssignCopy( current, first.size() );
 	second._AssignCopyEos( current + first.size(), second.size() );
-	WONAPI::BigInteger r( reinterpret_cast< const fn_006eaa30_string& >( first ) );
-	WONAPI::BigInteger s( reinterpret_cast< const fn_006eaa30_string& >( second ) );
-	return self->fn_006f00d0( value, r, s );
+	return fn_006efb00_verify( self, value, first, second );
 }
 
 // Encrypts a number with a random exponent that has no factor in common with m_0xd8 - 1; the
@@ -276,364 +285,3 @@ bool fn_006eed00_Object::fn_006efff0( const WONAPI::BigInteger& first, const WON
 		return false;
 	}
 }
-// TEMP-BEGIN
-struct VV : fn_006eed00_Object
-{
-	bool va( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
-	bool vb( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
-	bool vc( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
-	bool vd( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
-	bool ve( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
-	bool w1( char* begin, unsigned int used, char* current, unsigned int left );
-	bool w2( char* begin, unsigned int used, char* current, unsigned int left );
-	bool w3( char* begin, unsigned int used, char* current, unsigned int left );
-};
-#define TAIL( Q, S ) \
-	if ( (unsigned int)( S * 8 ) < Q.fn_006ed100() ) \
-	{ \
-		if ( !reader.fn_006f0520( S, value ) ) \
-			return false; \
-	} \
-	else \
-	{ \
-		if ( !reader.fn_006f0520( Q.fn_006ea9e0(), value ) ) \
-			return false; \
-		value.fn_006ed020( value.fn_006ed3c0( Q.fn_006ea9e0() * 8 - Q.fn_006ed100() + 1 ) ); \
-	} \
-	return true;
-bool VV::va( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	unsigned int size = data.size();
-	TAIL( m_0xf8, size )
-}
-bool VV::vb( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
-{
-	const WONAPI::BigInteger& order = m_0xf8;
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	TAIL( order, size )
-}
-bool VV::vc( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	if ( (unsigned int)( size * 8 ) < m_0xf8.fn_006ed100() )
-	{
-		if ( reader.fn_006f0520( size, value ) )
-			return true;
-	}
-	else if ( reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
-	{
-		short shift = m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1;
-		value.fn_006ed020( value.fn_006ed3c0( shift ) );
-		return true;
-	}
-	return false;
-}
-inline bool vread( fn_006f0280_object& reader, int size, const WONAPI::BigInteger& order, WONAPI::BigInteger& value )
-{
-	TAIL( order, size )
-}
-bool VV::vd( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	if ( !vread( reader, data.size(), m_0xf8, value ) )
-		return false;
-	return true;
-}
-bool VV::ve( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	if ( (unsigned int)( size * 8 ) < m_0xf8.fn_006ed100() )
-	{
-		if ( !reader.fn_006f0520( size, value ) )
-			return false;
-	}
-	else
-	{
-		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
-			return false;
-		int bits = m_0xf8.fn_006ea9e0() * 8;
-		bits -= m_0xf8.fn_006ed100();
-		value.fn_006ed020( value.fn_006ed3c0( bits + 1 ) );
-	}
-	return true;
-}
-#define HEAD( T ) \
-	fn_006eed00_Object* self = this; \
-	if ( !reinterpret_cast< fn_006eee00_owner* >( this )->fn_006eee00() ) \
-		return false; \
-	if ( left != self->m_0xf8.fn_006ea9e0() * 2 ) \
-		return false; \
-	fn_006f0760_object digest; \
-	digest.fn_006f0bf0( begin, used ); \
-	std::basic_string<char> hash = digest.fn_006f07e0(); \
-	WONAPI::BigInteger value; \
-	if ( !self->fn_006ef9c0( reinterpret_cast< const std::basic_string<unsigned char>& >( hash ), value ) ) \
-		return false; \
-	std::basic_string<char> first( (std::basic_string<char>::T*)0, self->m_0xf8.fn_006ea9e0(), 0 ); \
-	std::basic_string<char> second( self->m_0xf8.fn_006ea9e0(), 0 ); \
-	first._AssignCopy( current, first.size() ); \
-	second._AssignCopyEos( current + first.size(), second.size() );
-inline bool wver( fn_006eed00_Object* self, const WONAPI::BigInteger& value, const std::basic_string<char>& first, const std::basic_string<char>& second )
-{
-	WONAPI::BigInteger r( reinterpret_cast< const fn_006eaa30_string& >( first ) );
-	WONAPI::BigInteger s( reinterpret_cast< const fn_006eaa30_string& >( second ) );
-	return self->fn_006f00d0( value, r, s );
-}
-bool VV::w1( char* begin, unsigned int used, char* current, unsigned int left )
-{
-	HEAD( _T1 )
-	return wver( self, value, first, second );
-}
-bool VV::w2( char* begin, unsigned int used, char* current, unsigned int left )
-{
-	HEAD( _T2 )
-	bool ok;
-	{
-		WONAPI::BigInteger a( reinterpret_cast< const fn_006eaa30_string& >( first ) );
-		WONAPI::BigInteger b( reinterpret_cast< const fn_006eaa30_string& >( second ) );
-		ok = self->fn_006f00d0( value, a, b );
-	}
-	return ok;
-}
-bool VV::w3( char* begin, unsigned int used, char* current, unsigned int left )
-{
-	HEAD( _T3 )
-	WONAPI::BigInteger y( reinterpret_cast< const fn_006eaa30_string& >( first ) );
-	WONAPI::BigInteger x( reinterpret_cast< const fn_006eaa30_string& >( second ) );
-	return self->fn_006f00d0( value, y, x );
-}
-struct VX : fn_006eed00_Object
-{
-	bool x1( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x2( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x3( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x4( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x5( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x6( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x7( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x8( char* begin, unsigned int used, char* current, unsigned int left );
-	bool x9( char* begin, unsigned int used, char* current, unsigned int left );
-};
-#define XV( F, T ) \
-bool VX::F( char* begin, unsigned int used, char* current, unsigned int left ) \
-{ \
-	HEAD( T ) \
-	return wver( self, value, first, second ); \
-}
-XV( x1, _V1 )
-XV( x2, _V2 )
-XV( x3, _V3 )
-XV( x4, _V4 )
-XV( x5, _V5 )
-XV( x6, _V6 )
-XV( x7, _V7 )
-XV( x8, _V8 )
-XV( x9, _V9 )
-#define DV const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value
-struct VY : fn_006eed00_Object
-{
-	int qb() const { return m_0xf8.fn_006ed100(); }
-	int qn() const { return m_0xf8.fn_006ea9e0(); }
-	const WONAPI::BigInteger& q() const { return m_0xf8; }
-	bool ya( DV );
-	bool yb( DV );
-	bool yc( DV );
-	bool yd( DV );
-	bool ye( DV );
-	bool yf( DV );
-	bool yg( DV );
-	bool yh( DV );
-};
-bool VY::ya( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	unsigned int bits = m_0xf8.fn_006ed100();
-	if ( size * 8 < bits )
-	{
-		if ( !reader.fn_006f0520( size, value ) )
-			return false;
-	}
-	else
-	{
-		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
-			return false;
-		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) );
-	}
-	return true;
-}
-bool VY::yb( DV )
-{
-	VY* self = this;
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	TAIL( self->m_0xf8, size )
-}
-bool VY::yc( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	if ( (unsigned int)( size * 8 ) < qb() )
-	{
-		if ( !reader.fn_006f0520( size, value ) )
-			return false;
-	}
-	else
-	{
-		if ( !reader.fn_006f0520( qn(), value ) )
-			return false;
-		value.fn_006ed020( value.fn_006ed3c0( qn() * 8 - qb() + 1 ) );
-	}
-	return true;
-}
-bool VY::yd( DV )
-{
-	const WONAPI::BigInteger* order = (const WONAPI::BigInteger*)this;
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	order = (const WONAPI::BigInteger*)( (const char*)order + 0xf8 );
-	TAIL( (*order), size )
-}
-bool VY::ye( DV )
-{
-	const unsigned char* bytes = data.c_str();
-	int size = data.size();
-	fn_006f0280_object reader( bytes, size, false );
-	size = data.size();
-	TAIL( m_0xf8, size )
-}
-bool VY::yf( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	if ( (unsigned int)( size * 8 ) >= m_0xf8.fn_006ed100() )
-	{
-		int count = m_0xf8.fn_006ea9e0();
-		if ( !reader.fn_006f0520( count, value ) )
-			return false;
-		int shift = m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1;
-		value.fn_006ed020( value.fn_006ed3c0( shift ) );
-	}
-	else if ( !reader.fn_006f0520( size, value ) )
-		return false;
-	return true;
-}
-bool VY::yg( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	if ( (unsigned int)( size * 8 ) < q().fn_006ed100() )
-	{
-		if ( !reader.fn_006f0520( size, value ) )
-			return false;
-	}
-	else
-	{
-		const WONAPI::BigInteger& order = q();
-		if ( !reader.fn_006f0520( order.fn_006ea9e0(), value ) )
-			return false;
-		value.fn_006ed020( value.fn_006ed3c0( order.fn_006ea9e0() * 8 - order.fn_006ed100() + 1 ) );
-	}
-	return true;
-}
-bool VY::yh( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	unsigned int bits = data.size() * 8;
-	if ( bits < m_0xf8.fn_006ed100() )
-	{
-		if ( !reader.fn_006f0520( data.size(), value ) )
-			return false;
-	}
-	else
-	{
-		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
-			return false;
-		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) );
-	}
-	return true;
-}
-#undef XV
-#define XV( F, T ) \
-struct F##S : fn_006eed00_Object { bool F( char* begin, unsigned int used, char* current, unsigned int left ); }; \
-bool F##S::F( char* begin, unsigned int used, char* current, unsigned int left ) \
-{ \
-	HEAD( T ) \
-	return wver( self, value, first, second ); \
-}
-XV( zw1, _W1 )
-XV( zw2, _W2 )
-XV( zw3, _W3 )
-XV( zw4, _W4 )
-#define TAIL2( B, S ) \
-	if ( B < m_0xf8.fn_006ed100() ) \
-	{ \
-		if ( !reader.fn_006f0520( S, value ) ) \
-			return false; \
-	} \
-	else \
-	{ \
-		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) ) \
-			return false; \
-		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) ); \
-	} \
-	return true;
-struct ZZ : fn_006eed00_Object
-{
-	bool za( DV );
-	bool zb( DV );
-	bool zc( DV );
-	bool zd( DV );
-	bool ze( DV );
-	bool zf( DV );
-};
-bool ZZ::za( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	unsigned int bits = size * 8;
-	TAIL2( bits, size )
-}
-bool ZZ::zb( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	unsigned int bits = data.size() * 8;
-	int size = data.size();
-	TAIL2( bits, size )
-}
-bool ZZ::zc( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	unsigned int bits = data.size() * 8;
-	TAIL2( bits, bits / 8 )
-}
-bool ZZ::zd( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	TAIL2( data.size() * 8, data.size() )
-}
-bool ZZ::ze( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int bits = data.size() * 8;
-	TAIL2( (unsigned int)bits, bits / 8 )
-}
-bool ZZ::zf( DV )
-{
-	fn_006f0280_object reader( data.c_str(), data.size(), false );
-	int size = data.size();
-	unsigned int bits = size * 8;
-	int count = size;
-	if ( bits >= m_0xf8.fn_006ed100() )
-		count = m_0xf8.fn_006ea9e0();
-	if ( !reader.fn_006f0520( count, value ) )
-		return false;
-	if ( bits >= m_0xf8.fn_006ed100() )
-		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) );
-	return true;
-}
-// TEMP-END
