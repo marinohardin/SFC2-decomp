@@ -116,6 +116,49 @@ void __stdcall fn_00735eb6(void *object, void *function)
 	}
 }
 
+extern "C" void __stdcall RtlUnwind(void *frame, void *target, void *record, void *value);
+
+// HYPOTHESIS: unwind to the supplied frame, clear the unwinding flag and relink the saved record.
+// MATCH-ONLY: the unwind target is a label inside this frame. The chain is at fs:[0], like 0x00735e7b.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00735ebd
+void __stdcall fn_00735ebd(void *frame, void *record)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push ecx
+		push ecx
+		push ebx
+		push esi
+		push edi
+		mov eax, fs:[0]
+		mov [ebp - 8], eax
+		mov dword ptr [ebp - 4], offset resume
+		push 0
+		push record
+		push dword ptr [ebp - 4]
+		push frame
+		call RtlUnwind
+	resume:
+		mov eax, record
+		mov eax, [eax + 4]
+		and al, 0fdh
+		mov ecx, record
+		mov [ecx + 4], eax
+		mov eax, fs:[0]
+		mov ebx, [ebp - 8]
+		mov [ebx], eax
+		mov fs:[0], ebx
+		pop edi
+		pop esi
+		pop ebx
+		leave
+		ret 8
+	}
+}
+
 // The frame handler's worker.
 int fn_0073b765(void *except, void *registration, void *context, void *dispatcher,
 	void *funcInfo, int catchDepth, void *marker, int recursive);
