@@ -160,7 +160,7 @@ extern tObject_008e1090 *g_008e1090[0x4000];
 
 // HYPOTHESIS: takes the new entity and the one whose fleet ID (+0x60) is looked up.
 // FUNCTION: STARFLEETOP 0x0052294d
-char fn_0090bed4_Object::fn_0052294d(tEntity* pNew, vfunction33_result* pOwner)
+char fn_0090bed4_Object::fn_0052294d(tEntity *pNew, struct vfunction33_result *pOwner)
 {
 	tID id = ((tEntityMgr*)&gObject_008e1060)->mGetNextHostID();
 	pNew->fID = id;
@@ -317,7 +317,7 @@ char tObject_00522c00::fn_00522c00(void *pEntity, tCommandDestination *pDestinat
 
 // FUNCTION: STARFLEETOP 0x00522c46
 // HYPOTHESIS: the object 0x005235c8 returns for the ship is its AI captain; the ship's byte at +0x5c is cleared after.
-void fn_0090bed4_Object::fn_00522c46(tEntity *pEntity)
+void fn_0090bed4_Object::fn_00522c46(class tEntity *pEntity)
 {
 	tAICaptain *pCaptain = (tAICaptain *)fn_005235c8((fn_004e2b02_ship_type *)pEntity);
 	if (pCaptain != 0) {
@@ -328,7 +328,7 @@ void fn_0090bed4_Object::fn_00522c46(tEntity *pEntity)
 
 // FUNCTION: STARFLEETOP 0x00522c66
 // HYPOTHESIS: the counterpart of 0x00522c46: the captain's flag is set and the ship's byte at +0x5c raised.
-void fn_0090bed4_Object::fn_00522c66(tEntity *pEntity)
+void fn_0090bed4_Object::fn_00522c66(class tEntity *pEntity)
 {
 	tAICaptain *pCaptain = (tAICaptain *)fn_005235c8((fn_004e2b02_ship_type *)pEntity);
 	if (pCaptain != 0) {
