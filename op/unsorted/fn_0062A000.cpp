@@ -5,6 +5,39 @@
 
 #include "unsorted/fn_0062A000_3dnow.h"
 
+// MATCH-ONLY: the original vector routines use hand-written 3DNow! assembly.
+// HYPOTHESIS: the pointers each address three floats.
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062aa71
+void fn_0062aa71( const float *a, const float *b, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	esi
+		push	eax
+		mov		esi, a
+		mov		edi, result
+		mov		eax, b
+		movq	mm0, [esi]
+		movd	mm1, [esi + 8]
+		movd	mm3, [eax + 8]
+		PFADD_EAX0( 0 )
+		PFADD( 1, 3 )
+		movq	[edi], mm0
+		movd	[edi + 8], mm1
+		FEMMS
+
+		pop		eax
+		pop		esi
+		pop		edi
+		leave
+		ret
+	}
+}
+
 // MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
 // Scales the vector v of three floats to unit length.
 // HYPOTHESIS: the parameters' types, from the floats the body reads and writes.

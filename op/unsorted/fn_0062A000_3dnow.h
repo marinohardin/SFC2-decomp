@@ -21,6 +21,7 @@
 #define PFRSQRT( dst, src )		PF_REG( dst, src, 0x97 )
 #define PFRCPIT1( dst, src )	PF_REG( dst, src, 0xa6 )
 #define PFRCPIT2( dst, src )	PF_REG( dst, src, 0xb6 )
+#define PFADD_EAX0( dst )		PF_EAX0( dst, 0x9e )
 #define PFMUL_EAX0( dst )		PF_EAX0( dst, 0xb4 )
 #define PFMUL_EAX( dst, disp )	PF_EAX( dst, disp, 0xb4 )
 #define PFMUL_EBX0( dst )		PF_EBX0( dst, 0xb4 )
