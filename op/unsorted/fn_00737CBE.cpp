@@ -1,6 +1,151 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00737CBE.cpp
 // Functions: 0x00737cbe to 0x00737fad, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the vftable prefix points to the complete object locator.
+// Its displacement fields are read at +4 and +8 by the dynamic cast path.
+// FUNCTION: STARFLEETOP 0x00737cbe
+char* fn_00737cbe(char* object)
+{
+	const int* locator = (*(const int***)object)[-1];
+	char* base = object - locator[1];
+	if (locator[2])
+		base += *(int*)(object - locator[2]);
+	return base;
+}
+
+#include <string.h>
+
+// HYPOTHESIS: the locator's +0x10 field addresses the hierarchy. Its +8 and
+// +12 fields give the base count and the array of descriptor pointers.
+// A type descriptor's name starts eight bytes into the descriptor.
+// FUNCTION: STARFLEETOP 0x00737cd8
+const int* fn_00737cd8(char*, const int* locator, const char*, int, const char* target)
+{
+	unsigned int index;
+	const int** bases;
+	index = 0;
+	bases = (const int**)((const int*)locator[4])[3];
+	for (; index < (unsigned int)((const int*)locator[4])[2]; ++index, ++bases)
+	{
+		const int* base = *bases;
+		const char* type = (const char*)base[0];
+		if ((type == target || !strcmp(type + 8, target + 8)) && !(base[5] & 1))
+			return base;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the locator's +0x10 field addresses the hierarchy. Its +8 and
+// +12 fields give the base count and the array of descriptor pointers.
+// A type descriptor's name starts eight bytes into the descriptor.
+int fn_00737f63(char* object, const int* offsets);
+
+// FUNCTION: STARFLEETOP 0x00737d32
+const int* fn_00737d32(char* object, const int* locator, const char* source, int offset, const char* target)
+{
+	const int* hierarchy = (const int*)locator[4];
+	const int** bases = (const int**)hierarchy[3];
+	const int* base;
+	unsigned int i;
+	for (i = 0; i < (unsigned int)((const int*)locator[4])[2]; ++i, ++bases)
+	{
+		base = *bases;
+		const char* type = (const char*)base[0];
+		if (type == target || !strcmp(type + 8, target + 8))
+		{
+			const int** children = bases + 1;
+			for (unsigned int n = 0; n < (unsigned int)base[1]; ++n, ++children)
+			{
+				const int* child = *children;
+				const char* name = (const char*)child[0];
+				if ((name == source || !strcmp(name + 8, source + 8)) &&
+					fn_00737f63(object, child + 2) == offset)
+					goto done;
+			}
+		}
+	}
+	bases = (const int**)((const int*)locator[4])[3];
+	for (i = 0; i < (unsigned int)((const int*)locator[4])[2]; ++i, ++bases)
+	{
+		base = *bases;
+		const char* type = (const char*)base[0];
+		if ((type == target || !strcmp(type + 8, target + 8)) && !(base[5] & 3))
+			goto done;
+	}
+	return 0;
+done:
+	return base;
+}
+
+// FUNCTION: STARFLEETOP 0x00737e2b
+const int* fn_00737e2b(char* object, const int* locator, const char* source, int offset, const char* target)
+{
+	// HYPOTHESIS: a base record begins with a type and the number of
+	// following records for its children, then the three displacements
+	// used by 0x00737f63 and the flags read at +0x14.
+	struct Base
+	{
+		const char* type;
+		unsigned int children;
+		int offsets[3];
+		unsigned int flags;
+	};
+	struct Hierarchy
+	{
+		unsigned int signature;
+		unsigned int attributes;
+		unsigned int count;
+		const Base** table;
+	};
+	typedef char BaseExtent[sizeof(Base) == 24 ? 1 : -1];
+	const Base** table;
+	const Base* found = 0;
+	const Base* base;
+	unsigned int i;
+	table = ((const Hierarchy*)locator[4])->table;
+	for (i = 0; i < ((const Hierarchy*)locator[4])->count; ++i, ++table)
+	{
+		base = *table;
+		if (base->type == target || !strcmp(base->type + 8, target + 8))
+		{
+			const Base** children = table + 1;
+			for (unsigned int n = 0; n < base->children; ++n, ++children)
+			{
+				const Base* child = *children;
+				if ((child->type == source || !strcmp(child->type + 8, source + 8)) &&
+					fn_00737f63(object, child->offsets) == offset)
+				{
+					if (found && fn_00737f63(object, found->offsets) != fn_00737f63(object, base->offsets))
+						return 0;
+					found = base;
+				}
+			}
+		}
+	}
+	if (found)
+		return (const int*)found;
+	table = ((const Hierarchy*)locator[4])->table;
+	for (i = 0; i < ((const Hierarchy*)locator[4])->count; ++i, ++table)
+	{
+		base = *table;
+		if ((base->type == target || !strcmp(base->type + 8, target + 8)) && !(base->flags & 1) && !(base->flags & 2))
+			return (const int*)base;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the caller passes a three-word member displacement from its RTTI.
+// FUNCTION: STARFLEETOP 0x00737f63
+int fn_00737f63(char* object, const int* offsets)
+{
+	int delta = 0;
+	if (offsets[1] >= 0)
+	{
+		delta = offsets[1];
+		char* table = *(char**)(object + delta);
+		delta += *(int*)(table + offsets[2]);
+	}
+	return offsets[0] + delta;
+}
