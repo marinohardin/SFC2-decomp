@@ -31,6 +31,7 @@ void tUpdateStores::fn_0058a02f()
 
 // HYPOTHESIS: a std::map<std::string, float>, from the _Init it calls (0x00485818).
 typedef std::map<std::string, float>::_Imp fn_0058a0b9_tree;
+template<> void fn_0058a0b9_tree::_Init();	// unsorted/fn_00485000.cpp
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0058a0b9

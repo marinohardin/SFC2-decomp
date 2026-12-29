@@ -31,6 +31,7 @@ void fn_00479149()
 // Shows an error text on the named panel, or on the general one when no name is given.
 // HYPOTHESIS: one operand differs: the original reads the length through `this` (+0x14). Testing m_0c swaps
 // esi and edi (95.88%), also with no reference, length() == 0, an early return, or the reference first or inner.
+// The registers stay right with m_0c tested only when m_d4 is reached through a call that is not inlined.
 // FUNCTION: STARFLEETOP 0x00479156
 void fn_00478db4_owner::fn_00479156(const std::string &text, const std::string &name)
 {
@@ -77,6 +78,10 @@ void fn_004792fa()
 {
 	fn_004d3306( (long)g_0084973c );
 }
+
+// HYPOTHESIS: a global of this state at 0x00910b48; its name is not known.
+// FUNCTION: STARFLEETOP 0x00479311
+tState_Namespace_Race::tState_PersonalCampaignSetup g_00910b48;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.
 void fn_00479327();

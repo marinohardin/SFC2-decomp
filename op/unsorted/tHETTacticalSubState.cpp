@@ -2,7 +2,7 @@
 // Functions: 0x0049921b to 0x00499237, 2 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define tHETTacticalSubState_IMPLICIT_CONSTRUCTOR	// MATCH-ONLY: see the header
 #include "unsorted/tHETTacticalSubState.h"
 
 // MATCH-ONLY: a use of the class, so that the compiler emits its vtable and 0x0049921b.

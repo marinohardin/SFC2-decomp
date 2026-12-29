@@ -28,6 +28,15 @@ public:
 	char m58[4];
 };
 
+// MATCH-ONLY: the padding byte before tState_Multiplayer's field_14. Its constructor, inline in
+// unsorted/fn_00473000.cpp, makes the call that initializes the ten bytes after it: the methods read
+// field_14 as a plain array, which cannot have a constructor of its own.
+struct fn_004737c7_pad
+{
+	fn_004737c7_pad();
+	char m_0;
+};
+
 namespace tState_Namespace_Multiplayer
 {
 
@@ -128,9 +137,9 @@ public:
 	unsigned char field_10;
 	unsigned char field_11;
 	unsigned char field_12;
-	char fPad_13;
-	// HYPOTHESIS: 0x84 bytes, built by 0x004309ad (the constructor leaves it to that call); the
-	// methods read bytes at +0x1d (tested against 1 and 2) and pointers inside it.
+	fn_004737c7_pad fPad_13;
+	// HYPOTHESIS: 0x84 bytes that begin with the ten bytes 0x004309ad initializes (see fPad_13); the
+	// methods read bytes at +0x1d (tested against 1 and 2) and the players' numbers after them.
 	char field_14[0x84];
 	// Six at a time, built by the vector constructor 0x00736367 with 0x0043d2ef and destroyed with
 	// 0x0043ac79 (tValueI<tString>'s).
