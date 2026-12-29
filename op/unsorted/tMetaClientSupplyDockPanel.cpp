@@ -77,7 +77,7 @@ template<> inline void tSingleAccessWrapper< bool >::Delete() { fn_005f6c3d( thi
 
 // MATCH-ONLY: the cast names 0x005f5953 by the class it is claimed with.
 // FUNCTION: STARFLEETOP 0x005f4ff2
-// FUNCTION: STARFLEETOP 0x005f500e
+// The destructor itself is at 0x005f500e, 327 bytes long.
 tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel()
 {
 	tOptex::tGuard guard( &field_b8 );
