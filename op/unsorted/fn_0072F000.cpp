@@ -423,22 +423,22 @@ char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size
 			entry = *(char **)(cached + 8);
 			page = *(char **)(entry + 4);
 			unsigned long capacity = fn_00734810(page);
-			if (kind == 5 || size <= capacity)
+			if (kind != 5 && size > capacity)
+				goto allocate;
+			if (entry == *(char **)(entry + 8))
+				*(char **)(pool + 0x18) = 0;
+			else
 			{
-				if (entry == *(char **)(entry + 8))
-					*(char **)(pool + 0x18) = 0;
-				else
-				{
-					*(char **)(*(char **)(entry + 0xc) + 8) = *(char **)(entry + 8);
-					*(char **)(*(char **)(entry + 8) + 0xc) = *(char **)(entry + 0xc);
-				}
-				if (flags & 1)
-					memset(page + 0x28, 0, capacity - 0x28);
-				*(unsigned long *)(pool + 0x48) -= capacity;
-				goto initialize;
+				*(char **)(*(char **)(entry + 0xc) + 8) = *(char **)(entry + 8);
+				*(char **)(*(char **)(entry + 8) + 0xc) = *(char **)(entry + 0xc);
 			}
+			if (flags & 1)
+				memset(page + 0x28, 0, capacity - 0x28);
+			*(unsigned long *)(pool + 0x48) -= capacity;
+			goto initialize;
 		}
 	}
+allocate:
 	{
 		unsigned long pageSize = AllocatorPageSize();
 		unsigned long rounded = (size + pageSize - 1) & ~(AllocatorPageSize() - 1);
@@ -461,7 +461,7 @@ char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size
 			while (!g_00c7fe7c)
 			{
 				void **busy = (void **)(pool + 0xc0);
-				if (*busy && poolTakeToken(busy))
+				if (*(void *volatile *)busy && poolTakeToken(busy))
 					break;
 				if (!spins--)
 				{
@@ -479,71 +479,75 @@ initialize:
 	*(unsigned short *)(page + 0xa) = kind | 0xcad0;
 	*(unsigned short *)(page + 8) = 0;
 	unsigned long extent = fn_00734810(page);
+	unsigned short available;
 	switch (kind)
 	{
 	case 5:
-		size = fn_0072ffb0(page, extent, index);
+		available = fn_0072ffb0(page, extent, index);
 		break;
 	case 4:
-		size = fn_0072ff90(page, extent);
+		available = fn_0072ff90(page, extent);
 		break;
 	case 1:
-		size = fn_0072fe50(pool, page, extent);
+		available = fn_0072fe50(pool, page, extent);
 		break;
 	case 3:
-		size = fn_0072fcb0(page, flags);
+		available = fn_0072fcb0(page, flags);
 		break;
 	case 6:
 		break;
 	default:
-		size = fn_0072ff10(page, extent);
+		available = fn_0072ff10(page, extent);
 	}
 	if (fresh)
 		entry = fn_0072f780(pool);
-	if (!entry)
+	if (entry)
 	{
-		*(unsigned short *)(page + 0xa) = 0;
-		fn_00734160(*(char **)page, page);
-		return 0;
-	}
-	*(char **)(page + 4) = entry;
-	*(char **)(entry + 4) = page;
-	*(unsigned short *)entry = (unsigned short)size;
-	*(unsigned short *)(entry + 2) = (unsigned short)((kind | 0xfff8) << 12);
-	char *head = ((char **)pool)[kind];
-	if (!head)
-	{
-		*(char **)(entry + 0xc) = entry;
-		*(char **)(entry + 8) = entry;
-	}
-	else
-	{
-		*(char **)(entry + 0xc) = head;
-		*(char **)(entry + 8) = *(char **)(head + 8);
-		*(char **)(*(char **)(head + 8) + 0xc) = entry;
-		*(char **)(head + 8) = entry;
-	}
-	((char **)pool)[kind] = entry;
-	if (kind == 5)
-	{
-		char **bin = (char **)(pool + 0x1fc) + index;
-		char *first = *bin;
-		if (first)
+		*(char **)(page + 4) = entry;
+		*(char **)(entry + 4) = page;
+		*(unsigned short *)entry = available;
+		*(unsigned short *)(entry + 2) = (unsigned short)((kind | 0xfff8) << 12);
+		char *head = ((char **)pool)[kind];
+		if (!head)
 		{
-			*(char **)(page + 0x18) = first;
-			*(char **)(page + 0x1c) = *(char **)(first + 0x1c);
-			*(char **)(*(char **)(first + 0x1c) + 0x18) = page;
-			*(char **)(first + 0x1c) = page;
+			*(char **)(entry + 0xc) = entry;
+			*(char **)(entry + 8) = entry;
 		}
 		else
 		{
-			*(char **)(page + 0x18) = page;
-			*(char **)(page + 0x1c) = page;
+			*(char **)(entry + 0xc) = head;
+			*(char **)(entry + 8) = *(char **)(head + 8);
+			*(char **)(*(char **)(head + 8) + 0xc) = entry;
+			*(char **)(head + 8) = entry;
 		}
-		*bin = page;
+		((char **)pool)[kind] = entry;
+		if (kind == 5)
+		{
+			char **bin = (char **)(pool + 0x1fc) + index;
+			char *first = *bin;
+			if (first)
+			{
+				*(char **)(page + 0x18) = first;
+				*(char **)(page + 0x1c) = *(char **)(first + 0x1c);
+				*(char **)(*(char **)(first + 0x1c) + 0x18) = page;
+				*(char **)(first + 0x1c) = page;
+			}
+			else
+			{
+				*(char **)(page + 0x18) = page;
+				*(char **)(page + 0x1c) = page;
+			}
+			*bin = page;
+		}
+		if (fresh)
+			*(unsigned long *)(pool + 0x34) += fn_00734810(page);
 	}
-	if (fresh)
-		*(unsigned long *)(pool + 0x34) += fn_00734810(page);
+	else
+	{
+		*(unsigned short *)(page + 0xa) = 0;
+		fn_00734160(*(char **)page, page);
+		page = 0;
+	}
 	return page;
 }
 
