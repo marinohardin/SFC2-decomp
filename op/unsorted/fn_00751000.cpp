@@ -3,8 +3,24 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_0055d1a4_string.h"
+#include <istream>
 #include <limits.h>
+#include <locale>
+#include <ostream>
+#include <wchar.h>
+
+// The wide _Maklocstr specialization is defined at 0x007535df in fn_00753000.cpp.
+namespace std
+{
+template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
+
+// The international wide money facet is defined at 0x007530a4.
+template<> const moneypunct<wchar_t, true>& use_facet(
+	const locale&, const moneypunct<wchar_t, true>*, bool );
+}
+
 // MATCH-ONLY: Use the same append specialization as fn_0055D000.cpp
 // at 0x0055d1cb for the money facet overloads.
 template<> inline std::wstring& std::wstring::append( size_type _M, wchar_t _C )
@@ -20,12 +36,6 @@ template<> inline std::wstring& std::wstring::append( size_type _M, wchar_t _C )
 	return (*this);
 }
 
-#include <locale>
-#include <ostream>
-#include <wchar.h>
-
-
-
 // MATCH-ONLY: As in fn_00461000.cpp, _Tidy with throw() keeps the extra
 // exception state store out of the cleanup of the grouping string in _Putmfld at 0x00751e16.
 template<> inline void std::string::_Tidy( bool _Built ) throw()
@@ -40,6 +50,8 @@ template<> inline void std::string::_Tidy( bool _Built ) throw()
 }
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075121e_Iter;
+
+typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_00751568_Iter;
 
 // FUNCTION: STARFLEETOP 0x007514cc
 template<> std::wstring std::numpunct<wchar_t>::truename() const
@@ -59,6 +71,162 @@ template<> void std::messages<wchar_t>::_Init( const std::_Locinfo& info )
 
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751540.
 template class std::messages<wchar_t>;
+
+// FUNCTION: STARFLEETOP 0x00751568
+template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
+	fn_00751568_Iter& first, fn_00751568_Iter& last, bool international, std::ios_base& stream ) const
+{
+	const std::_Mpunct<wchar_t>* punct;
+	if ( international )
+		punct = &std::use_facet( stream.getloc(), (std::moneypunct<wchar_t, true>*)0, true );
+	else
+		punct = &std::use_facet( stream.getloc(), (std::moneypunct<wchar_t, false>*)0, true );
+	const std::ctype<wchar_t>& type =
+		std::use_facet( stream.getloc(), (std::ctype<wchar_t>*)0, true );
+
+	bool failed = false;
+	bool negative = false;
+	std::wstring sign;
+	std::wstring digits;
+	std::money_base::pattern format;
+	format = punct->neg_format();
+	for ( size_t field = 0; !failed && field < 4; ++field )
+	{
+		switch ( format.field[field] )
+		{
+		case std::money_base::symbol:
+			{
+				std::wstring currency = punct->curr_symbol();
+				if ( !( stream.flags() & std::ios_base::showbase ) &&
+					( ( field == 3 && sign.empty() ) || first == last ||
+					  *first != *currency.c_str() ) )
+					currency.erase();
+				const wchar_t* symbol = currency.begin();
+				while ( first != last && symbol != currency.end() && *first == *symbol )
+				{
+					++symbol;
+					++first;
+				}
+				if ( symbol != currency.end() )
+					failed = true;
+			}
+			break;
+		case std::money_base::sign:
+			if ( first != last )
+			{
+				if ( punct->positive_sign().size() && punct->positive_sign()[0] == *first )
+				{
+					++first;
+					sign = punct->positive_sign();
+				}
+				else if ( punct->negative_sign().size() && punct->negative_sign()[0] == *first )
+				{
+					++first;
+					sign = punct->negative_sign();
+					negative = true;
+				}
+			}
+			if ( sign.size() == 1 )
+				sign.erase();
+			break;
+		case std::money_base::value:
+			{
+				int decimals = 0;
+				int fraction = punct->frac_digits();
+				const std::string grouping = punct->grouping();
+				if ( *grouping.c_str() <= 0 )
+				{
+					while ( first != last && type.is( std::ctype_base::digit, *first ) )
+						digits.append( (size_t)1, *first++ );
+				}
+				else
+				{
+					wchar_t separator = punct->thousands_sep();
+					std::string groups( (size_t)1, (char)0 );
+					size_t group = 0;
+					for ( ; first != last; ++first )
+					{
+						if ( type.is( std::ctype_base::digit, *first ) )
+						{
+							digits.append( (size_t)1, *first );
+							if ( groups[group] != CHAR_MAX )
+								++groups[group];
+						}
+						else if ( !groups[group] || *first != separator )
+							break;
+						else
+						{
+							groups.append( (size_t)1, (char)0 );
+							++group;
+						}
+					}
+					if ( group )
+					{
+						if ( groups[group] > 0 )
+							++group;
+						else
+							failed = true;
+					}
+					const char* rule = grouping.c_str();
+					for ( ; !failed && group > 0; --group )
+					{
+						if ( *rule == CHAR_MAX )
+							break;
+						if ( ( --group > 0 && *rule != groups[group] ) ||
+							( !group && *rule < groups[group] ) )
+							failed = true;
+						else if ( rule[1] > 0 )
+							++rule;
+					}
+					if ( failed )
+						break;
+				}
+
+				if ( first != last && *first == punct->decimal_point() )
+				{
+					++first;
+					for ( ; first != last && type.is( std::ctype_base::digit, *first ); ++first )
+					{
+						if ( decimals < fraction )
+						{
+							digits.append( (size_t)1, *first );
+							++decimals;
+						}
+					}
+				}
+				if ( digits.empty() )
+					failed = true;
+				else
+					for ( ; decimals < fraction; ++decimals )
+						digits.append( (size_t)1, btowc( '0' ) );
+			}
+			break;
+		default:
+			if ( field != 3 )
+				while ( first != last && type.is( std::ctype_base::space, *first ) )
+					++first;
+			break;
+		}
+	}
+
+	if ( !failed && sign.size() )
+	{
+		const wchar_t* suffix = sign.begin();
+		while ( first != last && ++suffix != sign.end() && *first == *suffix )
+			++first;
+		if ( suffix != sign.end() )
+			failed = true;
+	}
+
+	if ( failed )
+		digits.erase();
+	else if ( negative )
+		digits.insert( (size_t)0, (size_t)1, btowc( '-' ) );
+	return digits;
+}
+
+// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751568.
+template class std::money_get<wchar_t, fn_00751568_Iter>;
 
 // FUNCTION: STARFLEETOP 0x00751e16
 template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
