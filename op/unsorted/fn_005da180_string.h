@@ -432,6 +432,49 @@ namespace std
 			_Tidy(false);
 			_Assign3(_N, _C);
 		}
+		union _U { unsigned char c; int i; };
+#define TV(T, NAME) \
+		struct T {}; \
+		basic_string(T*, unsigned int _N, C _C, const A& _Alloc = A()) \
+			: _Al(_Alloc) \
+		{ \
+			_Tidy(false); \
+			_U NAME; \
+			NAME.c = _C; \
+			if (_N == (unsigned int)-1) \
+				_Xlen(); \
+			if (fn_005da180(_N, true)) \
+			{ \
+				fn_006f2360((unsigned char*)_Ptr, _N, NAME.c); \
+				fn_006dbff0(_N); \
+			} \
+		}
+		TV(_V1, c)
+		TV(_V2, value)
+		TV(_V3, _Value)
+		TV(_V4, _Ch)
+		TV(_V5, fill)
+		TV(_V6, x)
+		TV(_V7, _F)
+		TV(_V8, zero)
+		struct _V9 {};
+		__forceinline void _Assign9(unsigned int _N, _U _C)
+		{
+			if (_N == (unsigned int)-1)
+				_Xlen();
+			if (fn_005da180(_N, true))
+			{
+				fn_006f2360((unsigned char*)_Ptr, _N, _C.c);
+				fn_006dbff0(_N);
+			}
+		}
+		static _U _MakeU(C _C) { _U u; u.c = _C; return u; }
+		basic_string(_V9*, unsigned int _N, C _C, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_Tidy(false);
+			_Assign9(_N, _MakeU(_C));
+		}
 		// MATCH-ONLY: assign( pointer, count ) as 0x006efb00 expands it, with the copy in it and _Eos
 		// called the first time.
 		basic_string& _AssignCopy(const C* _S, unsigned int _N)

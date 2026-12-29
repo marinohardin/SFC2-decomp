@@ -190,9 +190,9 @@ WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void
 // FUNCTION: STARFLEETOP 0x006ef9c0
 bool fn_006eed00_Object::fn_006ef9c0( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
 {
+	const WONAPI::BigInteger& order = m_0xf8;
 	fn_006f0280_object reader( data.c_str(), data.size(), false );
 	int size = data.size();
-	const WONAPI::BigInteger& order = m_0xf8;
 	if ( (unsigned int)( size * 8 ) < order.fn_006ed100() )
 	{
 		if ( !reader.fn_006f0520( size, value ) )
@@ -406,4 +406,31 @@ bool VV::w3( char* begin, unsigned int used, char* current, unsigned int left )
 	WONAPI::BigInteger x( reinterpret_cast< const fn_006eaa30_string& >( second ) );
 	return self->fn_006f00d0( value, y, x );
 }
+struct VX : fn_006eed00_Object
+{
+	bool x1( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x2( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x3( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x4( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x5( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x6( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x7( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x8( char* begin, unsigned int used, char* current, unsigned int left );
+	bool x9( char* begin, unsigned int used, char* current, unsigned int left );
+};
+#define XV( F, T ) \
+bool VX::F( char* begin, unsigned int used, char* current, unsigned int left ) \
+{ \
+	HEAD( T ) \
+	return wver( self, value, first, second ); \
+}
+XV( x1, _V1 )
+XV( x2, _V2 )
+XV( x3, _V3 )
+XV( x4, _V4 )
+XV( x5, _V5 )
+XV( x6, _V6 )
+XV( x7, _V7 )
+XV( x8, _V8 )
+XV( x9, _V9 )
 // TEMP-END
