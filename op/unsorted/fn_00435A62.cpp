@@ -4,7 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/twView3DMgrDLL.h"
-
+#include "Tiger/tgStrMgr.h"
+#include "Tiger/tsndmgr.h"
 
 
 
@@ -20,6 +21,11 @@ void fn_00435a62()
 	atexit(fn_00435a6e);
 }
 
+// HYPOTHESIS: the global's name is unknown; its class is the one whose constructor it calls.
+// FUNCTION: STARFLEETOP 0x00435aa1
+// FUNCTION: STARFLEETOP 0x00435a97
+tBasicSoundFileManager g_008ff178;
+
 // FUNCTION: STARFLEETOP 0x00435ae0
 // FUNCTION: STARFLEETOP 0x00435ad6
 twView3DMgrDLL g_008ff168;
@@ -30,6 +36,10 @@ twView3DMgrDLL g_008ff168;
 twView3DMgrDLL::twView3DMgrDLL()
 {
 }
+
+// HYPOTHESIS: the global's name is unknown; its class is the one whose constructor it calls.
+// FUNCTION: STARFLEETOP 0x00435b1f
+tgStrManager g_008ff110;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435b35 is not defined in a unit yet.
 void fn_00435b35();
