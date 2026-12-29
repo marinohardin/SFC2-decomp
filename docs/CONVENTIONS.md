@@ -63,6 +63,7 @@ Identifiers
 
 Most original names are gone, and `fn_0049f46c` tells a reader nothing. A name of ours may take its place, on these terms:
 
+- **A function's name starts with a verb** (`dc_GetActualPlayer`). `dc_t` and a capital starts the name of a class (`dc_tShipList`), and the checks read it as one.
 - **`dc_` is not for guesses.** The name says only what the body and its callers show. If the honest description needs "probably" or "seems to", or there is a second reading, the address name stays. It marks the function as one to come back to; a guess would be taken for an answer.
 - **The original name wins.** It never gets the prefix, and when evidence for one turns up it replaces the `dc_` name. A name we made up never goes without the prefix, locals and parameters excepted.
 - **The address is never lost.** A function keeps its `// FUNCTION:` line; only a function defined in the tree gets a `dc_` name. Any variable renamed from an address keeps that address in a comment, and a global always does, on every declaration: `extern tActualPlayer *dc_g_actualPlayer;	// 0x00917cdc`. A member carries its offset (`// +0x510`), a virtual function its slot (`// slot 12`).
