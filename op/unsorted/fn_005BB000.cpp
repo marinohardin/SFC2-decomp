@@ -482,6 +482,15 @@ void fn_005bc1d5_tree::FUN_005bbe0a()
 	_Nil = 0;
 }
 
+#include "unsorted/fn_005bc2a0_vector.h"
+
+// HYPOTHESIS: push_back of the vector of 44-byte elements.
+// FUNCTION: STARFLEETOP 0x005bbebb
+void fn_005bc2a0_vector::fn_005bbebb(const fn_005bc2cd_elem &_X)
+{
+	FUN_005bcb5b(_Last, 1, _X);
+}
+
 // HYPOTHESIS: the list's copy constructor, as std::list's: each of the other list's elements is
 // inserted before the new list's first node.
 // FUNCTION: STARFLEETOP 0x005bbecc
