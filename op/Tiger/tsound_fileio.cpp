@@ -303,27 +303,12 @@ void	tAsynchSoundQueue::mReadNextInterrupt( void )
 
 // 0x0066f0d4 is AsynchSoundIOMain's own `return 0` after its ExitThread( 0 ), which the compiler
 // does not know never returns; it is part of AsynchSoundIOMain (0x0066f040), not a function.
-//
-// HYPOTHESIS: every instruction and relocation agrees; only the length compared differs. The
-// analysis starts a function at 0x0066f0d4, inside this one, so the original is cut to 157 bytes,
-// 3 bytes of padding short of the 160 compiled (the next function starts at 0x0066f0e0).
-// FUNCTION: STARFLEETOP 0x0066f040
-DWORD	AsynchSoundIOMain( void *data )
-{
-	while ( !theAsynchSoundQueue->field_e58 )
-	{
-		atgSoundPart->vfunction118();
-		while ( theAsynchSoundQueue->mReadNext() == 1 )
-			;
-		atgSoundPart->vfunction119();
-		atgSoundPart->mUpdate();
-		Sleep( 20 );
-	}
-	while ( theAsynchSoundQueue->mReadNext() == 1 )
-		;
-	ExitThread( 0 );
-	return 0;
-}
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0066f110
 tAsynchSoundQueue::~tAsynchSoundQueue( void )
