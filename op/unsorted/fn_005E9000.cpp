@@ -39,6 +39,19 @@ inline int fn_005e907e_owner::fn_005e9f16( int a1, int a2, int a3 )
 	return 0;
 }
 
+#include "unsorted/fn_005e9002_owner.h"
+
+// The out-of-line insert at 0x005e9ce1 is defined below.
+template<> void std::vector< tMetaMapNormalHex >::insert( iterator _P, size_type _M, const tMetaMapNormalHex& _X );
+
+// MATCH-ONLY: this unit claims the insert on the library vector.
+// FUNCTION: STARFLEETOP 0x005e9002
+void fn_005e9002_owner::fn_005e9002( const tMetaMapNormalHex& value )
+{
+	std::vector< tMetaMapNormalHex > *v = (std::vector< tMetaMapNormalHex > *)this;
+	v->insert( v->end(), 1, value );
+}
+
 // HYPOTHESIS: the library's vector copy constructor for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005e9013
