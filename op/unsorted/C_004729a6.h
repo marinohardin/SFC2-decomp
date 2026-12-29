@@ -13,6 +13,7 @@
 struct C_004729a6_ship
 {
     C_004729a6_ship();
+    ~C_004729a6_ship();
     bool m_00;
     int m_04;
     tString m_08;

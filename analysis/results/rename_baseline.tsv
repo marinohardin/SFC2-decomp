@@ -651,3 +651,6 @@ address	base symbol	new symbol
 # 0x0048eb46), and 0x0048ecde is handed those two and uses only their low 16 bits.
 0x0048eb9f	??0tFighterRearmEntry@@QAE@PBMJFHH@Z	??0tFighterRearmEntry@@QAE@PBMJFFF@Z
 0x0048ecde	?fn_0048ecde@tFighterRearmEntry@@QAEXHH@Z	?fn_0048ecde@tFighterRearmEntry@@QAEXFF@Z
+# The destructor of the class 0x0047292b constructs: 0x004737c7 passes both to one vector constructor iterator call (push 0x47296f
+# at 0x0047399d, push 0x47292b at 0x004739a6; six elements of 0x5c bytes).
+0x0047296f	??1fn_0047296f_entry@@QAE@XZ	??1C_004729a6_ship@@QAE@XZ

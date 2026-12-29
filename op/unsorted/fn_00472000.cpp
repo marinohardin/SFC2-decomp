@@ -277,7 +277,7 @@ free_name:
             for (int control = 0x10037; control <= 0x1003c; control++)
                 fn_004d33a8(control, 0);
             for (unsigned int i = 0; i < 6; i++)
-                fn_00472deb(field_1fa4_entries[i].m00, i);
+                fn_00472deb((char *)&field_1fa4_entries[i], i);
             fn_0047339f();
             ((fn_004321ef_owner *)&gNetControl)->fn_004321ef(((fn_004321f9_owner *)&gNetControl)->fn_004321f9() - 1);
         }
@@ -300,7 +300,7 @@ C_004729a6_ship::C_004729a6_ship()
 }
 
 // FUNCTION: STARFLEETOP 0x0047296f
-fn_0047296f_entry::~fn_0047296f_entry()
+C_004729a6_ship::~C_004729a6_ship()
 {
 }
 
@@ -429,9 +429,9 @@ void tState_Multiplayer::fn_00472ba9( int param_1 )
 // FUNCTION: STARFLEETOP 0x00472ce4
 void tState_Multiplayer::fn_00472ce4( tState_Multiplayer *param_1 )
 {
-    fn_0047296f_entry *entries = (fn_0047296f_entry *)(this->*fn_00472a94_member(fn_00473194))(param_1);
+    C_004729a6_ship *entries = (C_004729a6_ship *)(this->*fn_00472a94_member(fn_00473194))(param_1);
     for (unsigned int i = 0; i < 6; i++)
-        fn_00472deb(entries[i].m00, i);
+        fn_00472deb((char *)&entries[i], i);
 }
 
 // FUNCTION: STARFLEETOP 0x00472d0e
