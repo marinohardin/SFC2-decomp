@@ -6,7 +6,7 @@
 #include "unsorted/tHelpWinMgr_SFC.h"
 
 // FUNCTION: STARFLEETOP 0x004c56b9
-void tHelpWinMgr_SFC::tMyBrowser::vfunction9( short left, short top, short right, short bottom )
+void tHelpWinMgr_SFC::tMyBrowser::vfunction9( int left, int top, int right, int bottom )
 {
     tObjBase::vfunction9( left, top, right, bottom );
 }

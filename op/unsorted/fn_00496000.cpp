@@ -199,19 +199,19 @@ void fn_004966e7_object::fn_0049670b()
 		m08 = f + 1.0f;
 }
 
-// HYPOTHESIS: a record with a byte at +0x00, a float at +0x04 and two draws of frand;
-// m08 is moved away from zero by 0.35.
-class fn_0049674e_object
-{
-public:
-	fn_0049674e_object();
-	void fn_004967a5();
+#include "unsorted/fn_0049674e_object.h"
 
-	unsigned char m00;
-	float m04;
-	float m08;
-	float m0c;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: two float globals read at run time; their difference is about 0.025 (Ghidra's
 // 0.025000006) and 0x007a08e8 holds 0.35, so 0x007a08e4 is likely 0.375 (a maximum and a minimum).

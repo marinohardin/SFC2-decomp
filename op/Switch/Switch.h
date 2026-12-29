@@ -58,6 +58,13 @@ namespace nSwitch
 		// HYPOTHESIS: registers the callback with the directory and returns where it was put.
 		std::list< tCallback< long >* >::iterator fn_00714130( tCallback< long >* callback );
 #endif
+#ifdef SWITCH_CREATE_MEMBERS	// MATCH-ONLY: for the unit that calls them (Meta/Servers/ServerManager.cpp)
+		// HYPOTHESIS: 0x00713b60 makes the one switch as the central one, 0x00713c60 as one connected
+		// to the central switch (an assertion's text names centralSwitchConnection); both are called
+		// on no object, and what they return, if anything, is ignored.
+		static void fn_00713b60();
+		static void fn_00713c60( tSmartPtr<tInterSwitchConnection> centralSwitchConnection );
+#endif
 		// HYPOTHESIS: puts the handler into the switch and returns its address.
 		tSmartPtr<tAddress> fn_00713f00( tDataHandler* handler );
 		// HYPOTHESIS: 0x005d46d3 calls it on no object when everything stops; it lies among the

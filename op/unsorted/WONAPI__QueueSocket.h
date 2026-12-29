@@ -7,6 +7,7 @@
 #include "unsorted/fn_005d913f_object.h"
 
 namespace WONAPI { class SocketOp; }
+namespace WONAPI { class AsyncOp; }
 
 // Name from the exe's RTTI, vftable 0x007b9d24; 0x005d7616 and 0x005d77d2 allocate 0x70 bytes.
 // HYPOTHESIS: the base, whose first dword is then the vftable pointer: the counted pointer's
@@ -19,6 +20,8 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 		// connection's socket, the first two with its completion objects.
 		void fn_006cfaa0( fn_0046de63_object* completion );
 		void fn_006cfb50( fn_0046de63_object* completion );
+		// HYPOTHESIS: a void member; ends the operation, one of the two that the socket runs.
+		void fn_006cfc90( AsyncOp* op );
 		void fn_006cfee0( SocketOp* op );
 		// HYPOTHESIS: void; 0x006cfee0 calls it on the socket once the operation is set.
 		void fn_006cff90();

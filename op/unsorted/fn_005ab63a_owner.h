@@ -7,12 +7,7 @@
 
 #include "Switch/AsyncProcedure.h"
 
-// HYPOTHESIS: the object the procedure works for; only the members called here are known.
-class fn_005ab63a_target
-{
-public:
-	void fn_005ba488();
-};
+class tMapCtlrS;
 
 // HYPOTHESIS: a callback of a procedure derived from tAsyncProcedure; its class is not recovered and
 // the argument is not read.
@@ -22,7 +17,8 @@ public:
 	void fn_005ab63a( int param_1 );
 
 	char	pad44[4];
-	fn_005ab63a_target	*m_48;
+	// HYPOTHESIS: the map controller, by the function 0x005ab63a calls on it.
+	tMapCtlrS	*m_48;
 };
 
 #endif

@@ -28,11 +28,11 @@ class tMemberCallback_tRequestMapSize;	// built as nAsyncMapProcedures::tRequest
 
 // HYPOTHESIS: the object built at 0x005b2dbc (the symbol table calls it
 // tMemberCallback<nAsyncMapProcedures::tRequestMapData, nDataStore::tBuffer const*>); size unknown.
-class tMemberCallback_tRequestMapData {
-public:
-	tMemberCallback_tRequestMapData( void* a );
-	char pad00[0x48];
-};
+class tMemberCallback_tRequestMapData;	// built as nAsyncMapProcedures::tRequestMapData; empty lines keep the line numbers
+#include "unsorted/nAsyncMapProcedures__tRequestMapData.h"
+
+
+
 
 // HYPOTHESIS: the object built at 0x005b26e4 (the symbol table calls it
 // tMemberCallback<nAsyncMapProcedures::tProcessMap, nDataStore::tBuffer const*>); one-argument
@@ -133,7 +133,7 @@ void tMapRelayS::fn_005c1255( tMemberCallback_tRequestMapSize** out )
 // FUNCTION: STARFLEETOP 0x005c1298
 void tMapRelayS::fn_005c1298( tMemberCallback_tRequestMapData** out )
 {
-	*out = new tMemberCallback_tRequestMapData( m_d4 );
+	*out = (tMemberCallback_tRequestMapData*) new nAsyncMapProcedures::tRequestMapData( m_d4 );
 }
 
 // FUNCTION: STARFLEETOP 0x005c12db

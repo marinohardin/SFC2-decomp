@@ -133,7 +133,7 @@ void tValueBtn::vfunction21( int n )
 
 // HYPOTHESIS: free cdecl functions, called when the string at +0xe4 contains '.'; tPushBtnBase
 // calls the first the same way.
-void fn_0067f830( tVisObject *object, const char *name, int a, int b, int c );
+class c_00c692fc_Object *fn_0067f830( tVisObject *object, const char *name, tVisObject *frame, const int *a, const int *b );
 void fn_0067fc40( tVisObject *object, const char *name );
 
 // FUNCTION: STARFLEETOP 0x00686ef0

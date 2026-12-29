@@ -60,6 +60,11 @@ def test_other_placeholder_forms_are_flagged(repo):
     assert found(repo) == ['tChunk_0042dd9b', 'tObject_00410fd4', 'tVtbl_0041aabb']
 
 
+def test_a_class_with_this_projects_own_name_is_flagged(repo):
+    write(repo, 'op/a.h', 'class dc_tShipList\n{\n};\n')
+    assert found(repo) == ['dc_tShipList']
+
+
 def test_a_class_the_table_knows_passes(repo):
     write(repo, 'op/a.h', 'class tVisGroup : public tMachine\n{\n};\nstruct tMachine;\n')
     assert found(repo) == []

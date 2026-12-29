@@ -9,3 +9,19 @@
 nSwitch::tPing::tPing()
 {
 }
+
+// The includes sit here so the line records of the constructor stay as they are.
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+
+// FUNCTION: STARFLEETOP 0x00726d50
+void nSwitch::tPing::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x00726d70
+void nSwitch::tPing::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c;
+}

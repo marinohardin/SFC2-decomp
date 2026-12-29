@@ -42,6 +42,84 @@ void fn_004d3306( long arg1 );
 #include "unsorted/fn_0042511e_tree.h"
 #include "unsorted/fn_005fb14e_tree.h"
 
+#include <utility>
+#include <vector>
+#include "Common/MemberCallback.h"
+#include "Common/Thread/AccessPointer.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0045f3d2_owner.h"
+#include "unsorted/fn_0045fe71_owner.h"
+#include "unsorted/fn_004601db_class.h"
+#include "unsorted/fn_0046062e_class.h"
+#include "unsorted/fn_00461875_Element.h"
+#include "unsorted/fn_005db2da_owner.h"
+#include "unsorted/fn_005dc089_elem.h"
+#include "unsorted/fn_005f105c_owner.h"
+#include "unsorted/fn_005f10f4_owner.h"
+#include "unsorted/fn_00606f87_owner.h"
+#include "unsorted/fn_0090e008_class.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tCharacterLogOnCtlrC.h"
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tServerManager.h"
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00478000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// MATCH-ONLY: the vector's destructor is claimed on fn_00460c1d_class (0x00460c1d).
+template<> inline std::vector< fn_005dc089_elem >::~vector()
+{
+	((fn_00460c1d_class*)this)->~fn_00460c1d_class();
+}
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::~tMemberCallback()
+{}
+
+// Defined in unsorted/fn_00461000.cpp (0x004612f3, 0x00461319).
+template< typename tParam, typename tClass >
+tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) );
+void fn_00461319( const std::pair< fn_00461875_Element*, fn_00461875_Element* >& range, const tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >& function );
+
+// HYPOTHESIS: the two ends of the server list, made from the vector as fn_005f9a6d_range in
+// unsorted/fn_005F9000.cpp is.
+struct fn_0045e9a4_range : public std::pair< fn_00461875_Element*, fn_00461875_Element* >
+{
+	fn_0045e9a4_range( const std::vector< fn_005dc089_elem >& elements )
+		: std::pair< fn_00461875_Element*, fn_00461875_Element* >( (fn_00461875_Element*)elements.begin(), (fn_00461875_Element*)elements.end() ) {}
+};
+
+extern tCharacterLogOnCtlrC *g_0090e00c;
+
+// HYPOTHESIS: the names of the panel that asks whether to leave and of the state that follows, the
+// name of a control, and the texts shown while the log-on goes on.
+extern char *g_00844104;
+extern char *g_00844114;
+extern char *g_00844130;
+extern char *g_00844138;
+extern char *g_0084413c;
+extern char *g_00844140;
+
+class fn_006071ba_Object;
+fn_006071ba_Object *fn_00607150();
+void fn_006071c8();
+int fn_005d4753();
+char fn_0046a713();
+void fn_00460175();
+int __stdcall fn_004d269b( int a, int b, char c );
+
 // Defined in unsorted/tVerification.cpp (0x0055fd14).
 template<> void fn_0055dd78_tree::_Init();
 
@@ -177,6 +255,241 @@ bool tState_CampaignSelector::vfunction2()
 	if (fn_005d5643()->fn_005d5c03() == 0)
 		fn_0045f571();
 	return true;
+}
+
+}
+
+// The SDK's inline tOptex destructor, as in unsorted/fn_00461000.cpp. The original sets no unwind
+// state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state stores.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+namespace tState_Namespace_CampaignSelector
+{
+
+// Runs the state: m_a4 is the step of the log-on it is in.
+// MATCH-ONLY: 0x005d4753, 0x006071c8, 0x00460175 and 0x004d269b read no `this` and are claimed as
+// free functions, but the original passes an object in ecx; it tests only al of the first one's
+// result. The cast to tAccessPointer<int, int> names the folded operator* (0x00604259) by its one
+// symbol, and the others name the callees by the views they are claimed on.
+// FUNCTION: STARFLEETOP 0x0045e9a4
+void tState_CampaignSelector::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	switch (m_a4)
+	{
+	case 0:
+		while (fn_0046aa10( &msg ))
+		{
+			if (m_0c)
+			{
+				switch (msg.id)
+				{
+				case 0x1000c:
+					{
+						reinterpret_cast<fn_0046018d_class *>( this )->fn_0046018d();
+						static tObject_0040ce21 marker( "I gave up!" );
+						fn_004d32c4( g_00844104 );
+						fn_00469e0c( "Upsell" );
+						return;
+					}
+				case 0x1000d:
+					m_0c = false;
+					fn_004d32c4( g_00844104 );
+					break;
+				}
+			}
+			else if (m_90)
+			{
+				if (msg.id == 0x1000e)
+					reinterpret_cast<fn_004602b2_class *>( this )->fn_00460610();
+			}
+			else
+			{
+				switch (msg.id)
+				{
+				case 0x10002:
+					fn_0045f500();
+					return;
+				case 0x10001:
+					fn_0045fd54();
+					return;
+				case 0x10000:
+					reinterpret_cast<fn_0046018d_class *>( this )->fn_0046018d();
+					if (m_a4 == 6)
+						m_0d = true;
+					else
+						fn_0046a713();
+					return;
+				case 0x202:
+					reinterpret_cast<fn_0045f3d2_owner *>( this )->fn_0045f3d2( (tListBox_Select *)msg.m_04 );
+					break;
+				case 0x102:
+					fn_004d31ed( g_00844104, 0, 0, 640, 480 );
+					m_0c = true;
+					break;
+				}
+			}
+		}
+		break;
+
+	case 1:
+		{
+			bool refresh = false;
+			if (!m_a8 && !reinterpret_cast<fn_005db2da_owner *>( m_e8 )->fn_005db2da())
+				m_a8 = true;
+			// MATCH-ONLY: the original expands the library's size(), begin() and end(), which
+			// fn_00460b73_class lacks or declares out of line; the erase has its claim's name.
+			std::vector<fn_0045e63a_record> &records = reinterpret_cast<std::vector<fn_0045e63a_record> &>( m_ec );
+			if (records.size() < m_e8->fn_005db1d5().size())
+			{
+				reinterpret_cast<fn_00460b73_class &>( records ).erase( records.begin(), records.end() );
+				fn_00461319( fn_0045e9a4_range( m_e8->fn_005db1d5() ), CreateCallback( this,
+					reinterpret_cast<void (tState_CampaignSelector::*)( const tServerListAquisition::tServerInfo& )>( &fn_0046062e_class::fn_0046062e ) ) );
+				refresh = true;
+			}
+			if (m_a8)
+			{
+				union { int ( __stdcall *plain )( int, int, char ); int ( fn_004d2636_object::*member )( int, int, char ); } enable;
+				enable.plain = ::fn_004d269b;
+				m_a4 = 0;
+				refresh = true;
+				( m_2c.*enable.member )( (int)g_00844118, (int)g_00844130, true );
+			}
+			if (refresh)
+				fn_0045f571();
+		}
+		break;
+
+	case 2:
+		m_a4 = 3;
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_004602b2(
+			reinterpret_cast<fn_004601db_class *>( this )->fn_00460216( g_00844138 ), m_e0, true );
+		break;
+
+	case 3:
+		if (!fn_0045f400())
+		{
+			if (( (tServerManager *)g_0090e008 )->fn_005d449a() && ( (tServerManager *)g_0090e008 )->fn_005d4488())
+			{
+				m_a4 = 4;
+				reinterpret_cast<fn_004602b2_class *>( this )->fn_004602b2(
+					reinterpret_cast<fn_004601db_class *>( this )->fn_00460216( g_0084413c ), m_e0, true );
+				reinterpret_cast<fn_0045fe71_owner *>( this )->fn_0045fe71();
+			}
+			else if (reinterpret_cast<fn_004602b2_class *>( this )->fn_0046034f() == 0)
+				fn_0045fecc( 0 );
+		}
+		return;
+
+	case 4:
+		if (!fn_0045f400())
+		{
+			switch (( (tBaseWeapon *)m_100 )->tBaseWeapon::vfunction144())
+			{
+			case 0:
+				if (reinterpret_cast<fn_004602b2_class *>( this )->fn_0046034f() == 0)
+					fn_0045fecc( 0 );
+				return;
+			case 1:
+				m_a4 = 5;
+				reinterpret_cast<fn_004602b2_class *>( this )->fn_0046052c();
+				reinterpret_cast<fn_004602b2_class *>( this )->fn_004602b2(
+					reinterpret_cast<fn_004601db_class *>( this )->fn_00460216( g_00844140 ), m_e0, true );
+				if (g_0090e00c == 0)
+					g_0090e00c = new tCharacterLogOnCtlrC;
+				{
+					std::string empty( "" );
+					g_0090e00c->fn_005f0f42(
+						( (fn_0042a480_object &)*(tAccessPointer<int, int> &)gObject_0092deb4->fn_004d16b2() ).FUN_0042a99a(),
+						( (fn_0042a480_object &)*(tAccessPointer<int, int> &)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa0b(),
+						empty,
+						( (fn_0042a480_object &)*(tAccessPointer<int, int> &)gObject_0092deb4->fn_004d16b2() ).FUN_0042a92f(), 60.0 );
+				}
+				break;
+			case 2:
+				m_a4 = 0;
+				reinterpret_cast<fn_004602b2_class *>( this )->fn_0046052c();
+				reinterpret_cast<fn_004602b2_class *>( this )->fn_00460539(
+					reinterpret_cast<fn_00606f87_owner *>( m_100 )->fn_00606f4b().c_str(), std::string( "" ) );
+				reinterpret_cast<fn_0046018d_class *>( this )->fn_0046018d();
+				break;
+			}
+		}
+		break;
+
+	case 5:
+		if (!fn_0045f400())
+		{
+			int code = ( (fn_005f105c_owner *)g_0090e00c )->fn_005f105c();
+			if (code != 3)
+			{
+				m_a4 = 0;
+				reinterpret_cast<fn_004602b2_class *>( this )->fn_0046052c();
+				if (code == 4)
+				{
+					m_e4 = true;
+					( (tClientCharacter &)*(tAccessPointer<int, int> &)gObject_0092deb4->fn_004d16b2() ).fn_0042984d(
+						*(tClientCharacter *)( (fn_005f10f4_owner *)g_0090e00c )->fn_005f10f4() );
+					( (void (__fastcall *)( void * ))::fn_006071c8 )( fn_00607150() );
+				}
+				else
+				{
+					( (void (__fastcall *)( void * ))::fn_00460175 )( this );
+					if (code != 5)
+						fn_0045fecc( code );
+					else
+					{
+						m_e4 = true;
+						fn_00469e0c( g_00844114 );
+					}
+				}
+			}
+			else if (reinterpret_cast<fn_004602b2_class *>( this )->fn_0046034f() == 0)
+				fn_0045fecc( 0 );
+		}
+		return;
+
+	case 6:
+		if (g_0090e008 == 0 || ( (bool (__fastcall *)( void * ))::fn_005d4753 )( g_0090e008 ))
+		{
+			m_a4 = 0;
+			if (g_0090e008 != 0)
+			{
+				delete g_0090e008;
+				g_0090e008 = 0;
+			}
+			if (m_0d)
+			{
+				m_0d = false;
+				fn_0046a713();
+				return;
+			}
+			if (m_0c)
+			{
+				m_0c = false;
+				fn_004d32c4( g_00844104 );
+				fn_00469e0c( "Upsell" );
+				return;
+			}
+		}
+		break;
+	}
 }
 
 // The casts name 0x0045f368, 0x00460610, 0x0046052c and 0x0046018d by their claims; 0x0045f368 is

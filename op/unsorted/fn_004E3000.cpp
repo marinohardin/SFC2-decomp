@@ -14,9 +14,9 @@ extern const unsigned char g_00856af8[6][13];
 extern const float g_00856bac[8];
 extern const unsigned char g_00856b7c[6][8];
 
-// HYPOTHESIS: free __stdcall functions (they pop both arguments and use no `this`).
+// Members that do not use this: 0x004e3598 loads the bank into ecx for each call.
 // FUNCTION: STARFLEETOP 0x004e3c0b
-int __stdcall fn_004e3c0b(int row, int range)
+int tPhaserBank::fn_004e3c0b(int row, int range)
 {
     float distance = range;
     int i = 0;
@@ -35,7 +35,7 @@ int __stdcall fn_004e3c0b(int row, int range)
 }
 
 // FUNCTION: STARFLEETOP 0x004e3c5c
-int __stdcall fn_004e3c5c(int row, int range)
+int tPhaserBank::fn_004e3c5c(int row, int range)
 {
     float distance = range;
     int i = 0;
@@ -54,7 +54,7 @@ int __stdcall fn_004e3c5c(int row, int range)
 }
 
 // FUNCTION: STARFLEETOP 0x004e3caa
-int __stdcall fn_004e3caa(int row, int range)
+int tPhaserBank::fn_004e3caa(int row, int range)
 {
     float distance = range;
     int i = 0;
@@ -73,7 +73,7 @@ int __stdcall fn_004e3caa(int row, int range)
 }
 
 // FUNCTION: STARFLEETOP 0x004e3cfb
-int __stdcall fn_004e3cfb(int row, int range)
+int tPhaserBank::fn_004e3cfb(int row, int range)
 {
     float distance = range;
     int i = 0;
@@ -92,7 +92,7 @@ int __stdcall fn_004e3cfb(int row, int range)
 }
 
 // FUNCTION: STARFLEETOP 0x004e3d4c
-int __stdcall fn_004e3d4c(int row, int range)
+int tPhaserBank::fn_004e3d4c(int row, int range)
 {
     float distance = range;
     int i = 0;

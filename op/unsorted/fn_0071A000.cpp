@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define ASYNC_DATA_HANDLER_IMPL_FOLDED	// MATCH-ONLY: names the destructor of field_38 as it is claimed
+#define INTERLOCKED_OUT_OF_LINE_CONVERSION	// MATCH-ONLY: the <short> conversion is a call (0x0071c750), never emitted here
 #define SINGLE_ACCESS_WRAPPER_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the constructor's unwind code calls the members' destructors
 
 #include "Common/MemberCallback.h"
@@ -106,12 +107,20 @@ void nSwitch::tObject_007197c0::fn_0071a060( int16 param_1, int32 param_2 )
 	}
 }
 
+// MATCH-ONLY: the SDK's conversion of a scalar, which 0x0071a1a0 expands; the header's is left out, so
+// that 0x0071a460 calls the <short> one.
+class fn_0071a1a0_flag : public tInterlockedType<bool>
+{
+public:
+	bool Get() const { tResourceGuard::tGuard guard( fResourceGuard ); return fValue; }
+};
+
 // FUNCTION: STARFLEETOP 0x0071a1a0
 bool nSwitch::tObject_007197c0::fn_0071a1a0()
 {
 	fn_00429a18_guard guard( &field_00 );
 
-	return field_14;
+	return ( (const fn_0071a1a0_flag&)field_14 ).Get();
 }
 
 // MATCH-ONLY: the scoped lock for the function below, which calls the out-of-line copy of
@@ -152,6 +161,26 @@ int8u nSwitch::tObject_007197c0::fn_0071a2f0()
 		return (int8u)procedure->vfunction6();
 	}
 	return 0;
+}
+
+// MATCH-ONLY: declared only, so that the <short> conversion is a call (0x0071c750).
+template<> tInterlockedType<short>::operator short() const;
+
+// FUNCTION: STARFLEETOP 0x0071a460
+int16 nSwitch::tObject_007197c0::fn_0071a460()
+{
+	return field_54;
+}
+
+#include "unsorted/fn_007186e0_holder.h"
+
+// HYPOTHESIS: the two members, a 16-bit number at +0 and the callback at +4.
+// FUNCTION: STARFLEETOP 0x0071a470
+fn_007186e0_holder* fn_007186e0_holder::fn_0071a470( int32u arg, void* callback )
+{
+	*(int16*)pad00 = (int16)arg;
+	m_04 = (fn_007186e0_target*)callback;
+	return this;
 }
 
 // The SDK's inline constructors, which the headers only declare.

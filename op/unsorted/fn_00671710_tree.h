@@ -35,6 +35,9 @@ public:
 
 	// HYPOTHESIS: as tConnector's constructor (0x0047f8af) builds it: two empty objects (the
 	// allocator and the comparison), the flag, then 0x0042509e makes the nodes.
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, where tConnector's constructor calls 0x0067eaa0
+	fn_00671710_tree( fn_eInlineTwin ) {}
+#else
 	fn_00671710_tree( const fn_0047f8af_empty &aLess = fn_0047f8af_empty(),
 		const fn_0047f8af_empty &aAlloc = fn_0047f8af_empty() )
 	{
@@ -43,6 +46,7 @@ public:
 		mMulti = false;
 		( (fn_00425066_tree *)this )->fn_0042509e();
 	}
+#endif
 	~fn_00671710_tree();
 
 	// MATCH-ONLY: 0x00482c00 reaches the map's operator[] (0x004832eb) through this view of it.
@@ -82,6 +86,7 @@ public:
 	unsigned int mSize;
 };
 
+#ifndef fn_00685000_cpp	// MATCH-ONLY: that unit makes no copy of it
 inline fn_00671710_tree::~fn_00671710_tree()
 {
 	erase( begin(), end() );
@@ -91,5 +96,6 @@ inline fn_00671710_tree::~fn_00671710_tree()
 	_Freenode( mNil );
 	mNil = 0;
 }
+#endif
 
 #endif	// fn_00671710_tree_h

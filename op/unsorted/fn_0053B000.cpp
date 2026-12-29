@@ -19,11 +19,12 @@
 #include "unsorted/fn_00402b73_Src.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/Settings.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/fn_0045cf63_owner.h"
 #include "unsorted/fn_00573a8a_Object.h"
 #include "unsorted/tStoresState.h"
-
+#include "unsorted/fn_0041a7d6_use_facet.h"
 namespace nDataStore
 {
 
@@ -137,6 +138,154 @@ bool tPoliticalTensionMatrix::fn_0053b478( int32 param_1, int32 param_2, tPoliti
 		}
 	}
 	return false;
+}
+
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
+
+tSettings *fn_0040c868();
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// The text of a tension between two empires, from the ally and neutral ratios. The flag chooses
+// between the first person ("We are") and the third ("is"). The spelling is the original's.
+// FUNCTION: STARFLEETOP 0x0053b4bf
+std::string tPoliticalTensionMatrix::fn_0053b4bf( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 )
+{
+	float neutralRange = field_0x5c - field_0x58;
+	float enemyRange = 1.0f - field_0x5c;
+
+	float ally1 = field_0x58 * 0.2f;
+	float ally2 = field_0x58 * 0.4f;
+	float ally3 = field_0x58 * 0.6f;
+	float ally4 = field_0x58 * 0.8f;
+	float ally5 = field_0x58;
+	float neutral1 = neutralRange * 0.2f + field_0x58;
+	float neutral2 = neutralRange * 0.6f + field_0x58;
+	float neutral3 = field_0x5c;
+	float enemy1 = enemyRange * 0.16f + field_0x5c;
+	float enemy2 = enemyRange * 0.26f + field_0x5c;
+	float enemy3 = enemyRange * 0.46f + field_0x5c;
+	float enemy4 = enemyRange * 0.66f + field_0x5c;
+	float enemy5 = enemyRange * 0.86f + field_0x5c;
+
+	std::stringstream stream;
+
+	if( tension.field_0x14 < ally1 )
+	{
+		if( param_2 )
+			stream << "We are a";
+		else
+			stream << "is a";
+		stream << " long term partner of the";
+	}
+	else if( tension.field_0x14 < ally2 )
+	{
+		if( param_2 )
+			stream << "We are a";
+		else
+			stream << "is a";
+		stream << " highly trusted ally with the";
+	}
+	else if( tension.field_0x14 < ally3 )
+	{
+		if( param_2 )
+			stream << "We are a";
+		else
+			stream << "is a";
+		stream << " friendly ally with the";
+	}
+	else if( tension.field_0x14 < ally4 )
+	{
+		if( param_2 )
+			stream << "We have";
+		else
+			stream << "has";
+		stream << " good trade relations with the";
+	}
+	else if( tension.field_0x14 < ally5 )
+	{
+		if( param_2 )
+			stream << "We are";
+		else
+			stream << "is";
+		stream << " working on a trade agreement with the";
+	}
+	else if( tension.field_0x14 < neutral1 )
+	{
+		if( param_2 )
+			stream << "We are";
+		else
+			stream << "is";
+		stream << " discussing the details of an alliance with the";
+	}
+	else if( tension.field_0x14 < neutral2 )
+	{
+		if( param_2 )
+			stream << "We are";
+		else
+			stream << "is";
+		stream << " on friendly terms with the";
+	}
+	else if( tension.field_0x14 < neutral3 )
+	{
+		if( param_2 )
+			stream << "We have";
+		else
+			stream << "has";
+		stream << " a non-aggression pact with the";
+	}
+	else if( tension.field_0x14 < enemy1 )
+	{
+		if( param_2 )
+			stream << "We distrust the";
+		else
+			stream << "distrusts the";
+	}
+	else if( tension.field_0x14 < enemy2 )
+	{
+		if( param_2 )
+			stream << "We do";
+		else
+			stream << "does";
+		stream << " not interact with the";
+	}
+	else if( tension.field_0x14 < enemy3 )
+	{
+		if( param_2 )
+			stream << "We are having a border disputes with the";
+		else
+			stream << "is having border skirmishes with the";
+	}
+	else if( tension.field_0x14 < enemy4 )
+	{
+		if( param_2 )
+			stream << "We are enemies with the";
+		else
+			stream << "is the enemey of the";
+	}
+	else if( tension.field_0x14 < enemy5 )
+	{
+		if( param_2 )
+			stream << "We are";
+		else
+			stream << "is";
+		stream << " at war with the";
+	}
+	else
+	{
+		if( param_2 )
+			stream << "We are mortal enemies with the";
+		else
+			stream << "is the mortal enemey of the";
+	}
+
+	std::vector<std::string> names;
+	fn_0040c868()->GetList( "RaceNames/FullEmpireNames", &names, NULL );
+	if( names.size() > tension.field_0xc )
+		fn_00404e8a( stream << " ", names[tension.field_0xc] );
+	else
+		stream << " " << g_0083b344;
+
+	return stream.str();
 }
 
 // FUNCTION: STARFLEETOP 0x0053ba92

@@ -28,6 +28,8 @@
 
 class tHeartbeatTimer;
 class tMissionMatcherCtlrS;
+class tTaskAssignTeams;
+class fn_00581aaf_object;
 
 // HYPOTHESIS: member layout from the constructor and the destructor 0x005776a5.
 namespace nAsyncMissionProcedures { class tChooseMission : public nSwitch::tAsyncProcedure
@@ -38,6 +40,11 @@ public:
 	virtual ~tChooseMission();
 	// HYPOTHESIS: 0x00579ca9, in this class's vftable; the slot is the one the sibling procedures override.
 	virtual void vfunction5();
+
+	// HYPOTHESIS: a friend: 0x0057ecda calls 0x0057a3c5 on this class.
+	friend class ::tTaskAssignTeams;
+	// HYPOTHESIS: a friend: 0x00581eb2 calls 0x0057a3c5 and 0x0057a42f on this class.
+	friend class ::fn_00581aaf_object;
 
 protected:
 	// The callbacks for the messages the constructor (0x0057727b) registers, 3 to 12.
@@ -56,13 +63,32 @@ protected:
 	void fn_0057987e( unsigned long param_1 );
 	// The callback for the address's status changes.
 	void fn_00579e4c( nSwitch::tAddress::tStatusChangeInfo info );
+	// Finds the political tensions of the character at +0x74 by its value at +0x110.
+	void fn_0057a272( std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator& position );
 	// 0x00578222 calls it last; its asserts name AsyncMissionProcedures_ChooseMissionProcedure.cpp.
 	void fn_005783e5();
 	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and
 	// the third by value.
 	void fn_00579ed9( const nDatabase::tID& id );
-	void fn_0057a1c7( nDatabase::tID id, int32 param_2 );
+	void fn_0057a1c7( nDatabase::tID id, bool param_2 );
 	void fn_0057a2d6( nDatabase::tID id );
+	// HYPOTHESIS: the results' types; 0x005788c0 hands each an ID by value and calls 0x0054340c on
+	// the character 0x0057a3c5 returns.
+	void fn_00579fcd( nDatabase::tID id );
+	void fn_0057a0fd( nDatabase::tID id );	// 0x00579fcd calls it last
+	tServCharacter* fn_0057a3c5( nDatabase::tID id );
+	// HYPOTHESIS: one human fewer to wait for; the parameter's type by its copy and destructor.
+	void fn_0057a08b( nDatabase::tID id );
+	// The political tensions whose value at +0xc is this one.
+	std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator fn_0057a42f( int value );
+	// 0x005788c0 and 0x00578aaf call it last.
+	void fn_00578cc7();
+	// 0x00578cc7 and 0x00578e53 call it last.
+	void fn_00578f73();
+	// 0x00579034 calls it last.
+	void fn_005791af();
+	// 0x0057987e and 0x00579960 call it last.
+	void fn_00579add();
 
 private:
 	// 0x00577ab3 calls 0x0058319a on it.
@@ -93,7 +119,9 @@ private:
 	std::vector< nDatabase::tID > field_538;
 	std::vector< nDatabase::tID > field_548;
 	std::vector< nDatabase::tID > field_558;
-	int8u field_568[0x8];
+	// HYPOTHESIS: the number of answers still awaited: 0x00578aaf takes one off for each response.
+	int32 field_568;
+	int32 field_56c;	// 0x005794ec sets it to 0, 0x00579960 adds one for each play response
 	// Two timers and two callbacks, all allocated by the constructor. HYPOTHESIS: each callback
 	// belongs to the timer before it.
 	tHeartbeatTimer* field_570;

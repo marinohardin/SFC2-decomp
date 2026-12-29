@@ -3,12 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define FN_004E2895_TABLE_COPIES 1	// MATCH-ONLY: 0x004288d1 calls the two members it declares
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tTransporterHoldItem.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tAIWeaponOfficer.h"
+#include "unsorted/tDroneRack.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_00514f8b_owner.h"
 #include "unsorted/fn_005249c5_List.h"
@@ -16,6 +18,7 @@
 void __stdcall fn_005248bf(float, float);
 float __fastcall fn_00528a88(const float* value);
 
+extern const float g_00797068;
 extern const float g_00798360;
 
 // FUNCTION: STARFLEETOP 0x00428417
@@ -137,14 +140,14 @@ struct fn_00428791_Holder : public fn_00428771_Holder
 {
 	int m_24;
 	int m_28;
-	int m_2c;
-	int m_30;
-	int m_34;
-	fn_00428791_Holder( int a, int b, int c, int d, int e );
+	float m_2c;
+	float m_30;
+	float m_34;
+	fn_00428791_Holder( int a, int b, float c, float d, float e );
 };
 
 // FUNCTION: STARFLEETOP 0x00428791
-fn_00428791_Holder::fn_00428791_Holder( int a, int b, int c, int d, int e )
+fn_00428791_Holder::fn_00428791_Holder( int a, int b, float c, float d, float e )
 	: fn_00428771_Holder( 0 )
 {
 	m_24 = a;
@@ -219,6 +222,85 @@ fn_004288d1_Object::~fn_004288d1_Object()
 		{
 			delete field_d0[i];
 		}
+	}
+}
+
+// MATCH-ONLY: the function below reads the type into a temporary first, as an inline member of
+// tBaseWeapon would; it is a free function here to leave the weapons' header, which many units
+// include, as it is.
+inline int fn_004288d1_type( const tBaseWeapon *weapon ) { return weapon->fWeaponType; }
+
+// HYPOTHESIS: not exact in one instruction: the store of field_18[j] has its base and index
+// registers the other way round.
+// FUNCTION: STARFLEETOP 0x004288d1
+void fn_004288d1_Object::fn_004288d1()
+{
+	if( !field_04 )
+	{
+		field_04 = true;
+		tBaseWeapon **weapons = (tBaseWeapon **)field_00->field_ad4->vfunction57();
+		for( int i = 0; i < 25; i++ )
+		{
+			if( weapons[i] )
+			{
+				fn_004e2895_field148_type *ranges = (fn_004e2895_field148_type *)weapons[i]->vfunction121();
+				if( weapons[i]->vfunction30() )
+				{
+					if( field_d0[i] )
+					{
+						delete field_d0[i];
+					}
+					float damage = weapons[i]->vfunction114( 0, 0, 0 );
+					field_d0[i] = (fn_00429130_Source *)new fn_00428791_Holder( 1, fn_004288d1_type( weapons[i] ), damage, g_00797068, 1.0f );
+					field_08[i] = (fn_00429103_Table *)field_d0[i];
+				}
+				else if( weapons[i]->vfunction29() )
+				{
+					if( field_d0[i] )
+					{
+						delete field_d0[i];
+					}
+					tDroneRack *rack = (tDroneRack *)weapons[i];
+					unsigned char kind = rack->field_470;
+					float speed = 0.0f;
+					switch( kind )
+					{
+					case 0:
+						speed = 160.0f;
+						break;
+					case 1:
+						speed = 240.0f;
+						break;
+					case 2:
+						speed = 320.0f;
+						break;
+					}
+					float damage = rack->vfunction114( 0, 0, 0 );
+					field_d0[i] = (fn_00429130_Source *)new fn_00428791_Holder( 0, fn_004288d1_type( weapons[i] ), damage, speed, (float)rack->vfunction149() );
+					field_08[i] = (fn_00429103_Table *)field_d0[i];
+				}
+				else
+				{
+					if( field_6c[i] )
+					{
+						delete field_6c[i];
+					}
+					field_6c[i] = (fn_00429130_Entry *)new fn_004287c3_Holder;
+					((fn_004e2895_field148_type *)&field_6c[i]->field_24)->fn_004d6eec( *ranges );
+					field_08[i] = (fn_00429103_Table *)field_6c[i];
+				}
+				for( int j = 0; j < 10; j++ )
+				{
+					if( weapons[i]->vfunction131( fn_004290da( g_008f5280[j][0] ) - 2 )
+						|| weapons[i]->vfunction131( fn_004290da( g_008f5280[j][1] ) + 2 ) )
+					{
+						field_08[i]->field_18[j] = 1;
+						((fn_004e2895_field148_type *)field_174[j])->fn_004d6fef( *ranges );
+					}
+				}
+			}
+		}
+		fn_00428b63();
 	}
 }
 

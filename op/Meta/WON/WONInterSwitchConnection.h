@@ -50,6 +50,7 @@ public:
 	virtual void vfunction6();	// 0x005d80e0
 	virtual void vfunction7();	// 0x005d7ed9
 	virtual std::string vfunction9();	// 0x005d837b
+	virtual void vfunction14( int32u size, const byte* data );	// 0x005d80e1
 	// HYPOTHESIS: returns nothing; the argument is not read.
 	void fn_005d8d1d( long param_1 );
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.

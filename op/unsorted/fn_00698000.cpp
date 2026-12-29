@@ -94,6 +94,18 @@ tTextEdit::~tTextEdit()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00698540
+void *tTextEdit::vfunction23()
+{
+	return &field_1b0;
+}
+
+// FUNCTION: STARFLEETOP 0x00698550
+void tTextEdit::vfunction24( const tString &s )
+{
+	fn_00697400( (int)&s );
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x00698560
 void *tTextEdit::scalar_deleting_destructor( unsigned char flags )
@@ -103,6 +115,8 @@ void *tTextEdit::scalar_deleting_destructor( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x00698580 ??_EtTextEdit@@WOE@AEPAXI@Z
 
 // Adds a rectangle to the list, unless one there encloses it; those it encloses go.
 // FUNCTION: STARFLEETOP 0x006985f0

@@ -83,8 +83,6 @@ public:
 	virtual void vfunction22();					// slot 21, 0x004800f2
 	void fn_0047feb1();
 	void fn_0047ff4e();
-	// HYPOTHESIS: a method of the class of the object at 0x1154 (unknown); declared here until it is known.
-	void fn_00482ed3( int a, int b, int c );
 	void fn_0047ffe0();
 	// HYPOTHESIS: handles a control's id; the four after it are called on this object.
 	void fn_004817ef( int id );
@@ -169,7 +167,7 @@ public:
 	long			field_0x1290;
 	// HYPOTHESIS: 0x0048224d gives it to the control 0x10027.
 	long			field_0x1294;
-	char			fUnknown_1298[0x4];
+	long			field_0x1298;	// HYPOTHESIS: bits 3 and up mark the values 0x00480ba3 skips.
 	unsigned char	field_0x129c;
 	char			fUnknown_129d[0x3];
 	// HYPOTHESIS: 0x0047fa30 clears these two; their meanings are not known.

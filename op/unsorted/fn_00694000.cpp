@@ -27,7 +27,7 @@ struct fn_00694290_Entry
 };
 
 void *fn_00695120( int zero, int size );
-void fn_00695140( void *entry );
+int fn_00695140( void *entry );
 
 // FUNCTION: STARFLEETOP 0x00694150
 bool fn_00694150_owner::fn_00694150( const tRect *area )

@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006EE000.cpp
 // Functions: 0x006ee2e0 to 0x006eefc0, 12 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
@@ -13,8 +13,6 @@
 #include <string.h>
 
 // Sets the first string to eight 0xff bytes.
-// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
-// loads ecx and then pushes the 8, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006ee2e0
 void fn_006ed560_object::fn_006ee2e0()
 {
@@ -24,8 +22,6 @@ void fn_006ed560_object::fn_006ee2e0()
 
 // Encrypts a byte buffer, its length in front, in blocks of eight bytes, each exclusive-ored with
 // the block before it; an empty result when no key is set.
-// HYPOTHESIS: not exact in one address, the second loop's character: the original loads the string's
-// pointer into eax and adds the index, this body copies the index and adds the pointer.
 // FUNCTION: STARFLEETOP 0x006ee3d0
 fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 {
@@ -82,9 +78,11 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 
 // Decrypts what 0x006ee3d0 made: blocks of eight bytes, each exclusive-ored with the block before
 // it, the data's length in front. An empty result when no key is set or the length cannot be right.
-// HYPOTHESIS: not exact in the registers and stack slots: the original keeps this in ebp and the data
-// in ebx, reads the length again from the block's first four bytes up to the last block, and places
-// the empty return after the first length test; this body keeps this in ebx and the length in ebp.
+// HYPOTHESIS: not exact in the registers: the original loads the block's first four bytes into esi and
+// uses only that, from the length tests to the last block; this body loads them into eax and copies
+// them to esi for operator new, which moves the registers in and after the loop. Stack slots and jumps
+// agree. Tried without effect: memcpy, a union, a structure, a reference, a pointer or an __int64 for
+// the length, a second variable for it, an inline test or minimum, other forms of the loop's test.
 // FUNCTION: STARFLEETOP 0x006ee740
 fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, long size)
 {
@@ -104,7 +102,9 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 	}
 
 	long length = *(long*)block;
-	if (length < 0 || length > size - 4 || (size > 12 && length < size - 12))
+	if (length < 0)
+		return 0;
+	else if (length > size - 4 || (size > 12 && length < size - 12))
 		return 0;
 
 	unsigned char* out = 0;
@@ -116,7 +116,8 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 
 	int inPos = 8;
 	int outPos = 4;
-	while (length - outPos >= 8)
+	long left = *(long*)block;
+	while (left - outPos >= 8)
 	{
 		fn_006ede10(data + inPos, out + outPos);
 		for (i = 0; i < m1048.size(); i++)
@@ -128,7 +129,7 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 		inPos += 8;
 	}
 
-	if (outPos < length && inPos < size)
+	if (outPos < *(long*)block && inPos < size)
 	{
 		fn_006ede10(data + inPos, block);
 		for (i = 0; i < m1048.size(); i++)
@@ -164,6 +165,13 @@ fn_006eed00_Object::fn_006eed00_Object( const unsigned char * data, int size, bo
 		fn_006eee10( data, size );
 	else
 		fn_006eefc0( data, size );
+}
+
+// FUNCTION: STARFLEETOP 0x006eede0
+void fn_006eed00_Object::fn_006eede0()
+{
+	m_0x1a0 = false;
+	m_0x1a1 = false;
 }
 
 #include "unsorted/fn_006eedf0_owner.h"

@@ -151,13 +151,18 @@ inline tSmartPtr<tnPtr>& tSmartPtr<tnPtr>::operator=( const tSmartPtr<tnPtr>& co
 	return *this;
 }
 
+// MATCH-ONLY: leaves no code. Its calls at the end of 0x00577e43 change the shares of VC6's inline
+// budget, so that the stream's `vbase destructor' (0x00401fd2) is expanded, as in the original;
+// what changed that budget there is not recovered.
+inline int fn_00577e43_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // HYPOTHESIS: the callback for the characters read again from the database (the answer to the
 // request above): adds the flagged ones to the prepared missions, keeps the one the missions
 // belong to and watches its address, then asks for the terrain of the missions' hex.
 // The casts name the callees by the classes they are claimed on, as above.
-// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
-// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2), and the stream and
-// the unique name take each other's order in the frame.
 // FUNCTION: STARFLEETOP 0x00577e43
 void nAsyncMissionProcedures::tChooseMission::fn_00577e43( const nDataStore::tBuffer* buffer )
 {
@@ -201,4 +206,8 @@ void nAsyncMissionProcedures::tChooseMission::fn_00577e43( const nDataStore::tBu
 	fn_00719050();
 	nStoredProcedureArguments::tMetaMapHexTerrainRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ), ( (fn_0053f25c_owner&)field_580 ).fn_0053f273(), ( (fn_0053f25c_owner&)field_580 ).fn_0053f27a(), field_580.GetCharacterID() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 5, &request );
+	fn_00577e43_budget( (const int*)this );
+	fn_00577e43_budget( (const int*)this );
+	fn_00577e43_budget( (const int*)this );
+	fn_00577e43_budget( (const int*)this );
 }

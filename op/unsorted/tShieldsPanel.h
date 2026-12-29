@@ -13,6 +13,7 @@ class tShieldsPanel : public tArea6Panel
 public:
 	tShieldsPanel( tBaseWeapon *weapon );
 	virtual ~tShieldsPanel();
+	virtual void vfunction5( int *p );					// slot 4, 0x00491e66
 
 	int fn_00491d91();
 

@@ -173,6 +173,9 @@ public:
 	virtual int vfunction96();    // slot 95, not this class's (0x0069f470)
 	virtual bool vfunction97(int, int, void **, bool);    // slot 96, 0x006abfc0 draws a list
 	virtual bool vfunction98(int, int, int, unsigned char) = 0;    // slot 97, pure here (+0x184); both implementations return a bool
+#ifdef TVIEW3DEXT_LUMINANCE	// MATCH-ONLY: seen by the unit that defines it (unsorted/tBltPart.cpp)
+	virtual unsigned char mEnableLuminanceTexturing( unsigned char enable );    // HYPOTHESIS: slot not known
+#endif
 
 	// The clip rectangle mSetViewport writes (public statics, SDK symbols).
 	static tPoint2 fClipMin;

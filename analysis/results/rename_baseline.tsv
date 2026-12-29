@@ -397,6 +397,159 @@ address	base symbol	new symbol
 # Not a member: its one caller, 0x00732ad0, loads ecx with the name (0x00732c25) and edx with the pool (0x00732c22), which nothing
 # else reads, and pushes the count and the ids: a __fastcall free function of four arguments.
 0x00732f60	?fn_00732f60@fn_00732f60_owner@@QAEHHH@Z	?fn_00732f60@@YIHPBDPADKPAK@Z
+# Members of the task: their one caller, 0x00580deb, loads its own this into ecx before each call (mov ecx, esi).
+0x0058173f	?fn_0058173f@@YGHJJ@Z	?fn_0058173f@tTaskDetermineMissionList@@AAEHJJ@Z
+0x005817a8	?fn_005817a8@@YGHEJ@Z	?fn_005817a8@tTaskDetermineMissionList@@AAEHEJ@Z
+# Members of the object 0x0058eeca returns: their callers, 0x005896a0 and 0x005897d4, load that object into ecx before the call.
+0x0058d541	?fn_0058d541@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058d541@fn_0058d541_owner@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x0058d68d	?fn_0058d68d@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058d68d@fn_0058d541_owner@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# The second parameter is a byte: 0x005ccaf2 pushes it without extension, and the member it fills is streamed as one byte.
+0x0055f1cd	??0tNotifyEvent@nStoredProcedureArguments@@QAE@JJJ@Z	??0tNotifyEvent@nStoredProcedureArguments@@QAE@JEJ@Z
+# A member: its caller loads its own this into ecx (mov ecx, esi before 0x0058a6de).
+0x0058a522	?fn_0058a522@@YGHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058a522@tFighterSpecEntry@@QAEHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# A member of the task: 0x00581c65 calls it three times with its own this in ecx (0x00581d38, 0x00581d4d, 0x00581d62).
+0x00581c46	?fn_00581c46@@YGHII@Z	?fn_00581c46@tTaskPrepareMatchedMission@@QAEHII@Z
+# A member: its caller 0x005e19f2 loads its own this into ecx (mov ecx, ebx before 0x005e1a77).
+0x005e1b24	?fn_005e1b24@@YGHH@Z	?fn_005e1b24@tUpdateFleetIcons@nAsyncClientMapProcedures@@QAEHH@Z
+# A member of the arrow: each of its 30 calls in 0x005eaf85 loads that function's this into ecx (mov ecx, esi).
+0x005eb34a	?fn_005eb34a@@YGPAUc_tScrollBar_FieldA8@@PBDH@Z	?fn_005eb34a@tMovementArrow@@QAEPAUc_tScrollBar_FieldA8@@PBDH@Z
+# Members of the procedure: their caller 0x0059cf14 loads its own this into ecx (mov ecx, esi before 0x0059d23a and 0x0059d46f).
+0x0059e71f	?fn_0059e71f@@YGJJ@Z	?fn_0059e71f@tMissionComplete@nAsyncScoreProcedures@@QAEJJ@Z
+0x0059e7f6	?fn_0059e7f6@@YGNNN@Z	?fn_0059e7f6@tMissionComplete@nAsyncScoreProcedures@@QAENNN@Z
+# Members of the factory: ReadStream, 0x005b5309, calls the first with its own this in ecx (0x005b54c2), and hands the same this
+# down to the caller of the second (0x005b5617, 0x005b5a9e, 0x005b5bd4).
+0x005b50e0	?fn_005b50e0@@YGHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b50e0@tDataFactory@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005b5136	?fn_005b5136@@YGHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b5136@tDataFactory@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# A constructor of tServerInitInfo: 0x005d4638 calls it on a local that is then copied with that class's copy constructor
+# (0x0047e17c).
+0x005d3c8b	??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z	??0tServerInitInfo@tServerManager@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@EE@Z
+# A member of the chat control: its caller loads its own this into ecx (mov ecx, esi before 0x005fa5e7).
+0x005f90e9	?fn_005f90e9@@YGKABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005f90e9@tMetaClientChatCtlrC@@QAEKABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# Returns a string by value: its caller 0x005b286e hands it a 16-byte slot, copies that with the string's copy constructor
+# (0x00402987) and destroys it with the string's own code (0x005da20a). 0x005b286e is exact only with it.
+0x005b2d2c	?fn_005b2d2c@tRandomNews@nAsyncMapProcedures@@QAE?AVtHexPoint@@XZ	?fn_005b2d2c@tRandomNews@nAsyncMapProcedures@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+# The game names it: the assertion in 0x005b2e77 around its call pushes the text "fpMapCtlrS->IsInitFinished()" (0x0086f840).
+# fpMapCtlrS is the relay's tMapCtlrS at +0xd4 (0x005c1298).
+0x005b7740	?fn_005b7740@fn_005b7740_owner@@QAE_NXZ	?IsInitFinished@tMapCtlrS@@QAE_NXZ
+# The news texts are members of the object 0x005c19a3 returns: every caller loads ecx with that call's result before the call.
+0x005bd853	?fn_005bd853@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	?fn_005bd853@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@4@@Z
+0x005bda5c	?fn_005bda5c@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	?fn_005bda5c@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@4@@Z
+0x005bdc65	?fn_005bdc65@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z	?fn_005bdc65@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z
+0x005be272	?fn_005be272@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z	?fn_005be272@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z
+0x005be645	?fn_005be645@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z	?fn_005be645@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
+0x005be851	?fn_005be851@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HJ@Z	?fn_005be851@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HJ@Z
+0x005bea13	?fn_005bea13@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtHexPoint@@@Z	?fn_005bea13@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtHexPoint@@@Z
+0x005bebef	?fn_005bebef@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bebef@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bed95	?fn_005bed95@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bed95@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bef3b	?fn_005bef3b@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bef3b@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf0e1	?fn_005bf0e1@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf0e1@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf287	?fn_005bf287@@YG?AVtIdiom@@XZ	?fn_005bf287@fn_005c19a3_Object@@QAE?AVtIdiom@@XZ
+0x005bf35d	?fn_005bf35d@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf35d@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf503	?fn_005bf503@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf503@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf6a9	?fn_005bf6a9@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf6a9@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf84f	?fn_005bf84f@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf84f@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf9f5	?fn_005bf9f5@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf9f5@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bfb9b	?fn_005bfb9b@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bfb9b@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bfd41	?fn_005bfd41@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bfd41@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bfee7	?fn_005bfee7@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bfee7@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c008d	?fn_005c008d@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c008d@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c0233	?fn_005c0233@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c0233@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c03d9	?fn_005c03d9@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c03d9@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c057f	?fn_005c057f@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c057f@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c0725	?fn_005c0725@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005c0725@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005c087e	?fn_005c087e@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c087e@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c0a24	?fn_005c0a24@@YG?AVtIdiom@@XZ	?fn_005c0a24@fn_005c19a3_Object@@QAE?AVtIdiom@@XZ
+# A member of the object its one caller, 0x004578b1, runs on: each of the 19 calls there loads that function's this into ecx
+# (mov ecx, esi).
+0x00457841	?fn_00457841@@YGXPBD0H@Z	?fn_00457841@fn_004572d6_Object@@QAEXPBD0H@Z
+# Slot 8 takes ints: the callers 0x0068b7f0, 0x004c7732, 0x0067d6a0 and 0x006890e0 sign-extend each short (movsx) and push the
+# whole register. The three are overrides of one slot.
+0x004c56b9	?vfunction9@tMyBrowser@tHelpWinMgr_SFC@@UAEXFFFF@Z	?vfunction9@tMyBrowser@tHelpWinMgr_SFC@@UAEXHHHH@Z
+0x0067cc70	?vfunction9@tObjBase@@UAEXFFFF@Z	?vfunction9@tObjBase@@UAEXHHHH@Z
+0x0068b860	?vfunction9@tBrowser@@UAEXFFFF@Z	?vfunction9@tBrowser@@UAEXHHHH@Z
+# Members of the ship: their one caller, the member 0x0044b6cc, loads its own this into ecx before each call (0x0044bab0,
+# 0x0044c142, 0x0044c17e).
+0x0044cfc2	?FUN_0044cfc2@@YGXHHD@Z	?FUN_0044cfc2@tShipSystemsExt@@QAEXHHD@Z
+0x0044d272	?fn_0044d272@@YGXHFHGH@Z	?fn_0044d272@tShipSystemsExt@@QAEXHFHGH@Z
+# A member of the connector: its eight callers load ecx from the skirmish state's +0x1154, not the state itself. They push the
+# second argument as a raw byte (mov al, push eax): a char.
+0x00482ed3	?fn_00482ed3@tState_Skirmish@@QAEXHHH@Z	?fn_00482ed3@tSkirmConnector@@QAEXHDH@Z
+# A member of 0x004288d1's object: that function calls it at 0x00428ad2 and 0x00428af7 with its own this in ecx.
+0x004290da	?fn_004290da@@YGHF@Z	?fn_004290da@fn_004288d1_Object@@QAEHF@Z
+# A member of 0x0046b6ac's object: its callers load their own this into ecx (mov ecx, esi before 0x0046bf7b and 0x0046c113).
+0x0046beca	?fn_0046beca@@YGXPAVtSurface@@PBUtRect@@H1@Z	?fn_0046beca@fn_0046b6ac_Object@@QAEXPAVtSurface@@PBUtRect@@H1@Z
+# A member of 0x004b550b's object: 0x004b5776 calls it at 0x004b608f and 0x004b5737, a member of that object, at 0x004b5864,
+# both with its own this in ecx.
+0x004b54d6	?fn_004b54d6@@YAXXZ	?fn_004b54d6@fn_004b550b_owner@@QAEXXZ
+# A member of the reticle: each of its 96 calls loads the caller's this into ecx (mov ecx, edi).
+0x004bcaa7	?fn_004bcaa7@@YAMXZ	?fn_004bcaa7@tTargetRedicle@@QAEMXZ
+# Members of the phaser bank: their one caller, 0x004e3598, loads its own this into ecx before every call (mov ecx, esi).
+0x004e3c0b	?fn_004e3c0b@@YGHHH@Z	?fn_004e3c0b@tPhaserBank@@QAEHHH@Z
+0x004e3c5c	?fn_004e3c5c@@YGHHH@Z	?fn_004e3c5c@tPhaserBank@@QAEHHH@Z
+0x004e3caa	?fn_004e3caa@@YGHHH@Z	?fn_004e3caa@tPhaserBank@@QAEHHH@Z
+0x004e3cfb	?fn_004e3cfb@@YGHHH@Z	?fn_004e3cfb@tPhaserBank@@QAEHHH@Z
+0x004e3d4c	?fn_004e3d4c@@YGHHH@Z	?fn_004e3d4c@tPhaserBank@@QAEHHH@Z
+# Returns a bool: both callers test al alone (after 0x004c545e and 0x004c5569).
+0x004c5af7	?fn_004c5af7@tFrame@tHelpWinMgr_SFC@@QAEXHHH@Z	?fn_004c5af7@tFrame@tHelpWinMgr_SFC@@QAE_NHHH@Z
+# A constructor: its callers 0x0046ae2f and 0x004b308e are new expressions, which allocate, test the result, call it on the new
+# object and free the memory in the unwind table.
+0x004c5b85	?fn_004c5b85@Object_004c5b85@@QAEPAV1@XZ	??0Object_004c5b85@@QAE@XZ
+# A member of the ship panel, and an int: its caller 0x004cd739 loads its own this into ecx (mov ecx, ebx before 0x004cdf33) and
+# tests the result as a signed count (jle).
+0x004ce194	?fn_004ce194@t_004ce194@@QAEPAXH@Z	?fn_004ce194@tShipUI@@QAEHH@Z
+# Takes a tPoint3 by value: 0x00411497 builds one point in the argument area (0x004115ca to 0x004115e1) and calls the slot
+# (+0xdc).
+0x00410612	?vfunction56@tPhysicalEntity@@UAEXMMM@Z	?vfunction56@tPhysicalEntity@@UAEXUtPoint3@@@Z
+# The last three parameters are floats: both callers write them to the stack with fstp (0x0042898a, 0x00428a46).
+0x00428791	??0fn_00428791_Holder@@QAE@HHHHH@Z	??0fn_00428791_Holder@@QAE@HHMMM@Z
+# The last parameter is an int: the callers push the whole dword at +0x1d8, which 0x0041c214 and 0x0041c3c3 store as a dword.
+0x00413541	?vfunction27@tPhysicalEntity@@UAEXHFIHD@Z	?vfunction27@tPhysicalEntity@@UAEXHFIHH@Z
+# The first parameter is a short: the caller at 0x0045b48a pushes the word raw (mov ax, push eax); an int would be sign-
+# extended.
+0x00415628	?fn_00415628@tEntityShip@@QAEXHH@Z	?fn_00415628@tEntityShip@@QAEXFH@Z
+# The last parameter is a float: the caller at 0x00418ce7 writes it with fstp to the stack.
+0x0041dccf	?vfunction70@tEntity_ESG@@UAEDHHHDPAHDH@Z	?vfunction70@tEntity_ESG@@UAEDHHHDPAHDM@Z
+# The second parameter is a short: the caller at 0x0046259c pushes the word raw (mov ax, push eax).
+0x00433c7e	?fn_00433c7e@tNetControl@@QAEXHH@Z	?fn_00433c7e@tNetControl@@QAEXHF@Z
+# Both parameters are shorts: the callers push the words raw and the function itself sign-extends them.
+0x0048e947	?fn_0048e947@tShuttleConversionEntry@@QAEXHH@Z	?fn_0048e947@tShuttleConversionEntry@@QAEXFF@Z
+# Takes an int it does not read: the caller pushes a sign-extended byte right before the call at 0x00458bf8.
+0x00459a48	?fn_00459a48@@YAXXZ	?fn_00459a48@@YAXH@Z
+# Return a long: the caller stores eax after each call (0x00461f82).
+0x004d3416	?fn_004d3416@@YAXJ@Z	?fn_004d3416@@YAJJ@Z
+0x004d342e	?fn_004d342e@@YAXJ@Z	?fn_004d342e@@YAJJ@Z
+# Returns a long, the result of 0x004d48e1 left in eax: 0x004b49d6 compares it with -1.
+0x004d3564	?fn_004d3564@@YAXPBD0H@Z	?fn_004d3564@@YAJPBD0H@Z
+# Its argument is the ship's specs: 0x004085c2 passes the tShipSpecs it holds on its stack (0x004087c1).
+0x00407d98	?fn_00407d98@fn_00407d98_Object@@QAEJPAVfn_00407e2a_Object@@@Z	?fn_00407d98@fn_00407d98_Object@@QAEJPAVtShipSpecs@@@Z
+# Return a tPoint3 by value: the callers 0x00515ee5 and 0x005179fd hand 0x00527c51 a result slot, which it passes on to
+# 0x00527a2c (0x00527c63) and that to 0x005279d0, and each hands it back in eax. The object of 0x00527c51 is the one 0x00528ddb
+# returns.
+0x00527a2c	?fn_00527a2c@fn_00527a2c_Holder@@QAEHH@Z	?fn_00527a2c@fn_00527a2c_Holder@@QAE?AUtPoint3@@XZ
+0x00527c51	?fn_00527c51@fn_00527a2c_Holder@@QAEPAMPAM@Z	?fn_00527c51@tObject_00528ddb@@QAE?AUtPoint3@@XZ
+# Not a member: its three calls in 0x0052b327 set no ecx, and it reads none.
+0x00530b70	?fn_00530b70@fn_00530b70_owner@@QAEHXZ	?fn_00530b70@@YAHXZ
+# Returns a long, the result of the call it makes: 0x00612710 pushes eax to 0x00617960 straight after.
+0x00616c50	?fn_00616c50@fn_00616000_DirectPlayHolder@@QAEX_N@Z	?fn_00616c50@fn_00616000_DirectPlayHolder@@QAEJ_N@Z
+# A member: its caller 0x00615520 loads its own this into ecx (mov ecx, ebx before 0x0061562c).
+0x00618420	?fn_00618420@@YG_NPAK@Z	?fn_00618420@fn_0060f950_Object@@QAE_NPAK@Z
+# Both parameters are ints: the caller at 0x006745e2 sign-extends both words and pushes the whole registers.
+0x00694ff0	?fn_00694ff0@tFader@@QAEHFF@Z	?fn_00694ff0@tFader@@QAEHHH@Z
+# Returns a bool: its callers test al alone. 0x006ce5f0 is exact only with it.
+0x006cdf80	?fn_006cdf80@fn_006cdf80_owner@@QAEHXZ	?fn_006cdf80@fn_006cdf80_owner@@QAE_NXZ
+# Returns a bool: its one caller tests al alone (0x006d4f31).
+0x006d7380	?fn_006d7380@fn_006d7360_owner@@QAEHXZ	?fn_006d7380@fn_006d7360_owner@@QAE_NXZ
+# The destructor of the object 0x006f23c0 constructs: 0x0060b46d and 0x0060b4cd test the pointer, call it and free the memory
+# (0x0072eec0), and 0x0060b47b fills that pointer with a new such object.
+0x006f2560	?fn_006f2560@fn_006f2560_object@@QAEXXZ	??1fn_006f23c0_object@@QAE@XZ
+# A member of the same object: 0x006f26b8 loads ecx from the thread object's +0x18, where the constructor 0x006f23c0 stores its
+# own this.
+0x006f25c0	?fn_006f25c0@fn_006f2560_object@@QAEXK@Z	?fn_006f25c0@fn_006f23c0_object@@QAEXK@Z
+# The second parameter is a whole register: 0x0072fa06 loads the full dword into edx.
+0x0072fcb0	?fn_0072fcb0@@YIGPADE@Z	?fn_0072fcb0@@YIGPADK@Z
+# __fastcall functions of the pool: their callers load the pool into ecx before the calls, and nothing else is loaded or pushed.
+0x00732f70	?fn_00732f70@@YAPADXZ	?fn_00732f70@@YIPADPAD@Z
+0x00732f80	?fn_00732f80@@YAXXZ	?fn_00732f80@@YIXPAD@Z
 # At 0x00574602, slot 4 stores this at +4 and each method at +8. RTTI for the vftable at 0x007b2e94 names tMemberCallback<tDataBaseHandler, nSwitch::tAsyncProcedure**>. The 0xd4-byte receiver has field_d0 at +0xd0.
 0x00574fdf	?fn_00574fdf@fn_00574fdf_owner@@QAEXPAPAVfn_00574fdf_object@@@Z	?fn_00574fdf@tDataBaseHandler@@QAEXPAPAVfn_00574fdf_object@@@Z
 0x00575023	?fn_00575023@fn_00575023_owner@@QAEXPAPAVfn_0057430c_object@@@Z	?fn_00575023@tDataBaseHandler@@QAEXPAPAVfn_0057430c_object@@@Z

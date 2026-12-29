@@ -93,6 +93,14 @@ std::list< tCallback< long >* >::iterator nSwitch::tSwitch::fn_00714130( tCallba
 	return f_b8.Get()->fn_0071fe60( callback );
 }
 
+// MATCH-ONLY: the cast; the value passed is the iterator 0x00714130 returned, which the header
+// declares as a number.
+// FUNCTION: STARFLEETOP 0x00714150
+void nSwitch::tSwitch::fn_00714150( int param_1 )
+{
+	f_b8.Get()->fn_0071fed0( *(std::list< tCallback< long >* >::iterator*)&param_1 );
+}
+
 // The classes are in unsorted/fn_00714170_owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_00714170_owner.h"
 

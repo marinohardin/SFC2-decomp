@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E0000.cpp
 // Functions: 0x006e0150 to 0x006e0fd0, 39 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <windows.h>
 #include <string.h>
@@ -585,21 +585,24 @@ void fn_006e0fb0(fn_006e0520_owner* object)
 
 #include "unsorted/fn_006724f0_pair.h"
 #include "unsorted/fn_006e1280_table.h"
+#include "unsorted/fn_006d3290_tree.h"
+#include "unsorted/fn_005d6a66_value.h"
+#include "unsorted/fn_006e3ca0_pair.h"
 
 // The counted pointer whose copy constructor (0x006dbaf0) is defined in unsorted/fn_006DB000.cpp.
 // MATCH-ONLY: a specialization that only declares, so that this unit emits no copy of it.
-class fn_006dbaf0_Value;
-namespace WONAPI
-{
-template<> class SmartPtr< fn_006dbaf0_Value >
-{
-public:
-	SmartPtr( const SmartPtr& other );
+#include "unsorted/fn_006dbaf0_Value.h"
 
-private:
-	fn_006dbaf0_Value* m_value;
-};
-}
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the value of the table's second tree, fn_005d9441_tree::value_type, with the copy of
 // its key and its destructor (0x005d6a66) out of line.
@@ -608,20 +611,10 @@ class fn_006e0fd0_value
 public:
 	fn_006e0fd0_value(const fn_006e0cd0_ref& object, const fn_0060ac82_tree::iterator& where)
 		: first((const WONAPI::SmartPtr< fn_006dbaf0_Value >&)object), second(where) {}
-	~fn_006e0fd0_value() { ((tObject_005d6a66*)this)->tObject_005d6a66::~tObject_005d6a66(); }
+	~fn_006e0fd0_value() { ((fn_005d6a66_value*)this)->fn_005d6a66(); }
 
 	WONAPI::SmartPtr< fn_006dbaf0_Value > first;
 	fn_0060ac82_tree::iterator second;
-};
-
-// HYPOTHESIS: the entry of the table, tObject_006dbc40, with its constructor out of line.
-class fn_006e3ca0_object
-{
-public:
-	fn_006e3ca0_object(const fn_006e0cd0_ref& object, const fn_006dc5c0_tree::iterator& where);	// 0x006e3ca0
-
-	fn_006e0520_owner* m00;
-	fn_005d9441_tree::iterator m04;
 };
 
 // The library's map::insert around the second tree's.
@@ -631,28 +624,30 @@ inline fn_006724f0_pair fn_006e0fd0_insert(fn_005d9441_tree& tree, const fn_006e
 	return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)_Ans.first, _Ans.second));
 }
 
-// As 0x006e38a0.
-inline bool fn_006e1280_table::fn_insert(const unsigned long& time, const fn_006e0cd0_ref& object)
-{
-	fn_0060ac82_tree::iterator where = mTimers.FUN_006d3a60(time);
-	if (!m28 && where != mTimers.end())
-		return false;
-	fn_006724f0_pair result = fn_006e0fd0_insert(m14, fn_006e0fd0_value(object, mTimers.end()));
-	if (!result.second)
-		return false;
-	fn_006e3ca0_object* entry = new fn_006e3ca0_object(object, result.first);
-	(*(fn_005d9441_tree::iterator&)result.first).second = mTimers.FUN_006e39e0(where, fn_0060ac82_tree::node::value(time, (tObject_006dbc40*)entry));
-	return true;
-}
-
-// Puts an operation into the table under its time.
-// HYPOTHESIS: not exact in one statement: the original reads result.first after the first tree's
-// insert, VC6 here before it. With the insert's result in a reference, a pointer or an inline
-// function's parameter the order is right, but the constant 1 is no longer kept in ebx.
+// Puts an operation into the table under its time, as 0x006e38a0 does.
+// MATCH-ONLY: the first tree's find by the name it is claimed with.
+// HYPOTHESIS: not exact in two places: the original reads result.first after the first tree's
+// insert, VC6 here before it; and it takes the table's address after the reference, here before.
+// With table declared after ref and link._Ptr->_Value.second for (*link).second both are the
+// original's, but the constants 1 and 0 are then written out each time, where the original keeps
+// the 1 in ebx.
 // FUNCTION: STARFLEETOP 0x006e0fd0
 fn_006e0520_owner* fn_006e1280_owner::fn_006e0fd0(fn_006e0520_owner* object, unsigned long time)
 {
 	fn_006e0530_lock lock(&mSection);
-	((fn_006e1280_table&)m18).fn_insert(time, fn_006e0cd0_ref(object));
+	fn_006e1280_table& table = (fn_006e1280_table&)m18;
+	{
+		fn_006e0cd0_ref ref(object);
+		fn_006d3290_tree& timers = (fn_006d3290_tree&)table.mTimers;
+		fn_006d3290_tree::iterator where = timers.fn_006d3a60(time);
+		if (table.m28 || where == timers.end()) {
+			fn_006724f0_pair result = fn_006e0fd0_insert(table.m14, fn_006e0fd0_value(ref, table.mTimers.end()));
+			if (result.second) {
+				fn_005d9441_tree::iterator& link = (fn_005d9441_tree::iterator&)result.first;
+				fn_006e3ca0_pair* entry = new fn_006e3ca0_pair(ref, (const unsigned long&)link);
+				(*link).second = table.mTimers.FUN_006e39e0((fn_0060ac82_tree::iterator&)where, fn_0060ac82_tree::node::value(time, (tObject_006dbc40*)entry));
+			}
+		}
+	}
 	return object;
 }

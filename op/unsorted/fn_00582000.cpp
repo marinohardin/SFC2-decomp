@@ -30,24 +30,24 @@ public:
 	void fn_0057a272( fn_005828d0_record** record );
 };
 
-class fn_005828d0_object
-{
-public:
-	unsigned int fn_005828d0();
+#include "unsorted/fn_005828d0_object.h"
+#include "unsorted/fn_00582908_object.h"
+// The two classes are in those headers; empty lines keep the line numbers.
 
-	char	m00[0x10];
-	fn_0057a272_owner*	m10;
-};
 
-// HYPOTHESIS: an optex followed by the value it guards; the class is not known.
-class fn_00582908_object
-{
-public:
-	bool fn_00582908();
 
-	tOptex	m00;
-	int		m14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005828d0
 unsigned int fn_005828d0_object::fn_005828d0()

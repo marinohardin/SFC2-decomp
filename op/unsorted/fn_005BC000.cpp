@@ -223,17 +223,17 @@ fn_005bc1d5_tree::iterator fn_005bc1d5_tree::FUN_005bc1d5(iterator _F, iterator 
 		return (begin()); }
 }
 
-// HYPOTHESIS: an STL vector of 20-byte elements laid out like
-// fn_005bc018_vector.
-struct fn_005bc249_vector
-{
-	char m00;
-	fn_005bc249_elem *_First;
-	fn_005bc249_elem *_Last;
-	fn_005bc249_elem *_End;
+#include "unsorted/fn_005bc249_vector.h"
 
-	fn_005bc249_elem *FUN_005bc249(fn_005bc249_elem *_F, fn_005bc249_elem *_L);
-};
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the STL's copy(_F, _L, _X) and _Destroy(_F, _L), written out
 // for this element because its assignment operator is not yet named.
@@ -260,59 +260,59 @@ fn_005bc249_elem *fn_005bc249_vector::FUN_005bc249(fn_005bc249_elem *_F, fn_005b
 	return (_F);
 }
 
-// HYPOTHESIS: a 44-byte element with a virtual destructor in vtable slot 0;
-// 0x005b676a is its assignment operator.
-struct fn_005bc2cd_elem
-{
-	virtual ~fn_005bc2cd_elem();
-	fn_005bc2cd_elem &FUN_005b676a(const fn_005bc2cd_elem &_X);
+#include "unsorted/fn_005bc2cd_elem.h"
+#include "unsorted/fn_005bc2a0_vector.h"
+// The classes are in the headers above; empty lines keep the line numbers.
 
-	char m04[0x28];
-};
 
-// HYPOTHESIS: the library's _Construct(_P, _V) for this element.
-void FUN_005bd2ea(fn_005bc2cd_elem *_P, const fn_005bc2cd_elem &_V);
 
-// HYPOTHESIS: an STL vector of 44-byte elements laid out like
-// fn_005bc018_vector; the insert at 0x005bcb5b assigns with 0x005b676a, so
-// its element is fn_005bc2cd_elem.
-struct fn_005bc2a0_vector
-{
-	char m00;
-	fn_005bc2cd_elem *_First;
-	fn_005bc2cd_elem *_Last;
-	fn_005bc2cd_elem *_End;
 
-	unsigned int size() const
-		{return (_First == 0 ? 0 : _Last - _First); }
-	void _Destroy(fn_005bc2cd_elem *_F, fn_005bc2cd_elem *_L)
-		{for (; _F != _L; ++_F)
-			_F->~fn_005bc2cd_elem(); }
-	fn_005bc2cd_elem *_Ucopy(const fn_005bc2cd_elem *_F, const fn_005bc2cd_elem *_L,
-		fn_005bc2cd_elem *_P)
-		{for (; _F != _L; ++_P, ++_F)
-			FUN_005bd2ea(_P, *_F);
-		return (_P); }
-	void _Ufill(fn_005bc2cd_elem *_F, unsigned int _N, const fn_005bc2cd_elem &_X)
-		{for (; 0 < _N; --_N, ++_F)
-			FUN_005bd2ea(_F, _X); }
-	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
-	fn_005bc2cd_elem *_Allocate(int _N, fn_005bc2cd_elem *)
-		{if (_N < 0)
-			_N = 0;
-		return ((fn_005bc2cd_elem *)operator new((unsigned int)_N * sizeof (fn_005bc2cd_elem))); }
-	void _Fill(fn_005bc2cd_elem *_F, fn_005bc2cd_elem *_L, const fn_005bc2cd_elem &_X)
-		{for (; _F != _L; ++_F)
-			_F->FUN_005b676a(_X); }
-	fn_005bc2cd_elem *_Copy_backward(fn_005bc2cd_elem *_F, fn_005bc2cd_elem *_L,
-		fn_005bc2cd_elem *_X)
-		{while (_F != _L)
-			(--_X)->FUN_005b676a(*--_L);
-		return (_X); }
-	// HYPOTHESIS: insert(_P, _M, _X).
-	void FUN_005bcb5b(fn_005bc2cd_elem *_P, unsigned int _M, const fn_005bc2cd_elem &_X);
-	fn_005bc2cd_elem *FUN_005bc2a0(fn_005bc2cd_elem *_P, const fn_005bc2cd_elem &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the STL vector's insert(_P, _X).
 // FUNCTION: STARFLEETOP 0x005bc2a0
@@ -323,17 +323,17 @@ fn_005bc2cd_elem *fn_005bc2a0_vector::FUN_005bc2a0(fn_005bc2cd_elem *_P, const f
 	return (_First + (_P - _F));
 }
 
-// HYPOTHESIS: an STL vector of 44-byte elements laid out like
-// fn_005bc018_vector.
-struct fn_005bc2cd_vector
-{
-	char m00;
-	fn_005bc2cd_elem *_First;
-	fn_005bc2cd_elem *_Last;
-	fn_005bc2cd_elem *_End;
+#include "unsorted/fn_005bc2cd_vector.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	fn_005bc2cd_elem *FUN_005bc2cd(fn_005bc2cd_elem *_F, fn_005bc2cd_elem *_L);
-};
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the STL's copy(_F, _L, _X) and _Destroy(_F, _L), written out
 // for this element because its assignment operator is not yet named.
@@ -360,32 +360,32 @@ fn_005bc2cd_elem *fn_005bc2cd_vector::FUN_005bc2cd(fn_005bc2cd_elem *_F, fn_005b
 	return (_F);
 }
 
-// HYPOTHESIS: a balanced tree whose insert(_V) is 0x0057f946, returning the
-// STL's pair of iterator and bool.
-struct fn_005bc324_tree
-{
-	struct node;
-	struct iterator
-	{
-		node *_Ptr;
-	};
-	struct _Pairib
-	{
-		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
-		iterator first;
-		bool second;
-	};
+#include "unsorted/fn_005bc324_tree.h"
+#include "unsorted/fn_005bc324_set.h"
+// The classes are in the headers above; empty lines keep the line numbers.
 
-	_Pairib FUN_0057f946(const int &_V);
-};
 
-// HYPOTHESIS: a set holding that tree at +0; this is its insert(_X).
-struct fn_005bc324_set
-{
-	fn_005bc324_tree _Tr;
 
-	fn_005bc324_tree::_Pairib FUN_005bc324(const int &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc324
 fn_005bc324_tree::_Pairib fn_005bc324_set::FUN_005bc324(const int &_X)
@@ -408,14 +408,14 @@ fn_005bc161_tree::iterator fn_005bc161_tree::FUN_005bc347(iterator _F, iterator 
 		return (begin()); }
 }
 
-// HYPOTHESIS: another set over the same tree type (its insert(_V) is again
-// 0x0057f946); this is its insert(_X).
-struct fn_005bc3bb_set
-{
-	fn_005bc324_tree _Tr;
+#include "unsorted/fn_005bc3bb_set.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	fn_005bc324_tree::_Pairib FUN_005bc3bb(const int &_X);
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc3bb
 fn_005bc324_tree::_Pairib fn_005bc3bb_set::FUN_005bc3bb(const int &_X)
@@ -470,14 +470,14 @@ fn_005bc161_tree::iterator fn_005bc161_tree::FUN_005bc404(iterator _F, iterator 
 		return (begin()); }
 }
 
-// HYPOTHESIS: another set over the same tree type (its insert(_V) is again
-// 0x0057f946); this is its insert(_X).
-struct fn_005bc478_set
-{
-	fn_005bc324_tree _Tr;
+#include "unsorted/fn_005bc478_set.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	fn_005bc324_tree::_Pairib FUN_005bc478(const int &_X);
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc478
 fn_005bc324_tree::_Pairib fn_005bc478_set::FUN_005bc478(const int &_X)

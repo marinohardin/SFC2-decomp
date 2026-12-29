@@ -19,7 +19,15 @@ class tNotifiee
 public:
 	tNotifiee() { field_0x4 = 0; }
 	virtual void vfunction1( long param_1 );
+#ifdef TNOTIFIEE_PLAIN_DESTRUCTOR
+	// MATCH-ONLY: for speed-built units that store the vftables of this class and its derived ones but
+	// hold none of their destructors in the exe: a plain function in the deleting destructor's slot, so
+	// that VC6 makes no copies of them (0x004a039a, 0x004c7d96 and 0x004c7db2 are built for size).
+	virtual void *fn_004a039a( unsigned int flags );
+	~tNotifiee();
+#else
 	virtual ~tNotifiee() { fn_004a0384(); }
+#endif
 	// HYPOTHESIS: the member of the destructor body, called by the two destructors.
 	void fn_004a0384();
 	// HYPOTHESIS: follow another tNotifier: leave the old one, join the new one, remember it.

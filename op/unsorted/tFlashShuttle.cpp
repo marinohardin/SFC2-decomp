@@ -35,6 +35,11 @@ tFlashShuttle::tFlashShuttle()
 	field_40 |= 8;
 }
 
+// FUNCTION: STARFLEETOP 0x004d6c76 ??_GtFlashShuttle@@UAEPAXI@Z
+
+// HYPOTHESIS: The original inlines ~tVarImageBtn() here. VC6 emits a jump to 0x004d6dfd for this definition.
+// FUNCTION: STARFLEETOP 0x004d6c92 ??1tFlashShuttle@@UAE@XZ
+
 // The adjustor thunks of the deleting destructor, in the other bases' vftables.
 // FUNCTION: STARFLEETOP 0x004d6e73 ??_EtFlashShuttle@@WBBA@AEPAXI@Z
 

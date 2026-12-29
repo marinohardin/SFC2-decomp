@@ -126,9 +126,9 @@ tFx_PPDPulse* fn_00503dac();
 // The float at +0x1c8 holds the kind of the pulse (in thousands) and its damage. While the pulse
 // lasts, this moves its effects and sounds; at its end, it deals the damage, split over the shield
 // facing the shooter and the two beside it.
-// HYPOTHESIS: one place differs. The original reads the float at +0x1c8 from memory twice, for the
-// kind and for the damage; this keeps the first read on the FPU stack. Written as two reads, the
-// compiler puts the member's address in ebx and moves the shooter to the frame.
+// HYPOTHESIS: one place differs: the original reads the float at +0x1c8 twice, this once. Read twice
+// (a const float &), its address takes ebx from the shooter, unless the shooter weighs a little more:
+// one more use of it, or both effects at the end called through tFx_Base *& (then the if differs).
 // FUNCTION: STARFLEETOP 0x0041d6bf
 void tEntity_PPDFire::vfunction3()
 {
@@ -183,10 +183,10 @@ void tEntity_PPDFire::vfunction3()
 				if (g_008e1060.fn_004235fa(shooter->fID))
 				{
 					unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
-					// MATCH-ONLY: slot 26 called through the vftable with an int as its last argument, the
-					// member at +0x1d8 pushed whole; tPhysicalEntity::vfunction27 declares a char there.
-					typedef void (tPhysicalEntity::*tSlot26)(int, short, unsigned, int, int);
-					(target->*(*(tSlot26 **)target)[26])(field_0x1c4, direction, centre, seed, field_0x1d8);
+
+
+
+					target->vfunction27(field_0x1c4, direction, centre, seed, field_0x1d8);
 					if (side > 0.0f)
 					{
 						seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;

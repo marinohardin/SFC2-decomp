@@ -57,6 +57,8 @@ FUNCLET_PARENTS = os.path.join(REPO, 'analysis', 'results', 'progress', 'op',
                                'eh_funclet_parents.tsv')
 CL_DOCKER = os.path.join(REPO, 'toolchain', 'bin', 'cl')
 CL_NATIVE = os.path.join(REPO, 'toolchain', 'bin', 'cl-native')
+# Every compiler toolchain/fetch-native.sh and the image install; the profiles name them.
+COMPILERS = ('6.4', '6.5', '6.5pp')
 
 
 def wibo(tools):
@@ -77,7 +79,7 @@ def pick_cl(env, tools, system):
     native = (system == 'Darwin'
               and os.access(wibo(tools), os.X_OK)
               and all(os.path.isfile(os.path.join(tools, 'msvc6', f'msvc{v}', 'Bin', 'CL.EXE'))
-                      for v in ('6.4', '6.5')))
+                      for v in COMPILERS))
     return CL_NATIVE if native else CL_DOCKER
 
 

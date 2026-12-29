@@ -1,15 +1,15 @@
 #include "unsorted/tAIWeaponOfficer.h"
 #include "unsorted/tObject_0096eca8.h"
 
-// HYPOTHESIS: the base and the override follow tAIPlasmaOfficer's; only slot 12 is declared here.
-class tAIPPDOfficer : public tAIWeaponOfficer
-{
-public:
-	tAIPPDOfficer(int aPowerParam, int aOfficerParam);
-	virtual void vfunction12(int *param_1, int param_2);
-	// HYPOTHESIS: the override of slot 11: nothing outside the weapon's range band.
-	float fn_00513c27(int *param_1, int param_2, tObject_005142b3 *param_3, int param_4);
-};
+// The class is in unsorted/tAIPPDOfficer.h; empty lines keep the line numbers.
+#include "unsorted/tAIPPDOfficer.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00513a0b
 tAIPPDOfficer::tAIPPDOfficer(int aPowerParam, int aOfficerParam)

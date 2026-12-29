@@ -33,6 +33,7 @@ public:
 	void fn_0046bacc();
 	void fn_0046bcbc( tSurface* surface, const tRect* clip );
 	tPoint fn_0046bdbf( int column, int row );
+	void fn_0046beca( tSurface* surface, const tRect* clip, int color, const tRect* rect );
 	void fn_0046bb11();
 	void fn_0046bf4d( tSurface* surface, const tRect* clip, int param3 );
 	void fn_0046c055( tSurface* surface, const tRect* clip, int param3 );

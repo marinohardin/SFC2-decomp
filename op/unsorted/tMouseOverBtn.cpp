@@ -37,6 +37,13 @@ bool tMouseOverBtn::vfunction31( c_tListBox_Base_Event *event )
 	return inside;
 }
 
+// HYPOTHESIS: the factory of the class, as 0x004c9b6b is its neighbour's.
+// FUNCTION: STARFLEETOP 0x004c9c86
+tMouseOverBtn *fn_004c9c86()
+{
+	return new tMouseOverBtn;
+}
+
 // MATCH-ONLY: Only the two vftable stores and the base destructor remain.
 // FUNCTION: STARFLEETOP 0x004c9cd1
 // FUNCTION: STARFLEETOP 0x004c9ced

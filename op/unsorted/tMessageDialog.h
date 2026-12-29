@@ -45,6 +45,9 @@ class tMessageDialogGlobal : public tMessageDialog
 {
 public:
 	virtual ~tMessageDialogGlobal();
+
+	// HYPOTHESIS: the class and the parameter types; 0x00601540 calls it on what 0x00600ab8 returns.
+	void fn_00600b4a( const std::string& message, int param_2, char param_3 );
 };
 typedef char tMessageDialogGlobal_size_check[ sizeof( tMessageDialogGlobal ) == 0x2c ? 1 : -1 ];
 

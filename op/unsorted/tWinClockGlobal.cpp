@@ -5,6 +5,11 @@
 
 #include "unsorted/tWinClockGlobal.h"
 
+// FUNCTION: STARFLEETOP 0x006fe210
+tWinClockGlobal::tWinClockGlobal() : tWinClock()
+{
+}
+
 // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
 #pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x006fe230
@@ -16,3 +21,8 @@ tWinClockGlobal* tWinClockGlobal::fn_006fe230( unsigned int flags )
 	return this;
 }
 #pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x006fe250
+tWinClockGlobal::~tWinClockGlobal()
+{
+}

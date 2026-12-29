@@ -35,6 +35,10 @@ typedef std::map< tString, int, less_ss > fn_00683b30_shared;
 
 // MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
 template<> fn_00683b30_map::_Imp::_Pairib fn_00683b30_map::_Imp::insert( const value_type& _V );	// 0x00683ef0
+namespace std
+{
+template<> void _Construct( std::pair< const tString, fn_00683b30_factory >* _P, const std::pair< const tString, fn_00683b30_factory >& _V );	// 0x00684890
+}
 
 // Files a control factory under a name; false when the name is taken.
 // MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
@@ -252,11 +256,14 @@ struct fn_00683590_access : public fn_006373b0_tree
 {
 	void	rotateLeft( _Nodeptr _X ) { ( (fn_00683590_rotate*)this )->left( _X ); }
 	void	rotateRight( _Nodeptr _X ) { ( (fn_00683590_rotate*)this )->right( _X ); }
-	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+	// MATCH-ONLY: made public for a tree of the same shape with another mapped type.
+	using fn_006373b0_tree::_Insert;
+	// The last argument only gives the pair whose _Construct the map has a copy of.
+	template<class _Pair> iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V, const _Pair* )
 	{
 		_Nodeptr _Z = _Buynode( _Y, _Red );
 		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-		_Consval( &_Value( _Z ), _V );
+		std::_Construct( (_Pair*)&_Value( _Z ), *(const _Pair*)&_V );
 		++_Size;
 		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
 		{
@@ -344,7 +351,7 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 	else if ( _P == begin() )
 	{
 		if ( key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
-			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V ) );
+			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const value_type*)0 ) );
 	}
 	else if ( _P == end() )
 	{
@@ -502,6 +509,16 @@ fn_00683b30_factory fn_00683d00( const char *name )
 	return (fn_00683b30_factory)(*it).second;
 }
 
+// Makes the object of a class name through its factory, or 0.
+// FUNCTION: STARFLEETOP 0x00683dd0
+tVisObject *fn_00683dd0( const char *name )
+{
+	fn_00683b30_factory factory = fn_00683d00( name );
+	if ( factory )
+		return factory();
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00683df0
 void fn_00683df0()
 {
@@ -519,4 +536,33 @@ void fn_00683df0()
 void fn_00683e20_tree::fn_00683e20()
 {
 	destroy();
+}
+
+// The library's insert of the control factories' map, with the first _Insert expanded.
+// MATCH-ONLY: written as a specialization, so that the members the original shares between its trees
+// are called by the names their addresses have; its _Insert (0x00684540) has the map of ints' name.
+// FUNCTION: STARFLEETOP 0x00683ef0
+template<> fn_00683b30_map::_Imp::_Pairib fn_00683b30_map::_Imp::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( *(iterator*)&( (fn_00683590_access*)this )->insertNode( (fn_00683590_access::_Nodeptr)_X, (fn_00683590_access::_Nodeptr)_Y, *(const fn_00683590_access::value_type*)&_V, (const value_type*)0 ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( *(iterator*)&( (fn_00683590_access*)this )->_Insert( (fn_00683590_access::_Nodeptr)_X, (fn_00683590_access::_Nodeptr)_Y, *(const fn_00683590_access::value_type*)&_V ), true ) );
+	else
+		( (fn_00684120_tree::iterator&)_P )._Dec();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( *(iterator*)&( (fn_00683590_access*)this )->_Insert( (fn_00683590_access::_Nodeptr)_X, (fn_00683590_access::_Nodeptr)_Y, *(const fn_00683590_access::value_type*)&_V ), true ) );
+	return ( _Pairib( _P, false ) );
 }

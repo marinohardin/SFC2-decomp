@@ -186,15 +186,15 @@ short tAIOffensiveOfficer::fn_00519bc3()
 extern bool g_0096ea16;
 extern bool g_0096ea19;
 
-// HYPOTHESIS: the table at 0x0096e41c from its real start, 4 bytes earlier: each entry opens with
-// the two angles that bound a shield; g_0096e41c_Entry sees them as the end of the entry before.
-struct g_0096e418_Entry
-{
-	tAngle m_00[2];
-	int m_04;
-	float m_08;
-};
-extern g_0096e418_Entry g_0096e418[6];
+// The entry is in unsorted/g_0096e418_Entry.h; empty lines keep the line numbers.
+#include "unsorted/g_0096e418_Entry.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: draws, around the ship, the two edges of each of ten arcs in white and, around its
 // target, the edges of the six shields in blue.

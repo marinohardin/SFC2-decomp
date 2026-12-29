@@ -21,7 +21,9 @@ public:
 	// HYPOTHESIS: slot 5 fits IDirectPlay4::CreateGroup (group, name, data, size, flags);
 	// "CreateGroup failed".
 	virtual long __stdcall CreateGroup( unsigned long* pGroup, void* pName, void* pData, unsigned long size, unsigned long flags );
-	virtual long __stdcall v6();
+	// HYPOTHESIS: slot 6 fits IDirectPlay4::CreatePlayer (player, name, event, data, size, flags);
+	// "CreatePlayer failed".
+	virtual long __stdcall CreatePlayer( unsigned long* pPlayer, void* pName, void* hEvent, void* pData, unsigned long size, unsigned long flags );
 	virtual long __stdcall v7( int a, int b );
 	virtual long __stdcall v8( int a );
 	// HYPOTHESIS: slot 9 fits IDirectPlay4::DestroyPlayer (player); "DestroyPlayer failed".

@@ -9,6 +9,7 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
+#include "unsorted/fn_004e20f4_field2c_type.h"
 
 extern tEntityMgr g_008e1060;
 extern double g_00799f68;
@@ -16,6 +17,49 @@ extern const float g_007a7d34;
 extern tScrollText_Base* g_0096908c;
 // HYPOTHESIS: the colour of the warning's text, as in tESG2.cpp.
 extern const unsigned char g_007a7d10[];
+
+// The upper ends of the three ranges and the share of the power each of them gives.
+extern const float g_007a7d14;
+extern const float g_007a7d18;
+extern const float g_007a7d1c;
+extern const float g_007a7d20;
+extern const float g_007a7d24;
+extern const float g_007a7d28;
+
+// MATCH-ONLY: the constant switch, whose case 1 is never taken, emits no code. It makes VC6 keep the
+// multiplication and the return after the first range, with the other two jumping back to them.
+// FUNCTION: STARFLEETOP 0x004e1a60
+int tMaulerBeam::fn_004e1a60()
+{
+	if (fTarget == -1)
+		return 0;
+
+	int power = (int)fn_004e171a();
+	float range = ((fn_004e20f4_field2c_type *)field_2c)->vfunction108(field_f4, 0);
+	float share;
+	switch (0)
+	{
+	default:
+		if (range <= g_007a7d14)
+		{
+			share = g_007a7d20;
+	case 1:
+		L_share:
+			return (int)(power * share);
+		}
+		if (range <= g_007a7d18)
+		{
+			share = g_007a7d24;
+			goto L_share;
+		}
+		if (range < g_007a7d1c)
+		{
+			share = g_007a7d28;
+			goto L_share;
+		}
+	}
+	return 0;
+}
 
 // HYPOTHESIS: sends the create message of a shot, delayed by the frame time and the angle
 // 0x004d786e gives (param_1), after emptying the charge and starting the wait in field_470. The

@@ -56,6 +56,14 @@ the compiler image, fetches the native compiler on a Mac and objdiff, and calibr
 data goes to `../work/` and downloaded tools to `../tools/`; `SFCOP_WORK` and `SFCOP_TOOLS` move
 them.
 
+**After an update that adds a compiler, run `sh scripts/setup.sh` again,** on every platform. It
+keeps your linked install and gets what is missing: on Linux and Windows (WSL2) it rebuilds the
+compiler image, on a Mac the native compiler too. You need this once if you set up before
+2026-12-28, when the network library's compiler was added
+(`toolchain/calibration/network_library.md`). Until then the files from `0x006cdb50` to
+`0x006f3000`, and with them `scripts/check.sh`, fail with `msvc: no compiler at /opt/msvc6.5pp`,
+or on a Mac without the image, with Docker's message that it cannot find `sfcop-msvc6`.
+
 ## Find and claim work
 
 The unit of work is a translation unit: one row of `op/UNITS.tsv`, identified by its address
@@ -139,7 +147,9 @@ Rules:
   `op/port/`, and `op/UNITS.tsv`. If one of them is wrong, open an issue.
 - Any byte copied from the game, and any file from the install.
 - Names without evidence. `docs/CONVENTIONS.md` §3 and §4 say how source is written and where a
-  name may come from: the executable, the SDK, or `fn_<address>` until one of them gives it.
+  name may come from: the executable or the SDK; else a name of our own that the code proves,
+  starting with `dc_` (`dc_GetActualPlayer`, §3.1); else the address, `fn_<address>`. Never a guess.
+  Locals and parameters take any readable, honest name.
 
 ## Before the pull request
 

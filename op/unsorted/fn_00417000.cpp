@@ -91,8 +91,8 @@ inline short fn_inline_degrees(float aDegrees)
 // HYPOTHESIS: wobbles the ship: three phases in degrees advance by the rates given, the strength
 // of each axis moves towards its target, and the angles are the cosines times one degree or less
 // (65536 to the turn).
-// HYPOTHESIS: not exact: in the last two products the original multiplies by the strength and the
-// scale in the other order. The compiler picks that order itself; the source's does not change it.
+// MATCH-ONLY: the last two products are grouped by hand; without the parentheses the compiler picks
+// another order for the strength and the scale.
 // FUNCTION: STARFLEETOP 0x004177cb
 void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float param_4)
 {
@@ -169,8 +169,8 @@ void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float
 	z = field_948[11] * 0.01745328f;
 	x = field_948[9] * 0.01745328f;
 	field_92a = (short)(fn_00737fa4(x) * maxX * field_a34[0]);
-	field_92c = (short)(fn_00737fa4(y) * maxY * field_a34[1]);
-	field_92e = (short)(fn_00737fa4(z) * maxZ * field_a34[2]);
+	field_92c = (short)(maxY * (field_a34[1] * fn_00737fa4(y)));
+	field_92e = (short)(field_a34[2] * (maxZ * fn_00737fa4(z)));
 }
 
 // FUNCTION: STARFLEETOP 0x00417b2a

@@ -68,14 +68,14 @@ void fn_00721040_tree::fn_00721040()
 
 // HYPOTHESIS: reads as the constructor of a pair of a 4-byte key and a smart pointer; neither type
 // is recovered.
-class fn_00721100_pair
-{
-public:
-	fn_00721100_pair* fn_00721100( const int32& key, tRefCount* const& object );
+#include "unsorted/fn_00721100_pair.h"
 
-	int32		f00;
-	tRefCount*	f04;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00721100
 fn_00721100_pair* fn_00721100_pair::fn_00721100( const int32& key, tRefCount* const& object )

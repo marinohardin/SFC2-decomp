@@ -21,7 +21,7 @@ void fn_0053f22f_tidy_use( std::string* text )
 	text->~basic_string();
 }
 
-
+#include "unsorted/fn_0041a7d6_use_facet.h"
 
 // FUNCTION: STARFLEETOP 0x0053f22f
 nDatabase::tID tPreparedMissions::GetCharacterID() const

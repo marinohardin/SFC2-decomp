@@ -9,6 +9,8 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tShadowValues.h"
 
+class tEntityShip;
+
 // RTTI and vtable 0x007a0ec0; the constructor at 0x004a0355 initializes m18.
 class tTransporterStat : public tValue<tTransData>
 {
@@ -28,13 +30,13 @@ typedef char tTransporterStat_size_is_0x28[ sizeof( tTransporterStat ) == 0x28 ?
 // class's object; their layouts are not declared here. The vtable has 27 slots; 0x0049f4b2
 // also holds tPlayerShadow's constructor inline. vfunctionN is slot N-1; the one-argument
 // functions take a pointer to an object whose slots 0x200 and 0x228 they call (a ship), so
-// the argument is a void pointer here.
+// the argument is a void pointer here. The destructor is implicit: 0x004a04a9 does not store
+// this class's vtable.
 
 class tActualPlayer : public tPlayerShadow
 {
 public:
 	tActualPlayer();
-	virtual ~tActualPlayer();
 	virtual void vfunction4(int aArg);
 	virtual void vfunction5(void *aObject);
 	virtual void vfunction6(void *aObject);
@@ -60,24 +62,30 @@ public:
 	virtual void vfunction26();
 	virtual void vfunction27();
 
+	// Called by vfunction4 with its argument: it follows a ship, making every shadow member a
+	// notifiee of the value it shows.
+	void fn_004a20ad( tEntityShip *aShip );
 	void fn_004a282c();
 
-	char field_0x2c[0x8];  // after tPlayerShadow (0x2c bytes); the first member starts at 0x34
+	int field_0x2c;  // the ship's ID (0x004a20ad); tPlayerShadow ends before it
+	// HYPOTHESIS: the ship whose ID the followed ship's vfunction12 returns; field_0x6a8 and
+	// field_0x6b4 follow its sensors (0x004a3eec).
+	tEntityShip *field_0x30;
 	tShadowFloat field_0x34;
 	tShadowFloat field_0x40;
 	tShadowDragBar field_0x4c;
 	tShadowGaugeStr field_0x58;
-	char field_0xac[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	tShadowFloat field_0xb8;
+	tShadowFloat field_0xac;
+	tShadowDragBar field_0xb8;
 	tShadowFloat field_0xc4;
 	tShadowFloat field_0xd0;
-	tShadowFloat field_0xdc;
-	tShadowFloat field_0xe8;
+	tShadowDragBar field_0xdc;
+	tShadowDragBar field_0xe8;
 	tShadowGaugeStr field_0xf4;
 	tShadowFloat field_0x148;
 	tShadowGaugeStr field_0x154;
 	tShadowFloat field_0x1a8;
-	tShadowFloat field_0x1b4;
+	tShadowDragBar field_0x1b4;
 	tShadowGaugeStr field_0x1c0;
 	tShadowGaugeStr field_0x214;
 	tShadowGaugeStr field_0x268;
@@ -89,9 +97,9 @@ public:
 	tShadowFloat field_0x388;
 	tShadowGaugeStr field_0x394;
 	tShadowFloat field_0x3e8;
-	tShadowFloat field_0x3f4;
+	tShadowDragBar field_0x3f4;
 	tShadowFloat field_0x400;
-	tShadowFloat field_0x40c;
+	tShadowDragBar field_0x40c;
 	tShadowFloat field_0x418;
 	tShadowFloat field_0x424;
 	tShadowGaugeStr field_0x430;
@@ -101,11 +109,12 @@ public:
 	tShadowInt field_0x4ec;
 	tShadowInt field_0x4f8;
 	tShadowInt field_0x504;
-	// HYPOTHESIS: an int; vfunction13 stores the result of the object's slot 138 here.
-	int field_0x510;
+	// A tValue<long>*: 0x004a20ad stores field_0x18a0's address; vfunction13 the result of the object's slot 138.
+	int field_0x510;	// MATCH-ONLY: an int, as the constructor 0x0049f4b2 matches only so
 	tShadowInt field_0x514;
 	tShadowInt field_0x520;
-	char field_0x52c[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	// HYPOTHESIS: tValue<long>: 0x004a3eec stores at +0x18 and then notifies with (3, 0).
+	tValue<long> field_0x52c;
 	tShadowFloat field_0x548;
 	tShadowFloat field_0x554;
 	tShadowMinMaxRadio field_0x560;
@@ -115,7 +124,7 @@ public:
 	tShadowFloat field_0x6c0;
 	tMinMaxFloat field_0x6cc;
 	tMinMaxFloat field_0x6f0;
-	char field_0x714[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0x714;  // HYPOTHESIS: tValue<long>, as field_0x52c
 	tShadowFloat field_0x730;
 	// HYPOTHESIS: the object vfunction9 is given; it reads ints at +0x47c and +0x480 through it.
 	void *field_0x73c;
@@ -142,7 +151,7 @@ public:
 	tShadowIntStr field_0xadc;
 	tShadowIntStr field_0xb2c;
 	tShadowIntStr field_0xb7c;
-	char field_0xbcc[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0xbcc;
 	// HYPOTHESIS: the object the vfunction5 to vfunction9 family is given; the next four are set
 	// to the addresses of tMinMaxFloat members by vfunction5.
 	void *field_0xbe8;
@@ -234,7 +243,8 @@ public:
 	tMinMaxFloat field_0x170c;
 	tMinMaxFloat field_0x1730;
 	tMinMaxFloat field_0x1754;
-	char field_0x1778[0x4];
+	bool field_0x1778;  // whether the tractor is on, as 0x004a3eec last showed it
+	char pad1779[0x3];
 	tShadowFloat field_0x177c;
 	// HYPOTHESIS: tValue<long>, the next three: vfunction9 stores at +0x18 and notifies with (3, 0).
 	tValue<long> field_0x1788;
@@ -250,7 +260,7 @@ public:
 	tValue<long> field_0x1884;
 	tValue<long> field_0x18a0;
 	tMinMaxFloat field_0x18bc;
-	char field_0x18e0[0x24];  // tMinMaxInt (RTTI, constructor 0x0043dfb3)
+	tMinMaxInt field_0x18e0;
 	tMinMaxFloat field_0x1904;
 	tMinMaxFloat field_0x1928;
 	tMinMaxFloat field_0x194c;

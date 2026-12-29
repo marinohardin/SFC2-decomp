@@ -91,9 +91,10 @@ REAL_SYMBOL_TIERS = ('sdk-exact', 'sdk-fid', 'vs-fid', 'manual', 'sdk-fuzzy', 's
 CLAIM_OUTRANKS = ('rtti-class', 'none')
 # A claimed symbol that is still a placeholder: an address in any part of it (fn_00401000,
 # FUN_00401000, tObject_008e1060, g_00a1b2c3), a numbered virtual (vfunction12, vfunc_3), a part
-# that starts fn_, FUN_, sub_ or LAB_ (fn_slot28), or a compiler helper of a global, written
+# that starts fn_, FUN_, sub_ or LAB_ (fn_slot28), this project's own name for something whose
+# original name is unknown (dc_GetShip, docs/CONVENTIONS.md §3.1), or a compiler helper of a global, written
 # "g_tINIMgr (dynamic initializer)", whose global has no original name.
-PLACEHOLDER_RE = re.compile(r'_[0-9A-Fa-f]{8}(?![0-9A-Fa-f])|vfunc(?:tion)?_?\d|(?:^|::)~?(?:fn|FUN|sub|LAB)_')
+PLACEHOLDER_RE = re.compile(r'_[0-9A-Fa-f]{8}(?![0-9A-Fa-f])|vfunc(?:tion)?_?\d|(?:^|::)~?(?:fn|FUN|sub|LAB|dc)_')
 HELPER_RE = re.compile(r'^[^(]* \(')
 # Names applied in functions.csv; they outrank sdk-fuzzy, which is a candidate from a side table.
 APPLIED_NAME_TIERS = ('sdk-fid', 'vs-fid', 'manual')

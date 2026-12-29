@@ -44,6 +44,7 @@ public:
 	void fn_005f53fe( nSwitch::tAsyncProcedure** procedure );
 	void fn_005f5462( nSwitch::tAsyncProcedure** procedure );
 
+	void fn_005f5b18();
 	void fn_005f6055();
 	void fn_005f61db();
 	void fn_005f6364();

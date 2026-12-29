@@ -245,6 +245,87 @@ void tFx_Drone::vfunction16(void *a)
 	view->mSetCameraMtx(gMatrix_0092f5b8);
 }
 
+// HYPOTHESIS: the trail's texture coordinates (left, top, right, bottom), one set for each kind.
+extern float g_00933a48[5][4];
+
+// One piece of the trail: the four sides of a diamond-shaped tube from a to b.
+// FUNCTION: STARFLEETOP 0x004f0044
+unsigned char fn_004f0044(tView3D *view, tPoint3 a, tPoint3 b, float ra, float rb,
+	float alphaA, float alphaB, int kind)
+{
+	tPoint3 dir(b.x - a.x, b.y - a.y, b.z - a.z);
+	float lengthSquared = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
+	if (lengthSquared == 0.0f)
+		return 0;
+
+	tPoint3 up(0.0f, 0.0f, 1.0f);
+	tPoint3 side = dir % up;
+	side.mNormalize();
+	tPoint3 sideA = side * (ra * 0.35);
+	tPoint3 sideB = side * (rb * 0.35);
+
+	view->mVtxColor(alphaA, alphaA, alphaA);
+	view->mVtxTexCoord(g_00933a48[kind][0],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x, a.y, a.z + ra);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x + sideA.x, a.y + sideA.y, a.z);
+	view->mVtxColor(alphaB, alphaB, alphaB);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x + sideB.x, b.y + sideB.y, b.z);
+	view->mVtxTexCoord(g_00933a48[kind][0],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x, b.y, b.z + rb);
+
+	view->mVtxColor(alphaA, alphaA, alphaA);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x - sideA.x, a.y - sideA.y, a.z);
+	view->mVtxTexCoord(g_00933a48[kind][2],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x, a.y, a.z + ra);
+	view->mVtxColor(alphaB, alphaB, alphaB);
+	view->mVtxTexCoord(g_00933a48[kind][2],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x, b.y, b.z + rb);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x - sideB.x, b.y - sideB.y, b.z);
+
+	view->mVtxColor(alphaA, alphaA, alphaA);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x + sideA.x, a.y + sideA.y, a.z);
+	view->mVtxTexCoord(g_00933a48[kind][2],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x, a.y, a.z - ra);
+	view->mVtxColor(alphaB, alphaB, alphaB);
+	view->mVtxTexCoord(g_00933a48[kind][2],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x, b.y, b.z - rb);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x + sideB.x, b.y + sideB.y, b.z);
+
+	view->mVtxColor(alphaA, alphaA, alphaA);
+	view->mVtxTexCoord(g_00933a48[kind][0],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x, a.y, a.z - ra);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaA);
+	view->mVtxCoord(a.x - sideA.x, a.y - sideA.y, a.z);
+	view->mVtxColor(alphaB, alphaB, alphaB);
+	view->mVtxTexCoord((g_00933a48[kind][0] + g_00933a48[kind][2]) * 0.5f,
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x - sideB.x, b.y - sideB.y, b.z);
+	view->mVtxTexCoord(g_00933a48[kind][0],
+		g_00933a48[kind][1] + (g_00933a48[kind][3] - g_00933a48[kind][1]) * alphaB);
+	view->mVtxCoord(b.x, b.y, b.z - rb);
+	return 1;
+}
+
 extern float g_009339a4;
 extern const float g_007a99bc;
 extern void (*g_p008ac574)(float, float *);

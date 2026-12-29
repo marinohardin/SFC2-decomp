@@ -7,7 +7,7 @@ class tPagingBlock;
 class tPagingMechanism
 {
 public:
-	virtual	~tPagingMechanism( void );
+	virtual	~tPagingMechanism( void )	{ mDeactivate(); }
 	virtual	void*	mNewBlock	( long a, long b, char* c );
 	virtual	void*	mResizeBlock	( void* a, long b );
 	virtual	void*	mDuplicateBlock	( void* a );

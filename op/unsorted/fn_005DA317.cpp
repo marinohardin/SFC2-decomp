@@ -119,14 +119,13 @@ unsigned char fn_004d77ec_type::fn_005da49d()
     return *(unsigned char*)this;
 }
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
-class fn_005da4a0_owner
-{
-public:
-	unsigned char m_00;
-	unsigned char m_01;
-	unsigned char fn_005da4a0();
-};
+#include "unsorted/fn_005da4a0_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005da4a0
 unsigned char fn_005da4a0_owner::fn_005da4a0()

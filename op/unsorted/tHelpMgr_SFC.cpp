@@ -6,6 +6,7 @@
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tHelpMgr_SFC.h"
+#include "unsorted/tListBox_Base.h"	// c_00c69100_Object
 
 // HYPOTHESIS: the two objects initialised here are of classes not recovered; each is only known
 // by the virtuals called here, and the first one's second returns a one-byte success flag.
@@ -29,6 +30,8 @@ public:
 	virtual void vfunction2( void );
 	virtual void vfunction3( void );
 	virtual void vfunction4( void );
+	// 0x004c4de4: shows a text at a point; tests the return in AL.
+	virtual bool vfunction5( tString *text, int x, int y );
 };
 
 extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime( void );
@@ -51,6 +54,97 @@ extern fn_0067d660_Object *g_00c690d0;
 // FUNCTION: STARFLEETOP 0x004c4d90
 tHelpMgr_SFC::~tHelpMgr_SFC()
 {
+}
+
+// HYPOTHESIS: the letters a name's prefix may start with, 17 of them.
+extern const char g_007a3768[];
+extern char g_009251b0[];
+
+char *fn_004c4f13( void *object );
+
+// FUNCTION: STARFLEETOP 0x004c4de4
+void tHelpMgr_SFC::fn_004c4de4( void )
+{
+	if ( m14 )
+	{
+		unsigned long now = timeGetTime();
+		if ( now - m14 >= (unsigned long)( m10 ? 100 : 800 ) )
+		{
+			m14 = 0;
+			m10 = 0;
+			void *target = fn_004c51d6();
+			if ( target )
+			{
+				char *name = fn_004c4f13( target );
+				if ( !name )
+					name = m90.mCharStr();
+				if ( name )
+				{
+					if ( *name == '~' )
+						m64 = name + 1;
+					else
+					{
+						tStrMgrCore *strings = &m20;
+						m64 = strings->mGetString( name );
+					}
+					if ( m64.mStrLen() )
+					{
+						if ( m64[0] == '?' )
+						{
+							if ( !m8c )
+								return;
+							m64 = "QuickTip for ";
+							m64 += name;
+						}
+						else if ( m64[0] == '*' )
+							return;
+					}
+					if ( g_p00925498->vfunction5( &m64, m08, m0c ) )
+					{
+						m1c = (int)target;
+						m18 = now;
+					}
+				}
+			}
+		}
+	}
+	else if ( m18 && timeGetTime() - m18 > 6000 )
+		fn_004c5049();
+}
+
+// Gives the name of an object's asset without its prefix ("XX_" or "X#"), or 0.
+// HYPOTHESIS: the parameter's type; the object is what 0x004c51d6 returns, and +0x48 is a
+// tVisObject's asset id.
+// FUNCTION: STARFLEETOP 0x004c4f13
+char *fn_004c4f13( void *object )
+{
+	c_00677060_Result *found = g_00c69100.fn_00677060( ( (tVisObject *)object )->field_48 );
+	if ( found )
+	{
+		int length = found->field_08.mStrLen();
+		if ( length > 0 )
+		{
+			found->field_08.mCopyCharStr( g_009251b0, 0x103 );
+			if ( length > 3 && g_009251b0[2] == '_' )
+			{
+				for ( int i = 0; i < 17; i++ )
+				{
+					if ( g_009251b0[0] == g_007a3768[i] && g_009251b0[1] == g_007a3768[i] )
+						return g_009251b0 + 3;
+				}
+			}
+			else if ( length > 2 && g_009251b0[1] == '#' )
+			{
+				for ( int i = 0; i < 17; i++ )
+				{
+					if ( g_009251b0[0] == g_007a3768[i] )
+						return g_009251b0 + 2;
+				}
+			}
+			return g_009251b0;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004c4fbb

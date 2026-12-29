@@ -656,20 +656,20 @@ tStream& tStream::operator>>( const tString& s )
 	return *this;
 }
 
-// HYPOTHESIS: tFileStream is a tStream over a tFile held at +0x08; only mSetPos is recovered, so
-// the slots between tStream's and mSetPos are not declared.
-class tFileStream: public tStream
-{
-public:
-	virtual void	fn_slot4( void );
-	virtual void	fn_slot5( void );
-	virtual void	fn_slot6( void );
-	virtual void	fn_slot7( void );
-	virtual void	mSetPos( unsigned long pos );
-	virtual tStream&	mGet( void* buffer, unsigned long size );
-	virtual tStream&	mPut( void* buffer, unsigned long size );
-	tFile*	fFile;
-};
+#include "unsorted/tFileStream.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00758e00
 void tFileStream::mSetPos( unsigned long pos )

@@ -31,8 +31,9 @@ inline tValueBase::tValueBase()
 void fn_004cbd87( const char *spec, int index, tString &result );
 void fn_004d319b( long arg1, float arg2 );
 long fn_004d33a8( long arg1, long arg2 );
-void fn_004d3416( long arg1 );
-void fn_004d342e( long arg1 );
+void fn_004d318c( long arg1 );
+long fn_004d3416( long arg1 );
+long fn_004d342e( long arg1 );
 char fn_0046a713();
 char fn_0046a9f3();
 void fn_0046aa58();
@@ -110,6 +111,40 @@ void fn_00463381( fn_00463381_elem *first, fn_00463381_elem *last, fn_00463381_e
 
 #include "unsorted/fn_00462b0d_elem.h"
 // The struct is in unsorted/fn_00462b0d_elem.h; empty lines keep the line numbers.
+
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_004329a1_owner.h"
+#include "unsorted/fn_00432f3b_owner.h"
+#include "unsorted/fn_00465a67_node.h"
+#include "unsorted/fn_00463046_owner.h"
+#include "unsorted/fn_0052a2a7_owner.h"
+#include "unsorted/C_0052a2b5.h"
+#include "unsorted/c_008cc580.h"
+
+extern c_008cc580 *g_008cc580;
+short fn_0060ddd3( char *name );
+// Reads a global flag, declared as a free function by tState_Tactical.
+bool fn_00434584();
+
+// The library's vector copy constructor for ship strengths, claimed in unsorted/fn_00462000.cpp.
+template<> std::vector< tShipStrength >::vector( const std::vector< tShipStrength >& _X );
+
+// MATCH-ONLY: 0x00434584 is claimed as a free function that takes nothing; 0x00462150 calls it as
+// a member of the network control object, whose address it loads.
+typedef bool (tNetControl::*tNetControlFlag)();
+inline tNetControlFlag NetControlFlag( bool (*function)() )
+{
+	union
+	{
+		bool (*function)();
+		tNetControlFlag member;
+	} flag;
+	flag.function = function;
+	return flag.member;
+}
+
+// MATCH-ONLY: 0x00433c7e is claimed with two ints; 0x00462150 pushes a 16-bit second argument.
+
 
 
 
@@ -233,12 +268,12 @@ void tState_CustomizeMultiplayer::vfunction3()
 		switch (msg.id)
 		{
 		case 0x10004:
-			// MATCH-ONLY: the claims at 0x004d3416 and 0x004d342e are declared void; their result is
-			// reached through a cast.
+
+
 			if (!fn_0046a9f3())
-				field_0x188 = ((long (*)( long ))fn_004d3416)( msg.id );
+				field_0x188 = fn_004d3416( msg.id );
 			else
-				field_0x188 = ((long (*)( long ))fn_004d342e)( msg.id );
+				field_0x188 = fn_004d342e( msg.id );
 			gObject_0090b730.fn_0060ca83( field_0x188 );
 			break;
 		case 0x10003:
@@ -321,6 +356,95 @@ void tState_CustomizeMultiplayer::fn_004620cf( int param_1 )
 	for (i = 0; i < 5; i++)
 		if (i + 2 > field_0x10c)
 			fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 1 );
+}
+
+// It opens the session with the chosen settings and goes on to the next state.
+// The object at 0x008e1060 is the tEntityMgr; the byte set at +0x14 is its protected fHost.
+// HYPOTHESIS: 0x004d318c returns the value object of the given name, here one that holds a char.
+// FUNCTION: STARFLEETOP 0x00462150
+void tState_CustomizeMultiplayer::fn_00462150( int param_1 )
+{
+	if (gNetControl.fn_004326a4() == 2 || gNetControl.fn_004326a4() == 1
+		|| (gNetControl.fn_004326a4() == 5 && !(gNetControl.*NetControlFlag( fn_00434584 ))()))
+	{
+		gObject_0092deb4->vfunction6( 5 );
+		if (gNetControl.fn_004326a4() == 5)
+			gNetControl.fn_0043290e( tString( "" ) );
+		if (field_0x0c.m18.mStrLen() <= 0)
+		{
+			fn_00462854( "SessionError", 3 );
+			return;
+		}
+		((fn_004329a1_owner &) gNetControl).fn_004329a1();
+		bool ready;
+		int sessions = gNetControl.fn_00432cce( &ready, 0 );
+		if (!ready)
+		{
+			fn_00462854( "SessionError", 4 );
+			return;
+		}
+		for (fn_00465a67_node *node = (fn_00465a67_node *)sessions; node; node = node->next)
+		{
+			tString name( node->name );
+			if (field_0x0c == name)
+			{
+				fn_00462854( "SessionError", 0 );
+				return;
+			}
+		}
+		field_0x11c.fn_0046b731();
+		tString session = field_0x0c;
+		tString password = field_0x4c;
+		((fn_00432f3b_owner &) gNetControl).fn_00432f3b( session.mCharStr( 0 ), password.mCharStr( 0 ) );
+	}
+	if (!(gNetControl.*NetControlFlag( fn_00434584 ))())
+	{
+		if (!gNetControl.fn_004319c0())
+		{
+			fn_00462854( "SessionError", 4 );
+			return;
+		}
+	}
+	else
+	{
+		if (!gNetControl.fn_00433eb7())
+		{
+			fn_00462854( "SessionError", 4 );
+			return;
+		}
+		int id = ((tEntityMgr &) gObject_008e1060).mGetNextPlayerID();
+		gObject_0092deb4->vfunction10( id, 0, 0 );
+	}
+	((tEntityMgr &) gObject_008e1060).mSetPlayerNumber( gNetControl.fn_00431c79() );
+	gObject_008e1060.fField00[0x14] = 1;
+	field_0x1a0.m_2 = field_0x184;
+	field_0x1a0.m_3 = ((tValue<char> *(*)( long ))fn_004d318c)( (long)"GameSpeed" )->m18 + 0.5;
+	field_0x1a0.m_4 = field_0x188;
+	tString text = field_0x8c;
+	field_0x1a0.m_6 = text.mGetInt32s();
+	text = *(field_0x18c.mBegin() + field_0x180);
+	field_0x1a0.m_0 = fn_0060ddd3( text.mCharStr( 0 ) );
+	C_0060e11e *script = fn_0060e11e();
+	tShipStrength ship( (eClassTypes)-1, (eClassTypes)-1, 0, field_0x1a0.m_6 );
+	std::vector< tShipStrength > ships;
+	int i;
+	for (i = 0; i < script->m_68; i++)
+		((fn_00463046_owner *)&ships)->fn_00463046( (int)&ship );
+	tStrength strength( ships );
+	for (i = 0; i < ((fn_0052a2a7_owner *)script)->fn_0052a2a7(); i++)
+	{
+		C_0052a2b5 *record = script->fn_0052a2b5( i );
+		record->m_28 = strength;
+	}
+	field_0x1a0.m_8 = gObject_0090b730.fn_0060ca7d();
+	field_0x1a0.m_9 = 0;
+	if (g_008cc580->fn_vtbl_18( "Network", "HideRaceFromOthers", 0 ))
+		field_0x1a0.m_9 |= 1;
+	if (g_008cc580->fn_vtbl_18( "Network", "HideBPVFromOthers", 0 ))
+		field_0x1a0.m_9 |= 2;
+	gNetControl.fn_00434042();
+	gNetControl.fn_00433c7e( (int)&field_0x1a0, field_0x10c );
+	fn_00469e0c( g_00844650[2] );
 }
 
 // It selects a map by its index and shows it in the map area.

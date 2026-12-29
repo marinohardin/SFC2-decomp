@@ -1,25 +1,26 @@
 // Unit:      unsorted/fn_006E7000.cpp
 // Functions: 0x006e7160 to 0x006e7d90, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
-#define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor is given its body below
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign( string, pos, n ) is called, never emitted here
+#define XSTRING_OUT_OF_LINE_COPY// MATCH-ONLY: the copy constructor is given its body below
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: erase of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#define FN_0046DE63_EXPANDED_3	// MATCH-ONLY: 0x006e7220 expands the release in some places and calls it in one
 #include <map>
 #include "unsorted/WONAPI__RecvCRMsgOp.h"
+#include "unsorted/fn_006ced70_owner.h"
+#include "unsorted/fn_006d0780_owner.h"
 #include "unsorted/fn_006deec0_owner.h"
 #include "unsorted/fn_006e5cf0_object.h"
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/tObject_006e3000_shared.h"
 
 // Queues a receive operation on the socket.
-// HYPOTHESIS: not exact: the original pushes the size for new before it copies this to ebp, here
-// the copy comes first; all else is equal. Tried without effect: an inline helper for the two
-// calls, other types and orders of the locals.
 // FUNCTION: STARFLEETOP 0x006e7160
 void fn_006deec0_owner::fn_006e7160(int a1)
 {
@@ -35,6 +36,9 @@ public:
 	void fn_006e7220();
 	void fn_006e7910();
 	void fn_006e7ac0();
+
+	// HYPOTHESIS: an inline accessor of the socket.
+	fn_0046de63_Object* fn_socket() const { return reinterpret_cast< fn_0046de63_Object* >( m_80 ); }
 };
 
 // MATCH-ONLY: the library header's npos, given its value before 0x006e77a0 uses it: the original has
@@ -42,13 +46,118 @@ public:
 // copy the template would give.
 template<> __declspec( selectany ) const std::string::size_type std::string::npos = -1;
 
-// MATCH-ONLY: std::string's assign( string, pos, n ), claimed in unsorted/fn_00403000.cpp, called by address:
-// 0x006e77a0 expands it, 0x006e7910 calls it, and this unit must emit no copy.
-class fn_00403b49_string : public std::string
+// MATCH-ONLY: the library's assign( string, pos, n ), claimed in unsorted/fn_00403000.cpp, written out in
+// assign( string ): 0x006e77a0 expands it, 0x006e7220 and 0x006e7910 call it, and this unit must emit
+// no copy.
+template<> inline std::string& std::string::assign( const std::string& _X )
+{
+	size_type _P = 0;
+	size_type _M = npos;
+	if ( _X.size() < _P )
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if ( _M < _N )
+		_N = _M;
+	if ( this == &_X )
+		erase( (size_type)( _P + _N ) ), erase( 0, _P );
+	else if ( 0 < _N && _N == _X.size() && _Refcnt( _X.c_str() ) < _FROZEN - 1
+		&& allocator == _X.allocator )
+	{
+		_Tidy( true );
+		_Ptr = (char*)_X.c_str();
+		_Len = _X.size();
+		_Res = _X.capacity();
+		++_Refcnt( _Ptr );
+	}
+	else if ( _Grow( _N, true ) )
+	{
+		std::char_traits<char>::copy( _Ptr, &_X.c_str()[_P], _N );
+		_Eos( _N );
+	}
+	return ( *this );
+}
+
+// MATCH-ONLY: leaves no code. VC6 shares its limit on inlining among the calls still to come; these
+// make it call the release at the early return of 0x006e7220 and expand it in the later places, as
+// the original does.
+inline void fn_006e7220_nothing()
+{
+}
+
+// HYPOTHESIS: the receive operation 0x006e7220 makes, by the members it uses; it and
+// WONAPI::RecvBytesOp are one class under two names.
+class fn_006dc760_Value : public fn_006e0520_owner
 {
 public:
-	std::string& fn_00403b49( const std::string& _X, size_type _P, size_type _M );
+	// HYPOTHESIS: an inline accessor and an inline setter: with the plain members 0x006e7220 differs in
+	// registers.
+	int fn_get_30() const { return m30; }
+	void fn_set_8c( long time ) { m_8c = time; }
+
+	char m_3c[0x78 - 0x3c];
+	std::string m_78;	// the stored file's name
+	bool m_88;	// true to add to the stored file
+	long m_8c;	// the time to give the stored file
 };
+
+// The counted pointer whose constructor 0x006dc760 is defined in unsorted/fn_006DC000.cpp.
+// MATCH-ONLY: a specialization that only declares it, so that this unit emits no copy.
+namespace WONAPI { template<> class SmartPtr< fn_006dc760_Value >
+	{
+	public:
+		SmartPtr( fn_006dc760_Value* value );	// 0x006dc760
+		~SmartPtr()
+		{
+			if( m_value )
+				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+		}
+		fn_006dc760_Value* get() const { return m_value; }
+		fn_006dc760_Value* operator->() const { return m_value; }
+
+	private:
+		fn_006dc760_Value* m_value;
+	};
+}
+
+// Receives the body of the reply, into the stored file when the download has one; a file that is
+// there already, with the reply's size and time, ends the download.
+// MATCH-ONLY: the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006e7220
+void fn_006e7ac0_object::fn_006e7220()
+{
+	WONAPI::SmartPtr< fn_006dc760_Value > op( reinterpret_cast< fn_006dc760_Value* >(
+		new WONAPI::RecvBytesOp( m_108, fn_socket() ) ) );
+	if( m118.mPtr )
+		reinterpret_cast< fn_006d0780_owner* >( op.get() )->fn_006d0780( reinterpret_cast< fn_0046de63_object* >( m118.mPtr ), m11c );
+	if( m_a4.length() != 0 )
+	{
+		bool partial = m110 == 206;
+		if( !partial && m_f4 == m_108 && m_f0 == m_ec )
+		{
+			fn_006e0530( 0 );
+			m_114 = partial;
+			return;
+		}
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		op->m_78.assign( m_a4, 0, std::string::npos );
+		op->m_88 = partial;
+		op->fn_set_8c( m_ec );
+	}
+	if( m2c == 1 )
+	{
+		reinterpret_cast< fn_006deec0_owner* >( this )->fn_006e13f0( reinterpret_cast< int >( op.get() ), 4 );
+		reinterpret_cast< tObject_006e3000_shared* >( op.get() )->fn_006e08f0( -1 );
+	}
+	else
+	{
+		if( (unsigned char)op->fn_006e0900( fn_006e0920() ) && m_a4.length() == 0 )
+			m_10c.set( reinterpret_cast< fn_006e0520_owner* >( reinterpret_cast< fn_006ced70_owner* >( op.get() )->fn_006ced70().get() ) );
+		fn_006e0530( op->fn_get_30() );
+	}
+}
 
 // MATCH-ONLY: leaves no code. Its call below takes a share of VC6's inline budget, so that the
 // string's _Eos stays a call, as in the original; what used that budget is not recovered.
@@ -58,9 +167,6 @@ inline int fn_006e77a0_budget( const int* p )
 }
 
 // Takes over the result of another download.
-// HYPOTHESIS: not exact: one jump differs. When _Grow gives false the original jumps to the reload of
-// this into edi, here just past it; all else is equal. Tried without effect: assign for =, a
-// reference parameter, inline accessors, other places and numbers of the budget call.
 // FUNCTION: STARFLEETOP 0x006e77a0
 void fn_006e5cf0_object::fn_006e77a0( fn_006e5cf0_object* other )
 {
@@ -80,7 +186,7 @@ void fn_006e5cf0_object::fn_006e77a0( fn_006e5cf0_object* other )
 inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& _X )
 	: allocator( _X.allocator )
 {
-	_Tidy( false ), static_cast< fn_00403b49_string* >( this )->fn_00403b49( _X, 0, npos );
+	_Tidy( false ), assign( _X, 0, npos );
 }
 
 // Name from the exe's RTTI.
@@ -94,7 +200,7 @@ namespace WONAPI { class HTTPGetOp : public fn_006e5cf0_object
 		// HYPOTHESIS: an inline setter: with a plain assignment 0x006e7910 differs in registers.
 		void fn_set_a4( const std::string& text )
 		{
-			static_cast< fn_00403b49_string& >( m_a4 ).fn_00403b49( text, 0, std::string::npos );
+			m_a4.assign( text, 0, std::string::npos );
 		}
 	};
 }
@@ -136,9 +242,6 @@ public:
 
 // Follows a redirect, at most six times: a new download goes to the address the reply gave.
 // MATCH-ONLY: the casts call the members where they are claimed.
-// HYPOTHESIS: not exact: at the test of m2c the original loads m2c into eax and this into ecx once
-// for both branches; here m2c is compared in memory and each branch loads ecx itself. Tried without
-// effect: switch, else, a local or a reference for this or m2c, inline accessors and helpers.
 // FUNCTION: STARFLEETOP 0x006e7910
 void fn_006e7ac0_object::fn_006e7910()
 {

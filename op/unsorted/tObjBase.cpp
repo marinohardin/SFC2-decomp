@@ -56,7 +56,7 @@ inline bool fn_RectNotEmpty( const tRect *r )
 }
 
 // FUNCTION: STARFLEETOP 0x0067cc70
-void tObjBase::vfunction9( short left, short top, short right, short bottom )
+void tObjBase::vfunction9( int left, int top, int right, int bottom )
 {
 	if ( field_0C && fn_RectNotEmpty( &field_34 ) )
 		field_0C->vfunction32( &field_34 );

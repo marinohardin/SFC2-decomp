@@ -39,6 +39,169 @@ char *fn_00735190(char *pool)
 
 #include <windows.h>
 
+extern int g_00c7fe54;
+extern CRITICAL_SECTION g_00c81980;
+extern char g_0088e800[];
+extern char *g_0088e804;
+char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *existed);
+int __fastcall fn_00735900(char *pool);
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+char *fn_00732f70();
+
+// HYPOTHESIS: attaches to a shared pool and links a newly attached one into the shared state's list.
+// MATCH-ONLY: the claimed declarations of 0x00735900 and 0x00732f70 lack the register arguments
+// this caller sets (a zero in edx, the pool in ecx), so the calls cast them.
+// FUNCTION: STARFLEETOP 0x007351c0
+char *fn_007351c0(char *pool, const char *name)
+{
+	typedef int (__fastcall *Release)(char *, int);
+	typedef char *(__fastcall *Link)(char *);
+	int existed = 0;
+	pool = fn_00732830(pool, name, 0, &existed);
+	if (pool && !existed)
+	{
+		if (!g_0088e800)
+		{
+			((Release)fn_00735900)(pool, 0);
+			pool = 0;
+		}
+		else
+		{
+			if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+				return 0;
+			*((pool[0x2a] & 1) ? (char **)((Link)fn_00732f70)(pool) : (char **)(pool + 0x58)) = g_0088e804;
+			g_0088e804 = pool;
+			LeaveCriticalSection(&g_00c81980);
+		}
+	}
+	return pool;
+}
+
+extern unsigned long g_00c7fe98;
+unsigned long fn_00732710();
+int fn_00733370();
+void fn_00733400();
+char *__fastcall fn_00732ad0(unsigned long initial, unsigned long size, unsigned long flags,
+	char *address, unsigned long count, DWORD *ids, LPSECURITY_ATTRIBUTES security, const char *name);
+char *__fastcall fn_00734fa0(unsigned long size, unsigned long available, unsigned long flags,
+	char *address, LPSECURITY_ATTRIBUTES security);
+char *__fastcall fn_00733e20(char *pool, unsigned long size, unsigned long flags);
+int __fastcall fn_00733b80(void *address, int error);
+int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security);
+int __fastcall fn_00734160(char *pool, void *memory);
+int fn_00733a00(char *pool);
+unsigned long __fastcall fn_00734810(void *memory);
+int __stdcall fn_00735750(char *pool, unsigned short size);
+unsigned long __stdcall fn_0072f3d0(char *pool, unsigned long requested, int type);
+
+// HYPOTHESIS: the names of these helpers. The system page size is read again at every use.
+#define POOL_PAGE_SIZE() (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()))
+#define POOL_FIRST_SIZE() (POOL_PAGE_SIZE() - 16 < 0x800 ? 0x800 : POOL_PAGE_SIZE() - 16)
+
+// HYPOTHESIS: creates a pool: a named one is attached to when it exists, one with an address is
+// built there, any other is allocated. The third argument is the size of the caller's memory.
+// MATCH-ONLY: the casts of 0x00735900 and 0x00732f70 are the ones 0x007351c0 needs.
+// FUNCTION: STARFLEETOP 0x00735250
+char *__fastcall fn_00735250(unsigned long blockSize, unsigned long blocks, unsigned long size, unsigned long flags,
+	char *address, unsigned long count, unsigned long ids, unsigned long security, unsigned long name)
+{
+	typedef int (__fastcall *Release)(char *, int);
+	typedef char *(__fastcall *Link)(char *);
+	char *pool;
+	if (!g_0088e800)
+		return 0;
+	if (!fn_00733370())
+		return 0;
+	for (;;)
+	{
+		if (name)
+		{
+			pool = fn_007351c0(0, (const char *)name);
+			if (pool)
+				goto done;
+			pool = fn_00732ad0(POOL_FIRST_SIZE(), size, flags | 0x1100, address, count, (DWORD *)ids,
+				(LPSECURITY_ATTRIBUTES)security, (const char *)name);
+		}
+		else if (address)
+			pool = fn_00734fa0(POOL_FIRST_SIZE(), size, flags | 0x1100, address, (LPSECURITY_ATTRIBUTES)security);
+		else
+			pool = fn_00733e20(0, POOL_FIRST_SIZE(), (flags & ~4) | 0x1100);
+		if (pool)
+			break;
+		if (!fn_00733b80(0, 2))
+			goto done;
+	}
+	{
+		for (int i = 0; i < 7; ++i)
+			((char **)pool)[i] = 0;
+	}
+	*(char **)(pool + 0x1c) = 0;
+	*(char **)(pool + 0x20) = 0;
+	*(char **)(pool + 0x24) = 0;
+	*(unsigned short *)(pool + 0x28) = 0xbead;
+	*(unsigned short *)(pool + 0x2a) = (unsigned short)(flags & 0xfffd);
+	*(unsigned short *)(pool + 0x2c) = 0;
+	*(unsigned short *)(pool + 0x2e) = 0x100;
+	*(unsigned long *)(pool + 0x54) = 2;
+	if (!*(unsigned short *)(pool + 0x30))
+	{
+		*(unsigned short *)(pool + 0x30) = 0xfff0;
+		*(unsigned short *)(pool + 0x32) = 0xfff0 >> 2;
+	}
+	*(unsigned long *)(pool + 0x38) = 0;
+	*(unsigned long *)(pool + 0x3c) = 0xfffffffe;
+	*(unsigned long *)(pool + 0x40) = 0;
+	*(unsigned long *)(pool + 0x44) = 0x100000;
+	*(unsigned long *)(pool + 0x48) = 0;
+	*(unsigned long *)(pool + 0x4c) = 0;
+	*(unsigned long *)(pool + 0x50) = 0;
+	*(char **)(pool + 0x5f0) = 0;
+	*(char **)(pool + 0x5e8) = 0;
+	if ((flags & 1) && !(flags & 0x10))
+		flags |= 2;
+	if (flags & 0x8000)
+		flags |= 2;
+	if (flags & 2)
+	{
+		*(long *)(pool + 0xb8) = 0;
+		*(long *)(pool + 0xbc) = 0;
+		if ((pool[0x2a] & 1) ? fn_007331d0(pool, 0) :
+		    (InitializeCriticalSection((CRITICAL_SECTION *)(pool + 0xa0)), 1))
+			*(unsigned short *)(pool + 0x2a) = (unsigned short)flags;
+		else
+		{
+			fn_00734160(pool, pool);
+			pool = 0;
+			goto done;
+		}
+	}
+	if ((flags & 0x11) && !fn_00732830(pool, (const char *)name, 1, 0))
+	{
+		pool = 0;
+		goto done;
+	}
+	fn_00733a00(pool);
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	if (!(flags & 1))
+		*(char **)(pool + 0x5c) = g_0088e800;
+	*((pool[0x2a] & 1) ? (char **)((Link)fn_00732f70)(pool) : (char **)(pool + 0x58)) = g_0088e804;
+	g_0088e804 = pool;
+	LeaveCriticalSection(&g_00c81980);
+	*(unsigned long *)(pool + 0x34) = fn_00734810(pool);
+	if (!fn_00735750(pool, (unsigned short)blockSize))
+	{
+		((Release)fn_00735900)(pool, 0);
+		pool = 0;
+		goto done;
+	}
+	if (blocks)
+		fn_0072f3d0(pool, *(unsigned short *)(pool + 0x2c) * blocks, 1);
+done:
+	fn_00733400();
+	return pool;
+}
+
 extern int g_00c7fe7c;
 void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
 void fn_00733610(char *pool);
@@ -239,8 +402,8 @@ int __fastcall fn_00735900(char *pool)
 	if (status == -1)
 		goto success;
 	if (!status)
-		return 0;
-	for (;;)
+		goto failure;
+again:
 	{
 		char *first = *(char **)(pool + 0xd0);
 		if (first)
@@ -257,7 +420,7 @@ int __fastcall fn_00735900(char *pool)
 			char *next = *(char **)(pool + 0xcc);
 			g_00c7fe9c = pool;
 			if (!fn_00733340(&g_00c81980, &g_00c7fe54))
-				return 0;
+				goto failure;
 			if (pool[0x2a] & 0x11)
 			{
 				clear = !fn_00732a40(pool, 0);
@@ -308,19 +471,55 @@ int __fastcall fn_00735900(char *pool)
 			fn_00734150(pool);
 			pool = next;
 		} while (pool != first);
-		if (!g_00c7fe6c)
-			goto shutdown;
-		if (!fn_00733340(&g_00c81980, &g_00c7fe54))
-			break;
-		pool = g_00c7fe6c;
-		g_00c7fe6c = *(char **)(pool + 0x1f8);
-		LeaveCriticalSection(&g_00c81980);
 	}
-	return 0;
-shutdown:
+	if (g_00c7fe6c)
+	{
+		if (fn_00733340(&g_00c81980, &g_00c7fe54))
+		{
+			pool = g_00c7fe6c;
+			g_00c7fe6c = *(char **)(pool + 0x1f8);
+			LeaveCriticalSection(&g_00c81980);
+			goto again;
+		}
+failure:
+		return 0;
+	}
 	fn_00733500();
 success:
 	return 1;
+}
+
+void fn_00732f80();
+
+// HYPOTHESIS: unlinks a pool from its state's list. The link of a shared pool is in this
+// process's own record of it, which is released with the link.
+// MATCH-ONLY: 0x00732f70 and 0x00732f80 are declared without the pool this caller passes in ecx,
+// so the calls cast them.
+// FUNCTION: STARFLEETOP 0x00735af0
+void __fastcall fn_00735af0(char *pool)
+{
+	typedef char *(__fastcall *Link)(char *);
+	typedef void (__fastcall *Unlink)(char *);
+	char *previous = 0;
+	char *state = (pool[0x2a] & 1) ? g_0088e800 : *(char **)(pool + 0x5c);
+	char *current = *(char **)(state + 4);
+	while (current)
+	{
+		if (current == pool)
+		{
+			if (previous)
+				*((previous[0x2a] & 1) ? (char **)((Link)fn_00732f70)(previous) : (char **)(previous + 0x58)) =
+					*((current[0x2a] & 1) ? (char **)((Link)fn_00732f70)(current) : (char **)(current + 0x58));
+			else
+				*(char **)(state + 4) =
+					*((current[0x2a] & 1) ? (char **)((Link)fn_00732f70)(current) : (char **)(current + 0x58));
+			if (pool[0x2a] & 1)
+				((Unlink)fn_00732f80)(pool);
+			break;
+		}
+		previous = current;
+		current = *((current[0x2a] & 1) ? (char **)((Link)fn_00732f70)(current) : (char **)(current + 0x58));
+	}
 }
 
 unsigned long __stdcall fn_00733540();

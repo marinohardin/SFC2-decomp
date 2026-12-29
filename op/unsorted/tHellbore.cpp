@@ -94,34 +94,28 @@ extern const float g_007a7cb0[];
 float tHellbore::vfunction114(unsigned char param_1, int, int param_3)
 {
 	unsigned char difference;
-	if (param_1 < 7)
-	{
-		difference = g_00856870[param_1] - (unsigned char)param_3;
-		if (difference >= 2)
-			goto compute;
-	}
-	return 0.0f;
+	if (param_1 >= 7)
+		return 0.0f;
+	difference = g_00856870[param_1] - (unsigned char)param_3;
+	if (difference < 2)
+		return 0.0f;
 
-compute:
 	float factor;
 	if (difference > 12)
 		factor = 1.0f;
 	else
-	{
-		difference -= 2;
-		factor = g_007a7cb0[difference];
-	}
+		factor = g_007a7cb0[(unsigned char)(difference - 2)];
 
 	float damage = 0.0f;
 	if (fWeaponType == 0x15)
 	{
 		switch ((unsigned char)field_fc)
 		{
-		case 0:
-			damage = g_00856878[param_1];
-			break;
 		case 1:
 			damage = g_00856888[param_1];
+			break;
+		case 0:
+			damage = g_00856878[param_1];
 			break;
 		}
 	}
@@ -129,7 +123,7 @@ compute:
 	{
 		damage = g_00856880[param_1];
 	}
-	return factor * damage;
+	return damage * factor;
 }
 
 // FUNCTION: STARFLEETOP 0x004e0c8a
@@ -248,6 +242,60 @@ extern tEntityMgr g_008e1060;
 extern const float g_007a7530;
 extern const float g_007a7ce4;
 extern const float g_0085689c;
+
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/fn_004e20f4_field2c_type.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
+
+extern double g_00799f68;
+extern double g_0079a148;
+// HYPOTHESIS: a flag under which each shot is reported through 0x004d8916.
+extern bool g_0092eabd;
+void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
+
+// HYPOTHESIS: returns the damage of a shot, as tDisruptorTube's 0x004da331 does, from the
+// difference of two rolls. The step adjustment comes from slot 111 with the ship's own ID when the
+// ship passes the 0x00419c87 test.
+// HYPOTHESIS: not exact: the original subtracts the second roll in ebx and adds one twice, then
+// keeps zero in ebx for the two zero arguments and the ship's test; this adds a second register.
+// FUNCTION: STARFLEETOP 0x004e0ea5
+int tHellbore::fn_004e0ea5()
+{
+	fn_0090be9c_type *source = g_0090be9c;
+	int step = (int)(source->vfunction7() * g_00799f68 / source->field_20) + 1;
+	source = g_0090be9c;
+	step += 1 - (int)(source->vfunction7() * g_0079a148 / source->field_20);
+	float range = ((fn_004e20f4_field2c_type *)field_2c)->vfunction108(field_f4, 0);
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	int shift;
+	if (ship && ship->fn_00419c87())
+	{
+		fn_004e20f4_field2c_type *systems = (fn_004e20f4_field2c_type *)field_2c;
+		shift = systems->vfunction111(systems, ship->vfunction12());
+	}
+	else
+		shift = ((fn_004e20f4_field2c_type *)field_2c)->vfunction110(0);
+	step += shift;
+	fn_004e5958_slot78_type *slot78 = ((fn_004e20f4_field2c_type *)field_2c)->vfunction78();
+	if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
+		step--;
+	int damage = fn_004e11e4(step, range);
+	if (g_0092eabd)
+	{
+		fn_004e2b02_ship_type *owner = (fn_004e2b02_ship_type *)vfunction33();
+		int shipID = -1;
+		if (owner != 0)
+			shipID = owner->field_1c;
+		// MATCH-ONLY: the cast; 0x004d8916 is claimed with its text parameter as an int.
+		fn_004d8916(shipID, fTarget, field_f4, damage, (int)"Hellbore");
+	}
+	// HYPOTHESIS: the entity is read as the ship type whose slot 31 (offset 0x7c) is the test.
+	fn_004e2b02_ship_type *target = (fn_004e2b02_ship_type *)g_008e1060.fn_0042496f(fTarget);
+	if (target != 0 && target->vfunction32())
+		damage = vfunction101(damage, fTarget);
+	return damage;
+}
 
 // FUNCTION: STARFLEETOP 0x004e102c
 int tHellbore::vfunction133()

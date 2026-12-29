@@ -1,27 +1,57 @@
 // Unit:      unsorted/fn_006F2000.cpp
 // Functions: 0x006f20b0 to 0x006f2860, 52 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #define FN_005DA180_STRING_COPY_CONSTRUCTOR	// MATCH-ONLY: for 0x006f20b0
 #define FN_005DA180_STRING_FN_006F2000	// MATCH-ONLY: _Grow as 0x006f21b0 expands it
+#define FN_005DA180_STRING_LIBRARY_ALLOCATOR	// MATCH-ONLY: for <set>, which 0x006f23c0 needs
 #include <windows.h>
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_006f1ae0_object.h"
+#include "unsorted/fn_006d2e00_tree.h"
+#include "unsorted/WONAPI__SocketThreadEx.h"
+#include "unsorted/fn_0060b3f4_Object.h"
 
 extern "C" int atexit(void (*func)(void));
 
 class fn_006e0520_owner;
+class fn_006d1450_object;
 
-void fn_006ce010();
+int fn_006cdfe0();
+int fn_006ce010();
+void fn_006d12d0( bool start, fn_006d1450_object* object );
+void fn_006d1310( void* object );
 void fn_006d1450();
 void fn_006d14a0( unsigned long milliseconds );
+void fn_006e0f00();
 void fn_006e0f70();
 void fn_006e0fb0( fn_006e0520_owner* object );
+void fn_006e2670( bool start );
 void fn_006e26f0();
 void fn_006e2740();
 unsigned long fn_006e2750();
+// MATCH-ONLY: C linkage, as a C library function (unsorted/fn_006E2000.cpp).
+extern "C" unsigned long __cdecl fn_0073a7ea( void (__cdecl* start)( void* ), unsigned int stack, void* param );
+
+// The set's _Buynode (0x00687790), which the original shares between the trees with 4-byte values.
+template<> fn_006dc680_tree::_Nodeptr fn_006dc680_tree::_Buynode( _Nodeptr _Parg, char _Carg );
+
+// MATCH-ONLY: 0x006f23c0 expands the constructor (0x006d1e00).
+inline WONAPI::Thread::Thread() { m_stopped = true; }
+
+// Name from the exe's RTTI; 0x006f23c0 stores its vftable. HYPOTHESIS: the member: a set of 4-byte
+// elements, by the name the symbol table has for its _Buynode.
+namespace WONAPI { class SocketThreadSimple : public WONAPI::SocketThread
+	{
+	public:
+		SocketThreadSimple() {}
+		virtual ~SocketThreadSimple();	// 0x006d1540
+
+		std::set< tSmartPtr<tLanguageTag> > field_30;
+	};
+}
 
 // HYPOTHESIS: an event of an unnamed class (vftable 0x007b9d7c).
 class fn_006f2630_event
@@ -47,6 +77,16 @@ public:
 	virtual ~fn_006f2630_base();
 	virtual void vfunction3();
 
+	// HYPOTHESIS: the inline start of WONAPI::Thread, as 0x006e2670 expands it.
+	void start()
+	{
+		if( field_14 )
+		{
+			field_14 = false;
+			field_c = (HANDLE)fn_0073a7ea( fn_006d1310, 0, this );
+		}
+	}
+
 	fn_006f2630_event field_4;
 	HANDLE field_c;
 	DWORD field_10;
@@ -61,20 +101,37 @@ public:
 	virtual ~fn_006f2630_object();
 };
 
-// HYPOTHESIS: the owner of the thread object; 0x006f25c0 is taken to be its member too.
-class fn_006f2560_object
+// The class is in the header; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: a holder with an ownership flag at +0x00, as fn_00607364_holder; the object it deletes has
+// two virtual functions before its destructor. The names are unknown.
+class fn_006f2270_target
 {
 public:
-	void fn_006f2560();
-	void fn_006f25c0( unsigned long milliseconds );
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual ~fn_006f2270_target();
+};
 
-	fn_006f2630_object* field_0;
-	bool field_4;
+class fn_006f2270_holder
+{
+public:
+	void fn_006f2270();
+
+	bool field_0;
+	fn_006f2270_target* field_4;
 };
 
 // Makes a string of the number's eight bytes, low byte first.
-// HYPOTHESIS: not exact in the order of three instructions: before the call to __allshr the original
-// loads the shift count last, this body first.
 // FUNCTION: STARFLEETOP 0x006f20b0
 std::basic_string<char> fn_006f1ae0_object::fn_006f20b0( __int64 value )
 {
@@ -87,8 +144,6 @@ std::basic_string<char> fn_006f1ae0_object::fn_006f20b0( __int64 value )
 	return bytes;
 }
 
-// HYPOTHESIS: not exact in one pair of instructions, as 0x006ee2e0: before the call to 0x005da242 the
-// original loads ecx and then pushes the size, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f21b0
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f21b0(unsigned int _N, char _C)
 {
@@ -102,10 +157,17 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 	return (*this);
 }
 
-// HYPOTHESIS: append( count, character ). Not exact in three places: the original loads the length and
-// adds the count to it, this body copies the count and adds the length; before the call to 0x005da242
-// the original loads ecx and then pushes the size, this body the other way round; and for the first new
-// character the original adds the pointer to the length, this body the length to the pointer.
+// FUNCTION: STARFLEETOP 0x006f2270
+void fn_006f2270_holder::fn_006f2270()
+{
+	if( field_0 )
+		delete field_4;
+}
+
+// HYPOTHESIS: append( count, character ). Not exact in one pair of loads: for the address of the first
+// new character the original loads the length and adds the pointer, this body the pointer and then the
+// length. The order of the operands, integer arithmetic, a local, unsigned char, _Grow with its _Trim
+// parameter and a template member instead of this specialization do not change it.
 // FUNCTION: STARFLEETOP 0x006f2290
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f2290(unsigned int _M, char _C)
 {
@@ -120,9 +182,28 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 	return (*this);
 }
 
-// HYPOTHESIS: not exact; the original ends in a jump to 0x006ce010, this body in a call and a return.
+// Starts the sockets, the socket thread, the timer thread and, when asked to, a thread that polls.
+// FUNCTION: STARFLEETOP 0x006f23c0
+fn_006f23c0_object::fn_006f23c0_object( bool start, bool threaded, bool extended )
+{
+	fn_006cdfe0();
+	fn_006e0f00();
+	if( extended )
+		fn_006d12d0( threaded, reinterpret_cast< fn_006d1450_object* >( new WONAPI::SocketThreadEx ) );
+	else
+		fn_006d12d0( threaded, reinterpret_cast< fn_006d1450_object* >( new WONAPI::SocketThreadSimple ) );
+	fn_006e2670( threaded );
+	field_0 = 0;
+	field_4 = threaded;
+	if( start )
+	{
+		field_0 = new fn_006f2630_object( (int)this );
+		field_0->start();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006f2560
-void fn_006f2560_object::fn_006f2560()
+fn_006f23c0_object::~fn_006f23c0_object()
 {
 	fn_006f2630_object* thread = field_0;
 	if( thread != 0 )
@@ -145,7 +226,7 @@ void fn_006f2560_object::fn_006f2560()
 }
 
 // FUNCTION: STARFLEETOP 0x006f25c0
-void fn_006f2560_object::fn_006f25c0( unsigned long milliseconds )
+void fn_006f23c0_object::fn_006f25c0( unsigned long milliseconds )
 {
 	unsigned long start = GetTickCount();
 	unsigned long elapsed = 0;

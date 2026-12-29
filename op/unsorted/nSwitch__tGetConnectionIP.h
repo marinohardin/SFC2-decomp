@@ -17,6 +17,9 @@ namespace nSwitch { class tGetConnectionIP : public nDataStore::tStreamable
 		tGetConnectionIP();	// 0x007267f0
 		// HYPOTHESIS: the types of the last two arguments and of the members that keep them.
 		tGetConnectionIP( const tAddress& address, int32 param_2, int32 param_3 );	// 0x00726760
+#ifdef GET_CONNECTION_IP_DESTRUCTOR	// MATCH-ONLY: the compiler's own (0x00714750), declared for the unit that calls it
+		virtual ~tGetConnectionIP();
+#endif
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
@@ -43,8 +46,8 @@ namespace nSwitch { class tGetConnectionIP::tResponse : public nDataStore::tStre
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-		// Read by StreamIn (0x00726570) before the string at 0x10. HYPOTHESIS: signed; StreamOut
-		// (0x00726330) is not rebuilt yet.
+		// Written by StreamOut (0x00726330) and read by StreamIn (0x00726570) before the string at
+		// 0x10. HYPOTHESIS: signed.
 		int32 m_0c;
 		std::string m_10;
 	};

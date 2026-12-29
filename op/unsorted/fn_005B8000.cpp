@@ -173,6 +173,80 @@ bool fn_005b76c9_class::fn_005b8351( tDataFactory* data )
 	return true;
 }
 
+#include "unsorted/fn_0054af61_owner.h"
+#include "unsorted/fn_005b56d5_owner.h"
+
+// Reads the map's size and its hexes from the map file.
+// HYPOTHESIS: the cast: 0x005b5a32 is claimed on fn_005b56d5_owner, and this calls it on the
+// tDataFactory.
+// MATCH-ONLY: the push_back is called by the name of its out-of-line copy, 0x0054af61.
+// FUNCTION: STARFLEETOP 0x005b8538
+bool fn_005b76c9_class::fn_005b8538( tDataFactory* data )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::string value;
+	tGFSection* entry;
+	int i;
+
+	tGFSection* section = ( (fn_005b56d5_owner*)data )->fn_005b5a32( "Galaxy" );
+
+	section->GetEntry( "Width", &value, NULL );
+	m_40 = atoi( value.c_str() );
+	section->GetEntry( "Height", &value, NULL );
+	m_44 = atoi( value.c_str() );
+
+	tGFSection* cells = section->FindSection( "Cells" );
+	i = 0;
+	do
+	{
+		char digits[12];
+		_itoa( i, digits, 10 );
+		entry = cells->FindSection( digits );
+		if( entry )
+		{
+			entry->GetEntry( "Economic", &value, NULL );
+			int economic = atoi( value.c_str() );
+			entry->GetEntry( "Strength", &value, NULL );
+			int strength = atoi( value.c_str() );
+			entry->GetEntry( "Impedence", &value, NULL );
+			double impedence = atof( value.c_str() );
+			entry->GetEntry( "Region", &value, NULL );
+			int region = atoi( value.c_str() );
+			entry->GetEntry( "CartelRegion", &value, NULL );
+			int cartelRegion = atoi( value.c_str() );
+			entry->GetEntry( "Terrain", &value, NULL );
+			int terrain = atoi( value.c_str() );
+			entry->GetEntry( "Planet", &value, NULL );
+			int planet = atoi( value.c_str() );
+			entry->GetEntry( "Base", &value, NULL );
+			int base = atoi( value.c_str() );
+
+			tMetaMapHex hex( true );
+			hex.fn_0053a56a( economic );
+			hex.fn_0053a58e( economic );
+			hex.fn_0053a5b2( strength, 0 );
+			hex.fn_0053a5b2( strength, 1 );
+			hex.fn_0053a602( strength, 0 );
+			hex.fn_0053a602( strength, 1 );
+			hex.fn_0053a655( impedence );
+			hex.fn_0053a67c( impedence );
+			hex.fn_0053a4ae( 0, m_58[region] );
+			hex.fn_0053a4ae( 1, m_68[cartelRegion] );
+			hex.fn_0053a4fe( m_78[terrain] );
+			hex.fn_0053a522( m_88[planet] );
+			hex.fn_0053a546( m_98[base] );
+			int x = i % m_40;
+			int y = i / m_40;
+			hex.fn_0053a49c( tHexPoint( x, y ) );
+			( (fn_0054af61_owner*)&m_30 )->fn_0054af61( (int)&hex );
+		}
+		i++;
+	} while( entry );
+
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x005b89d8
 void fn_005b76c9_class::fn_005b89d8( nDatabase::tID id, int32 x, int32 y )
 {

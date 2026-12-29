@@ -1,12 +1,18 @@
 // Unit:      unsorted/fn_006ED000.cpp
 // Functions: 0x006ed020 to 0x006ede10, 20 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006ed560_object.h"
+#include "unsorted/fn_006eaa00_object.h"
 
+int fn_006eaa00( const fn_006eaa00_object* number );
+bool fn_006eab50( const fn_006eaa00_object* number, int bit );
+void fn_006eaba0( fn_006eaa00_object* number, int bit );
+void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
+int fn_006eb750( const fn_006eaa00_object* a, const fn_006eaa00_object* b );
 
 
 
@@ -34,9 +40,29 @@ void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 int fn_006ec5f0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a );
 void fn_006eb8d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
 void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits, int param7 );
-// HYPOTHESIS: 0x006ec4c0 is not written yet; the parameters are what 0x006ed110 passes, with the
-// types and names of 0x006ec800's.
+// 0x006ec4c0 raises a to the power of b modulo modulus; it is defined in unsorted/fn_006EC000.cpp,
+// next to 0x006ec800.
 void fn_006ec4c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits );
+
+// FUNCTION: STARFLEETOP 0x006ed020
+WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed020( const BigInteger& other )
+{
+	fn_006eacf0( (fn_006eaa00_object*)this, (const fn_006eaa00_object*)&other );
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed040
+bool WONAPI::BigInteger::fn_006ed040( int bit ) const
+{
+	return fn_006eab50( (const fn_006eaa00_object*)this, bit );
+}
+
+// FUNCTION: STARFLEETOP 0x006ed060
+WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed060( int bit )
+{
+	fn_006eaba0( (fn_006eaa00_object*)this, bit );
+	return *this;
+}
 
 // FUNCTION: STARFLEETOP 0x006ed080
 WONAPI::BigInteger WONAPI::BigInteger::fn_006ed080( const BigInteger& other ) const
@@ -44,6 +70,12 @@ WONAPI::BigInteger WONAPI::BigInteger::fn_006ed080( const BigInteger& other ) co
 	BigInteger result;
 	fn_006ec7c0( result, *this, other );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed100
+int WONAPI::BigInteger::fn_006ed100() const throw()
+{
+	return fn_006eaa00( (const fn_006eaa00_object*)this );
 }
 
 // FUNCTION: STARFLEETOP 0x006ed110
@@ -86,11 +118,23 @@ WONAPI::BigInteger WONAPI::BigInteger::fn_006ed320( const BigInteger& other ) co
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x006ed3a0
+int WONAPI::BigInteger::fn_006ed3a0( const BigInteger& other ) const
+{
+	return fn_006eb750( (const fn_006eaa00_object*)this, (const fn_006eaa00_object*)&other );
+}
+
 // FUNCTION: STARFLEETOP 0x006ed3c0
 WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed3c0( short count )
 {
 	fn_006eb8d0( *this, *this, count );
 	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed3e0
+bool WONAPI::BigInteger::fn_006ed3e0( const BigInteger& other ) const
+{
+	return fn_006ed3a0( other ) == 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006ed400
@@ -116,8 +160,6 @@ fn_006ed560_object::fn_006ed560_object()
 }
 
 // Encrypts two words of a block cipher: sixteen rounds over the round keys and the four tables.
-// HYPOTHESIS: not exact in the order of one exclusive-or chain a round: the original takes the
-// other half before the round key, this body the round key first.
 // FUNCTION: STARFLEETOP 0x006ed860
 void fn_006ed560_object::fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex )
 {
@@ -132,4 +174,75 @@ void fn_006ed560_object::fn_006ed860( const unsigned long* in, int inIndex, unsi
 	}
 	out[outIndex] = right ^ m_0x1000[17];
 	out[outIndex + 1] = left;
+}
+
+// The four tables' mix of one word, for the rounds written out below.
+#define MIX( x ) ( ( ( m_0x0000[( (x) >> 24 ) & 0xff] + m_0x0400[( (x) >> 16 ) & 0xff] ) ^ m_0x0800[( (x) >> 8 ) & 0xff] ) + m_0x0c00[(x) & 0xff] )
+
+// Encrypts one block of eight bytes, the sixteen rounds written out.
+// FUNCTION: STARFLEETOP 0x006ed940
+void fn_006ed560_object::fn_006ed940(const unsigned char *in, unsigned char *out)
+{
+	unsigned long left = ( ( ( ( ( in[0] << 8 ) | in[1] ) << 8 ) | in[2] ) << 8 ) | in[3];
+	unsigned long right = ( ( ( ( ( in[4] << 8 ) | in[5] ) << 8 ) | in[6] ) << 8 ) | in[7];
+	left ^= m_0x1068;
+	right ^= MIX( left ) ^ m_0x106c;
+	left ^= MIX( right ) ^ m_0x1070;
+	right ^= MIX( left ) ^ m_0x1074;
+	left ^= MIX( right ) ^ m_0x1078;
+	right ^= MIX( left ) ^ m_0x107c;
+	left ^= MIX( right ) ^ m_0x1080;
+	right ^= MIX( left ) ^ m_0x1084;
+	left ^= MIX( right ) ^ m_0x1088;
+	right ^= MIX( left ) ^ m_0x108c;
+	left ^= MIX( right ) ^ m_0x1090;
+	right ^= MIX( left ) ^ m_0x1094;
+	left ^= MIX( right ) ^ m_0x1098;
+	right ^= MIX( left ) ^ m_0x109c;
+	left ^= MIX( right ) ^ m_0x10a0;
+	right ^= MIX( left ) ^ m_0x10a4;
+	left ^= MIX( right ) ^ m_0x10a8;
+	right ^= m_0x10ac;
+	*out++ = (unsigned char)( right >> 24 );
+	*out++ = (unsigned char)( right >> 16 );
+	*out++ = (unsigned char)( right >> 8 );
+	*out++ = (unsigned char)right;
+	*out++ = (unsigned char)( left >> 24 );
+	*out++ = (unsigned char)( left >> 16 );
+	*out++ = (unsigned char)( left >> 8 );
+	*out++ = (unsigned char)left;
+}
+
+// Decrypts one block of eight bytes: the rounds of 0x006ed940 with the round keys in reverse order.
+// FUNCTION: STARFLEETOP 0x006ede10
+void fn_006ed560_object::fn_006ede10(const unsigned char *in, unsigned char *out)
+{
+	unsigned long left = ( ( ( ( ( in[0] << 8 ) | in[1] ) << 8 ) | in[2] ) << 8 ) | in[3];
+	unsigned long right = ( ( ( ( ( in[4] << 8 ) | in[5] ) << 8 ) | in[6] ) << 8 ) | in[7];
+	left ^= m_0x10ac;
+	right ^= MIX( left ) ^ m_0x10a8;
+	left ^= MIX( right ) ^ m_0x10a4;
+	right ^= MIX( left ) ^ m_0x10a0;
+	left ^= MIX( right ) ^ m_0x109c;
+	right ^= MIX( left ) ^ m_0x1098;
+	left ^= MIX( right ) ^ m_0x1094;
+	right ^= MIX( left ) ^ m_0x1090;
+	left ^= MIX( right ) ^ m_0x108c;
+	right ^= MIX( left ) ^ m_0x1088;
+	left ^= MIX( right ) ^ m_0x1084;
+	right ^= MIX( left ) ^ m_0x1080;
+	left ^= MIX( right ) ^ m_0x107c;
+	right ^= MIX( left ) ^ m_0x1078;
+	left ^= MIX( right ) ^ m_0x1074;
+	right ^= MIX( left ) ^ m_0x1070;
+	left ^= MIX( right ) ^ m_0x106c;
+	right ^= m_0x1068;
+	*out++ = (unsigned char)( right >> 24 );
+	*out++ = (unsigned char)( right >> 16 );
+	*out++ = (unsigned char)( right >> 8 );
+	*out++ = (unsigned char)right;
+	*out++ = (unsigned char)( left >> 24 );
+	*out++ = (unsigned char)( left >> 16 );
+	*out++ = (unsigned char)( left >> 8 );
+	*out++ = (unsigned char)left;
 }

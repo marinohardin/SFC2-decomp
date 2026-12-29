@@ -125,8 +125,8 @@ void tSkirmConnector::fn_00482e2a( int team, char slot, tString name )
 	field_1c0[team * 3 + slot] = name;
 }
 
-// HYPOTHESIS: the object callers know as fn_00482eef_Object, and the one the setter at 0x00482ed3
-// is declared on as tState_Skirmish, has this connector's layout.
+// HYPOTHESIS: the object callers know as fn_00482eef_Object has this connector's
+// layout.
 // FUNCTION: STARFLEETOP 0x00482e71
 tString fn_00482eef_Object::fn_00482e71( int a, int b )
 {
@@ -146,9 +146,9 @@ long fn_00482eef_Object::fn_00482ebb( int a, char b )
 }
 
 // FUNCTION: STARFLEETOP 0x00482ed3
-void tState_Skirmish::fn_00482ed3( int a, int b, int c )
+void tSkirmConnector::fn_00482ed3( int team, char slot, int value )
 {
-	((tSkirmConnector *)this)->field_4d8[a * 3 + (char)b] = c;
+	field_4d8[team * 3 + slot] = value;
 }
 
 // FUNCTION: STARFLEETOP 0x00482eef

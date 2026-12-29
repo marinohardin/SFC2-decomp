@@ -39,7 +39,7 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "Tiger/tcrandsequence.h"
-
+#include "unsorted/fn_0041a7d6_use_facet.h"
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
@@ -409,11 +409,11 @@ short tEntityShip::vfunction66(char param_1)
 
 // HYPOTHESIS: forwards two arguments to slot 17 of the object at +0x14.
 // FUNCTION: STARFLEETOP 0x00415628
-void tEntityShip::fn_00415628(int param_1, int param_2)
+void tEntityShip::fn_00415628(short param_1, int param_2)
 {
 	if (fField14)
 	{
-		typedef void (tEntityShip::*tSlot17)(int, int);
+		typedef void (tEntityShip::*tSlot17)(short, int);
 		(((tEntityShip *)fField14)->*(*(tSlot17 *)(*(void ***)fField14 + 0x44 / 4)))(param_1, param_2);
 	}
 }

@@ -12,6 +12,11 @@ namespace nSwitch { class tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion :
 	public:
 		// 0x00719790: gives the base the class's name as the description.
 		tAsyncDataHandlerExcpetion( const char* pFile, int32 lineNumber );
+#ifdef EXCEPTION_EXPANDED_BASE_COPY
+		// MATCH-ONLY: the compiler's implicit copy constructor (0x0071af70) written out, for the unit
+		// that claims it: the implicit one emits a copy of the base's (0x004283d4).
+		tAsyncDataHandlerExcpetion( const tAsyncDataHandlerExcpetion& other );
+#endif
 	};
 }
 

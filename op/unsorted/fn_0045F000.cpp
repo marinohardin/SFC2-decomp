@@ -59,20 +59,20 @@ void fn_0045f368()
 	delete fn_004d35bf( g_008440e8[1], false );
 }
 
-// HYPOTHESIS: the class is not known; it keeps two list boxes on the same selection. Only the
-// members these functions use are declared.
-class fn_0045f3d2_owner
-{
-public:
-	void fn_0045f3d2( tListBox_Select *sender );
-	void fn_0045f486( int index );
-	void fn_0045f8bf();
+#include "unsorted/fn_0045f3d2_owner.h"
 
-	char	field_00[0x10];
-	tListBox_Select *field_10;
-	tListBox_Select *field_14;
-	int field_18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045f3d2
 void fn_0045f3d2_owner::fn_0045f3d2( tListBox_Select *sender )
@@ -349,32 +349,32 @@ void tState_CampaignSelector::fn_0045fd54()
 
 }
 
-// HYPOTHESIS: what creator.vfunction2 makes; only the slot of its virtual destructor (10) is known.
-class fn_0045fe71_object
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual ~fn_0045fe71_object();
-};
+#include "unsorted/fn_0045fe71_owner.h"
 
-// HYPOTHESIS: the class is not known; it replaces the object it holds at +0x100.
-class fn_0045fe71_owner
-{
-public:
-	void fn_0045fe71();
 
-	char	pad00[0x100];
-	fn_0045fe71_object*	m_100;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045fe71
 void fn_0045fe71_owner::fn_0045fe71()

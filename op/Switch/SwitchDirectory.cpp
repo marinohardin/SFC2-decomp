@@ -1,4 +1,10 @@
 #define INTERLOCKED_OUT_OF_LINE_CONVERSION	// MATCH-ONLY: the central switch's flag is read by a call (0x005d8f12)
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x00720540 calls the string's assign (0x00403b49),
+#define XSTRING_OUT_OF_LINE_CONSTRUCTOR_CHARS	// its constructor from text (0x0040a9ca)
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// and _Tidy (0x005da20a); the destructor is the game's (0x005f762d)
+#define XSTRING_OUT_OF_LINE_TIDY
+#define XSTRING_TIDY_FRIEND
+#define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
 #include "unsorted/fn_0041a2f0_ostream.h"
 #include "Common/Callback.h"
 #include "Common/Exceptions/Validate.h"
@@ -67,8 +73,6 @@ template<> inline tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::~tAcc
 }
 
 #include "unsorted/fn_00722760_scalar.h"
-
-
 
 
 
@@ -172,6 +176,36 @@ void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 }
 
 // What 0x0071f640 needs; the functions above do not see it.
+#include "unsorted/tLanguageTag.h"
+
+// MATCH-ONLY: both smart pointers whole, with their members declared only, so that the shared
+// constructors (0x007227b0, 0x00722050), assignment (0x0072d490, defined in
+// unsorted/fn_0072D000.cpp) and destructor (0x00729470) stay calls.
+template<> class tConstSmartPtr<tLanguageTag>
+{
+public:
+	tConstSmartPtr();
+	tConstSmartPtr( const tLanguageTag* pObject );
+	~tConstSmartPtr();
+	tLanguageTag* operator=( const tLanguageTag* pPtr );
+
+	const tLanguageTag* Get() const { return fObject; }
+
+protected:
+	tLanguageTag* fObject;
+};
+template<> tRefCount* tSmartPtr<tRefCount>::operator=( tRefCount* pPtr );	// defined in unsorted/fn_005D8000.cpp
+template<> class tSmartPtr<tLanguageTag> : public tConstSmartPtr<tLanguageTag>
+{
+public:
+	tSmartPtr();
+	__forceinline tSmartPtr( tLanguageTag* pObject ) : tConstSmartPtr<tLanguageTag>( pObject ) {}
+	tSmartPtr( const tSmartPtr<tLanguageTag>& copy );
+	~tSmartPtr();
+	// The assignment is claimed for tRefCount (0x005d8f63).
+	tLanguageTag* operator=( tLanguageTag* pPtr ) { return (tLanguageTag*)( *(tSmartPtr<tRefCount>*)this = (tRefCount*)pPtr ); }
+};
+
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Switch/ObjectDirectory.h"
 #include "unsorted/fn_00720d50_vector.h"
@@ -182,13 +216,6 @@ void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 #include "unsorted/nSwitch__tAssignCentralDirectoryID.h"
 #include "unsorted/nSwitch__tAssignSwitchID.h"
 #include "unsorted/sfcstreams.h"
-#include "unsorted/tLanguageTag.h"
-
-// MATCH-ONLY: declared only, so that the shared constructor (0x007227b0) stays a call.
-template<> tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject );
-template<> tConstSmartPtr<tLanguageTag>::~tConstSmartPtr();
-// Defined in unsorted/fn_0072D000.cpp.
-template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguageTag* pPtr );
 
 // The SDK's inline assignment, which hands the pointer to the base's (0x0072d490, shared by the linker
 // and claimed for tLanguageTag).
@@ -516,7 +543,11 @@ void nSwitch::tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::it
 // object directory. The casts name the callees by the classes that claim them.
 // HYPOTHESIS: the original calls SetVal (0x00722760) in all three steps of the count; this build
 // expands it in the two decrements, and so has one more stack slot and this, the count and the switch
-// ID in other registers (ebx, esi, edi for edi, ebx, esi).
+// ID in other registers (ebx, esi, edi for edi, ebx, esi). With the stand-in of 0x00720250 for all three
+// steps the frame, those registers and the first 0x120 bytes agree, but this is not loaded into edi
+// again after the size check: the list pointers and a zero take edi. Tried there without effect: Lock
+// called directly, begin() for operator[], a member that makes the slot 22 call. The prefix form of a
+// step swaps ebx and edi.
 // FUNCTION: STARFLEETOP 0x0071ff00
 void nSwitch::tSwitchDirectory::fn_0071ff00( long switchID )
 {
@@ -647,6 +678,246 @@ void nSwitch::tSwitchDirectory::fn_00720250( long value )
 	}
 	delete packet;
 	( (fn_00720250_count&)field_10 ).Decrement();
+}
+
+}
+
+// What 0x00720540 needs; the functions above do not see it.
+// MATCH-ONLY: only the constructor and the destructor, declared, so that the shared constructor
+// (0x006dbb20) stays a call.
+namespace std
+{
+template<> class vector< int16u >
+{
+public:
+	explicit vector( const allocator< int16u >& _Al );
+	~vector();
+
+private:
+	allocator< int16u > allocator;
+	int16u* _First;
+	int16u* _Last;
+	int16u* _End;
+};
+}
+
+#define DELAYED_RESULT_MEMBERS
+#include "unsorted/tDelayedResult.h"
+#define FN_005D8703_PTR_BASE tSmartPtr< tLanguageTag >
+#include "unsorted/fn_005d8703_ptr.h"
+#include "unsorted/fn_007221c0_owner.h"
+#include "unsorted/fn_007226f0_owner.h"
+#include "unsorted/fn_00721100_pair.h"
+#define GET_CONNECTION_IP_DESTRUCTOR
+#include "unsorted/nSwitch__tGetConnectionIP.h"
+#define SIMULATOR_AS_POINTER
+#include "unsorted/tSimulator.h"
+
+// MATCH-ONLY: the empty request pointer; its constructor is folded with nTestSim::tSimulator's
+// (0x006e7e80), the name the symbol table has.
+typedef nTestSim::tSimulator fn_00720540_null;
+__forceinline nTestSim::tSimulator::~tSimulator()
+{
+	( (fn_005d8703_ptr*)this )->fn_005d8703_ptr::~fn_005d8703_ptr();
+}
+
+// MATCH-ONLY: the map's value_type, whose constructor (0x00721100) is claimed as a member that returns
+// this; it hands that pointer on, so that the caller uses the call's result.
+class fn_00720540_pair
+{
+public:
+	__forceinline fn_00720540_pair( const int32& key, const fn_00720540_null& value, const fn_00721100_pair*& pair )
+	{
+		pair = ( (fn_00721100_pair*)this )->fn_00721100( key, (tRefCount* const&)value );
+	}
+	__forceinline ~fn_00720540_pair()
+	{
+		( (fn_005d8703_ptr*)&second )->fn_005d8703_ptr::~fn_005d8703_ptr();
+	}
+
+private:
+	int32 first;
+	void* second;
+};
+
+// HYPOTHESIS: a node of the map of requests, with the library's layout.
+struct fn_00720540_node
+{
+	fn_00720540_node*	_Left;
+	fn_00720540_node*	_Parent;
+	fn_00720540_node*	_Right;
+	int32				first;
+	tRefCount*			second;
+	int					_Color;
+};
+
+// HYPOTHESIS: the map of requests by switch ID.
+class fn_00720540_map
+{
+public:
+	// The library's insert, by its address: the symbol table names it for vectors of tDatabaseObject*,
+	// the name of 0x007060e0.
+	std::pair< fn_00720540_node*, bool > fn_00720ee0( const fn_00721100_pair& _X );
+
+	// The library's operator[].
+	tRefCount*& operator[]( const int32& _Kv )
+	{
+		const fn_00721100_pair* pair;
+		fn_00720540_node* _P = ( fn_00720540_pair( _Kv, fn_00720540_null(), pair ), fn_00720ee0( *pair ) ).first;
+		return _P->second;
+	}
+};
+
+// MATCH-ONLY: the requests' access pointer, whose destructor (0x007221c0) is a call.
+class fn_00720540_pointer
+{
+public:
+	fn_00720540_pointer( fn_00720540_pointer* )
+	{
+	}
+	~fn_00720540_pointer()
+	{
+		( (fn_007221c0_owner*)this )->fn_007221c0_owner::~fn_007221c0_owner();
+	}
+	fn_00720540_map& operator*()
+	{
+		fn_0042a0e4_guard guard( (tOptex*)fAccess );
+		return *fPointer;
+	}
+	void Done()
+	{
+		// By its address, so that the specialization above is not expanded.
+		void (fn_0071bcf0_wrapper::iPtr::*done)() = &fn_0071bcf0_wrapper::iPtr::Done;
+		( ( (fn_0071bcf0_wrapper::iPtr*)this )->*done )();
+	}
+
+private:
+	int32u				fAccess[ sizeof( tOptex ) / 4 ];
+	fn_00720540_map*	fPointer;
+	const void*			fPointerGuard;
+};
+
+// MATCH-ONLY: the writer with its constructor (0x00576d28) a call and its destructor expanded, as
+// fn_0071f640_output above.
+class fn_00720540_output
+{
+public:
+	fn_00720540_output()
+	{
+		( (nDataStore::tOutput*)this )->tOutput::tOutput( (int32u)0 );
+	}
+	~fn_00720540_output()
+	{
+		Get().Close( fCleanUpBuffer );
+	}
+	nDataStore::tOutput& Get()
+	{
+		return *(nDataStore::tOutput*)this;
+	}
+	const nDataStore::tBuffer* GetBuffer() const
+	{
+		return fBuffer;
+	}
+
+private:
+	int32u					fOutputFlags;
+	bool					fCleanUpBuffer;
+	nDataStore::tBuffer*	fBuffer;
+};
+
+// MATCH-ONLY: the text a connection returns, with its destructor expanded; and the connection's slot 8
+// with the returned string's address written out, so that it can build this class. The caller uses the
+// address the call returns, hence the reference.
+class fn_00720540_text
+{
+public:
+	class iConnection
+	{
+	public:
+		virtual void vfunction1();
+		virtual void vfunction2();
+		virtual void vfunction3();
+		virtual void vfunction4();
+		virtual void vfunction5();
+		virtual void vfunction6();
+		virtual void vfunction7();
+		virtual void vfunction8();
+		virtual const std::string* vfunction9( fn_00720540_text* text );
+	};
+	__forceinline fn_00720540_text( const tLanguageTag* connection, const std::string*& result )
+	{
+		result = ( (iConnection*)connection )->vfunction9( this );
+	}
+	__forceinline ~fn_00720540_text()
+	{
+		fn_005da20a_text::Tidy( (std::string*)this );
+	}
+
+private:
+	int32u fString[ sizeof( std::string ) / 4 ];
+};
+
+namespace nSwitch
+{
+
+// Asks for the IP address of a switch's connection. The central switch answers from its own list; any
+// other sends the request to it, once per switch, and returns the result that is waited for.
+// HYPOTHESIS: every byte agrees; the differences are the names of the insert (0x00720ee0), of the
+// smart pointer's destructor (0x005d8703) and of the request's destructor (0x00714750), which the
+// symbol table also gives to 0x007060e0 and 0x00729470 or has under another class's name.
+// FUNCTION: STARFLEETOP 0x00720540
+fn_005d8703_ptr nSwitch::tSwitchDirectory::fn_00720540( int32u switchID )
+{
+	if( fCentralSwitch )
+	{
+		// MATCH-ONLY: Lock's hidden argument written out, as in 0x0071f640.
+		typedef fn_0071f640_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071f640_pointer* );
+		fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+		fn_0071f640_pointer pSwitchDir = ( ( (fn_0071bcf0_wrapper&)field_58 ).*(iPipesLock)lock )( &pSwitchDir );
+		if( !( switchID < pSwitchDir->size() ) )
+		{
+			nException::tValidationFailed failed( "switchID < pSwitchDir->size()", __FILE__, 493 );
+			failed.ReportException();
+		}
+
+		fn_005d8703_ptr result( (tLanguageTag*)new tDelayedResult< std::string > );
+		if( switchID < pSwitchDir->size() )
+		{
+			tSmartPtr< tLanguageTag > connection( (tLanguageTag*)pSwitchDir->begin()[ switchID ].Get() );
+			if( !connection.Get() )
+			{
+				nException::tValidationFailed failed( "connection.IsValid()", __FILE__, 499 );
+				failed.ReportException();
+			}
+			if( connection.Get() )
+			{
+				const std::string* text;
+				fn_00720540_text( connection.Get(), text ), ( (tDelayedResult< std::string >*)result.Get() )->SetResult( *text );
+			}
+		}
+		return fn_005d8703_ptr( (tLanguageTag*)result.Get() );
+	}
+	else
+	{
+		typedef fn_00720540_pointer* (fn_0071bcf0_wrapper::*iRequestsLock)( fn_00720540_pointer* );
+		fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+		fn_00720540_pointer requests = ( ( (fn_0071bcf0_wrapper&)field_d0 ).*(iRequestsLock)lock )( &requests );
+		fn_005d8703_ptr result( (tLanguageTag*)(*requests)[ *(const int32*)&switchID ] );
+		if( !result.Get() )
+		{
+			result = (tLanguageTag*)new tDelayedResult< std::string >;
+			(tSmartPtr< tRefCount >&)(*requests)[ *(const int32*)&switchID ] = (tRefCount*)result.Get();
+		}
+		requests.Done();
+
+		tAddress from( ( (const fn_007226f0_owner&)field_30 ).fn_007226f0(), 0, false );
+		tAddress to( 0, 0, false );
+		tGetConnectionIP request( from, 3, switchID );
+		fn_00720540_output output;
+		output.Get() << request;
+		fpDefaultPipe.Get()->vfunction8( to, 2, output.GetBuffer() );
+		return result;
+	}
 }
 
 }

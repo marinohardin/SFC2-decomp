@@ -31,7 +31,7 @@ public:
 	int fn_00694f20( int mode );
 	int fn_00694f60( int mode );
 	int fn_00694fb0( void (*first)(int, int), int second, int third, int mode );
-	int fn_00694ff0( short x, short y );
+	int fn_00694ff0( int x, int y );
 	void fn_00695040();
 	int fn_00694880();
 	void fn_006948c0();

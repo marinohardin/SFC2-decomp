@@ -9,10 +9,10 @@
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tTargetRedicle.h"
 
-// The class names and their bases come from RTTI.
-class tHydranBaseRedicle : public tTargetRedicle
-{
-};
+#include "unsorted/tHydranBaseRedicle.h"	// the class; empty lines keep the line numbers
+
+
+
 
 class tHydranOutlinedRedicle : public tHydranBaseRedicle
 {

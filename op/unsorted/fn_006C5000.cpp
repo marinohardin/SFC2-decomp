@@ -12,29 +12,85 @@ void fn_006c5090(int chat, int *entry)
 {
 	int param = entry[3];
 	switch (entry[0]) {
-	case 0:
+	// One body per message type: the compiler merges only those that got the same registers.
+	case 0: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int))entry[1])(chat, args[0], param);
+		break;
+	}
 	case 1: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int))entry[1])(chat, args[0], param);
 		break;
 	}
-	case 4:
-	case 24:
-	case 25: {
+	case 2: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 3: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int))entry[1])(chat, args[0], args[1], param);
+		break;
+	}
+	case 4: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
 		break;
 	}
-	case 7:
-	case 15: {
+	case 5: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 6: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 7: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], param);
 		break;
 	}
-	case 12:
+	case 8: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 9: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int))entry[1])(chat, args[0], args[1], param);
+		break;
+	}
+	case 10: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int))entry[1])(chat, args[0], args[1], param);
+		break;
+	}
+	case 11: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 12: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int))entry[1])(chat, args[0], param);
+		break;
+	}
 	case 13: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int))entry[1])(chat, args[0], param);
+		break;
+	}
+	case 14: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], param);
+		break;
+	}
+	case 15: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], param);
 		break;
 	}
 	case 16: {
@@ -44,20 +100,24 @@ void fn_006c5090(int chat, int *entry)
 		callback(chat, args[0], args[1], param);
 		break;
 	}
-	case 2:
-	case 6:
-	case 8:
 	case 17: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
 		break;
 	}
-	case 5:
-	case 11:
-	case 18:
-	case 27: {
+	case 18: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 19: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
+		break;
+	}
+	case 20: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], param);
 		break;
 	}
 	case 21: {
@@ -65,25 +125,46 @@ void fn_006c5090(int chat, int *entry)
 		((void (*)(int, int, int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], args[5], args[6], param);
 		break;
 	}
-	case 3:
-	case 9:
-	case 10:
+	case 22: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
+		break;
+	}
+	case 23: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], param);
+		break;
+	}
+	case 24: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
+		break;
+	}
+	case 25: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
+		break;
+	}
 	case 26: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int))entry[1])(chat, args[0], args[1], param);
 		break;
 	}
-	case 19:
-	case 22:
-	case 28:
+	case 27: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], param);
+		break;
+	}
+	case 28: {
+		int *args = (int *)entry[2];
+		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
+		break;
+	}
 	case 29: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], param);
 		break;
 	}
-	case 14:
-	case 20:
-	case 23:
 	case 30: {
 		int *args = (int *)entry[2];
 		((void (*)(int, int, int, int, int, int, int))entry[1])(chat, args[0], args[1], args[2], args[3], args[4], param);
@@ -107,13 +188,20 @@ void fn_006c1730(fn_006c1510_pool *pool, int index);
 int fn_006c58f0(int chat, const char *channel);
 int fn_006c5a40(int chat, const char *channel);
 
+struct fn_006cc530_record;
+unsigned long fn_006cc900(fn_006cc530_record *record);
+
+// MATCH-ONLY: the original sets no return value on the way out of the loop, so it probably
+// returns void; its claimed caller 0x006c25e0 names it as int, and the early return keeps that legal.
 // FUNCTION: STARFLEETOP 0x006c5330
 int fn_006c5330(int chat, int id)
 {
 	int *state = (int *)chat;
 	int i = 0;
-	int count;
-	while ((count = fn_006cc900((fn_006c1510_pool *)state[0x390 / 4])) > i) {
+	int count = (int)fn_006cc900((fn_006cc530_record *)state[0x390 / 4]);
+	if (count <= 0)
+		return count;
+	do {
 		int *entry = (int *)fn_006c15c0((fn_006c1510_pool *)state[0x390 / 4], i);
 		if (entry[5] && !fn_006c58f0(chat, (const char *)entry[5])) {
 			fn_006c3a90(entry);
@@ -126,12 +214,10 @@ int fn_006c5330(int chat, int id)
 			memcpy(copy, entry, sizeof(copy));
 			fn_006c1730((fn_006c1510_pool *)state[0x390 / 4], i);
 			fn_006c5090(chat, copy);
-			count = id;
-			if (count)
+			if (id)
 				break;
 		}
-	}
-	return count;
+	} while ((int)fn_006cc900((fn_006cc530_record *)state[0x390 / 4]) > i);
 }
 
 int fn_006c5430(int chat, int id);
@@ -145,9 +231,11 @@ int fn_006c5410(int chat, int id)
 // FUNCTION: STARFLEETOP 0x006c5430
 int fn_006c5430(int chat, int id)
 {
-	int count = fn_006cc900((fn_006c1510_pool *)((int *)chat)[0x390 / 4]);
+	int *state = (int *)chat;
+	int count = (int)fn_006cc900((fn_006cc530_record *)state[0x390 / 4]);
 	for (int i = 0; i < count; i++) {
-		if (((int *)fn_006c15c0((fn_006c1510_pool *)((int *)chat)[0x390 / 4], i))[4] == id)
+		int *entry = (int *)fn_006c15c0((fn_006c1510_pool *)state[0x390 / 4], i);
+		if (entry[4] == id)
 			return i;
 	}
 	return -1;
@@ -374,38 +462,48 @@ void fn_006c5a60(int chat, const char *channel, const char *password)
 	}
 }
 
+// HYPOTHESIS: a member of a channel's table; the layout is taken from the stores below.
+struct fn_006c5aa0_member
+{
+	char m_00[128];
+	char m_80[24];
+	char m_98[24];
+	int m_b0;
+	int m_b4;
+};
+
 // FUNCTION: STARFLEETOP 0x006c5aa0
 void fn_006c5aa0(int chat, const char *nick, const char *channel, int mode, const char *user, const char *host)
 {
 	int *entry = fn_006c5890(chat, channel);
-	if (entry) {
-		int member[46];
-		memset(member, 0, sizeof(member));
-		strncpy((char *)member, nick, 128);
-		((char *)member)[127] = 0;
-		if (user && host) {
-			strncpy((char *)member + 128, user, 24);
-			((char *)member)[151] = 0;
-			strncpy((char *)member + 152, host, 24);
-			((char *)member)[175] = 0;
-			member[44] = 1;
-		}
-		else
-			member[44] = 0;
-		member[45] = mode;
-		fn_006bf6a0((fn_006bf5f0_table *)entry[0xb0 / 4], member);
+	if (!entry)
+		return;
+	fn_006c5aa0_member member;
+	memset(&member, 0, sizeof(member));
+	strncpy(member.m_00, nick, 128);
+	member.m_00[127] = 0;
+	if (user && host) {
+		strncpy(member.m_80, user, 24);
+		member.m_80[23] = 0;
+		strncpy(member.m_98, host, 24);
+		member.m_98[23] = 0;
+		member.m_b0 = 1;
 	}
+	else
+		member.m_b0 = 0;
+	member.m_b4 = mode;
+	fn_006bf6a0((fn_006bf5f0_table *)entry[0xb0 / 4], &member);
 }
 
 // FUNCTION: STARFLEETOP 0x006c5b80
 void fn_006c5b80(int chat, const char *nick, const char *channel)
 {
 	int *entry = fn_006c5890(chat, channel);
-	if (entry) {
-		char key[184];
-		strcpy(key, nick);
-		fn_006bf700((fn_006bf5f0_table *)entry[0xb0 / 4], key);
-	}
+	if (!entry)
+		return;
+	char key[184];
+	strcpy(key, nick);
+	fn_006bf700((fn_006bf5f0_table *)entry[0xb0 / 4], key);
 }
 
 void fn_006bf7a0(fn_006bf5f0_table *table, void (*func)(void *, void *), void *arg);
@@ -443,6 +541,42 @@ void fn_006c5cb0(int chat, void *callback, void *param)
 	args[1] = (int)callback;
 	args[2] = (int)param;
 	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5cf0, args);
+}
+
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+
+// HYPOTHESIS: the arguments of callback type 11; the layout is taken from the stores below.
+struct fn_006c5dd0_args
+{
+	const char *m_channel;
+	const char *m_nick;
+	int m_mode;
+};
+
+// FUNCTION: STARFLEETOP 0x006c5dd0
+void fn_006c5dd0(int chat, const char *nick, const char *channel, int mode, int enable)
+{
+	fn_006c5dd0_args args;
+	char key[348];
+	strcpy(key, channel);
+	int *entry = (int *)fn_006bf750((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], key);
+	if (!entry)
+		return;
+	char memberKey[184];
+	strcpy(memberKey, nick);
+	fn_006c5aa0_member *member = (fn_006c5aa0_member *)fn_006bf750((fn_006bf5f0_table *)entry[0xb0 / 4], memberKey);
+	if (!member)
+		return;
+	if (enable)
+		member->m_b4 |= mode;
+	else
+		member->m_b4 &= ~mode;
+	if (entry[0x9c / 4]) {
+		args.m_channel = channel;
+		args.m_nick = nick;
+		args.m_mode = member->m_b4;
+		fn_006c3f80(chat, 11, (void *)entry[0x9c / 4], &args, (void *)entry[0xac / 4], 0, channel, sizeof(args));
+	}
 }
 
 void fn_006c5f90(void *entry, void *data);

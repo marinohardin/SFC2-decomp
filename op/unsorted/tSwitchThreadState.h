@@ -12,6 +12,8 @@ public:
 	tSwitchThreadState();
 	virtual ~tSwitchThreadState();
 	void* scalar_deleting_destructor(unsigned char flags);
+	// HYPOTHESIS: the override at 0x00713620, in the slot of the base's function.
+	virtual void SetDefaultThreadObjectUse( eUse defaultThreadObjectUse );
 	// HYPOTHESIS: the override at 0x007135d0, in the slot of the base's function.
 	virtual eUse DefaultThreadObjectUse();
 

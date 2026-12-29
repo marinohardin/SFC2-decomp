@@ -109,16 +109,16 @@ unsigned char* fn_005f10f4_owner::fn_005f10f4()
 	return result;
 }
 
-// HYPOTHESIS: the owner is unknown; a lock at +0x118 guards the double at +0x110.
-class fn_005f1114_owner
-{
-public:
-	void fn_005f1114( double value );
+#include "unsorted/fn_005f1114_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0x110];
-	double	m_110;
-	tOptex	m_118;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f1114
 void fn_005f1114_owner::fn_005f1114( double value )

@@ -77,7 +77,7 @@ void tEntity_ESG::vfunction5()
 }
 
 // FUNCTION: STARFLEETOP 0x0041dccf
-char tEntity_ESG::vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, int a7)
+char tEntity_ESG::vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, float a7)
 {
 	char result = tEntity_Weapon::vfunction67(a1, a2, a3, 0x1e, a4, a5, a6, 0.0f);
 	tObject_00423831_entity *entity = g_008e1060.fn_0042496f(field_0x1c4);

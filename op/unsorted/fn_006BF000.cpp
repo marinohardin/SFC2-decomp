@@ -432,6 +432,57 @@ int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_0
 	return 0;
 }
 
+void fn_006bfdb0(void **connection, fn_006bfc20_entry *entry);
+
+// HYPOTHESIS: runs the queued callbacks; a nonzero ID runs only that request's and the errors.
+// FUNCTION: STARFLEETOP 0x006bfcb0
+int fn_006bfcb0(void **connection, int id)
+{
+	fn_006bfc20_entry **state = (fn_006bfc20_entry **)*connection;
+	fn_006bfc20_entry *entry;
+	fn_006bfc20_entry *next;
+	if (id) {
+		fn_006bfc20_entry *head = state[0x41c / 4];
+		fn_006bfc20_entry *tail = state[0x420 / 4];
+		fn_006bfc20_entry *prev = 0;
+		state[0x41c / 4] = 0;
+		state[0x420 / 4] = 0;
+		for (entry = head; entry; entry = next) {
+			next = entry->next;
+			if (entry->id == id || entry->type == 1) {
+				if (prev)
+					prev->next = next;
+				else
+					head = next;
+				if (tail == entry)
+					tail = prev;
+				fn_006bfdb0(connection, entry);
+			}
+			else
+				prev = entry;
+		}
+		if (state[0x41c / 4]) {
+			state[0x420 / 4]->next = head;
+			state[0x420 / 4] = tail;
+		}
+		else {
+			state[0x41c / 4] = head;
+			state[0x420 / 4] = tail;
+		}
+		return 0;
+	}
+	while (state[0x41c / 4]) {
+		entry = state[0x41c / 4];
+		state[0x41c / 4] = 0;
+		state[0x420 / 4] = 0;
+		for (; entry; entry = next) {
+			next = entry->next;
+			fn_006bfdb0(connection, entry);
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006bfdb0
 void fn_006bfdb0(void **connection, fn_006bfc20_entry *entry)
 {

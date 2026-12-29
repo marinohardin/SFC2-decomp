@@ -34,6 +34,9 @@ const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunc
 template<> std::string std::numpunct<char>::falsename() const;
 template<> std::string std::numpunct<char>::truename() const;
 
+class fn_00402b90_Obj;
+fn_00402b90_Obj* fn_0041b253(fn_00402b90_Obj* p);
+
 // Defined below (0x0041a8b2), after the operators whose num_put holds it in its vftable.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const;
 
@@ -141,10 +144,11 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 	setstate( _St );
 	return *this;
 }
-// MATCH-ONLY: never called; makes this unit emit the operator above.
-#pragma inline_depth( 0 )
-void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
-#pragma inline_depth()
+// MATCH-ONLY: never called; makes this unit emit the operator above. A template, so that the compiler
+// reaches num_put's vftable only after the whole file, as with the library's own templates: earlier,
+// it compiles do_put( bool ) (0x0041a8b2) and _Iput (0x0041af9d) differently.
+template<class _Ty> void fn_0041a1c9_use( std::ostream &stream, _Ty value ) { stream << value; }
+template void fn_0041a1c9_use( std::ostream &stream, int value );
 
 // HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
 // the catch block (0x0041a3bc), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
@@ -164,10 +168,10 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 	setstate( _St );
 	return *this;
 }
-// MATCH-ONLY: never called; makes this unit emit the operator above.
-#pragma inline_depth( 0 )
-void fn_0041a2f0_use( std::ostream &stream, long value ) { stream << value; }
-#pragma inline_depth()
+// MATCH-ONLY: never called; makes this unit emit the operator above. A template for the reason given
+// at fn_0041a1c9_use.
+template<class _Ty> void fn_0041a2f0_use( std::ostream &stream, _Ty value ) { stream << value; }
+template void fn_0041a2f0_use( std::ostream &stream, long value );
 
 // 0x0041a403 is the library's basic_ostream<char>::put, unclaimed: written as the library header has
 // it, with sputc called as fn_00404ece_Streambuf::fn_00404ece, all the instructions the analysis
@@ -250,6 +254,28 @@ template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( b
 #pragma inline_depth( 0 )
 void fn_0041a682_use( std::ostream &stream, char value ) { stream << value; }
 #pragma inline_depth()
+
+// The library's use_facet for num_put<char>, as the header writes it, by a name of its own as the ones
+// for ctype<char> (0x00404b5e) and numpunct<char> (0x004060d8): other units carry copies under the
+// library's name, and those name the library's _Save, which is claimed as fn_0041b253. MATCH-ONLY:
+// a template, for the reason given at fn_0041a1c9_use.
+// FUNCTION: STARFLEETOP 0x0041a7d6
+template<class _Facet> const _Facet& fn_0041a7d6(const std::locale& _L, const _Facet*, bool _Cfacet)
+{
+	static const std::locale::facet* _Psave = 0;
+	std::_Lockit _Lk;
+	size_t _Id = _Facet::id;
+	const std::locale::facet* _Pf = _L._Getfacet(_Id, true);
+	if (_Pf != 0)
+		;
+	else if (!_Cfacet || !_L._Iscloc())
+		throw std::bad_cast("missing locale facet");
+	else if (_Psave != 0)
+		_Pf = _Psave;
+	else
+		_Pf = _Psave = (const std::locale::facet*)fn_0041b253((fn_00402b90_Obj*)new _Facet);
+	return *(const _Facet*)_Pf;
+}
 
 // std::num_put<char>::do_put(bool), as the library header writes it. MATCH-ONLY: written as a
 // specialization; getloc and use_facet are called by the names they are claimed under.
@@ -394,3 +420,5 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(f
 	_X.width(0);
 	return (_Rep(_F, _Fill, _M));
 }
+
+template const std::num_put<char, fn_0041af9d_Iter>& fn_0041a7d6(const std::locale& _L, const std::num_put<char, fn_0041af9d_Iter>*, bool _Cfacet);

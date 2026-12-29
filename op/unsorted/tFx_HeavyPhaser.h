@@ -16,7 +16,8 @@ public:
 	virtual void vfunction2(void *a);
 	void fn_004f5568(tView3D *view);
 
-	char	field_20[0x38 - 0x20];
+	tPoint3	field_20;
+	tPoint3	field_2c;
 	float	field_38;
 	tPoint3	field_3c;
 	tPoint3	field_48;

@@ -13,6 +13,9 @@
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tCharacterSettings.h"
 #include "unsorted/tStatTracker.h"
+#ifdef TCHARACTERCTLRS_LOCKED_POINTER
+#include "unsorted/tObject_00583828.h"
+#endif
 
 #include <vector>
 
@@ -28,7 +31,7 @@ class tCharacterCtlrS : public tObject
 {
 public:
 	// HYPOTHESIS: the parameter's type; the constructor pops one.
-	tCharacterCtlrS( void* param_1 );
+	tCharacterCtlrS( void* relay );
 	virtual ~tCharacterCtlrS();
 
 	// HYPOTHESIS: takes the campaign info of a turn response (0x005969e7), for field_19c; the
@@ -59,7 +62,11 @@ public:
 	tCampaignInfo field_19c;
 	// HYPOTHESIS: a tSingleAccessWrapper of a library tree (the constructor allocates its head
 	// node), fn_00599c87_tree; the destructor locks it with the wrapper's Lock.
+#ifdef TCHARACTERCTLRS_LOCKED_POINTER	// MATCH-ONLY: set by the constructor's unit, to name the wrapper's constructor (0x00583828) as it is claimed
+	tObject_00583828 field_304;
+#else
 	fn_0059a25d_Object field_304;
+#endif
 	// HYPOTHESIS: an object of 12 bytes, deleted through its vftable; the size and the
 	// tMemberCallback on this class (0x0059a28c) suggest the address status callback.
 	tCallback< nSwitch::tAddress::tStatusChangeInfo >* field_31c;

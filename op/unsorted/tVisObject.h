@@ -13,7 +13,7 @@ class tAsset;
 // The original takes tRect from tbasic.h. The unit map has no place for a header without a unit of
 // its own yet, so the part of it these units need is kept here. The members the compiler did not
 // inline are out of line in the exe: mClip 0x004c2410, mMakeClippedRect 0x004c6376, mIsEmpty
-// 0x0045f4e6.
+// 0x0045f4e6, the default constructor 0x00685a70.
 #ifndef	tbasic_tRect_h
 #define	tbasic_tRect_h	1
 
@@ -24,10 +24,14 @@ struct tRect
 	short	right;
 	short	bottom;
 
+#ifdef TRECT_CTOR_CLAIMED	// MATCH-ONLY: the unit that claims the out-of-line copy sees the body outside the class
+	tRect();
+#else
 	inline tRect()
 	{
 		left = top = right = bottom = 0;
 	}
+#endif
 
 	inline tRect( int sx, int sy, int ex, int ey )
 	{
@@ -120,6 +124,14 @@ struct tRect
 		return( ht >= 0 ? ht : 0 );
 	};
 };
+
+#ifdef TRECT_CTOR_CLAIMED
+// FUNCTION: STARFLEETOP 0x00685a70
+inline tRect::tRect()
+{
+	left = top = right = bottom = 0;
+}
+#endif
 
 #endif	// tbasic_tRect_h
 
@@ -239,7 +251,13 @@ public:
 	// 0x0067d3a0: the counterpart of vfunction2: when +0x30 is set, asks it the same and clears
 	// +0x30 on true; when none is set, calls its own slot 12 (+0x30) and goes on to the parent.
 	virtual bool vfunction3();
+#ifdef TOBJBASE_PLAIN_DESTRUCTOR
+	// MATCH-ONLY: as TNOTIFIEE_PLAIN_DESTRUCTOR (unsorted/tNotifiee.h), for the visible objects.
+	virtual void *vfunction4( unsigned int flags );
+	~tObjBase();
+#else
 	virtual ~tObjBase();
+#endif
 	// 0x0067d4d0: puts a child into this object's list before the first whose +0x44 is not
 	// less than its own; returns the child.
 	virtual tObjBase *vfunction5( tObjBase *child );
@@ -251,7 +269,8 @@ public:
 	// override (0x005e3fdd) calls it first with its own area.
 	virtual void vfunction8( const tRect *area );
 	// 0x0067cc70: sets the rectangle at +0x34 and tells the parent.
-	virtual void vfunction9( short left, short top, short right, short bottom );
+	// Its callers sign-extend the four values (0x004c7732, 0x0067d6a0, 0x006890e0), so they are ints.
+	virtual void vfunction9( int left, int top, int right, int bottom );
 	virtual int vfunction10();	// 0x0046c436
 	virtual bool vfunction11();	// +0x28: tControl's override (0x004c0942) returns a flag
 	virtual void vfunction12();	// +0x2c
@@ -264,13 +283,28 @@ public:
 	virtual void vfunction16(); virtual void vfunction17();
 #endif
 	virtual void vfunction18();	// 0x0067ce20: hides the object and its children, tells the parent, gives up the capture
-	virtual void vfunction19(); virtual int vfunction20(); virtual void vfunction21( int n );	// HYPOTHESIS: +0x4c reads a control's value and +0x50 sets its state (the fleet entry's 0x004c27a8)
+#ifdef TOBJBASE_FN_00681FA0	// MATCH-ONLY: slots 18, 21 and 24 to 26 as 0x00681fa0 calls them, seen by its unit alone
+	virtual bool vfunction19();
+#else
+	virtual void vfunction19();
+#endif
+	virtual int vfunction20(); virtual void vfunction21( int n );	// HYPOTHESIS: +0x4c reads a control's value and +0x50 sets its state (the fleet entry's 0x004c27a8)
+#ifdef TOBJBASE_FN_00681FA0
+	virtual bool vfunction22();
+#else
 	virtual void vfunction22();
+#endif
 	virtual void *vfunction23();	// 0x0046c452: returns the address 0x00c692a8
 	virtual void vfunction24( const tString &s );	// 0x00401038 (an empty function with one argument); tFleetEntry's classes pass a tString
+#ifdef TOBJBASE_FN_00681FA0
+	virtual int vfunction25( const tString &name );
+	virtual bool vfunction26( const tString &name, tString *s );
+	virtual bool vfunction27( const tString &name, int n );
+#else
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();
+#endif
 	virtual bool vfunction28( int a, tString *b );	// 0x0046c464: puts a string in the second argument, returns false
 	virtual bool vfunction29( int a, int *b );	// 0x0046c458: clears *b, returns false
 	// 0x0067d160: walks the children, calling a child's +0x58 handler (when bit 3 of its +0x40
@@ -339,7 +373,10 @@ public:
 		field_60 = 0;
 	}
 #endif
-	virtual ~tVisObject();
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the constructor and expands it
+	__forceinline tVisObject( fn_eInlineTwin ) { field_60 = 0; }
+#endif
+	~tVisObject();	// virtual through tObjBase's, as in the classes below it
 	// HYPOTHESIS: slot 37 of the vftable (0x004c00a8: takes +0x48 from the asset's +0x4). Declared
 	// non-virtual here until tScrollBar, tVisGroup, tSeqScene and the others that declare their own
 	// vfunction37 with other signatures are given the same one; a virtual would shift their slots.

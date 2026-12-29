@@ -1,10 +1,10 @@
-#include "Source/network/NetMsgClass.h"
+#include "unsorted/tNetMsg_kSetFinalDestination.h"
 
-// HYPOTHESIS: layout beyond the vtable is not known.
-struct tNetMsg_kSetFinalDestination: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-};
+
+
+
+
+
 
 extern char g_0085995c[];
 

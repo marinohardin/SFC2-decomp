@@ -365,6 +365,40 @@ int *fn_005c98fa_owner::fn_005c98fa()
 	return &m_160;
 }
 
+#include "Common/Settings.h"
+#include "unsorted/tChatCtlrS.h"
+
+// HYPOTHESIS: fn_005d481f returns the server settings, fn_0040c868 the game's; names not known.
+tSettings* fn_005d481f();
+tSettings* fn_0040c868();
+
+// FUNCTION: STARFLEETOP 0x005c991d
+void tChatCtlrS::fn_005c991d()
+{
+	tOptex::tGuard guard( &m_14c );
+
+	tSettings* serverSettings = fn_005d481f();
+	std::vector< std::string > addresses;
+	long port;
+	std::string nickName;
+	std::string name;
+	std::string verboseName;
+	serverSettings->GetList( "Chat/IRCServers/Address", &addresses, NULL );
+	serverSettings->GetValue( "Chat/IRCServers/Port", &port );
+	serverSettings->GetValue( "Chat/Server/NickName", &nickName );
+	serverSettings->GetValue( "Chat/Server/Name", &name );
+	serverSettings->GetValue( "Chat/Server/VerboseName", &verboseName );
+	serverSettings->GetValue( "Chat/Server/NumChannelsPerNick", &m_0ec );
+	m_07c.fn_005cb2ad( ( (fn_005c954a_owner*)this )->fn_005c9e21( addresses ), port, nickName, name, verboseName );
+
+	tSettings* settings = fn_0040c868();
+	settings->GetValue( "Chat/General/InitialGroup", &m_0cc );
+	settings->GetList( "Chat/Race/Channels", &m_0dc, NULL );
+	settings->GetValue( "Chat/Notices/AFKOn", &m_100 );
+	settings->GetValue( "Chat/Notices/AFKOff", &m_110 );
+	settings->GetValue( "Chat/General/SystemServicesGroup", &m_0f0 );
+}
+
 // FUNCTION: STARFLEETOP 0x005c9d83
 bool fn_005c954a_owner::fn_005c9d83()
 {

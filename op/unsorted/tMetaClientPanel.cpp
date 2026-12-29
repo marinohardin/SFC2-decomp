@@ -76,6 +76,18 @@ void tMetaClientPanel::fn_00607676()
 	fn_slot19();
 }
 
+// FUNCTION: STARFLEETOP 0x006076c1
+bool tMetaClientPanel::fn_006076c1()
+{
+	return field_d4;
+}
+
+// FUNCTION: STARFLEETOP 0x006076c8
+bool tMetaClientPanel::fn_006076c8()
+{
+	return field_d5;
+}
+
 // FUNCTION: STARFLEETOP 0x006076cf
 void tMetaClientPanel::fn_slot20( bool arg )
 {

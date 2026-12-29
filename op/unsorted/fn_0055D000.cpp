@@ -1,4 +1,11 @@
-#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
+// MATCH-ONLY: the library's inline wmemmove is defined below, where it can be claimed; so the body
+// in <wchar.h> gets another name here.
+#define wmemmove wmemmove_header
+#include <wchar.h>
+#undef wmemmove
+extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, size_t _N );
+
+#define DATASTORE_OUT_OF_LINE_WRITE// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -15,21 +22,21 @@ template<>
 tInput& operator>>( tInput& input, std::vector< tChatChannel >& value );
 };
 
-// HYPOTHESIS: another instantiation's basic_string::_Freeze, with its _Grow at 0x0046eb99; the
-// character type and traits are not known.
-class fn_0055d1a4_string
-{
-public:
-	void fn_0055d1a4();
-	bool fn_0046eb99( unsigned int aCount, bool aTrim );
+#include "unsorted/fn_0055d1a4_string.h"
+// The wide string's erase (0x0055d0ee) and the class are in that header; empty lines keep the line numbers.
 
-	char			f_00[4];
-	unsigned char	*f_04;
-	unsigned int	f_08;
-};
 
-// The specialization defined further down, declared before its first use.
-template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M );
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055d00d
 template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type _P, size_type _M )
@@ -61,26 +68,39 @@ template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type
 // MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
 std::wstring& (std::wstring::*g_fn_0055d00d)( const std::wstring&, std::wstring::size_type, std::wstring::size_type ) = &std::wstring::assign;
 
-// FUNCTION: STARFLEETOP 0x0055d0ee
-template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M )
-{
-	if( _Len < _P0 )
-		_Xran();
-	if( _Len - _P0 < _M )
-		_M = _Len - _P0;
-	if( 0 < _M )
-	{
-		((fn_0055d1a4_string*)this)->fn_0055d1a4();
-		std::char_traits<wchar_t>::move( _Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M );
-		size_type _N;
-		if( _Grow( _N = _Len - _M ) )
-			_Eos( _N );
-	}
-	return (*this);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
 std::wstring& (std::wstring::*g_fn_0055d0ee)( std::wstring::size_type, std::wstring::size_type ) = &std::wstring::erase;
+
+// FUNCTION: STARFLEETOP 0x0055d15f
+extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, size_t _N )
+{
+	wchar_t* to = _S1;
+	if( _S2 < to && to < _S2 + _N )
+		for( to += _N, _S2 += _N; 0 < _N; --_N )
+			*--to = *--_S2;
+	else
+		for( ; 0 < _N; --_N )
+			*to++ = *_S2++;
+	return (_S1);
+}
 
 // FUNCTION: STARFLEETOP 0x0055d1a4
 void fn_0055d1a4_string::fn_0055d1a4()

@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the original calls the out-of-line string write (0x0042a116) and tBuffer::Write (0x0042a0fc)
+
 #include <new>	// declares operator delete throw(), so that ~tOptex below is known not to throw
 #include "unsorted/tServCharacter.h"
 #include "unsorted/fn_0042b0fd_owner.h"
@@ -193,5 +194,149 @@ void tServCharacter::StreamOut( nDataStore::tOutput& output ) const
 		output << field_48
 			<< (const std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock()
 			<< field_74 << field_84 << (int32u)field_94 << field_98 << field_ac << field_c0;
+	}
+}
+
+#define DATASTORE_OUT_OF_LINE_READ	// MATCH-ONLY: the original calls the out-of-line tInput::Read (0x0042a377)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
+#define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: the copy at 0x00535998
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/tMissionProfile.h"
+#include <time.h>
+
+// Defined in unsorted/fn_0053D691.cpp, unsorted/fn_0042C000.cpp and unsorted/fn_00544000.cpp.
+namespace nDataStore
+{
+template<> tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >& value );
+template<> tInput& operator>>( tInput& input, std::vector< tServCharacter::tShipCache >& value );
+template<> tInput& operator>>( tInput& input, std::vector< std::string >& value );
+}
+
+// MATCH-ONLY: the SDK's inline signed and float reads. The unsigned one is left without its body:
+// the reads the original leaves out of line call its copy at 0x00535998, so the casts below say
+// which reads are expanded (int32s, float) and which are called (int32u).
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+inline nDataStore::tInput& nDataStore::tInput::operator>>( float& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// MATCH-ONLY: the ID's implicit assignment with its base's (0x0053e2b9) called. The original calls
+// it in three of StreamIn's cases and expands it in the last; the pointer keeps VC6 from expanding it.
+class fn_0054258b_id : public db::tID
+{
+public:
+	void operator=( const db::tID& other )
+	{
+		nDataStore::tStreamable& (nDataStore::tStreamable::*assign)( const nDataStore::tStreamable& ) = &nDataStore::tStreamable::operator=;
+		(this->*assign)( other );
+		fObjectID = ( (const fn_0054258b_id*)&other )->fObjectID;
+	}
+};
+
+// The casts name the folded Lock, operator* and vector reads by the types they are claimed with.
+// Each case reads the layout of one version of the record; 4 is the one StreamOut writes.
+// FUNCTION: STARFLEETOP 0x0054258b
+void tServCharacter::StreamIn( nDataStore::tInput& input )
+{
+	tDatabaseObject::StreamIn( input );
+
+	iObjectVersion version = fObjectVersion;
+	fObjectVersion = 4;
+
+	switch( version )
+	{
+	case 4:
+		input >> (int32s&)field_58 >> (std::vector< tMissionProfile::tMissionInfo >&)field_d0
+			>> (std::vector< tShipCache >&)*(fn_0054231a_pointer&)( (tVectorWrapper&)field_f0 ).Lock()
+			>> field_e0 >> (int32s&)field_130 >> (int32s&)field_138 >> (int32s&)field_13c
+			>> (int32s&)field_140 >> field_118 >> field_11c >> (int32s&)field_148 >> field_14c
+			>> (int32s&)field_144 >> (int32s&)field_134 >> (int32s&)field_110 >> (int32s&)field_10c
+			>> (int32s&)field_108 >> (int32s&)field_114;
+
+		if( !fn_005433e8() )
+		{
+			input >> field_48
+				>> (std::vector< std::string >&)*(fn_0054231a_pointer&)( (tVectorWrapper&)field_5c ).Lock()
+				>> field_74 >> field_84 >> (int32s&)field_94 >> field_98 >> field_ac >> field_c0;
+		}
+		break;
+
+	case 3:
+		input >> (int32s&)field_58 >> (std::vector< tMissionProfile::tMissionInfo >&)field_d0
+			>> (std::vector< tShipCache >&)*(fn_0054231a_pointer&)( (tVectorWrapper&)field_f0 ).Lock()
+			>> field_e0 >> (int32s&)field_130 >> (int32s&)field_138 >> (int32s&)field_13c
+			>> (int32s&)field_140 >> field_118 >> field_11c >> (int32s&)field_148 >> field_14c
+			>> (int32s&)field_144 >> (int32s&)field_134 >> (int32s&)field_110 >> (int32s&)field_10c
+			>> (int32s&)field_108 >> (int32s&)field_114;
+
+		if( !fn_005433e8() )
+		{
+			input >> field_48
+				>> (std::vector< std::string >&)*(fn_0054231a_pointer&)( (tVectorWrapper&)field_5c ).Lock()
+				>> field_74 >> field_84 >> (int32s&)field_94 >> field_98 >> field_ac;
+			(fn_0054258b_id&)field_c0 = db::tID();
+		}
+		break;
+
+	case 2:
+		input >> (int32s&)field_58 >> (std::vector< tMissionProfile::tMissionInfo >&)field_d0
+			>> (std::vector< tShipCache >&)*(fn_0054231a_pointer&)( (tVectorWrapper&)field_f0 ).Lock()
+			>> field_e0 >> (int32s&)field_130 >> (int32s&)field_138 >> (int32s&)field_13c
+			>> (int32s&)field_140 >> field_118 >> field_11c
+			>> (int32s&)field_144 >> (int32s&)field_134 >> (int32s&)field_110 >> (int32s&)field_10c
+			>> (int32s&)field_108 >> (int32s&)field_114;
+
+		if( !fn_005433e8() )
+		{
+			input >> field_48
+				>> (std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock()
+				>> field_74 >> field_84 >> (int32s&)field_94 >> field_98 >> field_ac;
+			(fn_0054258b_id&)field_c0 = db::tID();
+		}
+		break;
+
+	case 1:
+		time( &field_58 );
+		input >> (std::vector< tMissionProfile::tMissionInfo >&)field_d0
+			>> (std::vector< tShipCache >&)*(fn_0054231a_pointer&)( (tVectorWrapper&)field_f0 ).Lock()
+			>> field_e0 >> (int32s&)field_130 >> (int32s&)field_138 >> (int32s&)field_13c
+			>> (int32s&)field_140 >> field_118 >> field_11c
+			>> (int32s&)field_144 >> (int32s&)field_134 >> (int32s&)field_110 >> (int32s&)field_10c
+			>> (int32s&)field_108 >> (int32u&)field_114;
+
+		if( !fn_005433e8() )
+		{
+			input >> field_48
+				>> (std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock()
+				>> field_74 >> field_84 >> (int32s&)field_94 >> field_98 >> field_ac;
+			(fn_0054258b_id&)field_c0 = db::tID();
+		}
+		break;
+
+	case 0:
+		time( &field_58 );
+		input >> (std::vector< tShipCache >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_f0 ).Lock()
+			>> field_e0 >> (int32s&)field_130 >> (int32s&)field_138 >> (int32s&)field_13c
+			>> (int32u&)field_140 >> (int32u&)field_118 >> field_11c
+			>> (int32u&)field_144 >> (int32u&)field_134 >> (int32u&)field_110 >> (int32u&)field_10c
+			>> (int32u&)field_108 >> (int32u&)field_114;
+
+		if( !fn_005433e8() )
+		{
+			input >> field_48
+				>> (std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock()
+				>> field_74 >> field_84 >> (int32u&)field_94 >> field_98 >> field_ac;
+			field_c0 = db::tID();
+		}
+		break;
 	}
 }

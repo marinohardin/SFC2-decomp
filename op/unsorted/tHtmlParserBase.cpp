@@ -13,6 +13,13 @@ tHtmlParser::tHtmlParser() : f_80( 0x1010a ), f_88( 0 )
 	f_d8 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0068fae0
+void tHtmlParserBase::fn_0068fae0( unsigned short *text )
+{
+	f_04 = (char *)text;
+	f_08 = text;
+}
+
 // FUNCTION: STARFLEETOP 0x0068faf0
 void* tHtmlParserBase::scalar_deleting_destructor(unsigned char flags)
 {

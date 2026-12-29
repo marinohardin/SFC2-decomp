@@ -14,6 +14,8 @@ public:
 	virtual ~tNavRect();
 	tNavRect *fn_00689040( unsigned char flags );
 	virtual void vfunction8( const tRect *area );	// 0x00688e40
+	virtual void *vfunction41();	// 0x00689030
+	virtual void vfunction49( int which );	// 0x00688f10
 	// HYPOTHESIS: the parent's rectangle, its right and bottom less this one's width and height.
 	tRect fn_00688dd0();
 };

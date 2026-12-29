@@ -12,7 +12,7 @@
 
 long fn_004d33a8( long arg1, long arg2 );
 void fn_004d34c5( int id, bool enable );
-void fn_004d3564( const char* psz1, const char* psz2, int n );
+long fn_004d3564( const char* psz1, const char* psz2, int n );
 extern long g_0084aba4[5];
 
 #include "unsorted/fn_0048270f_object.h"

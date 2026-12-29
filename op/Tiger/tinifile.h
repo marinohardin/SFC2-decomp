@@ -44,6 +44,7 @@ public:
 // MATCH-ONLY: the class's own empty inline destructor, written out of the class so that the
 // deleting destructor can carry its claim.
 // FUNCTION: STARFLEETOP 0x0062c770
+// FUNCTION: STARFLEETOP 0x0062c760
 inline tINIFile::~tINIFile()
 {
 }

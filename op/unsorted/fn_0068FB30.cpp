@@ -16,7 +16,7 @@ void fn_emit_0068fb30( tHtmlParser *p )
 }
 
 // HYPOTHESIS: unclaimed callee; the parameter and return widths are those its caller uses.
-unsigned char fn_0068f980( unsigned short c );
+unsigned short fn_0068f980( unsigned short c );
 
 // FUNCTION: STARFLEETOP 0x0068fbf0
 void tHtmlParser::fn_0068fbf0()

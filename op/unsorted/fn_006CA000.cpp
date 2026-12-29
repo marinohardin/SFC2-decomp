@@ -272,6 +272,14 @@ int fn_006ca530(fn_006ca420_buffer *buffer, const char *name, const char *value)
 	return fn_006ca450(buffer, "\r\n", 2) != 0;
 }
 
+// Empties the buffer and keeps its block.
+// FUNCTION: STARFLEETOP 0x006ca590
+void fn_006ca590(fn_006ca420_buffer *buffer)
+{
+	buffer->field_0c = 0;
+	buffer->field_10 = 0;
+}
+
 // HYPOTHESIS: hands an entry's result to its callback; a zero answer to a call with bytes keeps them.
 // FUNCTION: STARFLEETOP 0x006ca5a0
 void fn_006ca5a0(fn_006ca080_connection *connection)

@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E5000.cpp
 // Functions: 0x006e5190 to 0x006e5e90, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include <ctype.h>
@@ -178,9 +178,6 @@ bool fn_006e5cf0_object::fn_006e5c70( const char* line )
 }
 
 // Splits an address into its host and its path.
-// HYPOTHESIS: not exact: in both expanded assigns the original loads ecx before it pushes _Copy's
-// argument, and before the jump to that call; here the push comes first. Tried without effect: a
-// reference or pointer to the string, an inline helper, _Copy and _Tidy left without their bodies.
 // FUNCTION: STARFLEETOP 0x006e5cf0
 bool fn_006e5cf0_object::fn_006e5cf0( const char* url )
 {
@@ -208,10 +205,6 @@ extern const char* g_008893c4[4];
 long fn_006e6050( const char* text, int param_2 );
 
 // Reads one header line of a reply.
-// HYPOTHESIS: not exact: the same instructions, but the original orders a few otherwise (ecx before
-// _Copy's argument, as in 0x006e5cf0; this after strchr's), turns the inner loop's end round, tests
-// the first character in memory and gives the expanded _Tidy other registers. No closer:
-// inline helpers for the comparison and the spaces, goto for the flag, assign for =.
 // FUNCTION: STARFLEETOP 0x006e5e90
 bool fn_006e5cf0_object::fn_006e5e90( const char* line )
 {
@@ -234,9 +227,9 @@ bool fn_006e5cf0_object::fn_006e5e90( const char* line )
 		if( match )
 			break;
 	}
-	const char* value;
-	for( value = ++colon; *value == ' '; value++ )
-		;
+	const char* value = colon + 1;
+	while( *value == ' ' )
+		value++;
 	switch( field )
 	{
 	case 0:
@@ -246,7 +239,7 @@ bool fn_006e5cf0_object::fn_006e5e90( const char* line )
 		m_f8 = value;
 		break;
 	case 2:
-		m_ec = fn_006e6050( colon, 1 );
+		m_ec = fn_006e6050( colon + 1, 1 );
 		break;
 	case 3:
 		return fn_006e5cf0( value );

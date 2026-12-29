@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006D6000.cpp
 // Functions: 0x006d6200 to 0x006d6fc0, 21 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"

@@ -11,6 +11,10 @@
 #include "unsorted/c_0054628e.h"
 #include "unsorted/fn_0053434b_object.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/fn_0058b243_owner.h"
+#include "unsorted/tServerWatchdog.h"
+#include "unsorted/tStringMessage.h"
+#include "Common/Log/LogStream.h"
 
 long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
 
@@ -58,6 +62,85 @@ int32 tGetClientCharacterRequest::tGetClientCharacterResponse::fn_0058c2e1()
 }
 
 }
+
+void* __fastcall fn_00547a24( void* pObject );
+
+// Returns a random entry of a list of names, if it has any.
+#define RETURN_RANDOM_NAME( list ) \
+	if( !( (const std::vector< std::string >&)*( list ) ).empty() ) \
+		return ( (const std::vector< std::string >&)*( list ) )[ rand() % ( (const std::vector< std::string >&)*( list ) ).size() ]
+
+// Picks a random ship name from the list the settings hold for the race.
+// HYPOTHESIS: the casts name the folded getters as they are claimed; each returns the address of
+// one of the settings' lists of names.
+// FUNCTION: STARFLEETOP 0x0058c2e5
+const std::string& fn_0058b434_owner::fn_0058c2e5( long param_1 )
+{
+	static const std::string monsterName( "Monster" );
+	static const std::string defaultName( "Default" );
+
+	switch( param_1 )
+	{
+	case 0:
+		RETURN_RANDOM_NAME( &( (tStringMessage*)&field_50 )->tStringMessage::vfunction1() );
+		break;
+	case 1:
+		RETURN_RANDOM_NAME( ( (tServerWatchdog*)&field_50 )->tServerWatchdog::vfunction6() );
+		break;
+	case 2:
+		RETURN_RANDOM_NAME( (char*)fn_00547a24( &field_50 ) );
+		break;
+	case 3:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b243() );
+		break;
+	case 4:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b247() );
+		break;
+	case 5:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b24e() );
+		break;
+	case 7:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b25c() );
+		break;
+	case 6:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b255() );
+		break;
+	case 16:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b263() );
+		break;
+	case 8:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b26a() );
+		break;
+	case 9:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b271() );
+		break;
+	case 10:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b278() );
+		break;
+	case 11:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b27f() );
+		break;
+	case 12:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b286() );
+		break;
+	case 13:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b28d() );
+		break;
+	case 14:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b294() );
+		break;
+	case 15:
+		RETURN_RANDOM_NAME( ( (fn_0058b243_owner*)&field_50 )->fn_0058b29b() );
+		break;
+	case 17:
+		return monsterName;
+	}
+
+	nLog::error << "Unable to acquire correct ship name for race " << (int)param_1 << nLog::report;
+	return defaultName;
+}
+
+#undef RETURN_RANDOM_NAME
 
 // HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy
 // constructor (under the _Construct at 0x0058d097); its class and its owner are not recovered.

@@ -1,12 +1,13 @@
 // Unit:      unsorted/fn_006D9000.cpp
 // Functions: 0x006d96e0 to 0x006d9e60, 7 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_FN_005DA180
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define FN_006EE3D0_RESULT_EXPANDED
-#define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
+#define FN_0046DE63_EXPANDED_2	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
 #include <string>
 
 // MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
@@ -15,6 +16,12 @@ inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wcha
 	: allocator( _Al )
 {
 	_Tidy( false );
+}
+
+// MATCH-ONLY: _Grow (0x005da180) is shared between the two kinds of string, as in fn_006DA000.cpp.
+template<> __forceinline bool std::basic_string<unsigned char>::_Grow( size_type _N, bool _Trim )
+{
+	return reinterpret_cast< std::string* >( this )->fn_005da180( _N, _Trim );
 }
 
 #include "unsorted/fn_006d4b60_owner.h"
@@ -27,15 +34,10 @@ inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wcha
 #include "unsorted/fn_006e7f40_object.h"
 #include "unsorted/fn_006ef570_block.h"
 
-extern const unsigned char g_007b4be4;	// the empty string of the strings of bytes
-
 // Takes the answer to the second step apart: the seed for the third, of sixteen bytes, which also
 // goes to the front of the owner's list of blocks.
 // HYPOTHESIS: WONAPI::fn_006e16c0_object and fn_006e19b0_object are one class, the reader, as in
 // 0x006d7c70; the string is one of bytes, by its empty string (0x007b4be4) and its copy loop.
-// HYPOTHESIS: not exact in the order of three instructions only: where the string is tested for its
-// empty form, the original pops edi, tests the pointer and then loads the empty string's address;
-// here the load comes first and the pop last.
 // FUNCTION: STARFLEETOP 0x006d9740
 int WONAPI::GetCertOp::fn_006d9740( fn_006e19b0_object& reader )
 {
@@ -47,13 +49,7 @@ int WONAPI::GetCertOp::fn_006d9740( fn_006e19b0_object& reader )
 	const unsigned char* data = (const unsigned char*)reinterpret_cast< fn_006e19b0_object& >( inner ).fn_006e1700( 16 );
 	std::basic_string<unsigned char>& seed = reinterpret_cast< std::basic_string<unsigned char>& >( field_11a0 );
 	seed.assign( data, 16 );
-	// MATCH-ONLY: the string's c_str() written out: the original keeps the pointer and the result in
-	// two registers, the library's own in one.
-	const unsigned char* bytes = &g_007b4be4;
-	const unsigned char* held = static_cast< const std::basic_string<unsigned char>& >( seed ).begin();
-	if( held )
-		bytes = held;
-	reinterpret_cast< fn_006d5c50_owner* >( field_dc.get() )->fn_006d6410( bytes );
+	reinterpret_cast< fn_006d5c50_owner* >( field_dc.get() )->fn_006d6410( seed.c_str() );
 	return 100053;
 }
 
@@ -105,6 +101,12 @@ fn_006d9a90_object::fn_006d9a90_object()
 	field_2171 = true;
 }
 
+// FUNCTION: STARFLEETOP 0x006d9b10
+void fn_006d9a90_object::fn_006d9b10()
+{
+	field_217c = 0;
+}
+
 // MATCH-ONLY: nothing, for 0x006d9b20. VC6 shares its limit on inlining among the calls still to
 // come; two more of them after the first certificate make it call the release of the block there and
 // after the length, and expand it in the other places, as the original does.
@@ -114,8 +116,6 @@ inline void fn_006d9b20_nothing()
 
 // Takes a message apart: a keyed block, which holds the key of the object at +0x10bc behind its
 // length, and then a certificate, of the kind the flag at +0x2171 says.
-// HYPOTHESIS: not exact by the order of two instructions: the original pushes esi before it moves
-// this into ebx, here after, as in 0x006d73b0 and 0x006d7a50.
 // FUNCTION: STARFLEETOP 0x006d9b20
 int fn_006d9a90_object::fn_006d9b20( fn_006e19b0_object& reader, tRef_006e15b0& param_2 )
 {

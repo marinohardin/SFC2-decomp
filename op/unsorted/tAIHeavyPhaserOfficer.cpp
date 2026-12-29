@@ -8,14 +8,14 @@
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: the base is tAIWeaponOfficer, from slot 18's call to its version; only the
-// override 0x00512711 needs is declared.
-class tAIHeavyPhaserOfficer : public tAIWeaponOfficer
-{
-public:
-	tAIHeavyPhaserOfficer(int aPowerParam, int aOfficerParam);
-	virtual float vfunction18(int8u param_1, tObject_00429103 *param_2, tObject_005142b3_entry *param_3);
-};
+// The class is in unsorted/tAIHeavyPhaserOfficer.h; empty lines keep the line numbers.
+#include "unsorted/tAIHeavyPhaserOfficer.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0051265f
 tAIHeavyPhaserOfficer::tAIHeavyPhaserOfficer(int aPowerParam, int aOfficerParam)

@@ -110,16 +110,16 @@ template<> inline void _Construct( fn_005503ac_elem* _P, const fn_005503ac_elem&
 }
 };
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00550344_owner
-{
-public:
-	int fn_00550344(int a1);
-	int fn_005503ac(int, int, int);
+// The class is in unsorted/fn_00550344_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00550344_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // The vector members the stream operator uses are only declared, so that they are called.
 template<> void std::vector< fn_005503ac_elem >::reserve( size_type _N );

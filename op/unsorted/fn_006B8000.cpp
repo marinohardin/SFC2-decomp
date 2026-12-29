@@ -35,6 +35,12 @@ void RefreshListForDesktopCompatibility()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006b8160
+D3DEnum_DriverInfo *D3DEnum_GetFirstDriver()
+{
+	return g_pFirstDriver;
+}
+
 // FUNCTION: STARFLEETOP 0x006b8190
 int tView3DExt::mClip( int count, unsigned int flags )
 {
@@ -137,8 +143,8 @@ int tView3DExt::mClip( int count, unsigned int flags )
 	return clippedCount;
 }
 
-// HYPOTHESIS: the exe holds these five tests four times over in 0x006b88a0, dead ones included, so
-// they were an inline function or a macro there. Its name is not known.
+// HYPOTHESIS: the exe holds these five tests four times over in 0x006b8450 and in 0x006b88a0,
+// dead ones included, so they were an inline function or a macro there. Its name is not known.
 static inline void fn_006b88a0_UpdateClipFlags( tView3DExt::tPolyVtx &vtx, unsigned int clipFlags )
 {
 	float w = vtx.field_0x04.w;
@@ -153,6 +159,101 @@ static inline void fn_006b88a0_UpdateClipFlags( tView3DExt::tPolyVtx &vtx, unsig
 		vtx.field_0x00 |= 0x2000;
 	if ((clipFlags & 0x4000) && vtx.field_0x04.z > w)
 		vtx.field_0x00 |= 0x4000;
+}
+
+// HYPOTHESIS: 0x006b8450 masks a copy of the outcode in each case, as an inline function's
+// parameter would be. Its name is not known.
+static inline void fn_006b8450_UpdateMasked( tView3DExt::tPolyVtx &vtx, unsigned int clipFlags, unsigned int mask )
+{
+	clipFlags &= mask;
+	if (clipFlags)
+		fn_006b88a0_UpdateClipFlags(vtx, clipFlags);
+}
+
+// Clips the indexed polygon against one plane. Each edge that crosses it adds a vertex among the
+// spare entries, with its outcode computed for the planes still to come. The indices are replaced
+// by those of the clipped polygon. Returns their count.
+// FUNCTION: STARFLEETOP 0x006b8450
+int tView3DExt::mClipToPlane( int count, unsigned int flags, unsigned int bit, unsigned int axis, float plane )
+{
+	unsigned short clipped[48];
+	int clippedCount = 0;
+	unsigned short *index = field_0x14;
+	unsigned short *end = index + count;
+	tPolyVtx *cur = &mVtxCache[*index];
+	tPolyVtx *prev = &mVtxCache[end[-1]];
+	unsigned short *dest = clipped;
+
+	while (index < end)
+	{
+		if ((prev->field_0x00 ^ cur->field_0x00) & bit)
+		{
+			clippedCount++;
+			*dest++ = mVtxCacheSize + field_0x10;
+			tPolyVtx *out = &mVtxCacheEnd[field_0x10++];
+
+			float prevDist = prev->field_0x04_array[axis] - plane * prev->field_0x04.w;
+			float curDist = cur->field_0x04_array[axis] - plane * cur->field_0x04.w;
+			float t = prevDist / (prevDist - curDist);
+
+			out->field_0x04.x = prev->field_0x04.x + (cur->field_0x04.x - prev->field_0x04.x) * t;
+			out->field_0x04.y = prev->field_0x04.y + (cur->field_0x04.y - prev->field_0x04.y) * t;
+			out->field_0x04.z = prev->field_0x04.z + (cur->field_0x04.z - prev->field_0x04.z) * t;
+			out->field_0x04.w = prev->field_0x04.w + (cur->field_0x04.w - prev->field_0x04.w) * t;
+
+			if (flags & 1)
+			{
+				out->field_0x2c = prev->field_0x2c + (cur->field_0x2c - prev->field_0x2c) * t;
+				out->field_0x30 = prev->field_0x30 + (cur->field_0x30 - prev->field_0x30) * t;
+			}
+
+			if (flags & 2)
+			{
+				out->field_0x34.x = prev->field_0x34.x + (cur->field_0x34.x - prev->field_0x34.x) * t;
+				out->field_0x34.y = prev->field_0x34.y + (cur->field_0x34.y - prev->field_0x34.y) * t;
+				out->field_0x34.z = prev->field_0x34.z + (cur->field_0x34.z - prev->field_0x34.z) * t;
+			}
+			else
+				out->field_0x34 = cur->field_0x34;
+
+			unsigned int edgeFlags = (prev->field_0x00 | cur->field_0x00) & ~bit;
+			out->field_0x00 = 0;
+
+			switch (bit)
+			{
+				case 0x200:
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x7c00);
+					break;
+
+				case 0x800:
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x7400);
+					break;
+
+				case 0x400:
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x7000);
+					break;
+
+				case 0x1000:
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x6000);
+					break;
+			}
+		}
+
+		if (!(cur->field_0x00 & bit))
+		{
+			*dest++ = *index;
+			clippedCount++;
+		}
+
+		index++;
+		prev = cur;
+		cur = &mVtxCache[*index];
+	}
+
+	for (int i = 0; i < clippedCount; i++)
+		field_0x14[i] = clipped[i];
+
+	return clippedCount;
 }
 
 // Moves the end of the line that lies outside the plane onto it. The moved end's outcode is

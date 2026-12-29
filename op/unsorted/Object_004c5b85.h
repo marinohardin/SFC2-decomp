@@ -23,7 +23,7 @@ public:
     Record_004c5b85 *field_04;
     Record_004c5b85 *field_08;
     bool field_0c;
-    Object_004c5b85 *fn_004c5b85();
+    Object_004c5b85();
 
     void fn_004c5bdd();
     bool fn_004c5be8(int, int, int, int, int);

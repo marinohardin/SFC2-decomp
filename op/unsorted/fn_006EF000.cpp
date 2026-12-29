@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006EF000.cpp
 // Functions: 0x006ef120 to 0x006efff0, 7 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/fn_006eed00_Object.h"

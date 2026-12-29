@@ -7,7 +7,9 @@
 
 // MATCH-ONLY: never called; it makes VC6 emit the vftable and with it the deleting destructor
 // claimed in the header; not a function of the original.
+#pragma inline_depth( 0 )
 void fn_00641300_use( tNativeThread* p )
 {
 	p->tNativeThread::~tNativeThread();
 }
+#pragma inline_depth()

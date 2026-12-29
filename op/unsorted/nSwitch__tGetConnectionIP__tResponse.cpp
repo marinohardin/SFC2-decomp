@@ -3,9 +3,13 @@
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: StreamIn calls the game's std::string::_Grow (0x00403dae)
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
+#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32 writes
+#include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: StreamOut calls the game's range insert (0x00428430)
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tGetConnectionIP.h"
+#include "unsorted/fn_00726840_vector.h"	// MATCH-ONLY: StreamOut expands the range insert for its last write
 
 namespace nDataStore
 {
@@ -87,6 +91,26 @@ nSwitch::tGetConnectionIP::tResponse::tResponse( int32 param_1, const std::strin
 	m_0c( param_1 ),
 	m_10( param_2 )
 {
+}
+
+// MATCH-ONLY: leaves no code. Its call takes a share of VC6's inline budget, so that the expanded
+// insert below calls std::copy (0x006f89c0) from both of its branches, as in the original; what
+// used that budget is not recovered.
+inline int fn_00726330_budget( const int* p )
+{
+	return p[0] + p[1] + p[2] + p[3] + p[4] + p[5];
+}
+
+// MATCH-ONLY: output << m_0c << m_10, with the string's operator written out.
+// FUNCTION: STARFLEETOP 0x00726330
+void nSwitch::tGetConnectionIP::tResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	int32 value = m_0c;
+	output.Write( (const byte*)&value, sizeof( value ) );
+	int32u size = m_10.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+	fn_00726330_budget( (const int*)&output );
+	( (fn_00726840_output&)output ).fn_write( (const byte*)m_10.data(), size );
 }
 
 // FUNCTION: STARFLEETOP 0x00726570
