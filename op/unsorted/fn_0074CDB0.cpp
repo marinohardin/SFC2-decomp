@@ -4,11 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 #include <xlocinfo.h>
-
-
 
 extern int g_00c81d48;
 extern long g_00c81d4c;
@@ -17,13 +16,15 @@ void fn_0073b191( int lock );
 extern unsigned long g_00c7ffdc;
 int fn_0074ce47( int ch, const _Ctypevec* table );
 
-
 int fn_0074d056( int ch, const _Ctypevec* table );
-
 
 extern unsigned long g_00c7ffd8;
 extern unsigned int g_00c7ffec;
 extern unsigned short* g_0088ebd0;
+
+extern int g_0088eddc;
+int fn_0073ebbb( unsigned long locale, unsigned long flags, const char* src, int count,
+	char* dst, int capacity, int page, int strict );
 
 // FUNCTION: STARFLEETOP 0x0074cdc8
 int __cdecl _Tolower( int ch, const _Ctypevec* table )
@@ -52,6 +53,51 @@ int __cdecl _Tolower( int ch, const _Ctypevec* table )
 	else
 		InterlockedDecrement( &g_00c81d4c );
 	return ch;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ce47
+int fn_0074ce47( int ch, const _Ctypevec* table )
+{
+	unsigned long locale;
+	unsigned int page;
+	if ( !table )
+	{
+		locale = g_00c7ffdc;
+		page = g_00c7ffec;
+	}
+	else
+	{
+		locale = table->_Hand;
+		page = table->_Page;
+	}
+
+	if ( !locale )
+		return ch >= 'A' && ch <= 'Z' ? ch + 32 : ch;
+	if ( ch < 256 && !( g_0088eddc > 1 ? _isctype( ch, 1 ) : g_0088ebd0[ch] & 1 ) )
+		return ch;
+
+	char src[3];
+	unsigned char dest[3];
+	int length;
+	if ( g_0088ebd0[(unsigned char)( ch >> 8 )] & 0x8000 )
+	{
+		src[0] = (char)( ch >> 8 );
+		src[1] = (char)ch;
+		src[2] = 0;
+		length = 2;
+	}
+	else
+	{
+		src[0] = (char)ch;
+		src[1] = 0;
+		length = 1;
+	}
+	int count = fn_0073ebbb( locale, LCMAP_LOWERCASE, src, length, (char*)dest, 3, page, 1 );
+	if ( !count )
+		return ch;
+	if ( count == 1 )
+		return dest[0];
+	return ( dest[1] << 8 ) | dest[0];
 }
 
 // FUNCTION: STARFLEETOP 0x0074cf2f
