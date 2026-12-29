@@ -5,12 +5,14 @@
 
 #include <windows.h>
 #include <limits.h>
+#include <mbstring.h>
 #include <process.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
 
 
 
@@ -90,6 +92,10 @@ int fn_0073c1e1( int ch, FILE* stream );
 fn_0073c023_Data* fn_0072ef40( unsigned int count, unsigned int size );
 void fn_0073c010( fn_0073c023_Data* data );
 DWORD __stdcall fn_0073aebd( void* parameter );
+
+
+extern int g_00c81b3c;
+extern unsigned char g_00c81c41[];
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -284,4 +290,33 @@ void fn_0073af59( unsigned int code )
 		_amsg_exit( 16 );
 	fn_0073c08a( data );
 	ExitThread( code );
+}
+
+// FUNCTION: STARFLEETOP 0x0073af90
+unsigned char* __cdecl _mbsrchr( const unsigned char* text, unsigned int ch )
+{
+	const unsigned char* last = 0;
+	if ( !g_00c81b3c )
+		return (unsigned char*)strrchr( (const char*)text, ch );
+
+	fn_0073b130( 25 );
+	do
+	{
+		unsigned int current = *text;
+		if ( g_00c81c41[(unsigned char)current] & 4 )
+		{
+			if ( *++text )
+			{
+				current = ( current << 8 ) | *text;
+				if ( ch == current )
+					last = text - 1;
+			}
+			else if ( !last )
+				last = text;
+		}
+		else if ( ch == current )
+			last = text;
+	} while ( *text++ );
+	fn_0073b191( 25 );
+	return (unsigned char*)last;
 }
