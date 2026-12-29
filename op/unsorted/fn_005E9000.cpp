@@ -3,17 +3,17 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005e907e_owner
-{
-public:
-	int body_005e907e(int a1);
-	int fn_005e9f16(int, int, int);
-	int fn_005e96ee(int, int);
+// The class is in unsorted/fn_005e907e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005e907e_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
+
 
 inline int fn_005e907e_owner::body_005e907e(int a1)
 {

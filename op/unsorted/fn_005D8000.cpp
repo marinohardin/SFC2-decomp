@@ -305,6 +305,13 @@ template<> tRefCount* tSmartPtr< tRefCount >::operator=( tRefCount* pPtr )
 void fn_004bd431();
 
 // HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d8fd1
+void fn_005d8fd1()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
 // FUNCTION: STARFLEETOP 0x005d8fdd
 void fn_005d8fdd()
 {

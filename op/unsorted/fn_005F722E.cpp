@@ -10,11 +10,14 @@ class fn_005f722e_Object
 {
 public:
 	fn_005f722e_Object() : field_0(false), field_4(0) {}
+	// HYPOTHESIS: it has a destructor (registered by 0x005f723d, body at 0x005f7249, not written).
+	~fn_005f722e_Object();
 
 	bool field_0;
 	long field_4;
 };
 
+// FUNCTION: STARFLEETOP 0x005f723d
 // FUNCTION: STARFLEETOP 0x005f722e
 fn_005f722e_Object g_00c399c0;
 // HYPOTHESIS: a global optex at 0x00c399a8; the original's name is not known.

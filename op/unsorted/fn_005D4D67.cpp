@@ -15,13 +15,28 @@
 
 // The class is in unsorted/fn_005d4ecf_Object.h; empty lines keep the line numbers.
 #include "unsorted/fn_005d4ecf_Object.h"
+#include <memory>
 
+// HYPOTHESIS: the std::auto_ptr that owns the logon object 0x005d5643 returns; its name is not
+// known.
+// FUNCTION: STARFLEETOP 0x005d4d76
+// FUNCTION: STARFLEETOP 0x005d4d67
+std::auto_ptr<fn_005d4ee3_class> g_00c38958;
 
+// HYPOTHESIS: the directory path 0x005d5fb4 asks for; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d4dda
+// FUNCTION: STARFLEETOP 0x005d4da7
+std::wstring g_00c38940 = L"/TitanServers/Firewall";
 
+// HYPOTHESIS: the name of the firewall servers' directory entries; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d4e40
+// FUNCTION: STARFLEETOP 0x005d4e0d
+std::wstring g_00c38930 = L"TitanFirewallDetector";
 
-
-
-
+// HYPOTHESIS: the text the message-of-the-day operation is made with; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d4ea6
+// FUNCTION: STARFLEETOP 0x005d4e73
+std::string g_00c38920 = "StarFleetCommand2";
 
 // FUNCTION: STARFLEETOP 0x005d4ecf
 bool fn_005d4ecf_Object::fn_005d4ecf(const std::string& name) const

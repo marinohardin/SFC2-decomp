@@ -295,17 +295,24 @@ void tMetaClientNewsCtlrC::fn_005dd61e()
 	((fn_005dda1c_owner*)this)->fn_005dda1c();
 }
 
-// HYPOTHESIS: the original calls 0x005dddd1 and returns; this build ends in a jump to it.
+// MATCH-ONLY: the original calls 0x005dddd1 as a member, but it is claimed as a free function; a
+// call through a __fastcall cast would end in a jump, so the union turns it into a member pointer.
 // FUNCTION: STARFLEETOP 0x005dd92c
 void tMetaClientNewsCtlrC::fn_005dd92c()
 {
+	union
+	{
+		void (*function)();
+		void (tMetaClientNewsCtlrC::*member)();
+	} call;
+	call.function = fn_005dddd1;
+
 	for (void** i = fSubscriptions.m_first; i != fSubscriptions.m_last; ++i)
 		delete (fn_005dd986_owner*)*i;
 	fn_005e30ac_images( fSubscriptions ).clear();
 	fn_00607d61()->fn_0060a672();
 	((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
-	// MATCH-ONLY: the original passes this to 0x005dddd1, which is claimed as a free function.
-	((void (__fastcall*)( tMetaClientNewsCtlrC* ))fn_005dddd1)( this );
+	(this->*call.member)();
 }
 
 // FUNCTION: STARFLEETOP 0x005dd986
@@ -504,13 +511,21 @@ void tMetaClientNewsCtlrC::fn_005dde77( tMenuItem* item )
 	lists[ fn_005e8efa( item ) ].push_back( ((fn_005dda37_item*)item)->vfunction1() );
 }
 
-// HYPOTHESIS: a 0x00BBGGRR color to 5 bits each, red on top. It differs from the original in
-// that this build loads the whole color into a register and keeps the lock in ebx, where the
-// original reads its bytes from the stack and keeps the lock in edi.
+// HYPOTHESIS: the color 0x005ddf18 takes, as bit fields; its type's own name is not known.
+struct fn_005ddf18_color
+{
+	unsigned int red : 8;
+	unsigned int green : 8;
+	unsigned int blue : 8;
+	unsigned int unused : 8;
+};
+
+// HYPOTHESIS: a 0x00BBGGRR color to 5 bits each, red on top.
 // FUNCTION: STARFLEETOP 0x005ddf18
 int tMetaClientNewsCtlrC::fn_005ddf18( long param_1 )
 {
 	tOptex::tGuard guard( &fOptex );
-	return (short)(((short)(GetGValue( param_1 ) * 0x1fu / 0xff) | ((short)(GetRValue( param_1 ) * 0x1fu / 0xff) << 5)) << 5) |
-		(short)(GetBValue( param_1 ) * 0x1fu / 0xff);
+	const fn_005ddf18_color& color = *(const fn_005ddf18_color*)&param_1;
+	return (short)(((short)(color.green * 0x1fu / 0xff) | ((short)(color.red * 0x1fu / 0xff) << 5)) << 5) |
+		(short)(color.blue * 0x1fu / 0xff);
 }

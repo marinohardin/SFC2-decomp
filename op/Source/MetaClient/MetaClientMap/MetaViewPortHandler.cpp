@@ -706,6 +706,196 @@ tMetaMapNormalHex::tMetaMapNormalHex( const tMetaMapNormalHex& other )
 {
 }
 
+#include "unsorted/fn_005e907e_owner.h"
+#include "unsorted/fn_005eaa12_elem.h"
+#include "unsorted/tTree_005ea14b.h"
+#include "unsorted/fn_005b69e9_element.h"
+int fn_00607906( int param_1, int param_2, int param_3 );
+// Written out in unsorted/fn_005E9000.cpp (0x005e971b, 0x005e9013, 0x005e908f).
+template<> std::vector< fn_005ea9ce_elem >::iterator std::vector< fn_005ea9ce_elem >::erase( iterator first, iterator last );
+template<> std::vector< fn_005eaa12_elem >::vector( const std::vector< fn_005eaa12_elem >& _X );
+template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, const_iterator _F, const_iterator _L );
+// MATCH-ONLY: the exe folds this vector's destructor with the icon vector's (0x005e45d3); the cast
+// calls it under that name, as in unsorted/fn_005E9000.cpp.
+typedef std::vector< tMetaMapNormalIcon > fn_005e45d3_vector;
+template<> inline std::vector< fn_005eaa12_elem >::~vector() { reinterpret_cast< fn_005e45d3_vector* >( this )->~fn_005e45d3_vector(); }
+
+// HYPOTHESIS: the library's map from a position to the icons drawn there.
+// MATCH-ONLY: written over the raw storage; its constructor (0x005e9771), index operator
+// (0x005e9343) and destructor (0x005e93c2) are claimed on two classes of their own.
+class fn_005e6dea_map
+{
+public:
+	__forceinline fn_005e6dea_map( const std::less< int >& pred = std::less< int >(), const std::allocator< int >& al = std::allocator< int >() )
+		: field_0( (const char&) pred, false, (const char&) al ) {}
+	__forceinline ~fn_005e6dea_map() { tree().fn_005e93c2(); }
+	typedef std::map< std::pair< int, int >, std::vector< fn_005eaa12_elem > > map_type;
+	map_type& map() { return *(map_type*) this; }
+	tTree_005ea14b& tree() { return *(tTree_005ea14b*) this; }
+	fn_005e9771_object field_0;
+	int field_10;
+};
+
+// Fills the list with the icons the viewport shows, moved by kind and zoom level (+0x1a0) and stacked
+// up to three on a hex; param_1 is the area's address. HYPOTHESIS: not exact: the original calls the
+// viewport's getter before the icon's in the first and third test, and in the second top before height.
+// FUNCTION: STARFLEETOP 0x005e6dea
+void tMetaClientMapPanel::fn_005e6dea( int param_1, std::vector<tMetaMapNormalIcon>& list )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	( (std::vector< fn_005ea9ce_elem >&) list ).erase( (fn_005ea9ce_elem*) list.begin(), (fn_005ea9ce_elem*) list.end() );
+	tSingleAccessWrapper< std::vector< int > >::iPtr entries = ( (tSingleAccessWrapper< std::vector< int > >&) field_15c ).Lock();
+	tSingleAccessWrapper< std::vector< int > >::iPtr others = ( (tSingleAccessWrapper< std::vector< int > >&) field_174 ).Lock();
+	std::vector< tMetaMapNormalIcon > icons;
+
+// MATCH-ONLY: the pointer's operator* (0x00604259) and the vectors' one-element insert (0x005e96ee)
+// by the names their addresses have.
+#define ICONS( pointer ) ( (std::vector< tMetaMapNormalIcon >&) *(tAccessPointer< int, int >&) pointer )
+#define INSERT( vector, icon ) ( (fn_005e907e_owner&) vector ).fn_005e96ee( (int) ( vector ).end(), (int) ( icon ) )
+	std::vector< tMetaMapNormalIcon >::iterator it;
+	switch( field_1a0 )
+	{
+	case 0:
+		for( it = ICONS( entries ).begin(); it != ICONS( entries ).end(); ++it )
+			INSERT( icons, it );
+		( (std::vector< fn_005eaa12_elem >&) icons ).insert( (fn_005eaa12_elem*) icons.end(), (const fn_005eaa12_elem*) ICONS( others ).begin(), (const fn_005eaa12_elem*) ICONS( others ).end() );
+		break;
+	case 1:
+		for( it = ICONS( entries ).begin(); it != ICONS( entries ).end(); ++it )
+		{
+			if( !( it->field_4c & 0x60 ) )
+				INSERT( icons, it );
+		}
+		( (std::vector< fn_005eaa12_elem >&) icons ).insert( (fn_005eaa12_elem*) icons.end(), (const fn_005eaa12_elem*) ICONS( others ).begin(), (const fn_005eaa12_elem*) ICONS( others ).end() );
+		break;
+	case 2:
+		for( it = ICONS( entries ).begin(); it != ICONS( entries ).end(); ++it )
+		{
+			if( !( it->field_4c & 0x60 ) )
+				INSERT( icons, it );
+		}
+		break;
+	}
+	( (tAccessPointer_0060422e&) entries ).Done();
+	( (tAccessPointer_0060422e&) others ).Done();
+
+	fn_005e6dea_map bases;
+	fn_005e6dea_map fleets;
+	( (fn_004232aa_List*) &field_fc.field_24 )->fn_00423402();
+	::fn_005e8efa( &field_fc.field_24 );
+	fn_005e8c29( *(const tRect*) param_1 );
+	std::map< std::pair< int, int >, tHexPoint > known = ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042ac56();
+
+	for( it = icons.begin(); it != icons.end(); ++it )
+	{
+		tMetaClientMapQueue& viewport = field_fc;
+		if( !( it->field_18.fn_005e8f21() < ( (const tHexPoint&) viewport ).fn_0055f269() )
+			&& it->field_18.fn_005e8f21() <= ( (const tHexPoint&) viewport ).fn_0055f269() + viewport.fn_005e8efa()
+			&& !( it->field_18.fn_0055f269() < viewport.fn_005e8efe() )
+			&& it->field_18.fn_0055f269() <= viewport.fn_005e8efe() + viewport.fn_00423402() )
+		{
+			tMetaMapNormalIcon icon( *it );
+			int dy = 0;
+			int dx = 0;
+			bool own = ( (fn_005b69e9_element&) ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042ac36() ).fn_005b69e9( (int) &tHexPoint( icon.field_18.fn_0055f269(), icon.field_18.fn_005e8f21() ) );
+			if( own && ( icon.field_4c & 6 ) )
+				icon.field_40 = true;
+			// MATCH-ONLY: the original loads this into ecx for the call to 0x005e8be0, which ignores it.
+			union
+			{
+				void (__stdcall *plain)( std::map< std::pair< int, int >, bool >*, char* );
+				void (tMetaClientMapPanel::*member)( std::map< std::pair< int, int >, bool >*, char* );
+			} mark;
+			mark.plain = fn_005e8be0;
+			( this->*mark.member )( (std::map< std::pair< int, int >, bool >*) &known, (char*) &icon );
+
+			if( field_1a0 == 0 )
+			{
+				switch( icon.field_4c )
+				{
+				case 0x2:	dx = -17;	dy = -28;	break;
+				case 0x4:	dx = 17;	dy = 28;	break;
+				case 0x9:	icon.field_14 = 3;		break;
+				case 0x21:	dx = -27;	dy = 22;	break;
+				case 0x41:	dx = 27;	dy = -22;	break;
+				case 0x80:	dx = 22;	dy = -38;	break;
+				case 0x100:	dx = -34;				break;
+				case 0x200:	dy = 38;				break;
+				}
+			}
+			else if( field_1a0 == 1 )
+			{
+				switch( icon.field_4c )
+				{
+				case 0x2:	dx = -13;	dy = -22;	break;
+				case 0x4:	dx = 13;	dy = 22;	break;
+				case 0x9:	icon.field_14 = 4;		break;
+				case 0x80:	dx = 17;	dy = -29;	break;
+				case 0x100:	dx = -26;				break;
+				case 0x200:	dy = 34;				break;
+				}
+			}
+			else if( field_1a0 == 2 )
+			{
+				if( icon.field_4c == 0x9 )
+				{
+					icon.field_14 = 5;
+					icon.field_50 = fn_00607906( 255, 255, 255 );
+				}
+				if( ( (fn_005b69e9_element&) icon.field_18 ).fn_005b69e9( (int) &field_1d0 ) )
+					icon.field_40 = true;
+			}
+
+			*(tPoint*) &icon.field_2c = ( (fn_005e89fd_panel*) this )->fn_005e89fd( icon.field_18 );
+			icon.field_2c += dx;
+			icon.field_2e += dy;
+			if( icon.field_4c != 0x9 )
+			{
+				if( icon.field_4c != 0x41 )
+				{
+					if( icon.field_44 == 0 || fn_005e6642( (const fn_005e6642_record&) icon ) )
+						( (fn_005e907e_object&) list ).fn_005e907e( (long) &icon );
+				}
+				else if( icon.field_44 == 0 )
+					( (fn_005e907e_object&) fleets.tree().fn_005e9343( std::pair< int, int >( icon.field_18.fn_0055f269(), icon.field_18.fn_005e8f21() ) ) ).fn_005e907e( (long) &icon );
+			}
+			else if( icon.field_44 == 0 )
+			{
+				std::vector< fn_005eaa12_elem >& stack = bases.tree().fn_005e9343( std::pair< int, int >( icon.field_18.fn_0055f269(), icon.field_18.fn_005e8f21() ) );
+				INSERT( stack, &icon );
+			}
+		}
+	}
+
+	for( fn_005e6dea_map::map_type::const_iterator base = bases.map().begin(); base != bases.map().end(); ( (tTree_005ea14b::iterator&) base ).fn_005ea7c6() )
+	{
+		std::vector< fn_005eaa12_elem > stack( ( *base ).second );
+		int offset = 0;
+		int count = 0;
+		for( tMetaMapNormalIcon* icon = (tMetaMapNormalIcon*) stack.begin(); icon != (tMetaMapNormalIcon*) stack.end() && count < 3; ++icon, ++count )
+		{
+			icon->field_2c += offset;
+			( (fn_005e907e_object&) list ).fn_005e907e( (long) icon );
+			offset -= 18;
+		}
+	}
+	for( fn_005e6dea_map::map_type::const_iterator fleet = fleets.map().begin(); fleet != fleets.map().end(); ( (tTree_005ea14b::iterator&) fleet ).fn_005ea7c6() )
+	{
+		std::vector< fn_005eaa12_elem > stack( ( *fleet ).second );
+		int offset = 0;
+		int count = 0;
+		for( tMetaMapNormalIcon* icon = (tMetaMapNormalIcon*) stack.begin(); icon != (tMetaMapNormalIcon*) stack.end() && count < 3; ++icon, ++count )
+		{
+			icon->field_2c += offset;
+			( (fn_005e907e_object&) list ).fn_005e907e( (long) icon );
+			offset -= 18;
+		}
+	}
+#undef INSERT
+#undef ICONS
+}
+
 #include <math.h>
 
 // HYPOTHESIS: a two-float vector at the start of its object; the class is not recovered.
@@ -953,7 +1143,7 @@ tMetaMapNormalHex& tMetaMapNormalHex::fn_005e7cf6( const tMetaMapNormalHex& othe
 	return *this;
 }
 
-#line 919 "MetaViewPortHandler.cpp"
+#line 1147 "MetaViewPortHandler.cpp"
 // HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
 // which the class's two shorts do not give in an implicit one.
 // FUNCTION: STARFLEETOP 0x005e7d1d
@@ -1015,6 +1205,6 @@ void tMetaClientMapPanel::fn_005e7d80( const tHexPoint& position )
 	tSmartPtr< nSwitch::tAddress >& fMapRelayID = field_d8;
 #line 1833
 	validate( fMapRelayID );
-#line 981 "MetaViewPortHandler.cpp"
+#line 1209 "MetaViewPortHandler.cpp"
 	( (nSwitch::tSwitch*) field_cc )->fn_00714020( fMapRelayID, 6, &request );
 }

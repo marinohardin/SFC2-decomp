@@ -4,6 +4,8 @@
 #include <sstream>
 #include "Common/Thread/Thread.h"
 
+#define WONAPI_SENDMSGOP_POINTER_DECLARED	// MATCH-ONLY: 0x005d8476 calls the constructor claimed at 0x005d8e02
+#define FN_005D6A66_VALUE_INLINE	// MATCH-ONLY: 0x005d8476 expands the body
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "Common/Exceptions/Validate.h"
@@ -17,9 +19,23 @@
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "Common/MemberCallback.h"
+#include "Common/Log/LogStream.h"
+#include "unsorted/fn_005d6a66_value.h"
 #include "unsorted/fn_005d8703_ptr.h"
+#include "unsorted/fn_005d8e6f_owner.h"
+#include "unsorted/fn_0071e990_class.h"
 
 fn_005d4ee3_class *fn_005d5643();
+
+// Defined in unsorted/fn_005D8000.cpp.
+template<> tRefCount* tSmartPtr< tRefCount >::operator=( tRefCount* pPtr );
+
+// MATCH-ONLY: for 0x005d8476. HYPOTHESIS: 0x005d6a66 is the destructor of this counted pointer, as in
+// unsorted/fn_005D8000.cpp: the early return of 0x005d8476 calls it, the other two ways out expand it.
+template<> inline WONAPI::SmartPtr< WONAPI::AsyncOp >::~SmartPtr()
+{
+	reinterpret_cast< fn_005d6a66_value* >( this )->fn_005d6a66();
+}
 
 // Defined in unsorted/fn_005D6000.cpp.
 template<> tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< WONAPI::AsyncOp > >::~tWONMemberCallback();
@@ -33,6 +49,12 @@ inline tConstSmartPtr<tnPtr>::tConstSmartPtr() :
 
 template< typename tnPtr >
 inline tSmartPtr<tnPtr>::tSmartPtr()
+{
+}
+
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
+	tConstSmartPtr<tnPtr>( pObject )
 {
 }
 
@@ -310,6 +332,82 @@ std::string tWONInterSwitchConnection::vfunction9()
 		   << (int32u)address.sin_addr.S_un.S_un_b.s_b3 << "."
 		   << (int32u)address.sin_addr.S_un.S_un_b.s_b4;
 	return stream.str();
+}
+
+// The completion of a receive: the message's first byte says what it is.
+// HYPOTHESIS: field_21e8 is what the check's text calls fpSwitchServer, and field_d0 marks the
+// connection of a watchdog, which takes only pings.
+// MATCH-ONLY: the casts reach the callees on the classes they are claimed on; the operation is a
+// receive, but the pointer's constructor is the copy claimed for a send (0x005d8e02).
+// FUNCTION: STARFLEETOP 0x005d8476
+void tWONInterSwitchConnection::fn_005d8476( WONAPI::SmartPtr< WONAPI::AsyncOp > op )
+{
+	if( op.get()->field_30 != 0 || !field_170 )
+	{
+		return;
+	}
+	WONAPI::SmartPtr< WONAPI::SendMsgOp > receive( reinterpret_cast< WONAPI::SendMsgOp* >( op.get() ) );
+	WONAPI::SmartPtr< fn_0046de63_Object > data( reinterpret_cast< WONAPI::RecvMsgOp* >( receive.get() )->fn_005d86d8() );
+	fn_0046de63_object* bytes = reinterpret_cast< fn_0046de63_object* >( data.get() );
+	WONAPI::fn_006e16c0_object buffer( bytes ? reinterpret_cast< const void* >( bytes->m08 ) : 0, bytes ? bytes->m0c : 0 );
+	fn_006e19b0_object& message = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	char type = message.fn_006e19b0();
+	if( field_d0 && type != 3 )
+	{
+		nLog::error << "A Watchdog connection receved a switch message" << nLog::report;
+		return;
+	}
+	switch( type )
+	{
+	case 0:
+		{
+			const byte* rest = reinterpret_cast< const byte* >( message.m04 + message.m00 );
+			int32u size = message.m08 - message.m00;
+			vfunction11( size, rest );
+		}
+		break;
+	case 1:
+		{
+			tOptex::tGuard guard( &field_1b0 );
+			if( !field_1c4 )
+			{
+				field_1c4 = true;
+				field_190 = true;
+				// MATCH-ONLY: validate( fpSwitchServer.IsValid() ), written out for the original's
+				// file name, line and member name.
+				if( !(field_21e8.Get() != NULL) )
+				{
+					nException::tValidationFailed failed( "fpSwitchServer.IsValid()", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\WON\\WONInterSwitchConnection.cpp", 410 );
+					failed.ReportException();
+				}
+				reinterpret_cast< fn_0071e990_class* >( reinterpret_cast< fn_005d8e6f_owner& >( field_21e8 ).fn_005d8e6f() )->fn_0071e8a0( tSmartPtr< tRefCount >( this ) );
+				field_21e8 = static_cast< tRefCount* >( NULL );
+				fn_005d887a();
+			}
+		}
+		break;
+	case 2:
+		field_1c4 = true;
+		field_190 = true;
+		break;
+	case 3:
+		fn_005d870f( &message );
+		break;
+	default:
+		{
+			// MATCH-ONLY: validate( false ), written out for the original's file name and line.
+			nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\WON\\WONInterSwitchConnection.cpp", 446 );
+			failed.ReportException();
+		}
+		break;
+	}
+	// MATCH-ONLY: no code; takes the shares of VC6's inline budget that leave the early return's
+	// destructor a call, as in the original.
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
 }
 
 // FUNCTION: STARFLEETOP 0x005d86d8

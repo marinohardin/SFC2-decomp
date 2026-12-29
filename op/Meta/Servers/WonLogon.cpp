@@ -83,8 +83,8 @@ typedef char GetMOTDOp_size_is_0xc4[ sizeof( WONAPI::GetMOTDOp ) == 0xc4 ? 1 : -
 typedef char GetDirOp_size_is_0x128[ sizeof( WONAPI::GetDirOp ) == 0x128 ? 1 : -1 ];
 typedef char DetectFirewallOp_size_is_0xec[ sizeof( WONAPI::DetectFirewallOp ) == 0xec ? 1 : -1 ];
 
-// HYPOTHESIS: the object GetMOTDOp is made with; its type is not known.
-extern char g_00c38920[];
+// HYPOTHESIS: the text GetMOTDOp is made with; defined in unsorted/fn_005D4D67.cpp.
+extern std::string g_00c38920;
 
 // HYPOTHESIS: the directory path 0x005d5fb4 asks for; it assigns it as a wide string.
 extern std::wstring g_00c38940;
@@ -164,7 +164,7 @@ bool fn_005d4ee3_class::fn_005d5ae0()
 void fn_005d4ee3_class::fn_005d5b53()
 {
 	tGuard guard( this );
-	WONAPI::SmartPtr< WONAPI::GetMOTDOp > operation( new WONAPI::GetMOTDOp( g_00c38920 ) );
+	WONAPI::SmartPtr< WONAPI::GetMOTDOp > operation( new WONAPI::GetMOTDOp( &g_00c38920 ) );
 	operation.get()->field_20 = field_1a4.m_00;
 	reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
 	reinterpret_cast< fn_005d6ef7_object* >( &field_0a4 )->fn_005d6ef7( 100000 );
@@ -315,18 +315,24 @@ void fn_005d6617_owner::fn_005d60f0()
 	}
 }
 
+// MATCH-ONLY: stores a status, for 0x005d6173 alone: with both of its stores made through an inline
+// function VC6 keeps this in esi and the operation in edi, as in the original; with direct calls it
+// swaps the two. What was inline there is not recovered.
+inline void fn_005d6173_store( fn_005d6ef7_object* status, long value )
+{
+	status->fn_005d6ef7( value );
+}
+
 // The answer of the operation 0x005d5fb4 starts: collects the addresses of the firewall servers and
 // starts the test of the first port.
 // MATCH-ONLY: the casts reach the members and the callees on the classes they are claimed on.
 // HYPOTHESIS: the entry's string at +0x1c is its name.
-// HYPOTHESIS: not exact: the original keeps this in esi and the operation in edi, here the two
-// registers are swapped; every other byte agrees.
 // FUNCTION: STARFLEETOP 0x005d6173
 void fn_005d6617_owner::fn_005d6173( WONAPI::SmartPtr< WONAPI::AsyncOp > operation )
 {
 	tGuard guard( this );
 	WONAPI::GetDirOp* reply = static_cast< WONAPI::GetDirOp* >( operation.get() );
-	( (fn_005d6ef7_object*)m_104 )->fn_005d6ef7( reply->field_30 );
+	fn_005d6173_store( (fn_005d6ef7_object*)m_104, reply->field_30 );
 	if( reply->field_30 == 0 )
 	{
 		for( std::list< fn_006e87b0_object* >::iterator i = reply->field_104.begin(); i != reply->field_104.end(); ++i )
@@ -345,7 +351,7 @@ void fn_005d6617_owner::fn_005d6173( WONAPI::SmartPtr< WONAPI::AsyncOp > operati
 	else
 	{
 		nLog::error << g_008742f0 << nLog::report;
-		m_64.fn_005d6ef7( reply->field_30 );
+		fn_005d6173_store( &m_64, reply->field_30 );
 	}
 }
 
