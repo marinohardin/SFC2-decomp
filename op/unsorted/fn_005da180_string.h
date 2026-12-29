@@ -457,6 +457,31 @@ namespace std
 		TV(_V6, x)
 		TV(_V7, _F)
 		TV(_V8, zero)
+		struct _UC { unsigned char c; char pad[3]; _UC(C ch) { c = ch; } };
+		struct _UD { union { unsigned char c; int i; }; _UD(C ch) { c = ch; } };
+#define TW(T, F, P) \
+		struct T {}; \
+		__forceinline basic_string& F(unsigned int _N, P _C) \
+		{ \
+			if (_N == (unsigned int)-1) \
+				_Xlen(); \
+			if (fn_005da180(_N, true)) \
+			{ \
+				fn_006f2360((unsigned char*)_Ptr, _N, _C.c); \
+				fn_006dbff0(_N); \
+			} \
+			return (*this); \
+		} \
+		basic_string(T*, unsigned int _N, C _C, const A& _Alloc = A()) \
+			: _Al(_Alloc) \
+		{ \
+			_Tidy(false); \
+			F(_N, _C); \
+		}
+		TW(_W1, _As1, _UC)
+		TW(_W2, _As2, const _UC&)
+		TW(_W3, _As3, _UD)
+		TW(_W4, _As4, const _UD&)
 		struct _V9 {};
 		__forceinline void _Assign9(unsigned int _N, _U _C)
 		{

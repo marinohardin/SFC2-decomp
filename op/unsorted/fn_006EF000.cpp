@@ -433,4 +433,207 @@ XV( x6, _V6 )
 XV( x7, _V7 )
 XV( x8, _V8 )
 XV( x9, _V9 )
+#define DV const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value
+struct VY : fn_006eed00_Object
+{
+	int qb() const { return m_0xf8.fn_006ed100(); }
+	int qn() const { return m_0xf8.fn_006ea9e0(); }
+	const WONAPI::BigInteger& q() const { return m_0xf8; }
+	bool ya( DV );
+	bool yb( DV );
+	bool yc( DV );
+	bool yd( DV );
+	bool ye( DV );
+	bool yf( DV );
+	bool yg( DV );
+	bool yh( DV );
+};
+bool VY::ya( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	unsigned int bits = m_0xf8.fn_006ed100();
+	if ( size * 8 < bits )
+	{
+		if ( !reader.fn_006f0520( size, value ) )
+			return false;
+	}
+	else
+	{
+		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
+			return false;
+		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) );
+	}
+	return true;
+}
+bool VY::yb( DV )
+{
+	VY* self = this;
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	TAIL( self->m_0xf8, size )
+}
+bool VY::yc( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	if ( (unsigned int)( size * 8 ) < qb() )
+	{
+		if ( !reader.fn_006f0520( size, value ) )
+			return false;
+	}
+	else
+	{
+		if ( !reader.fn_006f0520( qn(), value ) )
+			return false;
+		value.fn_006ed020( value.fn_006ed3c0( qn() * 8 - qb() + 1 ) );
+	}
+	return true;
+}
+bool VY::yd( DV )
+{
+	const WONAPI::BigInteger* order = (const WONAPI::BigInteger*)this;
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	order = (const WONAPI::BigInteger*)( (const char*)order + 0xf8 );
+	TAIL( (*order), size )
+}
+bool VY::ye( DV )
+{
+	const unsigned char* bytes = data.c_str();
+	int size = data.size();
+	fn_006f0280_object reader( bytes, size, false );
+	size = data.size();
+	TAIL( m_0xf8, size )
+}
+bool VY::yf( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	if ( (unsigned int)( size * 8 ) >= m_0xf8.fn_006ed100() )
+	{
+		int count = m_0xf8.fn_006ea9e0();
+		if ( !reader.fn_006f0520( count, value ) )
+			return false;
+		int shift = m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1;
+		value.fn_006ed020( value.fn_006ed3c0( shift ) );
+	}
+	else if ( !reader.fn_006f0520( size, value ) )
+		return false;
+	return true;
+}
+bool VY::yg( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	if ( (unsigned int)( size * 8 ) < q().fn_006ed100() )
+	{
+		if ( !reader.fn_006f0520( size, value ) )
+			return false;
+	}
+	else
+	{
+		const WONAPI::BigInteger& order = q();
+		if ( !reader.fn_006f0520( order.fn_006ea9e0(), value ) )
+			return false;
+		value.fn_006ed020( value.fn_006ed3c0( order.fn_006ea9e0() * 8 - order.fn_006ed100() + 1 ) );
+	}
+	return true;
+}
+bool VY::yh( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	unsigned int bits = data.size() * 8;
+	if ( bits < m_0xf8.fn_006ed100() )
+	{
+		if ( !reader.fn_006f0520( data.size(), value ) )
+			return false;
+	}
+	else
+	{
+		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
+			return false;
+		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) );
+	}
+	return true;
+}
+#undef XV
+#define XV( F, T ) \
+struct F##S : fn_006eed00_Object { bool F( char* begin, unsigned int used, char* current, unsigned int left ); }; \
+bool F##S::F( char* begin, unsigned int used, char* current, unsigned int left ) \
+{ \
+	HEAD( T ) \
+	return wver( self, value, first, second ); \
+}
+XV( zw1, _W1 )
+XV( zw2, _W2 )
+XV( zw3, _W3 )
+XV( zw4, _W4 )
+#define TAIL2( B, S ) \
+	if ( B < m_0xf8.fn_006ed100() ) \
+	{ \
+		if ( !reader.fn_006f0520( S, value ) ) \
+			return false; \
+	} \
+	else \
+	{ \
+		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) ) \
+			return false; \
+		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) ); \
+	} \
+	return true;
+struct ZZ : fn_006eed00_Object
+{
+	bool za( DV );
+	bool zb( DV );
+	bool zc( DV );
+	bool zd( DV );
+	bool ze( DV );
+	bool zf( DV );
+};
+bool ZZ::za( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	unsigned int bits = size * 8;
+	TAIL2( bits, size )
+}
+bool ZZ::zb( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	unsigned int bits = data.size() * 8;
+	int size = data.size();
+	TAIL2( bits, size )
+}
+bool ZZ::zc( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	unsigned int bits = data.size() * 8;
+	TAIL2( bits, bits / 8 )
+}
+bool ZZ::zd( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	TAIL2( data.size() * 8, data.size() )
+}
+bool ZZ::ze( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int bits = data.size() * 8;
+	TAIL2( (unsigned int)bits, bits / 8 )
+}
+bool ZZ::zf( DV )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	unsigned int bits = size * 8;
+	int count = size;
+	if ( bits >= m_0xf8.fn_006ed100() )
+		count = m_0xf8.fn_006ea9e0();
+	if ( !reader.fn_006f0520( count, value ) )
+		return false;
+	if ( bits >= m_0xf8.fn_006ed100() )
+		value.fn_006ed020( value.fn_006ed3c0( m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1 ) );
+	return true;
+}
 // TEMP-END
