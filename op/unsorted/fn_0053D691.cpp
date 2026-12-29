@@ -15,7 +15,7 @@
 #include "unsorted/tPoliticalTensionMatrix.h"
 
 // MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
-// unsorted/fn_0055B1D7.cpp: tTeamInfo's implicit destructor sets no exception state before it.
+// unsorted/fn_0055B000.cpp: tTeamInfo's implicit destructor sets no exception state before it.
 template<> inline void std::string::_Tidy( bool _Built ) throw()
 {
 	if ( !_Built || _Ptr == 0 )

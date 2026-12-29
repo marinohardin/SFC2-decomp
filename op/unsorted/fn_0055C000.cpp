@@ -139,7 +139,7 @@ fn_0055c249_tree::_Pairib fn_0055c249_tree::fn_0055c249(const nDatabase::tID &_V
 	return (_Pairib(_P, false));
 }
 
-// HYPOTHESIS: the library's _Construct for this tree's node value (unsorted/fn_0055B1D7.cpp).
+// HYPOTHESIS: the library's _Construct for this tree's node value (unsorted/fn_0055B000.cpp).
 struct fn_0055beb5_elem;
 void fn_0055be5b( fn_0055beb5_elem* _P, const fn_0055beb5_elem& _V );
 
@@ -221,7 +221,7 @@ fn_0055c1a4_tree::iterator fn_0055c1a4_tree::fn_0055c2ee(node *_X, node *_Y, con
 	return (iterator(_Z));
 }
 
-// HYPOTHESIS: the library's _Construct for this tree's node value (unsorted/fn_0055B1D7.cpp).
+// HYPOTHESIS: the library's _Construct for this tree's node value (unsorted/fn_0055B000.cpp).
 struct fn_0055bf23_elem;
 void fn_0055be88( fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V );
 
