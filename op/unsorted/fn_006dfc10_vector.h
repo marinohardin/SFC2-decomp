@@ -15,7 +15,7 @@ class fn_006dfc10_vector
 {
 public:
 	int fn_006dfc10();
-	void fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
+	fn_006dfc10_elem* fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
 		fn_006dfc10_elem* dest);
 
 	char				m_allocator;

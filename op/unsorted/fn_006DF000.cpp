@@ -502,14 +502,15 @@ int fn_006dfc10_vector::fn_006dfc10()
 	return (m_first == 0 ? 0 : m_end - m_first);
 }
 
-// HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy). Not exact:
-// the original keeps the first source pointer in edx and loads dest into eax before it saves ebx.
+// HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy), which
+// returns the end of what it made: the original holds dest in eax, the return register.
 // FUNCTION: STARFLEETOP 0x006dfe50
-void fn_006dfc10_vector::fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
+fn_006dfc10_elem* fn_006dfc10_vector::fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
 	fn_006dfc10_elem* dest)
 {
 	for (; first != last; ++dest, ++first)
 		std::_Construct(dest, *first);
+	return dest;
 }
 
 #include "unsorted/fn_006dfe90_map.h"
