@@ -586,9 +586,12 @@ tString tIntTag::mGetString(tFormatTag* tag)
         if (m74[0]) {
             char* a = tag->m78;
             char* b = m74;
-            while (*a && *a != '-') {
-                if (*a++ != *b++)
+            char c = *a;
+            while (c && c != '-') {
+                if (*b != c)
                     throw (eFormatException)6;
+                c = *++a;
+                b++;
             }
             if (*b && *b != '-')
                 throw (eFormatException)6;
