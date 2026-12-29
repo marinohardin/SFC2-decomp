@@ -49,6 +49,9 @@ public:
 
 	void* scalar_deleting_destructor(unsigned char flags);
 
+	// HYPOTHESIS: places a point just ahead of an entity; slot 5 here and in
+	// tEntity_DriftingSeeker passes its float as the third argument, which is not read.
+	void fn_0041ea2c(tPoint3 *aPoint, tEntity *aEntity, float aUnused, int aFlag);
 	// HYPOTHESIS: the member 0x0041eeaf and 0x0041ef62 call; it fills a kind byte, a
 	// byte and a point of the create message they send.
 	void fn_0041ee42( unsigned char *a, char *b, char *c );

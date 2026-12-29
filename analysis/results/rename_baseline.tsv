@@ -632,3 +632,6 @@ address	base symbol	new symbol
 # (int, int, tPoint3 by value): the only caller, 0x0052ecf4, copies a 12-byte point to the stack (sub esp, 0xc at 0x0052fd1c)
 # and then pushes two dwords from its message (0x0052fd41, 0x0052fd4a).
 0x0052473d	??0tCommandHelmMoveObject@@QAE@HMMMH@Z	??0tCommandHelmMoveObject@@QAE@HHUtPoint3@@@Z
+# A member that ignores its this and takes a float third: 0x0041eaf9 and 0x00420714 load their own this into ecx before all four
+# calls and push the argument from the FPU (fld [ebp+8]; push ecx; mov ecx, esi; fstp [esp] before 0x0041ec41 and 0x0041ecaa).
+0x0041ea2c	?fn_0041ea2c@@YGXPAUtPoint3@@PAVtEntity@@HH@Z	?fn_0041ea2c@tEntity_Seeker@@QAEXPAUtPoint3@@PAVtEntity@@MH@Z
