@@ -4,12 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <errno.h>
 #include <stdio.h>
 #include <wchar.h>
 #include <xlocinfo.h>
-
-
-
 
 extern int g_00c81d48;
 extern long g_00c81d4c;
@@ -18,8 +16,12 @@ void fn_0073b191( int lock );
 extern unsigned long g_00c7ffd8;
 extern unsigned int g_00c7fff0;
 
-
 int fn_00756e7a( wchar_t* out, const char* bytes, size_t count, mbstate_t* state, const _Cvtvec* cvt );
+
+extern unsigned long g_00c7ffdc;
+extern unsigned int g_00c7ffec;
+extern int g_0088eddc;
+extern unsigned short* g_0088ebd0;
 
 // FUNCTION: STARFLEETOP 0x00756e17
 int __cdecl _Mbrtowc( wchar_t* out, const char* bytes, size_t count,
@@ -39,6 +41,73 @@ int __cdecl _Mbrtowc( wchar_t* out, const char* bytes, size_t count,
 	else
 		InterlockedDecrement( &g_00c81d4c );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x00756e7a
+int fn_00756e7a( wchar_t* out, const char* bytes, size_t count, mbstate_t* state, const _Cvtvec* cvt )
+{
+	if ( !bytes || !count )
+		return 0;
+	if ( !*bytes )
+	{
+		if ( out )
+			*out = 0;
+		return 0;
+	}
+
+	unsigned long locale;
+	unsigned int page;
+	if ( !cvt )
+	{
+		locale = g_00c7ffdc;
+		page = g_00c7ffec;
+	}
+	else
+	{
+		locale = cvt->_Hand;
+		page = cvt->_Page;
+	}
+	if ( !locale )
+	{
+		if ( out )
+			*out = (unsigned char)*bytes;
+one_byte:
+		return 1;
+	}
+
+	if ( *state )
+	{
+		( (char*)state )[1] = *bytes;
+		if ( g_0088eddc > 1 &&
+			MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
+				(const char*)state, 2, out, out != 0 ) )
+		{
+			*state = 0;
+complete:
+			return g_0088eddc;
+		}
+		*state = 0;
+invalid:
+		errno = EILSEQ;
+		return -1;
+	}
+	else if ( g_0088ebd0[(unsigned char)*bytes] & 0x8000 )
+	{
+		if ( count < (size_t)g_0088eddc )
+		{
+			*(char*)state = *bytes;
+			return -2;
+		}
+		if ( ( g_0088eddc > 1 &&
+			MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
+				bytes, g_0088eddc, out, out != 0 ) ) || bytes[1] )
+			goto complete;
+		*state = 0;
+	}
+	else if ( MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
+		bytes, 1, out, out != 0 ) )
+		goto one_byte;
+	goto invalid;
 }
 
 // FUNCTION: STARFLEETOP 0x00756f8d
