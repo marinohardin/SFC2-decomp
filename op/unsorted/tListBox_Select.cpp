@@ -117,7 +117,7 @@ bool tListBox_Select::fn_004c7206( c_tListBox_Base_DrawItem *draw )
 	clip.bottom = bottom;
 
 	// HYPOTHESIS: a reference; the original reads the colours through the pointer operator[] returns.
-	c_tListBox_Base_Colors &colors = field_B8[ draw->field_14->field_04 ];
+	c_tListBox_Base_Colors &colors = ( (fn_004c75cc_owner *)&field_B8 )->fn_004c75cc( draw->field_14->field_04 );
 	int color;
 	int fill;
 	unsigned char filled;

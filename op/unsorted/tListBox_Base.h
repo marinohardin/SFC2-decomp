@@ -35,8 +35,8 @@ struct fn_004c6e6d_owner
 	std::map< int, c_tListBox_Base_Colors >::_Imp::_Pairib fn_004c6e6d( const std::map< int, c_tListBox_Base_Colors >::value_type &_V );
 };
 
-#ifdef TLISTBOX_BASE_COLORS_INDEX_DECLARED	// MATCH-ONLY: 0x004c71fc calls the out-of-line copy; with the body in sight VC6 inlines it there
-template<> c_tListBox_Base_Colors &std::map< int, c_tListBox_Base_Colors >::operator[]( const int &_Kv );
+#ifdef TLISTBOX_BASE_COLORS_INDEX_DECLARED	// MATCH-ONLY: 0x004c7206 calls the out-of-line copy; named as the map's, VC6 would emit a second one there
+struct fn_004c75cc_owner { c_tListBox_Base_Colors &fn_004c75cc( const int &_Kv ); };
 #else
 // The out-of-line copy is emitted by unsorted/fn_004C7597.cpp.
 // FUNCTION: STARFLEETOP 0x004c75cc
