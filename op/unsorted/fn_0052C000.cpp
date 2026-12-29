@@ -527,6 +527,15 @@ void tObject_0096ed60::fn_0052c995()
 	g_0084b47c->vfunction19(music);
 }
 
+#include "unsorted/fn_00534950_object.h"
+
+// HYPOTHESIS: the pointer at +0x50 is the owner of the ship-name lookup.
+// FUNCTION: STARFLEETOP 0x0052ca48
+int32 tObject_0096ed60::fn_0052ca48(char *aText)
+{
+	return (*(fn_00534950_object **)((char *)this + 0x50))->fn_00534d66(aText);
+}
+
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/C_0052a2b5.h"
 #include "unsorted/C_0060e11e.h"
