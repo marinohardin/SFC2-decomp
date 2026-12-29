@@ -10,6 +10,7 @@
 
 
 
+
 extern int g_00c800b8;
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
@@ -41,6 +42,69 @@ unsigned long* fn_00737762();
 void fn_00746cc2( int fd );
 void fn_00746d21( int fd );
 int fn_007409cf( int fd, void* buffer, unsigned int count );
+
+
+extern double g_0088f3d0;
+extern double g_0088f3d8;
+extern double g_0088f3f0;
+int fn_00740357( double value );
+
+// FUNCTION: STARFLEETOP 0x00740227
+int fn_00740227( double base, double exponent, double* result )
+{
+	volatile double magnitude = base < 0.0 ? -base : base;
+	int error = 0;
+	if ( ( (unsigned long*)&exponent )[1] == 0x7ff00000 && !( (unsigned long*)&exponent )[0] )
+	{
+		if ( magnitude > 1.0 )
+			goto positive;
+		else if ( magnitude < 1.0 )
+			goto zero;
+		else
+		{
+			*result = g_0088f3d8;
+			error = 1;
+		}
+	}
+	else if ( ( (unsigned long*)&exponent )[1] == 0xfff00000 && !( (unsigned long*)&exponent )[0] )
+	{
+		if ( magnitude > 1.0 )
+			goto zero;
+		else if ( magnitude < 1.0 )
+			goto positive;
+		else
+		{
+			*result = g_0088f3d8;
+			error = 1;
+		}
+	}
+	else if ( ( (unsigned long*)&base )[1] == 0x7ff00000 && !( (unsigned long*)&base )[0] )
+	{
+		if ( exponent > 0.0 )
+		{
+positive:
+			*result = g_0088f3d0;
+		}
+		else if ( exponent < 0.0 )
+		{
+zero:
+			*result = 0.0;
+		}
+		else
+			*result = 1.0;
+	}
+	else if ( ( (unsigned long*)&base )[1] == 0xfff00000 && !( (unsigned long*)&base )[0] )
+	{
+		int parity = fn_00740357( exponent );
+		if ( exponent > 0.0 )
+			*result = parity == 1 ? -g_0088f3d0 : g_0088f3d0;
+		else if ( exponent < 0.0 )
+			*result = parity == 1 ? g_0088f3f0 : 0.0;
+		else
+			*result = 1.0;
+	}
+	return error;
+}
 
 // FUNCTION: STARFLEETOP 0x00740357
 int fn_00740357( volatile double value )
