@@ -697,6 +697,12 @@ void fn_005fbc58()
 	atexit(fn_004bd431);
 }
 
+// FUNCTION: STARFLEETOP 0x005fbc64
+void fn_005fbc64()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
 // FUNCTION: STARFLEETOP 0x005fbe7d
 // FUNCTION: STARFLEETOP 0x005fbe4a
