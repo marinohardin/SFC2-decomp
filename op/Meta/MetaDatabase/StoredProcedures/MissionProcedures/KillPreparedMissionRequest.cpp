@@ -1,26 +1,39 @@
+//	KillPreparedMissionRequest.cpp
+//
+//	The request that removes a character's prepared missions, and its response's constructor.
+//
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Exceptions/Validate.h"
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
-// The class is in nStoredProcedureArguments__tKillPreparedMissionRequest.h beside this unit;
-// empty lines keep the line numbers.
-using namespace nStoredProcedureArguments;
+#include "unsorted/nStoredProcedureArguments__tKillPreparedMissionRequest__tKillPreparedMissionResponse.h"
 
+// FUNCTION: STARFLEETOP 0x00550dbb
+nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionResponse::tKillPreparedMissionResponse( int32 param_1 )
+	: nSwitch::tResponse( param_1 )
+{
+}
 
+// FUNCTION: STARFLEETOP 0x00550dd3
+nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionRequest()
+{
+	fObjectVersion = 0;
+}
 
+// FUNCTION: STARFLEETOP 0x00550e2a ??1tKillPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00550e5f
+void nStoredProcedureArguments::tKillPreparedMissionRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << fFlag;
+	output << fKey;
+}
 
 // FUNCTION: STARFLEETOP 0x00550e96
 void nStoredProcedureArguments::tKillPreparedMissionRequest::vfunction3( nDataStore::tInput& input )

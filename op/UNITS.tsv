@@ -1566,9 +1566,7 @@ unsorted/nStoredProcedureArguments__tGetPreparedMissionRequest__tGetPreparedMiss
 unsorted/fn_00550BDB.cpp	0x00550bdb	0x00550bdb	1	page	game-release	
 unsorted/nStoredProcedureArguments__tGetPreparedMissionRequest.cpp	0x00550bea	0x00550cfc	5	class	game-release	
 Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.cpp	0x00550d34	0x00550d34	1	assert-path	game-release	
-unsorted/fn_00550DBB.cpp	0x00550dbb	0x00550dbb	1	marker	game-release	
-unsorted/nStoredProcedureArguments__tKillPreparedMissionRequest.cpp	0x00550dd3	0x00550e5f	4	class	game-release	
-Meta/MetaDatabase/StoredProcedures/MissionProcedures/KillPreparedMissionRequest.cpp	0x00550e96	0x00550e96	1	assert-path	game-release	
+Meta/MetaDatabase/StoredProcedures/MissionProcedures/KillPreparedMissionRequest.cpp	0x00550dbb	0x00550e96	6	assert-path	game-release	
 unsorted/nStoredProcedureArguments__tMissionMatchEvent.cpp	0x00550f1e	0x00550fa8	4	class	game-release	
 unsorted/nStoredProcedureArguments__tPushMatchedMission.cpp	0x00551023	0x00551138	5	class	game-release	
 unsorted/nStoredProcedureArguments__tPushMatchedMission__tResponse.cpp	0x00551189	0x0055131a	6	class	game-release	
