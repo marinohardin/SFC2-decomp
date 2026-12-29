@@ -10,44 +10,39 @@
 #include <stdlib.h>
 #include <string.h>
 
-
-
-
-
-
-
 extern char** g_00c7ff98;
 int fn_0074b590( const char* first, const char* second, unsigned int length );
-
 
 // The definition in fn_00740000.cpp has a 36-byte stride and the mode bits at +4.
 struct fn_00740ba8_File;
 extern fn_00740ba8_File* g_00c81a20[];
 
-
 extern "C" void __cdecl _amsg_exit( int code );
 char* fn_0073a6a6( const char* src );
-
 
 extern wchar_t** g_00c7ffa0;
 int fn_0074bb4c( char* assignment, int update );
 
-
 extern int g_00c819fc;
 void fn_0074b140( int value, char** out, unsigned int* left );
-
 
 extern int g_00c81b3c;
 extern unsigned char g_00c81c41[];
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
 
-
 extern wchar_t g_00c802bc[4];
 extern int g_0088eddc;
 extern unsigned short* g_0088ebd0;
 int fn_0074b7b1( unsigned long locale, unsigned long kind, char* out, int count, int page );
 int fn_0074b69e( unsigned long locale, unsigned long kind, wchar_t* out, int count, int page );
+
+extern char** g_00c7ff9c;
+unsigned char* fn_0074bd92( const unsigned char* text, unsigned int ch );
+char** fn_0074bd2b( char** source );
+int fn_0074b5cf();
+int fn_0074bcd3( const char* name, unsigned int length );
+void fn_007364c0( char* dst, const char* src );
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -190,6 +185,91 @@ int fn_0074b63d( int fd, int mode )
 		return -1;
 	}
 	return old ? _O_TEXT : _O_BINARY;
+}
+
+// FUNCTION: STARFLEETOP 0x0074bb4c
+int fn_0074bb4c( char* assignment, int update )
+{
+	if ( !assignment )
+		return -1;
+	char* equals = (char*)fn_0074bd92( (unsigned char*)assignment, '=' );
+	if ( !equals || assignment == equals )
+		return -1;
+	int remove = !equals[1];
+	if ( g_00c7ff98 == g_00c7ff9c )
+		g_00c7ff98 = fn_0074bd2b( g_00c7ff98 );
+
+	if ( !g_00c7ff98 )
+	{
+		if ( update && g_00c7ffa0 )
+		{
+			if ( fn_0074b5cf() )
+				return -1;
+		}
+		else
+		{
+			if ( remove )
+				return 0;
+			g_00c7ff98 = (char**)malloc( sizeof( char* ) );
+			if ( !g_00c7ff98 )
+				return -1;
+			*g_00c7ff98 = 0;
+			if ( !g_00c7ffa0 )
+			{
+				g_00c7ffa0 = (wchar_t**)malloc( sizeof( wchar_t* ) );
+				if ( !g_00c7ffa0 )
+					return -1;
+				*g_00c7ffa0 = 0;
+			}
+		}
+	}
+
+	char** entries = g_00c7ff98;
+	int index = fn_0074bcd3( assignment, equals - assignment );
+	if ( index >= 0 && *entries )
+	{
+		if ( remove )
+		{
+			free( entries[index] );
+			while ( entries[index] )
+			{
+				entries[index] = entries[index + 1];
+				++index;
+			}
+			char** smaller = (char**)realloc( entries, index * sizeof( char* ) );
+			if ( smaller )
+				g_00c7ff98 = smaller;
+		}
+		else
+			entries[index] = assignment;
+	}
+	else
+	{
+		if ( remove )
+			return 0;
+		if ( index < 0 )
+			index = -index;
+		entries = (char**)realloc( entries, ( index + 2 ) * sizeof( char* ) );
+		if ( !entries )
+			return -1;
+		entries[index] = assignment;
+		entries[index + 1] = 0;
+		g_00c7ff98 = entries;
+	}
+
+	if ( update )
+	{
+		char* copy = (char*)malloc( strlen( assignment ) + 2 );
+		if ( copy )
+		{
+			fn_007364c0( copy, assignment );
+			char* value = copy + ( equals - assignment );
+			*value++ = 0;
+			SetEnvironmentVariableA( copy, remove ? 0 : value );
+			free( copy );
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0074bcd3
