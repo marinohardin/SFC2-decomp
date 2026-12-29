@@ -4,10 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
+
 
 
 
@@ -39,6 +41,13 @@ extern int g_00c81b3c;
 extern unsigned char g_00c81c41[];
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
+
+
+extern wchar_t g_00c802bc[4];
+extern int g_0088eddc;
+extern unsigned short* g_0088ebd0;
+int fn_0074b7b1( unsigned long locale, unsigned long kind, char* out, int count, int page );
+int fn_0074b69e( unsigned long locale, unsigned long kind, wchar_t* out, int count, int page );
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -91,6 +100,63 @@ void fn_0074b140( int value, char** out, unsigned int* left )
 		*end-- = *start;
 		*start++ = ch;
 	} while ( start < end );
+}
+
+// FUNCTION: STARFLEETOP 0x0074b458
+int fn_0074b458( int mode, unsigned long locale, unsigned long kind, void* out )
+{
+	if ( mode == 1 )
+	{
+		char buffer[128];
+		char* text = buffer;
+		int allocated = 0;
+		int count = fn_0074b7b1( locale, kind, buffer, sizeof( buffer ), 0 );
+		if ( !count )
+		{
+			if ( GetLastError() != ERROR_INSUFFICIENT_BUFFER )
+				return -1;
+			count = fn_0074b7b1( locale, kind, 0, 0, 0 );
+			if ( !count )
+				return -1;
+			text = (char*)malloc( count );
+			if ( !text )
+				return -1;
+			allocated = 1;
+			count = fn_0074b7b1( locale, kind, text, count, 0 );
+			if ( !count )
+				goto release;
+		}
+		*(char**)out = (char*)malloc( count );
+		if ( !*(char**)out )
+		{
+			if ( allocated )
+			{
+release:
+				free( text );
+			}
+			return -1;
+		}
+		strncpy( *(char**)out, text, count );
+		if ( allocated )
+			free( text );
+	}
+	else if ( mode == 0 )
+	{
+		if ( !fn_0074b69e( locale, kind, g_00c802bc, 4, 0 ) )
+			return -1;
+		char* result = (char*)out;
+		*result = 0;
+		for ( int index = 0; index < 4; ++index )
+		{
+			unsigned char digit = (unsigned char)g_00c802bc[index];
+			if ( !( g_0088eddc > 1 ? _isctype( digit, 4 ) : g_0088ebd0[digit] & 4 ) )
+				break;
+			*result = (char)( *result * 10 + digit - '0' );
+		}
+	}
+	else
+		return -1;
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0074b5cf
