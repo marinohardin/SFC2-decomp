@@ -175,6 +175,8 @@ twNativeThread::~twNativeThread( void )
 		ExitThread( 0 );
 }
 
+// MATCH-ONLY: the part binding (0x0045a7c2) by a name of its own: named as the class's, this unit would emit a second, larger copy.
+struct fn_0045a7c2_owner { static tCoopThreadPart* fn_0045a7c2( void ); };
 // MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
 // second branch of mGotoThread calls the semaphore helpers and the part binding that the first
 // expands, as in the original; what used that budget is not recovered.
@@ -224,7 +226,7 @@ void twNativeThread::mGotoThread( tNativeThread* thread )
 		LogThreadEvent( "mGotoThread/ReleaseSemaphore: semaphore releasing is:", (long)target->f18 );
 		if( !MyReleaseSemaphore( target->f18 ) )
 		{
-			aCoopThreadPart->mRest();
+			fn_0045a7c2_owner::fn_0045a7c2()->mRest();
 			return;
 		}
 		LogThreadEvent( " post-launch self block, semaphore is ", (long)f18 );
