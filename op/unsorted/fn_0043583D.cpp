@@ -3,8 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define PART_GLOBAL_OBJECT
 #include "unsorted/tChannelGroupManagerPart.h"
 #include "Tiger/twSoundPart.h"
+#include "Tiger/tAudioFile.h"
+#include "Tiger/taudiopriority.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -19,6 +22,10 @@ void* twSoundPart::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
+// HYPOTHESIS: the global tAudioFileInfoPart at 0x00903b70; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435883
+tAudioFileInfoPart g_00903b70;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435899 is not defined in a unit yet.
 void fn_00435899();
 
@@ -32,3 +39,7 @@ void fn_0043588d()
 // FUNCTION: STARFLEETOP 0x004358cc
 // FUNCTION: STARFLEETOP 0x004358c2
 tChannelGroupManagerPart g_00903b40;
+
+// HYPOTHESIS: the global tAudioPriorityManagerPart at 0x00901700; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435901
+tAudioPriorityManagerPart g_00901700;

@@ -3,8 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define PART_GLOBAL_OBJECT
 #include "unsorted/twView3DMgrDLL.h"
-
+#include "Tiger/tsndmgr.h"
 
 
 
@@ -19,6 +20,10 @@ void fn_00435a62()
 {
 	atexit(fn_00435a6e);
 }
+
+// HYPOTHESIS: the global tBasicSoundFileManager at 0x008ff178; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435a97
+tBasicSoundFileManager g_008ff178;
 
 // FUNCTION: STARFLEETOP 0x00435ae0
 // FUNCTION: STARFLEETOP 0x00435ad6

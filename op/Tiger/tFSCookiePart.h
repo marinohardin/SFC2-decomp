@@ -64,6 +64,11 @@ public:
 
 	virtual ~tFSCookiePart( void );
 	virtual void mDeactivate( void );
+	// HYPOTHESIS: the overrides of tPart's pure members; the part is a global (0x00905b00), so
+	// the class is not abstract. Their bodies are not claimed here.
+	virtual iTruth mIsValid( void );
+	virtual iTruth mIsReady( void );
+	virtual void mActivate( void );
 
 	tFileSystemCookieManager<twVolume,twDir,twPath>	fFSCookies;		// +0x0c
 };

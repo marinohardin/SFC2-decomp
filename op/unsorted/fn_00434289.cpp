@@ -1,6 +1,7 @@
 // unsorted/fn_00434289.cpp: functions of the 4 KB page at 0x00434289.
 // Evidence:  page (functions with no unit or class evidence; original file unknown)
 
+#define TNETCONTROL_FN_004342EB
 #include "unsorted/tNetControl.h"
 #include "unsorted/c_tNetControl_8CC4_entry.h"
 #include <vector>
@@ -13,6 +14,10 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/c_004308b2.h"
+#include "unsorted/fn_00430837_owner.h"
+#include "unsorted/fn_00432316_owner.h"
+#include "unsorted/tMetaClientMapPanel.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -47,6 +52,54 @@ void tNetControl::fn_004342ad()
 		field_8CDC += now - field_8CD8;
 		field_8CD8 = 0;
 	}
+}
+
+// HYPOTHESIS: the oldest message of the first queue whose time has come. While a recording plays
+// (the object at 0x0090b670 has 2) the first message's time gives an offset that is added to all.
+// FUNCTION: STARFLEETOP 0x004342eb
+const unsigned char *tNetControl::fn_004342eb( unsigned long *aSize )
+{
+	double now = ( (fn_00432316_owner &)gNetControl ).fn_00432316();
+	c_004308b2 *block = g_008f5b40[0].field_0;
+	while( block )
+	{
+		const unsigned char *data = (const unsigned char *)&( (tMetaClientMapQueue *)block )->fn_0058c2e1();
+		unsigned long size = ( (tMetaClientMapQueue *)block )->fn_005e8efe();
+		// The message's time, copied byte by byte: VC6 turns the loop into two movsd.
+		double time;
+		for( int i = 0; i < sizeof( time ); i++ )
+			( (unsigned char *)&time )[ i ] = data[ i ];
+		// MATCH-ONLY: if( field_8 == 1 ) time += field_C; with its test written out on both paths.
+		// VC6 merges the two again, and the extra use of this gives it ebx instead of block.
+		if( g_0090b670.m00 == 2 )
+		{
+			if( !field_8 )
+			{
+				field_8 = 1;
+				field_C = now - time;
+			}
+			if( field_8 != 1 )
+				goto adjusted;
+			goto adjust;
+		}
+		if( field_8 != 1 )
+			goto adjusted;
+adjust:
+		time += field_C;
+adjusted:
+		if( time > now )
+			block = block->mNext;
+		else
+		{
+			( (fn_00430837_owner *)block )->fn_00430837( &g_008f5b40[0] );
+			if( aSize )
+				*aSize = size;
+			return data;
+		}
+	}
+	if( aSize )
+		*aSize = 0;
+	return 0;
 }
 
 // HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8's and field_C's.

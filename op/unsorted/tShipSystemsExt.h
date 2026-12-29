@@ -12,16 +12,6 @@
 #include "unsorted/tShipSystemManager.h"
 #include "unsorted/tTacticalStoresManager.h"
 
-// HYPOTHESIS: a string; 0x0044d343 assigns one to it. The constructor builds four of them at
-// +0x9c4 with the constructor at 0x00401fe6 and the destructor at 0x005f762d, the game's
-// copies of the string's. The class stays separate so those two addresses keep their own names.
-class c_00401fe6 : public std::string
-{
-public:
-    c_00401fe6();
-    ~c_00401fe6();
-};
-
 // HYPOTHESIS: the ship's shield group (tShieldGroup, whose slot 84 at 0x00440664 returns a
 // float). Its shared header does not build against the current tIndividualShipSystem.h, so
 // this view declares only the slots up to the one 0x00448baa calls.
@@ -287,6 +277,12 @@ public:
     // HYPOTHESIS: damages one phaser (slots 0x3b to 0x49) whose slot 131 accepts param_1 and
     // returns 1, or 0 when there is none. 0x0044c35d calls it.
     char fn_0044d50b( short param_1, char param_2 );
+    // HYPOTHESIS: damages the system the first argument selects (an index into m584, or 0x4a and
+    // up for a group of them) and returns 1 when one took it.
+    char fn_0044c35d( int param_1, short param_2, char param_3 );
+    // HYPOTHESIS: as fn_0044d50b, for two other kinds of weapon; 0x0044c35d calls both.
+    char fn_0044d8fe( char param_1 );
+    char fn_0044dd86( char param_1 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
@@ -394,7 +390,9 @@ public:
     float m9b8;
     char m9bc[5];
     char m9c1;
-    c_00401fe6 m9c4[4];
+    // The constructor builds these with the string's constructor closure at 0x00401fe6 and
+    // destroys them with 0x005f762d; 0x0044d343 assigns to one.
+    std::string m9c4[4];
     char ma04;
     char ma05;
     char ma06;

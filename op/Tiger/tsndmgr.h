@@ -64,6 +64,12 @@ public:
 class tBasicSoundFileManager : public tPart
 {
 	public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+	virtual void mActivate( void );
+#endif
 		tBasicSoundFileManager( void );
 		virtual	~tBasicSoundFileManager( void );
 		GenAbstractBinding( tBasicSoundFileManager );

@@ -15,6 +15,11 @@ class tInitSoundPartInfo;
 class twSoundPart : public tgSoundPart
 {
 public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+#endif
 		void* scalar_deleting_destructor(unsigned char flags);
 					twSoundPart					( void );
 	virtual	unsigned char	mDetermineHardwareCaps	( void );
