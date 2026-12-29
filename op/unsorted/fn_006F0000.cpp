@@ -11,6 +11,7 @@
 #include "unsorted/fn_006eed00_Object.h"
 #include "unsorted/fn_006f0280_object.h"
 #include "unsorted/fn_006f0760_object.h"
+#include "unsorted/fn_006eaa00_object.h"
 #include <string.h>
 #include <vector>
 
@@ -103,6 +104,27 @@ char fn_006f0280_object::fn_006f04c0()
 		}
 		return 0;
 	}
+	return m_0x14;
+}
+
+// Reads an integer of size bytes, without the zero bytes at its front.
+// FUNCTION: STARFLEETOP 0x006f0520
+bool fn_006f0280_object::fn_006f0520( int size, WONAPI::BigInteger& value )
+{
+	if ( !m_0x14 )
+		return false;
+	if ( m_0x00.size() <= m_0x10 )
+		return false;
+	fn_006f0420();
+	while ( size > 0 && fn_006f0420() == 0 )
+	{
+		m_0x10++;
+		size--;
+	}
+	std::basic_string<char> bytes( std::basic_string<char>::_growCalled, size, 0 );
+	for ( int i = 0; i < size; i++ )
+		bytes[i] = fn_006f0370();
+	( (fn_006eaa00_object&)value ).fn_006eaf60( (const fn_006eaa30_string&)bytes );
 	return m_0x14;
 }
 
