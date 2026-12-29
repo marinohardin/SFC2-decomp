@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00754000.cpp
 // Functions: 0x00754045 to 0x00754f9a, 37 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <locale>
+#include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00406540_Iter.h"
+
+// HYPOTHESIS: 0x00754100 installs the messages<char> table at 0x007bd930.
+// FUNCTION: STARFLEETOP 0x00754e43
+template<> inline std::messages<char>::~messages()
+{
+	delete[] _No;
+	delete[] _Yes;
+}
+
+// MATCH-ONLY: emit the ordinary messages destructor at 0x00754e43 in this unit.
+template class std::messages<char>;
