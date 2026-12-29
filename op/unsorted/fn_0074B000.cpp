@@ -3,9 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <windows.h>
+#include <errno.h>
+#include <fcntl.h>
+
 
 extern char** g_00c7ff98;
 int fn_0074b590( const char* first, const char* second, unsigned int length );
+
+
+// The definition in fn_00740000.cpp has a 36-byte stride and the mode bits at +4.
+struct fn_00740ba8_File;
+extern fn_00740ba8_File* g_00c81a20[];
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -37,6 +46,23 @@ void fn_0074b140( int value, char** out, unsigned int* left )
 		*end-- = *start;
 		*start++ = ch;
 	} while ( start < end );
+}
+
+// FUNCTION: STARFLEETOP 0x0074b63d
+int fn_0074b63d( int fd, int mode )
+{
+	unsigned char& flags = ( (unsigned char*)g_00c81a20[fd >> 5] )[36 * ( fd & 31 ) + 4];
+	int old = flags & 0x80;
+	if ( mode == _O_BINARY )
+		flags &= ~0x80;
+	else if ( mode == _O_TEXT )
+		flags |= 0x80;
+	else
+	{
+		errno = EINVAL;
+		return -1;
+	}
+	return old ? _O_TEXT : _O_BINARY;
 }
 
 // FUNCTION: STARFLEETOP 0x0074bcd3
