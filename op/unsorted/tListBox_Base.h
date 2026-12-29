@@ -35,6 +35,9 @@ struct fn_004c6e6d_owner
 	std::map< int, c_tListBox_Base_Colors >::_Imp::_Pairib fn_004c6e6d( const std::map< int, c_tListBox_Base_Colors >::value_type &_V );
 };
 
+#ifdef TLISTBOX_BASE_COLORS_INDEX_DECLARED	// MATCH-ONLY: 0x004c71fc calls the out-of-line copy; with the body in sight VC6 inlines it there
+template<> c_tListBox_Base_Colors &std::map< int, c_tListBox_Base_Colors >::operator[]( const int &_Kv );
+#else
 // The out-of-line copy is emitted by unsorted/fn_004C7597.cpp.
 // FUNCTION: STARFLEETOP 0x004c75cc
 template<> inline c_tListBox_Base_Colors &std::map< int, c_tListBox_Base_Colors >::operator[]( const int &_Kv )
@@ -43,6 +46,7 @@ template<> inline c_tListBox_Base_Colors &std::map< int, c_tListBox_Base_Colors 
 	iterator _P = _Pairib( _Ans.first, _Ans.second ).first;
 	return ( ( *_P ).second );
 }
+#endif
 
 // HYPOTHESIS: draws a run of text clipped to a rectangle (0x005381a3); its arguments are not known.
 void fn_005381a3( int a, tBitmapFontEx *font, int width, int x, int y, int color, int style, int b, unsigned short *text, int length, RECT *clip, int c, int d );

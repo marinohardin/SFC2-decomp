@@ -505,7 +505,8 @@ void fn_004bbb8f()
 }
 
 // HYPOTHESIS: when the player's ship ID is in the player's team list and that ship qualifies,
-// marks it as controlled by the player again.
+// marks it as controlled by the player again. Differs in one instruction: the original loads the
+// manager from edi for 0x004248b5. Using g_008e1060 there too swaps esi and edi everywhere else.
 // FUNCTION: STARFLEETOP 0x004bbbc6
 void fn_004bbbc6()
 {

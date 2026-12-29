@@ -41,6 +41,13 @@ void fn_00919f00_object::fn_004b6642()
 	sprite->mDone();
 }
 
+class tZipInfoMgr;
+extern tZipInfoMgr g_008e0678;
+
+// HYPOTHESIS: the name of the global bitmap is not known.
+// FUNCTION: STARFLEETOP 0x004b665e
+tTexBmpZip g_00919db8 = &g_008e0678;
+
 // FUNCTION: STARFLEETOP 0x004b666e
 tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr )
 {
@@ -65,7 +72,7 @@ extern tScrollText_Base *g_00969088;
 extern tScrollText_Base *g_0096908c;
 extern bool g_b0090e004;
 // The mock interface's bitmap, and whether it is loaded.
-extern tTexBmp g_00919db8;
+// g_00919db8 is defined above.
 extern bool g_b00919fc4;
 // The "Debug" settings NetTraffic, NetTime and MarinesDisplay, negative until they are read.
 extern int g_008533ec;

@@ -41,7 +41,11 @@ char *tStandardTacticalSubState::vfunction4()
 	return "Standard";
 }
 
-// MATCH-ONLY: unclaimed constructor (0x004bc9c7) so the compiler emits the vtable and the deleting destructor.
+// HYPOTHESIS: the global sub-state; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bc9bd
+tStandardTacticalSubState g_0091a1d8;
+
+// FUNCTION: STARFLEETOP 0x004bc9c7
 tStandardTacticalSubState::tStandardTacticalSubState()
 {
 }
