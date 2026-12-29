@@ -622,3 +622,8 @@ address	base symbol	new symbol
 0x006006b3	?fn_006006b3@@YAXXZ	?fn_006006b3@tMessageDialog@@QAEXXZ
 # A member: both callers, 0x005dd92c and 0x005dd991, load their own this into ecx (mov ecx, esi before 0x005dd97e and 0x005dda0a).
 0x005dddd1	?fn_005dddd1@@YAXXZ	?fn_005dddd1@tMetaClientNewsCtlrC@@IAEXXZ
+# Members of the callback's class: 0x00601343 loads its own this into ecx (mov ecx, ebx) before each of the three calls
+# (0x006013f0, 0x00601437, 0x00601467); 0x00601540 is pushed two std::string addresses there.
+0x00601498	?fn_00601498@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?fn_00601498@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+0x00601540	?fn_00601540@@YGXHH@Z	?fn_00601540@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+0x00601557	?fn_00601557@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?fn_00601557@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
