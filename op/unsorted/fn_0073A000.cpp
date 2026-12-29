@@ -38,6 +38,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -142,6 +143,11 @@ void fn_0073b645();
 char* fn_0074578e();
 int WINAPI fn_0069a840( HINSTANCE instance, HINSTANCE previous, char* commandLine, int show );
 __declspec(noreturn) void fn_0073b672( int code );
+
+
+extern tm g_00c7fee8;
+extern int g_0088f7b8[];
+extern int g_0088f7ec[];
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -474,6 +480,59 @@ int fn_0073ac85( char* buffer, unsigned int count, const char* format, ... )
 	else
 		fn_0073c1e1( 0, &stream );
 	va_end( args );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073ad48
+tm* fn_0073ad48( const long* value )
+{
+	long seconds = *value;
+	int leap = 0;
+	fn_0073c023_Data* data = fn_0073c023();
+	if ( seconds < 0 )
+		return 0;
+
+	tm* result;
+	if ( !data->field_40 && !( data->field_40 = (tm*)malloc( sizeof( tm ) ) ) )
+		result = &g_00c7fee8;
+	else
+		result = data->field_40;
+
+	int cycles = seconds / 126230400L;
+	seconds -= cycles * 126230400L;
+	int year = 70 + cycles * 4;
+	if ( seconds >= 31536000L )
+	{
+		++year;
+		seconds -= 31536000L;
+		if ( seconds >= 31536000L )
+		{
+			++year;
+			seconds -= 31536000L;
+			if ( seconds >= 31622400L )
+			{
+				++year;
+				seconds -= 31622400L;
+			}
+			else
+				leap = 1;
+		}
+	}
+	result->tm_year = year;
+	result->tm_yday = seconds / 86400L;
+	seconds -= result->tm_yday * 86400L;
+	const int* days = leap ? g_0088f7b8 : g_0088f7ec;
+	int month = 1;
+	while ( days[month] < result->tm_yday )
+		++month;
+	result->tm_mon = --month;
+	result->tm_mday = result->tm_yday - days[month];
+	result->tm_wday = ( *value / 86400L + 4 ) % 7;
+	result->tm_hour = seconds / 3600L;
+	seconds -= result->tm_hour * 3600L;
+	result->tm_min = seconds / 60;
+	result->tm_sec = seconds - result->tm_min * 60;
+	result->tm_isdst = 0;
 	return result;
 }
 
