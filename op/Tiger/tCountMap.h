@@ -344,11 +344,26 @@ public:
 		return fValues.fMaps[cookie.fCookie & 0xff][cookie];
 	}
 
-	// MATCH-ONLY: mResolve as tPathIterator::mAdd (STARFLEETOP 0x0061f910) has it, searching with
+	// MATCH-ONLY: mResolve as tPathIterator::mAdd (STARFLEETOP 0x0061f910) has it: the form
+	// tPathIterator::mNext has, below, with the throw in a helper of its own, which gives the thrown
+	// string a stack slot beside the end iterator's.
+	// HYPOTHESIS: the helper; its name is not recovered.
+	void fn_0061f910_throw( void )	{ throw "Use of invalid cookie to resolve an item"; }
+	tObjectType &fn_0061f910_mResolve( tCookieType &cookie )
+	{
+		tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	&values = fValues;
+		tMap::iterator it = values.fMaps[cookie.fCookie & 0xff].find( cookie );
+		if ( it.fNode == values.mResolve( cookie ).end().fNode || (*it).fCount == 0 )
+			fn_0061f910_throw();
+		tMap	&map = values.mResolve( cookie );
+		return map[cookie];
+	}
+
+	// MATCH-ONLY: mResolve as tPathIterator::mNext (STARFLEETOP 0x0061fb60) has it, searching with
 	// the out-of-line tCountMap::find and testing the result against the end of the map
 	// tValueCountMap::mResolve picks, which also gives operator[] its map. Why it expands
 	// differently from fn_0061c070_mResolve is not recovered.
-	tObjectType &fn_0061f910_mResolve( tCookieType &cookie )
+	tObjectType &fn_0061fb60_mResolve( tCookieType &cookie )
 	{
 		tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	&values = fValues;	tMap::iterator it = values.fMaps[cookie.fCookie & 0xff].find( cookie );
 		if ( it.fNode == values.mResolve( cookie ).end().fNode || (*it).fCount == 0 )

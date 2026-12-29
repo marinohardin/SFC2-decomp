@@ -488,6 +488,11 @@ tCoopThread*	tCoopThreadPart::mGetBestNextThread( tCoopThread* thread, double ti
 	return result;
 }
 
+// HYPOTHESIS: not exact. The original does not keep native: the switch below calls through
+// current->fUnknown_0c. With that and "current->fUnknown_0c != thread" as the first check, only
+// that check differs: the original holds a second copy of current in eax for it (2 bytes more).
+// Written "fUnknown_1c68->fUnknown_0c", the compiler keeps the member's address on the stack.
+// The harness scores that closer form lower (3.07%), so this one stays.
 // FUNCTION: STARFLEETOP 0x0063fd10
 void	tCoopThreadPart::mDoSleep( double time, tNativeThread* thread )
 {
@@ -524,11 +529,8 @@ void	tCoopThreadPart::mDoSleep( double time, tNativeThread* thread )
 			}
 			else
 				*(double*) &fUnknown_1c70 = fUnknown_1c6c->fUnknown_28;
-
-			if (!sleep)
-				return;
 		}
-		while (!fUnknown_1c6c);
+		while (sleep && !fUnknown_1c6c);
 
 		if (!sleep)
 			return;
@@ -564,13 +566,10 @@ void	tCoopThreadPart::mDoSleep( double time, tNativeThread* thread )
 		}
 		else
 		{
-			tCoopThread*	next = fUnknown_1c6c;
-			double			due = next->fUnknown_28 + next->fUnknown_20;
-
-			if (time < due)
-				next->fUnknown_28 = due;
+			if (time < fUnknown_1c6c->fUnknown_28 + fUnknown_1c6c->fUnknown_20)
+				fUnknown_1c6c->fUnknown_28 = fUnknown_1c6c->fUnknown_28 + fUnknown_1c6c->fUnknown_20;
 			else
-				next->fUnknown_28 = time + next->fUnknown_20;
+				fUnknown_1c6c->fUnknown_28 = time + fUnknown_1c6c->fUnknown_20;
 		}
 
 		native->mGotoThread( fUnknown_1c6c->fUnknown_0c );

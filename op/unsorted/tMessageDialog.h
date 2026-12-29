@@ -46,6 +46,9 @@ class tMessageDialogGlobal : public tMessageDialog
 public:
 	virtual ~tMessageDialogGlobal();
 
+	// HYPOTHESIS: a jump to 0x006009ed that tPanelMgr (0x00608bc7) calls on what 0x00600ab8 returns.
+	void fn_00600bd5();
+
 	// HYPOTHESIS: the class and the parameter types; 0x00601540 calls it on what 0x00600ab8 returns.
 	void fn_00600b4a( const std::string& message, int param_2, char param_3 );
 };

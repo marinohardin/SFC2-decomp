@@ -51,8 +51,17 @@ public:
 };
 
 // The exe's out-of-line instance; unsorted/fn_00620000.cpp emits it.
+// MATCH-ONLY: TSESSION_COPY_MAY_THROW, set by Tiger/tgfsys.cpp alone, adds a throw that is never
+// reached and leaves no code. Once VC6 has compiled this copy it knows that it throws nothing;
+// tFSSession::mDuplicatePath (STARFLEETOP 0x0061ca60) was compiled without that knowledge, though
+// functions before it call the copy too. How the original's file came to that is not recovered.
+#ifdef TSESSION_COPY_MAY_THROW
+#define TSESSION_COPY_THROW	if ( 0 ) throw 0;
+#else
+#define TSESSION_COPY_THROW
+#endif
 // FUNCTION: STARFLEETOP 0x006202e0
-inline tSession::tSession( const tSession &other ) { *this = other; }
+inline tSession::tSession( const tSession &other ) { *this = other; TSESSION_COPY_THROW }
 
 // A cookie with the session it belongs to, 16 bytes: the exe's copy (STARFLEETOP 0x00407c5b) takes
 // both cookies and stores this class's vtable (0x00795840). The original stores the cookie after

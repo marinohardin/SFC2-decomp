@@ -182,12 +182,8 @@ struct fn_0060abb1_vector {
         for (; first != last; ++first)
             first->fn_0060b3b0();
     }
-    // HYPOTHESIS: calls 0x0060b3b0 on every element, then erases them all.
-    void clear()
-    {
-        fn_inline_each(begin(), end());
-        fn_0060abb1(begin(), end());
-    }
+    void clear() { fn_0060abb1(begin(), end()); }
+
     std::allocator<fn_0060b3b0_element> m_allocator;
     fn_0060b3b0_element *m_first;
     fn_0060b3b0_element *m_last;
@@ -274,6 +270,10 @@ public:
 
     void fn_0060a6fd();
     void fn_0060a796();
+#ifdef TPANELMGR_SWITCH_CALLBACK	// MATCH-ONLY: only unsorted/tPanelMgr.cpp sets it; other units keep the class as it was
+    // HYPOTHESIS: the callback vfunction2 registers with the switch.
+    void fn_006093a0(long result);
+#endif
     void fn_006093aa();
     void fn_006094a3();
     void fn_0060907d();
