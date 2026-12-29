@@ -81,6 +81,17 @@ struct fn_0059f0f0_vector
 
 #include "unsorted/fn_0059ed42_elem.h"
 
+#include "unsorted/fn_00565382_Vec.h"
+
+// HYPOTHESIS: push_back for the 0x54-byte updates passed by 0x0059e8bf.
+// MATCH-ONLY: insert for these elements is claimed on fn_0059f0f0_vector.
+// FUNCTION: STARFLEETOP 0x0059f06b
+void fn_00565382_Vec::fn_0059f06b( const nStoredProcedureArguments::tRequestPostMissionTeamUpdate& value )
+{
+	fn_0059f0f0_vector *v = (fn_0059f0f0_vector *)this;
+	v->fn_0059f0f0( v->_Last, 1, (const fn_0059f5fc_elem&)value );
+}
+
 // MATCH-ONLY: the library's destructor of the vector of those elements, written out so that the
 // claim has a line of its own; fn_emit_0059f07c makes this unit emit it.
 // FUNCTION: STARFLEETOP 0x0059f07c
