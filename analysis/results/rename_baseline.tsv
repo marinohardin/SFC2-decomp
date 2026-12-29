@@ -616,3 +616,9 @@ address	base symbol	new symbol
 0x00576027	?fn_00576027@fn_00576027_owner@@QAEXPAPAVtAddNews@nAsyncDatabaseProcedure@@@Z	?fn_00576027@tDataBaseHandler@@QAEXPAPAVtAddNews@nAsyncDatabaseProcedure@@@Z
 0x0057606a	?fn_0057606a@fn_0057606a_owner@@QAEXPAPAVtGetNews@nAsyncDatabaseProcedure@@@Z	?fn_0057606a@tDataBaseHandler@@QAEXPAPAVtGetNews@nAsyncDatabaseProcedure@@@Z
 0x005760ad	?fn_005760ad@fn_005760ad_owner@@QAEXPAPAVtKillNews@nAsyncDatabaseProcedure@@@Z	?fn_005760ad@tDataBaseHandler@@QAEXPAPAVtKillNews@nAsyncDatabaseProcedure@@@Z
+# A member: its only caller 0x005da976 loads its own this into ecx (mov ecx, esi before 0x005dab11).
+0x005dac19	?fn_005dac19@@YG_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005dac19@fn_005da821_owner@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# A member: both constructors (0x006005f0, 0x00600690) and 0x00600857 and 0x00600922 load the dialog into ecx for the call.
+0x006006b3	?fn_006006b3@@YAXXZ	?fn_006006b3@tMessageDialog@@QAEXXZ
+# A member: both callers, 0x005dd92c and 0x005dd991, load their own this into ecx (mov ecx, esi before 0x005dd97e and 0x005dda0a).
+0x005dddd1	?fn_005dddd1@@YAXXZ	?fn_005dddd1@tMetaClientNewsCtlrC@@IAEXXZ

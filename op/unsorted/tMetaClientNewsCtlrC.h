@@ -94,6 +94,7 @@ protected:
 	void fn_005dd61e();
 	void fn_005dd991();
 	void fn_005ddc0c();
+	void fn_005dddd1();
 	void fn_005dddf4( tNewsStory* story );
 	// HYPOTHESIS: a member of this class: 0x005dddf4 calls it on itself with the story's dword at
 	// +0x7c and passes the result on as the text's value.
