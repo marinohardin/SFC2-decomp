@@ -80,24 +80,3 @@ void fn_0074e3fa_use::apply(std::wstreambuf* buffer, bool standard)
 {
 	init(buffer, standard);
 }
-
-// The successful path passes _Closefl (2). The compiler emits the
-// library initializer too. Only _Newfl enters its locale replacement.
-// HYPOTHESIS: the file pointer and close flag follow 0x00404267.
-// FUNCTION: STARFLEETOP 0x0074e49d
-template<> std::wfilebuf* std::basic_filebuf<unsigned short, std::char_traits<unsigned short> >::close()
-{
-	if (_File && !fclose(_File))
-	{
-		_Init(0, _Closefl);
-		return this;
-	}
-	return 0;
-}
-
-// MATCH-ONLY: never called. Without a caller VC6 omits the
-// out-of-line wide close at 0x0074e49d in this unit.
-std::wfilebuf* fn_0074e49d_use(std::wfilebuf& stream)
-{
-	return stream.close();
-}
