@@ -91,6 +91,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004d0a97	tSFCPlayer::vfunction37	unsorted/tSFCPlayer.cpp	structural	64.615	12	0	
 0x004d0f61	tSFCPlayer::vfunction71	unsorted/tSFCPlayer.cpp	structural	97.727	3	0	
+0x004d6c92	FUN_004d6c92	unsorted/tFlashShuttle.cpp	structural	77.222	3	0	
 0x004d9c60	tDisruptorTube::vfunction124	unsorted/tDisruptorTube.cpp	structural	94.286	2	0	
 0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	stack	99.852	2	0	
 0x004df200	tFusionCannon::vfunction133	unsorted/fn_004DF000.cpp	structural	83.875	14	0	
@@ -360,68 +361,43 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00703010	nDatabase::tDatabaseObjectUpdate::StreamOut	Common/Database/DatabaseObjectUpdate.cpp	structural	99.929	3	0	
 0x00703b10	FUN_00703b10	Common/Database/Database.cpp	reference-only	99.872	2	2	evidence: the source names the table's symbol at 0x007064b0, 0x00706890 and the scorer knows it elsewhere
 0x00708140	nDatabase::tFileDatabaseMgr::tDatabaseInfo::StreamIn	Common/Database/FileDatabaseMgr.cpp	structural	22.707	362	0	
-0x0070b080	nDatabase::operator<<	Common/Database/StreamDatabaseStorage.cpp	structural	95.607	19	0	
-0x0070b740	nDatabase::tStreamDatabaseStorage::CreateFileA	Common/Database/StreamDatabaseStorage.cpp	structural	95.078	10	0	
 0x0070e300	FUN_0070e300	unsorted/fn_0070E300.cpp	reference-only	99.938	1	1	
 0x00713de0	FUN_00713de0	unsorted/fn_00713DA0.cpp	registers	99.851	2	0	
 0x00714380	nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID	unsorted/fn_00714380.cpp	structural	0.000	350	0	
 0x00716f00	nSwitch::tAddress::~tAddress	unsorted/nSwitch__tAddress.cpp	reference-only	99.936	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
 0x007187a0	nSwitch::tAsyncProcedure::~tAsyncProcedure	unsorted/nSwitch__tAsyncProcedure.cpp	reference-only	99.959	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
-0x007198a0	FUN_007198a0	unsorted/fn_007197C0.cpp	structural	56.194	59	0	
+0x007198a0	FUN_007198a0	unsorted/fn_007197C0.cpp	reference-only	99.932	1	1	evidence: the source names the table's symbol at 0x00719a70 and the scorer knows it elsewhere
 0x0071a5f0	nSwitch::tAsyncDataHandler::tImpl::~tImpl	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	reference-only	99.975	1	2	unnamed: no symbol yet at 0x00719990
-0x0071afa0	FUN_0071afa0	Switch/AsyncDataHandler.cpp	structural	5.648	312	0	
-0x0071b150	FUN_0071b150	Switch/AsyncDataHandler.cpp	structural	22.350	221	0	
-0x0071b2e0	FUN_0071b2e0	Switch/AsyncDataHandler.cpp	structural	0.806	394	0	
+0x0071afa0	FUN_0071afa0	Switch/AsyncDataHandler.cpp	reference-only	99.962	1	1	evidence: the source names the table's symbol at 0x00719a70 and the scorer knows it elsewhere
+0x0071b2e0	FUN_0071b2e0	Switch/AsyncDataHandler.cpp	reference-only	99.962	1	2	unnamed: no symbol yet at 0x00719990
 0x0071db50	nSwitch::tInterSwitchConnection::~tInterSwitchConnection	unsorted/nSwitch__tInterSwitchConnection.cpp	reference-only	99.904	3	3	
 0x0071ef80	nSwitch::tSwitchDirectory::~tSwitchDirectory	unsorted/nSwitch__tSwitchDirectory.cpp	reference-only	99.962	1	3	evidence: the source names the table's symbol at 0x004296c8, 0x00702d80 and the scorer knows it elsewhere
 0x0071faa0	FUN_0071faa0	Switch/SwitchDirectory.cpp	reference-only	99.974	1	2	evidence: the source names the table's symbol at 0x004296c8, 0x00726e40 and the scorer knows it elsewhere
 0x0071ff00	FUN_0071ff00	Switch/SwitchDirectory.cpp	structural	74.530	158	0	
+0x00720540	FUN_00720540	Switch/SwitchDirectory.cpp	reference-only	99.876	9	10	unnamed: no symbol yet at 0x00714750, 0x00720ee0
 0x00720b30	FUN_00720b30	unsorted/fn_00720000.cpp	reference-only	99.894	3	4	unnamed: no symbol yet at 0x00720ee0
 0x00720d50	FUN_00720d50	unsorted/fn_00720000.cpp	reference-only	99.935	2	2	unnamed: no symbol yet at 0x00722420
 0x00721bd0	FUN_00721bd0	unsorted/fn_00721000.cpp	reference-only	99.965	1	1	
 0x007270e0	nDataStore::tBuffer::~tBuffer	unsorted/nSwitch__tPacket.cpp	reference-only	99.868	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
 0x00727a70	FUN_00727a70	unsorted/fn_00727370.cpp	reference-only	99.545	1	1	
-0x00727a90	nSwitch::tObjectDirectory::tObjectDirectory	unsorted/nSwitch__tObjectDirectory.cpp	structural	82.217	46	0	
+0x00727d20	nSwitch::tObjectDirectory::~tObjectDirectory	unsorted/nSwitch__tObjectDirectory.cpp	reference-only	99.981	1	2	evidence: the source names the table's symbol at 0x004296c8, 0x00702d80 and the scorer knows it elsewhere
 0x00728120	nSwitch::tObjectDirectory::vfunction12_for_tDataHandler	Switch/ObjectDirectory.cpp	structural	57.951	200	0	
 0x00728b90	nSwitch::tObjectDirectory::vfunction27_for_tDataHandler	Switch/ObjectDirectory.cpp	reference-only	99.979	1	3	unnamed: no symbol yet at 0x0072a490
 0x0072c2d0	FUN_0072c2d0	unsorted/fn_0072C000.cpp	reference-only	99.958	1	1	evidence: the source names the table's symbol at 0x0072c420 and the scorer knows it elsewhere
-0x0072f5b0	FUN_0072f5b0	unsorted/fn_0072F000.cpp	structural	88.695	45	0	
-0x0072f7c0	FUN_0072f7c0	unsorted/fn_0072F000.cpp	structural	50.939	266	0	
-0x0072fb10	FUN_0072fb10	unsorted/fn_0072F000.cpp	structural	50.144	79	0	
-0x0072fe80	FUN_0072fe80	unsorted/fn_0072F000.cpp	structural	83.438	17	0	
-0x0072ffb0	FUN_0072ffb0	unsorted/fn_0072F000.cpp	structural	46.727	16	0	
-0x007301b0	FUN_007301b0	unsorted/fn_00730000.cpp	structural	80.130	59	0	
-0x00730370	FUN_00730370	unsorted/fn_00730000.cpp	structural	23.390	274	0	
-0x00730540	FUN_00730540	unsorted/fn_00730000.cpp	structural	35.490	140	0	
-0x00730660	FUN_00730660	unsorted/fn_00730000.cpp	structural	88.623	23	0	
-0x00730c80	FUN_00730c80	unsorted/fn_00730000.cpp	structural	41.089	307	0	
-0x00730f10	FUN_00730f10	unsorted/fn_00730000.cpp	structural	45.007	134	0	
-0x007310b0	FUN_007310b0	unsorted/fn_00731000.cpp	structural	47.349	157	0	
-0x00731450	FUN_00731450	unsorted/fn_00731000.cpp	order	98.387	2	0	
-0x007315d0	FUN_007315d0	unsorted/fn_00731000.cpp	structural	8.714	215	0	
+0x00730370	FUN_00730370	unsorted/fn_00730000.cpp	structural	98.015	4	0	
+0x00730660	FUN_00730660	unsorted/fn_00730000.cpp	structural	94.481	6	0	
+0x007310b0	FUN_007310b0	unsorted/fn_00731000.cpp	structural	84.034	57	0	
 0x00731750	FUN_00731750	unsorted/fn_00731000.cpp	structural	99.104	1	0	
 0x00731a50	FUN_00731a50	unsorted/fn_00731000.cpp	structural	99.478	1	0	
-0x00731c80	FUN_00731c80	unsorted/fn_00731000.cpp	structural	83.590	32	0	
-0x00731d40	FUN_00731d40	unsorted/fn_00731000.cpp	order	98.148	2	0	
-0x00731fe0	FUN_00731fe0	unsorted/fn_00731000.cpp	structural	90.536	7	0	
-0x007323b0	FUN_007323b0	unsorted/fn_00732000.cpp	structural	2.514	228	0	
-0x00732530	FUN_00732530	unsorted/fn_00732000.cpp	structural	98.814	3	0	
-0x007325c0	FUN_007325c0	unsorted/fn_00732000.cpp	structural	97.643	5	0	
+0x00732740	FUN_00732740	unsorted/fn_00732000.cpp	structural	69.415	19	0	
+0x00732830	FUN_00732830	unsorted/fn_00732000.cpp	structural	90.303	16	0	
 0x00732ad0	FUN_00732ad0	unsorted/fn_00732000.cpp	structural	22.105	371	0	
-0x00732d30	FUN_00732d30	unsorted/fn_00732000.cpp	structural	18.140	387	0	
 0x00733250	FUN_00733250	unsorted/fn_00733000.cpp	structural	54.000	12	0	
-0x00733580	FUN_00733580	unsorted/fn_00733000.cpp	structural	41.750	46	0	
-0x00733660	FUN_00733660	unsorted/fn_00733000.cpp	structural	85.361	64	0	
 0x00733b80	FUN_00733b80	unsorted/fn_00733000.cpp	structural	97.753	2	0	
-0x00733ea0	FUN_00733ea0	unsorted/fn_00733000.cpp	structural	50.386	274	0	
+0x00733ea0	FUN_00733ea0	unsorted/fn_00733000.cpp	structural	79.093	101	0	
 0x00734160	FUN_00734160	unsorted/fn_00734000.cpp	structural	99.570	6	0	
-0x00734860	FUN_00734860	unsorted/fn_00734000.cpp	structural	30.083	132	0	
-0x00734990	FUN_00734990	unsorted/fn_00734000.cpp	structural	66.353	19	0	
-0x00734a20	FUN_00734a20	unsorted/fn_00734000.cpp	structural	40.567	253	0	
-0x00734d70	FUN_00734d70	unsorted/fn_00734000.cpp	structural	61.768	41	0	
-0x00734ee0	FUN_00734ee0	unsorted/fn_00734000.cpp	structural	79.847	19	0	
-0x00734fa0	FUN_00734fa0	unsorted/fn_00734000.cpp	structural	98.187	26	0	
-0x00735900	FUN_00735900	unsorted/fn_00735000.cpp	structural	83.419	35	0	
+0x007344b0	FUN_007344b0	unsorted/fn_00734000.cpp	structural	70.592	128	0	
+0x00734a20	FUN_00734a20	unsorted/fn_00734000.cpp	structural	80.124	54	0	
 0x00757310	tFile::mInit	Tiger/tFile.cpp	structural	55.955	188	0	
 0x00757880	tFile::mSearchOpen	Tiger/tFile.cpp	structural	87.261	19	0	
 0x007579f0	tFile::mSearchOpen	Tiger/tFile.cpp	structural	25.977	268	0	
