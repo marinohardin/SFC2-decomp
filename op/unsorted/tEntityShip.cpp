@@ -743,8 +743,8 @@ void tEntityShip::fn_00415b96()
 short ArcTangent(float x, float y);
 long fn_004a6cd1(void *aShip);
 
-// HYPOTHESIS: one difference: the original stores the time at 0x930 through this; the rebuilt code
-// takes the member's address into ecx first (lea), and loads this into ecx for vfunction48 later.
+// HYPOTHESIS: one difference: an extra lea of the member at 0x930 into ecx. A (float) cast around the whole
+// value stored at 0xb0c removes it (401 bytes), but then mov eax, [esi] follows the second fld of the clock.
 // FUNCTION: STARFLEETOP 0x00415e63
 void tEntityShip::vfunction3()
 {
