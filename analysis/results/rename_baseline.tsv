@@ -641,3 +641,6 @@ address	base symbol	new symbol
 # override the base's vfunction1 and vfunction2, so they take its names and types.
 0x00423476	?fn_00423476@tEntityControlShip_Creator@@QAEPAVtEntityControlShip@@PAVtEntity@@@Z	?vfunction1@tEntityControlShip_Creator@@UAEPAXPAX@Z
 0x004234ad	?vfunction3@tEntityControlShip_Creator@@UAEPADXZ	?vfunction2@tEntityControlShip_Creator@@UAEPADXZ
+# A member taking a short first: its only caller 0x00414bfa loads its own this into ecx for the second call (mov ecx, esi before
+# 0x00414c60) and pushes the first argument from a 16-bit load (mov ax, word ptr [eax + 4]; push eax).
+0x00414bab	?fn_00414bab@@YG_NHFH@Z	?fn_00414bab@tEntityShip@@QAE_NFFH@Z

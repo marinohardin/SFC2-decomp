@@ -521,6 +521,9 @@ public:
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
 	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.
 	void fn_00419d71(char aFlag);
+#ifdef tEntityShip_fn_00414bab_member	// MATCH-ONLY: only unsorted/tEntityShip.cpp sets it, since the declaration changes 0x00458b0c
+	bool fn_00414bab(short aCenter, short aAngle, int aSpan);
+#endif
 	void fn_00414bfa(tNetMsg *aMsg);
 	void fn_00414cad(tNetMsg *aMsg);
 	void fn_00414cf5(tNetMsg *aMsg);
