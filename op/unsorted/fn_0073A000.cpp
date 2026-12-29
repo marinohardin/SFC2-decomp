@@ -4,10 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
 
 
 
@@ -32,6 +34,11 @@ void fn_0073b130( int lock );
 
 void fn_0073b191( int lock );
 
+
+void fn_0073a9ef( FILE* stream );
+void fn_0073aa41( FILE* stream );
+int fn_0073cb5b( FILE* stream, const char* format, va_list args );
+
 // FUNCTION: STARFLEETOP 0x0073a3cd
 void fn_0073a3cd( int error )
 {
@@ -39,6 +46,18 @@ void fn_0073a3cd( int error )
 		fn_00745df0();
 	fn_00745e29( error );
 	ExitProcess( 255 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073a644
+int __cdecl fscanf( FILE* stream, const char* format, ... )
+{
+	va_list args;
+	va_start( args, format );
+	fn_0073a9ef( stream );
+	int result = fn_0073cb5b( stream, format, args );
+	fn_0073aa41( stream );
+	va_end( args );
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a6a6
