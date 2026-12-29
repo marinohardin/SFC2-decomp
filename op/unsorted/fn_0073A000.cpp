@@ -3,7 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <windows.h>
 #include <time.h>
+
 
 
 long fn_0073aaa1( tm* value, int local );
@@ -12,6 +14,20 @@ long fn_0073aaa1( tm* value, int local );
 void fn_00736d7c();
 void fn_007460c5();
 extern unsigned char g_00c7ffb0;
+
+
+extern int g_00c7fed4;
+void fn_00745df0();
+void fn_00745e29( int error );
+
+// FUNCTION: STARFLEETOP 0x0073a3cd
+void fn_0073a3cd( int error )
+{
+	if ( g_00c7fed4 == 1 )
+		fn_00745df0();
+	fn_00745e29( error );
+	ExitProcess( 255 );
+}
 
 // FUNCTION: STARFLEETOP 0x0073a9db
 void fn_0073a9db()
