@@ -103,6 +103,16 @@ inline std::vector< fn_0059ed42_elem >::~vector()
 	_First = 0, _Last = 0, _End = 0;
 }
 
+// HYPOTHESIS: push_back for the same elements as the insert at 0x0059f0c0.
+// FUNCTION: STARFLEETOP 0x0059f0af
+template<> inline void std::vector< fn_0059ed42_elem >::push_back( const fn_0059ed42_elem& value )
+{
+	insert( end(), value );
+}
+
+// MATCH-ONLY: make VC6 emit this specialization out of line.
+void (std::vector< fn_0059ed42_elem >::*gEmit0059f0af)( const fn_0059ed42_elem& ) = &std::vector< fn_0059ed42_elem >::push_back;
+
 // The one-element insert (0x0059f0c0) of the same vector is in unsorted/fn_0059ed42_elem.h.
 
 // MATCH-ONLY: these exist only to make this unit emit 0x0059f07c and 0x0059f0c0 out of line; they
