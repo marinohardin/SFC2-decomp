@@ -627,3 +627,8 @@ address	base symbol	new symbol
 0x00601498	?fn_00601498@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?fn_00601498@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
 0x00601540	?fn_00601540@@YGXHH@Z	?fn_00601540@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
 0x00601557	?fn_00601557@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?fn_00601557@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+# The second argument is a float: the only caller, 0x0052ecf4, pushes it from the FPU (push ecx; fstp dword ptr [esp] at 0x0052fc61).
+0x00524577	??0tCommandHelmPatrol@@QAE@HHEPBUtPoint3@@@Z	??0tCommandHelmPatrol@@QAE@HMEPBUtPoint3@@@Z
+# (int, int, tPoint3 by value): the only caller, 0x0052ecf4, copies a 12-byte point to the stack (sub esp, 0xc at 0x0052fd1c)
+# and then pushes two dwords from its message (0x0052fd41, 0x0052fd4a).
+0x0052473d	??0tCommandHelmMoveObject@@QAE@HMMMH@Z	??0tCommandHelmMoveObject@@QAE@HHUtPoint3@@@Z
