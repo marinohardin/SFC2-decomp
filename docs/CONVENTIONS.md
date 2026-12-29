@@ -72,7 +72,7 @@ Most original names are gone, and `fn_0049f46c` tells a reader nothing. A name o
 - **`dc_` is not evidence.** The progress figures do not count it as named, and the symbol table keeps `fn_<address>` in its name column. A class with a `dc_` name is a stand-in to the harness, refused in a lane like any other.
 - **Locals and parameters** (not a `static` inside a function: that has an address and follows the rule for globals) left no trace in the executable, so no original can be confused with them: give them the best readable name. It must not mislead: where the purpose is unclear, use a neutral word (`value`, `count`, `index`). A name that an assertion text or the SDK's source gives is used as it is.
 
-`tools/lint_claims.py` (`own-name`), `tools/symbols.py check` and the rename guard check what a script can: that functions, globals and statics keep their address. A member's offset and a virtual function's slot are for the reviewer to check, and so is whether a name is true.
+`tools/lint_claims.py` (`own-name`), `tools/symbols.py check` and the rename guard check what a script can: that functions, globals and statics keep their address, members their offset and virtual functions their slot. Whether the offset, the slot and the name are true is for the reviewer.
 
 Branches follow §7.1. Commit scopes are the top-level directory or the component: `feat(op/Common): ...`, `fix(harness): ...`, `docs(design): ...`.
 
