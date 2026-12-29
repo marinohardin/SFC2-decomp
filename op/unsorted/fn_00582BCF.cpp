@@ -184,8 +184,8 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 // Claimed in unsorted/fn_0042D000.cpp (0x0042d292).
 template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
 
-// Claimed in unsorted/fn_00583000.cpp (0x005832b9).
-template<> std::vector< fn_0053d60f_arg >::iterator std::vector< fn_0053d60f_arg >::insert( iterator _P, const fn_0053d60f_arg& _X );
+// MATCH-ONLY: the vector's one-element insert, claimed in unsorted/fn_00583000.cpp, by a name of its own: named as the library's, VC6 would emit second copies here.
+struct fn_005832b9_owner { fn_0053d60f_arg* fn_005832b9( fn_0053d60f_arg* _P, const fn_0053d60f_arg& _X ); void push_back( const fn_0053d60f_arg& _X ) { fn_005832b9( ( (std::vector< fn_0053d60f_arg >*)this )->end(), _X ); } };
 
 // The version a mission script is asked for and must answer with.
 extern const float g_007b30dc;
@@ -288,7 +288,7 @@ bool tMissionMatcherCtlrS::fn_00582dfd(std::string path)
 						{
 							fn_00582dfd_record record( *info );
 							( (fn_0053d60f_arg&)record ).field_04 = name;
-							field_1e4.push_back( (const fn_0053d60f_arg&)record );
+							( (fn_005832b9_owner&)field_1e4 ).push_back( (const fn_0053d60f_arg&)record );
 							break;
 						}
 					}
