@@ -22,28 +22,28 @@ std::vector< tTransporterHoldItem >::iterator std::vector< tTransporterHoldItem 
 // FUNCTION: STARFLEETOP 0x00456d49
 void tTransporterSystem::fn_00456d49(int aID, int aCount)
 {
-	int difference = aCount - fn_00456a73(aID);
+	int difference = aCount - dc_HasHoldItem(aID);
 	if (difference > 0)
-		fn_00456d81(aID, difference);
+		dc_AddHoldItems(aID, difference);
 	else if (difference < 0)
-		fn_00456e0d(aID, -difference);
+		dc_RemoveHoldItems(aID, -difference);
 }
 
 // FUNCTION: STARFLEETOP 0x00456e0d
-bool tTransporterSystem::fn_00456e0d(int id, int count)
+bool tTransporterSystem::dc_RemoveHoldItems(int id, int count)
 {
 	bool found = false;
-	std::vector<tTransporterHoldItem>::iterator it = m_c4.begin();
-	while (it != m_c4.end())
+	std::vector<tTransporterHoldItem>::iterator item = m_c4.begin();
+	while (item != m_c4.end())
 	{
-		if (it->m_0c == id)
+		if (item->m_0c == id)
 		{
-			it->m_10 -= count;
-			if (it->m_10 <= 0)
-				it = m_c4.erase(it);
+			item->m_10 -= count;
+			if (item->m_10 <= 0)
+				item = m_c4.erase(item);
 			found = true;
 		}
-		it++;
+		item++;
 		if (found)
 			break;
 	}
@@ -51,7 +51,7 @@ bool tTransporterSystem::fn_00456e0d(int id, int count)
 }
 
 // FUNCTION: STARFLEETOP 0x00456e51
-bool tTransporterSystem::fn_00456e51(tEntityShip *source, tEntityShip *target)
+bool tTransporterSystem::dc_CanTransportBetween(tEntityShip *source, tEntityShip *target)
 {
 	if (!source->vfunction32() && !target->vfunction32() &&
 		g_008e1060.mGetDistanceFromEntities(source, target) <= 59.999f)
@@ -62,7 +62,7 @@ bool tTransporterSystem::fn_00456e51(tEntityShip *source, tEntityShip *target)
 // Says whether the transporters can send to the target now: ready, in reach, and the target
 // seen by the ship's sensors.
 // FUNCTION: STARFLEETOP 0x00456e93
-bool tTransporterSystem::fn_00456e93()
+bool tTransporterSystem::dc_CanTransportToTarget()
 {
 	int sourceID = vfunction37();
 	int targetID = vfunction38();
@@ -86,39 +86,39 @@ bool tTransporterSystem::fn_00456e93()
 		if (sensors)
 			seen = sensors->fn_0043eb5f(targetID);
 	}
-	int state = fn_00456f6d(target, source);
-	if ((state == 0 || state == 1) && fn_00456e51(target, source) && seen)
+	int state = dc_CheckShieldsBetween(target, source);
+	if ((state == 0 || state == 1) && dc_CanTransportBetween(target, source) && seen)
 		return true;
 	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00456f6d
-int tTransporterSystem::fn_00456f6d( tEntityShip *source, tEntityShip *target )
+int tTransporterSystem::dc_CheckShieldsBetween( tEntityShip *source, tEntityShip *target )
 {
 	tShieldSystem *shield;
-	return fn_00456f83( source, target, &shield );
+	return dc_CheckShieldsAndFindTargetShield( source, target, &shield );
 }
 
 // Says whether the shields between the two ships let a transporter through: -1 when the source's
 // shield facing the target is up, 1 when only the target's is, 0 when neither is. Stores the
 // target's shield facing the source.
 // FUNCTION: STARFLEETOP 0x00456f83
-int tTransporterSystem::fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield )
+int tTransporterSystem::dc_CheckShieldsAndFindTargetShield( tEntityShip *source, tEntityShip *target, tShieldSystem **shield )
 {
-	int result = 0;
+	int state = 0;
 	*shield = 0;
 
-	int bits = fn_00454339(g_008e1060.fn_004245e1(source, target));
+	int facingBits = fn_00454339(g_008e1060.fn_004245e1(source, target));
 	int facing = 0;
-	for (; bits; bits >>= 1)
+	for (; facingBits; facingBits >>= 1)
 		facing++;
 	facing--;
 	if (source->fn_004156b8(facing) > 0)
-		result = -1;
+		state = -1;
 
-	bits = fn_00454339(g_008e1060.fn_004245e1(target, source));
+	facingBits = fn_00454339(g_008e1060.fn_004245e1(target, source));
 	facing = 0;
-	for (; bits; bits >>= 1)
+	for (; facingBits; facingBits >>= 1)
 		facing++;
 	facing--;
 
@@ -126,7 +126,7 @@ int tTransporterSystem::fn_00456f83( tEntityShip *source, tEntityShip *target, t
 	if (!shields)
 		return 0;
 	*shield = shields->fn_00441226(facing);
-	if (target->fn_004156b8(facing) && result == 0)
+	if (target->fn_004156b8(facing) && state == 0)
 		return 1;
-	return result;
+	return state;
 }

@@ -2861,19 +2861,19 @@ address	size	symbol	source	modes	decorated
 0x004550e7	488	tTractorSystem::vfunction39(float)	unsorted/tNetMsg_kTractorChangeMessage.cpp	vc6 guest	?vfunction39@tTractorSystem@@UAEXM@Z
 0x004552cf	773	tTractorSystem::fn_004552cf(bool)	unsorted/tNetMsg_kTractorChangeMessage.cpp	vc6 guest	?fn_004552cf@tTractorSystem@@QAEX_N@Z
 0x004555d4	37	tObject_0045565f::tObject_0045565f(int)	unsorted/fn_00455000.cpp	vc6	??0tObject_0045565f@@QAE@H@Z
-0x004555fe	38	tObject_0045565f::fn_004555fe(int)	unsorted/fn_00455000.cpp	vc6 guest	?fn_004555fe@tObject_0045565f@@QAE_NH@Z
-0x00455624	59	tObject_00455897::fn_00455624(int)	unsorted/fn_00455000.cpp	vc6 guest	?fn_00455624@tObject_00455897@@QAEXH@Z
-0x0045565f	75	tObject_0045565f::fn_0045565f()	unsorted/fn_00455000.cpp	vc6 guest	?fn_0045565f@tObject_0045565f@@QAEXXZ
-0x004556aa	324	tObject_0045565f::fn_004556aa(float)	unsorted/fn_00455000.cpp	vc6 guest	?fn_004556aa@tObject_0045565f@@QAEXM@Z
-0x004557ee	169	tObject_004557ee::fn_004557ee(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004557ee@tObject_004557ee@@QAEXH@Z
-0x00455897	77	tObject_00455897::fn_00455897()	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455897@tObject_00455897@@QAEXXZ
-0x004558e4	23	tObject_00455897::fn_004558e4(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004558e4@tObject_00455897@@QAEXH@Z
-0x004558fb	71	tObject_00455897::fn_004558fb(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004558fb@tObject_00455897@@QAEXH@Z
-0x00455942	117	tObject_00455897::fn_00455942(tObject_0045565f *,int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455942@tObject_00455897@@QAEXPAVtObject_0045565f@@H@Z
-0x004559b7	99	tObject_00455897::fn_004559b7(int,int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004559b7@tObject_00455897@@QAEXHH@Z
-0x00455a1a	38	tObject_00455897::fn_00455a1a(int,int,int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455a1a@tObject_00455897@@QAEXHHH@Z
-0x00455a40	25	tObject_00455897::fn_00455a40(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455a40@tObject_00455897@@QAEPAVtObject_0045565f@@H@Z
-0x00455a59	199	tObject_00455897::fn_00455a59()	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455a59@tObject_00455897@@QAEPAVtObject_0045565f@@XZ
+0x004555fe	38	tObject_0045565f::dc_ContainsEntity(int)	unsorted/fn_00455000.cpp	vc6 guest	?fn_004555fe@tObject_0045565f@@QAE_NH@Z
+0x00455624	59	tObject_00455897::dc_EmptyClumpsWithEntity(int)	unsorted/fn_00455000.cpp	vc6 guest	?fn_00455624@tObject_00455897@@QAEXH@Z
+0x0045565f	75	tObject_0045565f::dc_RemoveAllEntities()	unsorted/fn_00455000.cpp	vc6 guest	?fn_0045565f@tObject_0045565f@@QAEXXZ
+0x004556aa	324	tObject_0045565f::dc_ComputeMovement(float)	unsorted/fn_00455000.cpp	vc6 guest	?fn_004556aa@tObject_0045565f@@QAEXM@Z
+0x004557ee	169	tObject_004557ee::dc_AddEntity(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004557ee@tObject_004557ee@@QAEXH@Z
+0x00455897	77	tObject_00455897::dc_DeleteClumps()	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455897@tObject_00455897@@QAEXXZ
+0x004558e4	23	tObject_00455897::dc_EmptyClump(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004558e4@tObject_00455897@@QAEXH@Z
+0x004558fb	71	tObject_00455897::dc_CreateClumpForEntity(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004558fb@tObject_00455897@@QAEXH@Z
+0x00455942	117	tObject_00455897::dc_AddTractorLinkedEntities(tObject_0045565f *,int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455942@tObject_00455897@@QAEXPAVtObject_0045565f@@H@Z
+0x004559b7	99	tObject_00455897::dc_MergeClumps(int,int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_004559b7@tObject_00455897@@QAEXHH@Z
+0x00455a1a	38	tObject_00455897::dc_SplitClump(int,int,int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455a1a@tObject_00455897@@QAEXHHH@Z
+0x00455a40	25	tObject_00455897::dc_GetClump(int)	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455a40@tObject_00455897@@QAEPAVtObject_0045565f@@H@Z
+0x00455a59	199	tObject_00455897::dc_GetEmptyClump()	Source/shipsys/tractor.cpp	vc6 guest	?fn_00455a59@tObject_00455897@@QAEPAVtObject_0045565f@@XZ
 0x00455b58	422	tTransporterSystem::tTransporterSystem(int,int,fn_004364b6_param3*,int)	unsorted/tTransporterSystem.cpp	vc6	??0tTransporterSystem@@QAE@HHPAUfn_004364b6_param3@@H@Z
 0x00455cfe	28	tTransporterSystem::`scalar deleting destructor'	unsorted/tTransporterSystem.cpp	vc6	??_GtTransporterSystem@@UAEPAXI@Z
 0x00455d1a	146	tTransporterSystem::~tTransporterSystem()	unsorted/tTransporterSystem.cpp	vc6	??1tTransporterSystem@@UAE@XZ
@@ -2889,16 +2889,16 @@ address	size	symbol	source	modes	decorated
 0x00456213	7	fn_00456213_owner::fn_00456213()	unsorted/fn_00456000.cpp	vc6 guest	?fn_00456213@fn_00456213_owner@@QAEDXZ
 0x0045621a	92	tTransporterSystem::fn_0045621a(int)	unsorted/fn_00456000.cpp	vc6 guest	?fn_0045621a@tTransporterSystem@@QAEHH@Z
 0x00456276	2044	tTransporterSystem::fn_00456276()	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456276@tTransporterSystem@@QAEXXZ
-0x00456a73	50	tTransporterSystem::fn_00456a73(int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456a73@tTransporterSystem@@QAEHH@Z
+0x00456a73	50	tTransporterSystem::dc_HasHoldItem(int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456a73@tTransporterSystem@@QAEHH@Z
 0x00456aa5	427	tTransporterSystem::fn_00456aa5(int,tEntityShip *,tEntityShip *)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456aa5@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z
 0x00456c50	249	tTransporterSystem::fn_00456c50(int,tEntityShip *,tEntityShip *)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456c50@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z
 0x00456d49	56	tTransporterSystem::fn_00456d49(int,int)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456d49@tTransporterSystem@@QAEXHH@Z
-0x00456d81	140	tTransporterSystem::fn_00456d81(int,int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456d81@tTransporterSystem@@QAEXHH@Z
-0x00456e0d	68	tTransporterSystem::fn_00456e0d(int,int)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456e0d@tTransporterSystem@@QAE_NHH@Z
-0x00456e51	66	tTransporterSystem::fn_00456e51(tEntityShip *,tEntityShip *)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456e51@tTransporterSystem@@QAE_NPAVtEntityShip@@0@Z
-0x00456e93	218	tTransporterSystem::fn_00456e93()	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456e93@tTransporterSystem@@QAE_NXZ
-0x00456f6d	22	tTransporterSystem::fn_00456f6d(tEntityShip *,tEntityShip *)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456f6d@tTransporterSystem@@QAEHPAVtEntityShip@@0@Z
-0x00456f83	163	tTransporterSystem::fn_00456f83(tEntityShip *,tEntityShip *,tShieldSystem **)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456f83@tTransporterSystem@@QAEHPAVtEntityShip@@0PAPAVtShieldSystem@@@Z
+0x00456d81	140	tTransporterSystem::dc_AddHoldItems(int,int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456d81@tTransporterSystem@@QAEXHH@Z
+0x00456e0d	68	tTransporterSystem::dc_RemoveHoldItems(int,int)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456e0d@tTransporterSystem@@QAE_NHH@Z
+0x00456e51	66	tTransporterSystem::dc_CanTransportBetween(tEntityShip *,tEntityShip *)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456e51@tTransporterSystem@@QAE_NPAVtEntityShip@@0@Z
+0x00456e93	218	tTransporterSystem::dc_CanTransportToTarget()	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456e93@tTransporterSystem@@QAE_NXZ
+0x00456f6d	22	tTransporterSystem::dc_CheckShieldsBetween(tEntityShip *,tEntityShip *)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456f6d@tTransporterSystem@@QAEHPAVtEntityShip@@0@Z
+0x00456f83	163	tTransporterSystem::dc_CheckShieldsAndFindTargetShield(tEntityShip *,tEntityShip *,tShieldSystem **)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456f83@tTransporterSystem@@QAEHPAVtEntityShip@@0PAPAVtShieldSystem@@@Z
 0x00457026	503	tTransporterSystem::fn_00457026(struct tPoint3)	unsorted/tTransporterSystem_00457026.cpp	vc6 guest	?fn_00457026@tTransporterSystem@@QAEXUtPoint3@@@Z
 0x0045721e	80	std::vector<tTransporterHoldItem>::erase(iterator)	unsorted/tTransporterSystem_00457026.cpp	vc6	?erase@?$vector@UtTransporterHoldItem@@V?$allocator@UtTransporterHoldItem@@@std@@@std@@QAEPAUtTransporterHoldItem@@PAU3@@Z
 0x004572b0	16	g_0090b600 (dynamic initializer)	unsorted/fn_004572B0.cpp	vc6	
@@ -6434,12 +6434,12 @@ address	size	symbol	source	modes	decorated
 0x004e39c1	268	tPhaserBank::fn_004e39c1()	unsorted/tPhaserBank.cpp	vc6 guest	?fn_004e39c1@tPhaserBank@@QAEXXZ
 0x004e3acd	113	tPhaserBank::vfunction133()	unsorted/tPhaserBank.cpp	vc6 guest	?vfunction133@tPhaserBank@@UAEHXZ
 0x004e3b3e	205	tPhaserBank::fn_004e3b3e(float)	unsorted/tNetMsg_kCreateDirect.cpp	vc6 guest	?fn_004e3b3e@tPhaserBank@@QAEXM@Z
-0x004e3c0b	81	tPhaserBank::fn_004e3c0b(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3c0b@tPhaserBank@@QAEHHH@Z
-0x004e3c5c	78	tPhaserBank::fn_004e3c5c(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3c5c@tPhaserBank@@QAEHHH@Z
-0x004e3caa	81	tPhaserBank::fn_004e3caa(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3caa@tPhaserBank@@QAEHHH@Z
-0x004e3cfb	81	tPhaserBank::fn_004e3cfb(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3cfb@tPhaserBank@@QAEHHH@Z
-0x004e3d4c	78	tPhaserBank::fn_004e3d4c(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3d4c@tPhaserBank@@QAEHHH@Z
-0x004e3d9a	22	tPhaserBank::fn_004e3d9a()	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3d9a@tPhaserBank@@QAE_NXZ
+0x004e3c0b	81	tPhaserBank::dc_GetPhaser1Damage(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3c0b@tPhaserBank@@QAEHHH@Z
+0x004e3c5c	78	tPhaserBank::dc_GetPhaser2Damage(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3c5c@tPhaserBank@@QAEHHH@Z
+0x004e3caa	81	tPhaserBank::dc_GetPhaser3Damage(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3caa@tPhaserBank@@QAEHHH@Z
+0x004e3cfb	81	tPhaserBank::dc_GetPhaser4Damage(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3cfb@tPhaserBank@@QAEHHH@Z
+0x004e3d4c	78	tPhaserBank::dc_GetPhaserG2Damage(int,int)	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3d4c@tPhaserBank@@QAEHHH@Z
+0x004e3d9a	22	tPhaserBank::dc_IsPhaserG()	unsorted/tPhaserBank_004E3C0B.cpp	vc6 guest	?fn_004e3d9a@tPhaserBank@@QAE_NXZ
 0x004e3dba	10	g_HeavyPhaser_Creator (dynamic initializer)	unsorted/tPhaserBank_004E3C0B.cpp	vc6	
 0x004e3dc4	12	g_HeavyPhaser_Creator (atexit registration)	unsorted/tPhaserBank_004E3C0B.cpp	vc6	
 0x004e3dda	18	tHeavyPhaser_Creator::tHeavyPhaser_Creator()	unsorted/tHeavyPhaser_Creator.cpp	vc6	??0tHeavyPhaser_Creator@@QAE@XZ

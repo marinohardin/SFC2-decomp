@@ -106,7 +106,7 @@ void tSecurityOfficerSystem::vfunction39(float param_1)
             if (transporter)
             {
                 transporter->field_80 = ((tEntity*)field_d4)->fID;
-                if (transporter->fn_00456e93() && marines->fn_004380e2(true) > 0)
+                if (transporter->dc_CanTransportToTarget() && marines->fn_004380e2(true) > 0)
                 {
                     for (int i = 0; i < field_d0; ++i)
                     {

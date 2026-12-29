@@ -10,7 +10,7 @@
 class tObject_004557ee
 {
 public:
-	void fn_004557ee(int aID);
+	void dc_AddEntity(int aID);
 
 	int *field_0x0;
 	int field_0x4;
@@ -19,7 +19,7 @@ public:
 };
 
 // FUNCTION: STARFLEETOP 0x004557ee
-void tObject_004557ee::fn_004557ee(int aID)
+void tObject_004557ee::dc_AddEntity(int aID)
 {
 	tPhysicalEntity *entity = gObject_008e1060.fn_004249d3(aID);
 	if (entity && entity->field_0x194 != field_0xc)
@@ -88,7 +88,7 @@ void tObject_004557ee::fn_004557ee(int aID)
 
 
 // FUNCTION: STARFLEETOP 0x00455897
-void tObject_00455897::fn_00455897()
+void tObject_00455897::dc_DeleteClumps()
 {
 	if (field_0x0)
 	{
@@ -107,42 +107,42 @@ void tObject_00455897::fn_00455897()
 }
 
 // FUNCTION: STARFLEETOP 0x004558e4
-void tObject_00455897::fn_004558e4(int aID)
+void tObject_00455897::dc_EmptyClump(int aClump)
 {
-	tObject_0045565f *item = fn_00455a40(aID);
-	if (item)
-		item->fn_0045565f();
+	tObject_0045565f *clump = dc_GetClump(aClump);
+	if (clump)
+		clump->dc_RemoveAllEntities();
 }
 
 // FUNCTION: STARFLEETOP 0x004558fb
-void tObject_00455897::fn_004558fb(int aID)
+void tObject_00455897::dc_CreateClumpForEntity(int aID)
 {
 	tPhysicalEntity *entity = gObject_008e1060.fn_004249d3(aID);
 	if (entity && entity->field_0x194 == -1 && (entity->field_0x10c != 0 || entity->field_0x110))
 	{
-		tObject_0045565f *item = fn_00455a59();
-		fn_00455942(item, aID);
+		tObject_0045565f *clump = dc_GetEmptyClump();
+		dc_AddTractorLinkedEntities(clump, aID);
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x00455942
-void tObject_00455897::fn_00455942(tObject_0045565f *aItem, int aID)
+void tObject_00455897::dc_AddTractorLinkedEntities(tObject_0045565f *aClump, int aID)
 {
 	tPhysicalEntity *entity = gObject_008e1060.fn_004249d3(aID);
 	if (entity && entity->field_0x194 == -1)
 	{
-		((tObject_004557ee *)aItem)->fn_004557ee(aID);
+		((tObject_004557ee *)aClump)->dc_AddEntity(aID);
 		int count = entity->field_0x10c;
 		int *ids = entity->field_0x100;
 		for (int i = 0; i < count; i++)
-			fn_00455942(aItem, ids[i]);
+			dc_AddTractorLinkedEntities(aClump, ids[i]);
 		if (entity->field_0x110)
-			fn_00455942(aItem, entity->field_0x104);
+			dc_AddTractorLinkedEntities(aClump, entity->field_0x104);
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x004559b7
-void tObject_00455897::fn_004559b7(int aID1, int aID2)
+void tObject_00455897::dc_MergeClumps(int aID1, int aID2)
 {
 	tPhysicalEntity *entity1 = gObject_008e1060.fn_004249d3(aID1);
 	if (entity1)
@@ -151,40 +151,40 @@ void tObject_00455897::fn_004559b7(int aID1, int aID2)
 		if (entity2)
 		{
 			if (entity1->field_0x194 != -1)
-				fn_004558e4(entity1->field_0x194);
+				dc_EmptyClump(entity1->field_0x194);
 			if (entity2->field_0x194 != -1)
-				fn_004558e4(entity2->field_0x194);
-			fn_004558fb(aID1);
+				dc_EmptyClump(entity2->field_0x194);
+			dc_CreateClumpForEntity(aID1);
 		}
 	}
 }
 
 // HYPOTHESIS: the third argument is never read (ret 0xc).
 // FUNCTION: STARFLEETOP 0x00455a1a
-void tObject_00455897::fn_00455a1a(int aID1, int aID2, int aUnused)
+void tObject_00455897::dc_SplitClump(int aID1, int aID2, int aUnused)
 {
-	fn_00455624(aID1);
-	fn_004558fb(aID1);
-	fn_004558fb(aID2);
+	dc_EmptyClumpsWithEntity(aID1);
+	dc_CreateClumpForEntity(aID1);
+	dc_CreateClumpForEntity(aID2);
 }
 
 // FUNCTION: STARFLEETOP 0x00455a40
-tObject_0045565f *tObject_00455897::fn_00455a40(int aID)
+tObject_0045565f *tObject_00455897::dc_GetClump(int aIndex)
 {
-	if (aID < field_0x4 && aID >= 0)
-		return field_0x0[aID];
+	if (aIndex < field_0x4 && aIndex >= 0)
+		return field_0x0[aIndex];
 	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00455a59
-tObject_0045565f *tObject_00455897::fn_00455a59()
+tObject_0045565f *tObject_00455897::dc_GetEmptyClump()
 {
 	for (int i = 0; i < field_0x4; i++)
 	{
 		if (field_0x0[i]->field_0x4 == 0)
 			return field_0x0[i];
 	}
-	int count = 0;
+	int firstNew = 0;
 	if (field_0x4 == 0)
 	{
 		field_0x0 = (tObject_0045565f **)tMemoryPart::Search_tMemoryPart()->mAllocate(16 * 4, 1388, __FILE__);
@@ -194,11 +194,11 @@ tObject_0045565f *tObject_00455897::fn_00455a59()
 	}
 	else
 	{
-		count = field_0x4;
+		firstNew = field_0x4;
 		field_0x4 += 16;
 		field_0x0 = (tObject_0045565f **)tMemoryPart::Search_tMemoryPart()->vfunction8(field_0x0, field_0x4 * 4);
-		for (int j = count; j < field_0x4; j++)
+		for (int j = firstNew; j < field_0x4; j++)
 			field_0x0[j] = new tObject_0045565f(j);
 	}
-	return field_0x0[count];
+	return field_0x0[firstNew];
 }

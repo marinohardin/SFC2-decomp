@@ -55,11 +55,11 @@ extern float g_007a7fbc;
 
 // HYPOTHESIS: byte tables in the original's data, one row of per-range values for each of
 // six columns, read by 0x004e25c0 for each phaser type; 0x00856abc serves two types.
-extern unsigned char g_008569fc[6][11];
-extern unsigned char g_00856a6c[6][8];
-extern unsigned char g_00856abc[6][6];
-extern unsigned char g_00856af8[6][13];
-extern unsigned char g_00856b7c[6][8];
+extern unsigned char dc_g_phaser1Damage[6][11];	// 0x008569fc
+extern unsigned char dc_g_phaser2Damage[6][8];	// 0x00856a6c
+extern unsigned char dc_g_phaser3Damage[6][6];	// 0x00856abc
+extern unsigned char dc_g_phaser4Damage[6][13];	// 0x00856af8
+extern unsigned char dc_g_phaserG2Damage[6][8];	// 0x00856b7c
 // HYPOTHESIS: a float constant 0x004e25c0 scales its sum by.
 extern float g_0079bc20;
 // HYPOTHESIS: a float constant 0x004e28fc compares each recovery timer with; below it a
@@ -67,11 +67,11 @@ extern float g_0079bc20;
 
 // HYPOTHESIS: per-type tables in the original's data, passed with their entry count; read
 // as floats, since 0x004e2aaa loads their first entries with fld.
-extern const float g_00856a40[];
-extern const float g_00856a9c[];
-extern const float g_00856ae0[];
-extern const float g_00856b48[];
-extern const float g_00856bac[];
+extern const float dc_g_phaser1Ranges[];	// 0x00856a40
+extern const float dc_g_phaser2Ranges[];	// 0x00856a9c
+extern const float dc_g_phaser3Ranges[];	// 0x00856ae0
+extern const float dc_g_phaser4Ranges[];	// 0x00856b48
+extern const float dc_g_phaserG2Ranges[];	// 0x00856bac
 
 // FUNCTION: STARFLEETOP 0x004e1e8f
 tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
@@ -363,7 +363,7 @@ void tPhaserBank::vfunction80()
             field_470[i] = g_007a7fb8;
             break;
         }
-        if (fn_004e3d9a())
+        if (dc_IsPhaserG())
             r = g_007a7fb4;
     }
 }
@@ -389,29 +389,29 @@ float tPhaserBank::vfunction114(unsigned char param_1, int param_2, int param_3)
         {
         case 8:
             if (param_1 <11)
-                sum += g_008569fc[col][row];
+                sum += dc_g_phaser1Damage[col][row];
             break;
         case 9:
             if (param_1 <8)
-                sum += g_00856a6c[col][row];
+                sum += dc_g_phaser2Damage[col][row];
             break;
         case 10:
             if (param_1 <6)
-                sum += g_00856abc[col][row];
+                sum += dc_g_phaser3Damage[col][row];
             break;
         case 11:
             if (param_1 <13)
-                sum += g_00856af8[col][row];
+                sum += dc_g_phaser4Damage[col][row];
             break;
         case 12:
             if (param_1 <6)
-                sum += g_00856abc[col][row] * 4;
+                sum += dc_g_phaser3Damage[col][row] * 4;
             if (!vfunction134())
                 sum = 0.0f;
             break;
         case 13:
             if (param_1 <8)
-                sum += g_00856b7c[col][row] * 4;
+                sum += dc_g_phaserG2Damage[col][row] * 4;
             if (!vfunction134())
                 sum = 0.0f;
             break;
@@ -428,21 +428,21 @@ float tPhaserBank::vfunction116(unsigned char param_1)
     switch (fWeaponType)
     {
     case 8:
-        return g_008569fc[5][param_1];
+        return dc_g_phaser1Damage[5][param_1];
     case 9:
-        return g_00856a6c[5][param_1];
+        return dc_g_phaser2Damage[5][param_1];
     case 10:
-        return g_00856abc[5][param_1];
+        return dc_g_phaser3Damage[5][param_1];
     case 11:
-        return g_00856af8[5][param_1];
+        return dc_g_phaser4Damage[5][param_1];
     case 12:
         if (!vfunction134())
             return 0.0f;
-        return g_00856abc[5][param_1] * 4;
+        return dc_g_phaser3Damage[5][param_1] * 4;
     case 13:
         if (!vfunction134())
             return 0.0f;
-        return g_00856b7c[5][param_1] * 4;
+        return dc_g_phaserG2Damage[5][param_1] * 4;
     }
     return 0.0f;
 }
@@ -455,21 +455,21 @@ float tPhaserBank::vfunction118(unsigned char param_1)
     switch (fWeaponType)
     {
     case 8:
-        return g_008569fc[0][param_1];
+        return dc_g_phaser1Damage[0][param_1];
     case 9:
-        return g_00856a6c[0][param_1];
+        return dc_g_phaser2Damage[0][param_1];
     case 10:
-        return g_00856abc[0][param_1];
+        return dc_g_phaser3Damage[0][param_1];
     case 11:
-        return g_00856af8[0][param_1];
+        return dc_g_phaser4Damage[0][param_1];
     case 12:
         if (!vfunction134())
             return 0.0f;
-        return g_00856abc[0][param_1] * 4;
+        return dc_g_phaser3Damage[0][param_1] * 4;
     case 13:
         if (!vfunction134())
             return 0.0f;
-        return g_00856b7c[5][param_1] * 4;
+        return dc_g_phaserG2Damage[5][param_1] * 4;
     }
     return 0.0f;
 }
@@ -483,22 +483,22 @@ void tPhaserBank::fn_004e2895()
     switch (fWeaponType)
     {
     case 8:
-        field_148.fn_004d6f22(g_00856a40, 11);
+        field_148.fn_004d6f22(dc_g_phaser1Ranges, 11);
         break;
     case 9:
-        field_148.fn_004d6f22(g_00856a9c, 8);
+        field_148.fn_004d6f22(dc_g_phaser2Ranges, 8);
         break;
     case 10:
-        field_148.fn_004d6f22(g_00856ae0, 6);
+        field_148.fn_004d6f22(dc_g_phaser3Ranges, 6);
         break;
     case 11:
-        field_148.fn_004d6f22(g_00856b48, 13);
+        field_148.fn_004d6f22(dc_g_phaser4Ranges, 13);
         break;
     case 12:
-        field_148.fn_004d6f22(g_00856ae0, 6);
+        field_148.fn_004d6f22(dc_g_phaser3Ranges, 6);
         break;
     case 13:
-        field_148.fn_004d6f22(g_00856bac, 8);
+        field_148.fn_004d6f22(dc_g_phaserG2Ranges, 8);
         break;
     }
 }
@@ -539,7 +539,7 @@ int tPhaserBank::vfunction136(char param_1)
             result = (status >= 0) + 1;
             break;
         }
-        if (fn_004e3d9a())
+        if (dc_IsPhaserG())
         {
             int j = 0;
             int n = vfunction106();
@@ -597,17 +597,17 @@ float tPhaserBank::fn_004e2aaa(int param_1, char param_2)
         switch (field_0c)
         {
         case 44:
-            return g_00856a40[0];
+            return dc_g_phaser1Ranges[0];
         case 45:
-            return g_00856a9c[0];
+            return dc_g_phaser2Ranges[0];
         case 46:
-            return g_00856ae0[0];
+            return dc_g_phaser3Ranges[0];
         case 47:
-            return g_00856ae0[0];
+            return dc_g_phaser3Ranges[0];
         case 48:
-            return g_00856ae0[0];
+            return dc_g_phaser3Ranges[0];
         case 49:
-            return g_00856b48[0];
+            return dc_g_phaser4Ranges[0];
         }
     }
     else
@@ -615,20 +615,20 @@ float tPhaserBank::fn_004e2aaa(int param_1, char param_2)
         switch (field_0c)
         {
         case 44:
-            return g_00856a40[0];
+            return dc_g_phaser1Ranges[0];
         case 45:
-            return g_00856a9c[0];
+            return dc_g_phaser2Ranges[0];
         case 46:
-            return g_00856ae0[1];
+            return dc_g_phaser3Ranges[1];
         case 47:
-            return g_00856ae0[1];
+            return dc_g_phaser3Ranges[1];
         case 48:
-            return g_00856ae0[1];
+            return dc_g_phaser3Ranges[1];
         case 49:
-            return g_00856b48[0];
+            return dc_g_phaser4Ranges[0];
         }
     }
-    return g_00856a40[0];
+    return dc_g_phaser1Ranges[0];
 }
 
 // FUNCTION: STARFLEETOP 0x004e2b02
@@ -653,7 +653,7 @@ void tPhaserBank::vfunction39(float param_1)
                 if (field_470[i] < 0.0f)
                     field_470[i] = 0.0f;
             }
-            if (fn_004e3d9a())
+            if (dc_IsPhaserG())
             {
                 for (int j = 0; j < 4; j++)
                 {
@@ -664,7 +664,7 @@ void tPhaserBank::vfunction39(float param_1)
             }
         }
     }
-    if (fn_004e3d9a())
+    if (dc_IsPhaserG())
         fn_004e39c1();
     else
         fn_004e340e();
@@ -739,7 +739,7 @@ void tPhaserBank::fn_004e2cfb(int param_1)
                 if ((kind != 15 && kind != 16 && kind != 21 && kind != 22 && kind != 18 && kind != 40 && kind != 5)
                     || (ship != 0 && ship->fn_00419c87()))
                 {
-                    if (fn_004e3d9a())
+                    if (dc_IsPhaserG())
                     {
                         int i = 0;
                         int count = vfunction106();
@@ -865,7 +865,7 @@ void tPhaserBank::fn_004e301e()
                         if (range < fn_004e2aaa(left,
                                 type == 0 || type == 1 || type == 2 || type == 3 || type == 4 || type == 5))
                         {
-                            if (fn_004e3d9a())
+                            if (dc_IsPhaserG())
                             {
                                 int i = 0;
                                 int banks = vfunction106();

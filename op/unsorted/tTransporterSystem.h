@@ -54,24 +54,24 @@ public:
 	int fn_0045621a( int count );
 	// HYPOTHESIS: 0x00456a73 to 0x00456f83 are members of this class too: 0x00456aa5 and
 	// 0x00456c50 call each other's neighbours with this unchanged.
-	int fn_00456a73(int aID);
+	int dc_HasHoldItem(int aID);
 	// Sends the transported units: from a ship to another, and from the bay when the first
 	// cannot. HYPOTHESIS: the names of the parameters.
 	bool fn_00456aa5( int id, tEntityShip *source, tEntityShip *target );
 	bool fn_00456c50( int id, tEntityShip *source, tEntityShip *target );
-	// HYPOTHESIS: the parameters, as fn_00456d81's: 0x0045604d passes 2 (the engineers, as in
+	// HYPOTHESIS: the parameters, as dc_AddHoldItems's: 0x0045604d passes 2 (the engineers, as in
 	// 0x00456aa5) and the engineering officer's count at +0xb0.
 	void fn_00456d49(int aID, int aCount);
-	void fn_00456d81(int aID, int aCount);
-	bool fn_00456e0d( int id, int count );
-	bool fn_00456e51( tEntityShip *source, tEntityShip *target );
+	void dc_AddHoldItems(int aID, int aCount);
+	bool dc_RemoveHoldItems( int id, int count );
+	bool dc_CanTransportBetween( tEntityShip *source, tEntityShip *target );
 	// HYPOTHESIS: a member of this class: 0x0051842c calls it on the ship's
 	// transporters, with no argument, and sends the units only when it returns true.
-	bool fn_00456e93();
-	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does fn_00456f83's.
-	int fn_00456f6d( tEntityShip *source, tEntityShip *target );
+	bool dc_CanTransportToTarget();
+	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does dc_CheckShieldsAndFindTargetShield's.
+	int dc_CheckShieldsBetween( tEntityShip *source, tEntityShip *target );
 	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
-	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
+	int dc_CheckShieldsAndFindTargetShield( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
 	// HYPOTHESIS: a member of this class: tAITBombOfficer's 0x0051b5cc calls it on the ship's
 	// transporters with a point. The symbol table's name for the address is a destructor's.
 	void fn_00457026( struct tPoint3 aPoint );

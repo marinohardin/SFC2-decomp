@@ -185,7 +185,7 @@ void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float
 // FUNCTION: STARFLEETOP 0x00417b2a
 void tEntityShip::vfunction72(tPoint3 *param_1, float param_2)
 {
-	tObject_0045565f *item = g_0090be5c->fn_00455a40(field_0x194);
+	tObject_0045565f *item = g_0090be5c->dc_GetClump(field_0x194);
 	if (item)
 		*param_1 = item->field_0x10;
 }
@@ -319,7 +319,7 @@ void tEntityShip::fn_00417ee8(int aKind, tID aTargetID, int aCount, tID aOtherID
 			tTransporterSystem *otherTransporters = ((tObject_0042496f_member *)other->field_ad4)->vfunction88();
 			if (targetTransporters)
 			{
-				targetTransporters->fn_00456d81(aCount, 1);
+				targetTransporters->dc_AddHoldItems(aCount, 1);
 				target->fn_004102d9(0x10000, aCount, fID, other->fID, 0);
 			}
 		}

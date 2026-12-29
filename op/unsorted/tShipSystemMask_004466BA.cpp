@@ -145,7 +145,7 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 			((tStoresState *) field_0xe8)->fn_004525bb();
 			for (int i = 0; i < 29; i++)
 			{
-				int count = transporters->fn_00456a73(i);
+				int count = transporters->dc_HasHoldItem(i);
 				if (count > 0)
 				{
 					tTransporterHoldItem item;
@@ -306,7 +306,7 @@ void tShipSystemMask::fn_00446d3d(tObject_0042496f *ship)
 			for (std::vector<tTransporterHoldItem>::iterator it = ((tStoresState *) field_0xe8)->mfc.begin(); it != ((tStoresState *) field_0xe8)->mfc.end(); it++)
 			{
 				for (int i = 0; i < it->m_10; i++)
-					transporters->fn_00456d81(it->m_0c, 1);
+					transporters->dc_AddHoldItems(it->m_0c, 1);
 			}
 		}
 	}

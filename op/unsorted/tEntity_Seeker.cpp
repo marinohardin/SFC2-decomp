@@ -630,7 +630,7 @@ void tEntity_Seeker::vfunction6(float aValue)
 	else
 	{
 		tPoint3 move(0.0f, 0.0f, 0.0f);
-		tObject_0045565f *clump = g_0090be5c->fn_00455a40(field_0x194);
+		tObject_0045565f *clump = g_0090be5c->dc_GetClump(field_0x194);
 		if (clump)
 		{
 			move = clump->field_0x10;

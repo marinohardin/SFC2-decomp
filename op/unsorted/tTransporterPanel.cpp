@@ -97,7 +97,7 @@ void tTransporterPanel::fn_0049333a()
 		int count = 0;
 		for ( i = 0; i < 29; i++ )
 		{
-			int held = system->fn_00456a73( i );
+			int held = system->dc_HasHoldItem( i );
 			if ( held > 0 )
 			{
 				if ( field_10[count] )
@@ -140,7 +140,7 @@ void tTransporterPanel::fn_0049333a()
 		int count = 0;
 		for ( i = 0; i < 29; i++ )
 		{
-			int held = other->fn_00456a73( i );
+			int held = other->dc_HasHoldItem( i );
 			if ( held > 0 && i != 3 )
 			{
 				if ( field_30[count] )

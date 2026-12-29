@@ -218,7 +218,7 @@ void fn_004587a5_Object::fn_0045a720()
 		tObject_00455897 *clumps = g_0090be5c;
 		if (clumps)
 		{
-			clumps->fn_00455897();
+			clumps->dc_DeleteClumps();
 			operator delete(clumps);
 		}
 		g_0090be5c = 0;

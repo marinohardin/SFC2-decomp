@@ -141,7 +141,7 @@ void tAIHitAndRunOfficer::vfunction2()
 					}
 				}
 				transporter->field_80 = field_0x38;
-				if (best != -1 && bestValue != 0 && transporter->fn_00456e93())
+				if (best != -1 && bestValue != 0 && transporter->dc_CanTransportToTarget())
 				{
 					// The original stores the first loop's index, always 25 here, not the best one.
 					transporter->field_b0 = 3;
