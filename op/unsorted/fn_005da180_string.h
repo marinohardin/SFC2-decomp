@@ -372,31 +372,21 @@ namespace std
 			return (*this);
 		}
 		// MATCH-ONLY: the constructor as 0x006efb00 expands it, with assign( count, character ) in it;
-		// the first parameter only tells it from the other. The character is passed in a structure of
-		// four bytes: the original keeps it in a word of its own on the stack.
+		// the first parameter only tells it from the other. The character is aligned: the original keeps
+		// it in a word of its own on the stack.
 		enum _AssignInside { _assignInside };
-		struct _FillWord
-		{
-			_FillWord(C _X) { _C = _X; }
-			unsigned char _C;
-			char _Pad[3];
-		};
 		basic_string(_AssignInside, unsigned int _N, C _C, const A& _Alloc = A())
 			: _Al(_Alloc)
 		{
 			_Tidy(false);
-			_AssignFill(_N, _C);
-		}
-		__forceinline basic_string& _AssignFill(unsigned int _N, const _FillWord& _Fill)
-		{
+			__declspec(align(4)) unsigned char _Fill = _C;
 			if (_N == (unsigned int)-1)
 				_Xlen();
 			if (fn_005da180(_N, true))
 			{
-				fn_006f2360((unsigned char*)_Ptr, _N, _Fill._C);
+				fn_006f2360((unsigned char*)_Ptr, _N, _Fill);
 				fn_006dbff0(_N);
 			}
-			return (*this);
 		}
 		// MATCH-ONLY: assign( pointer, count ) as 0x006efb00 expands it, with the copy in it: _Eos is
 		// called the first time and expanded the second.
