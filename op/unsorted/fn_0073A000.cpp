@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <excpt.h>
 #include <limits.h>
 #include <mbstring.h>
 #include <process.h>
@@ -12,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
 
 
 
@@ -97,6 +99,13 @@ DWORD __stdcall fn_0073aebd( void* parameter );
 extern int g_00c81b3c;
 extern unsigned char g_00c81c41[];
 
+
+extern DWORD g_0088f150;
+extern void (__cdecl *g_0088e904)();
+int fn_00745616( unsigned long code, EXCEPTION_POINTERS* info );
+__declspec(noreturn) void fn_0073b683( int code );
+void fn_0073a8f4();
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
@@ -168,6 +177,27 @@ char* fn_0073a6a6( const char* src )
 		char* dst = (char*)malloc( strlen( src ) + 1 );
 		if ( dst )
 			return strcpy( dst, src );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a861
+DWORD __stdcall fn_0073a861( void* parameter )
+{
+	if ( !TlsSetValue( g_0088f150, parameter ) )
+		_amsg_exit( 16 );
+	if ( g_0088e904 )
+		g_0088e904();
+
+	unsigned long code;
+	__try
+	{
+		((fn_0073c023_Data*)parameter)->field_48( ((fn_0073c023_Data*)parameter)->field_4c );
+		fn_0073a8f4();
+	}
+	__except ( ( code = GetExceptionCode(), fn_00745616( code, GetExceptionInformation() ) ) )
+	{
+		fn_0073b683( code );
 	}
 	return 0;
 }
