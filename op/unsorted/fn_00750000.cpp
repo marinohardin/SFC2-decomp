@@ -304,19 +304,19 @@ template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* 
 
 // MATCH-ONLY: A full num_get specialization emits the bool overload and
 // competing wide append definitions. Request only the two parsers below.
-struct dc_WideNumberInput : std::num_get<wchar_t, fn_007507c1_Iter>
+struct fn_emit_007507c1 : std::num_get<wchar_t, fn_007507c1_Iter>
 {
 	void emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
 		std::ios_base::iostate& state, double& number, long& integer );
 };
 
 #pragma inline_depth( 0 )
-void dc_WideNumberInput::emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
+void fn_emit_007507c1::emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
 	std::ios_base::iostate& state, double& number, long& integer )
 {
-	typedef std::num_get<wchar_t, fn_007507c1_Iter> dc_InputFacet;
-	this->dc_InputFacet::do_get( first, last, stream, state, number );
-	this->dc_InputFacet::do_get( first, last, stream, state, integer );
+	typedef std::num_get<wchar_t, fn_007507c1_Iter> InputFacet;
+	this->InputFacet::do_get( first, last, stream, state, number );
+	this->InputFacet::do_get( first, last, stream, state, integer );
 }
 #pragma inline_depth()
 
@@ -397,19 +397,19 @@ template<> fn_0075076e_Iter __cdecl std::num_put<wchar_t, fn_0075076e_Iter>::_Fp
 
 // MATCH-ONLY: Access the two protected numeric helpers without instantiating
 // unrelated overloads that emit a second wide string append at 0x0055d1cb.
-struct dc_WideNumberOutput : std::num_put<wchar_t, fn_0075076e_Iter>
+struct fn_emit_00750edb : std::num_put<wchar_t, fn_0075076e_Iter>
 {
 	static void emitFormat( char* buffer );
 	static void emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text );
 };
 
 #pragma inline_depth( 0 )
-void dc_WideNumberOutput::emitFormat( char* buffer )
+void fn_emit_00750edb::emitFormat( char* buffer )
 {
 	_Ffmt( buffer, 0, 0 );
 }
 
-void dc_WideNumberOutput::emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text )
+void fn_emit_00750edb::emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text )
 {
 	_Fput( out, stream, 0, text, 0, 1 );
 }
