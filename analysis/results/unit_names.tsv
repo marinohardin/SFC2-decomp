@@ -1,5 +1,6 @@
 # Readable names of units that no evidence names (tools/units.py, op/README.md). A name moves no function: the unit keeps
-# its range and its evidence label. Every name is a class of the game, the only one with members in the unit.
+# its range and its evidence label. Every name is a class of the game (not a namespace), the only one with
+# members in the unit and the owner of at least half of its functions and of their bytes.
 address	unit	reason
 0x00401b2d	unsorted/tFighterSpec_00401B2D.cpp	tFighterSpec has 4 of the 5 functions; its name is in the executable's type information.
 0x00407c92	unsorted/tShipSpecManager_00407C92.cpp	tShipSpecManager has 1 of the 1 functions; its name is in the executable's type information.
@@ -24,13 +25,11 @@ address	unit	reason
 0x00428313	unsorted/nDataStore__tBuffer_00428313.cpp	nDataStore::tBuffer has 1 of the 1 functions; its name is in the executable's type information.
 0x0042def5	unsorted/tModel0_0042DEF5.cpp	tModel0 has 1 of the 1 functions; its name is in the executable's type information.
 0x0042ef28	unsorted/tModel0_0042EF28.cpp	tModel0 has 1 of the 1 functions; its name is in the executable's type information.
-0x0042f37e	unsorted/t3DVisual_0042F37E.cpp	t3DVisual has 1 of the 2 functions; its name is in the executable's type information.
 0x00430c76	unsorted/tSFCCallback_00430C76.cpp	tSFCCallback has 9 of the 10 functions; its name is in the executable's type information.
 0x00431821	unsorted/tNetControl_00431821.cpp	tNetControl has 10 of the 10 functions; its name is in the executable's type information.
 0x00434042	unsorted/tNetControl_00434042.cpp	tNetControl has 1 of the 1 functions; its name is in the executable's type information.
 0x00434289	unsorted/tNetControl_00434289.cpp	tNetControl has 13 of the 18 functions; its name is in the executable's type information.
 0x00434d48	unsorted/tFSCookiePart_00434D48.cpp	tFSCookiePart has 1 of the 2 functions; its name is in the executable's type information.
-0x00435318	unsorted/tgSoundPart_00435318.cpp	tgSoundPart has 1 of the 2 functions; its name is in the executable's type information.
 0x004356f0	unsorted/tSoundTimerResponse.cpp	tSoundTimerResponse has 1 of the 1 functions; its name is in the executable's type information.
 0x00436612	unsorted/tMinMaxFloat_00436612.cpp	tMinMaxFloat has 1 of the 1 functions; its name is in the executable's type information.
 0x004389ec	unsorted/tDamageControlSystem_004389EC.cpp	tDamageControlSystem has 1 of the 1 functions; its name is in the executable's type information.
@@ -56,7 +55,6 @@ address	unit	reason
 0x0044967c	unsorted/tLabSystem_0044967C.cpp	tLabSystem has 1 of the 1 functions; its name is in the executable's type information.
 0x0044987a	unsorted/tShipSystemsExt_0044987A.cpp	tShipSystemsExt has 8 of the 8 functions; its name is in the executable's type information.
 0x0044a16c	unsorted/tShipSystemsExt_0044A16C.cpp	tShipSystemsExt has 26 of the 26 functions; its name is in the executable's type information.
-0x0044b090	unsorted/tShipSystemsExt_0044B090.cpp	tShipSystemsExt has 10 of the 11 functions; its name is in the executable's type information.
 0x0044c185	unsorted/tShipSystemsExt_0044C185.cpp	tShipSystemsExt has 35 of the 38 functions; its name is in the executable's type information.
 0x00450021	unsorted/tShuttleBaySystem_00450021.cpp	tShuttleBaySystem has 4 of the 4 functions; its name is in the executable's type information.
 0x00451763	unsorted/tStoresState__tMissileInfo_00451763.cpp	tStoresState::tMissileInfo has 27 of the 27 functions; its name is in the executable's type information.
@@ -65,7 +63,6 @@ address	unit	reason
 0x004598d4	unsorted/tNetMsg_kCreateShipFromSpec_004598D4.cpp	tNetMsg_kCreateShipFromSpec has 2 of the 2 functions; its name is in the executable's type information.
 0x0045c242	unsorted/tNetMsg_kShipScriptDescription_0045C242.cpp	tNetMsg_kShipScriptDescription has 1 of the 1 functions; its name is in the executable's type information.
 0x004715c5	unsorted/tState_Namespace_Multiplayer__tState_Multiplayer_004715C5.cpp	tState_Namespace_Multiplayer::tState_Multiplayer has 7 of the 9 functions; its name is in the executable's type information.
-0x0047301e	unsorted/tState_Namespace_Multiplayer__tState_Multiplayer_0047301E.cpp	tState_Namespace_Multiplayer::tState_Multiplayer has 13 of the 22 functions; its name is in the executable's type information.
 0x0047c1d5	unsorted/tState_Namespace_SingleCampaignScreen__tState_SingleCampaignScreen_0047C1D5.cpp	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen has 1 of the 1 functions; its name is in the executable's type information.
 0x0047cc08	unsorted/tState_Namespace_SingleCampaignScreen__tState_SingleCampaignScreen_0047CC08.cpp	tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen has 2 of the 4 functions; its name is in the executable's type information.
 0x0047eaad	unsorted/tState_Namespace_SingleCampaignSelector__tState_SingleCampaignSelector_0047EAAD.cpp	tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector has 2 of the 3 functions; its name is in the executable's type information.
@@ -76,7 +73,6 @@ address	unit	reason
 0x0048e372	unsorted/tShuttleConversionPanel_0048E372.cpp	tShuttleConversionPanel has 1 of the 1 functions; its name is in the executable's type information.
 0x0048ea58	unsorted/tShuttleConversionPanel_0048EA58.cpp	tShuttleConversionPanel has 1 of the 1 functions; its name is in the executable's type information.
 0x0048edb8	unsorted/tShuttleConversionPanel_0048EDB8.cpp	tShuttleConversionPanel has 3 of the 3 functions; its name is in the executable's type information.
-0x0048f0d6	unsorted/tMultiplePanel_0048F0D6.cpp	tMultiplePanel has 2 of the 4 functions; its name is in the executable's type information.
 0x0048fb73	unsorted/tArea6Panel_0048FB73.cpp	tArea6Panel has 1 of the 1 functions; its name is in the executable's type information.
 0x00499146	unsorted/tHETTacticalSubState_00499146.cpp	tHETTacticalSubState has 1 of the 1 functions; its name is in the executable's type information.
 0x0049915b	unsorted/tHETTacticalSubState_0049915B.cpp	tHETTacticalSubState has 1 of the 2 functions; its name is in the executable's type information.
@@ -86,14 +82,12 @@ address	unit	reason
 0x004a0464	unsorted/tShadowMinMaxRadio_004A0464.cpp	tShadowMinMaxRadio has 1 of the 1 functions; its name is in the executable's type information.
 0x004a67fb	unsorted/tShadowFloat_004A67FB.cpp	tShadowFloat has 1 of the 1 functions; its name is in the executable's type information.
 0x004b09a2	unsorted/tMyHud3D_004B09A2.cpp	tMyHud3D has 2 of the 4 functions; its name is in the executable's type information.
-0x004b3055	unsorted/tState_Namespace_Tactical__tState_Tactical_004B3055.cpp	tState_Namespace_Tactical::tState_Tactical has 6 of the 8 functions; its name is in the executable's type information.
 0x004ba05b	unsorted/tState_Namespace_Tactical__tState_Tactical_004BA05B.cpp	tState_Namespace_Tactical::tState_Tactical has 5 of the 9 functions; its name is in the executable's type information.
 0x004baef4	unsorted/tState_Namespace_Tactical__tState_Tactical_004BAEF4.cpp	tState_Namespace_Tactical::tState_Tactical has 2 of the 2 functions; its name is in the executable's type information.
 0x004bcaa7	unsorted/tTargetRedicle.cpp	tTargetRedicle has 1 of the 1 functions; its name is in the executable's type information.
 0x004bee21	unsorted/tMultiSelGroup_004BEE21.cpp	tMultiSelGroup has 6 of the 7 functions; its name is in the executable's type information.
 0x004bfde4	unsorted/tDragBar_004BFDE4.cpp	tDragBar has 1 of the 1 functions; its name is in the executable's type information.
 0x004c098b	unsorted/tDragBar_004C098B.cpp	tDragBar has 5 of the 6 functions; its name is in the executable's type information.
-0x004c1885	unsorted/tValueBtn_004C1885.cpp	tValueBtn has 1 of the 2 functions; its name is in the executable's type information.
 0x004c1989	unsorted/tValueBtn_004C1989.cpp	tValueBtn has 2 of the 2 functions; its name is in the executable's type information.
 0x004c3f72	unsorted/tGauge_004C3F72.cpp	tGauge has 2 of the 2 functions; its name is in the executable's type information.
 0x004c444a	unsorted/tSpeedGauge_004C444A.cpp	tSpeedGauge has 1 of the 2 functions; its name is in the executable's type information.
@@ -108,8 +102,6 @@ address	unit	reason
 0x004d4de4	unsorted/tVarImageBtn_004D4DE4.cpp	tVarImageBtn has 1 of the 1 functions; its name is in the executable's type information.
 0x004d6033	unsorted/tA3WeaponButton_004D6033.cpp	tA3WeaponButton has 2 of the 2 functions; its name is in the executable's type information.
 0x004d6863	unsorted/tA3WeaponButton_004D6863.cpp	tA3WeaponButton has 1 of the 2 functions; its name is in the executable's type information.
-0x004d6978	unsorted/tSystemButton_004D6978.cpp	tSystemButton has 2 of the 3 functions; its name is in the executable's type information.
-0x004d6da8	unsorted/tVarImageBtn_004D6DA8.cpp	tVarImageBtn has 1 of the 2 functions; its name is in the executable's type information.
 0x004da331	unsorted/tDisruptorTube_004DA331.cpp	tDisruptorTube has 3 of the 5 functions; its name is in the executable's type information.
 0x004dacb8	unsorted/tDroneRack_004DACB8.cpp	tDroneRack has 1 of the 1 functions; its name is in the executable's type information.
 0x004db420	unsorted/tDroneRack_004DB420.cpp	tDroneRack has 6 of the 8 functions; its name is in the executable's type information.
@@ -147,7 +139,6 @@ address	unit	reason
 0x0051a0b1	unsorted/tAIOfficer_0051A0B1.cpp	tAIOfficer has 1 of the 1 functions; its name is in the executable's type information.
 0x0051a92b	unsorted/tEntity_Tractor_0051A92B.cpp	tEntity_Tractor has 1 of the 1 functions; its name is in the executable's type information.
 0x0051bccb	unsorted/tAITransportOfficer_0051BCCB.cpp	tAITransportOfficer has 1 of the 1 functions; its name is in the executable's type information.
-0x0051c5d1	unsorted/tAIAdmiral_0051C5D1.cpp	tAIAdmiral has 9 of the 17 functions; its name is in the executable's type information.
 0x0051d919	unsorted/tAICalculation_0051D919.cpp	tAICalculation has 1 of the 1 functions; its name is in the executable's type information.
 0x0051da47	unsorted/tAICalculation_0051DA47.cpp	tAICalculation has 1 of the 1 functions; its name is in the executable's type information.
 0x00524109	unsorted/tPriorityPowerRequest_00524109.cpp	tPriorityPowerRequest has 1 of the 1 functions; its name is in the executable's type information.
@@ -160,7 +151,6 @@ address	unit	reason
 0x005374c9	unsorted/tETrait_PlasmaVent_005374C9.cpp	tETrait_PlasmaVent has 3 of the 6 functions; its name is in the executable's type information.
 0x00537bc2	unsorted/tBitmapFontEx.cpp	tBitmapFontEx has 7 of the 11 functions; its name is in the executable's type information.
 0x00538c59	unsorted/tMetaMapDesc_00538C59.cpp	tMetaMapDesc has 3 of the 6 functions; its name is in the executable's type information.
-0x0053cab7	unsorted/nDataStore.cpp	nDataStore has 2 of the 3 functions; the SDK's libraries define it.
 0x005413e9	unsorted/tTeamSlot_005413E9.cpp	tTeamSlot has 2 of the 2 functions; its name is in the executable's type information.
 0x0054710c	unsorted/tNewsStory_0054710C.cpp	tNewsStory has 8 of the 16 functions; its name is in the executable's type information.
 0x0054cc7f	unsorted/nStoredProcedureArguments__tMetaMapDescRequest_0054CC7F.cpp	nStoredProcedureArguments::tMetaMapDescRequest has 1 of the 1 functions; its name is in the executable's type information.
@@ -168,7 +158,6 @@ address	unit	reason
 0x0054d96f	unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest__tResponse_0054D96F.cpp	nStoredProcedureArguments::tMetaMapHexTerrainRequest::tResponse has 2 of the 2 functions; its name is in the executable's type information.
 0x0054deec	unsorted/tSpecEntry_0054DEEC.cpp	tSpecEntry has 1 of the 1 functions; its name is in the executable's type information.
 0x0054e0af	unsorted/tCompressedPosition_0054E0AF.cpp	tCompressedPosition has 1 of the 1 functions; its name is in the executable's type information.
-0x0054e4dc	unsorted/tPoliticalTensionMatrix_0054E4DC.cpp	tPoliticalTensionMatrix has 1 of the 2 functions; its name is in the executable's type information.
 0x0054ee75	unsorted/nStoredProcedureArguments__tEconomicStatusRequest_0054EE75.cpp	nStoredProcedureArguments::tEconomicStatusRequest has 1 of the 1 functions; its name is in the executable's type information.
 0x0054f395	unsorted/nStoredProcedureArguments__tToggleTimeRequest_0054F395.cpp	nStoredProcedureArguments::tToggleTimeRequest has 1 of the 1 functions; its name is in the executable's type information.
 0x0054f76c	unsorted/nStoredProcedureArguments__tMetaMapDescStore_0054F76C.cpp	nStoredProcedureArguments::tMetaMapDescStore has 2 of the 2 functions; its name is in the executable's type information.
@@ -247,7 +236,6 @@ address	unit	reason
 0x00567f57	unsorted/nAsyncDatabaseProcedure__tGetShipsForUpdate_00567F57.cpp	nAsyncDatabaseProcedure::tGetShipsForUpdate has 1 of the 1 functions; its name is in the executable's type information.
 0x0056807b	unsorted/nAsyncDatabaseProcedure__tKillShips_0056807B.cpp	nAsyncDatabaseProcedure::tKillShips has 1 of the 1 functions; its name is in the executable's type information.
 0x005681ca	unsorted/nAsyncDatabaseProcedure__tKillShips_005681CA.cpp	nAsyncDatabaseProcedure::tKillShips has 1 of the 1 functions; its name is in the executable's type information.
-0x00568dfb	unsorted/nAsyncDatabaseProcedure__tRepairShips.cpp	nAsyncDatabaseProcedure::tRepairShips has 1 of the 2 functions; its name is in the executable's type information.
 0x00568f83	unsorted/nAsyncDatabaseProcedure__tStoreShips_00568F83.cpp	nAsyncDatabaseProcedure::tStoreShips has 1 of the 1 functions; its name is in the executable's type information.
 0x005693f4	unsorted/nAsyncDatabaseProcedure__tTradeInShip_005693F4.cpp	nAsyncDatabaseProcedure::tTradeInShip has 1 of the 1 functions; its name is in the executable's type information.
 0x00569573	unsorted/nAsyncDatabaseProcedure__tTradeInShip_00569573.cpp	nAsyncDatabaseProcedure::tTradeInShip has 1 of the 1 functions; its name is in the executable's type information.
@@ -326,7 +314,6 @@ address	unit	reason
 0x00597b40	unsorted/nAsyncCharacterProcedures__tMoveToNearestBase_00597B40.cpp	nAsyncCharacterProcedures::tMoveToNearestBase has 1 of the 1 functions; its name is in the executable's type information.
 0x00598102	unsorted/nAsyncCharacterProcedures__tMoveToNearestBase_00598102.cpp	nAsyncCharacterProcedures::tMoveToNearestBase has 1 of the 1 functions; its name is in the executable's type information.
 0x0059833f	unsorted/nAsyncCharacterProcedures__tTurnBreak_0059833F.cpp	nAsyncCharacterProcedures::tTurnBreak has 1 of the 1 functions; its name is in the executable's type information.
-0x00598591	unsorted/nAsyncCharacterProcedures__tUpdateCharacters_00598591.cpp	nAsyncCharacterProcedures::tUpdateCharacters has 2 of the 3 functions; its name is in the executable's type information.
 0x0059c6b4	unsorted/nAsyncScoreProcedures__tInitialize_0059C6B4.cpp	nAsyncScoreProcedures::tInitialize has 2 of the 2 functions; its name is in the executable's type information.
 0x0059f9aa	unsorted/nAsyncScoreProcedures__tPlaceBase_0059F9AA.cpp	nAsyncScoreProcedures::tPlaceBase has 5 of the 5 functions; its name is in the executable's type information.
 0x005a0129	unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate_005A0129.cpp	nAsyncScoreProcedures::tPostMissionTeamUpdate has 1 of the 1 functions; its name is in the executable's type information.
@@ -418,7 +405,6 @@ address	unit	reason
 0x005cf874	unsorted/nAsyncSecurityProcedures__tInitialize_005CF874.cpp	nAsyncSecurityProcedures::tInitialize has 1 of the 1 functions; its name is in the executable's type information.
 0x005cf909	unsorted/nAsyncSecurityProcedures__tInitialize_005CF909.cpp	nAsyncSecurityProcedures::tInitialize has 2 of the 2 functions; its name is in the executable's type information.
 0x005cf967	unsorted/nAsyncSecurityProcedures__tVerifyClient_005CF967.cpp	nAsyncSecurityProcedures::tVerifyClient has 1 of the 1 functions; its name is in the executable's type information.
-0x005cfa62	unsorted/nAsyncSecurityProcedures__tVerifyClient_005CFA62.cpp	nAsyncSecurityProcedures::tVerifyClient has 1 of the 2 functions; its name is in the executable's type information.
 0x005cfed3	unsorted/tSecurityCtlrS_005CFED3.cpp	tSecurityCtlrS has 1 of the 1 functions; its name is in the executable's type information.
 0x005d12bc	unsorted/nAsyncInfoProcedures__tInitialize_005D12BC.cpp	nAsyncInfoProcedures::tInitialize has 1 of the 1 functions; its name is in the executable's type information.
 0x005d137a	unsorted/nAsyncInfoProcedures__tInitialize_005D137A.cpp	nAsyncInfoProcedures::tInitialize has 2 of the 2 functions; its name is in the executable's type information.
@@ -479,14 +465,12 @@ address	unit	reason
 0x00601e24	unsorted/nAsyncClientPlayerListProcedures__tCharacterReceived_00601E24.cpp	nAsyncClientPlayerListProcedures::tCharacterReceived has 1 of the 1 functions; its name is in the executable's type information.
 0x00602f16	unsorted/tMetaClientPlayerListPanel_00602F16.cpp	tMetaClientPlayerListPanel has 1 of the 1 functions; its name is in the executable's type information.
 0x00604644	unsorted/nAsyncClientHelpListProcedures__tGetEmpireInfo_00604644.cpp	nAsyncClientHelpListProcedures::tGetEmpireInfo has 2 of the 2 functions; its name is in the executable's type information.
-0x00604efd	unsorted/tHelpSettings_00604EFD.cpp	tHelpSettings has 2 of the 3 functions; its name is in the executable's type information.
 0x006065e3	unsorted/nAsyncClientSecurityProcedures__tInitialize_006065E3.cpp	nAsyncClientSecurityProcedures::tInitialize has 4 of the 4 functions; its name is in the executable's type information.
 0x0060907d	unsorted/tPanelMgr_0060907D.cpp	tPanelMgr has 6 of the 6 functions; its name is in the executable's type information.
 0x0060cdb8	unsorted/tSupplyDockItem_0060CDB8.cpp	tSupplyDockItem has 1 of the 1 functions; its name is in the executable's type information.
 0x0060e7a5	unsorted/tMissionMap_0060E7A5.cpp	tMissionMap has 5 of the 5 functions; its name is in the executable's type information.
 0x0060f200	unsorted/tMissionMap_0060F200.cpp	tMissionMap has 7 of the 7 functions; its name is in the executable's type information.
 0x0061bab0	unsorted/tPathIterParent_0061BAB0.cpp	tPathIterParent has 1 of the 1 functions; the SDK's libraries define it.
-0x00620dd0	unsorted/twVolume_00620DD0.cpp	twVolume has 1 of the 2 functions; its name is in the executable's type information.
 0x00627120	unsorted/tBasicFile_00627120.cpp	tBasicFile has 3 of the 3 functions; its name is in the executable's type information.
 0x0062c7b0	unsorted/tFormatStr_0062C7B0.cpp	tFormatStr has 1 of the 1 functions; its name is in the executable's type information.
 0x0062dcf0	unsorted/tCharTag_0062DCF0.cpp	tCharTag has 1 of the 1 functions; its name is in the executable's type information.
@@ -496,10 +480,7 @@ address	unit	reason
 0x0066bae0	unsorted/tAudioPriorityManagerPart_0066BAE0.cpp	tAudioPriorityManagerPart has 1 of the 1 functions; its name is in the executable's type information.
 0x0066bc20	unsorted/tChannelGroupManagerPart_0066BC20.cpp	tChannelGroupManagerPart has 1 of the 1 functions; its name is in the executable's type information.
 0x0066c240	unsorted/tSequencePart_0066C240.cpp	tSequencePart has 1 of the 1 functions; its name is in the executable's type information.
-0x0066cec0	unsorted/tSndZipInfoMgr.cpp	tSndZipInfoMgr has 1 of the 2 functions; the SDK's libraries define it.
 0x0066d590	unsorted/tBasicFileCRTNamespace__tBasicFileCRT_0066D590.cpp	tBasicFileCRTNamespace::tBasicFileCRT has 2 of the 2 functions; its name is in the executable's type information.
-0x006711b0	unsorted/tNotifier_006711B0.cpp	tNotifier has 5 of the 6 functions; its name is in the executable's type information.
-0x00672aa0	unsorted/tSFCStream_00672AA0.cpp	tSFCStream has 1 of the 1 functions; the SDK's libraries define it.
 0x00672b60	unsorted/tTigerQ3Glue_00672B60.cpp	tTigerQ3Glue has 3 of the 5 functions; its name is in the executable's type information.
 0x00673880	unsorted/tTigerQ3BltPart_00673880.cpp	tTigerQ3BltPart has 1 of the 1 functions; its name is in the executable's type information.
 0x00677ec0	unsorted/tCastMgr_00677EC0.cpp	tCastMgr has 1 of the 1 functions; its name is in the executable's type information.
@@ -528,7 +509,6 @@ address	unit	reason
 0x006a7b00	unsorted/tGLSurfMgr.cpp	tGLSurfMgr has 2 of the 2 functions; its name is in the executable's type information.
 0x006a9540	unsorted/tView3DExt_006A9540.cpp	tView3DExt has 17 of the 17 functions; its name is in the executable's type information.
 0x006aa7a0	unsorted/tD3DViewMgr_006AA7A0.cpp	tD3DViewMgr has 2 of the 3 functions; its name is in the executable's type information.
-0x006abeb0	unsorted/tView3DExt_006ABEB0.cpp	tView3DExt has 3 of the 4 functions; its name is in the executable's type information.
 0x006ad130	unsorted/tView3DExt_006AD130.cpp	tView3DExt has 9 of the 9 functions; its name is in the executable's type information.
 0x006b29c0	unsorted/tGDISurfMgr_006B29C0.cpp	tGDISurfMgr has 4 of the 4 functions; its name is in the executable's type information.
 0x006b3200	unsorted/tGDISurfMgr_006B3200.cpp	tGDISurfMgr has 1 of the 2 functions; its name is in the executable's type information.
@@ -542,4 +522,3 @@ address	unit	reason
 0x0071e510	unsorted/nSwitch__tInterSwitchConnection_0071E510.cpp	nSwitch::tInterSwitchConnection has 1 of the 1 functions; its name is in the executable's type information.
 0x007232f0	unsorted/nSwitch__tCentralObjectDirectory_007232F0.cpp	nSwitch::tCentralObjectDirectory has 1 of the 2 functions; its name is in the executable's type information.
 0x00724fc0	unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	nSwitch::tProxyObjectDirectory has 1 of the 1 functions; its name is in the executable's type information.
-0x007595c0	unsorted/tFile_007595C0.cpp	tFile has 1 of the 2 functions; its name is in the executable's type information.

@@ -21,7 +21,7 @@
 
 #include "unsorted/fn_0051cb7d_element.h"
 
-// The range assign (0x0051cb7d) is defined in tAIAdmiral_0051C5D1.cpp.
+// The range assign (0x0051cb7d) is defined in fn_0051C000.cpp.
 template<> void std::vector< fn_0051cb7d_element >::assign( const_iterator _F, const_iterator _L );
 
 // HYPOTHESIS: a hand-written assignment: a dword at +4 and two vectors at +8.

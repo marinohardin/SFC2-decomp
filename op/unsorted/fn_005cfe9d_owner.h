@@ -1,4 +1,4 @@
-//	fn_005cfe9d_owner.h: shared by unsorted/fn_005CFE9D.cpp and unsorted/nAsyncSecurityProcedures__tVerifyClient_005CFA62.cpp.
+//	fn_005cfe9d_owner.h: shared by unsorted/fn_005CFE9D.cpp and unsorted/fn_005CFA62.cpp.
 
 #if !defined( fn_005cfe9d_owner_h )
 #define fn_005cfe9d_owner_h 1

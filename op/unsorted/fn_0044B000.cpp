@@ -1,4 +1,4 @@
-// tShipSystemsExt_0044B090.cpp: the functions of the page at 0x0044b000 (original file unknown).
+// fn_0044B000.cpp: the functions of the page at 0x0044b000 (original file unknown).
 
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tEntityShip.h"

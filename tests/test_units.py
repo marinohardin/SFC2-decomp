@@ -10,6 +10,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import struct
 
 import pytest
@@ -258,6 +259,50 @@ def test_a_wrong_readable_name_is_an_error(tmp_path, names, message):
     p.write_text(MARKED)
     with pytest.raises(ValueError, match=message):
         units.build(units.read_functions(str(p)), starts={0x0040a200}, names=names)
+
+
+def test_one_readable_name_for_two_units_is_an_error(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(MARKED)
+    with pytest.raises(ValueError, match='names two units'):
+        units.build(units.read_functions(str(p)), starts={0x0040a200},
+                    names={0x0040a200: 'unsorted/tTestDock.cpp', 0x0040b000: 'unsorted/ttestdock.cpp'})
+
+
+def test_a_readable_name_of_a_unit_that_gains_evidence_is_an_error(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(MARKED.replace('0040a200,16,FUN_0040a200', '0040a200,16,tTestDock::mOpen'))
+    with pytest.raises(ValueError, match='starts no marker or page unit'):
+        units.build(units.read_functions(str(p)), starts={0x0040a200},
+                    names={0x0040a200: 'unsorted/tTestDock.cpp'})
+
+
+def test_every_readable_name_is_a_class_that_holds_half_of_its_unit():
+    """Read from the committed tables, so a name that the symbols no longer support fails here."""
+    def table(*path):
+        with open(os.path.join(units.REPO, *path), encoding='latin1', newline='') as f:
+            return [r.rstrip('\r\n').split('\t') for r in f if not r.startswith('#')]
+    symbols = {r[0]: r for r in table('analysis', 'symbols', 'STARFLEETOP.tsv')}
+    column = symbols['address'].index('symbol')
+    ranges = {r[0]: (int(r[1], 16), int(r[2], 16)) for r in table('op', 'UNITS.tsv')[1:]}
+    with open(units.FUNCTIONS_CSV, encoding='latin1', newline='') as f:
+        functions = [(int(r['address'], 16), int(r['size'])) for r in csv.DictReader(f)
+                     if r['kind'] != 'eh-funclet']
+    wrong = []
+    for _, unit, reason in table('analysis', 'results', 'unit_names.tsv')[1:]:
+        cls = reason.split(' has ')[0]
+        name = 'unsorted/' + cls.replace('::', '__')
+        # `?name@Class@@` or `??0Class@@`, then a member's access letter: Y is a free function.
+        scope = re.escape('@'.join(reversed(cls.split('::'))))
+        member = re.compile(r'\?(?:\?(?:_[A-Z]|[0-9A-Z])|[A-Za-z_]\w*@)' + scope + '@@[A-XZ]')
+        first, last = ranges[unit]
+        held = [(a, size) for a, size in functions if first <= a <= last]
+        own = [(a, size) for a, size in held
+               if member.match(symbols.get(f'0x{a:08x}', [''] * (column + 1))[column])]
+        if (unit not in (name + '.cpp', f'{name}_{first:08X}.cpp') or 2 * len(own) < len(held)
+                or 2 * sum(s for _, s in own) < sum(s for _, s in held)):
+            wrong.append(unit)
+    assert wrong == []
 
 
 def test_a_class_never_runs_across_an_object_start_and_keeps_its_largest_run(tmp_path):

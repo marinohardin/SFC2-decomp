@@ -158,7 +158,7 @@ tQueueList<tType> &tQueueList<tType>::operator=( const tQueueList<tType> &other 
 }
 
 // The template's next is defined in unsorted/tVolume.cpp, its one user, and the path list's is
-// specialised in unsorted/twVolume_00620DD0.cpp. A definition here is instantiated by every other caller,
+// specialised in unsorted/fn_00620DD0.cpp. A definition here is instantiated by every other caller,
 // which VC6 does despite a declaration of the specialisation.
 
 #endif

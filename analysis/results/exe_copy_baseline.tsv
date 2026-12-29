@@ -70,7 +70,7 @@ unsorted/fn_00460000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$alloca
 unsorted/fn_00460000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 unsorted/fn_0047F000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 unsorted/fn_00601747.cpp	??1tGuard@tOptex@@QAE@XZ
-unsorted/twVolume_00620DD0.cpp	??1tPath@@UAE@XZ
+unsorted/fn_00620DD0.cpp	??1tPath@@UAE@XZ
 unsorted/fn_0071D1F0.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 unsorted/fn_0071D1F0.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 unsorted/fn_0071D1F0.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
@@ -479,7 +479,7 @@ unsorted/nSwitch__tInterSwitchConnection.cpp	??1tOutput@nDataStore@@QAE@XZ
 unsorted/fn_0068AE30.cpp	??1tPath@@UAE@XZ
 # Come with the vftable that the exact constructor 0x006185e0 and the destructor 0x006711c0 store; the destructor is declared only for the first, and for the second it is the function claimed there.
 unsorted/fn_00618000.cpp	??_GtNetSessionBase@@UAEPAXI@Z
-unsorted/tNotifier_006711B0.cpp	??_GtNotifier@@UAEPAXI@Z
+unsorted/fn_00671000.cpp	??_GtNotifier@@UAEPAXI@Z
 # Accepted 2026-12-27 (Wave 25, trial landing 4): built for speed in these units and for size in the claiming
 # ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
 # ~basic_string<char>: these functions expand the destructor on their own path, while their unwind handlers jump to 0x005f762d, so the unit holds a body (the handlers of fn_006F1000.cpp were not read). Each line: declared only.

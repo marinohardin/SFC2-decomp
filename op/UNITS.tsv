@@ -205,7 +205,7 @@ unsorted/fn_0042F000.cpp	0x0042f0f0	0x0042f121	3	page	game-release
 unsorted/fn_0042F1C9.cpp	0x0042f1c9	0x0042f230	5	marker	game-release	
 unsorted/t3DVisual.cpp	0x0042f2de	0x0042f311	10	class	game-release	
 unsorted/t3DVisual_Sun.cpp	0x0042f32e	0x0042f358	4	class	game-release	
-unsorted/t3DVisual_0042F37E.cpp	0x0042f37e	0x0042f39a	2	page	game-release	
+unsorted/fn_0042F37E.cpp	0x0042f37e	0x0042f39a	2	page	game-release	
 unsorted/fn_0042F421.cpp	0x0042f421	0x0042f806	6	marker	game-release	
 unsorted/t3DVisual_Model.cpp	0x0042f858	0x00430505	36	class	game-release	
 unsorted/fn_00430000.cpp	0x0043051b	0x0043052c	2	page	game-release	
@@ -255,7 +255,7 @@ unsorted/fn_004351E6.cpp	0x004351e6	0x004351f8	2	page	game-release
 unsorted/tCoopThread.cpp	0x00435265	0x00435265	1	class	game-release	
 unsorted/fn_0043529B.cpp	0x0043529b	0x004352f7	3	page	game-release	
 unsorted/twSoundPart.cpp	0x0043530d	0x0043530d	1	class	game-release	
-unsorted/tgSoundPart_00435318.cpp	0x00435318	0x00435349	2	page	game-release	
+unsorted/fn_00435318.cpp	0x00435318	0x00435349	2	page	game-release	
 unsorted/tDynamicMemoryFreeListViaHandles.cpp	0x00435391	0x004355a5	23	class	game-release	
 unsorted/t3DListenerProfile.cpp	0x004355c7	0x004356ac	16	class	game-release	
 unsorted/tSoundPart.cpp	0x004356c9	0x004356d4	2	class	game-release	
@@ -377,7 +377,7 @@ unsorted/tLabSystem_0044967C.cpp	0x0044967c	0x0044967c	1	page	game-release
 unsorted/tProbeSystem.cpp	0x00449714	0x00449816	3	class	game-release	
 unsorted/tShipSystemsExt_0044987A.cpp	0x0044987a	0x00449f5f	8	page	game-release	
 unsorted/tShipSystemsExt_0044A16C.cpp	0x0044a16c	0x0044aed3	26	page	game-release	
-unsorted/tShipSystemsExt_0044B090.cpp	0x0044b090	0x0044b6cc	11	page	game-release	
+unsorted/fn_0044B000.cpp	0x0044b090	0x0044b6cc	11	page	game-release	
 unsorted/tShipSystemsExt_0044C185.cpp	0x0044c185	0x0044cfc2	38	page	game-release	
 unsorted/fn_0044D000.cpp	0x0044d272	0x0044dd86	8	page	game-release	
 unsorted/fn_0044E000.cpp	0x0044e236	0x0044e547	2	marker	game-release	
@@ -490,7 +490,7 @@ unsorted/fn_0046E000.cpp	0x0046eae8	0x0046ed41	11	page	game-release
 unsorted/tState_Namespace_Multiplayer__tState_Multiplayer.cpp	0x0046ed64	0x0047156b	13	class	game-release	
 unsorted/tState_Namespace_Multiplayer__tState_Multiplayer_004715C5.cpp	0x004715c5	0x00471f15	9	page	game-release	
 unsorted/fn_00472000.cpp	0x00472136	0x00472f2e	21	page	game-release	
-unsorted/tState_Namespace_Multiplayer__tState_Multiplayer_0047301E.cpp	0x0047301e	0x00473c3a	22	page	game-release	
+unsorted/fn_00473000.cpp	0x0047301e	0x00473c3a	22	page	game-release	
 unsorted/tState_Namespace_IPandIPX__tState_IPandIPX.cpp	0x00473c84	0x00474fab	19	class	game-release	
 unsorted/fn_00474000.cpp	0x00474fc7	0x00474fc7	1	page	game-release	
 unsorted/fn_00475000.cpp	0x0047500f	0x0047507f	6	marker	game-release	
@@ -574,7 +574,7 @@ unsorted/tShuttleConversionPanel_0048EA58.cpp	0x0048ea58	0x0048ea58	1	page	game-
 unsorted/tFighterRearmEntry.cpp	0x0048eb9f	0x0048ed63	5	class	game-release	
 unsorted/tShuttleConversionPanel_0048EDB8.cpp	0x0048edb8	0x0048edf6	3	page	game-release	
 unsorted/tArea6Panel.cpp	0x0048ef5e	0x0048f0bb	8	class	game-release	
-unsorted/tMultiplePanel_0048F0D6.cpp	0x0048f0d6	0x0048f689	4	page	game-release	
+unsorted/fn_0048F000.cpp	0x0048f0d6	0x0048f689	4	page	game-release	
 unsorted/switchD_0048f6cd.cpp	0x0048f7b6	0x0048f7b6	1	class	game-release	
 unsorted/tArea6Panel_0048FB73.cpp	0x0048fb73	0x0048fb73	1	page	game-release	
 unsorted/tDisruptorPanel.cpp	0x0048fb8d	0x0048fc4b	3	class	game-release	
@@ -708,7 +708,7 @@ unsorted/tMyHud3D_004B09A2.cpp	0x004b09a2	0x004b09f9	4	marker	game-release
 unsorted/tHud3D.cpp	0x004b0a15	0x004b0a1c	2	class	game-release	
 unsorted/tMyHud3D.cpp	0x004b0a39	0x004b2c83	21	class	game-release	
 unsorted/fn_004B2000.cpp	0x004b2cd3	0x004b2fe6	6	marker	game-release	
-unsorted/tState_Namespace_Tactical__tState_Tactical_004B3055.cpp	0x004b3055	0x004b3f79	8	page	game-release	
+unsorted/fn_004B3000.cpp	0x004b3055	0x004b3f79	8	page	game-release	
 unsorted/fn_004B4000.cpp	0x004b4018	0x004b49d6	5	page	game-release	
 unsorted/fn_004B5000.cpp	0x004b52fe	0x004b5776	9	page	game-release	
 unsorted/switchD_004b5d97.cpp	0x004b5dee	0x004b5dee	1	class	game-release	
@@ -782,7 +782,7 @@ unsorted/fn_004C1444.cpp	0x004c1444	0x004c1444	1	page	game-release
 unsorted/tScrollSpeedBar.cpp	0x004c1479	0x004c14fd	3	class	game-release	
 unsorted/fn_004C1565.cpp	0x004c1565	0x004c178f	14	marker	game-release	
 unsorted/tButton.cpp	0x004c1806	0x004c1847	2	class	game-release	
-unsorted/tValueBtn_004C1885.cpp	0x004c1885	0x004c18a1	2	page	game-release	
+unsorted/fn_004C1885.cpp	0x004c1885	0x004c18a1	2	page	game-release	
 unsorted/tSpriteCntl.cpp	0x004c1919	0x004c196d	2	class	game-release	
 unsorted/tValueBtn_004C1989.cpp	0x004c1989	0x004c198f	2	page	game-release	
 unsorted/tDropList.cpp	0x004c19ab	0x004c1e05	10	class	game-release	
@@ -914,13 +914,13 @@ unsorted/tA3WeaponButton_004D6033.cpp	0x004d6033	0x004d6078	2	page	game-release
 unsorted/tA3WeaponButton.cpp	0x004d608d	0x004d683d	9	class	game-release	
 unsorted/tA3WeaponButton_004D6863.cpp	0x004d6863	0x004d68ec	2	page	game-release	
 unsorted/tShieldBtn.cpp	0x004d6937	0x004d6966	2	class	game-release	
-unsorted/tSystemButton_004D6978.cpp	0x004d6978	0x004d69da	3	page	game-release	
+unsorted/fn_004D6978.cpp	0x004d6978	0x004d69da	3	page	game-release	
 unsorted/tRepairBtn.cpp	0x004d69e1	0x004d69ed	2	class	game-release	
 unsorted/fn_004D6A4F.cpp	0x004d6a4f	0x004d6a4f	1	page	game-release	
 unsorted/tHitNRunBtn.cpp	0x004d6a84	0x004d6adb	4	class	game-release	
 unsorted/tFlashShuttle.cpp	0x004d6b3d	0x004d6bec	4	class	game-release	
 unsorted/tShuttleButton.cpp	0x004d6c35	0x004d6cbb	5	class	game-release	
-unsorted/tVarImageBtn_004D6DA8.cpp	0x004d6da8	0x004d6dfd	2	page	game-release	
+unsorted/fn_004D6DA8.cpp	0x004d6da8	0x004d6dfd	2	page	game-release	
 unsorted/tTransporterButton.cpp	0x004d6e12	0x004d6e12	1	class	game-release	
 unsorted/fn_004D6E73.cpp	0x004d6e73	0x004d6fef	13	marker	game-release	
 unsorted/fn_004D7000.cpp	0x004d703f	0x004d73a1	23	page	game-release	
@@ -1291,7 +1291,7 @@ unsorted/tAITractorOfficer.cpp	0x0051b6a2	0x0051bc19	6	class	game-release
 unsorted/tAITransportOfficer.cpp	0x0051bc55	0x0051bca2	3	class	game-release	
 unsorted/tAITransportOfficer_0051BCCB.cpp	0x0051bccb	0x0051bccb	1	page	game-release	
 unsorted/tAIAdmiral.cpp	0x0051be52	0x0051c5b6	15	class	game-release	
-unsorted/tAIAdmiral_0051C5D1.cpp	0x0051c5d1	0x0051cfa8	17	page	game-release	
+unsorted/fn_0051C000.cpp	0x0051c5d1	0x0051cfa8	17	page	game-release	
 unsorted/fn_0051D000.cpp	0x0051d1af	0x0051d1af	1	page	game-release	
 unsorted/fn_0051D268.cpp	0x0051d268	0x0051d75c	15	marker	game-release	
 unsorted/tNetMsg_kAICalculation.cpp	0x0051d7cf	0x0051d87e	2	class	game-release	
@@ -1430,7 +1430,7 @@ unsorted/fn_0053B000.cpp	0x0053b2bc	0x0053bf12	18	page	game-release
 unsorted/fn_0053C000.cpp	0x0053c136	0x0053c5b7	14	page	game-release	
 unsorted/tCharacterScore.cpp	0x0053c5bf	0x0053c5da	2	class	game-release	
 unsorted/tMatchedMission.cpp	0x0053c617	0x0053c9b2	4	class	game-release	
-unsorted/nDataStore.cpp	0x0053cab7	0x0053cba4	3	page	game-release	
+unsorted/fn_0053CAB7.cpp	0x0053cab7	0x0053cba4	3	page	game-release	
 unsorted/tMissionCompleteResults.cpp	0x0053cc85	0x0053cd54	5	class	game-release	
 unsorted/fn_0053CD72.cpp	0x0053cd72	0x0053cf87	6	page	game-release	
 unsorted/fn_0053D000.cpp	0x0053d1bd	0x0053d1bd	1	page	game-release	
@@ -1525,7 +1525,7 @@ unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest__tGetPolit
 unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.cpp	0x0054e29f	0x0054e2b1	2	class	game-release	
 unsorted/nStoredProcedureArguments__tUpdatePoliticalTensionMatrixRequest__tUpdatePoliticalTensionMatrixResponse.cpp	0x0054e305	0x0054e35a	3	class	game-release	
 unsorted/nStoredProcedureArguments__tUpdatePoliticalTensionMatrixRequest.cpp	0x0054e3a7	0x0054e447	4	class	game-release	
-unsorted/tPoliticalTensionMatrix_0054E4DC.cpp	0x0054e4dc	0x0054e509	2	page	game-release	
+unsorted/fn_0054E4DC.cpp	0x0054e4dc	0x0054e509	2	page	game-release	
 unsorted/nStoredProcedureArguments__tProcessBattleRequest.cpp	0x0054e6d7	0x0054e84a	6	class	game-release	
 unsorted/fn_0054E899.cpp	0x0054e899	0x0054e899	1	page	game-release	
 unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.cpp	0x0054e8d5	0x0054e966	4	class	game-release	
@@ -1889,7 +1889,7 @@ Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure
 unsorted/fn_00568538.cpp	0x00568538	0x00568563	2	page	game-release	
 unsorted/fn_0056867C.cpp	0x0056867c	0x00568699	2	marker	game-release	
 Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_RepairShips.cpp	0x005686b8	0x00568df5	8	assert-path	game-release	
-unsorted/nAsyncDatabaseProcedure__tRepairShips.cpp	0x00568dfb	0x00568f29	2	page	game-release	
+unsorted/fn_00568DFB.cpp	0x00568dfb	0x00568f29	2	page	game-release	
 unsorted/nAsyncDatabaseProcedure__tStoreShips_00568F83.cpp	0x00568f83	0x00568f83	1	marker	game-release	
 unsorted/nAsyncDatabaseProcedure__tStoreShips.cpp	0x0056906b	0x00569356	5	class	game-release	
 unsorted/nAsyncDatabaseProcedure__tTradeInShip_005693F4.cpp	0x005693f4	0x005693f4	1	marker	game-release	
@@ -2138,7 +2138,7 @@ unsorted/nAsyncCharacterProcedures__tTurnBreak.cpp	0x005982d0	0x005982ec	2	class
 unsorted/nAsyncCharacterProcedures__tTurnBreak_0059833F.cpp	0x0059833f	0x0059833f	1	page	game-release	
 Meta/Servers/Character/AsyncCharacterProcedures/AsyncCharacterProcedures_UpdateCharacters.cpp	0x00598402	0x00598402	1	assert-path	game-release	
 unsorted/nAsyncCharacterProcedures__tUpdateCharacters.cpp	0x0059850f	0x0059852b	2	class	game-release	
-unsorted/nAsyncCharacterProcedures__tUpdateCharacters_00598591.cpp	0x00598591	0x005986fe	3	page	game-release	
+unsorted/fn_00598591.cpp	0x00598591	0x005986fe	3	page	game-release	
 unsorted/tAICharacterParameters.cpp	0x005988f7	0x00598a73	4	class	game-release	
 unsorted/fn_00598AED.cpp	0x00598aed	0x00598b10	4	page	game-release	
 unsorted/fn_00598B3F.cpp	0x00598b3f	0x00598b72	2	marker	game-release	
@@ -2462,7 +2462,7 @@ unsorted/nAsyncSecurityProcedures__tInitialize.cpp	0x005cf8e2	0x005cf8fe	2	class
 unsorted/nAsyncSecurityProcedures__tInitialize_005CF909.cpp	0x005cf909	0x005cf925	2	page	game-release	
 unsorted/nAsyncSecurityProcedures__tVerifyClient_005CF967.cpp	0x005cf967	0x005cf967	1	marker	game-release	
 unsorted/nAsyncSecurityProcedures__tVerifyClient.cpp	0x005cfa00	0x005cfa1c	2	class	game-release	
-unsorted/nAsyncSecurityProcedures__tVerifyClient_005CFA62.cpp	0x005cfa62	0x005cfd75	3	page	game-release	
+unsorted/fn_005CFA62.cpp	0x005cfa62	0x005cfd75	3	page	game-release	
 unsorted/nStoredProcedureArguments__tVerifyClientRequest__tVerifyClientRequestResponse.cpp	0x005cfe09	0x005cfe81	3	class	game-release	
 unsorted/fn_005CFE9D.cpp	0x005cfe9d	0x005cfe9d	1	page	game-release	
 unsorted/tSecurityCtlrS_005CFED3.cpp	0x005cfed3	0x005cfed3	1	marker	game-release	
@@ -2799,7 +2799,7 @@ unsorted/tHelpSettings.cpp	0x00604831	0x006048a2	3	class	game-release
 unsorted/fn_00604930.cpp	0x00604930	0x00604e08	4	page	game-release	
 unsorted/tHelpTopic.cpp	0x00604e68	0x00604e68	1	class	game-release	
 unsorted/tLiveHelpTopic.cpp	0x00604ee5	0x00604eef	2	class	game-release	
-unsorted/tHelpSettings_00604EFD.cpp	0x00604efd	0x00604f1d	3	page	game-release	
+unsorted/fn_00604EFD.cpp	0x00604efd	0x00604f1d	3	page	game-release	
 unsorted/fn_00605000.cpp	0x0060504a	0x0060504a	1	page	game-release	
 unsorted/fn_0060526E.cpp	0x0060526e	0x006052b6	3	marker	game-release	
 unsorted/tMetaClientHelpListPanel.cpp	0x00605390	0x006057df	9	class	game-release	
@@ -2875,7 +2875,7 @@ unsorted/fn_006205E0.cpp	0x006205e0	0x00620940	11	page	sdk-release
 unsorted/tDir.cpp	0x00620980	0x00620980	1	class	sdk-release	
 unsorted/fn_006209C0.cpp	0x006209c0	0x00620ab0	3	page	sdk-release	
 unsorted/tPathIterParent.cpp	0x00620b70	0x00620d80	6	class	sdk-release	
-unsorted/twVolume_00620DD0.cpp	0x00620dd0	0x00620ee0	2	page	sdk-release	
+unsorted/fn_00620DD0.cpp	0x00620dd0	0x00620ee0	2	page	sdk-release	
 unsorted/twDir.cpp	0x00620f40	0x00621100	8	class	sdk-release	
 unsorted/tgDir.cpp	0x006211c0	0x00621210	3	class	sdk-release	
 unsorted/fn_00621000.cpp	0x00621250	0x00621490	3	page	sdk-release	
@@ -2979,7 +2979,7 @@ unsorted/tSay.cpp	0x0066c5a0	0x0066c5a0	1	class	sdk-release
 unsorted/fn_0066C5C0.cpp	0x0066c5c0	0x0066c5c0	1	page	sdk-release	
 Tiger/tsay.cpp	0x0066c5f0	0x0066c8c0	6	sdk-member	sdk-release	Tiger/tsay.h
 Tiger/tbasicsoundfilezip.cpp	0x0066c970	0x0066ce39	3	sdk-member	sdk-release	
-unsorted/tSndZipInfoMgr.cpp	0x0066cec0	0x0066cf70	2	page	sdk-release	
+unsorted/fn_0066CEC0.cpp	0x0066cec0	0x0066cf70	2	page	sdk-release	
 unsorted/tZipInfoMgr__tZipEntry.cpp	0x0066cf80	0x0066cf80	1	class	sdk-release	
 unsorted/tBasicFileCRTNamespace__tBasicFileCRT.cpp	0x0066cfa0	0x0066d0b0	2	class	sdk-release	
 Tiger/tbasicfilecrt.cpp	0x0066d1c0	0x0066d480	13	sdk-member	sdk-release	
@@ -2996,7 +2996,7 @@ Tiger/tsequence.cpp	0x00670180	0x006701c0	2	sdk-member	sdk-release	Tiger/tsequen
 unsorted/fn_00670000.cpp	0x00670220	0x00670250	2	page	sdk-release	
 unsorted/tTypefaceName.cpp	0x00670270	0x00670270	1	class	sdk-release	
 Tiger/tFontmgr.cpp	0x006702c0	0x00671130	15	sdk-member	sdk-release	
-unsorted/tNotifier_006711B0.cpp	0x006711b0	0x00671520	6	page	sdk-release	
+unsorted/fn_00671000.cpp	0x006711b0	0x00671520	6	page	sdk-release	
 unsorted/tMinMaxInt.cpp	0x006715f0	0x006716a0	4	class	sdk-release	
 unsorted/fn_006716F0.cpp	0x006716f0	0x00671880	4	page	sdk-release	
 unsorted/tReconnector.cpp	0x00671900	0x006719e0	2	class	sdk-release	
@@ -3004,7 +3004,7 @@ unsorted/fn_00671AD0.cpp	0x00671ad0	0x00671ee0	5	page	sdk-release
 unsorted/fn_00672000.cpp	0x00672130	0x006729c0	21	page	sdk-release	
 Source/Common/sfcstreams.cpp	0x006729e0	0x006729e0	1	sdk-member	sdk-release	
 unsorted/tQBoxRectListEx.cpp	0x006729f0	0x00672a80	5	class	sdk-release	
-unsorted/tSFCStream_00672AA0.cpp	0x00672aa0	0x00672aa0	1	page	sdk-release	
+unsorted/fn_00672AA0.cpp	0x00672aa0	0x00672aa0	1	page	sdk-release	
 unsorted/tTigerQ3Glue.cpp	0x00672b00	0x00672b40	3	class	sdk-release	
 unsorted/tTigerQ3Glue_00672B60.cpp	0x00672b60	0x00672f80	11	page	sdk-release	
 unsorted/fn_00673000.cpp	0x00673020	0x00673850	9	page	sdk-release	
@@ -3185,7 +3185,7 @@ unsorted/tView3DExt.cpp	0x006a9e80	0x006aa790	34	class	sdk-release
 unsorted/tD3DViewMgr_006AA7A0.cpp	0x006aa7a0	0x006aae20	3	page	sdk-release	
 unsorted/fn_006AB000.cpp	0x006ab280	0x006ab380	3	page	sdk-release	
 dmp3d/view3d/drawPoly.cpp	0x006abe00	0x006abe00	1	assert-path	sdk-release	
-unsorted/tView3DExt_006ABEB0.cpp	0x006abeb0	0x006abfc0	4	page	sdk-release	
+unsorted/fn_006ABEB0.cpp	0x006abeb0	0x006abfc0	4	page	sdk-release	
 unsorted/fn_006AC000.cpp	0x006ac5a0	0x006ac900	6	page	sdk-release	
 unsorted/tView3DExt_006AD130.cpp	0x006ad130	0x006ad3e0	9	page	sdk-release	
 dmp3d/dx6/getdxver.cpp	0x006ad410	0x006ad410	1	sdk-member	sdk-release	
@@ -3547,7 +3547,7 @@ unsorted/fn_00756000.cpp	0x0075606c	0x00756da9	30	page	game-release
 unsorted/fn_00756E17.cpp	0x00756e17	0x00756fce	4	marker	game-release	
 unsorted/fn_00757000.cpp	0x00757030	0x00757240	10	page	sdk-release	
 Tiger/tFile.cpp	0x00757250	0x007594c0	67	sdk-member	sdk-release	
-unsorted/tFile_007595C0.cpp	0x007595c0	0x00759600	2	page	sdk-release	
+unsorted/fn_00759000.cpp	0x007595c0	0x00759600	2	page	sdk-release	
 unsorted/tBufFile.cpp	0x00759610	0x00759610	1	class	sdk-release	
 unsorted/tFile.cpp	0x00759630	0x00759850	12	class	sdk-release	
 unsorted/fn_00759860.cpp	0x00759860	0x00759860	1	page	sdk-release	

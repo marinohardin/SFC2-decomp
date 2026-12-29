@@ -38,7 +38,7 @@ inline tQueueList<tDir>::tQueueListObj::~tQueueListObj()
 	delete fItem;
 }
 
-// HYPOTHESIS: the original's add is the template's, as the path list's in unsorted/twVolume_00620DD0.cpp;
+// HYPOTHESIS: the original's add is the template's, as the path list's in unsorted/fn_00620DD0.cpp;
 // it is specialised here like the queues' push.
 // FUNCTION: STARFLEETOP 0x006209c0
 void tQueueList<tDir>::add( tDir item )

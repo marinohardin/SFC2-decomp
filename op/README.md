@@ -52,7 +52,8 @@ overlap, because the linker kept each unit's functions together.
   object start is labelled `marker`, any other `page`.
 
 `analysis/results/unit_names.tsv` gives such a `marker` or `page` unit a readable name: the class
-of the game that alone has members in it and holds at least half of its functions. Where another
+of the game that alone has members in it and holds at least half of its functions and of their
+bytes. A namespace is not a class, and a unit under an open claim keeps its address. Where another
 file has the class's name, the unit's first address follows it (`tFighterSpec_00401B2D.cpp`). The
 name says what is in the file, not what the original called it: no function moves, the label stays,
 and two files of one class stay two, because the executable shows no sign that they were one. Such

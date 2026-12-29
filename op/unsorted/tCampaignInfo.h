@@ -16,7 +16,7 @@
 // MATCH-ONLY: left out of fn_005D6000.cpp, where the two declarations swap two register loads in
 // 0x005d6617.
 #ifndef TCAMPAIGNINFO_NO_VECTOR_HELPERS
-// Defined in unsorted/tHelpSettings_00604EFD.cpp.
+// Defined in unsorted/fn_00604EFD.cpp.
 template<>
 std::vector<long> &std::vector<long>::operator=(const std::vector<long> &_X);
 

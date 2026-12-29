@@ -397,7 +397,7 @@ public:
 // The entry is in tObject_0051e3ac_entry.h; empty lines keep the line numbers.
 // The range erase is defined in fn_00520000.cpp (0x005208d2).
 template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _F, iterator _L );
-template<> void std::vector<tObject_0051e3ac_entry>::push_back( const tObject_0051e3ac_entry& _X );	// tAIAdmiral_0051C5D1.cpp
+template<> void std::vector<tObject_0051e3ac_entry>::push_back( const tObject_0051e3ac_entry& _X );	// fn_0051C000.cpp
 
 
 

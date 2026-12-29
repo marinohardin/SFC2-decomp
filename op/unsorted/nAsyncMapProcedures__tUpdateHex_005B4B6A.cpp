@@ -11,7 +11,7 @@
 #include "unsorted/tCompressedPosition.h"
 #include "unsorted/tNotifierAgent.h"
 
-// The library's vector assignment for object updates, claimed in unsorted/nAsyncCharacterProcedures__tUpdateCharacters_00598591.cpp.
+// The library's vector assignment for object updates, claimed in unsorted/fn_00598591.cpp.
 template<> std::vector< nDatabase::tDatabaseObjectUpdate >& std::vector< nDatabase::tDatabaseObjectUpdate >::operator=( const std::vector< nDatabase::tDatabaseObjectUpdate >& _X );
 
 // HYPOTHESIS: the callback for the update request: keeps it and passes its updates on in a

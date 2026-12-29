@@ -44,7 +44,7 @@ Files
 | Kind | Convention | Example |
 | --- | --- | --- |
 | Decompiled unit | The original path and file name, drive and project root dropped | `op/Common/DynamicAllocator.cpp` |
-| Unknown-origin unit | `op/unsorted/<Class>.cpp`, or `fn_<page>.cpp` for free functions by 4 KB page (`fn_<first address>.cpp` for a page's later run, split by a class or an object start) | `op/unsorted/tShipYard.cpp` |
+| Unknown-origin unit | `op/unsorted/<Class>.cpp`, or `fn_<page>.cpp` for free functions by 4 KB page (`fn_<first address>.cpp` for a page's later run, split by a class or an object start). Such a page unit that is mostly one class is `<Class>_<first address>.cpp` once `analysis/results/unit_names.tsv` names it (`op/README.md`); the name says what is in it, not what the original called it | `op/unsorted/tShipYard.cpp`, `op/unsorted/tFighterSpec_00401B2D.cpp` |
 | Tests | `tests/test_<topic>.py` | `tests/test_manifest.py` |
 | Documents and data | `UPPER.md` for the documents the workflow names, lowercase for data | `docs/INTERFACE.md`, `analysis/results/matched_set.json` |
 

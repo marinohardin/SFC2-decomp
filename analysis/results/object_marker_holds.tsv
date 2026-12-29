@@ -20,7 +20,7 @@ first_function	reason
 0x004afa1c	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
 0x004afd4d	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
 0x004b2f6c	splits unsorted/fn_004B2000.cpp, whose file holds claims after this start; held until they move
-0x004b3f79	splits unsorted/tState_Namespace_Tactical__tState_Tactical_004B3055.cpp, whose file holds claims after this start; held until they move
+0x004b3f79	splits unsorted/fn_004B3000.cpp, whose file holds claims after this start; held until they move
 0x004b97cc	splits unsorted/fn_004B9000.cpp, whose file holds claims after this start; held until they move
 0x004bc256	splits unsorted/fn_004BC000.cpp, whose file holds claims after this start; held until they move
 0x004bc53a	splits unsorted/fn_004BC000.cpp, whose file holds claims after this start; held until they move
