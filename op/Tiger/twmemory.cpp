@@ -971,8 +971,8 @@ void*	twMemoryBlock::mAllocate( long a, char* b, unsigned long c )
 	}
 	else
 	{
-		char*	p = (char*) GlobalLock( (HGLOBAL) fInUse );
-		if ( p == NULL )
+		int*	cursor = (int*) GlobalLock( (HGLOBAL) fInUse );
+		if ( cursor == NULL )
 		{
 			char	message[ 256 ];
 			FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
@@ -980,12 +980,17 @@ void*	twMemoryBlock::mAllocate( long a, char* b, unsigned long c )
 		}
 		else
 		{
-			memset( p, 'C', 8 );
-			p += 8;
-			// HYPOTHESIS: the back guard's form is a guess; a plain memset and step folds the
-			// first step into the address and scores lower.
-			p = (char*) memset( p + fPad[ 0 ] * 4, 'C', 8 ) + 8;
-			fPad[ 5 ] = (int) p;
+			int	i;
+			for ( i = 0; i < 2; i++ )
+			{
+				*cursor++ = 0x43434343;
+			}
+			cursor += fPad[ 0 ];
+			for ( i = 0; i < 2; i++ )
+			{
+				*cursor++ = 0x43434343;
+			}
+			fPad[ 5 ] = (int) cursor;
 			if ( b != NULL )
 			{
 				strcpy( (char*) fPad[ 5 ], b );
