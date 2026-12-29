@@ -614,10 +614,10 @@ long fn_00616000_DirectPlayHolder::fn_00616c20( unsigned long appId, void* pSett
 }
 
 // FUNCTION: STARFLEETOP 0x00616c50
-void fn_00616000_DirectPlayHolder::fn_00616c50( bool wait )
+long fn_00616000_DirectPlayHolder::fn_00616c50( bool wait )
 {
 	fn_00616ac0();
-	fLobby->WaitForConnectionSettings( !wait );
+	return fLobby->WaitForConnectionSettings( !wait );
 }
 
 // FUNCTION: STARFLEETOP 0x00616c80

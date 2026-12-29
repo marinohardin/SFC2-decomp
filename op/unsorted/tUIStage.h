@@ -88,6 +88,9 @@ public:
 	// the pair in the map at +0x48c.
 	void fn_00674a30( class tNotifiee *notifiee, int id, tString &name );
 #endif
+#ifdef TMAINSTAGE_FN_006749F0	// MATCH-ONLY: declared only in the unit that calls it, tNotifiee.cpp
+	void fn_006749f0( tObjBase *object );	// 0x00674270 calls it on itself
+#endif
 	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
 	bool fn_00673aa0( c_tListBox_Base_Event *event );
 	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's

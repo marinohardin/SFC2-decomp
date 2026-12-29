@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define fn_tBrowser_cpp 1	// MATCH-ONLY: tVisObject.h declares 0x0068b7d0 for this unit
 #define TBROWSER_SLOT_44	// MATCH-ONLY: shows this unit the slot 0x0068b8a0 calls
 #include "unsorted/tBrowser.h"
 #include "unsorted/fn_0068ff60_Root.h"
@@ -101,15 +102,17 @@ tBrowser *fn_0068b3d0( tString page, tString name, tBrowser *browser )
 
 // MATCH-ONLY: inlined twice into 0x0068b7f0; written out there, the coordinates load as words
 // where the original extends them to int.
-static inline void fn_setArea( tBrowser *browser, int left, int top, int right, int bottom )
+// FUNCTION: STARFLEETOP 0x0068b7d0
+tPoint tRect::fn_0068b7d0() const
 {
-	browser->tObjBase::vfunction9( left, top, right, bottom );
+	tPoint point;
+	point.x = left;
+	point.y = top;
+	return point;
 }
 
 // HYPOTHESIS: the browser is the root object of the HTML parse; takes the parsed page, drops
 // the old one and takes the page's height.
-// HYPOTHESIS: the original sign-extends the first call's coordinates to int and stores the
-// page before it loads the top edge for the second; this form loads words and swaps the two.
 // FUNCTION: STARFLEETOP 0x0068b7f0
 void fn_0068ff60_Root::fn_0068b7f0( fn_0068d830_Item *item )
 {
@@ -118,18 +121,18 @@ void fn_0068ff60_Root::fn_0068b7f0( fn_0068d830_Item *item )
 	if ( browser->field_90 )
 		delete browser->field_90;
 	browser->field_90 = 0;
-	fn_setArea( browser, browser->field_34.left, browser->field_34.top, browser->field_34.right,
+	browser->tObjBase::vfunction9( browser->field_34.left, browser->field_34.top, browser->field_34.right,
 		browser->field_34.top );
 	if ( item )
 	{
 		browser->field_90 = item;
-		fn_setArea( browser, browser->field_34.left, browser->field_34.top, browser->field_34.right,
-			browser->field_34.top + (short)item->fn_0068ed20() );
+		browser->tObjBase::vfunction9( browser->field_34.left, browser->field_34.top, browser->field_34.right,
+			browser->field_34.top + item->fn_0068ed20() );
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068b860
-void tBrowser::vfunction9( short left, short top, short right, short bottom )
+void tBrowser::vfunction9( int left, int top, int right, int bottom )
 {
 	field_34.mSet( left, top, right, bottom );
 	// HYPOTHESIS: the browser is the root object of the HTML parse (fn_0068ff60_Root.h).
@@ -187,9 +190,24 @@ bool fn_0068ba20( unsigned long fontID )
 	return font.mGetCharInfo( g_00883626 ) != 0;
 }
 
+// HYPOTHESIS: the original loads all of eax from field_c before it returns the short; this form
+// loads ax only.
+// FUNCTION: STARFLEETOP 0x0068baa0
+short fn_0068baa0( tUniFont *font )
+{
+	const tCharInfo *info = font->mGetCharInfo( 0x79 );
+	return info ? info->field_c : 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0068bac0
 void tRulerBreak::fn_0068bac0( tSurface *surface, tPoint *point, const tRect *area, bool whole )
 {
 	surface->fn_006757f0( 0, point->x, point->y, point->x + field_08, point->y, 1, area );
 	point->y += field_06;
+}
+
+// FUNCTION: STARFLEETOP 0x0068bb00
+void fn_0068bb00_Value::fn_0068bb00( int align )
+{
+	f_00 = (unsigned char)align;
 }

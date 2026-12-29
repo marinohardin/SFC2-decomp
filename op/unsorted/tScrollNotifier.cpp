@@ -38,8 +38,14 @@ tScrollNotifier::tScrollNotifier()
 	fn_00688240();
 }
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x00687390
+inline tScrollNotifier::~tScrollNotifier()	// MATCH-ONLY: inline, as unsorted/fn_006873C0.cpp expands it
+{
+}
+
+#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls the destructor
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x006873a0
 tScrollNotifier *tScrollNotifier::scalar_deleting_destructor( unsigned char flags )
 {
@@ -48,3 +54,4 @@ tScrollNotifier *tScrollNotifier::scalar_deleting_destructor( unsigned char flag
 		::operator delete( this );
 	return this;
 }
+#pragma inline_depth( 3 )	// MATCH-ONLY: the depth of the constructor is in force again at the end

@@ -56,6 +56,8 @@ int tListBox_Base::fn_004be24a( tString *text )
 
 // HYPOTHESIS: the original repeats the first three instructions of the while loop's test (the font,
 // i and the vftable) after i++ and jumps to the push of chars; here the loop jumps to their start.
+// Tried with the same result: a for loop, breaks, and the call written before the loop and at its
+// end with newlineWidth added in both. With the sum left in the test, i moves to the stack.
 // FUNCTION: STARFLEETOP 0x004be274
 int tListBox_Base::fn_004be274( tString *text, int width )
 {

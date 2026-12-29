@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_00737479.cpp
 // Functions: 0x00737479 to 0x007379ce, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   game-release (harness/units.json)
 
 // HYPOTHESIS: the fourth argument selects the unsigned conversion.
 unsigned long fn_007374ca(const char* text, char** end, int base, int flags);

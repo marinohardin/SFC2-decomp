@@ -39,7 +39,7 @@ extern long g_00918100;
 extern long g_00918108;
 
 // HYPOTHESIS: a free function called before AIL_startup; its role is not known.
-void fn_006f3870();
+int fn_006f3870();
 
 // HYPOTHESIS: skips a number of bytes in a file (fn_0050fc69 passes over wave chunks with it).
 void fn_0050feb2( tBasicFile *param_1, unsigned short param_2 );

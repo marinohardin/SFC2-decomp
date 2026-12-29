@@ -281,6 +281,9 @@ public:
     // 0x0044d38c reads m6ac and sets ma04 to ma09. HYPOTHESIS: the argument is one bit of a mask
     // of six ship systems; the voice message for one at level 0 is queued once.
     void fn_0044d38c( int param_1 );
+    // Two writers of msDamage.txt; the damage code calls them on itself.
+    void fn_0044d272( int param_1, short param_2, int param_3, unsigned short param_4, int param_5 );
+    void FUN_0044cfc2( int param_1, int param_2, char param_3 );
     // HYPOTHESIS: damages one phaser (slots 0x3b to 0x49) whose slot 131 accepts param_1 and
     // returns 1, or 0 when there is none. 0x0044c35d calls it.
     char fn_0044d50b( short param_1, char param_2 );

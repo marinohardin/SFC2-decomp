@@ -30,6 +30,24 @@ struct fn_0068a470_Words
 	int field_8;
 };
 
+// FUNCTION: STARFLEETOP 0x0068a240
+void tSlider::vfunction53()
+{
+	vfunction50();
+}
+
+// FUNCTION: STARFLEETOP 0x0068a250
+void tSlider::vfunction37( tAsset *asset )
+{
+	fn_00687c30( asset, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0068a260
+int tSlider::vfunction20()
+{
+	return field_114;
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x0068a270
@@ -49,6 +67,8 @@ inline tControl::~tControl() { fn_00686060(); }
 tSlider::~tSlider()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0068a330 ??_EtSlider@@WOE@AEPAXI@Z
 
 // HYPOTHESIS: a copy built in place, as the library's construct helper does.
 // FUNCTION: STARFLEETOP 0x0068a340

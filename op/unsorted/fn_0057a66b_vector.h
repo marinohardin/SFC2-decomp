@@ -19,6 +19,10 @@ public:
     // function is claimed under its placeholder name, so the destructor forwards to it.
     ~fn_0057a66b_vector() { fn_0057a66b(); }
     fn_0057a66b_value *fn_0057a6af(fn_0057a66b_value *first, fn_0057a66b_value *last);
+    // HYPOTHESIS: the library's clear(), inlined: an erase of the whole range (0x005794ec).
+    fn_0057a66b_value *begin() { return field_4; }
+    fn_0057a66b_value *end() { return field_8; }
+    void clear() { fn_0057a6af(begin(), end()); }
 
     std::allocator<char> field_0;
     fn_0057a66b_value *field_4;

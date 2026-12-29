@@ -17,8 +17,6 @@ class tFlashShuttle : public tShuttleButton, public tFlasher
 {
 public:
 	tFlashShuttle();	// 0x004d6bec
-	// HYPOTHESIS: 0x004d6c92, which the deleting destructor calls.
-	virtual ~tFlashShuttle();
 	// 0x004d6b70: tControl's slot 29 inline (field_74's 0x0067f400, then 0x0067d160), then
 	// tFlasher::fn_004ca1e5 with the tSpriteCntl at +0x144 and the state at +0x70; shows the image
 	// it picks (0x006849d0).

@@ -56,21 +56,21 @@ struct fn_00680420_table
 	fn_00680420_entry	*field_4;
 };
 
-// HYPOTHESIS: the object that runs a machine's code: the bytes at +8, the table at +0xc, the
-// position in the bytes at +0xfe4.
-class fn_00680420_owner
-{
-public:
-	fn_00680420_value *fn_00680420( short index );
-	int *fn_00680460( short index );
-	int fn_00680480();
+#include "unsorted/fn_00680420_owner.h"
+// The class is in unsorted/fn_00680420_owner.h; empty lines keep the line numbers.
 
-	char	pad_000[ 8 ];
-	unsigned char	*field_008;
-	fn_00680420_table	*field_00c;
-	char	pad_010[ 0xfe4 - 0x10 ];
-	int	field_fe4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_00680270_value.h"
 
@@ -166,6 +166,12 @@ void tInterpreter::fn_00680550( int value ) throw()
 {
 	field_1C[ field_FC0 ] = value;
 	field_FC0++;
+}
+
+// FUNCTION: STARFLEETOP 0x00680570
+int tInterpreter::fn_00680570()
+{
+	return field_1C[ --field_FC0 ];
 }
 
 // FUNCTION: STARFLEETOP 0x00680590

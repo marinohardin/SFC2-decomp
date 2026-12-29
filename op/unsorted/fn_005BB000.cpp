@@ -529,15 +529,15 @@ void fn_005bc161_tree::FUN_005bbf79()
 	_Nil = 0;
 }
 
-// HYPOTHESIS: the owner is unknown; it is a map of 4-byte types, or holds one at +0x0, and this
-// member has the body of the map's operator[] with the insert left out of line.
-class fn_005bbfb1_owner
-{
-public:
-	long& fn_005bbfb1( const int& key );
+#include "unsorted/fn_005bbfb1_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	std::map<int, long>	m_00;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bbfb1
 long& fn_005bbfb1_owner::fn_005bbfb1( const int& key )

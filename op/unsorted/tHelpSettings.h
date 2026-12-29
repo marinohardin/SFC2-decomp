@@ -15,6 +15,7 @@ public:
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 	tHelpSettings* scalar_deleting_destructor( unsigned char flags );
 	void fn_0060496a();
+	void fn_0060497b();
 	// HYPOTHESIS: of this class, and the parameter's type: 0x0060556c passes an empty vector to
 	// each and reads topics from it.
 	void fn_00604efd( fn_005717f7_vector* topics );

@@ -107,15 +107,15 @@ void fn_004b2f6c()
 	fn_004c5f0a( g_00919b44 );
 }
 
-// HYPOTHESIS: a table of three longs per entry, ended by a negative first long: a binding id,
-// the INI key it is written under, and a third long not read here.
-struct fn_004b2fe6_Binding
-{
-	long id;
-	const char *key;
-	long field_08;
-};
-extern fn_004b2fe6_Binding g_008524d8[];
+#include "unsorted/fn_004b2fe6_Binding.h"
+
+
+
+
+
+
+
+
 
 
 #include "unsorted/fn_004b2f8b_SubState.h"

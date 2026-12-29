@@ -158,6 +158,7 @@ inline void tRadioShadow::vfunction3( const char *param_1, const char *param_2, 
 class tShadowMinMaxRadio : public tRadioShadow
 {
 public:
+	tShadowMinMaxRadio() { ma0 = 0; }
 	virtual void vfunction1( long param_1 );
 	virtual void vfunction4( tMinMaxInt *param_1 );
 

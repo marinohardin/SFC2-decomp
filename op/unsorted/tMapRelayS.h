@@ -10,6 +10,7 @@
 #define tMapRelayS_h
 
 #include <string>
+#include <vector>
 
 #include "Common/Object.h"
 #include "Common/SmartPtr.h"
@@ -17,6 +18,7 @@
 #include "unsorted/fn_005cf073_owner.h"
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
+class tHexPoint;
 class tIdiom;
 namespace nAsyncMapProcedures { class tMoveRequest; }
 class tMapCtlrS;
@@ -66,6 +68,37 @@ public:
 	// HYPOTHESIS: the battle procedure (0x005b1ce0) calls it on the same object, with the results of
 	// two calls of 0x005bac96 around the hex, and passes its result on as a tIdiom.
 	tIdiom fn_005bde4e( std::string param_1, tMetaMapHex hex, std::string param_3 );
+	// HYPOTHESIS: the battle procedure (0x005b1662) calls it on the same object, as it does 0x005bdc65.
+	tIdiom fn_005be272( std::string param_1, tMetaMapHex hex );
+	// The news of the empires' economic points and alliances: the controller (0x005b9f79, 0x005ba488,
+	// 0x005ba77c) loads ecx with the object 0x005c19a3 returns for each.
+	tIdiom fn_005bd853( std::string empire, std::vector< std::string > allies );
+	tIdiom fn_005bda5c( std::string empire, std::vector< std::string > enemies );
+	tIdiom fn_005be45b( std::string empire, std::string second, std::string third );
+	tIdiom fn_005be645( std::string empire, int newRank, int oldRank );
+	tIdiom fn_005be851( std::string empire, int rank, long points );
+	// The random news: 0x005b286e calls these on the same object.
+	tIdiom fn_005bea13( std::string empire, tHexPoint position );
+	tIdiom fn_005bebef( tHexPoint position );
+	tIdiom fn_005bed95( tHexPoint position );
+	tIdiom fn_005bef3b( tHexPoint position );
+	tIdiom fn_005bf0e1( tHexPoint position );
+	tIdiom fn_005bf287();
+	tIdiom fn_005bf35d( tHexPoint position );
+	tIdiom fn_005bf503( tHexPoint position );
+	tIdiom fn_005bf6a9( tHexPoint position );
+	tIdiom fn_005bf84f( tHexPoint position );
+	tIdiom fn_005bf9f5( tHexPoint position );
+	tIdiom fn_005bfb9b( tHexPoint position );
+	tIdiom fn_005bfd41( tHexPoint position );
+	tIdiom fn_005bfee7( tHexPoint position );
+	tIdiom fn_005c008d( tHexPoint position );
+	tIdiom fn_005c0233( tHexPoint position );
+	tIdiom fn_005c03d9( tHexPoint position );
+	tIdiom fn_005c057f( tHexPoint position );
+	tIdiom fn_005c0725( std::string name );
+	tIdiom fn_005c087e( tHexPoint position );
+	tIdiom fn_005c0a24();
 
 	int32u	field_00;
 };

@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DF000.cpp
 // Functions: 0x006df122 to 0x006dff00, 19 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <windows.h>
 #include <list>
@@ -230,8 +230,6 @@ public:
 // The library's std::list assignment, for the list of addresses.
 // MATCH-ONLY: the library's body written as a specialization, so that it has source lines; the
 // step of _F1 before the copy gives the original's order of loads.
-// HYPOTHESIS: the same instructions; not exact only because the original loads the argument before
-// it saves ebx and this build after.
 // FUNCTION: STARFLEETOP 0x006df850
 template<> std::list< fn_006cf290_object >& std::list< fn_006cf290_object >::operator=( const std::list< fn_006cf290_object >& _X )
 {
@@ -280,52 +278,6 @@ void fn_006df920_vector::fn_006df920()
 	m_end = 0;
 }
 
-// HYPOTHESIS: a library vector of 0x14-byte elements; the element is not known.
-class fn_006dfc10_elem
-{
-public:
-	char	pad00[0x14];
-};
-
-class fn_006dfc10_vector
-{
-public:
-	int fn_006dfc10();
-	void fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
-		fn_006dfc10_elem* dest);
-
-	char				m_allocator;
-	fn_006dfc10_elem*	m_first;
-	fn_006dfc10_elem*	m_last;
-	fn_006dfc10_elem*	m_end;
-};
-
-// HYPOTHESIS: the vector's capacity() (end - first) in the ternary form.
-// FUNCTION: STARFLEETOP 0x006dfc10
-int fn_006dfc10_vector::fn_006dfc10()
-{
-	return (m_first == 0 ? 0 : m_end - m_first);
-}
-
-// HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy). Not exact:
-// the original keeps the first source pointer in edx and loads dest into eax before it saves ebx.
-// FUNCTION: STARFLEETOP 0x006dfe50
-void fn_006dfc10_vector::fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
-	fn_006dfc10_elem* dest)
-{
-	for (; first != last; ++dest, ++first)
-		std::_Construct(dest, *first);
-}
-
-#include "unsorted/fn_006dfe90_map.h"
-
-// HYPOTHESIS: not exact only because the original saves edi one instruction later.
-// FUNCTION: STARFLEETOP 0x006dfe90
-fn_006dfe90_map::fn_006dfe90_map(const std::less<unsigned long>& pred, const std::allocator<unsigned long>& al)
-	: fn_006dfe90_base(pred, false, al)
-{
-}
-
 #include <set>
 
 #include "unsorted/fn_006cf780_object.h"
@@ -348,11 +300,228 @@ inline bool operator<( const fn_006e0270_Value& left, const fn_006e0270_Value& r
 
 typedef std::set<fn_006e0270_Value>::_Imp fn_006dff00_tree;
 
+// MATCH-ONLY: declared here, because the insert below calls it before its body.
+template<> fn_006dff00_tree::iterator fn_006dff00_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V );	// 0x006dff00
+
+#include "Common/DataStore/Streamable.h"
+
+// MATCH-ONLY: the tree under whose name the symbol table has the node's making (0x006fa190) and the
+// iterator's step back (0x006e01c0) that the original shares; declared as specializations, so that
+// this unit calls them and emits no copy.
+typedef std::map<const type_info*, nDataStore::tStreamable::tObjectIDInfo>::_Imp fn_006fa190_tree;
+template<> fn_006fa190_tree::_Nodeptr fn_006fa190_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006fa190
+template<> void fn_006fa190_tree::iterator::_Dec();	// 0x006e01c0
+
+struct fn_006fa190_open : public fn_006fa190_tree
+{
+	__forceinline void* fn_buyNode( void* _Parg, char _Carg ) { return ( _Buynode( (_Nodeptr)_Parg, _Carg ) ); }
+};
+
+#include "unsorted/fn_00556ae8_tree.h"
+#include "unsorted/fn_00558136_tree.h"
+
+// The library's insert of one value (<xtree>), as 0x006df940 expands it.
+// MATCH-ONLY: fn_insertHere is _Insert again, with the shared copies of _Buynode and of the two
+// rotations (0x00556fd0, 0x00558526) called by their names; 0x006df940 expands the first of its
+// three insert steps and calls 0x006dff00 for the others.
+struct fn_006df940_open : public fn_006dff00_tree
+{
+	// The set's own key function, which is not visible here.
+	struct _Kfn
+	{
+		const fn_006e0270_Value& operator()( const fn_006e0270_Value& _X ) const { return ( _X ); }
+	};
+	__forceinline void _Lrotate( _Nodeptr _X ) { ( (fn_00556ae8_tree*)this )->fn_00556fd0( (fn_00556ae8_tree::node*)_X ); }
+	__forceinline void _Rrotate( _Nodeptr _X ) { ( (fn_00558136_tree*)this )->fn_00558526( (fn_00558136_tree::node*)_X ); }
+	iterator fn_insertHere(_Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V )
+	{
+		_Nodeptr _Z = (_Nodeptr)( (fn_006fa190_open*)this )->fn_buyNode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		fn_006e0270( &_Value( _Z ), &_V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						_Lrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_Rrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						_Rrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_Lrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( iterator( _Z ) );
+	}
+	__forceinline static fn_006df940_tree::_Pairib fn_pair( const iterator& _P, bool _Ans )
+	{
+		return ( fn_006df940_tree::_Pairib( (const fn_006df940_tree::iterator&)_P, _Ans ) );
+	}
+	__forceinline fn_006df940_tree::_Pairib fn_insert( const fn_006e0270_Value& _V )
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		bool _Ans = true;
+		while ( _X != _Nil )
+		{
+			_Y = _X;
+			_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+			_X = _Ans ? _Left( _X ) : _Right( _X );
+		}
+		if ( _Multi )
+			return ( fn_pair( fn_insertHere( _X, _Y, _V ), true ) );
+		iterator _P = iterator( _Y );
+		if ( !_Ans )
+			;
+		else if ( _P == begin() )
+			return ( fn_pair( _Insert( _X, _Y, _V ), true ) );
+		else
+			( (fn_006fa190_tree::iterator*)&_P )->_Dec();
+		if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+			return ( fn_pair( _Insert( _X, _Y, _V ), true ) );
+		return ( fn_pair( _P, false ) );
+	}
+};
+
+// HYPOTHESIS: the insert of the map from an address to its place in the list; its tree is the one of
+// 0x006dff00.
+// FUNCTION: STARFLEETOP 0x006df940
+fn_006df940_tree::_Pairib fn_006df940_tree::fn_006df940( const value_type& value )
+{
+	return ( ( (fn_006df940_open*)this )->fn_insert( (const fn_006e0270_Value&)value ) );
+}
+
+// The library's find (<xtree>) for the same tree.
+struct fn_006dfb90_open : public fn_006dff00_tree
+{
+	typedef fn_006df940_tree::place place;
+	typedef fn_006df940_tree::node node;
+
+	place fn_end() { return ( place( (node*)_Head ) ); }
+	_Nodeptr fn_lbound( const fn_006e0270_Value& _Kv ) const
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		while ( _X != _Nil )
+			if ( key_compare( _Key( _X ), _Kv ) )
+				_X = _Right( _X );
+			else
+				_Y = _X, _X = _Left( _X );
+		return ( _Y );
+	}
+	place fn_lowerBound( const fn_006e0270_Value& _Kv ) { return ( place( (node*)fn_lbound( _Kv ) ) ); }
+	place fn_find( const fn_006e0270_Value& _Kv )
+	{
+		place _P = fn_lowerBound( _Kv );
+		return ( _P._Ptr == fn_end()._Ptr || key_compare( _Kv, _Key( (_Nodeptr)_P._Ptr ) ) ? fn_end() : _P );
+	}
+};
+
+// HYPOTHESIS: the find of the map from an address to its place in the list.
+// FUNCTION: STARFLEETOP 0x006dfb90
+fn_006df940_tree::place fn_006df940_tree::fn_006dfb90( const fn_006cf290_object& key )
+{
+	return ( ( (fn_006dfb90_open*)this )->fn_find( (const fn_006e0270_Value&)key ) );
+}
+
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006dfc10_vector.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: the vector's capacity() (end - first) in the ternary form.
+// FUNCTION: STARFLEETOP 0x006dfc10
+int fn_006dfc10_vector::fn_006dfc10()
+{
+	return (m_first == 0 ? 0 : m_end - m_first);
+}
+
+// HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy). Not exact:
+// the original keeps the first source pointer in edx and loads dest into eax before it saves ebx.
+// FUNCTION: STARFLEETOP 0x006dfe50
+void fn_006dfc10_vector::fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
+	fn_006dfc10_elem* dest)
+{
+	for (; first != last; ++dest, ++first)
+		std::_Construct(dest, *first);
+}
+
+#include "unsorted/fn_006dfe90_map.h"
+
+// FUNCTION: STARFLEETOP 0x006dfe90
+fn_006dfe90_map::fn_006dfe90_map(const std::less<unsigned long>& pred, const std::allocator<unsigned long>& al)
+	: fn_006dfe90_base(pred, false, al)
+{
+}
+
 // The library's tree insert step (link and rebalance, <xtree>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in one place only, as 0x006dd980 and 0x006ddbd0: the original pushes the
-// node size before it copies this to esi, VC6 here after. The same with a plain operator new, as an
-// inline specialization and as a member of a class template.
 // FUNCTION: STARFLEETOP 0x006dff00
 template<> fn_006dff00_tree::iterator fn_006dff00_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V )
 {

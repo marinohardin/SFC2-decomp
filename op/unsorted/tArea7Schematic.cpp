@@ -26,18 +26,18 @@ extern char g_0084fcc0[0x48];
 extern const char *g_0084fc74;
 extern const char g_0084fdb8[];
 
-// HYPOTHESIS: the member names are their offsets; the constructor's parameter is only stored.
-class tArea7Schematic : public tSchematicPanel
-{
-public:
-	tArea7Schematic( long param_1 );
-	virtual ~tArea7Schematic();
-	virtual void vfunction2( c_0046aa10_message *msg );
-	virtual void vfunction3();
+#include "unsorted/tArea7Schematic.h"
 
-	double m_160;	// HYPOTHESIS: the time of the next update
-};
-typedef char tArea7Schematic_size_is_0x168[ sizeof( tArea7Schematic ) == 0x168 ? 1 : -1 ];
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004a65a7
 tArea7Schematic::tArea7Schematic( long param_1 ) : m_160( 0.0 )

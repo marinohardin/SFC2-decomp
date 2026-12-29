@@ -310,6 +310,13 @@ int fn_0068f940( char *text )
 	return value;
 }
 
+// HYPOTHESIS: the size for an HTML font size, 1 to 7.
+// FUNCTION: STARFLEETOP 0x0068f980
+unsigned short fn_0068f980( unsigned short c )
+{
+	return g_008838c2[(short)c - 1];
+}
+
 // HYPOTHESIS: the HTML font size, 1 to 7, that holds a size.
 // FUNCTION: STARFLEETOP 0x0068f990
 short fn_0068f990( short size )

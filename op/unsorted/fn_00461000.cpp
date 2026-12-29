@@ -34,6 +34,53 @@ inline tOptex::~tOptex() throw()
 
 
 
+#include <ostream>
+#include "unsorted/fn_00404ece_Streambuf.h"
+
+// Defined in unsorted/fn_0041A000.cpp (0x0041a630, 0x0041a652).
+template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
+
+// 0x00461164 is the library's operator<<(ostream&, const char*) and is left without a claim: its
+// callers name it as the library does, and the copies units built for speed emit under that name
+// are larger, so no one definition can carry the claim. Empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
 // 0x005f4352, then the tOptex at +0); the instantiation is not identified.
 class tAccessPointer_004612c8
@@ -151,11 +198,11 @@ tCallback<tnResult>::~tCallback()
 template class tCallback< const tServerListAquisition::tServerInfo& >;
 
 // MATCH-ONLY: the SDK's template destructor, written out as this instance's explicit
-// specialization so that its annotations name the one instance. Its body (storing the base
+// specialization so that its annotations name the one instance; inline, as other units expand it. Its body (storing the base
 // vtable) is the same as ~tCallback's, which the analysis names at 0x00461312.
 // FUNCTION: STARFLEETOP 0x00461450
 // FUNCTION: STARFLEETOP 0x00461312
-template<>
+template<> inline
 tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >::~tMemberCallback()
 {}
 

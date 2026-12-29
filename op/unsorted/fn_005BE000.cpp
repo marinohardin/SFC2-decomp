@@ -9,16 +9,17 @@
 #include "unsorted/fn_00460e13_class.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tIdiom.h"
+#include "unsorted/tMapRelayS.h"
 #include "unsorted/tMetaMapHex.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for an
 // empire or a map position. The buffer's str is called by the one symbol its body (0x00460e13) has.
-// No class is known for them; nothing in the bodies reads ecx, so __stdcall stands in.
+// Nothing in the bodies reads ecx, but every caller loads it with the object 0x005c19a3 returns.
 
 // FUNCTION: STARFLEETOP 0x005be272
-tIdiom __stdcall fn_005be272( std::string empire, tMetaMapHex hex )
+tIdiom fn_005c19a3_Object::fn_005be272( std::string empire, tMetaMapHex hex )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -37,7 +38,7 @@ tIdiom __stdcall fn_005be272( std::string empire, tMetaMapHex hex )
 // HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
 // (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2).
 // FUNCTION: STARFLEETOP 0x005be45b
-tIdiom __stdcall fn_005be45b( std::string empire, std::string second, std::string third )
+tIdiom fn_005c19a3_Object::fn_005be45b( std::string empire, std::string second, std::string third )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -54,7 +55,7 @@ tIdiom __stdcall fn_005be45b( std::string empire, std::string second, std::strin
 }
 
 // FUNCTION: STARFLEETOP 0x005be645
-tIdiom __stdcall fn_005be645( std::string empire, int newRank, int oldRank )
+tIdiom fn_005c19a3_Object::fn_005be645( std::string empire, int newRank, int oldRank )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -78,7 +79,7 @@ tIdiom __stdcall fn_005be645( std::string empire, int newRank, int oldRank )
 }
 
 // FUNCTION: STARFLEETOP 0x005be851
-tIdiom __stdcall fn_005be851( std::string empire, int rank, long points )
+tIdiom fn_005c19a3_Object::fn_005be851( std::string empire, int rank, long points )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -95,7 +96,7 @@ tIdiom __stdcall fn_005be851( std::string empire, int rank, long points )
 }
 
 // FUNCTION: STARFLEETOP 0x005bea13
-tIdiom __stdcall fn_005bea13( std::string empire, tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005bea13( std::string empire, tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -112,7 +113,7 @@ tIdiom __stdcall fn_005bea13( std::string empire, tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005bebef
-tIdiom __stdcall fn_005bebef( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005bebef( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -129,7 +130,7 @@ tIdiom __stdcall fn_005bebef( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005bed95
-tIdiom __stdcall fn_005bed95( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005bed95( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -146,7 +147,7 @@ tIdiom __stdcall fn_005bed95( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005bef3b
-tIdiom __stdcall fn_005bef3b( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005bef3b( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;

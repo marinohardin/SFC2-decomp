@@ -12,9 +12,13 @@
 class tNavigatorBox : public tControl, public tVisNotifiee
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which expands the constructor
+	tNavigatorBox() { fn_00688f90(); }
+#endif
 	virtual ~tNavigatorBox();
 	virtual void vfunction8( const tRect *area );	// 0x00689380
 	virtual void vfunction37( tAsset *asset );	// 0x00689260
+	virtual void *vfunction41();	// 0x006875a0
 	tNavigatorBox *scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction1( long param_1 );	// 0x00688f30, tNotifiee's slot 0
 	// HYPOTHESIS: a member of tNavigatorBox; 0x00688f30 calls it on the whole object.

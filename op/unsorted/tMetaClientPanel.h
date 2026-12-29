@@ -60,6 +60,11 @@ protected:
 	// tPlayerInfoPanel's first member is at +0xd8.
 	// HYPOTHESIS: the types, from the byte stores.
 	bool	field_d4;
+public:
+	// HYPOTHESIS: read the two flags; no caller is known.
+	bool	fn_006076c1();
+	bool	fn_006076c8();
+protected:
 	bool	field_d5;
 };
 

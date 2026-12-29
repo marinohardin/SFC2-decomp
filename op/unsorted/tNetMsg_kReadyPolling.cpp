@@ -5,12 +5,12 @@
 
 #include "Source/network/NetMsgClass.h"
 
-// HYPOTHESIS: one 4-byte field, from the map at 0x008430cc; its type and name are not known.
-struct tNetMsg_kReadyPolling: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int field_0x4;
-};
+#include "unsorted/tNetMsg_kReadyPolling.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00459a3c
 const tNetMsg::tMapItem *tNetMsg_kReadyPolling::mGetMap(void) const

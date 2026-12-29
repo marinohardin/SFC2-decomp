@@ -11,9 +11,12 @@
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0053e0e7_assign.h"
 #include "unsorted/fn_005af139_object.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_005af141_object.h"
+#include "unsorted/fn_005af201_vector.h"
 #include "unsorted/fn_005b69e9_element.h"
 #include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
+#include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
 #include "unsorted/tCurrentTime.h"
 
 // Defined in unsorted/fn_005C7EAC.cpp.
@@ -58,6 +61,89 @@ void __stdcall fn_005aec10( std::vector< fn_005aec10_element >& elements )
 		i->field_08.clear();
 		++index;
 	}
+}
+
+// HYPOTHESIS: the battle that 0x005aec54 adds to field_44: the element of that vector
+// (fn_005bb6fc_element) with the constructor that this use shows.
+struct fn_005aec54_battle
+{
+	fn_005aec54_battle( int kind, const tHexPoint& location, int owner, int other )
+		: field_00( kind ), field_04( location ), field_18( owner ), field_1c( other ) {}
+
+	int field_00;
+	tHexPoint field_04;
+	int field_18;
+	int field_1c;
+};
+
+// Decides who holds a hex from the totals of its entries, hands the IDs of the others to
+// field_54, and adds the result to field_44.
+// HYPOTHESIS: the meaning of the kinds 0 to 3 and of the number 0x17 is not known.
+// MATCH-ONLY: the local list is declared as fn_005717f7_vector for the name of its destructor
+// (0x00571a7a); the casts name the library vector it stands for and the two claimed push_backs.
+// HYPOTHESIS: not exact. The second "owner = 0x17" is 3 bytes the original does not have, and
+// owner and total sit in each other's registers (edi and ebx). Without it VC6 keeps this and roll
+// in ebx, owner on the stack, and the last block at the end instead of after "kind = 2".
+// FUNCTION: STARFLEETOP 0x005aec54
+void nAsyncMapProcedures::tMoveAIs::fn_005aec54( const tHexPoint& location, std::vector<fn_005af139_object>& entries )
+{
+	int owner = 0x17;
+	int kind = 0;
+	int total = 0;
+	fn_005717f7_vector list;
+	std::vector< fn_005af139_object* >& candidates = (std::vector< fn_005af139_object* >&)list;
+
+	for( std::vector< fn_005af139_object >::iterator i = entries.begin(); i != entries.end(); ++i )
+	{
+		if( (unsigned int)i->field_00.second.first > 0 )
+		{
+			total += i->field_00.second.first;
+			( (fn_005af306_vector&)list ).push_back( (const fn_005af306_element&)i );
+		}
+	}
+
+	int count = candidates.size();
+	if( count == 1 )
+	{
+		fn_005af139_object* chosen = candidates[0];
+		owner = chosen->field_00.first;
+		if( rand() % 100 < 75 )
+			kind = 2;
+		else
+		{
+			kind = 3;
+			( (fn_005bbbcb_Object*)field_54 )->fn_005bb86e( &chosen->field_00.second.second );
+		}
+	}
+	else if( count > 1 )
+	{
+		int roll = rand() % total;
+		int sum = 0;
+		owner = 0x17;
+		fn_005af139_object* chosen = entries.end();
+		for( std::vector< fn_005af139_object* >::iterator j = candidates.begin(); j != candidates.end(); ++j )
+		{
+			if( (*j)->field_00.second.first > 0 )
+			{
+				sum += (*j)->field_00.second.first;
+				if( roll < sum )
+				{
+					fn_005af139_object* entry = *j;
+					owner = entry->field_00.first;
+					chosen = entry;
+					kind = 1;
+					break;
+				}
+			}
+		}
+		for( std::vector< fn_005af139_object* >::iterator k = candidates.begin(); k != candidates.end(); ++k )
+		{
+			if( *k != chosen )
+				( (fn_005bbbcb_Object*)field_54 )->fn_005bb86e( &(*k)->field_00.second.second );
+		}
+	}
+
+	( (fn_005af201_vector&)field_44 ).push_back( (const fn_005af201_element&)fn_005aec54_battle( kind, location, owner, 0x17 ) );
 }
 
 // HYPOTHESIS: the entry as 0x005aedc3 builds the empty one: the second number is left unset.

@@ -101,7 +101,7 @@ protected:
 	nChat::tServerInfo		m_07c;
 	std::string				m_0cc;
 	std::vector<std::string>	m_0dc;
-	char					m_0ec[0x04];
+	long					m_0ec;	// the setting "Chat/Server/NumChannelsPerNick"
 	std::string				m_0f0;
 	std::string				m_100;
 	std::string				m_110;

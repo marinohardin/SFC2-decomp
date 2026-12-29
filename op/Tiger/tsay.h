@@ -19,7 +19,11 @@ protected:
 
 public:
 	tDebugPart()			{	fTheDebugPart = this;	}
+#ifdef TDEBUGPART_OWN_UNIT	// MATCH-ONLY: unsorted/tDebugPart.cpp; other units' code must not change
+	virtual	~tDebugPart();	// defined below
+#else
 	virtual	~tDebugPart()	{	};
+#endif
 	// MATCH-ONLY: the compiler's deleting destructor (0x0062a9f0), written out as a member.
 	void* scalar_deleting_destructor(unsigned char flags);
 
@@ -87,6 +91,14 @@ inline tDebugPart *tDebugPart::Search_tDebugPart( void )
 }
 
 #define	aDebugPart	(BindPart(tDebugPart))
+
+#ifdef TDEBUGPART_OWN_UNIT
+// MATCH-ONLY: the class's own empty destructor, out of the class for the claim.
+// FUNCTION: STARFLEETOP 0x0062a9e0
+inline tDebugPart::~tDebugPart()
+{
+}
+#endif
 
 #endif	// #ifndef tdebug_h
 

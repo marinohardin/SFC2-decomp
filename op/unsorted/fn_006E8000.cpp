@@ -1,33 +1,50 @@
 // Unit:      unsorted/fn_006E8000.cpp
 // Functions: 0x006e8090 to 0x006e8fb0, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define FN_006CF290_TEXT_MEMBERS
-#include "unsorted/fn_006e4ef0_tree.h"
-#include "unsorted/fn_006e87b0_object.h"
+#include <string>
 
-// MATCH-ONLY: the library's _Tidy, specialized to step a local pointer back to the count byte: the
-// original's expanded copies hold that pointer in eax and the count in cl, and with the header's
-// body VC6 takes ecx and al.
-template<> inline void std::string::_Tidy( bool _Built )
+// MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that 0x006e8820 keeps.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::allocator<char>& _Al ) : allocator( _Al )
+{
+	_Tidy( false );
+}
+
+// MATCH-ONLY: the library's _Tidy( true ), expanded in the destructor and stepping back to the count
+// byte in each branch: the original has one such step before its test.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
 {
 	char *_P = _Ptr;
-	if( _Built && _P != 0 )
+	if( _P != 0 )
 	{
-		if( *--_P != 0 )
+		if( _P[-1] != 0 )
+		{
+			--_P;
 			--*_P;
+		}
 		else
+		{
+			--_P;
 			operator delete( _P );
+		}
 	}
 	_Ptr = 0, _Len = 0, _Res = 0;
 }
 
+#include "unsorted/fn_006e4ef0_tree.h"
+#include "unsorted/fn_006e87b0_object.h"
+#define fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: see the header
+#include "unsorted/fn_006e19b0_object.h"
+#define TREF_006E15B0_EXPANDED
+#define tRef_006e15b0_CONSTRUCTOR	// MATCH-ONLY: see the header
+#include "unsorted/tObject_006e3240.h"
+#include "unsorted/fn_006dbaf0_Value.h"
+#include "unsorted/WONAPI__SocketOp.h"
+
 // The library's erase of one node, for the tree of 0x006e4ef0.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00 and 0x006e96a0: after the test of
-// the right sibling's two children the original falls into the rotation (0x006e8261) and jumps to the
-// recolouring it shares with the other side (0x006e830c); VC6 places the rotation after the loop's end
-// here. No order or nesting of the two halves' tests, and no other form of the loop, changes it.
 // FUNCTION: STARFLEETOP 0x006e8090
 fn_006e4ef0_tree::iterator fn_006e4ef0_tree::fn_006e8090( iterator where )
 {
@@ -232,4 +249,178 @@ fn_006cf2d0_object fn_006e87b0_object::fn_006e87b0() const
 	if( block.size() >= 6 )
 		address.fn_006cf5a0( block.bytes() );
 	return address;
+}
+
+// FUNCTION: STARFLEETOP 0x006e8800
+int fn_006e8800( unsigned long flags )
+{
+	return (~flags >> 1) & 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006e8810
+int fn_006e8810( unsigned long flags )
+{
+	return (flags & 5) == 0;
+}
+
+// An entry of a directory reply, a directory or a service. Name from the exe's RTTI.
+// HYPOTHESIS: the members' names and meaning; fn_006e87b0_object is the same object.
+namespace WONAPI { struct DirEntity
+	{
+		DirEntity();	// 0x006e85a0
+		virtual ~DirEntity();	// 0x006e8670
+
+		LONG mRefCount;
+		char m_08;	// 'D' for a directory, 'S' for a service
+		std::wstring m_0c;
+		std::wstring m_1c;
+		std::wstring m_2c;
+		unsigned long m_3c;
+		unsigned long m_40;
+		unsigned long m_44;
+		unsigned long m_48;
+		char m_4c;
+		tRef_006e15b0 m_50;
+		std::list<fn_005d913f_object> m_54;
+	};
+}
+
+// The counted pointer to an entry.
+// MATCH-ONLY: a specialization, because the original expands the release here.
+namespace WONAPI { template<> class SmartPtr< DirEntity >
+	{
+	public:
+		SmartPtr( DirEntity* value ) :
+			m_value( value ? ( ::InterlockedIncrement( &value->mRefCount ), value ) : 0 )
+		{
+		}
+		~SmartPtr()
+		{
+			if( m_value )
+				fn_release( m_value );
+		}
+		DirEntity* operator->() const { return m_value; }
+
+	private:
+		static void fn_release( DirEntity* object )
+		{
+			if( ::InterlockedDecrement( &object->mRefCount ) <= 0 )
+				delete object;
+		}
+
+		DirEntity* m_value;
+	};
+}
+
+// HYPOTHESIS: a named block of data, fn_005d913f_object, with its destructor expanded.
+// MATCH-ONLY: the string on a class of its own, whose destructor the unwinding calls: with std::string
+// itself this unit emits a copy of the claimed destructor (0x005f762d).
+class fn_006e8820_text : public std::string
+{
+};
+
+class fn_006e8820_data
+{
+public:
+	fn_006e8820_text m00;
+	tRef_006e15b0 m10;
+};
+
+// Takes a directory reply apart and appends its entries to the list. Returns the status of the
+// reply, 0x186d4 for a message of another kind, and 0x186d6 while more replies follow.
+// FUNCTION: STARFLEETOP 0x006e8820
+int fn_006e8820( const void* data, long size, std::list< WONAPI::SmartPtr< fn_006dbaf0_Value > >& entries )
+{
+	WONAPI::fn_006e16c0_object buffer( data, size );
+	fn_006e19b0_object& reader = reinterpret_cast<fn_006e19b0_object&>( buffer );
+	unsigned char kind = reader.fn_006e19b0();
+	short service = reader.fn_006e19c0();
+	short type = reader.fn_006e19c0();
+	if( kind != 5 || service != 2 || type != 3 )
+		return 0x186d4;
+
+	short status = reader.fn_006e19c0();
+	if( status < 0 )
+		return status;
+
+	bool more = ( reader.fn_006e19b0() & 0x80 ) == 0;
+	unsigned long flags = reader.fn_006e19d0();
+	char directories = (char)fn_006e8800( flags );
+	char services = (char)fn_006e8810( flags );
+	unsigned short count = reader.fn_006e19c0();
+	for( int i = 0; i < count; i++ )
+	{
+		WONAPI::SmartPtr< WONAPI::DirEntity > entity( new WONAPI::DirEntity );
+		if( flags & 0x10 )
+			entity->m_08 = reader.fn_006e19b0();
+		bool isService = entity->m_08 == 'S' || services;
+		bool isDirectory = entity->m_08 == 'D' || directories;
+		if( isService )
+		{
+			if( flags & 0x1000000 )
+				reader.fn_006e1c40( entity->m_0c, 2 );
+			if( flags & 0x2000000 )
+				reader.fn_006e1c40( entity->m_1c, 2 );
+			if( flags & 0x4000000 )
+			{
+				unsigned char length = reader.fn_006e19b0();
+				entity->m_50 = new tObject_006e15b0( reader.fn_006e1700( length ), length, false );
+			}
+		}
+		else if( isDirectory )
+		{
+			if( flags & 0x10000 )
+				reader.fn_006e1c40( entity->m_0c, 2 );
+			if( flags & 0x20000 )
+				reader.fn_006e1c40( entity->m_1c, 2 );
+			if( flags & 0x40000 )
+				entity->m_4c = (char)reader.fn_006e19a0();
+		}
+		if( flags & 0x20 )
+			reader.fn_006e1c40( entity->m_2c, 2 );
+		if( flags & 0x100 )
+			entity->m_3c = reader.fn_006e19d0();
+		if( flags & 0x40 )
+			entity->m_40 = reader.fn_006e19d0();
+		if( flags & 0x80 )
+			entity->m_44 = reader.fn_006e19d0();
+		if( flags & 0x2000 )
+			entity->m_48 = reader.fn_006e19d0();
+		if( flags & 0x800 )
+		{
+			unsigned short blocks = reader.fn_006e19c0();
+			for( int j = 0; j < blocks; j++ )
+			{
+				fn_006e8820_data block;
+				if( flags & 0x200 )
+					reader.fn_006e1b40( block.m00, 1 );
+				if( flags & 0x400 )
+					block.m10 = reader.fn_006e1c60( 2 );
+				// MATCH-ONLY: insert, not push_back: this build then expands the node's construction too.
+				std::list<fn_005d913f_object>& list = entity->m_54;
+				list.insert( list.end(), (const fn_005d913f_object&)block );
+			}
+		}
+		entries.push_back( (const WONAPI::SmartPtr< fn_006dbaf0_Value >&)entity );
+	}
+	return more ? 0x186d6 : 0;
+}
+
+// HYPOTHESIS: the class is not known; only the two members written here.
+class fn_006e8e00_object
+{
+public:
+	void fn_006e8e00();
+
+	char m00[0x8c];
+	unsigned char m8c;
+	char m8d[0x4f];
+	unsigned long mdc;
+};
+
+// FUNCTION: STARFLEETOP 0x006e8e00
+void fn_006e8e00_object::fn_006e8e00()
+{
+	m8c = 4;
+	mdc = 0x6020837;
 }

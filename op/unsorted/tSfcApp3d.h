@@ -51,7 +51,7 @@ public:
 
 	char m_field18;    // +0x18
 	char m_field19;    // +0x19
-	char m_field1A;    // +0x1a
+	bool m_field1A;    // +0x1a
 	int m_field1C;     // +0x1c
 	char m_field20;    // +0x20
 	fn_005298a6_Member m_field24;    // +0x24

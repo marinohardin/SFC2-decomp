@@ -196,9 +196,6 @@ int tPlasmaDRackTube::vfunction136(char param_1)
 // time (param_1), then looks through the ship's contacts for the nearest seeker or fighter that no
 // other plasma-D torpedo is after, and launches at it.
 // MATCH-ONLY: the casts into the class's padding members.
-// HYPOTHESIS: not exact, by one register: near the end of the loop this keeps the address of
-// contacts[i] in ebx from the fn_00427623 call to the store into bestID, where the original loads it
-// into eax twice (3 bytes more).
 // FUNCTION: STARFLEETOP 0x004e9ecb
 void tPlasmaDRackTube::vfunction39(float param_1)
 {
@@ -324,9 +321,10 @@ void tPlasmaDRackTube::vfunction39(float param_1)
 				if (!field_499)
 					field_499 = 1;
 			}
-			if (owner->vfunction14() + 70.0f > distance
-				&& !gObject_0090be60->fn_00427623(contacts[i], team))
+			if (owner->vfunction14() + 70.0f > distance)
 			{
+				if (gObject_0090be60->fn_00427623(contacts[i], team))
+					continue;
 				((fn_004d703f_Array *)&field_148)->fn_004d7099(distance);
 				if (distance < bestDistance)
 				{

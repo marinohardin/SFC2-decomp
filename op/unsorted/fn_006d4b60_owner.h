@@ -161,6 +161,9 @@ public:
 	fn_006d4b60_ref< fn_006e0520_owner > field_34;
 	fn_006d4b60_ref< fn_006e0520_owner > field_38;
 	int field_3c;
+	bool field_40;
+	char m_41[ 0x5c - 0x41 ];
+	class fn_006d7360_owner* field_5c;	// HYPOTHESIS: the certificates the second operation is timed by
 };
 
 #endif	// fn_006d4b60_owner_h

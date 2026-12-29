@@ -52,8 +52,21 @@ public:
 
 	virtual int32u	mGetNumber(int32u index);
 
+#ifdef TSEQUENCEPART_OWN_UNIT	// MATCH-ONLY: unsorted/tSequencePart.cpp; other units' code must not change
+	virtual int32u	mQuickGet(void);	// defined below
+#else
 	virtual int32u	mQuickGet(void) { return mGenerateNumber(); }
+#endif
 
 };
+
+#ifdef TSEQUENCEPART_OWN_UNIT
+// MATCH-ONLY: out of the class for the claim.
+// FUNCTION: STARFLEETOP 0x0066c230
+inline int32u tSequencePart::mQuickGet(void)
+{
+	return mGenerateNumber();
+}
+#endif
 
 #endif

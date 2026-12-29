@@ -29,6 +29,20 @@ fn_00614270_owner::~fn_00614270_owner()
 {
 }
 
+// HYPOTHESIS: the class is not known; the function frees the object it is called on.
+class fn_006142c0_owner
+{
+public:
+	void fn_006142c0();
+};
+
+// FUNCTION: STARFLEETOP 0x006142c0
+void fn_006142c0_owner::fn_006142c0()
+{
+	if ( this )
+		operator delete( this );
+}
+
 #include "unsorted/fn_00614510_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
 #include "unsorted/fn_00614330_Owner.h"
@@ -62,6 +76,14 @@ long fn_00614330_Owner::fn_00614380()
 {
 	g_00c3b634 = fn_00614330();
 	return fn_00614330() - field_08;
+}
+
+// FUNCTION: STARFLEETOP 0x006143a0
+void fn_00614330_Owner::fn_006143a0( long time )
+{
+	if ( !time )
+		time = fn_00614330();
+	field_08 = time;
 }
 
 // HYPOTHESIS: the message sent: the time, a zero and the caller's value.

@@ -25,6 +25,10 @@ public:
 	void GetList( const std::string& name, std::vector< float >* values, std::vector< std::string >* strings );
 	void GetValue( const std::string& name, std::string* value );
 	void GetValue( const std::string& name, float* value );
+#if defined( SETTINGS_GET_SECTION_LIST )
+	// MATCH-ONLY: behind a switch, so that the units that do not call it compile as before.
+	void GetSectionList( const std::string& name, std::vector<std::string>* list );	// 0x006f7dc0
+#endif
 
 protected:
 	void CreateProfileList();	// 0x006f6d90

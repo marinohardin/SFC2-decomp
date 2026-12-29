@@ -149,7 +149,7 @@ public:
 
 void fn_004d3331(const char *psz);
 // HYPOTHESIS: cdecl, two strings and a zero, as called by 0x0048c36d.
-void fn_004d3564(const char *psz1, const char *psz2, int n);
+long fn_004d3564(const char *psz1, const char *psz2, int n);
 // HYPOTHESIS: cdecl, two strings, returns a 1-based index, as called by 0x0048c3a6.
 int fn_004d3551(const char *psz1, const char *psz2);
 extern "C" int sprintf(char *, const char *, ...);

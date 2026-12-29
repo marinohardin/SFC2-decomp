@@ -16,7 +16,9 @@ public:
     char m_04[0x10];
     char m_14[0x44 - 0x14];
     int m_44;
-    char m_48[0x88 - 0x48];
+    char m_48[0x68 - 0x48];
+    int m_68; // HYPOTHESIS: a count; 0x00462150 adds one ship strength for each
+    char m_6c[0x88 - 0x6c];
     int m_88;
     // HYPOTHESIS: a std::vector of 0x2c-byte elements at +0x8c (0x00462b0d walks it), left as
     // plain members so that this header does not need <vector>; 0x004747b7 indexes its first.

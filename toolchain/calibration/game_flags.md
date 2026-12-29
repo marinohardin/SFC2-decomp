@@ -16,7 +16,7 @@ python3 toolchain/calibration/game_flags.py probe   # needs the toolchain contai
 
 The game's objects fill the image from `0x00401000` to `0x0060f5dd`. From `0x0060f600`
 (`GAME_END` in `tools/units.py`) the libraries follow: Tiger, dmp3d, Common, Switch and the
-other SDK code. The runtime libraries start near `0x00730000`. Every unit with SDK library
+other SDK code. The compiler's runtime library starts at `0x00735c90`. Every unit with SDK library
 evidence lies above `GAME_END` (`tests/test_units.py` checks the committed map). No unit runs across it.
 `tools/units.py` splits the one 4 KB page that does, `0x0060f000`, at that address.
 
@@ -54,7 +54,7 @@ One-off observations, not reproduced by the script: a full constructor of the ga
 
 ## Not settled
 
-- The runtime libraries above `0x00730000` also show size idioms. They are library code, are
-  not queued, and stay on `sdk-release` until a unit there is worked on.
+- The compiler's runtime library, from `0x00735c90`, also shows size idioms. It has the same
+  profile as the game's code; the evidence is in `runtime_library.md`.
 - A unit below `GAME_END` that cannot match under `game-release` is evidence of its own flags,
   recorded per unit as `harness/SRC_LAYOUT.md` describes.

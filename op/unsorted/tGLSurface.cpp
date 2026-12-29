@@ -2,6 +2,10 @@
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tGLRectI.h"
 #include "unsorted/tGLRgbQuad.h"
+#include "unsorted/fn_004b7f9e_Rect.h"
+#include <string.h>
+
+void fn_006a1fc0(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source, int x, int y);
 
 // FUNCTION: STARFLEETOP 0x006a12a0
 unsigned long tGLSurface::mRGBToNative(const tGLRgbQuad& rgba)
@@ -185,6 +189,211 @@ unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
     }
 
     mUnlock();
+    return 1;
+}
+
+// The conversion to a 15-bit destination. The original expanded it in mCopyBits, its only caller,
+// so it has no address of its own.
+static inline void PAL8_To_RGB555(const tGLRectI& rect, tGLSurface& dest, tGLSurface& source, int x, int y)
+{
+    const tGLRgbQuad* pal = source.mGetPalette();
+    const int srcPitch = source.mGetPitch();
+    const int destPitch = dest.mGetPitch();
+    const unsigned char* srcBits = (const unsigned char*) source.mGetBitsPtr();
+    unsigned char* destBits = (unsigned char*) dest.mGetBitsPtr();
+
+    if (y)
+        srcBits += y * srcPitch;
+    if (x)
+        srcBits += x * (source.mGetPixFmt().field_0038 >> 3);
+    if (rect.top)
+        destBits += rect.top * destPitch;
+    if (rect.left)
+        destBits += rect.left * (dest.mGetPixFmt().field_0038 >> 3);
+
+    int height = rect.mHeight();
+    while (height-- > 0)
+    {
+        const unsigned char* src = srcBits;
+        unsigned short* dst = (unsigned short*) destBits;
+        int width = rect.mWidth();
+        while (width-- > 0)
+        {
+            const tGLRgbQuad& color = pal[*src++];
+            *dst++ = (unsigned short) (((color.field_0x02 >> 3) << 10) | ((color.field_0x01 >> 3) << 5) | (color.field_0x00 >> 3));
+        }
+        srcBits += srcPitch;
+        destBits += destPitch;
+    }
+}
+
+// MATCH-ONLY: the bodies of tGLRectI::mWidth, tGLRectI::mHeight and tGLPixFmt::operator== as
+// inline functions. The original inlined the members themselves in mCopyBits and mBltTrans; they
+// are defined out of line for their own addresses (0x006a2220, 0x006a2240, 0x006a11f0).
+static inline int InlineWidth(const tGLRectI& rect)
+{
+    int width = rect.right - rect.left;
+    return width < 0 ? 0 : width;
+}
+
+static inline bool InlineIsEmpty(const tGLRectI& rect)
+{
+    return rect.left >= rect.right || rect.top >= rect.bottom;
+}
+
+static inline int InlineHeight(const tGLRectI& rect)
+{
+    int height = rect.bottom - rect.top;
+    return height < 0 ? 0 : height;
+}
+
+static inline unsigned char InlineIsSameFormat(const tGLPixFmt& a, const tGLPixFmt& b)
+{
+    if (a.field_0034 == b.field_0034)
+    {
+        if (a.field_0034 != 10 || memcmp(a.field_0004, b.field_0004, 4 * sizeof(tGLPixFmt::tComponent)) == 0)
+            return 1;
+    }
+    return 0;
+}
+
+// HYPOTHESIS: eax and ecx are swapped where the clipped width and height are taken.
+// FUNCTION: STARFLEETOP 0x006a1770
+unsigned char tGLSurface::mCopyBits(const tGLRectI& rect, tGLSurface* source, int x, int y)
+{
+    if (!source)
+        return 0;
+
+    tGLRectI r;
+    ((const fn_004b7f9e_Rect*) &rect)->fn_004b99a4((fn_004b7f9e_Rect*) &r, (const fn_004b7f9e_Rect*) &mGetBounds());
+
+    if (InlineIsEmpty(r))
+        return 0;
+
+    int width = InlineWidth(r);
+    int height = InlineHeight(r);
+
+    if (x < 0)
+        return 0;
+    if (y < 0)
+        return 0;
+    if (x + width > InlineWidth(source->mGetBounds()))
+        return 0;
+    if (y + height > InlineHeight(source->mGetBounds()))
+        return 0;
+
+    if (!source->mLock())
+        return 0;
+    if (!mLock())
+    {
+        source->mUnlock();
+        return 0;
+    }
+
+    const tGLPixFmt& sourceFormat = source->mGetPixFmt();
+    const tGLPixFmt& destFormat = mGetPixFmt();
+    if (InlineIsSameFormat(sourceFormat, destFormat))
+    {
+        const unsigned int depth = sourceFormat.field_0038;
+        const unsigned char* srcBits = (const unsigned char*) source->mGetBitsPtr();
+        unsigned char* destBits = (unsigned char*) mGetBitsPtr();
+        const int destPitch = mGetPitch();
+        const int srcPitch = source->mGetPitch();
+
+        if (srcBits == destBits)
+        {
+            srcBits += y * srcPitch + x * (depth >> 3);
+            destBits += r.top * destPitch + r.left * (depth >> 3);
+            const unsigned int count = width * (depth >> 3);
+            while (height-- > 0)
+            {
+                memmove(destBits, srcBits, count);
+                srcBits += srcPitch;
+                destBits += destPitch;
+            }
+        }
+        else
+        {
+            srcBits += y * srcPitch + x * (depth >> 3);
+            destBits += r.top * destPitch + r.left * (depth >> 3);
+            const unsigned int count = width * (depth >> 3);
+            while (height-- > 0)
+            {
+                memcpy(destBits, srcBits, count);
+                srcBits += srcPitch;
+                destBits += destPitch;
+            }
+        }
+    }
+    else
+    {
+        const tGLPixFmt& from = source->mGetPixFmt();
+        const tGLPixFmt& to = mGetPixFmt();
+        const int fromId = from.field_0034;
+        const int toId = to.field_0034;
+        switch (fromId)
+        {
+            case 1:
+                switch (toId)
+                {
+                    case 2:
+                        PAL8_To_RGB555(r, *this, *source, x, y);
+                        break;
+                    case 3:
+                        PAL8_To_RGB565(r, *this, *source, x, y);
+                        break;
+                    case 6:
+                        PAL8_To_ARGB1555(r, *this, *source, x, y);
+                        break;
+                }
+                break;
+
+            case 2:
+                switch (toId)
+                {
+                    case 7:
+                        fn_006a1fc0(r, *this, *source, x, y);
+                        break;
+                }
+                break;
+
+            case 3:
+                switch (toId)
+                {
+                    case 7:
+                        RGB565_To_RGB888(r, *this, *source, x, y);
+                        break;
+                }
+                break;
+
+            case 6:
+                switch (toId)
+                {
+                    case 7:
+                        fn_006a1fc0(r, *this, *source, x, y);
+                        break;
+                }
+                break;
+
+            case 7:
+                switch (toId)
+                {
+                    case 2:
+                        RGB888_To_RGB555(r, *this, *source, x, y);
+                        break;
+                    case 3:
+                        RGB888_To_RGB565(r, *this, *source, x, y);
+                        break;
+                    case 6:
+                        RGB888_To_ARGB1555(r, *this, *source, x, y);
+                        break;
+                }
+                break;
+        }
+    }
+
+    mUnlock();
+    source->mUnlock();
     return 1;
 }
 
@@ -460,26 +669,6 @@ void RGB888_To_ARGB1555(const tGLRectI& rect, tGLSurface& dest, tGLSurface& sour
         srcBits += srcPitch;
         destBits += destPitch;
     }
-}
-
-// MATCH-ONLY: the bodies of tGLRectI::mWidth and tGLRectI::mHeight as inline functions. The
-// original inlined the members themselves in mBltTrans; this unit defines them out of line for
-// their own addresses (0x006a2220, 0x006a2240).
-static inline int InlineWidth(const tGLRectI& rect)
-{
-    int width = rect.right - rect.left;
-    return width < 0 ? 0 : width;
-}
-
-static inline bool InlineIsEmpty(const tGLRectI& rect)
-{
-    return rect.left >= rect.right || rect.top >= rect.bottom;
-}
-
-static inline int InlineHeight(const tGLRectI& rect)
-{
-    int height = rect.bottom - rect.top;
-    return height < 0 ? 0 : height;
 }
 
 // FUNCTION: STARFLEETOP 0x006a2620

@@ -16,7 +16,7 @@ class tPushBtnBase : public tButton, public tActionUser
 {
 public:
 	tPushBtnBase();
-	virtual ~tPushBtnBase();	// slot 3; the deleting form is 0x004c7e19, the body 0x004c7db7
+	~tPushBtnBase();	// slot 3; the deleting form is 0x004c7e19, the body 0x004c7db7
 	// Slots 1 to 21 are tObjBase's; the slot n of the vftable is vfunction(n+1).
 	virtual void vfunction22();
 	// vfunction23: tObjBase

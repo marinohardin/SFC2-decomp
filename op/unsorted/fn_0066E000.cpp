@@ -1,3 +1,4 @@
+#include "Common/GenericFile.h"
 #include "Tiger/tSndMemMgr.h"
 #include "Tiger/tgSound.h"
 
@@ -18,4 +19,10 @@ void tSoundMemoryBlock::mSetAboutToBeRemovedByManagerCallback(void (*aboutToBeRe
 {
     field_20 = aboutToBeRemovedByManagerData;
     field_24 = aboutToBeRemovedByManagerCallback;
+}
+
+// FUNCTION: STARFLEETOP 0x0066eb10
+tGFItem* tGFItem::GetNext()
+{
+	return field_0018;
 }

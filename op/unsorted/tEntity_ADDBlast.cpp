@@ -24,30 +24,30 @@ void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, cha
 void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
 void fn_0040e691(tSFCStream &s);
 
-// HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
-// functions need are declared.
-class tEntity_ADDBlast : public tEntity
-{
-public:
-	tEntity_ADDBlast();
-	virtual ~tEntity_ADDBlast();
-	virtual void vfunction3();
-	virtual void vfunction11(tSFCStream &s, int32u mode);
-	virtual float vfunction14();
-	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
-	virtual void vfunction22(unsigned aIndex, void *aRecord);
-	virtual void vfunction23();	// HYPOTHESIS: slots 23 and 24 are placeholders that keep the vftable order
-	virtual void vfunction24();
-	virtual void vfunction25(int param_1);
+// The class is in unsorted/tEntity_ADDBlast.h; empty lines keep the line numbers.
+#include "unsorted/tEntity_ADDBlast.h"
 
-	double field_0x88;	// HYPOTHESIS: the time of construction
-	tFx_ADDBlast *field_0x90;
-	tFx_MineBlast *field_0x94;
-	float field_0x98;	// HYPOTHESIS: a scale on the radius; slot 14 returns the product
-	tID field_0x9c;	// HYPOTHESIS: the entity the blast damages, once
-	tID field_0xa0;	// HYPOTHESIS: the entity that fired, passed as the damage's source
-	int field_0xa4;	// HYPOTHESIS: a 4-byte value; slot 25 stores its argument here
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the local holding the time gives the original's order of the return value's
 // load and the last store.

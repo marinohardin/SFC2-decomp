@@ -23,6 +23,8 @@ public:
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tSlider *scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction1( long code );	// tNotifiee's slot 0
+	virtual int vfunction20();	// 0x0068a260
+	virtual void vfunction37( tAsset *asset );	// 0x0068a250
 	virtual void vfunction21( int n );
 	virtual void vfunction48();
 	virtual void vfunction49();

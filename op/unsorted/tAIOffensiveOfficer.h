@@ -6,12 +6,26 @@
 
 #include "Common/BaseTypes.h"
 #include "tAIOfficer.h"
+#include "unsorted/tObject_00528a11.h"
 
 class tObject_005237dc;
 class tObject_00413ac3_arg;
 class fn_004afa40_Array;
 class fn_00428cb5_owner;
 struct fn_00519915_List;
+
+// HYPOTHESIS: one of five pairs of shorts the constructor clears; what they hold is not known.
+struct tAIOffensiveOfficer_Pair
+{
+	tAIOffensiveOfficer_Pair()
+	{
+		field_0x0 = 0;
+		field_0x2 = 0;
+	}
+
+	short field_0x0;
+	short field_0x2;
+};
 
 // HYPOTHESIS: declared only as far as tAICaptain uses it; tAICaptain's constructor passes its
 // ship ID and its power object at 0xd4.
@@ -26,6 +40,9 @@ public:
 	// HYPOTHESIS: a virtual in the original (found through the vtable), its slot not yet fitted to
 	// tAIOfficer's; the second argument is unused.
 	float fn_00518f59(int *param_1, int param_2);
+	// HYPOTHESIS: takes a new officer and says whether it was kept; the constructor deletes one
+	// for which it is false.
+	bool fn_00518cbc(tAIOfficer *aOfficer);
 	void fn_00518f89();
 	// HYPOTHESIS: takes a value; tAICaptain's 0x0051f0e1 passes 0 before ordering a disengage.
 	void fn_00519130(int param_1);
@@ -51,23 +68,37 @@ public:
 	int field_0x9c;                         // +0x9c
 	int field_0xa0;                         // +0xa0
 	int field_0xa4;                         // +0xa4
-	char field_0xa8[0x28];
-	// HYPOTHESIS: the first length; the second is the stride 0x00518f59 indexes with.
-	float field_0xd0[2][4];                 // +0xd0
-	char field_0xf0[0x4];
+	int field_0xa8;                         // +0xa8, the constructor sets 1
+	tObject_00528a11 field_0xac;            // +0xac
+	// HYPOTHESIS: the first length, as the constructor clears a double at +0xe0; the second is the
+	// stride 0x00518f59 indexes with.
+	float field_0xd0[1][4];                 // +0xd0
+	double field_0xe0;                      // +0xe0
+	char field_0xe8;                        // +0xe8
+	char field_0xe9[0xb];
 	// The destructor deletes it, calling 0x004afa40 as its destructor.
 	fn_004afa40_Array *field_0xf4;          // +0xf4
 	int8u field_0xf8;                       // +0xf8
 	char field_0xf9[0x3];
-	// HYPOTHESIS: the element type and the length: the destructor deletes the first field_0xf8
-	// entries through a virtual destructor, and the room up to +0x178 holds 31.
-	tAIOfficer *field_0xfc[0x1f];           // +0xfc
+	// HYPOTHESIS: the element type: the destructor deletes the first field_0xf8 entries through a
+	// virtual destructor. The constructor clears 15 here and 15 at +0x138.
+	tAIOfficer *field_0xfc[15];             // +0xfc
+	// The officers of the ship's heavy weapons, and the phaser officer first, in the order the
+	// constructor makes them.
+	tAIOfficer *field_0x138[15];            // +0x138
+	tAIOfficer *field_0x174;                // +0x174, the phaser officer
 	// HYPOTHESIS: 0x0051e454 sets it to 3 for a ship standing still outside a larger formation.
 	short field_0x178;                      // +0x178
-	char field_0x17a[0x22];
-	// HYPOTHESIS: a flag 0x0051e613 copies to the captain's 0x3a44 once.
+	int field_0x17c;                        // +0x17c
+	char field_0x180[0x2];
+	tAIOffensiveOfficer_Pair field_0x182[5];	// +0x182
+	float field_0x198;                      // +0x198, the constructor copies fField0c
+	// HYPOTHESIS: a flag 0x0051e613 copies to the captain's 0x3a44 once; the constructor sets it
+	// for a ship that can use the mauler officer.
 	char field_0x19c;                       // +0x19c
 	char field_0x19d[0x3];
 };
+
+typedef char tAIOffensiveOfficer_size_check[ sizeof( tAIOffensiveOfficer ) == 0x1a0 ? 1 : -1 ];
 
 #endif	// tAIOffensiveOfficer_h

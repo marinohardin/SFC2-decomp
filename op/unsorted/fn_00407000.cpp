@@ -41,16 +41,16 @@ std::string g_008931b0 = "Race";
 // FUNCTION: STARFLEETOP 0x00407966
 std::string g_00893198 = "End";
 
-// HYPOTHESIS: a record of a count, two numbers and a number of shots; its class is unknown.
-class fn_004079c2_Obj
-{
-public:
-	long field_00;
-	long field_04;
-	long field_08;
-	char field_0c;
-	void fn_004079c2(tSFCStream &s, unsigned char mode);
-};
+#include "unsorted/fn_004079c2_Obj.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004079c2
 void fn_004079c2_Obj::fn_004079c2(tSFCStream &s, unsigned char mode)

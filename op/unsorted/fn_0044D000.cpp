@@ -10,10 +10,10 @@
 extern char g_0090b4c5;
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: the callee pops its arguments (ret 0x14) and ecx is unused; this may be a member
-// function that does not use this. The parameters' types.
+// A member that does not use this: 0x0044b6cc loads its own this into ecx for the call.
+// HYPOTHESIS: the parameters' types.
 // FUNCTION: STARFLEETOP 0x0044d272
-void __stdcall fn_0044d272( int param_1, short param_2, int param_3, unsigned short param_4, int param_5 )
+void tShipSystemsExt::fn_0044d272( int param_1, short param_2, int param_3, unsigned short param_4, int param_5 )
 {
 	if( g_0090b4c5 )
 	{

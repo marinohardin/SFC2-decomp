@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006EA000.cpp
 // Functions: 0x006ea9e0 to 0x006eaf60, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <string.h>
 #include <new>
@@ -165,16 +165,16 @@ public:
 };
 
 #include "unsorted/fn_006eaa00_object.h"
+#include "unsorted/WONAPI__BigInteger.h"
 
+int fn_006eaa00( const fn_006eaa00_object* number );
 
-
-
-
-
-
-
-
-
+// The number of bytes that hold the bits in use.
+// FUNCTION: STARFLEETOP 0x006ea9e0
+int WONAPI::BigInteger::fn_006ea9e0() const
+{
+	return ( fn_006eaa00( (const fn_006eaa00_object*)this ) + 7 ) / 8;
+}
 
 // The number of bits in use.
 // FUNCTION: STARFLEETOP 0x006eaa00
@@ -239,7 +239,6 @@ void fn_006eabe0( unsigned long* to, const unsigned long* from, unsigned int cou
 
 // Gives the number room for `size` words, its own four where they are enough, clears them unless
 // `from` is already there, and copies in the `used` words of `from`.
-// HYPOTHESIS: the original restores ebp one instruction later, after the last comparison.
 // FUNCTION: STARFLEETOP 0x006eac10
 void fn_006eaa00_object::fn_006eac10( int size, const unsigned long* from, int used )
 {

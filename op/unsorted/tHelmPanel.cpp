@@ -19,19 +19,19 @@ extern double g_00c7c148;
 // HYPOTHESIS: the button of the helm group last selected.
 extern int g_0084c5f8;
 
-// HYPOTHESIS: layout recovered from the functions below; unknown members are padding.
-class tHelmPanel : public tArea3Panel
-{
-public:
-	tHelmPanel();
-	virtual ~tHelmPanel();
-	virtual void vfunction4();
+// The class is in that header; empty lines keep the line numbers.
+#include "unsorted/tHelmPanel.h"
 
-	int m_n08;	// HYPOTHESIS: the panel's kind; the constructor sets 1
-	char m_pad0c[4];
-	tString m_str10;	// HYPOTHESIS: the text shown as "A3_HetPercent"
-	double m_d38;	// HYPOTHESIS: the time of the next update
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: slot 7 of the entity returns its controller (0x004b14db calls tEntityControlShip's
 // 0x00423025 on it), and slot 79 of the ship's systems its helm officer.

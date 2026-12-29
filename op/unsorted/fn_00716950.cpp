@@ -31,6 +31,27 @@ fn_0074d8ad_Object g_00c7fd98;
 #include "Common/Thread/Optex.inl"
 #include "unsorted/nSwitch__tAddress.h"
 
+#include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+
+// The SDK's inline default constructors, which SmartPtr.h only declares.
+template< typename tnPtr >
+inline tConstSmartPtr<tnPtr>::tConstSmartPtr() :
+	fObject( NULL )
+{
+}
+
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00716a10
+nSwitch::tAddress::tStatusChangeInfo::tStatusChangeInfo() :
+	field_4( 1 ),
+	field_8( 0 )
+{
+}
+
 class fn_007134c0_Object;
 fn_007134c0_Object* fn_007134c0();
 
@@ -50,3 +71,6 @@ tAddress::tAddress() :
 }
 
 }
+
+// The compiler's thunk for the deleting destructor through the tRefCount base.
+// FUNCTION: STARFLEETOP 0x00718680 ??_EtAddress@nSwitch@@WM@AEPAXI@Z

@@ -86,6 +86,8 @@ public:
 	void fn_004730ba( int param_1, unsigned char param_2 );
 	// HYPOTHESIS: ignores this; turns a player away with the reason the game's state gives.
 	void fn_00473302( int param_1 );
+	// HYPOTHESIS: 0x00458b0c passes the field of a tNetMsg_kReadyPolling.
+	void fn_004733f4( int param_1 );
 	// HYPOTHESIS: handles the connection events; true when there is nothing left to wait for.
 	bool fn_004734c7();
 	// HYPOTHESIS: 0x004729e5 and 0x00472a28 set field_938 on this, from a string table entry

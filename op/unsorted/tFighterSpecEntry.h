@@ -37,6 +37,8 @@ public:
     void fn_0058a2e5();
     // HYPOTHESIS: reads the members from one line of text; the members it fills are this class's.
     bool fn_0058a589(const std::string& text);
+    // 0x0058a589 calls it on itself; it does not read the entry.
+    int fn_0058a522(const std::string& name);
     // 0x0058d0f1 is the memberwise assignment the compiler writes, so it stays undeclared too.
 
     // Public: 0x0058c202 compares field_0c and field_40 directly.

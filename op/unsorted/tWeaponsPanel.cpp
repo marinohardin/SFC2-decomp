@@ -39,7 +39,7 @@ fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, lon
 bool fn_004d31b2( long arg1, long arg2 );
 long fn_004d338b( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
-void fn_004d3416( long arg1 );
+long fn_004d3416( long arg1 );
 void fn_0048d7e7();
 
 // Two arrays: 0x0048d7e7 steps through each of them with an index.

@@ -107,7 +107,13 @@ public:
 	virtual void vfunction68();
 	virtual void vfunction69();
 	virtual void vfunction70();
+	// HYPOTHESIS: 0x0048a1b4 passes a race and a hull class and tests the answer in al.
+	// MATCH-ONLY: only that function's unit sets the switch.
+#if defined( TOBJECT_0092DEB4_VFUNCTION71_TWO_ARGUMENTS )
+	virtual bool vfunction71(int a, int b);
+#else
 	virtual void vfunction71();
+#endif
 	virtual void vfunction72();
 	// HYPOTHESIS: takes three arguments: 0x00416a0e and 0x00437db7 push a 1 before the two, and
 	// 0x0052ca48, called in between, takes one. tEntityMgr's 0x00423831 is written with two and waits
@@ -143,7 +149,13 @@ public:
 	virtual int vfunction90();	// HYPOTHESIS: returns a rank; 0x0046cca2 looks its title up by it.
 	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
 	virtual int vfunction92();	// HYPOTHESIS: returns a special rank, 1 to 3, or 0; 0x0046ce21 does nothing below zero.
+	// HYPOTHESIS: 0x0052b327 passes a mask it has filled from a ship.
+	// MATCH-ONLY: only its unit sets the switch.
+#if defined( fn_0052B000_cpp )
+	virtual void vfunction93(tShipSystemMask *aMask);
+#else
 	virtual void vfunction93();
+#endif
 	virtual void vfunction94();
 	virtual void vfunction95();
 	virtual void vfunction96();
@@ -164,7 +176,13 @@ public:
 	virtual void vfunction110();
 	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
 	virtual void vfunction112(int player, unsigned int index, int id, tString *className, tString *name);	// HYPOTHESIS: 0x00472d0e passes the members of a ship's entry.
+	// HYPOTHESIS: 0x004b49d6 passes a ship of the entity list.
+	// MATCH-ONLY: only its unit sets the switch.
+#if defined( fn_004B4000_cpp )
+	virtual void vfunction113(class tEntity *ship);
+#else
 	virtual void vfunction113();
+#endif
 	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its

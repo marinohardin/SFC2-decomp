@@ -10,6 +10,10 @@
 class tVisSprite : public tVisObject
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which expands the constructor
+	tVisSprite() : tVisObject( fn_kInlineTwin ) {}
+	virtual ~tVisSprite();	// declared, so that no copy is made there
+#endif
 	// Slot 36, 0x00685af0: takes +0x48 from the asset and hands it to 0x006849d0.
 	virtual void vfunction37( tAsset *asset );
 	// HYPOTHESIS: slots 37 to 39 (0x005d6ef4 and twice 0x004bd431, shared bodies) are not declared.

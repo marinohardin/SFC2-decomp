@@ -35,7 +35,15 @@ public:
 	};
 
 	tGLPixFmt( ePixFmtID id );
+#ifdef TGLPIXFMT_PLAIN_DESTRUCTOR
+	// MATCH-ONLY: for speed-built units that expand the destructor and store the vftable: a plain
+	// function in the deleting destructor's slot, so that VC6 makes no copy of 0x0040b4c6, which is
+	// built for size (as TNOTIFIEE_PLAIN_DESTRUCTOR, unsorted/tNotifiee.h).
+	virtual void *fn_0040b4c6( unsigned int flags );
+	~tGLPixFmt() {}
+#else
 	virtual ~tGLPixFmt();
+#endif
 
 	unsigned char mSetFormatRGB( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	unsigned char mSetFormatPAL8();
@@ -59,7 +67,7 @@ public:
 	unsigned long field_0038;
 };
 
-#ifndef TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: defined by a unit that only calls it
+#if !defined( TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR ) && !defined( TGLPIXFMT_PLAIN_DESTRUCTOR )	// MATCH-ONLY: defined by a unit that only calls it
 // The original expands this in its callers; unsorted/tSfcApp3d.cpp (0x0040b3bf) emits the copy.
 // FUNCTION: STARFLEETOP 0x0040b4c6
 // FUNCTION: STARFLEETOP 0x0040b4bf

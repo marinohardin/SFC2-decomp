@@ -15,7 +15,15 @@
 template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X );
 template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator _P );
 #define fn_006141b0_class_RECORD	// MATCH-ONLY: for 0x00615140 and 0x00615a00
+#define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: this and the next two for 0x00615520
+#define fn_00612a20_class_CONSTRUCTOR
+#define fn_00612a20_class_INLINE_DESTRUCTOR
 #include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/fn_00610860_Object.h"
+#include "unsorted/fn_00612a20_class.h"
+#include "unsorted/fn_00614330_Owner.h"
+#include "unsorted/fn_006724f0_pair.h"
+#include "unsorted/fn_00617da0_owner.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 #include "unsorted/fn_00616000_DirectPlayObject.h"
 #include "unsorted/fn_00616000_Error.h"
@@ -61,10 +69,10 @@ fn_0060f640_str fn_006173a0( long hr );
 // HYPOTHESIS: the player callback 0x00615140 hands to EnumPlayers.
 int __stdcall fn_0061a180( unsigned long player, unsigned long type, const void* pName, unsigned long flags, void* pContext );
 
-// MATCH-ONLY: the insert the original calls for the map at +0x80 (0x0061b7f0), declared so that
-// VC6 calls it and emits no copy.
-typedef std::map<long, fn_006141b0_class *>::_Imp fn_0061b7f0_tree;
-template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V );
+// The insert the original calls for the maps at +0x80 and +0x11c (0x0061b7f0).
+#include "unsorted/fn_0061b7f0_tree.h"
+
+// Empty lines keep the line numbers.
 
 // HYPOTHESIS: the map at +0x80 holds a record for each player, by its id.
 // MATCH-ONLY: map's operator[], written on that insert.
@@ -167,6 +175,106 @@ void fn_0060f950_Object::fn_00615390( int a )
 		fn_00617140( &field_70 );
 	}
 	field_08.m_0 = g_007bb028;
+}
+
+// MATCH-ONLY: 0x006166c0 is claimed with pointers, but the original binds a temporary string to its
+// second argument, as a reference does.
+static __forceinline c_004329af_entry* nameEntry( const fn_0060f640_str& name )
+{
+	return (c_004329af_entry *)&name;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: the map at +0x11c holds a value for each player, by its id.
+// MATCH-ONLY: map's operator[] and insert, with the pair's constructor by its shared name.
+class fn_00615520_map : public std::map<long, fn_006141b0_class*>::_Imp
+{
+public:
+	__forceinline fn_006724f0_pair	insertValue( const value_type& value )
+	{
+		fn_0061b7f0_tree::_Pairib result = ( (fn_0061b7f0_tree *)this )->insert( *(const fn_0061b7f0_tree::value_type *)&value );
+		return fn_006724f0_pair( *(fn_006dc5c0_tree::iterator *)&result.first, result.second );
+	}
+	__forceinline fn_006141b0_class*&	operator[]( const long& key )
+	{
+		fn_006dc5c0_tree::iterator it = insertValue( value_type( key, (fn_006141b0_class *)0 ) ).first;
+		return ( **(iterator *)&it ).second;
+	}
+};
+
+// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+// HYPOTHESIS: the same instructions, but in the map's lookup this build stores the key before it
+// takes the pair's address and the original after the two pushes, which shifts the registers up to
+// the store of the zero, as in 0x006111e0 and 0x00611f90.
+// FUNCTION: STARFLEETOP 0x00615520
+int fn_0060f950_Object::fn_00615520( fn_0060f640_str* name, fn_0060f640_str* b, bool c, int flags )
+{
+	char host[200];
+	fn_00615140( g_007bb028, 0, 0 );
+	gethostname( host, sizeof( host ) );
+	char* dot = strchr( host, '.' );
+	if ( dot != 0 )
+		*dot = 0;
+	fn_006166c0_Name playerName = ( (fn_00616000_DirectPlayHolder *)this )->fn_006166c0( (c_004329af_entry *)name, nameEntry( host ) );
+	unsigned long player = 0;
+	fn_006141b0_class_record data;
+	data.m04 = c;
+	data.m00 = ( (fn_00617da0_owner *)this )->fn_00617da0( 0 );
+	unsigned long address;
+
+
+	if ( fn_00618420( &address ) )
+		*(unsigned long *)data.m1c = address;
+	try
+	{
+		fn_00616000_DirectPlayObject* pObject = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject;
+		if ( pObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		long hr = pObject->CreatePlayer( &player, &playerName, (void *)field_15c, &data, sizeof( data ), flags );
+		if ( hr < 0 )
+			throw fn_00614460_Error( hr, "CreatePlayer failed", fn_00619a20_Context() );
+		if ( field_d8.m00 == 0 )
+		{
+			field_d8.m00 = player;
+			*(CryptoPP::Integer *)&field_d8.m04 = *(const CryptoPP::Integer *)name;
+			field_d8.m10.fn_0060f810( host );
+			field_d8.m20.m04 = c;
+			field_d8.m20.m00 = data.m00;
+			memcpy( field_d8.m20.m1c, data.m1c, sizeof( data.m1c ) );
+			g_00c3b62c->fn_006143c0( field_d8.m00, 0, 10 );
+			field_130 = true;
+			EnterCriticalSection( &field_198 );
+			( *(fn_00615520_map *)&field_11c )[ (const long &)field_d8.m00 ] = 0;
+			LeaveCriticalSection( &field_198 );
+		}
+		if ( field_bc )
+		{
+			fn_0060f640_str empty( 0 );
+			fn_00612a20_class created( player, *name, empty, 0, 0, data.m00, c, fn_00432c88_Object( fn_kInlineTwin ), 0, 0, 0 );
+			( (fn_00610860_Object *)field_bc )->v1( 0x1388, &created );
+		}
+		return data.m00;
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the map at +0x80 again, whose key is a player's id.
@@ -344,13 +452,6 @@ long fn_0060f950_Object::fn_00615e00( GUID guid, unsigned long flags )
 		fn_006123b0( e.v1() );
 	}
 	return hr;
-}
-
-// MATCH-ONLY: 0x006166c0 is claimed with pointers, but the original binds a temporary string to its
-// second argument, as a reference does.
-static __forceinline c_004329af_entry* nameEntry( const fn_0060f640_str& name )
-{
-	return (c_004329af_entry *)&name;
 }
 
 // HYPOTHESIS: the analysis ends this function at 0x00615fcd, after its catch blocks. The bytes up to

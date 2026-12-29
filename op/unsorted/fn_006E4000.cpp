@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E4000.cpp
 // Functions: 0x006e4150 to 0x006e4ff0, 18 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <map>
 #include "unsorted/fn_0060ac82_tree.h"
@@ -67,12 +67,6 @@ inline void fn_0060ac82_tree::_Rrotate(node *_X)
 
 // HYPOTHESIS: the library's insert(const value_type&) (<xtree>) of the timer table, with the
 // first _Insert expanded and the last kept out of line.
-// Not exact: the original's two later returns of _Insert share one whole call, VC6 here repeats
-// its first pushes; and the last two returns store the pair's bool before its iterator, here after.
-// Tried: a pair that takes its iterator by value and stores its bool first gives the store order of
-// all three returns, but VC6 then repeats the whole block. A goto to one shared block, a joined test
-// or the last comparison repeated in each branch gives ebx to the key, which is read before the
-// loop; with that read made volatile the block is right, but its registers and the loop's order are not.
 // FUNCTION: STARFLEETOP 0x006e4150
 fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
 {
@@ -170,7 +164,6 @@ fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
 }
 
 // HYPOTHESIS: the library's _Insert (<xtree>) of the timer table, with both rotations expanded.
-// Not exact: the node size is pushed before this goes to esi, here after; allocator::_Charalloc or a static _Buynode: same.
 // FUNCTION: STARFLEETOP 0x006e4360
 fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e4360(node *_X, node *_Y, const node::value& _V)
 {
@@ -288,8 +281,6 @@ inline void fn_005d9441_tree::_Rrotate(node *_X)
 }
 
 // HYPOTHESIS: the library's _Insert (<xtree>) of the second tree, with both rotations expanded.
-// Not exact, as 0x006e4360: the node size is pushed before this goes to esi, here after. The same with
-// allocator::allocate or the parent stored as the node is allocated; an empty lock object is lower.
 // FUNCTION: STARFLEETOP 0x006e45b0
 fn_005d9441_tree::iterator fn_005d9441_tree::FUN_006e45b0(node *_X, node *_Y, const value_type& _V)
 {
@@ -365,8 +356,6 @@ fn_005d9441_tree::iterator fn_005d9441_tree::FUN_006e45b0(node *_X, node *_Y, co
 
 // HYPOTHESIS: the library's _Init (<xtree>) of the second tree; no caller is known, the node
 // layout is the evidence.
-// HYPOTHESIS: not exact: the original pushes the first node's size before this goes to esi, here
-// after, as 0x006e4360. The allocation written out in place of _Buynode: the same.
 // FUNCTION: STARFLEETOP 0x006e4800
 void fn_005d9441_tree::fn_006e4800()
 {

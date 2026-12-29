@@ -32,6 +32,16 @@
 #include "unsorted/fn_0045d3ad_Object.h"
 #include "unsorted/fn_0060ceba_Object.h"
 #include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/kNetMsg_CreatePhysicalEntity.h"
+#include "unsorted/tEntityAsteroid.h"
+#include "unsorted/tEntity_Astral_Edge_O_Space.h"
+#include "unsorted/tEntity_Astral_Fissure.h"
+#include "unsorted/tEntity_Astral_Hypermass.h"
+#include "unsorted/tEntity_Astral_Organian.h"
+#include "unsorted/tEntity_Astral_Pulsar.h"
+#include "unsorted/tEntity_Astral_Sun.h"
+#include "unsorted/tEntity_Astral_WormHole.h"
+#include "unsorted/tEntity_Corpses.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tMissionMap.h"
 #include "unsorted/tNetMsg_kCreateShipFromSpec.h"
@@ -345,6 +355,270 @@ void fn_004587a5_Object::fn_0045acf2()
 			}
 			fn_0045a9c4(gObject_0092deb4->vfunction19(i), id, team, i);
 		}
+	}
+}
+
+void fn_0041267e(tPoint3 *aPos, tID aID);
+void fn_00412831(tPoint3 *aPos, tID aID);
+
+// MATCH-ONLY: an access declaration, so that the function below reads tEntityMgr's protected
+// index of the next free astral entity.
+struct fn_0045ad95_access : public tEntityMgr
+{
+	tEntityMgr::fNextAstralIndexFree;
+};
+
+// Handles a kNetMsg_CreatePhysicalEntity: creates the entity of the message's kind, with its ID
+// and at its place.
+// HYPOTHESIS: no difference is known, but only the first 0x415 bytes are compared: the function
+// list has a row for the switch's case 0 (0x0045ae3e) inside this function and ends it at
+// 0x0045b1ae, while this body ends where 0x0045b267 starts. The jump table is past that end, so
+// the kinds are read from the senders (0x0060e9fa to 0x0060f17f) and, for 1 to 5, from the models.
+// FUNCTION: STARFLEETOP 0x0045ad95
+void fn_004587a5_Object::fn_0045ad95( const unsigned char *aBuffer )
+{
+	static tObject_0040ce21 marker("We can Rebuild her");
+	kNetMsg_CreatePhysicalEntity msg;
+	msg.mStreamFrom(aBuffer);
+	switch (msg.field_0x8)
+	{
+		case 2:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(2);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 1:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(1);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 0:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(0);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 5:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(5);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 4:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(4);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 3:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(3);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 6:
+			{
+				tEntity_Corpses *entity = new tEntity_Corpses;
+				if (entity)
+				{
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
+		case 7:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Sun *entity = new tEntity_Astral_Sun;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68((int)"yellowsun");
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 8:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Hypermass *entity = new tEntity_Astral_Hypermass;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68("");
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 15:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Fissure *entity = new tEntity_Astral_Fissure;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68("");
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 16:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Organian *entity = new tEntity_Astral_Organian;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68("");
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 17:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Pulsar *entity = new tEntity_Astral_Pulsar;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68("");
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 14:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_WormHole *entity = new tEntity_Astral_WormHole;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68("");
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 9:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Edge_O_Space *entity = new tEntity_Astral_Edge_O_Space;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68(0);
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 10:
+			{
+				int index = static_cast<fn_0045ad95_access &>(g_008e1060).fNextAstralIndexFree;
+				if (index >= 0)
+				{
+					tEntity_Astral_Edge_O_Space *entity = new tEntity_Astral_Edge_O_Space;
+					if (entity)
+					{
+						entity->fID = msg.field_0x4;
+						entity->fn_0041089e(&msg.field_0xc);
+						entity->vfunction68(1);
+						g_008e1060.mAddEntity(entity);
+						g_008e1060.mAddAstralEntity(entity, index);
+					}
+				}
+			}
+			break;
+		case 11:
+			fn_0041267e(&msg.field_0xc, msg.field_0x4);
+			break;
+		case 19:
+			fn_00412831(&msg.field_0xc, msg.field_0x4);
+			break;
+		default:
+			{
+				tEntityAsteroid *entity = new tEntityAsteroid;
+				if (entity)
+				{
+					entity->fn_004107a4(0);
+					entity->fID = msg.field_0x4;
+					entity->fn_0041089e(&msg.field_0xc);
+					g_008e1060.mAddEntity(entity);
+				}
+			}
+			break;
 	}
 }
 

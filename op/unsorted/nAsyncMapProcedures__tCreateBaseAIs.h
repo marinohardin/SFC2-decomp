@@ -24,6 +24,8 @@ struct fn_005aae14_vector
 	~fn_005aae14_vector();
 	// HYPOTHESIS: the vector's assignment (0x005aafca passes it a returned vector); not recovered.
 	fn_005aae14_vector& fn_005ab2e7( const fn_005aae14_vector& other );
+	// HYPOTHESIS: the vector's push_back (0x005b9610 passes it a new element); not recovered.
+	void fn_005bbeaa( const fn_005bc938_elem& value );
 
 	fn_005aae14_allocator m_allocator;
 	fn_005bc938_elem* m_first;

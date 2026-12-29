@@ -6,29 +6,29 @@
 #define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: this unit must emit no copy of the single-node erase (0x0060ac82)
 #include <map>
 
-// The index operator (0x0060a88f) and the insert (0x0060a9f6) claimed in
-// unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
-// MATCH-ONLY: the two maps are declared here with that one member and no body, as the vectors in
-// unsorted/fn_005B6F8A.cpp are. With the library's template VC6 expands the insert and emits this
-// unit's own copies of both, even where a member specialization or an extern template is declared.
-template<> class std::map<unsigned long, int, std::less<unsigned long>, std::allocator<int> >
-{
-public:
-	struct _Kfn;
-	int& operator[]( const unsigned long& _Kv );
-};
-template<> class std::map<unsigned long, unsigned long, std::less<unsigned long>, std::allocator<unsigned long> >
-{
-public:
-	typedef std::pair<const unsigned long, unsigned long> value_type;
-	struct _Kfn
-	{
-		const unsigned long& operator()( const value_type& _X ) const { return ( _X.first ); }
-	};
-	typedef std::_Tree<unsigned long, value_type, _Kfn, std::less<unsigned long>, std::allocator<unsigned long> > _Imp;
-	typedef std::pair<_Imp::iterator, bool> _Pairib;
-	_Pairib insert( const value_type& _X );
-};
+// The two maps are declared in unsorted/fn_0060a9f6_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_0060a9f6_map.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/c_00468677_source.h"
 #include "unsorted/c_00c690d0_Object.h"
@@ -54,7 +54,7 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 bool fn_004d31b2( long arg1, long arg2 );
 c_00468677_source* fn_004d3446( int id );
-void fn_004d3564( const char* psz1, const char* psz2, int n );
+long fn_004d3564( const char* psz1, const char* psz2, int n );
 bool fn_004d31ed( const char* name, int arg, void* p, int width, int height );
 void fn_004d35ac( tValueBase* value, const char* name );
 tValueBase* fn_004d35bf( const char* arg1, bool arg2 );

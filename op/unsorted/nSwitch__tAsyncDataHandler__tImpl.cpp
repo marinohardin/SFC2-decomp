@@ -119,7 +119,7 @@ public:
 
 // MATCH-ONLY: the destructor calls both copies of tOptex::Enter, the game's (0x00429717) and the SDK
 // library's (0x00719990). One name stands for one address, so the second has a name of its own here.
-class fn_00719990_optex { public: void fn_00719990(); };
+#include "unsorted/fn_00719990_optex.h"
 // HYPOTHESIS: every byte of 0x0071a5f0 agrees; that name is what the harness counts as different.
 // FUNCTION: STARFLEETOP 0x0071a5d0
 // FUNCTION: STARFLEETOP 0x0071a5f0

@@ -10,7 +10,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tFleetEntry.h"
 
-void fn_004d3564( const char* arg1, const char* arg2, int arg3 );
+long fn_004d3564( const char* arg1, const char* arg2, int arg3 );
 void fn_004d357b( long arg1, long arg2, long arg3 );
 
 extern tEntityMgr g_008e1060;

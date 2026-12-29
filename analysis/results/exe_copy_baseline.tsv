@@ -323,7 +323,6 @@ unsorted/nSwitch__tObjectDirectory.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
 # Accepted 2026-12-26 (Wave 24, the last lanes): built for speed in these units and for size in the claiming
 # ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
 # The constructors below expand tInterlockedScalar<bool>'s, which names the vftable, and the vftable brings the deleting destructor (32 bytes at /O2, the claim 28). Destructor declared only, as a specialization: all functions stay exact, still emitted in each of the four units.
-unsorted/fn_007197C0.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
 unsorted/fn_0071C000.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
 unsorted/fn_0071E990.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
 unsorted/nSwitch__tSwitch.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z

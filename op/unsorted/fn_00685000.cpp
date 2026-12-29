@@ -4,12 +4,59 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define tSpriteCntl_stream 1
+#define fn_00685000_cpp 1	// MATCH-ONLY: the headers give 0x00685320 the constructors it expands
+#define TNOTIFIEE_PLAIN_DESTRUCTOR	// MATCH-ONLY: no copies of the deleting destructors (unsorted/tNotifiee.h)
+#define TOBJBASE_PLAIN_DESTRUCTOR	// (unsorted/tVisObject.h)
+#define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit makes no copy of the destructors
+#define TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
+#define TVISOBJECT_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x00685320 calls these three constructors
+#define TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR
+#define TACTIONUSER_OUT_OF_LINE_CONSTRUCTOR
+#define TRECT_CTOR_CLAIMED	// MATCH-ONLY: 0x00685a70 is claimed on the constructor (unsorted/tVisObject.h)
+#define TMAINSTAGE_FN_00674A00 1// MATCH-ONLY: 0x00685320 calls slot 48 of the stage
+#include <vector>
+// MATCH-ONLY: the library's class with its members declared only, so that VC6 calls them and emits
+// no copy; the constructor's is the one name of the folded 0x006dbb20.
+namespace std { template<> class vector< unsigned short, allocator< unsigned short > >
+{
+public:
+	explicit vector( const allocator< unsigned short >& al = allocator< unsigned short >() );
+	vector( const vector& x );
+	~vector();
+
+protected:
+	allocator< unsigned short >	m_allocator;
+	unsigned short	*m_first;
+	unsigned short	*m_last;
+	unsigned short	*m_end;
+};
+}
+
 #include "unsorted/tSpriteCntl.h"
 #include "Tiger/tStream.h"
 #include "Tiger/tstring.h"
 #include "unsorted/fn_00685a90_owner.h"
 #include "unsorted/fn_00685ac0_owner.h"
 #include "unsorted/tVisObject.h"
+#include "unsorted/tUIStage.h"
+#include "unsorted/tVisSprite.h"
+#include "unsorted/tFleetEntry.h"
+#include "unsorted/tSeqScene.h"
+#include "unsorted/tPushToggle.h"
+#include "unsorted/tPushRect.h"
+#include "unsorted/tTextButton.h"
+#include "unsorted/tBrowser.h"
+#include "unsorted/tSlider.h"
+#include "unsorted/tScrollBox.h"
+#include "unsorted/tNavigatorBox.h"
+#include "unsorted/tRectShape.h"
+#include "unsorted/tStaticText.h"
+#include "unsorted/tTableBox.h"
+#include "unsorted/tTextEdit.h"
+#include "unsorted/tGenericRect.h"
+#include "unsorted/tGenericBitmap.h"
+
+extern tMainStage* g_00c690d0;
 
 long fn_004d406d( const char* name );
 
@@ -72,6 +119,73 @@ class tStream& tSpriteCntl::fn_006852e0( class tStream& s )
 {
 	fn_00685090( fn_00685090( fn_00685090( s, field_08 ), field_18 ), field_28 );
 	return s;
+}
+
+// MATCH-ONLY: 0x00685320 expands these constructors, which other units define out of line.
+inline tRadioGroup::tRadioGroup() : tVisNotifiee( fn_kInlineTwin )
+{
+	field_104 = 0;
+	field_10c = 0;
+	field_108 = 0;
+}
+inline tSeqScene::tSeqScene() { fn_0067dbc0(); }
+inline tPushBtnBase::tPushBtnBase() {}
+inline tPushBtn::tPushBtn() {}
+inline tValueBtn::tValueBtn() : tButton( fn_kInlineTwin ) { field_140 = 0; }
+
+// The object of an id: the one the stage has, or else a new one of the asset's kind.
+// FUNCTION: STARFLEETOP 0x00685320
+tVisObject *fn_00685320( int kind, int id )
+{
+	tVisObject *object = 0;
+	if ( id )
+	{
+		if ( g_00c690d0 )
+			object = g_00c690d0->vfunction49( id );
+		if ( !object )
+		{
+			switch ( kind )
+			{
+			case 1:
+				return new tVisSprite;
+			case 17:
+				return new tRadioGroup;
+			case 22:
+				return new tSeqScene;
+			case 3:
+				return new tVisGroup;
+			case 8:
+				return new tPushBtn;
+			case 18:
+				return new tPushRect;
+			case 23:
+				return new tTextButton;
+			case 12:
+				return new tBrowser;
+			case 10:
+				return new tValueBtn;
+			case 11:
+				return new tSlider;
+			case 15:
+				return new tScrollBox;
+			case 16:
+				return new tNavigatorBox;
+			case 13:
+				return new tRectShape;
+			case 21:
+				return new tStaticText;
+			case 24:
+				return new tTableBox;
+			case 9:
+				return new tTextEdit;
+			case 25:
+				return new tGenericRect;
+			case 26:
+				return new tGenericBitmap;
+			}
+		}
+	}
+	return object;
 }
 
 // Finds the child of the name given by the id the name is turned into.

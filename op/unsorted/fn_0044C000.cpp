@@ -1234,10 +1234,10 @@ void tShipSystemsExt::vfunction39()
 
 extern char g_0090b4c5;
 
-// HYPOTHESIS: the callee pops its arguments (ret 0xc) and ecx is unused;
-// this may be a member function that does not use this.
+// A member that does not use this: 0x0044b6cc loads its own this into ecx
+// for both calls.
 // FUNCTION: STARFLEETOP 0x0044cfc2
-void __stdcall FUN_0044cfc2( int param_1, int param_2, char param_3 )
+void tShipSystemsExt::FUN_0044cfc2( int param_1, int param_2, char param_3 )
 {
 	if( !g_0090b4c5 )
 		return;

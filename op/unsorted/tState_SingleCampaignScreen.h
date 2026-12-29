@@ -36,6 +36,7 @@ public:
 	tState_SingleCampaignScreen();
 	virtual ~tState_SingleCampaignScreen();
 	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 	// HYPOTHESIS: members of this state, which vfunction4 calls on itself; the second writes a

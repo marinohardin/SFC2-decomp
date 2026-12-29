@@ -252,7 +252,7 @@ long tShipSpecManager::fn_004085c2(char *path)
 		}
 		if (valid)
 		{
-			((fn_00407d98_Object *)this)->fn_00407d98((fn_00407e2a_Object *)&specs);
+			((fn_00407d98_Object *)this)->fn_00407d98(&specs);
 			// MATCH-ONLY: one variable holds the copy and then the count, as eax does in the exe.
 			// HYPOTHESIS: the original had an inline member here that returned 0 for no copy and 1
 			// after adding it; written so, it compiles to the same instructions.

@@ -69,13 +69,16 @@ tScrollRange::tScrollRange()
 }
 #pragma inline_depth()
 
-#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls this inline destructor
+// tScrollRange's implicit destructor: only the deleting destructor below calls it.
+// FUNCTION: STARFLEETOP 0x00687470 ??1tScrollRange@@UAE@XZ
+
+#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls the destructor
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x00687480
 tScrollRange *tScrollRange::fn_00687480( unsigned char flags )
 {
-	this->tValueBase::~tValueBase();
+	this->tScrollRange::~tScrollRange();
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
@@ -97,6 +100,9 @@ tScrollBox *tScrollBox::scalar_deleting_destructor( unsigned char flags )
 tScrollBox::~tScrollBox()
 {
 }
+
+// The adjustor thunk of tScrollBox's deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x00687820 ??_EtScrollBox@@WOE@AEPAXI@Z
 
 // MATCH-ONLY: 0x006873c0 expands the tree's _Init and calls its _Buynode, one level less than the
 // default 8. The templates are instantiated here, at the end of the unit.

@@ -1,14 +1,12 @@
 // Unit:      unsorted/fn_006D8000.cpp
 // Functions: 0x006d8110 to 0x006d8bc0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006EE3D0_RESULT_EXPANDED
 #include "unsorted/fn_006d4b60_owner.h"
 
 // HYPOTHESIS: the owner is the class of 0x006d58c0, which hands out its object at +0xd8.
-// HYPOTHESIS: not exact: the original moves this into esi after it takes the address of the place
-// for the returned object; here the move comes before.
 // FUNCTION: STARFLEETOP 0x006d8110
 WONAPI::GetCertOp::GetCertOp( fn_006d4b60_owner* owner ) :
 	WONAPI::ServerRequestOp( reinterpret_cast< fn_006d58c0_owner* >( owner )->fn_006d58c0().get() ),
@@ -80,9 +78,9 @@ public:
 // the list's keys, and then, run through the keyed object, what the owner asks a certificate for.
 // HYPOTHESIS: the casts to tObject_006e3240 are those of 0x006d85d0; the keyed object's string is one
 // of bytes, by its empty string (0x007b4be4).
-// HYPOTHESIS: not exact in three places: the original pushes edi before it moves this into esi, here
-// after; it takes the buffer's address once, before the jump on the empty result, here on both sides;
-// and it reads the first length as a word. The callee 0x006e33f0 has two names, as in 0x006d85d0.
+// HYPOTHESIS: not exact by one reference only, as 0x006d85d0: the instructions are the original's, but
+// the scorer knows the callee 0x006e33f0 under a library's name as well as under the claimed one.
+// The local for the second number is needed: without it the registers differ from there on.
 // FUNCTION: STARFLEETOP 0x006d86d0
 int WONAPI::GetCertOp::fn_006d86d0()
 {
@@ -97,13 +95,14 @@ int WONAPI::GetCertOp::fn_006d86d0()
 		reinterpret_cast< const std::basic_string<unsigned char>& >( field_e0.m1058 ).size() );
 	if( !keyed.m00 )
 		return 100057;
-	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( keyed.m00 ? keyed.m00->m0c : 0 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( keyed.m00->m0c );
 	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( (const void*)( keyed.m00 ? keyed.m00->m08 : 0 ),
 		keyed.m00 ? keyed.m00->m0c : 0 );
 
 	WONAPI::WriteBuffer inner( 0 );
 	reinterpret_cast< tObject_006e3240& >( inner ).FUN_006e33b0( reinterpret_cast< const std::basic_string<unsigned char>& >( field_e0.m1058 ).c_str(), 2 );
-	reinterpret_cast< tObject_006e3240& >( inner ).FUN_006e3420( reinterpret_cast< fn_006d86d0_keys* >( field_1194.get() )->field_28 );
+	unsigned short number = reinterpret_cast< fn_006d86d0_keys* >( field_1194.get() )->field_28;
+	reinterpret_cast< tObject_006e3240& >( inner ).FUN_006e3420( number );
 	unsigned long flags = 14;
 	if( field_11c0 )
 		flags = 15;

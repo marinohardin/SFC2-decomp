@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_0073E000.cpp
 // Functions: 0x0073e046 to 0x0073eef6, 36 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   game-release (harness/units.json)
 
 #include <stdio.h>
 #include <stdlib.h>

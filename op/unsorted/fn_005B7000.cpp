@@ -167,19 +167,19 @@ void fn_005b76c9_class::fn_005b76c9()
 	m_5ec->vfunction1( 1000, 1000, m_5f0, 0 );
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the bool at +0x2c.
-class fn_005b7740_owner
-{
-public:
-	bool fn_005b7740();
+#include "Meta/Servers/Map/MapCtlrS.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x18];
-	tOptex	m_18;
-	bool	m_2c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005b7740
-bool fn_005b7740_owner::fn_005b7740()
+bool tMapCtlrS::IsInitFinished()
 {
 	m_18.Enter();
 	bool result = m_2c;

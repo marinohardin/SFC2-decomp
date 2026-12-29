@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_0074D000.cpp
 // Functions: 0x0074d056 to 0x0074d69f, 26 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   game-release (harness/units.json)
 
 #include <xlocinfo.h>
 

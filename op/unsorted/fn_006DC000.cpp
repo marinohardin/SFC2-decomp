@@ -1,14 +1,14 @@
 // Unit:      unsorted/fn_006DC000.cpp
 // Functions: 0x006dc010 to 0x006dcfd0, 28 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include "unsorted/fn_006dc4c0_owner.h"
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006dc3a0 calls these four, which other units define
+#define XSTRING_OUT_OF_LINE_ERASE
+#define XSTRING_OUT_OF_LINE_GROW
+#define XSTRING_OUT_OF_LINE_TIDY
 #include "unsorted/fn_006db000_string.h"
-
-
-
-
 
 
 
@@ -43,8 +43,6 @@
 #include "unsorted/tObject_006dbd80.h"
 
 // The library's _Freeze of that string copy, with _Grow and _Tidy expanded.
-// HYPOTHESIS: in the expanded _Grow the original reads the buffer pointer into eax and the count
-// into cl, this build into ecx and al, as at 0x006db9e0; it also pushes edi earlier.
 // FUNCTION: STARFLEETOP 0x006dc010
 void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dc010()
 {
@@ -98,10 +96,6 @@ insert:
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's (<xtree>) expanded.
-// Not exact in one place: in the loop the original reads the key before it copies _X to _Y, this
-// build after. The key read into a local first puts the comparison before the copy as well, and the
-// _Insert at begin() then takes its result's address in eax, the original in ecx. The library's
-// three returns give every instruction right, but VC6 repeats the block the original shares.
 // FUNCTION: STARFLEETOP 0x006dc090
 fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 {
@@ -146,6 +140,71 @@ fn_006dc2f0_Tree::iterator fn_006dc2f0_Tree::fn_006dc2f0( iterator _F, iterator 
 		return ( begin() );
 	}
 }
+
+namespace std
+{
+// MATCH-ONLY: nothing, for 0x006dc3a0, as in 0x006da080. VC6 shares its limit on inlining among the
+// calls still to come; with these it calls wmemcpy in the first string, as the original does.
+inline void fn_006dc3a0_nothing()
+{
+}
+
+// MATCH-ONLY: the original expands assign for the first of two strings and calls it for the second;
+// the constructor below is the first's, and this is the body of assign( _X, 0, npos ).
+template<> inline wstring& wstring::assign( const wstring& _X )
+{
+	const size_type _P = 0, _M = (size_type)-1;
+	if ( _X.size() < _P )
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if ( _M < _N )
+		_N = _M;
+	if ( this == &_X )
+		erase( (size_type)( _P + _N ), (size_type)-1 ), erase( 0, _P );
+	else if ( 0 < _N && _N == _X.size() && _Refcnt( _X.c_str() ) < _FROZEN - 1
+		&& allocator == _X.allocator )
+	{
+		_Tidy( true );
+		_Ptr = (wchar_t*)_X.c_str();
+		_Len = _X.size();
+		_Res = _X.capacity();
+		++_Refcnt( _Ptr );
+	}
+	else if ( _Grow( _N, true ) )
+	{
+		char_traits<wchar_t>::copy( _Ptr, &_X.c_str()[_P], _N );
+#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls _Eos (0x006dcfb0) here
+		_Eos( _N );
+#pragma inline_depth()
+		fn_006dc3a0_nothing();
+		fn_006dc3a0_nothing();
+		fn_006dc3a0_nothing();
+		fn_006dc3a0_nothing();
+	}
+	return ( *this );
+}
+template<> inline wstring::basic_string( const wstring& _X ) : allocator( _X.allocator )
+{
+	// MATCH-ONLY: operator= for the library's assign( _X, 0, npos ): it puts the body at the same depth
+	// of expansion.
+	_Tidy(), operator=( _X );
+}
+
+// The library's constructor of a pair of two wide strings (<utility>).
+// FUNCTION: STARFLEETOP 0x006dc3a0
+template<> pair< const wstring, wstring >::pair( const wstring& _V1, const wstring& _V2 ) :
+	first( _V1 ), second( _V2, 0, (wstring::size_type)-1, (const std::allocator<wchar_t>&)_V2 )
+{
+}
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc3a0( const std::wstring& key, const std::wstring& value )
+{
+	new std::pair< const std::wstring, std::wstring >( key, value );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x006dc4c0
 void fn_006dc4c0_owner::fn_006dc4c0()
@@ -274,8 +333,6 @@ std::list< fn_006dc6d0_Value >::list( const std::allocator< fn_006dc6d0_Value >&
 }
 
 // The library's insert of one element (<list>), for that list; 0x006d4130 copies the element.
-// HYPOTHESIS: one instruction is scheduled differently: the original saves this (mov edi, ecx)
-// after it has pushed the size for operator new, this build before.
 // FUNCTION: STARFLEETOP 0x006dc700
 std::list< fn_006dc6d0_Value >::iterator std::list< fn_006dc6d0_Value >::insert( iterator _P, const fn_006dc6d0_Value& _X )
 {
@@ -330,16 +387,36 @@ template<> inline void fn_006dc870_tree::iterator::_Inc()
 	( (fn_006dce00_owner *)this )->fn_006dce00();
 }
 
+#include "unsorted/fn_006d5300_tree.h"
+#include "unsorted/fn_006dbd80_Value_less.h"
+#include "unsorted/fn_006dde80_Iterator.h"
+
+// MATCH-ONLY: the iterator's _Dec, by the copy the original calls.
+template<> inline void fn_006dc870_tree::iterator::_Dec()
+{
+	( (fn_006dde80_Iterator *)this )->fn_006dde80();
+}
+
+// The library's _Construct for that value, 0x006de240, by the name it is claimed with.
+void fn_006de240( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V );
+namespace std
+{
+template<> inline void _Construct( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V )
+{
+	fn_006de240( _P, _V );
+}
+}
+
+// The map's insert of one value (<map>), with the tree's (<xtree>) expanded.
+// FUNCTION: STARFLEETOP 0x006dc790
+fn_006d5300_tree::_Pairib fn_006d5300_tree::fn_006dc790( const fn_006d5300_value& _V )
+{
+	_Pairib _Ans = insert( (const fn_006dbd80_Value&)_V );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
 // The library's single-element tree erase (<xtree>), for that tree.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
-// sibling's two children the original falls into the rotation (0x006dca41) and jumps to the
-// recolouring it shares with the other side (0x006dcaec); VC6 places the whole rotation after the
-// loop here. The same source is exact at 0x007064b0. The loop as a for that steps to the parent
-// swaps eax and ecx in the whole function; the test before the inner rotation negated, with the
-// rotation in its else, changes nothing. One recolouring for both halves (a goto, or after them), also
-// with a sibling variable of its own for the rotations, for the recolouring or for the colour's
-// address, or in a do loop, keeps VC6's order and swaps eax and ecx.
 // FUNCTION: STARFLEETOP 0x006dc870
 template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P )
 {
@@ -549,6 +626,13 @@ void fn_emit_006dcd00( const fn_006cf290_object& key, const fn_006dcd00_Value& v
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x006dcde0
+fn_0046de63_Object* fn_0046de63_Object::fn_006dcde0()
+{
+	::InterlockedIncrement( &fRefCount );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x006dce00
 void fn_006dce00_owner::fn_006dce00()
 {
@@ -704,13 +788,6 @@ char* fn_006dcf50( char* _U, const char* _V, unsigned int _N )
 #include "unsorted/fn_006d6b60_tree.h"
 
 // The library's single-element tree erase (<xtree>), for the tree of the map 0x006d6b60 destroys.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006dc870: after the test of the right
-// sibling's two children the original falls into the rotation (0x006dd1a1) and jumps to the
-// recolouring it shares with the other side (0x006dd24c); VC6 places the whole rotation after the
-// loop here. Tried besides the forms 0x006d2e00 and 0x006dd420 list: that test as an || of the
-// negations, nested, as a conditional expression and as gotos to the rotation and to a recolouring
-// after it, in one half or both, change nothing; one recolouring for both halves swaps eax and ecx
-// in the whole function wherever the sibling is declared.
 // FUNCTION: STARFLEETOP 0x006dcfd0
 fn_006d6b60_tree::iterator fn_006d6b60_tree::fn_006dcfd0( iterator where )
 {

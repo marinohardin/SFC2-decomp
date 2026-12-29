@@ -45,6 +45,9 @@ public:
 	int fn_005d5823();
 	bool fn_005d5a6d();
 	bool fn_005d5ae0();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	int fn_005d5c7b();
+#endif
 	int fn_005d5cbf();
 	int fn_005d5d03();
 	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
@@ -60,6 +63,12 @@ public:
 	int fn_005d5984();
 	// HYPOTHESIS: 0x0046d4d2 passes no argument and ignores any result.
 	void fn_005d5b53();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	// HYPOTHESIS: the two strings read under the object's own lock; 0x0046e178 shows them as the
+	// messages of the system and of the game.
+	std::string fn_005d5ee2();
+	std::string fn_005d5f4b();
+#endif
 
 	// MATCH-ONLY: unsorted/fn_005D6000.cpp, which sets the switch and uses no member, sees the bytes
 	// without their members: more declarations swap two register loads in 0x005d6617.

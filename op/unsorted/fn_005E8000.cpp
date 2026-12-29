@@ -33,6 +33,23 @@ inline void tOptex::Leave() throw()
 		}
 	}
 }
+// The SDK's inline tOptex destructor, as in every unit; defined before its first use here so the
+// compiler knows it cannot throw and sets no unwind state before the call, as in the original.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
 #include "unsorted/tMetaClientMapPanel.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_0042a480_object.h"
@@ -68,7 +85,7 @@ void tMetaClientMapPanel::fn_005e80ef()
 	tOptex::tGuard guard( &field_dc );
 	nLog::debug << "The map server is not responding, please try again in a few minutes." << nLog::report;
 }
-
+#define FN_0060A54D_CLASS_EMPIRE_NAME	// the class with fn_00609f3f
 #include "unsorted/fn_0060a54d_class.h"
 // The object fn_00607d61 returns is declared there.
 
@@ -186,6 +203,93 @@ void tMetaClientMapPanel::fn_005e8376( long value )
 		output << value;
 		( (nSwitch::tSwitch*) field_cc )->fn_00714000( fMyAddress.Get(), 8, (const nDataStore::tStreamable*) output.GetBuffer() );
 	}
+}
+
+#include <sstream>
+#include "unsorted/fn_0053baaf.h"
+#include "unsorted/tMetaMapHex.h"
+
+// Defined in unsorted/fn_00404000.cpp, unsorted/fn_0041A000.cpp and unsorted/fn_0042D000.cpp.
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X );
+template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
+
+extern char g_00c38458;		// "ASCIICharacterSet"
+
+// MATCH-ONLY: names the folded Done (0x005f4352) by its one symbol, as above.
+template<> inline tAccessPointer< tMetaMapHex, tSingleAccessWrapper< tMetaMapHex > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
+
+// MATCH-ONLY: the SDK's operator*, which 0x005e843a expands with calls to its guard's constructor
+// (0x0042a0e4) and destructor (0x00429a18): the forwarding calls take the compiler past its eight
+// levels of inline expansion, as fn_005f2c39_pointer in MetaClientShipPanel.cpp.
+template< typename tnType >
+class fn_005e843a_pointer : public tAccessPointer< tnType, tSingleAccessWrapper< tnType > >
+{
+public:
+	__forceinline tnType& operator*()	{ return fn_access2(); }
+
+protected:
+	__forceinline tnType& fn_access2()	{ return fn_access3(); }
+	__forceinline tnType& fn_access3()	{ return fn_access4(); }
+	__forceinline tnType& fn_access4()	{ return fn_access5(); }
+	__forceinline tnType& fn_access5()	{ return fn_access6(); }
+	__forceinline tnType& fn_access6()	{ return fn_access7(); }
+	__forceinline tnType& fn_access7()	{ return fn_access8(); }
+	__forceinline tnType& fn_access8()
+	{
+		tOptex::tGuard guard( &fAccess );
+		return *fPointer;
+	}
+};
+
+// Shows what is known of a hex: its owner, its position, the two defenses, the economy and the
+// impedance. When the hex's empire is not the player's, tells the map server first.
+// HYPOTHESIS: the record's words at +0x30 to +0x3c are floats here.
+// FUNCTION: STARFLEETOP 0x005e843a
+void tMetaClientMapPanel::fn_005e843a( tMetaMapNormalHex& hex )
+{
+	tOptex::tGuard guard( &field_dc );
+	int empire = hex.vfunction0( fpMetaMapControl->fn_005e4351() );
+	tMetaMapHex& own = *(fn_005e843a_pointer< tMetaMapHex >&) ( *(fn_005e843a_pointer< fn_0042a480_object >&) gObject_0092deb4->fn_004d16b2() ).FUN_0042ab08();
+	own.fn_0053a414( 1 );
+	bool changed = empire != ( *(fn_005e843a_pointer< fn_0042a480_object >&) gObject_0092deb4->fn_004d16b2() ).FUN_0042aa4b();
+	if( changed )
+		fn_005e8376( empire );
+
+	std::string position;
+	std::string empireDefense;
+	std::string cartelDefense;
+	std::string economy;
+	std::string impedance;
+	if( !g_00c38458 )
+	{
+		position = "Scan";
+		empireDefense = "Empire Defense";
+		cartelDefense = "Cartel Defense";
+		economy = "Economy";
+		impedance = "Impedence";
+	}
+	else
+	{
+		position = "Skandieren";
+		empireDefense = "Verteidigung";
+		economy = "Sparsamkeit";
+		impedance = "Widerstand";
+	}
+
+	std::stringstream title;
+	fn_00404e8a( fn_00404e8a( title, position ) << " ( " << hex.field_18.fn_0055f269() << " , " << hex.field_18.fn_005e8f21() << " ) : ", fn_00607d61()->fn_00609f3f( empire ) );
+	std::stringstream defense;
+	fn_00404e8a( fn_00404e8a( defense, empireDefense ) << " : " <<(float&) hex.field_30 * 100.0f << "  |  ", cartelDefense ) << " : " <<(float&) hex.field_34 * 100.0f;
+	std::stringstream economyLine;
+	fn_00404e8a( economyLine, economy ) << " : " <<(float&) hex.field_38 * 100.0f;
+	std::stringstream impedanceLine;
+	fn_00404e8a( impedanceLine, impedance ) << " : " <<(float&) hex.field_3c;
+
+	fn_00607d61()->fn_0060a4b8( title.str(), 0x145514 );
+	fn_00607d61()->fn_0060a4b8( defense.str(), 0x806000 );
+	fn_00607d61()->fn_0060a4b8( economyLine.str(), 0x806000 );
+	fn_00607d61()->fn_0060a4b8( impedanceLine.str(), 0x806000 );
 }
 
 // fn_005e89fd_layout is in unsorted/fn_005e89fd_layout.h; empty lines keep the line numbers.

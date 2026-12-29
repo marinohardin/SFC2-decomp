@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run VC6's CL.EXE natively on macOS under wibo 1.2.0 (Rosetta 2), with no Docker and no QEMU:
 # cl-native [cl args...]. toolchain/fetch-native.sh installs what it needs into tools/.
-# Same environment as toolchain/bin/cl for compiling: MSVC_VERSION=6.4 (default) or 6.5,
+# Same environment as toolchain/bin/cl for compiling: MSVC_VERSION=6.4 (default), 6.5 or 6.5pp,
 # MSVC_EXTRA_INCLUDE=dir;dir prepended to INCLUDE. It does not take SFCOP_MSVC_MOUNTS (no
 # containers here); a caller that needs those mounts uses toolchain/bin/cl.
 # Its objects score the same as the image's on every claimed function; see toolchain/README.md
@@ -18,8 +18,8 @@ common=$(git -C "$top" rev-parse --path-format=absolute --git-common-dir 2>/dev/
 tools=${SFCOP_TOOLS:-$root/tools}
 wibo=$tools/wibo/1.2.0/wibo-macos
 case ${MSVC_VERSION:-6.4} in
-    6.4|6.5) ;;
-    *) echo "cl-native: MSVC_VERSION must be 6.4 or 6.5, not $MSVC_VERSION" >&2; exit 2 ;;
+    6.4|6.5|6.5pp) ;;
+    *) echo "cl-native: MSVC_VERSION must be 6.4, 6.5 or 6.5pp, not $MSVC_VERSION" >&2; exit 2 ;;
 esac
 msvc=$tools/msvc6/msvc${MSVC_VERSION:-6.4}
 if [ ! -x "$wibo" ] || [ ! -f "$msvc/Bin/CL.EXE" ]; then

@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include "unsorted/Integer.h"
 #include "unsorted/fn_0060f640_str.h"
+#include "unsorted/tGLDC.h"
 
 // The element copy construction 0x00613d40 (the library's _Construct).
 namespace std
@@ -69,6 +70,12 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA( const char* 
 
 extern char g_00c3ac98[];	// the message buffer
 extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+
+// FUNCTION: STARFLEETOP 0x006123a0
+int tGLDC::mDrawText( const unsigned short *text, tGLRectI &rect, unsigned long format, int count )
+{
+	return 0;
+}
 
 // HYPOTHESIS: formats as printf does, then appends to the log file or writes to the debugger.
 // The callers declare one parameter.
@@ -201,6 +208,17 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 	fn_00617960( hr );
 }
 
+#include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
+
+// Waits until the lobby has sent the connection's settings.
+// FUNCTION: STARFLEETOP 0x00612710
+long fn_0060f950_Object::fn_00612710( int a )
+{
+	return fn_00617960( ( (fn_00616000_DirectPlayHolder *)this )->fn_00616c50( true ) );
+}
+
+#define fn_00612a20_class_INLINE_DESTRUCTOR	// MATCH-ONLY: this unit holds the claimed copy of the destructor (0x00612a20)
 #include "unsorted/fn_00612a20_class.h"
 
 
@@ -214,8 +232,20 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 
 
 
-// FUNCTION: STARFLEETOP 0x00612a20
-fn_00612a20_class::~fn_00612a20_class()
+
+
+
+
+// HYPOTHESIS: a class with a virtual destructor and no other virtual function (vftable 0x007b654c);
+// its name is not known.
+class fn_00612a80_owner
+{
+public:
+	virtual ~fn_00612a80_owner();
+};
+
+// FUNCTION: STARFLEETOP 0x00612a80
+fn_00612a80_owner::~fn_00612a80_owner()
 {
 }
 
@@ -255,3 +285,11 @@ fn_00612be0_vector::entry* fn_00612be0_vector::fn_00612be0( entry* first, entry*
 		fn_00613e50( dest, first );
 	return dest;
 }
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the inline destructor 0x00612a20.
+#pragma inline_depth( 0 )
+void fn_00612a20_use( fn_00612a20_class* object )
+{
+	object->fn_00612a20_class::~fn_00612a20_class();
+}
+#pragma inline_depth()

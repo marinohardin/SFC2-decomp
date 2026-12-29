@@ -11,6 +11,8 @@
 class tDragObject : public tControl
 {
 public:
+	// HYPOTHESIS: 0x00687910 is tDragObject's slot 31, from where it lies among its members.
+	virtual bool vfunction31( c_tListBox_Base_Event *event );
 	virtual void vfunction44( tPoint pt );
 	virtual void vfunction45( tPoint pt );
 	virtual void vfunction46( tPoint pt );

@@ -2,7 +2,7 @@
 // Functions: 0x004bcaa7 to 0x004bcaa7, 1 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#include "unsorted/tTargetRedicle.h"
 float frand();
 
 extern float g_0085366c;
@@ -12,7 +12,7 @@ extern int g_0091a234;
 
 // HYPOTHESIS: a flicker intensity, redrawn once per value of g_0085366c.
 // FUNCTION: STARFLEETOP 0x004bcaa7
-float fn_004bcaa7()
+float tTargetRedicle::fn_004bcaa7()
 {
 	float result;
 	if( g_0091a234 == 0 )

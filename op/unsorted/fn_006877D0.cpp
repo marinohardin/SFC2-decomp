@@ -56,6 +56,12 @@ void tSliderThumb::fn_006878c0( int *x, int *y )
 		*x = rect.left;
 }
 
+// FUNCTION: STARFLEETOP 0x00687910
+bool tDragObject::vfunction31( c_tListBox_Base_Event *event )
+{
+	return tControl::vfunction31( event );
+}
+
 // FUNCTION: STARFLEETOP 0x00687920
 void tDragObject::vfunction45( tPoint pt )
 {
@@ -84,6 +90,11 @@ void tDragObject::vfunction46( tPoint pt )
 		vfunction49( 1 );
 	}
 	( (fn_00401038_Object *)this )->fn_00401038( pt );	// tControl's slot 46
+}
+
+// FUNCTION: STARFLEETOP 0x00687a30
+tSliderThumb::tSliderThumb() : tControl()
+{
 }
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor

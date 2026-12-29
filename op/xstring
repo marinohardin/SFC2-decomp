@@ -25,6 +25,9 @@
 #pragma pack(push,8)
 #endif
 #include <xutility>
+#ifdef XSTRING_TIDY_FRIEND
+class fn_005da20a_text;
+#endif
 
 _STD_BEGIN
 
@@ -74,10 +77,14 @@ public:
 	{
 		_Tidy(), assign( _S, _N );
 	}
+#ifdef XSTRING_OUT_OF_LINE_CONSTRUCTOR_CHARS
+	basic_string( const _E* _S, const _A& _Al = _A() );
+#else
 	basic_string( const _E* _S, const _A& _Al = _A() ) : allocator( _Al )
 	{
 		_Tidy(), assign( _S );
 	}
+#endif
 	basic_string( size_type _N, _E _C, const _A& _Al = _A() ) : allocator( _Al )
 	{
 		_Tidy(), assign( _N, _C );
@@ -834,6 +841,14 @@ private:
 	// Room for _N characters; false when the string is then empty. _Trim lets a large buffer go.
 	// MATCH-ONLY: left without its body where XSTRING_OUT_OF_LINE_GROW is defined, for the units that
 	// call the game's copy (0x00403dae) and must emit none of their own.
+#ifdef XSTRING_FN_005DA180	// MATCH-ONLY: 0x005da180 by its claimed name, for the unit whose byte strings call it
+public:
+	bool fn_005da180( unsigned int _N, bool _Trim );
+private:
+#endif
+#ifdef XSTRING_GROW_EXPANDED	// MATCH-ONLY: _Grow's body under a name of its own, for the unit that both calls and expands it
+	bool _Grow_expanded( size_type _N, bool _Trim );
+#endif
 #ifdef XSTRING_OUT_OF_LINE_GROW
 	bool _Grow( size_type _N, bool _Trim = false );
 #else
@@ -898,6 +913,9 @@ private:
 	{
 		return ( ( (unsigned char*)_U )[-1] );
 	}
+#ifdef XSTRING_TIDY_FRIEND	// MATCH-ONLY: for the unit whose own string classes call _Tidy (0x005da20a) in their destructors
+	friend class ::fn_005da20a_text;
+#endif
 #ifdef XSTRING_OUT_OF_LINE_TIDY	// the constructors' call without an argument stays expanded, as the original has it
 	void _Tidy( bool _Built );
 	void _Tidy()

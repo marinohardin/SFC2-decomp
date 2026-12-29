@@ -35,6 +35,11 @@ typedef char twMemoryBlock_size_is_0x20[ sizeof( twMemoryBlock ) == 0x20 ? 1 : -
 class twMemoryPart : public tMemoryPart
 {
 public:
+#ifdef TWMEMORYPART_DESTRUCTOR
+	// MATCH-ONLY: declared only in the unit that defines it, as one more declaration here
+	// changes the load order in twmemory.cpp.
+	virtual	~twMemoryPart	( void );
+#endif
 	virtual	void	mDeactivate	( void );
 	virtual	void*	mNewBlock	( long a, long b, char* c );
 	virtual	void*	mResizeBlock	( void* a, long b );

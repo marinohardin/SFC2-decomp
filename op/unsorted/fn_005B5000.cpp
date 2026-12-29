@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
+#include "unsorted/tDataFactory.h"
 
 char fn_0040503b(const std::string& param_1, char* param_2);
 
@@ -14,7 +15,7 @@ extern const char* g_0086fea4[4];
 
 // HYPOTHESIS: the index of the name in the table, 0 when it is not there.
 // FUNCTION: STARFLEETOP 0x005b50e0
-int __stdcall fn_005b50e0(std::string name)
+int tDataFactory::fn_005b50e0(std::string name)
 {
 	for (int i = 0; i < 2; i++) {
 		if (fn_0040503b(name, (char*)g_0086fe9c[i]))
@@ -25,7 +26,7 @@ int __stdcall fn_005b50e0(std::string name)
 
 // HYPOTHESIS: the index of the name in the table, -1 when it is not there.
 // FUNCTION: STARFLEETOP 0x005b5136
-int __stdcall fn_005b5136(std::string name)
+int tDataFactory::fn_005b5136(std::string name)
 {
 	for (int i = 0; i < 4; i++) {
 		if (fn_0040503b(name, (char*)g_0086fea4[i]))

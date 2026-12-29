@@ -64,7 +64,7 @@ extern float g_00933b00[16][4];
 extern const float g_007aa120;
 
 // HYPOTHESIS: one revolution is twice the segment angle in radians.
-static inline double SectorAngle(float index)
+static inline double SectorAngle(int index)
 {
 	double half = index * g_00933aa8 * 3.14159265359;
 	return half + half;
@@ -78,8 +78,8 @@ void tFx_ESG::vfunction2(void *a)
 	tView3D *view = (tView3D *)a;
 	if (!view || field_30 < field_34)
 		return;
-	int size = (int)field_10;
-	if (size <= 0)
+	int radius = (int)field_10;
+	if (radius <= 0)
 		return;
 	tMatrix camera = view->mGetCameraMtx();
 	view->mSetModelMtx(gMatrix_00933ab0);
@@ -87,66 +87,62 @@ void tFx_ESG::vfunction2(void *a)
 	float t = g_0092f61c * (5.0f / 3.0f);
 	t -= (int)t;
 	int frame = (int)(t < 1.0f ? t * 16.0f : 15.0f);
-	float r = g_0092f61c * (1.0f / 48.0f);
-	r -= (int)r;
-	float angle = (float)(-r * 3.14159265359);
+	float angle = (float)-((g_0092f61c * (1.0f / 48.0f) - (int)(g_0092f61c * (1.0f / 48.0f))) * 3.14159265359);
 	unsigned char blend = view->mEnableGlobalBlend(1);
 	unsigned int shade = view->mSetShadeMode(3);
 	unsigned int cull = view->mSetCullMode(0);
 
-	float x = field_14.x;
-	float y = field_14.y;
+	tPoint3 pos = field_14;
 	tMatrix model;
 	model.mIdentity();
-	model.mTranslate(x, y, 0.0f);
+	model.mTranslate(pos.x, pos.y, 0.0f);
 	model.mRotZRadians(angle);
 	view->mSetModelMtx(model);
 	view->mPrimitiveTexID(g_0092f604);
 	view->mVtxColor(1.0f, 1.0f, 1.0f);
 	view->mBeginPrimitive((ePrimitiveType)7);
-	float radius = (float)size;
 	for (int i = 0; i < 8; ++i)
 	{
-		float s0 = (float)sin(SectorAngle((float)i));
-		float c0 = (float)fn_00737fa4(SectorAngle((float)i));
-		float s1 = (float)sin(SectorAngle((float)(i + 1)));
-		float c1 = (float)fn_00737fa4(SectorAngle((float)(i + 1)));
+		float s0 = sin(SectorAngle(i));
+		float c0 = fn_00737fa4(SectorAngle(i));
+		float s1 = sin(SectorAngle(i + 1));
+		float c1 = fn_00737fa4(SectorAngle(i + 1));
 
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(radius * s0, radius * c0, 0.0f);
+		view->mVtxCoord(s0 * radius, c0 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(radius * s1, radius * c1, 0.0f);
+		view->mVtxCoord(s1 * radius, c1 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
 		view->mVtxCoord((radius - g_007aa120) * s1, (radius - g_007aa120) * c1, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
 		view->mVtxCoord((radius - g_007aa120) * s0, (radius - g_007aa120) * c0, 0.0f);
 
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(-(radius * s0), radius * c0, 0.0f);
+		view->mVtxCoord(-s0 * radius, c0 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(-(radius * s1), radius * c1, 0.0f);
+		view->mVtxCoord(-s1 * radius, c1 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord(-((radius - g_007aa120) * s1), (radius - g_007aa120) * c1, 0.0f);
+		view->mVtxCoord(-s1 * (radius - g_007aa120), (radius - g_007aa120) * c1, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord(-((radius - g_007aa120) * s0), (radius - g_007aa120) * c0, 0.0f);
+		view->mVtxCoord(-s0 * (radius - g_007aa120), (radius - g_007aa120) * c0, 0.0f);
 
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(-(radius * s0), -(radius * c0), 0.0f);
+		view->mVtxCoord(-s0 * radius, -c0 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(-(radius * s1), -(radius * c1), 0.0f);
+		view->mVtxCoord(-s1 * radius, -c1 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord(-((radius - g_007aa120) * s1), -((radius - g_007aa120) * c1), 0.0f);
+		view->mVtxCoord(-s1 * (radius - g_007aa120), -c1 * (radius - g_007aa120), 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord(-((radius - g_007aa120) * s0), -((radius - g_007aa120) * c0), 0.0f);
+		view->mVtxCoord(-s0 * (radius - g_007aa120), -c0 * (radius - g_007aa120), 0.0f);
 
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(radius * s0, -(radius * c0), 0.0f);
+		view->mVtxCoord(s0 * radius, -c0 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(radius * s1, -(radius * c1), 0.0f);
+		view->mVtxCoord(s1 * radius, -c1 * radius, 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord((radius - g_007aa120) * s1, -((radius - g_007aa120) * c1), 0.0f);
+		view->mVtxCoord((radius - g_007aa120) * s1, -c1 * (radius - g_007aa120), 0.0f);
 		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord((radius - g_007aa120) * s0, -((radius - g_007aa120) * c0), 0.0f);
+		view->mVtxCoord((radius - g_007aa120) * s0, -c0 * (radius - g_007aa120), 0.0f);
 	}
 	view->mEndPrimitive();
 	view->mEnableGlobalBlend(blend);

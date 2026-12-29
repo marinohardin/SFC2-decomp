@@ -15,6 +15,23 @@ class tBltPart : public tPart
 public:
 	virtual ~tBltPart();
 	GenAbstractBinding( tBltPart );
+#ifdef TBLTPART_FURTHER_VIRTUALS	// MATCH-ONLY: seen by the unit of 0x00693a00 alone
+	// HYPOTHESIS: slots 6 to 13 (vfunctionN is at offset 4 * (N - 1)). 0x00693a00 calls the last
+	// three: 12 before the blits, 13 for each (0x006738f0 here, tTigerQ3BltPart's is 0x00694530) and
+	// 14 after them. Pure here so that nothing is emitted; in the vftable only slot 6 is pure.
+	virtual void vfunction7() = 0;
+	virtual void vfunction8() = 0;
+	virtual void vfunction9() = 0;
+	virtual void vfunction10() = 0;
+	virtual void vfunction11() = 0;
+	virtual void vfunction12() = 0;
+	virtual unsigned char vfunction13( int srcX, int srcY, int width, int height, int x, int y ) = 0;
+	virtual void vfunction14() = 0;
+#endif
+#ifdef TBLTPART_FN_006738F0	// MATCH-ONLY: seen by the unit that defines it (unsorted/tBltPart.cpp)
+	// HYPOTHESIS: slot 12 of the vftable, vfunction13 above, declared non-virtual; the argument types.
+	unsigned char fn_006738f0( int, int, int, int, int, int );
+#endif
 
 	// 0x00693640 reads +0xd to +0x1c through this class. HYPOTHESIS: the types, and the inline
 	// members, whose names are not known: it takes each value before the next part lookup.

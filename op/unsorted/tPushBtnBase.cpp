@@ -15,7 +15,7 @@
 
 
 // HYPOTHESIS: 0x0067f830 is a free cdecl function called when the string at +0xe4 contains '.'.
-void fn_0067f830( tVisObject *object, const char *name, int a, int b, int c );
+class c_00c692fc_Object *fn_0067f830( tVisObject *object, const char *name, tVisObject *frame, const int *a, const int *b );
 
 // HYPOTHESIS: the global object at 0x00c690d0; 0x00674250 takes the id at +0x10c.
 class c_tPushBtnBase_00674250_Owner

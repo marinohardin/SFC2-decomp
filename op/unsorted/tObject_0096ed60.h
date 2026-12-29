@@ -90,6 +90,13 @@ public:
 	void fn_0052c36b(fn_0052dadd_owner aKey);
 	// HYPOTHESIS: marks a player as ready and, when all are, sends message 0x44.
 	void fn_0052c5e6(int aPlayer);
+#ifdef tObject_0096ed60_fn_0052b327
+	// MATCH-ONLY: only the unit of 0x0052b327 sees these two.
+	// HYPOTHESIS: handles a message for the mission: its header, whose command picks the message, and
+	// the bytes to read the message from; false when the command is not one of the mission's.
+	bool fn_0052b327(tNetMsg_Header *aHeader, const unsigned char *aBuffer);
+	void fn_0052c692();	// 0x0052b327 calls it with no arguments and uses no result
+#endif
 	void fn_0052be58();	// 0x00484340 calls it with no arguments and uses no result
 	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
@@ -152,6 +159,12 @@ public:
 	int fn_0052da6d(int a, int rank);
 	const tString &fn_0052da80(int a, int rank);
 	int fn_0052da93(int a, int rank);
+#ifdef TOBJECT_0096ED60_FN_0052C69F
+	// MATCH-ONLY: declared for unsorted/fn_00458736.cpp alone, as this header is widely included.
+	void fn_0052c69f();
+	// HYPOTHESIS: takes a message that 0x00458b0c does not handle itself.
+	void fn_0052b327(struct tNetMsg_Header *aHeader, const unsigned char *aBuffer);
+#endif
 
 	// HYPOTHESIS: only the members 0x0052be58, 0x0052bf32 and 0x0052bf92 use are placed; the
 	// arrays have an entry per team (0x0052c5e6, 0x0052c64e).

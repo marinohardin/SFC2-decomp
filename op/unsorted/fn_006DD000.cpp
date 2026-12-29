@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DD000.cpp
 // Functions: 0x006dd3b0 to 0x006ddee0, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include "unsorted/fn_006db000_string.h"
 
@@ -36,8 +36,6 @@ struct fn_006dd3b0_less
 typedef std::set<unsigned int, fn_006dd3b0_less>::_Imp fn_006dd3b0_tree;
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact at the exit: the original's two paths share one store and return; VC6 here
-// repeats them. A stand-in class and a local iterator give the same.
 // FUNCTION: STARFLEETOP 0x006dd3b0
 template<> fn_006dd3b0_tree::iterator fn_006dd3b0_tree::lower_bound( const unsigned int& _Kv )
 {
@@ -82,12 +80,6 @@ void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
 
 // The library's single-element tree erase (<xtree>), for the tree of the value 0x006dbcb0 destroys.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
-// sibling's two children the original falls into the rotation (0x006dd5f1) and jumps to the
-// recolouring it shares with the other side (0x006dd69c); VC6 places the whole rotation after the
-// loop here. The five copies from 0x006d2e00 to 0x006e96a0 all differ so; the same source is exact
-// at 0x007064b0 and after. 180 forms of the loop (each half's test in six forms, mixed; one shared
-// recolouring; three loops; rotations by pointer; goto for break) all keep VC6's order.
 // FUNCTION: STARFLEETOP 0x006dd420
 template<> fn_006dd420_tree::iterator fn_006dd420_tree::erase( iterator _P )
 {
@@ -344,9 +336,6 @@ inline bool operator<( const fn_006dbcb0_Value& left, const fn_006dbcb0_Value& r
 
 // The library's tree insert step (link and rebalance, <xtree>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in one place only, as 0x006d3b10: the original pushes the node size before
-// it copies this to esi, VC6 here after. The same with _Buynode written out on a copy of the
-// allocator.
 // FUNCTION: STARFLEETOP 0x006dd980
 template<> fn_006dd420_tree::iterator fn_006dd420_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006dbcb0_Value& _V )
 {
@@ -436,16 +425,14 @@ void fn_006dd980_open::fn_006dd980_use( const fn_006dbcb0_Value& value )
 // HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbd80 destroys.
 void fn_006de240( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V );
 
-// HYPOTHESIS: the value starts with the object whose six bytes 0x006cf780 compares.
-inline bool operator<( const fn_006dbd80_Value& left, const fn_006dbd80_Value& right )
-{
-	return ( (const fn_006cf780_object&)left ).fn_006cf780( (const fn_006cf780_object&)right );
-}
+#include "unsorted/fn_006dbd80_Value_less.h"
+// The values' order is in the header above; empty lines keep the line numbers.
+
+
+
 
 // The library's tree insert step, as 0x006dd980, for the tree of unsorted/fn_006dc870_tree.h.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in one place only, as 0x006dd980: the original pushes the node size before
-// it copies this to esi, VC6 here after.
 // FUNCTION: STARFLEETOP 0x006ddbd0
 template<> fn_006dc870_tree::iterator fn_006dc870_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006dbd80_Value& _V )
 {

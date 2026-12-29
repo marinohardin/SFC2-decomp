@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DB000.cpp
 // Functions: 0x006db040 to 0x006dbff0, 28 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release
 #include "unsorted/fn_006db000_string.h"
@@ -182,45 +182,42 @@ namespace WONAPI { class LightGetCertOp : public WONAPI::AsyncOp
 	};
 }
 
-// HYPOTHESIS: the object at +0x84, which starts an operation as fn_006d0110_owner does.
-class fn_006d5090_owner
-{
-public:
-	void fn_006d5090( int a1, int a2 );
-};
+#include "unsorted/fn_006db040_owner.h"
+// The classes are in the header above; empty lines keep the line numbers.
 
-// The object at +0xb4; its member tests a time in seconds.
-#include "unsorted/fn_006d7360_owner.h"
 
-// HYPOTHESIS: the object at +0xb8; its member returns a counted object.
-class fn_006da560_owner
-{
-public:
-	WONAPI::SmartPtr< fn_0046de63_Object > fn_006da560( fn_006d7360_owner* a1, int a2, bool a3 );
-};
 
-// HYPOTHESIS: the class (its neighbours are WONAPI::PeerAuthOp's) and the members' meaning; only
-// the offsets are recovered.
-class fn_006db040_owner : public fn_006deec0_owner
-{
-public:
-	void fn_006daf10( fn_0046de63_Object* a1 );
-	void fn_006db040();
-	void fn_006db110();
-	void fn_006db260();
 
-	fn_006d5090_owner*	m_84;
-	int	m_88;
-	bool	m_8c;
-	char	pad8d[0x9c - 0x8d];
-	fn_006cf290_object	m_9c;
-	int	m_b0;
-	fn_006d7360_owner*	m_b4;
-	fn_006da560_owner	m_b8;
-};
 
-// HYPOTHESIS: one swap is left: the original pushes the size for operator new before it copies
-// this to ebx, this build after.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x006db040
 void fn_006db040_owner::fn_006db040()
 {
@@ -303,10 +300,6 @@ void fn_006db870_owner::fn_006db870()
 }
 
 // The library's erase, with _Freeze, the traits' move, _Grow and _Tidy expanded.
-// HYPOTHESIS: in the expanded _Grow the original reads the buffer pointer into eax and the count
-// into cl, this build into ecx and al, as at 0x006dbcb0; it also sets ecx before it pushes the
-// argument of 0x005da242, this build after. Other forms of _Grow and _Tidy, and 0x005da242's body
-// ahead of this function, change nothing.
 // FUNCTION: STARFLEETOP 0x006db9e0
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006db9e0( size_type _P0, size_type _M )
 {
@@ -345,8 +338,7 @@ void fn_emit_006dbaf0( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
 #pragma inline_depth()
 
 // The constructor of the set whose tree 0x006dc2f0 erases from.
-// HYPOTHESIS: the element. One instruction is scheduled differently: the original pushes edi after
-// it has read the allocator's byte, this build before.
+// HYPOTHESIS: the element.
 // FUNCTION: STARFLEETOP 0x006dbb40
 std::set< fn_006dbcb0_Value >::set( const std::less< fn_006dbcb0_Value >& pred,
 	const std::allocator< fn_006dbcb0_Value >& al ) : _Tr( pred, false, al )
@@ -418,8 +410,7 @@ std::list<tElement_006d6200>::iterator tObject_006dbc70::fn_006dbc70( std::list<
 	return where;
 }
 
-// HYPOTHESIS: the value holds two wide strings and nothing else. One register differs: the original
-// reads each string's buffer pointer into eax and its count into cl, this build into ecx and al.
+// HYPOTHESIS: the value holds two wide strings and nothing else.
 // FUNCTION: STARFLEETOP 0x006dbcb0
 void fn_006dbcb0_Value::fn_006dbcb0()
 {
@@ -459,8 +450,6 @@ tObject_006dbd80::~tObject_006dbd80()
 }
 
 // The library's assign, with both erases and _Grow expanded.
-// HYPOTHESIS: ecx and edx are swapped where the source's buffer is taken, which makes this build's
-// expanded _Tidy two bytes longer; and the argument of 0x005da242 is pushed as at 0x006db9e0.
 // FUNCTION: STARFLEETOP 0x006dbde0
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dbde0( const basic_string& _X, size_type _P, size_type _M )
 {
@@ -485,4 +474,11 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 		_Eos( _N );
 	}
 	return ( *this );
+}
+
+// The library's _Eos.
+// FUNCTION: STARFLEETOP 0x006dbff0
+void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dbff0( size_type _N )
+{
+	_Eos( _N );
 }

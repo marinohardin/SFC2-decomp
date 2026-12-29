@@ -13,6 +13,9 @@ public:
 	virtual ~fn_0062c770_use();
 };
 
+// MATCH-ONLY: the base destructor kept out of line, so that the unit emits it.
+#pragma inline_depth( 0 )
 fn_0062c770_use::~fn_0062c770_use()
 {
 }
+#pragma inline_depth()
