@@ -196,3 +196,12 @@ void tMetaClientMissionPanel::fn_005ed715( nDatabase::tID id )
 	nStoredProcedureArguments::tForfeitEvent event( id, -1, -1 );
 	( (nSwitch::tSwitch*)field_cc )->fn_00714020( fn_005d27f1()->fn_005d2ff1().Get(), 4, &event );
 }
+
+// FUNCTION: STARFLEETOP 0x005ed7ac
+template<> const char* std::string::c_str() const
+{
+	return _Ptr != 0 ? _Ptr : _Nullstr();
+}
+
+// MATCH-ONLY: take the address so VC6 emits the inline member in this unit.
+const char* (std::string::*g_005ed7ac)() const = &std::string::c_str;
