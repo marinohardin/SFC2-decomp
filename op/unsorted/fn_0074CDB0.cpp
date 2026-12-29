@@ -4,7 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <stdlib.h>
+#include <string.h>
 #include <xlocinfo.h>
+
 
 
 extern int g_00c81d48;
@@ -16,6 +19,11 @@ int fn_0074ce47( int ch, const _Ctypevec* table );
 
 
 int fn_0074d056( int ch, const _Ctypevec* table );
+
+
+extern unsigned long g_00c7ffd8;
+extern unsigned int g_00c7ffec;
+extern unsigned short* g_0088ebd0;
 
 // FUNCTION: STARFLEETOP 0x0074cdc8
 int __cdecl _Tolower( int ch, const _Ctypevec* table )
@@ -44,6 +52,42 @@ int __cdecl _Tolower( int ch, const _Ctypevec* table )
 	else
 		InterlockedDecrement( &g_00c81d4c );
 	return ch;
+}
+
+// FUNCTION: STARFLEETOP 0x0074cf2f
+_Ctypevec __cdecl _Getctype()
+{
+	_Ctypevec result;
+	int locked;
+	InterlockedIncrement( &g_00c81d4c );
+	if ( g_00c81d48 )
+	{
+		InterlockedDecrement( &g_00c81d4c );
+		fn_0073b130( 19 );
+		locked = 1;
+	}
+	else
+		locked = 0;
+
+	result._Hand = g_00c7ffd8;
+	result._Page = g_00c7ffec;
+	short* copy = (short*)malloc( 256 * sizeof( short ) );
+	result._Table = copy;
+	if ( copy )
+	{
+		memcpy( copy, g_0088ebd0, 256 * sizeof( short ) );
+		result._Delfl = 1;
+	}
+	else
+	{
+		result._Table = (const short*)g_0088ebd0;
+		result._Delfl = 0;
+	}
+	if ( locked )
+		fn_0073b191( 19 );
+	else
+		InterlockedDecrement( &g_00c81d4c );
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0074cfd7
