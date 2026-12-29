@@ -1,6 +1,7 @@
 // Tiger/twfsys.cpp
 
 #define TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE	// MATCH-ONLY: 0x006340b0 calls mResolve (0x00636ad0)
+#define TWVOLUME_CONSTRUCTOR	// MATCH-ONLY: Tiger/tFSSession.h has the reason
 #include <windows.h>
 #include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
@@ -27,13 +28,126 @@ tPath WinParsePath(tSession session, tString &path);
 tDir WinParseDir(tSession session, tString &path);
 tVolume WinParseVolume(tSession session, tString &path);
 
-// Claimed and scored as partial: the original body (about 1.5 KB) walks drive letters 'A' to
-// 'Z' with GetVolumeInformation-style calls and builds the iterator from tString and tVolume
-// temporaries. None of that is rebuilt yet, so only the signature is real.
+// HYPOTHESIS: the buffers the volume root is copied into for the system calls; their names are
+// not recovered.
+extern char g_00c3caec[MAX_PATH];
+extern iWideChar g_00c3cbf0[MAX_PATH];
+
+// Specialized in unsorted/fn_00635360.cpp (STARFLEETOP 0x006358e0) and unsorted/fn_00636000.cpp
+// (STARFLEETOP 0x00636250).
+template<> tVolIterator tCookieManager<tVolIterator,tVolIterParent>::mMake( tVolIterParent &item );
+template<> tVolume tCookieManager<tVolume,twVolume>::mMake( twVolume &item );
+
+typedef tFileSystemCookieManager<twVolume,twDir,twPath>	fn_0062e1c0_tManager;
+
+// MATCH-ONLY: tFileSystemCookieManager::mMake for the volume iterator's parent and for a volume
+// (STARFLEETOP 0x006354c0, unsorted/fn_00635360.cpp), and tgVolume::mCookie (STARFLEETOP
+// 0x00634e50, unsorted/tgVolume.cpp), as mGetVolIterator has them expanded inline.
+inline tVolIterator fn_0062e1c0_mMake( fn_0062e1c0_tManager &manager, tVolIterParent &parent )
+{
+	manager.f_04++;
+	return manager.fVolIterCookies.mMake( parent );
+}
+inline tVolume fn_0062e1c0_mMake( fn_0062e1c0_tManager &manager, twVolume &volume )
+{
+	manager.f_04++;
+	return manager.fVolumeCookies.mMake( volume );
+}
+inline tVolume fn_0062e1c0_mMakeCall( fn_0062e1c0_tManager &manager, twVolume &volume )
+{
+	return manager.mMake( volume );
+}
+// MATCH-ONLY: mCookie is reached through forwarding calls: the original calls tVolume's assignment
+// (folded with tCookie's at STARFLEETOP 0x00636080), which the compiler does past its eight levels of
+// inline expansion. A call to tCookie's own would tell VC6 before twIORequestQueue::mAdd
+// (STARFLEETOP 0x00634810) that it cannot throw, and change that function's unwind states.
+inline tVolume fn_0062e1c0_mCookie8( tgVolume &volume, tVolume &cookie )	{ return volume.f_34 = cookie; }
+inline tVolume fn_0062e1c0_mCookie7( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie8( volume, cookie ); }
+inline tVolume fn_0062e1c0_mCookie6( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie7( volume, cookie ); }
+inline tVolume fn_0062e1c0_mCookie5( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie6( volume, cookie ); }
+inline tVolume fn_0062e1c0_mCookie4( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie5( volume, cookie ); }
+inline tVolume fn_0062e1c0_mCookie3( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie4( volume, cookie ); }
+inline tVolume fn_0062e1c0_mCookie2( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie3( volume, cookie ); }
+inline tVolume fn_0062e1c0_mCookie( tgVolume &volume, tVolume &cookie )	{ return fn_0062e1c0_mCookie2( volume, cookie ); }
+
+
+// MATCH-ONLY: gCopyWideStr (STARFLEETOP 0x0062ff80, below) and gCopyCharStr (STARFLEETOP
+// 0x00631930, Tiger/tgfsys.cpp), as mGetVolIterator has them expanded inline.
+inline iWideChar *fn_0062e1c0_CopyWideStr( tString &str, iWideChar *buffer )
+{
+	if ( buffer )
+	{
+		str.mCopyWideStr( buffer, MAX_PATH );
+		return buffer;
+	}
+	str.mCopyWideStr( g_00c3cbf0, MAX_PATH );
+	return g_00c3cbf0;
+}
+inline char *fn_0062e1c0_CopyCharStr( tString &str, char *buffer )
+{
+	if ( buffer )
+	{
+		str.mCopyCharStr( buffer, MAX_PATH );
+		return buffer;
+	}
+	str.mCopyCharStr( g_00c3caec, MAX_PATH );
+	return g_00c3caec;
+}
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the volume
+// cookie's copy (0x00633e40) stays a call for the narrow mAdd, as in the original; what used that
+// budget is not recovered.
+inline int fn_0062e1c0_budget( const int *p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// The wide calls come first; the narrow ones run where the system has no wide calls.
 // FUNCTION: STARFLEETOP 0x0062e1c0
 tVolIterator twFileSystemPart::mGetVolIterator(tSession session)
 {
-    return tVolIterator();
+    tVolIterParent parent;
+    parent.f_10 = session;
+    tVolIterator iter = fn_0062e1c0_mMake(BindPart(tFSCookiePart)->fFSCookies, parent);
+    tString root("A:\\");
+    fn_0062e1c0_budget((const int *)&iter); fn_0062e1c0_budget((const int *)&iter);
+    fn_0062e1c0_budget((const int *)&iter); fn_0062e1c0_budget((const int *)&iter);
+
+    for (int drive = 2; drive + 'A' <= 'Z'; drive++)
+    {
+        char name[MAX_PATH];
+        WCHAR wideName[256];
+
+        root[0] = (char)('A' + drive);
+        if (GetVolumeInformationW(fn_0062e1c0_CopyWideStr(root, 0), wideName, 254, NULL, NULL, NULL, NULL, 0))
+        {
+            tString label(wideName);
+            tString volRoot(root);
+            if (wideName[0] == 0)
+                label = volRoot;
+            twVolume volume(label, volRoot);
+            volume.f_2c = session;
+            tVolume made = fn_0062e1c0_mMake(BindPart(tFSCookiePart)->fFSCookies, volume);
+            iter.mAdd(made);
+            fn_0062e1c0_mCookie(volume, made);
+        }
+        else if (GetLastError() == ERROR_CALL_NOT_IMPLEMENTED)
+        {
+            if (GetVolumeInformationA(fn_0062e1c0_CopyCharStr(root, 0), name, 254, NULL, NULL, NULL, NULL, 0))
+            {
+                tString label(name);
+                tString volRoot(root);
+                if (name[0] == 0)
+                    label = volRoot;
+                twVolume volume(label, volRoot);
+                volume.f_2c = session;
+                tVolume made = fn_0062e1c0_mMakeCall(BindPart(tFSCookiePart)->fFSCookies, volume);
+                iter.mAdd(made);
+                volume.mCookie(made);
+            }
+        }
+    }
+    return iter;
 }
 
 // The second test compares the name with the volume's string at +0x6c, its root path.
@@ -130,11 +244,6 @@ tDir WinParseDir(tSession session, tString &path)
     }
     return dir;
 }
-
-// HYPOTHESIS: the buffers the volume root is copied into for the system calls; their names are
-// not recovered.
-extern char g_00c3caec[MAX_PATH];
-extern iWideChar g_00c3cbf0[MAX_PATH];
 
 // HYPOTHESIS: only the parse and the volume queries are written. Where a query succeeds, the
 // original builds a twVolume from the label and the root (its constructor expanded inline), makes

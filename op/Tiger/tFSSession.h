@@ -267,6 +267,19 @@ public:
 	virtual void	fn_twVolume_slot7( void );
 	virtual tDir	mGetRoot( void );
 
+#ifdef TWVOLUME_CONSTRUCTOR
+	// MATCH-ONLY: declared for Tiger/twfsys.cpp alone, as the units that build empty volumes take
+	// the compiler's own default constructor.
+	// HYPOTHESIS: the volume's label and its root path, as twFileSystemPart::mGetVolIterator
+	// (STARFLEETOP 0x0062e1c0) has it expanded: the sort name is the name with the root appended.
+	twVolume() {}
+	twVolume( const tString &name, const tString &root ): tgVolume( name )
+	{
+		f_6c = root;
+		f_44 = f_04 + f_6c;
+	}
+#endif
+
 	// Not virtual: compares the sort names and the sessions (STARFLEETOP 0x00635790).
 	iTruth	operator==( const twVolume &other ) const;
 
