@@ -5,7 +5,21 @@
 
 #include <time.h>
 
+
 long fn_0073aaa1( tm* value, int local );
+
+
+void fn_00736d7c();
+void fn_007460c5();
+extern unsigned char g_00c7ffb0;
+
+// FUNCTION: STARFLEETOP 0x0073a9db
+void fn_0073a9db()
+{
+	fn_00736d7c();
+	if ( g_00c7ffb0 )
+		fn_007460c5();
+}
 
 // FUNCTION: STARFLEETOP 0x0073aa93
 long fn_0073aa93( tm* value )
