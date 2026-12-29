@@ -657,3 +657,7 @@ address	base symbol	new symbol
 # Returns al, the low byte of an int, with no setne: 0x00434289 keeps it and tests the byte (mov bl, al; test bl, bl after
 # 0x0043447c), and 0x00458562, which it returns, sets all of eax (push 1; pop eax and xor eax, eax).
 0x00434439	?fn_00434439@tNetControl@@QAE_NPBD@Z	?fn_00434439@tNetControl@@QAEEPBD@Z
+# The library's _Buynode of the two lists 0x00524cec builds: the inserts 0x00525b71 and 0x00525bd0 call them exactly where the
+# library's insert calls _Buynode, and 0x00524cec loads the second list's address into ecx before 0x00524d23. Nodes of 0x24 and 0x20.
+0x00525bac	?fn_00525bac@@YGPAHPAH0@Z	?_Buynode@?$list@Ufn_00525b71_elem@@V?$allocator@Ufn_00525b71_elem@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
+0x00525c0b	?fn_00525c0b@@YGPAHPAH0@Z	?_Buynode@?$list@Ufn_00525bd0_elem@@V?$allocator@Ufn_00525bd0_elem@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
