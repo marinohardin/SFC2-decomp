@@ -39,8 +39,9 @@ public:
 };
 
 #ifdef tApplication_INLINE_DESTRUCTOR
-// MATCH-ONLY: ~tMyApp (0x0040c37a) has this empty destructor expanded in it; only its unit sets
-// the switch, and every other unit calls the definition at 0x0040c2ed.
+// MATCH-ONLY: ~tMyApp (0x0040c37a) has this empty destructor expanded in it; only its unit and
+// unsorted/tApplication.cpp, which emits the copy, set the switch. Every other unit calls that copy.
+// FUNCTION: STARFLEETOP 0x0040c2ed
 inline tApplication::~tApplication()
 {
 }
