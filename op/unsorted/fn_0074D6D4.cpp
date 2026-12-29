@@ -24,6 +24,21 @@ std::_Winit::~_Winit()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0074da71
+template<> std::basic_ostream<wchar_t, std::char_traits<wchar_t> >::basic_ostream(
+	std::wstreambuf* buffer, bool standard, bool initialize )
+{
+	if ( initialize )
+		init( buffer, standard );
+}
+
+// MATCH-ONLY: VC6 omits the unused constructor at 0x0074da71.
+// This call makes VC6 emit it out of line.
+void fn_emit_0074da71( void* storage, std::wstreambuf* buffer, bool standard, bool initialize )
+{
+	new ( storage ) std::wostream( buffer, standard, initialize );
+}
+
 // FUNCTION: STARFLEETOP 0x0074dadb
 template<> std::basic_ostream<wchar_t, std::char_traits<wchar_t> >::basic_ostream(
 	std::_Uninitialized )
