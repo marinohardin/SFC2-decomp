@@ -649,8 +649,9 @@ bool tPlasmaLauncher::vfunction134()
     return field_38 <= field_3c && vfunction106() > 0 && vfunction64();
 }
 
-// HYPOTHESIS: cases 3 and 4 end in the same code; the original keeps it after case 3's compare and
-// jumps there from case 4, this build keeps it after case 4's. Everything else is the same.
+// HYPOTHESIS: case 3 goes to case 4's two calls, as slot 142 does with its values. The original loads
+// the vftable before the jump the two cases share, this build after it; everything else is the same.
+// With the calls written out in both cases the load is right, but the shared code follows case 4.
 // FUNCTION: STARFLEETOP 0x004e82f0
 void tPlasmaLauncher::vfunction124(int param_1)
 {
@@ -682,14 +683,14 @@ void tPlasmaLauncher::vfunction124(int param_1)
         break;
     case 3:
         if (fWeaponType == 3)
-            vfunction71(0.0f);
-        else
-            vfunction71(param_1);
-        break;
+            goto L_zero;
+        goto L_one;
     case 4:
         if (fWeaponType == 4)
+        L_zero:
             vfunction71(0.0f);
         else
+        L_one:
             vfunction71(param_1);
         break;
     case 7:
@@ -784,6 +785,92 @@ int tPlasmaLauncher::vfunction137()
         return 0;
     }
     return 8;
+}
+
+// HYPOTHESIS: launches at the current target, up to five times with param_1; returns 0 once a
+// torpedo is away, otherwise a status value.
+// FUNCTION: STARFLEETOP 0x004e861e
+int tPlasmaLauncher::vfunction136(char param_1)
+{
+    tEntityShip *ship = (tEntityShip *)vfunction33();
+    if (ship == 0)
+        return 0x20;
+    bool fired = false;
+    int count = 0;
+    int result;
+    while ((result = fn_004d87e3(0)) == 0x200 || result == 0x20
+        || (result != 0x100 && result != 0x80 && result != 0x40))
+    {
+        fn_owner_slot79_result *helm = field_2c->vfunction80();
+        if (helm && helm->fn_0043c019())
+        {
+            result = 4;
+            g_0096908c->vfunction5("ErraticSeeking", 0, (long)g_007a8cb0, 0.25f);
+            break;
+        }
+        if (field_38 > field_3c || field_498 > 0.0001f || (fWeaponType == 4 && field_fc == 10))
+        {
+            result = 8;
+            break;
+        }
+        tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)field_2c)->vfunction85();
+        if (sensors && !sensors->field_18c)
+        {
+            tID id = ((tEntity *)field_2c->vfunction108())->fID;
+            if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+                g_0096908c->vfunction5("NoLockOn", 0, (long)g_007a8cb0, 0.25f);
+            return 0x40;
+        }
+        if (fTarget == -1 || vfunction140() == 5)
+        {
+            result = 0x40;
+            break;
+        }
+        if (ship->field_874 == 1 && ship->field_b0c > 0.0f)
+        {
+            result = 8;
+            break;
+        }
+        if (!vfunction132(0))
+        {
+            result = 4;
+            break;
+        }
+        if (!vfunction64() && field_488 < 1e-08)
+        {
+            result = 0x20;
+            break;
+        }
+        int status = vfunction133();
+        if (status != 0)
+        {
+            result = (status >= 0) + 1;
+            break;
+        }
+        if (fWeaponType != 4)
+            vfunction103();
+        else
+            field_3c -= field_38;
+        field_46 = 1;
+        if (fWeaponType == 4)
+            field_498 = 1.0f;
+        float angle = fn_004d786e();
+        if (field_fc == 10)
+            fn_004e8e88(angle);
+        else
+            fn_004e8c69(angle, fTarget);
+        fired = true;
+        ship->fn_004168f4();
+        vfunction65(field_fc);
+        vfunction147();
+        count++;
+        if (fWeaponType == 4 || !param_1 || count >= 5)
+            break;
+    }
+    if (fired)
+        return 0;
+    else
+        return result;
 }
 
 // HYPOTHESIS: launches at the entity param_2 names, up to five times with param_1; returns 0 once

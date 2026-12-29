@@ -54,22 +54,20 @@ int tListBox_Base::fn_004be24a( tString *text )
 	return field_B0->vfunction3( chars, length );
 }
 
-// HYPOTHESIS: the original repeats the first three instructions of the while loop's test (the font,
-// i and the vftable) after i++ and jumps to the push of chars; here the loop jumps to their start.
-// Tried with the same result: a for loop, breaks, and the call written before the loop and at its
-// end with newlineWidth added in both. With the sum left in the test, i moves to the stack.
+// HYPOTHESIS: returns where to break a text for the list box: the space at or before the first
+// character that no longer fits; -1 when the text is narrower than the width given.
 // FUNCTION: STARFLEETOP 0x004be274
 int tListBox_Base::fn_004be274( tString *text, int width )
 {
 	if ( fn_004be24a( text ) < width || width <= 0 )
 		return -1;
 
+	int i = 0;
 	tString newline( "\n" );
 	int newlineWidth = field_B0->vfunction3( newline.mWideStr(), 1 );
 	unsigned short *chars = text->fn_00618920();
 	int length = text->mStrLen();
 	int lineWidth = fn_004be23f();
-	int i = 0;
 	while ( field_B0->vfunction3( chars, i ) + newlineWidth < lineWidth && i <= length )
 		i++;
 

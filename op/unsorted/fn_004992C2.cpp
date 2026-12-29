@@ -42,6 +42,16 @@ const float g_007a0a70 = 2.0f;
 
 extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
 
+float fn_004baeb1( float x );
+
+// MATCH-ONLY: the initial value in a macro; the manifest tool reads a global's definition only when
+// its line has no parentheses.
+#define OUTLINE_COLOUR tPoint3( fn_004baeb1( 152.0f ), fn_004baeb1( 106.0f ), fn_004baeb1( 170.0f ) )
+
+// HYPOTHESIS: the outline's colour of the Hydran outlined reticle.
+// FUNCTION: STARFLEETOP 0x004992c2
+tPoint3 g_00917628 = OUTLINE_COLOUR;
+
 // FUNCTION: STARFLEETOP 0x00499529
 void fn_00499529()
 {
@@ -64,6 +74,10 @@ void fn_00499529()
 
 // 0.6, a constant of its own: only this function reads it, and the literal 0.6f is pooled at 0x00797284.
 extern const float g_007a0a78;
+
+// HYPOTHESIS: the reticle object at 0x00917508.
+// FUNCTION: STARFLEETOP 0x00499635
+tHydranRedicle g_00917508;
 
 // FUNCTION: STARFLEETOP 0x00499661
 void tHydranRedicle::fn_00499661( tView3D *view )

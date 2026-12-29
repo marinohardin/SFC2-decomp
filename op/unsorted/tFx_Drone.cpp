@@ -64,6 +64,11 @@ extern fn_0042eb52_Polygon g_00932820[137];
 // HYPOTHESIS: turns the points into the model's space, gives each triangle its normal and each
 // corner the mean of its point's triangles' normals. The remaining difference is the register that
 // walks the polygons: the original keeps the start of the polygon in it, this build start + 0x10.
+// Tried without effect: the polygon as a local pointer, a reference or an array index; a counter for
+// the index; other orders of the first five stores; the normal through a reference or a copy. Those
+// that take &g_00932820[i] also end the loop on the polygon, where the original ends it on
+// g_0092f904, so the pointer stepped once a round is right. Leaving out the store to field_04 or
+// field_14 gives start + 8. Only a step the compiler cannot see as constant gave the start itself.
 // FUNCTION: STARFLEETOP 0x004ef881
 void fn_004ef881()
 {

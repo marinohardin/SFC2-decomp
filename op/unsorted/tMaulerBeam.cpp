@@ -133,8 +133,8 @@ extern const float g_007a7d20;
 extern const float g_007a7d24;
 extern const float g_007a7d28;
 
-// HYPOTHESIS: the exe has the same instructions, but the final multiplication and return follow the
-// first range's share and the other two jump back to them; here they follow the last one's.
+// MATCH-ONLY: the constant switch, whose case 1 is never taken, emits no code. As in 0x004e1a60 it
+// keeps the multiplication and the return after the first range, with the other two jumping back.
 // FUNCTION: STARFLEETOP 0x004e181f
 int tMaulerBeam::fn_004e181f()
 {
@@ -149,16 +149,91 @@ int tMaulerBeam::fn_004e181f()
 		step--;
 	if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
 		step--;
-	if (step > 12)
-		return 0;
 	float share;
-	if (range <= g_007a7d14)
-		share = g_007a7d20;
-	else if (range <= g_007a7d18)
-		share = g_007a7d24;
-	else if (range < g_007a7d1c)
-		share = g_007a7d28;
-	else
-		return 0;
-	return (int)(power * share);
+	switch (0)
+	{
+	default:
+		if (step > 12)
+			return 0;
+		if (range <= g_007a7d14)
+		{
+			share = g_007a7d20;
+	case 1:
+		L_share:
+			return (int)(power * share);
+		}
+		if (range <= g_007a7d18)
+		{
+			share = g_007a7d24;
+			goto L_share;
+		}
+		if (range < g_007a7d1c)
+		{
+			share = g_007a7d28;
+			goto L_share;
+		}
+	}
+	return 0;
+}
+
+// MATCH-ONLY: the constant switch, as in 0x004e181f.
+// FUNCTION: STARFLEETOP 0x004e1974
+float tMaulerBeam::vfunction118(unsigned char)
+{
+	int power = (int)fn_004e171a();
+	float range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
+	float share;
+	switch (0)
+	{
+	default:
+		if (range <= g_007a7d14)
+		{
+			share = g_007a7d20;
+	case 1:
+		L_share:
+			return power * share;
+		}
+		if (range <= g_007a7d18)
+		{
+			share = g_007a7d24;
+			goto L_share;
+		}
+		if (range < g_007a7d1c)
+		{
+			share = g_007a7d28;
+			goto L_share;
+		}
+	}
+	return 0.0f;
+}
+
+// MATCH-ONLY: the constant switch, as in 0x004e181f.
+// FUNCTION: STARFLEETOP 0x004e19ea
+float tMaulerBeam::vfunction114(unsigned char, int, int)
+{
+	int power = (int)fn_004e171a();
+	float range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
+	float share;
+	switch (0)
+	{
+	default:
+		if (range <= g_007a7d14)
+		{
+			share = g_007a7d20;
+	case 1:
+		L_share:
+			return power * share;
+		}
+		if (range <= g_007a7d18)
+		{
+			share = g_007a7d24;
+			goto L_share;
+		}
+		if (range < g_007a7d1c)
+		{
+			share = g_007a7d28;
+			goto L_share;
+		}
+	}
+	return 0.0f;
 }

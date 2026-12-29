@@ -35,7 +35,7 @@ extern float g_0084ee64;	// the radius on the screen
 extern long g_0084ee68[3];
 extern tPoint2 g_00917520[32];	// the unit circle
 extern float g_00917624;	// the size of the markers
-extern float g_00917628[3];	// the outline's colour
+extern tPoint3 g_00917628;	// the outline's colour
 extern float g_00917690[4];	// the markers' texture coordinates
 extern bool g_0091a230;
 extern int g_0091a234;

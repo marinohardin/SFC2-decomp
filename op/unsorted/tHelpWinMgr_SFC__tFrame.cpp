@@ -1,5 +1,3 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tHelpWinMgr_SFC__tFrame.cpp
 // Functions: 0x004c5790 to 0x004c5b33, 8 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
@@ -23,6 +21,17 @@ extern fn_004c59f9_Owner *g_00c690d0;
 void fn_004c5960( tSurface *surface, const tRect *rect, int color, const tRect *clip );
 void fn_004c59ab( tSurface *surface, const tRect *rect, int color, const tRect *clip );
 void fn_004c7943( tSurface *surface, tRect *rect, int a, const tRect *area );
+
+#include "unsorted/fn_004c560c_owner.h"
+
+// FUNCTION: STARFLEETOP 0x004c5753
+// FUNCTION: STARFLEETOP 0x004c5790
+tHelpWinMgr_SFC::tFrame::~tFrame()
+{
+    // Clears the manager's +0x8 (this frame) and +0xc.
+    ( (fn_004c560c_owner *)field_64 )->fn_004c560c();
+    delete field_60;
+}
 
 // The frame's border: two bevelled edges with three plain lines between them, each one pixel
 // further in, then a black line and the filled page.

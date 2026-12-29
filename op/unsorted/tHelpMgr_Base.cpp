@@ -1,6 +1,8 @@
 // Unit:      unsorted/tHelpMgr_Base.cpp
 // Evidence:  class (RTTI); original file unknown
 
+#define tHelpMgr_Base_cpp
+#define THELPMGR_BASE_INLINE_DESTRUCTOR	// MATCH-ONLY: the body below is inline (unsorted/tHelpMgr_Base.h)
 #include "unsorted/tHelpMgr_SFC.h"
 
 // The constructor of tHelpMgr_SFC, with the base's inlined; the symbol table lists it as
@@ -18,8 +20,11 @@ tHelpMgr_SFC::tHelpMgr_SFC()
 }
 
 // The deleting destructor (0x004c4d57) stores the vtable itself, so the original destructor
-// was inline; it stays unclaimed until the use that emitted the copy below is written.
+// was inline; the unwinding of the constructor above keeps the copy below.
 // FUNCTION: STARFLEETOP 0x004c4d50
 tHelpMgr_Base::~tHelpMgr_Base()
 {
 }
+
+// The compiler-made deleting destructor.
+// FUNCTION: STARFLEETOP 0x004c4d57 ??_GtHelpMgr_Base@@UAEPAXI@Z
