@@ -21,7 +21,12 @@
 
 
 
+
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
+
+
+typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
+bool fn_00406487( char ch, const std::locale& loc );
 
 // FUNCTION: STARFLEETOP 0x0075065b
 template<> std::messages<wchar_t>::~messages()
@@ -96,6 +101,129 @@ template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
 		? std::char_traits<wchar_t>::to_int_type( *_Pninc() = ch )
 		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
 }
+
+// FUNCTION: STARFLEETOP 0x00750b90
+template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* text,
+	fn_007507c1_Iter& first, fn_007507c1_Iter& last, const std::locale& loc )
+{
+	wchar_t zero = btowc( '0' );
+	const std::numpunct<wchar_t>& punct =
+		std::use_facet( loc, (std::numpunct<wchar_t>*)0, true );
+	char* p = text;
+	if ( first != last )
+	{
+		if ( *first == btowc( '+' ) )
+		{
+			*p++ = '+';
+			++first;
+		}
+		else if ( *first == btowc( '-' ) )
+		{
+			*p++ = '-';
+			++first;
+		}
+	}
+
+	bool seen = false;
+	for ( ; first != last && *first == zero; ++first )
+		seen = true;
+	if ( seen )
+		*p++ = '0';
+
+	int digits = 0;
+	int power = 0;
+	for ( ; first != last && fn_00406487( *p = (char)wctob( *first ), loc ); seen = true, ++first )
+	{
+		if ( digits < 36 )
+		{
+			++p;
+			++digits;
+		}
+		else
+			++power;
+	}
+
+	if ( first != last && *first == punct.decimal_point() )
+	{
+		*p++ = localeconv()->decimal_point[0];
+		++first;
+	}
+	if ( !digits )
+	{
+		for ( ; first != last && *first == zero; ++first )
+		{
+			--power;
+			seen = true;
+		}
+		if ( power < 0 )
+		{
+			*p++ = '0';
+			++power;
+		}
+	}
+	for ( ; first != last && fn_00406487( *p = (char)wctob( *first ), loc ); seen = true, ++first )
+	{
+		if ( digits < 36 )
+		{
+			++p;
+			++digits;
+		}
+	}
+
+	if ( seen && first != last && ( *first == btowc( 'e' ) || *first == btowc( 'E' ) ) )
+	{
+		*p++ = 'e';
+		++first;
+		seen = false;
+		digits = 0;
+		if ( first != last )
+		{
+			if ( *first == btowc( '+' ) )
+			{
+				*p++ = '+';
+				++first;
+			}
+			else if ( *first == btowc( '-' ) )
+			{
+				*p++ = '-';
+				++first;
+			}
+		}
+		for ( ; first != last && *first == zero; ++first )
+			seen = true;
+		if ( seen )
+			*p++ = '0';
+		for ( ; first != last && fn_00406487( *p = (char)wctob( *first ), loc ); seen = true, ++first )
+		{
+			if ( digits < 8 )
+			{
+				++p;
+				++digits;
+			}
+		}
+	}
+	if ( !seen )
+		p = text;
+	*p = 0;
+	return power;
+}
+
+// MATCH-ONLY: A full num_get specialization emits the bool overload and
+// competing wide append definitions. Request only the floating-point parser.
+struct dc_WideNumberInput : std::num_get<wchar_t, fn_007507c1_Iter>
+{
+	void emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
+		std::ios_base::iostate& state, double& number );
+};
+
+#pragma inline_depth( 0 )
+void dc_WideNumberInput::emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
+	std::ios_base::iostate& state, double& number )
+{
+	typedef std::num_get<wchar_t, fn_007507c1_Iter> dc_InputFacet;
+	this->dc_InputFacet::do_get( first, last, stream, state, number );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00750edb
 template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
