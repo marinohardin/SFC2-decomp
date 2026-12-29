@@ -25,6 +25,9 @@
 #pragma pack(push,8)
 #endif
 #include <xutility>
+#ifdef XSTRING_TIDY_FRIEND
+class fn_005da20a_text;
+#endif
 
 _STD_BEGIN
 
@@ -74,10 +77,14 @@ public:
 	{
 		_Tidy(), assign( _S, _N );
 	}
+#ifdef XSTRING_OUT_OF_LINE_CONSTRUCTOR_CHARS
+	basic_string( const _E* _S, const _A& _Al = _A() );
+#else
 	basic_string( const _E* _S, const _A& _Al = _A() ) : allocator( _Al )
 	{
 		_Tidy(), assign( _S );
 	}
+#endif
 	basic_string( size_type _N, _E _C, const _A& _Al = _A() ) : allocator( _Al )
 	{
 		_Tidy(), assign( _N, _C );
@@ -906,6 +913,9 @@ private:
 	{
 		return ( ( (unsigned char*)_U )[-1] );
 	}
+#ifdef XSTRING_TIDY_FRIEND	// MATCH-ONLY: for the unit whose own string classes call _Tidy (0x005da20a) in their destructors
+	friend class ::fn_005da20a_text;
+#endif
 #ifdef XSTRING_OUT_OF_LINE_TIDY	// the constructors' call without an argument stays expanded, as the original has it
 	void _Tidy( bool _Built );
 	void _Tidy()

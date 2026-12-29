@@ -9,6 +9,15 @@
 #include "Common/SmartPtr.h"
 #include "Common/Thread/ThreadEvent.h"
 
+// MATCH-ONLY: the string's destructor as the original expands it, a call of _Tidy (0x005da20a). A string
+// that the unit destroys itself would bring a copy of ~basic_string (0x005f762d) for the unwind code. The
+// unit defines XSTRING_TIDY_FRIEND.
+class fn_005da20a_text
+{
+public:
+	static __forceinline void Tidy( std::string* text ) { text->_Tidy( true ); }
+};
+
 // MATCH-ONLY: the event's empty name. VC6 expands calls eight deep: the steps below put the string's
 // constructor (0x0040a9ca) past that, so that it stays a call wherever a result is made, as in the
 // original; the destructor is expanded.
@@ -26,7 +35,6 @@ struct tDelayedResult_nameText : public std::string
 		std::basic_string< char, std::char_traits< char >, std::allocator< char > >( "", al )
 	{
 	}
-	__forceinline ~tDelayedResult_nameText() {}
 };
 template<>
 struct tDelayedResult_nameStep< 0 >
@@ -45,7 +53,7 @@ public:
 	}
 	__forceinline ~tDelayedResult_name()
 	{
-		( (tDelayedResult_nameText*)this )->tDelayedResult_nameText::~tDelayedResult_nameText();
+		fn_005da20a_text::Tidy( (std::string*)this );
 	}
 	const std::string& Get() const { return *(const std::string*)this; }
 

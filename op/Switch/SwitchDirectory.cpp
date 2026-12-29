@@ -1,5 +1,9 @@
 #define INTERLOCKED_OUT_OF_LINE_CONVERSION	// MATCH-ONLY: the central switch's flag is read by a call (0x005d8f12)
-#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x00720540 calls the string's assign (0x00403b49)
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x00720540 calls the string's assign (0x00403b49),
+#define XSTRING_OUT_OF_LINE_CONSTRUCTOR_CHARS	// its constructor from text (0x0040a9ca)
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// and _Tidy (0x005da20a); the destructor is the game's (0x005f762d)
+#define XSTRING_OUT_OF_LINE_TIDY
+#define XSTRING_TIDY_FRIEND
 #define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
 #include "unsorted/fn_0041a2f0_ostream.h"
 #include "Common/Callback.h"
@@ -821,6 +825,38 @@ private:
 	nDataStore::tBuffer*	fBuffer;
 };
 
+// MATCH-ONLY: the text a connection returns, with its destructor expanded; and the connection's slot 8
+// with the returned string's address written out, so that it can build this class. The caller uses the
+// address the call returns, hence the reference.
+class fn_00720540_text
+{
+public:
+	class iConnection
+	{
+	public:
+		virtual void vfunction1();
+		virtual void vfunction2();
+		virtual void vfunction3();
+		virtual void vfunction4();
+		virtual void vfunction5();
+		virtual void vfunction6();
+		virtual void vfunction7();
+		virtual void vfunction8();
+		virtual const std::string* vfunction9( fn_00720540_text* text );
+	};
+	__forceinline fn_00720540_text( const tLanguageTag* connection, const std::string*& result )
+	{
+		result = ( (iConnection*)connection )->vfunction9( this );
+	}
+	__forceinline ~fn_00720540_text()
+	{
+		fn_005da20a_text::Tidy( (std::string*)this );
+	}
+
+private:
+	int32u fString[ sizeof( std::string ) / 4 ];
+};
+
 namespace nSwitch
 {
 
@@ -854,7 +890,10 @@ fn_005d8703_ptr nSwitch::tSwitchDirectory::fn_00720540( int32u switchID )
 				failed.ReportException();
 			}
 			if( connection.Get() )
-				( (tDelayedResult< std::string >*)result.Get() )->SetResult( ( (tInterSwitchConnection*)connection.Get() )->vfunction9() );
+			{
+				const std::string* text;
+				fn_00720540_text( connection.Get(), text ), ( (tDelayedResult< std::string >*)result.Get() )->SetResult( *text );
+			}
 		}
 		return fn_005d8703_ptr( (tLanguageTag*)result.Get() );
 	}
