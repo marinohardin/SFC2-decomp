@@ -676,3 +676,6 @@ address	base symbol	new symbol
 # or calls it on its own this.
 0x00522c46	?fn_00522c46@@YIXPAVfn_0090bed4_Object@@HPAVtEntity@@@Z	?fn_00522c46@fn_0090bed4_Object@@QAEXPAVtEntity@@@Z
 0x00522c66	?fn_00522c66@@YIXPAVfn_0090bed4_Object@@HPAVtEntity@@@Z	?fn_00522c66@fn_0090bed4_Object@@QAEXPAVtEntity@@@Z
+# Slot 4 of the class's vftable (0x007b0550), overriding tETrait's vfunction5(int, tPoint3 *, float *): the class derives from
+# tETrait, whose inline constructor 0x00536419 runs first (it clears +4, +8 and +0xc before it stores its own vftable).
+0x005364c5	?vfunction5@tETrait_DoomsdayMouth@@UAEHHPAHH@Z	?vfunction5@tETrait_DoomsdayMouth@@UAEHHPAUtPoint3@@PAM@Z
