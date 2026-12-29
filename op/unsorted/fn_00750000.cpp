@@ -9,6 +9,8 @@
 #include <locale>
 #include <new>
 #include <ostream>
+#include <streambuf>
+
 
 
 
@@ -67,4 +69,12 @@ typedef fn_0075076e_Iter& ( fn_0075076e_Iter::*fn_0075076e_Assignment )( wchar_t
 fn_0075076e_Assignment fn_emit_0075076e()
 {
 	return &fn_0075076e_Iter::operator=;
+}
+
+// FUNCTION: STARFLEETOP 0x00750790
+template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
+{
+	return pptr() && pptr() < epptr()
+		? std::char_traits<wchar_t>::to_int_type( *_Pninc() = ch )
+		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
 }
