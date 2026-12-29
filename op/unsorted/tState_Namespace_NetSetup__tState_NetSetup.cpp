@@ -9,11 +9,11 @@ class tObject;
 #include "unsorted/c_0046aa10_msg.h"
 #include <vector>
 #include "unsorted/tNetControl.h"
+#define TAPPLICATION_WITHOUT_FN_0069FDD0
 #include "unsorted/tApplication.h"
 #include <string.h>
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tEntityMgr.h"
-
 // MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
 // of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
 // constructor (0x0043d2ef) for the state's first five value members and expand it for the last two.

@@ -32,8 +32,10 @@ public:
 	int fn_0069a940();
 	int fn_0069a970();
 	int fn_0069aa00();
+#ifndef TAPPLICATION_WITHOUT_FN_0069FDD0	// MATCH-ONLY: the declaration changes the load order in 0x004752a9; its unit leaves it out
 	// HYPOTHESIS: answers 1; the body is shared by other vftables.
 	int fn_0069fdd0();
+#endif
 	int fn_006fe8a0();
 	void fn_0069a9ad(void *);
 };
