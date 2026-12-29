@@ -908,6 +908,7 @@ unsigned char twStandardSoundChannel::mDoActiveUpdate( double time )
 	return kTrue;
 }
 // MATCH-ONLY: the #line directives below and inside set the original's line numbers for its " -- %s %d" messages (850, 932, 960, 1183, 1188), as for mLockHardware above; the others put this file's own numbering back. They change no code.
+// HYPOTHESIS: the local silenceQueued. One instruction differs: the original adds lea edi, [eax+ecx], this source gives [ecx+eax]. Written out in full in both tests, the sum's lea is right, but the format's address is no longer kept in ebx.
 #line 995
 // FUNCTION: STARFLEETOP 0x00642980
 unsigned char twStandardSoundChannel::mUpdateBuffersAndSelections( double time )
@@ -1167,9 +1168,9 @@ unsigned char twStandardSoundChannel::mUpdateBuffersAndSelections( double time )
 	}
 	else
 	{
-		long amountOfSilence = field_0x160 - fUnknown_01e0 + field_0x168;
-		if( amountOfSilence > (long)field_0x10.vfunction3() >> 2
-			|| ( amountOfSilence == 0 && field_0x168 == mGetBufferLength() ) )
+		long silenceQueued = field_0x160 - fUnknown_01e0;
+		if( field_0x168 + silenceQueued > (long)field_0x10.vfunction3() >> 2
+			|| ( field_0x168 + silenceQueued == 0 && field_0x168 == mGetBufferLength() ) )
 		{
 			if( mLockHardwareForSilence() == kTrue )
 			{
