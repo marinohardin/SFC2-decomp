@@ -343,3 +343,148 @@ extern "C" int CPU_CmpStrings(const char* string1, const char* string2)
 
     return result;
 }
+
+#include <stdlib.h>
+
+// MATCH-ONLY: CPU_Identify uses inline assembly for the original flags and CPUID probes.
+// HYPOTHESIS: the temporary vendor buffer comes from calloc at 0x0072ef40.
+// FUNCTION: STARFLEETOP 0x0062b390
+extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepping, char* name)
+{
+    // MATCH-ONLY: CPU_Identify reloads the flags and vendor state from its frame.
+    // VC6 otherwise retains the buffer in esi and tests the vendor mask in eax.
+    volatile int features = 0;
+    unsigned int maxLeaf;
+    char* volatile idString;
+    volatile int vendorKind;
+
+    // The original saves the flags in ebx but compares against ecx.
+    __asm
+    {
+        pushfd
+        pop eax
+        mov ebx, eax
+        xor eax, 00200000h
+        push eax
+        popfd
+        pushfd
+        pop eax
+        cmp eax, ecx
+        je checked
+        or features, 1
+    checked:
+    }
+    if (!features)
+        return features;
+
+    idString = vendor ? vendor : (char*)calloc(13, 1);
+    if (!idString)
+        return features;
+
+    __asm
+    {
+        mov edi, idString
+        mov eax, 0
+        cpuid
+        mov maxLeaf, eax
+        mov [edi], ebx
+        mov [edi + 4], edx
+        mov [edi + 8], ecx
+        mov byte ptr [edi + 12], 0
+    }
+
+    if (CPU_CmpStrings(idString, "GenuineIntel"))
+        features |= 2;
+    if (CPU_CmpStrings(idString, "AuthenticAMD"))
+        features |= 4;
+    if (!vendor)
+        free(idString);
+
+    vendorKind = features & 6;
+    if (vendorKind == 2)
+    {
+        __asm
+        {
+            mov eax, 1
+            cpuid
+            mov edi, family
+            cmp edi, 0
+            je intelModel
+            mov ebx, eax
+            shr ebx, 8
+            and ebx, 15
+            mov [edi], ebx
+        intelModel:
+            mov edi, cpuModel
+            cmp edi, 0
+            je intelStepping
+            mov ebx, eax
+            shr ebx, 4
+            and ebx, 15
+            mov [edi], ebx
+        intelStepping:
+            mov edi, stepping
+            cmp edi, 0
+            je intelMMX
+            mov ebx, eax
+            and ebx, 15
+            mov [edi], ebx
+        intelMMX:
+            test edx, 00800000h
+            je intelExtended
+            or features, 100h
+        intelExtended:
+            test edx, 02000000h
+            je intelDone
+            or features, 400h
+        intelDone:
+        }
+    }
+    else if (vendorKind == 4)
+    {
+        __asm
+        {
+            mov eax, 1
+            cpuid
+            mov edi, family
+            cmp edi, 0
+            je amdModel
+            mov ebx, eax
+            shr ebx, 8
+            and ebx, 15
+            mov [edi], ebx
+        amdModel:
+            mov edi, cpuModel
+            cmp edi, 0
+            je amdStepping
+            mov ebx, eax
+            shr ebx, 4
+            and ebx, 15
+            mov [edi], ebx
+        amdStepping:
+            mov edi, stepping
+            cmp edi, 0
+            je amdMMX
+            mov ebx, eax
+            and ebx, 15
+            mov [edi], ebx
+        amdMMX:
+            test edx, 00800000h
+            je amdExtended
+            or features, 100h
+        amdExtended:
+            mov eax, 80000000h
+            cpuid
+            mov maxLeaf, eax
+            cmp maxLeaf, 80000001h
+            jb amdDone
+            mov eax, 80000001h
+            cpuid
+            test edx, 80000000h
+            je amdDone
+            or features, 200h
+        amdDone:
+        }
+    }
+    return features;
+}
