@@ -90,7 +90,8 @@ own-name
     This project's own names (`dc_<Name>`, `dc_g_<name>`; docs/CONVENTIONS.md §3.1) never lose the
     address they stand for, and never stand for two. A break is:
 
-    - a `dc_` function name, with its class or namespace, on two claimed addresses;
+    - a `dc_` function name, with its class or namespace, on two claimed addresses, overloads and
+      file-local (`static`) functions included: §3.1 asks for two names;
     - a `dc_` function that is called, but that no `// FUNCTION:` claim defines and no line gives an
       address (`// 0x0049f46c`, or a virtual function's `// slot 12`);
     - a declaration or definition of a `dc_` variable that has an address (a global, a static)

@@ -825,6 +825,8 @@ symbol, a function not exact at the base, or no base is not an error. After a bu
 Giving a function that has only its address name this project's own name needs no row
 (`?fn_0049f46c@...` to `?dc_<Name>@...` at 0x0049f46c, class and signature unchanged; `docs/CONVENTIONS.md`
 §3.1), except on a lane, where the guard still fails it: other lanes call the function by the old name.
+The guard looks at one address at a time; that no two functions share a `dc_` name is checked only by
+`tools/lint_claims.py` (`own-name`), from the claims in the source.
 Any other deliberate, evidenced rename goes in `analysis/results/rename_baseline.tsv` (`HARNESS_RENAME_BASELINE`;
 `address`, base symbol and new symbol, tab-separated, all three must match) in the integrator's own
 pull request. A function session can neither set the variable (the guard refuses environment

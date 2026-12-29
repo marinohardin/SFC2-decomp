@@ -362,6 +362,19 @@ def test_an_own_name_stands_for_one_address(tmp_path, capsys):
         'op/b.cpp:4: own-name: dc_GetShip is already the name of 0x00401000: one name, one address']
 
 
+def test_overloads_and_file_local_functions_need_names_of_their_own(tmp_path, capsys):
+    one = '// FUNCTION: STARFLEETOP 0x0040%d000\n%s\n{\n\treturn a;\n}\n'
+    assert own_breaks(tmp_path, capsys, {
+        'a.cpp': one % (1, 'int tTestShip::dc_Turn( int a )')
+                 + one % (2, 'float tTestShip::dc_Turn( float a )')
+                 + one % (3, 'int tTestHull::dc_Turn( int a )')
+                 + one % (4, 'static int dc_Clamp( int a )'),
+        'b.cpp': one % (5, 'static int dc_Clamp( int a )')}) == [
+        'op/a.cpp:7: own-name: tTestShip::dc_Turn is already the name of 0x00401000: one name, '
+        'one address',
+        'op/b.cpp:2: own-name: dc_Clamp is already the name of 0x00404000: one name, one address']
+
+
 def test_an_own_function_nobody_claims_is_a_break(tmp_path, capsys):
     assert own_breaks(tmp_path, capsys, {'a.cpp': 'void f()\n{\n\tdc_Later();\n}\n'}) == [
         'op/a.cpp:3: own-name: dc_Later has no claimed definition and no address on any line that '
