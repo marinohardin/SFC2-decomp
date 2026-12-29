@@ -15,54 +15,23 @@
 #include <string.h>
 #include <time.h>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 long fn_0073aaa1( tm* value, int local );
-
 
 void fn_00736d7c();
 void fn_007460c5();
 extern unsigned char g_00c7ffb0;
 
-
 extern int g_00c7fed4;
 void fn_00745df0();
 void fn_00745e29( int error );
 
-
 void fn_0073b130( int lock );
 
-
 void fn_0073b191( int lock );
-
 
 void fn_0073a9ef( FILE* stream );
 void fn_0073aa41( FILE* stream );
 int fn_0073cb5b( FILE* stream, const char* format, va_list args );
-
 
 // The two thread start routines use different calling conventions for the
 // entry at +0x48. Both creators allocate 0x74 bytes.
@@ -89,25 +58,19 @@ void fn_0073c08a( fn_0073c023_Data* data );
 extern "C" void __cdecl _amsg_exit( int code );
 extern void (__cdecl *g_0088e908)();
 
-
 extern unsigned __int64 g_00c7fed8;
-
 
 void fn_007376e6( unsigned long error );
 
-
 int fn_0073d60c( FILE* stream, const char* format, va_list args );
 int fn_0073c1e1( int ch, FILE* stream );
-
 
 fn_0073c023_Data* fn_0072ef40( unsigned int count, unsigned int size );
 void fn_0073c010( fn_0073c023_Data* data );
 DWORD __stdcall fn_0073aebd( void* parameter );
 
-
 extern int g_00c81b3c;
 extern unsigned char g_00c81c41[];
-
 
 extern DWORD g_0088f150;
 extern void (__cdecl *g_0088e904)();
@@ -115,17 +78,13 @@ int fn_00745616( unsigned long code, EXCEPTION_POINTERS* info );
 __declspec(noreturn) void fn_0073b683( int code );
 void fn_0073a8f4();
 
-
 extern unsigned short* g_0088ebd0;
 int fn_00745f7c( unsigned long kind, const char* bytes, int count, unsigned short* out,
 	int codePage, int locale, int strict );
 
-
 DWORD __stdcall fn_0073a861( void* parameter );
 
-
 void fn_0073af59( unsigned int code );
-
 
 extern unsigned int g_00c7ff88;
 extern unsigned int g_00c7ff84;
@@ -145,11 +104,9 @@ char* fn_0074578e();
 int WINAPI fn_0069a840( HINSTANCE instance, HINSTANCE previous, char* commandLine, int show );
 __declspec(noreturn) void fn_0073b672( int code );
 
-
 extern tm g_00c7fee8;
 extern int g_0088f7b8[];
 extern int g_0088f7ec[];
-
 
 extern unsigned long g_00c7ffdc;
 extern int g_00c81d48;
@@ -157,6 +114,11 @@ extern long g_00c81d4c;
 int fn_0073ebbb( unsigned long locale, unsigned long flags, const char* src, int count,
 	char* dst, int capacity, int page, int strict );
 void fn_007364c0( char* dst, const char* src );
+
+extern long g_0088f5e4;
+extern long g_0088f5ec;
+void fn_00740d64();
+tm* fn_0073ad48( const long* value );
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -520,6 +482,76 @@ void fn_0073aa70( int index, FILE* stream )
 long fn_0073aa93( tm* value )
 {
 	return fn_0073aaa1( value, 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aaa1
+long fn_0073aaa1( tm* value, int local )
+{
+	int year = value->tm_year;
+	if ( year < 69 || year > 139 )
+		return -1;
+	if ( value->tm_mon < 0 || value->tm_mon > 11 )
+	{
+		year += value->tm_mon / 12;
+		value->tm_mon %= 12;
+		if ( value->tm_mon < 0 )
+		{
+			value->tm_mon += 12;
+			--year;
+		}
+		if ( year < 69 || year > 139 )
+			return -1;
+	}
+
+	long days = g_0088f7ec[value->tm_mon];
+	if ( !( year & 3 ) && value->tm_mon > 1 )
+		++days;
+	days = ( year - 70 ) * 365L + ( ( year - 1 ) >> 2 ) - 17 + days;
+	long part = value->tm_mday + days;
+	if ( days >= 0 ? value->tm_mday >= 0 && part < 0 : value->tm_mday < 0 && part >= 0 )
+		return -1;
+
+	long total = part * 24;
+	if ( part ? total / part != 24 : 0 )
+		return -1;
+	part = total + value->tm_hour;
+	if ( total >= 0 ? value->tm_hour >= 0 && part < 0 : value->tm_hour < 0 && part >= 0 )
+		return -1;
+	total = part * 60;
+	if ( part ? total / part != 60 : 0 )
+		return -1;
+	part = total + value->tm_min;
+	if ( total >= 0 ? value->tm_min >= 0 && part < 0 : value->tm_min < 0 && part >= 0 )
+		return -1;
+	total = part * 60;
+	if ( part ? total / part != 60 : 0 )
+		return -1;
+	long seconds = total + value->tm_sec;
+	if ( total >= 0 ? value->tm_sec >= 0 && seconds < 0 : value->tm_sec < 0 && seconds >= 0 )
+		return -1;
+
+	tm* normalized;
+	if ( local )
+	{
+		fn_00740d64();
+		seconds += g_0088f5e4;
+		normalized = localtime( &seconds );
+		if ( !normalized )
+			return -1;
+		if ( value->tm_isdst > 0 || ( value->tm_isdst < 0 && normalized->tm_isdst > 0 ) )
+		{
+			seconds += g_0088f5ec;
+			normalized = localtime( &seconds );
+		}
+	}
+	else
+	{
+		normalized = fn_0073ad48( &seconds );
+		if ( !normalized )
+			return -1;
+	}
+	*value = *normalized;
+	return seconds;
 }
 
 // FUNCTION: STARFLEETOP 0x0073ac85
