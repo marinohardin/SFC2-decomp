@@ -20,6 +20,38 @@ void fn_00735cf0()
 	__asm fnclex
 }
 
+// HYPOTHESIS: the exit table spans these pointers. The helpers take and release lock 13.
+extern tExitFunc_00735dbd *g_00c81d5c;
+extern tExitFunc_00735dbd *g_00c81d58;
+void fn_0073b739();
+void fn_0073b742();
+unsigned long fn_0072f110(void *memory);
+extern "C" void *__cdecl realloc(void *memory, unsigned int bytes);
+
+// HYPOTHESIS: register an exit callback, growing the table by four entries if necessary.
+// FUNCTION: STARFLEETOP 0x00735d3f
+tExitFunc_00735dbd fn_00735d3f(tExitFunc_00735dbd func)
+{
+	fn_0073b739();
+	tExitFunc_00735dbd result;
+	if (fn_0072f110(g_00c81d5c) < (unsigned long)((char *)g_00c81d58 - (char *)g_00c81d5c) + sizeof(func))
+	{
+		tExitFunc_00735dbd *next = (tExitFunc_00735dbd *)realloc(g_00c81d5c, fn_0072f110(g_00c81d5c) + 4 * sizeof(func));
+		if (!next)
+		{
+			result = 0;
+			goto done;
+		}
+		g_00c81d58 = next + (g_00c81d58 - g_00c81d5c);
+		g_00c81d5c = next;
+	}
+	*g_00c81d58++ = func;
+	result = func;
+done:
+	fn_0073b742();
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x00735dbd
 extern "C" int __cdecl atexit(void (__cdecl *func)(void))
 {
