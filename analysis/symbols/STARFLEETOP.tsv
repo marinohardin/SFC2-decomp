@@ -2829,7 +2829,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00450dc1	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@XZ	claim		claim
 0x00450e04	function	tDamageState::tDamageState	tDamageState	??0tDamageState@@QAE@ABV0@@Z	claim		claim
 0x00450e41	function	fn_00450e41	tDamageState	?fn_00450e41@tDamageState@@QAEAAV1@ABV1@@Z	claim		none
-0x00450e9c	function	fn_00450e9c		?fn_00450e9c@@YG_NH@Z	add		none
+0x00450e9c	function	fn_00450e9c		?fn_00450e9c@tDamageState@@QBE_NABV1@@Z	claim		none
 0x00450eed	function	fn_00450eed		?fn_00450eed@@YGHH@Z	claim		none
 0x00450efe	function	tDamageState::StreamOut	tDamageState	?StreamOut@tDamageState@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00450f94	function	tDamageState::StreamIn	tDamageState	?StreamIn@tDamageState@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
