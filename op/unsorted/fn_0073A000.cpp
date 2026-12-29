@@ -21,6 +21,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -72,6 +73,28 @@ extern void (__cdecl *g_0088e908)();
 
 
 extern unsigned __int64 g_00c7fed8;
+
+
+void fn_007376e6( unsigned long error );
+
+// FUNCTION: STARFLEETOP 0x0073a261
+int fn_0073a261( const char* name, int mode )
+{
+	DWORD attributes = GetFileAttributesA( name );
+	if ( attributes == (DWORD)-1 )
+		goto failed;
+	if ( mode & 0x80 )
+		attributes &= ~FILE_ATTRIBUTE_READONLY;
+	else
+		attributes |= FILE_ATTRIBUTE_READONLY;
+	if ( !SetFileAttributesA( name, attributes ) )
+	{
+failed:
+		fn_007376e6( GetLastError() );
+		return -1;
+	}
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0073a3cd
 void fn_0073a3cd( int error )
