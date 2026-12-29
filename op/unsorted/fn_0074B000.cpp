@@ -10,6 +10,7 @@
 
 
 
+
 extern char** g_00c7ff98;
 int fn_0074b590( const char* first, const char* second, unsigned int length );
 
@@ -21,6 +22,10 @@ extern fn_00740ba8_File* g_00c81a20[];
 
 extern "C" void __cdecl _amsg_exit( int code );
 char* fn_0073a6a6( const char* src );
+
+
+extern wchar_t** g_00c7ffa0;
+int fn_0074bb4c( char* assignment, int update );
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -52,6 +57,22 @@ void fn_0074b140( int value, char** out, unsigned int* left )
 		*end-- = *start;
 		*start++ = ch;
 	} while ( start < end );
+}
+
+// FUNCTION: STARFLEETOP 0x0074b5cf
+int fn_0074b5cf()
+{
+	for ( wchar_t** entry = g_00c7ffa0; *entry; ++entry )
+	{
+		int size = WideCharToMultiByte( CP_OEMCP, 0, *entry, -1, 0, 0, 0, 0 );
+		if ( !size )
+			return -1;
+		char* text = (char*)malloc( size );
+		if ( !text || !WideCharToMultiByte( CP_OEMCP, 0, *entry, -1, text, size, 0, 0 ) )
+			return -1;
+		fn_0074bb4c( text, 0 );
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0074b63d
