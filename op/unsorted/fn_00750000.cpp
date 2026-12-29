@@ -15,6 +15,7 @@
 
 
 
+
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
 
 // FUNCTION: STARFLEETOP 0x0075065b
@@ -44,6 +45,18 @@ void fn_emit_007506b6( void* storage, const std::_Locinfo& info )
 {
 	new ( storage ) std::time_get<wchar_t>( info );
 }
+
+// FUNCTION: STARFLEETOP 0x007506de
+template<> std::_Mpunct<wchar_t>::~_Mpunct()
+{
+	delete[] _Mgr;
+	delete[] _Mcs;
+	delete[] _Mps;
+	delete[] _Mns;
+}
+
+// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x007506de.
+template class std::_Mpunct<wchar_t>;
 
 // FUNCTION: STARFLEETOP 0x0075072e
 template<> void std::time_put<wchar_t>::_Init( const std::_Locinfo& info )
