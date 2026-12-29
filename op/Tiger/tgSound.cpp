@@ -213,9 +213,9 @@ void PrintOutBufferedErrors()
     mNumberOfErrors = 0;
 }
 // MATCH-ONLY: tgSound.h now declares the classes that stood here; the lines are kept so line numbers stay.
-// HYPOTHESIS: tMemoryPart's binding is claimed at 0x004133d3 in another unit; tgSoundPart::mIsReady
-// needs only its declaration. The exe's data names put the Test_ function of this unit's binding copy
-// (0x0064fc00; cache 0x008e0b54, type descriptor 0x0083c608) on tMemoryPart, not tSoundPart; it is not claimed here.
+// tMemoryPart's Search_ function is claimed at 0x004133d3 on its header; its Test_ function is
+// 0x0064fc00, below: the cache (0x008e0b54) and type descriptor (0x0083c608) it uses are tMemoryPart's.
+//
 #include "unsorted/tMemoryPart.h"
 // The scalar deleting destructor the compiler generates from the virtual ~tSoundChannelList is 0x0064fbc0.
 inline tSoundChannelList::~tSoundChannelList()
@@ -2952,6 +2952,7 @@ iTruth tSoundChannel::mEndSpecialLoop()
 static long DAT_00c66960;
 // MATCH-ONLY: the #line in mEndSpecialLoop shifted the listing, so the line is reset here.
 #line 2784
+// HYPOTHESIS: nothing in the compared 985 bytes differs; the function list ends mUpdate at its catch funclet and lists its 71-byte tail as 0x0064f629.
 // FUNCTION: STARFLEETOP 0x0064f250
 void tgSoundPart::mUpdate()
 {
@@ -3032,7 +3033,6 @@ void tgSoundPart::mUpdate()
 
 
 
-
 // HYPOTHESIS: ReadAtInterrupt reads the asynchronous sound queue (its unit is not recovered).
 void ReadAtInterrupt();
 
@@ -3103,7 +3103,7 @@ void tgSoundPart::mUpdateAtInterrupt()
     field_0x128 = kFalse;
     mReleaseControl();
 }
-#line 2936 // MATCH-ONLY: the #line directives in mUpdateAtInterrupt shifted the listing, so the line is reset here.
+#line 3107 // MATCH-ONLY: the #line directives in mUpdateAtInterrupt shifted the listing, so the line is reset here.
 // HYPOTHESIS: the sound part registers itself as the global atgSoundPart and clears the sound
 // memory block manager's global, which its own part sets later.
 extern class tSoundMemoryBlockManager* aSoundMemoryBlockManager;
@@ -3133,6 +3133,14 @@ iTruth tgSoundPart::mIsReady()
     if (TestPart(tMemoryPart) == kTrue && TestPart(tClockPart) == kTrue && TestPart(tDebugPart) == kTrue)
         return kTrue;
     return kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0064fc00
+iTruth tMemoryPart::Test_tMemoryPart( void )
+{
+    try { tMemoryPart *test = tMemoryPart::Search_tMemoryPart(); }
+    catch (tPartBindingException) { return kFalse; }
+    return kTrue;
 }
 
 // FUNCTION: STARFLEETOP 0x0064fcc0
