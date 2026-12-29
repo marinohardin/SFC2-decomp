@@ -4,6 +4,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define TTEAMINFO_NOVTABLE	// MATCH-ONLY: the destructor stores no vftable pointer
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -146,8 +147,8 @@ tInput& operator>>( tInput& input, std::vector< tTeamInfo >& value )
 
 }
 
-// The compiler's own destructor of tTeamInfo, which the reader above calls.
-// FUNCTION: STARFLEETOP 0x0053d8ea ??1tTeamInfo@@UAE@XZ
+// The destructor of tTeamInfo, which the reader above calls.
+#include "unsorted/tTeamInfo_destructor.h"
 
 // FUNCTION: STARFLEETOP 0x0053d988
 template<> void std::vector< nDatabase::tID >::reserve( size_type _N )
