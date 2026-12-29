@@ -66,7 +66,7 @@ class nAsyncMapProcedures::tInitialize : public nSwitch::tAsyncProcedure
 
 // HYPOTHESIS: 0x1cc bytes, the allocation tMapRelayS makes for the object whose constructor is
 // 0x005aca6f (two pointer arguments; the symbol table names it after tInitialize's callback),
-// which precedes this class's destructors (unsorted/fn_005C1000.cpp). The class recovery's
+// which precedes this class's destructors (unsorted/tMapRelayS_005C11CB.cpp). The class recovery's
 // estimate, 0x64, is not used.
 typedef char nAsyncMapProcedures_tInitialize_size_is_0x1cc[ sizeof( nAsyncMapProcedures::tInitialize ) == 0x1cc ? 1 : -1 ];
 

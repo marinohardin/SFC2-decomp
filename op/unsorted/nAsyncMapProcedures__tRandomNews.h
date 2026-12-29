@@ -16,7 +16,7 @@ class tHexPoint;
 namespace nAsyncMapProcedures { class tRandomNews : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the parameter types; the map relay's factory (unsorted/fn_005C1000.cpp)
+		// HYPOTHESIS: the parameter types; the map relay's factory (unsorted/tMapRelayS_005C11CB.cpp)
 		// passes itself and its +0xd4.
 		tRandomNews( tMapRelayS* param_1, void* param_2 );
 		virtual ~tRandomNews();

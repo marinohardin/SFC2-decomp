@@ -1,6 +1,6 @@
 //	unsorted/tChatCtlrS.h
 //
-//	tChatCtlrS, the chat server's controller. Its constructor is in unsorted/fn_005C8EFD.cpp, its
+//	tChatCtlrS, the chat server's controller. Its constructor is in unsorted/tChatCtlrS_005C8EFD.cpp, its
 //	destructor in unsorted/tChatCtlrS.cpp.
 
 #if !defined( tChatCtlrS_h )

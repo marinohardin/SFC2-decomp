@@ -22,7 +22,7 @@ struct fn_004345bf_elem
 	char	pad04[0x8];
 };
 
-// The specialization is defined in unsorted/fn_00434289.cpp.
+// The specialization is defined in unsorted/tNetControl_00434289.cpp.
 template<>
 std::vector< fn_004345bf_elem >::iterator std::vector< fn_004345bf_elem >::erase( iterator first, iterator last );
 

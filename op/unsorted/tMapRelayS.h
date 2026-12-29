@@ -1,7 +1,7 @@
 //	unsorted/tMapRelayS.h
 //
 //	tMapRelayS, the server's map relay. Its functions are in unsorted/tMapRelayS.cpp and
-//	unsorted/fn_005C1000.cpp.
+//	unsorted/tMapRelayS_005C11CB.cpp.
 //
 //	Name from the exe's RTTI (.?AVtMapRelayS@@); base tRelay from the RTTI hierarchy, the slots
 //	from its vtable at 0x007b4258.
@@ -24,7 +24,7 @@ namespace nAsyncMapProcedures { class tMoveRequest; }
 class tMapCtlrS;
 class tMetaMapHex;
 
-// The objects the factories build; the classes are declared in unsorted/fn_005C1000.cpp.
+// The objects the factories build; the classes are declared in unsorted/tMapRelayS_005C11CB.cpp.
 class tMemberCallback_tInitialize;
 class tMemberCallback_tRequestMapSize;
 class tMemberCallback_tRequestMapData;

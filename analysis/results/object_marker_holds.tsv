@@ -5,7 +5,7 @@
 # unit that an open claim or reservation covers is held the same way until the claim is closed.
 first_function	reason
 0x0040eddb	splits unsorted/fn_0040E000.cpp, whose file holds claims after this start; held until they move
-0x004145d7	splits unsorted/fn_0041455B.cpp, whose file holds claims after this start; held until they move
+0x004145d7	splits unsorted/tEntityShip_0041455B.cpp, whose file holds claims after this start; held until they move
 0x00423517	splits unsorted/fn_004234CF.cpp, whose file holds claims after this start; held until they move
 0x00425463	splits unsorted/fn_00425000.cpp, whose file holds claims after this start; held until they move
 0x00425fef	splits unsorted/fn_00425000.cpp, whose file holds claims after this start; held until they move
@@ -32,7 +32,7 @@ first_function	reason
 0x004beaba	splits unsorted/fn_004BE773.cpp, whose file holds claims after this start; held until they move
 0x004bf887	splits unsorted/fn_004BF65F.cpp, whose file holds claims after this start; held until they move
 0x004c3da7	splits unsorted/tFleetEntry.cpp, whose file holds claims after this start; held until they move
-0x004c6085	splits unsorted/fn_004C6000.cpp, whose functions after this start are claimed in another file; held until the claims move
+0x004c6085	splits unsorted/tListBox_Base_004C6021.cpp, whose functions after this start are claimed in another file; held until the claims move
 0x004ce1d0	splits unsorted/fn_004CE000.cpp, whose file holds claims after this start; held until they move
 0x004ce58e	splits unsorted/fn_004CE000.cpp, whose file holds claims after this start; held until they move
 0x004d2238	splits unsorted/fn_004D2000.cpp, whose file holds claims after this start; held until they move

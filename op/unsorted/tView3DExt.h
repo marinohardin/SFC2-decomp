@@ -45,7 +45,7 @@ public:
 	// MATCH-ONLY: a unit that defines tView3DExt_vertex_unions before its first include sees the
 	// record as its assignment shows it (0x006b8c30): the four words at +0x04 are copied as a
 	// tPoint4 and again as an array, the four at +0x14 twice, both times as a tPoint4. The
-	// other units (fn_006ABEB0.cpp, fn_006AD000.cpp) still read the same words as plain floats.
+	// other units (fn_006ABEB0.cpp, tView3DExt_006AD130.cpp) still read the same words as plain floats.
 	#if defined( tView3DExt_vertex_unions )
 		union
 		{
@@ -213,7 +213,7 @@ public:
 	tMatrix				field_0x66c;
 	tMatrix				field_0x6b0;
 	tMatrix				field_0x6f4;    // vfunction59, vfunction58
-	// MATCH-ONLY: the unit of the constructor (fn_006A9540.cpp) defines tView3DExt_typed_members
+	// MATCH-ONLY: the unit of the constructor (tView3DExt_006A9540.cpp) defines tView3DExt_typed_members
 	// before its first include and sees the points and lights with the constructors 0x006a9c60
 	// runs. The other units still read the same bytes as plain arrays.
 #if defined( tView3DExt_typed_members )
@@ -262,7 +262,7 @@ public:
 };
 
 // The vertex record's earlier placeholder name, which dmp3d/view3d/drawPoly.cpp,
-// fn_006ABEB0.cpp and fn_006AD000.cpp still use.
+// fn_006ABEB0.cpp and tView3DExt_006AD130.cpp still use.
 typedef tView3DExt::tPolyVtx fn_006abe00_Vtx;
 typedef char tView3DExt_tPolyVtx_size_is_0x40[ sizeof( tView3DExt::tPolyVtx ) == 0x40 ? 1 : -1 ];
 typedef char tView3DExt_size_is_0x1f4c[ sizeof( tView3DExt ) == 0x1f4c ? 1 : -1 ];

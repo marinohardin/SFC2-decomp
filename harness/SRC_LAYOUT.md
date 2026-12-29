@@ -23,7 +23,8 @@ harness/units.json            compile profile of every unit in op/ (protected)
   (`docs/CONVENTIONS.md` §2 and §3 give the tree; `op/UNITS.tsv` the map).
 - **Unknown origin.** A function whose unit is not known goes into `op/unsorted/<Class>.cpp`
   with the rest of its class (or `op/unsorted/fn_<page>.cpp` for free functions, grouped by
-  4 KB address page, since the linker kept units contiguous). A page unit, and a class unit, also
+  4 KB address page, since the linker kept units contiguous; `analysis/results/unit_names.tsv` gives
+  some of those a readable name). A page unit, and a class unit, also
   ends where the executable shows the next object starting (`analysis/results/object_markers.tsv`,
   `op/README.md`). When evidence for its unit turns up, it moves; the matched set is keyed by
   address, so a move cannot lose a score.

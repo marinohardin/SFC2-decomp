@@ -1,6 +1,6 @@
 //	unsorted/tCharacterLogOnRelayCreator.h
 //
-//	Used by unsorted/tCharacterLogOnRelayCreator.cpp and unsorted/fn_005F0F42.cpp.
+//	Used by unsorted/tCharacterLogOnRelayCreator.cpp and unsorted/tCharacterLogOnCtlrC_005F0F42.cpp.
 
 #if !defined( tCharacterLogOnRelayCreator_h )
 #define tCharacterLogOnRelayCreator_h

@@ -1,4 +1,4 @@
-//	tFader.h: tFader, shared by unsorted/tFader.cpp and unsorted/fn_006945C0.cpp.
+//	tFader.h: tFader, shared by unsorted/tFader.cpp and unsorted/tFader_006945C0.cpp.
 // Evidence:  class (RTTI; original file unknown)
 
 #ifndef tFader_h

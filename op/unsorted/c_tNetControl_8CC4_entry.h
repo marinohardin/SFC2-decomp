@@ -13,7 +13,7 @@ struct c_tNetControl_8CC4_entry
 
 #include <vector>
 
-// The vector's destructor (0x0043458a) is written out in unsorted/fn_00434289.cpp.
+// The vector's destructor (0x0043458a) is written out in unsorted/tNetControl_00434289.cpp.
 template<> std::vector< c_tNetControl_8CC4_entry >::~vector();
 
 #endif // c_tNetControl_8CC4_entry_h

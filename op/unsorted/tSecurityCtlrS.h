@@ -10,7 +10,7 @@
 #include "Common/Timer/Timer.h"
 #include "unsorted/tVerification.h"
 
-// Name from the exe's RTTI. The constructor is in unsorted/fn_005CFED3.cpp, the destructor in
+// Name from the exe's RTTI. The constructor is in unsorted/tSecurityCtlrS_005CFED3.cpp, the destructor in
 // unsorted/tSecurityCtlrS.cpp.
 // HYPOTHESIS: the member names are not recovered. The three pointers are owned.
 class tSecurityCtlrS

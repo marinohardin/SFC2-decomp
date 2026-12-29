@@ -1,6 +1,6 @@
 //	fn_0058195b_vector.h
 //
-//	The assign copy claimed in unsorted/fn_00581000.cpp (0x0058195b), for the units that call it.
+//	The assign copy claimed in unsorted/tTaskDetermineMissionList_005816BC.cpp (0x0058195b), for the units that call it.
 //	That unit defines it from the library's template and does not include this.
 //
 #if !defined( fn_0058195b_vector_h )

@@ -343,7 +343,7 @@ inline void tGLPixFmt::tComponent::mSetMask( unsigned long mask )
 	}
 }
 
-// MATCH-ONLY: a second copy of mDeterminePixFmtID (0x006a1230, fn_006A1000.cpp), which the
+// MATCH-ONLY: a second copy of mDeterminePixFmtID (0x006a1230, tGLPixFmt_006A1160.cpp), which the
 // original expands in place inside mSetFormatRGB. The profile inlines only what is marked so,
 // and a member that forwards to this helper does not compile to the original's registers.
 static inline tGLPixFmt::ePixFmtID DeterminePixFmtID( unsigned long param_1, unsigned long param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )

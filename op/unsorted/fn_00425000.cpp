@@ -770,7 +770,7 @@ void fn_00425ed6_use( std::vector< tObject* >& v )
 }
 
 // MATCH-ONLY: the instance is declared with this one member and no body, as in
-// unsorted/fn_005B6F8A.cpp. With the library's template VC6 emits this unit's own copies of
+// unsorted/tMapCtlrS_005B6F8A.cpp. With the library's template VC6 emits this unit's own copies of
 // assign, insert and erase.
 template<> class std::vector< fn_005bbd03_elem*, std::allocator< fn_005bbd03_elem* > >
 {

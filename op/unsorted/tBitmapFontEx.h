@@ -29,7 +29,7 @@ public:
 	}
 	// HYPOTHESIS: names and types are not known; the constructor clears them all.
 	void *field_04;
-	class fn_00537bc2_Object *field_08;	// the glyph records (0x18 bytes each; fn_00537BC2.cpp)
+	class fn_00537bc2_Object *field_08;	// the glyph records (0x18 bytes each; tBitmapFontEx.cpp)
 	int field_0C;	// the number of glyph records
 	int field_10;	// the height
 	int field_14;
