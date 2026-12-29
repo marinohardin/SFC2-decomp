@@ -635,3 +635,5 @@ address	base symbol	new symbol
 # A member that ignores its this and takes a float third: 0x0041eaf9 and 0x00420714 load their own this into ecx before all four
 # calls and push the argument from the FPU (fld [ebp+8]; push ecx; mov ecx, esi; fstp [esp] before 0x0041ec41 and 0x0041ecaa).
 0x0041ea2c	?fn_0041ea2c@@YGXPAUtPoint3@@PAVtEntity@@HH@Z	?fn_0041ea2c@tEntity_Seeker@@QAEXPAUtPoint3@@PAVtEntity@@MH@Z
+# A member: its only caller, the constructor 0x004cadaa, loads its this into ecx for the call (mov ecx, esi before 0x004cae12).
+0x004cb14a	?fn_004cb14a@@YAXXZ	?fn_004cb14a@fn_004bf6b9_owner@@QAEXXZ
