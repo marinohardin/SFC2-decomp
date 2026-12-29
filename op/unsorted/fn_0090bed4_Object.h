@@ -47,6 +47,11 @@ public:
 	void fn_00522b94(struct vfunction33_result *pEntity, int aTeam);
 	// HYPOTHESIS: both take an entity; tEntity::vfunction16 (0x004101e4) picks one by its team.
 	char fn_0052280a(tEntity *pEntity);
+	// HYPOTHESIS: files a new captain for a ship; 0x0052280a calls it on itself.
+	// MATCH-ONLY: only its own unit declares it: with it, 0x00458b0c compiles one register apart.
+#ifdef FN_0090BED4_OBJECT_FN_0052294D
+	char fn_0052294d(tEntity *pNew, struct vfunction33_result *pOwner);
+#endif
 	void fn_00522c66(class tEntity *pEntity);
 	// HYPOTHESIS: takes an entity; tEntity::vfunction17 (0x0041020c) calls it.
 	void fn_00522c46(class tEntity *pEntity);

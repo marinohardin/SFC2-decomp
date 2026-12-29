@@ -44,7 +44,6 @@ extern c_00c690d0_Object *g_p00c690d0;
 long __fastcall fn_005c7fb3(char* param_1);
 long __fastcall fn_005c7fb7(tCurrentTime* param_1);
 long __fastcall fn_005e8efa( void* self );
-void fn_005dddd1();
 void fn_005de667( tNewsStory** range[2], const tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* >& callback );
 void fn_005de6cc( tMetaClientNewsCtlrC::tMenuItem::eType* range[2], const tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem::eType >& callback );
 void fn_005de731( tMetaClientNewsCtlrC::tMenuItem** range[2], const tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem* >& callback );
@@ -295,24 +294,15 @@ void tMetaClientNewsCtlrC::fn_005dd61e()
 	((fn_005dda1c_owner*)this)->fn_005dda1c();
 }
 
-// MATCH-ONLY: the original calls 0x005dddd1 as a member, but it is claimed as a free function; a
-// call through a __fastcall cast would end in a jump, so the union turns it into a member pointer.
 // FUNCTION: STARFLEETOP 0x005dd92c
 void tMetaClientNewsCtlrC::fn_005dd92c()
 {
-	union
-	{
-		void (*function)();
-		void (tMetaClientNewsCtlrC::*member)();
-	} call;
-	call.function = fn_005dddd1;
-
 	for (void** i = fSubscriptions.m_first; i != fSubscriptions.m_last; ++i)
 		delete (fn_005dd986_owner*)*i;
 	fn_005e30ac_images( fSubscriptions ).clear();
 	fn_00607d61()->fn_0060a672();
 	((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
-	(this->*call.member)();
+	fn_005dddd1();
 }
 
 // FUNCTION: STARFLEETOP 0x005dd986
@@ -332,8 +322,7 @@ void tMetaClientNewsCtlrC::fn_005dd991()
 		CreateCallback( this, &tMetaClientNewsCtlrC::fn_005ddef3 ) );
 	fn_005de731( fn_005de6cc_range< tMenuItem* >( items.begin(), items.end() ).m_range,
 		CreateCallback( this, &tMetaClientNewsCtlrC::fn_005dde77 ) );
-	// MATCH-ONLY: the original passes this to 0x005dddd1, which is claimed as a free function.
-	((void (__fastcall*)( tMetaClientNewsCtlrC* ))fn_005dddd1)( this );
+	fn_005dddd1();
 }
 
 // HYPOTHESIS: the symbol table gives 0x005e488e to tMetaMapNormalHex, though the object here is
@@ -481,7 +470,7 @@ void tMetaClientNewsCtlrC::fn_005ddda0( long* param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x005dddd1
-void fn_005dddd1()
+void tMetaClientNewsCtlrC::fn_005dddd1()
 {
 	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	for (int i = 0; i < 3; i++)

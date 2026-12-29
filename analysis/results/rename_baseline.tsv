@@ -616,3 +616,75 @@ address	base symbol	new symbol
 0x00576027	?fn_00576027@fn_00576027_owner@@QAEXPAPAVtAddNews@nAsyncDatabaseProcedure@@@Z	?fn_00576027@tDataBaseHandler@@QAEXPAPAVtAddNews@nAsyncDatabaseProcedure@@@Z
 0x0057606a	?fn_0057606a@fn_0057606a_owner@@QAEXPAPAVtGetNews@nAsyncDatabaseProcedure@@@Z	?fn_0057606a@tDataBaseHandler@@QAEXPAPAVtGetNews@nAsyncDatabaseProcedure@@@Z
 0x005760ad	?fn_005760ad@fn_005760ad_owner@@QAEXPAPAVtKillNews@nAsyncDatabaseProcedure@@@Z	?fn_005760ad@tDataBaseHandler@@QAEXPAPAVtKillNews@nAsyncDatabaseProcedure@@@Z
+# A member: its only caller 0x005da976 loads its own this into ecx (mov ecx, esi before 0x005dab11).
+0x005dac19	?fn_005dac19@@YG_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005dac19@fn_005da821_owner@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# A member: both constructors (0x006005f0, 0x00600690) and 0x00600857 and 0x00600922 load the dialog into ecx for the call.
+0x006006b3	?fn_006006b3@@YAXXZ	?fn_006006b3@tMessageDialog@@QAEXXZ
+# A member: both callers, 0x005dd92c and 0x005dd991, load their own this into ecx (mov ecx, esi before 0x005dd97e and 0x005dda0a).
+0x005dddd1	?fn_005dddd1@@YAXXZ	?fn_005dddd1@tMetaClientNewsCtlrC@@IAEXXZ
+# Members of the callback's class: 0x00601343 loads its own this into ecx (mov ecx, ebx) before each of the three calls
+# (0x006013f0, 0x00601437, 0x00601467); 0x00601540 is pushed two std::string addresses there.
+0x00601498	?fn_00601498@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?fn_00601498@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+0x00601540	?fn_00601540@@YGXHH@Z	?fn_00601540@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z
+0x00601557	?fn_00601557@@YGXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?fn_00601557@tAcceptMessage@nAsyncClientMessengerProcedures@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+# The second argument is a float: the only caller, 0x0052ecf4, pushes it from the FPU (push ecx; fstp dword ptr [esp] at 0x0052fc61).
+0x00524577	??0tCommandHelmPatrol@@QAE@HHEPBUtPoint3@@@Z	??0tCommandHelmPatrol@@QAE@HMEPBUtPoint3@@@Z
+# (int, int, tPoint3 by value): the only caller, 0x0052ecf4, copies a 12-byte point to the stack (sub esp, 0xc at 0x0052fd1c)
+# and then pushes two dwords from its message (0x0052fd41, 0x0052fd4a).
+0x0052473d	??0tCommandHelmMoveObject@@QAE@HMMMH@Z	??0tCommandHelmMoveObject@@QAE@HHUtPoint3@@@Z
+# A member that ignores its this and takes a float third: 0x0041eaf9 and 0x00420714 load their own this into ecx before all four
+# calls and push the argument from the FPU (fld [ebp+8]; push ecx; mov ecx, esi; fstp [esp] before 0x0041ec41 and 0x0041ecaa).
+0x0041ea2c	?fn_0041ea2c@@YGXPAUtPoint3@@PAVtEntity@@HH@Z	?fn_0041ea2c@tEntity_Seeker@@QAEXPAUtPoint3@@PAVtEntity@@MH@Z
+# A member: its only caller, the constructor 0x004cadaa, loads its this into ecx for the call (mov ecx, esi before 0x004cae12).
+0x004cb14a	?fn_004cb14a@@YAXXZ	?fn_004cb14a@fn_004bf6b9_owner@@QAEXXZ
+# The class's vftable 0x007980c8 holds 0x00423476 at slot 1 and 0x004234ad at slot 2, which are pure in the base's table: they
+# override the base's vfunction1 and vfunction2, so they take its names and types.
+0x00423476	?fn_00423476@tEntityControlShip_Creator@@QAEPAVtEntityControlShip@@PAVtEntity@@@Z	?vfunction1@tEntityControlShip_Creator@@UAEPAXPAX@Z
+0x004234ad	?vfunction3@tEntityControlShip_Creator@@UAEPADXZ	?vfunction2@tEntityControlShip_Creator@@UAEPADXZ
+# A member taking a short first: its only caller 0x00414bfa loads its own this into ecx for the second call (mov ecx, esi before
+# 0x00414c60) and pushes the first argument from a 16-bit load (mov ax, word ptr [eax + 4]; push eax).
+0x00414bab	?fn_00414bab@@YG_NHFH@Z	?fn_00414bab@tEntityShip@@QAE_NFFH@Z
+# A member of tDamageState that takes a const reference to another: 0x005a0b3f loads the damage state into ecx (mov ecx,
+# [ebp-0x10] before 0x005a0c25) and pushes the other's address; the function hands its own ecx on to 0x00450e9c.
+0x00450eed	?fn_00450eed@@YGHH@Z	?fn_00450eed@tDamageState@@QBE_NABV1@@Z
+# The last two parameters are short: the only caller, 0x0048ea58, loads both rows with 16-bit moves (mov cx, word ptr [esi] before
+# 0x0048eb46), and 0x0048ecde is handed those two and uses only their low 16 bits.
+0x0048eb9f	??0tFighterRearmEntry@@QAE@PBMJFHH@Z	??0tFighterRearmEntry@@QAE@PBMJFFF@Z
+0x0048ecde	?fn_0048ecde@tFighterRearmEntry@@QAEXHH@Z	?fn_0048ecde@tFighterRearmEntry@@QAEXFF@Z
+# The destructor of the class 0x0047292b constructs: 0x004737c7 passes both to one vector constructor iterator call (push 0x47296f
+# at 0x0047399d, push 0x47292b at 0x004739a6; six elements of 0x5c bytes).
+0x0047296f	??1fn_0047296f_entry@@QAE@XZ	??1C_004729a6_ship@@QAE@XZ
+# Returns al, the low byte of an int, with no setne: 0x00434289 keeps it and tests the byte (mov bl, al; test bl, bl after
+# 0x0043447c), and 0x00458562, which it returns, sets all of eax (push 1; pop eax and xor eax, eax).
+0x00434439	?fn_00434439@tNetControl@@QAE_NPBD@Z	?fn_00434439@tNetControl@@QAEEPBD@Z
+# The library's _Buynode of the two lists 0x00524cec builds: the inserts 0x00525b71 and 0x00525bd0 call them exactly where the
+# library's insert calls _Buynode, and 0x00524cec loads the second list's address into ecx before 0x00524d23. Nodes of 0x24 and 0x20.
+0x00525bac	?fn_00525bac@@YGPAHPAH0@Z	?_Buynode@?$list@Ufn_00525b71_elem@@V?$allocator@Ufn_00525b71_elem@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
+0x00525c0b	?fn_00525c0b@@YGPAHPAH0@Z	?_Buynode@?$list@Ufn_00525bd0_elem@@V?$allocator@Ufn_00525bd0_elem@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
+# Constructors: 0x00528e62 and 0x00528a8b call them on what operator new just returned (0x00528eb9, 0x00528afb), through ecx and
+# with no edx; 0x005288a4 clears the same 105 words 0x005288cb's class holds.
+0x005288a4	?fn_005288a4@@YIPAXPAX@Z	??0fn_005288cb_Object@@QAE@XZ
+0x0052899c	?fn_0052899c@@YIPAXPAXHJJ@Z	??0fn_005288cb_Element@@QAE@JJ@Z
+# The parameter is the short 0x00528ed7 returns (it sets only ax: mov ax, [esi+0x1c] and xor ax, ax): 0x005249c5 and 0x005249e6
+# push that eax unextended, and the caller at 0x0051a2a7 compares ax alone.
+0x00524986	?fn_00524986@fn_00524986_RangeList@@QAEHI@Z	?fn_00524986@fn_00524986_RangeList@@QAEHF@Z
+# Slots 2 and 5 of tAIData's vftable (0x007b018c), overrides of its base's: tAIData derives from tETrait, whose vftable (0x007b01b0)
+# its destructor 0x005209e1 stores last, at 0x00520a24.
+0x005209bf	?vfunction2@tAIData@@UAEXH@Z	?vfunction3@tAIData@@UAEXPAX@Z
+0x005209db	?vfunction5@tAIData@@UAEPBDXZ	?vfunction6@tAIData@@UAEPBDXZ
+# Members of the AI manager: every caller loads the global at 0x0090bed4 into ecx and nothing into edx (0x00410219 for 0x00522c46),
+# or calls it on its own this.
+0x00522c46	?fn_00522c46@@YIXPAVfn_0090bed4_Object@@HPAVtEntity@@@Z	?fn_00522c46@fn_0090bed4_Object@@QAEXPAVtEntity@@@Z
+0x00522c66	?fn_00522c66@@YIXPAVfn_0090bed4_Object@@HPAVtEntity@@@Z	?fn_00522c66@fn_0090bed4_Object@@QAEXPAVtEntity@@@Z
+# Slot 4 of the class's vftable (0x007b0550), overriding tETrait's vfunction5(int, tPoint3 *, float *): the class derives from
+# tETrait, whose inline constructor 0x00536419 runs first (it clears +4, +8 and +0xc before it stores its own vftable).
+0x005364c5	?vfunction5@tETrait_DoomsdayMouth@@UAEHHPAHH@Z	?vfunction5@tETrait_DoomsdayMouth@@UAEHHPAUtPoint3@@PAM@Z
+# Returns the effect it allocates: it calls 0x0050790b on the 0x9a8 bytes, and that constructor stores tFx_Transporter's vftable
+# (0x007aac9c, named by RTTI) at 0x00507927.
+0x00508076	?fn_00508076@@YAPAVfn_00508076_object@@M@Z	?fn_00508076@@YAPAVtFx_Transporter@@M@Z
+# The destructor of the 0x1c-byte class 0x004ce41b constructs: its vector deleting destructor 0x004cc7fa passes this address as the
+# element destructor (push 0x4ce434 at 0x004cc80b) and calls it on the single object at 0x004cc82d.
+0x004ce434	?fn_004ce434@t_004ce434@@QAEXXZ	??1t_004ce41b@@QAE@XZ
+# A member that does not read this: its only caller, tNetControl's 0x00431ee0, moves its own this into ecx for the call (mov ecx, ebx
+# before 0x00431f83).
+0x00431ea9	?fn_00431ea9@@YG_NPAX@Z	?fn_00431ea9@tNetControl@@QAE_NPAX@Z

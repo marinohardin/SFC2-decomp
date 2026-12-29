@@ -152,7 +152,7 @@ t_004ce41b::t_004ce41b()
 #include "unsorted/t_004ce434.h"
 
 // FUNCTION: STARFLEETOP 0x004ce434
-void t_004ce434::fn_004ce434()
+t_004ce41b::~t_004ce41b()
 {
     if (field_00) {
         field_00->slot_2c();

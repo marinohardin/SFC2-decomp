@@ -223,7 +223,7 @@ bool fn_00683b30( const char *name, fn_00683b30_factory factory );
 
 // HYPOTHESIS: registers the game's own controls.
 // FUNCTION: STARFLEETOP 0x004cb14a
-void fn_004cb14a()
+void fn_004bf6b9_owner::fn_004cb14a()
 {
 	fn_00683b30( "Gauge", (fn_00683b30_factory) fn_004c3dc9 );
 	fn_00683b30( "VGauge", (fn_00683b30_factory) fn_004c3dfe );

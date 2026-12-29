@@ -20,7 +20,6 @@ struct t_004ce434_target
 struct t_004ce434
 {
     t_004ce434_target* field_00;
-    void fn_004ce434();
 };
 
 #endif	// t_004ce434_h

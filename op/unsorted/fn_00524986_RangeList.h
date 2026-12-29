@@ -7,7 +7,7 @@ struct fn_005248f5_Range;
 struct fn_00524986_RangeList {
 	fn_005248f5_Range** m_ranges;
 	unsigned char m_count;
-	int fn_00524986(unsigned int value);
+	int fn_00524986(short value);
 };
 
 #endif	// fn_00524986_RangeList_h

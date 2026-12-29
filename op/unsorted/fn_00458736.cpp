@@ -226,6 +226,7 @@ int fn_004587a5_Object::fn_004589a0()
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tScrollText_Base.h"
+#define TSTATE_MULTIPLAYER_OWN_ENTRY
 #include "unsorted/tState_Multiplayer.h"
 
 extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read

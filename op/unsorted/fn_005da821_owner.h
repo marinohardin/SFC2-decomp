@@ -37,6 +37,7 @@ public:
 	void fn_005da96b();
 	void fn_005da976( const std::string& email, const std::string& password, const std::string& nickname );
 	void fn_005dabfa( const std::string& value );
+	bool fn_005dac19( const std::string& email );
 	void fn_005dac76( void* unused, const fn_005dac76_argument* value );
 	void fn_005dad2e( void* unused, const long* value );
 	void fn_005dad5f( void* unused, const long* value );
