@@ -291,6 +291,15 @@ fn_0060f950_Object::fn_0060f950_Object()
 	InitializeCriticalSection( &field_198 );
 }
 
+// MATCH-ONLY: define this after 0x0060f950. Seeing the constructor before the caller
+// changes the caller from byte 349 onward.
+// FUNCTION: STARFLEETOP 0x0060f600
+fn_0060f640_str::fn_0060f640_str()
+{
+	m04 = 0;
+	m08 = 0;
+}
+
 // MATCH-ONLY: the scalar deleting destructor is written out as a member.
 // FUNCTION: STARFLEETOP 0x0060fce0
 fn_0060f950_Object* fn_0060f950_Object::fn_0060fce0( unsigned char flags )
