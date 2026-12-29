@@ -60,7 +60,7 @@ template<> __declspec(selectany) const std::string::size_type std::string::npos 
 
 
 
-
+#define FN_006CF2D0_UNFILLED_BASE	// MATCH-ONLY: see unsorted/fn_006cf290_object.h
 #define FN_006CF290_TEXT_MEMBERS
 #define FN_006CF2D0_TEXT_MEMBERS
 #include "unsorted/fn_006cf2d0_object.h"
@@ -105,6 +105,13 @@ fn_006cf290_object::fn_006cf290_object()
 fn_006cf290_object::fn_006cf290_object(const void *data)
 {
 	fn_006cf5d0(data);
+}
+
+// FUNCTION: STARFLEETOP 0x006cf2d0
+fn_006cf2d0_object::fn_006cf2d0_object(const std::string &text, long value)
+	: fn_006cf290_object(eUnfilled_0)
+{
+	fn_006cf410(text, (unsigned short)value);
 }
 
 // FUNCTION: STARFLEETOP 0x006cf2f0
