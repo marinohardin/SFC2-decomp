@@ -127,6 +127,18 @@ def test_check_rejects_evidence_other_than_none_or_vtable_on_a_placeholder_name(
     assert "ERROR line 2: name 'tObject_00401000::Fire' has a placeholder component and is not evidence" in out
 
 
+def test_check_accepts_an_own_name_as_a_symbol_but_not_as_a_name_or_over_an_original_one(tmp_path, capsys):
+    text = GOOD.replace('fn_00401010\t\t\t\t', 'fn_00401010\t\t?dc_Hold@@YAXXZ\tclaim\t')
+    assert text != GOOD
+    assert check(tmp_path, capsys, text)[0] == 0
+    rc, out = check(tmp_path, capsys, GOOD.replace('tTestShip::Fire\t', 'tTestShip::dc_Fire\t'))
+    assert rc == 1
+    assert "name 'tTestShip::dc_Fire' has a placeholder component and is not evidence" in out
+    rc, out = check(tmp_path, capsys, GOOD.replace('?Fire@tTestShip', '?dc_Fire@tTestShip'))
+    assert rc == 1
+    assert 'is this project\'s own name, but the original name tTestShip::Fire is known' in out
+
+
 def test_check_rejects_a_placeholder_in_class_except_a_vtable_class(tmp_path, capsys):
     rc, out = check(tmp_path, capsys, GOOD)
     assert rc == 0                                  # tVtbl_00500000 on the thunk is allowed
@@ -254,6 +266,7 @@ def test_add_refuses_what_is_not_a_symbol_a_function_may_be_called_by(tmp_path, 
 def test_add_callee_also_accepts_the_functions_own_placeholder_name_and_nothing_else(tmp_path, capsys):
     table, _ = setup(tmp_path)
     for symbol in ('?fn_00409999@tTestShip@@QAEXXZ',          # another address's name
+                   '?dc_Hold@tTestShip@@QAEXXZ',              # nothing would keep its address
                    '?Hold@tObject_00401010@@QAEXXZ'):          # a placeholder class
         rc, out = run(tmp_path, capsys, 'add', '0x00401010', symbol, '--callee')
         assert rc == 1 and out.startswith('ERROR'), symbol

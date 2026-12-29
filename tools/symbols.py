@@ -53,8 +53,10 @@ ADDRESS = re.compile(r'^0x[0-9a-f]{8}$')
 # ?name@scope@@... (a C++ symbol), _name or _name@N (cdecl, stdcall), @name@N (fastcall).
 MANGLED = re.compile(r'^(\?[^\s@][^\s]*@[^\s]*|_[A-Za-z0-9_$?@]+|@[A-Za-z0-9_]+@\d+)$')
 # A name that stands in for evidence: Ghidra's and this project's placeholders, the stand-in
-# classes sessions invented, an analyzer's vfunctionN.
-PLACEHOLDER = re.compile(r'^(?:(?:fn|FUN|thunk_FUN)_[0-9a-fA-F]{8}(?:_\w+)?|tObject_[0-9a-fA-F]{8}\w*'
+# classes sessions invented, an analyzer's vfunctionN, and this project's own names (`dc_<Name>`,
+# docs/CONVENTIONS.md §3.1): readable, but no evidence of what the original was called.
+OWN_NAME = re.compile(r'^dc_\w+$')
+PLACEHOLDER = re.compile(r'^(?:dc_\w+|(?:fn|FUN|thunk_FUN)_[0-9a-fA-F]{8}(?:_\w+)?|tObject_[0-9a-fA-F]{8}\w*'
                          r'|[cC]_[0-9a-fA-F]{8}\w*|c_\w+_Field\d+|vfunction\d+)$')
 VTBL_CLASS = re.compile(r'^tVtbl_[0-9a-f]{8}$')
 OPERATORS = {'2': 'new', '3': 'delete', '4': '=', '5': '>>', '6': '<<', '7': '!', '8': '==',
@@ -149,6 +151,8 @@ def callee_verdict(symbol, address):
         return True, ''
     if not special and bad == [0] and scopes[0].lower() == f'fn_{address:08x}':
         return True, ''
+    if bad == [0] and not special and OWN_NAME.match(scopes[0]):
+        return False, 'own-name-on-an-unclaimed-function'
     if bad == [0] and not special:
         return False, 'fn-name-of-another-address'
     return False, 'placeholder-class'
@@ -290,6 +294,11 @@ def check_text(text, known, build_symbols=None, build_level='WARN', claimed=None
                 err(f'ERROR line {n}: symbol {row["symbol"]!r} is per unit and is never recorded')
             elif not plausible_symbol(row['symbol']):
                 err(f'ERROR line {n}: symbol {row["symbol"]!r} is not a plausible MSVC symbol')
+            h = head_scopes(row['symbol'])
+            if (h and not h[0] and OWN_NAME.match(h[1][0]) and row['kind'] != 'folded'
+                    and row['evidence'] not in PLACEHOLDER_EVIDENCE):
+                err(f'ERROR line {n}: {row["symbol"]} is this project\'s own name, but the original '
+                    f'name {row["name"]} is known (evidence {row["evidence"]}): use that')
         if row['symbol_evidence'] not in SYMBOL_EVIDENCE + ('',):
             err(f'ERROR line {n}: symbol_evidence {row["symbol_evidence"]!r} is not one of '
                 f'{", ".join(SYMBOL_EVIDENCE)} or empty')

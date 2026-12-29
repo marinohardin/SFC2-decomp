@@ -536,6 +536,8 @@ def test_a_claim_outranks_rtti_class_but_not_an_applied_name(tmp_path):
     ('tShip::vfunction3_for_tHull()', None),
     ('tShip::vfunc_2()', None),
     ('tFile::fn_slot28()', None),
+    ('dc_GetShip()', None),
+    ('tShip::dc_Turn(int)', None),
     ('tSound::mSet3DSoundPosition(float)', 'tSound::mSet3DSoundPosition'),
     ('g_tShipMgr (dynamic initializer)', None),
     ('', None),
