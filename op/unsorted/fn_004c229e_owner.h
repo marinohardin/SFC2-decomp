@@ -21,7 +21,7 @@ public:
 	fn_004c2095_member() { ((t_004ce41b *)this)->t_004ce41b::t_004ce41b(); }
 	// Runs the owner's out-of-line constructor (0x004c2292); unsorted/fn_004C1565.cpp defines it.
 	fn_004c2095_member( void *owner );
-	~fn_004c2095_member() { fn_004ce434(); }
+	~fn_004c2095_member() { ((t_004ce41b *)this)->t_004ce41b::~t_004ce41b(); }
 };
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

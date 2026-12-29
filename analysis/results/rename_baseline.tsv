@@ -682,3 +682,6 @@ address	base symbol	new symbol
 # Returns the effect it allocates: it calls 0x0050790b on the 0x9a8 bytes, and that constructor stores tFx_Transporter's vftable
 # (0x007aac9c, named by RTTI) at 0x00507927.
 0x00508076	?fn_00508076@@YAPAVfn_00508076_object@@M@Z	?fn_00508076@@YAPAVtFx_Transporter@@M@Z
+# The destructor of the 0x1c-byte class 0x004ce41b constructs: its vector deleting destructor 0x004cc7fa passes this address as the
+# element destructor (push 0x4ce434 at 0x004cc80b) and calls it on the single object at 0x004cc82d.
+0x004ce434	?fn_004ce434@t_004ce434@@QAEXXZ	??1t_004ce41b@@QAE@XZ
