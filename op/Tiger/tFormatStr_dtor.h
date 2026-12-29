@@ -41,7 +41,7 @@ public:
 };
 
 // MATCH-ONLY: inline, because the original (/Ob2) expanded this in the deleting destructor.
-// FUNCTION: STARFLEETOP 0x0062c7b0
+// Tiger/tFormatStr.cpp holds the claim of the deleting destructor (0x0062c7b0).
 // FUNCTION: STARFLEETOP 0x0062c800
 inline tFormatStr::~tFormatStr()
 {

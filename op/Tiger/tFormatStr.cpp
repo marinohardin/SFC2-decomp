@@ -144,7 +144,7 @@ enum eFormatException {
 #include "Tiger/tFormatStr_dtor.h"
 // The bag classes and the destructor are in that header; empty lines keep the line numbers.
 
-
+// FUNCTION: STARFLEETOP 0x0062c7b0 ??_GtFormatStr@@UAEPAXI@Z
 
 
 
