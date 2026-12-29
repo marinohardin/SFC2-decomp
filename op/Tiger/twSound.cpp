@@ -893,14 +893,15 @@ unsigned char twStandardSoundChannel::mDoActiveUpdate( double time )
 	{
 		memcpy( ptr1, data, bytes1 );
 		fSoundBuffer->Unlock( ptr1, bytes1, ptr2, bytes2 );
+		gUpdateBuffers = kFalse;
+		block->vfunction23();
+		block->vfunction14( kTrue );
+		return kTrue;
 	}
-	else
-	{
-		AddSoundErrorDuringInterrupt( "No Lock -- Major Trouble!" );
+	AddSoundErrorDuringInterrupt( "No Lock -- Major Trouble!" );
 #line 811
-		AddSoundErrorDuringInterrupt( " -- %s %d\n", __FILE__, __LINE__ );
+	AddSoundErrorDuringInterrupt( " -- %s %d\n", __FILE__, __LINE__ );
 #line 2300
-	}
 	gUpdateBuffers = kFalse;
 	block->vfunction23();
 	block->vfunction14( kTrue );
