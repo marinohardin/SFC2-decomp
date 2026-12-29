@@ -6,6 +6,7 @@
 #include <stddef.h>
 
 
+
 extern int g_00c800b8;
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
@@ -14,6 +15,26 @@ void fn_00740d92();
 
 extern unsigned short* g_0088ebd4;
 int fn_00749bdd( unsigned long kind, const wchar_t* text, int count, unsigned short* out, int page, int locale );
+
+
+int fn_00749b4b( double value );
+double fn_00740005( double value );
+extern const double g_0079e100;
+
+// FUNCTION: STARFLEETOP 0x00740357
+int fn_00740357( volatile double value )
+{
+	if ( !( fn_00749b4b( value ) & 0x90 ) )
+	{
+		volatile double rounded = fn_00740005( value );
+		if ( rounded == value )
+		{
+			value /= g_0079e100;
+			return fn_00740005( value ) == value ? 2 : 1;
+		}
+	}
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x007405c5
 unsigned int fn_007405c5( const wchar_t* text, unsigned int limit )
