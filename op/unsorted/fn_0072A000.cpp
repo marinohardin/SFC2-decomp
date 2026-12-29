@@ -373,10 +373,10 @@ void* fn_0072aaf0_use()
 }
 
 #include <vector>
+#include "unsorted/fn_0072d210_type.h"
 #include "unsorted/nSwitch__tAddress.h"
 
-// MATCH-ONLY: declared only, so that they are called (0x00722c10, 0x0072d0b0), not expanded.
-template<> tSmartPtr<nSwitch::tAddress>::~tSmartPtr();
+// MATCH-ONLY: declared only, so that it is called (0x0072d0b0), not expanded.
 namespace std { template<> void _Construct( tSmartPtr<nSwitch::tAddress>* _P, const tSmartPtr<nSwitch::tAddress>& _V ); }
 
 // The SDK's inline smart pointer assignment; SmartPtr.h only declares it.
@@ -412,6 +412,14 @@ struct fn_0072ab50_ptr : public tSmartPtr<nSwitch::tAddress>
 	}
 };
 
+// MATCH-ONLY: the library's _Destroy, with the element's destructor (0x00722c10) called by the name it is
+// claimed under.
+inline void fn_0072ab50_destroy( tSmartPtr<nSwitch::tAddress>* _F, tSmartPtr<nSwitch::tAddress>* _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_0072d210_type*)_F )->fn_00722c10();
+}
+
 // The library's insert( position, count, value ).
 // HYPOTHESIS: the element is a smart pointer to an address: its assignment is 0x005513ca.
 // FUNCTION: STARFLEETOP 0x0072ab50
@@ -424,7 +432,7 @@ template<> inline void std::vector< tSmartPtr<nSwitch::tAddress> >::insert( iter
 		iterator _Q = _Ucopy( _First, _P, _S );
 		_Ufill( _Q, _M, _X );
 		_Ucopy( _P, _Last, _Q + _M );
-		_Destroy( _First, _Last );
+		fn_0072ab50_destroy( _First, _Last );
 		allocator.deallocate( _First, _End - _First );
 		_End = _S + _N;
 		_Last = _S + size() + _M;
