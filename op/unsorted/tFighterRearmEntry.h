@@ -13,10 +13,10 @@ class tFighterRearmEntry : public tVisGroup
 public:
 	// HYPOTHESIS: the first argument is two pairs of floats, the second of each pair the gauge's
 	// value when the first is the larger; then the parent object, the entry's number and its position.
-	tFighterRearmEntry( const float *param_1, long param_2, short param_3, int param_4, int param_5 );
+	tFighterRearmEntry( const float *param_1, long param_2, short param_3, short param_4, short param_5 );
 	virtual ~tFighterRearmEntry();
 	// HYPOTHESIS: a member (the destructor calls it with this still in place).
-	void fn_0048ecde( int x, int y );
+	void fn_0048ecde( short x, short y );
 	// HYPOTHESIS: takes what the constructor's first argument points to; 0x0048ea58 calls it on an
 	// entry that exists already and uses no result.
 	void fn_0048ed0a( const float *param_1 );

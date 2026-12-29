@@ -15,8 +15,6 @@ extern tObjBase *g_00916f7c;
 
 // HYPOTHESIS: a member of the panel: it uses the entries at +0x2c and the rows at +0x50 and +0x58.
 // It brings the four entries in line with the first four items of the player's shuttle bay.
-// HYPOTHESIS: differs only in the two rows' loads (mov cx in the original, movzx here): the last two
-// parameters of the entry's constructor are short, not int; declared so, this function is exact.
 // FUNCTION: STARFLEETOP 0x0048ea58
 void tShuttleConversionPanel::fn_0048ea58()
 {

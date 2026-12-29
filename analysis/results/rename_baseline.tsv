@@ -647,3 +647,7 @@ address	base symbol	new symbol
 # A member of tDamageState that takes a const reference to another: 0x005a0b3f loads the damage state into ecx (mov ecx,
 # [ebp-0x10] before 0x005a0c25) and pushes the other's address; the function hands its own ecx on to 0x00450e9c.
 0x00450eed	?fn_00450eed@@YGHH@Z	?fn_00450eed@tDamageState@@QBE_NABV1@@Z
+# The last two parameters are short: the only caller, 0x0048ea58, loads both rows with 16-bit moves (mov cx, word ptr [esi] before
+# 0x0048eb46), and 0x0048ecde is handed those two and uses only their low 16 bits.
+0x0048eb9f	??0tFighterRearmEntry@@QAE@PBMJFHH@Z	??0tFighterRearmEntry@@QAE@PBMJFFF@Z
+0x0048ecde	?fn_0048ecde@tFighterRearmEntry@@QAEXHH@Z	?fn_0048ecde@tFighterRearmEntry@@QAEXFF@Z
