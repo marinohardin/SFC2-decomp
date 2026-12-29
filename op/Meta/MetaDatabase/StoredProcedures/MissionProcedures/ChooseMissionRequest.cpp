@@ -2,12 +2,8 @@
 //
 //	The request that chooses a mission, its mission selections and its response.
 //
-//	MATCH-ONLY: the original calls the out-of-line copies of tOutput's string operator (0x0042a116),
-//	tInput's (0x0042a397), tBuffer::Get (0x0042a31c) and tBuffer::Read (0x00428313).
-#define DATASTORE_OUT_OF_LINE_WRITE
-#define DATASTORE_OUT_OF_LINE_READ_STRING
-#define DATASTORE_OUT_OF_LINE_BUFFER_GET
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the copy in fn_0042A000.cpp (0x0042a31c)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
