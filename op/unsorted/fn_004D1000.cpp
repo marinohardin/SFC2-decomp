@@ -85,6 +85,112 @@ tSingleAccessWrapper< std::vector< int > >::iPtr fn_004d16cf_owner::fn_004d16cf(
 	return m_85bc.Lock();
 }
 
+#include "Tiger/tstring.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/C_00c3a80c.h"
+
+void fn_004cbd87(const char* spec, int index, tString& result);
+
+// HYPOTHESIS: each entry argument at 0x0060c6d5 is the 32-bit address
+// of the same tString. The current shared declaration takes an int.
+// Slot 5 supplies a tString to operator+=, as it does to the assignment
+// in fn_00478000.cpp, though its declared result is const char*.
+// FUNCTION: STARFLEETOP 0x004d16ec
+void tObject_0092deb4::fn_004d16ec()
+{
+	tString line;
+	int index = vfunction33();
+	if (gObject_0090be60->fn_00427695(index, 2) != -1)
+	{
+		fn_004cbd87("AlliedFltLoss", 0, line);
+		int losses = gObject_0090be60->fn_004276e4(index, 2, 0);
+		line.mAppendInt32s(losses);
+		g_00c3a80c->fn_0060c6d5((int)&line);
+	}
+	if (gObject_0090be60->fn_00427695(index, 6) != -1)
+	{
+		fn_004cbd87("EmyFleetLoss", 0, line);
+		int losses = gObject_0090be60->fn_004276e4(index, 6, 0);
+		line.mAppendInt32s(losses);
+		g_00c3a80c->fn_0060c6d5((int)&line);
+	}
+	fn_004cbd87("PlayerFltLoss", 0, line);
+	int losses = gObject_0090be60->fn_004276e4(index, 1, 0);
+	line.mAppendInt32s(losses);
+	g_00c3a80c->fn_0060c6d5((int)&line);
+	line = "";
+	g_00c3a80c->fn_0060c6d5((int)&line);
+
+	int internal, damage;
+	float efficiency;
+	if (gObject_0090be60->fn_00427695(index, 2) != -1)
+	{
+		internal = gObject_0090be60->fn_004276e4(index, 2, 1);
+		damage = gObject_0090be60->fn_004276e4(index, 2, 3);
+		efficiency = 100.0f;
+		if (damage)
+			efficiency = (float)(damage - internal) / damage * 100.0;
+
+		fn_004cbd87("AlliedFltShEff", 0, line);
+		line.mAppendInt32s((int)efficiency);
+		line += "%";
+		g_00c3a80c->fn_0060c6d5((int)&line);
+		fn_004cbd87("IntDmgAlliedFl", 0, line);
+		line.mAppendInt32s(internal);
+		g_00c3a80c->fn_0060c6d5((int)&line);
+		fn_004cbd87("DmgAlliedFleet", 0, line);
+		line.mAppendInt32s(damage);
+		g_00c3a80c->fn_0060c6d5((int)&line);
+		line = "";
+		g_00c3a80c->fn_0060c6d5((int)&line);
+	}
+
+	if (gObject_0090be60->fn_00427695(index, 6) != -1)
+	{
+		internal = gObject_0090be60->fn_004276e4(index, 6, 1);
+		damage = gObject_0090be60->fn_004276e4(index, 6, 3);
+		efficiency = 100.0f;
+		if (damage)
+			efficiency = (float)(damage - internal) / damage * 100.0;
+
+		fn_004cbd87("EmyFltShldEff", 0, line);
+		line.mAppendInt32s((int)efficiency);
+		line += "%";
+		g_00c3a80c->fn_0060c6d5((int)&line);
+		fn_004cbd87("IntDmgEmyFleet", 0, line);
+		line.mAppendInt32s(internal);
+		g_00c3a80c->fn_0060c6d5((int)&line);
+		fn_004cbd87("DmgEnemyFleet", 0, line);
+		line.mAppendInt32s(damage);
+		g_00c3a80c->fn_0060c6d5((int)&line);
+		line = "";
+		g_00c3a80c->fn_0060c6d5((int)&line);
+	}
+
+	internal = gObject_0090be60->fn_004276e4(index, 1, 1);
+	damage = gObject_0090be60->fn_004276e4(index, 1, 3);
+	efficiency = 100.0f;
+	if (damage)
+		efficiency = (float)(damage - internal) / damage * 100.0;
+
+	fn_004cbd87("PlayerFltShEff", 0, line);
+	line.mAppendInt32s((int)efficiency);
+	line += "%";
+	g_00c3a80c->fn_0060c6d5((int)&line);
+	fn_004cbd87("IntDmgPlayerFlt", 0, line);
+	line.mAppendInt32s(internal);
+	g_00c3a80c->fn_0060c6d5((int)&line);
+	fn_004cbd87("DmgPlayerFleet", 0, line);
+	line.mAppendInt32s(damage);
+	g_00c3a80c->fn_0060c6d5((int)&line);
+
+	fn_004cbd87("BattleReport", 0, line);
+	line += " ";
+	line += *(const tString*)vfunction5();
+	line += "\n";
+	g_00c3a80c->fn_0060c6d5((int)&line);
+}
+
 // The library's set constructor (<set>) for tNotifier's set of tNotifiee pointers.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x004d1b74

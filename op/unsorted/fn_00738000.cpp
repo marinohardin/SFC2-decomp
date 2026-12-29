@@ -1,6 +1,607 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00738000.cpp
 // Functions: 0x00738040 to 0x00738dcf, 38 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <stdio.h>
+
+void fn_0073a9ef(void* stream);
+void fn_0073aa41(void* stream);
+#include <stdarg.h>
+
+int fn_0073e253(FILE* stream);
+void fn_0073e2e0(int temporary, FILE* stream);
+int fn_0073d60c(FILE* stream, const char* format, va_list args);
+
+// FUNCTION: STARFLEETOP 0x0073812a
+extern "C" int __cdecl fprintf(FILE* stream, const char* format, ...)
+{
+	fn_0073a9ef(stream);
+	int temporary = fn_0073e253(stream);
+	va_list args;
+	va_start(args, format);
+	int result = fn_0073d60c(stream, format, args);
+	va_end(args);
+	fn_0073e2e0(temporary, stream);
+	fn_0073aa41(stream);
+	return result;
+}
+
+FILE* fn_0073e47a();
+FILE* fn_0073e30a(const char* path, const char* mode, int sharing, FILE* stream);
+
+// HYPOTHESIS: 0x0073e47a reserves a locked stream before the open.
+// FUNCTION: STARFLEETOP 0x00738166
+FILE* fn_00738166(const char* path, const char* mode, int sharing)
+{
+	FILE* stream = fn_0073e47a();
+	if (!stream)
+		return 0;
+	FILE* result = fn_0073e30a(path, mode, sharing, stream);
+	fn_0073aa41(stream);
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x00738197
+extern "C" FILE* __cdecl fopen(const char* path, const char* mode)
+{
+	return fn_00738166(path, mode, 0x40);
+}
+
+#include <windows.h>
+
+extern long g_00c81d4c;
+extern int g_00c81d48;
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+extern unsigned long g_00c7ffdc;
+int fn_007382cd(int value);
+
+// FUNCTION: STARFLEETOP 0x0073825e
+extern "C" int __cdecl tolower(int value)
+{
+	if (!g_00c7ffdc)
+	{
+		if (value >= 'A' && value <= 'Z')
+			value += 'a' - 'A';
+		return value;
+	}
+	int locked = 0;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	value = fn_007382cd(value);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return value;
+}
+
+extern int g_0088eddc;
+extern const unsigned short* g_0088ebd0;
+extern "C" int __cdecl _isctype(int, int);
+int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
+	int size, char* dest, int capacity, int page, int check);
+
+// HYPOTHESIS: the caller already holds the locale lock. The high byte
+// starts a double-byte character only when its classification has bit 15.
+// FUNCTION: STARFLEETOP 0x007382cd
+int fn_007382cd(int value)
+{
+	if (!g_00c7ffdc)
+		return value >= 'A' && value <= 'Z' ? value + 32 : value;
+	if (value < 256)
+	{
+		if (!(g_0088eddc > 1 ? _isctype(value, 1) : g_0088ebd0[value] & 1))
+			return value;
+	}
+	char input[3];
+	unsigned char output[3];
+	int size;
+	if (g_0088ebd0[(unsigned char)(value >> 8)] & 0x8000)
+	{
+		input[0] = (char)(value >> 8);
+		input[1] = (char)value;
+		input[2] = 0;
+		size = 2;
+	}
+	else
+	{
+		input[0] = (char)value;
+		input[1] = 0;
+		size = 1;
+	}
+	int n = fn_0073ebbb(g_00c7ffdc, 0x100, input, size, (char*)output, 3, 0, 1);
+	if (!n)
+		return value;
+	else
+		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
+}
+
+#include <math.h>
+
+unsigned int fn_0073f623(unsigned int control, unsigned int mask);
+int fn_0073f4eb(double value);
+double fn_0073ee0a(int operation, double value, unsigned int control);
+double fn_0073ee5e(int flags, int operation, double value, double result, unsigned int control);
+
+// HYPOTHESIS: operation 21 distinguishes fabs in the error handler.
+// Non-finite inputs use the classifier at 0x0073f4eb.
+// FUNCTION: STARFLEETOP 0x0073851e
+extern "C" double __cdecl fabs(double value)
+{
+	unsigned int control = fn_0073f623(0x133f, 0xffff);
+	if ((((unsigned short*)&value)[3] & 0x7ff0) == 0x7ff0)
+	{
+		switch (fn_0073f4eb(value))
+		{
+		case 1:
+			fn_0073f623(control, 0xffff);
+			return value;
+		case 2:
+			return (fn_0073f623(control, 0xffff), -value);
+		case 3:
+			return fn_0073ee0a(21, value, control);
+		default:
+			return fn_0073ee5e(8, 21, value, value + 1.0, control);
+		}
+	}
+	double result;
+	((unsigned long*)&result)[1] = ((unsigned long*)&value)[1] & 0x7fffffff;
+	((unsigned long*)&result)[0] = ((unsigned long*)&value)[0];
+	fn_0073f623(control, 0xffff);
+	return result;
+}
+
+#include <stdlib.h>
+
+// FUNCTION: STARFLEETOP 0x007385d3
+extern "C" int __cdecl abs(int value)
+{
+	return value < 0 ? -value : value;
+}
+
+// HYPOTHESIS: the shared per-thread object is viewed as bytes here.
+unsigned char* fn_0073c023();
+
+// FUNCTION: STARFLEETOP 0x007385de
+extern "C" void __cdecl srand(unsigned int seed)
+{
+	*(unsigned int*)(fn_0073c023() + 0x14) = seed;
+}
+
+int fn_0073867c(int value);
+
+// FUNCTION: STARFLEETOP 0x0073860d
+extern "C" int __cdecl toupper(int value)
+{
+	if (!g_00c7ffdc)
+	{
+		if (value >= 'a' && value <= 'z')
+			value -= 'a' - 'A';
+		return value;
+	}
+	int locked = 0;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	value = fn_0073867c(value);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return value;
+}
+
+int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
+	int size, char* dest, int capacity, int page, int check);
+
+// HYPOTHESIS: the caller already holds the locale lock. The high byte
+// starts a double-byte character only when its classification has bit 15.
+// FUNCTION: STARFLEETOP 0x0073867c
+int fn_0073867c(int value)
+{
+	if (!g_00c7ffdc)
+	{
+		if (value >= 'a' && value <= 'z')
+			value -= 'a' - 'A';
+		return value;
+	}
+	if (value < 256)
+	{
+		int lower = g_0088eddc > 1 ? _isctype(value, 2) : g_0088ebd0[value] & 2;
+		if (!lower)
+			return value;
+	}
+	char input[3];
+	unsigned char output[3];
+	int size;
+	if (g_0088ebd0[(unsigned char)(value >> 8)] & 0x8000)
+	{
+		input[0] = (char)(value >> 8);
+		input[1] = (char)value;
+		input[2] = 0;
+		size = 2;
+	}
+	else
+	{
+		input[0] = (char)value;
+		input[1] = 0;
+		size = 1;
+	}
+	int n = fn_0073ebbb(g_00c7ffdc, 0x200, input, size, (char*)output, 3, 0, 1);
+	if (!n)
+		return value;
+	else
+		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
+}
+
+void fn_007376e6(unsigned long error);
+
+// FUNCTION: STARFLEETOP 0x00738748
+int fn_00738748(const char* path)
+{
+	DWORD error;
+	if (!DeleteFileA(path))
+		error = GetLastError();
+	else
+		error = 0;
+	if (error)
+	{
+		fn_007376e6(error);
+		return -1;
+	}
+	return 0;
+}
+
+int fn_0073c52d(FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00738772
+extern "C" char* __cdecl fgets(char* dest, int count, FILE* stream)
+{
+	char* next = dest;
+	char* result = dest;
+	if (count <= 0)
+		return 0;
+	fn_0073a9ef(stream);
+	while (--count)
+	{
+		int ch = --stream->_cnt >= 0 ? (unsigned char)*stream->_ptr++ : fn_0073c52d(stream);
+		if (ch == EOF)
+		{
+			if (next == dest)
+			{
+				result = 0;
+				goto unlock;
+			}
+			break;
+		}
+		*next++ = (char)ch;
+		if ((char)ch == '\n')
+			break;
+	}
+	*next = 0;
+unlock:
+	fn_0073aa41(stream);
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x007389f1
+extern "C" int __cdecl isdigit(int value)
+{
+	return g_0088eddc > 1 ? _isctype(value, 4) : g_0088ebd0[value] & 4;
+}
+
+// FUNCTION: STARFLEETOP 0x00738a19
+extern "C" int __cdecl isspace(int value)
+{
+	return g_0088eddc > 1 ? _isctype(value, 8) : g_0088ebd0[value] & 8;
+}
+
+// FUNCTION: STARFLEETOP 0x00738a41
+extern "C" int __cdecl isalnum(int value)
+{
+	return g_0088eddc > 1 ? _isctype(value, 0x107) : g_0088ebd0[value] & 0x107;
+}
+
+#include <string.h>
+
+extern unsigned char g_00c81c41[];
+char* fn_0073faa0(char* dest, const char* src, size_t n);
+
+// HYPOTHESIS: split a path at its last separator and its final extension.
+// 0x00537bc2 declares the C linkage. A lead byte consumes the next byte.
+// FUNCTION: STARFLEETOP 0x00738a6f
+extern "C" void fn_00738a6f(const char* path, char* drive, char* dir, char* name, char* extension)
+{
+	const char* dot = 0;
+	if (strlen(path) >= 1 && path[1] == ':')
+	{
+		if (drive)
+		{
+			fn_0073faa0(drive, path, 2);
+			drive[2] = 0;
+		}
+		path += 2;
+	}
+	else if (drive)
+		*drive = 0;
+	const char* leaf = 0;
+	const char* p = path;
+	const size_t maximum = 255;
+	for (; *p; ++p)
+	{
+		if (g_00c81c41[(unsigned char)*p] & 4)
+			++p;
+		else if (*p == '/' || *p == '\\')
+			leaf = p + 1;
+		else if (*p == '.')
+			dot = p;
+	}
+	if (leaf)
+	{
+		if (dir)
+		{
+			size_t n = (size_t)(leaf - path) < maximum ? leaf - path : maximum;
+			fn_0073faa0(dir, path, n);
+			dir[n] = 0;
+		}
+		path = leaf;
+	}
+	else if (dir)
+		*dir = 0;
+	if (dot && dot >= path)
+	{
+		if (name)
+		{
+			size_t n = (size_t)(dot - path) < maximum ? dot - path : maximum;
+			fn_0073faa0(name, path, n);
+			name[n] = 0;
+		}
+		if (extension)
+		{
+			size_t n = (size_t)(p - dot) < maximum ? p - dot : maximum;
+			fn_0073faa0(extension, dot, n);
+			extension[n] = 0;
+		}
+	}
+	else
+	{
+		if (name)
+		{
+			size_t n = (size_t)(p - path) < maximum ? p - path : maximum;
+			fn_0073faa0(name, path, n);
+			name[n] = 0;
+		}
+		if (extension)
+			*extension = 0;
+	}
+}
+
+void fn_0073b130(int lock);
+void fn_0073b191(int lock);
+char* fn_00738bdd(int drive, char* buffer, int length);
+
+// FUNCTION: STARFLEETOP 0x00738bb6
+extern "C" char* __cdecl getcwd(char* buffer, int length)
+{
+	fn_0073b130(12);
+	char* result = fn_00738bdd(0, buffer, length);
+	fn_0073b191(12);
+	return result;
+}
+
+#include <errno.h>
+
+int fn_00738cb2(int drive);
+unsigned long* fn_00737762();
+
+// HYPOTHESIS: 0x00738bb6 requests the current directory with drive zero.
+// Without a destination, length is the minimum allocation.
+// FUNCTION: STARFLEETOP 0x00738bdd
+char* fn_00738bdd(int drive, char* buffer, int length)
+{
+	char path[MAX_PATH];
+	char* tail;
+	unsigned int size;
+	if (drive)
+	{
+		if (!fn_00738cb2(drive))
+		{
+			*fn_00737762() = ERROR_INVALID_DRIVE;
+			errno = EACCES;
+			return 0;
+		}
+		char name[4];
+		name[0] = (char)(drive + '@');
+		name[1] = ':';
+		name[2] = '.';
+		name[3] = 0;
+		size = GetFullPathNameA(name, MAX_PATH, path, &tail);
+	}
+	else
+		size = GetCurrentDirectoryA(MAX_PATH, path);
+	if (!size || ++size > MAX_PATH)
+		return 0;
+	if (!buffer)
+	{
+		buffer = (char*)malloc((int)size > length ? (int)size : length);
+		if (!buffer)
+		{
+			errno = ENOMEM;
+			return 0;
+		}
+	}
+	else if ((int)size > length)
+	{
+		errno = ERANGE;
+		return 0;
+	}
+	return strcpy(buffer, path);
+}
+
+// HYPOTHESIS: drive zero means the current drive. Other drives start at one.
+// FUNCTION: STARFLEETOP 0x00738cb2
+int fn_00738cb2(int drive)
+{
+	if (!drive)
+		return 1;
+	char root[4];
+	root[0] = (char)('@' + drive);
+	root[1] = ':';
+	root[2] = '\\';
+	root[3] = 0;
+	UINT type = GetDriveTypeA(root);
+	return type != DRIVE_UNKNOWN && type != DRIVE_NO_ROOT_DIR;
+}
+
+// FUNCTION: STARFLEETOP 0x00738ce9
+int fn_00738ce9(const char* from, const char* to)
+{
+	DWORD error;
+	if (!MoveFileA(from, to))
+		error = GetLastError();
+	else
+		error = 0;
+	if (error)
+	{
+		fn_007376e6(error);
+		return -1;
+	}
+	return 0;
+}
+
+#include <mbstring.h>
+#include <sys/stat.h>
+
+// HYPOTHESIS: 0x00738dcf maps file attributes and a path to the mode
+// reported by stat. A drive root must be marked as a directory.
+// FUNCTION: STARFLEETOP 0x00738d17
+int fn_00738d17(unsigned int attributes, const char* path)
+{
+	attributes &= 0xff;
+	const char* name = path;
+	if (name[1] == ':')
+		name += 2;
+	unsigned int mode = ((*name == '\\' || *name == '/') && !name[1]) ||
+		(attributes & 0x10) || !*name ? _S_IFDIR | _S_IEXEC : _S_IFREG;
+	mode |= (((unsigned char)~attributes & 1) | 2) << 7;
+	const unsigned char* ext = _mbsrchr((const unsigned char*)path, '.');
+	if (ext && (!_mbsicmp(ext, (const unsigned char*)".exe") ||
+		!_mbsicmp(ext, (const unsigned char*)".cmd") ||
+		!_mbsicmp(ext, (const unsigned char*)".bat") ||
+		!_mbsicmp(ext, (const unsigned char*)".com")))
+		mode |= _S_IEXEC;
+	mode |= (mode >> 3) & 070;
+	mode |= (mode >> 6) & 07;
+	return mode;
+}
+
+#include <time.h>
+
+char* fn_0073fef4(const char* text, const char* chars);
+int fn_0073fe79(int ch);
+int fn_0073fe36();
+char* fn_0073fd91(char* dest, const char* path, size_t capacity);
+int fn_0073908a(const char* path);
+time_t fn_0073fccf(int year, int month, int day, int hour, int minute, int second, int dst);
+
+// HYPOTHESIS: a drive or share root can succeed when FindFirstFile fails.
+// Its three timestamps all use midnight on 1 January 1980.
+// FUNCTION: STARFLEETOP 0x00738dcf
+int fn_00738dcf(const char* path, struct _stat* info)
+{
+	int drive;
+	if (fn_0073fef4(path, "?*"))
+	{
+		errno = ENOENT;
+		*fn_00737762() = ERROR_FILE_NOT_FOUND;
+		return -1;
+	}
+	if (path[1] == ':')
+	{
+		if (path[0] && !path[2])
+		{
+			errno = ENOENT;
+			*fn_00737762() = ERROR_FILE_NOT_FOUND;
+			return -1;
+		}
+		drive = fn_0073fe79(path[0]) - 'a' + 1;
+	}
+	else
+		drive = fn_0073fe36();
+	WIN32_FIND_DATAA data;
+	HANDLE handle = FindFirstFileA(path, &data);
+	SYSTEMTIME parts;
+	FILETIME local;
+	if (handle == INVALID_HANDLE_VALUE)
+	{
+		char buffer[MAX_PATH];
+		char* full;
+		if (fn_0073fef4(path, "./\\") &&
+			(full = fn_0073fd91(buffer, path, MAX_PATH)) &&
+			(strlen(full) == 3 || fn_0073908a(full)) && GetDriveTypeA(full) > 1)
+		{
+			data.dwFileAttributes = FILE_ATTRIBUTE_DIRECTORY;
+			data.nFileSizeLow = data.nFileSizeHigh = 0;
+			data.cFileName[0] = 0;
+			info->st_ctime = info->st_atime = info->st_mtime = fn_0073fccf(1980, 1, 1, 0, 0, 0, -1);
+		}
+		else
+		{
+			errno = ENOENT;
+			*fn_00737762() = ERROR_FILE_NOT_FOUND;
+			return -1;
+		}
+	}
+	else
+	{
+		if (!FileTimeToLocalFileTime(&data.ftLastWriteTime, &local) || !FileTimeToSystemTime(&local, &parts))
+		{
+			fn_007376e6(GetLastError());
+			FindClose(handle);
+			return -1;
+		}
+		info->st_mtime = fn_0073fccf(parts.wYear, parts.wMonth, parts.wDay, parts.wHour, parts.wMinute, parts.wSecond, -1);
+		if (data.ftLastAccessTime.dwLowDateTime || data.ftLastAccessTime.dwHighDateTime)
+		{
+			if (!FileTimeToLocalFileTime(&data.ftLastAccessTime, &local) || !FileTimeToSystemTime(&local, &parts))
+			{
+				fn_007376e6(GetLastError());
+				FindClose(handle);
+				return -1;
+			}
+			info->st_atime = fn_0073fccf(parts.wYear, parts.wMonth, parts.wDay, parts.wHour, parts.wMinute, parts.wSecond, -1);
+		}
+		else
+			info->st_atime = info->st_mtime;
+		if (data.ftCreationTime.dwLowDateTime || data.ftCreationTime.dwHighDateTime)
+		{
+			if (!FileTimeToLocalFileTime(&data.ftCreationTime, &local) || !FileTimeToSystemTime(&local, &parts))
+			{
+				fn_007376e6(GetLastError());
+				FindClose(handle);
+				return -1;
+			}
+			info->st_ctime = fn_0073fccf(parts.wYear, parts.wMonth, parts.wDay, parts.wHour, parts.wMinute, parts.wSecond, -1);
+		}
+		else
+			info->st_ctime = info->st_mtime;
+		FindClose(handle);
+	}
+	info->st_mode = (unsigned short)fn_00738d17(data.dwFileAttributes, path);
+	info->st_size = data.nFileSizeLow;
+	info->st_rdev = info->st_dev = drive - 1;
+	info->st_nlink = 1;
+	info->st_uid = info->st_gid = info->st_ino = 0;
+	return 0;
+}

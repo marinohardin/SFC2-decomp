@@ -409,6 +409,62 @@ def test_an_own_function_nobody_claims_is_a_break(tmp_path, capsys):
         'declares it: its address is lost']
 
 
+def test_inline_methods_are_told_apart_by_their_class_not_their_file(tmp_path, capsys):
+    one = '\t// FUNCTION: STARFLEETOP 0x0040%d000\n\tint dc_Turn()\n\t{\n\t\treturn 1;\n\t}\n'
+    ship = 'class tShip : public tBase\n{\npublic:\n' + one + '};\n'
+    assert own_breaks(tmp_path, capsys, {
+        'a.h': ship % 1 + 'struct tHull\n{\n' + one % 2 + '};\n',
+        'b.h': 'namespace nTest\n{\n' + ship % 3 + '}\n',
+        'c.h': ship % 4}) == [
+        'op/c.h:5: own-name: tShip::dc_Turn is already the name of 0x00401000: one name, one address']
+
+
+def test_a_constructor_of_an_own_class_is_not_an_own_function(tmp_path, capsys):
+    one = '// FUNCTION: STARFLEETOP 0x0040%d000\ndc_tList::dc_tList(%s)\n{\n\tfield_4 = 1;\n}\n'
+    out = own_breaks(tmp_path, capsys, {'a.cpp': one % (1, '') + one % (2, ' int a ')})
+    assert out == []
+
+
+def test_an_indented_global_in_a_namespace_needs_its_address(tmp_path, capsys):
+    out = own_breaks(tmp_path, capsys, {'a.cpp':
+        'namespace nTest\n{\n'
+        '\tint dc_g_count;\n'
+        '\tint dc_g_total = 0;	// 0x00917ce0\n'
+        '\tvoid f( int a,\n\t\tint dc_b = 0 );\n'
+        '\tvoid g()\n\t{\n\t\tint dc_local = 0;\n\t}\n'
+        '}\n'})
+    assert [x.split(' is ')[0] for x in out] == ['op/a.cpp:3: own-name: dc_g_count']
+
+
+def test_an_own_member_keeps_its_offset_and_an_own_virtual_its_slot(tmp_path, capsys):
+    out = own_breaks(tmp_path, capsys, {'a.h':
+        'class dc_tList;\n'
+        'class tShip\n{\npublic:\n'
+        '\tint dc_crew;	// +0x510\n'
+        '\tint dc_marines;	// counts the marines\n'
+        '\tint dc_racks[4];\n'
+        '\tvoid (*dc_callback)( int );\n'
+        '\tdc_tList *field_520;\n'
+        '\tvirtual void dc_Turn( int a );	// slot 12\n'
+        '\tvirtual void dc_Stop();	// 0x00401000\n'
+        '\tenum tState { dc_eIdle,\n\t\tdc_eBusy };\n'
+        '\tint f()\n\t{\n\t\tint dc_sum;\n\t\treturn dc_sum;\n\t}\n'
+        '};\n'})
+    assert [x.split(': end ')[0] for x in out] == [
+        'op/a.h:6: own-name: dc_marines is declared without its offset',
+        'op/a.h:7: own-name: dc_racks is declared without its offset',
+        'op/a.h:8: own-name: dc_callback is declared without its offset',
+        'op/a.h:11: own-name: dc_Stop is declared without its slot']
+
+
+def test_the_branches_of_a_conditional_open_a_class_once(tmp_path, capsys):
+    assert own_breaks(tmp_path, capsys, {'a.h':
+        '#ifdef TEST\nclass tShip : public tHull\n{\n#else\nclass tShip\n{\n#endif\n'
+        '\tint dc_crew;	// +0x510\n};\n'
+        'int dc_g_count;	// 0x00917cdc\n'
+        'namespace nTest\n{\n\tint dc_g_total;	// 0x00917ce0\n}\n'}) == []
+
+
 def test_an_old_name_left_beside_the_own_name_is_a_break(tmp_path, capsys):
     assert own_breaks(tmp_path, capsys, {
         'a.cpp': OWN,
