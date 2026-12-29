@@ -132,8 +132,8 @@ extern const float g_007b6480;
 
 // Reads the kept script records, brings them up to date with the script files in the folder and
 // writes them back when anything changed.
-// HYPOTHESIS: the bytes are the original's; the harness knows the callee at 0x0040d67d as the
-// SDK's tSFCStream::mReset, while its claim still calls it fn_0040d67d.
+//
+// 0x0040d67d is the SDK's tSFCStream::mReset.
 // FUNCTION: STARFLEETOP 0x0060d7d9
 void fn_0060d7d9()
 {
@@ -178,7 +178,7 @@ void fn_0060d7d9()
 				}
 				changed = false;
 			}
-			stream.fn_0040d67d();
+			stream.mReset();
 		}
 		file->mClose();
 	}
@@ -263,7 +263,7 @@ next:	;
 					file->mWrite(&size, 4);
 					file->mWrite(data, size);
 				}
-				stream.fn_0040d67d();
+				stream.mReset();
 				file->mClose();
 				fn_0073a261(fileName.mCharStr(0), mode);
 			}

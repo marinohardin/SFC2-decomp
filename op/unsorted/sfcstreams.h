@@ -26,7 +26,7 @@ public:
 #ifdef SFCSTREAM_INLINE_DESTRUCTOR
 	~tSFCStream() { fn_0040d692(); }
 #endif
-	void fn_0040d67d();
+	void mReset();
 	void fn_0040d692();
 	tSFCStream* fn_0040d6b7(int* src);
 	tSFCStream* fn_0040d705(int* src);

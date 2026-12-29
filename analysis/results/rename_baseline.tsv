@@ -688,3 +688,6 @@ address	base symbol	new symbol
 # A member that does not read this: its only caller, tNetControl's 0x00431ee0, moves its own this into ecx for the call (mov ecx, ebx
 # before 0x00431f83).
 0x00431ea9	?fn_00431ea9@@YG_NPAX@Z	?fn_00431ea9@tNetControl@@QAE_NPAX@Z
+# The SDK library's tSFCStream::mReset: its body matches 0x0040d67d exactly and nothing else (StarFleetOP_2552_sdklib_matches.tsv),
+# and the function is already a member of tSFCStream with the same signature.
+0x0040d67d	?fn_0040d67d@tSFCStream@@QAEXXZ	?mReset@tSFCStream@@QAEXXZ

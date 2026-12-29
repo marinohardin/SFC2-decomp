@@ -56,7 +56,7 @@ tSFCStream::tSFCStream(int32 size)
 }
 
 // FUNCTION: STARFLEETOP 0x0040d67d
-void tSFCStream::fn_0040d67d()
+void tSFCStream::mReset()
 {
     fGetPtr = fBuffer;
     fPutPtr = fBuffer;
