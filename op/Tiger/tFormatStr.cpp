@@ -170,8 +170,10 @@ public:
     }
 };
 
+// MATCH-ONLY: inline, because the original (/Ob2) expanded this in the deleting destructor.
+// FUNCTION: STARFLEETOP 0x0062c7b0
 // FUNCTION: STARFLEETOP 0x0062c800
-tFormatStr::~tFormatStr()
+inline tFormatStr::~tFormatStr()
 {
     delete m04;
     delete m0C;
@@ -680,4 +682,11 @@ inline tCharTag::~tCharTag()
 inline tString tFormatTag::mGetString(tFormatTag*)
 {
     return mGetString();
+}
+
+// MATCH-ONLY: the array's cleanup makes this unit emit ~tFormatStr (0x0062c800) out of line, which
+// /Ob2 kept beside the expanded copy. Never called; not a function of the original.
+void fn_emit_tFormatStr()
+{
+    tFormatStr strs[2];
 }
