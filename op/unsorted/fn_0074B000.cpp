@@ -11,6 +11,7 @@
 
 
 
+
 extern char** g_00c7ff98;
 int fn_0074b590( const char* first, const char* second, unsigned int length );
 
@@ -27,6 +28,10 @@ char* fn_0073a6a6( const char* src );
 extern wchar_t** g_00c7ffa0;
 int fn_0074bb4c( char* assignment, int update );
 
+
+extern int g_00c819fc;
+void fn_0074b140( int value, char** out, unsigned int* left );
+
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
 {
@@ -35,6 +40,27 @@ void fn_0074b0aa( const char* src, char** out, unsigned int* left )
 		*(*out)++ = *src++;
 		--*left;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0074b0d1
+void fn_0074b0d1( int value, unsigned int width, char** out, unsigned int* left )
+{
+	unsigned int written = 0;
+	if ( g_00c819fc )
+		fn_0074b140( value, out, left );
+	else if ( width < *left )
+	{
+		while ( --width != (unsigned int)-1 )
+		{
+			(*out)[width] = (char)( value % 10 + '0' );
+			value /= 10;
+			++written;
+		}
+		*out += written;
+		*left -= written;
+	}
+	else
+		*left = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0074b140
