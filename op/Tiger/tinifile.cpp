@@ -555,6 +555,12 @@ tINISection* tINIFileSimple::mGetSection(const char* name, unsigned char create)
     return section;
 }
 
+// HYPOTHESIS: the frame and the flow agree with the original; registers in the line loop differ.
+// The original keeps line in ebx across the back edge, zeroes edx only around the new section and
+// joins both mLast branches in one tail; this body keeps zero in esi for the whole second half,
+// reloads line at the loop head and duplicates the tail. Tried without effect: inline helpers for
+// the line split and for linking the record, unsigned char for isHeader. Worse: a for loop, and a
+// helper that also allocates the record (it moves the throw out of line).
 // FUNCTION: STARFLEETOP 0x0062c130
 unsigned char tINIFileSimple::mInit(const char* name)
 {
@@ -585,10 +591,10 @@ unsigned char tINIFileSimple::mInit(const char* name)
 
         tINISectionSimple* section = 0;
         mText[size] = 0;
-        char* next = mText;
-        char* end = next + size;
-        while (next < end) {
-            char* line = next;
+        char* line = mText;
+        char* end = line + size;
+        while (line < end) {
+            char* next = line;
             while (next < end) {
                 char c = *next++;
                 if (c == '\r') {
@@ -631,6 +637,7 @@ unsigned char tINIFileSimple::mInit(const char* name)
             } else {
                 section->mLines = section->mLast = record;
             }
+            line = next;
         }
     } catch (unsigned char result) {
         if (stream) {
