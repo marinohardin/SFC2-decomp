@@ -60,7 +60,7 @@ template<> __declspec(selectany) const std::string::size_type std::string::npos 
 
 
 
-
+#define FN_006CF2D0_UNFILLED_BASE	// MATCH-ONLY: see unsorted/fn_006cf290_object.h
 #define FN_006CF290_TEXT_MEMBERS
 #define FN_006CF2D0_TEXT_MEMBERS
 #include "unsorted/fn_006cf2d0_object.h"
@@ -105,6 +105,13 @@ fn_006cf290_object::fn_006cf290_object()
 fn_006cf290_object::fn_006cf290_object(const void *data)
 {
 	fn_006cf5d0(data);
+}
+
+// FUNCTION: STARFLEETOP 0x006cf2d0
+fn_006cf2d0_object::fn_006cf2d0_object(const std::string &text, long value)
+	: fn_006cf290_object(eUnfilled_0)
+{
+	fn_006cf410(text, (unsigned short)value);
 }
 
 // FUNCTION: STARFLEETOP 0x006cf2f0
@@ -254,6 +261,25 @@ bool fn_006cf780_object::fn_006cf780(const fn_006cf780_object &other) const
 {
 	return memcmp(m_02, other.m_02, sizeof(m_02)) < 0;
 }
+
+// The two globals <iostream> defines in every unit that includes it. Only <ios> is included, and
+// the second class is declared as <iostream> declares it, so that no other pair is emitted.
+#include <ios>
+namespace std { class _CRTIMP _Winit
+	{
+	public:
+		_Winit();
+		~_Winit();
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x006cf7d0
+// FUNCTION: STARFLEETOP 0x006cf7c0
+static std::ios_base::Init _Ios_init;
+
+// FUNCTION: STARFLEETOP 0x006cf810
+// FUNCTION: STARFLEETOP 0x006cf800
+static std::_Winit _Wios_init;
 
 #define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #include "unsorted/fn_006cee90_ref.h"

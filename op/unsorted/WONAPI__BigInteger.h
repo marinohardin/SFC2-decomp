@@ -13,6 +13,7 @@ namespace WONAPI { class BigInteger
 {
 public:
 	BigInteger();
+	BigInteger( int value );	// HYPOTHESIS: the number with that value (0x006ecf10)
 	BigInteger( const BigInteger& other );
 	BigInteger( int bits, fn_006f1ae0_object& source );	// HYPOTHESIS: a random number of that many bits
 	virtual void vfunction0();
