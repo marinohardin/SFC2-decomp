@@ -62,11 +62,11 @@ template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0
 #include "unsorted/fn_004d2636_object.h"
 #include "unsorted/fn_005f58f4_object.h"
 
-// MATCH-ONLY: the member's destructor is claimed on another view of its class (0x004d2636).
-inline fn_004d290d_object::~fn_004d290d_object()
-{
-	( (fn_004d2636_object*)this )->~fn_004d2636_object();
-}
+
+
+
+
+
 
 // MATCH-ONLY: two of the wrappers' Delete are claimed as functions of the object pointer.
 struct fn_005f6c0c_owner;

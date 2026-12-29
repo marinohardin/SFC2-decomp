@@ -18,7 +18,7 @@
 
 #include "Common/BaseTypes.h"
 #include "Common/Thread/SingleAccessWrapper.h"
-#include "unsorted/fn_004d290d_object.h"
+#include "unsorted/fn_004d2636_object.h"
 #include "unsorted/tMetaClientPanel.h"
 
 class fn_00558656_map;
@@ -53,7 +53,7 @@ public:
 protected:
 	// +0xd8: the 0x64-byte object whose destructor is 0x004d2636 (tMetaClientShipPanel holds
 	// one at +0xe0). HYPOTHESIS: its place, which only the destructor 0x005f500e shows.
-	fn_004d290d_object	field_d8;
+	fn_004d2636_object	field_d8;
 	// HYPOTHESIS: the pointee; the destructor releases it as it does fShipRelay.
 	tSmartPtr<nSwitch::tAddress>	field_13c;
 	// Named by the assertion text of 0x005f6055. HYPOTHESIS: a smart pointer, as
