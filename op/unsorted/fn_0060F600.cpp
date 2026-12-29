@@ -62,6 +62,12 @@ bool fn_0060f640_str::fn_0060f6f0( const fn_0060f640_str & other ) const
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0060f770
+bool fn_0060f640_str::fn_0060f770( const fn_0060f640_str & other ) const
+{
+	return !fn_0060f6f0( other );
+}
+
 // HYPOTHESIS: 0x0060f790 is this class's assignment; it is named for Integer's (library lead).
 // FUNCTION: STARFLEETOP 0x0060f790
 CryptoPP::Integer &CryptoPP::Integer::operator=( const Integer &t )
