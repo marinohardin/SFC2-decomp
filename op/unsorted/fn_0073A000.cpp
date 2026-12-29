@@ -4,7 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <stdio.h>
 #include <time.h>
+
 
 
 
@@ -19,6 +21,9 @@ extern unsigned char g_00c7ffb0;
 extern int g_00c7fed4;
 void fn_00745df0();
 void fn_00745e29( int error );
+
+
+void fn_0073b130( int lock );
 
 // FUNCTION: STARFLEETOP 0x0073a3cd
 void fn_0073a3cd( int error )
@@ -35,6 +40,15 @@ void fn_0073a9db()
 	fn_00736d7c();
 	if ( g_00c7ffb0 )
 		fn_007460c5();
+}
+
+// FUNCTION: STARFLEETOP 0x0073aa1e
+void fn_0073aa1e( int index, FILE* stream )
+{
+	if ( index < 20 )
+		fn_0073b130( 28 + index );
+	else
+		EnterCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0073aa93
