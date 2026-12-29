@@ -8,6 +8,14 @@
 
 #include "unsorted/twDisplayMgr.h"
 
+// FUNCTION: STARFLEETOP 0x006b9000
+twDisplayMgr::twDisplayMgr()
+{
+	field_0x4 = 0;
+	field_0x8 = 0;
+	field_0xc = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006b9020
 // FUNCTION: STARFLEETOP 0x006b9040
 twDisplayMgr::~twDisplayMgr()

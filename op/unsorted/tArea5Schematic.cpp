@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string.h>
+
 #include "unsorted/tSchematicPanel.h"
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tEntityMgr.h"
@@ -59,6 +61,12 @@ tArea5Schematic::tArea5Schematic( long param_1 )
 // FUNCTION: STARFLEETOP 0x004a6341
 tArea5Schematic::~tArea5Schematic()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004a634c
+void fn_004a634c( const char *name )
+{
+	strncpy( g_0084fc2c, name, sizeof(g_0084fc2c) );
 }
 
 // FUNCTION: STARFLEETOP 0x004a6360

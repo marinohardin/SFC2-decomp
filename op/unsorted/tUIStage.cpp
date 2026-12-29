@@ -88,6 +88,14 @@ void tUIStage::fn_004d3e75()
 	fn_00673a20();
 }
 
+extern tUIStage g_0092df18;
+
+// FUNCTION: STARFLEETOP 0x004d3e88
+void fn_004d3e88()
+{
+	g_0092df18.fn_004d3e75();
+}
+
 // FUNCTION: STARFLEETOP 0x004d3e92
 bool tUIStage::fn_004d3e92( c_tListBox_Base_Event *event )
 {
