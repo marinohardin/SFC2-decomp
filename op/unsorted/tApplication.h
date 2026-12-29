@@ -38,6 +38,14 @@ public:
 	void fn_0069a9ad(void *);
 };
 
+#ifdef tApplication_INLINE_DESTRUCTOR
+// MATCH-ONLY: ~tMyApp (0x0040c37a) has this empty destructor expanded in it; only its unit sets
+// the switch, and every other unit calls the definition at 0x0040c2ed.
+inline tApplication::~tApplication()
+{
+}
+#endif
+
 // HYPOTHESIS: the settings object at 0x008cc580. +0x04 opens the named settings file, +0x08
 // shuts the object down, +0x10 reads a named integer setting (section, key, default), +0x14
 // stores one (section, key, value) and +0x20 reads a named string setting (section, key,
