@@ -36,6 +36,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -257,6 +258,40 @@ int __cdecl _isctype( int ch, int mask )
 	if ( !fn_00745f7c( 1, bytes, count, &flags, 0, 0, 1 ) )
 		return 0;
 	return flags & mask;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a746
+char* __cdecl strtok( char* text, const char* delimiters )
+{
+	unsigned char map[32];
+	const unsigned char* d = (const unsigned char*)delimiters;
+	fn_0073c023_Data* data = fn_0073c023();
+
+	for ( int i = 0; i < 32; ++i )
+		map[i] = 0;
+	do
+	{
+		map[*d >> 3] |= 1 << ( *d & 7 );
+	} while ( *d++ );
+
+	unsigned char* p = (unsigned char*)text;
+	if ( !p )
+		p = data->field_18;
+	while ( ( map[*p >> 3] & ( 1 << ( *p & 7 ) ) ) && *p )
+		++p;
+
+	unsigned char* start = p;
+	while ( *p )
+	{
+		if ( map[*p >> 3] & ( 1 << ( *p & 7 ) ) )
+		{
+			*p++ = 0;
+			break;
+		}
+		++p;
+	}
+	data->field_18 = p;
+	return start == p ? 0 : (char*)start;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a7ea
