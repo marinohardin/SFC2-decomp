@@ -866,7 +866,6 @@ unsigned char	twMemoryBlock::mFree( unsigned char flag )
 // FUNCTION: STARFLEETOP 0x0063a910
 short	twMemoryBlock::mCheckForBoundsError( void )
 {
-	char	message[ 256 ];
 	short	error = 0;
 	int*	cursor;
 
@@ -879,6 +878,7 @@ short	twMemoryBlock::mCheckForBoundsError( void )
 		cursor = (int*) GlobalLock( (HGLOBAL) fInUse );
 		if ( cursor == NULL )
 		{
+			char	message[ 256 ];
 			FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
 			BindPart( tMemoryPart )->vfunction25( message );
 			return 0;
@@ -923,18 +923,21 @@ short	twMemoryBlock::mCheckForBoundsError( void )
 	}
 	if ( (short) error == 1 )
 	{
+		char	message[ 256 ];
 		fPad[ 5 ] = (int) cursor;
 		sprintf( message, "Bounds error -- front and back -- noticed while Freeing a block of size %ld Allocated:%s %ld.", fPad[ 0 ] << 2, cursor, fPad[ 6 ] );
 		BindPart( tMemoryPart )->vfunction25( message );
 	}
 	else if ( (short) error == 2 )
 	{
+		char	message[ 256 ];
 		fPad[ 5 ] = (int) cursor;
 		sprintf( message, "Bounds error -- Front overwritten -- noticed while Freeing a block of size %ld. Allocated:%s %ld.", fPad[ 0 ] << 2, cursor, fPad[ 6 ] );
 		BindPart( tMemoryPart )->vfunction25( message );
 	}
 	else if ( (short) error == 3 )
 	{
+		char	message[ 256 ];
 		fPad[ 5 ] = (int) cursor;
 		sprintf( message, "Bounds error -- Far end overwritten -- noticed while Freeing a block of size %ld. Allocated:%s %ld.", fPad[ 0 ] << 2, cursor, fPad[ 6 ] );
 		BindPart( tMemoryPart )->vfunction25( message );
