@@ -74,6 +74,11 @@ void tState_Namespace_LoadSave::tState_Load::vfunction6(int param_1)
 	dc.mTextOut(fn_0040163a(view) / 2, fn_0040164c(view) / 2, text.mCharStr(), -1, 1);
 }
 
+// HYPOTHESIS: the one object of the state; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046b5ea
+// FUNCTION: STARFLEETOP 0x0046b5e0
+tState_Namespace_LoadSave::tState_Load g_0090e080;
+
 // FUNCTION: STARFLEETOP 0x0046b600
 tState_Namespace_LoadSave::tState_Load::tState_Load()
 {
