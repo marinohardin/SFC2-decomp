@@ -5,6 +5,7 @@
 #include "unsorted/tPhotonTube.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tHeavyPhotonTube.h"
+#include "unsorted/tEntityMgr.h"
 
 // FUNCTION: STARFLEETOP 0x004e65a5
 unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
@@ -34,6 +35,50 @@ tPhotonTube::tPhotonTube(int param_1, fn_004e1e99_arg* param_2)
 	((tHeavyPhotonTube*)this)->tHeavyPhotonTube::vfunction124(0);
 	vfunction148();
 	field_470 = (unsigned char)field_148.fn_004d7099(g_007a8a28);
+}
+
+extern tEntityMgr g_008e1060;
+// The first of the seven range bounds, which are floats in a row.
+extern const float g_00857108;
+
+// MATCH-ONLY: 0x004e66ba returns from every arm; with a shared return 0 at the end VC6 keeps the
+// last copy of the return 1 instead of the first.
+// FUNCTION: STARFLEETOP 0x004e66ba
+int tPhotonTube::vfunction133()
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
+	if (field_fc == 1)
+	{
+		if (field_f4 >= (&g_00857108)[3])
+			return 1;
+		else
+			return 0;
+	}
+	else if (field_fc == 3)
+	{
+		if (field_f4 < (&g_00857108)[3])
+			return -1;
+		else if (field_f4 > (&g_00857108)[6])
+			return 1;
+		else
+			return 0;
+	}
+	else
+	{
+		if (field_f4 < g_00857108)
+			return 0;
+		else if (field_f4 > (&g_00857108)[5])
+			return 1;
+		else if (fWeaponType == 16)
+		{
+			if (field_f4 >= (&g_00857108)[2])
+				return 1;
+			else
+				return 0;
+		}
+		else
+			return 0;
+	}
 }
 
 extern unsigned char g_00857058[];
@@ -179,8 +224,6 @@ float tPhotonTube::vfunction118(unsigned char param_1)
 
 extern const float g_007a8a2c;
 extern const float g_007a8a30;
-
-extern const float g_00857108;
 
 // FUNCTION: STARFLEETOP 0x004e6939
 void tPhotonTube::vfunction148()

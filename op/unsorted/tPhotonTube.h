@@ -12,6 +12,7 @@
 class tPhotonTube : public tBaseWeapon
 {
 public:
+	virtual int vfunction133();
 	virtual bool vfunction134();
 	virtual int vfunction136(char param_1);
 	// HYPOTHESIS: returns the damage of the shot, as tHeavyPhotonTube's 0x004e0586.
