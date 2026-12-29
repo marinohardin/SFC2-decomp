@@ -128,16 +128,16 @@ void fn_005090c7(fn_0040ca18_viewer *param_1, tMatrix *param_2, tPoint3 *param_3
 	view->mSetCullMode(cull);
 }
 
-// HYPOTHESIS: normalizes a 2D vector; a short one becomes (1, 0). The original pops the scale off
-// the floating-point stack before it restores esi; this build restores esi first.
+// Normalizes a 2D vector; a short one becomes (1, 0). The casts matter: with *= the compiler pops
+// the scale off the floating-point stack only after it restores esi.
 // FUNCTION: STARFLEETOP 0x005096a9
 void fn_005096a9(tPoint2 *p)
 {
 	double length = sqrt(p->x * p->x + p->y * p->y);
 	if (length > 1e-8f) {
 		double scale = 1.0 / length;
-		p->x *= scale;
-		p->y *= scale;
+		p->x = (float)(p->x * scale);
+		p->y = (float)(p->y * scale);
 	} else {
 		p->x = 1.0f;
 		p->y = 0.0f;
