@@ -33,6 +33,8 @@ extern int g_00842c40[6][2];
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;
 
+extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
+
 // FUNCTION: STARFLEETOP 0x00458760
 fn_0045d3ad_Object g_0090bed8;
 
@@ -228,7 +230,6 @@ int fn_004587a5_Object::fn_004589a0()
 
 extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read
 extern int g_0090bf74;
-extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
 extern const char g_0079e5f8[];	// HYPOTHESIS: a color, as tScrollText_Base::vfunction7 takes one
 extern c_008cc580 *g_008cc580;
 extern fn_0045d3ad_Object g_0090bed8;
