@@ -672,3 +672,7 @@ address	base symbol	new symbol
 # its destructor 0x005209e1 stores last, at 0x00520a24.
 0x005209bf	?vfunction2@tAIData@@UAEXH@Z	?vfunction3@tAIData@@UAEXPAX@Z
 0x005209db	?vfunction5@tAIData@@UAEPBDXZ	?vfunction6@tAIData@@UAEPBDXZ
+# Members of the AI manager: every caller loads the global at 0x0090bed4 into ecx and nothing into edx (0x00410219 for 0x00522c46),
+# or calls it on its own this.
+0x00522c46	?fn_00522c46@@YIXPAVfn_0090bed4_Object@@HPAVtEntity@@@Z	?fn_00522c46@fn_0090bed4_Object@@QAEXPAVtEntity@@@Z
+0x00522c66	?fn_00522c66@@YIXPAVfn_0090bed4_Object@@HPAVtEntity@@@Z	?fn_00522c66@fn_0090bed4_Object@@QAEXPAVtEntity@@@Z
