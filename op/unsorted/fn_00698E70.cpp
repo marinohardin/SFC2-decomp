@@ -10,7 +10,7 @@ extern unsigned int dc_g_shiftRegisterWidth;	// 0x00c69d04
 extern const unsigned int dc_g_shiftRegisterMasks[];	// 0x007b8c98
 
 // FUNCTION: STARFLEETOP 0x00698e70
-unsigned int dc_StepShiftRegister8()
+unsigned int dc_StepShiftRegister8()	// the mask has 8 bits
 {
 	unsigned int bit = dc_g_shiftRegister & 1;
 	dc_g_shiftRegister >>= 1;
@@ -20,7 +20,7 @@ unsigned int dc_StepShiftRegister8()
 }
 
 // FUNCTION: STARFLEETOP 0x00698e90
-unsigned int dc_StepShiftRegister19()
+unsigned int dc_StepShiftRegister19()	// the mask has 19 bits
 {
 	unsigned int bit = dc_g_shiftRegister & 1;
 	dc_g_shiftRegister >>= 1;

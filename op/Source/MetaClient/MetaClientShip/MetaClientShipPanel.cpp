@@ -231,7 +231,7 @@ void tMetaClientShipPanel::fn_slot15( void )
 	{
 		changed = true;
 		field_168 = (fn_00556ab0_Member&)*(tAccessPointer< int, int >&)ships;
-		( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).fn_005573b7();
+		( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).dc_ClearAuctionItems();
 	}
 	( (tAccessPointer_0060422e&)ships ).Done();
 

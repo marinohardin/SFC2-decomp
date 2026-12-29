@@ -32,13 +32,13 @@ void nAsyncClientMapProcedures::tReceiveMapData::fn_005e08aa( const nDataStore::
 	{
 		for( int32 x = 0; x < ( (tMetaClientMapPanel*)field_44 )->fn_005e5dde(); x++ )
 			for( int32 y = 0; y < ( (tMetaClientMapPanel*)field_44 )->fn_005e5e01(); y++ )
-				fn_005e09cd( response.fn_0054c471( x, y ), x, y );
+				fn_005e09cd( response.dc_GetHex( x, y ), x, y );
 	}
 	else
 	{
 		int32 x;
 		int32 y;
-		nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex* hex = response.fn_0054c48b( &x, &y );
+		nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex* hex = response.dc_GetSingleHex( &x, &y );
 		fn_005e09cd( *hex, x, y );
 	}
 

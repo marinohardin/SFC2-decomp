@@ -27,8 +27,8 @@ public:
 	{
 	public:
 		iterator( node* n ) : m_node( n ) {}
-		iterator& fn_00557011();
-		iterator operator++( int ) { iterator tmp = *this; ((fn_00557011_Iterator*)this)->fn_00557011(); return tmp; }
+		iterator& dc_MoveToNext();
+		iterator operator++( int ) { iterator tmp = *this; ((fn_00557011_Iterator*)this)->dc_MoveToNext(); return tmp; }
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
 	};
@@ -42,7 +42,7 @@ public:
 	// HYPOTHESIS: _Init(), with a nil node per tree.
 	void fn_00556bc4();
 	// HYPOTHESIS: clear(), which 0x005f289f calls on the tree it has just copied.
-	void fn_005573b7();
+	void dc_ClearAuctionItems();
 
 	// The left and the right rotation.
 	void fn_00556fd0( node* x );

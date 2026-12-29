@@ -97,7 +97,7 @@ void nAsyncMapProcedures::tEconomicStatusRequest::fn_005ab700( const nDataStore:
 	{
 		total += ( (tDistanceToEmpireBase*)it )->fn_005b64dc();
 		++count;
-		if( ( (tDistanceToEmpireBase*)it )->fn_005b649e() == fn_005c7fb3( (char*)&request ) )
+		if( ( (tDistanceToEmpireBase*)it )->dc_GetEmpire() == fn_005c7fb3( (char*)&request ) )
 			found = it;
 	}
 

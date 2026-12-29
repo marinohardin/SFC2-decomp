@@ -314,7 +314,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction10( nDatabase::tID 
 	vfunction11( ids, &storedItems, 1 );
 	for( std::vector<tAuctionItem>::iterator item = storedItems.begin(); item != storedItems.end(); item++ )
 	{
-		( (fn_00557334_map*)items )->fn_00557334( item->fn_005455b7() ) = *item;
+		( (fn_00557334_map*)items )->dc_GetOrInsertAuctionItem( item->dc_GetItemID() ) = *item;
 	}
 
 	for( std::vector<tShip>::iterator ship = ships.begin(); ship != ships.end(); ship++ )
@@ -328,7 +328,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction10( nDatabase::tID 
 			{
 				rate = (*rates)[index];
 			}
-			( (fn_00557334_map*)items )->fn_00557334( ship->GetID() ) = tAuctionItem( rate * factor, ship );
+			( (fn_00557334_map*)items )->dc_GetOrInsertAuctionItem( ship->GetID() ) = tAuctionItem( rate * factor, ship );
 		}
 	}
 	fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race );
@@ -343,7 +343,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction11( std::vector<nDa
 	for( std::vector<nDatabase::tID>::iterator id = ids.begin(); id != ids.end(); id++ )
 	{
 		nDatabase::tMemberEval<tAuctionItem, const nDatabase::tID&, std::equal_to<nDatabase::tID> >* eval =
-			new nDatabase::tMemberEval<tAuctionItem, const nDatabase::tID&, std::equal_to<nDatabase::tID> >( &tAuctionItem::fn_005455b7, *id );
+			new nDatabase::tMemberEval<tAuctionItem, const nDatabase::tID&, std::equal_to<nDatabase::tID> >( &tAuctionItem::dc_GetItemID, *id );
 		evals.push_back( eval );
 		query.AddEval( eval );
 	}

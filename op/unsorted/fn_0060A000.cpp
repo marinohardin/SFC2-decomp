@@ -164,7 +164,7 @@ tMetaClientMapPanel *fn_0060a54d_class::dc_GetMapPanel()
 
 
 // FUNCTION: STARFLEETOP 0x0060a597
-int fn_0060a597_owner::dc_GetBriefing()
+int fn_0060a597_owner::dc_GetBriefing()	// tPanelMgr's tMetaClientBriefing at +0x22c
 {
 	return m_22c;
 }
@@ -260,7 +260,7 @@ inline int fn_0060a617_owner::body_0060a617()
 #include "unsorted/fn_00607d61_class.h"
 
 // FUNCTION: STARFLEETOP 0x0060a617
-int fn_00607d61_class::dc_GetCurrentPanelNumber()
+int fn_00607d61_class::dc_GetCurrentPanelNumber()	// tPanelMgr's +0x218, the key of the panel last entered
 {
 	return ((fn_0060a617_owner *)this)->body_0060a617();
 }
@@ -306,7 +306,7 @@ inline char fn_0060a66b_owner::body_0060a66b()
 }
 
 // FUNCTION: STARFLEETOP 0x0060a66b
-char fn_00607d61_class::dc_IsExitDialogOpen()
+char fn_00607d61_class::dc_IsExitDialogOpen()	// tPanelMgr's +0x225, set while "Exit_Meta" is open
 {
 	return ((fn_0060a66b_owner *)this)->body_0060a66b();
 }
@@ -323,7 +323,7 @@ void fn_0060a54d_class::dc_ClearDropLists()
 
 // Changes to the panel of the navigator's selected button.
 // FUNCTION: STARFLEETOP 0x0060a690
-void tPanelMgr::dc_EnterSelectedNavigatorPanel()
+void tPanelMgr::dc_EnterSelectedNavigatorPanel()	// the button of "MetaMainNavigatorRadio"
 {
 	long key = fn_004d3551( (long)g_0087b684, (long)g_0087b68c ) - 1;
 	// The casts name the find 0x0053aa7a by its claim.
@@ -350,7 +350,7 @@ void tPanelMgr::dc_LeaveNavigatorPanel()
 
 // Changes to the panel of the side bar's selected button.
 // FUNCTION: STARFLEETOP 0x0060a730
-void tPanelMgr::dc_EnterSelectedSideBarPanel()
+void tPanelMgr::dc_EnterSelectedSideBarPanel()	// the button of "MetaSideBarRadio"
 {
 	long key = fn_004d3551( (long)g_0087b684, (long)g_0087b690 ) - 1;
 	// The casts name the find 0x0053aa7a by its claim.

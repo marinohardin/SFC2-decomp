@@ -19,12 +19,12 @@ public:
 	virtual void StreamIn( nDataStore::tInput& input );
 	// Slot 2 (0x005b651a).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	long fn_005b649e();
+	long dc_GetEmpire();
 	void fn_005b64bb( float value );
 	long fn_005b64dc();
 	void fn_005b64f9( long value );
 	// HYPOTHESIS: copies the other object's values into this one and returns it.
-	tDistanceToEmpireBase& fn_005b63e9( const tDistanceToEmpireBase& other );
+	tDistanceToEmpireBase& dc_CopyValues( const tDistanceToEmpireBase& other );
 
 protected:
 	// HYPOTHESIS: a 32-bit value read under the optex; its type and name are not recovered.

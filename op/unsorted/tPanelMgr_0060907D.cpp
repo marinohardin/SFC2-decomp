@@ -165,7 +165,7 @@ void tPanelMgr::dc_SelectSavedGame(int listBox)
 
 // Loads the panel of saved games and keeps its three list boxes by their ids.
 // FUNCTION: STARFLEETOP 0x006093aa
-void tPanelMgr::dc_OpenSavedGamesWindow()
+void tPanelMgr::dc_OpenSavedGamesWindow()	// opens "SavenLoad" and "MetaSavedGamesList"
 {
 	typedef std::map<unsigned long, int> tListMap;
 
@@ -190,7 +190,7 @@ void tPanelMgr::dc_OpenSavedGamesWindow()
 }
 
 // FUNCTION: STARFLEETOP 0x006094a3
-void tPanelMgr::dc_CloseSavedGamesWindow()
+void tPanelMgr::dc_CloseSavedGamesWindow()	// closes "SavenLoad" and "MetaSavedGamesList"
 {
 	( (fn_006094a3_tree*)&m_0x1b4 )->clear();
 	fn_004d3306( (long)g_0087b694 );

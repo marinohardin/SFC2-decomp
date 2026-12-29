@@ -73,7 +73,7 @@ void tTransporterSystem::fn_00456276()
 					g_0096908c->vfunction5( "TransWarn", 5, (long)g_0079e440, g_00795bf0 );
 				return;
 			}
-			if ( !fn_00455de9() && !( field_b0 == 6 && field_c0 == 3 ) )
+			if ( !dc_HasReadyTransporter() && !( field_b0 == 6 && field_c0 == 3 ) )
 			{
 				g_0084b47c->vfunction7( 0x73, -1 );
 				field_80 = -1;
@@ -82,7 +82,7 @@ void tTransporterSystem::fn_00456276()
 					g_0096908c->vfunction5( "TransWarn", 3, (long)g_0079e440, g_00795bf0 );
 				return;
 			}
-			int ready = fn_00455e46();
+			int ready = dc_CountReadyTransporters();
 			if ( ready < 1 && !( field_b0 == 6 && field_c0 == 3 ) )
 			{
 				g_0084b47c->vfunction7( 0x73, -1 );

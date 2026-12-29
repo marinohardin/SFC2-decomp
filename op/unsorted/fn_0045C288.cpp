@@ -72,8 +72,8 @@ void fn_0045c2be_owner::fn_0045c2be(const fn_0053434b_object *aShip)
 	if (aShip->fn_0053434b() < 0x14)
 	{
 		bool found;
-		position = g_0090b734->fn_0060f295(aShip->fn_0053434b(), &found);
-		facing = g_0090b734->fn_0060f257(aShip->fn_0053434b(), &found);
+		position = g_0090b734->dc_GetShipStart(aShip->fn_0053434b(), &found);
+		facing = g_0090b734->dc_GetShipEnd(aShip->fn_0053434b(), &found);
 		if (!found)
 			facing = position;
 	}
@@ -81,10 +81,10 @@ void fn_0045c2be_owner::fn_0045c2be(const fn_0053434b_object *aShip)
 	{
 		tMapPoint square;
 		square = g_0090b734->fn_0060e904(aShip->field_10, aShip->field_14);
-		position = g_0090b734->fn_0060f2d9(square);
+		position = g_0090b734->dc_ConvertSquareToLocation(square);
 		square.x = (short)aShip->field_18;
 		square.y = (short)aShip->field_1c;
-		facing = g_0090b734->fn_0060f2d9(square);
+		facing = g_0090b734->dc_ConvertSquareToLocation(square);
 	}
 
 	tNetMsg_kCreateShipFromSpec msg;

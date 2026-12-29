@@ -97,17 +97,17 @@ tDistanceToEmpireBase::tDistanceToEmpireBase( long first, long second ) :
 tDistanceToEmpireBase::tDistanceToEmpireBase( const tDistanceToEmpireBase& other )
 {
 	tOptex::tGuard guard( &m18 );
-	fn_005b63e9( other );
+	dc_CopyValues( other );
 	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b63e9
-tDistanceToEmpireBase& tDistanceToEmpireBase::fn_005b63e9( const tDistanceToEmpireBase& other )
+tDistanceToEmpireBase& tDistanceToEmpireBase::dc_CopyValues( const tDistanceToEmpireBase& other )
 {
 	tOptex::tGuard guard( &m18 );
 	if( this != &other )
 	{
-		m0c = ((tDistanceToEmpireBase&)other).fn_005b649e();
+		m0c = ((tDistanceToEmpireBase&)other).dc_GetEmpire();
 		m10 = ((tDistanceToEmpireBase&)other).fn_005b64dc();
 		m14 = ((tEmpireEconomicStatus*)&other)->fn_005b681f();
 	}
@@ -124,7 +124,7 @@ tDistanceToEmpireBase::~tDistanceToEmpireBase()
 }
 
 // FUNCTION: STARFLEETOP 0x005b649e
-long tDistanceToEmpireBase::fn_005b649e()
+long tDistanceToEmpireBase::dc_GetEmpire()
 {
 	m18.Enter();
 	long value = m0c;

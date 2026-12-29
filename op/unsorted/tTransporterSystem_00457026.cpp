@@ -31,7 +31,7 @@ void tTransporterSystem::fn_00457026( struct tPoint3 aPoint )
 {
 	tNetMsg_kLayMine msg;
 	tEntityShip *ship = (tEntityShip *)vfunction33();
-	if( ship && !ship->vfunction32() && field_90 && fn_00455de9() )
+	if( ship && !ship->vfunction32() && field_90 && dc_HasReadyTransporter() )
 	{
 		int bits = fn_00454339( g_008e1060.mDirectionToPoint( ship, aPoint ) );
 		int facing = 0;

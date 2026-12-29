@@ -51,7 +51,7 @@ bool tTransporterSystem::dc_RemoveHoldItems(int id, int count)
 }
 
 // FUNCTION: STARFLEETOP 0x00456e51
-bool tTransporterSystem::dc_CanTransportBetween(tEntityShip *source, tEntityShip *target)
+bool tTransporterSystem::dc_CanTransportBetween(tEntityShip *source, tEntityShip *target)	// neither is cloaked (vfunction32), and they are in reach
 {
 	if (!source->vfunction32() && !target->vfunction32() &&
 		g_008e1060.mGetDistanceFromEntities(source, target) <= 59.999f)
@@ -66,7 +66,7 @@ bool tTransporterSystem::dc_CanTransportToTarget()
 {
 	int sourceID = vfunction37();
 	int targetID = vfunction38();
-	if (!fn_00455de9())
+	if (!dc_HasReadyTransporter())
 		return false;
 	char seen = 0;
 	tEntityShip *source = (tEntityShip *)g_008e1060.fn_0042496f(sourceID);
@@ -103,7 +103,7 @@ int tTransporterSystem::dc_CheckShieldsBetween( tEntityShip *source, tEntityShip
 // shield facing the target is up, 1 when only the target's is, 0 when neither is. Stores the
 // target's shield facing the source.
 // FUNCTION: STARFLEETOP 0x00456f83
-int tTransporterSystem::dc_CheckShieldsAndFindTargetShield( tEntityShip *source, tEntityShip *target, tShieldSystem **shield )
+int tTransporterSystem::dc_CheckShieldsAndFindTargetShield( tEntityShip *source, tEntityShip *target, tShieldSystem **shield )	// -1 when the source's shield is up, 1 when only the target's is, 0 when neither
 {
 	int state = 0;
 	*shield = 0;

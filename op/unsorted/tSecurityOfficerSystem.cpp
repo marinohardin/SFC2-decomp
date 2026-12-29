@@ -110,7 +110,7 @@ void tSecurityOfficerSystem::vfunction39(float param_1)
                 {
                     for (int i = 0; i < field_d0; ++i)
                     {
-                        if (!transporter->fn_00455de9())
+                        if (!transporter->dc_HasReadyTransporter())
                             break;
                         transporter->field_b0 = 3;
                         if (((tIndividualShipSystem*)field_b0[i])->vfunction14())

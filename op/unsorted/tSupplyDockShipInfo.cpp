@@ -28,7 +28,7 @@ tSupplyDockShipInfo::~tSupplyDockShipInfo()
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c/m224 uses; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487cb9
-void tSupplyDockShipInfo::dc_ResetShownItemPanel()
+void tSupplyDockShipInfo::dc_ResetShownItemPanel()	// called for the "Reset" control
 {
 	if( m224 != -1 )
 		m15c[m224]->vfunction4();
@@ -92,7 +92,7 @@ long tSupplyDockShipInfo::dc_SelectShip( long panel )
 
 // HYPOTHESIS: m174 and m224 identify the class. Only the low byte of the argument is used.
 // FUNCTION: STARFLEETOP 0x00487d9b
-void tSupplyDockShipInfo::dc_SetSelected( unsigned char selected )
+void tSupplyDockShipInfo::dc_SetSelected( unsigned char selected )	// the ship's button and its item panel
 {
 	fn_004d33a8( m174 + 0x11004, selected );
 	if( !selected && m224 != -1 )
@@ -118,7 +118,7 @@ long tSupplyDockShipInfo::fn_00487de4( long panel )
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m1bc use; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487df0
-long tSupplyDockShipInfo::dc_GetRepairCost()
+long tSupplyDockShipInfo::dc_GetRepairCost()	// shown in "SD_RepairCost_Ship_<n>"
 {
 	return m1bc;
 }
@@ -140,7 +140,7 @@ void tSupplyDockShipInfo::dc_SetRepairCost( long cost )
 
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m220 use and its place in the class's address range; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487e45
-long tSupplyDockShipInfo::dc_GetTradeInValue()
+long tSupplyDockShipInfo::dc_GetTradeInValue()	// shown in "SD_TradeInValue_Ship_<n>"
 {
 	return m220;
 }
@@ -163,7 +163,7 @@ void tSupplyDockShipInfo::dc_SetTradeInValue( long enabled, long value )
 
 // HYPOTHESIS: 0x00487eb6 constructs the string result from the value at +0x190.
 // FUNCTION: STARFLEETOP 0x00487eb6
-std::string tSupplyDockShipInfo::dc_GetShipName()
+std::string tSupplyDockShipInfo::dc_GetShipName()	// bound to "SD_ShipNameText_Ship_<n>"
 {
 	return std::string( m178.m18.mCharStr() );
 }

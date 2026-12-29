@@ -142,7 +142,7 @@ void tObject_00455897::dc_AddTractorLinkedEntities(tObject_0045565f *aClump, int
 }
 
 // FUNCTION: STARFLEETOP 0x004559b7
-void tObject_00455897::dc_MergeClumps(int aID1, int aID2)
+void tObject_00455897::dc_MergeClumps(int aID1, int aID2)	// the caller has just linked the two entities
 {
 	tPhysicalEntity *entity1 = gObject_008e1060.fn_004249d3(aID1);
 	if (entity1)
@@ -161,7 +161,7 @@ void tObject_00455897::dc_MergeClumps(int aID1, int aID2)
 
 // HYPOTHESIS: the third argument is never read (ret 0xc).
 // FUNCTION: STARFLEETOP 0x00455a1a
-void tObject_00455897::dc_SplitClump(int aID1, int aID2, int aUnused)
+void tObject_00455897::dc_SplitClump(int aID1, int aID2, int aUnused)	// the caller has just unlinked the two entities
 {
 	dc_EmptyClumpsWithEntity(aID1);
 	dc_CreateClumpForEntity(aID1);

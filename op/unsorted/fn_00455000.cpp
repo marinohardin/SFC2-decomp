@@ -65,7 +65,7 @@ void tObject_0045565f::dc_RemoveAllEntities()
 // The clump's movement: the average of its ships' movements, weighted by slot 54's value.
 // HYPOTHESIS: a clump that holds a ship of kind 7 or 8 (field_a40) does not move.
 // FUNCTION: STARFLEETOP 0x004556aa
-void tObject_0045565f::dc_ComputeMovement(float aElapsed)
+void tObject_0045565f::dc_ComputeMovement(float aElapsed)	// the members add +0x10 to their position
 {
 	bool fixed = false;
 	int i = field_0x4;

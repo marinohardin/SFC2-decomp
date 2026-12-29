@@ -137,7 +137,7 @@ int tFader::dc_CopyPixel( tPoint point )
 }
 
 // FUNCTION: STARFLEETOP 0x00694a00
-int tFader::dc_DissolveByShiftRegister()
+int tFader::dc_DissolveByShiftRegister()	// for point order 7
 {
 	int steps = dc_g_faderStepCount;
 	field_A8.dc_SetPointCount( 1 );
@@ -167,7 +167,7 @@ int tFader::dc_DissolveByShiftRegister()
 }
 
 // FUNCTION: STARFLEETOP 0x00694ac0
-int tFader::dc_DissolveFromBucket()
+int tFader::dc_DissolveFromBucket()	// for point orders 0 to 6
 {
 	int steps = dc_g_faderStepCount;
 	while ( steps-- )

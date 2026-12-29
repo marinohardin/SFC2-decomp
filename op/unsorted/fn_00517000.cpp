@@ -391,7 +391,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 			{
 				tObject_00528ddb *path = gObject_0096eca8.fn_00528ddb(field_0x20, i, j, 0);
 				tMapPoint square;
-				square = g_0090b734->fn_0060f35f(path->fn_00527c51());
+				square = g_0090b734->dc_ConvertLocationToSquare(path->fn_00527c51());
 				if (square.x <= 1 || square.y <= 1 || square.x >= size.x || square.y >= size.y)
 					values[i][j] = -1.0f;
 			}

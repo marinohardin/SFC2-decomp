@@ -183,7 +183,7 @@ void C_0060d066::fn_0060d234()
     for (unsigned int i = 0; i < items.size(); i++)
     {
         const tMapObject &item = items[i];
-        m_04->fn_0060f3df(item.m04, item.m20.m_field0, item.m20.m_field4);
+        m_04->dc_PlaceObject(item.m04, item.m20.m_field0, item.m20.m_field4);
     }
 }
 

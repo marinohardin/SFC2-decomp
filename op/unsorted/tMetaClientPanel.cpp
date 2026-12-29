@@ -83,7 +83,7 @@ bool tMetaClientPanel::dc_IsEntered()
 }
 
 // FUNCTION: STARFLEETOP 0x006076c8
-bool tMetaClientPanel::dc_IsButtonEnabled()
+bool tMetaClientPanel::dc_IsButtonEnabled()	// passed to dc_EnablePanelButton
 {
 	return field_d5;
 }

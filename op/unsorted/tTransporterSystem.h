@@ -23,20 +23,20 @@ public:
 	virtual ~tTransporterSystem();
 	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
 	// the address (between this class's functions) and the ECX use point here.
-	int fn_00455dac();
+	int dc_GetTransporterCount();
 	// HYPOTHESIS: a member of this class too: a jump to tRepairableShipSystem::vfunction10
 	// (0x0043d710). 0x00518231 calls it directly on the ship's transporters and takes the result as
-	// the bound for fn_00455db8's index; 0x0045604d subtracts it from fn_00455dac.
+	// the bound for dc_GetTransporterStatus's index; 0x0045604d subtracts it from dc_GetTransporterCount.
 	int fn_00455db3();
 	// HYPOTHESIS: also a member of this class; the symbol table gives none. Its bound matches the
 	// 25 elements of m_d4, and the offset it reads is right after that array.
-	int fn_00455db8(int index);
+	int dc_GetTransporterStatus(int index);
 	// HYPOTHESIS: a member of this class too; the symbol table gives none. It returns an element
 	// of m_d4 by index.
-	tMinMaxFloat* fn_00455dcf(int index);
-	bool fn_00455de9();
+	tMinMaxFloat* dc_GetTransporterTimer(int index);
+	bool dc_HasReadyTransporter();
 	// HYPOTHESIS: a member of this class too; the symbol table gives none.
-	int fn_00455e46();
+	int dc_CountReadyTransporters();
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
 	// header still has it as void vfunction76()). The second argument is popped and never read.

@@ -267,7 +267,7 @@ void fn_004587a5_Object::fn_0045a8e2( int a1, int a2, short aIndex )
 	gObject_0090b730.m_04 = (int)(reinterpret_cast<fn_0060ceba_Object *>(gObject_0090b730.m_00)->*reinterpret_cast<fn_0060cf1a_map>(&fn_0060ceba_Object::fn_0060cf1a))(a2);
 	bool found;
 	tPoint3 point;
-	point = ((tMissionMap *)gObject_0090b730.m_04)->fn_0060f295(aIndex, &found);
+	point = ((tMissionMap *)gObject_0090b730.m_04)->dc_GetShipStart(aIndex, &found);
 	gObject_0092deb4->vfunction64(point);
 }
 

@@ -62,7 +62,7 @@ void tAIHitAndRunOfficer::vfunction2(int *param_1, int param_2)
 		int count = transporter->fn_00455db3();
 		for (int i = 0; i < count; i++)
 		{
-			if (transporter->fn_00455db8(i) == 1)
+			if (transporter->dc_GetTransporterStatus(i) == 1)
 			{
 				field_0x34++;
 				if (field_0x34 >= available)

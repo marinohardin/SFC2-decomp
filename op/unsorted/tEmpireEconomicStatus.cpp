@@ -110,7 +110,7 @@ tEmpireEconomicStatus& tEmpireEconomicStatus::fn_005b676a( const tEmpireEconomic
 
 	if( this != &other )
 	{
-		*(long*)&field_0c[0] = ((tDistanceToEmpireBase*)&other)->fn_005b649e();
+		*(long*)&field_0c[0] = ((tDistanceToEmpireBase*)&other)->dc_GetEmpire();
 		*(long*)&field_0c[4] = ((tDistanceToEmpireBase*)&other)->fn_005b64dc();
 		*(float*)&field_0c[8] = ((tEmpireEconomicStatus*)&other)->fn_005b681f();
 	}

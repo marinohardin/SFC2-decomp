@@ -88,21 +88,21 @@ void nAsyncDatabaseProcedure::tCloseBids::fn_0056a9d5( const nDataStore::tBuffer
 	{
 		std::vector<nDatabase::tID> shipIDs;
 		std::vector<tShip> ships;
-		shipIDs.push_back( it->fn_005455b7() );
+		shipIDs.push_back( it->dc_GetItemID() );
 		fpAsyncDatabase->vfunction9( shipIDs, &ships, 0 );
 		if( ships.size() == 1 )
 		{
 			tShip& ship = ships[0];
 			std::vector<nDatabase::tID> characterIDs;
 			std::vector<tServCharacter> characters;
-			characterIDs.push_back( it->fn_005455bb() );
+			characterIDs.push_back( it->dc_GetBidOwnerID() );
 			fpAsyncDatabase->vfunction3( characterIDs, &characters, 0 );
 			if( characters.size() == 1 )
 			{
 				tServCharacter& character = characters[0];
 				int prestige = ( (tObject_00543551&)character ).fn_0054a8c8();
 				prestige -= ::fn_004b94dc( it );
-				int32u maximum = it->fn_005455c2();
+				int32u maximum = it->dc_GetBidMaximum();
 				( (fn_005430ad_owner&)character ).fn_005439e4( prestige + maximum );
 				( (c_00546278&)ship ).fn_005462f3( character.GetID() );
 				( (fn_005430ad_owner&)character ).fn_0054372f( (fn_0054385d_source*)&ship );

@@ -132,7 +132,7 @@ tPoint tBucket::dc_GetNextPointByColumnsBackward()
 }
 
 // FUNCTION: STARFLEETOP 0x006990a0
-void tBucket::dc_StartSpiral( tPoint* point )
+void tBucket::dc_StartSpiral( tPoint* point )	// order 5 goes inward, 6 outward
 {
     if ( field_40 == 5 )
     {

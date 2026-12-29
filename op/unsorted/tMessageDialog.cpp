@@ -27,7 +27,7 @@ tMessageDialog::tMessageDialog( const std::string &aFirst, const std::string &aS
 }
 
 // FUNCTION: STARFLEETOP 0x006006b3
-void tMessageDialog::dc_OpenErrorWindow()
+void tMessageDialog::dc_OpenErrorWindow()	// opens "General_Error"
 {
 	fn_004d31ed( g_00c39ea0.c_str(), 1, 0, 0x280, 0x1e0 );
 	fn_004d3340( g_00c39ea0.c_str() );

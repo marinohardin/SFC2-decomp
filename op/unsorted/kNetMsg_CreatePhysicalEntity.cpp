@@ -27,7 +27,7 @@ template<> int std::string::compare(size_type _P0, size_type _N0, const char* _S
 
 // HYPOTHESIS: the position of the new entity; the parameter's type is unknown. The callee pops
 // its arguments and the callers here never set ecx, so it stands as a stdcall.
-tPoint3 __stdcall fn_0060f2d9(int param_1);
+tPoint3 __stdcall dc_ConvertSquareToLocation(int param_1);
 
 // HYPOTHESIS: the symbol table calls the functions below the message's destructor, but each only
 // builds the message as a local. They end in ret 4 and never read ecx, so they stand as stdcalls.
@@ -35,7 +35,7 @@ tPoint3 __stdcall fn_0060f2d9(int param_1);
 // FUNCTION: STARFLEETOP 0x0060e9fa
 void __stdcall fn_0060e9fa(int param_1)
 {
-	tPoint3 position = fn_0060f2d9(param_1);
+	tPoint3 position = dc_ConvertSquareToLocation(param_1);
 	kNetMsg_CreatePhysicalEntity msg;
 	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
 	msg.field_0x8 = 9;
@@ -46,7 +46,7 @@ void __stdcall fn_0060e9fa(int param_1)
 // FUNCTION: STARFLEETOP 0x0060ea62
 void __stdcall fn_0060ea62(int param_1)
 {
-	tPoint3 position = fn_0060f2d9(param_1);
+	tPoint3 position = dc_ConvertSquareToLocation(param_1);
 	kNetMsg_CreatePhysicalEntity msg;
 	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
 	msg.field_0x8 = 10;
@@ -61,16 +61,16 @@ extern tEntityMgr g_008e1060;
 // last one; a plain copy stores y before z, and the message's vtable after both.
 
 // FUNCTION: STARFLEETOP 0x0060eaca
-void tMissionMap::fn_0060eaca(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateAsteroid(int kind, tMapPoint aSquare)	// for kObjectAsteroid; also sends kind 11, the dust cloud
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
 	kNetMsg_CreatePhysicalEntity msg;
 	point.y = location.y;
 	msg.field_0x4 = g_008e1060.mGetNextHostID();
-	msg.field_0x8 = param_1;
+	msg.field_0x8 = kind;
 	msg.field_0xc = point;
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
 	msg.field_0x4 = g_008e1060.mGetNextHostID();
@@ -80,9 +80,9 @@ void tMissionMap::fn_0060eaca(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060eb88
-void tMissionMap::fn_0060eb88(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateBlackHole(int param_1, tMapPoint aSquare)	// for kObjectBlackHole
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -96,9 +96,9 @@ void tMissionMap::fn_0060eb88(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060ec0a
-void tMissionMap::fn_0060ec0a(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateWormHole(int param_1, tMapPoint aSquare)	// for kObjectWormHole
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -111,9 +111,9 @@ void tMissionMap::fn_0060ec0a(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060ec84
-void tMissionMap::fn_0060ec84(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateFissure(int param_1, tMapPoint aSquare)	// for kObjectFissure
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -126,9 +126,9 @@ void tMissionMap::fn_0060ec84(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060ecfe
-void tMissionMap::fn_0060ecfe(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateOrganian(int param_1, tMapPoint aSquare)	// for kObjectOrganian
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -141,9 +141,9 @@ void tMissionMap::fn_0060ecfe(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060ed78
-void tMissionMap::fn_0060ed78(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreatePulsar(int param_1, tMapPoint aSquare)	// for kObjectPulsar
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -156,9 +156,9 @@ void tMissionMap::fn_0060ed78(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060edf2
-void tMissionMap::fn_0060edf2(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateCorpse(int param_1, tMapPoint aSquare)	// for kObjectCorpse
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -171,9 +171,9 @@ void tMissionMap::fn_0060edf2(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060ee6c
-void tMissionMap::fn_0060ee6c(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateDustCloud(int param_1, tMapPoint aSquare)	// for kObjectDustCloud
 {
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
@@ -186,9 +186,9 @@ void tMissionMap::fn_0060ee6c(int param_1, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060eee6
-void __stdcall fn_0060eee6(int param_1)
+void __stdcall dc_SendCreateIonStorm(int param_1)	// for kObjectIonStorm
 {
-	tPoint3 position = fn_0060f2d9(param_1);
+	tPoint3 position = dc_ConvertSquareToLocation(param_1);
 	kNetMsg_CreatePhysicalEntity msg;
 	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
 	msg.field_0x8 = 19;
@@ -197,11 +197,11 @@ void __stdcall fn_0060eee6(int param_1)
 }
 
 // FUNCTION: STARFLEETOP 0x0060ef4e
-void tMissionMap::fn_0060ef4e(int a1, tMapPoint aSquare)
+void tMissionMap::dc_AddShipEnd(int a1, tMapPoint aSquare)	// for kObjectShipEnd
 {
 	a1 -= 0x20;
 	fInfo->field_1e8[a1]++;
-	fInfo->field_08[a1] = fn_0060f2d9(aSquare);
+	fInfo->field_08[a1] = dc_ConvertSquareToLocation(aSquare);
 }
 
 // MATCH-ONLY: the slots of the object at 0x00967af4 as this function calls them. The header's
@@ -228,7 +228,7 @@ extern fn_0040a621_List g_008949a0;
 extern tStrMgrCore g_008f5118;
 
 // FUNCTION: STARFLEETOP 0x0060efbb
-void tMissionMap::fn_0060efbb(std::string aName, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateShip(std::string aName, tMapPoint aSquare)
 {
 	int id = g_008e1060.mGetNextHostID();
 	tShipSpecs specs;
@@ -238,7 +238,7 @@ void tMissionMap::fn_0060efbb(std::string aName, tMapPoint aSquare)
 	bool known = g_008949a0.fn_0040a621(aName.c_str(), &specs);
 	if (known && gNetControl.fn_004317c3())
 	{
-		msg.field_0x4 = fn_0060f2d9(aSquare);
+		msg.field_0x4 = dc_ConvertSquareToLocation(aSquare);
 		msg.field_0x1c = 0;
 		msg.field_0x20 = id;
 		msg.field_0x40 = 0;
@@ -252,10 +252,10 @@ void tMissionMap::fn_0060efbb(std::string aName, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060f17f
-void tMissionMap::fn_0060f17f(int param_1, tMapPoint aSquare)
+void tMissionMap::dc_SendCreateSun(int param_1, tMapPoint aSquare)	// for kObjectSun
 {
 	fInfo->field_06++;
-	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
 	point.x = location.x;
 	point.z = location.z;
