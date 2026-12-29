@@ -711,10 +711,10 @@ tMetaMapNormalHex::tMetaMapNormalHex( const tMetaMapNormalHex& other )
 #include "unsorted/tTree_005ea14b.h"
 #include "unsorted/fn_005b69e9_element.h"
 int fn_00607906( int param_1, int param_2, int param_3 );
-// Written out in unsorted/fn_005E9000.cpp (0x005e971b, 0x005e9013, 0x005e908f).
-template<> std::vector< fn_005ea9ce_elem >::iterator std::vector< fn_005ea9ce_elem >::erase( iterator first, iterator last );
-template<> std::vector< fn_005eaa12_elem >::vector( const std::vector< fn_005eaa12_elem >& _X );
-template<> void std::vector< fn_005eaa12_elem >::insert( iterator _P, const_iterator _F, const_iterator _L );
+// MATCH-ONLY: the vectors' range erase and range insert by names of their own: named as the library's, VC6 would emit second copies here.
+struct fn_005e971b_owner { fn_005ea9ce_elem* fn_005e971b( fn_005ea9ce_elem* first, fn_005ea9ce_elem* last ); };
+struct fn_005e908f_owner { void fn_005e908f( fn_005eaa12_elem* _P, const fn_005eaa12_elem* _F, const fn_005eaa12_elem* _L ); };
+namespace std { template<> void _Construct( fn_005eaa12_elem* _P, const fn_005eaa12_elem& _V ); }	// 0x005eaa12
 // MATCH-ONLY: the exe folds this vector's destructor with the icon vector's (0x005e45d3); the cast
 // calls it under that name, as in unsorted/fn_005E9000.cpp.
 typedef std::vector< tMetaMapNormalIcon > fn_005e45d3_vector;
@@ -744,7 +744,7 @@ void tMetaClientMapPanel::fn_005e6dea( int param_1, std::vector<tMetaMapNormalIc
 {
 	tOptex::tGuard guard( &field_dc );
 
-	( (std::vector< fn_005ea9ce_elem >&) list ).erase( (fn_005ea9ce_elem*) list.begin(), (fn_005ea9ce_elem*) list.end() );
+	( (fn_005e971b_owner&) list ).fn_005e971b( (fn_005ea9ce_elem*) list.begin(), (fn_005ea9ce_elem*) list.end() );
 	tSingleAccessWrapper< std::vector< int > >::iPtr entries = ( (tSingleAccessWrapper< std::vector< int > >&) field_15c ).Lock();
 	tSingleAccessWrapper< std::vector< int > >::iPtr others = ( (tSingleAccessWrapper< std::vector< int > >&) field_174 ).Lock();
 	std::vector< tMetaMapNormalIcon > icons;
@@ -759,7 +759,7 @@ void tMetaClientMapPanel::fn_005e6dea( int param_1, std::vector<tMetaMapNormalIc
 	case 0:
 		for( it = ICONS( entries ).begin(); it != ICONS( entries ).end(); ++it )
 			INSERT( icons, it );
-		( (std::vector< fn_005eaa12_elem >&) icons ).insert( (fn_005eaa12_elem*) icons.end(), (const fn_005eaa12_elem*) ICONS( others ).begin(), (const fn_005eaa12_elem*) ICONS( others ).end() );
+		( (fn_005e908f_owner&) icons ).fn_005e908f( (fn_005eaa12_elem*) icons.end(), (const fn_005eaa12_elem*) ICONS( others ).begin(), (const fn_005eaa12_elem*) ICONS( others ).end() );
 		break;
 	case 1:
 		for( it = ICONS( entries ).begin(); it != ICONS( entries ).end(); ++it )
@@ -767,7 +767,7 @@ void tMetaClientMapPanel::fn_005e6dea( int param_1, std::vector<tMetaMapNormalIc
 			if( !( it->field_4c & 0x60 ) )
 				INSERT( icons, it );
 		}
-		( (std::vector< fn_005eaa12_elem >&) icons ).insert( (fn_005eaa12_elem*) icons.end(), (const fn_005eaa12_elem*) ICONS( others ).begin(), (const fn_005eaa12_elem*) ICONS( others ).end() );
+		( (fn_005e908f_owner&) icons ).fn_005e908f( (fn_005eaa12_elem*) icons.end(), (const fn_005eaa12_elem*) ICONS( others ).begin(), (const fn_005eaa12_elem*) ICONS( others ).end() );
 		break;
 	case 2:
 		for( it = ICONS( entries ).begin(); it != ICONS( entries ).end(); ++it )
