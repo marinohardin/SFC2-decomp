@@ -101,15 +101,15 @@ public:
 	}
 };
 
-// MATCH-ONLY: a record's id, read through a conversion to a reference. The conversion leaves no
-// code, but with it VC6 gives the registers of the map's lookup out as the original has them; a
-// plain read or getter of the id does not.
-struct fn_006111e0_key
-{
-	operator const long&() const { return id; }
+#include "unsorted/fn_006111e0_key.h"
 
-	long	id;
-};
+
+
+
+
+
+
+
 // The record's constructor is in the header above; empty lines keep the line numbers.
 
 
