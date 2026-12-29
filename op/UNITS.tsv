@@ -1558,9 +1558,7 @@ unsorted/fn_00550000.cpp	0x00550092	0x005503ac	9	page	game-release
 unsorted/fn_005505F1.cpp	0x005505f1	0x005505f1	1	marker	game-release	
 unsorted/nStoredProcedureArguments__tClearMissionEvent.cpp	0x00550622	0x005506ac	4	class	game-release	
 unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.cpp	0x00550721	0x0055077d	4	class	game-release	
-unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.cpp	0x005507a9	0x005507f0	3	class	game-release	
-unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest.cpp	0x00550811	0x00550923	5	class	game-release	
-Meta/MetaDatabase/StoredProcedures/MissionProcedures/ExistPreparedMissionRequest.cpp	0x0055095b	0x0055095b	1	assert-path	game-release	
+Meta/MetaDatabase/StoredProcedures/MissionProcedures/ExistPreparedMissionRequest.cpp	0x005507a9	0x0055095b	9	assert-path	game-release	
 unsorted/nStoredProcedureArguments__tForfeitEvent.cpp	0x005509e2	0x00550ac3	6	class	game-release	
 Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.cpp	0x00550b4e	0x00550d34	10	assert-path	game-release	
 Meta/MetaDatabase/StoredProcedures/MissionProcedures/KillPreparedMissionRequest.cpp	0x00550dbb	0x00550e96	6	assert-path	game-release	

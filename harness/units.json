@@ -2241,8 +2241,6 @@
   "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tEconomicStatusRequest__tEconomicStatusResponse.cpp": {"profile": "game-release"},
-  "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest.cpp": {"profile": "game-release"},
-  "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tForfeitEvent.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate__tGetAllLoggedOnAICharactersForUpdateResponse.cpp": {"profile": "game-release"},
