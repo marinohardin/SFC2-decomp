@@ -668,3 +668,7 @@ address	base symbol	new symbol
 # The parameter is the short 0x00528ed7 returns (it sets only ax: mov ax, [esi+0x1c] and xor ax, ax): 0x005249c5 and 0x005249e6
 # push that eax unextended, and the caller at 0x0051a2a7 compares ax alone.
 0x00524986	?fn_00524986@fn_00524986_RangeList@@QAEHI@Z	?fn_00524986@fn_00524986_RangeList@@QAEHF@Z
+# Slots 2 and 5 of tAIData's vftable (0x007b018c), overrides of its base's: tAIData derives from tETrait, whose vftable (0x007b01b0)
+# its destructor 0x005209e1 stores last, at 0x00520a24.
+0x005209bf	?vfunction2@tAIData@@UAEXH@Z	?vfunction3@tAIData@@UAEXPAX@Z
+0x005209db	?vfunction5@tAIData@@UAEPBDXZ	?vfunction6@tAIData@@UAEPBDXZ
