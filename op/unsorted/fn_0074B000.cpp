@@ -7,6 +7,8 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stdlib.h>
+#include <string.h>
+
 
 
 
@@ -31,6 +33,12 @@ int fn_0074bb4c( char* assignment, int update );
 
 extern int g_00c819fc;
 void fn_0074b140( int value, char** out, unsigned int* left );
+
+
+extern int g_00c81b3c;
+extern unsigned char g_00c81c41[];
+void fn_0073b130( int lock );
+void fn_0073b191( int lock );
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -151,4 +159,34 @@ char** fn_0074bd2b( char** source )
 		*dest++ = fn_0073a6a6( *cursor++ );
 	*dest = 0;
 	return copy;
+}
+
+// FUNCTION: STARFLEETOP 0x0074bd92
+unsigned char* fn_0074bd92( const unsigned char* text, unsigned int ch )
+{
+	if ( !g_00c81b3c )
+		return (unsigned char*)strchr( (const char*)text, ch );
+	fn_0073b130( 25 );
+	unsigned short current;
+	while ( ( current = *text ) != 0 )
+	{
+		if ( g_00c81c41[(unsigned char)current] & 4 )
+		{
+			if ( !*++text )
+			{
+				fn_0073b191( 25 );
+				return 0;
+			}
+			if ( ch == ( ( (unsigned int)current << 8 ) | *text ) )
+			{
+				fn_0073b191( 25 );
+				return (unsigned char*)text - 1;
+			}
+		}
+		else if ( ch == current )
+			break;
+		++text;
+	}
+	fn_0073b191( 25 );
+	return ch == current ? (unsigned char*)text : 0;
 }
