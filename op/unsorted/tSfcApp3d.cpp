@@ -61,14 +61,14 @@ public:
 
 extern fn_0084b47c_Sound *g_p0084b47c;
 
-// HYPOTHESIS: a global object at 0x008f5b98 with a shutdown method at 0x004316cf; its type is
-// unknown.
-class fn_008f5b98_Object {
-public:
-	void fn_004316cf();
-};
+// The network control; empty lines keep the line numbers.
+#include "unsorted/tNetControl.h"
 
-extern fn_008f5b98_Object g_008f5b98;
+
+
+
+
+extern tNetControl g_008f5b98;
 
 #include "unsorted/fn_00510a85_object.h"
 
@@ -223,10 +223,10 @@ tSfcApp3d::~tSfcApp3d()
 {
 }
 
-// The whole routine: each try block of the
-// original is a shutdown step that must not stop the ones after it. The recorded 143 bytes are
-// the first two try blocks; the rest (0x0040ac19..0x0040ad35) follows them in the original.
-// HYPOTHESIS: the order and grouping of the steps follow the original's state numbering.
+// The whole routine, 0x0040ab74..0x0040ad35: each try block is a shutdown step that must not stop
+// the ones after it. HYPOTHESIS: all 165 bytes the analysis gives it (two try blocks and their
+// handlers) match; the rest is listed as functions of its own from 0x0040ac19 on, so the rebuilt
+// remainder scores as extra. The rebuilt size, 449 bytes, is the size of the whole range.
 // FUNCTION: STARFLEETOP 0x0040ab74
 void tSfcApp3d::vfunction12()
 {

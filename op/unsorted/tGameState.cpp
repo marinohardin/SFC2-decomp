@@ -184,14 +184,14 @@ void fn_00469e4d()
 // HYPOTHESIS: the object returned by fn_0040c28c and the global at 0x0090db70 are of unidentified
 // classes. 0x00672b60, 0x006734e0, 0x006735e0, 0x00672f40 and 0x00672f80 are called with the
 // global as this.
-class fn_0040c28c_object
-{
-public:
-	int fn_006fe8a0(int);
-	int fn_0069aa00(int);
-	int fn_0069a940();
-	int fn_0069a970();
-};
+#include "unsorted/fn_0040c28c_object.h"
+
+
+
+
+
+
+
 // The global is a tTigerQ3Glue (unsorted/tTigerQ3Glue.h), which declares 0x006734e0 and
 // 0x006735e0.
 class fn_0090db70_owner : public tTigerQ3Glue
