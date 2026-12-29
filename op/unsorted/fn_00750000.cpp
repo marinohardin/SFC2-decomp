@@ -3,12 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include <istream>
 #include <locale>
 #include <new>
 #include <ostream>
-#include "unsorted/fn_00405f77_assign.h"
+
 
 
 
@@ -41,6 +42,15 @@ void fn_emit_007506b6( void* storage, const std::_Locinfo& info )
 {
 	new ( storage ) std::time_get<wchar_t>( info );
 }
+
+// FUNCTION: STARFLEETOP 0x0075072e
+template<> void std::time_put<wchar_t>::_Init( const std::_Locinfo& info )
+{
+	_Tnames = info._Gettnames();
+}
+
+// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x0075072e.
+template class std::time_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > >;
 
 // FUNCTION: STARFLEETOP 0x0075076e
 template<> fn_0075076e_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t ch )
