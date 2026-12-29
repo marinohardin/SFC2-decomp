@@ -34,6 +34,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -116,6 +117,9 @@ int fn_00745f7c( unsigned long kind, const char* bytes, int count, unsigned shor
 
 
 DWORD __stdcall fn_0073a861( void* parameter );
+
+
+void fn_0073af59( unsigned int code );
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -368,6 +372,26 @@ unsigned long __cdecl _beginthreadex( void* security, unsigned int stackSize,
 	::operator delete( data );
 	if ( error )
 		fn_007376e6( error );
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073aebd
+DWORD __stdcall fn_0073aebd( void* parameter )
+{
+	if ( !TlsSetValue( g_0088f150, parameter ) )
+		_amsg_exit( 16 );
+	((fn_0073c023_Data*)parameter)->field_00 = GetCurrentThreadId();
+	if ( g_0088e904 )
+		g_0088e904();
+
+	__try
+	{
+		fn_0073af59( ((fn_0073c023_Data*)parameter)->field_48ex( ((fn_0073c023_Data*)parameter)->field_4c ) );
+	}
+	__except ( fn_00745616( GetExceptionCode(), GetExceptionInformation() ) )
+	{
+		fn_0073b683( GetExceptionCode() );
+	}
 	return 0;
 }
 
