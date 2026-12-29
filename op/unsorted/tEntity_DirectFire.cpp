@@ -178,7 +178,9 @@ void tEntity_DirectFire::fn_0041cd78()
 				field_0x249 = true;
 				field_0x258 = g_0090be9c->fn_004105b4() * 800.0f - 400.0f + field_0x258;
 				*(tPoint3 *)field_0x1f8 = tPoint3(Cosine(field_0x258), 0.0f, Sine(field_0x258));
-				*(tPoint3 *)field_0x1f8 = *(tPoint3 *)field_0x1f8 * ship->vfunction14();
+				// HYPOTHESIS: the factor of one; the compiler drops the multiplication, but only with it
+				// does the call's `this` load come after its last push, as in the original.
+				*(tPoint3 *)field_0x1f8 = *(tPoint3 *)field_0x1f8 * (ship->vfunction14() * 1.0f);
 			}
 			else
 			{
