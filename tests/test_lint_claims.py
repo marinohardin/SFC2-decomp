@@ -375,6 +375,16 @@ def test_overloads_and_file_local_functions_need_names_of_their_own(tmp_path, ca
         'op/b.cpp:2: own-name: dc_Clamp is already the name of 0x00404000: one name, one address']
 
 
+def test_an_address_beside_a_call_is_not_the_functions_own(tmp_path, capsys):
+    out = own_breaks(tmp_path, capsys, {
+        'a.cpp': 'int f()\n{\n\tdc_Later();	// as 0x00403000 does\n'
+                 '\treturn dc_Last();	// 0x00404000\n}\n',
+        'a.h': 'class tTest\n{\n\tvirtual int dc_Turn( int a ) const = 0;	// slot 12\n'
+               '\tint g() { return dc_Turn( 1 ); }\n};\n'})
+    assert [x.split(' has ')[0] for x in out] == ['op/a.cpp:3: own-name: dc_Later',
+                                                  'op/a.cpp:4: own-name: dc_Last']
+
+
 def test_every_address_of_a_stack_takes_the_name(tmp_path, capsys):
     stack = ('// FUNCTION: STARFLEETOP 0x00401000\n// FUNCTION: STARFLEETOP 0x00402000\n'
              'int dc_One()\n{\n\treturn 1;\n}\n')

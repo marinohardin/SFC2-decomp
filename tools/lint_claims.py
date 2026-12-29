@@ -173,6 +173,9 @@ BASE_LINE_MACROS = ('__LINE__', '__FILE__', 'assert')
 CHECKS = ('empty-body', 'fragment-claim', 'falls-through', 'address-order', 'own-name', 'non-source')
 OWN_FUNCTION = re.compile(r'((?:\w+::)*)(dc_(?!g_)\w+)\s*\(')
 OWN_CALL = re.compile(r'\b(dc_(?!g_|t[A-Z])\w+)\s*\(')
+# A function's declaration: a type before the name and a `;` after the arguments, not a call.
+OWN_DECLARED = re.compile(r'^\s*(?!(?:return|else|delete|throw|case)\b)[A-Za-z_][\w:<>,&*\s]*[\s*&]'
+                          r'(dc_(?!g_|t[A-Z])\w+)\s*\([^;=]*\)\s*(?:const\s*)?(?:=\s*0\s*)?;')
 # The declaration of a variable with an address: `extern` or `static` anywhere, or a line that starts
 # at column 0. A `(` after the name is a constructor's arguments only when the name is `dc_g_...`.
 OWN_GLOBAL = re.compile(r'^(?:\s*(?:extern|static)\b|(?=[A-Za-z_])(?!(?:class|struct|union|enum|typedef|'
@@ -643,8 +646,9 @@ def check_own_names(files):
                 continue
             for m in OWN_CALL.finditer(code):
                 calls.append((path, n, m.group(1)))
-                if HOME_COMMENT.search(raw):
-                    noted.add(m.group(1))
+            m = OWN_DECLARED.match(code)
+            if m and HOME_COMMENT.search(raw):
+                noted.add(m.group(1))
             m = OWN_GLOBAL.match(code)
             if not m:
                 continue
