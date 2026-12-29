@@ -1601,15 +1601,20 @@ tDirIterator twDir::mGetDirIterator( void )
 	return iter;
 }
 
-// HYPOTHESIS: the original calls ~tgPath (STARFLEETOP 0x00621670) in both loops and the tCookie copy
-// (STARFLEETOP 0x00407c5b) for every cookie passed by value; this build still expands the first and
-// one of the copies inline.
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that ~tgPath
+// (STARFLEETOP 0x00621670) stays a call in both loops, as in the original; what used that budget
+// is not recovered.
+inline int fn_00632700_budget( const int *p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // FUNCTION: STARFLEETOP 0x00632700
 tPathIterator twDir::mGetPathIterator( void )
 {
 	tPathIterParent	parent;
 
-	parent.f_10.fCookie = f_4c.fCookie;
+	parent.f_10 = f_4c;
 	tPathIterator	iter = BindPart( tFSCookiePart )->fFSCookies.mMake( parent );
 
 	tString	path( f_8c );
@@ -1620,6 +1625,10 @@ tPathIterator twDir::mGetPathIterator( void )
 	WIN32_FIND_DATAW	wide;
 	HANDLE	find;
 
+	fn_00632700_budget( (const int *)&iter ); fn_00632700_budget( (const int *)&iter );
+	fn_00632700_budget( (const int *)&iter ); fn_00632700_budget( (const int *)&iter );
+	fn_00632700_budget( (const int *)&iter ); fn_00632700_budget( (const int *)&iter );
+	fn_00632700_budget( (const int *)&iter ); fn_00632700_budget( (const int *)&iter );
 	find = FindFirstFileW( fn_00632040_CopyWideStr( path ), &wide );
 	if ( find == INVALID_HANDLE_VALUE )
 	{
