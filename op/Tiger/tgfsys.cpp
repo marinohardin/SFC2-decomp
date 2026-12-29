@@ -1,5 +1,5 @@
 // tgfsys.cpp: the Tiger file system session.
-
+#define TSESSION_COPY_MAY_THROW	// MATCH-ONLY: for 0x0061ca60; Tiger/tgfsys.h has the reason
 // The original includes the file system part headers here. The unit map has no place for them
 // yet, so the declarations this unit needs from them are kept in Tiger headers of their own.
 #include <windows.h>
@@ -814,8 +814,8 @@ tPath tFSSession::mGetAppPath( void )
 	return BindPart( tgFileSystemPart )->mGetAppPath( fSession );
 }
 
-// The original keeps the two argument copies' unwind pointers in separate stack slots, a frame
-// 4 bytes larger; this build shares one. The instructions otherwise agree.
+// The two argument copies' unwind pointers have separate stack slots only while the compiler does
+// not know that the session's copy throws nothing (TSESSION_COPY_MAY_THROW, Tiger/tgfsys.h).
 // FUNCTION: STARFLEETOP 0x0061ca60
 tPath tFSSession::mDuplicatePath( tPath path )
 {
@@ -1165,13 +1165,13 @@ tDir tDirIterator::mNext( tDir dir )
 	return parent.mNext( dir );
 }
 
-// The original's resolve tests find's result against the end of the map tValueCountMap::mResolve
-// picks, and calls operator[] on that map, as fn_0061f910_mResolve writes it; building with that
-// form makes the comparison fail, so this one uses the resolve of tDirIterator::mAdd for now.
+// The resolve throws from a helper of its own, which gives the thrown string a stack slot beside
+// the end iterator's and keeps this in ebx; Tiger/tCountMap.h has the form.
+//
 // FUNCTION: STARFLEETOP 0x0061f910
 int32u tPathIterator::mAdd( tPath path )
 {
-	tPathIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061c070_mResolve( *this );
+	tPathIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061f910_mResolve( *this );
 
 	return parent.mAdd( path );
 }
@@ -1184,12 +1184,12 @@ tPath tPathIterator::mFirst( void )
 	return parent.mFirst();
 }
 
-// The original resolves with fn_0061f910_mResolve's form, as tPathIterator::mAdd does; the map
+// The original resolves as tPathIterator::mAdd does, but with the throw written in place; the map
 // reference local there orders the resolve before operator[]'s argument push.
 // FUNCTION: STARFLEETOP 0x0061fb60
 tPath tPathIterator::mNext( tPath path )
 {
-	tPathIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061f910_mResolve( *this );
+	tPathIterParent	&parent = BindPart( tFSCookiePart )->fFSCookies.fPathIterCookies.fn_0061fb60_mResolve( *this );
 
 	return parent.mNext( path );
 }
