@@ -90,7 +90,7 @@ own-name
     This project's own names (`dc_<Name>`, `dc_g_<name>`; docs/CONVENTIONS.md §3.1) never lose the
     address they stand for, and never stand for two. A break is:
 
-    - a `dc_` function name, with its class or namespace, on two claimed addresses, overloads and
+    - a `dc_` function name, with its class or namespace, on two claimed definitions, overloads and
       file-local (`static`) functions included: §3.1 asks for two names;
     - a `dc_` function that is called, but that no `// FUNCTION:` claim defines and no line gives an
       address (`// 0x0049f46c`, or a virtual function's `// slot 12`);
@@ -100,6 +100,7 @@ own-name
     - one address with two variable names, or whose old name (`fn_<address>`, `g_<address>`) is still
       used in the code beside the new one.
 
+    Not checked: that a class member's comment gives its offset, and a virtual function's its slot.
     Whether a name is true is for the reviewer; no script can tell. Never excused by the baseline.
 
 non-source
@@ -629,11 +630,14 @@ def check_own_names(files):
             m = OWN_FUNCTION.search(s.header)
             if not m or '(' in s.header[:m.start()]:
                 continue
-            name, address = m.group(1) + m.group(2), s.anns[-1][1]
-            first = functions.setdefault(name, address)
-            if first != address:
-                add(path, s.def_line, address, f'{name} is already the name of {hx(first)}: one '
-                    'name, one address')
+            # A stack claims one definition at several addresses: they share its name. A method
+            # defined inside its class shows no class, so its name is judged within its file.
+            name, own = m.group(1) + m.group(2), [a for _, a, _ in s.anns]
+            inline = text.split('\n')[s.def_line - 1][:1].isspace()
+            first = functions.setdefault((path if inline else '', name), own)
+            if first is not own:
+                add(path, s.def_line, own[-1], f'{name} is already the name of {hx(first[-1])}: '
+                    'one name, one address')
         for n, (raw, code) in enumerate(zip(text.split('\n'), blank_comments(text).split('\n')), 1):
             if 'dc_' not in code:
                 continue
@@ -656,13 +660,13 @@ def check_own_names(files):
                 add(path, n, address, f'{name} is {hx(first)} elsewhere: one name, one address')
             elif other != name:
                 add(path, n, address, f'{hx(address)} is already named {other}')
-    claimed, told = {n.split('::')[-1] for n in functions}, set()
+    claimed, told = {n.split('::')[-1] for _, n in functions}, set()
     for path, n, name in calls:
         if name not in claimed and name not in noted and name not in told:
             told.add(name)
             add(path, n, None, f'{name} has no claimed definition and no address on any line that '
                 'declares it: its address is lost')
-    renamed = {a: n for n, a in functions.items()}
+    renamed = {a: n for (_, n), own in functions.items() for a in own}
     renamed.update(global_of)
     if renamed:
         for path, text, _ in files:

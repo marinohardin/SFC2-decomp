@@ -375,6 +375,24 @@ def test_overloads_and_file_local_functions_need_names_of_their_own(tmp_path, ca
         'op/b.cpp:2: own-name: dc_Clamp is already the name of 0x00404000: one name, one address']
 
 
+def test_every_address_of_a_stack_takes_the_name(tmp_path, capsys):
+    stack = ('// FUNCTION: STARFLEETOP 0x00401000\n// FUNCTION: STARFLEETOP 0x00402000\n'
+             'int dc_One()\n{\n\treturn 1;\n}\n')
+    again = '// FUNCTION: STARFLEETOP 0x00402000\nint dc_One()\n{\n\treturn 1;\n}\n'
+    assert own_breaks(tmp_path, capsys, {
+        'a.cpp': stack, 'b.cpp': 'int fn_00401000();\nint fn_00402000();\n' + again}) == [
+        'op/b.cpp:1: own-name: fn_00401000 is named dc_One now: rename every use',
+        'op/b.cpp:2: own-name: fn_00402000 is named dc_One now: rename every use',
+        'op/b.cpp:4: own-name: dc_One is already the name of 0x00402000: one name, one address']
+
+
+def test_methods_defined_inside_two_classes_may_share_a_name(tmp_path, capsys):
+    header = ('class tTest%s\n{\n\t// FUNCTION: STARFLEETOP 0x0040%d000\n'
+              '\tint dc_Turn()\n\t{\n\t\treturn 1;\n\t}\n};\n')
+    assert own_breaks(tmp_path, capsys, {'tTestShip.h': header % ('Ship', 1),
+                                         'tTestHull.h': header % ('Hull', 2)}) == []
+
+
 def test_an_own_function_nobody_claims_is_a_break(tmp_path, capsys):
     assert own_breaks(tmp_path, capsys, {'a.cpp': 'void f()\n{\n\tdc_Later();\n}\n'}) == [
         'op/a.cpp:3: own-name: dc_Later has no claimed definition and no address on any line that '
