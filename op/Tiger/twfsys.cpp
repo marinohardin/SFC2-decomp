@@ -335,9 +335,99 @@ tPath twFileSystemPart::mDuplicatePath(tSession session, tPath path)
     return WinParsePath(session, sourceFullPath);
 }
 
-// HYPOTHESIS: the dir.mValid() branch of the original resolves the directory's name through the
-// tFSCookiePart's directory cookie manager (twDir +0x8c); tFSCookiePart and twDir are declared only
-// in tgfsys.cpp and cannot be repeated here, so dirName stays empty.
+iWideChar *gCopyWideStr(tString &str, iWideChar *buffer);
+unsigned char WinResetCWD(void);
+bool WinFileOpenDlg(tString &fileName, tString &ext, tString &dirName);
+
+// HYPOTHESIS: the wide counterpart of WinFileOpenDlg (STARFLEETOP 0x00630240), as mFileOpenDialog
+// has it expanded inline; its name is not recovered. The narrow dialog runs where the system has no
+// wide one.
+inline bool fn_0062fab0_WideFileOpenDlg(tString &fileName, tString &ext, tString &dirName)
+{
+    tString filter;
+
+    if (ext.mStrLen())
+    {
+        filter = "*.";
+        filter += ext;
+        filter += (iBasicStringElement)0;
+        filter += (iBasicStringElement)0;
+    }
+
+    WCHAR fileBuf[MAX_PATH];
+    if (fileName.mStrLen())
+    {
+        tString full(fileName);
+        if (ext.mStrLen())
+        {
+            full += ".";
+            full += ext;
+        }
+        full.mCopyWideStr(fileBuf, MAX_PATH);
+    }
+    else
+        fileBuf[0] = 0;
+
+    WCHAR *initialDir = NULL;
+    WCHAR dirBuf[MAX_PATH];
+    if (dirName.mStrLen())
+        initialDir = gCopyWideStr(dirName, dirBuf);
+
+    OPENFILENAMEW ofn;
+    WCHAR filterBuf[MAX_PATH];
+    WCHAR extBuf[MAX_PATH];
+
+    ofn.lStructSize = sizeof(OPENFILENAMEW);
+    ofn.hwndOwner = NULL;
+    ofn.hInstance = NULL;
+    ofn.lpstrFilter = gCopyWideStr(filter, filterBuf);
+    ofn.lpstrCustomFilter = NULL;
+    ofn.nFilterIndex = 1;
+    ofn.lpstrFile = fileBuf;
+    ofn.nMaxFile = MAX_PATH;
+    ofn.lpstrFileTitle = NULL;
+    ofn.lpstrInitialDir = initialDir;
+    ofn.lpstrTitle = NULL;
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_HIDEREADONLY;
+    ofn.nFileOffset = 0;
+    ofn.nFileExtension = 0;
+    ofn.lpstrDefExt = gCopyWideStr(ext, extBuf);
+    ofn.lCustData = 0;
+    ofn.lpfnHook = NULL;
+
+    if (!GetOpenFileNameW(&ofn))
+    {
+        if (GetLastError() == ERROR_CALL_NOT_IMPLEMENTED)
+            return WinFileOpenDlg(fileName, ext, dirName);
+        DWORD err = CommDlgExtendedError();
+        if (err == 0)
+            return false;
+        if (err == CDERR_INITIALIZATION)
+            return WinFileOpenDlg(fileName, ext, dirName);
+        throw "Error in OS File Open";
+    }
+    fileName = fileBuf;
+    return true;
+}
+
+// MATCH-ONLY: the path's assignment, a call in the original to the body all the cookies' assignments
+// share (STARFLEETOP 0x00636080), which the compiler does past its eight levels of inline expansion.
+// It goes by tDir's name: a call to tCookie's own would tell VC6 before twIORequestQueue::mAdd
+// (STARFLEETOP 0x00634810) that it cannot throw, and tVolume's is known not to throw already, where
+// the original stores the unwind state of the path returned. A throw that is never reached in
+// tCookie's or tSession's assignment cures the first, but changes mGetAppPath (STARFLEETOP 0x0062e9f0).
+inline void fn_0062fab0_assign8( tDir &cookie, const tDir &other )	{ cookie = other; }
+inline void fn_0062fab0_assign7( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign8( cookie, other ); }
+inline void fn_0062fab0_assign6( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign7( cookie, other ); }
+inline void fn_0062fab0_assign5( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign6( cookie, other ); }
+inline void fn_0062fab0_assign4( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign5( cookie, other ); }
+inline void fn_0062fab0_assign3( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign4( cookie, other ); }
+inline void fn_0062fab0_assign2( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign3( cookie, other ); }
+inline void fn_0062fab0_assign( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign2( cookie, other ); }
+
+// The dialog starts in the directory's full name (twDir +0x8c).
+// MATCH-ONLY: fn_0062e1c0_budget leaves no code; it takes a share of the inline budget, so that the
+// cookie's copy (0x00407c5b) in the returned path stays a call, as in the original.
 // FUNCTION: STARFLEETOP 0x0062fab0
 tPath twFileSystemPart::mFileOpenDialog(tSession session, tString &prompt, tString &filter, tDir dir)
 {
@@ -346,31 +436,12 @@ tPath twFileSystemPart::mFileOpenDialog(tSession session, tString &prompt, tStri
     tString dirName;
 
     if (dir.mValid())
-    {
-    }
-
-    tString filterStr;
-    if (filter.mStrLen())
-    {
-        filterStr = "*.";
-        filterStr += filter;
-        filterStr += (iBasicStringElement)0;
-        filterStr += (iBasicStringElement)0;
-    }
-
-    WCHAR fileBuf[MAX_PATH];
-    if (fileName.mStrLen() == 0)
-        fileBuf[0] = 0;
-    else
-    {
-        tString full(fileName);
-        if (filter.mStrLen())
-        {
-            full += ".";
-            full += filter;
-        }
-        full.mCopyWideStr(fileBuf, MAX_PATH);
-    }
+        dirName = BindPart(tFSCookiePart)->fFSCookies.fDirCookies.fn_0062e7c0_mResolve(dir).f_8c;
+    if (fn_0062fab0_WideFileOpenDlg(fileName, filter, dirName))
+        fn_0062fab0_assign((tDir &)path, (const tDir &)WinParsePath(session, fileName));
+    WinResetCWD();
+    fn_0062e1c0_budget((const int *)&path); fn_0062e1c0_budget((const int *)&path);
+    fn_0062e1c0_budget((const int *)&path); fn_0062e1c0_budget((const int *)&path);
     return path;
 }
 
