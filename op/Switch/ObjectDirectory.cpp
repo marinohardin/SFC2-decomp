@@ -6,6 +6,8 @@
 #define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: slot 20 calls the <bool> assignment (0x005d8e25)
 #define INTERLOCKED_OUT_OF_LINE_SET_VAL	// MATCH-ONLY: slot 11 calls the <long> SetVal (0x00722760)
 #define SWITCH_ADDRESS_COMPARE_CONST	// MATCH-ONLY: slot 30 calls the address's 0x00718030
+#define FN_0041A2F0_OSTREAM_POINTER	// MATCH-ONLY: slot 23 calls the stream's pointer writer (0x005ca5da)
+#include "unsorted/fn_0041a2f0_ostream.h"
 #include "Switch/ObjectDirectory.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
@@ -157,10 +159,6 @@ protected:
 
 // MATCH-ONLY: declared only, so that it is called (0x0072d060), not emitted here.
 namespace std { template<> void _Construct( pair< const nSwitch::tUniqueName, fn_00727a40_owner* >* _P, const pair< const nSwitch::tUniqueName, fn_00727a40_owner* >& _V ); }
-
-// Declared only: the original calls the game's copy (0x00461164).
-namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
-namespace std { template<> basic_ostream<char, char_traits<char> >& basic_ostream<char, char_traits<char> >::operator<<( const void* _X ); }	// 0x005ca5da
 
 // MATCH-ONLY: the SDK's inline tAccessPointer and tSingleAccessWrapper members,
 // which their headers only declare; the original expands some of their calls.
