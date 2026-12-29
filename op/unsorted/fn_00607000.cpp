@@ -3,18 +3,13 @@
 class fn_0060a54d_class;
 fn_0060a54d_class* fn_00607d61();
 
-// HYPOTHESIS: a flag and a dword that its inline constructor clears; its class is unnamed
-class fn_00c3a440_Object
-{
-public:
-	fn_00c3a440_Object() : field_0(false), field_4(0) {}
+#include "unsorted/c_005cf073_Object.h"
 
-	bool field_0;
-	long field_4;
-};
-
+// HYPOTHESIS: the global at 0x00c3a440 is an auto_ptr; its atexit destructor runs 0x004bdccf,
+// where this instance's body is folded.
+// FUNCTION: STARFLEETOP 0x00607129
 // FUNCTION: STARFLEETOP 0x0060711a
-fn_00c3a440_Object g_00c3a440;
+c_auto_ptr<c_005cf073_Object> g_00c3a440;
 
 // HYPOTHESIS: a small object that keeps the pointer 0x00607d61 returns; its class is unnamed
 class fn_006071ba_Object

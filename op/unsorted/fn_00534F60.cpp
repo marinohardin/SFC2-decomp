@@ -78,7 +78,7 @@ int tSetupScript::fn_00534fc1( const char *aName, bool aRefresh, int aKind )
 	char *session = gNetControl.fn_00432cea();
 	if( session )
 	{
-		fn_004309ad_Object &settings = *(fn_004309ad_Object *)m_2a54;
+		fn_004309ad_Object &settings = m_2a54;
 		settings = *(fn_004309ad_Object *)( session + 0xe0 );
 		if( aRefresh )
 			gNetControl.fn_00433d8a();

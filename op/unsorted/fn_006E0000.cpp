@@ -182,6 +182,19 @@ template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L,
 }
 };
 
+#include "unsorted/fn_0074d41f_Object.h"
+#include "unsorted/fn_0074d8ad_Object.h"
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7ef55; its name is not known.
+// FUNCTION: STARFLEETOP 0x006e0370
+// FUNCTION: STARFLEETOP 0x006e0360
+fn_0074d41f_Object g_00c7ef55;
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7ef54; its name is not known.
+// FUNCTION: STARFLEETOP 0x006e03b0
+// FUNCTION: STARFLEETOP 0x006e03a0
+fn_0074d8ad_Object g_00c7ef54;
+
 // FUNCTION: STARFLEETOP 0x006e04e0
 void fn_006e0520_owner::fn_006e04e0(int a1)
 {

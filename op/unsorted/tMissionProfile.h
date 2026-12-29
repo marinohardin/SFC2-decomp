@@ -54,12 +54,17 @@ typedef char fn_0053d60f_arg_size_is_0x130[ sizeof( fn_0053d60f_arg ) == 0x130 ?
 // 0x00529b9e, the vector's 0x0053e2ce, the string's assign and tTeamSlot's copy 0x0053dfdd), and
 // by the destructor 0x0053d8ea, which destroys +0x60 (tTeamSlot, 0x0053d944), +0x50 (the
 // string's _Tidy), +0x40 (0x0045275f) and +0x1c (tStrength, 0x00535701), then the base.
+#ifdef TTEAMINFO_NOVTABLE	// MATCH-ONLY: for the unit that defines the destructor, which stores no vftable pointer
+class __declspec( novtable ) tTeamInfo;
+#endif
 class tTeamInfo : public nDataStore::tStreamable
 {
 public:
 	tTeamInfo();
 	tTeamInfo( const tTeamInfo& source );
-	// No destructor is declared: the compiler's (0x0053d8ea) stores no vftable pointer.
+	// HYPOTHESIS: the original declares no destructor: the compiler's (0x0053d8ea) stores no vftable pointer.
+	// MATCH-ONLY: declared, so that every unit calls the one body in unsorted/tTeamInfo_destructor.h.
+	~tTeamInfo();
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

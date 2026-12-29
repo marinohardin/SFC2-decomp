@@ -4,6 +4,11 @@
 #define nAsyncCharacterProcedures__tGetLoggedOnAICharactersAnyForUpdate_h
 
 #include "Switch/AsyncProcedure.h"
+// MATCH-ONLY: the unit that builds the constructor (unsorted/fn_0059646B.cpp) defines this switch
+// and sees the request as an object; the others see bytes of the same size.
+#ifdef TGETLOGGEDONAICHARACTERSANYFORUPDATE_MEMBERS
+#include "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate.h"
+#endif
 
 class fn_0059af50_owner;
 
@@ -23,11 +28,16 @@ class nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate : public n
 		virtual ~tGetLoggedOnAICharactersAnyForUpdate();	// 0x00596524
 
 	protected:
-		// HYPOTHESIS: a tGetAllLoggedOnAICharactersForUpdate, from the response the callback
-		// reads. Kept as bytes: the destructor and the callbacks reach it through casts.
+#ifdef TGETLOGGEDONAICHARACTERSANYFORUPDATE_MEMBERS
+		nStoredProcedureArguments::tGetAllLoggedOnAICharactersForUpdate field_44;
+		fn_0059af50_owner* field_5c;
+#else
+		// The tGetAllLoggedOnAICharactersForUpdate above, kept as bytes: the destructor and the
+		// callbacks reach it through casts.
 		int8u field_44[4];
-		// HYPOTHESIS: the rest of the 0x60 bytes.
+		// The rest of the 0x60 bytes.
 		int8u field_48[0x18];
+#endif
 	};
 
 #endif

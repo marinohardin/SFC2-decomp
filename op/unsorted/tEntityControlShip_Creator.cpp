@@ -1,15 +1,4 @@
-#include "unsorted/tControlMgr__tEntityControlCreator.h"
-#include "unsorted/tEntityControlShip.h"
-
-// HYPOTHESIS: a creator of ship controllers (base from the destructor's jump); vfunction3 fills
-// the base's second slot under another name, and the return types are guesses.
-class tEntityControlShip_Creator : public tControlMgr::tEntityControlCreator
-{
-public:
-	tEntityControlShip_Creator();
-	tEntityControlShip* fn_00423476(tEntity* entity);
-	virtual char* vfunction3();
-};
+#include "unsorted/tEntityControlShip_Creator.h"
 
 extern char g_0083cbb8[];
 
@@ -24,13 +13,13 @@ tEntityControlShip_Creator::tEntityControlShip_Creator()
 }
 
 // FUNCTION: STARFLEETOP 0x00423476
-tEntityControlShip* tEntityControlShip_Creator::fn_00423476(tEntity* entity)
+void* tEntityControlShip_Creator::vfunction1(void* entity)
 {
-	return new tEntityControlShip(entity);
+	return new tEntityControlShip((tEntity*)entity);
 }
 
 // FUNCTION: STARFLEETOP 0x004234ad
-char* tEntityControlShip_Creator::vfunction3()
+char* tEntityControlShip_Creator::vfunction2()
 {
 	return g_0083cbb8;
 }

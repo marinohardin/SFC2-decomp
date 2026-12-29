@@ -19,16 +19,31 @@ float fn_004baeb1(float x);
 // HYPOTHESIS: the function at +0x1c88, which hands slot 2 the matrix of the entity
 typedef tMatrix *(*fn_005376cc_Callback)(void *);
 
+// FUNCTION: STARFLEETOP 0x005373f2
+tETrait_PlasmaVent::tETrait_PlasmaVent() throw()
+{
+	for (int i = 0; i < 180; i++)
+		field_10[i] = 0;
+	field_1c30 = 0;
+	field_1c34.mSet(0.0f, 0.0f, 1.0f);
+	field_1c4c.mSet(0.0f, 0.0f, 0.0f);
+	field_1c58 = 1.0f;
+	field_1c68 = 0.1;
+	double now = g_00c7c150;
+	field_1c70 = now;
+	field_1c78 = now;
+	// MATCH-ONLY: the pointer keeps the two clears below after the clock's stores; with a plain
+	// member VC6 moves them in front. The original may have an inline function here.
+	double *last = &field_1c80;
+	*last = now;
+	field_1c88 = 0;
+	field_1c8c = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x005374a7
 const char *tETrait_PlasmaVent::vfunction6()
 {
 	return g_0085aec4;
-}
-
-// MATCH-ONLY: defining a constructor makes the unit emit the vtable and the deleting destructor;
-// the real one (0x005373f2) is not recovered, so this is unclaimed and not its body.
-tETrait_PlasmaVent::tETrait_PlasmaVent() throw()
-{
 }
 
 // The class's own destructor does nothing; the inlined tETrait::~tETrait leaves only the store
@@ -183,5 +198,6 @@ int tETrait_PlasmaVent::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
 
 
 // HYPOTHESIS: the name; the one instance (0x00c32200) registers the creator at startup.
+// FUNCTION: STARFLEETOP 0x00537b59
 // FUNCTION: STARFLEETOP 0x00537b4f
 tETrait_Creator_PlasmaVent g_00c32200;

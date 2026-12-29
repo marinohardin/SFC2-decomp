@@ -4,10 +4,10 @@
 #include "Tiger/tgSound.h"
 #include "Tiger/tvectormath.h"
 extern tSay gSoundSay; static char gSoundFmtStr[32][256]; static long mNumberOfErrors; // gSoundSay HYPOTHESIS: defined in this unit, constructor arguments not recovered; gSoundFmtStr holds errors raised during the sound interrupt, printed later by PrintOutBufferedErrors; mNumberOfErrors HYPOTHESIS: long (compared signed with 32)
-// MATCH-ONLY: empty body; the compiler emits the profile member's destructor (a vtable reset) inline, and 0x00646550 is the scalar deleting form of this destructor
-// FUNCTION: STARFLEETOP 0x00646550
-// FUNCTION: STARFLEETOP 0x006461f0
-inline tChannelAttributes::~tChannelAttributes() {}
+// MATCH-ONLY: tgSound.h now defines ~tChannelAttributes; the lines are kept so line numbers stay.
+
+
+
 // FUNCTION: STARFLEETOP 0x00646240
 void t3DSoundProfile::mSet3DSoundOrientation(tPoint3* aPoint) { f3DSoundOrientation.x = aPoint->x; f3DSoundOrientation.y = aPoint->y; f3DSoundOrientation.z = aPoint->z; }
 // FUNCTION: STARFLEETOP 0x006462c0
@@ -80,9 +80,9 @@ unsigned char tSoundChannelFormat::mAreWeFixedVolume() { unsigned char fixedVolu
 unsigned char tSoundChannelFormat::mAreWeAGlobalSound() { unsigned char globalSound = (fSoundType & 0x400) > 0; return globalSound; }
 // FUNCTION: STARFLEETOP 0x00646650
 unsigned char tSoundChannelFormat::mDoWeRetainSelections() { unsigned char retain = (fSoundType & 0x800) > 0; return retain; }
-// FUNCTION: STARFLEETOP 0x00646b70
-// FUNCTION: STARFLEETOP 0x00646660
-tSoundChannel::~tSoundChannel() { mSetUpdateMode((eSoundChannelUpdateMode)5); mDone(); }
+// MATCH-ONLY: tgSound.h now defines ~tSoundChannel; the lines are kept so line numbers stay.
+
+
 // FUNCTION: STARFLEETOP 0x00646720
 tSoundCommandList* tSoundChannel::mGetAttachmentsList() { return &field_0xec; }
 // Unclaimed: the original returns eSoundChannelUpdateMode; declaring that moves a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands
@@ -213,9 +213,9 @@ void PrintOutBufferedErrors()
     mNumberOfErrors = 0;
 }
 // MATCH-ONLY: tgSound.h now declares the classes that stood here; the lines are kept so line numbers stay.
-// HYPOTHESIS: tMemoryPart's binding is claimed at 0x004133d3 in another unit; tgSoundPart::mIsReady
-// needs only its declaration. The exe's data names put the Test_ function of this unit's binding copy
-// (0x0064fc00; cache 0x008e0b54, type descriptor 0x0083c608) on tMemoryPart, not tSoundPart; it is not claimed here.
+// tMemoryPart's Search_ function is claimed at 0x004133d3 on its header; its Test_ function is
+// 0x0064fc00, below: the cache (0x008e0b54) and type descriptor (0x0083c608) it uses are tMemoryPart's.
+//
 #include "unsorted/tMemoryPart.h"
 // The scalar deleting destructor the compiler generates from the virtual ~tSoundChannelList is 0x0064fbc0.
 inline tSoundChannelList::~tSoundChannelList()
@@ -512,10 +512,10 @@ t3DSoundProfile& t3DSoundProfile::operator=(t3DSoundProfile& other)
 
 // MATCH-ONLY: the original's mDump reports its lines as 378-382 through __LINE__; blank lines
 // stand in for the code that sat between operator= and mDump in the original.
-// FUNCTION: STARFLEETOP 0x0064bb10
-inline t3DSoundProfile::~t3DSoundProfile()
-{
-}
+// MATCH-ONLY: tgSound.h now defines ~t3DSoundProfile; the lines are kept so line numbers stay.
+
+
+
 
 
 
@@ -2952,6 +2952,7 @@ iTruth tSoundChannel::mEndSpecialLoop()
 static long DAT_00c66960;
 // MATCH-ONLY: the #line in mEndSpecialLoop shifted the listing, so the line is reset here.
 #line 2784
+// HYPOTHESIS: nothing in the compared 985 bytes differs; the function list ends mUpdate at its catch funclet and lists its 71-byte tail as 0x0064f629.
 // FUNCTION: STARFLEETOP 0x0064f250
 void tgSoundPart::mUpdate()
 {
@@ -3032,7 +3033,6 @@ void tgSoundPart::mUpdate()
 
 
 
-
 // HYPOTHESIS: ReadAtInterrupt reads the asynchronous sound queue (its unit is not recovered).
 void ReadAtInterrupt();
 
@@ -3103,7 +3103,7 @@ void tgSoundPart::mUpdateAtInterrupt()
     field_0x128 = kFalse;
     mReleaseControl();
 }
-#line 2936 // MATCH-ONLY: the #line directives in mUpdateAtInterrupt shifted the listing, so the line is reset here.
+#line 3107 // MATCH-ONLY: the #line directives in mUpdateAtInterrupt shifted the listing, so the line is reset here.
 // HYPOTHESIS: the sound part registers itself as the global atgSoundPart and clears the sound
 // memory block manager's global, which its own part sets later.
 extern class tSoundMemoryBlockManager* aSoundMemoryBlockManager;
@@ -3133,6 +3133,14 @@ iTruth tgSoundPart::mIsReady()
     if (TestPart(tMemoryPart) == kTrue && TestPart(tClockPart) == kTrue && TestPart(tDebugPart) == kTrue)
         return kTrue;
     return kFalse;
+}
+
+// FUNCTION: STARFLEETOP 0x0064fc00
+iTruth tMemoryPart::Test_tMemoryPart( void )
+{
+    try { tMemoryPart *test = tMemoryPart::Search_tMemoryPart(); }
+    catch (tPartBindingException) { return kFalse; }
+    return kTrue;
 }
 
 // FUNCTION: STARFLEETOP 0x0064fcc0

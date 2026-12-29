@@ -48,7 +48,7 @@ fn_00524933::fn_00524933(fn_00524933_Entry **entries, int count)
 
 
 // FUNCTION: STARFLEETOP 0x00524986
-int fn_00524986_RangeList::fn_00524986(unsigned int value)
+int fn_00524986_RangeList::fn_00524986(short value)
 {
 	value &= 0x1fff;
 	int result = -1;
@@ -63,7 +63,7 @@ int fn_00524986_RangeList::fn_00524986(unsigned int value)
 
 // HYPOTHESIS: owner of a range list at +0xa8 and a converter helper
 struct fn_00528ed7_Helper {
-	unsigned int fn_00528ed7(int a, int b);
+	short fn_00528ed7(int a, int b);
 };
 
 // HYPOTHESIS: global helper object at 0x0096eca8
@@ -90,7 +90,7 @@ long fn_00524933::fn_005249e6(int aShipID, int *param, float *range)
 	int target = field_0xc.field_0x10;
 	if (target == field_0x8)
 		target = field_0xc.field_0x0;
-	unsigned int angle = gObject_0096eca8.fn_00528ed7(field_0x8, target);
+	short angle = gObject_0096eca8.fn_00528ed7(field_0x8, target);
 	int index = ((fn_00524986_RangeList *)this)->fn_00524986(angle);
 	if (index == -1)
 		return -1;

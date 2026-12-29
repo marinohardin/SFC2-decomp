@@ -11,6 +11,25 @@
 
 extern c_tMouseOverBtn_00673ae0_Owner *g_00c690d0;
 
+#include "unsorted/tActionBase.h"
+#include "unsorted/tUIActionBase.h"
+
+// FUNCTION: STARFLEETOP 0x004c9bb6
+void tMouseOverBtn::vfunction47()
+{
+	tPushBtnBase::vfunction47();
+
+	tNotifier *action = field_0x4;
+	if ( dynamic_cast< tUIActionBase * >( action ) == 0 )
+	{
+		// The button's tActionUser part, reached as tPushBtnBase::vfunction43 (0x00686640) does.
+		tActionUser *user = (tActionUser *)( (unsigned char *)this + 0x110 );
+		tNotifier *target = user->field_0x4;
+		if ( target != 0 )
+			( (tActionBase *)target )->vfunction2( user, 2 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004c9bf9
 bool tMouseOverBtn::vfunction31( c_tListBox_Base_Event *event )
 {

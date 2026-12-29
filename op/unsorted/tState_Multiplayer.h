@@ -11,8 +11,10 @@
 #include "unsorted/tShipUI.h"
 #include "unsorted/fn_005717f7_vector.h"
 
-// HYPOTHESIS: the element of tState_Multiplayer's field_1fa4, 0x5c bytes; the constructor and the
-// destructor are the two functions the vector iterators are given. Its members are not laid out.
+// MATCH-ONLY: unsorted/fn_00458736.cpp sets the switch and sees a class of its own in place of
+// C_004729a6_ship: with that class declared, 0x00458b0c compiles one register apart.
+#ifdef TSTATE_MULTIPLAYER_OWN_ENTRY
+// HYPOTHESIS: C_004729a6_ship (unsorted/C_004729a6.h) under another name.
 class fn_0047296f_entry
 {
 public:
@@ -26,6 +28,20 @@ public:
 	tString m08;
 	tString m30;
 	char m58[4];
+};
+#define tState_Multiplayer_entry fn_0047296f_entry
+#else
+#include "unsorted/C_004729a6.h"
+#define tState_Multiplayer_entry C_004729a6_ship
+#endif
+
+// MATCH-ONLY: the padding byte before tState_Multiplayer's field_14. Its constructor, inline in
+// unsorted/fn_00473000.cpp, makes the call that initializes the ten bytes after it: the methods read
+// field_14 as a plain array, which cannot have a constructor of its own.
+struct fn_004737c7_pad
+{
+	fn_004737c7_pad();
+	char m_0;
 };
 
 namespace tState_Namespace_Multiplayer
@@ -128,9 +144,9 @@ public:
 	unsigned char field_10;
 	unsigned char field_11;
 	unsigned char field_12;
-	char fPad_13;
-	// HYPOTHESIS: 0x84 bytes, built by 0x004309ad (the constructor leaves it to that call); the
-	// methods read bytes at +0x1d (tested against 1 and 2) and pointers inside it.
+	fn_004737c7_pad fPad_13;
+	// HYPOTHESIS: 0x84 bytes that begin with the ten bytes 0x004309ad initializes (see fPad_13); the
+	// methods read bytes at +0x1d (tested against 1 and 2) and the players' numbers after them.
 	char field_14[0x84];
 	// Six at a time, built by the vector constructor 0x00736367 with 0x0043d2ef and destroyed with
 	// 0x0043ac79 (tValueI<tString>'s).
@@ -168,10 +184,14 @@ public:
 	double field_1f98;
 	char field_1fa0[4];
 	// Six elements of 0x5c bytes, built with 0x0047292b and destroyed with 0x0047296f.
-	fn_0047296f_entry field_1fa4_entries[6];
+	tState_Multiplayer_entry field_1fa4_entries[6];
 	// MATCH-ONLY: the same array read as bytes, as 0x00470d4c does; the destructor (0x00473a04)
 	// needs the element type above. Not a member of its own: it takes no space.
+#ifdef TSTATE_MULTIPLAYER_OWN_ENTRY
 	char *get_field_1fa4() { return field_1fa4_entries[0].m00; }
+#else
+	char *get_field_1fa4() { return (char *)field_1fa4_entries; }
+#endif
 	__declspec( property( get = get_field_1fa4 ) ) char *field_1fa4;
 	int field_21cc;
 	int field_21d0;

@@ -4,6 +4,7 @@
 #ifndef WONAPI__BigInteger_h
 #define WONAPI__BigInteger_h 1
 
+class fn_006eaa30_string;
 class fn_006f1ae0_object;
 
 // The vftable (0x007baffc) has three slots: two hold 0x006d1e30, the third the deleting destructor.
@@ -13,8 +14,10 @@ namespace WONAPI { class BigInteger
 {
 public:
 	BigInteger();
+	BigInteger( int value );	// HYPOTHESIS: the number with that value (0x006ecf10)
 	BigInteger( const BigInteger& other );
 	BigInteger( int bits, fn_006f1ae0_object& source );	// HYPOTHESIS: a random number of that many bits
+	explicit BigInteger( const fn_006eaa30_string& bytes );	// 0x006ecf60; HYPOTHESIS: from its bytes, the highest first
 	virtual void vfunction0();
 	virtual void vfunction1();
 #ifdef WONAPI_BIGINTEGER_NOTHROW

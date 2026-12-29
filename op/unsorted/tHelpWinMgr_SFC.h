@@ -69,7 +69,7 @@ public:
     virtual unsigned char fn_004c5328();
     virtual void fn_004c533a();
     virtual void fn_0054f395();
-    virtual void fn_004c5366();
+    virtual bool fn_004c5366( const char *name, int x, int y );
     virtual bool fn_004c54b5( const tString &text, int x, int y );
     virtual void fn_004c55d9();
 

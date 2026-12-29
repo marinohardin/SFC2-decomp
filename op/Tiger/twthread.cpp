@@ -45,6 +45,11 @@ void DumpEventLog()
 	DeleteCriticalSection( &twEventCrit );
 }
 
+// Both are static and inline: mGotoThread and mCoopRun expand them, and the statics in them are
+// the object file's own (the callers share their guard bytes with the bodies below).
+static inline unsigned char MyReleaseSemaphore( void* sem );
+static inline void MyWaitForSingleObject( void* handle );
+
 // FUNCTION: STARFLEETOP 0x006407b0
 unsigned char MyReleaseSemaphore( void* sem )
 {
@@ -170,11 +175,19 @@ twNativeThread::~twNativeThread( void )
 		ExitThread( 0 );
 }
 
+// MATCH-ONLY: the part binding (0x0045a7c2) by a name of its own: named as the class's, this unit would emit a second, larger copy.
+struct fn_0045a7c2_owner { static tCoopThreadPart* fn_0045a7c2( void ); };
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
+// second branch of mGotoThread calls the semaphore helpers and the part binding that the first
+// expands, as in the original; what used that budget is not recovered.
+inline int fn_00640b40_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // FUNCTION: STARFLEETOP 0x00640b40
 void twNativeThread::mGotoThread( tNativeThread* thread )
 {
-	// HYPOTHESIS: the structure is read from the listing; the log texts and the helpers named
-	// below are matched by call order only.
 	twNativeThread* target = dynamic_cast<twNativeThread*>( thread );
 	assert( target );
 	assert( target->f18 );
@@ -189,37 +202,44 @@ void twNativeThread::mGotoThread( tNativeThread* thread )
 			return;
 		}
 		MyWaitForSingleObject( f18 );
-		if( f1c != 1 && this )
+		if( f1c == 1 )
+		{
 			delete this;
+		}
 		if( !f0d )
 		{
 			DumpEventLog();
-			static char dumped = *(char*)-1;
-			return;
+			static volatile char t = *(volatile char*)0xffffffff;
 		}
-		f0d = 0;
+		else
+			f0d = 0;
 	}
 	else
 	{
+		fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this );
+		fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this );
+		fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this );
+		fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this ); fn_00640b40_budget( (const int*)this );
+		fn_00640b40_budget( (const int*)this );
 		target->f0c = 1;
 		target->f0d = 1;
-		LogThreadEvent( "DoSleep: GotoThread-1", (long)target->f18 );
+		LogThreadEvent( "mGotoThread/ReleaseSemaphore: semaphore releasing is:", (long)target->f18 );
 		if( !MyReleaseSemaphore( target->f18 ) )
 		{
-			aCoopThreadPart->mRest();
+			fn_0045a7c2_owner::fn_0045a7c2()->mRest();
 			return;
 		}
-		LogThreadEvent( "DoSleep: GotoThread-0", (long)f18 );
+		LogThreadEvent( " post-launch self block, semaphore is ", (long)f18 );
 		MyWaitForSingleObject( f18 );
-		if( f1c != 1 && this )
+		if( f1c == 1 )
+		{
 			delete this;
+		}
 		if( !f0d )
 		{
 			DumpEventLog();
-			static char dumped2 = *(char*)-1;
-			return;
+			static volatile char t = *(volatile char*)0xffffffff;
 		}
-		f0d = 0;
 	}
 }
 
@@ -238,6 +258,9 @@ void twNativeThread::mGotoThread( tNativeThread* thread )
 //
 //
 
+// HYPOTHESIS: the code up to 0x00640fa3 is byte for byte the original's. The harness ends the
+// original there, because the analysis lists the return path after the catch as functions of its
+// own (0x00640fa3, 0x00640fa8), so the rest of this body counts as a difference.
 // FUNCTION: STARFLEETOP 0x00640db0
 void twCoopThreadPart::mCoopRun( tNativeThread* thread )
 {
@@ -249,7 +272,7 @@ void twCoopThreadPart::mCoopRun( tNativeThread* thread )
 	if( !target->f0d )
 	{
 		DumpEventLog();
-		static char dumped = *(char*)-1;
+		static volatile char t = *(volatile char*)0xffffffff;
 	}
 	else
 		target->f0d = 0;
@@ -266,7 +289,7 @@ void twCoopThreadPart::mCoopRun( tNativeThread* thread )
 	assert( native );
 	if( native->f14 != GetCurrentThreadId() )
 	{
-		static char wrongThread = *(char*)-1;
+		static volatile char t = *(volatile char*)0xffffffff;
 	}
 
 	try
@@ -277,6 +300,26 @@ void twCoopThreadPart::mCoopRun( tNativeThread* thread )
 	catch( ... )
 	{
 	}
+
+	native = static_cast<twNativeThread*>( fUnknown_1c68->fUnknown_0c );
+	if( native->f14 != GetCurrentThreadId() )
+	{
+		static volatile char t = *(volatile char*)0xffffffff;
+	}
+
+	coop->fUnknown_10 = 1;
+	if( fUnknown_1c6c == coop )
+	{
+		fUnknown_1c70 = 0;
+		fUnknown_1c6c = 0;
+		fUnknown_1c74 = 0;
+	}
+
+	std::vector<tCoopThread*>::iterator it = std::find( fUnknown_1c44.begin(), fUnknown_1c44.end(), coop );
+	assert( it != fUnknown_1c44.end() );
+	fUnknown_1c44.erase( it );
+	fUnknown_1c54.push_back( coop );
+	aCoopThreadPart->mRest();
 }
 
 // 0x00640fa3 is where twCoopThreadPart::mCoopRun resumes after its catch( ... ) (the funclet

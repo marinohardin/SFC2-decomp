@@ -426,14 +426,14 @@ fn_005d6b60_tree::~fn_005d6b60_tree()
 // MATCH-ONLY: the constructor is defined at 0x005d70a1.
 template<> inline tInterlockedType< WONAPI::WONStatus >::tInterlockedType( const WONAPI::WONStatus& value );
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
-class fn_005d6b1f_object
-{
-public:
-	~fn_005d6b1f_object();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_005d6b1f_object.h"
 
-	char m_flag;
-	tInterlockedType< WONAPI::WONStatus >* m_value;
-};
+
+
+
+
+
 
 // HYPOTHESIS: the pointee's destructor is the body 0x005d5482, which the symbol table names for
 // this tInterlockedType instance.

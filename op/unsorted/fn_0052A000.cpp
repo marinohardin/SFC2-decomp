@@ -646,3 +646,10 @@ void fn_0052ad9b_use( std::vector< fn_0052ad9b_elem >& v, const std::vector< fn_
 {
 	v = other;
 }
+
+// HYPOTHESIS: the library's _Construct for that element, with the element's copy constructor inline.
+// FUNCTION: STARFLEETOP 0x0052af73
+void fn_0052af73( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V )
+{
+	new ( (void*)_P ) fn_0052ad9b_elem( _V );
+}

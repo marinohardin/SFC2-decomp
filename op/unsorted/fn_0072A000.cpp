@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 
@@ -11,6 +12,27 @@
 class fn_00727a40_owner;
 
 extern "C" int atexit(void (*func)(void));
+
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/fn_0072aa40_tree.h"
+#include "unsorted/fn_0072bba0_Tree.h"
+
+// HYPOTHESIS: the compiler's destructor of the value, whose address is 4 bytes into it.
+// FUNCTION: STARFLEETOP 0x0072a330
+void fn_0072a330_value::fn_0072a330()
+{
+	( (nSwitch::tAddress*)( m_pad + 4 ) )->tAddress::~tAddress();
+}
+
+// FUNCTION: STARFLEETOP 0x0072a340
+void fn_0072a340_Value::fn_0072a340()
+{
+	( (nSwitch::tUniqueName*)this )->tUniqueName::~tUniqueName();
+}
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fde1; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072a360
+fn_0074d41f_Object g_00c7fde1;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072a380 is not defined in a unit yet.
 void fn_0072a380();

@@ -2,8 +2,8 @@
 // Functions: 0x005351c1 to 0x005354fe, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
-
+// MATCH-ONLY: this unit defines g_00c2f468, below, as a tSetupScript.
+#define FN_00534F60_OWNER_NO_GLOBAL 1
 #include "Tiger/tstring.h"
 #include "unsorted/tSetupScript.h"
 #include "unsorted/fn_00534f60_owner.h"
@@ -29,7 +29,7 @@ void tSetupScript::fn_005351c1( bool a1 )
 {
 	fn_005351f5( &m_4 );
 	*( (char *)&m_4 + 0x3b8 ) = a1;
-	*(int *)( (char *)&m_4 + 0x224 ) = m_2a54[2];
+	*(int *)( (char *)&m_4 + 0x224 ) = m_2a54.m_2;
 	gObject_0096ed60.fn_0052c03b( &m_4 );
 }
 
@@ -141,6 +141,10 @@ taken:	;
 	( (fn_00571a58_owner *)&gObject_0090b730.m_08 )->fn_00571a69( (int)&team );
 	( (fn_004321ef_owner *)&gNetControl )->fn_004321ef( ( (fn_004321f9_owner *)&gNetControl )->fn_004321f9() + 1 );
 }
+
+// HYPOTHESIS: the global at 0x00c2f468, the object fn_00534f60_owner names; its name is not known.
+// FUNCTION: STARFLEETOP 0x005354f4
+tSetupScript g_00c2f468;
 
 // FUNCTION: STARFLEETOP 0x005354fe
 void fn_005354fe()

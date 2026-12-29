@@ -4,6 +4,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define TTEAMINFO_NOVTABLE	// MATCH-ONLY: the destructor stores no vftable pointer
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -11,6 +12,31 @@
 #include <vector>
 #include <new>
 #include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
+// unsorted/fn_0055B1D7.cpp: tTeamInfo's implicit destructor sets no exception state before it.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if ( !_Built || _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// Defined in unsorted/fn_0045275F.cpp (0x0045275f).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+
+// MATCH-ONLY: the original's is the library's own destructor, folded with the one at 0x0045275f;
+// the cast calls it by its claimed name, as TaskAssignTeams.cpp does.
+typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector > fn_0045275f_vector;
+template<> inline std::vector< tCharacterScore >::~vector()
+{
+	( (fn_0045275f_vector*)this )->fn_0045275f_vector::~fn_0045275f_vector();
+}
 
 // FUNCTION: STARFLEETOP 0x0053d691
 template<> std::vector< nDatabase::tID >::~vector()
@@ -120,6 +146,9 @@ tInput& operator>>( tInput& input, std::vector< tTeamInfo >& value )
 }
 
 }
+
+// The destructor of tTeamInfo, which the reader above calls.
+#include "unsorted/tTeamInfo_destructor.h"
 
 // FUNCTION: STARFLEETOP 0x0053d988
 template<> void std::vector< nDatabase::tID >::reserve( size_type _N )

@@ -20,14 +20,13 @@ public:
 	int m_3c;
 };
 
-// HYPOTHESIS: both functions are members of one unknown class (the original spills ecx and reloads it for the call)
+// HYPOTHESIS: 0x00521450 is a member of an unknown class (the original spills ecx and reloads it for its call)
 class tAIEntryTable;
 class tAIIdList;
 
 class tAIEntryOwner {
 public:
 	int fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b);
-	bool fn_00521965(tAIEntry* e);
 };
 
 class tAIIdList {
@@ -116,16 +115,30 @@ char fn_0052197e_owner::fn_00521342(tAIEntryTable* t, char param_2)
 	return result;
 }
 
+bool __stdcall fn_00521965(const float* p);
+
+// MATCH-ONLY: the original loads this into ecx for the call to 0x00521965, which is claimed as a
+// free function.
+union fn_00521965_call {
+	bool (__stdcall *plain)(const float*);
+	bool (tAIEntryOwner::*member)(const float*);
+};
+
 // HYPOTHESIS: same instructions as the original, other registers: it keeps t in edi, the first loop's
 // entry pointer and the id in esi, and the list in ebx; here they are esi, edi, ebx and edx.
+// Tried with the same registers: an inline append on the list (count++ apart or in the index), an entry
+// pointer in both loops, one or two counters, the list chosen by an assignment. Inline accessors on
+// the table: 35.80%.
 // FUNCTION: STARFLEETOP 0x00521450
 int tAIEntryOwner::fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b)
 {
+	fn_00521965_call full;
+	full.plain = fn_00521965;
 	int i;
 	for (i = 0; i < t->m_count; i++) {
 		if (t->m_entries[i].m_id != -1) {
 			t->m_entries[i].m_10 = t->m_entries[i].m_14;
-			if (this->fn_00521965(&t->m_entries[i])) {
+			if ((this->*full.member)((const float*)&t->m_entries[i])) {
 				t->m_entries[i].m_28 = 2;
 			}
 		}

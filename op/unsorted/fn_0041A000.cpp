@@ -34,6 +34,9 @@ const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunc
 template<> std::string std::numpunct<char>::falsename() const;
 template<> std::string std::numpunct<char>::truename() const;
 
+// The library's use_facet for num_put<char>, defined below (0x0041a7d6).
+template<class _Facet> const _Facet& fn_0041a7d6(const std::locale& _L, const _Facet*, bool _Cfacet);
+
 class fn_00402b90_Obj;
 fn_00402b90_Obj* fn_0041b253(fn_00402b90_Obj* p);
 
@@ -152,7 +155,7 @@ template void fn_0041a1c9_use( std::ostream &stream, int value );
 
 // HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
 // the catch block (0x0041a3bc), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
-// specialization; getloc is called by the name 0x00402b73 is claimed under.
+// specialization; getloc and use_facet are called by the names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0041a2f0
 template<>
 inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X )
@@ -160,7 +163,7 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 	iostate _St = goodbit;
 	const sentry _Ok( *this );
 	if ( _Ok )
-		{const _Nput &_Fac = std::use_facet( ((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
+		{const _Nput &_Fac = fn_0041a7d6(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
 		_TRY_IO_BEGIN
 		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
 			_St |= badbit;

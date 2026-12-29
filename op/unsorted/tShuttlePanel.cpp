@@ -85,8 +85,10 @@ tShuttlePanel::tShuttlePanel( tShuttleBaySystem *system )
 
 // Fills field_18 and field_38 from the shuttle bay, eight entries each, and keeps the selection on
 // the same kind of shuttle.
-// HYPOTHESIS: not exact: the original adds n first in the sum compared with 8, this build adds it
-// last, and num2 and the loop counters after it swap ecx and edx.
+// HYPOTHESIS: not exact: the original adds n and num4 first in the sum compared with 8, this build
+// adds n last; num0 and num2 swap stack slots, num2 and the loop counters after it ecx and edx.
+// The compiler adds in reverse order of first assignment. Assigning n after num4 gives the
+// original's order, but num2 then loses its register (86%).
 // FUNCTION: STARFLEETOP 0x00492858
 void tShuttlePanel::fn_00492858()
 {
@@ -120,12 +122,8 @@ void tShuttlePanel::fn_00492858()
 		kind = field_98[selected - 9];
 
 	tShuttleBaySystem *bay = (tShuttleBaySystem *)field_04;
-	int n = 0;
-	int num0 = 0;
-	int num2 = 0;
-	int num3 = 0;
-	int num1 = 0;
-	int num4 = 0;
+	int n, num0, num2, num3, num1, num4;
+	n = num4 = num1 = num3 = num2 = num0 = 0;
 	if( bay )
 	{
 		num0 = bay->vfunction104();
@@ -159,7 +157,7 @@ void tShuttlePanel::fn_00492858()
 		}
 	}
 
-	if( n + num0 + num2 + num3 + num1 + num4 > 8 )
+	if( num0 + num2 + num3 + num1 + num4 + n > 8 )
 	{
 		int left = 8 - n;
 		if( num2 > 0 )

@@ -178,7 +178,9 @@ void tEntity_DirectFire::fn_0041cd78()
 				field_0x249 = true;
 				field_0x258 = g_0090be9c->fn_004105b4() * 800.0f - 400.0f + field_0x258;
 				*(tPoint3 *)field_0x1f8 = tPoint3(Cosine(field_0x258), 0.0f, Sine(field_0x258));
-				*(tPoint3 *)field_0x1f8 = *(tPoint3 *)field_0x1f8 * ship->vfunction14();
+				// HYPOTHESIS: the factor of one; the compiler drops the multiplication, but only with it
+				// does the call's `this` load come after its last push, as in the original.
+				*(tPoint3 *)field_0x1f8 = *(tPoint3 *)field_0x1f8 * (ship->vfunction14() * 1.0f);
 			}
 			else
 			{
@@ -194,9 +196,13 @@ void tEntity_DirectFire::fn_0041cd78()
 	}
 }
 
-// HYPOTHESIS: two places differ. The original divides with fdivr and then drops the elapsed time;
-// this copies it first. The original pushes the member at +0x1d8 whole, as an int parameter of
-// slot 26 would; tPhysicalEntity declares that parameter a char.
+// HYPOTHESIS: one place differs, by two bytes. The original loads the duration, divides with
+// fdivr st, st(1) and then drops the elapsed time (fstp st(1)); this copies the elapsed time first.
+// 0x0041d2ab gets those three instructions from `elapsed /= duration` in a later block than the one
+// that sets `elapsed`, after a test of it; here no test stands between the two. Tried, all giving
+// fdivp or fdiv from memory: a separate quotient; the quotient written twice; an inline function
+// for it, or for the duration; `elapsed` reused for the time since +0x260; an empty test of it. With
+// `elapsed / duration` written twice, both locals stay on the FPU stack and are dropped after it.
 // FUNCTION: STARFLEETOP 0x0041cf1d
 void tEntity_DirectFire::vfunction3()
 {

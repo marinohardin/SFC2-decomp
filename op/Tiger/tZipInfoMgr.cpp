@@ -80,16 +80,13 @@ struct tZipLocalHdr
 };
 #pragma pack( pop )
 
-// HYPOTHESIS: the entry compare function qsort is given (0x00628480).
-int		fn_00628480( const void *, const void * );
+// The entry compare function qsort is given (0x00628480).
+int		fn_00628480( const unsigned char **, const unsigned char ** );
 
 // HYPOTHESIS: the search for the end of central directory record was a helper the
 // compiler inlined (the record is copied twice, once to check it and once for the caller).
 inline unsigned char GetDirectoryEndHdr( tBasicFile *pFile, tZipEndHdr *pHdr )
 {
-	static char kSig[4] = { 'P', 'K', 5, 6 };
-
-	unsigned char ok = 0;
 	long size = pFile->mFileSize();
 	if ( size >= 22 )
 	{
@@ -106,6 +103,7 @@ inline unsigned char GetDirectoryEndHdr( tBasicFile *pFile, tZipEndHdr *pHdr )
 			char *pEnd = buf + n - 4;
 			while ( p < pEnd )
 			{
+				static char kSig[4] = { 'P', 'K', 5, 6 };
 				if ( p[0] != kSig[0] )
 				{
 					p++;
@@ -126,28 +124,33 @@ inline unsigned char GetDirectoryEndHdr( tBasicFile *pFile, tZipEndHdr *pHdr )
 					if ( hdrPos + 22 + hdr.fCommentLength <= size )
 					{
 						memcpy( pHdr, p, sizeof( *pHdr ) );
-						ok = 1;
+						return 1;
 					}
 				}
 			}
 		}
 	}
-	return ok;
+	return 0;
 }
 
+// HYPOTHESIS: 95.94%; the only code that differs is the directory signature test. The original
+// loads the first two bytes together (mov eax, [ebp-0x80]; cmp al, 'P'; cmp ah, 'K'), ours loads
+// one and compares the other in memory. Tried without effect: a test with && and else, four
+// single unsigned char members, packing by 2, char casts of the address of an unsigned long; worse:
+// an inlined helper, shifts of an unsigned long (masks or casts), an unsigned short.
+// The handler has to write mDone's body out: a call to mDone is not inlined there.
 // FUNCTION: STARFLEETOP 0x00627fa0
 unsigned char tZipInfoMgr::mInit( const char *pName )
 {
-	static const char *data_zip = "~{n{4`sj\x1a";
-
 	tBasicFile			*pFile = 0;
-	char				name[60];
 
 	try
 	{
+		char name[60];
 		if ( pName == 0 )
 		{
-			const char *src = data_zip;
+			static const char *assets_zip = "~{n{4`sj\x1a";
+			const char *src = assets_zip;
 			char *dst = name;
 			char c;
 			do
@@ -220,17 +223,24 @@ unsigned char tZipInfoMgr::mInit( const char *pName )
 				throw (unsigned char)0;
 		}
 
-		qsort( field_0, field_4, sizeof( tZipEntry ), fn_00628480 );
+		qsort( field_0, field_4, sizeof( tZipEntry ),
+			   (int (*)( const void *, const void * ))fn_00628480 );
 	}
 	catch ( unsigned char )
 	{
-		// HYPOTHESIS: the handler is not scored; it releases the file and fails.
+		if ( field_0 )
+		{
+			delete[] field_0;
+			field_0 = 0;
+		}
+		field_4 = 0;
+		field_10c = 0;
 		if ( pFile )
 		{
 			pFile->mClose();
 			delete pFile;
 		}
-		mDone();
+		field_10c = -1;
 		return 0;
 	}
 

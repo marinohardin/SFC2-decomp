@@ -33,8 +33,12 @@ public:
 	tPreparedMissions();
 	// 0x0054f971 (RTTI names it a constructor); 0x0054f8fd calls it to copy its member at +0x18.
 	tPreparedMissions( const tPreparedMissions& other );
-	// 0x00567270 calls the destructor out of line (0x0053ebd1).
+#if !defined( TPREPAREDMISSIONS_IMPLICIT_DESTRUCTOR )
+	// MATCH-ONLY: the original's is the compiler's own (0x0053ebd1 stores no vftable pointer), which
+	// unsorted/tPreparedMissions.cpp emits; declared for the other units, which call it out of line
+	// (0x00567270 does) and need not see the element types.
 	virtual ~tPreparedMissions();
+#endif
 	// 0x0053edc7
 	tPreparedMissions& operator=( const tPreparedMissions& other );
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

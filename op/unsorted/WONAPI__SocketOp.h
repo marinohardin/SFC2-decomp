@@ -121,7 +121,9 @@ namespace WONAPI { class fn_006dc760_object
 
 #endif
 
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )
+// MATCH-ONLY: WONAPI_SENDMSGOP_POINTER_DECLARED is set by Meta/WON/WONInterSwitchConnection.cpp alone:
+// 0x005d8476 calls the constructor.
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
 // The template's constructor for this class, without its body: VC6 emits a copy of the claimed
 // function when only the member is specialized. 0x006df3b0 calls it for the first of its two pointers
 // and expands the template's own for the second.
@@ -130,11 +132,14 @@ namespace WONAPI { class SendMsgOp; }
 
 // MATCH-ONLY: WONAPI_SENDMSGOP_INLINE_POINTER is set by unsorted/fn_006DA000.cpp alone: 0x006daf10
 // expands the constructor for both pointers.
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || ( defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) && !defined( WONAPI_SENDMSGOP_INLINE_POINTER ) )
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || ( defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) && !defined( WONAPI_SENDMSGOP_INLINE_POINTER ) ) || defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
 namespace WONAPI { template<> class SmartPtr< SendMsgOp >
 	{
 	public:
 		SmartPtr( SendMsgOp* value );	// 0x005d8e02
+#if defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
+		SendMsgOp* get() const { return m_value; }
+#endif
 		~SmartPtr()
 		{
 			if( m_value )

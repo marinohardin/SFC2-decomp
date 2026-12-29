@@ -11,6 +11,11 @@
 class tHETTacticalSubState : public tTacticalSubState
 {
 public:
+// MATCH-ONLY: tHETTacticalSubState.cpp leaves the constructor implicit, so that its `new` inlines it
+// and the unit emits the vtable and the deleting destructor.
+#ifndef tHETTacticalSubState_IMPLICIT_CONSTRUCTOR
+	tHETTacticalSubState();		// 0x00499165
+#endif
 	virtual ~tHETTacticalSubState();
 	virtual void vfunction1();
 	virtual void vfunction2();
@@ -18,6 +23,6 @@ public:
 	virtual char *vfunction4();
 };
 
-typedef char tHETTacticalSubState_size_is_0x4[sizeof(tHETTacticalSubState) == 0x4 ? 1 : -1];
+typedef char tHETTacticalSubState_size_is_0x8[sizeof(tHETTacticalSubState) == 0x8 ? 1 : -1];
 
 #endif	// tHETTacticalSubState_h

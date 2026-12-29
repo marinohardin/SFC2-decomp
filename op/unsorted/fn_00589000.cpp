@@ -17,10 +17,12 @@
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tShip.h"
+#include "unsorted/fn_00485818_init.h"
 
 // Defined in unsorted/fn_00483000.cpp and unsorted/fn_00485000.cpp.
 template<> std::vector< tShip >::~vector();
 template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init();
+template<> void std::_Tree<std::string, std::pair<const std::string, float>, std::map<std::string, float>::_Kfn, std::less<std::string>, std::allocator<float> >::_Init();
 
 // HYPOTHESIS: the callback for the ships: asks the database to sell the ship, with the three maps of
 // rates, which the relay fills in.

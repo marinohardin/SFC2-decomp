@@ -497,6 +497,12 @@ public:
 	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.
 	// It lays a mine at the point, and beams it out when the last argument is set.
 	void fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTransport);
+#ifdef tEntityShip_fn_00417ee8_member	// MATCH-ONLY: only unsorted/fn_00417000.cpp sets it, so that no other unit changes
+	// HYPOTHESIS: a member of this class, as above: it sends units to the target.
+	void fn_00417ee8(int aKind, tID aTargetID, int aCount, tID aOtherID, int aFlag);
+	// HYPOTHESIS: an inline reader of the ID: 0x00417ee8 loads it into a register before the push.
+	tID fn_inline_1c() const { return fID; }
+#endif
 	void fn_004198e0();
 	void fn_0041994b();
 	void fn_004199f4();
@@ -515,6 +521,9 @@ public:
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
 	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.
 	void fn_00419d71(char aFlag);
+#ifdef tEntityShip_fn_00414bab_member	// MATCH-ONLY: only unsorted/tEntityShip.cpp sets it, since the declaration changes 0x00458b0c
+	bool fn_00414bab(short aCenter, short aAngle, int aSpan);
+#endif
 	void fn_00414bfa(tNetMsg *aMsg);
 	void fn_00414cad(tNetMsg *aMsg);
 	void fn_00414cf5(tNetMsg *aMsg);

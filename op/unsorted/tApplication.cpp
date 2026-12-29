@@ -3,12 +3,16 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tApplication_INLINE_DESTRUCTOR	// the destructor (0x0040c2ed) is inline in the header
 #include "unsorted/tApplication.h"
 
-// FUNCTION: STARFLEETOP 0x0040c2ed
-tApplication::~tApplication()
+// MATCH-ONLY: never called; it makes VC6 emit the destructor (0x0040c2ed) out of line.
+#pragma inline_depth(0)
+void fn_0040c2ed_use( tApplication* p )
 {
+	p->tApplication::~tApplication();
 }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0040c2f4
 void tApplication::vfunction5(char *param_1)

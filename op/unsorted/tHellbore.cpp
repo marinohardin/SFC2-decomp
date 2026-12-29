@@ -259,6 +259,9 @@ void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param
 // ship passes the 0x00419c87 test.
 // HYPOTHESIS: not exact: the original subtracts the second roll in ebx and adds one twice, then
 // keeps zero in ebx for the two zero arguments and the ship's test; this adds a second register.
+// Tried: tCRandomSequence::mGetRandomInteger( 6 ) + 1 and 1 - mGetRandomInteger( -6 ) for the rolls,
+// with slot 111 called on field_2c directly instead of through a local, give every instruction but
+// the zero in ebx (push 0 and test edi, edi instead), at the same size; the harness scores it 0%.
 // FUNCTION: STARFLEETOP 0x004e0ea5
 int tHellbore::fn_004e0ea5()
 {

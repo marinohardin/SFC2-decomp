@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+#define TLISTBOX_BASE_COLORS_INDEX_DECLARED 1	// MATCH-ONLY: see unsorted/tListBox_Base.h
 #include "unsorted/tListBox_Select.h"
 
 // HYPOTHESIS: the message tListBox_Select::vfunction31 passes to 0x0046aa2b when an item is picked.
@@ -90,6 +91,9 @@ bool tListBox_Select::vfunction44( c_tListBox_Base_DrawItem *item )
 	return false;
 }
 
+// MATCH-ONLY: the original calls the map's operator[] (0x004c75cc) out of line; VC6 inlines the
+// library's body here without this, even with the specialization declared.
+#pragma inline_depth( 0 )
 // FUNCTION: STARFLEETOP 0x004c71fc
 // The rebuilt function starts with the 10 bytes the original keeps at 0x004c71fc.
 bool tListBox_Select::fn_004c7206( c_tListBox_Base_DrawItem *draw )
@@ -101,14 +105,19 @@ bool tListBox_Select::fn_004c7206( c_tListBox_Base_DrawItem *draw )
 		return false;
 
 	RECT clip;
-	clip.left = draw->field_04->left;
-	clip.top = draw->field_04->top;
-	clip.right = draw->field_04->right;
-	clip.bottom = draw->field_04->bottom;
+	tRect *area = draw->field_04;
+	// MATCH-ONLY: the sides are read bottom first, as by the inlined call in tListBox_Base::vfunction44
+	// (0x004c679a); written out here because nothing is inlined in this function.
+	int bottom = area->bottom;
+	int right = area->right;
+	int top = area->top;
+	clip.left = area->left;
+	clip.top = top;
+	clip.right = right;
+	clip.bottom = bottom;
 
 	// HYPOTHESIS: a reference; the original reads the colours through the pointer operator[] returns.
-	// The original calls operator[] out of line (0x004c75cc); this build inlines it.
-	c_tListBox_Base_Colors &colors = field_B8[ draw->field_14->field_04 ];
+	c_tListBox_Base_Colors &colors = ( (fn_004c75cc_owner *)&field_B8 )->fn_004c75cc( draw->field_14->field_04 );
 	int color;
 	int fill;
 	unsigned char filled;
@@ -126,7 +135,7 @@ bool tListBox_Select::fn_004c7206( c_tListBox_Base_DrawItem *draw )
 		filled = colors.field_10;
 	}
 	if ( filled )
-		field_14->fn_00675470( fill, draw->field_04, 0, 1, 0 );
+		field_14->fn_00675470( fill, area, 0, 1, 0 );
 
 	int width = draw->field_0C.right - draw->field_0C.left;
 	tString *text = (tString *)draw->field_14->field_00;
@@ -139,13 +148,13 @@ bool tListBox_Select::fn_004c7206( c_tListBox_Base_DrawItem *draw )
 		tString left = text->substr( 0, split );
 		tString right = text->substr( split + 1 );
 		int x = draw->field_0C.left;
-		unsigned short *chars = left.fn_00618920();
+		unsigned short *leftChars = left.fn_00618920();
 		fn_005381a3( target, field_B0, width, x, draw->field_0C.top, color, 0, 4,
-			chars, left.mStrLen(), &clip, 0, 1 );
+			leftChars, left.mStrLen(), &clip, 0, 1 );
 		x += 200;
-		chars = right.fn_00618920();
+		unsigned short *rightChars = right.fn_00618920();
 		fn_005381a3( target, field_B0, width, x, draw->field_0C.top, color, 0, 4,
-			chars, right.mStrLen(), &clip, 0, 1 );
+			rightChars, right.mStrLen(), &clip, 0, 1 );
 	}
 	else
 	{
@@ -155,6 +164,8 @@ bool tListBox_Select::fn_004c7206( c_tListBox_Base_DrawItem *draw )
 	}
 	return true;
 }
+
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x004c7468
 // HYPOTHESIS: empties the list and clears the selection.

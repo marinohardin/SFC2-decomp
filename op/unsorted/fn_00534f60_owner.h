@@ -13,6 +13,9 @@ public:
 	void fn_005352b7( bool a, bool b );
 };
 
+// MATCH-ONLY: the unit that defines the object names it as the tSetupScript its constructor makes it.
+#ifndef FN_00534F60_OWNER_NO_GLOBAL
 extern fn_00534f60_owner g_00c2f468;
+#endif
 
 #endif	// fn_00534f60_owner_h

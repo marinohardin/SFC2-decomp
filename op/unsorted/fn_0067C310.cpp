@@ -288,6 +288,10 @@ fn_0067caf0_Object& fn_0067caf0_Object::fn_0067caf0( const fn_0067caf0_Object& x
 	return *this;
 }
 
+// HYPOTHESIS: a global tString at 0x00c692a8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0067cb30
+tString g_00c692a8;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0067cb50 is not defined in a unit yet.
 void fn_0067cb50();
 

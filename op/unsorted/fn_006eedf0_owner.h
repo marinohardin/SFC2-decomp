@@ -10,7 +10,7 @@ class fn_006eedf0_owner
 public:
 	char fn_006eedf0();
 	// HYPOTHESIS: the plain form of a keyed block, as a counted pointer.
-	WONAPI::SmartPtr< fn_006ef570_block > fn_006ef570( const void* data, unsigned long size );
+	WONAPI::SmartPtr< fn_006ef570_block > fn_006ef570( const void* data, int size );
 
 	char	pad00[0x1a0];
 	char	m_1a0;

@@ -37,6 +37,13 @@ public:
 class tObject_0096eca8
 {
 public:
+#ifdef tObject_0096eca8_CONSTRUCTED
+	// MATCH-ONLY: the switch is set by the unit that defines the global alone.
+	// HYPOTHESIS: 0x0052887d passes 1.0 to 0x00538c23, which stores its argument at +0.
+	tObject_0096eca8(float param_1);
+	// HYPOTHESIS: 0x0052888e registers 0x0052889a to run at exit.
+	~tObject_0096eca8();
+#endif
 	// HYPOTHESIS: a time; 0x00529416 and 0x0052944d reject arguments at or past it.
 	float field_0x0;
 	// HYPOTHESIS: the flight path for a selector and an index (-1 by default); not yet matched.
@@ -57,7 +64,7 @@ public:
 	// and the ID its current order names.
 	float fn_00528fbc(int aID, int aOtherID);
 	// HYPOTHESIS: the direction from one entity to another; 0x00517f6e subtracts it from 0x2000.
-	unsigned int fn_00528ed7(int aID, int aOtherID);
+	short fn_00528ed7(int aID, int aOtherID);
 	// HYPOTHESIS: takes a float by reference and a selector; tAICaptain's 0x005200c8 passes 0.025
 	// and then reads a point at that float. The float returned is not used there.
 	float fn_00529485(float &aValue, const tObject_00528a11 &aSelector);

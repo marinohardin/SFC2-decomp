@@ -23,6 +23,10 @@ extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
 
+// HYPOTHESIS: the object is unnamed; its class is read from the vftable it stores.
+// FUNCTION: STARFLEETOP 0x0049ef75
+tOrionOutlinedRedicle g_00917bc8;
+
 // FUNCTION: STARFLEETOP 0x0049efa1
 void fn_0049efa1()
 {

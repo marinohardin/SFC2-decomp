@@ -216,6 +216,7 @@ void tState_HotKeys::fn_0046b363(int param_1)
 		fn_004d31ed( "Options", 1, 0, 640, 480 );
 }
 
+// FUNCTION: STARFLEETOP 0x0046b43a
 // FUNCTION: STARFLEETOP 0x0046b417
 tState_HotKeys g_0090e018;
 

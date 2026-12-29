@@ -10,10 +10,10 @@ void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
 // tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
 // line numbers.
 
-
-
-
-
+// HYPOTHESIS: the global manager at 0x00925378; its name is not known.
+// FUNCTION: STARFLEETOP 0x004c5267
+// FUNCTION: STARFLEETOP 0x004c525d
+tHelpWinMgr_SFC g_00925378;
 
 
 
@@ -68,6 +68,59 @@ void tHelpWinMgr_SFC::fn_004c533a()
 // HYPOTHESIS: view the global through its tObjBase interface. The manager adds
 // the frame through slot 4 in 0x004c5366 and removes it through slot 5 here.
 extern tObjBase *g_00c690d0;
+
+// HYPOTHESIS: a string append that cannot throw, like the copy above.
+void __cdecl fn_007364d0(char* aDest, const char* aSource) throw();
+
+// HYPOTHESIS: shows the help file of the name given, from the help folder, at a position.
+// FUNCTION: STARFLEETOP 0x004c5366
+bool tHelpWinMgr_SFC::fn_004c5366( const char *name, int x, int y )
+{
+    if ( m0c )
+        fn_004c55d9();
+    if ( !m08 )
+        m08 = new tFrame( this );
+    if ( !m08 )
+        return false;
+    char path[260];
+    if ( m0d[0] ) {
+        fn_007364c0( path, m0d );
+        fn_007364d0( path, name );
+    }
+    else
+        fn_007364c0( path, name );
+    if ( !m04 )
+        return false;
+    if ( !m04->mOpenForRead( path ) )
+        return false;
+    unsigned long size = m04->mFileSize();
+    char *page = new char[size + 1];
+    if ( !page ) {
+        m04->mClose();
+        return false;
+    }
+    unsigned long read = m04->mRead( page, size );
+    m04->mClose();
+    if ( read != size ) {
+        delete page;
+        return false;
+    }
+    page[size] = 0;
+    bool shown = m08->fn_004c5af7( (int)page, x, y );
+    delete page;
+    if ( shown ) {
+        if ( g_00c690d0 ) {
+            g_00c690d0->vfunction5( m08 );
+            m0c = 1;
+        }
+        else {
+            delete m08;
+            m08 = 0;
+            shown = false;
+        }
+    }
+    return shown;
+}
 
 // HYPOTHESIS: shows the help text given, wrapped as a page, in the frame at a position.
 // FUNCTION: STARFLEETOP 0x004c54b5

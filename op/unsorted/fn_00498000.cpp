@@ -90,6 +90,21 @@ extern tEntityMgr g_008e1060;
 extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 extern "C" double fn_007392a4(double);	// HYPOTHESIS: the C library's acos or asin
 
+float fn_004baeb1( float value );
+
+// HYPOTHESIS: a colour of the Gorn reticle, the three floats declared above as one object.
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_colour_00917438_VALUE tPoint3( fn_004baeb1( 0.0f ), fn_004baeb1( 192.0f ), fn_004baeb1( 0.0f ) )
+// FUNCTION: STARFLEETOP 0x004983ef
+tPoint3 g_colour_00917438 = g_colour_00917438_VALUE;
+
+// HYPOTHESIS: a second colour of the Gorn reticle, the three floats at 0x00917428 as one object.
+// MATCH-ONLY: a macro for the same reason as above.
+#define g_colour_00917428_VALUE tPoint3( fn_004baeb1( 229.0f ), fn_004baeb1( 204.0f ), fn_004baeb1( 0.0f ) )
+// FUNCTION: STARFLEETOP 0x0049843b
+tPoint3 g_colour_00917428 = g_colour_00917428_VALUE;
+
 // FUNCTION: STARFLEETOP 0x00498502
 void fn_00498502()
 {
@@ -168,6 +183,10 @@ float fn_004988d9(int a, int b)
 		return high;
 	return (g_0084ed70 - g_00917420) / (g_007a0968 - g_00917420) * (high - low) + low;
 }
+
+// HYPOTHESIS: the object is unnamed; its class is read from the vftable it stores (0x007a09c8).
+// FUNCTION: STARFLEETOP 0x00498934
+tGornRedicle g_00917308;
 
 // FUNCTION: STARFLEETOP 0x00498960
 void tGornRedicle::fn_00498e18(tView3D *view)

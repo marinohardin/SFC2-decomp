@@ -10,13 +10,8 @@
 // FUNCTION: STARFLEETOP 0x0045120b
 tStoresState::tItemRates::tItemRates()
 {
-	// The source and destination overlap, so the first rate is carried into all four.
-	// MATCH-ONLY: a block copy of three doubles; the original copies the six words in line, which
-	// /O1 does for a structure assignment and not for a memcpy call.
-	struct tThreeRates { double value[3]; };
-	double* rate = m10;
-	*rate = 1.0;
-	*(tThreeRates*) (rate + 1) = *(tThreeRates*) rate;
+	for( int rate = 0; rate < 4; rate++ )
+		m10[rate] = 1.0;
 
 	for( int i = 0; i < 3; i++ )
 	{

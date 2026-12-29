@@ -46,8 +46,9 @@ fn_0053df72_owner& fn_0053df72_owner::fn_0053df72( const fn_0053df72_owner& othe
 	return *this;
 }
 
-// The compiler's deleting destructor, emitted with the vftable the constructors here store.
-// FUNCTION: STARFLEETOP 0x0053dfc1 ??_GtTeamInfo@@UAEPAXI@Z
+// The compiler's deleting destructor (0x0053dfc1), emitted with the vftable the constructors here store.
+#define TTEAMINFO_DESTRUCTOR_ELSEWHERE	// unsorted/fn_0053D691.cpp
+#include "unsorted/tTeamInfo_destructor.h"
 
 
 // FUNCTION: STARFLEETOP 0x00540bff

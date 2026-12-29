@@ -6,6 +6,9 @@
 
 #include <functional>
 #include <memory>
+#ifdef FN_0052A11F_OBJECT_DESTRUCTOR
+#include "unsorted/tObject_00529e0f.h"
+#endif
 
 // HYPOTHESIS: a tree's copy of a subtree (the library's _Copy) for an 8-byte value; the tree's
 // types are not known. The nil node is at +0x8.
@@ -103,7 +106,9 @@ struct fn_0052a11f_first
 		((fn_0042511e_tree*)this)->fn_0042511e();
 		((fn_0052a966_tree*)this)->fn_0052a5e8( *(const fn_0052a966_tree*)&other );
 	}
+#ifndef FN_0052A11F_OBJECT_DESTRUCTOR
 	~fn_0052a11f_first() { ((fn_00424ea9_map*)this)->fn_00424ea9(); }
+#endif
 
 	std::allocator<int>	fAllocator;
 	std::less<int>	fCompare;
@@ -132,6 +137,11 @@ class fn_0052a11f_object
 {
 public:
 	fn_0052a11f_object( const fn_0052a11f_object& other );
+	// MATCH-ONLY: 0x005320b3 destroys its by-value argument with 0x00529e0f, claimed as
+	// tObject_00529e0f's. Only that unit sets the switch; both trees are then destroyed here.
+#ifdef FN_0052A11F_OBJECT_DESTRUCTOR
+	~fn_0052a11f_object() { ((tObject_00529e0f*)this)->~tObject_00529e0f(); }
+#endif
 
 	fn_0052a11f_first	m_00;
 	fn_0052a11f_second	m_14;

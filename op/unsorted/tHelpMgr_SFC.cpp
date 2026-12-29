@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define THELPMGR_BASE_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x004c4d90 expands the base's destructor
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tHelpMgr_SFC.h"
@@ -49,7 +50,7 @@ extern fn_0067d660_Object *g_00c690d0;
 
 
 
-// HYPOTHESIS: the original inlined the base destructor, leaving only its vftable store.
+// HYPOTHESIS: the base's destructor was inline in the original; only its vftable store is left here.
 // FUNCTION: STARFLEETOP 0x004c4d74
 // FUNCTION: STARFLEETOP 0x004c4d90
 tHelpMgr_SFC::~tHelpMgr_SFC()

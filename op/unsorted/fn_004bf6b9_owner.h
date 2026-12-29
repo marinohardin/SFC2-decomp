@@ -25,6 +25,7 @@ public:
 	void fn_004cb56f( long arg1, long arg2, long arg3 );
 	void fn_004cb5bd( long arg1 );
 	void fn_004cb12a();
+	void fn_004cb14a();
 	void fn_004cb4a7( long arg1, long arg2 );
 	class fn_004d35bf_object* fn_004cb4f8( long arg1 );
 

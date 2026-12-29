@@ -496,16 +496,16 @@ tObject_006e3640::~tObject_006e3640()
 #include "unsorted/fn_0060ac82_tree.h"
 // The declarations that stood here are in fn_0060ac82_tree.h, shared with the unit that
 // defines the first tree's _Insert; the blank lines keep this unit's line numbers.
-// MATCH-ONLY: the library's pair, with a second constructor for the last two returns of 0x006e3f40,
-// which store the bool before the iterator.
-namespace std { template<> struct pair<fn_005d9441_tree::iterator, bool>
-{
-	pair(const fn_005d9441_tree::iterator& _V1, const bool& _V2) : first(_V1), second(_V2) {}
-	pair(fn_005d9441_tree::iterator _V1, bool _V2, int)
-		{second = _V2; first = _V1; }
-	fn_005d9441_tree::iterator first;
-	bool second;
-}; }
+#include "unsorted/fn_00556ae8_tree.h"	// the shared rotations, by the names they are claimed with
+#include "unsorted/fn_00558136_tree.h"
+
+
+
+
+
+
+
+
 
 
 
@@ -1078,14 +1078,8 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e3cf0(iterator _P, const nod
 	return (FUN_006e4150(_V).first);
 }
 
-// HYPOTHESIS: the SDK STL's _Tree::insert(const value_type&) of the second
-// tree, with the first _Insert inlined and the last kept out of line.
-// Not exact in one register: the node the last _Insert returns goes through edx to the result, here
-// through ecx. The library's pair constructor gives edx, but stores the bool last; every form tried
-// that stores the bool first (the node in a local, a holder class, a shared variable) gives ecx.
-// MATCH-ONLY: the original's two later returns of _Insert share one block, which VC6 gives with the
-// goto. With it VC6 reads the key before the loop, unless the index _X - _Y (always 0) is there;
-// and the last comparison takes its registers from _K and the volatile read.
+// HYPOTHESIS: the library's insert(const value_type&) (<xtree>) of the second tree, with the first
+// _Insert expanded.
 // FUNCTION: STARFLEETOP 0x006e3f40
 fn_005d9441_tree::_Pairib fn_005d9441_tree::FUN_006e3f40(const value_type& _V)
 {
@@ -1094,7 +1088,7 @@ fn_005d9441_tree::_Pairib fn_005d9441_tree::FUN_006e3f40(const value_type& _V)
 	bool _Ans = true;
 	while (_X != _Nil)
 		{_Y = _X;
-		_Ans = key_compare(_Kfn()((&_V)[_X - _Y]), _Key(_X));
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
 		_X = _Ans ? _Left(_X) : _Right(_X); }
 	if (m0c[0])
 		{// MATCH-ONLY: _Insert(_X, _Y, _V) written out; the original inlined
@@ -1127,10 +1121,10 @@ fn_005d9441_tree::_Pairib fn_005d9441_tree::FUN_006e3f40(const value_type& _V)
 				else
 					{if (_X == _Right(_Parent(_X)))
 						{_X = _Parent(_X);
-						FUN_00556fd0(_X); }
+						((fn_00556ae8_tree *)this)->fn_00556fd0((fn_00556ae8_tree::node *)_X); }
 					_Color(_Parent(_X)) = _Black;
 					_Color(_Parent(_Parent(_X))) = _Red;
-					FUN_00558526(_Parent(_Parent(_X))); }}
+					((fn_00558136_tree *)this)->fn_00558526((fn_00558136_tree::node *)_Parent(_Parent(_X))); }}
 			else
 				{_Y = _Left(_Parent(_Parent(_X)));
 				if (_Color(_Y) == _Red)
@@ -1141,22 +1135,20 @@ fn_005d9441_tree::_Pairib fn_005d9441_tree::FUN_006e3f40(const value_type& _V)
 				else
 					{if (_X == _Left(_Parent(_X)))
 						{_X = _Parent(_X);
-						FUN_00558526(_X); }
+						((fn_00558136_tree *)this)->fn_00558526((fn_00558136_tree::node *)_X); }
 					_Color(_Parent(_X)) = _Black;
 					_Color(_Parent(_Parent(_X))) = _Red;
-					FUN_00556fd0(_Parent(_Parent(_X))); }}
+					((fn_00556ae8_tree *)this)->fn_00556fd0((fn_00556ae8_tree::node *)_Parent(_Parent(_X))); }}
 		_Color(_Root()) = _Black;
 		return (_Pairib(iterator(_Z), true)); }
 	iterator _P = iterator(_Y);
-	unsigned long _K;
-	if (_Ans)
-		{if (_P == begin())
-			goto _Last;
-		_P.FUN_006d40d0(); }
-	_K = (unsigned long)_Key(_P._Mynode());
-	if (_K < *(volatile unsigned long*)&_V)
-		{
-_Last:
-		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true, 0)); }
-	return (_Pairib(_P, false, 0));
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
+	else
+		_P.FUN_006d40d0();
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
 }

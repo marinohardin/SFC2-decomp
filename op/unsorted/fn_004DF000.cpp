@@ -48,21 +48,13 @@ void tFusionCannon::fn_004df0c2(float param_1)
 int tFusionCannon::vfunction133()
 {
 	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
-	// HYPOTHESIS: an early return beside a result variable; the form closest to the exe's layout.
-	int result = 0;
 	if (field_fc == 1)
-	{
-		if (field_f4 > g_007a7530)
-			return 1;
-	}
-	else if (field_f4 > 249.9f)
-		result = 1;
-	else if (fWeaponType == 20)
-	{
-		if (field_f4 >= g_0085653c)
-			result = 1;
-	}
-	return result;
+		return field_f4 > g_007a7530;
+	if (field_f4 > 249.9f)
+		return 1;
+	if (fWeaponType == 20 && field_f4 >= g_0085653c)
+		return 1;
+	return 0;
 }
 
 extern float g_007962f8;	// 10.0f

@@ -14,6 +14,13 @@ public:
 	fn_006cf290_object();
 	fn_006cf290_object(const void *data);
 	fn_006cf290_object(const std::string &text);
+#ifdef FN_006CF2D0_UNFILLED_BASE
+	// MATCH-ONLY: 0x006cf2d0 goes straight to 0x006cf410 without zeroing the value first. The
+	// original very likely had that constructor on this class; the derived class that other units
+	// name takes this way past the default constructor.
+	enum eUnfilled { eUnfilled_0 };
+	explicit fn_006cf290_object(eUnfilled) {}
+#endif
 
 	bool fn_006cf490(const std::string &text);
 	void fn_006cf5d0(const void *data);

@@ -15,6 +15,9 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// Defined in unsorted/fn_00485000.cpp.
+template<> void std::_Tree<std::string, std::pair<const std::string, float>, std::map<std::string, float>::_Kfn, std::less<std::string>, std::allocator<float> >::_Init();
+
 nDataStore::tOutput& fn_0053d6fe( nDataStore::tOutput& output, const fn_0042b0fd_owner& value );
 // HYPOTHESIS: these move the maps at +0x38 and +0x4c through the stream.
 nDataStore::tOutput& fn_0055bc24( nDataStore::tOutput& output, const std::map< nDatabase::tID, std::string >& value );

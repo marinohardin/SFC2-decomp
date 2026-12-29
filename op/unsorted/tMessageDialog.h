@@ -26,6 +26,7 @@ public:
 	virtual void vfunction1();	// 0x00600a4c
 	virtual ~tMessageDialog();	// 0x006006ef; the deleting form is 0x00600604
 
+	void fn_006006b3();
 	void fn_0060072f( int param_1, char param_2 );
 	void fn_006007f9( int param_1 );
 	void fn_00600857( void* param_1 );
@@ -45,6 +46,9 @@ class tMessageDialogGlobal : public tMessageDialog
 {
 public:
 	virtual ~tMessageDialogGlobal();
+
+	// HYPOTHESIS: a jump to 0x006009ed that tPanelMgr (0x00608bc7) calls on what 0x00600ab8 returns.
+	void fn_00600bd5();
 
 	// HYPOTHESIS: the class and the parameter types; 0x00601540 calls it on what 0x00600ab8 returns.
 	void fn_00600b4a( const std::string& message, int param_2, char param_3 );

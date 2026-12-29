@@ -55,50 +55,50 @@ extern char g_00c3d5cc;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00637c30
+void	twMemoryPart::mActivate( void )
+{
+	fAllocCount = 0;
+	fPad28 = 0;
+	fMemoryBlocks = NULL;
+	fHandleA = NULL;
+	fHandleA = GlobalAlloc( GMEM_MOVEABLE, 0x2000 );
+	if ( fHandleA == NULL )
+	{
+		char	message[ 256 ];
+		FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
+		BindPart( tMemoryPart )->vfunction25( message );
+		return;
+	}
+	fBlockCount = 0x100;
+	fMemoryBlocks = (twMemoryBlock*)GlobalLock( fHandleA );
+	if ( fMemoryBlocks == NULL )
+	{
+		char	message[ 256 ];
+		FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
+		BindPart( tMemoryPart )->vfunction25( message );
+		return;
+	}
+	for ( int i = 0; i < fBlockCount; i++ )
+	{
+		twMemoryBlock*	block = &fMemoryBlocks[ i ];
+		block->fPad[ 0 ] = 0;
+		block->fPad[ 1 ] = 0;
+		block->fPad[ 2 ] = 0;
+		block->fPad[ 3 ] = 0;
+		block->fPad[ 4 ] = 0;
+		block->fInUse = 0;
+		block->fPad[ 5 ] = 0;
+		block->fPad[ 6 ] = 0;
+	}
+	fHandleB = GlobalAlloc( GMEM_MOVEABLE, 0x10000 );
+	if ( fHandleB == NULL )
+	{
+		char	message[ 256 ];
+		FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
+		BindPart( tMemoryPart )->vfunction25( message );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00637ec0
 void	twMemoryPart::mDeactivate( void )
@@ -866,7 +866,6 @@ unsigned char	twMemoryBlock::mFree( unsigned char flag )
 // FUNCTION: STARFLEETOP 0x0063a910
 short	twMemoryBlock::mCheckForBoundsError( void )
 {
-	char	message[ 256 ];
 	short	error = 0;
 	int*	cursor;
 
@@ -879,6 +878,7 @@ short	twMemoryBlock::mCheckForBoundsError( void )
 		cursor = (int*) GlobalLock( (HGLOBAL) fInUse );
 		if ( cursor == NULL )
 		{
+			char	message[ 256 ];
 			FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
 			BindPart( tMemoryPart )->vfunction25( message );
 			return 0;
@@ -923,18 +923,21 @@ short	twMemoryBlock::mCheckForBoundsError( void )
 	}
 	if ( (short) error == 1 )
 	{
+		char	message[ 256 ];
 		fPad[ 5 ] = (int) cursor;
 		sprintf( message, "Bounds error -- front and back -- noticed while Freeing a block of size %ld Allocated:%s %ld.", fPad[ 0 ] << 2, cursor, fPad[ 6 ] );
 		BindPart( tMemoryPart )->vfunction25( message );
 	}
 	else if ( (short) error == 2 )
 	{
+		char	message[ 256 ];
 		fPad[ 5 ] = (int) cursor;
 		sprintf( message, "Bounds error -- Front overwritten -- noticed while Freeing a block of size %ld. Allocated:%s %ld.", fPad[ 0 ] << 2, cursor, fPad[ 6 ] );
 		BindPart( tMemoryPart )->vfunction25( message );
 	}
 	else if ( (short) error == 3 )
 	{
+		char	message[ 256 ];
 		fPad[ 5 ] = (int) cursor;
 		sprintf( message, "Bounds error -- Far end overwritten -- noticed while Freeing a block of size %ld. Allocated:%s %ld.", fPad[ 0 ] << 2, cursor, fPad[ 6 ] );
 		BindPart( tMemoryPart )->vfunction25( message );
@@ -971,8 +974,8 @@ void*	twMemoryBlock::mAllocate( long a, char* b, unsigned long c )
 	}
 	else
 	{
-		char*	p = (char*) GlobalLock( (HGLOBAL) fInUse );
-		if ( p == NULL )
+		int*	cursor = (int*) GlobalLock( (HGLOBAL) fInUse );
+		if ( cursor == NULL )
 		{
 			char	message[ 256 ];
 			FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
@@ -980,12 +983,17 @@ void*	twMemoryBlock::mAllocate( long a, char* b, unsigned long c )
 		}
 		else
 		{
-			memset( p, 'C', 8 );
-			p += 8;
-			// HYPOTHESIS: the back guard's form is a guess; a plain memset and step folds the
-			// first step into the address and scores lower.
-			p = (char*) memset( p + fPad[ 0 ] * 4, 'C', 8 ) + 8;
-			fPad[ 5 ] = (int) p;
+			int	i;
+			for ( i = 0; i < 2; i++ )
+			{
+				*cursor++ = 0x43434343;
+			}
+			cursor += fPad[ 0 ];
+			for ( i = 0; i < 2; i++ )
+			{
+				*cursor++ = 0x43434343;
+			}
+			fPad[ 5 ] = (int) cursor;
 			if ( b != NULL )
 			{
 				strcpy( (char*) fPad[ 5 ], b );
@@ -1000,6 +1008,11 @@ void*	twMemoryBlock::mAllocate( long a, char* b, unsigned long c )
 	return (void*) fInUse;
 }
 
+// HYPOTHESIS: the size arithmetic differs. The original keeps fPad[ 1 ] - oldBytes in ebp, takes moveSize
+// from it (spilled) and adds newWords * 4 to it in place. With oldBytes = fPad[ 0 ] * 4 as the first local,
+// "newTotal = fPad[ 1 ] - oldBytes; moveSize = newTotal - 8; newTotal += newWords * 4;" gives ebx, edi, ebp
+// and the spill as there, but the difference goes to eax; taking newTotal from moveSize gives ebp and
+// ebx swapped and newTotal spilled. Both score lower here than this form.
 // FUNCTION: STARFLEETOP 0x0063aee0
 void*	twMemoryBlock::mReallocate( long a, unsigned long b )
 {

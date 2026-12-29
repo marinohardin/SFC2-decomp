@@ -1006,8 +1006,8 @@ int tShieldGroup::vfunction89(unsigned int param_1, int param_2)
             }
             else
             {
-                remaining = 0;
                 field_74 -= param_2 / *factor;
+                remaining = 0;
             }
             if (field_58)
             {

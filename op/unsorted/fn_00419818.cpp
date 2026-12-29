@@ -196,7 +196,7 @@ void tEntityShip::fn_00419be7(int aKind)
 		if (trait)
 		{
 			tPoint3 point(55.0f, 0.0f, 0.0f);
-			trait->vfunction5(1, (int *)&point, 0);
+			trait->vfunction5(1, &point, 0);
 			vfunction19((class tETrait *)trait);
 		}
 	}

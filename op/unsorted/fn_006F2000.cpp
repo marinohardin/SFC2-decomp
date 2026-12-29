@@ -8,6 +8,7 @@
 #define FN_005DA180_STRING_FN_006F2000	// MATCH-ONLY: _Grow as 0x006f21b0 expands it
 #define FN_005DA180_STRING_LIBRARY_ALLOCATOR	// MATCH-ONLY: for <set>, which 0x006f23c0 needs
 #include <windows.h>
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_006f1ae0_object.h"
 #include "unsorted/fn_006d2e00_tree.h"
@@ -182,6 +183,16 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 	return (*this);
 }
 
+// Fills count bytes with one value.
+// FUNCTION: STARFLEETOP 0x006f2360
+unsigned char* fn_006f2360( unsigned char* to, unsigned int count, const unsigned char& value )
+{
+	unsigned char* first = to;
+	for( ; 0 < count; --count, ++to )
+		*to = value;
+	return first;
+}
+
 // Starts the sockets, the socket thread, the timer thread and, when asked to, a thread that polls.
 // FUNCTION: STARFLEETOP 0x006f23c0
 fn_006f23c0_object::fn_006f23c0_object( bool start, bool threaded, bool extended )
@@ -257,6 +268,10 @@ fn_006f2630_object::fn_006f2630_object( int value )
 	: fn_006f2630_base( value )
 {
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7f3b1; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f26e0
+fn_0074d41f_Object g_00c7f3b1;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006f2700 is not defined in a unit yet.
 void fn_006f2700();

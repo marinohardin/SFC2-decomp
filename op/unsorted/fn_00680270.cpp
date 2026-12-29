@@ -13,21 +13,21 @@ extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 // MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980).
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message, ... );
 
-// MATCH-ONLY: the map's insert (0x006782d0) by its address: under its own name this unit emits a copy.
-struct fn_006782d0_access : public fn_006782d0_tree { _Pairib fn_006782d0( const value_type& _V ); };
-struct fn_006782d0_map : public fn_00675ec0_map
-{
-	int&	operator[]( const key_type& _Kv )
-	{
-		iterator _P = insertOne( value_type( _Kv, int() ) ).first;
-		return ( (*_P).second );
-	}
-	_Pairib	insertOne( const value_type& _X )
-	{
-		_Imp::_Pairib _Ans = ( (fn_006782d0_access *)this )->fn_006782d0( _X );
-		return ( _Pairib( _Ans.first, _Ans.second ) );
-	}
-};
+#include "unsorted/fn_006782d0_map.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern std::map<char, long> g_00c692d8;
 

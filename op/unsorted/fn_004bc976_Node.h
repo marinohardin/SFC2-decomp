@@ -15,6 +15,9 @@ public:
 	virtual bool vfunction3();
 	virtual const char *vfunction4();
 
+	// Puts the node on the list that starts at *head.
+	void fn_0040c78e(fn_004bc976_Node **head);
+
 	// Takes the node off the list that starts at *head.
 	void fn_0040c79c(fn_004bc976_Node **head);
 

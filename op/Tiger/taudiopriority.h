@@ -161,6 +161,12 @@ class tClassTrackingInfo
 class tAudioPriorityManagerPart : public tPart
 {
 	public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+#endif
+					tAudioPriorityManagerPart	( void );
 		// HYPOTHESIS: written, not implicit: 0x00435a05 stores the class's vftable.
 		virtual		~tAudioPriorityManagerPart	( void );
 		virtual		iTruth	mIsReady	( void );

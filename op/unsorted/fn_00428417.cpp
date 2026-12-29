@@ -342,11 +342,10 @@ int fn_004288d1_Object::fn_00428bda( int aID, int aTargetID )
 	return *(int *)&g_008f5280[((fn_005249c5_List *)field_20dc)->fn_005249c5( aID, aTargetID )][2];
 }
 
-// MATCH-ONLY: the whole argument slot is passed on; a plain tAngle would be sign-extended.
 // FUNCTION: STARFLEETOP 0x00428bf7
 int fn_004288d1_Object::fn_00428bf7( tAngle aDirection )
 {
-	return *(int *)&g_008f5280[((fn_00524986_RangeList *)field_20dc)->fn_00524986( *(unsigned int *)&aDirection )][2];
+	return *(int *)&g_008f5280[((fn_00524986_RangeList *)field_20dc)->fn_00524986( aDirection )][2];
 }
 
 #include "unsorted/fn_00428cb5_owner.h"

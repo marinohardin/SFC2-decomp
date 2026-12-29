@@ -46,6 +46,10 @@ void fn_0049ca78()
 	g_00917aa0 = 1;
 }
 
+// HYPOTHESIS: the object is unnamed; its class is read from the vftable it stores.
+// FUNCTION: STARFLEETOP 0x0049cadc
+tLyranRedicle g_00917928;
+
 // FUNCTION: STARFLEETOP 0x0049cb08
 void tLyranRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 {

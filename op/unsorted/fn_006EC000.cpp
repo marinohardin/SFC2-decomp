@@ -308,6 +308,10 @@ void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a global at 0x00c7f388; its name is not known.
+// FUNCTION: STARFLEETOP 0x006ece30
+WONAPI::BigInteger g_00c7f388 = 0;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006ece50 is not defined in a unit yet.
 void fn_006ece50();
 
@@ -316,6 +320,10 @@ void fn_006ece40()
 {
 	atexit(fn_006ece50);
 }
+
+// HYPOTHESIS: a global at 0x00c7f368; its name is not known.
+// FUNCTION: STARFLEETOP 0x006ece80
+WONAPI::BigInteger g_00c7f368 = 1;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006ecea0 is not defined in a unit yet.
 void fn_006ecea0();

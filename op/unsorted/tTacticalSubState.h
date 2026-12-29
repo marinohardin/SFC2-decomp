@@ -12,11 +12,14 @@
 // takes the object off the list at 0x0091a1e0 (fn_0040c79c).
 extern int g_0091a1e0;
 
-// HYPOTHESIS: no member is declared; the class recovery's estimate of 8 bytes is not confirmed
-// by any function, and tStandardTacticalSubState's exact destructor needs none.
+// HYPOTHESIS: the constructor puts the object on the list at 0x0091a1e0 (fn_0040c78e, 0x00499165).
 class tTacticalSubState : public tSState
 {
 public:
+	tTacticalSubState()
+	{
+		((fn_004bc976_Node *)this)->fn_0040c78e((fn_004bc976_Node **)&g_0091a1e0);
+	}
 	virtual ~tTacticalSubState();
 };
 
@@ -27,6 +30,6 @@ inline tTacticalSubState::~tTacticalSubState()
 	((fn_004bc976_Node *)this)->fn_0040c79c((fn_004bc976_Node **)&g_0091a1e0);
 }
 
-typedef char tTacticalSubState_size_is_0x4[sizeof(tTacticalSubState) == 0x4 ? 1 : -1];
+typedef char tTacticalSubState_size_is_0x8[sizeof(tTacticalSubState) == 0x8 ? 1 : -1];
 
 #endif	// tTacticalSubState_h
