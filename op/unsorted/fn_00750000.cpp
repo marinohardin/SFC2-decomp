@@ -16,6 +16,7 @@
 
 
 
+
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
 
 // FUNCTION: STARFLEETOP 0x0075065b
@@ -91,3 +92,36 @@ template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
 		? std::char_traits<wchar_t>::to_int_type( *_Pninc() = ch )
 		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
 }
+
+// FUNCTION: STARFLEETOP 0x00750edb
+template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
+{
+	char* p = buffer;
+	*p++ = '%';
+	if ( flags & std::ios_base::showpos )
+		*p++ = '+';
+	if ( flags & std::ios_base::showpoint )
+		*p++ = '#';
+	*p++ = '.';
+	*p++ = '*';
+	if ( length )
+		*p++ = length;
+	flags &= std::ios_base::floatfield;
+	*p++ = flags == std::ios_base::fixed ? 'f' : flags == std::ios_base::scientific ? 'e' : 'g';
+	*p = 0;
+	return buffer;
+}
+
+// MATCH-ONLY: Access the protected numeric helper without instantiating
+// unrelated overloads that emit a second wide string append at 0x0055d1cb.
+struct dc_WideNumberOutput : std::num_put<wchar_t, fn_0075076e_Iter>
+{
+	static void emitFormat( char* buffer );
+};
+
+#pragma inline_depth( 0 )
+void dc_WideNumberOutput::emitFormat( char* buffer )
+{
+	_Ffmt( buffer, 0, 0 );
+}
+#pragma inline_depth()
