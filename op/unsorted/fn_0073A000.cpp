@@ -20,6 +20,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -111,6 +112,21 @@ char* fn_0073a6a6( const char* src )
 			return strcpy( dst, src );
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a8f4
+void fn_0073a8f4()
+{
+	if ( g_0088e908 )
+		g_0088e908();
+
+	fn_0073c023_Data* data = fn_0073c023();
+	if ( !data )
+		_amsg_exit( 16 );
+	if ( data->field_04 != INVALID_HANDLE_VALUE )
+		CloseHandle( data->field_04 );
+	fn_0073c08a( data );
+	ExitThread( 0 );
 }
 
 // FUNCTION: STARFLEETOP 0x0073a9db
