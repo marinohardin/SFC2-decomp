@@ -116,3 +116,28 @@ def test_main_refuses_a_build_of_another_tree(base, tmp_path, monkeypatch, capsy
     monkeypatch.setattr(paths, 'SRC_ROOT', str(tmp_path / 'op'))     # no symbols.id: not current
     assert renames.main(['--base', base]) == 1
     assert 'not made from the current source tree' in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('old, new, allowed', [
+    ('?fn_00401010@@YAXXZ', '?dc_HoldFire@@YAXXZ', True),
+    ('?FUN_00401010@@YAXXZ', '?dc_HoldFire@@YAXXZ', True),
+    ('?fn_00401010@tShip@@QAEXXZ', '?dc_HoldFire@tShip@@QAEXXZ', True),
+    ('?dc_HoldFire@@YAXXZ', '?dc_CeaseFire@@YAXXZ', True),         # a better name
+    ('?dc_HoldFire@@YAXXZ', '?fn_00401010@@YAXXZ', True),          # taken back
+    ('?fn_00401020@@YAXXZ', '?dc_HoldFire@@YAXXZ', False),         # another function's address
+    ('?Hold@tShip@@UAEXXZ', '?dc_HoldFire@tShip@@UAEXXZ', False),  # the original name is known
+    ('?dc_HoldFire@@YAXXZ', '?HoldFire@@YAXXZ', False),            # evidence needs its row
+    ('?fn_00401010@@YAXXZ', '?dc_HoldFire@@YAHXZ', False),         # the signature changed
+    ('?fn_00401010@tShip@@QAEXXZ', '?dc_HoldFire@tHull@@QAEXXZ', False),   # the class changed
+    ('?fn_00401010@@YAXXZ', '?dc_g_hold@@YAXXZ', False),           # a global's form
+    ('?fn_00401010@@YAXXZ', '?HoldFire@@YAXXZ', False),            # invented, and not marked as ours
+])
+def test_only_this_projects_own_name_for_an_unnamed_function_needs_no_row(old, new, allowed):
+    assert renames.own_name(B, old, new) is allowed
+
+
+def test_an_own_name_passes_the_guard_except_on_a_lane(base, monkeypatch):
+    old, new = '?fn_00401010@@YAXXZ', '?dc_HoldFire@@YAXXZ'
+    monkeypatch.setattr(renames, 'base_symbols', lambda *a: {B: old})
+    assert renames.findings({B: new}, base, on_lane=False) == []
+    assert renames.findings({B: new}, base, on_lane=True) == [(B, old, new)]

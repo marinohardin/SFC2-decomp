@@ -737,7 +737,7 @@ A session must use the original's class names (the symbol table, `tools/symbols.
 not invent a placeholder class. Check 6 compares the tree's `class`/`struct`/`union` declarations
 in `op/` with the base (`HARNESS_STANDIN_BASE`, else the merge base of `HEAD` and `origin/develop`,
 else `develop`; names are compared as sets, so a moved or renamed file is not new) and refuses
-each new name that is a placeholder (`fn_<8 hex>_<Word>`, `c_<...>`, `<name>_<8 hex>` such as
+each new name that is a placeholder (`fn_<8 hex>_<Word>`, `c_<...>`, `dc_<...>`, `<name>_<8 hex>` such as
 `tObject_00410fd4` and `tVtbl_00410fd4`) or a `t`+capital class name that no row of the symbol
 table, no SDK library match and no Ghidra export mentions. Free `fn_<8 hex>` function names for an
 unclaimed callee are not looked at, and stand-ins already in the base are tolerated debt. On
@@ -822,7 +822,10 @@ A difference is an `ERROR` naming the address and both symbols, and the run fail
 checks (step 1) and a layout pass both see it. No compile of its own; an address the build gave no
 symbol, a function not exact at the base, or no base is not an error. After a build,
 `python3 -m harness.lib.renames [--base REF]` repeats the comparison from `<build>/symbols.tsv`.
-A deliberate, evidenced rename goes in `analysis/results/rename_baseline.tsv` (`HARNESS_RENAME_BASELINE`;
+Giving a function that has only its address name this project's own name needs no row
+(`?fn_0049f46c@...` to `?dc_<Name>@...` at 0x0049f46c, class and signature unchanged; `docs/CONVENTIONS.md`
+§3.1), except on a lane, where the guard still fails it: other lanes call the function by the old name.
+Any other deliberate, evidenced rename goes in `analysis/results/rename_baseline.tsv` (`HARNESS_RENAME_BASELINE`;
 `address`, base symbol and new symbol, tab-separated, all three must match) in the integrator's own
 pull request. A function session can neither set the variable (the guard refuses environment
 assignments) nor edit the file (`analysis/` is protected).

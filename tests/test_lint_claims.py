@@ -306,6 +306,64 @@ def test_the_named_library_header_passes_at_the_root_only(tmp_path, capsys):
                    "op/map:1: non-source: not a source, header, README.md or one of op/'s tables"]
 
 
+# --- own-name --------------------------------------------------------------------------------
+
+OWN = """extern tTestShip *dc_g_ship;	// 0x00917cdc
+// FUNCTION: STARFLEETOP 0x00401000
+tTestShip *dc_GetShip()
+{
+	return dc_g_ship;
+}
+"""
+
+
+def own_breaks(tmp_path, capsys, files):
+    rc, out = run(make_repo(tmp_path, files), capsys)
+    assert rc == (1 if out else 0)
+    return out
+
+
+def test_own_names_that_keep_their_addresses_pass(tmp_path, capsys):
+    assert own_breaks(tmp_path, capsys, {
+        'a.cpp': OWN,
+        'b.cpp': 'tTestShip *dc_g_ship = 0;	// 0x00917cdc\n'
+                 'tTestShip *dc_GetShip();\n'
+                 'void dc_Later();	// 0x00402000\n'
+                 'void f()\n{\n\tdc_GetShip();\n\tdc_Later();\n}\n'}) == []
+
+
+def test_an_own_global_without_its_address_is_a_break(tmp_path, capsys):
+    assert own_breaks(tmp_path, capsys, {'a.cpp': 'extern int dc_g_count;\n'}) == [
+        'op/a.cpp:1: own-name: dc_g_count is declared without its address: end the line with '
+        '`// 0x<address>`']
+
+
+def test_an_own_name_stands_for_one_address(tmp_path, capsys):
+    assert own_breaks(tmp_path, capsys, {
+        'a.cpp': OWN,
+        'b.cpp': 'extern tTestShip *dc_g_ship;	// 0x00917ce0\n'
+                 'extern tTestShip *dc_g_vessel;	// 0x00917cdc\n'
+                 '// FUNCTION: STARFLEETOP 0x00402000\n'
+                 'int dc_GetShip( int which )\n{\n\treturn which;\n}\n'}) == [
+        'op/b.cpp:1: own-name: dc_g_ship is 0x00917cdc elsewhere: one name, one address',
+        'op/b.cpp:2: own-name: 0x00917cdc is already named dc_g_ship',
+        'op/b.cpp:4: own-name: dc_GetShip is already the name of 0x00401000: one name, one address']
+
+
+def test_an_own_function_nobody_claims_is_a_break(tmp_path, capsys):
+    assert own_breaks(tmp_path, capsys, {'a.cpp': 'void f()\n{\n\tdc_Later();\n}\n'}) == [
+        'op/a.cpp:3: own-name: dc_Later has no claimed definition and no address on any line that '
+        'declares it: its address is lost']
+
+
+def test_an_old_name_left_beside_the_own_name_is_a_break(tmp_path, capsys):
+    assert own_breaks(tmp_path, capsys, {
+        'a.cpp': OWN,
+        'b.cpp': '// was fn_00401000\nextern tTestShip *g_00917cdc;\ntTestShip *fn_00401000();\n'}) == [
+        'op/b.cpp:2: own-name: g_00917cdc is named dc_g_ship now: rename every use',
+        'op/b.cpp:3: own-name: fn_00401000 is named dc_GetShip now: rename every use']
+
+
 # --- the baseline ----------------------------------------------------------------------------
 
 def test_a_break_in_the_baseline_passes_and_a_new_one_still_fails(tmp_path, capsys):

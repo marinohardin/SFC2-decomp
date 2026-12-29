@@ -84,7 +84,12 @@ them rather than searching for the same things again.
 
 - Write the code the original programmers would have written: the class layouts, names and
   idioms of the surrounding source. Use names from the exe or the SDK headers
-  (`{{SDK_HEADERS}}`); otherwise keep `fn_<address>` style names. Do not invent names.
+  (`{{SDK_HEADERS}}`) as they are. Otherwise, only when the code proves what the function you are
+  writing does, name it `dc_<Name>` (docs/CONVENTIONS.md §3.1); in any doubt keep `fn_<address>`:
+  no guesses. Do not rename anything other files already use; put `NAME: <old> <new> <why>` in your
+  last message instead. A global you name keeps its address on every declaration
+  (`extern int dc_g_count;	// 0x00917cdc`). Give locals and parameters readable names, neutral ones
+  (`value`, `count`) where the purpose is unclear. Spend no extra attempt on names.
 - Declare no placeholder class (`fn_<address>_<Word>`, `c_<...>`, `tObject_<address>`, or a `t...`
   name the symbol table lacks): look the address or vtable up with `tools/symbols.py` and use the
   real class. If its header is outside your file list, write `HEADER REQUEST: <class> <why>` in
