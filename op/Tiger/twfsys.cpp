@@ -599,6 +599,109 @@ bool WinFileOpenDlg(tString &fileName, tString &ext, tString &dirName)
     return true;
 }
 
+bool fn_00630a00(tString &fileName, tString &ext, tString &dirName);
+
+// HYPOTHESIS: the wide counterpart of fn_00630a00 (STARFLEETOP 0x00630a00), as mFileSaveDialog has it
+// expanded inline; its name is not recovered. The narrow dialog runs where the system has no wide one.
+inline bool fn_00630530_WideFileSaveDlg(tString &fileName, tString &ext, tString &dirName)
+{
+    tString filter;
+
+    if (ext.mStrLen())
+    {
+        filter = "*.";
+        filter += ext;
+        filter += (iBasicStringElement)0;
+        filter += (iBasicStringElement)0;
+    }
+
+    WCHAR fileBuf[MAX_PATH];
+    if (fileName.mStrLen())
+    {
+        tString full(fileName);
+        if (ext.mStrLen())
+        {
+            full += ".";
+            full += ext;
+        }
+        full.mCopyWideStr(fileBuf, MAX_PATH);
+    }
+    else
+        fileBuf[0] = 0;
+
+    WCHAR *initialDir = NULL;
+    WCHAR dirBuf[MAX_PATH];
+    if (dirName.mStrLen())
+        initialDir = gCopyWideStr(dirName, dirBuf);
+
+    OPENFILENAMEW ofn;
+    WCHAR filterBuf[MAX_PATH];
+    WCHAR extBuf[MAX_PATH];
+
+    ofn.lStructSize = sizeof(OPENFILENAMEW);
+    ofn.hwndOwner = NULL;
+    ofn.hInstance = NULL;
+    ofn.lpstrFilter = gCopyWideStr(filter, filterBuf);
+    ofn.lpstrCustomFilter = NULL;
+    ofn.nFilterIndex = 1;
+    ofn.lpstrFile = fileBuf;
+    ofn.nMaxFile = MAX_PATH;
+    ofn.lpstrFileTitle = NULL;
+    ofn.lpstrInitialDir = initialDir;
+    ofn.lpstrTitle = NULL;
+    ofn.Flags = OFN_OVERWRITEPROMPT | OFN_HIDEREADONLY;
+    ofn.nFileOffset = 0;
+    ofn.nFileExtension = 0;
+    ofn.lpstrDefExt = gCopyWideStr(ext, extBuf);
+    ofn.lCustData = 0;
+    ofn.lpfnHook = NULL;
+
+    if (!GetSaveFileNameW(&ofn))
+    {
+        if (GetLastError() == ERROR_CALL_NOT_IMPLEMENTED)
+            return fn_00630a00(fileName, ext, dirName);
+        DWORD err = CommDlgExtendedError();
+        if (err == 0)
+            return false;
+        if (err == CDERR_INITIALIZATION)
+            return fn_00630a00(fileName, ext, dirName);
+        throw "Error in OS File Open";
+    }
+    fileName = fileBuf;
+    return true;
+}
+
+// MATCH-ONLY: the path's assignment again, as fn_0062fab0_assign has it, but by tDirIterator's name,
+// which the original folds into the same body (STARFLEETOP 0x00636080). mFileOpenDialog has made VC6
+// compile tDir's by now, so a call to that one is known not to throw and stores no unwind states.
+inline void fn_00630530_assign8( tDirIterator &cookie, const tDirIterator &other )	{ cookie = other; }
+inline void fn_00630530_assign7( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign8( cookie, other ); }
+inline void fn_00630530_assign6( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign7( cookie, other ); }
+inline void fn_00630530_assign5( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign6( cookie, other ); }
+inline void fn_00630530_assign4( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign5( cookie, other ); }
+inline void fn_00630530_assign3( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign4( cookie, other ); }
+inline void fn_00630530_assign2( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign3( cookie, other ); }
+inline void fn_00630530_assign( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign2( cookie, other ); }
+
+// The same as mFileOpenDialog (STARFLEETOP 0x0062fab0), over the save dialog.
+// MATCH-ONLY: fn_0062e1c0_budget, for the reason given there.
+// FUNCTION: STARFLEETOP 0x00630530
+tPath twFileSystemPart::mFileSaveDialog(tSession session, tString &prompt, tString &filter, tDir dir)
+{
+    tPath path;
+    tString fileName(prompt);
+    tString dirName;
+
+    if (dir.mValid())
+        dirName = BindPart(tFSCookiePart)->fFSCookies.fDirCookies.fn_0062e7c0_mResolve(dir).f_8c;
+    if (fn_00630530_WideFileSaveDlg(fileName, filter, dirName))
+        fn_00630530_assign((tDirIterator &)path, (const tDirIterator &)WinParsePath(session, fileName));
+    WinResetCWD();
+    fn_0062e1c0_budget((const int *)&path); fn_0062e1c0_budget((const int *)&path);
+    fn_0062e1c0_budget((const int *)&path); fn_0062e1c0_budget((const int *)&path);
+    return path;
+}
+
 // HYPOTHESIS: the save-dialog counterpart of WinFileOpenDlg; no name evidence yet.
 // FUNCTION: STARFLEETOP 0x00630a00
 bool fn_00630a00(tString &fileName, tString &ext, tString &dirName)
