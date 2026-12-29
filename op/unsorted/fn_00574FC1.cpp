@@ -6,7 +6,7 @@
 
 // The class is in the header; empty lines keep the line numbers.
 #include "unsorted/fn_00574fc1_owner.h"
-
+#include "unsorted/tDataBaseHandler.h"
 
 
 
@@ -23,21 +23,12 @@ void fn_00574fc1_owner::fn_00574fc1()
 class fn_00574fdf_object
 {
 public:
-	fn_00574fdf_object(void* arg, class fn_00574fdf_owner* owner);
+	fn_00574fdf_object(void* arg, tDataBaseHandler* owner);
 	char m_pad[0x4c];
 };
 
-class fn_00574fdf_owner
-{
-public:
-	void fn_00574fdf(fn_00574fdf_object** out);
-
-	char	pad00[0xd0];
-	void	*m_d0;
-};
-
 // FUNCTION: STARFLEETOP 0x00574fdf
-void fn_00574fdf_owner::fn_00574fdf(fn_00574fdf_object** out)
+void tDataBaseHandler::fn_00574fdf(fn_00574fdf_object** out)
 {
-	*out = new fn_00574fdf_object(m_d0, this);
+	*out = new fn_00574fdf_object(field_d0, this);
 }
