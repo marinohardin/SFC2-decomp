@@ -20,6 +20,9 @@ namespace std { typedef basic_string<unsigned short> wstring; }
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_006eedf0_owner.h"
 #include "unsorted/fn_006ef570_block.h"
+#include "unsorted/fn_006f0280_object.h"
+#include "unsorted/fn_006f0760_object.h"
+#include "unsorted/fn_006d43f0_object.h"
 
 int fn_006e4fe0( int a1 );	// defined in unsorted/fn_006E4000.cpp
 
@@ -183,6 +186,55 @@ WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void
 	return reinterpret_cast< tObject_006e3240& >( buffer );
 }
 
+// Reads a number from the bytes of a digest, no longer than m_0xf8: what is over is shifted out.
+// FUNCTION: STARFLEETOP 0x006ef9c0
+bool fn_006eed00_Object::fn_006ef9c0( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	const WONAPI::BigInteger& order = m_0xf8;
+	if ( (unsigned int)( size * 8 ) < order.fn_006ed100() )
+	{
+		if ( !reader.fn_006f0520( size, value ) )
+			return false;
+	}
+	else
+	{
+		if ( !reader.fn_006f0520( order.fn_006ea9e0(), value ) )
+			return false;
+		value.fn_006ed020( value.fn_006ed3c0( order.fn_006ea9e0() * 8 - order.fn_006ed100() + 1 ) );
+	}
+	return true;
+}
+
+// Verifies the signature of a block of bytes: two numbers, each as long as m_0xf8, of its MD5 digest.
+// HYPOTHESIS: this class and fn_006eed00_Object are one class under two names, as above.
+// FUNCTION: STARFLEETOP 0x006efb00
+bool fn_006efb00_object::fn_006efb00( char* begin, unsigned int used, char* current, unsigned int left )
+{
+	fn_006eed00_Object* self = reinterpret_cast< fn_006eed00_Object* >( this );
+	if ( !reinterpret_cast< fn_006eee00_owner* >( this )->fn_006eee00() )
+		return false;
+
+	if ( left != self->m_0xf8.fn_006ea9e0() * 2 )
+		return false;
+
+	fn_006f0760_object digest;
+	digest.fn_006f0bf0( begin, used );
+	std::basic_string<char> hash = digest.fn_006f07e0();
+	WONAPI::BigInteger value;
+	if ( !self->fn_006ef9c0( reinterpret_cast< const std::basic_string<unsigned char>& >( hash ), value ) )
+		return false;
+
+	std::basic_string<char> first( std::basic_string<char>::_assignInside, self->m_0xf8.fn_006ea9e0(), 0 );
+	std::basic_string<char> second( self->m_0xf8.fn_006ea9e0(), 0 );
+	first._AssignCopy( current, first.size() );
+	second._AssignCopyEos( current + first.size(), second.size() );
+	WONAPI::BigInteger r( reinterpret_cast< const fn_006eaa30_string& >( first ) );
+	WONAPI::BigInteger s( reinterpret_cast< const fn_006eaa30_string& >( second ) );
+	return self->fn_006f00d0( value, r, s );
+}
+
 // Encrypts a number with a random exponent that has no factor in common with m_0xd8 - 1; the
 // result is a pair of numbers.
 // FUNCTION: STARFLEETOP 0x006efe20
@@ -224,3 +276,134 @@ bool fn_006eed00_Object::fn_006efff0( const WONAPI::BigInteger& first, const WON
 		return false;
 	}
 }
+// TEMP-BEGIN
+struct VV : fn_006eed00_Object
+{
+	bool va( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
+	bool vb( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
+	bool vc( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
+	bool vd( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
+	bool ve( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
+	bool w1( char* begin, unsigned int used, char* current, unsigned int left );
+	bool w2( char* begin, unsigned int used, char* current, unsigned int left );
+	bool w3( char* begin, unsigned int used, char* current, unsigned int left );
+};
+#define TAIL( Q, S ) \
+	if ( (unsigned int)( S * 8 ) < Q.fn_006ed100() ) \
+	{ \
+		if ( !reader.fn_006f0520( S, value ) ) \
+			return false; \
+	} \
+	else \
+	{ \
+		if ( !reader.fn_006f0520( Q.fn_006ea9e0(), value ) ) \
+			return false; \
+		value.fn_006ed020( value.fn_006ed3c0( Q.fn_006ea9e0() * 8 - Q.fn_006ed100() + 1 ) ); \
+	} \
+	return true;
+bool VV::va( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	unsigned int size = data.size();
+	TAIL( m_0xf8, size )
+}
+bool VV::vb( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
+{
+	const WONAPI::BigInteger& order = m_0xf8;
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	TAIL( order, size )
+}
+bool VV::vc( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	if ( (unsigned int)( size * 8 ) < m_0xf8.fn_006ed100() )
+	{
+		if ( reader.fn_006f0520( size, value ) )
+			return true;
+	}
+	else if ( reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
+	{
+		short shift = m_0xf8.fn_006ea9e0() * 8 - m_0xf8.fn_006ed100() + 1;
+		value.fn_006ed020( value.fn_006ed3c0( shift ) );
+		return true;
+	}
+	return false;
+}
+inline bool vread( fn_006f0280_object& reader, int size, const WONAPI::BigInteger& order, WONAPI::BigInteger& value )
+{
+	TAIL( order, size )
+}
+bool VV::vd( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	if ( !vread( reader, data.size(), m_0xf8, value ) )
+		return false;
+	return true;
+}
+bool VV::ve( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value )
+{
+	fn_006f0280_object reader( data.c_str(), data.size(), false );
+	int size = data.size();
+	if ( (unsigned int)( size * 8 ) < m_0xf8.fn_006ed100() )
+	{
+		if ( !reader.fn_006f0520( size, value ) )
+			return false;
+	}
+	else
+	{
+		if ( !reader.fn_006f0520( m_0xf8.fn_006ea9e0(), value ) )
+			return false;
+		int bits = m_0xf8.fn_006ea9e0() * 8;
+		bits -= m_0xf8.fn_006ed100();
+		value.fn_006ed020( value.fn_006ed3c0( bits + 1 ) );
+	}
+	return true;
+}
+#define HEAD( T ) \
+	fn_006eed00_Object* self = this; \
+	if ( !reinterpret_cast< fn_006eee00_owner* >( this )->fn_006eee00() ) \
+		return false; \
+	if ( left != self->m_0xf8.fn_006ea9e0() * 2 ) \
+		return false; \
+	fn_006f0760_object digest; \
+	digest.fn_006f0bf0( begin, used ); \
+	std::basic_string<char> hash = digest.fn_006f07e0(); \
+	WONAPI::BigInteger value; \
+	if ( !self->fn_006ef9c0( reinterpret_cast< const std::basic_string<unsigned char>& >( hash ), value ) ) \
+		return false; \
+	std::basic_string<char> first( (std::basic_string<char>::T*)0, self->m_0xf8.fn_006ea9e0(), 0 ); \
+	std::basic_string<char> second( self->m_0xf8.fn_006ea9e0(), 0 ); \
+	first._AssignCopy( current, first.size() ); \
+	second._AssignCopyEos( current + first.size(), second.size() );
+inline bool wver( fn_006eed00_Object* self, const WONAPI::BigInteger& value, const std::basic_string<char>& first, const std::basic_string<char>& second )
+{
+	WONAPI::BigInteger r( reinterpret_cast< const fn_006eaa30_string& >( first ) );
+	WONAPI::BigInteger s( reinterpret_cast< const fn_006eaa30_string& >( second ) );
+	return self->fn_006f00d0( value, r, s );
+}
+bool VV::w1( char* begin, unsigned int used, char* current, unsigned int left )
+{
+	HEAD( _T1 )
+	return wver( self, value, first, second );
+}
+bool VV::w2( char* begin, unsigned int used, char* current, unsigned int left )
+{
+	HEAD( _T2 )
+	bool ok;
+	{
+		WONAPI::BigInteger a( reinterpret_cast< const fn_006eaa30_string& >( first ) );
+		WONAPI::BigInteger b( reinterpret_cast< const fn_006eaa30_string& >( second ) );
+		ok = self->fn_006f00d0( value, a, b );
+	}
+	return ok;
+}
+bool VV::w3( char* begin, unsigned int used, char* current, unsigned int left )
+{
+	HEAD( _T3 )
+	WONAPI::BigInteger y( reinterpret_cast< const fn_006eaa30_string& >( first ) );
+	WONAPI::BigInteger x( reinterpret_cast< const fn_006eaa30_string& >( second ) );
+	return self->fn_006f00d0( value, y, x );
+}
+// TEMP-END
