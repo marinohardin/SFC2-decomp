@@ -1496,8 +1496,7 @@ unsorted/nStoredProcedureArguments__tGetStartLocationRequest__tGetStartLocationR
 unsorted/fn_0054BC22.cpp	0x0054bc22	0x0054bc22	1	page	game-release	
 unsorted/nStoredProcedureArguments__tGetStartLocationRequest.cpp	0x0054bc3d	0x0054bcc5	4	class	game-release	
 unsorted/nStoredProcedureArguments__tLogonInformationRequest.cpp	0x0054bcf1	0x0054bd42	5	class	game-release	
-Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.cpp	0x0054bd73	0x0054c4e3	16	assert-path	game-release	
-unsorted/nStoredProcedureArguments__tMetaMapDataRequest.cpp	0x0054c544	0x0054c61e	6	class	game-release	
+Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.cpp	0x0054bd73	0x0054c61e	22	assert-path	game-release	
 unsorted/fn_0054C000.cpp	0x0054c645	0x0054ca35	8	page	game-release	
 unsorted/nStoredProcedureArguments__tMetaMapDataRequest__tResponse__tClientHex.cpp	0x0054ca62	0x0054ca62	1	class	game-release	
 unsorted/fn_0054CACB.cpp	0x0054cacb	0x0054cb8b	2	page	game-release	

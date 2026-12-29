@@ -2293,7 +2293,6 @@
   "unsorted/nStoredProcedureArguments__tKillShipsRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tKillShipsRequest__tKillShipsResponse.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tLogonInformationRequest.cpp": {"profile": "game-release"},
-  "unsorted/nStoredProcedureArguments__tMetaMapDataRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tMetaMapDataRequest__tResponse__tClientHex.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tMetaMapDescRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tMetaMapDescRequest__tResponse.cpp": {"profile": "game-release"},
