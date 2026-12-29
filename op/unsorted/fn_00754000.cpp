@@ -28,3 +28,20 @@ template<> inline std::time_get<char, std::istreambuf_iterator<char, std::char_t
 
 // MATCH-ONLY: emit the ordinary time_get destructor at 0x00754e9e in this unit.
 template class std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >;
+
+// HYPOTHESIS: both moneypunct variants share the base table at 0x007bd958.
+// FUNCTION: STARFLEETOP 0x00754efc
+template<> inline std::_Mpunct<char>::~_Mpunct()
+{
+	delete[] _Mgr;
+	delete[] _Mcs;
+	delete[] _Mps;
+	delete[] _Mns;
+}
+
+// MATCH-ONLY: emit only the destructor. fn_00756000.cpp owns _Makpat.
+void fn_emit_00754efc(std::_Mpunct<char>* facet)
+{
+	typedef std::_Mpunct<char> tFacet;
+	facet->tFacet::~tFacet();
+}
