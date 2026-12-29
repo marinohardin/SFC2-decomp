@@ -412,18 +412,18 @@ inline bool fn_0062fab0_WideFileOpenDlg(tString &fileName, tString &ext, tString
 
 // MATCH-ONLY: the path's assignment, a call in the original to the body all the cookies' assignments
 // share (STARFLEETOP 0x00636080), which the compiler does past its eight levels of inline expansion.
-// It goes by tDir's name: a call to tCookie's own would tell VC6 before twIORequestQueue::mAdd
+// It goes by tPathIterator's name, which no other object defines: a call to tCookie's own would tell VC6 before twIORequestQueue::mAdd
 // (STARFLEETOP 0x00634810) that it cannot throw, and tVolume's is known not to throw already, where
 // the original stores the unwind state of the path returned. A throw that is never reached in
 // tCookie's or tSession's assignment cures the first, but changes mGetAppPath (STARFLEETOP 0x0062e9f0).
-inline void fn_0062fab0_assign8( tDir &cookie, const tDir &other )	{ cookie = other; }
-inline void fn_0062fab0_assign7( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign8( cookie, other ); }
-inline void fn_0062fab0_assign6( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign7( cookie, other ); }
-inline void fn_0062fab0_assign5( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign6( cookie, other ); }
-inline void fn_0062fab0_assign4( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign5( cookie, other ); }
-inline void fn_0062fab0_assign3( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign4( cookie, other ); }
-inline void fn_0062fab0_assign2( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign3( cookie, other ); }
-inline void fn_0062fab0_assign( tDir &cookie, const tDir &other )	{ fn_0062fab0_assign2( cookie, other ); }
+inline void fn_0062fab0_assign8( tPathIterator &cookie, const tPathIterator &other )	{ cookie = other; }
+inline void fn_0062fab0_assign7( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign8( cookie, other ); }
+inline void fn_0062fab0_assign6( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign7( cookie, other ); }
+inline void fn_0062fab0_assign5( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign6( cookie, other ); }
+inline void fn_0062fab0_assign4( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign5( cookie, other ); }
+inline void fn_0062fab0_assign3( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign4( cookie, other ); }
+inline void fn_0062fab0_assign2( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign3( cookie, other ); }
+inline void fn_0062fab0_assign( tPathIterator &cookie, const tPathIterator &other )	{ fn_0062fab0_assign2( cookie, other ); }
 
 // The dialog starts in the directory's full name (twDir +0x8c).
 // MATCH-ONLY: fn_0062e1c0_budget leaves no code; it takes a share of the inline budget, so that the
@@ -438,7 +438,7 @@ tPath twFileSystemPart::mFileOpenDialog(tSession session, tString &prompt, tStri
     if (dir.mValid())
         dirName = BindPart(tFSCookiePart)->fFSCookies.fDirCookies.fn_0062e7c0_mResolve(dir).f_8c;
     if (fn_0062fab0_WideFileOpenDlg(fileName, filter, dirName))
-        fn_0062fab0_assign((tDir &)path, (const tDir &)WinParsePath(session, fileName));
+        fn_0062fab0_assign((tPathIterator &)path, (const tPathIterator &)WinParsePath(session, fileName));
     WinResetCWD();
     fn_0062e1c0_budget((const int *)&path); fn_0062e1c0_budget((const int *)&path);
     fn_0062e1c0_budget((const int *)&path); fn_0062e1c0_budget((const int *)&path);
@@ -673,7 +673,7 @@ inline bool fn_00630530_WideFileSaveDlg(tString &fileName, tString &ext, tString
 
 // MATCH-ONLY: the path's assignment again, as fn_0062fab0_assign has it, but by tDirIterator's name,
 // which the original folds into the same body (STARFLEETOP 0x00636080). mFileOpenDialog has made VC6
-// compile tDir's by now, so a call to that one is known not to throw and stores no unwind states.
+// compile tPathIterator's by now, so a call to that one is known not to throw and stores no unwind states.
 inline void fn_00630530_assign8( tDirIterator &cookie, const tDirIterator &other )	{ cookie = other; }
 inline void fn_00630530_assign7( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign8( cookie, other ); }
 inline void fn_00630530_assign6( tDirIterator &cookie, const tDirIterator &other )	{ fn_00630530_assign7( cookie, other ); }
