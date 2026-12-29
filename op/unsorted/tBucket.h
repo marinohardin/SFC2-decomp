@@ -12,30 +12,30 @@ class tBucket
 public:
     tBucket();
     virtual ~tBucket();
-    tPoint fn_00698f60();
-    tPoint fn_00698fb0();
-    tPoint fn_00699000();
-    tPoint fn_00699050();
-    void fn_006990a0( tPoint* point );
-    void fn_00699160();
-    void fn_006991b0();
-    void fn_00699200();
-    void fn_00699240();
-    tPoint fn_00699290();
-    tPoint fn_00699320();
-    int fn_006993b0( int* remaining ); // HYPOTHESIS: one in/out count pointer and an integer result forwarded by 0x00699440.
-    int fn_00699440( int width, int height, int* remaining, tPoint* points );
-    int fn_006994b0( int count );
-    int fn_006994c0();
-    int fn_006994d0( unsigned int count );
-    int fn_006994f0( int mode );
-    int fn_00699530();
-    int fn_00699560(); // HYPOTHESIS: a status; tFader (0x00694790) fills the bucket unless it is 7.
-    int fn_00699570( unsigned int index );
-    int fn_006995b0( unsigned int index, tPoint point );
-    tPoint fn_006995e0( unsigned int index );
-    unsigned int fn_00699620();
-    void fn_00699630();
+    tPoint dc_GetNextPointByRows();
+    tPoint dc_GetNextPointByColumns();
+    tPoint dc_GetNextPointByRowsBackward();
+    tPoint dc_GetNextPointByColumnsBackward();
+    void dc_StartSpiral( tPoint* point );
+    void dc_StepSpiralRight();
+    void dc_StepSpiralDown();
+    void dc_StepSpiralLeft();
+    void dc_StepSpiralUp();
+    tPoint dc_GetNextPointInSpiral();
+    tPoint dc_GetNextPoint();
+    int dc_Fill( int* remaining ); // HYPOTHESIS: one in/out count pointer and an integer result forwarded by 0x00699440.
+    int dc_Initialize( int width, int height, int* remaining, tPoint* points );
+    int dc_SetPointCount( int count );
+    int dc_RemoveLastPoint();
+    int dc_SetCapacity( unsigned int count );
+    int dc_SetPointOrder( int order );
+    int dc_SetRandomPointOrder();
+    int dc_GetPointOrder(); // HYPOTHESIS: a status; tFader (0x00694790) fills the bucket unless it is 7.
+    int dc_ReplacePoint( unsigned int index );
+    int dc_SetPoint( unsigned int index, tPoint point );
+    tPoint dc_GetPoint( unsigned int index );
+    unsigned int dc_GetCapacity();
+    void dc_FreePoints();
 
 private:
     int field_04;

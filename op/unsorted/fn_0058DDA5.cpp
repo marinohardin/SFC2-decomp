@@ -116,43 +116,43 @@ inline void tOptex::Leave() throw()
 
 
 // FUNCTION: STARFLEETOP 0x0058dda5
-void fn_0058dda5_owner::fn_0058dda5( nAsyncShipProcedures::tTurnBreak** out )
+void fn_0058dda5_owner::dc_CreateTurnBreakProcedure( nAsyncShipProcedures::tTurnBreak** procedure )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tTurnBreak( this );
+	*procedure = new nAsyncShipProcedures::tTurnBreak( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058de0c
-void fn_0058dda5_owner::fn_0058de0c( nAsyncShipProcedures::tInitialize** out )
+void fn_0058dda5_owner::dc_CreateInitializeProcedure( nAsyncShipProcedures::tInitialize** procedure )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tInitialize( this );
+	*procedure = new nAsyncShipProcedures::tInitialize( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058de70
-void fn_0058dda5_owner::fn_0058de70( nAsyncShipProcedures::tCreateShips** out )
+void fn_0058dda5_owner::dc_CreateCreateShipsProcedure( nAsyncShipProcedures::tCreateShips** procedure )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tCreateShips( this );
+	*procedure = new nAsyncShipProcedures::tCreateShips( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058ded7
-void fn_0058dda5_owner::fn_0058ded7( nAsyncShipProcedures::tGetShips** out )
+void fn_0058dda5_owner::dc_CreateGetShipsProcedure( nAsyncShipProcedures::tGetShips** procedure )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tGetShips();
+	*procedure = new nAsyncShipProcedures::tGetShips();
 }
 
 // FUNCTION: STARFLEETOP 0x0058df36
-void fn_0058dda5_owner::fn_0058df36( nAsyncShipProcedures::tTradeInShip** out )
+void fn_0058dda5_owner::dc_CreateTradeInShipProcedure( nAsyncShipProcedures::tTradeInShip** procedure )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tTradeInShip( this );
+	*procedure = new nAsyncShipProcedures::tTradeInShip( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058df9d
-void fn_0058dda5_owner::fn_0058df9d( nAsyncShipProcedures::tGetSupplyDockInfo** out )
+void fn_0058dda5_owner::dc_CreateGetSupplyDockInfoProcedure( nAsyncShipProcedures::tGetSupplyDockInfo** procedure )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tGetSupplyDockInfo( this );
+	*procedure = new nAsyncShipProcedures::tGetSupplyDockInfo( this );
 }

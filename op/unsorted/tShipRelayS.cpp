@@ -134,12 +134,12 @@ void tShipRelayS::fn_slot4( void )
 {
 	tOptex::tGuard guard( &m_b8 );
 
-	fn_0071b620( 0, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::fn_0058de0c ) ) );
-	fn_0071b620( 1, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::fn_0058dda5 ) ) );
-	fn_0071b620( 2, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::fn_0058de70 ) ) );
-	fn_0071b620( 3, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::fn_0058ded7 ) ) );
-	fn_0071b620( 4, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::fn_0058df36 ) ) );
-	fn_0071b620( 5, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::fn_0058df9d ) ) );
+	fn_0071b620( 0, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::dc_CreateInitializeProcedure ) ) );
+	fn_0071b620( 1, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::dc_CreateTurnBreakProcedure ) ) );
+	fn_0071b620( 2, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::dc_CreateCreateShipsProcedure ) ) );
+	fn_0071b620( 3, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::dc_CreateGetShipsProcedure ) ) );
+	fn_0071b620( 4, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::dc_CreateTradeInShipProcedure ) ) );
+	fn_0071b620( 5, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058dda5_owner::dc_CreateGetSupplyDockInfoProcedure ) ) );
 	fn_0071b620( 6, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058e001_owner::fn_0058e001 ) ) );
 	fn_0071b620( 7, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058e001_owner::fn_0058e068 ) ) );
 	fn_0071b620( 8, new tMemberCallback<tShipRelayS,nSwitch::tAsyncProcedure**>( this, reinterpret_cast<void (tShipRelayS::*)( nSwitch::tAsyncProcedure** )>( &fn_0058e001_owner::fn_0058e0cf ) ) );

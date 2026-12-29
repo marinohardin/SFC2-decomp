@@ -176,14 +176,14 @@ int c_00c690d0_Object::fn_00674270( const std::vector< tVisObject * > &out, cons
 		field_530 = value;
 		field_480 = new tFader;
 		field_480->field_48 = 0x26fb;
-		( (tFader *)field_480 )->fn_00694650( (unsigned short *)( (tSurface *)field_484 )->field_60, rect.mWidth(), rect.mHeight() );
-		( (tFader *)field_480 )->fn_00694ed0( count );
-		( (tFader *)field_480 )->fn_00694e90( c );
-		( (tFader *)field_480 )->fn_00694eb0( d );
-		( (tFader *)field_480 )->fn_00694ff0( rect.left, rect.top );
+		( (tFader *)field_480 )->dc_SetPicture( (unsigned short *)( (tSurface *)field_484 )->field_60, rect.mWidth(), rect.mHeight() );
+		( (tFader *)field_480 )->dc_SetBucketSize( count );
+		( (tFader *)field_480 )->dc_SetStepCount( c );
+		( (tFader *)field_480 )->dc_SetDissolveTime( d );
+		( (tFader *)field_480 )->dc_SetPicturePosition( rect.left, rect.top );
 		field_47C = 1;
 		( (tObjBase *)this )->vfunction5( field_480 );
-		( (tFader *)field_480 )->fn_00694fb0( fn_00674fe0, 0, e, mode );
+		( (tFader *)field_480 )->dc_StartDissolveWithCallback( fn_00674fe0, 0, e, mode );
 		return 0;
 	}
 

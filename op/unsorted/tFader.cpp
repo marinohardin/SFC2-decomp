@@ -10,19 +10,19 @@ extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
-extern int g_00883e58;
-extern int g_00c69848;
-extern int g_00c6984c;
-extern int g_00c69850;	// HYPOTHESIS: the milliseconds left for the dissolve (0x00694c30)
-extern double g_00c69840;	// HYPOTHESIS: the clock's time at the last step, in microseconds
+extern int dc_g_faderStepCount;	// 0x00883e58
+extern int dc_g_faderSurfaceWidth;	// 0x00c69848
+extern int dc_g_faderSurfaceHeight;	// 0x00c6984c
+extern int dc_g_faderTimeLeft;	// 0x00c69850; HYPOTHESIS: the milliseconds left for the dissolve (0x00694c30)
+extern double dc_g_faderLastStepTime;	// 0x00c69840; HYPOTHESIS: the clock's time at the last step, in microseconds
 
 // The class is in unsorted/tFader.h.
 #include "unsorted/tFader.h"
 
 void *fn_00695150( int zero, int size );
-unsigned int fn_00698e90();
-void fn_00698eb0( unsigned int range );
-unsigned int fn_00698ee0();
+unsigned int dc_StepShiftRegister19();
+void dc_SetShiftRegisterRange( unsigned int range );
+unsigned int dc_StepShiftRegister();
 
 // FUNCTION: STARFLEETOP 0x006946e0
 tFader::tFader()
@@ -40,15 +40,15 @@ tFader::tFader()
 }
 
 // FUNCTION: STARFLEETOP 0x00694790
-int tFader::fn_00694790()
+int tFader::dc_InitializeBucket()
 {
 	if ( !field_6C )
 		return 3;
 
 	field_A0 = field_8C;
-	if ( field_A8.fn_00699560() != 7 )
+	if ( field_A8.dc_GetPointOrder() != 7 )
 	{
-		tPoint *points = (tPoint *)fn_00695150( 0, field_A8.fn_00699620() * sizeof( tPoint ) );
+		tPoint *points = (tPoint *)fn_00695150( 0, field_A8.dc_GetCapacity() * sizeof( tPoint ) );
 		if ( !points )
 		{
 			if ( !g_00c69414 )
@@ -61,7 +61,7 @@ int tFader::fn_00694790()
 		}
 
 		int remaining = field_A0;
-		int status = field_A8.fn_00699440( field_84, field_88, &remaining, points );
+		int status = field_A8.dc_Initialize( field_84, field_88, &remaining, points );
 		if ( status != 2 )
 		{
 			if ( !g_00c69414 )
@@ -78,14 +78,14 @@ int tFader::fn_00694790()
 }
 
 // FUNCTION: STARFLEETOP 0x00694880
-int tFader::fn_00694880()
+int tFader::dc_FinishOrInitializeBucket()
 {
 	// The bucket's accessor of +0x4 has the same bytes as the thread event's conversion (0x0070e520).
 	if ( !( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() && !field_A4 )
 		field_104 = true;
 	if ( field_A4 )
 	{
-		int status = fn_00694790();
+		int status = dc_InitializeBucket();
 		if ( status != 5 )
 			return status;
 	}
@@ -103,19 +103,19 @@ void tFader::fn_006948c0()
 			if ( area->left < area->right && area->top < area->bottom )
 				field_0C->vfunction32( area );
 		}
-		fn_00694880();
+		dc_FinishOrInitializeBucket();
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x00694910
-int tFader::fn_00694910( tPoint point, int *offset )
+int tFader::dc_GetSurfaceOffset( tPoint point, int *offset )
 {
 	if ( !field_100 )
-		fn_00694e00();
+		dc_ReadSurfaceInfo();
 
 	int x = field_90 + point.x;
 	int y = field_92 + point.y;
-	if ( x >= 0 && x < g_00c69848 && y >= 0 && y < g_00c6984c )
+	if ( x >= 0 && x < dc_g_faderSurfaceWidth && y >= 0 && y < dc_g_faderSurfaceHeight )
 	{
 		*offset = field_FC * y + x;
 		return 5;
@@ -124,40 +124,40 @@ int tFader::fn_00694910( tPoint point, int *offset )
 }
 
 // FUNCTION: STARFLEETOP 0x00694980
-int tFader::fn_00694980( tPoint point )
+int tFader::dc_CopyPixel( tPoint point )
 {
 	if ( point.y >= field_88 || point.x >= field_84 )
 		return 1;
 
 	unsigned short *pixel = field_9C + point.y * field_84 + point.x;
 	int offset;
-	if ( fn_00694910( point, &offset ) == 5 )
+	if ( dc_GetSurfaceOffset( point, &offset ) == 5 )
 		field_94[offset] = *pixel;
 	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x00694a00
-int tFader::fn_00694a00()
+int tFader::dc_DissolveByShiftRegister()
 {
-	int steps = g_00883e58;
-	field_A8.fn_006994b0( 1 );
-	fn_00698eb0( field_8C );
+	int steps = dc_g_faderStepCount;
+	field_A8.dc_SetPointCount( 1 );
+	dc_SetShiftRegisterRange( field_8C );
 	while ( steps-- > 0 )
 	{
-		unsigned int index = fn_00698ee0();
+		unsigned int index = dc_StepShiftRegister();
 		if ( (int)index < field_8C )
 		{
 			tPoint point;
 			point.x = index % field_84;
 			point.y = ( index - point.x ) / field_84;
-			int status = fn_00694980( point );
+			int status = dc_CopyPixel( point );
 			if ( status != 5 )
 				return status;
 			--field_A0;
 		}
 		if ( !field_A0 )
 		{
-			field_A8.fn_006994b0( 0 );
+			field_A8.dc_SetPointCount( 0 );
 			if ( field_60 )
 				field_60( field_64, field_68 );
 			break;
@@ -167,15 +167,15 @@ int tFader::fn_00694a00()
 }
 
 // FUNCTION: STARFLEETOP 0x00694ac0
-int tFader::fn_00694ac0()
+int tFader::dc_DissolveFromBucket()
 {
-	int steps = g_00883e58;
+	int steps = dc_g_faderStepCount;
 	while ( steps-- )
 	{
 		// The bucket's point count, through the same accessor as in 0x00694880.
 		if ( (int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() <= 0 )
 			break;
-		unsigned int random = fn_00698e90();
+		unsigned int random = dc_StepShiftRegister19();
 		int index = random % (unsigned int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle();
 		if ( index >= (int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() )
 		{
@@ -186,25 +186,25 @@ int tFader::fn_00694ac0()
 				g_00c693a0.mSay( message );
 			}
 			field_A0 = 0;
-			field_A8.fn_006994b0( 0 );
+			field_A8.dc_SetPointCount( 0 );
 			break;
 		}
 
 		tPoint point;
-		point = field_A8.fn_006995e0( index );
-		int status = fn_00694980( point );
+		point = field_A8.dc_GetPoint( index );
+		int status = dc_CopyPixel( point );
 		if ( status != 5 )
 			return status;
 		if ( field_A0 )
 		{
-			field_A8.fn_00699570( index );
+			field_A8.dc_ReplacePoint( index );
 			--field_A0;
 		}
 		else
 		{
-			field_A8.fn_006994c0();
-			tPoint last = field_A8.fn_006995e0( (unsigned int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() );
-			field_A8.fn_006995b0( index, last );
+			field_A8.dc_RemoveLastPoint();
+			tPoint last = field_A8.dc_GetPoint( (unsigned int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() );
+			field_A8.dc_SetPoint( index, last );
 			if ( !( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() )
 			{
 				if ( field_60 )
@@ -217,9 +217,9 @@ int tFader::fn_00694ac0()
 }
 
 // FUNCTION: STARFLEETOP 0x00694c30
-int tFader::fn_00694c30()
+int tFader::dc_StepDissolve()
 {
-	if ( g_00c69850 )
+	if ( dc_g_faderTimeLeft )
 	{
 		double now = aClockPart->mGetMicroseconds();
 		int elapsed;
@@ -227,21 +227,21 @@ int tFader::fn_00694c30()
 			elapsed = 66;
 		else
 		{
-			elapsed = (int)( ( now - g_00c69840 ) * 0.001 );
-			g_00c69850 -= elapsed;
+			elapsed = (int)( ( now - dc_g_faderLastStepTime ) * 0.001 );
+			dc_g_faderTimeLeft -= elapsed;
 		}
-		int frames = g_00c69850 / elapsed;
+		int frames = dc_g_faderTimeLeft / elapsed;
 		if ( field_A0 > 0 && frames > 0 )
 		{
-			g_00883e58 = field_A0 / frames;
-			g_00c69840 = now;
+			dc_g_faderStepCount = field_A0 / frames;
+			dc_g_faderLastStepTime = now;
 		}
 		else
-			g_00c69840 = 0;
+			dc_g_faderLastStepTime = 0;
 	}
-	if ( field_A8.fn_00699560() == 7 )
-		return fn_00694a00();
-	return fn_00694ac0();
+	if ( field_A8.dc_GetPointOrder() == 7 )
+		return dc_DissolveByShiftRegister();
+	return dc_DissolveFromBucket();
 }
 
 // FUNCTION: STARFLEETOP 0x00694d60
@@ -263,8 +263,8 @@ void tFader::vfunction8( const tRect *area )
 	if ( field_10 && *(tSurface **)( (char *)field_10 + 0x60 ) )
 	{
 		if ( !field_100 )
-			fn_00694e00();
-		if ( fn_00694c30() != 5 && !g_00c69414 )
+			dc_ReadSurfaceInfo();
+		if ( dc_StepDissolve() != 5 && !g_00c69414 )
 		{
 			const char *message = "error during dissolve\n";
 			( (fn_006c9980_Message)LogThreadEvent )( message );
@@ -274,7 +274,7 @@ void tFader::vfunction8( const tRect *area )
 }
 
 // FUNCTION: STARFLEETOP 0x00694e00
-int tFader::fn_00694e00()
+int tFader::dc_ReadSurfaceInfo()
 {
 	// 0x00693900 stores the tStageBase surface at +0x60; 0x00693906 sets its target to itself.
 	tSurface *surface = *(tSurface **)( (char *)field_10 + 0x60 );
@@ -285,27 +285,27 @@ int tFader::fn_00694e00()
 	field_100 = (unsigned short *)surface->field_60;
 	field_94 = field_100;
 	field_FC /= 2;
-	g_00c69848 = field_F4;
-	g_00c6984c = field_F0;
+	dc_g_faderSurfaceWidth = field_F4;
+	dc_g_faderSurfaceHeight = field_F0;
 	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x00694e90
-int tFader::fn_00694e90( int value )
+int tFader::dc_SetStepCount( int count )
 {
-	g_00883e58 = value;
+	dc_g_faderStepCount = count;
 	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x00694eb0
-int tFader::fn_00694eb0( int value )
+int tFader::dc_SetDissolveTime( int milliseconds )
 {
-	g_00c69850 = value;
+	dc_g_faderTimeLeft = milliseconds;
 	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x00694ed0
-int tFader::fn_00694ed0( unsigned int count )
+int tFader::dc_SetBucketSize( unsigned int count )
 {
 	if ( !field_6C )
 		return 3;
@@ -313,32 +313,32 @@ int tFader::fn_00694ed0( unsigned int count )
 		return 2;
 	if ( (int)count <= field_8C && count > 0 )
 	{
-		field_A8.fn_006994d0( count );
+		field_A8.dc_SetCapacity( count );
 		return 5;
 	}
 	return 1;
 }
 
 // FUNCTION: STARFLEETOP 0x00694f20
-int tFader::fn_00694f20( int mode )
+int tFader::dc_SetDissolveOrder( int order )
 {
 	if ( !field_6C )
 		return 3;
 	if ( !field_104 )
 		return 2;
-	field_A8.fn_006994f0( mode );
+	field_A8.dc_SetPointOrder( order );
 	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x00694f60
-int tFader::fn_00694f60( int mode )
+int tFader::dc_StartDissolve( int order )
 {
 	if ( !field_104 )
 		return 2;
 	if ( !field_6C )
 		return 3;
 
-	int status = fn_00694f20( mode );
+	int status = dc_SetDissolveOrder( order );
 	if ( status == 5 )
 	{
 		int flags = field_40;
@@ -350,21 +350,21 @@ int tFader::fn_00694f60( int mode )
 }
 
 // FUNCTION: STARFLEETOP 0x00694fb0
-int tFader::fn_00694fb0( void (*first)(int, int), int second, int third, int mode )
+int tFader::dc_StartDissolveWithCallback( void (*callback)(int, int), int firstArgument, int secondArgument, int order )
 {
-	int status = fn_00694f20( mode );
+	int status = dc_SetDissolveOrder( order );
 	if ( status == 5 )
 	{
-		field_60 = first;
-		field_64 = second;
-		field_68 = third;
-		status = fn_00694f60( field_A8.fn_00699560() );
+		field_60 = callback;
+		field_64 = firstArgument;
+		field_68 = secondArgument;
+		status = dc_StartDissolve( field_A8.dc_GetPointOrder() );
 	}
 	return status;
 }
 
 // FUNCTION: STARFLEETOP 0x00694ff0
-int tFader::fn_00694ff0( int x, int y )
+int tFader::dc_SetPicturePosition( int x, int y )
 {
 	if ( !field_6C )
 		return 3;
@@ -372,12 +372,12 @@ int tFader::fn_00694ff0( int x, int y )
 		return 2;
 	field_90 = x;
 	field_92 = y;
-	fn_00694610();
+	dc_UpdateRect();
 	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x00695040
-void tFader::fn_00695040()
+void tFader::dc_Reset()
 {
 	field_104 = true;
 	field_40 &= ~8;
@@ -395,6 +395,6 @@ void tFader::fn_00695040()
 // FUNCTION: STARFLEETOP 0x00695080
 tFader::~tFader()
 {
-	field_A8.fn_00699630();
-	fn_00695040();
+	field_A8.dc_FreePoints();
+	dc_Reset();
 }

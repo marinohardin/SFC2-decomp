@@ -8,12 +8,12 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 
 // 0x006947c9 reads this limit to size the array allocated at 0x006947d4.
 // 0x006995b0 uses the same limit for an unsigned index check.
-extern unsigned int g_00884024;
+extern unsigned int dc_g_bucketCapacity;	// 0x00884024
 
 // 0x00698f10 initializes the upper mode bound read by 0x006994f0.
-extern int g_00c69cf8; // HYPOTHESIS: the constructor stores a 32-bit 1 here.
-extern int g_00c69d00;
-unsigned int fn_00698e70();
+extern int dc_g_shiftRegister; // 0x00c69cf8; HYPOTHESIS: the constructor stores a 32-bit 1 here.
+extern int dc_g_pointOrderCount;	// 0x00c69d00
+unsigned int dc_StepShiftRegister8();
 int fn_00695180( void* p ) throw();
 
 // The class is in unsorted/tBucket.h; empty lines keep the line numbers.
@@ -70,13 +70,13 @@ int fn_00695180( void* p ) throw();
 tBucket::tBucket()
 {
     field_44 = false;
-    g_00c69cf8 = 1;
-    g_00c69d00 = 8;
+    dc_g_shiftRegister = 1;
+    dc_g_pointOrderCount = 8;
     field_08 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00698f60
-tPoint tBucket::fn_00698f60()
+tPoint tBucket::dc_GetNextPointByRows()
 {
     short x = field_0c;
     short y = field_10;
@@ -90,7 +90,7 @@ tPoint tBucket::fn_00698f60()
 }
 
 // FUNCTION: STARFLEETOP 0x00698fb0
-tPoint tBucket::fn_00698fb0()
+tPoint tBucket::dc_GetNextPointByColumns()
 {
     short x = field_0c;
     short y = field_10;
@@ -104,7 +104,7 @@ tPoint tBucket::fn_00698fb0()
 }
 
 // FUNCTION: STARFLEETOP 0x00699000
-tPoint tBucket::fn_00699000()
+tPoint tBucket::dc_GetNextPointByRowsBackward()
 {
     short x = field_2c - field_0c - 1;
     short y = field_30 - field_10 - 1;
@@ -118,7 +118,7 @@ tPoint tBucket::fn_00699000()
 }
 
 // FUNCTION: STARFLEETOP 0x00699050
-tPoint tBucket::fn_00699050()
+tPoint tBucket::dc_GetNextPointByColumnsBackward()
 {
     short x = field_2c - field_0c - 1;
     short y = field_30 - field_10 - 1;
@@ -132,7 +132,7 @@ tPoint tBucket::fn_00699050()
 }
 
 // FUNCTION: STARFLEETOP 0x006990a0
-void tBucket::fn_006990a0( tPoint* point )
+void tBucket::dc_StartSpiral( tPoint* point )
 {
     if ( field_40 == 5 )
     {
@@ -169,7 +169,7 @@ void tBucket::fn_006990a0( tPoint* point )
 }
 
 // FUNCTION: STARFLEETOP 0x00699160
-void tBucket::fn_00699160()
+void tBucket::dc_StepSpiralRight()
 {
     if ( field_18-- == 0 )
     {
@@ -187,7 +187,7 @@ void tBucket::fn_00699160()
 }
 
 // FUNCTION: STARFLEETOP 0x006991b0
-void tBucket::fn_006991b0()
+void tBucket::dc_StepSpiralDown()
 {
     if ( field_18-- == 0 )
     {
@@ -205,7 +205,7 @@ void tBucket::fn_006991b0()
 }
 
 // FUNCTION: STARFLEETOP 0x00699200
-void tBucket::fn_00699200()
+void tBucket::dc_StepSpiralLeft()
 {
     if ( field_18-- == 0 )
     {
@@ -223,7 +223,7 @@ void tBucket::fn_00699200()
 }
 
 // FUNCTION: STARFLEETOP 0x00699240
-void tBucket::fn_00699240()
+void tBucket::dc_StepSpiralUp()
 {
     if ( field_18-- == 0 )
     {
@@ -241,41 +241,41 @@ void tBucket::fn_00699240()
 }
 
 // FUNCTION: STARFLEETOP 0x00699290
-tPoint tBucket::fn_00699290()
+tPoint tBucket::dc_GetNextPointInSpiral()
 {
     tPoint point( field_0c, field_10 );
     if ( field_20 == 0 )
-        fn_006990a0( &point );
+        dc_StartSpiral( &point );
 
     switch ( field_14 )
     {
-    case 0: fn_00699160(); break;
-    case 1: fn_006991b0(); break;
-    case 2: fn_00699200(); break;
-    case 3: fn_00699240(); break;
+    case 0: dc_StepSpiralRight(); break;
+    case 1: dc_StepSpiralDown(); break;
+    case 2: dc_StepSpiralLeft(); break;
+    case 3: dc_StepSpiralUp(); break;
     }
     return point;
 }
 
 // FUNCTION: STARFLEETOP 0x00699320
-tPoint tBucket::fn_00699320()
+tPoint tBucket::dc_GetNextPoint()
 {
     tPoint point;
     switch ( field_40 )
     {
-    case 0: point = fn_00698f60(); break;
+    case 0: point = dc_GetNextPointByRows(); break;
     case 1:
-    case 2: point = fn_00698fb0(); break;
-    case 3: point = fn_00699000(); break;
-    case 4: point = fn_00699050(); break;
+    case 2: point = dc_GetNextPointByColumns(); break;
+    case 3: point = dc_GetNextPointByRowsBackward(); break;
+    case 4: point = dc_GetNextPointByColumnsBackward(); break;
     case 5:
-    case 6: point = fn_00699290(); break;
+    case 6: point = dc_GetNextPointInSpiral(); break;
     }
     return point;
 }
 
 // FUNCTION: STARFLEETOP 0x006993b0
-int tBucket::fn_006993b0( int* remaining )
+int tBucket::dc_Fill( int* remaining )
 {
     if ( !field_08 )
     {
@@ -290,9 +290,9 @@ int tBucket::fn_006993b0( int* remaining )
 
     field_04 = 0;
     unsigned int i = 0;
-    while ( i < g_00884024 && *remaining > 0 )
+    while ( i < dc_g_bucketCapacity && *remaining > 0 )
     {
-        field_08[field_04] = fn_00699320();
+        field_08[field_04] = dc_GetNextPoint();
         ++field_04;
         ++i;
         --*remaining;
@@ -301,7 +301,7 @@ int tBucket::fn_006993b0( int* remaining )
 }
 
 // FUNCTION: STARFLEETOP 0x00699440
-int tBucket::fn_00699440( int width, int height, int* remaining, tPoint* points )
+int tBucket::dc_Initialize( int width, int height, int* remaining, tPoint* points )
 {
     field_20 = 0;
     field_0c = 0;
@@ -319,93 +319,93 @@ int tBucket::fn_00699440( int width, int height, int* remaining, tPoint* points 
     if ( field_08 )
         fn_00695180( field_08 );
     field_08 = points;
-    return fn_006993b0( remaining );
+    return dc_Fill( remaining );
 }
 
 // FUNCTION: STARFLEETOP 0x006994b0
-int tBucket::fn_006994b0( int count )
+int tBucket::dc_SetPointCount( int count )
 {
     field_04 = count;
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006994c0
-int tBucket::fn_006994c0()
+int tBucket::dc_RemoveLastPoint()
 {
     --field_04;
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006994d0
-int tBucket::fn_006994d0( unsigned int count )
+int tBucket::dc_SetCapacity( unsigned int count )
 {
-    g_00884024 = count;
+    dc_g_bucketCapacity = count;
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006994f0
-int tBucket::fn_006994f0( int mode )
+int tBucket::dc_SetPointOrder( int order )
 {
-    if ( mode < -1 || mode >= g_00c69d00 )
+    if ( order < -1 || order >= dc_g_pointOrderCount )
         return 1;
-    if ( mode != -1 )
+    if ( order != -1 )
     {
-        field_40 = mode;
+        field_40 = order;
         field_44 = true;
         return 2;
     }
-    fn_00699530();
+    dc_SetRandomPointOrder();
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x00699530
-int tBucket::fn_00699530()
+int tBucket::dc_SetRandomPointOrder()
 {
-    fn_006994f0( (fn_00698e70() & 0xfff) % static_cast<unsigned int>( g_00c69d00 ) );
+    dc_SetPointOrder( (dc_StepShiftRegister8() & 0xfff) % static_cast<unsigned int>( dc_g_pointOrderCount ) );
     field_44 = false;
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x00699560
-int tBucket::fn_00699560()
+int tBucket::dc_GetPointOrder()
 {
 	return field_40;
 }
 
 // FUNCTION: STARFLEETOP 0x00699570
-int tBucket::fn_00699570( unsigned int index )
+int tBucket::dc_ReplacePoint( unsigned int index )
 {
-    if ( index >= g_00884024 )
+    if ( index >= dc_g_bucketCapacity )
         return 1;
-    field_08[index] = fn_00699320();
+    field_08[index] = dc_GetNextPoint();
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006995b0
-int tBucket::fn_006995b0( unsigned int index, tPoint point )
+int tBucket::dc_SetPoint( unsigned int index, tPoint point )
 {
-    if ( index >= g_00884024 )
+    if ( index >= dc_g_bucketCapacity )
         return 1;
     field_08[index] = point;
     return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006995e0
-tPoint tBucket::fn_006995e0( unsigned int index )
+tPoint tBucket::dc_GetPoint( unsigned int index )
 {
-    if ( index < g_00884024 )
+    if ( index < dc_g_bucketCapacity )
         return field_08[index];
     return tPoint( 0, 0 );
 }
 
 // FUNCTION: STARFLEETOP 0x00699620
-unsigned int tBucket::fn_00699620()
+unsigned int tBucket::dc_GetCapacity()
 {
-    return g_00884024;
+    return dc_g_bucketCapacity;
 }
 
 // FUNCTION: STARFLEETOP 0x00699630
-void tBucket::fn_00699630()
+void tBucket::dc_FreePoints()
 {
     if ( field_08 )
     {

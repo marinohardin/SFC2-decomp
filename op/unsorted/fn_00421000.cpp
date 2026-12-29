@@ -8,13 +8,13 @@
 
 
 
-// tEntity_HellboreSeeker declares no destructor; fn_00421814 emits its vftable.
+// tEntity_HellboreSeeker declares no destructor; dc_CreateHellboreSeeker emits its vftable.
 // FUNCTION: STARFLEETOP 0x0042058c ??_GtEntity_HellboreSeeker@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x004205a8 ??1tEntity_HellboreSeeker@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00421740
-tEntity_DirectFire* fn_00421740()
+tEntity_DirectFire* dc_CreateDirectFire()
 {
 	return new tEntity_DirectFire;
 }
@@ -30,7 +30,7 @@ tEntity_DirectFire* fn_00421740()
 
 
 // FUNCTION: STARFLEETOP 0x00421775
-tEntity_PPDFire* fn_00421775()
+tEntity_PPDFire* dc_CreatePPDFire()
 {
 	return new tEntity_PPDFire;
 }
@@ -39,19 +39,19 @@ tEntity_PPDFire* fn_00421775()
 
 
 // FUNCTION: STARFLEETOP 0x004217aa
-tEntity_ESG* fn_004217aa()
+tEntity_ESG* dc_CreateESG()
 {
 	return new tEntity_ESG;
 }
 
 // FUNCTION: STARFLEETOP 0x004217df
-tEntity_Seeker* fn_004217df()
+tEntity_Seeker* dc_CreateSeeker()
 {
 	return new tEntity_Seeker;
 }
 
 // FUNCTION: STARFLEETOP 0x00421814
-tEntity_HellboreSeeker* fn_00421814()
+tEntity_HellboreSeeker* dc_CreateHellboreSeeker()
 {
 	return new tEntity_HellboreSeeker;
 }
@@ -67,7 +67,7 @@ tEntity_HellboreSeeker* fn_00421814()
 
 
 // FUNCTION: STARFLEETOP 0x00421855
-tEntity_DriftingSeeker* fn_00421855()
+tEntity_DriftingSeeker* dc_CreateDriftingSeeker()
 {
 	return new tEntity_DriftingSeeker;
 }

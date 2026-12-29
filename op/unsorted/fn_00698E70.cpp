@@ -5,44 +5,44 @@
 
 // HYPOTHESIS: a linear feedback shift register: 0x00698e70 and 0x00698e90 step it with a fixed feedback
 // mask, 0x00698ee0 with the mask of the width that 0x00698eb0 picks for a range.
-extern unsigned int g_00c69cf8;
-extern unsigned int g_00c69d04;
-extern const unsigned int g_007b8c98[];
+extern unsigned int dc_g_shiftRegister;	// 0x00c69cf8
+extern unsigned int dc_g_shiftRegisterWidth;	// 0x00c69d04
+extern const unsigned int dc_g_shiftRegisterMasks[];	// 0x007b8c98
 
 // FUNCTION: STARFLEETOP 0x00698e70
-unsigned int fn_00698e70()
+unsigned int dc_StepShiftRegister8()
 {
-	unsigned int bit = g_00c69cf8 & 1;
-	g_00c69cf8 >>= 1;
+	unsigned int bit = dc_g_shiftRegister & 1;
+	dc_g_shiftRegister >>= 1;
 	if( bit )
-		g_00c69cf8 ^= 0xb8;
-	return g_00c69cf8;
+		dc_g_shiftRegister ^= 0xb8;
+	return dc_g_shiftRegister;
 }
 
 // FUNCTION: STARFLEETOP 0x00698e90
-unsigned int fn_00698e90()
+unsigned int dc_StepShiftRegister19()
 {
-	unsigned int bit = g_00c69cf8 & 1;
-	g_00c69cf8 >>= 1;
+	unsigned int bit = dc_g_shiftRegister & 1;
+	dc_g_shiftRegister >>= 1;
 	if( bit )
-		g_00c69cf8 ^= 0x72000;
-	return g_00c69cf8;
+		dc_g_shiftRegister ^= 0x72000;
+	return dc_g_shiftRegister;
 }
 
 // FUNCTION: STARFLEETOP 0x00698eb0
-void fn_00698eb0( unsigned int range )
+void dc_SetShiftRegisterRange( unsigned int range )
 {
-	g_00c69d04 = 0;
-	while( ( 1u << g_00c69d04 ) < range )
-		g_00c69d04++;
+	dc_g_shiftRegisterWidth = 0;
+	while( ( 1u << dc_g_shiftRegisterWidth ) < range )
+		dc_g_shiftRegisterWidth++;
 }
 
 // FUNCTION: STARFLEETOP 0x00698ee0
-unsigned int fn_00698ee0()
+unsigned int dc_StepShiftRegister()
 {
-	unsigned int bit = g_00c69cf8 & 1;
-	g_00c69cf8 >>= 1;
+	unsigned int bit = dc_g_shiftRegister & 1;
+	dc_g_shiftRegister >>= 1;
 	if( bit )
-		g_00c69cf8 ^= g_007b8c98[g_00c69d04];
-	return g_00c69cf8;
+		dc_g_shiftRegister ^= dc_g_shiftRegisterMasks[dc_g_shiftRegisterWidth];
+	return dc_g_shiftRegister;
 }
