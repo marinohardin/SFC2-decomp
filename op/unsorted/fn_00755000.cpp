@@ -213,3 +213,13 @@ template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00755e2d_Iter>:
 
 // MATCH-ONLY: VC6 otherwise omits the time field parser at 0x00755e2d.
 template class std::time_get<char>;
+
+// FUNCTION: STARFLEETOP 0x00755f7b
+template<> std::string std::_Mpunct<char>::negative_sign() const
+{
+	return do_negative_sign();
+}
+
+// MATCH-ONLY: Request just negative_sign at 0x00755f7b. Instantiating the
+// whole class emits the library copy of the pattern builder at 0x0075606c.
+template std::string std::_Mpunct<char>::negative_sign() const;
