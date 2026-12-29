@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 #define c_00684c00_destructor 1	// MATCH-ONLY: the factory's unwind states call one
+#define tStaticTextAsset_constructor 1	// MATCH-ONLY: the factory expands it
 #define TSTREAM_SWAP_CONSTRUCTOR 1	// MATCH-ONLY: 0x00676250 builds a tFileStream
 #include "Tiger/tFile.h"
 #include "unsorted/tListBox_Base.h"	// HYPOTHESIS: g_00c69100 is declared there for now
@@ -17,8 +18,7 @@ inline tBoundAsset::tBoundAsset() { field_5E = 0; field_5C = 0; }	// MATCH-ONLY:
 #include "unsorted/tCastMgr.h"
 // The classes are in unsorted/tCastMgr.h; empty lines keep the line numbers.
 inline tBoundAsset::~tBoundAsset() {}	// MATCH-ONLY: tGenericRectAsset's implicit destructor (0x0067c130) expands it
-
-
+inline tStaticTextAsset::tStaticTextAsset() {}	// the factory expands it; no copy of its own is known
 
 
 
@@ -451,6 +451,19 @@ void fn_00676a00( unsigned short* p )
 	p[1] = (unsigned short)( ( a << 8 ) | ( a >> 8 ) );
 }
 
+// HYPOTHESIS: the two stores at the end of the factory are inline setters; their names are not known.
+// As calls they take shares of VC6's inline budget, which decides which of the assets' base
+// constructors below are expanded.
+static inline void fn_00676a30_setType( tAsset* asset, unsigned short type ) { asset->field_30 = type; }
+static inline void fn_00676a30_setId( tAsset* asset, int id ) { asset->field_04 = id; }
+// MATCH-ONLY: leaves no code. Its two calls below take two more shares of that budget, so that
+// tVisGroupAsset's constructor stays a call in kind 17 and tControlAsset's in kind 15, as in the
+// original; with one call the second is expanded. What used that budget is not recovered.
+static inline int fn_00676a30_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // HYPOTHESIS: makes an empty asset of the kind type names; id is stored in it (field_04).
 // Kinds 2, 6, 7, 14, 19 and 20 make nothing.
 // The original calls the base constructors out of line in some cases and expands them in others:
@@ -523,8 +536,10 @@ tAsset* fn_00676a30( unsigned short type, int id )
 		}
 		if ( asset )
 		{
-			asset->field_30 = type;
-			asset->field_04 = id;
+			fn_00676a30_setType( asset, type );
+			fn_00676a30_setId( asset, id );
+			fn_00676a30_budget( (const int*)asset );
+			fn_00676a30_budget( (const int*)asset );
 		}
 	}
 	return asset;
