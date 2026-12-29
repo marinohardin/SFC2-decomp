@@ -13,3 +13,9 @@ void fn_0074e544()
 {
 	atexit(fn_004bd431);
 }
+
+// FUNCTION: STARFLEETOP 0x0074e550
+void fn_0074e550()
+{
+	atexit(fn_004bd431);
+}
