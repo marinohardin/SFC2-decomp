@@ -98,11 +98,13 @@ void tMessageDialog::fn_0060072f( int param_1, char param_2 )
 }
 
 #include "Tiger/tstring.h"
-#include "unsorted/tVisObject.h"
+#include "unsorted/tVisStateObject.h"
 
 // HYPOTHESIS: the "ErrorMessage" and "ErrorTitle" strings defined in unsorted/fn_00600208.cpp.
 extern std::string g_00c39e78;
 extern std::string g_00c39e68;
+// HYPOTHESIS: the "ErrorOk" string defined there too.
+extern std::string g_00c39e88;
 
 void fn_004d353e( long arg1, long arg2 );
 
@@ -111,6 +113,23 @@ typedef tVisObject* (*fn_004d353e_function)( long, long );
 // MATCH-ONLY: 0x006006b3 is claimed as a free function; the original passes it the dialog in ecx,
 // as a member, so the cast does.
 typedef void (__fastcall *fn_006006b3_function)( tMessageDialog* );
+
+// Switches the "ErrorOk" control: slot 14 with 0 when the flag is set, else slots 12 and 14 with 1.
+// HYPOTHESIS: only the low byte of the parameter is read; the callers' header declares it int.
+// FUNCTION: STARFLEETOP 0x006007f9
+void tMessageDialog::fn_006007f9( int param_1 )
+{
+	tVisStateObject* button = dynamic_cast<tVisStateObject*>( ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e88.c_str() ) );
+	if ( (char) param_1 != 0 )
+	{
+		button->vfunction15( 0 );
+	}
+	else
+	{
+		button->vfunction13();
+		button->vfunction15( 1 );
+	}
+}
 
 // Sets the message and shows it in its control.
 // HYPOTHESIS: the parameter is a const std::string&; the callers' header declares it void*.
