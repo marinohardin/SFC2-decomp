@@ -69,6 +69,13 @@ tScrollRange::tScrollRange()
 }
 #pragma inline_depth()
 
+// The tree's rightmost link is the right child of its header node.
+// FUNCTION: STARFLEETOP 0x00687460
+template<> inline fn_00436a66_tree::_Nodeptr& fn_00436a66_tree::_Rmost() const
+{
+	return _Right( _Head );
+}
+
 // tScrollRange's implicit destructor: only the deleting destructor below calls it.
 // FUNCTION: STARFLEETOP 0x00687470 ??1tScrollRange@@UAE@XZ
 

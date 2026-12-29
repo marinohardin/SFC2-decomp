@@ -1,6 +1,225 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00755000.cpp
 // Functions: 0x0075580f to 0x00755f92, 7 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00406540_Iter.h"
+#include <errno.h>
+#include <istream>
+#include <limits.h>
+#include <locale>
+#include <ostream>
+#include <stdlib.h>
+#include <wchar.h>
+
+// fn_00756000.cpp defines the narrow money facets at 0x0075640d and 0x007564dc.
+namespace std
+{
+template<> const moneypunct<char, false>& use_facet(
+	const locale&, const moneypunct<char, false>*, bool );
+template<> const moneypunct<char, true>& use_facet(
+	const locale&, const moneypunct<char, true>*, bool );
+}
+
+typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_00755e2d_Iter;
+
+// MATCH-ONLY: As in fn_00461000.cpp, _Tidy with throw() keeps the extra
+// exception state store out of the cleanup in the narrow money formatter at 0x0075580f.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0075580f_Iter;
+
+// FUNCTION: STARFLEETOP 0x0075580f
+template<> fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
+	fn_0075580f_Iter out, bool international, std::ios_base& stream, char fill, bool negative, std::string digits ) const
+{
+	const std::_Mpunct<char>* punct;
+	if ( international )
+		punct = &std::use_facet( stream.getloc(), (std::moneypunct<char, true>*)0, true );
+	else
+		punct = &std::use_facet( stream.getloc(), (std::moneypunct<char, false>*)0, true );
+
+	size_t fraction = punct->frac_digits();
+	const std::string grouping = punct->grouping();
+	if ( fraction < digits.size() && *grouping.c_str() > 0 )
+	{
+		char separator = punct->thousands_sep();
+		const char* rule = grouping.c_str();
+		size_t pos = digits.size() - fraction;
+		while ( *rule != CHAR_MAX && *rule > 0 && (size_t)*rule < pos )
+		{
+			pos -= *rule;
+			digits.insert( pos, (size_t)1, separator );
+			if ( rule[1] > 0 )
+				++rule;
+		}
+	}
+
+	std::money_base::pattern format;
+	std::string sign;
+	if ( negative )
+	{
+		format = punct->neg_format();
+		sign = punct->negative_sign();
+	}
+	else
+	{
+		format = punct->pos_format();
+		sign = punct->positive_sign();
+	}
+	std::string currency;
+	if ( stream.flags() & std::ios_base::showbase )
+		currency = punct->curr_symbol();
+
+	bool space = false;
+	size_t size = 0;
+	size_t field;
+	for ( field = 0; field < 4; ++field )
+	{
+		switch ( format.field[field] )
+		{
+		case std::money_base::symbol:
+			size += currency.size();
+			break;
+		case std::money_base::sign:
+			size += sign.size();
+			break;
+		case std::money_base::value:
+			size += digits.size() + ( fraction > 0 ) +
+				( digits.size() <= fraction ? fraction - digits.size() + 1 : 0 );
+			break;
+		case std::money_base::space:
+			space = true;
+			break;
+		}
+	}
+
+	size_t padding = stream.width() <= 0 || (size_t)stream.width() <= size
+		? 0 : stream.width() - size;
+	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
+	if ( adjust != std::ios_base::left && ( adjust != std::ios_base::internal || !space ) )
+	{
+		out = _Rep( out, fill, padding );
+		padding = 0;
+	}
+
+	for ( field = 0; field < 4; ++field )
+	{
+		switch ( format.field[field] )
+		{
+		case std::money_base::symbol:
+			out = _Put( out, currency.begin(), currency.size() );
+			break;
+		case std::money_base::sign:
+			if ( 0 < sign.size() )
+				out = _Put( out, sign.begin(), 1 );
+			break;
+		case std::money_base::value:
+			if ( !fraction )
+				out = _Put( out, digits.begin(), digits.size() );
+			else if ( digits.size() <= fraction )
+			{
+				*out++ = '0';
+				*out++ = punct->decimal_point();
+				out = _Rep( out, '0', fraction - digits.size() );
+				out = _Put( out, digits.begin(), digits.size() );
+			}
+			else
+			{
+				out = _Put( out, digits.begin(), digits.size() - fraction );
+				*out++ = punct->decimal_point();
+				out = _Put( out, digits.end() - fraction, fraction );
+			}
+			break;
+		case std::money_base::space:
+			if ( adjust == std::ios_base::internal )
+			{
+				out = _Rep( out, fill, padding );
+				padding = 0;
+			}
+			break;
+		}
+	}
+	if ( sign.size() > 1 )
+		out = _Put( out, sign.begin() + 1, sign.size() - 1 );
+	stream.width( 0 );
+	return _Rep( out, fill, padding );
+}
+
+// MATCH-ONLY: Emit the private monetary formatter at 0x0075580f.
+template class std::money_put<char, fn_0075580f_Iter>;
+
+// FUNCTION: STARFLEETOP 0x00755e2d
+template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00755e2d_Iter>::_Getint(
+	fn_00755e2d_Iter& first, fn_00755e2d_Iter& last, int low, int high, int& result )
+{
+	char text[32];
+	char* p = text;
+	if ( first != last )
+	{
+		if ( *first == '+' )
+		{
+			*p++ = '+';
+			++first;
+		}
+		else if ( *first == '-' )
+		{
+			*p++ = '-';
+			++first;
+		}
+	}
+
+	bool seen = false;
+	while ( first != last && *first == '0' )
+	{
+		seen = true;
+		++first;
+	}
+	if ( seen )
+		*p++ = '0';
+	while ( first != last && ( *p = *first ) >= '0' && *p <= '9' )
+	{
+		if ( p < text + sizeof( text ) - 1 )
+			++p;
+		seen = true;
+		++first;
+	}
+	if ( !seen )
+		p = text;
+	*p = 0;
+
+	errno = 0;
+	std::ios_base::iostate state = std::ios_base::goodbit;
+	char* end;
+	long parsed = strtol( text, &end, 10 );
+	if ( first == last )
+		state |= std::ios_base::eofbit;
+	if ( end == text || errno || parsed < low || high < parsed )
+		state |= std::ios_base::failbit;
+	else
+		result = parsed;
+	return state;
+}
+
+// MATCH-ONLY: VC6 otherwise omits the time field parser at 0x00755e2d.
+template class std::time_get<char>;
+
+// FUNCTION: STARFLEETOP 0x00755f7b
+template<> std::string std::_Mpunct<char>::negative_sign() const
+{
+	return do_negative_sign();
+}
+
+// MATCH-ONLY: Request just negative_sign at 0x00755f7b. Instantiating the
+// whole class emits the library copy of the pattern builder at 0x0075606c.
+template std::string std::_Mpunct<char>::negative_sign() const;

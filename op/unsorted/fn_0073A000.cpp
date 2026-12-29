@@ -1,6 +1,712 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0073A000.cpp
 // Functions: 0x0073a032 to 0x0073af90, 44 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <windows.h>
+#include <ctype.h>
+#include <excpt.h>
+#include <limits.h>
+#include <mbstring.h>
+#include <process.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+long fn_0073aaa1( tm* value, int local );
+
+void fn_00736d7c();
+void fn_007460c5();
+extern unsigned char g_00c7ffb0;
+
+extern int g_00c7fed4;
+void fn_00745df0();
+void fn_00745e29( int error );
+
+void fn_0073b130( int lock );
+
+void fn_0073b191( int lock );
+
+void fn_0073a9ef( FILE* stream );
+void fn_0073aa41( FILE* stream );
+int fn_0073cb5b( FILE* stream, const char* format, va_list args );
+
+// The two thread start routines use different calling conventions for the
+// entry at +0x48. Both creators allocate 0x74 bytes.
+struct fn_0073c023_Data
+{
+	DWORD field_00;
+	HANDLE field_04;
+	char field_08[0x10];
+	unsigned char* field_18;
+	char field_1c[0x24];
+	tm* field_40;
+	char field_44[4];
+	union
+	{
+		void (__cdecl *field_48)( void* );
+		unsigned (__stdcall *field_48ex)( void* );
+	};
+	void* field_4c;
+	char field_50[0x24];
+};
+
+fn_0073c023_Data* fn_0073c023();
+void fn_0073c08a( fn_0073c023_Data* data );
+extern "C" void __cdecl _amsg_exit( int code );
+extern void (__cdecl *g_0088e908)();
+
+extern unsigned __int64 g_00c7fed8;
+
+void fn_007376e6( unsigned long error );
+
+int fn_0073d60c( FILE* stream, const char* format, va_list args );
+int fn_0073c1e1( int ch, FILE* stream );
+
+fn_0073c023_Data* fn_0072ef40( unsigned int count, unsigned int size );
+void fn_0073c010( fn_0073c023_Data* data );
+DWORD __stdcall fn_0073aebd( void* parameter );
+
+extern int g_00c81b3c;
+extern unsigned char g_00c81c41[];
+
+extern DWORD g_0088f150;
+extern void (__cdecl *g_0088e904)();
+int fn_00745616( unsigned long code, EXCEPTION_POINTERS* info );
+__declspec(noreturn) void fn_0073b683( int code );
+void fn_0073a8f4();
+
+extern unsigned short* g_0088ebd0;
+int fn_00745f7c( unsigned long kind, const char* bytes, int count, unsigned short* out,
+	int codePage, int locale, int strict );
+
+DWORD __stdcall fn_0073a861( void* parameter );
+
+void fn_0073af59( unsigned int code );
+
+extern unsigned int g_00c7ff88;
+extern unsigned int g_00c7ff84;
+extern unsigned int g_00c7ff80;
+extern unsigned int g_00c7ff7c;
+extern char* g_00c82d84;
+extern char* g_00c7fecc;
+int fn_00745d93( int mode );
+void fn_0073a3cd( int error );
+int fn_0073bfbc();
+void fn_00740ba8();
+char* fn_00745aec();
+void fn_0074589f();
+void fn_007457e6();
+void fn_0073b645();
+char* fn_0074578e();
+int WINAPI fn_0069a840( HINSTANCE instance, HINSTANCE previous, char* commandLine, int show );
+__declspec(noreturn) void fn_0073b672( int code );
+
+extern tm g_00c7fee8;
+extern int g_0088f7b8[];
+extern int g_0088f7ec[];
+
+extern unsigned long g_00c7ffdc;
+extern int g_00c81d48;
+extern long g_00c81d4c;
+int fn_0073ebbb( unsigned long locale, unsigned long flags, const char* src, int count,
+	char* dst, int capacity, int page, int strict );
+void fn_007364c0( char* dst, const char* src );
+
+extern long g_0088f5e4;
+extern long g_0088f5ec;
+void fn_00740d64();
+tm* fn_0073ad48( const long* value );
+
+// FUNCTION: STARFLEETOP 0x0073a261
+int fn_0073a261( const char* name, int mode )
+{
+	DWORD attributes = GetFileAttributesA( name );
+	if ( attributes == (DWORD)-1 )
+		goto failed;
+	if ( mode & 0x80 )
+		attributes &= ~FILE_ATTRIBUTE_READONLY;
+	else
+		attributes |= FILE_ATTRIBUTE_READONLY;
+	if ( !SetFileAttributesA( name, attributes ) )
+	{
+failed:
+		fn_007376e6( GetLastError() );
+		return -1;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a2a0
+void fn_0073a2a0()
+{
+	STARTUPINFOA info;
+
+	g_00c7ff7c = GetVersion();
+	g_00c7ff88 = ( g_00c7ff7c >> 8 ) & 0xff;
+	g_00c7ff84 = g_00c7ff7c & 0xff;
+	g_00c7ff80 = ( g_00c7ff84 << 8 ) + g_00c7ff88;
+	g_00c7ff7c = g_00c7ff7c >> 16;
+	if ( !fn_00745d93( 1 ) )
+		fn_0073a3cd( 28 );
+	if ( !fn_0073bfbc() )
+		fn_0073a3cd( 16 );
+
+	__try
+	{
+		fn_00740ba8();
+		g_00c82d84 = GetCommandLineA();
+		g_00c7fecc = fn_00745aec();
+		fn_0074589f();
+		fn_007457e6();
+		fn_0073b645();
+		info.dwFlags = 0;
+		GetStartupInfoA( &info );
+		char* commandLine = fn_0074578e();
+		int result = fn_0069a840( GetModuleHandleA( 0 ), 0, commandLine,
+			info.dwFlags & STARTF_USESHOWWINDOW ? info.wShowWindow : SW_SHOWDEFAULT );
+		fn_0073b672( result );
+	}
+	__except ( fn_00745616( GetExceptionCode(), GetExceptionInformation() ) )
+	{
+		fn_0073b683( GetExceptionCode() );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0073a3cd
+void fn_0073a3cd( int error )
+{
+	if ( g_00c7fed4 == 1 )
+		fn_00745df0();
+	fn_00745e29( error );
+	ExitProcess( 255 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073a3f1
+int __cdecl vsprintf( char* buffer, const char* format, va_list args )
+{
+	FILE stream;
+	stream._ptr = stream._base = buffer;
+	stream._flag = _IOSTRG | _IOWRT;
+	stream._cnt = INT_MAX;
+	int result = fn_0073d60c( &stream, format, args );
+	if ( --stream._cnt >= 0 )
+		*stream._ptr++ = 0;
+	else
+		fn_0073c1e1( 0, &stream );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a484
+void* __cdecl bsearch( const void* key, const void* base, size_t count,
+	size_t width, int (__cdecl *compare)( const void*, const void* ) )
+{
+	const char* first = (const char*)base;
+	const char* last = first + ( count - 1 ) * width;
+	while ( first <= last )
+	{
+		size_t half = count >> 1;
+		if ( half )
+		{
+			const char* middle = first + ( count & 1 ? half : half - 1 ) * width;
+			int order = compare( key, middle );
+			if ( !order )
+				return (void*)middle;
+			if ( order < 0 )
+			{
+				last = middle - width;
+				count = count & 1 ? half : half - 1;
+			}
+			else
+			{
+				first = middle + width;
+				count = half;
+			}
+		}
+		else if ( count )
+			return compare( key, first ) == 0 ? (void*)first : 0;
+		else
+			break;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a510
+char* fn_0073a510( char* text )
+{
+	char* buffer = 0;
+	int locked;
+	if ( !g_00c7ffdc )
+	{
+		for ( char* p = text; *p; ++p )
+			if ( *p >= 'A' && *p <= 'Z' )
+				*p += 'a' - 'A';
+		return text;
+	}
+
+	InterlockedIncrement( &g_00c81d4c );
+	if ( g_00c81d48 )
+	{
+		InterlockedDecrement( &g_00c81d4c );
+		fn_0073b130( 19 );
+		locked = 1;
+	}
+	else
+		locked = 0;
+
+	if ( !g_00c7ffdc )
+	{
+		if ( locked )
+			fn_0073b191( 19 );
+		else
+			InterlockedDecrement( &g_00c81d4c );
+		for ( char* q = text; *q; ++q )
+			if ( *q >= 'A' && *q <= 'Z' )
+				*q += 'a' - 'A';
+		return text;
+	}
+
+	int size = fn_0073ebbb( g_00c7ffdc, LCMAP_LOWERCASE, text, -1, 0, 0, 0, 1 );
+	if ( size && ( buffer = (char*)malloc( size ) ) != 0 &&
+		fn_0073ebbb( g_00c7ffdc, LCMAP_LOWERCASE, text, -1, buffer, size, 0, 1 ) )
+		fn_007364c0( text, buffer );
+
+	if ( locked )
+		fn_0073b191( 19 );
+	else
+		InterlockedDecrement( &g_00c81d4c );
+	free( buffer );
+	return text;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a644
+int __cdecl fscanf( FILE* stream, const char* format, ... )
+{
+	va_list args;
+	va_start( args, format );
+	fn_0073a9ef( stream );
+	int result = fn_0073cb5b( stream, format, args );
+	fn_0073aa41( stream );
+	va_end( args );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a671
+void fn_0073a671()
+{
+	FILETIME now;
+	GetSystemTimeAsFileTime( &now );
+	g_00c7fed8 = (unsigned __int64)now.dwHighDateTime * 0x100000000ui64 + now.dwLowDateTime;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a6a6
+char* fn_0073a6a6( const char* src )
+{
+	if ( src )
+	{
+		char* dst = (char*)malloc( strlen( src ) + 1 );
+		if ( dst )
+			return strcpy( dst, src );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a6d1
+int __cdecl _isctype( int ch, int mask )
+{
+	if ( (unsigned int)ch + 1 <= 256 )
+		return g_0088ebd0[ch] & mask;
+
+	char bytes[3];
+	int count;
+	if ( g_0088ebd0[(unsigned char)( ch >> 8 )] & 0x8000 )
+	{
+		bytes[0] = (char)( ch >> 8 );
+		bytes[1] = (char)ch;
+		bytes[2] = 0;
+		count = 2;
+	}
+	else
+	{
+		bytes[0] = (char)ch;
+		bytes[1] = 0;
+		count = 1;
+	}
+
+	unsigned short flags;
+	if ( !fn_00745f7c( 1, bytes, count, &flags, 0, 0, 1 ) )
+		return 0;
+	return flags & mask;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a746
+char* __cdecl strtok( char* text, const char* delimiters )
+{
+	unsigned char map[32];
+	const unsigned char* d = (const unsigned char*)delimiters;
+	fn_0073c023_Data* data = fn_0073c023();
+
+	for ( int i = 0; i < 32; ++i )
+		map[i] = 0;
+	do
+	{
+		map[*d >> 3] |= 1 << ( *d & 7 );
+	} while ( *d++ );
+
+	unsigned char* p = (unsigned char*)text;
+	if ( !p )
+		p = data->field_18;
+	while ( ( map[*p >> 3] & ( 1 << ( *p & 7 ) ) ) && *p )
+		++p;
+
+	unsigned char* start = p;
+	while ( *p )
+	{
+		if ( map[*p >> 3] & ( 1 << ( *p & 7 ) ) )
+		{
+			*p++ = 0;
+			break;
+		}
+		++p;
+	}
+	data->field_18 = p;
+	return start == p ? 0 : (char*)start;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a7ea
+unsigned long fn_0073a7ea( void (__cdecl *entry)( void* ), unsigned int stackSize, void* arg )
+{
+	unsigned long error = 0;
+	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
+	if ( data )
+	{
+		fn_0073c010( data );
+		data->field_48 = entry;
+		data->field_4c = arg;
+		HANDLE thread = CreateThread( 0, stackSize, fn_0073a861, data,
+			CREATE_SUSPENDED, &data->field_00 );
+		data->field_04 = thread;
+		if ( thread && ResumeThread( thread ) != (DWORD)-1 )
+			return (unsigned long)thread;
+		error = GetLastError();
+	}
+	::operator delete( data );
+	if ( error )
+		fn_007376e6( error );
+	return (unsigned long)-1;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a861
+DWORD __stdcall fn_0073a861( void* parameter )
+{
+	if ( !TlsSetValue( g_0088f150, parameter ) )
+		_amsg_exit( 16 );
+	if ( g_0088e904 )
+		g_0088e904();
+
+	unsigned long code;
+	__try
+	{
+		((fn_0073c023_Data*)parameter)->field_48( ((fn_0073c023_Data*)parameter)->field_4c );
+		fn_0073a8f4();
+	}
+	__except ( ( code = GetExceptionCode(), fn_00745616( code, GetExceptionInformation() ) ) )
+	{
+		fn_0073b683( code );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a8f4
+void fn_0073a8f4()
+{
+	if ( g_0088e908 )
+		g_0088e908();
+
+	fn_0073c023_Data* data = fn_0073c023();
+	if ( !data )
+		_amsg_exit( 16 );
+	if ( data->field_04 != INVALID_HANDLE_VALUE )
+		CloseHandle( data->field_04 );
+	fn_0073c08a( data );
+	ExitThread( 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073a9db
+void fn_0073a9db()
+{
+	fn_00736d7c();
+	if ( g_00c7ffb0 )
+		fn_007460c5();
+}
+
+// FUNCTION: STARFLEETOP 0x0073a9ef
+void fn_0073a9ef( FILE* stream )
+{
+	if ( stream >= &_iob[0] && stream <= &_iob[19] )
+		fn_0073b130( 28 + ( stream - _iob ) );
+	else
+		EnterCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aa1e
+void fn_0073aa1e( int index, FILE* stream )
+{
+	if ( index < 20 )
+		fn_0073b130( 28 + index );
+	else
+		EnterCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aa41
+void fn_0073aa41( FILE* stream )
+{
+	if ( stream >= &_iob[0] && stream <= &_iob[19] )
+		fn_0073b191( 28 + ( stream - _iob ) );
+	else
+		LeaveCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aa70
+void fn_0073aa70( int index, FILE* stream )
+{
+	if ( index < 20 )
+		fn_0073b191( 28 + index );
+	else
+		LeaveCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aa93
+long fn_0073aa93( tm* value )
+{
+	return fn_0073aaa1( value, 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aaa1
+long fn_0073aaa1( tm* value, int local )
+{
+	int year = value->tm_year;
+	if ( year < 69 || year > 139 )
+		return -1;
+	if ( value->tm_mon < 0 || value->tm_mon > 11 )
+	{
+		year += value->tm_mon / 12;
+		value->tm_mon %= 12;
+		if ( value->tm_mon < 0 )
+		{
+			value->tm_mon += 12;
+			--year;
+		}
+		if ( year < 69 || year > 139 )
+			return -1;
+	}
+
+	long days = g_0088f7ec[value->tm_mon];
+	if ( !( year & 3 ) && value->tm_mon > 1 )
+		++days;
+	days = ( year - 70 ) * 365L + ( ( year - 1 ) >> 2 ) - 17 + days;
+	long part = value->tm_mday + days;
+	if ( days >= 0 ? value->tm_mday >= 0 && part < 0 : value->tm_mday < 0 && part >= 0 )
+		return -1;
+
+	long total = part * 24;
+	if ( part ? total / part != 24 : 0 )
+		return -1;
+	part = total + value->tm_hour;
+	if ( total >= 0 ? value->tm_hour >= 0 && part < 0 : value->tm_hour < 0 && part >= 0 )
+		return -1;
+	total = part * 60;
+	if ( part ? total / part != 60 : 0 )
+		return -1;
+	part = total + value->tm_min;
+	if ( total >= 0 ? value->tm_min >= 0 && part < 0 : value->tm_min < 0 && part >= 0 )
+		return -1;
+	total = part * 60;
+	if ( part ? total / part != 60 : 0 )
+		return -1;
+	long seconds = total + value->tm_sec;
+	if ( total >= 0 ? value->tm_sec >= 0 && seconds < 0 : value->tm_sec < 0 && seconds >= 0 )
+		return -1;
+
+	tm* normalized;
+	if ( local )
+	{
+		fn_00740d64();
+		seconds += g_0088f5e4;
+		normalized = localtime( &seconds );
+		if ( !normalized )
+			return -1;
+		if ( value->tm_isdst > 0 || ( value->tm_isdst < 0 && normalized->tm_isdst > 0 ) )
+		{
+			seconds += g_0088f5ec;
+			normalized = localtime( &seconds );
+		}
+	}
+	else
+	{
+		normalized = fn_0073ad48( &seconds );
+		if ( !normalized )
+			return -1;
+	}
+	*value = *normalized;
+	return seconds;
+}
+
+// FUNCTION: STARFLEETOP 0x0073ac85
+int fn_0073ac85( char* buffer, unsigned int count, const char* format, ... )
+{
+	FILE stream;
+	stream._ptr = stream._base = buffer;
+	stream._flag = _IOSTRG | _IOWRT;
+	stream._cnt = count;
+	va_list args;
+	va_start( args, format );
+	int result = fn_0073d60c( &stream, format, args );
+	if ( --stream._cnt >= 0 )
+		*stream._ptr++ = 0;
+	else
+		fn_0073c1e1( 0, &stream );
+	va_end( args );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073ad48
+tm* fn_0073ad48( const long* value )
+{
+	long seconds = *value;
+	int leap = 0;
+	fn_0073c023_Data* data = fn_0073c023();
+	if ( seconds < 0 )
+		return 0;
+
+	tm* result;
+	if ( !data->field_40 && !( data->field_40 = (tm*)malloc( sizeof( tm ) ) ) )
+		result = &g_00c7fee8;
+	else
+		result = data->field_40;
+
+	int cycles = seconds / 126230400L;
+	seconds -= cycles * 126230400L;
+	int year = 70 + cycles * 4;
+	if ( seconds >= 31536000L )
+	{
+		++year;
+		seconds -= 31536000L;
+		if ( seconds >= 31536000L )
+		{
+			++year;
+			seconds -= 31536000L;
+			if ( seconds >= 31622400L )
+			{
+				++year;
+				seconds -= 31622400L;
+			}
+			else
+				leap = 1;
+		}
+	}
+	result->tm_year = year;
+	result->tm_yday = seconds / 86400L;
+	seconds -= result->tm_yday * 86400L;
+	const int* days = leap ? g_0088f7b8 : g_0088f7ec;
+	int month = 1;
+	while ( days[month] < result->tm_yday )
+		++month;
+	result->tm_mon = --month;
+	result->tm_mday = result->tm_yday - days[month];
+	result->tm_wday = ( *value / 86400L + 4 ) % 7;
+	result->tm_hour = seconds / 3600L;
+	seconds -= result->tm_hour * 3600L;
+	result->tm_min = seconds / 60;
+	result->tm_sec = seconds - result->tm_min * 60;
+	result->tm_isdst = 0;
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073ae52
+unsigned long __cdecl _beginthreadex( void* security, unsigned int stackSize,
+	unsigned (__stdcall *entry)( void* ), void* arg, unsigned int flags, unsigned* id )
+{
+	unsigned long error = 0;
+	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
+	if ( data )
+	{
+		fn_0073c010( data );
+		data->field_04 = INVALID_HANDLE_VALUE;
+		data->field_48ex = entry;
+		data->field_4c = arg;
+		HANDLE thread = CreateThread( (LPSECURITY_ATTRIBUTES)security, stackSize,
+			fn_0073aebd, data, flags, (LPDWORD)id );
+		if ( thread )
+			return (unsigned long)thread;
+		error = GetLastError();
+	}
+	::operator delete( data );
+	if ( error )
+		fn_007376e6( error );
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073aebd
+DWORD __stdcall fn_0073aebd( void* parameter )
+{
+	if ( !TlsSetValue( g_0088f150, parameter ) )
+		_amsg_exit( 16 );
+	((fn_0073c023_Data*)parameter)->field_00 = GetCurrentThreadId();
+	if ( g_0088e904 )
+		g_0088e904();
+
+	__try
+	{
+		fn_0073af59( ((fn_0073c023_Data*)parameter)->field_48ex( ((fn_0073c023_Data*)parameter)->field_4c ) );
+	}
+	__except ( fn_00745616( GetExceptionCode(), GetExceptionInformation() ) )
+	{
+		fn_0073b683( GetExceptionCode() );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073af59
+void fn_0073af59( unsigned int code )
+{
+	if ( g_0088e908 )
+		g_0088e908();
+
+	fn_0073c023_Data* data = fn_0073c023();
+	if ( !data )
+		_amsg_exit( 16 );
+	fn_0073c08a( data );
+	ExitThread( code );
+}
+
+// FUNCTION: STARFLEETOP 0x0073af90
+unsigned char* __cdecl _mbsrchr( const unsigned char* text, unsigned int ch )
+{
+	const unsigned char* last = 0;
+	if ( !g_00c81b3c )
+		return (unsigned char*)strrchr( (const char*)text, ch );
+
+	fn_0073b130( 25 );
+	do
+	{
+		unsigned int current = *text;
+		if ( g_00c81c41[(unsigned char)current] & 4 )
+		{
+			if ( *++text )
+			{
+				current = ( current << 8 ) | *text;
+				if ( ch == current )
+					last = text - 1;
+			}
+			else if ( !last )
+				last = text;
+		}
+		else if ( ch == current )
+			last = text;
+	} while ( *text++ );
+	fn_0073b191( 25 );
+	return (unsigned char*)last;
+}
