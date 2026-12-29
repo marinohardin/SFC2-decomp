@@ -1548,9 +1548,7 @@ unsorted/fn_0054F4D9.cpp	0x0054f4d9	0x0054f4d9	1	page	game-release
 unsorted/nStoredProcedureArguments__tTurnRequest__tTurnResponse.cpp	0x0054f551	0x0054f5db	4	class	game-release	
 unsorted/nStoredProcedureArguments__tTurnRequest.cpp	0x0054f619	0x0054f705	5	class	game-release	
 unsorted/fn_0054F76C.cpp	0x0054f76c	0x0054f794	2	page	game-release	
-unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest__tAddPreparedMissionResponse.cpp	0x0054f7dd	0x0054f835	3	class	game-release	
-unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest.cpp	0x0054f86a	0x0054fa29	6	class	game-release	
-Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.cpp	0x0054fa6d	0x0054fa6d	1	assert-path	game-release	
+Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.cpp	0x0054f7dd	0x0054fa6d	10	assert-path	game-release	
 unsorted/fn_0054FAE2.cpp	0x0054fae2	0x0054fb4d	2	page	game-release	
 unsorted/nStoredProcedureArguments__tChooseMissionRequest__tMissionSelection.cpp	0x0054fbd9	0x0054fd15	6	class	game-release	
 unsorted/nStoredProcedureArguments__tChooseMissionRequest__tChooseMissionResponse.cpp	0x0054fd38	0x0054fe6f	6	class	game-release	

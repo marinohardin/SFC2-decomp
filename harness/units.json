@@ -2215,8 +2215,6 @@
   "unsorted/nException__tOutOfBounds.cpp": {"profile": "game-release"},
   "unsorted/nException__tValidationFailed.cpp": {"profile": "sdk-release"},
   "unsorted/nLog__tLogStream.cpp": {"profile": "sdk-release"},
-  "unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest.cpp": {"profile": "game-release"},
-  "unsorted/nStoredProcedureArguments__tAddPreparedMissionRequest__tAddPreparedMissionResponse.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest__tResponse.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tAllMetaMapHexesStore.cpp": {"profile": "game-release"},
