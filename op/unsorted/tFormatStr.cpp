@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#include "Tiger/tFormatStr.h"
+#include "Tiger/tFormatStr_dtor.h"	// the deleting destructor this unit emits expands the destructor
 
 // FUNCTION: STARFLEETOP 0x0062c790
 tFormatStr::tFormatStr()

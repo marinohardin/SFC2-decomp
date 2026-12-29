@@ -141,44 +141,44 @@ enum eFormatException {
 };
 
 // HYPOTHESIS: a bag item holding a tag
-class tTagItemBag : public tBaseItemBag {
-public:
-    tTagInfo* fData;
-
-    // HYPOTHESIS: bag type 6 marks a tag item
-    tTagItemBag(tTagInfo* data)
-    {
-        fBagType = 6;
-        fData = data;
-        mUpdateMasterMemInfo(sizeof(tTagItemBag));
-    }
-    virtual ~tTagItemBag();
-};
-
-// HYPOTHESIS: a bag of tags; adding a tag wraps it in a tTagItemBag
-class tTagBag : public tItemBag {
-public:
-    tTagBag() {}
+#include "Tiger/tFormatStr_dtor.h"
+// The bag classes and the destructor are in that header; empty lines keep the line numbers.
 
 
-    long mAddItem(tTagInfo* data, char* label)
-    {
-        tTagItemBag* item = new tTagItemBag(data);
-        if (item)
-            return mAddToList(item, label);
-        return 0;
-    }
-};
 
-// MATCH-ONLY: inline, because the original (/Ob2) expanded this in the deleting destructor.
-// FUNCTION: STARFLEETOP 0x0062c7b0
-// FUNCTION: STARFLEETOP 0x0062c800
-inline tFormatStr::~tFormatStr()
-{
-    delete m04;
-    delete m0C;
-    delete m08;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0062c840
 signed char tFormatStr::mGenerateFormatTokenList(tFormatToken *param_1)
