@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <errno.h>
 #include <stddef.h>
+#include <stdlib.h>
+
 
 
 
@@ -48,6 +50,9 @@ extern double g_0088f3d0;
 extern double g_0088f3d8;
 extern double g_0088f3f0;
 int fn_00740357( double value );
+
+
+extern "C" void __cdecl _amsg_exit( int code );
 
 // FUNCTION: STARFLEETOP 0x00740227
 int fn_00740227( double base, double exponent, double* result )
@@ -160,6 +165,87 @@ int fn_0074096a( int fd, void* buffer, unsigned int count )
 	errno = EBADF;
 	*fn_00737762() = 0;
 	return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x00740ba8
+void fn_00740ba8()
+{
+	fn_00740ba8_File* entry = (fn_00740ba8_File*)malloc( 32 * sizeof( fn_00740ba8_File ) );
+	if ( !entry )
+		_amsg_exit( 27 );
+	g_00c81a20[0] = entry;
+	g_00c81b20 = 32;
+	for ( ; entry < g_00c81a20[0] + 32; ++entry )
+	{
+		entry->field_04 = 0;
+		entry->field_00 = INVALID_HANDLE_VALUE;
+		entry->field_08 = 0;
+		entry->field_05 = '\n';
+	}
+
+	STARTUPINFOA info;
+	GetStartupInfoA( &info );
+	if ( info.cbReserved2 && info.lpReserved2 )
+	{
+		int count = *(int*)info.lpReserved2;
+		unsigned char* flags = info.lpReserved2 + sizeof( int );
+		HANDLE* handles = (HANDLE*)( flags + count );
+		if ( count >= 2048 )
+			count = 2048;
+		for ( int block = 1; g_00c81b20 < count; ++block )
+		{
+			entry = (fn_00740ba8_File*)malloc( 32 * sizeof( fn_00740ba8_File ) );
+			if ( !entry )
+			{
+				count = g_00c81b20;
+				break;
+			}
+			g_00c81a20[block] = entry;
+			g_00c81b20 += 32;
+			for ( ; entry < g_00c81a20[block] + 32; ++entry )
+			{
+				entry->field_04 = 0;
+				entry->field_00 = INVALID_HANDLE_VALUE;
+				entry->field_08 = 0;
+				entry->field_05 = '\n';
+			}
+		}
+		for ( int fd = 0; fd < count; ++fd, ++handles, ++flags )
+		{
+			if ( *handles != INVALID_HANDLE_VALUE && ( *flags & 1 ) &&
+				( ( *flags & 8 ) || GetFileType( *handles ) != FILE_TYPE_UNKNOWN ) )
+			{
+				entry = &g_00c81a20[fd >> 5][fd & 31];
+				entry->field_00 = *handles;
+				entry->field_04 = *flags;
+			}
+		}
+	}
+
+	for ( int index = 0; index < 3; ++index )
+	{
+		entry = &g_00c81a20[0][index];
+		if ( entry->field_00 == INVALID_HANDLE_VALUE )
+		{
+			entry->field_04 = 0x81;
+			HANDLE handle = GetStdHandle( index == 0 ? STD_INPUT_HANDLE :
+				index == 1 ? STD_OUTPUT_HANDLE : STD_ERROR_HANDLE );
+			DWORD type;
+			if ( handle == INVALID_HANDLE_VALUE || ( type = GetFileType( handle ) ) == FILE_TYPE_UNKNOWN )
+				entry->field_04 |= 0x40;
+			else
+			{
+				entry->field_00 = handle;
+				if ( ( type & 0xff ) == FILE_TYPE_CHAR )
+					entry->field_04 |= 0x40;
+				else if ( ( type & 0xff ) == FILE_TYPE_PIPE )
+					entry->field_04 |= 8;
+			}
+		}
+		else
+			entry->field_04 |= 0x80;
+	}
+	SetHandleCount( g_00c81b20 );
 }
 
 // FUNCTION: STARFLEETOP 0x00740d64
