@@ -152,6 +152,7 @@ fn_00616700_Provider::fn_00616700_Provider( const fn_00618850_elem* a1, int a2, 
 
 // HYPOTHESIS: a global at 0x00c3b638 built from the empty string.
 // The function that registers the destructor with _atexit follows, outside this claim.
+// FUNCTION: STARFLEETOP 0x00618d30
 // FUNCTION: STARFLEETOP 0x00618d20
 fn_0060f640_str g_00c3b638 = "";
 

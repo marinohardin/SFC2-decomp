@@ -59,6 +59,36 @@ template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0
 	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
 }
 
+#include "unsorted/fn_004d2636_object.h"
+#include "unsorted/fn_005f58f4_object.h"
+
+// MATCH-ONLY: the member's destructor is claimed on another view of its class (0x004d2636).
+inline fn_004d290d_object::~fn_004d290d_object()
+{
+	( (fn_004d2636_object*)this )->~fn_004d2636_object();
+}
+
+// MATCH-ONLY: two of the wrappers' Delete are claimed as functions of the object pointer.
+struct fn_005f6c0c_owner;
+void __fastcall fn_005f6c0c( fn_005f6c0c_owner* owner );
+void __fastcall fn_005f6c3d( void* owner );
+template<> inline void tSingleAccessWrapper< fn_00558656_map >::Delete() { fn_005f6c0c( (fn_005f6c0c_owner*)this ); }
+template<> inline void tSingleAccessWrapper< bool >::Delete() { fn_005f6c3d( this ); }
+
+// MATCH-ONLY: the cast names 0x005f5953 by the class it is claimed with.
+// FUNCTION: STARFLEETOP 0x005f4ff2
+// FUNCTION: STARFLEETOP 0x005f500e
+tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel()
+{
+	tOptex::tGuard guard( &field_b8 );
+	( (fn_005f58f4_object*)this )->fn_005f5953();
+	if( field_144 )
+	{
+		delete[] field_144;
+		field_144 = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005f5155
 bool tMetaClientSupplyDockPanel::fn_slot3( void )
 {
@@ -109,8 +139,9 @@ int fn_005f5316()
 }
 
 // MATCH-ONLY: the callbacks have no unwind-state change before Leave.
-// As in fn_005F2000.cpp, make the SDK inline body and throw() visible here.
-inline void tOptex::Leave() throw()
+// With the SDK's inline body in view here the compiler knows that Leave cannot throw. No throw():
+// that would also take the state change from the destructor above (0x005f500e), which has one.
+inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{

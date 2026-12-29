@@ -193,7 +193,7 @@ static __forceinline c_004329af_entry* nameEntry( const fn_0060f640_str& name )
 
 
 
-
+#include "unsorted/fn_006111e0_key.h"
 
 
 // HYPOTHESIS: the map at +0x11c holds a value for each player, by its id.
@@ -214,9 +214,9 @@ public:
 };
 
 // MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
-// HYPOTHESIS: the same instructions, but in the map's lookup this build stores the key before it
-// takes the pair's address and the original after the two pushes, which shifts the registers up to
-// the store of the zero, as in 0x006111e0 and 0x00611f90.
+// MATCH-ONLY: the player's id is the map's key through fn_006111e0_key's conversion; with a plain
+// read, VC6 stores the key before it takes the pair's address, not after the two pushes.
+// Creates the player and, when it is this machine's first, keeps it as the local player.
 // FUNCTION: STARFLEETOP 0x00615520
 int fn_0060f950_Object::fn_00615520( fn_0060f640_str* name, fn_0060f640_str* b, bool c, int flags )
 {
@@ -255,7 +255,7 @@ int fn_0060f950_Object::fn_00615520( fn_0060f640_str* name, fn_0060f640_str* b, 
 			g_00c3b62c->fn_006143c0( field_d8.m00, 0, 10 );
 			field_130 = true;
 			EnterCriticalSection( &field_198 );
-			( *(fn_00615520_map *)&field_11c )[ (const long &)field_d8.m00 ] = 0;
+			( *(fn_00615520_map *)&field_11c )[ (const fn_006111e0_key &)field_d8.m00 ] = 0;
 			LeaveCriticalSection( &field_198 );
 		}
 		if ( field_bc )
