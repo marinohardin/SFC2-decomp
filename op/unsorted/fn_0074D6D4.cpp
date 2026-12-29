@@ -38,6 +38,20 @@ void fn_emit_0074dadb( void* storage, std::_Uninitialized selector )
 	new ( storage ) std::wostream( selector );
 }
 
+// FUNCTION: STARFLEETOP 0x0074db8f
+std::wistream::wistream( std::wstreambuf* buffer, bool standard )
+	: _Chcount( 0 )
+{
+	init( buffer, standard );
+}
+
+// MATCH-ONLY: VC6 omits the unused constructor at 0x0074db8f.
+// This call makes VC6 emit it out of line.
+void fn_emit_0074db8f( void* storage, std::wstreambuf* buffer, bool standard )
+{
+	new ( storage ) std::wistream( buffer, standard );
+}
+
 // FUNCTION: STARFLEETOP 0x0074dbf7
 std::wistream::wistream( std::_Uninitialized )
 {
