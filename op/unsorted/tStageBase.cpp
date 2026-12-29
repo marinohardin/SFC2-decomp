@@ -99,11 +99,12 @@ struct fn_00693a00_Entry
 	tRect rect;
 };
 
-// HYPOTHESIS: two places differ: the original has a second copy of the last part call (vfunction14)
-// where the part is cached already, and takes off the top before the height for the flipped y.
+// Draws what lies in the dirty rectangles, or everything, and has the blit part show it.
+// The flag draw and the second read of the rectangle's top give the original's code.
 // FUNCTION: STARFLEETOP 0x00693a00
 void tStageBase::fn_00693a00( bool all )
 {
+	bool draw = true;
 	if ( field_47c )
 	{
 		all = true;
@@ -126,11 +127,12 @@ void tStageBase::fn_00693a00( bool all )
 		}
 	}
 	else if ( !all )
-		goto done;
+		draw = false;
 
+	if ( draw )
 	{
 		BindPart( tBltPart )->vfunction12();
-		char flip =BindPart( tBltPart )->get_field_0d();
+		char flip = BindPart( tBltPart )->get_field_0d();
 		if ( all )
 		{
 			const tRect &area = ( *(tSurface **)field_60 )->field_64;
@@ -146,7 +148,7 @@ void tStageBase::fn_00693a00( bool all )
 				int height = extent >= 0 ? extent : 0;
 				int y;
 				if ( flip )
-					y = stageHeight - top - height;
+					y = stageHeight - entry->rect.top - height;
 				else
 					y = top;
 				BindPart( tBltPart )->vfunction13(entry->rect.left, entry->rect.top, entry->rect.mWidth(), height, entry->rect.left, y );
@@ -154,7 +156,6 @@ void tStageBase::fn_00693a00( bool all )
 		}
 		BindPart( tBltPart )->vfunction14();
 	}
-done:
 	( (fn_006942d0_owner *)&m464 )->fn_006942d0();
 }
 
