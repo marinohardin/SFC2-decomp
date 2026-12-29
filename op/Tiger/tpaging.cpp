@@ -576,11 +576,12 @@ unsigned char	tPagingMechanism::mCheckForBoundsErrors( void )
 // FUNCTION: STARFLEETOP 0x0063cf00
 unsigned char	tPagingBlock::mCheckForBoundsError( long index )
 {
-	char*	entry = fEntries + index * 0x100;
+	char*	data = fEntries + index * 0x100;
+	char*	entry = data;
 	// HYPOTHESIS: an entry holds its size in words at +0, a line at +4, two guard words at
 	// +0xc, the data, two more guard words and then the allocating file's name.
-	int*	guard = (int*)( entry + 0xc );
-	int*	front = guard;
+	data += 0xc;
+	int*	front = (int*)data;
 	int		i;
 
 	for ( i = 0; i < 2; i++ )
@@ -589,7 +590,7 @@ unsigned char	tPagingBlock::mCheckForBoundsError( long index )
 		{
 			char	message[ 256 ];
 			sprintf( message, "Bounds error -- Front overwritten -- in a block of size %ld. Allocated:%s %ld.",
-				*(int*)entry * 4, (char*)guard + *(int*)entry * 4 + 0x10, (int)*(short*)( entry + 4 ) );
+				*(int*)entry * 4, data + *(int*)entry * 4 + 0x10, (int)*(short*)( entry + 4 ) );
 			BindPart( tMemoryPart )->vfunction25( message );
 			return 1;
 		}
