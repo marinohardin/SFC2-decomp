@@ -6,10 +6,25 @@
 
 #include <list>
 #include "unsorted/fn_005d6a72_list.h"
+#include "unsorted/fn_00525b71_elem.h"
+#include "unsorted/fn_00525bd0_elem.h"
 
 // The node allocators of the lists below, in unsorted/fn_00525000.cpp.
-int* __stdcall fn_00525bac(int* a, int* b);
-int* __stdcall fn_00525c0b(int* a, int* b);
+template<> std::list<fn_00525b71_elem>::_Nodeptr std::list<fn_00525b71_elem>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+template<> std::list<fn_00525bd0_elem>::_Nodeptr std::list<fn_00525bd0_elem>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
+// MATCH-ONLY: reach the library's protected _Buynode.
+class fn_00525bac_access : public std::list<fn_00525b71_elem>
+{
+public:
+	int fn_00525bac_call() { return (int)_Buynode(0, 0); }
+};
+
+class fn_00525c0b_access : public std::list<fn_00525bd0_elem>
+{
+public:
+	int fn_00525c0b_call() { return (int)_Buynode(0, 0); }
+};
 
 // Defined in unsorted/fn_00520000.cpp; declared here so that it stays a call.
 template<> std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
@@ -21,7 +36,7 @@ class fn_00525bac_list
 {
 public:
 	fn_00525bac_list(const std::allocator<int>& a = std::allocator<int>())
-		: m00(a), m04((int)fn_00525bac(0, 0)), m08(0)
+		: m00(a), m04(((fn_00525bac_access*)this)->fn_00525bac_call()), m08(0)
 	{
 	}
 	~fn_00525bac_list() { ((fn_005d6a72_list*)this)->~fn_005d6a72_list(); }
@@ -34,7 +49,7 @@ class fn_00525c0b_list
 {
 public:
 	fn_00525c0b_list(const std::allocator<int>& a = std::allocator<int>())
-		: m00(a), m04((int)fn_00525c0b(0, 0)), m08(0)
+		: m00(a), m04(((fn_00525c0b_access*)this)->fn_00525c0b_call()), m08(0)
 	{
 	}
 	~fn_00525c0b_list() { ((fn_005d6a72_list*)this)->~fn_005d6a72_list(); }

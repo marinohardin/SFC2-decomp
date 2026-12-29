@@ -31,8 +31,8 @@
 
 
 
-class fn_00508076_object;
-fn_00508076_object* fn_00508076(float aValue);
+class tFx_Transporter;
+tFx_Transporter* fn_00508076(float aValue);
 
 extern const double g_00797390;
 extern const double g_00797398;
@@ -40,7 +40,7 @@ extern double g_00c7c148;    // HYPOTHESIS: the current time
 
 // FUNCTION: STARFLEETOP 0x0041beee
 tEntity_Transporter::tEntity_Transporter(tID aID, tID aOtherID)
-	: field_0x90((tFx_Transporter *)fn_00508076((float)(g_00797398 * g_00797390))),
+	: field_0x90(fn_00508076((float)(g_00797398 * g_00797390))),
 	  field_0x98(true),
 	  field_0x9c(aOtherID),
 	  field_0xac(aID)
@@ -64,7 +64,7 @@ inline void fn_inline_set(double &aTo, double aValue)
 
 // FUNCTION: STARFLEETOP 0x0041bf84
 tEntity_Transporter::tEntity_Transporter(tID aID, tPoint3 aPoint)
-	: field_0x90((tFx_Transporter *)fn_00508076((float)(g_00797398 * g_00797390))),
+	: field_0x90(fn_00508076((float)(g_00797398 * g_00797390))),
 	  field_0x98(false),
 	  field_0xa0(aPoint),
 	  field_0xac(aID)

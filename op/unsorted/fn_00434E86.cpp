@@ -13,3 +13,9 @@ void fn_00434e86()
 {
 	atexit(fn_00434e92);
 }
+
+#include "Tiger/twClock.h"
+
+// HYPOTHESIS: the clock part at 0x00905ad8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00434eb3
+twClock g_00905ad8;

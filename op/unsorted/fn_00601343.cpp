@@ -3,36 +3,59 @@
 
 // The object 0x00607d61 returns; empty lines keep the line numbers.
 #include "unsorted/fn_0060a54d_class.h"
-
-
-
-
-
-
-
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/Log/LogStream.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/nAsyncClientMessengerProcedures__tAcceptMessage.h"
+#include "unsorted/tObject_0096eca8.h"
+#include "unsorted/tRelayMessageRequest.h"
+#include "unsorted/tSpecEntry.h"
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
+// The callback for message 2: shows the relayed message in each way its flags (+0x2c) ask for.
+// MATCH-ONLY: the casts reach folded getters under the names they are claimed with: the address
+// of +0x0c (0x0055e60f), the word at +0x2c (0x0055e617) and the word at +0x34 (0x0054deec).
+// FUNCTION: STARFLEETOP 0x00601343
+void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601343( const nDataStore::tBuffer* buffer )
+{
+	nLog::report( nLog::info << "MetaClient: kAcceptMessage" );
+
+	nStoredProcedureArguments::tRelayMessageRequest request;
+	nDataStore::tInput input( buffer );
+	input >> request;
+
+	fn_00719050();
+
+	tMetaMessage& message = *(tMetaMessage*)( (c_00427db2&)request ).fn_0055e60f();
+	if( ( (tObject_00528ddb&)message ).fn_0055e617() == 0 )
+	{
+		nLog::report( nLog::error << "Got a messenger message with a type of kNone" );
+		throw;
+	}
+	if( ( (tObject_00528ddb&)message ).fn_0055e617() & 1 )
+		fn_00601498( *(const std::string*)( (c_00427db2&)message ).fn_0055e60f(), ( (tSpecEntry&)message ).fn_0054deec() );
+	if( ( (tObject_00528ddb&)message ).fn_0055e617() & 2 )
+		fn_00601540( *(const std::string*)( (c_00427db2&)message ).fn_0055e60f(), std::string( "Messenger" ) );
+	if( ( (tObject_00528ddb&)message ).fn_0055e617() & 4 )
+		fn_00601557( *(const std::string*)( (c_00427db2&)message ).fn_0055e60f(), ( (tSpecEntry&)message ).fn_0054deec() );
+}
+
 // FUNCTION: STARFLEETOP 0x00601498
-void __stdcall fn_00601498( const std::string& param_1, int param_2 )
+void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601498( const std::string& param_1, int param_2 )
 {
 	std::stringstream stream;
 	fn_00404e8a( stream << "*** ", param_1 ) << " ***";
 	fn_00607d61()->fn_0060a4b8( stream.str(), param_2 );
 }
 
-#include "unsorted/fn_00600b4a_class.h"
-// The class is in unsorted/fn_00600b4a_class.h; empty lines keep the line numbers.
+#include "unsorted/tMessageDialog.h"
 
-
-
-
-
-fn_00600b4a_class* __stdcall fn_00600ab8( int param_1, int param_2, int param_3 );
+tMessageDialogGlobal* fn_00600ab8();
 
 // FUNCTION: STARFLEETOP 0x00601540
-void __stdcall fn_00601540( int param_1, int param_2 )
+void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601540( const std::string& param_1, const std::string& param_2 )
 {
-	fn_00600ab8( param_1, 5, 1 )->fn_00600b4a();
+	fn_00600ab8()->fn_00600b4a( param_1, 5, 1 );
 }
 
 #include "unsorted/fn_005a616c_class.h"
@@ -43,7 +66,7 @@ void __stdcall fn_00601540( int param_1, int param_2 )
 
 
 // FUNCTION: STARFLEETOP 0x00601557
-void __stdcall fn_00601557( const std::string& param_1, int param_2 )
+void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601557( const std::string& param_1, int param_2 )
 {
 	std::stringstream stream;
 	fn_00404e8a( stream << "*** ", param_1 ) << " ***";

@@ -8,7 +8,7 @@
 
 
 tSay	_gGlobalSay("Global Say");
-
+// FUNCTION: STARFLEETOP 0x0066c5c0
 tSay::tMasterControl	tSay::fMasterControl;
 
 

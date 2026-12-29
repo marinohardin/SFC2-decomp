@@ -1,14 +1,13 @@
-#define tBmpAsset_out_of_line 1
 #include "unsorted/tAsset.h"
 #include "Tiger/tStream.h"
 
-// FUNCTION: STARFLEETOP 0x00678ae0
-tBmpAsset::tBmpAsset()
+// MATCH-ONLY: never called; it makes VC6 emit the constructor (0x00678ae0, unsorted/tAsset.h) out of line.
+#pragma inline_depth(0)
+void fn_00678ae0_use( tBmpAsset* p )
 {
-	field_6A = 0xff;
-	field_6C = 0xff;
-	field_6B = 0;
+	p->tBmpAsset::tBmpAsset();
 }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00678cc0
 // FUNCTION: STARFLEETOP 0x00678b10

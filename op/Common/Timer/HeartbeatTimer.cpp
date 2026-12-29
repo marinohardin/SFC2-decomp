@@ -209,6 +209,7 @@ void tHeartbeatTimer::ChangeTiming( int32u newDueTime, int32u newPeriod )
 
 #line 123
 	validate( fHBData->fTimers[fTimerIndex] );
+#line 213 "HeartbeatTimer.cpp"
 	tTimer::ChangeTiming( newDueTime, newPeriod );
 	fLastTime = fInitalTime = fHBData->fpClock->GetCurrentSystemTime();
 }
@@ -221,6 +222,140 @@ void tHeartbeatTimer::StopTimer()
 	tTimer::StopTimer();
 	fHBData->fTimers[ fTimerIndex ] = NULL;
 	fLastTime = fInitalTime = 0;
+}
+
+namespace OSSPECIFIC
+{
+	extern LONG (*OS_InterlockedCompareExchange)( LPLONG Destination, LONG Exchange, LONG Comperand );
+}
+
+// MATCH-ONLY: TimePassedSinceStart expands the SDK's inline tOptex::TryEnter as well, which the other
+// functions of this unit call out of line (0x00429785). With the body on tOptex itself the unit would
+// emit a second copy of it, so it stands on a class that adds nothing to tOptex, with its own guard.
+class fn_006f6400_optex : public tOptex
+{
+public:
+	bool TryEnter();
+	void Enter();
+};
+
+inline bool fn_006f6400_optex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void fn_006f6400_optex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			::WaitForSingleObject( fEvent, INFINITE );
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+class fn_006f6400_guard
+{
+public:
+	fn_006f6400_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		Enter();
+	}
+
+	~fn_006f6400_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+	void Enter()
+	{
+		fNeedToLeave = true;
+		static_cast< fn_006f6400_optex* >( fOptex )->Enter();
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// FUNCTION: STARFLEETOP 0x006f6400
+int32u tHeartbeatTimer::TimePassedSinceStart()
+{
+	fn_006f6400_guard guard( &fHBData->fAccessGlobalData );
+
+	int32u elapsed = fHBData->fpClock->GetCurrentSystemTime();
+	elapsed -= fInitalTime;
+	return elapsed;
 }
 
 // FUNCTION: STARFLEETOP 0x006f6580

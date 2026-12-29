@@ -4,6 +4,14 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Tiger/tSndMemMgr.h"
+#include "Tiger/tgSound.h"
+
+// MATCH-ONLY: never called; the call makes this unit emit the deleting destructor (0x00646b70),
+// which Tiger/tgSound.h claims.
+void fn_00646b70_emit( tSoundChannel* p )
+{
+	p->tSoundChannel::~tSoundChannel();
+}
 
 // MATCH-ONLY: never called; the call kept out of line makes VC6 emit the implicit destructor.
 #pragma inline_depth( 0 )

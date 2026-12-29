@@ -9,16 +9,16 @@
 
 fn_0068d830_Item *fn_006903f0( fn_0068ff60_Root *root );
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004c560c_owner
-{
-public:
-	void fn_004c560c();
+#include "unsorted/fn_004c560c_owner.h"
+// The class is in unsorted/fn_004c560c_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-	char	m_c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c560c
 void fn_004c560c_owner::fn_004c560c()

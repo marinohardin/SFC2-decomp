@@ -9,7 +9,8 @@
 #include "Tiger/tsound_fileio.h"
 #include "Tiger/tbasicsoundfilezip.h"
 
-int		QsortCompare( const void *, const void * );
+// The entry compare function qsort is given (0x00628480), as tZipInfoMgr's.
+int		fn_00628480( const unsigned char **, const unsigned char ** );
 
 // HYPOTHESIS: the zip records, packed as they are on disk (the end record is copied as 22
 // bytes and the directory fields are read at odd offsets).
@@ -70,6 +71,18 @@ tSndZipInfoMgr::tSndZipInfoMgr()
 	field_4 = 0;
 	field_10c = 0;
 	field_250 = 0;
+}
+
+// HYPOTHESIS: inline here, as mInit's handler holds the body; the body is tZipInfoMgr::mDone's.
+inline void tSndZipInfoMgr::mDone()
+{
+	if ( field_0 )
+	{
+		delete[] field_0;
+		field_0 = 0;
+	}
+	field_4 = 0;
+	field_10c = 0;
 }
 
 inline unsigned char SndGetDirectoryEndHdr( tBasicFile *pFile, tSndZipEndHdr *pHdr )
@@ -208,19 +221,20 @@ unsigned char tSndZipInfoMgr::mInit( const char *pName )
 			field_0[i].field_c = pDirHdr->fSize;
 		}
 
-		qsort( field_0, field_4, sizeof( tSndZipEntry ), QsortCompare );
+		qsort( field_0, field_4, sizeof( tSndZipEntry ),
+			(int (*)( const void *, const void * ))fn_00628480 );
 	}
 	catch ( unsigned char )
 	{
-		// HYPOTHESIS: the handler is not scored; it releases what was opened and fails.
-		if ( pDir )
-			delete pDir;
+		mDone();
 		if ( pFile )
 		{
 			pFile->mClose();
 			delete pFile;
 		}
-		mDone();
+		field_10c = -1;
+		if ( pDir )
+			delete pDir;
 		return 0;
 	}
 

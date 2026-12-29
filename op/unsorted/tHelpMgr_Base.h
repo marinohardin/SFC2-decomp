@@ -12,6 +12,9 @@
 class tHelpMgr_Base
 {
 public:
+#ifdef THELPMGR_BASE_INLINE_DESTRUCTOR
+	inline
+#endif
 	virtual ~tHelpMgr_Base();
 	virtual unsigned char fn_004c4fbb( void ) = 0;				// slot 1
 	virtual void fn_004c500b( void ) = 0;						// slot 2
@@ -29,5 +32,14 @@ public:
 };
 
 typedef char tHelpMgr_Base_size_is_0x4[sizeof(tHelpMgr_Base) == 0x4 ? 1 : -1];
+
+// The original's destructor is inline (0x004c4d57 and tHelpMgr_SFC's 0x004c4d90 expand it); its
+// claimed copy (0x004c4d50) is in tHelpMgr_Base.cpp.
+// MATCH-ONLY: a unit that expands it defines THELPMGR_BASE_INLINE_DESTRUCTOR.
+#if defined( THELPMGR_BASE_INLINE_DESTRUCTOR ) && !defined( tHelpMgr_Base_cpp )
+inline tHelpMgr_Base::~tHelpMgr_Base()
+{
+}
+#endif
 
 #endif	// tHelpMgr_Base_h

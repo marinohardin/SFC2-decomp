@@ -71,15 +71,14 @@ extern float g_007961a8;
 extern float g_007959c8;
 extern float g_007977c0;
 
-// HYPOTHESIS: the exe loads both factors of the second product (fild, fld, fmulp); this one
-// multiplies by the integer in memory (fimul).
 // FUNCTION: STARFLEETOP 0x004df7d1
 void tHeavyDisruptorTube::vfunction124(int param_1)
 {
-	float rest = (4 - param_1) * fMainWeaponPowerRequest;
 	fHolding = param_1;
-	// MATCH-ONLY: the product and the cast keep the member's address in a register for both reads.
-	vfunction71((float)param_1 * (float)(fMainWeaponPowerRequest * 1.0f));
+	float held = (float)param_1;
+	float request = fMainWeaponPowerRequest;
+	float rest = (4 - param_1) * fMainWeaponPowerRequest;
+	vfunction71(held * request);
 	field_34 = rest;
 }
 

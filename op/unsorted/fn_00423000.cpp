@@ -127,16 +127,15 @@ struct fn_00423165_List {
     void fn_00423165(int* node);
 };
 
-// HYPOTHESIS: the same operations except for registers: the original keeps node in ebx and the
-// second loop's entry in the parameter's stack slot, this build the other way round.
+// HYPOTHESIS: makes the node the whole list and appends the nodes it had to the old ones.
+// The head is stored in both arms: stored once above the test, VC6 gives node no register.
 // FUNCTION: STARFLEETOP 0x00423165
-void fn_00423165_List::fn_00423165(int* cur)
+void fn_00423165_List::fn_00423165(int* node)
 {
-    int* node = cur;
     int* first = fHead;
     int* old = fOld;
-    fHead = node;
     if (first != 0) {
+        fHead = node;
         node[0xf] = 0;
         fHead[0xe] = 0;
         if (old != 0) {
@@ -151,12 +150,13 @@ void fn_00423165_List::fn_00423165(int* cur)
             }
         } else {
             fOld = first;
-            for (cur = first; cur != 0; cur = (int*)cur[0xe]) {
+            for (int* cur = first; cur != 0; cur = (int*)cur[0xe]) {
                 ((fn_004232aa_List*)this)->fn_00423405(cur);
             }
             first[0xf] = 0;
         }
     } else {
+        fHead = node;
         node[0xe] = 0;
         fHead[0xf] = 0;
     }
@@ -358,3 +358,10 @@ void fn_004232aa_List::fn_00423405(int* node)
         }
     }
 }
+
+#include "unsorted/tEntityControlShip_Creator.h"
+
+// HYPOTHESIS: the creator of ship controllers at 0x008e0f38; its name is not known.
+// FUNCTION: STARFLEETOP 0x00423449
+// FUNCTION: STARFLEETOP 0x0042343f
+tEntityControlShip_Creator g_008e0f38;

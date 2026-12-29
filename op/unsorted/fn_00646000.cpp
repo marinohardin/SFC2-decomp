@@ -5,6 +5,13 @@
 
 #include "Tiger/tgSound.h"
 
+// MATCH-ONLY: never called; the call makes this unit emit the destructor (0x006461f0), which
+// Tiger/tgSound.h claims.
+void fn_006461f0_emit( tChannelAttributes* p )
+{
+	p->tChannelAttributes::~tChannelAttributes();
+}
+
 // Slot 4, and slots 2 and 3 (one shared body), of the vtable of t3DSoundProfile (0x007b6fe8).
 
 // FUNCTION: STARFLEETOP 0x00646200

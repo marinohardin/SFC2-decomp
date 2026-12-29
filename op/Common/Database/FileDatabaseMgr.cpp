@@ -1,6 +1,11 @@
 // Common/Database/FileDatabaseMgr.cpp
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
+#define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
 #include "Common/BaseTypes.h"
+#include <xutility>
+// MATCH-ONLY: StreamIn calls the library's byte copy (0x006f89c0) instead of expanding it.
+namespace std { byte* copy( const byte* _F, const byte* _L, byte* _X ); }
 #include "Common/Object.h"
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Exceptions/OutOfBounds.h"
@@ -39,8 +44,7 @@ void tFileDatabaseMgr::tDatabaseInfo::StreamOut(nDataStore::tOutput& output) con
 // FUNCTION: STARFLEETOP 0x00708140
 void tFileDatabaseMgr::tDatabaseInfo::StreamIn(nDataStore::tInput& input)
 {
-    input >> fField0c;
-    input >> fField1c;
+    input >> fField0c >> fField1c;
 }
 
 // The compiler generates three functions from each of these string definitions, with no
@@ -124,7 +128,7 @@ tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 
     return fField50;
 }
-#line 128
+#line 132
 
 // FUNCTION: STARFLEETOP 0x00709580
 tDatabase* tFileDatabaseMgr::Load(int32 index)

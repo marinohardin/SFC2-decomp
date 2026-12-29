@@ -28,6 +28,17 @@
 // HYPOTHESIS: a pointer to the string "tETrait_DoomsdayMouth", the class's name.
 extern const char* g_0085ad18;
 
+void fn_005364e7();
+
+// FUNCTION: STARFLEETOP 0x00536419
+tETrait_DoomsdayMouth::tETrait_DoomsdayMouth()
+{
+    field_10 = 0.0f;
+    field_18.mSet(0.0f, 0.0f, 0.0f);
+    field_24 = 0;
+    fn_005364e7();
+}
+
 // FUNCTION: STARFLEETOP 0x00536469
 const char* tETrait_DoomsdayMouth::vfunction6()
 {
@@ -35,14 +46,12 @@ const char* tETrait_DoomsdayMouth::vfunction6()
 }
 
 // FUNCTION: STARFLEETOP 0x005364c5
-int tETrait_DoomsdayMouth::vfunction5(int param_1, int* param_2, int param_3)
+int tETrait_DoomsdayMouth::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
 {
-    switch (param_1)
+    switch (aMode)
     {
     case 1:
-        field_18 = param_2[0];
-        field_1c = param_2[1];
-        field_20 = param_2[2];
+        field_18 = *aPoint;
         break;
     }
     return 1;
@@ -95,8 +104,7 @@ void tETrait_DoomsdayMouth::vfunction3(void *a)
     tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24((tEntity *)vfunction8());
     if (entity)
     {
-        // HYPOTHESIS: the three dwords at +0x18 are one point, relative to the entity.
-        const tPoint3 &offset = *(const tPoint3 *)&field_18;
+        const tPoint3 &offset = field_18;
         pos = entity->vfunction29(offset, false);
         end = entity->vfunction29(offset + tPoint3(1.0f, 0.0f, 0.0f), false);
     }

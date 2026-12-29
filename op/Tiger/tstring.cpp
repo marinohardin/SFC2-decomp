@@ -150,6 +150,7 @@ class fn_tStringInline : public tString
 		tString&	fn_Assign(const fn_tStringInline &s);
 		void	fn_Append(const iBasicStringElement *first, const iBasicStringElement *last);
 		void	fn_AppendChars(const char *s);
+		int32s	fn_StrCmp(const fn_tStringInline &s) const;
 };
 
 inline tString& fn_tStringInline::fn_AssignGrow(const fn_tStringInline &s)
@@ -1044,37 +1045,52 @@ inline tString::iterator fn_BeginCopied(tString &s)
 	return i;
 }
 
-// MATCH-ONLY: stands for mToUpper() (0x006257f0) where the original (/Ob2) inlines it.
-inline void fn_ToUpperInline(tString &s)
+// MATCH-ONLY: stands for mToUpper() (0x006257f0) where the original (/Ob2) inlines it. The lower case
+// branch is never taken and leaves no code; its size uses up VC6's inlining budget, so that ~tString()
+// stays a call in mStrICmp, as in the original.
+inline void fn_ChangeCaseInline(tString &s, iTruth upper)
 {
 	tString::iterator i = fn_BeginCopied(s);
 	while (i != s.end())
 	{
-		if (*i >= 'a' && *i <= 'z')
-			*i -= 0x20;
+		if (upper)
+		{
+			if (*i >= 'a' && *i <= 'z')
+				*i -= 0x20;
+		}
+		else
+		{
+			if (*i >= 'A' && *i <= 'Z')
+				*i += 0x20;
+		}
 		i++;
 	}
+}
+
+// MATCH-ONLY: the inline twin of mStrCmp() (0x00625920), which mStrICmp inlines.
+inline int32s fn_tStringInline::fn_StrCmp(const fn_tStringInline &s) const
+{
+	int n = fInstanceControl.fDataCount < s.fInstanceControl.fDataCount ? fInstanceControl.fDataCount : s.fInstanceControl.fDataCount;
+	int32s c = memcmp(fInstanceControl.fMemSpace.begin(), s.fInstanceControl.fMemSpace.begin(), n * sizeof(iBasicStringElement));
+	if (c == 0)
+	{
+		if (fInstanceControl.fDataCount < s.fInstanceControl.fDataCount)
+			c = -1;
+		else if (fInstanceControl.fDataCount > s.fInstanceControl.fDataCount)
+			c = 1;
+	}
+	return c;
 }
 
 // FUNCTION: STARFLEETOP 0x00625970
 int32s tString::mStrICmp(const tString &s) const
 {
 	// MATCH-ONLY: the original (/Ob2) inlines tString(const tString &), mToUpper() and mStrCmp() here.
-	// It calls ~tString() for both copies on one exit path; this build still inlines most of them.
 	tString s1(fn_kInlineTwin, *this);
 	tString s2(fn_kInlineTwin, s);
-	fn_ToUpperInline(s1);
-	fn_ToUpperInline(s2);
-	int n = s1.fInstanceControl.fDataCount < s2.fInstanceControl.fDataCount ? s1.fInstanceControl.fDataCount : s2.fInstanceControl.fDataCount;
-	int32s c = memcmp(s1.fInstanceControl.fMemSpace.begin(), s2.fInstanceControl.fMemSpace.begin(), n * sizeof(iBasicStringElement));
-	if (c == 0)
-	{
-		if (s1.fInstanceControl.fDataCount < s2.fInstanceControl.fDataCount)
-			return -1;
-		if (s1.fInstanceControl.fDataCount > s2.fInstanceControl.fDataCount)
-			c = 1;
-	}
-	return c;
+	fn_ChangeCaseInline(s1, kTrue);
+	fn_ChangeCaseInline(s2, kTrue);
+	return ((const fn_tStringInline &)s1).fn_StrCmp((const fn_tStringInline &)s2);
 }
 
 // FUNCTION: STARFLEETOP 0x00625b80

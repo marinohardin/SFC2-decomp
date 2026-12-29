@@ -42,6 +42,11 @@ void tState_TutorialSelector::fn_00488c53()
 
 }
 
+// HYPOTHESIS: the tutorial list's state is a global object; its name is not known.
+// FUNCTION: STARFLEETOP 0x00488e70
+// FUNCTION: STARFLEETOP 0x00488e66
+tState_Namespace_TutorialSelector::tState_TutorialSelector g_00915830;
+
 // MATCH-ONLY: the stand-in owner is the library's vector of entries; this names the vector's insert
 // (0x00488ecf) for the call below. The insert returns nothing; the stand-in passes eax on.
 inline int fn_00488e86_owner::fn_00488ecf( const int &a1, int a2, int a3 )

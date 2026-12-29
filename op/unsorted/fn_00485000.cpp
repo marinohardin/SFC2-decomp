@@ -16,6 +16,7 @@ void fn_0048575c();
 // Defined below.
 template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init();
 
+
 namespace tState_Namespace_SupplyDock
 {
 
@@ -88,10 +89,51 @@ void fn_004857c8_user()
 	std::map<std::string, double> values;
 }
 
+// The body is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00485818_init.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; the map's constructor makes VC6 emit the specialization above.
+void fn_00485818_user()
+{
+	std::map<std::string, float> values;
+}
+
 // The game's out-of-line copies of the SDK's tSingleAccessWrapper destructor for those two maps.
-// MATCH-ONLY: written as specializations so the bodies sit in this unit.
+// MATCH-ONLY: written as specializations so the bodies sit in this unit, inline as the header has them.
 // FUNCTION: STARFLEETOP 0x0048586d
-template<> tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessWrapper()
 {
 	Delete();
 }
@@ -115,7 +157,7 @@ fn_0048589c_Lock::fn_0048589c_Lock()
 }
 
 // FUNCTION: STARFLEETOP 0x004858c4
-template<> tSingleAccessWrapper<std::map<std::string, float> >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper<std::map<std::string, float> >::~tSingleAccessWrapper()
 {
 	Delete();
 }
@@ -163,6 +205,12 @@ template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete()
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00485993
+void fn_00485993()
+{
+	atexit(fn_004bd431);
+}
 
 // FUNCTION: STARFLEETOP 0x0048599f
 void fn_0048599f()
@@ -327,3 +375,12 @@ fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485df3(iterator where)
 	FN_0055DD78_ERASE_BODY( fn_004859f4_node, where, m_node, m_head, m_nil, m_size, 0x78,
 		( (fn_00485df3_value*)( (char*)y + 0x10 ) )->~fn_00485df3_value() )
 }
+
+// MATCH-ONLY: never called; it makes VC6 emit the two destructors above (0x0048586d, 0x004858c4).
+#pragma inline_depth(0)
+void fn_0048586d_user( tSingleAccessWrapper<std::map<std::string, double> >* a, tSingleAccessWrapper<std::map<std::string, float> >* b )
+{
+	a->~tSingleAccessWrapper();
+	b->~tSingleAccessWrapper();
+}
+#pragma inline_depth()

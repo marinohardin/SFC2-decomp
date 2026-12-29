@@ -59,6 +59,8 @@ public:
 
 protected:
 	virtual void AddDBInfo(const std::string& name);
+	// The override of the base's virtual function (0x005768eb).
+	virtual bool ReadDatabaseInfo(const std::string& path, tDatabaseInfo* info);
 
 public:
 	// HYPOTHESIS: a member of this class by its use of +0x50 and +0x64; it makes a new database

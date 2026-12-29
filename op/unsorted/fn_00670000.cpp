@@ -6,8 +6,10 @@
 #include "unsorted/tTypefaceName.h"
 
 // HYPOTHESIS: the typeface table is defined here, since these two functions construct and
-// destroy it. 0x00670220 is left unclaimed: the original has the atexit registration expanded
-// in it, and the rebuilt initializer calls a separate one.
+// destroy it.
+// HYPOTHESIS: differs in that the original has the atexit registration expanded in the initializer,
+// and the rebuilt one leaves it in a separate function.
+// FUNCTION: STARFLEETOP 0x00670220
 tTypefaceName gTypefaceTable[56];
 
 // MATCH-ONLY: the table's atexit destructor, which the compiler writes, claimed by its symbol.

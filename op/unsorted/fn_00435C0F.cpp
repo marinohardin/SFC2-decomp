@@ -17,13 +17,13 @@ extern tChannelGroupManagerPart g_00903b40;
 extern twCoopThreadPart g_00903d90;
 // HYPOTHESIS: globals no unit defines yet; only their addresses are used here, so their types
 // are not known.
-extern char g_008ff110;
-extern char g_008ff178;
-extern char g_00901700;
-extern char g_00903b70;
-extern char g_00903ba8;
-extern char g_00905a30;
-extern char g_00905a70;
+class tgStrManager; extern tgStrManager g_008ff110;
+class tBasicSoundFileManager; extern tBasicSoundFileManager g_008ff178;
+class tAudioPriorityManagerPart; extern tAudioPriorityManagerPart g_00901700;
+class tAudioFileInfoPart; extern tAudioFileInfoPart g_00903b70;
+class twSoundPart; extern twSoundPart g_00903ba8;
+class twMemoryPart; extern twMemoryPart g_00905a30;
+class twDebugPart; extern twDebugPart g_00905a70;
 extern char g_00905ad8;
 extern char g_00905b00;
 

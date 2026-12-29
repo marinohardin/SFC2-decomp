@@ -2,6 +2,7 @@
 
 #define TVOLUME_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00636250 calls the copy (0x00633e40)
 #define TDIR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x006364e0 calls the copy (0x00633e80)
+#define TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE	// MATCH-ONLY: 0x00636ad0 is defined here
 #include "Tiger/tFSCookiePart.h"
 #include "unsorted/fn_006353f0_tree.h"
 
@@ -140,6 +141,19 @@ template<> tPath tCookieManager<tPath,twPath>::mMake( twPath &item )
 iTruth twPath::operator==( const twPath &other )
 {
 	return f_54 == other.f_54 && f_3c.fCookie == other.f_3c.fCookie;
+}
+
+// HYPOTHESIS: the code of the session's instance, which 0x00620320 has expanded inline.
+// FUNCTION: STARFLEETOP 0x00636ad0
+template<> twPath *tCookieManager<tPath,twPath>::mResolve( tPath &cookie )
+{
+	int32u	index = cookie.fCookie & 0xff;
+	tMap::iterator it( 0 );
+	it = fValues.fMaps[index].fn_00621680_mFind( cookie );
+
+	if ( it.fNode == 0 || it.fNode->fCount == 0 )
+		throw "Use of invalid cookie to resolve an item";
+	return &fValues.fMaps[cookie.fCookie & 0xff][cookie];
 }
 
 // The _Erase of the tree 0x006353f0 destroys. The original's tree keeps its nil node at +8, which

@@ -32,18 +32,18 @@ extern const char g_007b0368[];
 
 
 
-// HYPOTHESIS: as fn_00525b71_elem, for the list of 0x00525bd0; 0x18 bytes. The members are what
-// 0x005257b2 stores: an entity's ID, two copies of a scaled strength, a value of 0 or 65000, the
-// result of 0x005254a3 and a float.
-struct fn_00525bd0_elem
-{
-	int field_00;
-	int field_04;
-	int field_08;
-	int field_0c;
-	bool field_10;
-	float field_14;
-};
+#include "unsorted/fn_00525bd0_elem.h"
+
+
+
+
+
+
+
+
+
+
+
 
 // Defined below; declared here so that it stays a call.
 template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::insert( iterator _P, const fn_00525b71_elem& _X );
@@ -867,8 +867,8 @@ bool tObject_00525270::fn_005259b2(int aShipID, int param_2, int param_3, int *p
 	return true;
 }
 
-int* __stdcall fn_00525bac(int* a, int* b);
-int* __stdcall fn_00525c0b(int* a, int* b);
+template<> std::list<fn_00525b71_elem>::_Nodeptr std::list<fn_00525b71_elem>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+template<> std::list<fn_00525bd0_elem>::_Nodeptr std::list<fn_00525bd0_elem>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
 
 // The two list elements are declared above; empty lines keep the line numbers.
 
@@ -884,12 +884,12 @@ int* __stdcall fn_00525c0b(int* a, int* b);
 
 
 // MATCH-ONLY: the library's single-element insert, the header's body written out as a
-// specialization so that it has source lines in this unit and calls 0x00525bac by its name.
+// specialization so that it has source lines in this unit and calls 0x00525bac.
 // FUNCTION: STARFLEETOP 0x00525b71
 template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::insert( iterator _P, const fn_00525b71_elem& _X )
 {
 	_Nodeptr _S = _P._Mynode();
-	_Acc::_Prev( _S ) = (_Nodeptr)fn_00525bac( (int*)_S, (int*)_Acc::_Prev( _S ) );
+	_Acc::_Prev( _S ) = _Buynode( _S, _Acc::_Prev( _S ) );
 	_S = _Acc::_Prev( _S );
 	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
 	allocator.construct( &_Acc::_Value( _S ), _X );
@@ -900,15 +900,15 @@ template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::in
 // MATCH-ONLY: never called; it makes VC6 emit the specialization above.
 std::list<fn_00525b71_elem>::iterator (std::list<fn_00525b71_elem>::*g_fn_00525b71)( std::list<fn_00525b71_elem>::iterator, const fn_00525b71_elem& ) = &std::list<fn_00525b71_elem>::insert;
 
-// HYPOTHESIS: a list-node allocator (both links default to the node itself); the rest of the
-// 0x24-byte node is left unset. Pointer-sized words stand in for the node type.
+// The library's _Buynode, which the insert above calls: a 0x24-byte node, linked to itself where no
+// link is given. MATCH-ONLY: written out as a specialization, so that it stays a call.
 // FUNCTION: STARFLEETOP 0x00525bac
-int* __stdcall fn_00525bac(int* a, int* b)
+template<> std::list<fn_00525b71_elem>::_Nodeptr std::list<fn_00525b71_elem>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
 {
-	int* node = (int*)operator new(0x24);
-	node[0] = (int)(a ? a : node);
-	node[1] = (int)(b ? b : node);
-	return node;
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
 }
 
 // MATCH-ONLY: as 0x00525b71; it calls 0x00525c0b.
@@ -916,7 +916,7 @@ int* __stdcall fn_00525bac(int* a, int* b)
 template<> std::list<fn_00525bd0_elem>::iterator std::list<fn_00525bd0_elem>::insert( iterator _P, const fn_00525bd0_elem& _X )
 {
 	_Nodeptr _S = _P._Mynode();
-	_Acc::_Prev( _S ) = (_Nodeptr)fn_00525c0b( (int*)_S, (int*)_Acc::_Prev( _S ) );
+	_Acc::_Prev( _S ) = _Buynode( _S, _Acc::_Prev( _S ) );
 	_S = _Acc::_Prev( _S );
 	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
 	allocator.construct( &_Acc::_Value( _S ), _X );
@@ -927,12 +927,12 @@ template<> std::list<fn_00525bd0_elem>::iterator std::list<fn_00525bd0_elem>::in
 // MATCH-ONLY: never called; it makes VC6 emit the specialization above.
 std::list<fn_00525bd0_elem>::iterator (std::list<fn_00525bd0_elem>::*g_fn_00525bd0)( std::list<fn_00525bd0_elem>::iterator, const fn_00525bd0_elem& ) = &std::list<fn_00525bd0_elem>::insert;
 
-// HYPOTHESIS: as 0x00525bac, for a 0x20-byte node.
+// MATCH-ONLY: as 0x00525bac, for a 0x20-byte node.
 // FUNCTION: STARFLEETOP 0x00525c0b
-int* __stdcall fn_00525c0b(int* a, int* b)
+template<> std::list<fn_00525bd0_elem>::_Nodeptr std::list<fn_00525bd0_elem>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
 {
-	int* node = (int*)operator new(0x20);
-	node[0] = (int)(a ? a : node);
-	node[1] = (int)(b ? b : node);
-	return node;
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
 }

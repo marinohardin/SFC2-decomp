@@ -125,6 +125,12 @@ std::vector< float > tEconomyRelayS::fn_005a816f()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
+// FUNCTION: STARFLEETOP 0x005a826d
+void fn_005a826d()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x005a8279
 void fn_005a8279()
 {

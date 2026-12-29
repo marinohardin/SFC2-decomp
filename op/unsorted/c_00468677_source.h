@@ -66,7 +66,8 @@ public:
 	virtual void vfunction53();
 	// HYPOTHESIS: adds a line of text; the three trailing arguments are not known.
 	virtual void vfunction54(tString &text, int, int, int);
-	virtual void vfunction55();
+	// HYPOTHESIS: removes the entry at the index; tState_NetSetup::vfunction3 passes slot 70's.
+	virtual void vfunction55(int index);
 	// HYPOTHESIS: returns the text of the entry at the given index.
 	virtual tString *vfunction56(int index);
 	virtual void vfunction57();

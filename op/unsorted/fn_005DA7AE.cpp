@@ -19,7 +19,6 @@ int fn_006b9d90( void* object, const char* nickname, const char* email, const ch
 void fn_005daf0a();
 int fn_006b9d00( void* object, const char*, const char*, const char*, int, int, void (*callback)(), void* context );
 void fn_005daef8();
-bool __stdcall fn_005dac19( const std::string& email );
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tPresence.cpp, for 0x005da825; the header cannot
 // define it while unsorted/tClientCharacter.cpp claims its out-of-line copy (0x00429a18).
@@ -97,8 +96,6 @@ void fn_005da821_owner::fn_005da96b()
 	fn_006b9e20( m_04 );
 }
 
-// HYPOTHESIS: the original sets ecx to this before it calls 0x005dac19, which is therefore a
-// member; it is claimed as a free function below, so that one instruction is missing here.
 // FUNCTION: STARFLEETOP 0x005da976
 void fn_005da821_owner::fn_005da976( const std::string& email, const std::string& password, const std::string& nickname )
 {
@@ -142,9 +139,9 @@ void fn_005da821_owner::fn_005dabfa( const std::string& value )
 }
 
 // HYPOTHESIS: an address check: an "@" after the first character, and a "." no later than four
-// from the end. It reads no this, so it is taken as a free function.
+// from the end. It reads no this; 0x005da976 sets ecx to its own this for the call.
 // FUNCTION: STARFLEETOP 0x005dac19
-bool __stdcall fn_005dac19( const std::string& email )
+bool fn_005da821_owner::fn_005dac19( const std::string& email )
 {
 	bool result = false;
 	std::string::size_type at = email.find_first_of( "@" );

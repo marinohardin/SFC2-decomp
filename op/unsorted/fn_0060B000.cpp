@@ -20,6 +20,14 @@ public:
 
 // HYPOTHESIS: the atexit registrations of two globals; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
+void fn_0060b3d9();
+
+// HYPOTHESIS: an atexit registration; what it registers is written by the unit of 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060b38c
+void fn_0060b38c()
+{
+	atexit(fn_004bd431);
+}
 
 // FUNCTION: STARFLEETOP 0x0060b398
 void fn_0060b398()
@@ -54,6 +62,14 @@ void fn_0060b3be_owner::fn_0060b3be()
 {
 	g_00c3a698 = 0;
 	g_00c3a69c = 0;
+}
+
+// HYPOTHESIS: the atexit registration of the global at 0x00c3a698; its destructor wrapper at
+// 0x0060b3d9 is not defined in a unit yet.
+// FUNCTION: STARFLEETOP 0x0060b3cd
+void fn_0060b3cd()
+{
+	atexit(fn_0060b3d9);
 }
 
 // HYPOTHESIS: an unnamed class that owns the object its destructor (0x0060b464) ends and frees.

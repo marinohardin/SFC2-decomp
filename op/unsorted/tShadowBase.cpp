@@ -1134,8 +1134,7 @@ void tShadowPlayer::vfunction24()
 // code-generation owner, including tShadowBase's exception-unwind cleanup.
 // MATCH-ONLY: tShadowTarget's constructor (STARFLEETOP 0x004a943b) has the constructors of
 // tValueBase and tNotifier expanded inline, which unsorted/tValueBase.h declares out of line.
-// Defined inline here, VC6 expands tNotifier's for all three tValue<long> members, where the
-// original calls it out of line (0x004365cd) for the third (m1044).
+// The third tValue<long> member (m1044) calls tNotifier's out of line (0x004365cd).
 inline tNotifier::tNotifier()
 {
 }
@@ -1144,13 +1143,21 @@ inline tValueBase::tValueBase()
 {
 }
 
+// HYPOTHESIS: these three stores are one inline step in the original: 0x004a96c5 repeats them in
+// the same order, and only with one more inline call here does VC6 stop expanding tNotifier's
+// constructor at the third value, as the original does.
+inline void fn_004a943b_reset( tShadowTarget *aTarget )
+{
+	aTarget->mfdc = 0;
+	aTarget->mfd4 = 0xd;
+	aTarget->mfd8 = 0xd;
+}
+
 // FUNCTION: STARFLEETOP 0x004a943b
 tShadowTarget::tShadowTarget()
 {
 	mfd0 = 0;
-	mfdc = 0;
-	mfd4 = 0xd;
-	mfd8 = 0xd;
+	fn_004a943b_reset( this );
 	mf9c.vfunction4( 1.0f );
 	mf9c.vfunction3( 0.0f );
 	mfe8 = 0;
@@ -1162,6 +1169,17 @@ tShadowTarget::tShadowTarget()
 	m1060.vfunction3( "EnemyMarines" );
 	m10b0.fn_004a68e2( &m1044 );
 	m10b0.vfunction3( "FriendlyMarines" );
+}
+
+// Inline, as in the original: the constructor above calls the out-of-line copy, and the call takes
+// its share of what VC6 expands there. The vftable is stored before the value's members, so they
+// are set in the body.
+// FUNCTION: STARFLEETOP 0x004a95bb
+inline tValueCaptureStat::tValueCaptureStat()
+{
+	m18.m00 = 0x1a;
+	m18.m04 = 0x1a;
+	m18.m08 = 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004a95db ??_GtShadowTarget@@UAEPAXI@Z

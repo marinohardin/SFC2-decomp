@@ -6,6 +6,10 @@
 #ifndef tSFCAppConnector_h
 #define tSFCAppConnector_h 1
 
+#include <functional>
+#include <memory>
+
+#include "unsorted/fn_0042511e_tree.h"
 #include "unsorted/fn_004cb97e_tree.h"
 #include "unsorted/tConnectEvent.h"
 
@@ -13,9 +17,15 @@
 // functions are claimed on fn_004cb97e_tree and fn_004cb62a_map.
 struct c_tSFCAppConnector_Field2C
 {
+	// MATCH-ONLY: the library map's constructor, which the owner's expands; the set-up is claimed as
+	// fn_0042511e_tree's (0x0042511e).
+	explicit c_tSFCAppConnector_Field2C( const std::less<int>& pred = std::less<int>(), const std::allocator<int>& al = std::allocator<int>() )
+		: m_allocator( al ), m_compare( pred ), m_multi( false ) { ( (fn_0042511e_tree*)this )->fn_0042511e(); }
 	~c_tSFCAppConnector_Field2C() { ( (fn_004cb97e_tree*)this )->fn_004cb653(); }
 
-	char pad_00[ 4 ];
+	std::allocator<int> m_allocator;
+	std::less<int> m_compare;
+	char pad_02[ 2 ];
 	void* m_head;
 	void* m_nil;
 	bool m_multi;

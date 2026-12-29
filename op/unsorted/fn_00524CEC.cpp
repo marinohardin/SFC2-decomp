@@ -37,9 +37,6 @@ struct fn_00525b71_owner { std::list<fn_00525b71_elem>::iterator fn_00525b71( st
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tObject_004274f4.h"
 
-// HYPOTHESIS: the exe loads the second list's address into ecx for 0x00525c0b, so 0x00525bac and
-// 0x00525c0b are the library's _Buynode of the two lists, members that read no this. They are
-// claimed as __stdcall functions, and this body differs only by what that load costs.
 // FUNCTION: STARFLEETOP 0x00524cec
 fn_00524daa_Class::fn_00524daa_Class()
 {

@@ -32,11 +32,22 @@ public:
 	int fn_0069a940();
 	int fn_0069a970();
 	int fn_0069aa00();
+#ifndef TAPPLICATION_WITHOUT_FN_0069FDD0	// MATCH-ONLY: the declaration changes the load order in 0x004752a9; its unit leaves it out
 	// HYPOTHESIS: answers 1; the body is shared by other vftables.
 	int fn_0069fdd0();
+#endif
 	int fn_006fe8a0();
 	void fn_0069a9ad(void *);
 };
+
+#ifdef tApplication_INLINE_DESTRUCTOR
+// MATCH-ONLY: ~tMyApp (0x0040c37a) has this empty destructor expanded in it; only its unit and
+// unsorted/tApplication.cpp, which emits the copy, set the switch. Every other unit calls that copy.
+// FUNCTION: STARFLEETOP 0x0040c2ed
+inline tApplication::~tApplication()
+{
+}
+#endif
 
 // HYPOTHESIS: the settings object at 0x008cc580. +0x04 opens the named settings file, +0x08
 // shuts the object down, +0x10 reads a named integer setting (section, key, default), +0x14

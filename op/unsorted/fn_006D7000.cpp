@@ -77,6 +77,14 @@ bool fn_006d7360_owner::fn_006d7350( WONAPI::AuthCertificateBase* certificate )
 	return reinterpret_cast< fn_006d7690_owner* >( field_10 )->fn_006d7690( reinterpret_cast< fn_006d43f0_object* >( certificate ) );
 }
 
+// Whether the object at +8 expires within the margin and that of +0x1c0, by the tail jump.
+// FUNCTION: STARFLEETOP 0x006d7360
+bool fn_006d7360_owner::fn_006d7360( int margin )
+{
+	fn_006d4450_object* expiry = field_08;
+	return expiry->fn_006d4450( margin + field_1c0 );
+}
+
 // FUNCTION: STARFLEETOP 0x006d7380
 bool fn_006d7360_owner::fn_006d7380()
 {

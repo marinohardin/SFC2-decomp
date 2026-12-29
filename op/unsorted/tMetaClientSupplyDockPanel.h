@@ -18,9 +18,10 @@
 
 #include "Common/BaseTypes.h"
 #include "Common/Thread/SingleAccessWrapper.h"
-#include "unsorted/fn_004d290d_object.h"
+#include "unsorted/fn_004d2636_object.h"
 #include "unsorted/tMetaClientPanel.h"
 
+class fn_00558656_map;
 class tSupplyDockShipInfo;
 
 class tMetaClientSupplyDockPanel :public tMetaClientPanel
@@ -52,9 +53,9 @@ public:
 protected:
 	// +0xd8: the 0x64-byte object whose destructor is 0x004d2636 (tMetaClientShipPanel holds
 	// one at +0xe0). HYPOTHESIS: its place, which only the destructor 0x005f500e shows.
-	fn_004d290d_object	field_d8;
-	// +0x13c: not recovered.
-	int8u	field_13c[0x140 - 0x13c];
+	fn_004d2636_object	field_d8;
+	// HYPOTHESIS: the pointee; the destructor releases it as it does fShipRelay.
+	tSmartPtr<nSwitch::tAddress>	field_13c;
 	// Named by the assertion text of 0x005f6055. HYPOTHESIS: a smart pointer, as
 	// tMetaClientShipPanel's fEconomyRelayID.
 	tSmartPtr<nSwitch::tAddress>	fShipRelay;
@@ -64,9 +65,8 @@ protected:
 	int32	field_148;
 	// HYPOTHESIS: the number of ships, which 0x005f59f7 checks an index against.
 	int32	field_14c;
-	// +0x150: a tSingleAccessWrapper (its Delete is 0x005f6c0c, then a tOptex at +4) whose
-	// pointee is ended by 0x005580fe. Held as bytes until that class is in a header.
-	int8u	field_150[0x168 - 0x150];
+	// HYPOTHESIS: the pointee, the ships' map that 0x005f6799 fills; its Delete is 0x005f6c0c.
+	tSingleAccessWrapper< fn_00558656_map >	field_150;
 	// +0x168: not recovered.
 	int32	field_168;
 	// +0x16c, +0x184 and +0x19c: their Delete bodies 0x004858f3 (twice) and 0x00485924 end the
@@ -75,9 +75,9 @@ protected:
 	tSingleAccessWrapper< std::map< std::string, double > >	field_16c;
 	tSingleAccessWrapper< std::map< std::string, double > >	field_184;
 	tSingleAccessWrapper< std::map< std::string, float > >	field_19c;
-	// +0x1b4: a tSingleAccessWrapper whose Delete (0x005f6c3d) frees the pointee without a
-	// destructor; the pointee's class is not recovered.
-	int8u	field_1b4[0x1cc - 0x1b4];
+	// HYPOTHESIS: the pointee, the flag 0x005f6799 sets; its Delete (0x005f6c3d) frees it without
+	// a destructor.
+	tSingleAccessWrapper< bool >	field_1b4;
 };
 
 typedef char tMetaClientSupplyDockPanel_size_is_0x1cc[sizeof(tMetaClientSupplyDockPanel) == 0x1cc ? 1 : -1];

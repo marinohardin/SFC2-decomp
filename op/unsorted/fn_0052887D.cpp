@@ -1,4 +1,5 @@
 #define tvectormath_all_members 1    // 0x00528b17 calls tPoint3::operator!=
+#define tObject_0096eca8_CONSTRUCTED 1    // the global is defined below
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tAIData.h"
 #include "unsorted/tAICaptain.h"
@@ -6,29 +7,24 @@
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_00527c83_Holder.h"
 
-// HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
-void* __fastcall fn_005289e7(void* p);
-
-// HYPOTHESIS: this is the constructor of an unnamed class (five dwords, a hundred dwords and a
-// member at +0x1a4); with no class to name it is written as a __fastcall function returning
-// its object.
-// FUNCTION: STARFLEETOP 0x005288a4
-void* __fastcall fn_005288a4(void* p)
-{
-    fn_005289e7((char*)p + 0x1a4);
-    long* values = (long*)p;
-    int i;
-    for (i = 0; i < 5; i++)
-        values[i] = 0;
-    for (i = 0; i < 100; i++)
-        values[5 + i] = 0;
-    return p;
-}
+// FUNCTION: STARFLEETOP 0x0052888e
+// FUNCTION: STARFLEETOP 0x0052887d
+tObject_0096eca8 gObject_0096eca8 = 1.0f;
 
 void __fastcall fn_005289c4(void* p);
 void __fastcall fn_005289fc(void* p);
 
 #include "unsorted/fn_005288cb_Object.h"
+
+// FUNCTION: STARFLEETOP 0x005288a4
+fn_005288cb_Object::fn_005288cb_Object()
+{
+    int i;
+    for (i = 0; i < 5; i++)
+        field_0[i] = 0;
+    for (i = 0; i < 100; i++)
+        field_14[i] = 0;
+}
 
 
 
@@ -111,22 +107,17 @@ void fn_005288cb_Object::fn_0052893f(long a)
     }
 }
 
-// HYPOTHESIS: this is the constructor of an unnamed class (five dwords, two dword arguments kept
-// at +0x14 and +0x18, a word at +0x1c and a float at +0x20); with no class to name it is written
-// as a __fastcall function returning its object.
-// MATCH-ONLY: the unused second parameter stands for edx, so that both arguments are on the stack.
+// HYPOTHESIS: the constructor of the element class, whose own name is unknown; 0x00528a8b calls it
+// on the 0x24 bytes it allocates.
 // FUNCTION: STARFLEETOP 0x0052899c
-void* __fastcall fn_0052899c(void* p, int, long a, long b)
+fn_005288cb_Element::fn_005288cb_Element(long a, long b)
 {
-    char* object = (char*)p;
-    *(short*)(object + 0x1c) = 0;
-    *(long*)(object + 0x14) = a;
-    *(long*)(object + 0x18) = b;
-    *(float*)(object + 0x20) = 0.0f;
-    long* values = (long*)p;
+    field_1c = 0;
+    field_14 = a;
+    field_18 = b;
+    field_20 = 0.0f;
     for (int i = 0; i < 5; i++)
-        values[i] = 0;
-    return p;
+        field_0[i] = 0;
 }
 
 #include "unsorted/tRealitiveFlightPath.h"
@@ -221,10 +212,6 @@ public:
     fn_005288cb_Object* fn_00528e62(long a, unsigned char* index, char c);
 };
 
-void* __fastcall fn_0052899c(void* p, int, long a, long b);
-
-// HYPOTHESIS: one instruction too many, the zero loaded into edx for 0x0052899c; the original calls it
-// as the element's constructor.
 // FUNCTION: STARFLEETOP 0x00528a8b
 fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, char c)
 {
@@ -243,12 +230,7 @@ fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, char c)
         element = 0;
     }
     if (!element)
-    {
-        // MATCH-ONLY: 0x0052899c, which reads as the element's constructor, is declared __fastcall,
-        // so the new expression is written out and a zero stands for edx.
-        void* memory = operator new(sizeof(fn_005288cb_Element));
-        element = object->field_14[index] = (fn_005288cb_Element*)(memory ? fn_0052899c(memory, 0, a, b) : 0);
-    }
+        element = object->field_14[index] = new fn_005288cb_Element(a, b);
     return element;
 }
 
@@ -385,10 +367,8 @@ short fn_00526ee6(float x, float y);
 
 // HYPOTHESIS: the direction from the first entity to the second, by the first path kept for the
 // pair, or from their positions when there is none.
-// HYPOTHESIS: the original returns a short, and this body is exact with that return type; as the
-// header's unsigned int (which 0x005249e6 depends on) each return widens the angle.
 // FUNCTION: STARFLEETOP 0x00528ed7
-unsigned int tObject_0096eca8::fn_00528ed7(int aID, int aOtherID)
+short tObject_0096eca8::fn_00528ed7(int aID, int aOtherID)
 {
     fn_005288cb_Element* element = ((fn_00528a8b_Object*)this)->fn_00528a8b(aID, aOtherID, 1);
     if (element)
@@ -433,8 +413,8 @@ float __stdcall fn_00528fbc(const tID a, const tID b)
 // HYPOTHESIS: whether something with the speed given, sent by the first entity at the time given,
 // catches the target ship, and after how long. The target turns away through four quarters while
 // it speeds up, and then runs straight; the search ends after ten seconds.
-// HYPOTHESIS: not exact: the original copies the float at 0x8b8 through the FPU (fld, fstp), where
-// this copies it with a mov; everything else is the same.
+// MATCH-ONLY: the inline reader of field_8b8 and the cast to double together make the copy go through
+// the FPU (fld, fstp), as in the original; with either one alone the copy is a mov.
 // FUNCTION: STARFLEETOP 0x00528fd1
 bool tObject_0096eca8::fn_00528fd1(float param_1, int aID, int aTargetID, float param_4, float *param_5)
 {
@@ -451,7 +431,7 @@ bool tObject_0096eca8::fn_00528fd1(float param_1, int aID, int aTargetID, float 
         angle = 0x2000 - angle;
     float distance = ((fn_0052645c_Type*)path)->fn_0052645c(param_4);
     float speed = ship->vfunction63();
-    float maxSpeed = ship->field_8b8;
+    float maxSpeed = (float)(double)ship->fn_inline_8b8();
     float factor = ship->vfunction55();
     float acceleration = 100.0f;
     tEntityControlShip* control = (tEntityControlShip*)ship->vfunction8();

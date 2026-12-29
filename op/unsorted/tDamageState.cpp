@@ -42,12 +42,7 @@ tDamageState& tDamageState::fn_00450e41( const tDamageState& source )
 	return *this;
 }
 
-// HYPOTHESIS: free __stdcall functions (both pop their argument); the argument's type is not
-// known, and neither function has a name or class in the symbol table.
-bool __stdcall fn_00450e9c( int param_1 );
-
-// The body of 0x00450e9c, exact when claimed. It is left unclaimed because 0x00450eed still calls
-// it by a free function's name, which this member would leave undefined.
+// FUNCTION: STARFLEETOP 0x00450e9c
 bool tDamageState::fn_00450e9c( const tDamageState& other ) const
 {
 	for( int i = 0; i < 25; i++ )
@@ -64,9 +59,9 @@ bool tDamageState::fn_00450e9c( const tDamageState& other ) const
 }
 
 // FUNCTION: STARFLEETOP 0x00450eed
-int __stdcall fn_00450eed( int param_1 )
+bool tDamageState::fn_00450eed( const tDamageState& other ) const
 {
-	return !fn_00450e9c( param_1 );
+	return !fn_00450e9c( other );
 }
 
 // FUNCTION: STARFLEETOP 0x00450efe

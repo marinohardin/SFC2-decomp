@@ -679,6 +679,18 @@ tMemberCallback< tMetaClientChatCtlrC, const std::string& > for_each( const std:
 }
 }
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005fbc4c
+void fn_005fbc4c()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
 // FUNCTION: STARFLEETOP 0x005fbe7d
 // FUNCTION: STARFLEETOP 0x005fbe4a

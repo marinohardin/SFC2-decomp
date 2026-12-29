@@ -14,6 +14,9 @@ class fn_006ee3d0_result
 public:
     fn_006ee3d0_result() : m00(0) {}
     fn_006ee3d0_result(fn_0046de63_object *p) : m00(p ? (::InterlockedIncrement(&p->m04), p) : 0) {}
+#ifdef FN_006EE3D0_RESULT_FN_006E3570	// MATCH-ONLY: for 0x006ef120, which returns a buffer's block
+    fn_006ee3d0_result(class tObject_006e3240 &buffer);
+#endif
     ~fn_006ee3d0_result();
     // HYPOTHESIS: takes a reference on the new object and releases the old one; 0x006e2190
     // expands it, and its body is in that function's unit.

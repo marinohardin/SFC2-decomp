@@ -70,6 +70,11 @@ fn_0074d8ad_Object g_00c7fd00;
 // FUNCTION: STARFLEETOP 0x007110f0
 std::auto_ptr<CSymbolEngine> fSymbolEngine;
 
+#include "unsorted/tCompactStackPred.h"
+
+// FUNCTION: STARFLEETOP 0x00711140
+std::vector<std::string> tCallStack::tCompactStackPred::fSkipLinePhraseList;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711170 is not defined in a unit yet.
 void fn_00711170();
 

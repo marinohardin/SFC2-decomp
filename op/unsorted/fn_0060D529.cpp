@@ -28,14 +28,17 @@ class tObject;
 
 
 // HYPOTHESIS: a global vector; the element type is taken from the erase its clear calls.
+// FUNCTION: STARFLEETOP 0x0060d546
 // FUNCTION: STARFLEETOP 0x0060d529
 std::vector<tObject*> g_00c3abe8;
 
 // HYPOTHESIS: a vector of pointers used as a stack; the element type is taken from the same erase.
+// FUNCTION: STARFLEETOP 0x0060d594
 // FUNCTION: STARFLEETOP 0x0060d577
 std::vector<tObject*> g_00c3abd0;
 
 // HYPOTHESIS: a global vector; the element type is taken to be that of the other two.
+// FUNCTION: STARFLEETOP 0x0060d5e2
 // FUNCTION: STARFLEETOP 0x0060d5c5
 std::vector<tObject*> g_00c3abc0;
 
@@ -129,8 +132,8 @@ extern const float g_007b6480;
 
 // Reads the kept script records, brings them up to date with the script files in the folder and
 // writes them back when anything changed.
-// HYPOTHESIS: the bytes are the original's; the harness knows the callee at 0x0040d67d as the
-// SDK's tSFCStream::mReset, while its claim still calls it fn_0040d67d.
+//
+// 0x0040d67d is the SDK's tSFCStream::mReset.
 // FUNCTION: STARFLEETOP 0x0060d7d9
 void fn_0060d7d9()
 {
@@ -175,7 +178,7 @@ void fn_0060d7d9()
 				}
 				changed = false;
 			}
-			stream.fn_0040d67d();
+			stream.mReset();
 		}
 		file->mClose();
 	}
@@ -260,7 +263,7 @@ next:	;
 					file->mWrite(&size, 4);
 					file->mWrite(data, size);
 				}
-				stream.fn_0040d67d();
+				stream.mReset();
 				file->mClose();
 				fn_0073a261(fileName.mCharStr(0), mode);
 			}

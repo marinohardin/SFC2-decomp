@@ -69,6 +69,13 @@ class tgStrManager : public tStrManagerPart
 	public:
 					tgStrManager();
 		virtual		~tgStrManager();
+#ifdef PART_GLOBAL_OBJECT
+		// HYPOTHESIS: tPart's other pure virtuals; a global of this class needs them declared.
+		// MATCH-ONLY: for all units they change the load order in 0x00458b0c.
+		virtual		iTruth	mIsValid	( void );
+		virtual		iTruth	mIsReady	( void );
+		virtual		void	mActivate	( void );
+#endif
 		virtual		void	mDeactivate	( void );
 		virtual		void	mDone		( void );
 		virtual		unsigned char	mLoadStringFile	( const char *, bool );

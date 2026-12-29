@@ -43,6 +43,8 @@ protected:
 #include "unsorted/fn_00727a40_owner.h"
 
 #include <new>
+#include "unsorted/fn_0074d41f_Object.h"
+#include "unsorted/fn_0074d8ad_Object.h"
 
 // The SDK's inline members, which their headers only declare.
 template< typename tnPtr >
@@ -138,6 +140,16 @@ inline fn_00727500_addresses::~fn_00727500_addresses()
 {
 	( (iWrapper*)this )->Delete();
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fddd; its name is not known.
+// FUNCTION: STARFLEETOP 0x00727380
+// FUNCTION: STARFLEETOP 0x00727370
+fn_0074d41f_Object g_00c7fddd;
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fddc; its name is not known.
+// FUNCTION: STARFLEETOP 0x007273c0
+// FUNCTION: STARFLEETOP 0x007273b0
+fn_0074d8ad_Object g_00c7fddc;
 
 // FUNCTION: STARFLEETOP 0x007273e0
 fn_00727a40_owner::fn_00727a40_owner() :

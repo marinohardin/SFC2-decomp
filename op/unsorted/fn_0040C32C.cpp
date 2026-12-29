@@ -1,3 +1,4 @@
+#define tApplication_INLINE_DESTRUCTOR	// MATCH-ONLY: ~tMyApp expands ~tApplication
 #include "unsorted/tMyApp.h"
 
 // FUNCTION: STARFLEETOP 0x0040c32c

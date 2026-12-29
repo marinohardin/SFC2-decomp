@@ -130,8 +130,6 @@ iTruth tPoint3::mNormalize(void)
 // STARFLEETOP 0x00c69ff4; name and type from the SDK library's symbols.
 extern void (*BestMult)(float *, float *, float *);
 
-// HYPOTHESIS: two adjacent stores are swapped; where kind is 2 the original clears f3x4 just
-// before it stores fM[3][3], this just after. Everything else matches.
 // FUNCTION: STARFLEETOP 0x0069b450
 void tMatrix::mMult(const tMatrix &b)
 {
@@ -181,8 +179,11 @@ void tMatrix::mMult(const tMatrix &b)
 			fM[3][0] = b.fM[3][0];
 			fM[3][1] = b.fM[3][1];
 			fM[3][2] = b.fM[3][2];
-			fM[3][3] = b.fM[3][3];
+			// MATCH-ONLY: the original loads the last element, clears f3x4, then stores the element.
+			// A float local goes through the FPU, so it is carried as an int.
+			const int last = *(const int *)&b.fM[3][3];
 			f3x4 = kFalse;
+			*(int *)&fM[3][3] = last;
 		}
 		else if (kind == 1)
 		{

@@ -225,12 +225,12 @@ short ArcTangent(float x, float y);
 
 extern tObject_008e0f54 g_008e0f54;
 
-
-
-
-
-
-
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kAdjustSpeed.h"
+extern tEntityMgr gEntityMgr_008e1060;
+extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 
 
 
@@ -491,31 +491,31 @@ void tEntityControlShip::fn_00421e76(tObject_0042310b_entry *entry)
 // round from the line between them, and slows it once it is there.
 void tEntityControlShip::fn_00421ea9(tObject_0042310b_entry *entry)
 {
-    tEntity *target = (tEntity *)gObject_008e1060.fn_0042496f(entry->m_1c);
+    tEntity *target = (tEntity *)gEntityMgr_008e1060.fn_0042496f(entry->m_1c);
     if (target) {
         tPoint3 point(0.0f, 0.0f, 0.0f);
         tObject_00421ea9_part *part = ((tObject_00421939_ship *)m_04)->m_ad4->vfunction27();
         tPoint3 offset = m_30 - target->fCurrPos;
         offset.mNormalize();
-        float range = target->vfunction14() * 0.1f + 5.0;
+        float range = target->vfunction14() * 2.5f + 5.0;
         offset = offset * range;
-        static float s_sin = (float)sin(kPi * -0.25);
-        static float s_cos = (float)cos(kPi * -0.25);
-        point.x = s_cos * offset.x - s_sin * offset.y;
-        point.y = s_cos * offset.y + s_sin * offset.x;
+        // HYPOTHESIS: the cosine and the sine of -45 degrees, each kept under the name of the
+        // library function the original calls for it.
+        static float s_a = (float)fn_00737fa4(kPi * -0.25);
+        static float s_b = (float)sin(kPi * -0.25);
+        point.x = s_b * offset.x - s_a * offset.y;
+        point.y = s_b * offset.y + s_a * offset.x;
         point = point + target->fCurrPos;
         tPoint3 delta = point - m_30;
         float distance = delta.mLength();
         if (distance <= range) {
-            ((tObject_00421939_ship *)m_04)->fn_004102d9(0x800, entry->m_1c, 0, 0, 0);
+            ((tPhysicalEntity *)m_04)->fn_004102d9(0x800, entry->m_1c, 0, 0, 0);
         }
-        int playerID = gObject_008e1060.fn_00525081();
+        int playerID = ((tObject_00525081 *)&gEntityMgr_008e1060)->fn_00525081();
         if (distance <= 20.0 && part->m_18 >= 10.0 && playerID == ((tObject_00421939_ship *)m_04)->fID) {
-            // HYPOTHESIS: the original queues a tNetMsg_kAdjustSpeed (vftable
-            // 0x007971a4) with the speed 10.0f here, through
-            // gNetControl.mQueueMsg(&msg, 1, playerID, 250.0); tNetMsg is
-            // declared only inside Source/entity/entity_physical.cpp, so the
-            // message waits for a shared header.
+            tNetMsg_kAdjustSpeed msg;
+            msg.field_0x4 = 10.0f;
+            gNetControl.mQueueMsg(&msg, tNetMsg::kAdjustSpeedAbs, playerID, 250.0);
         }
         delta.mNormalize();
         int angle = ArcTangent(delta.x, delta.y) & 0x1fff;

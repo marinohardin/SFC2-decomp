@@ -40,13 +40,18 @@ public:
 	void fn_00522d1f();
 	// HYPOTHESIS: forgets an entity; tEntity's destructor (0x0040ffc9) calls it when the
 	// entity's +0x64 is set.
-	void fn_005229b9(class tEntity *pEntity);
+	char fn_005229b9(tEntity *pEntity);
 	// HYPOTHESIS: gives the team of the record an admiral when it has none.
 	char fn_00522a09(void *pTeam);
 	// HYPOTHESIS: forgets an entity for a new team; 0x00410243 calls it.
 	void fn_00522b94(struct vfunction33_result *pEntity, int aTeam);
 	// HYPOTHESIS: both take an entity; tEntity::vfunction16 (0x004101e4) picks one by its team.
 	char fn_0052280a(tEntity *pEntity);
+	// HYPOTHESIS: files a new captain for a ship; 0x0052280a calls it on itself.
+	// MATCH-ONLY: only its own unit declares it: with it, 0x00458b0c compiles one register apart.
+#ifdef FN_0090BED4_OBJECT_FN_0052294D
+	char fn_0052294d(tEntity *pNew, struct vfunction33_result *pOwner);
+#endif
 	void fn_00522c66(class tEntity *pEntity);
 	// HYPOTHESIS: takes an entity; tEntity::vfunction17 (0x0041020c) calls it.
 	void fn_00522c46(class tEntity *pEntity);

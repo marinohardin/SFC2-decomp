@@ -30,6 +30,10 @@ extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
 
+// HYPOTHESIS: the reticle object at 0x00917710.
+// FUNCTION: STARFLEETOP 0x0049a86b
+tISCRedicle g_00917710;
+
 // FUNCTION: STARFLEETOP 0x0049a897
 void fn_0049a897()
 {

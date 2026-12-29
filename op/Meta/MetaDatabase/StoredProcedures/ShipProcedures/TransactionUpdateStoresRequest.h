@@ -18,6 +18,7 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tStoresState.h"
+#include "unsorted/fn_00485818_init.h"
 
 class tShip;
 

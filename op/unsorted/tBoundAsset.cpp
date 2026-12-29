@@ -2,7 +2,7 @@
 #include "Tiger/tStream.h"
 
 // FUNCTION: STARFLEETOP 0x00678160
-tBoundAsset::tBoundAsset()
+inline tBoundAsset::tBoundAsset()
 {
 	field_5E = 0;
 	field_5C = 0;
@@ -39,3 +39,11 @@ tStream& tBoundAsset::vfunction6( tStream& s )
 inline tBoundAsset::~tBoundAsset()
 {
 }
+
+// MATCH-ONLY: never called; it makes VC6 emit the constructor above, inline as in unsorted/tCastMgr.cpp, out of line.
+#pragma inline_depth(0)
+void fn_00678160_use( tBoundAsset* p )
+{
+	p->tBoundAsset::tBoundAsset();
+}
+#pragma inline_depth()

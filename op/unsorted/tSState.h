@@ -4,11 +4,16 @@
 #ifndef tSState_h
 #define tSState_h 1
 
-// HYPOTHESIS: only the destructor is declared; tStandardTacticalSubState's destructor inlines it.
+class fn_004bc976_Node;
+
+// HYPOTHESIS: the constructor and the word it clears are read from 0x00499165.
 class tSState
 {
 public:
+	tSState() : field_04(0) {}
 	virtual ~tSState();
+
+	fn_004bc976_Node *field_04;	// the next node of the list
 };
 
 // MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
@@ -18,6 +23,6 @@ inline tSState::~tSState()
 {
 }
 
-typedef char tSState_size_is_0x4[sizeof(tSState) == 0x4 ? 1 : -1];
+typedef char tSState_size_is_0x8[sizeof(tSState) == 0x8 ? 1 : -1];
 
 #endif	// tSState_h

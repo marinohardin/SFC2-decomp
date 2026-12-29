@@ -363,22 +363,22 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3()
 }
 
 // HYPOTHESIS: shows the next hull class of the list that has a ship type the game allows.
-// HYPOTHESIS: not exact: the original keeps the last entry's hull class in edx and the first
-// entry's address in edi; this body has the two registers the other way round.
 // FUNCTION: STARFLEETOP 0x00489fc4
 void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489fc4( unsigned char tries )
 {
 	for ( ; tries > 0 && !( (tState_VesselLibrary_hulls &)m_1154 ).empty(); tries-- )
 	{
 		const int last = ( (tState_VesselLibrary_hulls &)m_1154 ).back().m_00;
-		for ( tState_VesselLibrary_hulls::iterator it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin(); it != ( (tState_VesselLibrary_hulls &)m_1154 ).end(); ++it )
+		tState_VesselLibrary_hulls::iterator it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin();
+		const tState_VesselLibrary_hulls::iterator first = it;
+		for ( ; it != ( (tState_VesselLibrary_hulls &)m_1154 ).end(); ++it )
 		{
 			if ( m_28 == it->m_00 )
 			{
 				do
 				{
 					if ( it->m_00 == last )
-						it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin();
+						it = first;
 					else
 						++it;
 				}
@@ -639,6 +639,11 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int valu
 		break;
 	}
 }
+
+// HYPOTHESIS: the vessel library's state is a global object; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048a5d4
+// FUNCTION: STARFLEETOP 0x0048a5ca
+tState_Namespace_VesselLibrary::tState_VesselLibrary g_00915cd8;
 
 // The implicit destructor and its deleting destructor, emitted by the helper at the end.
 // FUNCTION: STARFLEETOP 0x0048a5ea ??1tState_VesselLibrary@tState_Namespace_VesselLibrary@@UAE@XZ

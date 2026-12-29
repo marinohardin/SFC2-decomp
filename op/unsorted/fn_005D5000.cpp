@@ -111,6 +111,10 @@ inline void tOptex::Leave()
 struct fn_005d6ad5_owner { std::auto_ptr<fn_005d4ee3_class>& fn_005d6ad5(
 	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw(); };
 
+#include "unsorted/fn_005d6b1f_object.h"
+// MATCH-ONLY: the pointer's destructor is called by the name its address is claimed with (0x005d6b1f).
+template<> inline std::auto_ptr<fn_005d4ee3_class>::~auto_ptr() { ( (fn_005d6b1f_object*)this )->fn_005d6b1f_object::~fn_005d6b1f_object(); }
+
 // HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
 extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
 

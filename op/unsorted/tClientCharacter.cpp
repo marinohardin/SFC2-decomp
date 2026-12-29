@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 #include <functional>
-class tObject_00429f17;
+
 // HYPOTHESIS: nDataStore::tStreamable (dtor 0x006f8ed0) is a polymorphic base 0xc bytes long.
 // MATCH-ONLY: tBuffer::Write and tOutput::operator<<(const std::string &) are defined below,
 // out of line, instead of in Common/DataStore (see DataStoreBuffer.h).
@@ -187,13 +187,13 @@ template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in 
 
 #include "unsorted/tMetaMapHex.h"
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 
-
-
-
-
-
-
+// MATCH-ONLY: names the folded Done (0x005f4352) by its one symbol.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
 // (tObject_00543551 and tClientCharacter: see the include above.)
 
 
@@ -463,42 +463,77 @@ void tClientCharacter::fn_00429d06(const tObject_00543551 *source)
 	guard.Leave();
 }
 
-// HYPOTHESIS: the stream 0x00429f17 writes to: the original loads a writer from +8 of it and
-// calls a method taking a buffer and a byte count. Neither class is recovered.
-class tObject_00429f17_writer {
-public:
-	void Write(const void *data, int size);
-};
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tServCharacter.h"
 
-class tObject_00429f17 {
-public:
-	int m_00;
-	int m_04;
-	tObject_00429f17_writer *m_08;
-};
+// Defined in unsorted/fn_0042C000.cpp and unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+namespace nDataStore {
+template<> tOutput& operator<<( tOutput& output, const std::vector< tServCharacter::tShipCache >& value );
+}
+template<> int& tAccessPointer< int, int >::operator*();
 
-// HYPOTHESIS: an honest partial of 0x00429f0d. Read from the original instructions: under the
-// lock at +0xe4 it takes the locked pointers at +0xcc and +0xb4, writes the fields at +0x1c,
-// +0x2c, +0x30, +0x40..+0x4c to a stream through the argument (written here as one dword
-// stream class, not recovered) and ends by passing the fields at +0x50..+0x84 on to one callee.
-// The callees have no recovered types, so only the part that is certain is written: the lock
-// and the two locked accesses. The body covers only part of the function, hence its 1.066%
-// score.
-// FUNCTION: STARFLEETOP 0x00429f0d
-void tClientCharacter::fn_00429f0d(tObject_00429f17 *stream)
+typedef tSingleAccessWrapper< std::vector< int > > tVectorWrapper;
+
+// MATCH-ONLY: the SDK's tAccessPointer::operator*, which StreamOut and StreamIn expand with calls
+// to its guard's constructor (0x0042a0e4) and destructor (0x00429a18): the forwarding calls take
+// the compiler past its eight levels of inline expansion, as fn_005e843a_pointer in
+// unsorted/fn_005E8000.cpp.
+class fn_00429f0d_pointer : public tVectorWrapper::iPtr
 {
-	tOptex::tGuard guard(&m_e4);
+public:
+	__forceinline std::vector< int >& operator*()	{ return fn_access2(); }
 
-	int value = m_2c;
-	stream->m_08->Write(&value, 4);
-	value = m_40;
-	stream->m_08->Write(&value, 4);
-	value = m_44;
-	stream->m_08->Write(&value, 4);
-	value = m_48;
-	stream->m_08->Write(&value, 4);
-	value = m_4c;
-	stream->m_08->Write(&value, 4);
+protected:
+	__forceinline std::vector< int >& fn_access2()	{ return fn_access3(); }
+	__forceinline std::vector< int >& fn_access3()	{ return fn_access4(); }
+	__forceinline std::vector< int >& fn_access4()	{ return fn_access5(); }
+	__forceinline std::vector< int >& fn_access5()	{ return fn_access6(); }
+	__forceinline std::vector< int >& fn_access6()	{ return fn_access7(); }
+	__forceinline std::vector< int >& fn_access7()	{ return fn_access8(); }
+	__forceinline std::vector< int >& fn_access8()
+	{
+		tOptex::tGuard guard( &fAccess );
+		return *fPointer;
+	}
+};
+
+// MATCH-ONLY: the SDK's inline operator<<( int32s ). Past the forwarding calls above VC6 expands it
+// only for __forceinline, which it ignores on the class's own member, so the body sits in a derived
+// class, whose own forwarding calls keep tBuffer::Write (0x0042a0fc) a call. The int32u writes below
+// call the copy at 0x00535919.
+class fn_00429f0d_output : public nDataStore::tOutput
+{
+public:
+	__forceinline nDataStore::tOutput& operator<<( int32s value )
+	{
+		fn_write2( (const byte*)&value );
+		return *this;
+	}
+
+protected:
+	__forceinline void fn_write2( const byte* data )	{ fn_write3( data ); }
+	__forceinline void fn_write3( const byte* data )	{ fn_write4( data ); }
+	__forceinline void fn_write4( const byte* data )	{ fn_write5( data ); }
+	__forceinline void fn_write5( const byte* data )	{ fn_write6( data ); }
+	__forceinline void fn_write6( const byte* data )	{ fn_write7( data ); }
+	__forceinline void fn_write7( const byte* data )	{ fn_write8( data ); }
+	__forceinline void fn_write8( const byte* data )	{ fBuffer->Write( data, sizeof( int32s ) ); }
+};
+
+// Slot 1 of the class's vtable. The casts name the folded Lock by the type it is claimed with.
+// FUNCTION: STARFLEETOP 0x00429f0d
+void tClientCharacter::StreamOut(nDataStore::tOutput &output) const
+{
+	tOptex::tGuard guard(const_cast<tOptex *>(&m_e4));
+
+	typedef fn_00429f0d_output tOut;
+
+	(tOut &)((tOut &)((tOut &)((tOut &)((tOut &)(output << m_0c << m_1c) << (int32s)m_2c << m_30)
+		<< (int32s)m_40) << (int32s)m_44) << (int32s)m_48) << (int32s)m_4c << (int32u)m_50 << (int32u)m_54
+		<< (int32u)m_58 << m_5c << m_70 << m_84
+		<< (const std::vector< tServCharacter::tShipCache > &)*(fn_00429f0d_pointer &)((tVectorWrapper &)m_b4).Lock()
+		<< (const tMetaMapHex &)*(fn_00429f0d_pointer &)((tVectorWrapper &)m_cc).Lock()
+		<< (int32u)m_98 << m_9c;
 
 	guard.Leave();
 }
@@ -509,7 +544,7 @@ void tBuffer::Write( const byte* data, int32u size )
 	fBuffer.insert(fBuffer.end(), data, data + size);
 }
 }
-#include "Common/DataStore/DataStoreOutput.h"
+
 namespace nDataStore {
 // MATCH-ONLY: Write and operator<< are declared inline in Common/DataStore, so the compiler
 // emits their out-of-line copies (0x0042a0fc, 0x0042a116) only for a use it cannot inline;
@@ -541,39 +576,40 @@ tOutput& tOutput::operator<<( const std::string& string )
 	return *this;
 }
 }
+#define DATASTORE_OUT_OF_LINE_GET	// MATCH-ONLY: the original calls the out-of-line tInput::Get (0x0042a309)
+#define DATASTORE_OUT_OF_LINE_READ	// MATCH-ONLY: the original calls the out-of-line tInput::Read (0x0042a377)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
+#define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: the copy at 0x00535998
 #include "Common/DataStore/DataStoreInput.h"
+
+// Defined in unsorted/fn_0042C000.cpp.
 namespace nDataStore {
-// HYPOTHESIS: the reader of the list at +0xb4 (0x0042c863); its element type is not recovered.
-tInput &operator>>(tInput &input, std::vector<int> &list);
+template<> tInput& operator>>( tInput& input, std::vector< tServCharacter::tShipCache >& value );
 }
 
-// HYPOTHESIS: StreamIn, read from the original instructions: under the lock at +0xe4, holding
-// both guarded pointers, it reads the fields back in the order 0x00429f17 writes them, the
-// tStreamable at +8 of the object at +0xcc among them. tHexPoint (0x14 bytes) and that object
-// are not recovered as tStreamable classes, so they are cast here. The original inlines the
-// lock's guard destructor (out of line in this unit, see 0x00429a18) and the list's operator*.
+// MATCH-ONLY: the SDK's inline signed read. The unsigned one is left without its body, so the casts
+// below say which reads are expanded (int32s) and which call the copy at 0x00535998 (int32u).
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// Slot 2 of the class's vtable: reads the fields back in the order StreamOut writes them.
 // FUNCTION: STARFLEETOP 0x0042a165
 void tClientCharacter::StreamIn(nDataStore::tInput &input)
 {
 	tOptex::tGuard guard(&m_e4);
-	tSingleAccessWrapper<tObject_005391b0>::iPtr object = m_cc.Lock();
-	tObject_005391b0 *pObject = &*object;
-	tSingleAccessWrapper<std::vector<int> >::iPtr list = m_b4.Lock();
-	std::vector<int> &v = *list;
 
-	nDataStore::tInput &in = input >> m_0c >> m_1c;
-	in.Read((byte *)&m_2c, sizeof(m_2c));
-	nDataStore::tInput &in2 = in >> m_30;
-	in2.Read((byte *)&m_40, sizeof(m_40));
-	in2.Read((byte *)&m_44, sizeof(m_44));
-	in2.Read((byte *)&m_48, sizeof(m_48));
-	in2.Read((byte *)&m_4c, sizeof(m_4c));
-	in2 >> (int32s &)m_50 >> (int32s &)m_54 >> (int32s &)m_58
-		>> *(nDataStore::tStreamable *)&m_5c >> *(nDataStore::tStreamable *)&m_70
-		>> *(nDataStore::tStreamable *)&m_84 >> v
-		>> *(nDataStore::tStreamable *)((char *)pObject + 8)
-		>> (int32s &)m_98 >> *(bool *)&m_9c;
+	input >> m_0c >> m_1c >> (int32s &)m_2c >> m_30 >> (int32s &)m_40 >> (int32s &)m_44
+		>> (int32s &)m_48 >> (int32s &)m_4c >> (int32u &)m_50 >> (int32u &)m_54
+		>> (int32u &)m_58 >> m_5c >> m_70 >> m_84
+		>> (std::vector< tServCharacter::tShipCache > &)*(fn_00429f0d_pointer &)((tVectorWrapper &)m_b4).Lock()
+		>> (tMetaMapHex &)*(tAccessPointer< int, int > &)((tVectorWrapper &)m_cc).Lock()
+		>> (int32u &)m_98 >> m_9c;
 
+	guard.Leave();
 }
 
 // The same folded Lock (0x0042c709, claimed in unsorted/fn_0042C000.cpp on the vector's wrapper)

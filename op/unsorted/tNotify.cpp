@@ -232,6 +232,12 @@ void tClassAllocator<tNotify>::mAssignAllocID( iAllocatorID allocID )
 // defined in a unit yet.
 void fn_004bd431();
 
+// FUNCTION: STARFLEETOP 0x00547b01
+void fn_00547b01()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x00547b0d
 void fn_00547b0d()
 {

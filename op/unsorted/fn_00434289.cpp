@@ -1,6 +1,7 @@
 // unsorted/fn_00434289.cpp: functions of the 4 KB page at 0x00434289.
 // Evidence:  page (functions with no unit or class evidence; original file unknown)
 
+#define TNETCONTROL_FN_004342EB
 #include "unsorted/tNetControl.h"
 #include "unsorted/c_tNetControl_8CC4_entry.h"
 #include <vector>
@@ -13,6 +14,10 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/c_004308b2.h"
+#include "unsorted/fn_00430837_owner.h"
+#include "unsorted/fn_00432316_owner.h"
+#include "unsorted/tMetaClientMapPanel.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -49,6 +54,54 @@ void tNetControl::fn_004342ad()
 	}
 }
 
+// HYPOTHESIS: the oldest message of the first queue whose time has come. While a recording plays
+// (the object at 0x0090b670 has 2) the first message's time gives an offset that is added to all.
+// FUNCTION: STARFLEETOP 0x004342eb
+const unsigned char *tNetControl::fn_004342eb( unsigned long *aSize )
+{
+	double now = ( (fn_00432316_owner &)gNetControl ).fn_00432316();
+	c_004308b2 *block = g_008f5b40[0].field_0;
+	while( block )
+	{
+		const unsigned char *data = (const unsigned char *)&( (tMetaClientMapQueue *)block )->fn_0058c2e1();
+		unsigned long size = ( (tMetaClientMapQueue *)block )->fn_005e8efe();
+		// The message's time, copied byte by byte: VC6 turns the loop into two movsd.
+		double time;
+		for( int i = 0; i < sizeof( time ); i++ )
+			( (unsigned char *)&time )[ i ] = data[ i ];
+		// MATCH-ONLY: if( field_8 == 1 ) time += field_C; with its test written out on both paths.
+		// VC6 merges the two again, and the extra use of this gives it ebx instead of block.
+		if( g_0090b670.m00 == 2 )
+		{
+			if( !field_8 )
+			{
+				field_8 = 1;
+				field_C = now - time;
+			}
+			if( field_8 != 1 )
+				goto adjusted;
+			goto adjust;
+		}
+		if( field_8 != 1 )
+			goto adjusted;
+adjust:
+		time += field_C;
+adjusted:
+		if( time > now )
+			block = block->mNext;
+		else
+		{
+			( (fn_00430837_owner *)block )->fn_00430837( &g_008f5b40[0] );
+			if( aSize )
+				*aSize = size;
+			return data;
+		}
+	}
+	if( aSize )
+		*aSize = 0;
+	return 0;
+}
+
 // HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8's and field_C's.
 // FUNCTION: STARFLEETOP 0x004343a3
 float tNetControl::fn_004343a3()
@@ -78,13 +131,13 @@ unsigned char tNetControl::fn_004343b4( const char *a, const char *b, int c )
 typedef int (fn_0060ceba_Object::*fn_0060cf1a_call)( tString *aText );
 
 // FUNCTION: STARFLEETOP 0x00434439
-bool tNetControl::fn_00434439( const char *name )
+unsigned char tNetControl::fn_00434439( const char *name )
 {
 	g_008e1060.fn_00423831();
 	reinterpret_cast< fn_00426e9b_Class * >( gObject_0090be60 )->fn_00426ee2();
 	reinterpret_cast< fn_00426e9b_Class * >( gObject_0090be60 )->fn_00426ed2();
 	g_0090bf18.fn_0045a51a();
-	bool opened = g_0090b670.fn_00458562( name );
+	unsigned char opened = g_0090b670.fn_00458562( name );
 	if( opened )
 	{
 		gObject_0090b730.fn_0060ca20();

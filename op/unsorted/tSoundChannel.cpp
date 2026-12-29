@@ -1,5 +1,12 @@
 #include "Tiger/tgSound.h"
 
+// MATCH-ONLY: never called; the call makes this unit emit the destructor (0x00646660), which
+// Tiger/tgSound.h claims.
+void fn_00646660_emit( tSoundChannel* p )
+{
+	p->tSoundChannel::~tSoundChannel();
+}
+
 // FUNCTION: STARFLEETOP 0x00646870
 long tSoundChannel::mGetBytesPerSample()
 {

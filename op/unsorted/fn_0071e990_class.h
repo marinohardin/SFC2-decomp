@@ -12,6 +12,8 @@
 class fn_0071e990_class
 {
 public:
+	// HYPOTHESIS: takes the connection in; 0x005d8476 calls it on the object 0x005d8afc calls 0x0071e990 on.
+	void fn_0071e8a0( tSmartPtr< tRefCount > object );
 	void fn_0071e990( tSmartPtr< tRefCount > object );
 	void fn_0071ea00( tSmartPtr< tRefCount > object );
 

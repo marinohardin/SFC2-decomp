@@ -39,6 +39,10 @@ extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
 
+// HYPOTHESIS: the empire's reticle, a global object; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a47fe
+tRomulanRedicle g_00917d08;
+
 // FUNCTION: STARFLEETOP 0x004a482a
 void fn_004a482a()
 {

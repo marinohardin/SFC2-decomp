@@ -38,7 +38,9 @@ bool tShuttleConvertToScatterPack::vfunction3()
 // HYPOTHESIS: takes the drones one at a time from the fullest rack until six (or three, as
 // in vfunction3) are taken, then completes the conversion.
 // HYPOTHESIS: not exact: the original works out `need` before it stores the count. An if/else, or
-// tObfuscatedNumber's operator= for the store, gives that order but moves the registers.
+// tObfuscatedNumber's operator= for the store, gives that order but moves the registers. Reading
+// the count a second time, in an inline member that takes one off, gives the original's registers
+// for `need`, `taken` and `this`, but VC6 then loads the count twice, where the original keeps it.
 // FUNCTION: STARFLEETOP 0x004aa524
 bool tShuttleConvertToScatterPack::vfunction4()
 {
@@ -78,6 +80,9 @@ bool tShuttleConvertToScatterPack::vfunction4()
 // HYPOTHESIS: undoing the conversion puts the drones (three or six, as in vfunction3) back
 // into the first drone rack.
 // HYPOTHESIS: not exact: the original keeps `need` in ecx and the key in edx, here they are swapped.
+// No change: the order or the types of the locals, break for return, the search or either count
+// step as an inline. An int `need` passed to an inline add( short ) on the count does give ecx and
+// edx, but VC6 then works out need - key + count, where the original takes the key from the count.
 // FUNCTION: STARFLEETOP 0x004aa60f
 void tShuttleConvertToScatterPack::vfunction5()
 {

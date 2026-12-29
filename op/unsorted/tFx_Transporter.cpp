@@ -10,6 +10,32 @@ tPoint3 fn_00507f5d(tPoint3 color);
 // The lower bound is read at 0x007aac94 (1.0f), beside the transporter's vftable.
 extern const float g_007aac94;
 
+extern const float g_007aac88;
+extern const float g_007aac8c;
+float frand();			// unsorted/fn_0069B000.cpp
+void fn_00507903();		// unsorted/fn_0050786E.cpp
+
+// FUNCTION: STARFLEETOP 0x0050790b
+tFx_Transporter::tFx_Transporter(float a)
+{
+	field_0e = 1;
+	fn_00507903();
+	field_980 = a;
+	field_984 = g_0092f61c;
+	field_988.mSet(0.0f, 0.0f, 0.0f);
+	field_994.mSet(0.0f, 0.0f, 0.0f);
+	field_9a4 = 0.0f;
+	for (int i = 0; i < 100; i++)
+	{
+		field_20[i].offset.x = frand() * g_007aac88 * 2.0f - g_007aac88;
+		field_20[i].offset.y = frand() * g_007aac88 * 2.0f - g_007aac88;
+		field_20[i].offset.z = frand() * g_007aac88 * 2.0f - g_007aac88;
+		field_20[i].color.x = 1.0f - frand() * (1.0f - g_007aac8c);
+		field_20[i].color.y = 1.0f - frand() * (1.0f - g_007aac8c);
+		field_20[i].color.z = 1.0f - frand() * (1.0f - g_007aac8c);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00507a26
 void tFx_Transporter::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
 {

@@ -141,42 +141,44 @@ enum eFormatException {
 };
 
 // HYPOTHESIS: a bag item holding a tag
-class tTagItemBag : public tBaseItemBag {
-public:
-    tTagInfo* fData;
+#include "Tiger/tFormatStr_dtor.h"
+// The bag classes and the destructor are in that header; empty lines keep the line numbers.
 
-    // HYPOTHESIS: bag type 6 marks a tag item
-    tTagItemBag(tTagInfo* data)
-    {
-        fBagType = 6;
-        fData = data;
-        mUpdateMasterMemInfo(sizeof(tTagItemBag));
-    }
-    virtual ~tTagItemBag();
-};
-
-// HYPOTHESIS: a bag of tags; adding a tag wraps it in a tTagItemBag
-class tTagBag : public tItemBag {
-public:
-    tTagBag() {}
+// FUNCTION: STARFLEETOP 0x0062c7b0 ??_GtFormatStr@@UAEPAXI@Z
 
 
-    long mAddItem(tTagInfo* data, char* label)
-    {
-        tTagItemBag* item = new tTagItemBag(data);
-        if (item)
-            return mAddToList(item, label);
-        return 0;
-    }
-};
 
-// FUNCTION: STARFLEETOP 0x0062c800
-tFormatStr::~tFormatStr()
-{
-    delete m04;
-    delete m0C;
-    delete m08;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0062c840
 signed char tFormatStr::mGenerateFormatTokenList(tFormatToken *param_1)
@@ -385,17 +387,14 @@ signed char tTagInfo::mParseTagTokenList(char* text, tTagToken* tokens)
     signed char count = 0;
     int len = 0;
     char buf[0x34];
-    // MATCH-ONLY: the loop test reads the first character into a local, as the original's code does
-    char c = text[0];
-    int i;
 
-    for (i = 0; c != 0; c = text[i + 1], i++) {
+    for (int i = 0; text[i] != 0; i++) {
         if (text[i] == ':' || text[i + 1] == 0) {
             if (text[i + 1] == 0 && len < 50)
                 buf[len++] = text[i];
             if (count < 10) {
-                if (len > 0)
-                    memcpy(tokens[count].mText, buf, len);
+                for (int j = 0; j < len; j++)
+                    tokens[count].mText[j] = buf[j];
                 tokens[count].mText[len] = 0;
                 tokens[count].mLength = len;
                 len = 0;
@@ -589,9 +588,12 @@ tString tIntTag::mGetString(tFormatTag* tag)
         if (m74[0]) {
             char* a = tag->m78;
             char* b = m74;
-            while (*a && *a != '-') {
-                if (*a++ != *b++)
+            char c = *a;
+            while (c && c != '-') {
+                if (*b != c)
                     throw (eFormatException)6;
+                c = *++a;
+                b++;
             }
             if (*b && *b != '-')
                 throw (eFormatException)6;
@@ -680,4 +682,11 @@ inline tCharTag::~tCharTag()
 inline tString tFormatTag::mGetString(tFormatTag*)
 {
     return mGetString();
+}
+
+// MATCH-ONLY: the array's cleanup makes this unit emit ~tFormatStr (0x0062c800) out of line, which
+// /Ob2 kept beside the expanded copy. Never called; not a function of the original.
+void fn_emit_tFormatStr()
+{
+    tFormatStr strs[2];
 }

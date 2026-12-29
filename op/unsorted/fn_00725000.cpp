@@ -110,6 +110,10 @@ void nSwitch::tProxyObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 	}
 }
 
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdc1; its name is not known.
+// FUNCTION: STARFLEETOP 0x00725500
+fn_0074d41f_Object g_00c7fdc1;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725520 is not defined in a unit yet.
 void fn_00725520();
 

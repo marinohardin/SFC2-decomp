@@ -924,6 +924,26 @@ void fn_00460b3b_class::fn_00460ea6(fn_00460acb_node *x)
     }
 }
 
+// Defined in unsorted/fn_00461000.cpp (0x004613da); the insert below calls it.
+namespace std
+{
+template<> fn_0045e63a_record* copy_backward( fn_0045e63a_record* _F, fn_0045e63a_record* _L, fn_0045e63a_record* _X );
+}
+
+// MATCH-ONLY: the library's fill for the insert below. The original's first fill has the record's
+// implicit assignment (0x0046146c) expanded, its second calls it; VC6 expands neither here, so
+// the members are written out. The pointer keeps VC6 from expanding the date's (0x0053e29e).
+__forceinline void fn_00460ede_fill(fn_0045e63a_record *_F, fn_0045e63a_record *_L, const fn_0045e63a_record &_X)
+{
+    tDateAndTime& (tDateAndTime::*assign)( const tDateAndTime& ) = &tDateAndTime::operator=;
+    for (; _F != _L; ++_F)
+    {
+        _F->tCampaignInfo::operator=(_X);
+        (_F->m_168.*assign)(_X.m_168);
+        _F->m_178 = _X.m_178;
+    }
+}
+
 // HYPOTHESIS: 0x00460ede is the library's vector insert of _M copies of _X before _P.
 // FUNCTION: STARFLEETOP 0x00460ede
 void fn_00460b73_class::insert(fn_0045e63a_record *_P, unsigned int _M, const fn_0045e63a_record &_X)
@@ -945,7 +965,7 @@ void fn_00460b73_class::insert(fn_0045e63a_record *_P, unsigned int _M, const fn
     {
         _Ucopy(_P, _Last, _P + _M);
         _Ufill(_Last, _M - (_Last - _P), _X);
-        std::fill(_P, _Last, _X);
+        fn_00460ede_fill(_P, _Last, _X);
         _Last += _M;
     }
     else if (0 < _M)

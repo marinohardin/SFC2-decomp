@@ -179,6 +179,13 @@ public:
     long f3DSoundConeAttenuationLevel;  // HYPOTHESIS: long (stored as the integer 50)
 };
 
+// Inline, as are ~tChannelAttributes and ~tSoundChannel below: ~twStandardSoundChannel (0x00646bd0)
+// has all three expanded.
+// FUNCTION: STARFLEETOP 0x0064bb10
+inline t3DSoundProfile::~t3DSoundProfile()
+{
+}
+
 // tChannelAttributes (tgsound.h in the original). Vtable 0x007b7044, 30 slots; slot names are the
 // SDK library's symbols. Overloads are declared pointer, by value, x y z, as in t3DSoundProfile.
 // The setters at 12, 16, 20, 22, 24 and 26 carry their SDK names (the pointer overloads are
@@ -229,6 +236,12 @@ public:
     long mVolume;     // 80 at construction
     t3DSoundProfile m3DSoundProfile;
 };
+
+// 0x00646550 is the scalar deleting form. unsorted/tChannelAttributes.cpp and
+// unsorted/fn_00646000.cpp emit the two.
+// FUNCTION: STARFLEETOP 0x00646550
+// FUNCTION: STARFLEETOP 0x006461f0
+inline tChannelAttributes::~tChannelAttributes() {}
 
 enum eSoundChannelCommand {};
 enum eSoundChannelUpdateMode {};
@@ -546,6 +559,11 @@ public:
     tSelectionFunction field_0x174;
     unsigned long field_0x178;
 };
+
+// unsorted/fn_00646B70.cpp and unsorted/tSoundChannel.cpp emit the two.
+// FUNCTION: STARFLEETOP 0x00646b70
+// FUNCTION: STARFLEETOP 0x00646660
+inline tSoundChannel::~tSoundChannel() { mSetUpdateMode((eSoundChannelUpdateMode)5); mDone(); }
 
 // HYPOTHESIS: the sound part, bound by name through its part cache (its cache pointer is at
 // 0x00c64794). tPart's virtuals fill slots 0-5; the exe's vtable of the class (0x00798cc4) has 114

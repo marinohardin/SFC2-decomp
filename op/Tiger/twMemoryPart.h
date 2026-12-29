@@ -28,18 +28,23 @@ public:
 	int				fInUse;
 };
 
-typedef char twMemoryBlock_size_is_0x20[ sizeof( twMemoryBlock ) == 0x20 ? 1 : -1 ];
-
 // HYPOTHESIS: declared only as far as twmemory.cpp's functions need; the layout past the part
 // header is read from the accesses, and the other virtuals are not recovered.
 class twMemoryPart : public tMemoryPart
 {
 public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+	virtual iTruth mIsReady( void );
+#endif
 #ifdef TWMEMORYPART_DESTRUCTOR
 	// MATCH-ONLY: declared only in the unit that defines it, as one more declaration here
 	// changes the load order in twmemory.cpp.
 	virtual	~twMemoryPart	( void );
 #endif
+	virtual	void	mActivate	( void );
 	virtual	void	mDeactivate	( void );
 	virtual	void*	mNewBlock	( long a, long b, char* c );
 	virtual	void*	mResizeBlock	( void* a, long b );
@@ -78,9 +83,5 @@ public:
 	// points here; slot 12 points to the same code.
 	virtual	void*	mCheckMemoryPassThrough	( void* blockPtr, void* dataStart );
 };
-
-// HYPOTHESIS: the members' offsets as twmemory.cpp's exact functions read them; no allocation
-// of the class is seen, so the size is the end of the last known member.
-typedef char twMemoryPart_size_is_0x38[ sizeof( twMemoryPart ) == 0x38 ? 1 : -1 ];
 
 #endif	// twMemoryPart_h

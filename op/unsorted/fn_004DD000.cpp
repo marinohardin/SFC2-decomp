@@ -280,6 +280,17 @@ float fn_004dda7b()
 	return g_007a6da4;
 }
 
+// 0x004dda82 (tESG2::fn_004dda82) is not written yet. Its code is understood, and a build has the
+// original's calls, branches and blocks in 542 of 547 bytes; what differs is the registers (the
+// harness scores such a build 0%, since the sizes differ). The original keeps the owner (slot 33) at
+// ebp-0x10 and gives edi to the target count and ebx to the list pointer and the contact count; the
+// build keeps the owner in ebx throughout and the two counts in memory.
+// Shape that is right: `if (param_1 - spent > 0)` nested twice, not early returns; both lists by
+// index, not a stepped pointer; the weapon's fID in a local; *it read twice.
+// Tried without effect: the declarations at the top or in the loops; continue; mFindID or the table
+// itself; a second variable for the owner; a reference to *it; an inline helper for the two loops.
+// Only a local copy of *it moves the owner to memory, but it takes ebx in the last loop itself.
+
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf
 tESG_Creator g_ESG_Creator;

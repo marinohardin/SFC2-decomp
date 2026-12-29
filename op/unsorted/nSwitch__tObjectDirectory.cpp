@@ -291,3 +291,6 @@ tObjectDirectory::~tObjectDirectory()
 }
 
 };
+
+// The adjustor thunk for the tRefCount base, which the compiler writes with the vftable.
+// FUNCTION: STARFLEETOP 0x0072d4d0 ??_EtObjectDirectory@nSwitch@@WLE@AEPAXI@Z

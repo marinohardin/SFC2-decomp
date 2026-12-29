@@ -81,9 +81,8 @@ struct fn_005aec54_battle
 // HYPOTHESIS: the meaning of the kinds 0 to 3 and of the number 0x17 is not known.
 // MATCH-ONLY: the local list is declared as fn_005717f7_vector for the name of its destructor
 // (0x00571a7a); the casts name the library vector it stands for and the two claimed push_backs.
-// HYPOTHESIS: not exact. The second "owner = 0x17" is 3 bytes the original does not have, and
-// owner and total sit in each other's registers (edi and ebx). Without it VC6 keeps this and roll
-// in ebx, owner on the stack, and the last block at the end instead of after "kind = 2".
+// MATCH-ONLY: roll is read through a volatile reference so that it stays on the stack, as in the
+// original. Read as a plain int, VC6 gives it and this ebx and puts owner on the stack.
 // FUNCTION: STARFLEETOP 0x005aec54
 void nAsyncMapProcedures::tMoveAIs::fn_005aec54( const tHexPoint& location, std::vector<fn_005af139_object>& entries )
 {
@@ -119,19 +118,17 @@ void nAsyncMapProcedures::tMoveAIs::fn_005aec54( const tHexPoint& location, std:
 	{
 		int roll = rand() % total;
 		int sum = 0;
-		owner = 0x17;
 		fn_005af139_object* chosen = entries.end();
 		for( std::vector< fn_005af139_object* >::iterator j = candidates.begin(); j != candidates.end(); ++j )
 		{
 			if( (*j)->field_00.second.first > 0 )
 			{
 				sum += (*j)->field_00.second.first;
-				if( roll < sum )
+				if( (volatile int&)roll < sum )
 				{
-					fn_005af139_object* entry = *j;
-					owner = entry->field_00.first;
-					chosen = entry;
 					kind = 1;
+					owner = (*j)->field_00.first;
+					chosen = *j;
 					break;
 				}
 			}

@@ -64,12 +64,6 @@ char tEntity_DriftingSeeker::vfunction67(int a1, int a2, int a3, int a4, char a5
 extern tEntityMgr g_008e1060;
 extern fn_004255b5_class gObject_008f5170;
 
-// HYPOTHESIS: 0x0041ea2c is a member of tEntity_Seeker whose third parameter is a float: the
-// calls below load ecx with this and push aValue through the FPU. It is declared here as its
-// definition in tEntity_Seeker.cpp has it, and those loads are what differs.
-// MATCH-ONLY: the casts of aValue pass the float's bits through the int parameter.
-void __stdcall fn_0041ea2c(tPoint3 *aPoint, tEntity *aEntity, int aUnused, int aFlag);
-
 // HYPOTHESIS: slot 58 of the target gives the ID of a decoy to steer at instead of it; the
 // seeker keeps the ID in the member tEntity_Seeker archives as "fLastWeasel" (+0x278).
 // FUNCTION: STARFLEETOP 0x00420714
@@ -87,7 +81,7 @@ void tEntity_DriftingSeeker::vfunction6(float aValue)
 				field_0x278 = -1;
 				if (ship != 0)
 				{
-					fn_0041ea2c(&fDirection, target, *(int *)&aValue, (int)*(float *)&field_0x1c8[0]);
+					fn_0041ea2c(&fDirection, target, aValue, (int)*(float *)&field_0x1c8[0]);
 					fDirection = fDirection + ship->fn_004130d0();
 					fDirection = fDirection - fCurrPos;
 				}
@@ -109,7 +103,7 @@ void tEntity_DriftingSeeker::vfunction6(float aValue)
 					}
 					else if (ship != 0)
 					{
-						fn_0041ea2c(&fDirection, target, *(int *)&aValue, (int)*(float *)&field_0x1c8[0]);
+						fn_0041ea2c(&fDirection, target, aValue, (int)*(float *)&field_0x1c8[0]);
 						fDirection = fDirection + ship->fn_004130d0();
 						fDirection = fDirection - fCurrPos;
 					}

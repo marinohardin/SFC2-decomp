@@ -44,7 +44,10 @@ namespace nAsyncDatabaseProcedure
 // as a free function; the union calls it with the object in ecx and nothing in edx.
 // HYPOTHESIS: not exact. The only difference is the comparison of the two 0x005434a3 results: the
 // original calls it on the other character first and keeps that result in edi; this build calls it
-// on the request's character first and spills the result, six bytes longer.
+// on the request's character first and spills the result, six bytes longer. Tried: swapping the
+// operands, ==/else, a cast on one side, a reference to the element, the character as a pointer and
+// one iterator for both loops keep that order; a local for the first result or an inline comparison
+// gives the original's order but keeps the iterator in its register and drops its stack slot.
 // FUNCTION: STARFLEETOP 0x00563335
 void tGetNearbyLoggedOnCharacters::fn_00563335( const nDataStore::tBuffer* pBuffer )
 {

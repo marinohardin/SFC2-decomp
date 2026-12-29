@@ -163,8 +163,8 @@ static unsigned long fZWriteEnabled;    // 0x0088413c
 // Both are expanded twice in mInitD3D. HYPOTHESIS: the names; the original has no copy of either.
 inline int ReadRegistryValue(HKEY key, const char *name, unsigned long &value)
 {
-	DWORD type = REG_DWORD;
 	DWORD size = sizeof(DWORD);
+	DWORD type = REG_DWORD;
 	DWORD data = 0;
 	if (RegQueryValueEx(key, name, NULL, &type, (LPBYTE)&data, &size) == ERROR_SUCCESS)
 	{
@@ -180,7 +180,7 @@ inline bool WantTopmost()
 	HKEY key;
 	if (RegOpenKeyEx(HKEY_CURRENT_USER, "SOFTWARE\\Quicksilver\\Debug", 0, KEY_READ, &key) == ERROR_SUCCESS)
 	{
-		unsigned long value = 0;
+		unsigned long value;
 		int found = ReadRegistryValue(key, "notopmost", value);
 		RegCloseKey(key);
 		if (found)
@@ -200,6 +200,11 @@ inline bool HasZBufferLessHSR(const D3DDEVICEDESC &desc)
 #define HARDWARE_CAPS (*(D3DDEVICEDESC *)field_3d54)
 #define SOFTWARE_CAPS (*(D3DDEVICEDESC *)field_3e50)
 
+// HYPOTHESIS: not exact. The function index cuts the original after its catch block (744 of 2238
+// bytes; 0x0069d6f8 and 0x0069d6fb are its tail), so the score is of the first part only. Over
+// the whole body what differs is registers, the stack slots of front, back and the two new
+// surfaces, and the order that follows from them. The original clears edi before its first store,
+// as with a local set to 0 at the top that has no stack slot; which local that is, is not known.
 // FUNCTION: STARFLEETOP 0x0069d3f0
 unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, _DDSURFACEDESC2 *mode, unsigned char windowed, unsigned char zBuffer)
 {
@@ -281,10 +286,7 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 			SOFTWARE_CAPS.dwSize = sizeof(D3DDEVICEDESC);
 			if (D3D_DEVICE->GetCaps(&HARDWARE_CAPS, &SOFTWARE_CAPS) == DD_OK)
 			{
-				if (HARDWARE_CAPS.dwFlags)
-					CHOSEN_CAPS = HARDWARE_CAPS;
-				else
-					CHOSEN_CAPS = SOFTWARE_CAPS;
+				CHOSEN_CAPS = HARDWARE_CAPS.dwFlags ? HARDWARE_CAPS : SOFTWARE_CAPS;
 
 				fOldWndProc = (WNDPROC)GetWindowLong(fHWnd, GWL_WNDPROC);
 				SetWindowLong(fHWnd, GWL_WNDPROC, (LONG)mWndProcStub);
@@ -305,8 +307,10 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 							tDDSurface *backSurface = new tDDSurface;
 							if (!frontSurface || !backSurface)
 							{
-								delete frontSurface;
-								delete backSurface;
+								if (frontSurface)
+									delete frontSurface;
+								else if (backSurface)
+									delete backSurface;
 							}
 							else
 							{
@@ -321,12 +325,12 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 								vp.dwSize = sizeof(vp);
 								vp.dwWidth = RectWidth(backSurface->mGetBounds());
 								vp.dwHeight = RectHeight(backSurface->mGetBounds());
+								vp.dvMinZ = 0;
+								vp.dvMaxZ = 1.0f;
 								vp.dvClipX = 0;
 								vp.dvClipY = 0;
 								vp.dvClipWidth = (float)vp.dwWidth;
 								vp.dvClipHeight = (float)vp.dwHeight;
-								vp.dvMinZ = 0;
-								vp.dvMaxZ = 1.0f;
 								if (field_3c54->GetViewport()->SetViewport2(&vp) == DD_OK)
 								{
 									mInitTextures();

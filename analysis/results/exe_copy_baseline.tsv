@@ -524,3 +524,9 @@ unsorted/fn_006E1000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$alloc
 unsorted/fn_00723000.cpp	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
 # nSwitch__tMessageCache: 0x0072d9b0 (exact) expands ~tBuffer. Declared only: it falls to 19.91%.
 unsorted/nSwitch__tMessageCache.cpp	??1tBuffer@nDataStore@@UAE@XZ
+# Wave 27: speed-built copies beside the game's size-built ones. Declaring each member only was built and loses
+# exact functions: tCookie's copy constructor 0x0062efe0 and 0x0062fab0; _Tidy and the string's destructor
+# 0x006ef570, 0x006ef9c0 and 0x006efb00, which both expand and call them.
+Tiger/twfsys.cpp	??0tCookie@@QAE@ABV0@@Z
+unsorted/fn_006EF000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_006EF000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ

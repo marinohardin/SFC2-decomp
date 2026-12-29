@@ -46,14 +46,19 @@ public:
 	std::vector<c_0067b2b0> field_5C;
 	c_00678500 field_6C;
 	int field_BC;
+#ifdef TCONTROLASSET_CONSTRUCTOR_DECLARED
+	tVisGroupAsset( int ) {}	// MATCH-ONLY: as in tControlAsset
+#endif
 };
 
 typedef char tVisGroupAsset_size_is_0xc0[ sizeof( tVisGroupAsset ) == 0xc0 ? 1 : -1 ];
 
+#ifndef TCONTROLASSET_CONSTRUCTOR_DECLARED
 // FUNCTION: STARFLEETOP 0x0067acf0
 inline tVisGroupAsset::tVisGroupAsset()
 {
 }
+#endif
 
 class tRadioGroupAsset : public tVisGroupAsset
 {

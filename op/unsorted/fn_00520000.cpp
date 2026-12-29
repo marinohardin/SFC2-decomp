@@ -38,7 +38,7 @@ void fn_0052090a_use()
 
 // FUNCTION: STARFLEETOP 0x00520966
 tAIData::tAIData(char param_1, int param_2)
-    : field_4(0), field_8(0), field_c(0), m_10(param_1), field_14(param_2), field_18(0), field_1c(0)
+    : m_10(param_1), field_14(param_2), field_18(0), field_1c(0)
 {
 }
 
@@ -51,23 +51,18 @@ int tETrait::vfunction5( int aMode, tPoint3 *aPoint, float *aValue )
 }
 
 // FUNCTION: STARFLEETOP 0x005209db
-const char* tAIData::vfunction5()
+const char* tAIData::vfunction6()
 {
     return "AIData";
 }
 
-// HYPOTHESIS: 0x005288cb destroys the object at +0x18; its class is unknown, so it is declared
-// here by address (the original calls it as a member).
-void fn_005288cb(void* p);
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/fn_005288cb_Object.h"
 
-// HYPOTHESIS: the original also stores the tETrait vtable 0x007b01b0 under an EH frame at the end;
-// tETrait has no header yet, so that part is missing here.
 // FUNCTION: STARFLEETOP 0x005209a3
 // FUNCTION: STARFLEETOP 0x005209e1
 tAIData::~tAIData()
 {
-    if (field_18 != 0)
-    {
-        fn_005288cb(field_18);
-    }
+    g_p0090bed4->fn_00523344( m_10 );
+    delete (fn_005288cb_Object*)field_18;
 }

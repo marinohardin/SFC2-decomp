@@ -58,6 +58,13 @@ extern char *g_00849b0c;	// "SelectGame"
 // tState getters; its one-line definition is not written yet.
 extern tState_RunCampaign g_00911fc8;
 
+// FUNCTION: STARFLEETOP 0x00479ae3
+tState_RunCampaign::tState_RunCampaign()
+	: field_1128( false ), field_11f4( 0 ), field_11fc( false ), field_11fd( false ),
+	field_11fe( false ), field_1218( 0.0 ), field_1220( 0.0 )
+{
+}
+
 // MATCH-ONLY: the compiler emits the implicit destructor only in a unit that uses it.
 void fn_emit_00479bbe( tState_RunCampaign *state )
 {

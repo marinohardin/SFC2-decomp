@@ -6,14 +6,14 @@
 
 #include "Tiger/tpart.h"
 
-// HYPOTHESIS: the memory part, bound through the SDK's GenAbstractBinding (its
-// Search_tMemoryPart is the copy at 0x004133d3); tPart supplies slots 0 to 5, slot 6 is a
-// placeholder and slot 7 (offset 0x1c) allocates (size, line, file).
+// HYPOTHESIS: the memory part, bound through the SDK's GenAbstractBinding;
+// tPart supplies slots 0 to 5, slot 6 is a placeholder and slot 7 (offset 0x1c) allocates (size, line, file).
 class tMemoryPart : public tPart
 {
 public:
-	// FUNCTION: STARFLEETOP 0x004133d3
-	GenAbstractBinding( tMemoryPart );
+	// GenAbstractBinding( tMemoryPart ) written out: Test_tMemoryPart has its own address in the exe.
+	static tMemoryPart *Search_tMemoryPart( void );
+	static iTruth Test_tMemoryPart( void );
 #ifdef TMEMORYPART_INLINE_DESTRUCTOR
 	// MATCH-ONLY: twMemoryPart's destructor (0x00434ffc) holds this body inline.
 	virtual ~tMemoryPart( void ) {}
@@ -47,5 +47,27 @@ public:
 	// HYPOTHESIS: slot 25 (offset 0x64) takes a message string.
 	virtual void vfunction25(const char *message);
 };
+
+// FUNCTION: STARFLEETOP 0x004133d3
+inline tMemoryPart *tMemoryPart::Search_tMemoryPart( void )
+{
+	static	tMemoryPart	*partCachePtr = (tMemoryPart*) NULL;
+	if (partCachePtr)	return	partCachePtr;
+	else
+	{
+		for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
+		{
+			tMemoryPart	*bindResult = dynamic_cast< tMemoryPart *>(tPart::fStaticPartActivateList[idx] );
+			if (bindResult)
+			{
+				tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
+				partCachePtr = bindResult;
+				return bindResult;
+			}
+		}
+		throw	tPartBindingException();
+		return (kFalse);
+	}
+}
 
 #endif // TMEMORYPART_H

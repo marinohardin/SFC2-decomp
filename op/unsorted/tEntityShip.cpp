@@ -5,6 +5,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 #define tvectormath_all_members
+#define tEntityShip_fn_00414bab_member
 #include "unsorted/tNetMsg_kKillEntity.h"
 #include <string.h>
 #include <stdlib.h>
@@ -54,7 +55,7 @@ bool __stdcall fn_004274b8(tID aID, int aValue);
 
 // HYPOTHESIS: tests whether an angle lies within a span around a centre, in 0x2000-step angle units.
 // FUNCTION: STARFLEETOP 0x00414bab
-bool __stdcall fn_00414bab(int aCenter, short aAngle, int aSpan)
+bool tEntityShip::fn_00414bab(short aCenter, short aAngle, int aSpan)
 {
 	short lo = (aCenter - aSpan) & 0x1fff;
 	short hi = (aCenter + aSpan) & 0x1fff;
@@ -78,15 +79,13 @@ extern float g_00796ebc;
 // FUNCTION: STARFLEETOP 0x00414bfa
 void tEntityShip::fn_00414bfa(tNetMsg *aMsg)
 {
-	// HYPOTHESIS: the original calls a member (mov ecx, esi before the second call), its centre a short
-	bool (__stdcall *angleTest)(short, short, int) = (bool (__stdcall *)(short, short, int))fn_00414bab;
 	double now = g_00c7c148;
 	double last = field_ac0;
-	if (now <= last + g_00797040 || angleTest(*(short *)((char *)field_a18 + 4), *(short *)((char *)aMsg + 4), 0x16))
+	if (now <= last + g_00797040 || fn_00414bab(*(short *)((char *)field_a18 + 4), *(short *)((char *)aMsg + 4), 0x16))
 	{
 		if (((vfunction33_result *)this)->fn_0041021f())
 			return;
-		if (angleTest(*(short *)((char *)field_a18 + 4), *(short *)((char *)aMsg + 4), 0x72))
+		if (fn_00414bab(*(short *)((char *)field_a18 + 4), *(short *)((char *)aMsg + 4), 0x72))
 			return;
 	}
 	field_ac0 = now;
@@ -743,8 +742,8 @@ void tEntityShip::fn_00415b96()
 short ArcTangent(float x, float y);
 long fn_004a6cd1(void *aShip);
 
-// HYPOTHESIS: one difference: the original stores the time at 0x930 through this; the rebuilt code
-// takes the member's address into ecx first (lea), and loads this into ecx for vfunction48 later.
+// HYPOTHESIS: one difference: an extra lea of the member at 0x930 into ecx. A (float) cast around the whole
+// value stored at 0xb0c removes it (401 bytes), but then mov eax, [esi] follows the second fld of the clock.
 // FUNCTION: STARFLEETOP 0x00415e63
 void tEntityShip::vfunction3()
 {

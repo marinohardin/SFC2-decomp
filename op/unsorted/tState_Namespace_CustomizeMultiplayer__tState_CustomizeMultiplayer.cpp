@@ -627,6 +627,11 @@ void tState_CustomizeMultiplayer::fn_00462da4( int param_1 )
 	fn_004625f8( field_0x184 );
 }
 
+// HYPOTHESIS: the one object of the state; its name is ours.
+// FUNCTION: STARFLEETOP 0x00462de5
+// FUNCTION: STARFLEETOP 0x00462ddb
+tState_CustomizeMultiplayer g_tState_CustomizeMultiplayer;
+
 // The destructor is implicit.
 // FUNCTION: STARFLEETOP 0x00462dfb ??1tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAE@XZ
 

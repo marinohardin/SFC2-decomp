@@ -231,7 +231,7 @@ public:
 // HYPOTHESIS: the original's key is an unsigned long, as its compares show; the callers name the
 // tree of a long, and the key is compared unsigned here.
 // HYPOTHESIS: 99.95%; the instructions are the original's, only the name of _Insert (0x00674d90)
-// differs, until the symbol table takes it from the claim in unsorted/fn_00674000.cpp.
+// differs: functions.csv has the name of a tree with 24-byte values there, and this one's have 8.
 // FUNCTION: STARFLEETOP 0x0061b7f0
 template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V )
 {

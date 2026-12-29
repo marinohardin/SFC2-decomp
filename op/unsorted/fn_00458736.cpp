@@ -23,8 +23,8 @@ extern int g_00842c40[6][2];
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/fn_0090be9c_type.h"
-
-
+#include "unsorted/fn_0045d3ad_Object.h"
+#include "unsorted/tObject_0090b730.h"
 
 
 
@@ -32,6 +32,11 @@ extern int g_00842c40[6][2];
 // FUNCTION: STARFLEETOP 0x00458740
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;
+
+extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
+
+// FUNCTION: STARFLEETOP 0x00458760
+fn_0045d3ad_Object g_0090bed8;
 
 // FUNCTION: STARFLEETOP 0x00458780
 int* fn_00458780(int key)
@@ -62,6 +67,9 @@ tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
 // FUNCTION: STARFLEETOP 0x0045880c
 // FUNCTION: STARFLEETOP 0x004587fd
 tCRandomSequence g_0090be68;
+
+// FUNCTION: STARFLEETOP 0x0045882c
+tObject_0090b730 gObject_0090b730;
 
 extern "C" int atexit(void (*func)(void));
 
@@ -218,11 +226,11 @@ int fn_004587a5_Object::fn_004589a0()
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tScrollText_Base.h"
+#define TSTATE_MULTIPLAYER_OWN_ENTRY
 #include "unsorted/tState_Multiplayer.h"
 
 extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read
 extern int g_0090bf74;
-extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
 extern const char g_0079e5f8[];	// HYPOTHESIS: a color, as tScrollText_Base::vfunction7 takes one
 extern c_008cc580 *g_008cc580;
 extern fn_0045d3ad_Object g_0090bed8;

@@ -7,6 +7,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "Common/MemberCallback.h"
 
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include <ostream>
 
@@ -41,6 +42,10 @@ std::ostream& __cdecl fn_00718510( std::ostream& stream, const nSwitch::tAddress
 
 	return stream;
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fd9d; its name is not known.
+// FUNCTION: STARFLEETOP 0x00718570
+fn_0074d41f_Object g_00c7fd9d;
 
 // FUNCTION: STARFLEETOP 0x00718580
 void fn_00718580()

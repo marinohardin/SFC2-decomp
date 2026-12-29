@@ -159,7 +159,11 @@ template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value
 // HYPOTHESIS: the meanings above; the last argument is not read. The casts name the classes the
 // members' and the folded functions are claimed on.
 // HYPOTHESIS: not exact: the original places several locals in other stack slots, and loads the
-// candidate through ecx and copies it to edi, where this loads edi and copies that.
+// candidate through ecx and copies it to edi, where this loads edi and copies that; it also reads
+// the candidate back at the end of each branch of the scoring, before it compares the score.
+// Tried without getting closer: the candidate as a long, the copy as unsigned, the copy taken
+// from the candidate (one register for both), a second local for the chosen race (set after the
+// switch or in each branch), and the result and best score declared before the count.
 // FUNCTION: STARFLEETOP 0x0057efe0
 long tTaskAssignTeams::fn_0057efe0( int32u param_1, int32u param_2, int race )
 {
@@ -203,9 +207,9 @@ long tTaskAssignTeams::fn_0057efe0( int32u param_1, int32u param_2, int race )
 	// MATCH-ONLY: the pointer to the element's first member steps beside the iterator, so that VC6
 	// keeps it, and not the iterator, in a register.
 	const int* pKey = (const int*)position->field_0x10.begin();
+	std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator tension = (std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator)pKey;
 	if( pKey != (const int*)position->field_0x10.end() )
 	{
-		std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator tension = (std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator)pKey;
 		pKey += 3;
 		do
 		{

@@ -12,6 +12,9 @@
 class tStream
 {
 public:
+#ifdef TSTREAM_SWAP_CONSTRUCTOR	// MATCH-ONLY: only unsorted/tCastMgr.cpp, which expands it, sees this constructor
+	tStream( unsigned char swap ) : fSwap( swap ) {}
+#endif
 	virtual void	fn_slot0( void );
 	virtual void	fn_slot1( void );
 	virtual tStream&	fn_slot2( void* buffer, long size );

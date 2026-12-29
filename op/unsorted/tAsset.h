@@ -105,16 +105,15 @@ inline tCastItem::~tCastItem()
 		fn_00695180( (void*)field_66 );
 }
 
-// MATCH-ONLY: the original expands this constructor in some callers (fn_00676a30 kind 1) and has
-// an out-of-line copy for others; tBmpAsset.cpp defines that copy itself.
-#ifndef tBmpAsset_out_of_line
+// The original expands this constructor in some callers (fn_00676a30 kind 1) and has an out-of-line
+// copy for others; tBmpAsset.cpp emits the copy the claim is scored on.
+// FUNCTION: STARFLEETOP 0x00678ae0
 inline tBmpAsset::tBmpAsset()
 {
 	field_6A = 0xff;
 	field_6C = 0xff;
 	field_6B = 0;
 }
-#endif
 
 class tBoundAsset : public tAsset
 {
@@ -138,11 +137,15 @@ public:
 
 	// HYPOTHESIS: the factory builds 0x3c bytes at +0x60 with one constructor (0x0068a440), so
 	// these four are probably one member of a class not declared yet.
+#ifdef tStaticTextAsset_constructor	// MATCH-ONLY: only the asset factory (0x00676a30) expands the constructor
+	fn_0068a440_Object field_60;
+#else
 	tString field_60;	// HYPOTHESIS: the text
 	unsigned int field_88;	// HYPOTHESIS: the font: size in the low byte, style in the high byte
 	unsigned int field_8C;	// HYPOTHESIS: a colour
 	unsigned int field_90;	// HYPOTHESIS: a second colour
 	unsigned char field_94[ 0x9c - 0x94 ];
+#endif
 };
 
 class tGenericRectAsset : public tBoundAsset
@@ -233,12 +236,23 @@ public:
 	virtual tStream& vfunction6( tStream& s );	// 0x00684a50
 	int field_5C;
 	c_00678500 field_60;
+#ifdef TCONTROLASSET_CONSTRUCTOR_DECLARED
+	tControlAsset( int ) { field_5C = 0; }
+#endif
 };
+// MATCH-ONLY: the factory's unit (unsorted/tCastMgr.cpp) calls the out-of-line constructor in kinds 15 and 16
+// and expands it in kind 11. Its own copy would differ from the original's, so there the plain form is
+// declared only, and the form with an unused argument is the one expanded.
+#ifdef TCONTROLASSET_CONSTRUCTOR_DECLARED
+#define TCONTROLASSET_EXPANDED : tControlAsset( 0 )
+#else
+#define TCONTROLASSET_EXPANDED
 // FUNCTION: STARFLEETOP 0x00678ce0
 inline tControlAsset::tControlAsset()
 {
 	field_5C = 0;
 }
+#endif
 
 class tSliderAsset : public tControlAsset
 {
@@ -255,7 +269,7 @@ public:
 	tString field_B8;	// HYPOTHESIS: a name; the part before the first '.' is kept
 };
 
-inline tSliderAsset::tSliderAsset()
+inline tSliderAsset::tSliderAsset() TCONTROLASSET_EXPANDED
 {
 	field_B2 = 0;
 	field_B0 = 0;

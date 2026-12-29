@@ -7,6 +7,7 @@
 #include "Tiger/tvectormath.h"
 
 class fn_0040f87f_Target;
+struct fn_0040f15a_Face;
 
 // tSphere::vfunction10 (0x0040f99d) takes a tMatrix by value (it returns with ret 0x44) and
 // transforms each 12-byte vertex of field_4 with tMatrix::mTransform (0x0069c970).
@@ -65,6 +66,7 @@ public:
     {
         int **field_10;
         void **field_0x10;
+        fn_0040f15a_Face **field_0x10_faces;    // as vfunction2 builds them
     };
     // HYPOTHESIS: bit 0 of field_14 records whether field_28 is set (vfunction5).
     union
@@ -72,11 +74,16 @@ public:
         int field_14;
         int field_0x14;    // passed by address to the view's vfunction80
     };
-    int field_18;
+    // HYPOTHESIS: four bytes, which vfunction2 sets one at a time; vfunction8 sets them whole.
+    union
+    {
+        int field_18;
+        unsigned char field_0x18[4];
+    };
     // HYPOTHESIS: field_1c is a float clamped to [0, 1] by vfunction9.
     float field_1c;
-    int field_20;
-    int field_24;
+    float field_20;    // vfunction2 clears both with floating-point stores
+    float field_24;
     int field_28;
 };
 

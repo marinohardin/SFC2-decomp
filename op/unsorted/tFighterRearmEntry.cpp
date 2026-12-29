@@ -40,7 +40,7 @@ extern const char g_0084d0e4[];
 extern const char g_0084d098[];
 
 // FUNCTION: STARFLEETOP 0x0048eb9f
-tFighterRearmEntry::tFighterRearmEntry( const float *param_1, long param_2, short param_3, int param_4, int param_5 )
+tFighterRearmEntry::tFighterRearmEntry( const float *param_1, long param_2, short param_3, short param_4, short param_5 )
 {
 	char szName[0x20];
 	sprintf( szName, g_0084d0e4, param_3 );
@@ -72,12 +72,12 @@ tFighterRearmEntry::tFighterRearmEntry( const float *param_1, long param_2, shor
 }
 
 // FUNCTION: STARFLEETOP 0x0048ecde
-void tFighterRearmEntry::fn_0048ecde( int x, int y )
+void tFighterRearmEntry::fn_0048ecde( short x, short y )
 {
-	field_100 = (short)y;
-	field_104 = (short)x;
+	field_100 = y;
+	field_104 = x;
 	if ( field_f4 )
-		field_f4->vfunction7( (short)x, (short)y );
+		field_f4->vfunction7( x, y );
 }
 
 // FUNCTION: STARFLEETOP 0x0048ed0a

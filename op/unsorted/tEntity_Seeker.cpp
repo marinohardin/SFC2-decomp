@@ -517,10 +517,10 @@ inline float fn_inline_sin(tAngle aAngle)
 }
 
 // HYPOTHESIS: places a point just ahead of an entity along its heading; the third
-// argument is not read. It has no known caller and pops its four arguments (ret 0x10)
-// without using ecx, so it is taken as __stdcall.
+// argument is not read. A member that does not use this: its callers (0x0041eaf9, 0x00420714)
+// load ecx with the seeker and pass their float as the third argument.
 // FUNCTION: STARFLEETOP 0x0041ea2c
-void __stdcall fn_0041ea2c(tPoint3 *aPoint, tEntity *aEntity, int aUnused, int aFlag)
+void tEntity_Seeker::fn_0041ea2c(tPoint3 *aPoint, tEntity *aEntity, float aUnused, int aFlag)
 {
 	tPoint3 offset;
 	offset.x = 0.0f;
@@ -546,6 +546,100 @@ void __stdcall fn_0041ea2c(tPoint3 *aPoint, tEntity *aEntity, int aUnused, int a
 			offset.z = -0.25f;
 		offset = offset * scale;
 		*aPoint += offset;
+	}
+}
+
+#include "Source/shipsys/tractor.h"
+#include "unsorted/fn_004255b5_class.h"
+
+extern tObject_00455897 *g_0090be5c;	// the tractor clumps
+extern fn_004255b5_class gObject_008f5170;
+
+// HYPOTHESIS: steers the seeker at its target (or at the decoy whose ID the target's slot 58
+// gives, kept in the member archived as "fLastWeasel") and moves it; a seeker in a tractor clump
+// moves with the clump instead.
+// FUNCTION: STARFLEETOP 0x0041eaf9
+void tEntity_Seeker::vfunction6(float aValue)
+{
+	if (field_0x194 == -1)
+	{
+		tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
+		tPhysicalEntity *ship = (tPhysicalEntity *)g_008e1060.fn_0042496f(fTargetID);
+		if (target != 0)
+		{
+			int weaselID = target->vfunction59();
+			int kind;
+			if (weaselID > 0 && (kind = *(int *)&field_0x1bc[0]) != 0xf && kind != 0x10 && kind != 0x11 &&
+				kind != 0x15 && kind != 0x16 && kind != 0x17 && kind != 0x18 && kind != 0x19 &&
+				kind != 0x1a && kind != 0x1b)
+			{
+				tPhysicalEntity *last = (tPhysicalEntity *)g_008e1060.fn_004249d3(field_0x278);
+				if (last != 0)
+				{
+					fDirection = last->fCurrPos - fCurrPos;
+					fDirection.mNormalize();
+				}
+				else
+				{
+					tEntity_Seeker *weasel = (tEntity_Seeker *)g_008e1060.fn_004249d3(weaselID);
+					if (weasel != 0 && weasel->vfunction70())
+					{
+						field_0x278 = weaselID;
+						fDirection = weasel->fCurrPos - fCurrPos;
+						fDirection.mNormalize();
+					}
+					else
+					{
+						if (ship != 0)
+						{
+							fn_0041ea2c(&fDirection, target, aValue, (int)*(float *)&field_0x1c8[0]);
+							fDirection = fDirection + ship->fn_004130d0();
+							fDirection = fDirection - fCurrPos;
+						}
+						else
+							fDirection = target->fCurrPos - fCurrPos;
+						fDirection.mNormalize();
+					}
+				}
+			}
+			else
+			{
+				field_0x278 = -1;
+				if (ship != 0)
+				{
+					fn_0041ea2c(&fDirection, target, aValue, (int)*(float *)&field_0x1c8[0]);
+					fDirection = fDirection + ship->fn_004130d0();
+					fDirection = fDirection - fCurrPos;
+				}
+				else
+					fDirection = target->fCurrPos - fCurrPos;
+				fDirection.mNormalize();
+			}
+		}
+		if (*(int *)&field_0x1bc[0] >= 0x25 && *(int *)&field_0x1bc[0] <= 0x30)
+		{
+			fDirection += field_0x198;
+			field_0x198.mSet(0.0f, 0.0f, 0.0f);
+		}
+		field_0x90 = vfunction66(0);
+		fVelocity = fDirection * field_0x260;
+		fLastPos = fCurrPos;
+		fCurrPos += fVelocity * aValue;
+		gObject_008f5170.fn_004257b4(this);
+	}
+	else
+	{
+		tPoint3 move(0.0f, 0.0f, 0.0f);
+		tObject_0045565f *clump = g_0090be5c->fn_00455a40(field_0x194);
+		if (clump)
+		{
+			move = clump->field_0x10;
+			move = move + field_0x198;
+			field_0x198.mSet(0.0f, 0.0f, 0.0f);
+			fLastPos = fCurrPos;
+			fCurrPos += move;
+			gObject_008f5170.fn_004257b4(this);
+		}
 	}
 }
 
