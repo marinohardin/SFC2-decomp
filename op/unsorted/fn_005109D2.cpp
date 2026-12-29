@@ -344,6 +344,18 @@ int fn_00510f11_object::fn_00510f11(int param_1, int param_2)
     return -1;
 }
 
+// HYPOTHESIS: this class's destructor is the one claimed at 0x00510a50 under another class name,
+// so the global's atexit destructor (0x00510f70, not scored) would jump straight to it.
+inline fn_00510a85_object::~fn_00510a85_object()
+{
+    ((fn_00510a50_object*)this)->fn_00510a50_object::~fn_00510a50_object();
+}
+
+// HYPOTHESIS: the voice message queue at 0x0096d5e0.
+// FUNCTION: STARFLEETOP 0x00510f64
+// FUNCTION: STARFLEETOP 0x00510f5a
+fn_00510a85_object g_0096d5e0;
+
 // FUNCTION: STARFLEETOP 0x00510f8a
 void fn_00510f8a_object::fn_00510f8a()
 {

@@ -10,7 +10,10 @@
 // number of ships, param_7 the heading, param_8 and param_9 the spacing. The code reads param_6,
 // param_8 and param_9 as unsigned 16-bit values; the types are those the caller 0x005252b0 uses.
 // HYPOTHESIS: not exact. In case 0 of shapes 2 and 3 the original schedules one integer move after
-// an x87 instruction where this build puts it before; everything else is the same.
+// an x87 instruction where this build puts it before; everything else is the same. Tried there with
+// no change: swapped factors, "/ -2" for the negation, "x = x * n", a (double) cast on the factor, a
+// double for the sign. Worse: one expression for x, an int for the row (with 1.0f signs), y set before "x *=", a float
+// copied to x.
 // FUNCTION: STARFLEETOP 0x00525c67
 void fn_00525c67(int param_1, int param_2, unsigned short param_3, tPoint3 *param_4, unsigned short param_5,
 	int param_6, short param_7, short param_8, short param_9)

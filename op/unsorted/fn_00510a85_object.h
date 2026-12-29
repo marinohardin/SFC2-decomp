@@ -20,6 +20,7 @@ public:
 class fn_00510a85_object {
 public:
     fn_00510a85_object();
+    ~fn_00510a85_object();
     void fn_00510aa6(int param);
     char fn_00510e00();
     char fn_00510e08(int param_1);

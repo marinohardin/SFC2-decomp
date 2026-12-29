@@ -16,6 +16,7 @@ class tView3D;
 class tFx_Transporter : public tFx_Base
 {
 public:
+	tFx_Transporter(float a);
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction16(tView3D *view, int index);

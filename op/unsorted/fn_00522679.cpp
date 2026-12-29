@@ -79,26 +79,20 @@ void __fastcall fn_0052277b(char* self, int, void* param_1)
 	}
 }
 
-// HYPOTHESIS: the original reads the count again for the loop's entry test (cmp [ecx+0x210], edx);
-// this build reuses the first read, 6 bytes short.
+// HYPOTHESIS: spreads the entries' times evenly over 0.05 seconds; the step is at +8 of the object.
+// The count is read through the table and the step through the object, so the store of the step
+// makes the original read the count again.
 // FUNCTION: STARFLEETOP 0x005227c1
 void __fastcall fn_005227c1(char* self)
 {
-	// HYPOTHESIS: the layout the accesses show; the step at +8 and a time at +8 of each entry.
-	struct tLayout {
-		char m_pad0000[8];
-		double m_step;
-		fn_005224d8_holder m_entries[32];
-		int m_count;
-	};
-	tLayout* table = (tLayout*)self;
-	int i = 0;
-	if (table->m_count >= i) {
-		table->m_step = g_007b0250 / (double)table->m_count;
+	tObject_00523644 *table = (tObject_00523644 *)(self + 0x10);
+	double *step = (double *)(self + 8);
+	if (table->m_200 >= 0) {
+		*step = g_007b0250 / table->m_200;
 		double t = g_0090bef0;
-		for (; i < table->m_count; i++) {
-			table->m_entries[i].field_8 = t;
-			t = t + table->m_step;
+		for (int i = 0; i < table->m_200; i++) {
+			((fn_005224d8_holder *)table->m_0000)[i].field_8 = t;
+			t += *step;
 		}
 	}
 }
@@ -181,10 +175,22 @@ extern tObject_008e1090 *g_008e1090[0x4000];
 
 void __fastcall fn_00522c46(fn_0090bed4_Object *self, int, tEntity *pEntity);
 
+// MATCH-ONLY: 0x00522c46 is claimed as a free __fastcall function with a dummy edx argument too;
+// the original calls it as a member with one stack argument.
+typedef void (fn_0090bed4_Object::*fn_00522c46_member)(tEntity *);
+inline fn_00522c46_member AsMember(void (__fastcall *function)(fn_0090bed4_Object *, int, tEntity *))
+{
+	union
+	{
+		void (__fastcall *function)(fn_0090bed4_Object *, int, tEntity *);
+		fn_00522c46_member member;
+	} call;
+	call.function = function;
+	return call.member;
+}
+
 // HYPOTHESIS: takes the new entity and the one whose fleet ID (+0x60) is looked up; a member of
 // fn_0090bed4_Object whose declaration is not in the header yet, so it stands as a fastcall.
-// HYPOTHESIS: the original calls 0x00522c46 as a member, with no edx; its claim is a fastcall,
-// so this build also clears edx, 2 bytes long.
 // FUNCTION: STARFLEETOP 0x0052294d
 char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunction33_result* pOwner)
 {
@@ -198,21 +204,17 @@ char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunct
 		pAdmiral->fn_0051c5f2(id);
 		int ownerID = pOwner->field_1c;
 		if (((tObject_00525081*)&gObject_008e1060)->fn_00525081() == ownerID)
-			fn_00522c46(self, 0, (tEntity*)pOwner);
+			(self->*AsMember(fn_00522c46))((tEntity*)pOwner);
 		return 1;
 	}
 	return 0;
 }
 
-// HYPOTHESIS: the header declares this member as void; the original returns 0 in al, so it stands
-// as a fastcall until the header's return type is changed.
-// HYPOTHESIS: this build schedules two instruction pairs the other way round (mov ecx/push eax
-// before 0x0051c668, test eax/pops after 0x00410231).
 // FUNCTION: STARFLEETOP 0x005229b9
-char __fastcall fn_005229b9(fn_0090bed4_Object *self, int, tEntity *pEntity)
+char fn_0090bed4_Object::fn_005229b9(tEntity *pEntity)
 {
 	vfunction33_result *pOwner = (vfunction33_result *)pEntity;
-	tAIAdmiral *pAdmiral = (tAIAdmiral *)self->fn_00523543(pOwner->field_60);
+	tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523543(pOwner->field_60);
 	if (pAdmiral != 0)
 		pAdmiral->fn_0051c668(((const tShip *)pOwner)->fn_00410223());
 	int id = pOwner->fn_00410231();
@@ -441,9 +443,9 @@ public:
 	int fn_0051bfce(int param_1);
 };
 
-// HYPOTHESIS: a member of tAIUnitDataList (declared only in fn_00520AB2.cpp), reached as a
-// fastcall like fn_00522e1b there; the original passes the third argument as a float.
-void __fastcall fn_00520dad(char *self, int, int a, int b, float c, int d);
+// MATCH-ONLY: 0x00520dad is claimed with an int as its third parameter; the original passes a float
+// here (fld, fstp), so the call goes through a member pointer that says so.
+typedef void (tAIUnitData::*fn_00520dad_member)(int, int, float, int);
 
 // FUNCTION: STARFLEETOP 0x00522dc6
 // HYPOTHESIS: a member of fn_0090bed4_Object, a fastcall like its neighbours.
@@ -455,7 +457,7 @@ char __fastcall fn_00522dc6(fn_0090bed4_Object *self, int, int param_1, int para
 		if (iVar1 != 0) {
 			int index = ((tObject_00522e1b *)self)->fn_00522e1b(param_1);
 			if (index != -1) {
-				fn_00520dad((char *)self + 0x218, 0, index, param_3, param_4, iVar1);
+				(((tAIUnitData *)((char *)self + 0x218))->*(fn_00520dad_member)&tAIUnitData::fn_00520dad)(index, param_3, param_4, iVar1);
 				return 1;
 			}
 		}
