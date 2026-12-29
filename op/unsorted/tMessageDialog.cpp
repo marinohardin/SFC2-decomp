@@ -12,13 +12,14 @@ extern std::string g_00c39ea0;
 
 #include "unsorted/tMessageDialog.h"
 
+void fn_006006b3();
+
 // FUNCTION: STARFLEETOP 0x006005aa
 tMessageDialog::tMessageDialog()
 {
-	field_28 = 0;
+	// MATCH-ONLY: 0x006006b3 is claimed as a free function; the original passes it this in ecx.
+	((void (__fastcall*)( tMessageDialog* ))fn_006006b3)( this );
 }
-
-void fn_006006b3();
 
 // FUNCTION: STARFLEETOP 0x00600620
 tMessageDialog::tMessageDialog( const std::string &aFirst, const std::string &aSecond )
