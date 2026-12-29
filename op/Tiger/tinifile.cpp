@@ -211,10 +211,9 @@ static inline unsigned long fn_CompareText(const char* a, unsigned long count, c
 static inline int fn_CompareNoCase(const char* a, const char* b)
 {
     int c, d;
-    unsigned long i = 0;
     do {
-        c = tolower((unsigned char)a[i]);
-        d = tolower((unsigned char)b[i++]);
+        c = tolower((unsigned char)*a++);
+        d = tolower((unsigned char)*b++);
     } while (c && c == d);
     return c - d;
 }
@@ -724,7 +723,8 @@ tINIFile* tINIFile::mNewINIFile(const char* name, tBasicFile* (*createStream)())
 
     tINIFileSimple* file;
     for (file = tINIFileSimple::fMasterList; file; file = file->mNext) {
-        if (file->mFileName && !fn_CompareNoCase(file->mFileName, name))
+        const char* fileName = file->mFileName;
+        if (fileName && !fn_CompareNoCase(fileName, name))
             break;
     }
     if (file) {

@@ -385,17 +385,14 @@ signed char tTagInfo::mParseTagTokenList(char* text, tTagToken* tokens)
     signed char count = 0;
     int len = 0;
     char buf[0x34];
-    // MATCH-ONLY: the loop test reads the first character into a local, as the original's code does
-    char c = text[0];
-    int i;
 
-    for (i = 0; c != 0; c = text[i + 1], i++) {
+    for (int i = 0; text[i] != 0; i++) {
         if (text[i] == ':' || text[i + 1] == 0) {
             if (text[i + 1] == 0 && len < 50)
                 buf[len++] = text[i];
             if (count < 10) {
-                if (len > 0)
-                    memcpy(tokens[count].mText, buf, len);
+                for (int j = 0; j < len; j++)
+                    tokens[count].mText[j] = buf[j];
                 tokens[count].mText[len] = 0;
                 tokens[count].mLength = len;
                 len = 0;
