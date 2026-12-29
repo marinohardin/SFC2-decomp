@@ -39,6 +39,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -148,6 +149,14 @@ __declspec(noreturn) void fn_0073b672( int code );
 extern tm g_00c7fee8;
 extern int g_0088f7b8[];
 extern int g_0088f7ec[];
+
+
+extern unsigned long g_00c7ffdc;
+extern int g_00c81d48;
+extern long g_00c81d4c;
+int fn_0073ebbb( unsigned long locale, unsigned long flags, const char* src, int count,
+	char* dst, int capacity, int page, int strict );
+void fn_007364c0( char* dst, const char* src );
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -260,6 +269,54 @@ void* __cdecl bsearch( const void* key, const void* base, size_t count,
 			break;
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a510
+char* fn_0073a510( char* text )
+{
+	char* buffer = 0;
+	int locked;
+	if ( !g_00c7ffdc )
+	{
+		for ( char* p = text; *p; ++p )
+			if ( *p >= 'A' && *p <= 'Z' )
+				*p += 'a' - 'A';
+		return text;
+	}
+
+	InterlockedIncrement( &g_00c81d4c );
+	if ( g_00c81d48 )
+	{
+		InterlockedDecrement( &g_00c81d4c );
+		fn_0073b130( 19 );
+		locked = 1;
+	}
+	else
+		locked = 0;
+
+	if ( !g_00c7ffdc )
+	{
+		if ( locked )
+			fn_0073b191( 19 );
+		else
+			InterlockedDecrement( &g_00c81d4c );
+		for ( char* q = text; *q; ++q )
+			if ( *q >= 'A' && *q <= 'Z' )
+				*q += 'a' - 'A';
+		return text;
+	}
+
+	int size = fn_0073ebbb( g_00c7ffdc, LCMAP_LOWERCASE, text, -1, 0, 0, 0, 1 );
+	if ( size && ( buffer = (char*)malloc( size ) ) != 0 &&
+		fn_0073ebbb( g_00c7ffdc, LCMAP_LOWERCASE, text, -1, buffer, size, 0, 1 ) )
+		fn_007364c0( text, buffer );
+
+	if ( locked )
+		fn_0073b191( 19 );
+	else
+		InterlockedDecrement( &g_00c81d4c );
+	free( buffer );
+	return text;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a644
