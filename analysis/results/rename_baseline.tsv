@@ -637,3 +637,7 @@ address	base symbol	new symbol
 0x0041ea2c	?fn_0041ea2c@@YGXPAUtPoint3@@PAVtEntity@@HH@Z	?fn_0041ea2c@tEntity_Seeker@@QAEXPAUtPoint3@@PAVtEntity@@MH@Z
 # A member: its only caller, the constructor 0x004cadaa, loads its this into ecx for the call (mov ecx, esi before 0x004cae12).
 0x004cb14a	?fn_004cb14a@@YAXXZ	?fn_004cb14a@fn_004bf6b9_owner@@QAEXXZ
+# The class's vftable 0x007980c8 holds 0x00423476 at slot 1 and 0x004234ad at slot 2, which are pure in the base's table: they
+# override the base's vfunction1 and vfunction2, so they take its names and types.
+0x00423476	?fn_00423476@tEntityControlShip_Creator@@QAEPAVtEntityControlShip@@PAVtEntity@@@Z	?vfunction1@tEntityControlShip_Creator@@UAEPAXPAX@Z
+0x004234ad	?vfunction3@tEntityControlShip_Creator@@UAEPADXZ	?vfunction2@tEntityControlShip_Creator@@UAEPADXZ
