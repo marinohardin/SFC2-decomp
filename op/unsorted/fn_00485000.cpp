@@ -15,7 +15,7 @@ void fn_0048575c();
 
 // Defined below.
 template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init();
-template<> void std::_Tree<std::string, std::pair<const std::string, float>, std::map<std::string, float>::_Kfn, std::less<std::string>, std::allocator<float> >::_Init();
+
 
 namespace tState_Namespace_SupplyDock
 {
@@ -89,40 +89,40 @@ void fn_004857c8_user()
 	std::map<std::string, double> values;
 }
 
-#include "Common/Database/DatabaseID.h"
-#include "unsorted/fn_00486000_value.h"
+// The body is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00485818_init.h"
 
-// MATCH-ONLY: opens the protected node members of the tree of std::map<nDatabase::tID,
-// fn_00486000_value> to the _Init below.
-typedef std::map<nDatabase::tID, fn_00486000_value>::_Imp fn_00485818_tree;
-struct fn_00485818_open : public fn_00485818_tree
-{
-	using fn_00485818_tree::_Buynode;
-	using fn_00485818_tree::_Isnil;
-	using fn_00485818_tree::_Left;
-	using fn_00485818_tree::_Right;
-	using fn_00485818_tree::_Lmost;
-	using fn_00485818_tree::_Rmost;
-	using fn_00485818_tree::_Nil;
-	using fn_00485818_tree::_Head;
-	using fn_00485818_tree::_Size;
-};
 
-// The library's tree _Init (<xtree>), under the name the symbol table gives it.
-// HYPOTHESIS: the tree is that of std::map<nDatabase::tID, fn_00486000_value>: the original's nodes
-// are 0x80 bytes with the colour at +0x78, as the ones 0x00485df3 erases; a float's are smaller.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// FUNCTION: STARFLEETOP 0x00485818
-template<> void std::_Tree<std::string, std::pair<const std::string, float>, std::map<std::string, float>::_Kfn, std::less<std::string>, std::allocator<float> >::_Init()
-{
-	fn_00485818_open* tree = (fn_00485818_open*)this;
-	tree->_Nil = tree->_Buynode( 0, _Black );
-	tree->_Isnil( tree->_Nil ) = true;
-	tree->_Left( tree->_Nil ) = 0, tree->_Right( tree->_Nil ) = 0;
-	tree->_Head = tree->_Buynode( tree->_Nil, _Red );
-	tree->_Lmost() = tree->_Head, tree->_Rmost() = tree->_Head;
-	tree->_Size = 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; the map's constructor makes VC6 emit the specialization above.
 void fn_00485818_user()
@@ -131,9 +131,9 @@ void fn_00485818_user()
 }
 
 // The game's out-of-line copies of the SDK's tSingleAccessWrapper destructor for those two maps.
-// MATCH-ONLY: written as specializations so the bodies sit in this unit.
+// MATCH-ONLY: written as specializations so the bodies sit in this unit, inline as the header has them.
 // FUNCTION: STARFLEETOP 0x0048586d
-template<> tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessWrapper()
 {
 	Delete();
 }
@@ -157,7 +157,7 @@ fn_0048589c_Lock::fn_0048589c_Lock()
 }
 
 // FUNCTION: STARFLEETOP 0x004858c4
-template<> tSingleAccessWrapper<std::map<std::string, float> >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper<std::map<std::string, float> >::~tSingleAccessWrapper()
 {
 	Delete();
 }
@@ -375,3 +375,12 @@ fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485df3(iterator where)
 	FN_0055DD78_ERASE_BODY( fn_004859f4_node, where, m_node, m_head, m_nil, m_size, 0x78,
 		( (fn_00485df3_value*)( (char*)y + 0x10 ) )->~fn_00485df3_value() )
 }
+
+// MATCH-ONLY: never called; it makes VC6 emit the two destructors above (0x0048586d, 0x004858c4).
+#pragma inline_depth(0)
+void fn_0048586d_user( tSingleAccessWrapper<std::map<std::string, double> >* a, tSingleAccessWrapper<std::map<std::string, float> >* b )
+{
+	a->~tSingleAccessWrapper();
+	b->~tSingleAccessWrapper();
+}
+#pragma inline_depth()

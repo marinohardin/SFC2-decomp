@@ -17,6 +17,7 @@
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tShip.h"
+#include "unsorted/fn_00485818_init.h"
 
 // Defined in unsorted/fn_00483000.cpp and unsorted/fn_00485000.cpp.
 template<> std::vector< tShip >::~vector();
