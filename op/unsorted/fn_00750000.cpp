@@ -6,10 +6,14 @@
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include <istream>
+#include <locale.h>
 #include <locale>
 #include <new>
 #include <ostream>
 #include <streambuf>
+#include <string.h>
+#include <wchar.h>
+
 
 
 
@@ -112,16 +116,78 @@ template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, c
 	return buffer;
 }
 
-// MATCH-ONLY: Access the protected numeric helper without instantiating
+// MATCH-ONLY: _Fput expands the output loops but calls iterator assignment at 0x0075076e.
+#pragma inline_depth( 1 )
+// FUNCTION: STARFLEETOP 0x00750f39
+template<> fn_0075076e_Iter __cdecl std::num_put<wchar_t, fn_0075076e_Iter>::_Fput(
+	fn_0075076e_Iter out, std::ios_base& stream, wchar_t fill, const char* text, size_t zeroes, size_t size )
+{
+	size_t width = stream.width() <= 0 || (size_t)stream.width() <= zeroes + size
+		? 0 : stream.width() - zeroes - size;
+	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
+	if ( adjust != std::ios_base::left && adjust != std::ios_base::internal )
+	{
+		out = _Rep( out, fill, width );
+		width = 0;
+	}
+	else if ( adjust == std::ios_base::internal )
+	{
+		if ( size > 0 && ( *text == '+' || *text == '-' ) )
+		{
+			out = _Putc( out, text, 1 );
+			++text;
+			--size;
+		}
+		out = _Rep( out, fill, width );
+		width = 0;
+	}
+
+	const char* point = (const char*)memchr( text, localeconv()->decimal_point[0], size );
+	if ( point )
+	{
+		const std::numpunct<wchar_t>& punct =
+			std::use_facet( stream.getloc(), (std::numpunct<wchar_t>*)0, true );
+		size_t span = point - text + 1;
+		out = _Putc( out, text, span - 1 );
+		*out++ = punct.decimal_point();
+		text += span;
+		size -= span;
+	}
+	const char* exponent = (const char*)memchr( text, 'e', size );
+	if ( exponent )
+	{
+		size_t span = exponent - text + 1;
+		out = _Putc( out, text, span - 1 );
+		out = _Rep( out, btowc( '0' ), zeroes );
+		zeroes = 0;
+		out = _Putc( out, stream.flags() & std::ios_base::uppercase ? "E" : "e", 1 );
+		text += span;
+		size -= span;
+	}
+	out = _Putc( out, text, size );
+	out = _Rep( out, btowc( '0' ), zeroes );
+	stream.width( 0 );
+	return _Rep( out, fill, width );
+}
+
+#pragma inline_depth()
+
+// MATCH-ONLY: Access the two protected numeric helpers without instantiating
 // unrelated overloads that emit a second wide string append at 0x0055d1cb.
 struct dc_WideNumberOutput : std::num_put<wchar_t, fn_0075076e_Iter>
 {
 	static void emitFormat( char* buffer );
+	static void emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text );
 };
 
 #pragma inline_depth( 0 )
 void dc_WideNumberOutput::emitFormat( char* buffer )
 {
 	_Ffmt( buffer, 0, 0 );
+}
+
+void dc_WideNumberOutput::emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text )
+{
+	_Fput( out, stream, 0, text, 0, 1 );
 }
 #pragma inline_depth()
