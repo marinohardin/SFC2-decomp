@@ -35,6 +35,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -162,6 +163,40 @@ int __cdecl vsprintf( char* buffer, const char* format, va_list args )
 	else
 		fn_0073c1e1( 0, &stream );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a484
+void* __cdecl bsearch( const void* key, const void* base, size_t count,
+	size_t width, int (__cdecl *compare)( const void*, const void* ) )
+{
+	const char* first = (const char*)base;
+	const char* last = first + ( count - 1 ) * width;
+	while ( first <= last )
+	{
+		size_t half = count >> 1;
+		if ( half )
+		{
+			const char* middle = first + ( count & 1 ? half : half - 1 ) * width;
+			int order = compare( key, middle );
+			if ( !order )
+				return (void*)middle;
+			if ( order < 0 )
+			{
+				last = middle - width;
+				count = count & 1 ? half : half - 1;
+			}
+			else
+			{
+				first = middle + width;
+				count = half;
+			}
+		}
+		else if ( count )
+			return compare( key, first ) == 0 ? (void*)first : 0;
+		else
+			break;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a644
