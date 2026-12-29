@@ -1008,6 +1008,11 @@ void*	twMemoryBlock::mAllocate( long a, char* b, unsigned long c )
 	return (void*) fInUse;
 }
 
+// HYPOTHESIS: the size arithmetic differs. The original keeps fPad[ 1 ] - oldBytes in ebp, takes moveSize
+// from it (spilled) and adds newWords * 4 to it in place. With oldBytes = fPad[ 0 ] * 4 as the first local,
+// "newTotal = fPad[ 1 ] - oldBytes; moveSize = newTotal - 8; newTotal += newWords * 4;" gives ebx, edi, ebp
+// and the spill as there, but the difference goes to eax; taking newTotal from moveSize gives ebp and
+// ebx swapped and newTotal spilled. Both score lower here than this form.
 // FUNCTION: STARFLEETOP 0x0063aee0
 void*	twMemoryBlock::mReallocate( long a, unsigned long b )
 {
