@@ -602,6 +602,12 @@ template<> void std::vector< long >::reserve( size_type _N )
 // defined in a unit yet.
 void fn_004bd431();
 
+// FUNCTION: STARFLEETOP 0x0054ac90
+void fn_0054ac90()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0054ac9c
 void fn_0054ac9c()
 {

@@ -4,6 +4,23 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0057720d
+void fn_0057720d()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+// FUNCTION: STARFLEETOP 0x00577219
+void fn_00577219()
+{
+	atexit(fn_004bd431);
+}
 
 // HYPOTHESIS: a global std::string at 0x00c38768; its name is not known.
 // FUNCTION: STARFLEETOP 0x00577262

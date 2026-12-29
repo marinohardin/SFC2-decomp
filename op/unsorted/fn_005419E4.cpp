@@ -7,6 +7,7 @@
 #include "Common/Settings.h"
 #include "unsorted/tServCharacter.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_00544725_elem.h"
 
 #include <time.h>
 
@@ -51,6 +52,10 @@ float fn_00541a1a_owner::fn_00541a1a() const
 }
 
 extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the list that every character with flag 2 shares; its name is not known.
+// FUNCTION: STARFLEETOP 0x00541a2e
+std::vector< fn_00544725_elem > g_00c384b8;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00541a57 is not defined in a unit yet.
 void fn_00541a57();

@@ -290,6 +290,12 @@ template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M
 // HYPOTHESIS: each registers at exit the cleanup at 0x004bd431 for a global, as 0x0041b33f.
 void fn_004bd431();
 
+// FUNCTION: STARFLEETOP 0x00540bd3
+void fn_00540bd3()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x00540bdf
 void fn_00540bdf()
 {

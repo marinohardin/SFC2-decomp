@@ -194,6 +194,66 @@ void nAsyncMissionProcedures::tChooseMission::fn_005788c0( unsigned long param_1
 	fn_00578cc7();
 }
 
+// MATCH-ONLY: the call of 0x00579fcd in 0x00578aaf, whose copy of the ID the original expands with
+// a call to tStreamable's copy constructor (0x00578cac): the forwarding calls take the compiler past
+// its eight levels of inline expansion there, as in MetaClientShipPanel.cpp. What used up the
+// original's inlining is not recovered.
+class fn_00578aaf_caller : public nAsyncMissionProcedures::tChooseMission
+{
+public:
+	__forceinline void fn_call1( const nDatabase::tID& id )	{ fn_call2( id ); }
+
+protected:
+	__forceinline void fn_call2( const nDatabase::tID& id )	{ fn_call3( id ); }
+	__forceinline void fn_call3( const nDatabase::tID& id )	{ fn_call4( id ); }
+	__forceinline void fn_call4( const nDatabase::tID& id )	{ fn_call5( id ); }
+	__forceinline void fn_call5( const nDatabase::tID& id )	{ fn_call6( id ); }
+	__forceinline void fn_call6( const nDatabase::tID& id )	{ fn_call7( id ); }
+	__forceinline void fn_call7( const nDatabase::tID& id )	{ fn_00579fcd( id ); }
+};
+
+// HYPOTHESIS: the callback for a human's answer to the missions sent: one that accepts joins the
+// vector at +0x528, one that does not is taken out of the mission; after the last answer the
+// procedure goes on.
+// MATCH-ONLY: the linker folded tID::GetObjectID with tBaseException::GetFile (0x006fd600); the
+// casts reach it under the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x00578aaf
+void nAsyncMissionProcedures::tChooseMission::fn_00578aaf( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	nDatabase::tID id = response.field_14;
+	fn_00404e8a( nLog::info, field_1e4 ) << "Received response from human " << (int32u)( (tBaseException&)id ).tBaseException::GetFile() << nLog::report;
+
+	--field_568;
+	if( !response.field_24 )
+	{
+		if( response.field_10 == -2 )
+		{
+			fn_00404e8a( nLog::info, field_1e4 ) << "Human " << (int32u)( (tBaseException&)id ).tBaseException::GetFile() << " was being drafted by someone else" << nLog::report;
+			fn_0057a08b( id );
+		}
+		else
+		{
+			fn_00404e8a( nLog::info, field_1e4 ) << "Human " << (int32u)( (tBaseException&)id ).tBaseException::GetFile() << " chose to forfeit the challenge" << nLog::report;
+			( (fn_00578aaf_caller*)this )->fn_call1( id );
+		}
+	}
+	else
+	{
+		fn_0057a1c7( id, 0 );
+		field_528.push_back( id );
+	}
+
+	if( field_568 == 0 )
+	{
+		field_570->StopTimer();
+		fn_00578cc7();
+	}
+}
+
 // Assigns the mission's teams, once; when that leaves places for AI characters it asks the
 // database to create them, otherwise it prepares the mission at once.
 // HYPOTHESIS: the meaning of field_618 (the step has been taken).

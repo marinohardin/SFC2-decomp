@@ -154,3 +154,107 @@ void fn_00585bde_owner::fn_00583c5c()
 	fn_00583c9d();
 	guard.Leave();
 }
+
+#include "Common/Settings.h"
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+
+// Reads the settings whose defaults the constructor sets.
+// FUNCTION: STARFLEETOP 0x00583c9d
+void fn_00585bde_owner::fn_00583c9d()
+{
+	tOptex::tGuard guard( &fAccess );
+	tSettings* settings = fn_005d481f();
+	settings->GetValue( "MissionMatching/Turnbreak/TurnBreakRatio", &field_24 );
+	settings->GetValue( "MissionMatching/Turnbreak/Mode", &field_134 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/EnemyHexBonus", &field_28 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/NeutralHexBonus", &field_2c );
+	settings->GetValue( "MissionMatching/ScreenForMatch/BonusForNearbyForeignCharacters", &field_30 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceMove", &field_34 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceLogon", &field_38 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceTurnBreak", &field_3c );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceMissionComplete", &field_40 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceMissionForfeit", &field_44 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceGoalExpired", &field_48 );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceGoalComplete", &field_4c );
+	settings->GetValue( "MissionMatching/ScreenForMatch/ChanceGoalInvalid", &field_50 );
+	settings->GetValue( "MissionMatching/Environment/RadiusForMatching", &field_54 );
+	settings->GetValue( "MissionMatching/MissionProfiles/Move", &field_58 );
+	settings->GetValue( "MissionMatching/MissionProfiles/Logon", &field_5c );
+	settings->GetValue( "MissionMatching/MissionProfiles/TurnBreak", &field_60 );
+	settings->GetValue( "MissionMatching/MissionProfiles/GoalComplete", &field_64 );
+	settings->GetValue( "MissionMatching/MissionProfiles/GoalExpired", &field_68 );
+	settings->GetValue( "MissionMatching/MissionProfiles/GoalInvalid", &field_6c );
+	settings->GetValue( "MissionMatching/MissionProfiles/MissionComplete", &field_70 );
+	settings->GetValue( "MissionMatching/MissionProfiles/MissionForfeit", &field_74 );
+	settings->GetValue( "MissionMatching/MissionScoring/ByMainCharacter", &field_78 );
+	settings->GetValue( "MissionMatching/MissionScoring/ByOtherCharacters", &field_7c );
+	settings->GetValue( "MissionMatching/MissionScoring/MonteCarloMissionSelect", &field_80 );
+	settings->GetValue( "MissionMatching/MissionScoring/MaxMonteCarloTries", &field_84 );
+	settings->GetValue( "MissionMatching/RelationshipScoring/MaxRelationShipScore", &field_88 );
+	settings->GetValue( "MissionMatching/RelationshipScoring/PoorEnemyOfScore", &field_8c );
+	settings->GetValue( "MissionMatching/RelationshipScoring/PoorAllyOfScore", &field_90 );
+	settings->GetValue( "MissionMatching/RelationshipScoring/DecentWorstEnemyScore", &field_94 );
+	settings->GetValue( "MissionMatching/RelationshipScoring/DecentAllyOfScore", &field_98 );
+	settings->GetValue( "MissionMatching/RelationshipScoring/OrionDomesticWeight", &field_178 );
+	settings->GetValue( "MissionMatching/RelationshipScoring/OrionNeutralWeight", &field_17c );
+	settings->GetValue( "MissionMatching/RelationshipScoring/OrionEnemyWeight", &field_180 );
+	settings->GetValue( "MissionMatching/TerrainScoring/PlanetTypeScoreForMatching", &field_a4 );
+	settings->GetValue( "MissionMatching/TerrainScoring/BaseTypeScoreForMatching", &field_a8 );
+	settings->GetValue( "MissionMatching/TerrainScoring/TerrainTypeScoreForMatching", &field_ac );
+	settings->GetValue( "MissionMatching/PoliticsScoring/BonusForExactPoliticalMatch", &field_b0 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForOwnHexInOwn", &field_b4 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForOwnHexInAlly", &field_b8 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForOwnHexInNeutral", &field_bc );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForOwnHexInEnemy", &field_c0 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForEnemyHexInOwn", &field_c4 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForEnemyHexInAlly", &field_c8 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForEnemyHexInNeutral", &field_cc );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForEnemyHexInEnemy", &field_d0 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForAllyHexInOwn", &field_d4 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForAllyHexInAlly", &field_d8 );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForAllyHexInNeutral", &field_dc );
+	settings->GetValue( "MissionMatching/PoliticsScoring/LookingForAllyHexInEnemy", &field_e0 );
+	settings->GetValue( "MissionMatching/FleetScoring/GoodBPVScore", &field_e4 );
+	settings->GetValue( "MissionMatching/FleetScoring/TooWeakBPVScore", &field_e8 );
+	settings->GetValue( "MissionMatching/FleetScoring/TooStrongBPV", &field_ec );
+	settings->GetValue( "MissionMatching/FleetScoring/GoodShipCountScore", &field_f0 );
+	settings->GetValue( "MissionMatching/FleetScoring/TooFewShipCountScore", &field_f4 );
+	settings->GetValue( "MissionMatching/FleetScoring/TooManyShipCountScore", &field_f8 );
+	settings->GetValue( "MissionMatching/FleetScoring/PlaceBaseMissionScore", &field_fc );
+	settings->GetValue( "MissionMatching/FleetScoring/BaseScoreBonus", &field_100 );
+	settings->GetValue( "MissionMatching/ScoringWeights/WeightMissionsLastPlayed", &field_104 );
+	settings->GetValue( "MissionMatching/ScoringWeights/WeightPoliticsScore", &field_108 );
+	settings->GetValue( "MissionMatching/ScoringWeights/WeightTerrainScore", &field_10c );
+	settings->GetValue( "MissionMatching/ScoringWeights/WeightFleetScore", &field_110 );
+	settings->GetValue( "MissionMatching/RecentlyPlayedScoring/MaxLastPlayedScore", &field_9c );
+	settings->GetValue( "MissionMatching/RecentlyPlayedScoring/NumMissionsTracked", &field_a0 );
+	settings->GetValue( "MissionMatching/AssignCharactersToSlots/MonteCarloSelectPlayer", &field_114 );
+	settings->GetValue( "MissionMatching/AssignCharactersToSlots/MinimumScoreToAssignToSlot", &field_118 );
+	settings->GetValue( "MissionMatching/MissionScoring/MaxSequenceScore", &field_11c );
+	settings->GetValue( "MissionMatching/Game/GameSpeed", &field_120 );
+	settings->GetValue( "MissionMatching/Game/SessionName", &field_124 );
+	settings->GetValue( "MetaMap/Politics/AllyRatio", &field_138 );
+	settings->GetValue( "MetaMap/Politics/NeutralRatio", &field_13c );
+	settings->GetValue( "MetaMap/Politics/DistanceWeight", &field_140 );
+	settings->GetValue( "MetaMap/Politics/TensionWeight", &field_144 );
+	settings->GetValue( "Time/Clock/TimeStopWhenInTactical", &field_148 );
+	settings->GetValue( "MissionMatching/General/TurnFrequency", &field_14c );
+	settings->GetValue( "MissionMatching/SetupProtocol/ResponseWait", &field_150 );
+	settings->GetValue( "MissionMatching/SetupProtocol/ReadyWait", &field_154 );
+	settings->GetValue( "MissionMatching/Diff/CaptainDiff", &field_158 );
+	settings->GetValue( "MissionMatching/Diff/CommodoreDiff", &field_15c );
+	settings->GetValue( "MissionMatching/Diff/AdmiralDiff", &field_160 );
+	settings->GetValue( "MissionMatching/MapScoring/PlanetScore", &field_164 );
+	settings->GetValue( "MissionMatching/MapScoring/TerrainScore", &field_168 );
+	settings->GetValue( "MissionMatching/MapScoring/BaseScore", &field_16c );
+	settings->GetValue( "MissionMatching/ForfeitModifiers/ForfeitModifyVictoryLevel", &field_170 );
+	settings->GetValue( "MissionMatching/ForfeitModifiers/ForfeitModifyRegularPrestige", &field_174 );
+	settings->GetList( "MissionMatching/Backgrounds", &field_194, &field_184 );
+	settings->GetValue( "MissionMatching/MissionProfiles/ShowMission", &field_1a4 );
+	settings->GetValue( "MissionMatching/MissionProfiles/HasMustPlayMissions", &field_1a8 );
+	settings->GetValue( "MissionMatching/MissionProfiles/MustPlayOnlyOnEnemyHex", &field_1ac );
+	settings->GetValue( "MissionMatching/AssignCharactersToSlots/AllowHumanToHumanMatching", &field_1b0 );
+	guard.Leave();
+}

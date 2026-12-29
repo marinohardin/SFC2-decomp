@@ -26,7 +26,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-extern c_auto_ptr<c_005cf073_Object> g_00c38740;
+// HYPOTHESIS: a global auto_ptr at 0x00c38740; its name is not known.
+// FUNCTION: STARFLEETOP 0x0057385b
+// FUNCTION: STARFLEETOP 0x0057384c
+c_auto_ptr<c_005cf073_Object> g_00c38740;
 
 // HYPOTHESIS: the one instance is held as the one-byte class of unsorted/c_005cf073_Object.h,
 // as at 0x004bdc4d and 0x005b6e73.
