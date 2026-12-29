@@ -86,6 +86,23 @@ falls-through
     hosted job's checkout) it prints an INFO line, skips, and leaves its baseline rows alone.
     `--exe FILE` names another file.
 
+own-name
+    This project's own names (`dc_<Name>`, `dc_g_<name>`; docs/CONVENTIONS.md §3.1) never lose the
+    address they stand for, and never stand for two. A break is:
+
+    - a `dc_` function name, with its class or namespace, on two claimed definitions, overloads and
+      file-local (`static`) functions included: §3.1 asks for two names;
+    - a `dc_` function that is called, but that no `// FUNCTION:` claim defines and no line gives an
+      address (`// 0x0049f46c`, or a virtual function's `// slot 12`);
+    - a declaration or definition of a `dc_` variable that has an address (a global, a static)
+      without that address in a comment on the same line (`extern tShip *dc_g_ship;	// 0x00917cdc`),
+      or with another address than elsewhere;
+    - one address with two variable names, or whose old name (`fn_<address>`, `g_<address>`) is still
+      used in the code beside the new one.
+
+    Not checked: that a class member's comment gives its offset, and a virtual function's its slot.
+    Whether a name is true is for the reviewer; no script can tell. Never excused by the baseline.
+
 non-source
     A file under op/ that is not a source or header (`.cpp`, `.c`, `.h`, `.inl`), a `README.md`,
     or one of the tables at op/'s root (`UNITS.tsv`, `manifest.tsv`), or one of the original's
@@ -153,7 +170,20 @@ BASELINE_COLUMNS = ('check', 'path', 'address', 'reason')
 LINE_DIRECTIVE = re.compile(r'^[ \t]*#[ \t]*line\b', re.M)
 DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)((?:[^\n]|(?<=\\)\n)*)', re.M)
 BASE_LINE_MACROS = ('__LINE__', '__FILE__', 'assert')
-CHECKS = ('empty-body', 'fragment-claim', 'falls-through', 'address-order', 'non-source')
+CHECKS = ('empty-body', 'fragment-claim', 'falls-through', 'address-order', 'own-name', 'non-source')
+OWN_FUNCTION = re.compile(r'((?:\w+::)*)(dc_(?!g_)\w+)\s*\(')
+OWN_CALL = re.compile(r'\b(dc_(?!g_|t[A-Z])\w+)\s*\(')
+# A function's declaration: a type before the name and a `;` after the arguments, not a call.
+OWN_DECLARED = re.compile(r'^\s*(?!(?:return|else|delete|throw|case)\b)[A-Za-z_][\w:<>,&*\s]*[\s*&]'
+                          r'(dc_(?!g_|t[A-Z])\w+)\s*\([^;=]*\)\s*(?:const\s*)?(?:=\s*0\s*)?;')
+# The declaration of a variable with an address: `extern` or `static` anywhere, or a line that starts
+# at column 0. A `(` after the name is a constructor's arguments only when the name is `dc_g_...`.
+OWN_GLOBAL = re.compile(r'^(?:\s*(?:extern|static)\b|(?=[A-Za-z_])(?!(?:class|struct|union|enum|typedef|'
+                        r'using|friend)\b))[^;=(){}]*?\b'
+                        r'(?:(dc_\w+)\s*(?:\[[^\]]*\]\s*)*[;=]|(dc_g_\w+)\s*\()')
+ADDRESS_COMMENT = re.compile(r'//.*?\b0x([0-9A-Fa-f]{8})\b')
+HOME_COMMENT = re.compile(r'//.*?\b(?:0x[0-9A-Fa-f]{8}|slot \d+)\b')
+ADDRESS_NAME = re.compile(r'\b(?:fn|FUN|g)_([0-9A-Fa-f]{8})\b')
 PADDING = b'\x90\xcc'
 CALL_REL32 = 0xE8
 
@@ -588,6 +618,73 @@ def check_order(rel, stacks, ev, known=()):
     return out
 
 
+def check_own_names(files):
+    """The own-name breaks of `files`, [(path, text, stacks)] of the whole tree."""
+    out, functions, noted, global_at, global_of, calls = [], {}, set(), {}, {}, []
+
+    def add(path, line, address, message):
+        out.append(Break('own-name', path, line, '-' if address is None else hx(address),
+                         message, hard=True))
+
+    for path, text, stacks in files:
+        if 'dc_' not in text:
+            continue
+        for s in stacks:
+            m = OWN_FUNCTION.search(s.header)
+            if not m or '(' in s.header[:m.start()]:
+                continue
+            # A stack claims one definition at several addresses: they share its name. A method
+            # defined inside its class shows no class, so its name is judged within its file.
+            name, own = m.group(1) + m.group(2), [a for _, a, _ in s.anns]
+            inline = text.split('\n')[s.def_line - 1][:1].isspace()
+            first = functions.setdefault((path if inline else '', name), own)
+            if first is not own:
+                add(path, s.def_line, own[-1], f'{name} is already the name of {hx(first[-1])}: '
+                    'one name, one address')
+        for n, (raw, code) in enumerate(zip(text.split('\n'), blank_comments(text).split('\n')), 1):
+            if 'dc_' not in code:
+                continue
+            for m in OWN_CALL.finditer(code):
+                calls.append((path, n, m.group(1)))
+            m = OWN_DECLARED.match(code)
+            if m and HOME_COMMENT.search(raw):
+                noted.add(m.group(1))
+            m = OWN_GLOBAL.match(code)
+            if not m:
+                continue
+            name, at = m.group(1) or m.group(2), ADDRESS_COMMENT.search(raw)
+            if not at:
+                add(path, n, None, f'{name} is declared without its address: end the line with '
+                    '`// 0x<address>`')
+                continue
+            address = int(at.group(1), 16)
+            first = global_at.setdefault(name, address)
+            other = global_of.setdefault(address, name)
+            if first != address:
+                add(path, n, address, f'{name} is {hx(first)} elsewhere: one name, one address')
+            elif other != name:
+                add(path, n, address, f'{hx(address)} is already named {other}')
+    claimed, told = {n.split('::')[-1] for _, n in functions}, set()
+    for path, n, name in calls:
+        if name not in claimed and name not in noted and name not in told:
+            told.add(name)
+            add(path, n, None, f'{name} has no claimed definition and no address on any line that '
+                'declares it: its address is lost')
+    renamed = {a: n for (_, n), own in functions.items() for a in own}
+    renamed.update(global_of)
+    if renamed:
+        for path, text, _ in files:
+            if not any(int(a, 16) in renamed for a in ADDRESS_NAME.findall(text)):
+                continue
+            for n, code in enumerate(blank_comments(text).split('\n'), 1):
+                for m in ADDRESS_NAME.finditer(code):
+                    address = int(m.group(1), 16)
+                    if address in renamed:
+                        add(path, n, address, f'{m.group(0)} is named {renamed[address]} now: '
+                            'rename every use')
+    return out
+
+
 def check_files(op_root, repo):
     out = []
     for d, dirs, files in os.walk(op_root):
@@ -609,7 +706,7 @@ def check_files(op_root, repo):
 def lint(repo, op_root, ev, baseline=()):
     """Every break under op_root, sorted by path and line. `baseline` holds the baseline's
     (check, path, address) keys, which check_order sets aside."""
-    out = check_files(op_root, repo)
+    out, read = check_files(op_root, repo), []
     for d, dirs, files in os.walk(op_root):
         dirs[:] = sorted(x for x in dirs if not x.startswith('.'))
         for name in sorted(files):
@@ -621,6 +718,7 @@ def lint(repo, op_root, ev, baseline=()):
             with open(p, encoding='latin1') as f:
                 text = f.read()
             stacks = read_stacks(text)
+            read.append((rel, text, stacks))
             for s in stacks:
                 out += check_empty(rel, s, ev)
                 out += check_fragments(rel, s, ev)
@@ -628,6 +726,7 @@ def lint(repo, op_root, ev, baseline=()):
             if low.endswith(SOURCE_EXTS):
                 known = {k[2] for k in baseline if k[0] == 'address-order' and k[1] == rel}
                 out += check_order(rel, stacks, ev, known)
+    out += check_own_names(read)
     return sorted(out, key=lambda b: (b.path, b.line, b.check))
 
 

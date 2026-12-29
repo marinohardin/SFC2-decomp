@@ -39,13 +39,14 @@ DECL = re.compile(r'^\s*(?:template\s*<[^>]*>\s*)?(?:class|struct|union)\s+(?:__
                   r'([A-Za-z_]\w*)\s*(?:[:{;]|$)')
 PATTERNS = (('fn_<address>_<Word>', re.compile(r'^fn_[0-9a-fA-F]{8}_\w+$')),
             ('c_<...>', re.compile(r'^[cC]_\w+$')),
+            ('dc_<...>', re.compile(r'^dc_\w+$')),
             ('<name>_<address>', re.compile(r'^\w*_[0-9a-fA-F]{8}(?:_\w+)?$')))
 PROJECT_CLASS = re.compile(r't[A-Z]\w*$')
 ALLOW = re.compile(r'^\s*STAND-IN:\s*(\S+)\s+(0x[0-9a-fA-F]{1,8})\s+(\S.*?)\s*$', re.M)
 HEADER = re.compile(r'^\s*HEADER REQUEST:\s*(\S.*?)\s*$', re.M)
 # A class name inside a name or a mangled symbol: not after a lowercase letter, so `getTable` and
 # `Contract` are not read as tTable and tContract.
-TOKEN = re.compile(r'(?<![a-z])t[A-Z][A-Za-z0-9_]*')
+TOKEN = re.compile(r'(?<![a-z])(?<!dc_)t[A-Z][A-Za-z0-9_]*')
 ADVICE = ('A new stand-in class is a refusal. Do this instead:\n'
           '  1. Look the address or vtable up: python3 tools/symbols.py (the symbol table, '
           'analysis/symbols/STARFLEETOP.tsv, has the real class and symbol).\n'

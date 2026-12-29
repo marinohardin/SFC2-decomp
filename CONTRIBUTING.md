@@ -147,7 +147,9 @@ Rules:
   `op/port/`, and `op/UNITS.tsv`. If one of them is wrong, open an issue.
 - Any byte copied from the game, and any file from the install.
 - Names without evidence. `docs/CONVENTIONS.md` §3 and §4 say how source is written and where a
-  name may come from: the executable, the SDK, or `fn_<address>` until one of them gives it.
+  name may come from: the executable or the SDK; else a name of our own that the code proves,
+  starting with `dc_` (`dc_GetActualPlayer`, §3.1); else the address, `fn_<address>`. Never a guess.
+  Locals and parameters take any readable, honest name.
 
 ## Before the pull request
 

@@ -16,7 +16,15 @@ a layout pass see it), or `<build>/symbols.tsv` of a build of this tree:
 
     python3 -m harness.lib.renames [--base REF]       # exit 1 on a rename
 
-A deliberate, evidenced rename is listed in `analysis/results/rename_baseline.tsv`
+One kind of rename needs no row: this project's own name for a function whose original name is
+unknown (docs/CONVENTIONS.md §3.1). `?fn_0049f46c@<rest>` may become `?dc_<Name>@<rest>` at
+0x0049f46c, a `dc_` name may change to a better one, and it may go back to `fn_<address>`; class and
+signature (`<rest>`) stay as they are. A name with evidence never gives way to a `dc_` one this way,
+and the evidenced name that replaces a `dc_` one needs its row. On a lane (harness/lib/lane.py) the
+exception does not hold: other lanes still call the function by its base name, so a lane reports the
+name and the integrator renames.
+
+Any other deliberate, evidenced rename is listed in `analysis/results/rename_baseline.tsv`
 (`HARNESS_RENAME_BASELINE`; address, base symbol, new symbol, one tab-separated row each) in the
 integrator's own pull request. A function session cannot set the variable (the guard refuses
 environment assignments) or edit the file (`analysis/` is out of its reach).
@@ -25,10 +33,11 @@ import csv
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 
-from . import paths, standins, symtab
+from . import lane, paths, standins, symtab
 
 BASELINE = paths.env_path('HARNESS_RENAME_BASELINE', os.path.join(
     paths.REPO, 'analysis', 'results', 'rename_baseline.tsv'))
@@ -88,18 +97,30 @@ def load_baseline(path=None, warn=None):
     return out
 
 
-def findings(built, base, allowed=None, repo=None, warn=None):
+def own_name(address, old, new):
+    """True when `old` -> `new` only gives the function at `address` ('0x...') this project's own
+    `dc_` name in place of its address name, or changes or takes back such a name."""
+    placeholder = rf'(?:fn|FUN)_{address[2:]}'
+    forms = [re.fullmatch(rf'\?(?:(dc_(?!g_)[A-Za-z]\w*)|(?i:{placeholder}))(@.*)', s)
+             for s in (old, new)]
+    return all(forms) and forms[0].group(2) == forms[1].group(2) and any(m.group(1) for m in forms)
+
+
+def findings(built, base, allowed=None, repo=None, warn=None, on_lane=None):
     """[(address, base symbol, new symbol)] of the base's exact functions whose symbol in `built`
     ({address: symbol}) differs from the base table's, minus the allowed ones (default: the
-    baseline file; its malformed rows go to `warn`)."""
+    baseline file; its malformed rows go to `warn`) and, outside a lane, this project's own names
+    (own_name)."""
     if base is None:
         return []
     allowed = load_baseline(warn=warn) if allowed is None else allowed
     symbols = base_symbols(base, repo)
+    on_lane = lane.on_lane() if on_lane is None else on_lane
     out = []
     for a in sorted(base_exact(base, repo)):
         new, old = built.get(a), symbols.get(a)
-        if new and old and new != old and (a, old, new) not in allowed:
+        if new and old and new != old and (a, old, new) not in allowed \
+                and (on_lane or not own_name(a, old, new)):
             out.append((a, old, new))
     return out
 
