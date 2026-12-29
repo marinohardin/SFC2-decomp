@@ -64,14 +64,14 @@ public:
 	void fn_00456d49(int aID, int aCount);
 	void dc_AddHoldItems(int aID, int aCount);
 	bool dc_RemoveHoldItems( int id, int count );
-	bool dc_CanTransportBetween( tEntityShip *source, tEntityShip *target );
+	bool dc_AreUncloakedAndInTransportRange( tEntityShip *ship1, tEntityShip *ship2 );
 	// HYPOTHESIS: a member of this class: 0x0051842c calls it on the ship's
 	// transporters, with no argument, and sends the units only when it returns true.
 	bool dc_CanTransportToTarget();
-	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does dc_CheckShieldsAndFindTargetShield's.
-	int dc_CheckShieldsBetween( tEntityShip *source, tEntityShip *target );
-	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
-	int dc_CheckShieldsAndFindTargetShield( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
+	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does dc_CheckShieldsAndFindSecondShipShield's.
+	int dc_CheckShieldsBetween( tEntityShip *ship1, tEntityShip *ship2 );
+	// HYPOTHESIS: -1, 0 or 1; 1 when the second ship's shield facing the first, which it stores, is up.
+	int dc_CheckShieldsAndFindSecondShipShield( tEntityShip *ship1, tEntityShip *ship2, tShieldSystem **shield );
 	// HYPOTHESIS: a member of this class: tAITBombOfficer's 0x0051b5cc calls it on the ship's
 	// transporters with a point. The symbol table's name for the address is a destructor's.
 	void fn_00457026( struct tPoint3 aPoint );

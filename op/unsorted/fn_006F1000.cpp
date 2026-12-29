@@ -12,7 +12,7 @@
 #include "unsorted/fn_006f1ae0_object.h"
 
 // HYPOTHESIS: packs the bytes into count words.
-void dc_UnpackWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
+void dc_PackBytesIntoWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
 
 // HYPOTHESIS: makes a seed for 0x006f1ba0; its body never reads the parameter.
 std::basic_string<unsigned char> dc_MakeSeed( int size );
@@ -21,13 +21,13 @@ std::basic_string<unsigned char> dc_MakeSeed( int size );
 // FUNCTION: STARFLEETOP 0x006f1980
 void fn_006f0760_object::dc_LoadBlock()
 {
-	dc_UnpackWords( field_0.c_str(), 0, field_10, 0, 16 );
+	dc_PackBytesIntoWords( field_0.c_str(), 0, field_10, 0, 16 );
 	field_0._EraseExpanded();
 }
 
 // Stores count words, each from four bytes, low byte first.
 // FUNCTION: STARFLEETOP 0x006f1a80
-void dc_UnpackWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count )
+void dc_PackBytesIntoWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count )
 {
 	for( int i = 0; i < count; ++i )
 	{

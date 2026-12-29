@@ -138,7 +138,7 @@ void tMissionMap::dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a
 		}
 		break;
 	case kObjectAsteroid:
-		dc_SendCreateAsteroid(object.m_field4, square);
+		dc_SendCreateAsteroidAndDustCloud(object.m_field4, square);
 		break;
 	case kObjectDustCloud:
 		dc_SendCreateDustCloud(object.m_field4, square);

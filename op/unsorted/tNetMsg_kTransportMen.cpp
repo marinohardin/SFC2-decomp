@@ -113,18 +113,18 @@ void tTransporterSystem::fn_00456276()
 				if ( ( targetID >= 0 || field_80 >= 0 ) && !g_00918734 && g_008e1060.fn_004235fa( targetID ) )
 				{
 					tShieldSystem *shield = 0;
-					int state = dc_CheckShieldsAndFindTargetShield( target, own, &shield );
+					int state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
 					if ( state == -1 && own->fTeam == target->fTeam )
 					{
 						tShieldSystem *other = 0;
-						state = dc_CheckShieldsAndFindTargetShield( own, target, &other );
+						state = dc_CheckShieldsAndFindSecondShipShield( own, target, &other );
 						if ( other )
 						{
 							other->vfunction105();
-							state = dc_CheckShieldsAndFindTargetShield( target, own, &shield );
+							state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
 						}
 					}
-					if ( ( state == 0 || state == 1 ) && dc_CanTransportBetween( target, own ) )
+					if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( target, own ) )
 					{
 						if ( state == 1 )
 							shield->vfunction105();
@@ -166,8 +166,8 @@ void tTransporterSystem::fn_00456276()
 					if ( relation == 2 || relation == 3 || relation == 1 )
 						return;
 					tShieldSystem *shield = 0;
-					int state = dc_CheckShieldsAndFindTargetShield( target, own, &shield );
-					if ( ( state == 0 || state == 1 ) && dc_CanTransportBetween( target, own ) )
+					int state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
+					if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( target, own ) )
 					{
 						if ( state == 1 )
 							shield->vfunction105();
@@ -185,7 +185,7 @@ void tTransporterSystem::fn_00456276()
 				if ( ( targetID >= 0 || field_80 >= 0 ) && target->field_86c != 0x11 )
 				{
 					tShieldSystem *shield = 0;
-					int state = dc_CheckShieldsAndFindTargetShield( target, own, &shield );
+					int state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
 					if ( state != 0 && state != 1 )
 					{
 						// HYPOTHESIS: the two calls are the same; the original tests the state and
@@ -195,7 +195,7 @@ void tTransporterSystem::fn_00456276()
 						else
 							g_0084b47c->vfunction7( 0x73, -1 );
 					}
-					else if ( dc_CanTransportBetween( target, own ) )
+					else if ( dc_AreUncloakedAndInTransportRange( target, own ) )
 					{
 						if ( state == 1 )
 							shield->vfunction105();
@@ -267,18 +267,18 @@ bool tTransporterSystem::fn_00456aa5( int id, tEntityShip *source, tEntityShip *
 	if ( g_008e1060.fn_004235fa( id ) && source )
 	{
 		tShieldSystem *shield = 0;
-		int state = dc_CheckShieldsAndFindTargetShield( source, target, &shield );
+		int state = dc_CheckShieldsAndFindSecondShipShield( source, target, &shield );
 		if ( state == -1 && target->fTeam == source->fTeam )
 		{
 			tShieldSystem *other = 0;
-			state = dc_CheckShieldsAndFindTargetShield( target, source, &other );
+			state = dc_CheckShieldsAndFindSecondShipShield( target, source, &other );
 			if ( other )
 			{
 				other->vfunction105();
-				state = dc_CheckShieldsAndFindTargetShield( source, target, &shield );
+				state = dc_CheckShieldsAndFindSecondShipShield( source, target, &shield );
 			}
 		}
-		if ( ( state == 0 || state == 1 ) && dc_CanTransportBetween( source, target ) )
+		if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( source, target ) )
 		{
 			if ( state == 1 )
 				shield->vfunction105();
@@ -324,8 +324,8 @@ bool tTransporterSystem::fn_00456c50( int id, tEntityShip *source, tEntityShip *
 	if ( ( id >= 0 || field_80 >= 0 ) && source->field_86c != 0x11 )
 	{
 		tShieldSystem *shield = 0;
-		int state = dc_CheckShieldsAndFindTargetShield( source, target, &shield );
-		if ( ( state == 0 || state == 1 ) && dc_CanTransportBetween( source, target ) )
+		int state = dc_CheckShieldsAndFindSecondShipShield( source, target, &shield );
+		if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( source, target ) )
 		{
 			dc_RemoveHoldItems( field_c0, 1 );
 			if ( state == 1 )

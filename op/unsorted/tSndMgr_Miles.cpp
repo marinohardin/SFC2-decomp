@@ -41,8 +41,8 @@ extern long g_00918108;
 // HYPOTHESIS: a free function called before AIL_startup; its role is not known.
 int fn_006f3870();
 
-// HYPOTHESIS: skips a number of bytes in a file (dc_ReadWaveHeader passes over wave chunks with it).
-void dc_SkipFormatBytes( tBasicFile *param_1, unsigned short param_2 );
+// HYPOTHESIS: skips a number of bytes in a file (dc_SetUpSampleFromWaveHeader passes over wave chunks with it).
+void dc_SkipWaveBytes( tBasicFile *param_1, unsigned short param_2 );
 
 // The class and its members' classes are in unsorted/tSndMgr_Miles.h; empty lines keep the line
 // numbers.
@@ -810,13 +810,13 @@ void tSndMgr_Miles::vfunction22( double param_1, char param_2 )
 		if ( param_2 )
 		{
 			fn_0050cb59_object *music = &field_2450;
-			music->dc_StopMusic( 1 );
+			music->dc_RequestMusicEnd( 1 );
 			music->field_8 = 0;
 			music->field_c = 0;
 			field_10[0].field_54 = 1;
 		}
 		else if ( param_1 < 0.1 )
-			field_2450.dc_StopMusic( 1 );
+			field_2450.dc_RequestMusicEnd( 1 );
 		else if ( !field_10[0].field_57 )
 		{
 			field_10[0].field_58 = param_1 * 1000.0;
@@ -941,7 +941,7 @@ long tSndMgr_Miles::dc_FindSampleForPriority( long priority, char *replaces )
 }
 
 // FUNCTION: STARFLEETOP 0x0050fc33
-char tSndMgr_Miles::dc_FindSampleByHandle( long *handle )
+char tSndMgr_Miles::dc_FindSampleByHandle( long *handle )	// *handle becomes the index of the sample
 {
 	for ( unsigned long i = 1; i < field_4234; i++ )
 	{
@@ -955,7 +955,7 @@ char tSndMgr_Miles::dc_FindSampleByHandle( long *handle )
 }
 
 // FUNCTION: STARFLEETOP 0x0050fc69
-char tSndMgr_Miles::dc_ReadWaveHeader( long sample, long bytesLeft )
+char tSndMgr_Miles::dc_SetUpSampleFromWaveHeader( long sample, long bytesLeft )
 {
 	char id[5] = "1234";
 	unsigned long size;
@@ -990,7 +990,7 @@ char tSndMgr_Miles::dc_ReadWaveHeader( long sample, long bytesLeft )
 					field_10[sample].field_40->mRead( &blockAlign, 2 );
 					field_10[sample].field_40->mRead( &bits, 2 );
 					if ( size > 16 )
-						dc_SkipFormatBytes( field_10[sample].field_40, size - 16 );
+						dc_SkipWaveBytes( field_10[sample].field_40, size - 16 );
 				}
 				else if ( !strcmp( id, "data" ) )
 				{
@@ -1023,7 +1023,7 @@ char tSndMgr_Miles::dc_ReadWaveHeader( long sample, long bytesLeft )
 					return 1;
 				}
 				else
-					dc_SkipFormatBytes( field_10[sample].field_40, size );
+					dc_SkipWaveBytes( field_10[sample].field_40, size );
 			}
 		}
 	}
@@ -1031,7 +1031,7 @@ char tSndMgr_Miles::dc_ReadWaveHeader( long sample, long bytesLeft )
 }
 
 // FUNCTION: STARFLEETOP 0x0050feb2
-void dc_SkipFormatBytes( tBasicFile *file, unsigned short byteCount )
+void dc_SkipWaveBytes( tBasicFile *file, unsigned short byteCount )
 {
 	char buffer[512];
 
@@ -1088,7 +1088,7 @@ void tSndMgr_Miles::vfunction37( long param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050ffb1
-char tSndMgr_Miles::dc_FillSampleBuffer( long sample )
+char tSndMgr_Miles::dc_ServiceSample( long sample )
 {
 	if ( field_10[sample].field_30 == -1 )
 		return 0;
@@ -1365,7 +1365,7 @@ void tSndMgr_Miles::vfunction30()
 				idle = 0;
 				fn_00510470( i );
 			}
-			if ( field_10[i].field_3c && !dc_FillSampleBuffer( i ) )
+			if ( field_10[i].field_3c && !dc_ServiceSample( i ) )
 			{
 				field_10[i].field_3c = 0;
 				if ( field_10[i].field_48 )

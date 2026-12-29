@@ -16,7 +16,7 @@
 #include <vector>
 
 // HYPOTHESIS: packs the bytes into count words.
-void dc_UnpackWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
+void dc_PackBytesIntoWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
 
 extern WONAPI::BigInteger g_00c7f388;	// HYPOTHESIS: the number zero
 
@@ -224,13 +224,13 @@ fn_006f0760_bytes fn_006f0760_object::fn_006f0910( const fn_006f0760_bytes& byte
 	{
 		for ( ; size < 64; size++ )
 			field_60[size] = 0;
-		dc_UnpackWords( (const char*)field_60, 0, field_10, 0, 16 );
+		dc_PackBytesIntoWords( (const char*)field_60, 0, field_10, 0, 16 );
 		fn_006f0f10( field_10 );
 		size = 0;
 	}
 	for ( ; size < 56; size++ )
 		field_60[size] = 0;
-	dc_UnpackWords( (const char*)field_60, 0, field_10, 0, 14 );
+	dc_PackBytesIntoWords( (const char*)field_60, 0, field_10, 0, 14 );
 	field_10[14] = (unsigned long)field_a0;
 	field_10[15] = (unsigned long)( field_a0 >> 32 );
 	fn_006f0f10( field_10 );

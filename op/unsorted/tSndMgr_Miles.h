@@ -109,7 +109,7 @@ public:
 	// HYPOTHESIS: whether an element has both its values; it asserts the index is 0 or 1.
 	long fn_0050d91b( long param_1 );
 	// HYPOTHESIS: stops the music; vfunction22 then clears the two fields after it.
-	void dc_StopMusic( char param_1 );
+	void dc_RequestMusicEnd( char param_1 );
 	// HYPOTHESIS: the next name an element plays, or 0 at the end.
 	const char *dc_GetNextMusicName( long element );
 	// HYPOTHESIS: opens the named music file for an element; zero when it is not a wave file.
@@ -184,16 +184,16 @@ struct fn_0050eea7_sample
 	// HYPOTHESIS: the size is volatile, as field_8.
 	volatile unsigned long field_18;
 	long field_1c;
-	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (dc_FillSampleBuffer).
+	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (dc_ServiceSample).
 	void *field_20[2];
 	volatile unsigned long field_28;
-	// HYPOTHESIS: volatile, as dc_ReadWaveHeader rereads it after its store.
+	// HYPOTHESIS: volatile, as dc_SetUpSampleFromWaveHeader rereads it after its store.
 	volatile unsigned long field_2c;
-	// HYPOTHESIS: the data chunk's size twice and its file position (dc_ReadWaveHeader).
+	// HYPOTHESIS: the data chunk's size twice and its file position (dc_SetUpSampleFromWaveHeader).
 	// HYPOTHESIS: signed (vfunction37 tests it with jle) and volatile, shared with the
 	// callback thread (vfunction37 reads it only after forming the channel's address).
 	volatile long field_30;
-	// HYPOTHESIS: the loop length and start, and the playing flag, are volatile: dc_FillSampleBuffer
+	// HYPOTHESIS: the loop length and start, and the playing flag, are volatile: dc_ServiceSample
 	// rereads them and stores the flag with a plain mov.
 	volatile unsigned long field_34;
 	volatile unsigned long field_38;
@@ -212,7 +212,7 @@ struct fn_0050eea7_sample
 	volatile char field_56;
 	volatile char field_57;
 	// HYPOTHESIS: a fade length in milliseconds, a counter and its start time (vfunction22).
-	// HYPOTHESIS: the length is unsigned (dc_FillSampleBuffer compares and divides by it unsigned).
+	// HYPOTHESIS: the length is unsigned (dc_ServiceSample compares and divides by it unsigned).
 	volatile unsigned long field_58;
 	volatile long field_5c;
 	volatile long field_60;
@@ -223,10 +223,10 @@ struct fn_0050eea7_sample
 	// HYPOTHESIS: volume (0..127), pan (64 centred) and a start offset.
 	long field_6c;
 	long field_70;
-	// HYPOTHESIS: a playback rate overriding the file's; volatile, as dc_ReadWaveHeader rereads it.
+	// HYPOTHESIS: a playback rate overriding the file's; volatile, as dc_SetUpSampleFromWaveHeader rereads it.
 	volatile long field_74;
 	char field_78;
-	// HYPOTHESIS: set when the channel's data is IMA ADPCM; volatile, as dc_ReadWaveHeader rereads it.
+	// HYPOTHESIS: set when the channel's data is IMA ADPCM; volatile, as dc_SetUpSampleFromWaveHeader rereads it.
 	volatile char field_79;
 	char pad_7a[0x2];
 };
@@ -290,9 +290,9 @@ public:
 	long dc_FindGroupSampleToReplace( unsigned long priority, long group );
 	long dc_FindSampleForPriority( long priority, char *replaces );
 	// HYPOTHESIS: reads a channel's wave header from its file and sets up the Miles sample.
-	char dc_ReadWaveHeader( long sample, long bytesLeft );
+	char dc_SetUpSampleFromWaveHeader( long sample, long bytesLeft );
 	// HYPOTHESIS: refills a streaming channel's next Miles buffer; returns whether it still plays.
-	char dc_FillSampleBuffer( long sample );
+	char dc_ServiceSample( long sample );
 	// HYPOTHESIS: a member function (ret 4) that vfunction30 calls with a channel's index.
 	void fn_00510470( unsigned long param_1 );
 

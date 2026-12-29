@@ -10,7 +10,7 @@ extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
-extern int dc_g_faderStepCount;	// 0x00883e58
+extern int dc_g_faderPixelsPerStep;	// 0x00883e58
 extern int dc_g_faderSurfaceWidth;	// 0x00c69848
 extern int dc_g_faderSurfaceHeight;	// 0x00c6984c
 extern int dc_g_faderTimeLeft;	// 0x00c69850; HYPOTHESIS: the milliseconds left for the dissolve (0x00694c30)
@@ -78,7 +78,7 @@ int tFader::dc_InitializeBucket()
 }
 
 // FUNCTION: STARFLEETOP 0x00694880
-int tFader::dc_FinishOrInitializeBucket()
+int tFader::dc_FinishDissolveOrInitializeBucket()
 {
 	// The bucket's accessor of +0x4 has the same bytes as the thread event's conversion (0x0070e520).
 	if ( !( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() && !field_A4 )
@@ -103,7 +103,7 @@ void tFader::fn_006948c0()
 			if ( area->left < area->right && area->top < area->bottom )
 				field_0C->vfunction32( area );
 		}
-		dc_FinishOrInitializeBucket();
+		dc_FinishDissolveOrInitializeBucket();
 	}
 }
 
@@ -139,7 +139,7 @@ int tFader::dc_CopyPixel( tPoint point )
 // FUNCTION: STARFLEETOP 0x00694a00
 int tFader::dc_DissolveByShiftRegister()	// for point order 7
 {
-	int steps = dc_g_faderStepCount;
+	int steps = dc_g_faderPixelsPerStep;
 	field_A8.dc_SetPointCount( 1 );
 	dc_SetShiftRegisterRange( field_8C );
 	while ( steps-- > 0 )
@@ -169,7 +169,7 @@ int tFader::dc_DissolveByShiftRegister()	// for point order 7
 // FUNCTION: STARFLEETOP 0x00694ac0
 int tFader::dc_DissolveFromBucket()	// for point orders 0 to 6
 {
-	int steps = dc_g_faderStepCount;
+	int steps = dc_g_faderPixelsPerStep;
 	while ( steps-- )
 	{
 		// The bucket's point count, through the same accessor as in 0x00694880.
@@ -233,7 +233,7 @@ int tFader::dc_StepDissolve()
 		int frames = dc_g_faderTimeLeft / elapsed;
 		if ( field_A0 > 0 && frames > 0 )
 		{
-			dc_g_faderStepCount = field_A0 / frames;
+			dc_g_faderPixelsPerStep = field_A0 / frames;
 			dc_g_faderLastStepTime = now;
 		}
 		else
@@ -291,9 +291,9 @@ int tFader::dc_ReadSurfaceInfo()
 }
 
 // FUNCTION: STARFLEETOP 0x00694e90
-int tFader::dc_SetStepCount( int count )
+int tFader::dc_SetPixelsPerStep( int count )
 {
-	dc_g_faderStepCount = count;
+	dc_g_faderPixelsPerStep = count;
 	return 5;
 }
 

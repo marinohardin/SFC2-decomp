@@ -15,19 +15,19 @@ extern std::string g_00c39ea0;
 // FUNCTION: STARFLEETOP 0x006005aa
 tMessageDialog::tMessageDialog()
 {
-	dc_OpenErrorWindow();
+	dc_LoadErrorWindow();
 }
 
 // FUNCTION: STARFLEETOP 0x00600620
 tMessageDialog::tMessageDialog( const std::string &aFirst, const std::string &aSecond )
 	: field_04( aFirst ), field_14( aSecond )
 {
-	dc_OpenErrorWindow();
+	dc_LoadErrorWindow();
 	dc_ShowMessage( 5, 1 );
 }
 
 // FUNCTION: STARFLEETOP 0x006006b3
-void tMessageDialog::dc_OpenErrorWindow()	// opens "General_Error"
+void tMessageDialog::dc_LoadErrorWindow()	// loads "General_Error", hidden
 {
 	fn_004d31ed( g_00c39ea0.c_str(), 1, 0, 0x280, 0x1e0 );
 	fn_004d3340( g_00c39ea0.c_str() );
@@ -136,7 +136,7 @@ void tMessageDialog::dc_SetMessage( void* message )
 		tVisObject* object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e78.c_str() );
 		if ( object == 0 )
 		{
-			dc_OpenErrorWindow();
+			dc_LoadErrorWindow();
 			object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e78.c_str() );
 		}
 		object->vfunction24( tString( ( (const std::string*) message )->c_str() ) );
@@ -154,7 +154,7 @@ void tMessageDialog::dc_SetTitle( void* title )
 		tVisObject* object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e68.c_str() );
 		if ( object == 0 )
 		{
-			dc_OpenErrorWindow();
+			dc_LoadErrorWindow();
 			object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e78.c_str() );
 		}
 		object->vfunction24( tString( ( (const std::string*) title )->c_str() ) );

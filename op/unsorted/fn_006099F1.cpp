@@ -234,9 +234,9 @@ void tPanelMgr::dc_OpenVesselLibrary(const std::string &name)
 	fn_00469e0c("VesselLibrary");
 }
 
-// Adds a scene that clears the named string's text on the next click.
+// Queues a scene that closes the named scene on the next click.
 // FUNCTION: STARFLEETOP 0x00609ef7
-void tPanelMgr::dc_ClearTextOnNextClick( const std::string &name )
+void tPanelMgr::dc_CloseSceneOnNextClick( const std::string &name )
 {
 	// The cast names 0x0060a9e5 by its claim; it takes the scene's address.
 	( (fn_0060a9e5_owner *)&m_0x280 )->fn_0060a9e5( (int)&tClearOnNextClickScene( name ) );

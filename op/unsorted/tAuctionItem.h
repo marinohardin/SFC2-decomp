@@ -48,7 +48,7 @@ public:
 	void dc_SetBidOwnerID( const nDatabase::tID& id );
 	void fn_00420f2f( int value );
 	void fn_00420f3c( int32u value );
-	bool dc_ClearBidUnlessOwner( const nDatabase::tID& bidder );
+	bool dc_ClearBidOwnerUnless( const nDatabase::tID& bidder );
 	// HYPOTHESIS: returns bool; the caller 0x00545451 tests al.
 	bool dc_IsLeadingBidder( const nDatabase::tID& bidder );
 	// HYPOTHESIS: the first argument's type and meaning are unknown; it is passed through to

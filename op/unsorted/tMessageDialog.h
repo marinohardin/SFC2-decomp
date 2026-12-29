@@ -26,7 +26,7 @@ public:
 	virtual void vfunction1();	// 0x00600a4c
 	virtual ~tMessageDialog();	// 0x006006ef; the deleting form is 0x00600604
 
-	void dc_OpenErrorWindow();
+	void dc_LoadErrorWindow();
 	void dc_ShowMessage( int panelNumber, char returnToPanel );
 	void fn_006007f9( int param_1 );
 	void dc_SetMessage( void* message );

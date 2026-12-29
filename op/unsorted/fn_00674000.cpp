@@ -178,7 +178,7 @@ int c_00c690d0_Object::fn_00674270( const std::vector< tVisObject * > &out, cons
 		field_480->field_48 = 0x26fb;
 		( (tFader *)field_480 )->dc_SetPicture( (unsigned short *)( (tSurface *)field_484 )->field_60, rect.mWidth(), rect.mHeight() );
 		( (tFader *)field_480 )->dc_SetBucketSize( count );
-		( (tFader *)field_480 )->dc_SetStepCount( c );
+		( (tFader *)field_480 )->dc_SetPixelsPerStep( c );
 		( (tFader *)field_480 )->dc_SetDissolveTime( d );
 		( (tFader *)field_480 )->dc_SetPicturePosition( rect.left, rect.top );
 		field_47C = 1;

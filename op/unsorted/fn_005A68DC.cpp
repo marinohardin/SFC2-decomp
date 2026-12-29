@@ -63,7 +63,7 @@ void nAsyncEconomyProcedures::tGetAuctionShips::fn_005a69cb( const nDataStore::t
 #define FN_SHIPS ( *(tShipMap*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )
 	for( tShipMap::iterator ship = FN_SHIPS.begin(); ship != FN_SHIPS.end(); ( (fn_00557011_Iterator&)ship ).dc_MoveToNext() )
 	{
-		( *ship ).second.dc_ClearBidUnlessOwner( (const nDatabase::tID&)( (const nStoredProcedureArguments::tGetCharactersRequest&)field_48 ).fn_0055e877() );
+		( *ship ).second.dc_ClearBidOwnerUnless( (const nDatabase::tID&)( (const nStoredProcedureArguments::tGetCharactersRequest&)field_48 ).fn_0055e877() );
 	}
 #undef FN_SHIPS
 

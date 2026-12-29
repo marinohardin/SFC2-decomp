@@ -294,7 +294,7 @@ public:
     void dc_ClearCurrentPanel();
     void dc_OpenVesselLibrary(const std::string &name);
     // HYPOTHESIS: tPanelMgr's, like its neighbours; 0x005ebc34 passes it a campaign event's string.
-    void dc_ClearTextOnNextClick(const std::string &name);
+    void dc_CloseSceneOnNextClick(const std::string &name);
     fn_005ed4ad_object *dc_GetMissionPanel();
     // HYPOTHESIS: 0x00424ee1 destroys 0x28-byte elements by a virtual destructor: strings.
     std::vector<tString> m_0x00c[4];

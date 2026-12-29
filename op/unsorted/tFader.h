@@ -25,7 +25,7 @@ public:
 	int dc_DissolveByShiftRegister();
 	int dc_DissolveFromBucket();
 	int dc_ReadSurfaceInfo(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
-	int dc_SetStepCount( int count );
+	int dc_SetPixelsPerStep( int count );
 	int dc_SetDissolveTime( int milliseconds );
 	int dc_SetBucketSize( unsigned int count );
 	int dc_SetDissolveOrder( int order );
@@ -33,7 +33,7 @@ public:
 	int dc_StartDissolveWithCallback( void (*callback)(int, int), int firstArgument, int secondArgument, int order );
 	int dc_SetPicturePosition( int x, int y );
 	void dc_Reset();
-	int dc_FinishOrInitializeBucket();
+	int dc_FinishDissolveOrInitializeBucket();
 	void fn_006948c0();
 
 	void (*field_60)(int, int);

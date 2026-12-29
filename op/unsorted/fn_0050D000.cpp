@@ -310,44 +310,44 @@ long fn_0050cb59_object::fn_0050d7d8()
 }
 
 // FUNCTION: STARFLEETOP 0x0050d7ed
-char fn_0050cb59_object::dc_ReadMusicData( void *buffer, unsigned long size, unsigned long *length, long element )
+char fn_0050cb59_object::dc_ReadMusicData( void *buffer, unsigned long size, unsigned long *length, long index )
 {
 	unsigned long read = 0;
 
-	if ( (char)fn_0050d91b( element ) )
+	if ( (char)fn_0050d91b( index ) )
 	{
 		*length = size;
-		if ( size > field_10[element].field_1c )
-			*length = field_10[element].field_1c;
-		if ( !field_10[element].field_0->mSeekSet( field_10[element].field_20 ) )
+		if ( size > field_10[index].field_1c )
+			*length = field_10[index].field_1c;
+		if ( !field_10[index].field_0->mSeekSet( field_10[index].field_20 ) )
 		{
-			field_10[element].field_0 = 0;
-			field_10[element].field_4 = 0;
+			field_10[index].field_0 = 0;
+			field_10[index].field_4 = 0;
 			field_0 = 0xffff;
 			field_8 = 0;
 			return 0;
 		}
-		read = field_10[element].field_0->mRead( buffer, *length );
-		field_10[element].field_20 += *length;
-		field_10[element].field_1c -= *length;
-		if ( field_10[element].field_1c == 0 )
+		read = field_10[index].field_0->mRead( buffer, *length );
+		field_10[index].field_20 += *length;
+		field_10[index].field_1c -= *length;
+		if ( field_10[index].field_1c == 0 )
 		{
-			const char *name = dc_GetNextMusicName( element );
-			if ( name && fn_0050d9b9( name, element ) )
+			const char *name = dc_GetNextMusicName( index );
+			if ( name && fn_0050d9b9( name, index ) )
 			{
 				unsigned long more = 0;
 				buffer = (char *)buffer + *length;
 				if ( *length < size )
-					more = field_10[element].field_0->mRead( buffer, size - *length );
+					more = field_10[index].field_0->mRead( buffer, size - *length );
 				read += more;
 				*length = size;
-				field_10[element].field_20 += more;
-				field_10[element].field_1c -= more;
+				field_10[index].field_20 += more;
+				field_10[index].field_1c -= more;
 			}
 			else
 			{
-				field_10[element].field_0 = 0;
-				field_10[element].field_4 = 0;
+				field_10[index].field_0 = 0;
+				field_10[index].field_4 = 0;
 				field_0 = 0xffff;
 				field_8 = 0;
 			}
@@ -355,8 +355,8 @@ char fn_0050cb59_object::dc_ReadMusicData( void *buffer, unsigned long size, uns
 	}
 	if ( read != *length )
 	{
-		field_10[element].field_0 = 0;
-		field_10[element].field_4 = 0;
+		field_10[index].field_0 = 0;
+		field_10[index].field_4 = 0;
 		field_0 = 0xffff;
 		field_8 = 0;
 	}
@@ -382,7 +382,7 @@ long fn_0050cb59_object::fn_0050d91b( long param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050d95c
-void fn_0050cb59_object::dc_StopMusic( char param_1 )	// tSndMgr_Miles::vfunction22 calls it when the fade time given is below 0.1
+void fn_0050cb59_object::dc_RequestMusicEnd( char param_1 )	// tSndMgr_Miles::vfunction22 calls it when the fade time given is below 0.1
 {
 	field_2 = 0;
 	field_4 = 1;
@@ -507,13 +507,13 @@ protected:
 };
 
 // FUNCTION: STARFLEETOP 0x0050dbd4
-const char *fn_0050cb59_object::dc_GetNextMusicName( long element )
+const char *fn_0050cb59_object::dc_GetNextMusicName( long index )
 {
 	const char *name;
 
 	for ( ;; )
 	{
-		if ( field_10[element].field_25 )
+		if ( field_10[index].field_25 )
 		{
 			if ( field_4 )
 			{
@@ -524,28 +524,28 @@ const char *fn_0050cb59_object::dc_GetNextMusicName( long element )
 			field_c = 0;
 			return 0;
 		}
-		if ( field_10[element].field_24 )
+		if ( field_10[index].field_24 )
 		{
-			name = field_10[element].field_4->dc_FindEndName( field_2b8 );
+			name = field_10[index].field_4->dc_FindEndName( field_2b8 );
 			if ( name )
 			{
-				field_10[element].field_25 = 1;
+				field_10[index].field_25 = 1;
 				return name;
 			}
 		}
-		else if ( field_10[element].field_8 )
+		else if ( field_10[index].field_8 )
 		{
-			field_8 = field_10[element].field_8;
+			field_8 = field_10[index].field_8;
 			field_0 = field_8->field_38;
-			name = field_10[element].field_c;
+			name = field_10[index].field_c;
 			if ( field_c && field_8 != field_c )
 			{
 				const char *next;
 				fn_0050cc11_type *link = field_8->dc_FindLinkToTrack( field_c->field_38, name, &next, 1 );
 				if ( link )
 				{
-					field_10[element].field_8 = link;
-					field_10[element].field_c = next;
+					field_10[index].field_8 = link;
+					field_10[index].field_c = next;
 				}
 				else
 					assert( 0 );
@@ -553,25 +553,25 @@ const char *fn_0050cb59_object::dc_GetNextMusicName( long element )
 			else
 			{
 				field_c = 0;
-				field_10[element].field_8 = 0;
-				field_10[element].field_c = 0;
+				field_10[index].field_8 = 0;
+				field_10[index].field_c = 0;
 			}
 			fn_007364c0( field_2b8, name );
 			( (fn_0050dd55_type*)field_8 )->dc_SetCurrentName( name );
-			field_10[element].field_4 = field_8;
+			field_10[index].field_4 = field_8;
 			return name;
 		}
 
-		if ( field_2 && !field_10[element].field_24 )
+		if ( field_2 && !field_10[index].field_24 )
 		{
-			name = field_10[element].field_4->fn_0050ddad( field_2b8, 1 );
+			name = field_10[index].field_4->fn_0050ddad( field_2b8, 1 );
 			if ( name )
 			{
 				fn_007364c0( field_2b8, name );
 				return field_2b8;
 			}
 		}
-		name = field_10[element].field_4->dc_StepToNextName();
+		name = field_10[index].field_4->dc_StepToNextName();
 		if ( name )
 		{
 			fn_007364c0( field_2b8, name );
@@ -586,9 +586,9 @@ const char *fn_0050cb59_object::dc_GetNextMusicName( long element )
 		fn_0050cc11_type *object = field_c;
 		field_8 = object;
 		field_0 = object->field_38;
-		element = 0;
-		field_10[element].field_4 = object;
-		field_10[element].field_8 = 0;
+		index = 0;
+		field_10[index].field_4 = object;
+		field_10[index].field_8 = 0;
 		object->field_34 = object->field_30 = object->field_24.begin();
 	}
 }

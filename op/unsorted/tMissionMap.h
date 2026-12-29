@@ -66,7 +66,7 @@ public:
 	// The first square holding an object equal to the given one, else (-1, -1).
 	tMapPoint dc_FindObject(const fn_005298b0_Object& aObject);
 	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
-	void dc_SendCreateAsteroid(int kind, tMapPoint aSquare);
+	void dc_SendCreateAsteroidAndDustCloud(int kind, tMapPoint aSquare);
 	void dc_SendCreateBlackHole(int param_1, tMapPoint aSquare);
 	void dc_SendCreateWormHole(int param_1, tMapPoint aSquare);
 	void dc_SendCreateFissure(int param_1, tMapPoint aSquare);

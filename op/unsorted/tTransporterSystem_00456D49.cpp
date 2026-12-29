@@ -51,10 +51,10 @@ bool tTransporterSystem::dc_RemoveHoldItems(int id, int count)
 }
 
 // FUNCTION: STARFLEETOP 0x00456e51
-bool tTransporterSystem::dc_CanTransportBetween(tEntityShip *source, tEntityShip *target)	// neither is cloaked (vfunction32), and they are in reach
+bool tTransporterSystem::dc_AreUncloakedAndInTransportRange(tEntityShip *ship1, tEntityShip *ship2)	// neither is cloaked (vfunction32), and they are in reach
 {
-	if (!source->vfunction32() && !target->vfunction32() &&
-		g_008e1060.mGetDistanceFromEntities(source, target) <= 59.999f)
+	if (!ship1->vfunction32() && !ship2->vfunction32() &&
+		g_008e1060.mGetDistanceFromEntities(ship1, ship2) <= 59.999f)
 		return true;
 	return false;
 }
@@ -87,46 +87,46 @@ bool tTransporterSystem::dc_CanTransportToTarget()
 			seen = sensors->fn_0043eb5f(targetID);
 	}
 	int state = dc_CheckShieldsBetween(target, source);
-	if ((state == 0 || state == 1) && dc_CanTransportBetween(target, source) && seen)
+	if ((state == 0 || state == 1) && dc_AreUncloakedAndInTransportRange(target, source) && seen)
 		return true;
 	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00456f6d
-int tTransporterSystem::dc_CheckShieldsBetween( tEntityShip *source, tEntityShip *target )
+int tTransporterSystem::dc_CheckShieldsBetween( tEntityShip *ship1, tEntityShip *ship2 )
 {
 	tShieldSystem *shield;
-	return dc_CheckShieldsAndFindTargetShield( source, target, &shield );
+	return dc_CheckShieldsAndFindSecondShipShield( ship1, ship2, &shield );
 }
 
-// Says whether the shields between the two ships let a transporter through: -1 when the source's
-// shield facing the target is up, 1 when only the target's is, 0 when neither is. Stores the
-// target's shield facing the source.
+// Says whether the shields between the two ships let a transporter through: -1 when the first ship's
+// shield facing the second is up, 1 when only the second's is, 0 when neither is. Stores the
+// second's shield facing the first ship.
 // FUNCTION: STARFLEETOP 0x00456f83
-int tTransporterSystem::dc_CheckShieldsAndFindTargetShield( tEntityShip *source, tEntityShip *target, tShieldSystem **shield )	// -1 when the source's shield is up, 1 when only the target's is, 0 when neither
+int tTransporterSystem::dc_CheckShieldsAndFindSecondShipShield( tEntityShip *ship1, tEntityShip *ship2, tShieldSystem **shield )	// -1 when the ship1's shield is up, 1 when only the ship2's is, 0 when neither
 {
 	int state = 0;
 	*shield = 0;
 
-	int facingBits = fn_00454339(g_008e1060.fn_004245e1(source, target));
+	int facingBits = fn_00454339(g_008e1060.fn_004245e1(ship1, ship2));
 	int facing = 0;
 	for (; facingBits; facingBits >>= 1)
 		facing++;
 	facing--;
-	if (source->fn_004156b8(facing) > 0)
+	if (ship1->fn_004156b8(facing) > 0)
 		state = -1;
 
-	facingBits = fn_00454339(g_008e1060.fn_004245e1(target, source));
+	facingBits = fn_00454339(g_008e1060.fn_004245e1(ship2, ship1));
 	facing = 0;
 	for (; facingBits; facingBits >>= 1)
 		facing++;
 	facing--;
 
-	tShieldGroup *shields = (tShieldGroup *)target->field_ad4->vfunction93();
+	tShieldGroup *shields = (tShieldGroup *)ship2->field_ad4->vfunction93();
 	if (!shields)
 		return 0;
 	*shield = shields->fn_00441226(facing);
-	if (target->fn_004156b8(facing) && state == 0)
+	if (ship2->fn_004156b8(facing) && state == 0)
 		return 1;
 	return state;
 }

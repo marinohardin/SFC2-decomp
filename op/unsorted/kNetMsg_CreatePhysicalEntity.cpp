@@ -61,7 +61,7 @@ extern tEntityMgr g_008e1060;
 // last one; a plain copy stores y before z, and the message's vtable after both.
 
 // FUNCTION: STARFLEETOP 0x0060eaca
-void tMissionMap::dc_SendCreateAsteroid(int kind, tMapPoint aSquare)	// for kObjectAsteroid; also sends kind 11, the dust cloud
+void tMissionMap::dc_SendCreateAsteroidAndDustCloud(int kind, tMapPoint aSquare)	// for kObjectAsteroid; also sends kind 11, the dust cloud
 {
 	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;

@@ -203,7 +203,7 @@ lead:
 
 // HYPOTHESIS: withdraws the leading bid unless the given bidder holds it.
 // FUNCTION: STARFLEETOP 0x00545385
-bool tAuctionItem::dc_ClearBidUnlessOwner( const nDatabase::tID& bidder )	// the copy sent to a client hides the leader from the others
+bool tAuctionItem::dc_ClearBidOwnerUnless( const nDatabase::tID& bidder )	// the copy sent to a client hides the leader from the others
 {
 	if ( !dc_GetBidOwnerID().IsValid() || dc_GetBidOwnerID() == bidder )
 		return false;
