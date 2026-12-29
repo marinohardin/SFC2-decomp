@@ -628,6 +628,11 @@ unsigned char	tPagingMechanism::mDelBlock( void* a )
 	return mDelHandle( handle );
 }
 
+// HYPOTHESIS: only registers and load order differ, in five stores to fSizes. In four, the original
+// keeps the reloaded index in ebx or ebp while the page is loaded; this build reuses ecx, edx or edi.
+// In the fifth (index 0, a != n) the page goes in eax, before a - n is computed. Tried, same bytes:
+// index + n in place of end, a - n and b - n in place of g, the operands in another order, the sizes
+// in parentheses ( index - ( b - n ) ). Worse: chained assignments, which read the first one back.
 // FUNCTION: STARFLEETOP 0x0063d2b0
 unsigned char	tPagingMechanism::mDelHandle( long handle )
 {
