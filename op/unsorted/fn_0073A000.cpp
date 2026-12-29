@@ -4,11 +4,13 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <limits.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
 
 
 
@@ -77,6 +79,10 @@ extern unsigned __int64 g_00c7fed8;
 
 void fn_007376e6( unsigned long error );
 
+
+int fn_0073d60c( FILE* stream, const char* format, va_list args );
+int fn_0073c1e1( int ch, FILE* stream );
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
@@ -103,6 +109,21 @@ void fn_0073a3cd( int error )
 		fn_00745df0();
 	fn_00745e29( error );
 	ExitProcess( 255 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073a3f1
+int __cdecl vsprintf( char* buffer, const char* format, va_list args )
+{
+	FILE stream;
+	stream._ptr = stream._base = buffer;
+	stream._flag = _IOSTRG | _IOWRT;
+	stream._cnt = INT_MAX;
+	int result = fn_0073d60c( &stream, format, args );
+	if ( --stream._cnt >= 0 )
+		*stream._ptr++ = 0;
+	else
+		fn_0073c1e1( 0, &stream );
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a644
