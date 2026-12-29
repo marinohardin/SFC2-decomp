@@ -97,11 +97,14 @@ own-name
     - a declaration or definition of a `dc_` variable that has an address (a global, a static)
       without that address in a comment on the same line (`extern tShip *dc_g_ship;	// 0x00917cdc`),
       or with another address than elsewhere;
+    - a `dc_` data member without its offset (`int dc_crew;	// +0x510`), or a `dc_` virtual function
+      declared in its class without its slot (`// slot 12`), in a comment on the same line;
     - one address with two variable names, or whose old name (`fn_<address>`, `g_<address>`) is still
       used in the code beside the new one.
 
-    Not checked: that a class member's comment gives its offset, and a virtual function's its slot.
-    Whether a name is true is for the reviewer; no script can tell. Never excused by the baseline.
+    A name that starts with `dc_t` and a capital is a class; a function's name starts with a verb.
+    Not checked: that an offset or a slot is the right one, and an override that does not repeat
+    `virtual`. Whether a name is true is for the reviewer; no script can tell. Never excused by the baseline.
 
 non-source
     A file under op/ that is not a source or header (`.cpp`, `.c`, `.h`, `.inl`), a `README.md`,
@@ -171,7 +174,7 @@ LINE_DIRECTIVE = re.compile(r'^[ \t]*#[ \t]*line\b', re.M)
 DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)((?:[^\n]|(?<=\\)\n)*)', re.M)
 BASE_LINE_MACROS = ('__LINE__', '__FILE__', 'assert')
 CHECKS = ('empty-body', 'fragment-claim', 'falls-through', 'address-order', 'own-name', 'non-source')
-OWN_FUNCTION = re.compile(r'((?:\w+::)*)(dc_(?!g_)\w+)\s*\(')
+OWN_FUNCTION = re.compile(r'\b((?:\w+::)*)(dc_(?!g_|t[A-Z])\w+)\s*\(')
 OWN_CALL = re.compile(r'\b(dc_(?!g_|t[A-Z])\w+)\s*\(')
 # A function's declaration: a type before the name and a `;` after the arguments, not a call.
 OWN_DECLARED = re.compile(r'^\s*(?!(?:return|else|delete|throw|case)\b)[A-Za-z_][\w:<>,&*\s]*[\s*&]'
@@ -181,6 +184,16 @@ OWN_DECLARED = re.compile(r'^\s*(?!(?:return|else|delete|throw|case)\b)[A-Za-z_]
 OWN_GLOBAL = re.compile(r'^(?:\s*(?:extern|static)\b|(?=[A-Za-z_])(?!(?:class|struct|union|enum|typedef|'
                         r'using|friend)\b))[^;=(){}]*?\b'
                         r'(?:(dc_\w+)\s*(?:\[[^\]]*\]\s*)*[;=]|(dc_g_\w+)\s*\()')
+# A data member's declaration, plain or a pointer to a function; and a virtual function's.
+OWN_MEMBER = re.compile(r'^\s*(?!(?:static|extern|typedef|using|friend|return)\b)[A-Za-z_]'
+                        r'(?:[^;=(){}]*?[\s*&,](dc_(?!t[A-Z])\w+)\s*(?:\[[^\]]*\]\s*)*[;:,]'
+                        r'|[^;={}]*?\(\s*(?:\w+\s+)*(?:\w+::)*\*\s*(dc_(?!t[A-Z])\w+)\s*\)\s*\()')
+OWN_VIRTUAL = re.compile(r'^\s*virtual\b[^;={}(]*[\s*&](dc_(?!g_|t[A-Z])\w+)\s*\(')
+OFFSET_COMMENT = re.compile(r'//.*?\+0x[0-9A-Fa-f]+\b')
+SLOT_COMMENT = re.compile(r'//.*?\bslot \d+\b')
+CLASS_KEY = re.compile(r'\b(?:class|struct|union)\s+(?:__declspec\s*\([^)]*\)\s*)?(\w+(?:::\w+)*)')
+CLASS_REST = re.compile(r'\s*(?:<.*>)?\s*(?:$|:(?!:))', re.S)
+NAMESPACE = re.compile(r'\b(?:namespace(?:\s+(\w+))?|extern\s*"\s*")\s*$')
 ADDRESS_COMMENT = re.compile(r'//.*?\b0x([0-9A-Fa-f]{8})\b')
 HOME_COMMENT = re.compile(r'//.*?\b(?:0x[0-9A-Fa-f]{8}|slot \d+)\b')
 ADDRESS_NAME = re.compile(r'\b(?:fn|FUN|g)_([0-9A-Fa-f]{8})\b')
@@ -252,6 +265,52 @@ def blank_comments(text):
             out.append(c)
             i += 1
     return ''.join(out)
+
+
+def line_scopes(code):
+    """For each line of `code` (comments blanked), (scopes, inside) at its first character: the open
+    braces as [(kind, name)], kind being 'namespace', 'class' or 'block' (a function's body, an
+    enum, an initializer), and whether a parenthesis is open. Every branch of an `#if` starts from
+    the state before it."""
+    out, stack, parens, head, saved = [], [], 0, '', []
+    for line in code.split('\n'):
+        out.append((list(stack), parens > 0))
+        directive = re.match(r'\s*#\s*(\w+)', line)
+        if directive:
+            word = directive.group(1)
+            if word in ('if', 'ifdef', 'ifndef'):
+                saved.append((list(stack), parens, head))
+            elif word in ('else', 'elif') and saved:
+                stack, parens, head = list(saved[-1][0]), saved[-1][1], saved[-1][2]
+            elif word == 'endif' and saved:
+                saved.pop()
+            continue
+        for piece in re.split(r'([{}();])', line):
+            if piece == '{':
+                stack.append(_scope(head))
+                head = ''
+            elif piece == '}':
+                if stack:
+                    stack.pop()
+                head = ''
+            elif piece == ';' and not parens:
+                head = ''
+            else:
+                parens = max(0, parens + (piece == '(') - (piece == ')'))
+                head += piece
+        head += ' '
+    return out
+
+
+def _scope(head):
+    """(kind, name) of the brace that follows `head`, the code since the statement began."""
+    m = NAMESPACE.search(head)
+    if m:
+        return 'namespace', m.group(1) or ''
+    for m in CLASS_KEY.finditer(head):
+        if CLASS_REST.match(head, m.end()):
+            return 'class', m.group(1)
+    return 'block', ''
 
 
 # The end of a header that is naming an operator: its `=` is part of the name, not an
@@ -629,19 +688,21 @@ def check_own_names(files):
     for path, text, stacks in files:
         if 'dc_' not in text:
             continue
+        raws, blanked = text.split('\n'), blank_comments(text)
+        codes, scopes = blanked.split('\n'), line_scopes(blanked)
         for s in stacks:
             m = OWN_FUNCTION.search(s.header)
             if not m or '(' in s.header[:m.start()]:
                 continue
-            # A stack claims one definition at several addresses: they share its name. A method
-            # defined inside its class shows no class, so its name is judged within its file.
-            name, own = m.group(1) + m.group(2), [a for _, a, _ in s.anns]
-            inline = text.split('\n')[s.def_line - 1][:1].isspace()
-            first = functions.setdefault((path if inline else '', name), own)
+            # A stack claims one definition at several addresses: they share its name. The classes
+            # and namespaces around the definition are part of it.
+            around = ''.join(n + '::' for _, n in scopes[s.def_line - 1][0] if n)
+            name, own = around + m.group(1) + m.group(2), [a for _, a, _ in s.anns]
+            first = functions.setdefault(name, own)
             if first is not own:
                 add(path, s.def_line, own[-1], f'{name} is already the name of {hx(first[-1])}: '
                     'one name, one address')
-        for n, (raw, code) in enumerate(zip(text.split('\n'), blank_comments(text).split('\n')), 1):
+        for n, (raw, code) in enumerate(zip(raws, codes), 1):
             if 'dc_' not in code:
                 continue
             for m in OWN_CALL.finditer(code):
@@ -649,7 +710,19 @@ def check_own_names(files):
             m = OWN_DECLARED.match(code)
             if m and HOME_COMMENT.search(raw):
                 noted.add(m.group(1))
-            m = OWN_GLOBAL.match(code)
+            around, inside = scopes[n - 1]
+            if not inside and around and around[-1][0] == 'class':
+                m = OWN_VIRTUAL.match(code)
+                if m and not SLOT_COMMENT.search(raw):
+                    add(path, n, None, f'{m.group(1)} is declared without its slot: end the line '
+                        'with `// slot <n>`')
+                m = OWN_MEMBER.match(code)
+                if m and not OFFSET_COMMENT.search(raw):
+                    add(path, n, None, f'{m.group(1) or m.group(2)} is declared without its offset: '
+                        'end the line with `// +0x<offset>`')
+            # Indented or not, what stands directly in a namespace has an address.
+            free = around and not inside and all(kind == 'namespace' for kind, _ in around)
+            m = OWN_GLOBAL.match(code.lstrip() if free else code)
             if not m:
                 continue
             name, at = m.group(1) or m.group(2), ADDRESS_COMMENT.search(raw)
@@ -664,13 +737,13 @@ def check_own_names(files):
                 add(path, n, address, f'{name} is {hx(first)} elsewhere: one name, one address')
             elif other != name:
                 add(path, n, address, f'{hx(address)} is already named {other}')
-    claimed, told = {n.split('::')[-1] for _, n in functions}, set()
+    claimed, told = {n.split('::')[-1] for n in functions}, set()
     for path, n, name in calls:
         if name not in claimed and name not in noted and name not in told:
             told.add(name)
             add(path, n, None, f'{name} has no claimed definition and no address on any line that '
                 'declares it: its address is lost')
-    renamed = {a: n for (_, n), own in functions.items() for a in own}
+    renamed = {a: n for n, own in functions.items() for a in own}
     renamed.update(global_of)
     if renamed:
         for path, text, _ in files:

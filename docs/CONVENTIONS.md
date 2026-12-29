@@ -63,6 +63,7 @@ Identifiers
 
 Most original names are gone, and `fn_0049f46c` tells a reader nothing. A name of ours may take its place, on these terms:
 
+- **A function's name starts with a verb** (`dc_GetActualPlayer`). `dc_t` and a capital starts the name of a class (`dc_tShipList`), and the checks read it as one.
 - **`dc_` is not for guesses.** The name says only what the body and its callers show. If the honest description needs "probably" or "seems to", or there is a second reading, the address name stays. It marks the function as one to come back to; a guess would be taken for an answer.
 - **The original name wins.** It never gets the prefix, and when evidence for one turns up it replaces the `dc_` name. A name we made up never goes without the prefix, locals and parameters excepted.
 - **The address is never lost.** A function keeps its `// FUNCTION:` line; only a function defined in the tree gets a `dc_` name. Any variable renamed from an address keeps that address in a comment, and a global always does, on every declaration: `extern tActualPlayer *dc_g_actualPlayer;	// 0x00917cdc`. A member carries its offset (`// +0x510`), a virtual function its slot (`// slot 12`).
@@ -71,7 +72,7 @@ Most original names are gone, and `fn_0049f46c` tells a reader nothing. A name o
 - **`dc_` is not evidence.** The progress figures do not count it as named, and the symbol table keeps `fn_<address>` in its name column. A class with a `dc_` name is a stand-in to the harness, refused in a lane like any other.
 - **Locals and parameters** (not a `static` inside a function: that has an address and follows the rule for globals) left no trace in the executable, so no original can be confused with them: give them the best readable name. It must not mislead: where the purpose is unclear, use a neutral word (`value`, `count`, `index`). A name that an assertion text or the SDK's source gives is used as it is.
 
-`tools/lint_claims.py` (`own-name`), `tools/symbols.py check` and the rename guard check what a script can: that functions, globals and statics keep their address. A member's offset and a virtual function's slot are for the reviewer to check, and so is whether a name is true.
+`tools/lint_claims.py` (`own-name`), `tools/symbols.py check` and the rename guard check what a script can: that functions, globals and statics keep their address, members their offset and virtual functions their slot. Whether the offset, the slot and the name are true is for the reviewer.
 
 Branches follow §7.1. Commit scopes are the top-level directory or the component: `feat(op/Common): ...`, `fix(harness): ...`, `docs(design): ...`.
 
