@@ -34,13 +34,13 @@ extern const char g_007b4be4;
 // MATCH-ONLY: the switch is for unsorted/fn_006F0000.cpp, which expands the copy constructor and
 // calls char_traits' move (0x006dcf50) out of line; unsorted/fn_006F1000.cpp calls it too, and the
 // copy (0x006dcf20).
-#ifdef FN_005DA180_STRING_FN_006F1000
+#if defined(FN_005DA180_STRING_FN_006F1000) || defined(FN_005DA180_STRING_FN_006EF000)
 char* fn_006dcf20(char* _X, const char* _Y, unsigned int _N);
 #endif
 #if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006F1000)
 char* fn_006dcf50(char* _X, const char* _Y, unsigned int _N);
 #endif
-#ifdef FN_005DA180_STRING_FN_006F0000
+#if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006EF000)
 unsigned char* fn_006f2360(unsigned char* to, unsigned int count, const unsigned char& value);
 #endif
 
@@ -99,7 +99,11 @@ namespace std
 		basic_string(unsigned int _N, C _C, const A& _Alloc = A())
 			: _Al(_Alloc)
 		{
+#ifdef FN_005DA180_STRING_FN_006EF000	// MATCH-ONLY: 0x006ef120 has _Tidy called here
+			_Tidy(false);
+#else
 			_TidyExpanded();
+#endif
 			// The cast is to the class that 0x006f21b0 is claimed with.
 			((basic_string<char>*)this)->fn_006f21b0(_N, (char)_C);
 		}
@@ -171,12 +175,60 @@ namespace std
 #if defined(FN_005DA180_STRING_LIBRARY_TRAITS) || defined(FN_005DA180_STRING_LIBRARY_ALLOCATOR)
 		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
 #endif
+#ifdef FN_005DA180_STRING_FN_006ED000
+		// MATCH-ONLY: assign( pointer, count ) as 0x006ed560 expands it: _Grow, trimming, with _Tidy
+		// expanded where the string becomes empty and called where it grows.
+		basic_string& _AssignGrow(const C* _S, unsigned int _N)
+		{
+			if (_GrowAssign(_N))
+			{
+				_CopyExpanded(_Ptr, _S, _N);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+		bool _GrowAssign(unsigned int _N)
+		{
+			if (_MaxSizeExpanded() < _N)
+				_Xlen();
+			_Len = 0;
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+				if (_N == 0)
+				{
+					_TidyExpanded(true);
+					return (false);
+				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				_TidyExpanded(true);
+				return (false);
+			}
+			else
+			{
+				if (0x1f < _Res || _Res < _N)
+				{
+					_Tidy(true);
+					fn_005da242(_N);
+				}
+				return (true);
+			}
+		}
+#endif
 #ifdef FN_005DA180_STRING_DEFAULT_CONSTRUCTOR
 		// MATCH-ONLY: the default constructor as 0x006f0760 and 0x006f1ae0 expand it.
 		explicit basic_string(const A& _Alloc = A())
 			: _Al(_Alloc)
 		{
+#ifdef FN_005DA180_STRING_FN_006EF000
+			_Tidy(false);
+#else
 			_TidyExpanded();
+#endif
 		}
 #endif
 		// MATCH-ONLY: the constructor from a buffer as 0x006f0280 expands it.
@@ -192,7 +244,11 @@ namespace std
 		}
 		~basic_string()
 		{
+#ifdef FN_005DA180_STRING_FN_006EF000	// MATCH-ONLY: 0x006ef120 has _Tidy expanded or called here
+			_Tidy(true);
+#else
 			_TidyExpanded(true);
+#endif
 		}
 		// MATCH-ONLY: _Tidy with the count byte's address in a local, as 0x006eef80 has it.
 		void _TidyExpanded(bool _Built = false)
@@ -321,6 +377,55 @@ namespace std
 			return (*this);
 		}
 #endif
+#ifdef FN_005DA180_STRING_FN_006EF000
+		// MATCH-ONLY: assign( pointer, count ) as 0x006ef570 expands it, with _Grow and the copy called.
+		basic_string& _AssignCalls(const C* _S, unsigned int _N)
+		{
+			if (fn_005da180(_N, true))
+			{
+				fn_006dcf20(_Ptr, _S, _N);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+		// MATCH-ONLY: the constructor as 0x006efb00 expands it, with assign( count, character ) in it;
+		// the first parameter only tells it from the other. The character is aligned: the original keeps
+		// it in a word of its own on the stack.
+		enum _AssignInside { _assignInside };
+		basic_string(_AssignInside, unsigned int _N, C _C, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_Tidy(false);
+			__declspec(align(4)) unsigned char _Fill = _C;
+			if (_N == (unsigned int)-1)
+				_Xlen();
+			if (fn_005da180(_N, true))
+			{
+				fn_006f2360((unsigned char*)_Ptr, _N, _Fill);
+				fn_006dbff0(_N);
+			}
+		}
+		// MATCH-ONLY: assign( pointer, count ) as 0x006efb00 expands it, with the copy in it: _Eos is
+		// called the first time and expanded the second.
+		basic_string& _AssignCopy(const C* _S, unsigned int _N)
+		{
+			if (fn_005da180(_N, true))
+			{
+				Tr::copy(_Ptr, _S, _N);
+				fn_006dbff0(_N);
+			}
+			return (*this);
+		}
+		basic_string& _AssignCopyEos(const C* _S, unsigned int _N)
+		{
+			if (fn_005da180(_N, true))
+			{
+				Tr::copy(_Ptr, _S, _N);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+#endif
 		basic_string& assign(unsigned int _N, C _C)
 		{
 			if (_N == (unsigned int)-1)
@@ -362,14 +467,19 @@ namespace std
 			return (_Ptr[_P0]);
 		}
 		void fn_006dc010();
+#ifdef FN_005DA180_STRING_FN_006EF000	// MATCH-ONLY: public, as 0x006dbff0 is claimed
+		void fn_006dbff0(unsigned int _N);
+#endif
 	private:
 		static const C* _Nullstr() { return ((const C*)&g_007b4be4); }
 		void _Tidy(bool _Built);
 		void fn_005da242(unsigned int _N);
+#ifndef FN_005DA180_STRING_FN_006EF000
 	public:
 		// HYPOTHESIS: _Eos, which 0x006ee2e0 calls out of line; public as at its claim.
 		void fn_006dbff0(unsigned int _N);
 	private:
+#endif
 		void _Freeze()
 		{
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)

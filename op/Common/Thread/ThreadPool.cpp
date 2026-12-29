@@ -590,6 +590,8 @@ int32u tThreadPool::GetMaxThreads() const
 	return fMaxThreadCount;
 }
 
+// HYPOTHESIS: *begin() for front() gives the original's size, order and loop body, but a lower score:
+// startTime then takes edi, where the original keeps the optex and leaves startTime on the stack.
 // FUNCTION: STARFLEETOP 0x006f41e0
 void tThreadPool::Heartbeat()
 {
@@ -632,11 +634,9 @@ void tThreadPool::EmptyWorkQue( bool doWork )
 
 	while( !fUnknown00.empty() )
 	{
-		tWork work = fUnknown00.front();
+		tWork work = *fUnknown00.begin();
 		fUnknown00.pop_front();
-		// MATCH-ONLY: the original tests the flag against zero; a plain test here duplicates the
-		// lock's release at every exit, while this form keeps the original's single exit.
-		if( doWork == true )
+		if( doWork )
 		{
 			work.fpObject->Callback( work.fArgument );
 		}

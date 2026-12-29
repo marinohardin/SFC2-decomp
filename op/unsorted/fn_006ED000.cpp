@@ -4,6 +4,10 @@
 // Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
+#define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
+#define FN_005DA180_STRING_DEFAULT_CONSTRUCTOR	// MATCH-ONLY: for 0x006ed510
+#define FN_005DA180_STRING_FN_006ED000	// MATCH-ONLY: the string's assign as 0x006ed560 expands it
+#include <string.h>
 #include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006ed560_object.h"
 #include "unsorted/fn_006eaa00_object.h"
@@ -157,6 +161,82 @@ WONAPI::BigInteger WONAPI::BigInteger::fn_006ed480( const BigInteger& other, con
 fn_006ed560_object::fn_006ed560_object()
 {
 	m_0x10b0 = 0;
+}
+
+// The cipher's initial round keys and substitution tables.
+extern const unsigned long g_007b9fb0[18];
+extern const unsigned long g_007b9ff8[4][256];
+
+// Sets the key, 5 to 56 bytes: makes the round keys and the four tables from it and keeps a copy.
+// FUNCTION: STARFLEETOP 0x006ed560
+bool fn_006ed560_object::fn_006ed560(const unsigned char *data, int size)
+{
+	unsigned long block[2] = { 0, 0 };
+	unsigned long* tables[4] = { m_0x0000, m_0x0400, m_0x0800, m_0x0c00 };
+	int i, j;
+
+	if ( size < 5 || size > 56 )
+	{
+		m_0x10b0 = false;
+		return false;
+	}
+
+	memcpy( m_0x1000, g_007b9fb0, sizeof( m_0x1000 ) );
+	const unsigned long* table = g_007b9ff8[0];
+	for ( i = 0; i < 4; i++ )
+	{
+		memcpy( tables[i], table, sizeof( g_007b9ff8[0] ) );
+		table += 256;
+	}
+
+	int pos = 0;
+	unsigned long word = 0;
+	for ( i = 0; i < 18; i++ )
+	{
+		for ( j = 0; j < 4; j++ )
+		{
+			pos %= size;
+			word = ( word << 8 ) | data[pos];
+			pos++;
+		}
+		m_0x1000[i] ^= word;
+	}
+
+	fn_006ed860( block, 0, m_0x1000, 0 );
+	for ( i = 0; i < 16; i += 2 )
+		fn_006ed860( m_0x1000, i, m_0x1000, i + 2 );
+
+	m_0x1068 = m_0x1000[0];
+	m_0x106c = m_0x1000[1];
+	m_0x1070 = m_0x1000[2];
+	m_0x1074 = m_0x1000[3];
+	m_0x1078 = m_0x1000[4];
+	m_0x107c = m_0x1000[5];
+	m_0x1080 = m_0x1000[6];
+	m_0x1084 = m_0x1000[7];
+	m_0x1088 = m_0x1000[8];
+	m_0x108c = m_0x1000[9];
+	m_0x1090 = m_0x1000[10];
+	m_0x1094 = m_0x1000[11];
+	m_0x1098 = m_0x1000[12];
+	m_0x109c = m_0x1000[13];
+	m_0x10a0 = m_0x1000[14];
+	m_0x10a4 = m_0x1000[15];
+	m_0x10a8 = m_0x1000[16];
+	m_0x10ac = m_0x1000[17];
+
+	fn_006ed860( m_0x1000, 16, m_0x0000, 0 );
+	for ( i = 0; i < 4; i++ )
+	{
+		for ( j = 0; j < 254; j += 2 )
+			fn_006ed860( tables[i], j, tables[i], j + 2 );
+		if ( i < 3 )
+			fn_006ed860( tables[i], 254, tables[i + 1], 0 );
+	}
+
+	m_0x10b0 = true;
+	m1058._AssignGrow( (const char*)data, size );
+	return true;
 }
 
 // Encrypts two words of a block cipher: sixteen rounds over the round keys and the four tables.

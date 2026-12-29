@@ -138,11 +138,15 @@ public:
 
 	// HYPOTHESIS: the factory builds 0x3c bytes at +0x60 with one constructor (0x0068a440), so
 	// these four are probably one member of a class not declared yet.
+#ifdef tStaticTextAsset_constructor	// MATCH-ONLY: only the asset factory (0x00676a30) expands the constructor
+	fn_0068a440_Object field_60;
+#else
 	tString field_60;	// HYPOTHESIS: the text
 	unsigned int field_88;	// HYPOTHESIS: the font: size in the low byte, style in the high byte
 	unsigned int field_8C;	// HYPOTHESIS: a colour
 	unsigned int field_90;	// HYPOTHESIS: a second colour
 	unsigned char field_94[ 0x9c - 0x94 ];
+#endif
 };
 
 class tGenericRectAsset : public tBoundAsset

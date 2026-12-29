@@ -103,6 +103,7 @@ void fn_006951e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 // HYPOTHESIS: not exact (97.9%): the original doubles the width (shl ebp, 1) before the memmove loop's
 // first test, and this doubles it after. Tried: right <<= 1 before the loop spills the width; a width
 // of its own (or in another variable) puts the shl right but swaps ebx and ebp; a size local gives lea.
+// A width worked out in each case gives case 0 exactly, but case 1 then has its width in edx, not ebp.
 // FUNCTION: STARFLEETOP 0x00695400
 void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
@@ -153,11 +154,12 @@ void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 
 // Draws a 16-bit image of runs, blended by the image's opacity (field_0c, 0 to 255). The rows' offsets
 // come first, then the runs: a count, with 0x4000 for one repeated pixel and 0x8000 for a gap.
-// HYPOTHESIS: not exact (94%): in the last loop, which blends a run of different pixels, the original
-// loads the opacity through cx, then the source pixel, then the old one; this loads the opacity
-// through si and the old pixel first. The rest of the function is the same.
-// Tried, no better: the pixels read directly in each term (89.7%, or 93.6% with dst++ first), the sums'
-// operands swapped, either share in locals or added with +=, src declared before dst.
+// HYPOTHESIS: not exact (99.3%): in the last loop, which blends a run of different pixels, the original
+// stores the pixel and then counts down (dec eax), and this does the reverse. The rest is the same.
+// The other share must be an int that holds an unsigned short: as an unsigned short it is widened in
+// each term, and the old pixel is then worked out first. With dst++ after the store (or *dst++ = ) the
+// store comes first as in the original, but left is reloaded at the end of the runs' loop, not at its
+// start (98.5%); src declared before dst, i + count > right and the memcpy's forms do not change that.
 // FUNCTION: STARFLEETOP 0x00695510
 void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
@@ -238,12 +240,10 @@ void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 						{
 							dst++;
 							short alpha = image->field_0c;
-							unsigned short rest = 255 - alpha;
-							unsigned int color = *src;
-							unsigned int old = dst[ -1 ];
-							dst[ -1 ] = ( ( (int)( ( color >> 10 ) & 0x1f ) * alpha >> 8 ) + ( (int)( ( old >> 10 ) & 0x1f ) * rest >> 8 ) ) << 10
-								| ( ( (int)( ( color >> 5 ) & 0x1f ) * alpha >> 8 ) + ( (int)( ( old >> 5 ) & 0x1f ) * rest >> 8 ) ) << 5
-								| ( ( (int)( color & 0x1f ) * alpha >> 8 ) + ( (int)( old & 0x1f ) * rest >> 8 ) );
+							int rest = (unsigned short)( 255 - alpha );
+							dst[ -1 ] = ( ( ( ( *src >> 10 ) & 0x1f ) * alpha >> 8 ) + ( ( ( dst[ -1 ] >> 10 ) & 0x1f ) * rest >> 8 ) ) << 10
+								| ( ( ( ( *src >> 5 ) & 0x1f ) * alpha >> 8 ) + ( ( ( dst[ -1 ] >> 5 ) & 0x1f ) * rest >> 8 ) ) << 5
+								| ( ( ( *src & 0x1f ) * alpha >> 8 ) + ( ( dst[ -1 ] & 0x1f ) * rest >> 8 ) );
 							src++;
 						}
 					}

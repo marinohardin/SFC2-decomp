@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/fn_0074d41f_Object.h"
 #include <vector>
 
 extern "C" int atexit(void (*func)(void));
@@ -28,6 +29,10 @@ void fn_0071e600_use( std::vector< unsigned char >* v, const unsigned char& valu
 	unsigned char* (std::vector< unsigned char >::*insert)( unsigned char*, const unsigned char& ) = &std::vector< unsigned char >::insert;
 	(v->*insert)( v->end(), value );
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb1; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071e7b0
+fn_0074d41f_Object g_00c7fdb1;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071e7d0 is not defined in a unit yet.
 void fn_0071e7d0();

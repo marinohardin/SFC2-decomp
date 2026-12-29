@@ -43,7 +43,7 @@ class fn_006ed560_object
 public:
     fn_006ed560_object();
     ~fn_006ed560_object();
-    bool fn_006ed560(const unsigned char *data, unsigned int size);
+    bool fn_006ed560(const unsigned char *data, int size);
     void fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex );
     // Encrypts one block of eight bytes.
     void fn_006ed940(const unsigned char *in, unsigned char *out);

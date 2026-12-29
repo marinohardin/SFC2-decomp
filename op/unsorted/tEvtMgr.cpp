@@ -21,6 +21,11 @@ public:
 	virtual ~fn_006933d0_object();
 };
 
+// The event manager.
+// FUNCTION: STARFLEETOP 0x006930f0
+// FUNCTION: STARFLEETOP 0x006930d0
+tEvtMgr g_00c69828;
+
 // FUNCTION: STARFLEETOP 0x00693120
 bool tEvtMgr::vfunction1()
 {

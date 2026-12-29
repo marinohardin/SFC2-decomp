@@ -1,7 +1,7 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/tStageBase.h"
 
-// The class is in unsorted/tFillObj.h; empty lines keep the line numbers.
+#include "unsorted/tMapDisplay__tMapFrame.h"
 #include "unsorted/tFillObj.h"
 #include <string.h>
 #include "unsorted/tEvtMgr.h"
@@ -99,11 +99,12 @@ struct fn_00693a00_Entry
 	tRect rect;
 };
 
-// HYPOTHESIS: two places differ: the original has a second copy of the last part call (vfunction14)
-// where the part is cached already, and takes off the top before the height for the flipped y.
+// Draws what lies in the dirty rectangles, or everything, and has the blit part show it.
+// The flag draw and the second read of the rectangle's top give the original's code.
 // FUNCTION: STARFLEETOP 0x00693a00
 void tStageBase::fn_00693a00( bool all )
 {
+	bool draw = true;
 	if ( field_47c )
 	{
 		all = true;
@@ -126,11 +127,12 @@ void tStageBase::fn_00693a00( bool all )
 		}
 	}
 	else if ( !all )
-		goto done;
+		draw = false;
 
+	if ( draw )
 	{
 		BindPart( tBltPart )->vfunction12();
-		char flip =BindPart( tBltPart )->get_field_0d();
+		char flip = BindPart( tBltPart )->get_field_0d();
 		if ( all )
 		{
 			const tRect &area = ( *(tSurface **)field_60 )->field_64;
@@ -146,7 +148,7 @@ void tStageBase::fn_00693a00( bool all )
 				int height = extent >= 0 ? extent : 0;
 				int y;
 				if ( flip )
-					y = stageHeight - top - height;
+					y = stageHeight - entry->rect.top - height;
 				else
 					y = top;
 				BindPart( tBltPart )->vfunction13(entry->rect.left, entry->rect.top, entry->rect.mWidth(), height, entry->rect.left, y );
@@ -154,7 +156,6 @@ void tStageBase::fn_00693a00( bool all )
 		}
 		BindPart( tBltPart )->vfunction14();
 	}
-done:
 	( (fn_006942d0_owner *)&m464 )->fn_006942d0();
 }
 
@@ -177,8 +178,8 @@ tObjBase *fn_00693ef0_Owner::fn_00693e90( tObjBase *obj )
 	return previous;
 }
 
-// HYPOTHESIS: only the four loads differ (movsx in the original, mov here): slot 9 (0x0067cc70) takes
-// int, not short. With int there and in its overrides 0x004c56b9 and 0x0068b860 this is exact.
+// MATCH-ONLY: slot 8 through the frame's declaration, whose parameters are ints, as in 0x0067d6a0:
+// the call sign-extends the four shorts, which tObjBase::vfunction9 as declared does not give.
 // FUNCTION: STARFLEETOP 0x00693ef0
 bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 {
@@ -187,7 +188,7 @@ bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 	{
 		obj->m60 = arg;
 		short *r = (short *)( m14 + 0x64 );
-		obj->vfunction9( (int)r[0], (int)r[1], (int)r[2], (int)r[3] );
+		( (tMapDisplay::tMapFrame *)(tObjBase *)obj )->vfunction9( r[0], r[1], r[2], r[3] );
 		fn_00693e90( obj );
 		return true;
 	}

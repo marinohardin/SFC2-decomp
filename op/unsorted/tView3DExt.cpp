@@ -283,44 +283,55 @@ void tView3DExt::mGetViewport(int *a, int *b, int *c, int *d)
 		*d = (int)field_0x760;
 }
 
-// HYPOTHESIS: an inlined helper with no address of its own; the name is descriptive. Written in
-// the caller, the compiler folds the 1/180 and the 0.5 that the original multiplies by in turn.
-static inline double DegreesToRadians(double degrees)
-{
-	return degrees * kPi / 180.0;
-}
-
-// HYPOTHESIS: every instruction is the original's, but six stores are scheduled elsewhere: the
-// original clears fIdentity first and writes row 3 and f3x4 in the last division's delay, where
-// this body writes them with the other constant cells, before the first multiplication.
+// MATCH-ONLY: every step is a float value of its own, in parentheses. The compiler schedules a long
+// block in pieces and counts the locals and the parentheses, though it emits nothing for them; with
+// fewer of them row 3 and f3x4 fall into the first piece and are written with the other constant
+// cells. How the original split the arithmetic is not known.
 // FUNCTION: STARFLEETOP 0x006aa0e0
 void tView3DExt::mCreatePerspective(tMatrix &m, float fov, float zNear, float zFar)
 {
-	double radians = DegreesToRadians(fov);
-	float top = tan(radians * 0.5) * zNear;
+	float radians = fov * kPi / 180.0;
+	float half = radians * 0.5;
+	float tangent = tan(half);
+	float top = tangent * zNear;
 	float bottom = -top;
-	float right = field_0x764 / field_0x768 * top;
+	float aspect = field_0x764 / field_0x768;
+	float right = aspect * top;
 	float left = -right;
 	float depth = zFar - zNear;
 	float width = right - left;
 	float height = top - bottom;
-	float twoNear = zNear + zNear;
-	m.mGetMtx4x4()[0][0] = twoNear / width;
-	m.mGetMtx4x4()[0][1] = 0.0f;
-	m.mGetMtx4x4()[0][2] = (left + right) / width;
-	m.mGetMtx4x4()[0][3] = 0.0f;
-	m.mGetMtx4x4()[1][0] = 0.0f;
-	m.mGetMtx4x4()[1][1] = twoNear / height;
-	m.mGetMtx4x4()[1][2] = (bottom + top) / height;
-	m.mGetMtx4x4()[1][3] = 0.0f;
-	m.mGetMtx4x4()[2][0] = 0.0f;
-	m.mGetMtx4x4()[2][1] = 0.0f;
-	m.mGetMtx4x4()[2][2] = -((zNear + zFar) / depth);
-	m.mGetMtx4x4()[2][3] = -((zNear * zFar + zNear * zFar) / depth);
-	m.mGetMtx4x4()[3][0] = 0.0f;
-	m.mGetMtx4x4()[3][1] = 0.0f;
-	m.mGetMtx4x4()[3][2] = -1.0f;
-	m.mGetMtx4x4()[3][3] = 0.0f;
+	tMtx4x4 &mtx = m.mGetMtx4x4();
+	float twoNear = (2.0f * zNear);
+	float scaleX = (twoNear / width);
+	mtx[0][0] = scaleX;
+	mtx[0][1] = 0.0f;
+	float sumX = (left + right);
+	float offsetX = (sumX / width);
+	mtx[0][2] = offsetX;
+	mtx[0][3] = 0.0f;
+	mtx[1][0] = 0.0f;
+	float scaleY = (twoNear / height);
+	mtx[1][1] = scaleY;
+	float sumY = (bottom + top);
+	float offsetY = (sumY / height);
+	mtx[1][2] = offsetY;
+	mtx[1][3] = 0.0f;
+	mtx[2][0] = 0.0f;
+	mtx[2][1] = 0.0f;
+	float sumZ = (zNear + zFar);
+	float ratioZ = (sumZ / depth);
+	float scaleZ = -ratioZ;
+	mtx[2][2] = scaleZ;
+	float product = (zNear * zFar);
+	float twoProduct = (2.0f * product);
+	float ratioW = (twoProduct / depth);
+	float offsetZ = -ratioW;
+	mtx[2][3] = offsetZ;
+	mtx[3][0] = 0.0f;
+	mtx[3][1] = 0.0f;
+	mtx[3][2] = -1.0f;
+	mtx[3][3] = 0.0f;
 	// HYPOTHESIS: the original clears tMatrix's f3x4 (+0x41) through an inline setter that
 	// Tiger/tvectormath.h does not declare.
 	((unsigned char *)&m)[0x41] = kFalse;
