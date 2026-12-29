@@ -17,6 +17,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -97,6 +98,15 @@ void fn_0073aa1e( int index, FILE* stream )
 		fn_0073b130( 28 + index );
 	else
 		EnterCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0073aa41
+void fn_0073aa41( FILE* stream )
+{
+	if ( stream >= &_iob[0] && stream <= &_iob[19] )
+		fn_0073b191( 28 + ( stream - _iob ) );
+	else
+		LeaveCriticalSection( (CRITICAL_SECTION*)( stream + 1 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0073aa70
