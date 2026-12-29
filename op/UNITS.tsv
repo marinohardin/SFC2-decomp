@@ -1550,11 +1550,8 @@ unsorted/nStoredProcedureArguments__tTurnRequest.cpp	0x0054f619	0x0054f705	5	cla
 unsorted/fn_0054F76C.cpp	0x0054f76c	0x0054f794	2	page	game-release	
 Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.cpp	0x0054f7dd	0x0054fa6d	10	assert-path	game-release	
 unsorted/fn_0054FAE2.cpp	0x0054fae2	0x0054fb4d	2	page	game-release	
-unsorted/nStoredProcedureArguments__tChooseMissionRequest__tMissionSelection.cpp	0x0054fbd9	0x0054fd15	6	class	game-release	
-unsorted/nStoredProcedureArguments__tChooseMissionRequest__tChooseMissionResponse.cpp	0x0054fd38	0x0054fe6f	6	class	game-release	
-unsorted/nStoredProcedureArguments__tChooseMissionRequest.cpp	0x0054fea7	0x0054ffa3	5	class	game-release	
-Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.cpp	0x0054ffe5	0x0054ffe5	1	assert-path	game-release	
-unsorted/fn_00550000.cpp	0x00550092	0x005503ac	9	page	game-release	
+Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.cpp	0x0054fbd9	0x0055021b	23	assert-path	game-release	
+unsorted/fn_00550000.cpp	0x0055028a	0x005503ac	4	page	game-release	
 unsorted/fn_005505F1.cpp	0x005505f1	0x005505f1	1	marker	game-release	
 unsorted/nStoredProcedureArguments__tClearMissionEvent.cpp	0x00550622	0x005506ac	4	class	game-release	
 unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.cpp	0x00550721	0x0055077d	4	class	game-release	

@@ -1,5 +1,5 @@
 // Unit:      unsorted/fn_00550000.cpp
-// Functions: 0x00550092 to 0x005503ac, 9 in op/UNITS.tsv
+// Functions: 0x00550092 to 0x005503ac; op/UNITS.tsv gives those before 0x0055028a to ChooseMissionRequest.cpp
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
