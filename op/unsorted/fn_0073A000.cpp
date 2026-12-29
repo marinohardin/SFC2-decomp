@@ -24,6 +24,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -221,6 +222,24 @@ void fn_0073aa70( int index, FILE* stream )
 long fn_0073aa93( tm* value )
 {
 	return fn_0073aaa1( value, 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073ac85
+int fn_0073ac85( char* buffer, unsigned int count, const char* format, ... )
+{
+	FILE stream;
+	stream._ptr = stream._base = buffer;
+	stream._flag = _IOSTRG | _IOWRT;
+	stream._cnt = count;
+	va_list args;
+	va_start( args, format );
+	int result = fn_0073d60c( &stream, format, args );
+	if ( --stream._cnt >= 0 )
+		*stream._ptr++ = 0;
+	else
+		fn_0073c1e1( 0, &stream );
+	va_end( args );
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0073af59
