@@ -4,10 +4,10 @@
 #include "Tiger/tgSound.h"
 #include "Tiger/tvectormath.h"
 extern tSay gSoundSay; static char gSoundFmtStr[32][256]; static long mNumberOfErrors; // gSoundSay HYPOTHESIS: defined in this unit, constructor arguments not recovered; gSoundFmtStr holds errors raised during the sound interrupt, printed later by PrintOutBufferedErrors; mNumberOfErrors HYPOTHESIS: long (compared signed with 32)
-// MATCH-ONLY: empty body; the compiler emits the profile member's destructor (a vtable reset) inline, and 0x00646550 is the scalar deleting form of this destructor
-// FUNCTION: STARFLEETOP 0x00646550
-// FUNCTION: STARFLEETOP 0x006461f0
-inline tChannelAttributes::~tChannelAttributes() {}
+// MATCH-ONLY: tgSound.h now defines ~tChannelAttributes; the lines are kept so line numbers stay.
+
+
+
 // FUNCTION: STARFLEETOP 0x00646240
 void t3DSoundProfile::mSet3DSoundOrientation(tPoint3* aPoint) { f3DSoundOrientation.x = aPoint->x; f3DSoundOrientation.y = aPoint->y; f3DSoundOrientation.z = aPoint->z; }
 // FUNCTION: STARFLEETOP 0x006462c0
@@ -80,9 +80,9 @@ unsigned char tSoundChannelFormat::mAreWeFixedVolume() { unsigned char fixedVolu
 unsigned char tSoundChannelFormat::mAreWeAGlobalSound() { unsigned char globalSound = (fSoundType & 0x400) > 0; return globalSound; }
 // FUNCTION: STARFLEETOP 0x00646650
 unsigned char tSoundChannelFormat::mDoWeRetainSelections() { unsigned char retain = (fSoundType & 0x800) > 0; return retain; }
-// FUNCTION: STARFLEETOP 0x00646b70
-// FUNCTION: STARFLEETOP 0x00646660
-tSoundChannel::~tSoundChannel() { mSetUpdateMode((eSoundChannelUpdateMode)5); mDone(); }
+// MATCH-ONLY: tgSound.h now defines ~tSoundChannel; the lines are kept so line numbers stay.
+
+
 // FUNCTION: STARFLEETOP 0x00646720
 tSoundCommandList* tSoundChannel::mGetAttachmentsList() { return &field_0xec; }
 // Unclaimed: the original returns eSoundChannelUpdateMode; declaring that moves a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands
@@ -512,10 +512,10 @@ t3DSoundProfile& t3DSoundProfile::operator=(t3DSoundProfile& other)
 
 // MATCH-ONLY: the original's mDump reports its lines as 378-382 through __LINE__; blank lines
 // stand in for the code that sat between operator= and mDump in the original.
-// FUNCTION: STARFLEETOP 0x0064bb10
-inline t3DSoundProfile::~t3DSoundProfile()
-{
-}
+// MATCH-ONLY: tgSound.h now defines ~t3DSoundProfile; the lines are kept so line numbers stay.
+
+
+
 
 
 
