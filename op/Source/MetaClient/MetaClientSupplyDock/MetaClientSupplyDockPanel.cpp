@@ -165,8 +165,8 @@ void tMetaClientSupplyDockPanel::fn_005f6364()
 			nDatabase::tID ship( field_144[i]->dc_GetShipID() );
 			field_144[i]->dc_GetTotalCostAndStores( &shipStores );
 			( (fn_005618de_vector&)ships ).push_back( (const fn_005618de_elem&)nDatabase::tID( field_144[i]->dc_GetShipID() ) );
-			( (fn_0055bfc1_map&)names ).fn_0055bfc1( ship ) = field_144[i]->dc_GetShipName();
-			( (fn_0055c039_map&)stores ).fn_0055c039( ship ).fn_004457b7( shipStores );
+			( (fn_0055bfc1_map&)names ).dc_GetOrInsertString( ship ) = field_144[i]->dc_GetShipName();
+			( (fn_0055c039_map&)stores ).dc_GetOrInsertStores( ship ).fn_004457b7( shipStores );
 		}
 		( (fn_005f58f4_object*)this )->fn_005f5953();
 

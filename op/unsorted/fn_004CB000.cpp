@@ -305,7 +305,7 @@ inline fn_004cb90a_tree::iterator fn_004cb4f8_find( fn_004cb90a_tree* tree, cons
 {
 	result = 0;
 	fn_004cb90a_tree::iterator it;
-	( (fn_004bf7d9_tree*) tree )->fn_004bf7d9( (fn_004bf7d9_tree::iterator&) it, key );
+	( (fn_004bf7d9_tree*) tree )->dc_FindKey( (fn_004bf7d9_tree::iterator&) it, key );
 	return it;
 }
 

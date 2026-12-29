@@ -12,12 +12,12 @@ class tValueBase;
 class fn_004bf6b9_owner
 {
 public:
-	tValueBase* fn_004bf65f( const char* name );
-	bool fn_004bf6b9( long arg1, long arg2 );
+	tValueBase* dc_FindValueByName( const char* name );
+	bool dc_SetStringValue( long arg1, long arg2 );
 	// HYPOTHESIS: both look a name up; 0x004bf774's callers use the object as a tMinMaxFloat.
 	tValueBase* fn_004bf6ea( long name );
-	bool fn_004bf74f( long arg1, float arg2 );
-	class tMinMaxFloat* fn_004bf774( long name );
+	bool dc_SetFloatValue( long arg1, float arg2 );
+	class tMinMaxFloat* dc_FindFloatValue( long name );
 	void fn_004caf1b( fn_004d3ef7_object* arg1 );
 	void fn_004caf40( fn_004d3ef7_object* arg1, long arg2 );
 	void fn_004cb0ab( fn_004d3ef7_object* arg1 );

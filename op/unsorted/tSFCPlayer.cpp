@@ -1096,7 +1096,7 @@ int tSFCPlayer::vfunction38()
 int tSFCPlayer::vfunction37(char *param_1)
 {
 	tShipSpecs specs;
-	bool found = g_008949a0.fn_0040a621(param_1, &specs);
+	bool found = g_008949a0.dc_FindShipSpecs(param_1, &specs);
 	if (found)
 		return specs.m_5dc;
 	return found;
@@ -1230,7 +1230,7 @@ void tSFCPlayer::vfunction69()
 void tSFCPlayer::vfunction70(char *param_1)
 {
 	tShipSpecs specs;
-	if (g_008949a0.fn_0040a621(param_1, &specs) && specs.m_0c != -2 && specs.m_0c < 0x12 && specs.m_10 != -1 && specs.m_10 < 0x18) {
+	if (g_008949a0.dc_FindShipSpecs(param_1, &specs) && specs.m_0c != -2 && specs.m_0c < 0x12 && specs.m_10 != -1 && specs.m_10 < 0x18) {
 		char *name = specs.m_14;
 		tListIterator_004cf9b3 inserted;
 		View(m_61a8[specs.m_0c][specs.m_10]).fn_004d1bcf(&inserted, View(m_61a8[specs.m_0c][specs.m_10]).begin(), &name);
@@ -1250,7 +1250,7 @@ inline bool tSFCPlayer::fn_004d0f61_inline(char *name, int ihull, int iclass)
 bool tSFCPlayer::vfunction71(char *param_1)
 {
 	tShipSpecs specs;
-	bool bFound = g_008949a0.fn_0040a621(param_1, &specs);
+	bool bFound = g_008949a0.dc_FindShipSpecs(param_1, &specs);
 	bool bResult = false;
 	if (bFound && specs.m_0c != -2 && specs.m_0c < 0x12 && specs.m_10 != -1 && specs.m_10 < 0x18) {
 		if (fn_004d0f61_inline(specs.m_14, specs.m_0c, specs.m_10))

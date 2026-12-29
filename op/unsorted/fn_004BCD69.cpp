@@ -65,7 +65,7 @@ void fn_004bcf06_owner::fn_004bce26()
 		int race = m_00.m18.field_00 - 1;
 		int hull = m_2c.m18.field_00 - 1;
 		char *buffer = new char[0x1000];
-		int count = g_008949a0.fn_0040a6cd( race, hull, buffer, 0x80, 0x20 );
+		int count = g_008949a0.dc_GetNamesOfMatchingSpecs( race, hull, buffer, 0x80, 0x20 );
 		for ( int i = 0; i < count; i++ )
 		{
 			text = buffer + i * 0x20;

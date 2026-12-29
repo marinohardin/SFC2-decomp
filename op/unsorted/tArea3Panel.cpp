@@ -205,7 +205,7 @@ tCommunicationsPanel::tCommunicationsPanel()
 		if (officer)
 		{
 			page = officer->field_184;
-			officer->fn_0043b1eb(g_0084c5b8, g_0084c5b9, g_0084c5ba, g_0084c5bb);
+			officer->dc_SetMessageFilter(g_0084c5b8, g_0084c5b9, g_0084c5ba, g_0084c5bb);
 		}
 	}
 	m_psz04 = g_0084c5bc[page];

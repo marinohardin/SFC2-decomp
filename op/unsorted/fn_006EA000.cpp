@@ -161,7 +161,7 @@ private:
 class fn_006f1d30_object
 {
 public:
-	void fn_006f1d30( fn_006eaa30_string& bytes );
+	void dc_FillWithDigestBytes( fn_006eaa30_string& bytes );
 };
 
 #include "unsorted/fn_006eaa00_object.h"
@@ -201,7 +201,7 @@ fn_006eaa30_string fn_006eaa30( int bits, fn_006f1d30_object* source )
 	fn_006eaa30_string bytes( count, 0 );
 	if( count > 0 )
 	{
-		source->fn_006f1d30( bytes );
+		source->dc_FillWithDigestBytes( bytes );
 		int extra = count * 8 - bits;
 		bytes[0] &= ( 1 << ( 8 - extra ) ) - 1;
 	}

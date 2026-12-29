@@ -12,7 +12,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include <vector>
 
-void fn_0055ece2(tNotify* _P, const tNotify& _V);
+void dc_ConstructNotify(tNotify* _P, const tNotify& _V);
 
 // HYPOTHESIS: the container is a std::vector<tNotify>; this is its layout.
 struct fn_0055eb16_layout
@@ -29,7 +29,7 @@ struct fn_0055eb16_layout
 inline tNotify* fn_0055eb16_ucopy( const tNotify* _F, const tNotify* _L, tNotify* _P )
 {
 	for( ; _F != _L; ++_P, ++_F )
-		fn_0055ece2( _P, *_F );
+		dc_ConstructNotify( _P, *_F );
 	return _P;
 }
 
@@ -46,7 +46,7 @@ fn_0055eb81_Member::fn_0055eb81_Member( const fn_0055eb81_Member& other )
 
 // HYPOTHESIS: the library vector's destructor for tNotify, under the name the tree calls it by.
 // FUNCTION: STARFLEETOP 0x0055eb81
-void __fastcall fn_0055eb81( void* object )
+void __fastcall dc_DestroyNotifies( void* object )
 {
 	fn_0055eb16_layout* vec = (fn_0055eb16_layout*)object;
 	tNotify* last = vec->last;
@@ -61,7 +61,7 @@ void __fastcall fn_0055eb81( void* object )
 // HYPOTHESIS: the stream output of the member at +0x10 of tGetNotifiesResponse, the library
 // vector's operator<< for tNotify under the name the tree calls it by.
 // FUNCTION: STARFLEETOP 0x0055ebb9
-nDataStore::tOutput& fn_0055ebb9( nDataStore::tOutput& output, const fn_0055eb81_Member& member )
+nDataStore::tOutput& dc_WriteNotifies( nDataStore::tOutput& output, const fn_0055eb81_Member& member )
 {
 	const std::vector< tNotify >& value = *(const std::vector< tNotify >*)&member;
 
@@ -83,9 +83,9 @@ nDataStore::tOutput& fn_0055ebb9( nDataStore::tOutput& output, const fn_0055eb81
 class fn_0055eec6_vector
 {
 public:
-	void fn_0055eec6( tNotify* pos, unsigned int m, const tNotify& x );
-	void fn_0055ed77( unsigned int n );
-	tNotify* fn_0055ee63( tNotify* first, tNotify* last );
+	void dc_InsertNotifies( tNotify* pos, unsigned int m, const tNotify& x );
+	void dc_ReserveNotifies( unsigned int n );
+	tNotify* dc_EraseNotifies( tNotify* first, tNotify* last );
 
 	char		pad00[0x4];
 	tNotify*	first;
@@ -95,14 +95,14 @@ public:
 	// MATCH-ONLY: the library vector's clear, inlined by 0x0055ec2e.
 	tNotify* begin() { return first; }
 	tNotify* end() { return last; }
-	void clear() { fn_0055ee63( begin(), end() ); }
+	void clear() { dc_EraseNotifies( begin(), end() ); }
 
 	// MATCH-ONLY: the library vector's members that reserve inlines.
 	unsigned int capacity() const { return first == 0 ? 0 : limit - first; }
 	unsigned int size() const { return first == 0 ? 0 : last - first; }
 	tNotify* _Ucopy( const tNotify* _F, const tNotify* _L, tNotify* _P )
 		{for( ; _F != _L; ++_P, ++_F )
-			fn_0055ece2( _P, *_F );
+			dc_ConstructNotify( _P, *_F );
 		return _P; }
 	void _Destroy( tNotify* _F, tNotify* _L )
 		{for( ; _F != _L; ++_F )
@@ -113,8 +113,8 @@ public:
 class fn_0055ee52_owner
 {
 public:
-	int fn_0055ee52(int a1);
-	int fn_0055eec6(int, int, int);
+	int dc_AppendNotify(int a1);
+	int dc_InsertNotifies(int, int, int);
 
 	char	pad00[0x8];
 	int	m_8;
@@ -122,20 +122,20 @@ public:
 
 // HYPOTHESIS: the stream input of the same member, the library vector's operator>> for tNotify.
 // FUNCTION: STARFLEETOP 0x0055ec2e
-nDataStore::tInput& fn_0055ec2e( nDataStore::tInput& input, fn_0055eb81_Member& member )
+nDataStore::tInput& dc_ReadNotifies( nDataStore::tInput& input, fn_0055eb81_Member& member )
 {
 	((fn_0055eec6_vector*)&member)->clear();
 
 	int32u size = 0;
 	input.Read( (byte*)&size, sizeof( size ) );
 
-	((fn_0055eec6_vector*)&member)->fn_0055ed77( size );
+	((fn_0055eec6_vector*)&member)->dc_ReserveNotifies( size );
 
 	for( int i = 0; i < size; i++ )
 	{
 		tNotify type;
 		input >> type;
-		((fn_0055ee52_owner*)&member)->fn_0055ee52( (int)&type );
+		((fn_0055ee52_owner*)&member)->dc_AppendNotify( (int)&type );
 	}
 
 	return input;
@@ -143,7 +143,7 @@ nDataStore::tInput& fn_0055ec2e( nDataStore::tInput& input, fn_0055eb81_Member& 
 
 // HYPOTHESIS: the library's _Construct for a tNotify element.
 // FUNCTION: STARFLEETOP 0x0055ece2
-void fn_0055ece2(tNotify* _P, const tNotify& _V)
+void dc_ConstructNotify(tNotify* _P, const tNotify& _V)
 {
 	new ((void*)_P) tNotify(_V);
 }
@@ -153,7 +153,7 @@ void fn_0055ece2(tNotify* _P, const tNotify& _V)
 
 // HYPOTHESIS: the library's vector::reserve for tNotify.
 // FUNCTION: STARFLEETOP 0x0055ed77
-void fn_0055eec6_vector::fn_0055ed77( unsigned int _N )
+void fn_0055eec6_vector::dc_ReserveNotifies( unsigned int _N )
 {
 	if( capacity() < _N )
 	{
@@ -168,14 +168,14 @@ void fn_0055eec6_vector::fn_0055ed77( unsigned int _N )
 }
 
 // FUNCTION: STARFLEETOP 0x0055ee52
-int fn_0055ee52_owner::fn_0055ee52(int a1)
+int fn_0055ee52_owner::dc_AppendNotify(int a1)
 {
-	return fn_0055eec6(m_8, 1, a1);
+	return dc_InsertNotifies(m_8, 1, a1);
 }
 
 inline void fn_00571e33_construct( tNotify* p, const tNotify& v )
 {
-	fn_0055ece2( p, v );
+	dc_ConstructNotify( p, v );
 }
 
 // HYPOTHESIS: 0x0055f15e is tNotify's copy assignment (unsorted/fn_0055F000.cpp).
@@ -196,7 +196,7 @@ inline tNotify* fn_0055ee63_copy( const tNotify* _F, const tNotify* _L, tNotify*
 
 // HYPOTHESIS: the library's vector::erase( first, last ) for tNotify.
 // FUNCTION: STARFLEETOP 0x0055ee63
-tNotify* fn_0055eec6_vector::fn_0055ee63( tNotify* _F, tNotify* _L )
+tNotify* fn_0055eec6_vector::dc_EraseNotifies( tNotify* _F, tNotify* _L )
 {
 	tNotify* _S = fn_0055ee63_copy( _L, last, _F );
 	_Destroy( _S, last );
@@ -205,7 +205,7 @@ tNotify* fn_0055eec6_vector::fn_0055ee63( tNotify* _F, tNotify* _L )
 }
 
 // FUNCTION: STARFLEETOP 0x0055eec6
-void fn_0055eec6_vector::fn_0055eec6( tNotify* pos, unsigned int m, const tNotify& x )
+void fn_0055eec6_vector::dc_InsertNotifies( tNotify* pos, unsigned int m, const tNotify& x )
 {
 	FN_00571E33_INSERT_BODY( tNotify, first, last, limit, size(), pos, m, x )
 }

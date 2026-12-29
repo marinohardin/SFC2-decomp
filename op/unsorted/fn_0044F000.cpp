@@ -197,13 +197,13 @@ void tShuttleBaySystem::fn_0044f559(int param_1, int param_2, int param_3)
 			// MATCH-ONLY: the look-up is written in both branches and leaves by a goto; the compiler
 			// merges the two, and only then does it keep `this' on the stack and param_1 in edi, and
 			// save ebx and edi after the test of the ship, as the original does.
-			if (!g_008949a0.fn_0040a621(type, &specs))
+			if (!g_008949a0.dc_FindShipSpecs(type, &specs))
 				goto done;
 		}
 		else
 		{
 			sprintf(type, "%c-SH", letter);
-			if (!g_008949a0.fn_0040a621(type, &specs))
+			if (!g_008949a0.dc_FindShipSpecs(type, &specs))
 				goto done;
 		}
 		{

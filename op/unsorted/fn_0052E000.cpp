@@ -617,7 +617,7 @@ void __stdcall fn_0052ea12(fn_0052ea12_arg *a1)
 		name = found.c_str();
 	}
 	tShipSpecs specs;
-	if (!g_008949a0.fn_0040a621(name, &specs)) {
+	if (!g_008949a0.dc_FindShipSpecs(name, &specs)) {
 		a1->m_58 = -1;
 		return;
 	}

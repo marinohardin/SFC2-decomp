@@ -58,7 +58,7 @@ nSwitch::tAddress::tStatusChangeInfo::tStatusChangeInfo() :
 }
 
 class fn_007134c0_Object;
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 namespace nSwitch
 {
@@ -67,7 +67,7 @@ namespace nSwitch
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // FUNCTION: STARFLEETOP 0x00716a30
 tAddress::tAddress() :
-	field_14( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	field_14( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() ),
 	field_28( -2 ),
 	field_2c( -1 ),
 	fTempAddress( false ),

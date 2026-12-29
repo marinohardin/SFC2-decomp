@@ -99,25 +99,25 @@ public:
 	// of field_3b8 to another; param_2 is the object the block belongs to.
 	char fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	// HYPOTHESIS: reads a table's blocks of links, each below a row that names its object.
-	char fn_0050d40c( ParseTabData *param_1 );
+	char dc_ReadLinks( ParseTabData *table );
 	// HYPOTHESIS: loads the music from a zip and its table; zero when a step failed.
-	char fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
+	char dc_LoadMusic( tSndMgr_Miles *soundManager, const char *zipName, const char *tableName );
 	// HYPOTHESIS: asks for a music track by number; sets *param_2 when it starts at once.
 	void fn_0050d5ec( unsigned short param_1, char *param_2 );
 	// HYPOTHESIS: the current track's playback rate, sample format, type flags and ADPCM block size.
-	void fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 );
+	void dc_GetMusicFormat( long *rate, long *type, unsigned long *flags, unsigned long *blockSize );
 	// HYPOTHESIS: whether an element has both its values; it asserts the index is 0 or 1.
 	long fn_0050d91b( long param_1 );
 	// HYPOTHESIS: stops the music; vfunction22 then clears the two fields after it.
-	void fn_0050d95c( char param_1 );
+	void dc_StopMusic( char param_1 );
 	// HYPOTHESIS: the next name an element plays, or 0 at the end.
-	const char *fn_0050dbd4( long param_1 );
+	const char *dc_GetNextMusicName( long element );
 	// HYPOTHESIS: opens the named music file for an element; zero when it is not a wave file.
 	char fn_0050d9b9( const char *param_1, unsigned short param_2 );
 	// HYPOTHESIS: a value of the playing music, read by vfunction23.
 	long fn_0050d7d8();
 	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
-	char fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 );
+	char dc_ReadMusicData( void *buffer, unsigned long size, unsigned long *length, long element );
 
 	// HYPOTHESIS: the layout from the constructor (0x0050cab5) and the members above.
 	// HYPOTHESIS: volatile where the original stores a constant with a plain mov, as these are
@@ -184,16 +184,16 @@ struct fn_0050eea7_sample
 	// HYPOTHESIS: the size is volatile, as field_8.
 	volatile unsigned long field_18;
 	long field_1c;
-	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (fn_0050ffb1).
+	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (dc_FillSampleBuffer).
 	void *field_20[2];
 	volatile unsigned long field_28;
-	// HYPOTHESIS: volatile, as fn_0050fc69 rereads it after its store.
+	// HYPOTHESIS: volatile, as dc_ReadWaveHeader rereads it after its store.
 	volatile unsigned long field_2c;
-	// HYPOTHESIS: the data chunk's size twice and its file position (fn_0050fc69).
+	// HYPOTHESIS: the data chunk's size twice and its file position (dc_ReadWaveHeader).
 	// HYPOTHESIS: signed (vfunction37 tests it with jle) and volatile, shared with the
 	// callback thread (vfunction37 reads it only after forming the channel's address).
 	volatile long field_30;
-	// HYPOTHESIS: the loop length and start, and the playing flag, are volatile: fn_0050ffb1
+	// HYPOTHESIS: the loop length and start, and the playing flag, are volatile: dc_FillSampleBuffer
 	// rereads them and stores the flag with a plain mov.
 	volatile unsigned long field_34;
 	volatile unsigned long field_38;
@@ -212,21 +212,21 @@ struct fn_0050eea7_sample
 	volatile char field_56;
 	volatile char field_57;
 	// HYPOTHESIS: a fade length in milliseconds, a counter and its start time (vfunction22).
-	// HYPOTHESIS: the length is unsigned (fn_0050ffb1 compares and divides by it unsigned).
+	// HYPOTHESIS: the length is unsigned (dc_FillSampleBuffer compares and divides by it unsigned).
 	volatile unsigned long field_58;
 	volatile long field_5c;
 	volatile long field_60;
-	// HYPOTHESIS: the channel's priority; fn_0050fb3e compares it unsigned and rereads it.
+	// HYPOTHESIS: the channel's priority; dc_FindGroupSampleToReplace compares it unsigned and rereads it.
 	volatile unsigned long field_64;
 	char field_68;
 	char pad_69[0x3];
 	// HYPOTHESIS: volume (0..127), pan (64 centred) and a start offset.
 	long field_6c;
 	long field_70;
-	// HYPOTHESIS: a playback rate overriding the file's; volatile, as fn_0050fc69 rereads it.
+	// HYPOTHESIS: a playback rate overriding the file's; volatile, as dc_ReadWaveHeader rereads it.
 	volatile long field_74;
 	char field_78;
-	// HYPOTHESIS: set when the channel's data is IMA ADPCM; volatile, as fn_0050fc69 rereads it.
+	// HYPOTHESIS: set when the channel's data is IMA ADPCM; volatile, as dc_ReadWaveHeader rereads it.
 	volatile char field_79;
 	char pad_7a[0x2];
 };
@@ -281,18 +281,18 @@ public:
 	virtual void vfunction37( long param_1 );
 
 	// HYPOTHESIS: maps a sound id to its channel index in place; returns whether it found one.
-	char fn_0050fc33( long *param_1 );
+	char dc_FindSampleByHandle( long *handle );
 	// HYPOTHESIS: helpers of vfunction29: a volume for a group and an entity id, a pan for a
 	// group, a group's channel count, and two channel searches returning -1 when none is free.
-	long fn_0050f9ea( long param_1, long param_2 );
+	long dc_GetVolumeByDistance( long entity1, long entity2 );
 	long fn_0050fa3c( long param_1 );
-	unsigned long fn_0050fb04( long param_1 );
-	long fn_0050fb3e( unsigned long param_1, long param_2 );
-	long fn_0050fba4( long param_1, char *param_2 );
+	unsigned long dc_CountGroupSamples( long group );
+	long dc_FindGroupSampleToReplace( unsigned long priority, long group );
+	long dc_FindSampleForPriority( long priority, char *replaces );
 	// HYPOTHESIS: reads a channel's wave header from its file and sets up the Miles sample.
-	char fn_0050fc69( long param_1, long param_2 );
+	char dc_ReadWaveHeader( long sample, long bytesLeft );
 	// HYPOTHESIS: refills a streaming channel's next Miles buffer; returns whether it still plays.
-	char fn_0050ffb1( long param_1 );
+	char dc_FillSampleBuffer( long sample );
 	// HYPOTHESIS: a member function (ret 4) that vfunction30 calls with a channel's index.
 	void fn_00510470( unsigned long param_1 );
 

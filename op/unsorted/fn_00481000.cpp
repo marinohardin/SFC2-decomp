@@ -114,11 +114,11 @@ bool __stdcall fn_00481a1c( int a, int b )
 {
 	bool found = false;
 	char (*names)[0x20] = new char[0x80][0x20];
-	int count = g_008949a0.fn_0040a6cd( a, b, names[0], 0x80, 0x20 );
+	int count = g_008949a0.dc_GetNamesOfMatchingSpecs( a, b, names[0], 0x80, 0x20 );
 	while (count--)
 	{
 		tShipSpecs specs;
-		bool exists = g_008949a0.fn_0040a621( names[count], &specs );
+		bool exists = g_008949a0.dc_FindShipSpecs( names[count], &specs );
 		if (!exists)
 			continue;
 		long value = specs.m_5e0;
@@ -189,7 +189,7 @@ char fn_0048270f_object::fn_00481c1d( void *entry )
 {
 	bool allowed = false;
 	tShipSpecs specs;
-	bool found = g_008949a0.fn_0040a621( (const char *)entry, &specs );
+	bool found = g_008949a0.dc_FindShipSpecs( (const char *)entry, &specs );
 	if ( found )
 	{
 		long level = specs.m_5e0;

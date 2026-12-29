@@ -63,7 +63,7 @@ void fn_0045c2be_owner::fn_0045c2be(const fn_0053434b_object *aShip)
 		return;
 
 	tShipSpecs specs;
-	bool known = g_008949a0.fn_0040a621(aShip->field_00, &specs);
+	bool known = g_008949a0.dc_FindShipSpecs(aShip->field_00, &specs);
 	if (!known)
 		return;
 

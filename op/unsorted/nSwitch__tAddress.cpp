@@ -17,7 +17,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 
 class fn_007134c0_Object;	// the type 0x007134c0 is claimed with
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 namespace nSwitch
 {
@@ -37,7 +37,7 @@ void* tAddress::scalar_deleting_destructor(unsigned char flags)
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // FUNCTION: STARFLEETOP 0x00716be0
 tAddress::tAddress( long param_1, int32u param_2, bool param_3 ) :
-	field_14( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	field_14( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() ),
 	field_28( param_1 ),
 	field_2c( param_2 ),
 	fTempAddress( param_3 ),
@@ -47,7 +47,7 @@ tAddress::tAddress( long param_1, int32u param_2, bool param_3 ) :
 
 // FUNCTION: STARFLEETOP 0x00716d70
 tAddress::tAddress( const tAddress& copy ) :
-	field_14( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	field_14( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() ),
 	fTempAddress( false ),
 	field_34( NULL )
 {

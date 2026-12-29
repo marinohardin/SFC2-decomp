@@ -283,7 +283,7 @@ void fn_004587a5_Object::fn_0045a9c4( const char *aClassName, int aID, int aTeam
 	if (aClassName)
 	{
 		tShipSpecs specs;
-		bool known = g_008949a0.fn_0040a621(aClassName, &specs);
+		bool known = g_008949a0.dc_FindShipSpecs(aClassName, &specs);
 		if (known)
 		{
 			tNetMsg_kCreateShipFromSpec msg;

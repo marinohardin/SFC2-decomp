@@ -159,7 +159,7 @@ public:
 // Tiger/tStrManagerPart.h.
 
 tThreadState *fn_005d4c97();
-fn_007134c0_Object *fn_007134c0();
+fn_007134c0_Object *dc_GetSwitchThreadState();
 #include "unsorted/fn_006997b0.h"
 void fn_0040cdb8();
 void fn_0040b14a();
@@ -413,7 +413,7 @@ bool tSfcApp3d::vfunction21(tApplication *param_1)
 {
 	tThreadPool::Instance()->SetMaxThreads(1);
 	tThreadState::SetCurThreadState(fn_005d4c97());
-	fn_007134c0()->vfunction2(0);
+	dc_GetSwitchThreadState()->vfunction2(0);
 	if (!tOSVersion::Instance()->Init()) {
 		return false;
 	}

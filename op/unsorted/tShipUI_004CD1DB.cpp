@@ -54,9 +54,9 @@ void tShipUI::fn_004cd1db( int a, int b, int c, int d )
 	m_1014 = d;
 	m_1024 = c;
 	m_100c = 0;
-	m_1010 = g_008949a0.fn_0040a6cd( a, b, (char *)m_0c, 0x80, 0x20 );
+	m_1010 = g_008949a0.dc_GetNamesOfMatchingSpecs( a, b, (char *)m_0c, 0x80, 0x20 );
 	if( m_1010 == 0 )
-		m_1010 = g_008949a0.fn_0040a6cd( 0, b, (char *)m_0c, 0x80, 0x20 );
+		m_1010 = g_008949a0.dc_GetNamesOfMatchingSpecs( 0, b, (char *)m_0c, 0x80, 0x20 );
 	if( m_1014 || m_1024 )
 	{
 		fn_004cd323();
@@ -116,7 +116,7 @@ void tShipUI::fn_004cd323()
 
 		tShipSpecs specs;
 		char name[52];
-		g_008949a0.fn_0040a621( m_0c[m_100c].m_pad, &specs );
+		g_008949a0.dc_FindShipSpecs( m_0c[m_100c].m_pad, &specs );
 		fn_004d3609( (fn_004d3609_record *)&specs, (long)"HULL_", (long)name );
 		if( m_1100 )
 			fn_007364d0( name, "_VL" );
@@ -158,9 +158,9 @@ void tShipUI::fn_004cd48a( int a )
 		char name[52];
 		bool found;
 		if( a == 0 )
-			found = g_008949a0.fn_0040a621( m_0c[m_100c].m_pad, &specs );
+			found = g_008949a0.dc_FindShipSpecs( m_0c[m_100c].m_pad, &specs );
 		else
-			found = g_008949a0.fn_0040a621( (const char *)a, &specs );
+			found = g_008949a0.dc_FindShipSpecs( (const char *)a, &specs );
 		fn_004d3609( (fn_004d3609_record *)&specs, (long)"WEAPONS_", (long)name );
 		if( m_1100 )
 			fn_007364d0( name, "_VL" );
@@ -246,7 +246,7 @@ void tShipUI::fn_004cd739()
 	if( m_1100 )
 	{
 		tShipSpecs specs;
-		if( !g_008949a0.fn_0040a621( m_0c[m_100c].m_pad, &specs ) )
+		if( !g_008949a0.dc_FindShipSpecs( m_0c[m_100c].m_pad, &specs ) )
 			return;
 
 		tString text;

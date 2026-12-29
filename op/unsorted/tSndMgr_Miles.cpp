@@ -41,8 +41,8 @@ extern long g_00918108;
 // HYPOTHESIS: a free function called before AIL_startup; its role is not known.
 int fn_006f3870();
 
-// HYPOTHESIS: skips a number of bytes in a file (fn_0050fc69 passes over wave chunks with it).
-void fn_0050feb2( tBasicFile *param_1, unsigned short param_2 );
+// HYPOTHESIS: skips a number of bytes in a file (dc_ReadWaveHeader passes over wave chunks with it).
+void dc_SkipFormatBytes( tBasicFile *param_1, unsigned short param_2 );
 
 // The class and its members' classes are in unsorted/tSndMgr_Miles.h; empty lines keep the line
 // numbers.
@@ -409,7 +409,7 @@ char tSndMgr_Miles::vfunction2( HWND param_1 )
 					field_240c->mOpenForRead( "assets/sound/SFCVoice.zip" );
 
 				if ( field_2414 )
-					field_2450.fn_0050d539( this, "Assets\\SOUND\\SFCMusic.zip", "assets\\sound\\SFCMusic.txt" );
+					field_2450.dc_LoadMusic( this, "Assets\\SOUND\\SFCMusic.zip", "assets\\sound\\SFCMusic.txt" );
 			}
 		}
 
@@ -499,7 +499,7 @@ void tSndMgr_Miles::vfunction4()
 // FUNCTION: STARFLEETOP 0x0050f2a2
 char tSndMgr_Miles::vfunction5( long param_1 )
 {
-	if ( field_2414 && param_1 && fn_0050fc33( &param_1 ) )
+	if ( field_2414 && param_1 && dc_FindSampleByHandle( &param_1 ) )
 	{
 		return field_10[param_1].field_10 || field_10[param_1].field_55 || field_10[param_1].field_56;
 	}
@@ -547,7 +547,7 @@ long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsig
 		else
 			volume = ( (tObject_00525081 *)&gObject_008e1060 )->fn_00525081();
 
-		long level = fn_0050f9ea( param_2, volume );
+		long level = dc_GetVolumeByDistance( param_2, volume );
 		if ( level < 0 )
 			volume = param_4;
 		else
@@ -569,10 +569,10 @@ long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsig
 	if ( name )
 	{
 		char fromSounds = 1;
-		const tSndZipInfoMgr::tSndZipEntry *entry = field_1f60.fn_0066cec0( name );
+		const tSndZipInfoMgr::tSndZipEntry *entry = field_1f60.dc_FindEntry( name );
 		if ( !entry )
 		{
-			entry = field_21b4.fn_0066cec0( name );
+			entry = field_21b4.dc_FindEntry( name );
 			fromSounds = 0;
 		}
 		// HYPOTHESIS: the rest sits in its own block; the frame shows the name's slot shared with
@@ -585,13 +585,13 @@ long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsig
 			unsigned long limit = table->vfunction19( group, &replace );
 			long index;
 			char second;
-			if ( !limit || fn_0050fb04( group ) < limit )
-				index = fn_0050fba4( priority, &second );
+			if ( !limit || dc_CountGroupSamples( group ) < limit )
+				index = dc_FindSampleForPriority( priority, &second );
 			else
 			{
 				if ( !replace )
 					return 0;
-				index = fn_0050fb3e( priority, group );
+				index = dc_FindGroupSampleToReplace( priority, group );
 			}
 
 			if ( index != -1 )
@@ -644,7 +644,7 @@ void tSndMgr_Miles::vfunction8( long param_1 )
 {
 	if ( field_2414 )
 	{
-		if ( fn_0050fc33( &param_1 ) )
+		if ( dc_FindSampleByHandle( &param_1 ) )
 			field_10[param_1].field_54 = 1;
 		else
 		{
@@ -657,7 +657,7 @@ void tSndMgr_Miles::vfunction8( long param_1 )
 					return;
 				}
 			}
-			if ( fn_0050fc33( &param_1 ) )
+			if ( dc_FindSampleByHandle( &param_1 ) )
 				field_10[param_1].field_54 = 1;
 		}
 	}
@@ -685,7 +685,7 @@ void tSndMgr_Miles::vfunction11( long param_1 )
 	{
 		vfunction12();
 		field_2448 = field_2444 = vfunction29( param_1, -1, 1, 10 );
-		fn_0050fc33( &field_2448 );
+		dc_FindSampleByHandle( &field_2448 );
 	}
 }
 
@@ -785,7 +785,7 @@ void tSndMgr_Miles::vfunction21( long param_1 )
 			long rate;
 			unsigned long flags;
 			unsigned long blockSize;
-			field_2450.fn_0050d8f0( &rate, &param_1, &flags, &blockSize );
+			field_2450.dc_GetMusicFormat( &rate, &param_1, &flags, &blockSize );
 			AIL_set_sample_playback_rate( field_10[0].field_0, rate );
 			AIL_set_sample_type( field_10[0].field_0, param_1, flags );
 			AIL_set_sample_volume( field_10[0].field_0, field_1f14 * 127 / 100 );
@@ -810,13 +810,13 @@ void tSndMgr_Miles::vfunction22( double param_1, char param_2 )
 		if ( param_2 )
 		{
 			fn_0050cb59_object *music = &field_2450;
-			music->fn_0050d95c( 1 );
+			music->dc_StopMusic( 1 );
 			music->field_8 = 0;
 			music->field_c = 0;
 			field_10[0].field_54 = 1;
 		}
 		else if ( param_1 < 0.1 )
-			field_2450.fn_0050d95c( 1 );
+			field_2450.dc_StopMusic( 1 );
 		else if ( !field_10[0].field_57 )
 		{
 			field_10[0].field_58 = param_1 * 1000.0;
@@ -848,9 +848,9 @@ long tSndMgr_Miles::vfunction25()
 }
 
 // FUNCTION: STARFLEETOP 0x0050f9ea
-long tSndMgr_Miles::fn_0050f9ea( long param_1, long param_2 )
+long tSndMgr_Miles::dc_GetVolumeByDistance( long entity1, long entity2 )
 {
-	float distance = ( (tEntityMgr *)&gObject_008e1060 )->mGetDistanceFromEntities( param_1, param_2 );
+	float distance = ( (tEntityMgr *)&gObject_008e1060 )->mGetDistanceFromEntities( entity1, entity2 );
 	if ( distance < 0.0f )
 		return -1;
 	// HYPOTHESIS: a fast float-to-int round: adding 1.5 * 2^23 leaves the rounded value in
@@ -890,48 +890,48 @@ long tSndMgr_Miles::fn_0050fa3c( long param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050fb04
-unsigned long tSndMgr_Miles::fn_0050fb04( long param_1 )
+unsigned long tSndMgr_Miles::dc_CountGroupSamples( long group )
 {
 	unsigned long count = 0;
 	for ( unsigned long i = 1; i < field_4234; i++ )
 	{
-		if ( ( field_10[i].field_10 || field_10[i].field_55 || field_10[i].field_56 ) && field_10[i].field_c == param_1 )
+		if ( ( field_10[i].field_10 || field_10[i].field_55 || field_10[i].field_56 ) && field_10[i].field_c == group )
 			count++;
 	}
 	return count;
 }
 
 // FUNCTION: STARFLEETOP 0x0050fb3e
-long tSndMgr_Miles::fn_0050fb3e( unsigned long param_1, long param_2 )
+long tSndMgr_Miles::dc_FindGroupSampleToReplace( unsigned long priority, long group )
 {
 	long found = -1;
 	for ( unsigned long i = 0; i < field_4234; i++ )
 	{
-		if ( field_10[i].field_c == param_2 && field_10[i].field_64 <= param_1 && !field_10[i].field_56 && ( found == -1 || field_10[i].field_64 <= field_10[found].field_64 ) )
+		if ( field_10[i].field_c == group && field_10[i].field_64 <= priority && !field_10[i].field_56 && ( found == -1 || field_10[i].field_64 <= field_10[found].field_64 ) )
 			found = i;
 	}
 	return found;
 }
 
 // FUNCTION: STARFLEETOP 0x0050fba4
-long tSndMgr_Miles::fn_0050fba4( long param_1, char *param_2 )
+long tSndMgr_Miles::dc_FindSampleForPriority( long priority, char *replaces )
 {
 	unsigned long i;
 	for ( i = 1; i < field_4234; i++ )
 	{
 		if ( !field_10[i].field_10 && !field_10[i].field_3c && !field_10[i].field_55 && !field_10[i].field_56 )
 		{
-			*param_2 = 0;
+			*replaces = 0;
 			return i;
 		}
 	}
 	long found = -1;
 	for ( i = 1; i < field_4234; i++ )
 	{
-		if ( field_10[i].field_64 < param_1 && !field_10[i].field_55 && !field_10[i].field_56 )
+		if ( field_10[i].field_64 < priority && !field_10[i].field_55 && !field_10[i].field_56 )
 		{
 			if ( found == -1 )
-				*param_2 = 1;
+				*replaces = 1;
 			else if ( field_10[i].field_64 >= field_10[found].field_64 )
 				continue;
 			found = i;
@@ -941,13 +941,13 @@ long tSndMgr_Miles::fn_0050fba4( long param_1, char *param_2 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050fc33
-char tSndMgr_Miles::fn_0050fc33( long *param_1 )
+char tSndMgr_Miles::dc_FindSampleByHandle( long *handle )
 {
 	for ( unsigned long i = 1; i < field_4234; i++ )
 	{
-		if ( field_10[i].field_1c == *param_1 )
+		if ( field_10[i].field_1c == *handle )
 		{
-			*param_1 = i;
+			*handle = i;
 			return 1;
 		}
 	}
@@ -955,7 +955,7 @@ char tSndMgr_Miles::fn_0050fc33( long *param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050fc69
-char tSndMgr_Miles::fn_0050fc69( long param_1, long param_2 )
+char tSndMgr_Miles::dc_ReadWaveHeader( long sample, long bytesLeft )
 {
 	char id[5] = "1234";
 	unsigned long size;
@@ -966,45 +966,45 @@ char tSndMgr_Miles::fn_0050fc69( long param_1, long param_2 )
 	unsigned short blockAlign;
 	unsigned short bits;
 
-	field_10[param_1].field_40->mRead( id, 4 );
-	field_10[param_1].field_40->mRead( &size, 4 );
+	field_10[sample].field_40->mRead( id, 4 );
+	field_10[sample].field_40->mRead( &size, 4 );
 	if ( !strcmp( id, "RIFF" ) )
 	{
-		field_10[param_1].field_40->mRead( id, 4 );
-		param_2 -= 12;
+		field_10[sample].field_40->mRead( id, 4 );
+		bytesLeft -= 12;
 		if ( !strcmp( id, "WAVE" ) )
 		{
-			while ( param_2 > 8 )
+			while ( bytesLeft > 8 )
 			{
-				field_10[param_1].field_40->mRead( id, 4 );
-				field_10[param_1].field_40->mRead( &size, 4 );
-				param_2 -= 8 + size;
+				field_10[sample].field_40->mRead( id, 4 );
+				field_10[sample].field_40->mRead( &size, 4 );
+				bytesLeft -= 8 + size;
 				if ( !strcmp( id, "fmt " ) )
 				{
-					field_10[param_1].field_40->mRead( &format, 2 );
+					field_10[sample].field_40->mRead( &format, 2 );
 					if ( format != 1 && format != 0x11 )
 						return 0;
-					field_10[param_1].field_40->mRead( &channels, 2 );
-					field_10[param_1].field_40->mRead( &rate, 4 );
-					field_10[param_1].field_40->mRead( &bytesPerSec, 4 );
-					field_10[param_1].field_40->mRead( &blockAlign, 2 );
-					field_10[param_1].field_40->mRead( &bits, 2 );
+					field_10[sample].field_40->mRead( &channels, 2 );
+					field_10[sample].field_40->mRead( &rate, 4 );
+					field_10[sample].field_40->mRead( &bytesPerSec, 4 );
+					field_10[sample].field_40->mRead( &blockAlign, 2 );
+					field_10[sample].field_40->mRead( &bits, 2 );
 					if ( size > 16 )
-						fn_0050feb2( field_10[param_1].field_40, size - 16 );
+						dc_SkipFormatBytes( field_10[sample].field_40, size - 16 );
 				}
 				else if ( !strcmp( id, "data" ) )
 				{
-					field_10[param_1].field_2c = field_10[param_1].field_40->mFilePos();
-					field_10[param_1].field_38 = field_10[param_1].field_2c;
-					field_10[param_1].field_34 = size;
-					field_10[param_1].field_30 = size;
-					field_10[param_1].field_79 = format == 0x11;
-					if ( !field_10[param_1].field_74 )
-						AIL_set_sample_playback_rate( field_10[param_1].field_0, rate );
+					field_10[sample].field_2c = field_10[sample].field_40->mFilePos();
+					field_10[sample].field_38 = field_10[sample].field_2c;
+					field_10[sample].field_34 = size;
+					field_10[sample].field_30 = size;
+					field_10[sample].field_79 = format == 0x11;
+					if ( !field_10[sample].field_74 )
+						AIL_set_sample_playback_rate( field_10[sample].field_0, rate );
 					else
-						AIL_set_sample_playback_rate( field_10[param_1].field_0, field_10[param_1].field_74 );
+						AIL_set_sample_playback_rate( field_10[sample].field_0, field_10[sample].field_74 );
 					long type;
-					if ( field_10[param_1].field_79 )
+					if ( field_10[sample].field_79 )
 						type = channels == 2 ? 7 : 5;
 					else if ( channels == 2 && bits == 16 )
 						type = 3;
@@ -1014,16 +1014,16 @@ char tSndMgr_Miles::fn_0050fc69( long param_1, long param_2 )
 						type = 2;
 					else
 						type = 0;
-					AIL_set_sample_type( field_10[param_1].field_0, type, bits != 8 );
-					if ( field_10[param_1].field_79 )
-						AIL_set_sample_adpcm_block_size( field_10[param_1].field_0, blockAlign );
-					AIL_set_sample_volume( field_10[param_1].field_0, field_10[param_1].field_6c );
-					AIL_set_sample_pan( field_10[param_1].field_0, field_10[param_1].field_70 );
-					field_10[param_1].field_3c = 1;
+					AIL_set_sample_type( field_10[sample].field_0, type, bits != 8 );
+					if ( field_10[sample].field_79 )
+						AIL_set_sample_adpcm_block_size( field_10[sample].field_0, blockAlign );
+					AIL_set_sample_volume( field_10[sample].field_0, field_10[sample].field_6c );
+					AIL_set_sample_pan( field_10[sample].field_0, field_10[sample].field_70 );
+					field_10[sample].field_3c = 1;
 					return 1;
 				}
 				else
-					fn_0050feb2( field_10[param_1].field_40, size );
+					dc_SkipFormatBytes( field_10[sample].field_40, size );
 			}
 		}
 	}
@@ -1031,17 +1031,17 @@ char tSndMgr_Miles::fn_0050fc69( long param_1, long param_2 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050feb2
-void fn_0050feb2( tBasicFile *param_1, unsigned short param_2 )
+void dc_SkipFormatBytes( tBasicFile *file, unsigned short byteCount )
 {
 	char buffer[512];
 
-	while ( param_2 )
+	while ( byteCount )
 	{
-		unsigned long count = param_2;
+		unsigned long count = byteCount;
 		if ( count > 512 )
 			count = 512;
-		param_1->mRead( buffer, count );
-		param_2 -= count;
+		file->mRead( buffer, count );
+		byteCount -= count;
 	}
 }
 
@@ -1088,30 +1088,30 @@ void tSndMgr_Miles::vfunction37( long param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050ffb1
-char tSndMgr_Miles::fn_0050ffb1( long param_1 )
+char tSndMgr_Miles::dc_FillSampleBuffer( long sample )
 {
-	if ( field_10[param_1].field_30 == -1 )
+	if ( field_10[sample].field_30 == -1 )
 		return 0;
-	if ( field_10[param_1].field_57 )
+	if ( field_10[sample].field_57 )
 	{
 		long volume;
-		if ( field_10[param_1].field_78 )
+		if ( field_10[sample].field_78 )
 			volume = field_1f14 * 127 / 100;
 		else
-			volume = field_10[param_1].field_6c;
+			volume = field_10[sample].field_6c;
 		long now = g_00c7c120.mGetTick();
-		field_10[param_1].field_5c += now - field_10[param_1].field_60;
-		if ( field_10[param_1].field_5c < field_10[param_1].field_58 )
+		field_10[sample].field_5c += now - field_10[sample].field_60;
+		if ( field_10[sample].field_5c < field_10[sample].field_58 )
 		{
-			unsigned long faded = ( field_10[param_1].field_58 - field_10[param_1].field_5c ) * volume / field_10[param_1].field_58;
-			field_10[param_1].field_60 = now;
-			AIL_set_sample_volume( field_10[param_1].field_0, faded );
+			unsigned long faded = ( field_10[sample].field_58 - field_10[sample].field_5c ) * volume / field_10[sample].field_58;
+			field_10[sample].field_60 = now;
+			AIL_set_sample_volume( field_10[sample].field_0, faded );
 		}
 		else
 		{
-			vfunction37( param_1 );
-			AIL_end_sample( field_10[param_1].field_0 );
-			if ( field_10[param_1].field_78 )
+			vfunction37( sample );
+			AIL_end_sample( field_10[sample].field_0 );
+			if ( field_10[sample].field_78 )
 			{
 				field_2450.field_8 = 0;
 				field_2450.field_c = 0;
@@ -1119,83 +1119,83 @@ char tSndMgr_Miles::fn_0050ffb1( long param_1 )
 			return 0;
 		}
 	}
-	long buffer = AIL_sample_buffer_ready( field_10[param_1].field_0 );
+	long buffer = AIL_sample_buffer_ready( field_10[sample].field_0 );
 	if ( buffer == -1 )
 		return 1;
 	unsigned long length;
-	if ( field_10[param_1].field_78 )
+	if ( field_10[sample].field_78 )
 	{
-		if ( field_10[param_1].field_54 )
+		if ( field_10[sample].field_54 )
 		{
-			vfunction37( param_1 );
+			vfunction37( sample );
 			field_2450.field_8 = 0;
 			field_2450.field_c = 0;
-			AIL_end_sample( field_10[param_1].field_0 );
+			AIL_end_sample( field_10[sample].field_0 );
 			return 0;
 		}
-		if ( !field_2450.fn_0050d7ed( field_10[param_1].field_20[buffer], field_10[param_1].field_28, &length, 0 ) )
+		if ( !field_2450.dc_ReadMusicData( field_10[sample].field_20[buffer], field_10[sample].field_28, &length, 0 ) )
 		{
-			AIL_load_sample_buffer( field_10[param_1].field_0, buffer, field_10[param_1].field_20[buffer], 0 );
-			field_10[param_1].field_3c = 0;
+			AIL_load_sample_buffer( field_10[sample].field_0, buffer, field_10[sample].field_20[buffer], 0 );
+			field_10[sample].field_3c = 0;
 			return 0;
 		}
-		if ( !field_10[param_1].field_57 )
-			AIL_set_sample_volume( field_10[param_1].field_0, field_1f14 * 127 / 100 );
+		if ( !field_10[sample].field_57 )
+			AIL_set_sample_volume( field_10[sample].field_0, field_1f14 * 127 / 100 );
 	}
 	else
 	{
-		if ( field_10[param_1].field_54 )
+		if ( field_10[sample].field_54 )
 		{
-			vfunction37( param_1 );
-			AIL_end_sample( field_10[param_1].field_0 );
+			vfunction37( sample );
+			AIL_end_sample( field_10[sample].field_0 );
 			return 0;
 		}
-		if ( field_10[param_1].field_30 > 0 )
+		if ( field_10[sample].field_30 > 0 )
 		{
-			length = field_10[param_1].field_30;
-			if ( length > field_10[param_1].field_28 )
-				length = field_10[param_1].field_28;
-			if ( !field_10[param_1].field_40->mSeekSet( field_10[param_1].field_2c ) || length != field_10[param_1].field_40->mRead( field_10[param_1].field_20[buffer], length ) )
+			length = field_10[sample].field_30;
+			if ( length > field_10[sample].field_28 )
+				length = field_10[sample].field_28;
+			if ( !field_10[sample].field_40->mSeekSet( field_10[sample].field_2c ) || length != field_10[sample].field_40->mRead( field_10[sample].field_20[buffer], length ) )
 			{
-				vfunction37( param_1 );
-				AIL_end_sample( field_10[param_1].field_0 );
+				vfunction37( sample );
+				AIL_end_sample( field_10[sample].field_0 );
 				return 0;
 			}
-			field_10[param_1].field_2c = field_10[param_1].field_40->mFilePos();
-			field_10[param_1].field_30 -= length;
+			field_10[sample].field_2c = field_10[sample].field_40->mFilePos();
+			field_10[sample].field_30 -= length;
 		}
 		else
 		{
 			length = 0;
-			field_10[param_1].field_30 = -1;
+			field_10[sample].field_30 = -1;
 		}
-		while ( field_10[param_1].field_68 && !field_10[param_1].field_30 )
+		while ( field_10[sample].field_68 && !field_10[sample].field_30 )
 		{
-			unsigned long count = field_10[param_1].field_34;
-			field_10[param_1].field_30 = field_10[param_1].field_34;
-			if ( count > field_10[param_1].field_28 - length )
-				count = field_10[param_1].field_28 - length;
-			if ( !field_10[param_1].field_40->mSeekSet( field_10[param_1].field_38 ) )
+			unsigned long count = field_10[sample].field_34;
+			field_10[sample].field_30 = field_10[sample].field_34;
+			if ( count > field_10[sample].field_28 - length )
+				count = field_10[sample].field_28 - length;
+			if ( !field_10[sample].field_40->mSeekSet( field_10[sample].field_38 ) )
 			{
-				vfunction37( param_1 );
-				AIL_end_sample( field_10[param_1].field_0 );
+				vfunction37( sample );
+				AIL_end_sample( field_10[sample].field_0 );
 				return 0;
 			}
 			if ( count )
 			{
-				if ( count != field_10[param_1].field_40->mRead( (char *)field_10[param_1].field_20[buffer] + length, count ) )
+				if ( count != field_10[sample].field_40->mRead( (char *)field_10[sample].field_20[buffer] + length, count ) )
 				{
-					vfunction37( param_1 );
-					AIL_end_sample( field_10[param_1].field_0 );
+					vfunction37( sample );
+					AIL_end_sample( field_10[sample].field_0 );
 					return 0;
 				}
-				field_10[param_1].field_2c = field_10[param_1].field_40->mFilePos();
-				field_10[param_1].field_30 -= count;
+				field_10[sample].field_2c = field_10[sample].field_40->mFilePos();
+				field_10[sample].field_30 -= count;
 			}
 			length += count;
 		}
 	}
-	AIL_load_sample_buffer( field_10[param_1].field_0, buffer, field_10[param_1].field_20[buffer], length );
+	AIL_load_sample_buffer( field_10[sample].field_0, buffer, field_10[sample].field_20[buffer], length );
 	return 1;
 }
 
@@ -1365,7 +1365,7 @@ void tSndMgr_Miles::vfunction30()
 				idle = 0;
 				fn_00510470( i );
 			}
-			if ( field_10[i].field_3c && !fn_0050ffb1( i ) )
+			if ( field_10[i].field_3c && !dc_FillSampleBuffer( i ) )
 			{
 				field_10[i].field_3c = 0;
 				if ( field_10[i].field_48 )

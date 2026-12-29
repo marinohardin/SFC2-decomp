@@ -235,7 +235,7 @@ void tMissionMap::dc_SendCreateShip(std::string aName, tMapPoint aSquare)
 	tNetMsg_kCreateShipFromSpec msg;
 	if (aName.compare("") == 0)
 		return;
-	bool known = g_008949a0.fn_0040a621(aName.c_str(), &specs);
+	bool known = g_008949a0.dc_FindShipSpecs(aName.c_str(), &specs);
 	if (known && gNetControl.fn_004317c3())
 	{
 		msg.field_0x4 = dc_ConvertSquareToLocation(aSquare);

@@ -48,19 +48,19 @@ void tCommunicationsPanel::vfunction3(int *param_1)
 	case 0x1007d:
 		g_0084c5b8[0] = (char)fn_004d338b(0x10081);
 		if (officer)
-			officer->fn_0043b1eb(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
+			officer->dc_SetMessageFilter(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
 	case 0x1007e:
 		g_0084c5b8[1] = (char)fn_004d338b(0x10082);
 		if (officer)
-			officer->fn_0043b1eb(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
+			officer->dc_SetMessageFilter(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
 	case 0x1007f:
 		g_0084c5b8[2] = (char)fn_004d338b(0x10083);
 		if (officer)
-			officer->fn_0043b1eb(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
+			officer->dc_SetMessageFilter(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
 	case 0x10080:
 		g_0084c5b8[3] = (char)fn_004d338b(0x10084);
 		if (officer)
-			officer->fn_0043b1eb(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
+			officer->dc_SetMessageFilter(g_0084c5b8[0], g_0084c5b8[1], g_0084c5b8[2], g_0084c5b8[3]);
 		break;
 	case 0x10085:
 		if (officer)

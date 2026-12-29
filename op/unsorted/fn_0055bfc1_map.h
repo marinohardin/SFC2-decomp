@@ -11,7 +11,7 @@
 class fn_0055bfc1_map
 {
 public:
-	std::string& fn_0055bfc1( const nDatabase::tID& key );
+	std::string& dc_GetOrInsertString( const nDatabase::tID& key );
 
 	fn_0055c1a4_tree m_0x00;
 };

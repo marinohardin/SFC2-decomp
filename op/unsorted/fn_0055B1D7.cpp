@@ -284,7 +284,7 @@ void fn_005f6ab1_object::fn_0055b48a()
 fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )
 {
 	FN_0055DD78_ERASE_BODY( node, where, m_node, m_head, m_nil, m_size, 0x2c,
-		( (fn_0055bf76_value*)( (char*)y + 0xc ) )->fn_0055bf76() )
+		( (fn_0055bf76_value*)( (char*)y + 0xc ) )->dc_DestroyStringPair() )
 }
 
 // The pair of unsorted/nDatabase__tID.cpp is in unsorted/fn_0055bf8c_Pair.h; empty lines keep the line numbers.
@@ -329,7 +329,7 @@ void fn_0055b247_tree::fn_0055b7d8( node* root )
 		{
 			fn_0055b7d8( next->right );
 			next = next->left;
-			((fn_0055bf76_value*)( root + 1 ))->fn_0055bf76();
+			((fn_0055bf76_value*)( root + 1 ))->dc_DestroyStringPair();
 			::operator delete( root );
 			root = next;
 		} while( next != m_nil );
@@ -497,7 +497,7 @@ nDataStore::tInput& fn_0055bce5( nDataStore::tInput& input, std::map< nDatabase:
 {
 	// HYPOTHESIS: the map's clear and operator[] are declared on the stand-in tree.
 	fn_0055b247_tree* tree = (fn_0055b247_tree*)&value;
-	tree->fn_0055c0bc();
+	tree->dc_ClearStrings();
 
 	int32u size = 0;
 	input.Read( (byte*)&size, sizeof( size ) );
@@ -509,7 +509,7 @@ nDataStore::tInput& fn_0055bce5( nDataStore::tInput& input, std::map< nDatabase:
 		input >> key >> data;
 		// MATCH-ONLY: the string's assignment written out: the exe passes the literal -1 where this
 		// library header's operator= passes npos.
-		std::string& entry = tree->fn_0055bfc1( key );
+		std::string& entry = tree->dc_GetOrInsertString( key );
 		entry.assign( data, 0, (size_t)-1 );
 	}
 
@@ -523,7 +523,7 @@ nDataStore::tInput& fn_0055bce5( nDataStore::tInput& input, std::map< nDatabase:
 nDataStore::tInput& fn_0055bd9d( nDataStore::tInput& input, std::map< nDatabase::tID, tStoresState >& value )
 {
 	// HYPOTHESIS: the map's clear and operator[] are declared on two stand-ins.
-	( (fn_0055b36d_tree*)&value )->fn_0055c13e();
+	( (fn_0055b36d_tree*)&value )->dc_ClearStores();
 
 	int32u size = 0;
 	input.Read( (byte*)&size, sizeof( size ) );
@@ -533,7 +533,7 @@ nDataStore::tInput& fn_0055bd9d( nDataStore::tInput& input, std::map< nDatabase:
 		nDatabase::tID key;
 		tStoresState data;
 		input >> key >> data;
-		( (fn_0055c039_map*)&value )->fn_0055c039( key ).fn_004457b7( data );
+		( (fn_0055c039_map*)&value )->dc_GetOrInsertStores( key ).fn_004457b7( data );
 	}
 
 	return input;

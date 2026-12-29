@@ -24,7 +24,7 @@ void tHtmlParser::fn_006920a0()
 	if ( f_3c & 1 )
 	{
 		if ( tag == "html" )
-			fn_0068fce0();
+			dc_StartHtmlTag();
 		else if ( tag == "head" )
 			( (tGLSurfMgr *)this )->tGLSurfMgr::mDone();	// MATCH-ONLY: an empty member, which the linker folded with this one (0x006c9980)
 		else if ( tag == "browser" )
@@ -35,7 +35,7 @@ void tHtmlParser::fn_006920a0()
 	else if ( !( f_3c & 3 ) )
 	{
 		if ( tag == "body" )
-			fn_0068fda0();
+			dc_ParseBodyTag();
 	}
 	else if ( f_3c & 2 )
 	{

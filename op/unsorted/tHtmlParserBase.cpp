@@ -9,7 +9,7 @@
 // FUNCTION: STARFLEETOP 0x0068f9c0
 tHtmlParser::tHtmlParser() : f_80( 0x1010a ), f_88( 0 )
 {
-	fn_0068fbf0();
+	dc_ResetParser();
 	f_d8 = 0;
 }
 

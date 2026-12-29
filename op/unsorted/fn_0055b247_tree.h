@@ -38,8 +38,8 @@ public:
 	// HYPOTHESIS: _Init(); which of the two trees it belongs to is not known.
 	void fn_0055b31d();
 	// HYPOTHESIS: the clear and the operator[] of the map of strings by tID (0x0055bce5).
-	void fn_0055c0bc();
-	std::string& fn_0055bfc1( const nDatabase::tID& key );
+	void dc_ClearStrings();
+	std::string& dc_GetOrInsertString( const nDatabase::tID& key );
 
 	char	m_00[4];
 	node*	m_head;

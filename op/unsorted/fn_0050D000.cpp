@@ -20,7 +20,7 @@
 template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
 // Defined below.
 template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X );
-void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 );
+void dc_SkipEmptyRows( ParseTabData *param_1, unsigned long *param_2 );
 void __cdecl fn_007364c0(char *aDest, const char *aSource);
 void __cdecl fn_007364d0(char *aDest, const char *aSource);
 
@@ -88,7 +88,7 @@ char fn_0050cc11_type::fn_0050d0fa( unsigned short param_1, const char *param_2,
 }
 
 // FUNCTION: STARFLEETOP 0x0050d40c
-char fn_0050cb59_object::fn_0050d40c( ParseTabData *param_1 )
+char fn_0050cb59_object::dc_ReadLinks( ParseTabData *table )
 {
 	char *name;
 	char *text;
@@ -97,11 +97,11 @@ char fn_0050cb59_object::fn_0050d40c( ParseTabData *param_1 )
 
 	while ( 1 )
 	{
-		if ( row >= param_1->vfunction9() )
+		if ( row >= table->vfunction9() )
 			return 1;
-		fn_0050d503( param_1, &row );
-		param_1->vfunction8( row, 0, &name );
-		param_1->vfunction8( row, 1, &text );
+		dc_SkipEmptyRows( table, &row );
+		table->vfunction8( row, 0, &name );
+		table->vfunction8( row, 1, &text );
 		int id = atoi( text );
 		++row;
 
@@ -116,11 +116,11 @@ char fn_0050cb59_object::fn_0050d40c( ParseTabData *param_1 )
 		}
 		assert( object );
 
-		fn_0050d503( param_1, &row );
-		param_1->vfunction8( row, 0, &text );
+		dc_SkipEmptyRows( table, &row );
+		table->vfunction8( row, 0, &text );
 		unsigned long count = atoi( text );
 		++row;
-		for ( unsigned long column = 1; fn_0050cef5( param_1, object, row, count, column ); ++column )
+		for ( unsigned long column = 1; fn_0050cef5( table, object, row, count, column ); ++column )
 			;
 		row += count + 1;
 	}
@@ -128,38 +128,38 @@ char fn_0050cb59_object::fn_0050d40c( ParseTabData *param_1 )
 
 // HYPOTHESIS: advances the row until the table has a text in its first column, or runs out.
 // FUNCTION: STARFLEETOP 0x0050d503
-void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 )
+void dc_SkipEmptyRows( ParseTabData *table, unsigned long *row )
 {
 	char *text;
 
-	for ( ; *param_2 < param_1->vfunction9(); ++*param_2 )
+	for ( ; *row < table->vfunction9(); ++*row )
 	{
-		if ( param_1->vfunction8( *param_2, 0, &text ) )
+		if ( table->vfunction8( *row, 0, &text ) )
 			break;
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x0050d539
-char fn_0050cb59_object::fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 )
+char fn_0050cb59_object::dc_LoadMusic( tSndMgr_Miles *soundManager, const char *zipName, const char *tableName )	// called with SFCMusic.zip and SFCMusic.txt
 {
 	ParseTabData table;
 	char result = 0;
 
-	field_3c4 = param_1;
-	field_60.mInit( param_2 );
+	field_3c4 = soundManager;
+	field_60.mInit( zipName );
 	field_2b4 = tBasicFile::mNewBasicFile();
 	if ( field_2b4 && tBasicFile::mInit( 1 ) )
 	{
-		result = field_2b4->mOpenForRead( param_2 );
+		result = field_2b4->mOpenForRead( zipName );
 		if ( result )
 		{
 			table.field_0012 = 1;
-			result = table.vfunction1( param_3 );
+			result = table.vfunction1( tableName );
 			if ( result )
 			{
 				result = fn_0050ccaa( &table );
 				if ( result )
-					result = fn_0050d40c( &table );
+					result = dc_ReadLinks( &table );
 			}
 		}
 	}
@@ -208,7 +208,7 @@ void fn_0050cb59_object::fn_0050d5ec( unsigned short param_1, char *param_2 )
 			field_10[0].field_24 = 0;
 			field_10[0].field_25 = 0;
 			object->field_34 = object->field_30 = object->field_24.begin();
-			const char *name = fn_0050dbd4( 0 );
+			const char *name = dc_GetNextMusicName( 0 );
 			if ( name )
 				fn_0050d9b9( name, 0 );
 			*param_2 = 1;
@@ -226,7 +226,7 @@ void fn_0050cb59_object::fn_0050d5ec( unsigned short param_1, char *param_2 )
 			// MATCH-ONLY: the name comes back in param_2's own stack slot, as in the original; a
 			// local of its own is given param_1's slot.
 			const char *&next = (const char *&)param_2;
-			fn_0050cc11_type *link = field_8->fn_0050d709( param_1, field_2b8, &next, 1 );
+			fn_0050cc11_type *link = field_8->dc_FindLinkToTrack( param_1, field_2b8, &next, 1 );
 			if ( link )
 			{
 				field_c = object;
@@ -242,7 +242,7 @@ void fn_0050cb59_object::fn_0050d5ec( unsigned short param_1, char *param_2 )
 class fn_0050d7a1_type
 {
 public:
-	fn_0050de56_element *fn_0050d7a1( const char *param_1 );
+	fn_0050de56_element *dc_FindEntryByName( const char *param_1 );
 
 protected:
 	char							pad_0[0x8];
@@ -250,33 +250,33 @@ protected:
 };
 
 // FUNCTION: STARFLEETOP 0x0050d709
-fn_0050cc11_type *fn_0050cc11_type::fn_0050d709( unsigned short param_1, const char *param_2, const char **param_3, char param_4 )
+fn_0050cc11_type *fn_0050cc11_type::dc_FindLinkToTrack( unsigned short track, const char *name, const char **linkName, char allowIndirect )
 {
 	std::list<fn_0050cc11_entry*>::iterator it;
 
 	for ( it = field_18.begin(); it != field_18.end(); ++it )
 	{
-		if ( (*it)->field_2 == param_1 )
+		if ( (*it)->field_2 == track )
 		{
-			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->fn_0050d7a1( param_2 );
+			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->dc_FindEntryByName( name );
 			if ( element )
 			{
-				*param_3 = (const char *)&element->field_0[4];
+				*linkName = (const char *)&element->field_0[4];
 				return (fn_0050cc11_type*)element->field_0[8];
 			}
 		}
 	}
-	if ( param_4 )
+	if ( allowIndirect )
 	{
 		for ( it = field_18.begin(); it != field_18.end(); ++it )
 		{
-			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->fn_0050d7a1( param_2 );
+			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->dc_FindEntryByName( name );
 			if ( element )
 			{
 				fn_0050cc11_type *next = (*it)->field_18;
-				if ( next->fn_0050d709( param_1, (const char *)&element->field_0[4], param_3, 0 ) )
+				if ( next->dc_FindLinkToTrack( track, (const char *)&element->field_0[4], linkName, 0 ) )
 				{
-					*param_3 = (const char *)&element->field_0[4];
+					*linkName = (const char *)&element->field_0[4];
 					return (fn_0050cc11_type*)element->field_0[8];
 				}
 			}
@@ -286,13 +286,13 @@ fn_0050cc11_type *fn_0050cc11_type::fn_0050d709( unsigned short param_1, const c
 }
 
 // FUNCTION: STARFLEETOP 0x0050d7a1
-fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
+fn_0050de56_element *fn_0050d7a1_type::dc_FindEntryByName( const char *name )
 {
 	fn_0050de56_element *result = 0;
 
 	for ( std::list<fn_0050de56_element>::iterator it = field_8.begin(); it != field_8.end(); ++it )
 	{
-		if ( stricmp( param_1, (const char *)(*it).field_0 ) == 0 )
+		if ( stricmp( name, (const char *)(*it).field_0 ) == 0 )
 		{
 			result = &*it;
 			break;
@@ -310,66 +310,66 @@ long fn_0050cb59_object::fn_0050d7d8()
 }
 
 // FUNCTION: STARFLEETOP 0x0050d7ed
-char fn_0050cb59_object::fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 )
+char fn_0050cb59_object::dc_ReadMusicData( void *buffer, unsigned long size, unsigned long *length, long element )
 {
 	unsigned long read = 0;
 
-	if ( (char)fn_0050d91b( param_4 ) )
+	if ( (char)fn_0050d91b( element ) )
 	{
-		*param_3 = param_2;
-		if ( param_2 > field_10[param_4].field_1c )
-			*param_3 = field_10[param_4].field_1c;
-		if ( !field_10[param_4].field_0->mSeekSet( field_10[param_4].field_20 ) )
+		*length = size;
+		if ( size > field_10[element].field_1c )
+			*length = field_10[element].field_1c;
+		if ( !field_10[element].field_0->mSeekSet( field_10[element].field_20 ) )
 		{
-			field_10[param_4].field_0 = 0;
-			field_10[param_4].field_4 = 0;
+			field_10[element].field_0 = 0;
+			field_10[element].field_4 = 0;
 			field_0 = 0xffff;
 			field_8 = 0;
 			return 0;
 		}
-		read = field_10[param_4].field_0->mRead( param_1, *param_3 );
-		field_10[param_4].field_20 += *param_3;
-		field_10[param_4].field_1c -= *param_3;
-		if ( field_10[param_4].field_1c == 0 )
+		read = field_10[element].field_0->mRead( buffer, *length );
+		field_10[element].field_20 += *length;
+		field_10[element].field_1c -= *length;
+		if ( field_10[element].field_1c == 0 )
 		{
-			const char *name = fn_0050dbd4( param_4 );
-			if ( name && fn_0050d9b9( name, param_4 ) )
+			const char *name = dc_GetNextMusicName( element );
+			if ( name && fn_0050d9b9( name, element ) )
 			{
 				unsigned long more = 0;
-				param_1 = (char *)param_1 + *param_3;
-				if ( *param_3 < param_2 )
-					more = field_10[param_4].field_0->mRead( param_1, param_2 - *param_3 );
+				buffer = (char *)buffer + *length;
+				if ( *length < size )
+					more = field_10[element].field_0->mRead( buffer, size - *length );
 				read += more;
-				*param_3 = param_2;
-				field_10[param_4].field_20 += more;
-				field_10[param_4].field_1c -= more;
+				*length = size;
+				field_10[element].field_20 += more;
+				field_10[element].field_1c -= more;
 			}
 			else
 			{
-				field_10[param_4].field_0 = 0;
-				field_10[param_4].field_4 = 0;
+				field_10[element].field_0 = 0;
+				field_10[element].field_4 = 0;
 				field_0 = 0xffff;
 				field_8 = 0;
 			}
 		}
 	}
-	if ( read != *param_3 )
+	if ( read != *length )
 	{
-		field_10[param_4].field_0 = 0;
-		field_10[param_4].field_4 = 0;
+		field_10[element].field_0 = 0;
+		field_10[element].field_4 = 0;
 		field_0 = 0xffff;
 		field_8 = 0;
 	}
-	return read == *param_3;
+	return read == *length;
 }
 
 // FUNCTION: STARFLEETOP 0x0050d8f0
-void fn_0050cb59_object::fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 )
+void fn_0050cb59_object::dc_GetMusicFormat( long *rate, long *type, unsigned long *flags, unsigned long *blockSize )
 {
-	*param_1 = 22050;
-	*param_2 = 3;
-	*param_3 = 1;
-	*param_4 = 4;
+	*rate = 22050;
+	*type = 3;
+	*flags = 1;
+	*blockSize = 4;
 }
 
 // FUNCTION: STARFLEETOP 0x0050d91b
@@ -382,7 +382,7 @@ long fn_0050cb59_object::fn_0050d91b( long param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050d95c
-void fn_0050cb59_object::fn_0050d95c( char param_1 )
+void fn_0050cb59_object::dc_StopMusic( char param_1 )	// tSndMgr_Miles::vfunction22 calls it when the fade time given is below 0.1
 {
 	field_2 = 0;
 	field_4 = 1;
@@ -394,17 +394,17 @@ void fn_0050cb59_object::fn_0050d95c( char param_1 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050d976
-void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
+void dc_SkipMusicBytes( tBasicFile *file, unsigned short byteCount )
 {
 	char buffer[512];
 
-	while ( param_2 )
+	while ( byteCount )
 	{
-		unsigned long count = param_2;
+		unsigned long count = byteCount;
 		if ( count > 512 )
 			count = 512;
-		param_1->mRead( buffer, count );
-		param_2 -= count;
+		file->mRead( buffer, count );
+		byteCount -= count;
 	}
 }
 
@@ -433,7 +433,7 @@ char fn_0050cb59_object::fn_0050d9b9( const char *param_1, unsigned short param_
 	if ( !strstr( path, "." ) )
 		fn_007364d0( path, ".wav" );
 
-	const tSndZipInfoMgr::tSndZipEntry *entry = field_60.fn_0066cec0( path );
+	const tSndZipInfoMgr::tSndZipEntry *entry = field_60.dc_FindEntry( path );
 	if ( !entry )
 	{
 		sprintf( message, "Could not open music file: %s\n", param_1 );
@@ -477,10 +477,10 @@ char fn_0050cb59_object::fn_0050d9b9( const char *param_1, unsigned short param_
 						element_read( field_10[param_2], &blockAlign, 2 );
 						element_read( field_10[param_2], &bits, 2 );
 						if ( size > 16 )
-							fn_0050d976( field_10[param_2].field_0, size - 16 );
+							dc_SkipMusicBytes( field_10[param_2].field_0, size - 16 );
 					}
 					else
-						fn_0050d976( field_10[param_2].field_0, size );
+						dc_SkipMusicBytes( field_10[param_2].field_0, size );
 					more = read == 8;
 				}
 			}
@@ -490,14 +490,14 @@ char fn_0050cb59_object::fn_0050d9b9( const char *param_1, unsigned short param_
 }
 
 // HYPOTHESIS: the list's node allocator, defined below.
-int* __stdcall fn_0050de91(int* a, int* b);
+int* __stdcall dc_AllocateListNode(int* a, int* b);
 
 // HYPOTHESIS: a class with a list at +0x24 of elements that start with a name, and two of its
 // iterators: the one found by name and the one after it. No caller shows which class it is.
 class fn_0050dd55_type
 {
 public:
-	void fn_0050dd55( const char *param_1 );
+	void dc_SetCurrentName( const char *param_1 );
 
 protected:
 	char									pad_0[0x24];
@@ -507,13 +507,13 @@ protected:
 };
 
 // FUNCTION: STARFLEETOP 0x0050dbd4
-const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )
+const char *fn_0050cb59_object::dc_GetNextMusicName( long element )
 {
 	const char *name;
 
 	for ( ;; )
 	{
-		if ( field_10[param_1].field_25 )
+		if ( field_10[element].field_25 )
 		{
 			if ( field_4 )
 			{
@@ -524,28 +524,28 @@ const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )
 			field_c = 0;
 			return 0;
 		}
-		if ( field_10[param_1].field_24 )
+		if ( field_10[element].field_24 )
 		{
-			name = field_10[param_1].field_4->fn_0050ddf2( field_2b8 );
+			name = field_10[element].field_4->dc_FindEndName( field_2b8 );
 			if ( name )
 			{
-				field_10[param_1].field_25 = 1;
+				field_10[element].field_25 = 1;
 				return name;
 			}
 		}
-		else if ( field_10[param_1].field_8 )
+		else if ( field_10[element].field_8 )
 		{
-			field_8 = field_10[param_1].field_8;
+			field_8 = field_10[element].field_8;
 			field_0 = field_8->field_38;
-			name = field_10[param_1].field_c;
+			name = field_10[element].field_c;
 			if ( field_c && field_8 != field_c )
 			{
 				const char *next;
-				fn_0050cc11_type *link = field_8->fn_0050d709( field_c->field_38, name, &next, 1 );
+				fn_0050cc11_type *link = field_8->dc_FindLinkToTrack( field_c->field_38, name, &next, 1 );
 				if ( link )
 				{
-					field_10[param_1].field_8 = link;
-					field_10[param_1].field_c = next;
+					field_10[element].field_8 = link;
+					field_10[element].field_c = next;
 				}
 				else
 					assert( 0 );
@@ -553,25 +553,25 @@ const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )
 			else
 			{
 				field_c = 0;
-				field_10[param_1].field_8 = 0;
-				field_10[param_1].field_c = 0;
+				field_10[element].field_8 = 0;
+				field_10[element].field_c = 0;
 			}
 			fn_007364c0( field_2b8, name );
-			( (fn_0050dd55_type*)field_8 )->fn_0050dd55( name );
-			field_10[param_1].field_4 = field_8;
+			( (fn_0050dd55_type*)field_8 )->dc_SetCurrentName( name );
+			field_10[element].field_4 = field_8;
 			return name;
 		}
 
-		if ( field_2 && !field_10[param_1].field_24 )
+		if ( field_2 && !field_10[element].field_24 )
 		{
-			name = field_10[param_1].field_4->fn_0050ddad( field_2b8, 1 );
+			name = field_10[element].field_4->fn_0050ddad( field_2b8, 1 );
 			if ( name )
 			{
 				fn_007364c0( field_2b8, name );
 				return field_2b8;
 			}
 		}
-		name = field_10[param_1].field_4->fn_0050de25();
+		name = field_10[element].field_4->dc_StepToNextName();
 		if ( name )
 		{
 			fn_007364c0( field_2b8, name );
@@ -586,20 +586,20 @@ const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )
 		fn_0050cc11_type *object = field_c;
 		field_8 = object;
 		field_0 = object->field_38;
-		param_1 = 0;
-		field_10[param_1].field_4 = object;
-		field_10[param_1].field_8 = 0;
+		element = 0;
+		field_10[element].field_4 = object;
+		field_10[element].field_8 = 0;
 		object->field_34 = object->field_30 = object->field_24.begin();
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x0050dd55
-void fn_0050dd55_type::fn_0050dd55( const char *param_1 )
+void fn_0050dd55_type::dc_SetCurrentName( const char *name )
 {
-	assert( param_1 );
+	assert( name );
 	for ( std::list<fn_0050de56_element>::iterator it = field_24.begin(); it != field_24.end(); ++it )
 	{
-		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+		if ( stricmp( (const char *)(*it).field_0, name ) == 0 )
 		{
 			field_30 = it;
 			field_34 = it;
@@ -617,7 +617,7 @@ const char *fn_0050cc11_type::fn_0050ddad( char *param_1, char param_2 )
 		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
 		{
 			if ( param_2 )
-				( (fn_0050dd55_type*)this )->fn_0050dd55( (const char *)&(*it).field_0[4] );
+				( (fn_0050dd55_type*)this )->dc_SetCurrentName( (const char *)&(*it).field_0[4] );
 			return (const char *)&(*it).field_0[4];
 		}
 	}
@@ -625,18 +625,18 @@ const char *fn_0050cc11_type::fn_0050ddad( char *param_1, char param_2 )
 }
 
 // FUNCTION: STARFLEETOP 0x0050ddf2
-const char *fn_0050cc11_type::fn_0050ddf2( char *param_1 )
+const char *fn_0050cc11_type::dc_FindEndName( char *name )
 {
 	for ( std::list<fn_0050de56_element>::iterator it = field_c.begin(); it != field_c.end(); ++it )
 	{
-		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+		if ( stricmp( (const char *)(*it).field_0, name ) == 0 )
 			return (const char *)&(*it).field_0[4];
 	}
 	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0050de25
-const char *fn_0050cc11_type::fn_0050de25()
+const char *fn_0050cc11_type::dc_StepToNextName()
 {
 	if ( field_30 != field_24.end() && field_34 != field_24.end() )
 	{
@@ -656,7 +656,7 @@ const char *fn_0050cc11_type::fn_0050de25()
 template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X )
 {
 	_Nodeptr _S = _P._Mynode();
-	_Acc::_Prev( _S ) = (_Nodeptr)fn_0050de91( (int*)_S, (int*)_Acc::_Prev( _S ) );
+	_Acc::_Prev( _S ) = (_Nodeptr)dc_AllocateListNode( (int*)_S, (int*)_Acc::_Prev( _S ) );
 	_S = _Acc::_Prev( _S );
 	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
 	allocator.construct( &_Acc::_Value( _S ), _X );
@@ -669,7 +669,7 @@ std::list<fn_0050de56_element>::iterator (std::list<fn_0050de56_element>::*g_fn_
 
 // HYPOTHESIS: a tree-node allocator, as 0x0052090a, for a node of 0x2c bytes.
 // FUNCTION: STARFLEETOP 0x0050de91
-int* __stdcall fn_0050de91(int* a, int* b)
+int* __stdcall dc_AllocateListNode(int* a, int* b)
 {
 	int* node = (int*)operator new(0x2c);
 	node[0] = (int)(a ? a : node);
@@ -701,7 +701,7 @@ struct fn_0050deb5_list : public std::list<long>
 };
 
 // FUNCTION: STARFLEETOP 0x0050deb5
-const char **fn_0050cec5_Owner::tMember::fn_0050deb5( const char **result, const char *pos, char *value )
+const char **fn_0050cec5_Owner::tMember::dc_InsertName( const char **result, const char *pos, char *value )
 {
 	fn_0050deb5_node *node = (fn_0050deb5_node *)pos;
 	node->prev = ( (fn_0050deb5_list *)this )->buynode( node, node->prev );
