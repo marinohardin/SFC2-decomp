@@ -3,7 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <windows.h>
+#include <errno.h>
 #include <stddef.h>
+
 
 
 
@@ -20,6 +23,24 @@ int fn_00749bdd( unsigned long kind, const wchar_t* text, int count, unsigned sh
 int fn_00749b4b( double value );
 double fn_00740005( double value );
 extern const double g_0079e100;
+
+
+struct fn_00740ba8_File
+{
+	HANDLE field_00;
+	unsigned char field_04;
+	char field_05;
+	int field_08;
+	CRITICAL_SECTION field_0c;
+};
+
+extern fn_00740ba8_File* g_00c81a20[];
+extern int g_00c81b20;
+
+unsigned long* fn_00737762();
+void fn_00746cc2( int fd );
+void fn_00746d21( int fd );
+int fn_007409cf( int fd, void* buffer, unsigned int count );
 
 // FUNCTION: STARFLEETOP 0x00740357
 int fn_00740357( volatile double value )
@@ -59,6 +80,22 @@ int fn_007405f5( wchar_t ch, unsigned short mask )
 	else if ( !fn_00749bdd( 1, &ch, 1, &flags, 0, 0 ) )
 		return 0;
 	return flags & mask;
+}
+
+// FUNCTION: STARFLEETOP 0x0074096a
+int fn_0074096a( int fd, void* buffer, unsigned int count )
+{
+	if ( (unsigned int)fd < (unsigned int)g_00c81b20 &&
+		( g_00c81a20[fd >> 5][fd & 31].field_04 & 1 ) )
+	{
+		fn_00746cc2( fd );
+		int result = fn_007409cf( fd, buffer, count );
+		fn_00746d21( fd );
+		return result;
+	}
+	errno = EBADF;
+	*fn_00737762() = 0;
+	return -1;
 }
 
 // FUNCTION: STARFLEETOP 0x00740d64
