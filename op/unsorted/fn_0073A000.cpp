@@ -33,6 +33,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -112,6 +113,9 @@ void fn_0073a8f4();
 extern unsigned short* g_0088ebd0;
 int fn_00745f7c( unsigned long kind, const char* bytes, int count, unsigned short* out,
 	int codePage, int locale, int strict );
+
+
+DWORD __stdcall fn_0073a861( void* parameter );
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -214,6 +218,29 @@ int __cdecl _isctype( int ch, int mask )
 	if ( !fn_00745f7c( 1, bytes, count, &flags, 0, 0, 1 ) )
 		return 0;
 	return flags & mask;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a7ea
+unsigned long fn_0073a7ea( void (__cdecl *entry)( void* ), unsigned int stackSize, void* arg )
+{
+	unsigned long error = 0;
+	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
+	if ( data )
+	{
+		fn_0073c010( data );
+		data->field_48 = entry;
+		data->field_4c = arg;
+		HANDLE thread = CreateThread( 0, stackSize, fn_0073a861, data,
+			CREATE_SUSPENDED, &data->field_00 );
+		data->field_04 = thread;
+		if ( thread && ResumeThread( thread ) != (DWORD)-1 )
+			return (unsigned long)thread;
+		error = GetLastError();
+	}
+	::operator delete( data );
+	if ( error )
+		fn_007376e6( error );
+	return (unsigned long)-1;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a861
