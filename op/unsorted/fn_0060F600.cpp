@@ -46,6 +46,12 @@ const char *fn_0060f640_str::fn_0060f6d0()
 	return m04 ? m04 : "";
 }
 
+// FUNCTION: STARFLEETOP 0x0060f6e0
+int fn_0060f640_str::fn_0060f6e0()
+{
+	return m08;
+}
+
 // FUNCTION: STARFLEETOP 0x0060f6f0
 bool fn_0060f640_str::fn_0060f6f0( const fn_0060f640_str & other ) const
 {
