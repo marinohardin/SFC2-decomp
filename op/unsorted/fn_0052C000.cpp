@@ -311,6 +311,13 @@ void tObject_0096ed60::fn_0052c5e6(int aPlayer)
 	}
 }
 
+// HYPOTHESIS: the same team object as the call to 0x00426ed2 above.
+// FUNCTION: STARFLEETOP 0x0052c643
+void fn_0052c643()
+{
+	((fn_00426e9b_Class *)gObject_0090be60)->fn_00426ec0();
+}
+
 // HYPOTHESIS: per team, two flag bytes from +0xbd and +0xd1 and the race as an int from +0xe8.
 // FUNCTION: STARFLEETOP 0x0052c64e
 void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)
