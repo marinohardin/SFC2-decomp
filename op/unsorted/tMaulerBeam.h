@@ -30,6 +30,11 @@ public:
 
 	virtual float vfunction135(unsigned char);
 
+	// 0x004e1974, vftable offset 0x1d4.
+	virtual float vfunction118(unsigned char);
+	// 0x004e19ea, vftable offset 0x1c4.
+	virtual float vfunction114(unsigned char, int, int);
+
 	virtual int vfunction136(char param_1);
 	// HYPOTHESIS: returns the damage of a shot, as tFusionCannon's 0x004def3d does.
 	int fn_004e181f();

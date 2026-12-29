@@ -175,3 +175,65 @@ int tMaulerBeam::fn_004e181f()
 	}
 	return 0;
 }
+
+// MATCH-ONLY: the constant switch, as in 0x004e181f.
+// FUNCTION: STARFLEETOP 0x004e1974
+float tMaulerBeam::vfunction118(unsigned char)
+{
+	int power = (int)fn_004e171a();
+	float range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
+	float share;
+	switch (0)
+	{
+	default:
+		if (range <= g_007a7d14)
+		{
+			share = g_007a7d20;
+	case 1:
+		L_share:
+			return power * share;
+		}
+		if (range <= g_007a7d18)
+		{
+			share = g_007a7d24;
+			goto L_share;
+		}
+		if (range < g_007a7d1c)
+		{
+			share = g_007a7d28;
+			goto L_share;
+		}
+	}
+	return 0.0f;
+}
+
+// MATCH-ONLY: the constant switch, as in 0x004e181f.
+// FUNCTION: STARFLEETOP 0x004e19ea
+float tMaulerBeam::vfunction114(unsigned char, int, int)
+{
+	int power = (int)fn_004e171a();
+	float range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
+	float share;
+	switch (0)
+	{
+	default:
+		if (range <= g_007a7d14)
+		{
+			share = g_007a7d20;
+	case 1:
+		L_share:
+			return power * share;
+		}
+		if (range <= g_007a7d18)
+		{
+			share = g_007a7d24;
+			goto L_share;
+		}
+		if (range < g_007a7d1c)
+		{
+			share = g_007a7d28;
+			goto L_share;
+		}
+	}
+	return 0.0f;
+}
