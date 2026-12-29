@@ -38,7 +38,6 @@ public:
 	// of the class.
 	virtual iTruth mIsValid( void );
 	virtual iTruth mIsReady( void );
-	virtual void mActivate( void );
 #endif
 #ifdef TWMEMORYPART_DESTRUCTOR
 	// MATCH-ONLY: declared only in the unit that defines it, as one more declaration here
