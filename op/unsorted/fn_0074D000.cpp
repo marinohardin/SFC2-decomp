@@ -9,7 +9,7 @@ extern unsigned int g_00c7ffec;
 extern unsigned long g_00c7ffdc;
 extern int g_0088eddc;
 extern const unsigned short* g_0088ebd0;
-int fn_0073a6d1(int value, int mask);
+extern "C" int __cdecl _isctype(int, int);
 int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
 	int size, char* dest, int capacity, int page, int check);
 
@@ -36,7 +36,7 @@ int fn_0074d056(int value, const _Ctypevec* locale)
 			value -= 'a' - 'A';
 		return value;
 	}
-	if (value < 256 && !(g_0088eddc > 1 ? fn_0073a6d1(value, 2) : g_0088ebd0[value] & 2))
+	if (value < 256 && !(g_0088eddc > 1 ? _isctype(value, 2) : g_0088ebd0[value] & 2))
 		return value;
 	char input[3];
 	unsigned char output[3];

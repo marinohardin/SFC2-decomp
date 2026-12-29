@@ -77,7 +77,7 @@ error:
 
 extern int g_0088eddc;
 extern const unsigned short* g_0088ebd0;
-int fn_0073a6d1(int value, int mask);
+extern "C" int __cdecl _isctype(int, int);
 struct fn_0073de16_result;
 fn_0073de16_result* fn_0073de16(fn_0073de16_result* scratch, const char* text, unsigned int size, int scale, int radix);
 
@@ -89,7 +89,7 @@ double fn_0075a7c4(const char* text, char** end)
 	double scratch[3];
 	double result;
 	const char* start = text;
-	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)*start, 8)
+	while (g_0088eddc > 1 ? _isctype((unsigned char)*start, 8)
 		: g_0088ebd0[(unsigned char)*start] & 8)
 		++start;
 	int* value = (int*)fn_0073de16((fn_0073de16_result*)scratch, start, strlen(start), 0, 0);

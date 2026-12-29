@@ -17,7 +17,7 @@ extern "C" long __cdecl strtol(const char* text, char** end, int base)
 
 extern int g_0088eddc;
 extern const unsigned short* g_0088ebd0;
-int fn_0073a6d1(int value, int mask);
+extern "C" int __cdecl _isctype(int, int);
 extern "C" int __cdecl toupper(int value);
 
 // HYPOTHESIS: 0x007374b3 requests signed bounds and 0x007376cf passes
@@ -28,7 +28,7 @@ unsigned long fn_007374ca(const char* text, char** end, int base, int flags)
 	unsigned long result = 0;
 	const char* p = text;
 	char ch = *p++;
-	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)ch, 8) : g_0088ebd0[(unsigned char)ch] & 8)
+	while (g_0088eddc > 1 ? _isctype((unsigned char)ch, 8) : g_0088ebd0[(unsigned char)ch] & 8)
 		ch = *p++;
 	if (ch == '-')
 	{
@@ -61,9 +61,9 @@ unsigned long fn_007374ca(const char* text, char** end, int base, int flags)
 	for (;;)
 	{
 		unsigned int digit;
-		if (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)ch, 4) : g_0088ebd0[(unsigned char)ch] & 4)
+		if (g_0088eddc > 1 ? _isctype((unsigned char)ch, 4) : g_0088ebd0[(unsigned char)ch] & 4)
 			digit = ch - '0';
-		else if (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)ch, 0x103) : g_0088ebd0[(unsigned char)ch] & 0x103)
+		else if (g_0088eddc > 1 ? _isctype((unsigned char)ch, 0x103) : g_0088ebd0[(unsigned char)ch] & 0x103)
 			digit = toupper(ch) - 'A' + 10;
 		else
 			break;
@@ -189,7 +189,7 @@ fn_0073de16_result* fn_0073de16(fn_0073de16_result* result, const char* text, un
 extern "C" double __cdecl atof(const char* text)
 {
 	fn_0073de16_result result;
-	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)*text, 8)
+	while (g_0088eddc > 1 ? _isctype((unsigned char)*text, 8)
 		: g_0088ebd0[(unsigned char)*text] & 8)
 		++text;
 	return fn_0073de16(&result, text, strlen(text), 0, 0)->field_10;

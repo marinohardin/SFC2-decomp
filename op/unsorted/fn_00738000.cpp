@@ -84,7 +84,7 @@ extern "C" int __cdecl tolower(int value)
 
 extern int g_0088eddc;
 extern const unsigned short* g_0088ebd0;
-int fn_0073a6d1(int value, int mask);
+extern "C" int __cdecl _isctype(int, int);
 int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
 	int size, char* dest, int capacity, int page, int check);
 
@@ -97,7 +97,7 @@ int fn_007382cd(int value)
 		return value >= 'A' && value <= 'Z' ? value + 32 : value;
 	if (value < 256)
 	{
-		if (!(g_0088eddc > 1 ? fn_0073a6d1(value, 1) : g_0088ebd0[value] & 1))
+		if (!(g_0088eddc > 1 ? _isctype(value, 1) : g_0088ebd0[value] & 1))
 			return value;
 	}
 	char input[3];
@@ -218,7 +218,7 @@ int fn_0073867c(int value)
 	}
 	if (value < 256)
 	{
-		int lower = g_0088eddc > 1 ? fn_0073a6d1(value, 2) : g_0088ebd0[value] & 2;
+		int lower = g_0088eddc > 1 ? _isctype(value, 2) : g_0088ebd0[value] & 2;
 		if (!lower)
 			return value;
 	}
@@ -298,19 +298,19 @@ unlock:
 // FUNCTION: STARFLEETOP 0x007389f1
 extern "C" int __cdecl isdigit(int value)
 {
-	return g_0088eddc > 1 ? fn_0073a6d1(value, 4) : g_0088ebd0[value] & 4;
+	return g_0088eddc > 1 ? _isctype(value, 4) : g_0088ebd0[value] & 4;
 }
 
 // FUNCTION: STARFLEETOP 0x00738a19
 extern "C" int __cdecl isspace(int value)
 {
-	return g_0088eddc > 1 ? fn_0073a6d1(value, 8) : g_0088ebd0[value] & 8;
+	return g_0088eddc > 1 ? _isctype(value, 8) : g_0088ebd0[value] & 8;
 }
 
 // FUNCTION: STARFLEETOP 0x00738a41
 extern "C" int __cdecl isalnum(int value)
 {
-	return g_0088eddc > 1 ? fn_0073a6d1(value, 0x107) : g_0088ebd0[value] & 0x107;
+	return g_0088eddc > 1 ? _isctype(value, 0x107) : g_0088ebd0[value] & 0x107;
 }
 
 #include <string.h>
