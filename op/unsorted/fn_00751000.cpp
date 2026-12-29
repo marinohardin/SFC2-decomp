@@ -14,3 +14,13 @@ template<> std::wstring std::numpunct<wchar_t>::truename() const
 
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x007514cc.
 template class std::numpunct<wchar_t>;
+
+// FUNCTION: STARFLEETOP 0x00751540
+template<> void std::messages<wchar_t>::_Init( const std::_Locinfo& info )
+{
+	_No = std::_Maklocstr( info._Getno(), (wchar_t*)0 );
+	_Yes = std::_Maklocstr( info._Getyes(), (wchar_t*)0 );
+}
+
+// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751540.
+template class std::messages<wchar_t>;
