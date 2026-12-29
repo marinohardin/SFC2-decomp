@@ -37,6 +37,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -123,6 +124,25 @@ DWORD __stdcall fn_0073a861( void* parameter );
 
 void fn_0073af59( unsigned int code );
 
+
+extern unsigned int g_00c7ff88;
+extern unsigned int g_00c7ff84;
+extern unsigned int g_00c7ff80;
+extern unsigned int g_00c7ff7c;
+extern char* g_00c82d84;
+extern char* g_00c7fecc;
+int fn_00745d93( int mode );
+void fn_0073a3cd( int error );
+int fn_0073bfbc();
+void fn_00740ba8();
+char* fn_00745aec();
+void fn_0074589f();
+void fn_007457e6();
+void fn_0073b645();
+char* fn_0074578e();
+int WINAPI fn_0069a840( HINSTANCE instance, HINSTANCE previous, char* commandLine, int show );
+__declspec(noreturn) void fn_0073b672( int code );
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
@@ -140,6 +160,42 @@ failed:
 		return -1;
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a2a0
+void fn_0073a2a0()
+{
+	STARTUPINFOA info;
+
+	g_00c7ff7c = GetVersion();
+	g_00c7ff88 = ( g_00c7ff7c >> 8 ) & 0xff;
+	g_00c7ff84 = g_00c7ff7c & 0xff;
+	g_00c7ff80 = ( g_00c7ff84 << 8 ) + g_00c7ff88;
+	g_00c7ff7c = g_00c7ff7c >> 16;
+	if ( !fn_00745d93( 1 ) )
+		fn_0073a3cd( 28 );
+	if ( !fn_0073bfbc() )
+		fn_0073a3cd( 16 );
+
+	__try
+	{
+		fn_00740ba8();
+		g_00c82d84 = GetCommandLineA();
+		g_00c7fecc = fn_00745aec();
+		fn_0074589f();
+		fn_007457e6();
+		fn_0073b645();
+		info.dwFlags = 0;
+		GetStartupInfoA( &info );
+		char* commandLine = fn_0074578e();
+		int result = fn_0069a840( GetModuleHandleA( 0 ), 0, commandLine,
+			info.dwFlags & STARTF_USESHOWWINDOW ? info.wShowWindow : SW_SHOWDEFAULT );
+		fn_0073b672( result );
+	}
+	__except ( fn_00745616( GetExceptionCode(), GetExceptionInformation() ) )
+	{
+		fn_0073b683( GetExceptionCode() );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0073a3cd
