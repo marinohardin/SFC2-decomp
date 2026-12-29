@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" role="img" aria-label="Functions: 84.37% byte-exact, 2.18% partial; Code: 73.19% byte-exact, 6.19% partial" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<title>Functions: 84.37% byte-exact, 2.18% partial; Code: 73.19% byte-exact, 6.19% partial</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" role="img" aria-label="Functions: 87.18% byte-exact, 1.87% partial; Code: 82.50% byte-exact, 6.51% partial" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Functions: 87.18% byte-exact, 1.87% partial; Code: 82.50% byte-exact, 6.51% partial</title>
 <rect width="1000" height="236" rx="12" fill="#0d1117"/>
 <text x="28" y="50" font-size="20" font-weight="600" fill="#f0f6fc">Functions</text>
 <text x="28" y="71" font-size="13" fill="#8b949e">21,809 total</text>
 <clipPath id="pct_functions"><rect x="200" y="34" width="580" height="30" rx="6"/></clipPath><g clip-path="url(#pct_functions)">
 <rect x="200" y="34" width="580" height="30" fill="#484f58"/>
-<rect x="200.0" y="34" width="489.4" height="30" fill="#2ea043"><title>Functions: 84.37% byte-exact</title></rect>
-<rect x="689.4" y="34" width="12.6" height="30" fill="#d29922"><title>Functions: 2.18% partial</title></rect>
+<rect x="200.0" y="34" width="505.7" height="30" fill="#2ea043"><title>Functions: 87.18% byte-exact</title></rect>
+<rect x="705.7" y="34" width="10.8" height="30" fill="#d29922"><title>Functions: 1.87% partial</title></rect>
 </g>
-<text x="798" y="50" font-size="14" fill="#8b949e"><tspan font-size="20" font-weight="700" fill="#3fb950">84.37%</tspan> byte-exact</text>
-<text x="798" y="71" font-size="13" fill="#e3b341">+2.18% partial</text>
+<text x="798" y="50" font-size="14" fill="#8b949e"><tspan font-size="20" font-weight="700" fill="#3fb950">87.18%</tspan> byte-exact</text>
+<text x="798" y="71" font-size="13" fill="#e3b341">+1.87% partial</text>
 <text x="28" y="124" font-size="20" font-weight="600" fill="#f0f6fc">Code</text>
 <text x="28" y="145" font-size="13" fill="#8b949e">3.33 MB total</text>
 <clipPath id="pct_bytes"><rect x="200" y="108" width="580" height="30" rx="6"/></clipPath><g clip-path="url(#pct_bytes)">
 <rect x="200" y="108" width="580" height="30" fill="#484f58"/>
-<rect x="200.0" y="108" width="424.5" height="30" fill="#2ea043"><title>Code: 73.19% byte-exact</title></rect>
-<rect x="624.5" y="108" width="35.9" height="30" fill="#d29922"><title>Code: 6.19% partial</title></rect>
+<rect x="200.0" y="108" width="478.5" height="30" fill="#2ea043"><title>Code: 82.50% byte-exact</title></rect>
+<rect x="678.5" y="108" width="37.7" height="30" fill="#d29922"><title>Code: 6.51% partial</title></rect>
 </g>
-<text x="798" y="124" font-size="14" fill="#8b949e"><tspan font-size="20" font-weight="700" fill="#3fb950">73.19%</tspan> byte-exact</text>
-<text x="798" y="145" font-size="13" fill="#e3b341">+6.19% partial</text>
+<text x="798" y="124" font-size="14" fill="#8b949e"><tspan font-size="20" font-weight="700" fill="#3fb950">82.50%</tspan> byte-exact</text>
+<text x="798" y="145" font-size="13" fill="#e3b341">+6.51% partial</text>
 <rect x="28" y="196" width="14" height="14" rx="3" fill="#2ea043"/><text x="50" y="208" font-size="14" fill="#c9d1d9">Byte-exact</text>
 <rect x="150" y="196" width="14" height="14" rx="3" fill="#d29922"/><text x="172" y="208" font-size="14" fill="#c9d1d9">Partial</text>
 <rect x="248" y="196" width="14" height="14" rx="3" fill="#484f58"/><text x="270" y="208" font-size="14" fill="#c9d1d9">Not written yet</text>
