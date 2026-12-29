@@ -1187,7 +1187,7 @@ void tMetaClientMapPanel::fn_005e7d80( const tHexPoint& position )
 	bool (fn_0042a3f3_object::*test)() = (bool (fn_0042a3f3_object::*)()) &fn_0042a3f3_object::FUN_0042a3f3;
 	fn_0042a480_object& character = *gObject_0092deb4->fn_004d16b2();
 
-	if( ( (fn_005ed4c3_owner*) ( (tPanelMgr*) fn_00607d61() )->fn_0060a500() )->fn_005ed4c3() )
+	if( ( (fn_005ed4c3_owner*) ( (tPanelMgr*) fn_00607d61() )->dc_GetMissionPanel() )->fn_005ed4c3() )
 		return;
 	if( ( ( (fn_0042a3f3_object*) &character )->*test )() )
 		return;
@@ -1197,8 +1197,8 @@ void tMetaClientMapPanel::fn_005e7d80( const tHexPoint& position )
 
 	fn_005eb3c5_class move( 0, fn_005e5d7a(), position, 120000 );
 	fn_005e5ae0( (long) &move );
-	if( !( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed4b8() )
-		( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed50e( -1, 0 );
+	if( !( (tPanelMgr*) fn_00607d61() )->dc_GetMissionPanel()->fn_005ed4b8() )
+		( (tPanelMgr*) fn_00607d61() )->dc_GetMissionPanel()->fn_005ed50e( -1, 0 );
 
 	nStoredProcedureArguments::tMetaMapMoveRequest request( fMyAddress, 0, character.FUN_0042a9ba(), position, 0 );
 	// The member's name is from the validate text; the class still declares it as field_d8.

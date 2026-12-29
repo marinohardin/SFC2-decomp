@@ -5,7 +5,7 @@
 
 #include <map>
 
-#define FN_0060A54D_CLASS_NAMES 1	// the class with fn_0060a077
+#define FN_0060A54D_CLASS_NAMES 1	// the class with dc_GetRankName
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/SharedEnums.h"
@@ -33,9 +33,9 @@ extern char g_00c38458;		// "ASCIICharacterSet"
 
 // The name of a rank.
 // FUNCTION: STARFLEETOP 0x0060a077
-std::string fn_0060a54d_class::fn_0060a077( int param_1 )
+std::string fn_0060a54d_class::dc_GetRankName( int rank )
 {
-	switch( param_1 )
+	switch( rank )
 	{
 	case 0:
 		return "Ensign";
@@ -68,9 +68,9 @@ std::string fn_0060a54d_class::fn_0060a077( int param_1 )
 
 // The name of a ship's class.
 // FUNCTION: STARFLEETOP 0x0060a21f
-std::string fn_0060a54d_class::fn_0060a21f( int param_1 )
+std::string fn_0060a54d_class::dc_GetShipClassName( int classType )
 {
-	switch( param_1 )
+	switch( classType )
 	{
 	case kNoClassType:
 		return "NoClassType";
@@ -120,9 +120,9 @@ std::string fn_0060a54d_class::fn_0060a21f( int param_1 )
 // Queues a message with its colour.
 // HYPOTHESIS: the second argument is a colour, from the values the callers pass.
 // FUNCTION: STARFLEETOP 0x0060a4b8
-void fn_0060a54d_class::fn_0060a4b8( const std::string& message, long param_2 )
+void fn_0060a54d_class::dc_QueueMessage( const std::string& message, long color )
 {
-	fn_005f72ab()->FUN_005f755c( fn_0055fe12_value( message, param_2 ) );
+	fn_005f72ab()->FUN_005f755c( fn_0055fe12_value( message, color ) );
 }
 
 // HYPOTHESIS: a member of tPanelMgr, whose callers use it; its container at +0x1f0 is read here as
@@ -135,7 +135,7 @@ struct fn_0060a500_view
 };
 
 // FUNCTION: STARFLEETOP 0x0060a500
-fn_005ed4ad_object *tPanelMgr::fn_0060a500()
+fn_005ed4ad_object *tPanelMgr::dc_GetMissionPanel()
 {
 	fn_0060a500_view *self = (fn_0060a500_view *)this;
 	int key = 1;
@@ -148,7 +148,7 @@ fn_005ed4ad_object *tPanelMgr::fn_0060a500()
 
 // The map panel is the panel with key 0.
 // FUNCTION: STARFLEETOP 0x0060a54d
-tMetaClientMapPanel *fn_0060a54d_class::fn_0060a54d()
+tMetaClientMapPanel *fn_0060a54d_class::dc_GetMapPanel()
 {
 	// The casts name the find 0x0053aa7a by its claim.
 	tPanelMgr *mgr = (tPanelMgr *)this;
@@ -164,7 +164,7 @@ tMetaClientMapPanel *fn_0060a54d_class::fn_0060a54d()
 
 
 // FUNCTION: STARFLEETOP 0x0060a597
-int fn_0060a597_owner::fn_0060a597()
+int fn_0060a597_owner::dc_GetBriefing()
 {
 	return m_22c;
 }
@@ -184,7 +184,7 @@ public:
 #include "Source/MetaClient/MetaClientPlayerList/fn_0060a59e_class.h"
 
 // FUNCTION: STARFLEETOP 0x0060a59e
-nSwitch::tAddress* fn_0060a59e_class::fn_0060a59e()
+nSwitch::tAddress* fn_0060a59e_class::dc_GetChatPanel()
 {
 	fn_0060a59e_owner * self = (fn_0060a59e_owner *)this;
 	for (std::vector< tMetaClientPanel * >::iterator it = self->m_1e0.begin(); it != self->m_1e0.end(); ++it) {
@@ -215,7 +215,7 @@ nSwitch::tAddress* fn_0060a59e_class::fn_0060a59e()
 
 
 // FUNCTION: STARFLEETOP 0x0060a5d6
-tPlayerInfoPanel * fn_0060a5d6_owner::fn_0060a5d6()
+tPlayerInfoPanel * fn_0060a5d6_owner::dc_GetPlayerInfoPanel()
 {
 	for (std::vector< tMetaClientPanel * >::iterator it = m_1e0.begin(); it != m_1e0.end(); ++it) {
 		tPlayerInfoPanel * panel = dynamic_cast< tPlayerInfoPanel * >( *it );
@@ -260,7 +260,7 @@ inline int fn_0060a617_owner::body_0060a617()
 #include "unsorted/fn_00607d61_class.h"
 
 // FUNCTION: STARFLEETOP 0x0060a617
-int fn_00607d61_class::fn_0060a617()
+int fn_00607d61_class::dc_GetCurrentPanelNumber()
 {
 	return ((fn_0060a617_owner *)this)->body_0060a617();
 }
@@ -280,7 +280,7 @@ int fn_00607d61_class::fn_0060a617()
 
 
 // FUNCTION: STARFLEETOP 0x0060a61e
-tMetaClientNewsPanel * fn_0060a61e_owner::fn_0060a61e()
+tMetaClientNewsPanel * fn_0060a61e_owner::dc_GetNewsPanel()
 {
 	int key = 2;
 	std::map< int, tMetaClientPanel * >::iterator it = m_1f0.find( key );
@@ -306,14 +306,14 @@ inline char fn_0060a66b_owner::body_0060a66b()
 }
 
 // FUNCTION: STARFLEETOP 0x0060a66b
-char fn_00607d61_class::fn_0060a66b()
+char fn_00607d61_class::dc_IsExitDialogOpen()
 {
 	return ((fn_0060a66b_owner *)this)->body_0060a66b();
 }
 
 // Empties the four lists of view labels.
 // FUNCTION: STARFLEETOP 0x0060a672
-void fn_0060a54d_class::fn_0060a672()
+void fn_0060a54d_class::dc_ClearDropLists()
 {
 	tPanelMgr *mgr = (tPanelMgr *)this;
 	for (int i = 0; i < 4; i++) {
@@ -323,51 +323,51 @@ void fn_0060a54d_class::fn_0060a672()
 
 // Changes to the panel of the navigator's selected button.
 // FUNCTION: STARFLEETOP 0x0060a690
-void tPanelMgr::fn_0060a690()
+void tPanelMgr::dc_EnterSelectedNavigatorPanel()
 {
 	long key = fn_004d3551( (long)g_0087b684, (long)g_0087b68c ) - 1;
 	// The casts name the find 0x0053aa7a by its claim.
 	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( key );
 	if (it != ( (fn_0053aa7a_tree *)&m_0x1f0 )->end()) {
-		fn_006094a3();
+		dc_CloseSavedGamesWindow();
 		if (key != m_0x218) {
-			fn_0060a6fd();
+			dc_LeaveNavigatorPanel();
 			m_0x218 = key;
-			(*(tMetaClientPanel **)&(*it).second)->fn_0060762b();
+			(*(tMetaClientPanel **)&(*it).second)->dc_EnterPanel();
 		}
 	}
 }
 
 // Leaves the current panel.
 // FUNCTION: STARFLEETOP 0x0060a6fd
-void tPanelMgr::fn_0060a6fd()
+void tPanelMgr::dc_LeaveNavigatorPanel()
 {
 	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( *(const long *)&m_0x218 );
 	if (it != ( (fn_0053aa7a_tree *)&m_0x1f0 )->end()) {
-		(*(tMetaClientPanel **)&(*it).second)->fn_00607676();
+		(*(tMetaClientPanel **)&(*it).second)->dc_LeavePanel();
 	}
 }
 
 // Changes to the panel of the side bar's selected button.
 // FUNCTION: STARFLEETOP 0x0060a730
-void tPanelMgr::fn_0060a730()
+void tPanelMgr::dc_EnterSelectedSideBarPanel()
 {
 	long key = fn_004d3551( (long)g_0087b684, (long)g_0087b690 ) - 1;
 	// The casts name the find 0x0053aa7a by its claim.
 	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x204 )->find( key );
 	if (it != ( (fn_0053aa7a_tree *)&m_0x204 )->end() && key != m_0x220) {
-		fn_0060a796();
+		dc_LeaveSideBarPanel();
 		m_0x220 = key;
-		(*(tMetaClientPanel **)&(*it).second)->fn_0060762b();
+		(*(tMetaClientPanel **)&(*it).second)->dc_EnterPanel();
 	}
 }
 
 // Leaves the current side bar panel.
 // FUNCTION: STARFLEETOP 0x0060a796
-void tPanelMgr::fn_0060a796()
+void tPanelMgr::dc_LeaveSideBarPanel()
 {
 	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x204 )->find( *(const long *)&m_0x220 );
 	if (it != ( (fn_0053aa7a_tree *)&m_0x204 )->end()) {
-		(*(tMetaClientPanel **)&(*it).second)->fn_00607676();
+		(*(tMetaClientPanel **)&(*it).second)->dc_LeavePanel();
 	}
 }

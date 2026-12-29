@@ -65,8 +65,8 @@ void nAsyncClientMapProcedures::tRequestLogonInformation::fn_005e10a6( const nDa
 	{
 		if( field_48 != NULL )
 		{
-			field_48->fn_00600922( &std::string( "Success" ) );
-			field_48->fn_00600857( &std::string( "Logon Complete!" ) );
+			field_48->dc_SetTitle( &std::string( "Success" ) );
+			field_48->dc_SetMessage( &std::string( "Logon Complete!" ) );
 			fn_005e151a();
 			Sleep( 500 );
 			delete field_48;

@@ -61,7 +61,7 @@ tMetaClientPanel::~tMetaClientPanel()
 }
 
 // FUNCTION: STARFLEETOP 0x0060762b
-void tMetaClientPanel::fn_0060762b()
+void tMetaClientPanel::dc_EnterPanel()
 {
 	tOptex::tGuard guard( &field_b8 );
 	field_d4 = true;
@@ -69,7 +69,7 @@ void tMetaClientPanel::fn_0060762b()
 }
 
 // FUNCTION: STARFLEETOP 0x00607676
-void tMetaClientPanel::fn_00607676()
+void tMetaClientPanel::dc_LeavePanel()
 {
 	tOptex::tGuard guard( &field_b8 );
 	field_d4 = false;
@@ -77,13 +77,13 @@ void tMetaClientPanel::fn_00607676()
 }
 
 // FUNCTION: STARFLEETOP 0x006076c1
-bool tMetaClientPanel::fn_006076c1()
+bool tMetaClientPanel::dc_IsEntered()
 {
 	return field_d4;
 }
 
 // FUNCTION: STARFLEETOP 0x006076c8
-bool tMetaClientPanel::fn_006076c8()
+bool tMetaClientPanel::dc_IsButtonEnabled()
 {
 	return field_d5;
 }
@@ -92,7 +92,7 @@ bool tMetaClientPanel::fn_006076c8()
 void tMetaClientPanel::fn_slot20( bool arg )
 {
 	field_d5 = arg;
-	fn_00607d61()->fn_00609dcb( this, arg );
+	fn_00607d61()->dc_EnablePanelButton( this, arg );
 }
 
 // FUNCTION: STARFLEETOP 0x006076ea

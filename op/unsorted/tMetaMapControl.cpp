@@ -90,7 +90,7 @@ int fn_00607906( int red, int green, int blue );
 void tMetaMapControl::fn_005e3148( int param_1 )
 {
 	field_1c4 = param_1;
-	fn_00607d61()->fn_0060a54d()->fn_005e5e24( param_1 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e5e24( param_1 );
 	fn_005e3b86();
 	field_180->fn_005e2501();
 	if ( g_p008cc580->vfunction5( "Meta", "EmpireMapView", 0 ) == 1 )
@@ -151,7 +151,7 @@ void tMetaMapControl::fn_005e31dd( int param_1 )
 			field_1c4 = 1;
 		}
 	}
-	fn_00607d61()->fn_0060a54d()->fn_005e5e24( field_1c4 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e5e24( field_1c4 );
 }
 
 // FUNCTION: STARFLEETOP 0x005e326c
@@ -177,7 +177,7 @@ void tMetaMapControl::fn_005e326c( int param_1 )
 void tMetaMapControl::fn_005e32d7( int param_1 )
 {
 	std::vector<tMetaMapNormalHex> list1;
-	fn_00607d61()->fn_0060a54d()->fn_005e6aeb( param_1, list1 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e6aeb( param_1, list1 );
 	std::vector<tMetaMapNormalHex>::iterator it1;
 	for ( it1 = list1.begin(); it1 != list1.end(); it1++ )
 	{
@@ -185,7 +185,7 @@ void tMetaMapControl::fn_005e32d7( int param_1 )
 	}
 
 	std::vector<tMetaMapNormalIcon> list2;
-	fn_00607d61()->fn_0060a54d()->fn_005e6dea( param_1, list2 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e6dea( param_1, list2 );
 	std::vector<tMetaMapNormalIcon>::iterator it2;
 	for ( it2 = list2.begin(); it2 != list2.end(); it2++ )
 	{
@@ -208,7 +208,7 @@ void tMetaMapControl::fn_005e32d7( int param_1 )
 void tMetaMapControl::fn_005e33f4( int param_1 )
 {
 	std::vector<tMetaMapNormalHex> list1;
-	fn_00607d61()->fn_0060a54d()->fn_005e6aeb( param_1, list1 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e6aeb( param_1, list1 );
 	std::vector<tMetaMapNormalHex>::iterator it1;
 	for ( it1 = list1.begin(); it1 != list1.end(); it1++ )
 	{
@@ -216,7 +216,7 @@ void tMetaMapControl::fn_005e33f4( int param_1 )
 	}
 
 	std::vector<tMetaMapNormalIcon> list2;
-	fn_00607d61()->fn_0060a54d()->fn_005e6dea( param_1, list2 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e6dea( param_1, list2 );
 	std::vector<tMetaMapNormalIcon>::iterator it2;
 	for ( it2 = list2.begin(); it2 != list2.end(); it2++ )
 	{
@@ -239,7 +239,7 @@ void tMetaMapControl::fn_005e33f4( int param_1 )
 void tMetaMapControl::fn_005e3511( int param_1 )
 {
 	std::vector<tMetaMapNormalHex> list1;
-	fn_00607d61()->fn_0060a54d()->fn_005e6aeb( param_1, list1 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e6aeb( param_1, list1 );
 	std::vector<tMetaMapNormalHex>::iterator it1;
 	for ( it1 = list1.begin(); it1 != list1.end(); it1++ )
 	{
@@ -247,7 +247,7 @@ void tMetaMapControl::fn_005e3511( int param_1 )
 	}
 
 	std::vector<tMetaMapNormalIcon> list2;
-	fn_00607d61()->fn_0060a54d()->fn_005e6dea( param_1, list2 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e6dea( param_1, list2 );
 	std::vector<tMetaMapNormalIcon>::iterator it2;
 	for ( it2 = list2.begin(); it2 != list2.end(); it2++ )
 	{
@@ -271,7 +271,7 @@ void tMetaMapControl::fn_005e361d( const tRect *area )
 {
 	if ( field_17c != 0 )
 	{
-		fn_00607d61()->fn_0060a54d()->fn_005e7539( area, field_17c );
+		fn_00607d61()->dc_GetMapPanel()->fn_005e7539( area, field_17c );
 		if ( field_1c4 != 2 )
 		{
 			c_tScrollBar_FieldA8 *image = field_17c->fn_005eaddc();
@@ -473,7 +473,7 @@ void tMetaMapControl::fn_005e3ad8()
 // FUNCTION: STARFLEETOP 0x005e3b6e
 void tMetaMapControl::fn_005e3b6e()
 {
-	fn_00607d61()->fn_0060a672();
+	fn_00607d61()->dc_ClearDropLists();
 	fn_005e4455();
 }
 
@@ -648,9 +648,9 @@ void tMetaMapControl::vfunction30()
 	if ( now - field_1d4 < g_007b5170 )
 		return;
 	field_1d4 = now;
-	if ( fn_00607d61()->fn_0060a54d() == 0 )
+	if ( fn_00607d61()->dc_GetMapPanel() == 0 )
 		return;
-	if ( fn_00607d61()->fn_0060a54d()->fn_005e5a8f() )
+	if ( fn_00607d61()->dc_GetMapPanel()->fn_005e5a8f() )
 		fn_0045f4c2();
 	else if ( field_17c != 0 )
 		fn_0045f4c2();
@@ -664,7 +664,7 @@ void tMetaMapControl::vfunction30()
 		field_1e4 = 0;
 	}
 	fn_005eb3c5_class pair;
-	if ( fn_00607d61()->fn_0060a54d()->fn_005e5b2d( (tMetaClientMapReceiver*) &pair ) )
+	if ( fn_00607d61()->dc_GetMapPanel()->fn_005e5b2d( (tMetaClientMapReceiver*) &pair ) )
 	{
 		fn_005e36a3();
 		if ( pair.fn_005eb407() )
@@ -682,28 +682,28 @@ inline fn_005eb3c5_class::~fn_005eb3c5_class()
 // FUNCTION: STARFLEETOP 0x005e41ec
 void tMetaMapControl::fn_005e41ec()
 {
-	fn_00607d61()->fn_0060a54d()->fn_005e7778( 1, &field_34 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e7778( 1, &field_34 );
 	fn_0045f4c2();
 }
 
 // FUNCTION: STARFLEETOP 0x005e4211
 void tMetaMapControl::fn_005e4211()
 {
-	fn_00607d61()->fn_0060a54d()->fn_005e7778( 0, &field_34 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e7778( 0, &field_34 );
 	fn_0045f4c2();
 }
 
 // FUNCTION: STARFLEETOP 0x005e4236
 void tMetaMapControl::fn_005e4236()
 {
-	fn_00607d61()->fn_0060a54d()->fn_005e7778( 3, &field_34 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e7778( 3, &field_34 );
 	fn_0045f4c2();
 }
 
 // FUNCTION: STARFLEETOP 0x005e425b
 void tMetaMapControl::fn_005e425b()
 {
-	fn_00607d61()->fn_0060a54d()->fn_005e7778( 2, &field_34 );
+	fn_00607d61()->dc_GetMapPanel()->fn_005e7778( 2, &field_34 );
 	fn_0045f4c2();
 }
 
@@ -724,9 +724,9 @@ void tMetaMapControl::fn_005e4293()
 // FUNCTION: STARFLEETOP 0x005e42a6
 void tMetaMapControl::fn_005e42a6()
 {
-	if ( fn_00607d61()->fn_0060a54d() != 0 )
+	if ( fn_00607d61()->dc_GetMapPanel() != 0 )
 	{
-		fn_00607d61()->fn_0060a54d()->fn_005e5c72( fn_00607d61()->fn_0060a54d()->fn_005e5d7a() );
+		fn_00607d61()->dc_GetMapPanel()->fn_005e5c72( fn_00607d61()->dc_GetMapPanel()->fn_005e5d7a() );
 		fn_0045f4c2();
 	}
 }
@@ -835,7 +835,7 @@ void tMetaMapControl::fn_005e4468()
 // FUNCTION: STARFLEETOP 0x005e4470
 bool tMetaMapControl::vfunction31( c_tListBox_Base_Event *event )
 {
-	tMetaClientMapPanel *map = fn_00607d61()->fn_0060a54d();
+	tMetaClientMapPanel *map = fn_00607d61()->dc_GetMapPanel();
 	if ( vfunction14() || ( field_40 & 1 ) == 0 || map == 0 )
 		return false;
 

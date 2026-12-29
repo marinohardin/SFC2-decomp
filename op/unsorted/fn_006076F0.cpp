@@ -25,5 +25,5 @@ public:
 // FUNCTION: STARFLEETOP 0x006076f6
 tCurrentTime fn_006076f6_owner::fn_006076f6()
 {
-	return ( (fn_0060a5d6_owner*)fn_00607d61() )->fn_0060a5d6()->fn_005fecdf();
+	return ( (fn_0060a5d6_owner*)fn_00607d61() )->dc_GetPlayerInfoPanel()->fn_005fecdf();
 }

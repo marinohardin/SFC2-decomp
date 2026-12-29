@@ -16,8 +16,8 @@ void tMessageDialogGlobal::fn_00600b4a( const std::string& message, int param_2,
 {
 	if( ( (fn_005fa6c4_owner*)fn_00607d61() )->fn_005fa6c4() )
 	{
-		fn_00600922( &std::string( "" ) );
-		fn_00600857( (void*)&message );
-		fn_0060072f( param_2, param_3 );
+		dc_SetTitle( &std::string( "" ) );
+		dc_SetMessage( (void*)&message );
+		dc_ShowMessage( param_2, param_3 );
 	}
 }

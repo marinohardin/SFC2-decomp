@@ -162,7 +162,7 @@ void tPlayerInfoPanel::fn_005fee7f()
 	tOptex::tGuard guard( &field_b8 );
 
 	fn_0042a480_object* character = &(fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2();
-	std::string text = fn_00607d61()->fn_0060a077( character->FUN_0042aa6b() ) + " " + character->FUN_0042aa0b();
+	std::string text = fn_00607d61()->dc_GetRankName( character->FUN_0042aa6b() ) + " " + character->FUN_0042aa0b();
 	fn_004d33d4( 0x10401, text.c_str() );
 }
 
@@ -198,7 +198,7 @@ void tPlayerInfoPanel::fn_005fef88()
 		ship != ( (std::vector< tServCharacter::tShipCache >&)*(tAccessPointer< int, int >&)ships ).end() && i < fn_005fef88_size( ids ); ++ship, ++i )
 	{
 		fn_004d33d4( (long&)( (fn_005bc138_vector&)ids ).fn_005ff7b8( i ),
-			fn_00607d61()->fn_0060a21f( ( (fn_005e89fd_layout*)ship )->fn_005e8f29() ).c_str() );
+			fn_00607d61()->dc_GetShipClassName( ( (fn_005e89fd_layout*)ship )->fn_005e8f29() ).c_str() );
 	}
 	for( ; i < fn_005fef88_size( ids ); ++i )
 		fn_004d33d4( (long&)( (fn_005bc138_vector&)ids ).fn_005ff7b8( i ), "" );

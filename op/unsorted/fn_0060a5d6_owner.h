@@ -10,7 +10,7 @@
 class fn_0060a5d6_owner
 {
 public:
-	tPlayerInfoPanel * fn_0060a5d6();
+	tPlayerInfoPanel * dc_GetPlayerInfoPanel();
 
 	char	pad00[0x1e0];
 	std::vector< tMetaClientPanel * >	m_1e0;

@@ -96,7 +96,7 @@ void tMetaClientMissionPanel::fn_slot14( long id, long, long, long, long, long, 
     case 0x10021:
     case 0x10022:
         fn_005ed1b7();
-        field_d0->fn_00609ecc();
+        field_d0->dc_ClearCurrentPanel();
         field_d8.fn_005efaf1( id - 0x1001c );
         break;
     }
@@ -107,9 +107,9 @@ void tMetaClientMissionPanel::fn_slot15( void )
 {
     if ( field_d8.fn_005ef99f() )
     {
-        if ( ( (fn_00607d61_class*) fn_00607d61() )->fn_0060a617() == 1 )
+        if ( ( (fn_00607d61_class*) fn_00607d61() )->dc_GetCurrentPanelNumber() == 1 )
         {
-            ( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+            ( (fn_00607d61_class*) fn_00607d61() )->dc_SelectPanel( 0 );
         }
     }
 }

@@ -245,7 +245,7 @@ void tMetaClientSupplyDockPanel::fn_slot19( void )
 	tOptex::tGuard guard( &field_b8 );
 	field_d8.fn_004d290d();
 	fn_004d32c4( g_00878970 );
-	fn_00607d61()->fn_0060a672();
+	fn_00607d61()->dc_ClearDropLists();
 	guard.Leave();
 }
 
@@ -264,7 +264,7 @@ void tMetaClientSupplyDockPanel::fn_slot14( long id, long, long, long, long, lon
 		break;
 	case 0x11001:
 		if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
-			field_144[field_148]->fn_00487cb9();
+			field_144[field_148]->dc_ResetShownItemPanel();
 		break;
 	case 0x11000:
 		if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
@@ -300,7 +300,7 @@ void tMetaClientSupplyDockPanel::fn_slot14( long id, long, long, long, long, lon
 	if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
 	{
 		std::stringstream stream;
-		long cost = field_144[field_148]->fn_00487cd1();
+		long cost = field_144[field_148]->dc_GetTotalCost();
 
 		stream << cost;
 		if( cost > ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aaab() )

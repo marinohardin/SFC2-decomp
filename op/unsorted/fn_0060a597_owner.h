@@ -8,7 +8,7 @@
 class fn_0060a597_owner
 {
 public:
-	int fn_0060a597();
+	int dc_GetBriefing();
 
 	char	pad00[0x22c];
 	int	m_22c;

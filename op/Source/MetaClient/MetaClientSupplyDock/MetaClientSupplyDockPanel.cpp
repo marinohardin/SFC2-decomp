@@ -46,10 +46,10 @@ void tMetaClientSupplyDockPanel::fn_005f6055()
 {
 	tOptex::tGuard guard( &field_b8 );
 
-	if( field_144[field_148]->fn_00487df0() > 0 )
+	if( field_144[field_148]->dc_GetRepairCost() > 0 )
 	{
 		std::vector< nDatabase::tID > ships;
-		ships.push_back( nDatabase::tID( field_144[field_148]->fn_00487ef8() ) );
+		ships.push_back( nDatabase::tID( field_144[field_148]->dc_GetShipID() ) );
 		( (fn_005f58f4_object*)this )->fn_005f5953();
 
 		nStoredProcedureArguments::tRepairShipsRequest request( fMyAddress, 2, ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba(), ships );
@@ -107,7 +107,7 @@ void tMetaClientSupplyDockPanel::fn_005f61db()
 
 	if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
 	{
-		nDatabase::tID ship( field_144[field_148]->fn_00487ef8() );
+		nDatabase::tID ship( field_144[field_148]->dc_GetShipID() );
 		( (fn_005f58f4_object*)this )->fn_005f5953();
 		( (fn_005580fe_Container&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)field_150 ).Lock() ).fn_005586d9();
 
@@ -162,10 +162,10 @@ void tMetaClientSupplyDockPanel::fn_005f6364()
 		for( int i = 0; i < field_14c; i++ )
 		{
 			tStoresState shipStores;
-			nDatabase::tID ship( field_144[i]->fn_00487ef8() );
-			field_144[i]->fn_00487cf8( &shipStores );
-			( (fn_005618de_vector&)ships ).push_back( (const fn_005618de_elem&)nDatabase::tID( field_144[i]->fn_00487ef8() ) );
-			( (fn_0055bfc1_map&)names ).fn_0055bfc1( ship ) = field_144[i]->fn_00487eb6();
+			nDatabase::tID ship( field_144[i]->dc_GetShipID() );
+			field_144[i]->dc_GetTotalCostAndStores( &shipStores );
+			( (fn_005618de_vector&)ships ).push_back( (const fn_005618de_elem&)nDatabase::tID( field_144[i]->dc_GetShipID() ) );
+			( (fn_0055bfc1_map&)names ).fn_0055bfc1( ship ) = field_144[i]->dc_GetShipName();
 			( (fn_0055c039_map&)stores ).fn_0055c039( ship ).fn_004457b7( shipStores );
 		}
 		( (fn_005f58f4_object*)this )->fn_005f5953();

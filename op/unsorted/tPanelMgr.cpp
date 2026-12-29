@@ -540,7 +540,7 @@ bool tPanelMgr::vfunction2()
 	fn_00608766();
 	m_0x224 = false;
 	m_0x225 = false;
-	( (fn_0060a54d_class *)this )->fn_0060a672();
+	( (fn_0060a54d_class *)this )->dc_ClearDropLists();
 
 	( (fn_004d27fa_owner *)&m_0x100 )->fn_004d27fa( "ErrorMessage" );
 	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10003, "ConfirmQuit", 0 );
@@ -562,7 +562,7 @@ bool tPanelMgr::vfunction2()
 	typedef std::map< long, tMetaClientPanel * > tPanelMap;
 	for( tPanelMap::iterator it = ( (tPanelMap &)m_0x1f0 ).begin(); it != ( (tPanelMap &)m_0x1f0 ).end(); ( (fn_0052e144_Iterator &)it ).fn_0052e144() )
 	{
-		( (fn_0060a54d_class *)this )->fn_00609dcb( (*it).second, (*it).second->fn_006076c8() );
+		( (fn_0060a54d_class *)this )->dc_EnablePanelButton( (*it).second, (*it).second->dc_IsButtonEnabled() );
 	}
 
 	if( m_0x218 == -1 )
@@ -570,7 +570,7 @@ bool tPanelMgr::vfunction2()
 	int current = m_0x218;
 	m_0x218 = -1;
 	fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, current + 1 );
-	fn_0060a690();
+	dc_EnterSelectedNavigatorPanel();
 
 	tValueBtn *icons = dynamic_cast<tValueBtn *>( ( (tVisObject *(*)( long, long ))fn_004d353e )( (long)g_0087b684, (long)g_00c3a5b0.c_str() ) );
 	if( icons )
@@ -583,7 +583,7 @@ bool tPanelMgr::vfunction2()
 	fn_004d3564( (const char *)g_0087b684, g_00c3a5b0.c_str(), 4 );
 
 	for( void **panel = m_0x1e0.begin(); panel != m_0x1e0.end(); ++panel )
-		( (tMetaClientPanel *)*panel )->fn_0060762b();
+		( (tMetaClientPanel *)*panel )->dc_EnterPanel();
 	m_0x220 = -1;
 	fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b690, 1 );
 	if( m_0x1cc == 4 )
@@ -591,7 +591,7 @@ bool tPanelMgr::vfunction2()
 		fn_004d3278( (long)g_0087b69c, 0, 0, 0, 0, 800, 600 );
 		fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b690, 2 );
 	}
-	fn_0060a730();
+	dc_EnterSelectedSideBarPanel();
 
 	// MATCH-ONLY: 0x004d269b ignores the object the original loads into ecx for it, and is
 	// claimed as a plain function.
@@ -622,15 +622,15 @@ void fn_004d3e88();
 bool tPanelMgr::vfunction4()
 {
     m_0x0fc = false;
-    fn_0060a6fd();
-    fn_0060a796();
-    fn_006094a3();
+    dc_LeaveNavigatorPanel();
+    dc_LeaveSideBarPanel();
+    dc_CloseSavedGamesWindow();
     for (void **it = m_0x1e0.begin(); it != m_0x1e0.end(); ++it)
-        ((fn_00607676_panel *)*it)->fn_00607676();
+        ((fn_00607676_panel *)*it)->dc_LeavePanel();
     if (m_0x1cc == 4)
         fn_004d3306(g_0087b69c);
     m_0x100.fn_004d290d();
-    fn_0060918d();
+    dc_RemoveControlBindings();
     fn_004d32c4(g_0087b684);
     fn_004d3e88();
     return true;
@@ -705,40 +705,40 @@ void tPanelMgr::vfunction3()
             case 0x10004:
                 m_0x225 = false;
                 fn_004d32c4(g_0087b688);
-                ((fn_00607d61_class *)this)->fn_00609e57(m_0x21c);
+                ((fn_00607d61_class *)this)->dc_SelectPanel(m_0x21c);
                 break;
             }
             continue;
         }
         switch (msg.id) {
         case 0x10006:
-            fn_006099f1();
+            dc_SaveGame();
             break;
         case 0x10005:
-            fn_006094c7();
+            dc_ShowSavedGames();
             break;
         case 0x10001:
             fn_00600ab8()->fn_00600bd5();
-            m_0x21c = ((fn_00607d61_class *)fn_00607d61())->fn_0060a617();
-            ((fn_00607d61_class *)this)->fn_00609e57(5);
-            fn_0060a690();
+            m_0x21c = ((fn_00607d61_class *)fn_00607d61())->dc_GetCurrentPanelNumber();
+            ((fn_00607d61_class *)this)->dc_SelectPanel(5);
+            dc_EnterSelectedNavigatorPanel();
             fn_004d31ed(g_0087b688, 0, 0, 0x280, 0x1e0);
             m_0x225 = true;
             break;
         case 0x10000:
-            fn_0060a690();
+            dc_EnterSelectedNavigatorPanel();
             break;
         case 0x202:
-            fn_006091ef(msg.param);
-            fn_00609cfc(msg);
+            dc_SelectSavedGame(msg.param);
+            dc_PassMessageToPanels(msg);
             break;
         case 0x10007:
             fn_00609bb2();
             break;
         case 0x10035:
             if (m_0x218 != 1) {
-                fn_0060a6fd();
-                fn_006094a3();
+                dc_LeaveNavigatorPanel();
+                dc_CloseSavedGamesWindow();
             }
             fn_004d31ed(g_0087b6a0, 0, 0, 0x280, 0x1e0);
             ((fn_004d27fa_owner *)&m_0x100)->fn_004d288f("ErrorMessage")->fn_004d2521("You have been drafted into a mission...");
@@ -748,22 +748,22 @@ void tPanelMgr::vfunction3()
             if (m_0x290) {
                 m_0x290 = false;
                 fn_004d32c4(g_0087b6a0);
-                if (fn_0060a500()->fn_005ed4ad())
-                    ((fn_00607d61_class *)this)->fn_00609e57(0);
+                if (dc_GetMissionPanel()->fn_005ed4ad())
+                    ((fn_00607d61_class *)this)->dc_SelectPanel(0);
                 else
-                    ((fn_00607d61_class *)this)->fn_00609e57(1);
+                    ((fn_00607d61_class *)this)->dc_SelectPanel(1);
             } else {
                 fn_00600ab8()->fn_00600bd5();
             }
             break;
         case 0x1000c:
-            fn_0060a730();
+            dc_EnterSelectedSideBarPanel();
             break;
         case 0x10008:
-            fn_00609bce();
+            dc_DeleteSelectedGame();
             break;
         default:
-            fn_00609cfc(msg);
+            dc_PassMessageToPanels(msg);
             break;
         }
     }
@@ -774,11 +774,11 @@ void tPanelMgr::vfunction3()
     }
     if (g_004bd805_Object.fn_004bda12())
         fn_004bd534();
-    if (fn_0060a500()) {
+    if (dc_GetMissionPanel()) {
         // MATCH-ONLY: as in vfunction2, 0x004d269b ignores the object loaded into ecx for it.
         union { int ( __stdcall *plain )( int, int, char ); int ( fn_004d290d_object::*member )( int, int, char ); } enable;
         enable.plain = ::fn_004d269b;
-        if (fn_0060a500()->fn_005ed4ad())
+        if (dc_GetMissionPanel()->fn_005ed4ad())
             (m_0x100.*enable.member)((int)g_0087b68c, (int)g_0087b6bc, 0);
         else
             (m_0x100.*enable.member)((int)g_0087b68c, (int)g_0087b6bc, 1);

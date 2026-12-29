@@ -83,7 +83,7 @@ extern void* g_0087b698;
 // FUNCTION: STARFLEETOP 0x0060907d
 void tPanelMgr::fn_0060907d()
 {
-	fn_00609107();
+	dc_BindDropLists();
 	fn_004d35ac( &m_0x234, "MetaChatText" );
 	for( int i = 0; i < 30; i++ )
 		fn_004d35e3( g_0087b6e0[i].field_00, g_0087b6e0[i].field_04, 0 );
@@ -99,7 +99,7 @@ void tPanelMgr::fn_0060907d()
 // MATCH-ONLY: the casts reach folded setters under the names they are claimed with, as
 // unsorted/tDropListData.cpp does.
 // FUNCTION: STARFLEETOP 0x00609107
-void tPanelMgr::fn_00609107()
+void tPanelMgr::dc_BindDropLists()
 {
 	for( int i = 0; i < 4; i++ )
 	{
@@ -115,7 +115,7 @@ void tPanelMgr::fn_00609107()
 
 // HYPOTHESIS: looks up six named controls, then removes the 30 of the table.
 // FUNCTION: STARFLEETOP 0x0060918d
-void tPanelMgr::fn_0060918d()
+void tPanelMgr::dc_RemoveControlBindings()
 {
 	fn_004d35bf( "MetaCommandDropListOne", false );
 	fn_004d35bf( "MetaChatText", false );
@@ -132,13 +132,13 @@ void tPanelMgr::fn_0060918d()
 // HYPOTHESIS: the member at +0x1b4 maps a control id to its list box; the tree functions it calls are
 // claimed for maps of 4-byte types, so the pointers are cast here.
 // FUNCTION: STARFLEETOP 0x006091ef
-void tPanelMgr::fn_006091ef(int arg)
+void tPanelMgr::dc_SelectSavedGame(int listBox)
 {
 	typedef std::map<unsigned long, unsigned long> tListMap;
 
 	for( fn_0052e144_Iterator it( ( (fn_0052e000_tree*)&m_0x1b4 )->m_head->left ); it.ptr != ( (fn_0052e000_tree*)&m_0x1b4 )->m_head; it.fn_0052e144() )
 	{
-		if( arg == it.ptr->value.m_04 )
+		if( listBox == it.ptr->value.m_04 )
 		{
 			m_0x1b4.m_14 = ( (c_00468677_source*)it.ptr->value.m_04 )->vfunction70();
 
@@ -165,7 +165,7 @@ void tPanelMgr::fn_006091ef(int arg)
 
 // Loads the panel of saved games and keeps its three list boxes by their ids.
 // FUNCTION: STARFLEETOP 0x006093aa
-void tPanelMgr::fn_006093aa()
+void tPanelMgr::dc_OpenSavedGamesWindow()
 {
 	typedef std::map<unsigned long, int> tListMap;
 
@@ -190,7 +190,7 @@ void tPanelMgr::fn_006093aa()
 }
 
 // FUNCTION: STARFLEETOP 0x006094a3
-void tPanelMgr::fn_006094a3()
+void tPanelMgr::dc_CloseSavedGamesWindow()
 {
 	( (fn_006094a3_tree*)&m_0x1b4 )->clear();
 	fn_004d3306( (long)g_0087b694 );

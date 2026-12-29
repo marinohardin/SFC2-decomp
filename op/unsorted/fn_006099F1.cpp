@@ -1,7 +1,7 @@
 //	Functions of the page at 0x006099f1.
 // Evidence:  page (original file unknown)
 
-#define FN_0060A54D_CLASS_EMPIRE_NAME 1	// the class with fn_00609f3f
+#define FN_0060A54D_CLASS_EMPIRE_NAME 1	// the class with dc_GetEmpireName
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -53,7 +53,7 @@ public:
 // Saves the current game under the name typed in the panel, then lists the saved games again with
 // that one selected. An empty name stands for the current game's own.
 // FUNCTION: STARFLEETOP 0x006099f1
-void tPanelMgr::fn_006099f1()
+void tPanelMgr::dc_SaveGame()
 {
 	tSFCFileDatabaseMgr *databaseMgr = fn_00576475();
 	const std::vector<nDatabase::tFileDatabaseMgr::tDatabaseInfo> &list = databaseMgr->GetListOfDatabases( true );
@@ -76,24 +76,24 @@ void tPanelMgr::fn_006099f1()
 			break;
 		m_0x1b4.m_14++;
 	}
-	fn_006094a3();
-	fn_006094c7();
+	dc_CloseSavedGamesWindow();
+	dc_ShowSavedGames();
 }
 
 // FUNCTION: STARFLEETOP 0x00609bb2
 void tPanelMgr::fn_00609bb2()
 {
 	g_0084587c = m_0x1b4.m_14;
-	fn_006094a3();
+	dc_CloseSavedGamesWindow();
 	vfunction20();
 }
 
 // FUNCTION: STARFLEETOP 0x00609bce
-void tPanelMgr::fn_00609bce()
+void tPanelMgr::dc_DeleteSelectedGame()
 {
 	fn_00576475()->Delete( m_0x1b4.m_14 );
-	fn_006094a3();
-	fn_006094c7();
+	dc_CloseSavedGamesWindow();
+	dc_ShowSavedGames();
 }
 
 // FUNCTION: STARFLEETOP 0x00609bf3
@@ -142,7 +142,7 @@ bool tPanelMgr::vfunction21()
 		if( g_0090e010 )
 			fn_0046a713();
 		fn_0046a713();
-		fn_00609ecc();
+		dc_ClearCurrentPanel();
 		return true;
 	}
 	return false;
@@ -150,7 +150,7 @@ bool tPanelMgr::vfunction21()
 
 // Hands a message to the current panel of each of the two maps and to every panel of the list.
 // FUNCTION: STARFLEETOP 0x00609cfc
-void tPanelMgr::fn_00609cfc(fn_0046aa10_message msg)
+void tPanelMgr::dc_PassMessageToPanels(fn_0046aa10_message msg)
 {
 	// The casts name the find 0x0053aa7a by its claim.
 	fn_0053aa7a_tree::iterator first = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( *(const long *)&m_0x218 );
@@ -168,7 +168,7 @@ void tPanelMgr::fn_00609cfc(fn_0046aa10_message msg)
 // HYPOTHESIS: a member of tPanelMgr, the object fn_00607d61 returns; it is claimed on the class
 // its caller names.
 // FUNCTION: STARFLEETOP 0x00609dcb
-void fn_0060a54d_class::fn_00609dcb( tMetaClientPanel* panel, bool arg )
+void fn_0060a54d_class::dc_EnablePanelButton( tMetaClientPanel* panel, bool enabled )
 {
 	tPanelMgr *mgr = (tPanelMgr *)this;
 
@@ -184,11 +184,11 @@ void fn_0060a54d_class::fn_00609dcb( tMetaClientPanel* panel, bool arg )
 				enable.plain = ::fn_004d269b;
 
 				int index = (*it).first;
-				( mgr->m_0x100.*enable.member )( (int)g_0087b68c, (int)g_0087b6b8[index], arg );
-				if( !arg && index == mgr->m_0x218 )
+				( mgr->m_0x100.*enable.member )( (int)g_0087b68c, (int)g_0087b6b8[index], enabled );
+				if( !enabled && index == mgr->m_0x218 )
 				{
 					fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, 1 );
-					mgr->fn_0060a690();
+					mgr->dc_EnterSelectedNavigatorPanel();
 				}
 				break;
 			}
@@ -201,11 +201,11 @@ void fn_0060a54d_class::fn_00609dcb( tMetaClientPanel* panel, bool arg )
 // HYPOTHESIS: a member of tPanelMgr, the object fn_00607d61 returns; it is claimed on the class
 // most of its callers name.
 // FUNCTION: STARFLEETOP 0x00609e57
-void fn_00607d61_class::fn_00609e57( int param_1 )
+void fn_00607d61_class::dc_SelectPanel( int panelNumber )
 {
 	if( ( (tPanelMgr *)this )->m_0x0fc )
 	{
-		fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, param_1 + 1 );
+		fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, panelNumber + 1 );
 		c_0046aa10_message msg;
 		msg.id = 0x10000;
 		fn_0046aa2b( &msg );
@@ -222,13 +222,13 @@ void fn_00609ea3()
 }
 
 // FUNCTION: STARFLEETOP 0x00609ecc
-void tPanelMgr::fn_00609ecc()
+void tPanelMgr::dc_ClearCurrentPanel()
 {
 	m_0x218 = -1;
 }
 
 // FUNCTION: STARFLEETOP 0x00609ed9
-void tPanelMgr::fn_00609ed9(const std::string &name)
+void tPanelMgr::dc_OpenVesselLibrary(const std::string &name)
 {
 	fn_00469d7b(name);
 	fn_00469e0c("VesselLibrary");
@@ -236,7 +236,7 @@ void tPanelMgr::fn_00609ed9(const std::string &name)
 
 // Adds a scene that clears the named string's text on the next click.
 // FUNCTION: STARFLEETOP 0x00609ef7
-void tPanelMgr::fn_00609ef7( const std::string &name )
+void tPanelMgr::dc_ClearTextOnNextClick( const std::string &name )
 {
 	// The cast names 0x0060a9e5 by its claim; it takes the scene's address.
 	( (fn_0060a9e5_owner *)&m_0x280 )->fn_0060a9e5( (int)&tClearOnNextClickScene( name ) );
@@ -249,13 +249,13 @@ tSettings *fn_0040c868();
 
 // The full name of an empire from the settings; empty when the number is past the list.
 // FUNCTION: STARFLEETOP 0x00609f3f
-std::string fn_0060a54d_class::fn_00609f3f( int param_1 )
+std::string fn_0060a54d_class::dc_GetEmpireName( int empire )
 {
 	std::string name;
 	std::vector<std::string> names;
 
 	fn_0040c868()->GetList( "RaceNames/FullEmpireNames", &names, 0 );
-	if( names.size() > param_1 )
-		return names[param_1];
+	if( names.size() > empire )
+		return names[empire];
 	return g_0083b344;
 }

@@ -199,7 +199,7 @@ void tMetaClientHelpListPanel::fn_00605a2e( tHelpTopic* topic )
 			// falls through
 		case 0:
 			{
-				tMetaClientNewsPanel* panel = ( (fn_0060a61e_owner*)fn_00607d61() )->fn_0060a61e();
+				tMetaClientNewsPanel* panel = ( (fn_0060a61e_owner*)fn_00607d61() )->dc_GetNewsPanel();
 				std::stringstream stream;
 				if( !g_00c38458 )
 				{
@@ -212,7 +212,7 @@ void tMetaClientHelpListPanel::fn_00605a2e( tHelpTopic* topic )
 				tNewsStory story( stream.str(), 0, 1, 5, 0xc6d9f4 );
 				fn_00605bf1( panel, std::string( "" ) );
 				panel->fn_005df2b3( story );
-				( (fn_00607d61_class*)fn_00607d61() )->fn_00609e57( 2 );
+				( (fn_00607d61_class*)fn_00607d61() )->dc_SelectPanel( 2 );
 			}
 			break;
 		}
@@ -267,8 +267,8 @@ public:
 void tMetaClientHelpListPanel::fn_00605c6b( long param_1, const std::string& param_2 )
 {
 	tOptex::tGuard guard( &field_b8 );
-	tMetaClientNewsPanel* newsPanel = ( (fn_0060a61e_owner*)fn_00607d61() )->fn_0060a61e();
-	tPlayerInfoPanel* infoPanel = ( (fn_0060a5d6_owner*)fn_00607d61() )->fn_0060a5d6();
+	tMetaClientNewsPanel* newsPanel = ( (fn_0060a61e_owner*)fn_00607d61() )->dc_GetNewsPanel();
+	tPlayerInfoPanel* infoPanel = ( (fn_0060a5d6_owner*)fn_00607d61() )->dc_GetPlayerInfoPanel();
 	int empire = ( (fn_00605c6b_pointer&)gObject_0092deb4->fn_004d16b2() ).fn_access1()->FUN_0042aa2b();
 	if( !newsPanel || !infoPanel || empire == param_1 )
 		return;
@@ -300,5 +300,5 @@ void tMetaClientHelpListPanel::fn_00605c6b( long param_1, const std::string& par
 	fn_00605bf1( newsPanel, std::string( "" ) );
 	fn_00605bf1( newsPanel, empireName.c_str() );
 	fn_00605bf1( newsPanel, param_2 );
-	( (fn_00607d61_class*)fn_00607d61() )->fn_00609e57( 2 );
+	( (fn_00607d61_class*)fn_00607d61() )->dc_SelectPanel( 2 );
 }

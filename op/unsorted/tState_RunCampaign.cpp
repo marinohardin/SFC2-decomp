@@ -212,7 +212,7 @@ bool tState_RunCampaign::vfunction2()
 	fn_00479ef6( text );
 	if (mode == 4)
 	{
-		m_1110 = (int)reinterpret_cast<fn_0047a00b_name>( fn_006003c2 )( ((fn_0060a597_owner *)fn_00607d61())->fn_0060a597() )->c_str();
+		m_1110 = (int)reinterpret_cast<fn_0047a00b_name>( fn_006003c2 )( ((fn_0060a597_owner *)fn_00607d61())->dc_GetBriefing() )->c_str();
 	}
 	else if (mode == 5)
 	{
@@ -222,7 +222,7 @@ bool tState_RunCampaign::vfunction2()
 			field_1200 = 120;
 		else
 			field_1200 = 120;
-		m_1110 = (int)reinterpret_cast<fn_0047a00b_name>( fn_006003ce )( ((fn_0060a597_owner *)fn_00607d61())->fn_0060a597() )->c_str();
+		m_1110 = (int)reinterpret_cast<fn_0047a00b_name>( fn_006003ce )( ((fn_0060a597_owner *)fn_00607d61())->dc_GetBriefing() )->c_str();
 		std::stringstream stream;
 		stream << std::endl;
 		stream << "Waiting for other teams...";
@@ -480,7 +480,7 @@ void tState_RunCampaign::fn_0047a961()
 	else if (fn_0047b0db())
 	{
 		tThreadPool::Instance()->SetMemoryChecking( false );
-		reinterpret_cast<tMetaClientMissionPanel *>( ((tPanelMgr *)fn_00607d61())->fn_0060a500() )->fn_005ed715( (*gObject_0092deb4->fn_004d16b2()).FUN_0042a9ba() );
+		reinterpret_cast<tMetaClientMissionPanel *>( ((tPanelMgr *)fn_00607d61())->dc_GetMissionPanel() )->fn_005ed715( (*gObject_0092deb4->fn_004d16b2()).FUN_0042a9ba() );
 		fn_0046a713();
 	}
 }

@@ -30,7 +30,7 @@ public:
     int dc_SetCapacity( unsigned int count );
     int dc_SetPointOrder( int order );
     int dc_SetRandomPointOrder();
-    int dc_GetPointOrder(); // HYPOTHESIS: a status; tFader (0x00694790) fills the bucket unless it is 7.
+    int dc_GetPointOrder(); // the order points come in; tFader (0x00694790) fills the bucket unless it is 7.
     int dc_ReplacePoint( unsigned int index );
     int dc_SetPoint( unsigned int index, tPoint point );
     tPoint dc_GetPoint( unsigned int index );

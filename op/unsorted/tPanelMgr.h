@@ -190,7 +190,7 @@ struct fn_0060abb1_vector {
     fn_0060b3b0_element *m_end;
 };
 
-// HYPOTHESIS: the object tPanelMgr::fn_0060a500 returns; only its tests 0x005ed4ad and 0x005ed4b8
+// HYPOTHESIS: the object tPanelMgr::dc_GetMissionPanel returns; only its tests 0x005ed4ad and 0x005ed4b8
 // and 0x005ed50e, to which the map panel (0x005e7d80) passes -1 and 0, are known.
 class fn_005ed4ad_object {
 public:
@@ -268,34 +268,34 @@ public:
     void fn_006086e9();
     void fn_00608766();
 
-    void fn_0060a6fd();
-    void fn_0060a796();
+    void dc_LeaveNavigatorPanel();
+    void dc_LeaveSideBarPanel();
 #ifdef TPANELMGR_SWITCH_CALLBACK	// MATCH-ONLY: only unsorted/tPanelMgr.cpp sets it; other units keep the class as it was
     // HYPOTHESIS: the callback vfunction2 registers with the switch.
     void fn_006093a0(long result);
 #endif
-    void fn_006093aa();
-    void fn_006094a3();
+    void dc_OpenSavedGamesWindow();
+    void dc_CloseSavedGamesWindow();
     void fn_0060907d();
-    void fn_00609107();
-    void fn_0060918d();
-    void fn_00609e57(int arg);
-    void fn_006099f1();
-    void fn_006094c7();
+    void dc_BindDropLists();
+    void dc_RemoveControlBindings();
+    void dc_SelectPanel(int arg);
+    void dc_SaveGame();
+    void dc_ShowSavedGames();
     void fn_00609ed4();	// a jump to 0x006094c7
-    void fn_0060a690();
-    void fn_006091ef(int arg);
-    void fn_00609cfc(fn_0046aa10_message msg);
+    void dc_EnterSelectedNavigatorPanel();
+    void dc_SelectSavedGame(int listBox);
+    void dc_PassMessageToPanels(fn_0046aa10_message msg);
     void fn_00609bb2();
-    void fn_0060a730();
-    void fn_00609bce();
+    void dc_EnterSelectedSideBarPanel();
+    void dc_DeleteSelectedGame();
     // HYPOTHESIS: both are tPanelMgr's: they sit in its code, and 0x00609ecc writes its member
     // at +0x218.
-    void fn_00609ecc();
-    void fn_00609ed9(const std::string &name);
+    void dc_ClearCurrentPanel();
+    void dc_OpenVesselLibrary(const std::string &name);
     // HYPOTHESIS: tPanelMgr's, like its neighbours; 0x005ebc34 passes it a campaign event's string.
-    void fn_00609ef7(const std::string &name);
-    fn_005ed4ad_object *fn_0060a500();
+    void dc_ClearTextOnNextClick(const std::string &name);
+    fn_005ed4ad_object *dc_GetMissionPanel();
     // HYPOTHESIS: 0x00424ee1 destroys 0x28-byte elements by a virtual destructor: strings.
     std::vector<tString> m_0x00c[4];
     tDropListData m_0x04c[4];

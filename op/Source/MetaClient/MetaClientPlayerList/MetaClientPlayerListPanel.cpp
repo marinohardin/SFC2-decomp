@@ -48,7 +48,7 @@ void tMetaClientPlayerListPanel::fn_00602e18( fn_00602e18_message* message )
 	if ( message )
 	{
 		// HYPOTHESIS: the original's validate text reads chatPanel.
-		nSwitch::tAddress* chatPanel = ( (fn_0060a59e_class*)fn_00607d61() )->fn_0060a59e();
+		nSwitch::tAddress* chatPanel = ( (fn_0060a59e_class*)fn_00607d61() )->dc_GetChatPanel();
 #line 361
 		validate( chatPanel );
 		switch ( message->field_00 )

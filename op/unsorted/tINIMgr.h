@@ -9,7 +9,7 @@
 class tINIMgr {
 public:
 	tINIMgr() : m_field4(0) {}
-	virtual ~tINIMgr() { dc_CloseFile(); }	// slot 2
+	virtual ~tINIMgr() { dc_CloseFile(); }
 	virtual void dc_OpenFile(const char* fileName);	// slot 1
 	// HYPOTHESIS: 0x0040cf2e is the virtual at vftable slot +8; 0x0040cf12 calls it
 	// through the vftable before replacing the member at +4.

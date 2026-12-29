@@ -98,12 +98,12 @@ void nAsyncClientMissionProcedures::tDisplayCampaignEvent::fn_005ebc34()
 	{
 		fn_005eca87_class name( ( (const tHexPoint&)field_4c ).fn_005e8f21(), ( (const tHexPoint&)field_4c ).fn_0055f269() );
 		if( !( (std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() )->empty() )
-			( (tPanelMgr*)fn_00607d61() )->fn_00609ef7( *(std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() );
+			( (tPanelMgr*)fn_00607d61() )->dc_ClearTextOnNextClick( *(std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() );
 
 		if( g_00c38458 )
-			fn_00607d61()->fn_0060a4b8( std::string( "Dr\374cken Sie die Leertaste, um fortzufahren..." ), 0xff );
+			fn_00607d61()->dc_QueueMessage( std::string( "Dr\374cken Sie die Leertaste, um fortzufahren..." ), 0xff );
 		else
-			fn_00607d61()->fn_0060a4b8( std::string( "Hit spacebar to continue..." ), 0xff );
+			fn_00607d61()->dc_QueueMessage( std::string( "Hit spacebar to continue..." ), 0xff );
 	}
 }
 
@@ -114,10 +114,10 @@ void nAsyncClientMissionProcedures::tDisplayCampaignEvent::fn_005ebda5()
 	const tHexPoint& event = (const tHexPoint&)field_4c;
 	fn_005eca87_class name( event.fn_005e8f21(), event.fn_0055f269() );
 	if( !( (std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() )->empty() )
-		( (tPanelMgr*)fn_00607d61() )->fn_00609ef7( *(std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() );
+		( (tPanelMgr*)fn_00607d61() )->dc_ClearTextOnNextClick( *(std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() );
 
 	if( g_00c38458 )
-		fn_00607d61()->fn_0060a4b8( std::string( "Dr\374cken Sie die Leertaste, um fortzufahren..." ), 0xff );
+		fn_00607d61()->dc_QueueMessage( std::string( "Dr\374cken Sie die Leertaste, um fortzufahren..." ), 0xff );
 	else
-		fn_00607d61()->fn_0060a4b8( std::string( "Hit spacebar to continue..." ), 0xff );
+		fn_00607d61()->dc_QueueMessage( std::string( "Hit spacebar to continue..." ), 0xff );
 }

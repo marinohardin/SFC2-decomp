@@ -1159,6 +1159,6 @@ tSupplyDockShipInfo::tSupplyDockShipInfo( long arg1, long arg2, long arg3, long 
 		m15c[3] = new tSupplyDockMisc( (long) g_0084bc3c, m16c, arg2, (long) &m6c, (long) &m1c0 );
 
 	m224 = -1;
-	fn_00487df7( arg10 );
-	fn_00487e4c( 0 );
+	dc_SetRepairCost( arg10 );
+	dc_EnableTradeIn( 0 );
 }

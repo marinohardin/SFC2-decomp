@@ -10,7 +10,7 @@
 class fn_0060a59e_class
 {
 public:
-	nSwitch::tAddress* fn_0060a59e();
+	nSwitch::tAddress* dc_GetChatPanel();
 };
 
 #endif // fn_0060a59e_class_h

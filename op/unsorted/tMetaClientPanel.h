@@ -50,8 +50,8 @@ public:
 
 	// HYPOTHESIS: set and clear field_d4 under the optex, then call slot 18 or 19; public, since
 	// tPanelMgr::vfunction4 calls the second.
-	void	fn_0060762b();
-	void	fn_00607676();
+	void	dc_EnterPanel();
+	void	dc_LeavePanel();
 
 protected:
 	// HYPOTHESIS: the panel manager; tMetaClientMissionPanel's slot 14 (0x005ed106) calls 0x00609ecc on it.
@@ -62,8 +62,8 @@ protected:
 	bool	field_d4;
 public:
 	// HYPOTHESIS: read the two flags; no caller is known.
-	bool	fn_006076c1();
-	bool	fn_006076c8();
+	bool	dc_IsEntered();
+	bool	dc_IsButtonEnabled();
 protected:
 	bool	field_d5;
 };
