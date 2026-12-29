@@ -3,6 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+
+extern char** g_00c7ff98;
+int fn_0074b590( const char* first, const char* second, unsigned int length );
+
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
 {
@@ -33,4 +37,18 @@ void fn_0074b140( int value, char** out, unsigned int* left )
 		*end-- = *start;
 		*start++ = ch;
 	} while ( start < end );
+}
+
+// FUNCTION: STARFLEETOP 0x0074bcd3
+int fn_0074bcd3( const char* name, unsigned int length )
+{
+	char** entry = g_00c7ff98;
+	while ( *entry )
+	{
+		if ( !fn_0074b590( name, *entry, length ) &&
+			( (*entry)[length] == '=' || !(*entry)[length] ) )
+			return entry - g_00c7ff98;
+		++entry;
+	}
+	return -( entry - g_00c7ff98 );
 }
