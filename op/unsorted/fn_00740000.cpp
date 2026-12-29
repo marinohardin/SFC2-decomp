@@ -7,27 +7,19 @@
 #include <errno.h>
 #include <stddef.h>
 #include <stdlib.h>
-
-
-
-
-
-
+#include <string.h>
 
 extern int g_00c800b8;
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
 void fn_00740d92();
 
-
 extern unsigned short* g_0088ebd4;
 int fn_00749bdd( unsigned long kind, const wchar_t* text, int count, unsigned short* out, int page, int locale );
-
 
 int fn_00749b4b( double value );
 double fn_00740005( double value );
 extern const double g_0079e100;
-
 
 struct fn_00740ba8_File
 {
@@ -46,18 +38,29 @@ void fn_00746cc2( int fd );
 void fn_00746d21( int fd );
 int fn_007409cf( int fd, void* buffer, unsigned int count );
 
-
 extern double g_0088f3d0;
 extern double g_0088f3d8;
 extern double g_0088f3f0;
 int fn_00740357( double value );
 
-
 extern "C" void __cdecl _amsg_exit( int code );
-
 
 void fn_007376e6( unsigned long error );
 long fn_0073c826( int fd, long offset, int origin );
+
+extern int g_0088f688;
+extern int g_0088f678;
+extern int g_00c80000;
+extern TIME_ZONE_INFORMATION g_00c80008;
+extern long g_0088f5e4;
+extern int g_0088f5e8;
+extern long g_0088f5ec;
+extern unsigned int g_00c7ffec;
+extern char* g_0088f670[2];
+extern char* g_00c800b4;
+char* fn_00749da2( const char* name );
+void fn_007364c0( char* dst, const char* src );
+long fn_0073641f( const char* text );
 
 // FUNCTION: STARFLEETOP 0x00740227
 int fn_00740227( double base, double exponent, double* result )
@@ -365,4 +368,97 @@ void fn_00740d64()
 		}
 		fn_0073b191( 11 );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00740d92
+void fn_00740d92()
+{
+	BOOL substituted;
+	int negative = 0;
+	fn_0073b130( 12 );
+	g_00c80000 = 0;
+	g_0088f678 = g_0088f688 = -1;
+	char* zone = fn_00749da2( "TZ" );
+	if ( !zone )
+	{
+		fn_0073b191( 12 );
+		if ( GetTimeZoneInformation( &g_00c80008 ) != TIME_ZONE_ID_INVALID )
+		{
+			g_00c80000 = 1;
+			g_0088f5e4 = g_00c80008.Bias * 60;
+			if ( g_00c80008.StandardDate.wMonth )
+				g_0088f5e4 += g_00c80008.StandardBias * 60;
+			if ( g_00c80008.DaylightDate.wMonth && g_00c80008.DaylightBias )
+			{
+				g_0088f5e8 = 1;
+				g_0088f5ec = ( g_00c80008.DaylightBias - g_00c80008.StandardBias ) * 60;
+			}
+			else
+			{
+				g_0088f5e8 = 0;
+				g_0088f5ec = 0;
+			}
+
+			if ( WideCharToMultiByte( g_00c7ffec, WC_COMPOSITECHECK | WC_SEPCHARS,
+				g_00c80008.StandardName, -1, g_0088f670[0], 63, 0, &substituted ) && !substituted )
+				g_0088f670[0][63] = 0;
+			else
+				g_0088f670[0][0] = 0;
+			if ( WideCharToMultiByte( g_00c7ffec, WC_COMPOSITECHECK | WC_SEPCHARS,
+				g_00c80008.DaylightName, -1, g_0088f670[1], 63, 0, &substituted ) && !substituted )
+				g_0088f670[1][63] = 0;
+			else
+				g_0088f670[1][0] = 0;
+		}
+		return;
+	}
+
+	if ( !*zone || ( g_00c800b4 && !strcmp( zone, g_00c800b4 ) ) )
+	{
+		fn_0073b191( 12 );
+		return;
+	}
+	free( g_00c800b4 );
+	g_00c800b4 = (char*)malloc( strlen( zone ) + 1 );
+	if ( !g_00c800b4 )
+	{
+		fn_0073b191( 12 );
+		return;
+	}
+	fn_007364c0( g_00c800b4, zone );
+	fn_0073b191( 12 );
+
+	strncpy( g_0088f670[0], zone, 3 );
+	g_0088f670[0][3] = 0;
+	zone += 3;
+	if ( *zone == '-' )
+	{
+		negative = 1;
+		++zone;
+	}
+	g_0088f5e4 = fn_0073641f( zone ) * 3600;
+	while ( *zone == '+' || ( *zone >= '0' && *zone <= '9' ) )
+		++zone;
+	if ( *zone == ':' )
+	{
+		g_0088f5e4 += fn_0073641f( ++zone ) * 60;
+		while ( *zone >= '0' && *zone <= '9' )
+			++zone;
+		if ( *zone == ':' )
+		{
+			g_0088f5e4 += fn_0073641f( ++zone );
+			while ( *zone >= '0' && *zone <= '9' )
+				++zone;
+		}
+	}
+	if ( negative )
+		g_0088f5e4 = -g_0088f5e4;
+	g_0088f5e8 = *zone;
+	if ( g_0088f5e8 )
+	{
+		strncpy( g_0088f670[1], zone, 3 );
+		g_0088f670[1][3] = 0;
+	}
+	else
+		g_0088f670[1][0] = 0;
 }
