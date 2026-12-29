@@ -55,50 +55,50 @@ extern char g_00c3d5cc;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00637c30
+void	twMemoryPart::mActivate( void )
+{
+	fAllocCount = 0;
+	fPad28 = 0;
+	fMemoryBlocks = NULL;
+	fHandleA = NULL;
+	fHandleA = GlobalAlloc( GMEM_MOVEABLE, 0x2000 );
+	if ( fHandleA == NULL )
+	{
+		char	message[ 256 ];
+		FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
+		BindPart( tMemoryPart )->vfunction25( message );
+		return;
+	}
+	fBlockCount = 0x100;
+	fMemoryBlocks = (twMemoryBlock*)GlobalLock( fHandleA );
+	if ( fMemoryBlocks == NULL )
+	{
+		char	message[ 256 ];
+		FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
+		BindPart( tMemoryPart )->vfunction25( message );
+		return;
+	}
+	for ( int i = 0; i < fBlockCount; i++ )
+	{
+		twMemoryBlock*	block = &fMemoryBlocks[ i ];
+		block->fPad[ 0 ] = 0;
+		block->fPad[ 1 ] = 0;
+		block->fPad[ 2 ] = 0;
+		block->fPad[ 3 ] = 0;
+		block->fPad[ 4 ] = 0;
+		block->fInUse = 0;
+		block->fPad[ 5 ] = 0;
+		block->fPad[ 6 ] = 0;
+	}
+	fHandleB = GlobalAlloc( GMEM_MOVEABLE, 0x10000 );
+	if ( fHandleB == NULL )
+	{
+		char	message[ 256 ];
+		FormatMessageA( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0x400, message, 256, NULL );
+		BindPart( tMemoryPart )->vfunction25( message );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00637ec0
 void	twMemoryPart::mDeactivate( void )
