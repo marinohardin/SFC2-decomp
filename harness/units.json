@@ -2355,8 +2355,6 @@
   "unsorted/nStoredProcedureArguments__tRequestRemoveBase.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tScrapShipsRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tScrapShipsRequest__tScrapShipsResponse.cpp": {"profile": "game-release"},
-  "unsorted/nStoredProcedureArguments__tSellShipRequest.cpp": {"profile": "game-release"},
-  "unsorted/nStoredProcedureArguments__tSellShipRequest__tSellShipResponse.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tServerChallengeRequest.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tServerChallengeRequest__tServerChallengeResponse.cpp": {"profile": "game-release"},
   "unsorted/nStoredProcedureArguments__tServerInfoRequest.cpp": {"profile": "game-release"},
