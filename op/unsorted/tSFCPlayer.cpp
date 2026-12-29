@@ -1091,13 +1091,15 @@ int tSFCPlayer::vfunction38()
 	return total;
 }
 
-// HYPOTHESIS: not exact: the original branches to load m_5dc or clear esi; here VC6 makes the
-// same choice with `neg`/`sbb`/`and`.
+// MATCH-ONLY: returning the flag itself keeps the branch; a plain 0 gives `neg`/`sbb`/`and`.
 // FUNCTION: STARFLEETOP 0x004d0a97
 int tSFCPlayer::vfunction37(char *param_1)
 {
 	tShipSpecs specs;
-	return g_008949a0.fn_0040a621(param_1, &specs) ? specs.m_5dc : 0;
+	bool found = g_008949a0.fn_0040a621(param_1, &specs);
+	if (found)
+		return specs.m_5dc;
+	return found;
 }
 
 // FUNCTION: STARFLEETOP 0x004d0b28

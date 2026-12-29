@@ -166,6 +166,7 @@ class tAudioPriorityManagerPart : public tPart
 	// of the class.
 	virtual iTruth mIsValid( void );
 #endif
+					tAudioPriorityManagerPart	( void );
 		// HYPOTHESIS: written, not implicit: 0x00435a05 stores the class's vftable.
 		virtual		~tAudioPriorityManagerPart	( void );
 		virtual		iTruth	mIsReady	( void );

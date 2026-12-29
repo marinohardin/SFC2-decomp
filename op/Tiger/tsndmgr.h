@@ -75,6 +75,9 @@ class tBasicSoundFileManager : public tPart
 		GenAbstractBinding( tBasicSoundFileManager );
 		virtual	iTruth	mIsReady	( void );
 		virtual	void	mDeactivate	( void );
+		// HYPOTHESIS: tPart's other pure virtuals; a global of this class needs them declared.
+		virtual	iTruth	mIsValid	( void );
+		virtual	void	mActivate	( void );
 		// Slots 6 to 83 in the order of the exe's vtable at 0x007b7664; the types from the SDK library's symbols.
 		virtual	unsigned long	mGetTrackingIndex	( unsigned long handle );
 		virtual	unsigned short	mGetTrackingOffset	( unsigned long handle );

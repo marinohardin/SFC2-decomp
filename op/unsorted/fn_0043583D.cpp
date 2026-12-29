@@ -8,6 +8,7 @@
 #include "Tiger/twSoundPart.h"
 #include "Tiger/tAudioFile.h"
 #include "Tiger/taudiopriority.h"
+#include "unsorted/tSafeArray_tClassTrackingInfo.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -43,3 +44,12 @@ tChannelGroupManagerPart g_00903b40;
 // HYPOTHESIS: the global tAudioPriorityManagerPart at 0x00901700; its name is not known.
 // FUNCTION: STARFLEETOP 0x00435901
 tAudioPriorityManagerPart g_00901700;
+
+// FUNCTION: STARFLEETOP 0x0043590b
+tAudioPriorityManagerPart::tAudioPriorityManagerPart( void )
+{
+	f10 = 0;
+	f14 = 0;
+	f2438 = 0;
+	f18.f18 = 0;
+}

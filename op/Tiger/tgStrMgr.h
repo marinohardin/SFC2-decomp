@@ -69,6 +69,10 @@ class tgStrManager : public tStrManagerPart
 	public:
 					tgStrManager();
 		virtual		~tgStrManager();
+		// HYPOTHESIS: tPart's other pure virtuals; a global of this class needs them declared.
+		virtual		iTruth	mIsValid	( void );
+		virtual		iTruth	mIsReady	( void );
+		virtual		void	mActivate	( void );
 		virtual		void	mDeactivate	( void );
 		virtual		void	mDone		( void );
 		virtual		unsigned char	mLoadStringFile	( const char *, bool );

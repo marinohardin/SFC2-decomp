@@ -119,6 +119,15 @@ void __fastcall fn_00733250(char *pool, char *name)
 	sprintf(name, "SHI%lX", (unsigned long)(rand() * rand()));
 }
 
+// FUNCTION: STARFLEETOP 0x00733290
+void __fastcall fn_00733290(char *pool)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	if (record)
+		CloseHandle(*(HANDLE *)(record + 0x0c));
+}
+
 // FUNCTION: STARFLEETOP 0x007332b0
 int __fastcall fn_007332b0(char *pool)
 {
@@ -127,6 +136,15 @@ int __fastcall fn_007332b0(char *pool)
 	if (record)
 		return WaitForSingleObject(*(HANDLE *)(record + 0x0c), INFINITE) != WAIT_FAILED;
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x007332e0
+void __fastcall fn_007332e0(char *pool)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	if (record)
+		ReleaseMutex(*(HANDLE *)(record + 0x0c));
 }
 
 // FUNCTION: STARFLEETOP 0x00733300
