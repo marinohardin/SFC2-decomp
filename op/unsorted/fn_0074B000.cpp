@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <stdlib.h>
+
 
 
 extern char** g_00c7ff98;
@@ -15,6 +17,10 @@ int fn_0074b590( const char* first, const char* second, unsigned int length );
 // The definition in fn_00740000.cpp has a 36-byte stride and the mode bits at +4.
 struct fn_00740ba8_File;
 extern fn_00740ba8_File* g_00c81a20[];
+
+
+extern "C" void __cdecl _amsg_exit( int code );
+char* fn_0073a6a6( const char* src );
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -77,4 +83,25 @@ int fn_0074bcd3( const char* name, unsigned int length )
 		++entry;
 	}
 	return -( entry - g_00c7ff98 );
+}
+
+// FUNCTION: STARFLEETOP 0x0074bd2b
+char** fn_0074bd2b( char** source )
+{
+	int count = 0;
+	if ( !source )
+		return 0;
+	char** cursor = source;
+	while ( *cursor++ )
+		++count;
+
+	char** dest = (char**)malloc( ( count + 1 ) * sizeof( char* ) );
+	char** copy = dest;
+	if ( !dest )
+		_amsg_exit( 9 );
+	cursor = source;
+	while ( *cursor )
+		*dest++ = fn_0073a6a6( *cursor++ );
+	*dest = 0;
+	return copy;
 }
