@@ -3,9 +3,27 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <locale>
+#include <new>
 #include <ostream>
+#include "unsorted/fn_0055d1a4_string.h"
+
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
+
+// FUNCTION: STARFLEETOP 0x0075065b
+template<> std::messages<wchar_t>::~messages()
+{
+	delete[] _No;
+	delete[] _Yes;
+}
+
+// MATCH-ONLY: Make VC6 emit 0x0075065b out of line.
+// Constructing the facet makes VC6 emit its unused specialization.
+void fn_emit_0075065b( void* storage, const std::_Locinfo& info )
+{
+	new ( storage ) std::messages<wchar_t>( info );
+}
 
 // FUNCTION: STARFLEETOP 0x0075076e
 template<> fn_0075076e_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t ch )
