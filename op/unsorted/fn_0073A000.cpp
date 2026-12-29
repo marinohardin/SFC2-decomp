@@ -5,11 +5,13 @@
 
 #include <windows.h>
 #include <limits.h>
+#include <process.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
 
 
 
@@ -83,6 +85,11 @@ void fn_007376e6( unsigned long error );
 
 int fn_0073d60c( FILE* stream, const char* format, va_list args );
 int fn_0073c1e1( int ch, FILE* stream );
+
+
+fn_0073c023_Data* fn_0072ef40( unsigned int count, unsigned int size );
+void fn_0073c010( fn_0073c023_Data* data );
+DWORD __stdcall fn_0073aebd( void* parameter );
 
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
@@ -240,6 +247,30 @@ int fn_0073ac85( char* buffer, unsigned int count, const char* format, ... )
 		fn_0073c1e1( 0, &stream );
 	va_end( args );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073ae52
+unsigned long __cdecl _beginthreadex( void* security, unsigned int stackSize,
+	unsigned (__stdcall *entry)( void* ), void* arg, unsigned int flags, unsigned* id )
+{
+	unsigned long error = 0;
+	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
+	if ( data )
+	{
+		fn_0073c010( data );
+		data->field_04 = INVALID_HANDLE_VALUE;
+		data->field_48ex = entry;
+		data->field_4c = arg;
+		HANDLE thread = CreateThread( (LPSECURITY_ATTRIBUTES)security, stackSize,
+			fn_0073aebd, data, flags, (LPDWORD)id );
+		if ( thread )
+			return (unsigned long)thread;
+		error = GetLastError();
+	}
+	::operator delete( data );
+	if ( error )
+		fn_007376e6( error );
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0073af59
