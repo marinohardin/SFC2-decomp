@@ -245,10 +245,20 @@ tDir WinParseDir(tSession session, tString &path)
     return dir;
 }
 
-// HYPOTHESIS: only the parse and the volume queries are written. Where a query succeeds, the
-// original builds a twVolume from the label and the root (its constructor expanded inline), makes
-// its cookie through the tFSCookiePart's volume cookie manager and returns that; twVolume and
-// tFSCookiePart are declared only in tgfsys.cpp and cannot be repeated here.
+// MATCH-ONLY: mCookie for WinParseVolume's wide branch, again past the eight levels of inline
+// expansion: the original calls the assignment and then tCookie's copy (0x00407c5b), with the rest of
+// tVolume's copy expanded, so the chain returns the base class.
+inline tCookie fn_0062efe0_mCookie8( tgVolume &volume, tVolume &cookie )	{ volume.f_34 = cookie; return volume.f_34; }
+inline tCookie fn_0062efe0_mCookie7( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie8( volume, cookie ); }
+inline tCookie fn_0062efe0_mCookie6( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie7( volume, cookie ); }
+inline tCookie fn_0062efe0_mCookie5( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie6( volume, cookie ); }
+inline tCookie fn_0062efe0_mCookie4( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie5( volume, cookie ); }
+inline tCookie fn_0062efe0_mCookie3( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie4( volume, cookie ); }
+inline tCookie fn_0062efe0_mCookie2( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie3( volume, cookie ); }
+inline tCookie fn_0062efe0_mCookie( tgVolume &volume, tVolume &cookie )	{ return fn_0062efe0_mCookie2( volume, cookie ); }
+
+// Cuts the volume's root off the path: a drive with its backslash, or a network share's leading
+// parts. The label the system gives and the root make a twVolume, whose cookie is returned.
 // FUNCTION: STARFLEETOP 0x0062efe0
 tVolume WinParseVolume(tSession session, tString &path)
 {
@@ -262,7 +272,10 @@ tVolume WinParseVolume(tSession session, tString &path)
         tString drive(path);
         drive.mEndStrAt(drive.mStrChr('\\') + 1);
         root = drive;
-        drive = tString(path.mStrChr('\\') + 1);
+        {
+            tString rest(path.mStrChr('\\') + 1);
+            drive = rest;
+        }
         path = drive;
     }
     else if (path[0] == '\\' && path[1] == '\\')
@@ -285,22 +298,31 @@ tVolume WinParseVolume(tSession session, tString &path)
     else
         throw "Whoa!  Unknown volume descriptor just got thrown at me!";
 
-    root.mCopyWideStr(g_00c3cbf0, MAX_PATH);
-    if (GetVolumeInformationW(g_00c3cbf0, wideName, 254, NULL, NULL, NULL, NULL, 0))
+    if (GetVolumeInformationW(fn_0062e1c0_CopyWideStr(root, 0), wideName, 254, NULL, NULL, NULL, NULL, 0))
     {
         tString label(wideName);
         tString volRoot(root);
+        twVolume made(label, volRoot, fn_kInlineTwin);
+        made.f_2c = session;
+        volume = fn_0062e1c0_mMake(BindPart(tFSCookiePart)->fFSCookies, made);
+        fn_0062efe0_mCookie(made, volume);
+    }
+    else if (GetLastError() == ERROR_CALL_NOT_IMPLEMENTED)
+    {
+        if (GetVolumeInformationA(fn_0062e1c0_CopyCharStr(root, 0), name, 254, NULL, NULL, NULL, NULL, 0))
+        {
+            tString label(name);
+            tString volRoot(root);
+            twVolume made(label, volRoot, fn_kInlineTwin);
+            made.f_2c = session;
+            volume = fn_0062e1c0_mMake(BindPart(tFSCookiePart)->fFSCookies, made);
+            fn_0062e1c0_mCookie8(made, volume);
+        }
+        else
+            throw "Windows hates us.  We cannot win.";
     }
     else
-    {
-        if (GetLastError() != ERROR_CALL_NOT_IMPLEMENTED)
-            throw "Windows hates us.  We cannot win.";
-        root.mCopyCharStr(g_00c3caec, MAX_PATH);
-        if (!GetVolumeInformationA(g_00c3caec, name, 254, NULL, NULL, NULL, NULL, 0))
-            throw "Windows hates us.  We cannot win.";
-        tString label(name);
-        tString volRoot(root);
-    }
+        throw "Windows hates us.  We cannot win.";
     return volume;
 }
 

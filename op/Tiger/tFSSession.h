@@ -221,6 +221,11 @@ public:
 	// named by the exe's symbols; the assignment goes member by member.
 	tgVolume();
 	tgVolume( const tString &name );
+#ifdef TWVOLUME_CONSTRUCTOR
+	// MATCH-ONLY: the inline twin of that constructor (0x00634dd0), for Tiger/twfsys.cpp alone:
+	// WinParseVolume (STARFLEETOP 0x0062efe0) has it expanded, where mGetVolIterator calls it.
+	tgVolume( const tString &name, fn_eInlineTwin )	{ f_04 = name; }
+#endif
 	tgVolume	&operator=( const tgVolume &other );
 
 	virtual tString	&mGetName( void );
@@ -274,6 +279,13 @@ public:
 	// (STARFLEETOP 0x0062e1c0) has it expanded: the sort name is the name with the root appended.
 	twVolume() {}
 	twVolume( const tString &name, const tString &root ): tgVolume( name )
+	{
+		f_6c = root;
+		f_44 = f_04 + f_6c;
+	}
+	// MATCH-ONLY: the same constructor over tgVolume's inline twin, as WinParseVolume (STARFLEETOP
+	// 0x0062efe0) has both expanded.
+	twVolume( const tString &name, const tString &root, fn_eInlineTwin twin ): tgVolume( name, twin )
 	{
 		f_6c = root;
 		f_44 = f_04 + f_6c;
