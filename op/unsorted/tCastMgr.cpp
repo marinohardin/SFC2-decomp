@@ -5,6 +5,7 @@
 #define c_00684c00_destructor 1	// MATCH-ONLY: the factory's unwind states call one
 #define tStaticTextAsset_constructor 1	// MATCH-ONLY: the factory expands it
 #define TSTREAM_SWAP_CONSTRUCTOR 1	// MATCH-ONLY: 0x00676250 builds a tFileStream
+#define TCONTROLASSET_CONSTRUCTOR_DECLARED 1	// MATCH-ONLY: this unit emits no copy of 0x00678ce0 and 0x0067acf0
 #include "Tiger/tFile.h"
 #include "unsorted/tListBox_Base.h"	// HYPOTHESIS: g_00c69100 is declared there for now
 #include "unsorted/c_00692f60_Error.h"
@@ -489,7 +490,7 @@ tAsset* fn_00676a30( unsigned short type, int id )
 			asset = new tRadioGroupAsset;
 			break;
 		case 3:
-			asset = new tVisGroupAsset;
+			asset = new tVisGroupAsset( 0 );
 			break;
 		case 8:
 			asset = new tPushBtnAsset;
