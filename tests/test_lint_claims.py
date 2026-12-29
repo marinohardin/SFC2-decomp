@@ -338,6 +338,18 @@ def test_an_own_global_without_its_address_is_a_break(tmp_path, capsys):
         '`// 0x<address>`']
 
 
+def test_every_own_variable_with_an_address_keeps_it(tmp_path, capsys):
+    out = own_breaks(tmp_path, capsys, {'a.cpp':
+        'class dc_tShipList;\n'
+        'static int dc_shipCount;\n'
+        'int dc_table[4] = { 0 };	// 0x00917ce0\n'
+        'std::string dc_g_title( "a" );\n'
+        'void f()\n{\n\tstatic bool dc_once = false;\n\tint count = dc_shipCount;\n}\n'})
+    assert [x.split(' is ')[0] for x in out] == [
+        'op/a.cpp:2: own-name: dc_shipCount', 'op/a.cpp:4: own-name: dc_g_title',
+        'op/a.cpp:7: own-name: dc_once']
+
+
 def test_an_own_name_stands_for_one_address(tmp_path, capsys):
     assert own_breaks(tmp_path, capsys, {
         'a.cpp': OWN,

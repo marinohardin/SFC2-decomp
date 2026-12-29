@@ -93,9 +93,10 @@ own-name
     - a `dc_` function name, with its class or namespace, on two claimed addresses;
     - a `dc_` function that is called, but that no `// FUNCTION:` claim defines and no line gives an
       address (`// 0x0049f46c`, or a virtual function's `// slot 12`);
-    - a declaration or definition of a `dc_g_` global without its address in a comment on the same
-      line (`extern tShip *dc_g_ship;	// 0x00917cdc`), or with another address than elsewhere;
-    - one address with two `dc_g_` names, or whose old name (`fn_<address>`, `g_<address>`) is still
+    - a declaration or definition of a `dc_` variable that has an address (a global, a static)
+      without that address in a comment on the same line (`extern tShip *dc_g_ship;	// 0x00917cdc`),
+      or with another address than elsewhere;
+    - one address with two variable names, or whose old name (`fn_<address>`, `g_<address>`) is still
       used in the code beside the new one.
 
     Whether a name is true is for the reviewer; no script can tell. Never excused by the baseline.
@@ -170,9 +171,11 @@ BASE_LINE_MACROS = ('__LINE__', '__FILE__', 'assert')
 CHECKS = ('empty-body', 'fragment-claim', 'falls-through', 'address-order', 'own-name', 'non-source')
 OWN_FUNCTION = re.compile(r'((?:\w+::)*)(dc_(?!g_)\w+)\s*\(')
 OWN_CALL = re.compile(r'\b(dc_(?!g_|t[A-Z])\w+)\s*\(')
-# A global's declaration: `extern` or `static` anywhere, or a line that starts at column 0.
-OWN_GLOBAL = re.compile(r'^(?:\s*(?:extern|static)\b|(?=[A-Za-z_]))[^;=(){}]*?\b(dc_g_\w+)\s*'
-                        r'(?:\[[^\]]*\]\s*)*[;=(]')
+# The declaration of a variable with an address: `extern` or `static` anywhere, or a line that starts
+# at column 0. A `(` after the name is a constructor's arguments only when the name is `dc_g_...`.
+OWN_GLOBAL = re.compile(r'^(?:\s*(?:extern|static)\b|(?=[A-Za-z_])(?!(?:class|struct|union|enum|typedef|'
+                        r'using|friend)\b))[^;=(){}]*?\b'
+                        r'(?:(dc_\w+)\s*(?:\[[^\]]*\]\s*)*[;=]|(dc_g_\w+)\s*\()')
 ADDRESS_COMMENT = re.compile(r'//.*?\b0x([0-9A-Fa-f]{8})\b')
 HOME_COMMENT = re.compile(r'//.*?\b(?:0x[0-9A-Fa-f]{8}|slot \d+)\b')
 ADDRESS_NAME = re.compile(r'\b(?:fn|FUN|g)_([0-9A-Fa-f]{8})\b')
@@ -640,7 +643,7 @@ def check_own_names(files):
             m = OWN_GLOBAL.match(code)
             if not m:
                 continue
-            name, at = m.group(1), ADDRESS_COMMENT.search(raw)
+            name, at = m.group(1) or m.group(2), ADDRESS_COMMENT.search(raw)
             if not at:
                 add(path, n, None, f'{name} is declared without its address: end the line with '
                     '`// 0x<address>`')
