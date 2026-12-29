@@ -661,3 +661,10 @@ address	base symbol	new symbol
 # library's insert calls _Buynode, and 0x00524cec loads the second list's address into ecx before 0x00524d23. Nodes of 0x24 and 0x20.
 0x00525bac	?fn_00525bac@@YGPAHPAH0@Z	?_Buynode@?$list@Ufn_00525b71_elem@@V?$allocator@Ufn_00525b71_elem@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
 0x00525c0b	?fn_00525c0b@@YGPAHPAH0@Z	?_Buynode@?$list@Ufn_00525bd0_elem@@V?$allocator@Ufn_00525bd0_elem@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
+# Constructors: 0x00528e62 and 0x00528a8b call them on what operator new just returned (0x00528eb9, 0x00528afb), through ecx and
+# with no edx; 0x005288a4 clears the same 105 words 0x005288cb's class holds.
+0x005288a4	?fn_005288a4@@YIPAXPAX@Z	??0fn_005288cb_Object@@QAE@XZ
+0x0052899c	?fn_0052899c@@YIPAXPAXHJJ@Z	??0fn_005288cb_Element@@QAE@JJ@Z
+# The parameter is the short 0x00528ed7 returns (it sets only ax: mov ax, [esi+0x1c] and xor ax, ax): 0x005249c5 and 0x005249e6
+# push that eax unextended, and the caller at 0x0051a2a7 compares ax alone.
+0x00524986	?fn_00524986@fn_00524986_RangeList@@QAEHI@Z	?fn_00524986@fn_00524986_RangeList@@QAEHF@Z

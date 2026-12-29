@@ -4,7 +4,7 @@
 #ifndef fn_005288cb_Object_h
 #define fn_005288cb_Object_h 1
 
-void* __fastcall fn_005288a4(void* p);
+void* __fastcall fn_005289e7(void* p);
 void __fastcall fn_005289c4(void* p);
 void __fastcall fn_005289fc(void* p);
 
@@ -21,6 +21,7 @@ public:
 class fn_005288cb_Element
 {
 public:
+    fn_005288cb_Element(long a, long b);
     ~fn_005288cb_Element() { fn_005289c4(this); }
     fn_00528532_Object* field_0[5];
     long field_14;
@@ -35,6 +36,7 @@ public:
 class fn_005288cb_Member
 {
 public:
+    fn_005288cb_Member() { fn_005289e7(this); }
     ~fn_005288cb_Member() { fn_005289fc(this); }
     float field_0[3];
     class tRealitiveFlightPath* field_c;
@@ -45,8 +47,7 @@ public:
 class fn_005288cb_Object
 {
 public:
-    // MATCH-ONLY: 0x005288a4, which reads as this constructor, is claimed as a __fastcall function.
-    fn_005288cb_Object() { fn_005288a4(this); }
+    fn_005288cb_Object();
     ~fn_005288cb_Object();
     void fn_0052893f(long a);
     fn_00528532_Object* field_0[5];
