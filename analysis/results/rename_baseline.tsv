@@ -654,3 +654,6 @@ address	base symbol	new symbol
 # The destructor of the class 0x0047292b constructs: 0x004737c7 passes both to one vector constructor iterator call (push 0x47296f
 # at 0x0047399d, push 0x47292b at 0x004739a6; six elements of 0x5c bytes).
 0x0047296f	??1fn_0047296f_entry@@QAE@XZ	??1C_004729a6_ship@@QAE@XZ
+# Returns al, the low byte of an int, with no setne: 0x00434289 keeps it and tests the byte (mov bl, al; test bl, bl after
+# 0x0043447c), and 0x00458562, which it returns, sets all of eax (push 1; pop eax and xor eax, eax).
+0x00434439	?fn_00434439@tNetControl@@QAE_NPBD@Z	?fn_00434439@tNetControl@@QAEEPBD@Z

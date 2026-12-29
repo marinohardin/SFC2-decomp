@@ -131,13 +131,13 @@ unsigned char tNetControl::fn_004343b4( const char *a, const char *b, int c )
 typedef int (fn_0060ceba_Object::*fn_0060cf1a_call)( tString *aText );
 
 // FUNCTION: STARFLEETOP 0x00434439
-bool tNetControl::fn_00434439( const char *name )
+unsigned char tNetControl::fn_00434439( const char *name )
 {
 	g_008e1060.fn_00423831();
 	reinterpret_cast< fn_00426e9b_Class * >( gObject_0090be60 )->fn_00426ee2();
 	reinterpret_cast< fn_00426e9b_Class * >( gObject_0090be60 )->fn_00426ed2();
 	g_0090bf18.fn_0045a51a();
-	bool opened = g_0090b670.fn_00458562( name );
+	unsigned char opened = g_0090b670.fn_00458562( name );
 	if( opened )
 	{
 		gObject_0090b730.fn_0060ca20();
