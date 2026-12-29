@@ -45,3 +45,17 @@ void fn_emit_00754efc(std::_Mpunct<char>* facet)
 	typedef std::_Mpunct<char> tFacet;
 	facet->tFacet::~tFacet();
 }
+
+#include <string>
+
+// FUNCTION: STARFLEETOP 0x00754f4c
+template<> inline void std::string::resize(size_type count)
+{
+	if (count <= _Len)
+		erase(count);
+	else
+		append(count - _Len, '\0');
+}
+
+// MATCH-ONLY: taking the address emits the one-argument resize at 0x00754f4c.
+void (std::string::*g_fn_00754f4c)(std::string::size_type) = &std::string::resize;
