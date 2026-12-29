@@ -1,3 +1,5 @@
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_EXPANDED_BASE_COPY	// MATCH-ONLY: 0x0071af70 expands it
 #include "Switch/AsyncDataHandler.h"
 #include "Switch/AsyncDataHandlerImpl.h"
 #include "Common/SmartPtr.h"
@@ -19,10 +21,12 @@ inline T& tAccessPointer<T, Guard>::operator*()
 #include "unsorted/fn_00719990_optex.h"
 
 
-
-
-// The compiler's implicit copy constructor of the class's exception.
-// FUNCTION: STARFLEETOP 0x0071af70 ??0tAsyncDataHandlerExcpetion@tImpl@tAsyncDataHandler@nSwitch@@QAE@ABV0123@@Z
+// The copy constructor of the class's exception, the compiler's own in the original.
+// FUNCTION: STARFLEETOP 0x0071af70
+inline nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion::tAsyncDataHandlerExcpetion( const tAsyncDataHandlerExcpetion& other )
+	: tBaseException( other, kExpanded )
+{
+}
 
 // MATCH-ONLY: never called; makes VC6 emit the copy constructor above.
 void fn_0071af70_use( const nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion& source )

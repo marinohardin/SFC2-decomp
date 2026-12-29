@@ -26,6 +26,15 @@ public:
 	// (unsorted/nException__tBaseException.cpp).
 	tBaseException( const tBaseException& other );
 #endif
+#ifdef EXCEPTION_EXPANDED_BASE_COPY
+	// MATCH-ONLY: the body of 0x004283d4 as an overload, for a unit whose copy constructor of a derived
+	// exception expands it.
+	enum eExpanded { kExpanded };
+	tBaseException( const tBaseException& other, eExpanded )
+		: std::exception( other ), fpFileName( other.fpFileName ), fLineNumber( other.fLineNumber )
+	{
+	}
+#endif
 	virtual ~tBaseException() throw();
 #ifdef EXCEPTION_BASE_DELETING_DESTRUCTOR
 	// MATCH-ONLY: the compiler-generated deleting destructor, spelled out by the one unit that claims
