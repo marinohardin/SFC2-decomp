@@ -5,7 +5,10 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <time.h>
+
 
 
 
@@ -36,6 +39,18 @@ void fn_0073a3cd( int error )
 		fn_00745df0();
 	fn_00745e29( error );
 	ExitProcess( 255 );
+}
+
+// FUNCTION: STARFLEETOP 0x0073a6a6
+char* fn_0073a6a6( const char* src )
+{
+	if ( src )
+	{
+		char* dst = (char*)malloc( strlen( src ) + 1 );
+		if ( dst )
+			return strcpy( dst, src );
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a9db
