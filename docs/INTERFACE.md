@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`11`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`12`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -82,6 +82,12 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `12`: 542 units under `unsorted/` are named after their class instead of their address
+  (`unsorted/fn_00401B2D.cpp` is `unsorted/tFighterSpec_00401B2D.cpp`), as
+  `analysis/results/unit_names.tsv` lists. The `unit` column of `op/UNITS.tsv`, the keys of
+  `harness/units.json` and the paths in `op/manifest.tsv` follow. No function changes unit, and no
+  range, label or profile changes. A consumer that finds functions by address needs no change
+  beyond the version; one that names a unit's path takes the new one from `op/UNITS.tsv`.
 - `11`: the 57 units of the compiler's runtime library, `0x00735c90` to `0x00757000` and
   `0x0075a650` to `0x0075b000`, change compile profile from `sdk-release` to `game-release`: they
   were built for size (`toolchain/calibration/runtime_library.md`). The `profile` column of

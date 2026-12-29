@@ -41,7 +41,7 @@ inline tOptex::tGuard::~tGuard()
 template<> int& tAccessPointer< int, int >::operator*();
 
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
-// unsorted/fn_005EC703.cpp does.
+// unsorted/nAsyncClientMissionProcedures__tReceiveMissionLists_005EC703.cpp does.
 template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();

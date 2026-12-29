@@ -273,7 +273,7 @@ int tTaskDetermineMissionList::fn_00580146( std::string name )
 
 #include "unsorted/fn_0053f491_elem.h"
 
-// Defined in unsorted/fn_00581000.cpp (0x005819ba).
+// Defined in unsorted/tTaskDetermineMissionList_005816BC.cpp (0x005819ba).
 template<> std::vector< fn_0053f491_elem >::iterator std::vector< fn_0053f491_elem >::erase( iterator _P );
 
 // HYPOTHESIS: adds an empty profile to the character's prepared missions. field_04 is the

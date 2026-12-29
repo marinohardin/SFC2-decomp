@@ -241,7 +241,7 @@ public:
 	// HYPOTHESIS: returns a map that tBattles::SQLFillInsertStream looks up with the keys 0
 	// and 1; the key and value types are guesses from how the values are streamed.
 	std::map< int32, float >& fn_0053a2fc();
-#if defined( TMETAMAPHEX_MAXIMUM_FIRST )	// MATCH-ONLY: set by fn_005B1000.cpp; the order of these two declarations is the order VC6 calls them in within one comparison (0x005b1662)
+#if defined( TMETAMAPHEX_MAXIMUM_FIRST )	// MATCH-ONLY: set by nAsyncMapProcedures__tProcessBattle_005B113C.cpp; the order of these two declarations is the order VC6 calls them in within one comparison (0x005b1662)
 	long fn_0053a3bc( int32 param_1 );
 #endif
 	// HYPOTHESIS: a number per index; tBattles::SQLFillInsertStream writes it for 0 and 1.

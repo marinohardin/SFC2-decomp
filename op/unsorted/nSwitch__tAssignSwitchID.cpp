@@ -26,7 +26,7 @@ inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
 #line 27 "nSwitch__tAssignSwitchID.cpp"
 }
 
-// HYPOTHESIS: the pointer is cleared in each arm, as in unsorted/fn_00723000.cpp: with one store
+// HYPOTHESIS: the pointer is cleared in each arm, as in unsorted/nSwitch__tCentralObjectDirectory_007232F0.cpp: with one store
 // after them the handler does not keep its zero in a register, as the original does.
 inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
 {

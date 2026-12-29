@@ -14,7 +14,7 @@ class tMapRelayS;
 namespace nAsyncMapProcedures { class tCorrectBaseAIBug : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// The constructor, 0x005aa5dd (unsorted/fn_005AA5DD.cpp).
+		// The constructor, 0x005aa5dd (unsorted/nAsyncMapProcedures__tCorrectBaseAIBug_005AA5DD.cpp).
 		// HYPOTHESIS: the map relay (0x005c195f) passes itself and its member at +0xd4.
 		tCorrectBaseAIBug( tMapRelayS* relay, void* ctlr );
 		virtual ~tCorrectBaseAIBug();

@@ -237,6 +237,29 @@ def test_an_object_start_splits_a_page_and_labels_the_run_it_starts(tmp_path):
     ]
 
 
+def test_a_readable_name_replaces_the_address_and_nothing_else(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(MARKED)
+    fns = units.read_functions(str(p))
+    plain = units.build(fns, starts={0x0040a200})
+    named = units.build(fns, starts={0x0040a200}, names={0x0040a200: 'unsorted/tTestDock.cpp'})
+    assert [r['unit'] for r in named] == [
+        'unsorted/fn_0040A000.cpp', 'unsorted/tTestDock.cpp', 'unsorted/fn_0040B000.cpp']
+    assert [dict(r, unit='') for r in named] == [dict(r, unit='') for r in plain]
+
+
+@pytest.mark.parametrize('names, message', [
+    ({0x0040a100: 'unsorted/tTestDock.cpp'}, 'starts no marker or page unit'),
+    ({0x0040a200: 'unsorted/fn_0040b000.cpp'}, 'names two units'),
+    ({0x0040a200: 'Common/tTestDock.cpp'}, 'unsorted/<Class>.cpp'),
+])
+def test_a_wrong_readable_name_is_an_error(tmp_path, names, message):
+    p = tmp_path / 'functions.csv'
+    p.write_text(MARKED)
+    with pytest.raises(ValueError, match=message):
+        units.build(units.read_functions(str(p)), starts={0x0040a200}, names=names)
+
+
 def test_a_class_never_runs_across_an_object_start_and_keeps_its_largest_run(tmp_path):
     p = tmp_path / 'functions.csv'
     p.write_text(HEADER + '\n'.join([

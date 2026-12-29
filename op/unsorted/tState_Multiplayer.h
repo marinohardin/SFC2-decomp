@@ -36,7 +36,7 @@ public:
 #endif
 
 // MATCH-ONLY: the padding byte before tState_Multiplayer's field_14. Its constructor, inline in
-// unsorted/fn_00473000.cpp, makes the call that initializes the ten bytes after it: the methods read
+// unsorted/tState_Namespace_Multiplayer__tState_Multiplayer_0047301E.cpp, makes the call that initializes the ten bytes after it: the methods read
 // field_14 as a plain array, which cannot have a constructor of its own.
 struct fn_004737c7_pad
 {

@@ -1,5 +1,5 @@
 //	tNotifier_dtor.h: ~tNotifier, library code (/O2) whose deleting destructor is game code (/O1).
-// MATCH-ONLY: the body is seen by unsorted/fn_00671000.cpp alone, which sets the switch;
+// MATCH-ONLY: the body is seen by unsorted/tNotifier_006711B0.cpp alone, which sets the switch;
 // unsorted/tNotifier.cpp emits the deleting destructor, which calls it.
 
 #ifndef tNotifier_dtor_h

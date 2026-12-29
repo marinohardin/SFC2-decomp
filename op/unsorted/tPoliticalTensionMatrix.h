@@ -58,7 +58,7 @@ public:
 	std::string fn_0053ba92( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 );
 	// HYPOTHESIS: builds the text fn_0053ba92 returns; signature from that caller.
 	std::string fn_0053b4bf( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 );
-	// 0x0054e4dc, in unsorted/fn_0054E4DC.cpp.
+	// 0x0054e4dc, in unsorted/tPoliticalTensionMatrix_0054E4DC.cpp.
 	tPoliticalTensionMatrix& operator=( const tPoliticalTensionMatrix& other );
 	// MATCH-ONLY: tMapCtlrS names the assignment this way, passing the other matrix's address
 	// as a number.

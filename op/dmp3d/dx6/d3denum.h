@@ -39,7 +39,7 @@ HRESULT D3DEnum_SelectDefaultDriver(DWORD flags);    // 0x006b7f20
 D3DEnum_DriverInfo *D3DEnum_GetFirstDriver();    // 0x006b8160
 
 // Static in the SDK's object; declared here because op/ holds its caller (0x006b7f20) and its
-// body in two units, fn_006B7000.cpp and fn_006B8000.cpp.
+// body in two units, fn_006B7000.cpp and tView3DExt_006B80C0.cpp.
 void RefreshListForDesktopCompatibility();    // 0x006b80c0
 
 #endif

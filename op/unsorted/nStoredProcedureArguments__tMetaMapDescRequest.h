@@ -2,7 +2,7 @@
 //
 //	nStoredProcedureArguments::tMetaMapDescRequest, the request for the map's description. Its
 //	functions are in unsorted/nStoredProcedureArguments__tMetaMapDescRequest.cpp,
-//	unsorted/fn_0054CC7F.cpp and unsorted/fn_0055532D.cpp.
+//	unsorted/nStoredProcedureArguments__tMetaMapDescRequest_0054CC7F.cpp and unsorted/nStoredProcedureArguments__tMetaMapDescRequest_0055532D.cpp.
 //
 //	Name from the exe's RTTI (.?AVtMetaMapDescRequest@nStoredProcedureArguments@@, derived from
 //	nSwitch::tRequestWithResponse). Its vtable 0x007b0f84 holds the deleting destructor (0x0054cbd3,

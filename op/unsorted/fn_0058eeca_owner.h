@@ -1,5 +1,5 @@
 //	fn_0058eeca_owner.h: shared by unsorted/fn_0058E2B1.cpp, which claims its function, and
-//	unsorted/fn_005896A0.cpp.
+//	unsorted/nAsyncShipProcedures__tTurnBreak_005896A0.cpp.
 
 #if !defined( fn_0058eeca_owner_h )
 #define fn_0058eeca_owner_h

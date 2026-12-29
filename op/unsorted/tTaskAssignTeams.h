@@ -1,7 +1,7 @@
 //	tTaskAssignTeams.h
 //
 //	Name from the exe's RTTI. Its functions are in unsorted/tTaskAssignTeams.cpp,
-//	unsorted/fn_0057EA5B.cpp and unsorted/fn_0057F000.cpp.
+//	unsorted/tTaskAssignTeams_0057EA5B.cpp and unsorted/fn_0057F000.cpp.
 //
 #if !defined( tTaskAssignTeams_h )
 #define tTaskAssignTeams_h

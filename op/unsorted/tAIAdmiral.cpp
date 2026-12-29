@@ -2,7 +2,7 @@
 #include <vector>
 #include "unsorted/tObject_0051e3ac_entry.h"
 
-// Defined in unsorted/fn_00520000.cpp, fn_005D6000.cpp and fn_0051C000.cpp; declared here, before
+// Defined in unsorted/fn_00520000.cpp, fn_005D6000.cpp and tAIAdmiral_0051C5D1.cpp; declared here, before
 // their first use, so that they stay calls.
 template<> std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
 template<> std::list<int>::~list();

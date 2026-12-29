@@ -11,7 +11,7 @@
 namespace nAsyncMapProcedures { class tRequestMapSize : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the parameter type; the map relay's factory (unsorted/fn_005C1000.cpp)
+		// HYPOTHESIS: the parameter type; the map relay's factory (unsorted/tMapRelayS_005C11CB.cpp)
 		// passes its +0xd4, which the constructor only stores.
 		tRequestMapSize( void* param_1 );
 		virtual ~tRequestMapSize();

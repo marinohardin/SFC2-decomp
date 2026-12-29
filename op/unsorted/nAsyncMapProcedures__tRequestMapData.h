@@ -13,7 +13,7 @@ class tMapCtlrS;
 namespace nAsyncMapProcedures { class tRequestMapData : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the parameter type; the map relay's factory (unsorted/fn_005C1000.cpp)
+		// HYPOTHESIS: the parameter type; the map relay's factory (unsorted/tMapRelayS_005C11CB.cpp)
 		// passes its +0xd4, which the constructor tests and stores.
 		tRequestMapData( void* MapCtlrS );
 		virtual ~tRequestMapData();

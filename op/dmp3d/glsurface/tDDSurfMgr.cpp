@@ -1286,7 +1286,7 @@ bool tDDSurfMgr::mInitBuffers(int a1)
 
 // MATCH-ONLY: exists only to make this unit emit the vftable, and with it the inline mDone and the
 // deleting destructor above; not a function of the original. The local object's unwinding also
-// emits the destructor itself, which unsorted/fn_006B4000.cpp calls.
+// emits the destructor itself, which unsorted/tDDSurfMgr.cpp calls.
 void fn_emit_006b3440()
 {
     tDDSurfMgr surfMgr;

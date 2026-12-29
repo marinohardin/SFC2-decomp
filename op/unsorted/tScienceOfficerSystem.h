@@ -11,7 +11,7 @@
 class tScienceOfficerSystem : public tOfficerSystem
 {
 public:
-    // body at 0x0043a890 (unsorted/fn_0043A874.cpp)
+    // body at 0x0043a890 (unsorted/tScienceOfficerSystem_0043A874.cpp)
     // Inline in 0x0043a591, which calls the base's constructor, stores this class's vftable and
     // sets three members.
     tScienceOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)

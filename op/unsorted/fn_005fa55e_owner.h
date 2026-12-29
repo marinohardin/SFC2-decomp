@@ -1,5 +1,5 @@
 //	fn_005fa55e_owner.h: the owner of 0x005fa55e, shared by unsorted/fn_005FA000.cpp and
-//	unsorted/fn_005F7000.cpp.
+//	unsorted/nAsyncChatPanelProcedures__tInitialize_005F7113.cpp.
 
 #if !defined( fn_005fa55e_owner_h )
 #define fn_005fa55e_owner_h 1

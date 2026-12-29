@@ -194,7 +194,7 @@ void tState_Skirmish::fn_004807e7( int team )
 // this nDataStore::tStreamable::~tStreamable, from the vftable the inlined copy of the ID stores.
 // MATCH-ONLY: the original reads shipID.GetObjectID(). The linker shares that body with
 // tBaseException::GetFile (0x006fd600, both return the field at +0x0c), and the symbol table has
-// only the second name, so the call is written with it, as in fn_005CBA1F.cpp.
+// only the second name, so the call is written with it, as in tNotifierAgent_005CBA1F.cpp.
 // FUNCTION: STARFLEETOP 0x00480abf
 void tState_Skirmish::fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 )
 {

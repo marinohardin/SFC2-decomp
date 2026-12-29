@@ -48,7 +48,7 @@ struct fn_005521be_vector
 namespace nAsyncMapProcedures { class tCreateBaseAIs : public nSwitch::tAsyncProcedure
 {
 public:
-	// HYPOTHESIS: the argument is the relay's field at +0xd4 (unsorted/fn_005C1000.cpp).
+	// HYPOTHESIS: the argument is the relay's field at +0xd4 (unsorted/tMapRelayS_005C11CB.cpp).
 	tCreateBaseAIs( void* arg );
 	virtual ~tCreateBaseAIs();
 
@@ -67,7 +67,7 @@ protected:
 	fn_005521be_vector field_58;
 }; }
 
-// 0x68: the relay allocates 0x68 bytes for it (unsorted/fn_005C1000.cpp).
+// 0x68: the relay allocates 0x68 bytes for it (unsorted/tMapRelayS_005C11CB.cpp).
 typedef char nAsyncMapProcedures_tCreateBaseAIs_size_is_0x68[ sizeof( nAsyncMapProcedures::tCreateBaseAIs ) == 0x68 ? 1 : -1 ];
 
 #endif

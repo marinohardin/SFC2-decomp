@@ -1,4 +1,4 @@
-//	fn_005c952a_owner.h: shared by unsorted/fn_005C8431.cpp and unsorted/fn_005C9000.cpp.
+//	fn_005c952a_owner.h: shared by unsorted/nAsyncChatProcedures__tInitialize_005C8431.cpp and unsorted/fn_005C9000.cpp.
 
 #if !defined( fn_005c952a_owner_h )
 #define fn_005c952a_owner_h 1

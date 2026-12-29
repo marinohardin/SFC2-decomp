@@ -16,7 +16,7 @@
 #include "unsorted/tMetaMapHex.h"
 
 // MATCH-ONLY: the two vectors' destructors are called by the names 0x0054b3b5 and 0x00565382
-// are claimed under, as in unsorted/fn_00565000.cpp.
+// are claimed under, as in unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest__tResponse_00565053.cpp.
 template<> inline std::vector< tMetaMapHex >::~vector()
 {
 	( (fn_0054b3b5_Vec*)this )->fn_0054b3b5();

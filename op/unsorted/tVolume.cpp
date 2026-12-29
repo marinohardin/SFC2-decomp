@@ -6,7 +6,7 @@
 
 // As tVolIterParent::mNext (STARFLEETOP 0x00620720) has it expanded inline. It has no unused
 // locals before the throw and the empty return, unlike tQueueList<tPath>::next
-// (unsorted/fn_00620DD0.cpp).
+// (unsorted/twVolume_00620DD0.cpp).
 // HYPOTHESIS: the original's is the template's and was in the header.
 template <class tType>
 inline tType tQueueList<tType>::next( tType &item )

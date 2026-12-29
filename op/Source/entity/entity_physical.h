@@ -29,7 +29,7 @@ public:
 	virtual void vfunction33(); virtual void vfunction34(); virtual void vfunction35();
 	virtual void vfunction36(); virtual void vfunction37(); virtual void vfunction38();
 	virtual void vfunction39();
-// MATCH-ONLY: the switch is for the unit that calls slot 40, unsorted/fn_00519000.cpp.
+// MATCH-ONLY: the switch is for the unit that calls slot 40, unsorted/tAIOffensiveOfficer_00519895.cpp.
 #ifdef tObject_00413ac3_arg_vfunction40_state
 	// HYPOTHESIS: sets a one-byte state and returns the previous one, as slot 46 does.
 	virtual bool vfunction40(bool aValue);

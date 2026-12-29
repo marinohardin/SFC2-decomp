@@ -26,7 +26,7 @@ tInput& operator>>( tInput& input, std::vector< fn_0053f491_elem >& value );
 tInput& operator>>( tInput& input, std::vector< fn_0054340c_owner >& value );
 }
 
-// 0x0053d754, unclaimed; declared as unsorted/fn_0055921A.cpp calls it.
+// 0x0053d754, unclaimed; declared as unsorted/nStoredProcedureArguments__tGetCharacterOpenBidShipIDsRequest__tGetCharacterOpenBidShipIDsResponse_0055921A.cpp calls it.
 nDataStore::tInput& fn_0053d754( nDataStore::tInput& input, fn_0042b0fd_owner& value );
 
 // The SDK's inline destructors of the buffer and its writer, expanded into the SQL functions below

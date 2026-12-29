@@ -1,4 +1,4 @@
-//	fn_0055fc9d_Object.h: shared by unsorted/fn_0055FAE0.cpp and unsorted/fn_005CFA62.cpp.
+//	fn_0055fc9d_Object.h: shared by unsorted/fn_0055FAE0.cpp and unsorted/nAsyncSecurityProcedures__tVerifyClient_005CFA62.cpp.
 
 #if !defined( fn_0055fc9d_Object_h )
 #define fn_0055fc9d_Object_h 1

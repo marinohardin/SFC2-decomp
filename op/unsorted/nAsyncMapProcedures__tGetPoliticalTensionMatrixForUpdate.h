@@ -1,7 +1,7 @@
 //	nAsyncMapProcedures__tGetPoliticalTensionMatrixForUpdate.h
 //
 //	Name from the exe's RTTI, vftable 0x007b3eac. The constructor is 0x005ac60b
-//	(unsorted/fn_005AC60B.cpp), the destructor 0x005ac6d0.
+//	(unsorted/nAsyncMapProcedures__tGetPoliticalTensionMatrixForUpdate_005AC60B.cpp), the destructor 0x005ac6d0.
 //
 #if !defined( nAsyncMapProcedures__tGetPoliticalTensionMatrixForUpdate_h )
 #define nAsyncMapProcedures__tGetPoliticalTensionMatrixForUpdate_h

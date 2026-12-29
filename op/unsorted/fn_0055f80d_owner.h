@@ -1,4 +1,4 @@
-//	fn_0055f80d_owner.h: shared by unsorted/fn_0055F80D.cpp and unsorted/fn_005CF599.cpp.
+//	fn_0055f80d_owner.h: shared by unsorted/fn_0055F80D.cpp and unsorted/nAsyncSecurityProcedures__tChallengeClient_005CF599.cpp.
 
 #if !defined( fn_0055f80d_owner_h )
 #define fn_0055f80d_owner_h 1

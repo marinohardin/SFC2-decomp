@@ -26,6 +26,10 @@ Evidence, strongest first:
   begins at an object start is labelled `marker`;
 - `page`: any other run of the rest.
 
+`analysis/results/unit_names.tsv` gives a `marker` or `page` unit a readable name in place of its
+address: a class of the game that is the only one with members in it, with the unit's address
+behind the class where another unit has that name. It moves no function and changes no label.
+
 An object start is a hard boundary for every unit but those the evidence above names (assert-path,
 sdk-member, recorded): a class unit never runs across one (the class keeps its largest run between
 two of them) and neither does a run of the rest. An assert-path or sdk-member unit that runs across
@@ -58,6 +62,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUNCTIONS_CSV = os.path.join(REPO, 'ghidra', 'exports', 'functions.csv')
 SDK_MATCHES = os.path.join(REPO, 'analysis', 'results', 'StarFleetOP_2552_sdklib_matches.tsv')
 RECORDED = os.path.join(REPO, 'analysis', 'results', 'unit_evidence.tsv')
+UNIT_NAMES = os.path.join(REPO, 'analysis', 'results', 'unit_names.tsv')
 OBJECT_MARKERS = os.path.join(REPO, 'analysis', 'results', 'object_markers.tsv')
 MARKER_HOLDS = os.path.join(REPO, 'analysis', 'results', 'object_marker_holds.tsv')
 GAME = os.path.join(REPO, 'op')
@@ -366,11 +371,12 @@ def _class_of(fn):
     return m.group(1)
 
 
-def build(fns, sdk_units=None, headers=(), recorded=None, starts=()):
+def build(fns, sdk_units=None, headers=(), recorded=None, starts=(), names=None):
     """The unit map: a list of dicts with the COLUMNS, in address order, covering every function
     once. `sdk_units` is {address: set of unit paths}; `headers` the evidenced header paths;
     `recorded` is {address: unit path} from the recorded evidence table; `starts` the addresses
-    of the functions an object starts at (read_starts)."""
+    of the functions an object starts at (read_starts); `names` is {first address: unit path} for
+    the `marker` and `page` units that have a readable name (unit_names.tsv)."""
     sdk_units = sdk_units or {}
     recorded = recorded or {}
     starts = set(starts)
@@ -461,6 +467,7 @@ def build(fns, sdk_units=None, headers=(), recorded=None, starts=()):
         out.append(dict(unit=unit, first=f'0x{first.address:08x}', last=f'0x{last.address:08x}',
                         functions=r['end'] - r['start'] + 1, evidence=evidence,
                         profile=profile_of(first.address, last.address, unit), header=''))
+    _name(out, names or {})
     header_set = {spell(h.lower()).lower(): spell(h.lower()) for h, _ in spellings
                   if h.lower().endswith('.h')}
     for row in out:
@@ -468,6 +475,25 @@ def build(fns, sdk_units=None, headers=(), recorded=None, starts=()):
             h = row['unit'].rsplit('.', 1)[0] + '.h'
             row['header'] = header_set.get(h.lower(), '')
     return out
+
+
+def _name(rows, names):
+    """Give the `marker` and `page` units of `rows` that `names` lists their readable names."""
+    names, used = dict(names), {r['unit'].lower() for r in rows}
+    for r in rows:
+        name = names.get(int(r['first'], 16))
+        if name is None or r['evidence'] not in ('marker', 'page'):
+            continue
+        del names[int(r['first'], 16)]
+        if not re.fullmatch(r'unsorted/\w+\.cpp', name):
+            raise ValueError(f'{name}: the name of a unit is unsorted/<Class>.cpp')
+        if name.lower() in used:
+            raise ValueError(f'{name} names two units')
+        used.add(name.lower())
+        r['unit'] = name
+    for address, name in sorted(names.items()):
+        raise ValueError(f'0x{address:08x} ({name}) starts no marker or page unit: delete or move '
+                         'its row')
 
 
 def crossings(rows, starts):
@@ -738,13 +764,14 @@ def main(argv=None):
     try:
         recorded = read_recorded()
         starts = read_starts()
-        rows = build(fns, sdk_units, [], recorded, starts)
+        names = read_recorded(UNIT_NAMES)
+        rows = build(fns, sdk_units, [], recorded, starts, names)
     except ValueError as e:
         sys.exit(f'units.py: {e}')
     units = {r['unit'].lower() for r in rows}
     evidenced = [(h, 'sdk-member') for u, hs in object_headers.items() if u.lower() in units for h in hs]
     evidenced += [(h, 'sdk-tree') for h in sdk_tree_headers(sdk)]
-    rows = build(fns, sdk_units, evidenced, recorded, starts)
+    rows = build(fns, sdk_units, evidenced, recorded, starts, names)
     crossed = crossings(rows, starts)
     for unit, start in crossed:
         print(f'units.py: {unit} runs across the object start at 0x{start:08x} '

@@ -4,7 +4,7 @@
 //	inline functions in DataStoreBuffer.cpp; here they follow the class, only the ones used so far.
 //	MATCH-ONLY: Write, Get and Read are left out where DATASTORE_OUT_OF_LINE_WRITE, _BUFFER_GET and
 //	_BUFFER_READ are defined: the harness claims an out-of-line copy only from a .cpp (0x0042a0fc in
-//	tClientCharacter.cpp, 0x0042a31c in unsorted/fn_0042A000.cpp, 0x00428313 in fn_00428313.cpp).
+//	tClientCharacter.cpp, 0x0042a31c in unsorted/fn_0042A000.cpp, 0x00428313 in nDataStore__tBuffer_00428313.cpp).
 //	DATASTORE_INLINE_BUFFER_INSERT: for a unit whose original inlines the library's range insert.
 #if !defined( DataStoreBuffer_h )
 #define DataStoreBuffer_h

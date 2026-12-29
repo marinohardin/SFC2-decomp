@@ -34,7 +34,7 @@ template<> std::vector< nDatabase::tID >::~vector();
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
 
 // MATCH-ONLY: the destructor is called by the name 0x0054b3b5 is claimed under, as in
-// unsorted/fn_00565000.cpp.
+// unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest__tResponse_00565053.cpp.
 template<> inline std::vector< tMetaMapHex >::~vector()
 {
 	( (fn_0054b3b5_Vec*)this )->fn_0054b3b5();

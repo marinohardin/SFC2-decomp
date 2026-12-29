@@ -4,7 +4,7 @@
 // The index operator (0x0060a88f) and the insert (0x0060a9f6) claimed in
 // unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
 // MATCH-ONLY: the two maps are declared here with that one member and no body, as the vectors in
-// unsorted/fn_005B6F8A.cpp are. With the library's template VC6 expands the insert and emits the
+// unsorted/tMapCtlrS_005B6F8A.cpp are. With the library's template VC6 expands the insert and emits the
 // unit's own copies of both, even where a member specialization or an extern template is declared.
 // Include it before anything that uses either map.
 

@@ -107,7 +107,7 @@ template<> const char* std::string::c_str() const;
 template<> int& tAccessPointer< int, int >::operator*();
 
 // MATCH-ONLY: the casts name the folded Done (0x005f4352) by its one symbol, as in
-// unsorted/fn_005FECA4.cpp.
+// unsorted/tPlayerInfoPanel_005FECA4.cpp.
 template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
 {
 	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();

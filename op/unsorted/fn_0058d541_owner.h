@@ -1,5 +1,5 @@
 //	fn_0058d541_owner.h: shared by unsorted/fn_0058D000.cpp, which claims its functions, and
-//	unsorted/fn_005896A0.cpp, which calls them.
+//	unsorted/nAsyncShipProcedures__tTurnBreak_005896A0.cpp, which calls them.
 
 #if !defined( fn_0058d541_owner_h )
 #define fn_0058d541_owner_h

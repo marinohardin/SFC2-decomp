@@ -107,7 +107,7 @@ void tMouseMgr_Ex::mDone()
 	}
 	m_lock.mRelease();
 
-	// MATCH-ONLY: mResetMembers (0x006a30e0, unsorted/fn_006A3000.cpp), which the original expands
+	// MATCH-ONLY: mResetMembers (0x006a30e0, unsorted/tMouseMgr_Ex_006A30E0.cpp), which the original expands
 	// here; its one definition is in the other unit, so its statements are written out.
 	m_c = 0;
 	m_d = 0;

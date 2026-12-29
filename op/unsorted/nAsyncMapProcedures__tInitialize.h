@@ -1,7 +1,7 @@
 //	unsorted/nAsyncMapProcedures__tInitialize.h
 //
 //	nAsyncMapProcedures::tInitialize, the map server's initialize procedure. Its functions are in
-//	unsorted/fn_005AD503.cpp and the map procedures' units.
+//	unsorted/nAsyncMapProcedures__tInitialize_005AD503.cpp and the map procedures' units.
 //
 //	Name from the exe's RTTI (.?AVtInitialize@nAsyncMapProcedures@@, derived from
 //	nSwitch::tAsyncProcedure). Its vtable 0x007b3f04 replaces the destructor (slot 0, 0x005acd16;
@@ -15,7 +15,7 @@
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/nStoredProcedureArguments__tCampaignInfoRequest.h"
 
-// Declared in unsorted/fn_005AD503.cpp: the classes of the two members are not recovered.
+// Declared in unsorted/nAsyncMapProcedures__tInitialize_005AD503.cpp: the classes of the two members are not recovered.
 class fn_005b76c9_class;
 class fn_005adca2_class;
 
@@ -66,7 +66,7 @@ class nAsyncMapProcedures::tInitialize : public nSwitch::tAsyncProcedure
 
 // HYPOTHESIS: 0x1cc bytes, the allocation tMapRelayS makes for the object whose constructor is
 // 0x005aca6f (two pointer arguments; the symbol table names it after tInitialize's callback),
-// which precedes this class's destructors (unsorted/fn_005C1000.cpp). The class recovery's
+// which precedes this class's destructors (unsorted/tMapRelayS_005C11CB.cpp). The class recovery's
 // estimate, 0x64, is not used.
 typedef char nAsyncMapProcedures_tInitialize_size_is_0x1cc[ sizeof( nAsyncMapProcedures::tInitialize ) == 0x1cc ? 1 : -1 ];
 

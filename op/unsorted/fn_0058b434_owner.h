@@ -11,10 +11,10 @@
 #include "unsorted/tMetaSpecLoader.h"
 #include "unsorted/tCurrentTime.h"
 
-// The two vector destructors are claimed in unsorted/fn_00588205.cpp.
+// The two vector destructors are claimed in unsorted/nAsyncShipProcedures__tInitialize_00588205.cpp.
 template<> std::vector< tSpecEntry >::~vector();
 template<> std::vector< tFighterSpecEntry >::~vector();
-// Defined in unsorted/fn_00604EFD.cpp.
+// Defined in unsorted/tHelpSettings_00604EFD.cpp.
 template<> std::vector< long >& std::vector< long >::operator=( const std::vector< long >& _X );
 
 // HYPOTHESIS: the class is not known; only what its constructor and destructor touch is declared.
