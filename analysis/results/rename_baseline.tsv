@@ -685,3 +685,6 @@ address	base symbol	new symbol
 # The destructor of the 0x1c-byte class 0x004ce41b constructs: its vector deleting destructor 0x004cc7fa passes this address as the
 # element destructor (push 0x4ce434 at 0x004cc80b) and calls it on the single object at 0x004cc82d.
 0x004ce434	?fn_004ce434@t_004ce434@@QAEXXZ	??1t_004ce41b@@QAE@XZ
+# A member that does not read this: its only caller, tNetControl's 0x00431ee0, moves its own this into ecx for the call (mov ecx, ebx
+# before 0x00431f83).
+0x00431ea9	?fn_00431ea9@@YG_NPAX@Z	?fn_00431ea9@tNetControl@@QAE_NPAX@Z

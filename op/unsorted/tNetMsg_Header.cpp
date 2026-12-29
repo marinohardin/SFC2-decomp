@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define TNETCONTROL_FN_00431EA9
 #include "Source/network/tNetMsg_Header.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/c_004308b2.h"
@@ -24,7 +25,7 @@ inline bool fn_00431ea9_is12(const unsigned char *aData)
 // HYPOTHESIS: whether the queued message's header has 0x12 at +0x10. The argument's class is
 // not known; its getter is reached under the name 0x0058c2e1 has.
 // FUNCTION: STARFLEETOP 0x00431ea9
-bool __stdcall fn_00431ea9(void *aMessage)
+bool tNetControl::fn_00431ea9(void *aMessage)
 {
 	if (aMessage != 0)
 	{
@@ -104,14 +105,6 @@ extern int g_008f5b38;
 extern int g_008f5b84;
 extern int g_008f59bc;
 
-// MATCH-ONLY: 0x00431ea9 is claimed as a free __stdcall function, but the original loads this into
-// ecx before it calls it. VC6 passes a structure on the stack to a __fastcall function.
-struct fn_00431ea9_argument
-{
-	void *fMessage;
-};
-typedef bool ( __fastcall *fn_00431ea9_call )( tNetControl *self, fn_00431ea9_argument aMessage );
-
 // HYPOTHESIS: receives every packet that has arrived, splits it into its messages (each after its
 // size in two bytes) and queues them; then queues the messages of a recording that is played.
 // FUNCTION: STARFLEETOP 0x00431ee0
@@ -136,9 +129,7 @@ void tNetControl::fn_00431ee0()
 			bool keep = false;
 			if( g_0090b670.m00 == 2 )
 			{
-				fn_00431ea9_argument message;
-				message.fMessage = block;
-				if( ( (fn_00431ea9_call)fn_00431ea9 )( this, message ) )
+				if( fn_00431ea9( block ) )
 					keep = true;
 			}
 			if( g_0090b670.m00 == 2 && keep != true )

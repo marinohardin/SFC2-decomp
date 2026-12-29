@@ -215,6 +215,10 @@ public:
 	void fn_0043452d();
 	void fn_0043453c();
 	unsigned char fn_00434439( const char *name );	// HYPOTHESIS: takes a recording's file name; returns a flag
+	// HYPOTHESIS: whether a queued message is of kind 0x12. MATCH-ONLY: only its own unit declares it.
+#ifdef TNETCONTROL_FN_00431EA9
+	bool fn_00431ea9( void *aMessage );
+#endif
 	bool fn_00434568();
 	bool fn_0043456f();	// HYPOTHESIS: returns a flag (tested in al)
 	bool fn_00434576();	// HYPOTHESIS: returns a flag
