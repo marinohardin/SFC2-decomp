@@ -71,6 +71,8 @@ extern float g_007961a8;
 extern float g_007959c8;
 extern float g_007977c0;
 
+// HYPOTHESIS: the exe loads both factors of the second product (fild, fld, fmulp); this one
+// multiplies by the integer in memory (fimul).
 // FUNCTION: STARFLEETOP 0x004df7d1
 void tHeavyDisruptorTube::vfunction124(int param_1)
 {
@@ -202,6 +204,67 @@ float tHeavyDisruptorTube::vfunction118(unsigned char param_1)
 	if (mode == 1)
 		return g_0085664c[0][param_1];
 	return 0.0f;
+}
+
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_004e20f4_field2c_type.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
+#include "unsorted/tObject_0092deb4.h"
+
+extern double g_00799f68;
+// HYPOTHESIS: a flag under which each shot is reported through 0x004d8916.
+extern bool g_0092eabd;
+void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
+
+// HYPOTHESIS: returns the damage of a shot, as tPhaserA's 0x004e475a does: a roll from the global's
+// count and total, adjusted by the conditions below, picks the table's row and the range its column.
+// FUNCTION: STARFLEETOP 0x004dfa58
+int tHeavyDisruptorTube::fn_004dfa58()
+{
+	int column = 0;
+	fn_0090be9c_type *source = g_0090be9c;
+	int roll = (int)(source->vfunction7() * g_00799f68 / source->field_20);
+	float range = ((fn_004e20f4_field2c_type *)field_2c)->vfunction108(field_f4, 0);
+	int step = roll + 1 + ((fn_004e20f4_field2c_type *)field_2c)->vfunction110(0);
+	fn_004e5958_slot78_type *slot78 = ((fn_004e20f4_field2c_type *)field_2c)->vfunction78();
+	if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
+		step--;
+	if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
+		step--;
+	if (step > 6)
+		return 0;
+	if (step < 3)
+		field_110 = 14;
+	else
+		field_110 = 0;
+	while (range >= ((const float *)g_00856684)[column])
+	{
+		column++;
+		if (column >= 9)
+			return 0;
+	}
+	int damage;
+	// MATCH-ONLY: the row of nine is split into eight and one; the original keeps the first sum for
+	// both tables.
+	column += (step - 1) * 8;
+	if (field_fc == 1)
+		damage = g_0085664c[0][step - 1 + column];
+	else
+		damage = g_00856614[0][step - 1 + column];
+	if (g_0092eabd)
+	{
+		fn_004e2b02_ship_type *owner = (fn_004e2b02_ship_type *)vfunction33();
+		int shipID = -1;
+		if (owner != 0)
+			shipID = owner->field_1c;
+		// MATCH-ONLY: the cast; 0x004d8916 is claimed with its text parameter as an int.
+		fn_004d8916(shipID, fTarget, field_f4, damage, (int)"HeavyDisruptor");
+	}
+	// HYPOTHESIS: the entity is read as the ship type whose slot 31 (offset 0x7c) is the test.
+	fn_004e2b02_ship_type *target = (fn_004e2b02_ship_type *)g_008e1060.fn_0042496f(fTarget);
+	if (target != 0 && target->vfunction32())
+		damage = vfunction101(damage, fTarget);
+	return damage;
 }
 
 // The original loads the separate 4.0f constant at 0x007a7564.

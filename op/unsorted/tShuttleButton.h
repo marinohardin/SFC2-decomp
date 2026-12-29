@@ -26,6 +26,9 @@ public:
 	// 41 and 0x0067f0d0 (tVarButtonGroup's slot 41 by the analysis).
 	// HYPOTHESIS: tControl's slot 42 takes a tPoint; the body reads no argument.
 	virtual void vfunction43( tPoint pt );
+	// HYPOTHESIS: an inline setter: 0x00492858 holds five copies of its body. The original name is
+	// not known.
+	void fn_inline_setItem( void *system, int item );
 
 	// HYPOTHESIS: a mode; slot 42 takes one branch when it is 0 and another otherwise.
 	int field_180;
@@ -39,6 +42,12 @@ public:
 	// count. The constructor clears it.
 	void *field_18c;
 };
+
+inline void tShuttleButton::fn_inline_setItem( void *system, int item )
+{
+	field_184 = system;
+	field_188 = item;
+}
 
 typedef char tShuttleButton_size_is_0x190[ sizeof( tShuttleButton ) == 0x190 ? 1 : -1 ];
 

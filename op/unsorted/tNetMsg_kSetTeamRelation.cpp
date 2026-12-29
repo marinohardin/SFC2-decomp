@@ -1,10 +1,10 @@
-#include "Source/network/NetMsgClass.h"
+#include "unsorted/tNetMsg_kSetTeamRelation.h"
 
-// HYPOTHESIS: layout beyond the vtable is not known.
-struct tNetMsg_kSetTeamRelation: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-};
+
+
+
+
+
 
 extern char g_00859924[];
 

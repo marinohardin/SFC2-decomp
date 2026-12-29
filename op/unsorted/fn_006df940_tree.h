@@ -41,6 +41,9 @@ public:
 	};
 	struct _Pairib
 	{
+		// MATCH-ONLY: forced, because 0x006df940 has it expanded where VC6 would call it.
+		__forceinline _Pairib( const iterator& where, const bool& added ) : first( where ), second( added ) {}
+
 		iterator first;
 		bool second;
 	};

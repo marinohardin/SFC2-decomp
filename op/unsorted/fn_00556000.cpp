@@ -62,15 +62,15 @@ public:
 	void fn_0055664e( unsigned int count ) { ((std::vector< float >*)this)->reserve( count ); }
 };
 
-// HYPOTHESIS: the class is unknown; only the double the getter returns is declared.
-class fn_00556587_owner
-{
-public:
-	double fn_00556587();
+#include "unsorted/fn_00556587_owner.h"
 
-	char m_00[0x40];
-	double m_40;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00556587
 double fn_00556587_owner::fn_00556587()

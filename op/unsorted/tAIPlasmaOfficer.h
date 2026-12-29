@@ -1,7 +1,7 @@
 //	tAIPlasmaOfficer.h: tAIPlasmaOfficer, the AI officer that fires a ship's plasma torpedoes.
 // Evidence:  class (RTTI: tAIWeaponOfficer; original file unknown). vftables 0x007afaa4 and
-//            0x007afab4; constructor 0x005132df. Size 0x400: HYPOTHESIS, from the class
-//            recovery's estimate only; the vftables add no member.
+//            0x007afab4; constructor 0x005132df. Size 0x43c (0x00518745
+//            allocates it).
 
 #ifndef tAIPlasmaOfficer_h
 #define tAIPlasmaOfficer_h 1
@@ -24,8 +24,11 @@ public:
 	virtual void vfunction12(int *param_1, int param_2);
 	virtual float vfunction18(int8u param_1, tObject_00429103 *param_2, tObject_005142b3_entry *param_3);	// 0x005138bf
 	virtual float vfunction3_for_tPriorityPowerRequest(int *param_1, int param_2, float param_3);	// 0x005137c5
+
+	// HYPOTHESIS: one value per weapon entry; slot 18 (0x005138bf) reads each as a float.
+	float field_0x400[15];          // +0x400
 };
 
-typedef char tAIPlasmaOfficer_size_check[ sizeof( tAIPlasmaOfficer ) == 0x400 ? 1 : -1 ];
+typedef char tAIPlasmaOfficer_size_check[ sizeof( tAIPlasmaOfficer ) == 0x43c ? 1 : -1 ];
 
 #endif	// tAIPlasmaOfficer_h

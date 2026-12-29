@@ -75,12 +75,58 @@ int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
 	return 1;
 }
 
+char* fn_00733170();
+void __fastcall fn_00733250(char *pool, char *name);
+
+// HYPOTHESIS: creates the pool's named mutex, with a new random name while the name is taken.
+// MATCH-ONLY: 0x00733170 takes the pool in ecx; its declaration, which exact callers in another
+// unit share, has no parameter, so the call here casts it. With a break in place of the goto, the
+// compiler saves esi only around the loop; the original saves it on entry.
+// FUNCTION: STARFLEETOP 0x007331d0
+int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	if (record)
+	{
+		if (!*(HANDLE *)(record + 0x0c))
+		{
+			fn_00733250(pool, pool + 0x5c);
+			while (!(*(HANDLE *)(record + 0x0c) = CreateMutexA(security, FALSE, pool + 0x5c)))
+			{
+				if (GetLastError() != ERROR_ALREADY_EXISTS)
+					goto check;
+				fn_00733250(pool, pool + 0x5c);
+			}
+			return 1;
+		}
+	check:
+		if (*(HANDLE *)(record + 0x0c))
+			return 1;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the pool address is combined with the thread ID to seed the name.
+// HYPOTHESIS: not exact. Only the stack cleanup differs: the original pops the
+// argument of srand together with those of sprintf (add esp, 0x10 at the end),
+// here it is popped before the first rand. Separate variables for the two
+// numbers, comma expressions and an unprototyped rand all leave it there.
 // FUNCTION: STARFLEETOP 0x00733250
 void __fastcall fn_00733250(char *pool, char *name)
 {
 	srand(GetCurrentThreadId() ^ (unsigned int)pool);
 	sprintf(name, "SHI%lX", (unsigned long)(rand() * rand()));
+}
+
+// FUNCTION: STARFLEETOP 0x007332b0
+int __fastcall fn_007332b0(char *pool)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	if (record)
+		return WaitForSingleObject(*(HANDLE *)(record + 0x0c), INFINITE) != WAIT_FAILED;
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00733300
@@ -237,21 +283,24 @@ static inline void *poolCompareExchange(void **slot, void *value, void *expected
 // FUNCTION: STARFLEETOP 0x00733580
 int fn_00733580(char *pool, char *block)
 {
-	if (g_00c7fe7c)
-		return 0;
-	void **busy = (void **)(pool + 0xc0);
-	if (*busy && poolCompareExchange(busy, 0, (void *)1))
-		return 0;
-	if (*(DWORD *)(pool + 0xc4) && *(DWORD *)(pool + 0xc4) == GetCurrentThreadId())
-		return 0;
-	void **head = (void **)(pool + 0xc8);
-	void *old;
-	do
+	void **item = (void **)block;
+	if (!g_00c7fe7c)
 	{
-		old = *head;
-		*(void **)block = old;
-	} while (poolCompareExchange(head, block, old) != old);
-	return 1;
+		void **busy = (void **)(pool + 0xc0);
+		if ((!*(void *volatile *)busy || !poolTakeToken(busy)) &&
+		    (!*(DWORD *)(pool + 0xc4) || *(DWORD *)(pool + 0xc4) != GetCurrentThreadId()))
+		{
+			void **head = (void **)(pool + 0xc8);
+			void *old;
+			do
+			{
+				old = *head;
+				*item = old;
+			} while (poolCompareExchange(head, item, old) != old);
+			return 1;
+		}
+	}
+	return 0;
 }
 
 int __stdcall fn_00730740(char *block);
@@ -386,10 +435,10 @@ char *fn_00733660(char *pool)
 				else
 				{
 					slot = (char **)(root + 0xd0);
-					int remaining = 66;
 					if (g_00c7fe80)
 					{
-						do
+						int remaining = 67;
+						while (remaining--)
 						{
 							++slot;
 							if (*slot && *(long *)(*slot + 0x1f4) && *(char ***)(*slot + 0x1e4) != slot)
@@ -397,15 +446,16 @@ char *fn_00733660(char *pool)
 								ReleaseSharedSlot(slot);
 								break;
 							}
-						} while (remaining--);
+						}
 					}
 					else
 					{
-						do
+						int remaining = 67;
+						while (remaining--)
 						{
 							if (!*++slot)
 								break;
-						} while (remaining--);
+						}
 					}
 				}
 			}
@@ -504,7 +554,8 @@ int __fastcall fn_00733d30(char *stack, int *report, int limit);
 void fn_00733dd0();
 
 // HYPOTHESIS: the first two words of the error record are its code
-// and address. The finally handler at 0x00733c8a balances the nesting.
+// and address. All 266 bytes up to 0x00733c8a agree; what differs is only that the finally
+// handler (call 0x00733dd0, ret) is a separate function row at 0x00733c8a in the original's index.
 // FUNCTION: STARFLEETOP 0x00733b80
 int __fastcall fn_00733b80(void *address, int error)
 {
@@ -668,15 +719,48 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 int fn_00734d70(char *pool, char *region, unsigned long size, int track);
 int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
 
-static inline unsigned long PoolPageSize()
+// HYPOTHESIS: an inline search for a free reservation that is large enough and whose first need
+// bytes are, or can be, committed. The entry at 0x0088e7e8 stands for "none on the list".
+static inline char *FindRegionEntry(char **list, unsigned long need)
 {
-	if (!g_00c7fe98)
-		g_00c7fe98 = fn_00732710();
-	return g_00c7fe98;
+	char *node = g_0088e7e8;
+	char *head = *list;
+	char *entry = head;
+	for (;;)
+	{
+		do
+		{
+			if (*(unsigned long *)(entry + 0xc) >= need)
+			{
+				node = entry;
+				break;
+			}
+			entry = *(char **)(entry + 4);
+		} while (entry != head);
+		char *base = *(char **)node;
+		if (!base)
+			return 0;
+		if (*(unsigned long *)(base + 8) >= need ||
+		    fn_00734e10(base, *(unsigned long *)(base + 8), need, 1))
+			break;
+		entry = *(char **)(node + 4);
+		node = g_0088e7e8;
+		head = *list;
+		if (entry == head)
+		{
+			node = 0;
+			break;
+		}
+	}
+	return node;
 }
 
 // HYPOTHESIS: two sizes are maintained, page-rounded committed bytes
 // and a 64K-rounded reservation. The low bit tags a size, not a node.
+// HYPOTHESIS: not exact. The search ends in xor edi,edi where the original jumps to the call of
+// 0x00734a20. The old committed size sits in edx here; the original keeps it only on the stack until
+// 0x00733ff0, then in ecx, and holds a zero in edx up to the test of the region at 0x0073407f. The
+// scratch registers after that follow from it.
 // FUNCTION: STARFLEETOP 0x00733ea0
 char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long flags, int extend)
 {
@@ -685,47 +769,22 @@ char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long fla
 	if ((flags & 0x1000) && request > 0xfff0)
 		request = 0xfff0;
 	request += 16;
-	unsigned long pageSize = PoolPageSize();
-	unsigned long need = (request + pageSize - 1) & ~(PoolPageSize() - 1);
+	unsigned long need = (request + (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1) &
+	                     ~((g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1);
 	size = need;
 	unsigned long span = (need + 0xffff) & 0xffff0000;
 	if (need < g_0088e7e0 || extend || pool)
 	{
-		char *node = g_0088e7e8;
-		char *entry = *list;
-		for (;;)
-		{
-			do
-			{
-				if (*(unsigned long *)(entry + 0xc) >= need)
-				{
-					node = entry;
-					break;
-				}
-				entry = *(char **)(entry + 4);
-			} while (entry != *list);
-			char *base = *(char **)node;
-			if (!base)
-				goto acquire;
-			unsigned long current = *(unsigned long *)(base + 8);
-			if (current >= need || fn_00734e10(base, current, need, 1))
-				break;
-			entry = *(char **)(node + 4);
-			node = g_0088e7e8;
-			if (entry == *list)
-				goto acquire;
-		}
+		char *node = FindRegionEntry(list, need);
 		if (!node)
-		{
-		acquire:
 			node = fn_00734a20(pool, 0, 0, span, flags & ~0x2100UL);
-		}
 		if (node)
 		{
 			region = *(char **)node;
-			unsigned long old = *(unsigned long *)(region + 8);
+			unsigned long committed = *(unsigned long *)(region + 8);
+			*(char **)region = 0;
 			*(unsigned long *)region = span | 1;
-			unsigned long committed = old;
+			unsigned long old = committed;
 			if (committed >= span)
 				committed = span;
 			*(unsigned long *)(region + 8) = committed;
@@ -739,7 +798,7 @@ char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long fla
 				size = *(unsigned long *)(region + 8);
 			char *tail = region + span;
 			if (*(unsigned long *)(node + 0xc) > span &&
-			    (old > span || fn_00734e10(tail, 0, PoolPageSize(), 1)))
+			    (old > span || fn_00734e10(tail, 0, g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()), 1)))
 			{
 				*(char **)node = tail;
 				*(unsigned long *)(node + 0xc) -= span;
@@ -764,32 +823,28 @@ char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long fla
 			}
 			g_00c7fe90 -= *(unsigned long *)(region + 8);
 			need = size;
-			if (region)
-				goto complete;
 		}
+		if (!region && pool)
+			goto done;
 	}
-	if (!pool)
+	if (!region)
 	{
 		size = span;
 		if (!(flags & 0x80) && g_00c7fe8c + span > g_0088e7dc && !fn_00733b80(0, 19))
 			return 0;
 		region = fn_007323b0(0, 0, span, &size, flags | 0x2000);
-		if (region)
-		{
-			*(char **)region = 0;
-			*(unsigned long *)region = size | 1;
-			*(char **)(region + 4) = 0;
-			*(unsigned long *)(region + 8) = size;
-			*(long *)(region + 0xc) = 16;
-			g_00c7fe8c += size;
-		}
+		if (!region)
+			goto done;
+		*(char **)region = 0;
+		*(unsigned long *)region = size | 1;
+		*(char **)(region + 4) = 0;
+		*(unsigned long *)(region + 8) = size;
+		*(long *)(region + 0xc) = 16;
+		g_00c7fe8c += size;
 	}
-	if (region)
-	{
-	complete:
-		region += 16;
-		if (flags & 0x100)
-			memset(region, 0, need - 16);
-	}
+	region += 16;
+	if (flags & 0x100)
+		memset(region, 0, need - 16);
+done:
 	return region;
 }

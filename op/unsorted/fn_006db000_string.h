@@ -100,25 +100,28 @@ private:
 		if ( _N < _Len )
 			_Len = _N;
 		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
-		{
 			if ( _N == 0 )
 			{
 				_TidyBuilt();
 				return ( false );
 			}
+			else
+			{
+				fn_005da242( _N );
+				return ( true );
+			}
+		if ( _N == 0 )
+		{
+			if ( _Ptr != 0 )
+				fn_006dbff0( 0 );
+			return ( false );
 		}
 		else
 		{
-			if ( _N == 0 )
-			{
-				if ( _Ptr != 0 )
-					fn_006dbff0( 0 );
-				return ( false );
-			}
-			if ( _Res >= _N )
-				return ( true );
+			if ( _Res < _N )
+				fn_005da242( _N );
+			return ( true );
 		}
-		return ( fn_005da242( _N ), true );
 	}
 	// _Grow( _N, true )
 	bool _GrowTrim( size_type _N )
@@ -127,25 +130,30 @@ private:
 			_Xlen();
 		_Len = 0;
 		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
-		{
 			if ( _N == 0 )
 			{
 				_Tidy( true );
 				return ( false );
 			}
+			else
+			{
+				fn_005da242( _N );
+				return ( true );
+			}
+		if ( _N == 0 )
+		{
+			_Tidy( true );
+			return ( false );
 		}
 		else
 		{
-			if ( _N == 0 )
+			if ( _MIN_SIZE < _Res || _Res < _N )
 			{
 				_Tidy( true );
-				return ( false );
+				fn_005da242( _N );
 			}
-			if ( _Res <= _MIN_SIZE && _Res >= _N )
-				return ( true );
-			_Tidy( true );
+			return ( true );
 		}
-		return ( fn_005da242( _N ), true );
 	}
 	// _Grow( _Len, false ) as _Freeze expands it in 0x006dc010: its empty case writes the
 	// terminator itself.
@@ -156,25 +164,28 @@ private:
 		if ( _N < _Len )
 			_Len = _N;
 		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
-		{
 			if ( _N == 0 )
 			{
 				_TidyBuilt();
 				return ( false );
 			}
+			else
+			{
+				fn_005da242( _N );
+				return ( true );
+			}
+		if ( _N == 0 )
+		{
+			if ( _Ptr != 0 )
+				_Eos( 0 );
+			return ( false );
 		}
 		else
 		{
-			if ( _N == 0 )
-			{
-				if ( _Ptr != 0 )
-					_Eos( 0 );
-				return ( false );
-			}
-			if ( _Res >= _N )
-				return ( true );
+			if ( _Res < _N )
+				fn_005da242( _N );
+			return ( true );
 		}
-		return ( fn_005da242( _N ), true );
 	}
 	void _Freeze()
 	{

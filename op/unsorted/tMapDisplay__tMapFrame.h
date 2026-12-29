@@ -20,9 +20,9 @@ class fn_0046c3ed_nobase {};
 #endif
 
 // HYPOTHESIS: tMapFrame's base is tObjBase (0x0046c3ed calls its constructor and RTTI names it),
-// but the call to slot 8 in 0x0046b776 sign-extends the four shorts to int, which
-// tObjBase::vfunction9 as declared (short parameters) does not give. Its own unit defines
+// but the units that only use the frame do not include tObjBase. Its own unit defines
 // TMAPFRAME_FROM_TOBJBASE and sees the base; the others see the slots they use, at the same size.
+
 // Its constructor takes the creating object.
 class tMapDisplay {
 public:

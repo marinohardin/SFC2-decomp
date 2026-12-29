@@ -183,6 +183,119 @@ void fn_006c6380(int *request)
 	free(request);
 }
 
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+
+// FUNCTION: STARFLEETOP 0x006c63b0
+void fn_006c63b0(int chat, int *request, int *args)
+{
+	if (request[0] == 0) {
+		int *data = (int *)request[7];
+		if (request[5])
+			fn_006c3f80(chat, 15, (void *)request[5], args, (void *)request[6], request[8], 0, 20);
+		for (int i = 0; i < data[1]; i++) {
+			free(((void **)data[2])[i]);
+			free(((void **)data[4])[i]);
+		}
+		free((void *)data[2]);
+		free((void *)data[4]);
+		free((void *)data[3]);
+	}
+	else if (request[0] == 1) {
+		if (request[4])
+			fn_006c3f80(chat, 16, (void *)request[4], args, (void *)request[6], request[8], 0, 8);
+	}
+	else if (request[0] == 2) {
+		if (request[4])
+			fn_006c3f80(chat, 17, (void *)request[4], args, (void *)request[6], request[8],
+				(const char *)args[1], 12);
+	}
+	else if (request[0] == 3) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 20, (void *)request[4], args, (void *)request[6], request[8], 0, 20);
+		for (int i = 0; i < data[1]; i++)
+			free(((void **)data[2])[i]);
+		free((void *)data[2]);
+		free((void *)data[3]);
+	}
+	else if (request[0] == 4) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 21, (void *)request[4], args, (void *)request[6], request[8], 0, 28);
+		for (int i = 0; i < data[3]; i++)
+			free(((void **)data[4])[i]);
+		free((void *)data[4]);
+		free((void *)data[1]);
+		free((void *)data[2]);
+		free((void *)data[0]);
+	}
+	else if (request[0] == 10) {
+		if (request[4])
+			fn_006c3f80(chat, 22, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+	}
+	else if (request[0] == 11) {
+		if (request[4])
+			fn_006c3f80(chat, 23, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+	}
+	else if (request[0] == 5) {
+		if (request[4])
+			fn_006c3f80(chat, 18, (void *)request[4], args, (void *)request[6], request[8], 0, 12);
+	}
+	else if (request[0] == 6) {
+		if (request[4])
+			fn_006c3f80(chat, 24, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+	}
+	else if (request[0] == 7) {
+		int *data = (int *)request[7];
+		free((void *)data[0]);
+	}
+	else if (request[0] == 8) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 25, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+	}
+	else if (request[0] == 9) {
+		if (request[4])
+			fn_006c3f80(chat, 27, (void *)request[4], args, (void *)request[6], request[8], 0, 12);
+	}
+	else if (request[0] == 12) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 30, (void *)request[4], args, (void *)request[6], request[8], 0, 20);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+		free((void *)data[1]);
+	}
+	else if (request[0] == 13) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 31, (void *)request[4], args, (void *)request[6], request[8], 0, 24);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+		free((void *)data[1]);
+	}
+	else if (request[0] == 14) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 31, (void *)request[4], args, (void *)request[6], request[8], 0, 24);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+		free((void *)data[1]);
+	}
+	else if (request[0] == 15) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 28, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+		for (int i = 0; i < data[1]; i++)
+			free(((void **)data[2])[i]);
+		free((void *)data[2]);
+		free((void *)data[3]);
+	}
+	fn_006c6320(chat, request);
+}
+
 // FUNCTION: STARFLEETOP 0x006c68e0
 int fn_006c68e0(int chat)
 {
@@ -264,4 +377,242 @@ int fn_006c6a40(int chat, const char *channel, void (*callback)(void *, int, con
 	if (!id)
 		free(data);
 	return id;
+}
+
+// HYPOTHESIS: one parsed channel mode; the layout is taken from the stores below.
+struct fn_006c6ad0_mode
+{
+	int m_type;
+	int m_enable;
+	void *m_param;
+};
+
+// FUNCTION: STARFLEETOP 0x006c6ad0
+fn_006c6ad0_mode *fn_006c6ad0(const char *text, void **params, int count)
+{
+	fn_006c6ad0_mode *modes = NULL;
+	int total = 0;
+	int enable;
+	if (*text == '+')
+		enable = 1;
+	else if (*text == '-')
+		enable = 0;
+	else
+		return NULL;
+	text++;
+	int c;
+	do {
+		int type;
+		int hasParam;
+		c = *text++;
+		switch (c) {
+		case '+':
+			enable = 1;
+			continue;
+		case '-':
+			enable = 0;
+			continue;
+		case '\0':
+			type = 0;
+			hasParam = 0;
+			break;
+		case 'i':
+			type = 2;
+			hasParam = 0;
+			break;
+		case 'l':
+			type = 3;
+			hasParam = 1;
+			break;
+		case 'p':
+			type = 4;
+			hasParam = 0;
+			break;
+		case 's':
+			type = 5;
+			hasParam = 0;
+			break;
+		case 'k':
+			type = 6;
+			hasParam = 1;
+			break;
+		case 'm':
+			type = 7;
+			hasParam = 0;
+			break;
+		case 'n':
+			type = 8;
+			hasParam = 0;
+			break;
+		case 't':
+			type = 9;
+			hasParam = 0;
+			break;
+		case 'o':
+			type = 10;
+			hasParam = 1;
+			break;
+		case 'v':
+			type = 11;
+			hasParam = 1;
+			break;
+		case 'b':
+			type = 1;
+			hasParam = 1;
+			break;
+		case 'u':
+			type = 12;
+			hasParam = 0;
+			break;
+		case 'w':
+			type = 13;
+			hasParam = 0;
+			break;
+		default:
+			continue;
+		}
+		fn_006c6ad0_mode *grown = (fn_006c6ad0_mode *)realloc(modes, (total + 1) * sizeof(*modes));
+		if (!grown) {
+			free(modes);
+			return NULL;
+		}
+		modes = grown;
+		fn_006c6ad0_mode *mode = &modes[total];
+		total++;
+		memset(mode, 0, sizeof(*mode));
+		mode->m_enable = enable;
+		mode->m_type = type;
+		if (hasParam) {
+			if (count > 0) {
+				mode->m_param = *params++;
+				count--;
+			}
+			else
+				mode->m_param = NULL;
+		}
+	} while (c);
+	return modes;
+}
+
+// HYPOTHESIS: the first argument is the channel's mode flags, indexed by the stores below.
+// FUNCTION: STARFLEETOP 0x006c6d00
+void fn_006c6d00(int *flags, fn_006c6ad0_mode *modes)
+{
+	for (fn_006c6ad0_mode *mode = modes; mode->m_type; mode++) {
+		switch (mode->m_type) {
+		case 2:
+			flags[0] = mode->m_enable;
+			break;
+		case 3:
+			if (mode->m_enable && mode->m_param)
+				flags[6] = atoi((const char *)mode->m_param);
+			else
+				flags[6] = 0;
+			break;
+		case 4:
+			flags[1] = mode->m_enable;
+			break;
+		case 5:
+			flags[2] = mode->m_enable;
+			break;
+		case 7:
+			flags[3] = mode->m_enable;
+			break;
+		case 8:
+			flags[4] = mode->m_enable;
+			break;
+		case 9:
+			flags[5] = mode->m_enable;
+			break;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c6da0
+void fn_006c6da0(int chat, int result)
+{
+	int *state = (int *)chat;
+	if (state[2]) {
+		int args[2];
+		memset(args, 0, sizeof(args));
+		args[0] = result;
+		args[1] = chat + 0x160;
+		fn_006c3f80(chat, 26, (void *)state[2], args, (void *)state[5], 0, 0, sizeof(args));
+	}
+	else {
+		state[1] = 0;
+		if (state[4])
+			((void (*)(int, int, int))state[4])(chat, 0, state[5]);
+	}
+}
+
+int fn_006c30f0(int *object, const char *format, ...);
+int *fn_006c5870(int chat, const char *channel);
+
+// HYPOTHESIS: the callbacks' arguments are the words stored below; the names say what each holds.
+struct fn_006c6e10_private
+{
+	char *m_nick;
+	char *m_text;
+	int m_type;
+};
+
+struct fn_006c6e10_channel
+{
+	char *m_channel;
+	char *m_nick;
+	char *m_text;
+	int m_type;
+};
+
+// FUNCTION: STARFLEETOP 0x006c6e10
+void fn_006c6e10(int chat, int *message)
+{
+	int *state = (int *)chat;
+	int action = 0;
+	if (message[9] != 2)
+		return;
+	char *target = ((char **)message[8])[0];
+	char *text = ((char **)message[8])[1];
+	char *nick = (char *)message[2];
+	int length = strlen(text);
+	const char *command = "";
+	if (text[0] == '\001' && ((text[1] >= 'A' && text[1] <= 'Z') || (text[1] >= 'a' && text[1] <= 'z')) &&
+		text[length - 1] == '\001') {
+		text[length - 1] = '\0';
+		char *space = strchr(text, ' ');
+		if (space) {
+			command = text + 1;
+			*space = '\0';
+			text = space + 1;
+		}
+	}
+	if (strcmp(command, "PING") == 0) {
+		fn_006c30f0(state + 6, "NOTICE %s :\001PING %s\001", nick, text);
+		return;
+	}
+	if (strcmp(command, "ACTION") == 0)
+		action = 1;
+	else if (command[0])
+		return;
+	if (stricmp(target, (char *)chat + 0x160) == 0) {
+		if (state[0x370 / 4]) {
+			fn_006c6e10_private args;
+			args.m_nick = nick;
+			args.m_text = text;
+			args.m_type = action != 0;
+			fn_006c3f80(chat, 2, (void *)state[0x370 / 4], &args, (void *)state[0x378 / 4], 0, 0, sizeof(args));
+		}
+	}
+	else {
+		int *events = fn_006c5870(chat, target);
+		if (events && events[0]) {
+			fn_006c6e10_channel args;
+			args.m_channel = target;
+			args.m_nick = nick;
+			args.m_text = text;
+			args.m_type = action != 0;
+			fn_006c3f80(chat, 4, (void *)events[0], &args, (void *)events[11], 0, target, sizeof(args));
+		}
+	}
 }

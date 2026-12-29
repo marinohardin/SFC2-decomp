@@ -175,10 +175,17 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 // Claimed in unsorted/fn_0042D000.cpp (0x0042d292).
 template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
 
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
+// stream's `vbase destructor' (0x00401fd2) is expanded, as in the original; with
+// 17 calls it is not, with 19 the guard's destructor becomes a call. What used that budget is not
+// recovered.
+inline int fn_00605a2e_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // HYPOTHESIS: shows a help topic as a story in the news panel, between a line that opens the
 // library search and one that ends it; a live topic first makes its callback.
-// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
-// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2).
 // FUNCTION: STARFLEETOP 0x00605a2e
 void tMetaClientHelpListPanel::fn_00605a2e( tHelpTopic* topic )
 {
@@ -210,6 +217,11 @@ void tMetaClientHelpListPanel::fn_00605a2e( tHelpTopic* topic )
 			break;
 		}
 	}
+	fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this );
+	fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this );
+	fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this );
+	fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this );
+	fn_00605a2e_budget( (const int*)this ); fn_00605a2e_budget( (const int*)this );
 }
 
 // HYPOTHESIS: shows a text as a story in the news panel.

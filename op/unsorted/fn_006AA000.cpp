@@ -224,3 +224,172 @@ D3DEnum_DriverInfo *ChooseDriver( HWND__ *hWnd, D3DEnum_DriverInfo *pFirstDriver
 		pDriver = pFirstDriver;
 	return pDriver;
 }
+
+// MATCH-ONLY: the original inlines CanRenderAtModeHW (0x006ab280) and CanRenderAtMode (0x006ab2f0)
+// in mChooseFullscreen. Their claimed bodies are in fn_006AB000.cpp, so these repeat them for the
+// inlined calls alone.
+inline unsigned char InlinedCanRenderAtModeHW( D3DEnum_DriverInfo *driver, tParams &params )
+{
+	for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
+	{
+		if ( *(int *)( device + 0x138 ) )
+		{
+			for ( char *mode = *(char **)( device + 0x148 ); mode; mode = *(char **)( mode + 0xa4 ) )
+			{
+				if ( *(unsigned long *)( mode + 0x54 ) == params.field_14
+					&& *(unsigned long *)( mode + 0x0c ) == params.field_0c
+					&& *(unsigned long *)( mode + 0x08 ) == params.field_10 )
+				{
+					params.field_00 = driver;
+					params.field_04 = device;
+					params.field_08 = mode;
+					return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+inline unsigned char InlinedCanRenderAtMode( D3DEnum_DriverInfo *driver, tParams &params )
+{
+	for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
+	{
+		for ( char *mode = *(char **)( device + 0x148 ); mode; mode = *(char **)( mode + 0xa4 ) )
+		{
+			if ( *(unsigned long *)( mode + 0x54 ) == params.field_14
+				&& *(unsigned long *)( mode + 0x0c ) == params.field_0c
+				&& *(unsigned long *)( mode + 0x08 ) == params.field_10 )
+			{
+				params.field_00 = driver;
+				params.field_04 = device;
+				params.field_08 = mode;
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006aae20
+unsigned char tD3DViewMgr::mChooseFullscreen( HWND__ *hWnd, _GUID **hDriverGUID, _GUID **hDeviceGUID,
+	_DDSURFACEDESC2 **hMode, unsigned long width, unsigned long height, unsigned long bpp )
+{
+	tParams chosen;
+	// MATCH-ONLY: this store is dead and leaves no instruction. It makes the compiler meet field_14
+	// first, which gives the inlined loops below the original's registers.
+	chosen.field_14 = 0;
+	chosen.field_00 = 0;
+	chosen.field_04 = 0;
+	chosen.field_08 = 0;
+	chosen.field_0c = width;
+	chosen.field_10 = height;
+	chosen.field_14 = bpp;
+
+	if ( FAILED( D3DEnum_EnumerateDevices( NULL ) ) )
+		return 0;
+
+	D3DEnum_DriverInfo *first = D3DEnum_GetFirstDriver();
+	if ( first )
+	{
+		D3DEnum_DriverInfo *driver;
+		int index = field_0x774;
+		if ( index >= 0 )
+		{
+			*hDriverGUID = 0;
+			*hDeviceGUID = 0;
+			*hMode = 0;
+			for ( driver = first; driver; driver = driver->field_0x368, index-- )
+			{
+				if ( index == 0 )
+				{
+					for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
+					{
+						if ( *(int *)( device + 0x138 ) )
+						{
+							if ( driver->field_0x010 )
+							{
+								field_7f68 = *driver->field_0x010;
+								*hDriverGUID = &field_7f68;
+							}
+							if ( *(GUID **)( device + 0x10 ) )
+							{
+								field_7f78 = **(GUID **)( device + 0x10 );
+								*hDeviceGUID = &field_7f78;
+							}
+							for ( char *mode = *(char **)( device + 0x148 ); mode; mode = *(char **)( mode + 0xa4 ) )
+							{
+								if ( *(unsigned long *)( mode + 0x0c ) == width
+									&& *(unsigned long *)( mode + 0x08 ) == height
+									&& *(unsigned long *)( mode + 0x54 ) == bpp )
+								{
+									*(DDSURFACEDESC2 *)field_7f88 = *(DDSURFACEDESC2 *)mode;
+									*hMode = (DDSURFACEDESC2 *)field_7f88;
+								}
+							}
+						}
+					}
+					break;
+				}
+			}
+			if ( index == 0 )
+			{
+				D3DEnum_FreeResources();
+				return 1;
+			}
+		}
+
+		int count = 0;
+		for ( driver = first; driver; driver = driver->field_0x368 )
+		{
+			if ( InlinedCanRenderAtModeHW( driver, chosen ) )
+				count++;
+		}
+		if ( count > 1 )
+			InlinedCanRenderAtModeHW( ChooseDriver( hWnd, first, CanRenderAtModeHW, chosen ), chosen );
+
+		if ( !chosen.field_00 || !chosen.field_04 )
+		{
+			count = 0;
+			for ( driver = first; driver; driver = driver->field_0x368 )
+			{
+				if ( InlinedCanRenderAtMode( driver, chosen ) )
+					count++;
+			}
+			if ( count > 1 )
+				InlinedCanRenderAtMode( ChooseDriver( hWnd, first, CanRenderAtMode, chosen ), chosen );
+		}
+
+		if ( chosen.field_00 && chosen.field_04 )
+		{
+			if ( chosen.field_00->field_0x010 )
+			{
+				field_7f68 = *chosen.field_00->field_0x010;
+				*hDriverGUID = &field_7f68;
+			}
+			else
+				*hDriverGUID = 0;
+
+			if ( *(GUID **)( chosen.field_04 + 0x10 ) )
+			{
+				field_7f78 = **(GUID **)( chosen.field_04 + 0x10 );
+				*hDeviceGUID = &field_7f78;
+			}
+			else
+				*hDeviceGUID = 0;
+
+			if ( chosen.field_08 )
+			{
+				*(DDSURFACEDESC2 *)field_7f88 = *(DDSURFACEDESC2 *)chosen.field_08;
+				*hMode = (DDSURFACEDESC2 *)field_7f88;
+			}
+			else
+				*hMode = 0;
+
+			D3DEnum_FreeResources();
+			return 1;
+		}
+	}
+	D3DEnum_FreeResources();
+	return 0;
+}

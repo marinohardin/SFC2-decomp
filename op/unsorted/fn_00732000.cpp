@@ -210,11 +210,12 @@ char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *ac
 		region = pool + *(unsigned long *)(pool + 0x70);
 		if (!(pool[0x2a] & 0x20))
 			region = (char *)VirtualAlloc(region, *actual, MEM_COMMIT, PAGE_READWRITE);
-		if (!region)
-			return 0;
-		if (pool[0x2a] & 4)
-			VirtualLock(region, *actual);
-		*(unsigned long *)(pool + 0x70) += *actual;
+		if (region)
+		{
+			if (pool[0x2a] & 4)
+				VirtualLock(region, *actual);
+			*(unsigned long *)(pool + 0x70) += *actual;
+		}
 	}
 	else
 	{
@@ -234,15 +235,11 @@ char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *ac
 		do
 		{
 			region = (char *)VirtualAlloc(start, amount, mode, PAGE_READWRITE);
-			if (region)
-				break;
-			amount >>= 1;
-		} while (amount >= size);
-		if (!region)
-			return 0;
-		*actual = amount;
+		} while (!region && (amount >>= 1) >= size);
+		if (region)
+			*actual = amount;
 	}
-	if (flags & 4)
+	if (region && (flags & 4))
 		VirtualLock(region, *actual);
 	return region;
 }
@@ -269,8 +266,7 @@ char *fn_00732530(char *start, unsigned long size)
 		{
 			MEMORY_BASIC_INFORMATION info;
 			VirtualQuery(current, &info, sizeof(info));
-			unsigned long available = info.RegionSize + ((char *)info.BaseAddress - current);
-			unsigned long bytes = size < available ? size : available;
+			unsigned long bytes = min(size, info.RegionSize + ((char *)info.BaseAddress - current));
 			if (info.State != MEM_COMMIT)
 			{
 				if (info.State == MEM_FREE || !VirtualAlloc(current, bytes, MEM_COMMIT, PAGE_READWRITE))
@@ -286,22 +282,22 @@ char *fn_00732530(char *start, unsigned long size)
 // FUNCTION: STARFLEETOP 0x007325c0
 int fn_007325c0(char *start, unsigned long size)
 {
-	if (VirtualFree(start, size, MEM_DECOMMIT))
-		return 1;
-	do
+	if (!VirtualFree(start, size, MEM_DECOMMIT))
 	{
-		MEMORY_BASIC_INFORMATION info;
-		VirtualQuery(start, &info, sizeof(info));
-		unsigned long available = (char *)info.BaseAddress + info.RegionSize - start;
-		unsigned long bytes = size < available ? size : available;
-		if (info.State != MEM_RESERVE)
+		do
 		{
-			if (info.State == MEM_FREE || !VirtualFree(start, bytes, MEM_DECOMMIT))
-				return 0;
-		}
-		start += bytes;
-		size -= bytes;
-	} while (size);
+			MEMORY_BASIC_INFORMATION info;
+			VirtualQuery(start, &info, sizeof(info));
+			unsigned long bytes = min(size, info.RegionSize + ((char *)info.BaseAddress - start));
+			if (info.State != MEM_RESERVE)
+			{
+				if (info.State == MEM_FREE || !VirtualFree(start, bytes, MEM_DECOMMIT))
+					return 0;
+			}
+			start += bytes;
+			size -= bytes;
+		} while (size);
+	}
 	return 1;
 }
 
@@ -353,6 +349,39 @@ unsigned long fn_00732710()
 	return g_00c7fe50;
 }
 
+// HYPOTHESIS: the name of this cached allocation unit.
+extern unsigned long g_00c7fe98;
+
+// HYPOTHESIS: reads one byte of every page of the range; a fault gives 0. The third argument is
+// not used in this build. Not exact: at 0x007327bd the original computes the mask before the sum,
+// this source the sum first. The analysis also ends the function at its jump over the __except
+// filter and handler (0x007327db, 0x007327e1) to 0x007327eb, so the rest is not compared.
+// FUNCTION: STARFLEETOP 0x00732740
+int __fastcall fn_00732740(char *start, unsigned long size, unsigned long flags)
+{
+	int readable = 1;
+	char *current = start;
+	long amount = size;
+	if ((unsigned long)start < 0x10000)
+		return 0;
+	__try
+	{
+		do
+		{
+			volatile char probe = *current;
+			char *next = (char *)((unsigned long)(current + (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()))) &
+			                      ~((g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1));
+			amount -= next - current;
+			current = next;
+		} while (amount > 0);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		readable = 0;
+	}
+	return readable;
+}
+
 // HYPOTHESIS: __fastcall, the parameter type and the int result.
 // FUNCTION: STARFLEETOP 0x00732810
 int __fastcall fn_00732810(FARPROC proc)
@@ -375,6 +404,133 @@ void __fastcall fn_007330b0(char* record);
 int fn_00733560();
 char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long count, DWORD *ids);
 void fn_00734990(char *pool, unsigned long reserved, unsigned long committed);
+
+char* fn_00733170();
+int __fastcall fn_00732a40(char *pool, int mode);
+
+// HYPOTHESIS: attaches to a shared pool, by its address or by its mapping's name. The shared
+// header keeps the size and address of the mapping at +0x7c and +0x78 of the view, and the pool
+// follows 16 bytes in. The meaning of the third argument is not recovered.
+// MATCH-ONLY: 0x00733170 takes the pool in ecx; its declaration, which the exact callers below
+// share, has no parameter, so the calls here cast it.
+// HYPOTHESIS: not recorded exact because the analysis counts the __except filter and handler
+// (0x007328d3, 0x007328d9) apart and so ends the function 37 bytes early, at 0x00732a0c; every
+// instruction before that agrees, and the two epilogues after it are not compared.
+// FUNCTION: STARFLEETOP 0x00732830
+char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *existed)
+{
+	typedef char *(__fastcall *Find)(char *);
+	HANDLE mapping = 0;
+	char *record = 0;
+	if (param_3)
+		return pool;
+	if (!pool || !(record = ((Find)fn_00733170)(pool)))
+	{
+		if (!name)
+		{
+			if (!pool)
+				return 0;
+			__try
+			{
+				if (!fn_00732740(pool, 0x5fc, 0x102) ||
+				    *(unsigned short *)(pool + 0x28) != 0xbead || !(pool[0x2a] & 0x10))
+					return 0;
+			}
+			__except (EXCEPTION_EXECUTE_HANDLER)
+			{
+				return 0;
+			}
+		}
+		else
+		{
+			mapping = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, name);
+			if (!mapping)
+				return 0;
+			char *view = (char *)MapViewOfFile(mapping, FILE_MAP_ALL_ACCESS, 0, 0, 0x10000);
+			if (!view)
+				goto failed;
+			void *address;
+			unsigned long size;
+			size = *(unsigned long *)(view + 0x7c);
+			address = *(void **)(view + 0x78);
+			pool = view + 16;
+			UnmapViewOfFile(view);
+			record = ((Find)fn_00733170)(pool);
+			if (record)
+			{
+				CloseHandle(mapping);
+				mapping = *(HANDLE *)(record + 8);
+			}
+			else
+			{
+				view = (char *)MapViewOfFileEx(mapping, FILE_MAP_ALL_ACCESS, 0, 0, size, address);
+				if (!view)
+					goto failed;
+				pool = view + 16;
+			}
+		}
+	}
+	if (!record && !(record = ((Find)fn_00733170)(pool)))
+	{
+		record = fn_00732fa0(pool, (unsigned long)mapping);
+		if (!record)
+			goto failed;
+		if (existed)
+			*existed = 0;
+	}
+	else if (existed)
+		*existed = 1;
+	if (!*(HANDLE *)(record + 0x0c) && (pool[0x2a] & 2))
+	{
+		*(HANDLE *)(record + 0x0c) = OpenMutexA(MUTEX_ALL_ACCESS, FALSE, pool + 0x5c);
+		if (!*(HANDLE *)(record + 0x0c))
+			goto failed;
+	}
+	return pool;
+failed:
+	if (pool)
+		fn_00732a40(pool, 0);
+	if (mapping && !record)
+		CloseHandle(mapping);
+	return 0;
+}
+
+void __fastcall fn_00735af0(char *pool);
+
+// HYPOTHESIS: releases a shared pool's mutex, memory and mapping. The second argument, which the
+// callers pass as 0, is not used in this build.
+// MATCH-ONLY: the cast of 0x00733170 is the one 0x00732830 needs.
+// FUNCTION: STARFLEETOP 0x00732a40
+int __fastcall fn_00732a40(char *pool, int mode)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	HANDLE mapping = 0;
+	if (record)
+	{
+		if (*(HANDLE *)(record + 0x0c))
+		{
+			ReleaseMutex(*(HANDLE *)(record + 0x0c));
+			CloseHandle(*(HANDLE *)(record + 0x0c));
+		}
+		mapping = *(HANDLE *)(record + 8);
+	}
+	if (fn_00732740(pool, 0x5fc, 0x102) && *(unsigned short *)(pool + 0x28) == 0xbead)
+	{
+		fn_00735af0(pool);
+		unsigned short flags = *(unsigned short *)(pool + 0x2a);
+		if (flags & 0x10)
+		{
+			if (!(flags & 1))
+				VirtualFree(*(void **)(pool + 0x68), *(unsigned long *)(pool + 0x6c), MEM_DECOMMIT);
+		}
+		else
+			UnmapViewOfFile(*(void **)(pool + 0x68));
+	}
+	if (mapping)
+		CloseHandle(mapping);
+	return 0;
+}
 
 // HYPOTHESIS: the named pool is distinct from any existing mapping.
 // The callback at 0x00732f60 ignores its inputs and returns 1 in this
@@ -504,7 +660,7 @@ char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long coun
 	if (!start)
 	{
 		unsigned long half = (high - low) / 2;
-		start = low + half + (rand() * rand()) % half;
+		start = (rand() * rand()) % half + half + low;
 	}
 	start = (char *)((unsigned long)start & 0xffff0000);
 	{
@@ -520,18 +676,16 @@ char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long coun
 			do
 			{
 				address = fn_00732ef0(*process++, cursor, size, high, &found);
-				if (!address)
-					goto advance;
-				span -= address - cursor;
-				cursor = address;
-				if (span >= found)
-					span = found;
-				if (span < size)
-					break;
-			} while (--left);
+				if (address)
+				{
+					span += cursor - address;
+					cursor = address;
+					if (span >= found)
+						span = found;
+				}
+			} while (address && span >= size && --left);
 			if (address && span >= size)
 				result = address;
-		advance:
 			cursor += span;
 			if (cursor >= high && first != low)
 			{
@@ -574,18 +728,18 @@ int __fastcall fn_00732f60(const char *name, char *pool, unsigned long count, DW
 }
 
 // HYPOTHESIS: the callee returns a pointer to a record; its type is unknown.
-char* fn_00733170();
+char* __fastcall fn_00733170(char* pool);
 
 // FUNCTION: STARFLEETOP 0x00732f70
-char* fn_00732f70()
+char* __fastcall fn_00732f70(char* pool)
 {
-	return fn_00733170() + 4;
+	return fn_00733170(pool) + 4;
 }
 
 // FUNCTION: STARFLEETOP 0x00732f80
-void fn_00732f80()
+void __fastcall fn_00732f80(char* pool)
 {
-	char* record = fn_00733170();
+	char* record = fn_00733170(pool);
 	if (record != NULL)
 	{
 		fn_007330b0(record);

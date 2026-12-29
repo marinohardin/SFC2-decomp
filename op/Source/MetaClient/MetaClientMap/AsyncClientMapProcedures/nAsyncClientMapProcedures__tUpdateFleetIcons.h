@@ -21,6 +21,7 @@ namespace nAsyncClientMapProcedures { class tUpdateFleetIcons : public nSwitch::
 		void fn_005e189d( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: the callback for the second message the constructor registers, 7.
 		void fn_005e19f2( const nDataStore::tBuffer* buffer );
+		int fn_005e1b24( int param_1 );
 
 	protected:
 		// HYPOTHESIS: the type; set from the constructor's parameter.

@@ -11,7 +11,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
-class fn_0068d830_Item; class fn_0068edd0_owner; class tHTMLLine;
+class fn_0068d830_Item; class fn_0068edd0_owner; class tHTMLLine; class tCoopThread;
 
 // HYPOTHESIS: a four-byte value at the parser's +0x84 that fn_00690a60 sets from the item at
 // +0x9c. The store is followed by a reload of the item pointer, which a plain int member does
@@ -32,7 +32,7 @@ inline fn_00690a60_Value &fn_00690a60_Value::operator=( int value )
 
 // HYPOTHESIS: the alignment at the parser's +0x8c; fn_006910a0 sets it through the out-of-line
 // fn_0068bb00 with the object's address in ecx, so it is taken as a small class.
-class tCoopThread; class fn_0068bb00_Value
+class fn_0068bb00_Value
 {
 public:
 	// HYPOTHESIS: inline, read from the store order in the parser's constructor (0x0068f9c0).
@@ -115,8 +115,10 @@ class tHtmlParserBase
 public:
 	// Expanded in tHtmlParser's constructor (0x0068f9c0).
 	tHtmlParserBase() { f_04 = 0; f_08 = 0; }
-	virtual	~tHtmlParserBase() {}
+	virtual	~tHtmlParserBase();
 	void*	scalar_deleting_destructor(unsigned char flags);
+	// HYPOTHESIS: starts reading a wide text. The original may declare it virtual.
+	void	fn_0068fae0( unsigned short *text );
 
 	// HYPOTHESIS: the text fn_006904d0 hands to the browser it finds.
 	char	*f_04;
@@ -124,6 +126,11 @@ public:
 	unsigned short	*f_08;
 	int	f_0c;
 };
+
+// FUNCTION: STARFLEETOP 0x0068fad0
+inline tHtmlParserBase::~tHtmlParserBase()
+{
+}
 
 class tHtmlParser: public tHtmlParserBase
 {
@@ -161,7 +168,7 @@ public:
 	void	fn_00690900();
 	void	fn_006916f0( char size, int b );
 	void	fn_00691940( const tString &name );
-	// HYPOTHESIS: unclaimed; sets the color and keeps the old value, like fn_00691940.
+	// Sets the text color and keeps the old value, like fn_00691940.
 	void	fn_00691b70( int color );
 	// HYPOTHESIS: a parser member by its use of this; no caller is written yet.
 	void	fn_00691d80();

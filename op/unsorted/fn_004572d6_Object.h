@@ -13,6 +13,9 @@ public:
 	fn_004572d6_Object();
 	// HYPOTHESIS: 0x0044a5a1 passes tShipSystemsExt's m94c, widened to an int.
 	void fn_00457338(int param_1);
+	// HYPOTHESIS: a member of this class, from the members it writes; its one argument is not read.
+	void fn_004578b1(int param_1);
+	void fn_00457841(const char *section, const char *key, int value);
 	// HYPOTHESIS: a member of this class, from the members it fills; its one argument is not read.
 	void fn_00457d23(int param_1);
 	// HYPOTHESIS: the parameter's meaning; 0x00448efd passes 2.

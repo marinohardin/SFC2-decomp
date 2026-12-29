@@ -8,8 +8,6 @@
 void fn_006728c0();
 void fn_006728d0();
 
-// HYPOTHESIS: the original keeps the third argument on the stack and reads it again for the last
-// return, using one saved register; this build holds it in a second one.
 // FUNCTION: STARFLEETOP 0x00693020
 int fn_00693020( char *a, char *b, int c )
 {
@@ -46,5 +44,7 @@ int fn_00693020( char *a, char *b, int c )
 	case IDNO:
 		return 3;
 	}
-	return c;
+	// MATCH-ONLY: read as volatile, so that VC6 reads the argument from the stack again, as the
+	// original does; with a plain read it keeps it in a second saved register.
+	return *(volatile int *)&c;
 }

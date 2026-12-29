@@ -254,16 +254,16 @@ void fn_004833a9_use( std::vector< fn_0048350d_Elem >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
-// MATCH-ONLY: the library's copy, copy_backward and fill, reaching the element's implicit assignment
-// (0x0045cf8a) by a name of its own: named as the class's, VC6 would emit a second copy here.
-struct fn_0045cf8a_owner { fn_0045cf8a_owner& fn_0045cf8a( const tPlayingTeamInfo& other ); };
+// The element's assignment and its copy, and the erase (0x0048340c), are in
+// unsorted/fn_0048340c_erase.h, included below; empty lines keep the line numbers.
+#include "unsorted/fn_0048340c_erase.h"
+// MATCH-ONLY: copy_backward and fill reach the assignment by the same name.
 
-inline tPlayingTeamInfo* fn_0045cf8a_copy( tPlayingTeamInfo* _F, tPlayingTeamInfo* _L, tPlayingTeamInfo* _X )
-{
-	for( ; _F != _L; ++_X, ++_F )
-		( (fn_0045cf8a_owner*)_X )->fn_0045cf8a( *_F );
-	return _X;
-}
+
+
+
+
+
 
 inline tPlayingTeamInfo* fn_0045cf8a_copy_backward( tPlayingTeamInfo* _F, tPlayingTeamInfo* _L, tPlayingTeamInfo* _X )
 {
@@ -278,19 +278,19 @@ inline void fn_0045cf8a_fill( tPlayingTeamInfo* _F, tPlayingTeamInfo* _L, const 
 		( (fn_0045cf8a_owner*)_F )->fn_0045cf8a( _X );
 }
 
-// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// FUNCTION: STARFLEETOP 0x0048340c
-template<>
-std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last )
-{
-	tPlayingTeamInfo *s = fn_0045cf8a_copy( last, _Last, first );
-	_Destroy( s, _Last );
-	_Last = s;
-	return first;
-}
 
-// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; makes VC6 emit the header's specialization.
 void fn_0048340c_use( std::vector< tPlayingTeamInfo >& v )
 {
 	tPlayingTeamInfo* (std::vector< tPlayingTeamInfo >::*range_erase)( tPlayingTeamInfo*, tPlayingTeamInfo* ) = &std::vector< tPlayingTeamInfo >::erase;

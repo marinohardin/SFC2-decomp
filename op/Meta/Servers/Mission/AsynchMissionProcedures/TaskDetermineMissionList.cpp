@@ -4,6 +4,7 @@
 // It brings windows.h in before tDateAndTime, whose GetCurrentTime its macro renames.
 #include "Common/Thread/Optex.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
 #include "Common/Object.h"
 #include "unsorted/fn_0053db91_insert.h"
 
@@ -24,6 +25,9 @@
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0057e159_owner.h"
 #include "unsorted/fn_0057e160_owner.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_0057e167_owner.h"
+#include "unsorted/fn_0058195b_vector.h"
 #include "unsorted/fn_00582ccb_owner.h"
 #include "unsorted/fn_00585e26_owner.h"
 #include "unsorted/fn_00585e3e_owner.h"
@@ -33,6 +37,10 @@
 #include "unsorted/fn_00585e9e_owner.h"
 #include "unsorted/fn_00585eb6_owner.h"
 #include "unsorted/fn_00585ece_owner.h"
+#include "unsorted/fn_00585ee6_owner.h"
+#include "unsorted/fn_00585f05_owner.h"
+#include "unsorted/fn_00585f24_owner.h"
+#include "unsorted/fn_00585f3f_owner.h"
 #include "unsorted/fn_00585f5a_owner.h"
 #include "unsorted/fn_00585f75_owner.h"
 #include "unsorted/fn_00585f90_owner.h"
@@ -51,6 +59,9 @@ template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
 
 // Defined in unsorted/fn_00540000.cpp (0x005405eb).
 template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile& _X );
+
+// The string inserter, defined in unsorted/fn_00404000.cpp.
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // Defined in unsorted/fn_0057FA67.cpp.
 extern std::string g_00c38790;
@@ -296,7 +307,136 @@ void tTaskDetermineMissionList::fn_00580266( int index )
     }
 }
 
-// HYPOTHESIS: how well a character suits a team: the high half of field_14 is the relation the
+// HYPOTHESIS: fills a profile in with one of the missions: the preferred one, or the one of the
+// highest weighted score, or, when the settings ask for it, a random one whose score beats a random
+// threshold. A negative score rules a mission out; one another profile already offers gets -3.
+// MATCH-ONLY: the score lists are declared as fn_005717f7_vector for the name of their destructor;
+// the other casts name the classes the settings' accessors and the folded functions are claimed on.
+// HYPOTHESIS: not exact by one instruction: where the other profile's mission is loaded (0x005804e7)
+// the original has eax as the base and ecx as the index, and here the two are the other way round.
+// FUNCTION: STARFLEETOP 0x005802a7
+bool tTaskDetermineMissionList::fn_005802a7( int index, int preferred )
+{
+    const char* const sourcePath = "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskDetermineMissionList.cpp";
+    tMissionProfile& profile = (tMissionProfile&)( *( (fn_0053f25c_owner*)field_04 )->fn_0053f25c() )[index];
+    int count = field_10.size();
+    if( count == 0 )
+    {
+        fn_00404e8a( nLog::error, *(const std::string*)( (fn_0057e167_owner*)field_0c )->fn_0057e167() ) << "FillOutMissionProfile() has no missions to select from!" << nLog::report;
+        return false;
+    }
+
+    fn_005717f7_vector missionScores;
+    ( (std::vector<fn_0058195b_elem*>&)missionScores ).assign( count, 0 );
+    if( !fn_00580deb( (int)&profile, (std::vector<int>&)missionScores ) )
+        return false;
+
+    fn_005717f7_vector teamScores;
+    ( (std::vector<fn_0058195b_elem*>&)teamScores ).assign( count, 0 );
+    fn_00580a5d( (int)&profile, (std::vector<int>&)teamScores );
+
+    fn_005717f7_vector scores;
+    ( (std::vector<fn_0058195b_elem*>&)scores ).assign( count, 0 );
+
+    int highest = -1;
+    int highestIndex = 0;
+    float missionWeight = ( (fn_00585ee6_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585ee6();
+    float teamWeight = ( (fn_00585f05_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f05();
+    for( int i = 0; i < count; ++i )
+    {
+        const fn_0053d60f_arg* mission = ( field_10.begin() + i )->field_0c;
+        int missionScore = ( (std::vector<int>&)missionScores )[i];
+        int teamScore = ( (std::vector<int>&)teamScores )[i];
+        ( (std::vector<int>&)scores )[i] = missionScore >= 0 && teamScore >= 0 ? (int)( missionScore * missionWeight + teamScore * teamWeight ) : -1;
+
+        if( ( (std::vector<int>&)scores )[i] > 0 )
+        {
+            // HYPOTHESIS: a word in the part of the mission's record not laid out yet.
+            if( *(const int*)mission->field_44 == 1 )
+                ( (std::vector<int>&)scores )[i] = -5;
+            int chance = mission->field_7c;
+            if( chance > 1 )
+            {
+                int roll = rand() % chance;
+                if( roll != 0 )
+                    ( (std::vector<int>&)scores )[i] = -2;
+            }
+
+            std::string name;
+            name = mission->field_14;
+            int numProfiles = ( (fn_0053f25c_owner*)field_04 )->fn_0053f25c()->size();
+            for( int j = 0; j < numProfiles; ++j )
+            {
+                if( j != index )
+                {
+                    const fn_0053d60f_arg* other = ( (tMissionProfile&)( *( (fn_0053f25c_owner*)field_04 )->fn_0053f25c() )[j] ).field_0c.field_0c;
+                    if( other )
+                    {
+                        std::string otherName;
+                        otherName = other->field_14;
+                        if( otherName.compare( name ) == 0 )
+                            ( (std::vector<int>&)scores )[i] = -3;
+                    }
+                    else
+                        ( (std::vector<int>&)scores )[i] = -4;
+                }
+            }
+        }
+        if( ( (std::vector<int>&)scores )[i] > highest )
+        {
+            highest = ( (std::vector<int>&)scores )[i];
+            highestIndex = i;
+        }
+    }
+
+    if( preferred > -1 )
+    {
+        if( !( preferred <= field_10.size() ) )
+        {
+            nException::tValidationFailed failed( "missionSpecIdx <= fWorkingMissionInfoVector.size()", sourcePath, 503 );
+            failed.ReportException();
+        }
+        profile.field_0c = field_10[preferred];
+        return true;
+    }
+    if( ( (fn_00585f24_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f24() == 0 )
+    {
+        if( ( (std::vector<int>&)scores )[highestIndex] < 0 )
+        {
+            fn_00404e8a( nLog::info, *(const std::string*)( (fn_0057e167_owner*)field_0c )->fn_0057e167() ) << "No missions were scored high enough to match this character" << nLog::report;
+            return false;
+        }
+        profile.field_0c = field_10[highestIndex];
+        return true;
+    }
+
+    int tries = ( (fn_00585f3f_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f3f();
+    int selected = 0;
+    bool found = false;
+    if( highest < 0 )
+        tries = 0;
+    for( ; tries > 0 && !found; --tries )
+    {
+        int threshold = rand() % highest;
+        selected = rand() % count;
+        if( ( (std::vector<int>&)scores )[selected] > threshold )
+            found = true;
+    }
+    if( tries > 0 )
+    {
+        profile.field_0c = field_10[selected];
+        return true;
+    }
+    if( ( (std::vector<int>&)scores )[highestIndex] < 0 )
+    {
+        fn_00404e8a( nLog::info, *(const std::string*)( (fn_0057e167_owner*)field_0c )->fn_0057e167() ) << "No missions where scored high enough to match this character!" << nLog::report;
+        return false;
+    }
+    profile.field_0c = field_10[highestIndex];
+    return true;
+}
+
+// HYPOTHESIS: how well a character suits a team:the high half of field_14 is the relation the
 // team asks for, field_18 the races it takes, and the character's race's tension with the
 // matched character's own is weighed against the settings' two limits. The casts name the classes
 // the functions are claimed on.

@@ -67,6 +67,7 @@ public:
 	void fn_005f97b2();
 	void fn_005fa1a4( bool value, const std::string& name );
 	void fn_005fa5a8( const std::string& name );
+	unsigned long fn_005f90e9( const std::string& name );
 	// The constructor calls the first three.
 	void fn_005f8558();
 	void fn_005f8b14();

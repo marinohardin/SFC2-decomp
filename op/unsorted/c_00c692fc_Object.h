@@ -4,14 +4,17 @@
 #ifndef c_00c692fc_Object_h
 #define c_00c692fc_Object_h 1
 
+struct tRect;
+
 // HYPOTHESIS: the object at 0x00c692fc; slot 11 takes the words of an interpreter's answer, the
 // group's id, the interpreter's number and the function to call when it is done.
 class c_00c692fc_Object
 {
 public:
 	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
+	virtual void vfunction2( tRect area );	// HYPOTHESIS: 0x0067f830 gives it the area to play in
+	// HYPOTHESIS: 0x0067f830 passes the addresses of two blocks of three words (all 0 by default).
+	virtual void vfunction3( const int *a, const int *b );
 	virtual void vfunction4();
 	virtual void vfunction5();
 	virtual void vfunction6();

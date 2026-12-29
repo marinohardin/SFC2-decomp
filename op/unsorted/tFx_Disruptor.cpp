@@ -11,6 +11,20 @@ extern float g_0092f7cc;	// HYPOTHESIS: the type (copied to the base's float)
 extern long g_0092f7c4;
 extern bool g_0092f8d0;
 extern tMatrix gMatrix_0092f5b8;
+extern tMatrix gMatrix_0092f7e8;
+extern float g_0092f7c8;	// half the width of the burst at the bolt's middle
+extern float g_0092f7d0;	// half the length of the bolt
+extern float g_0092f830;	// the bolt's texture coordinates: u, v, u, v
+extern float g_0092f834;
+extern float g_0092f838;
+extern float g_0092f83c;
+extern float g_0092f840;	// the burst's texture coordinates: u, v, u, v
+extern float g_0092f844;
+extern float g_0092f848;
+extern float g_0092f84c;
+
+// Adding 1.5 * 2^23 leaves the rounded value in the low word of the float.
+static const float kFloatToInt = 12582912.0f;	// 0x007a9910
 
 // FUNCTION: STARFLEETOP 0x004ee046
 tFx_Disruptor::tFx_Disruptor()
@@ -28,6 +42,85 @@ tFx_Disruptor::tFx_Disruptor()
 // FUNCTION: STARFLEETOP 0x004ee0c6
 tFx_Disruptor::~tFx_Disruptor()
 {
+}
+
+// Draws the bolt as two crossed strips along its direction, then the burst facing the camera.
+// FUNCTION: STARFLEETOP 0x004ee0d1
+void tFx_Disruptor::fn_004ee0d1(const tMatrix &m, tView3D *view, tPoint3 p, tPoint3 p2)
+{
+	tPoint3 dir = p2;
+	dir.mNormalize();
+	tPoint3 up(0.0f, 0.0f, 1.0f);
+	tPoint3 side = up % dir;
+	up = side % dir;
+	side.mNormalize();
+	up.mNormalize();
+
+	tMatrix facing(
+		side.x, up.x, dir.x, 0.0f,
+		side.y, up.y, dir.y, 0.0f,
+		side.z, up.z, dir.z, 0.0f,
+		0.0f, 0.0f, 0.0f, 1.0f);
+	float angle = field_38 * 2097152.0f;
+	angle += kFloatToInt;
+	view->mSetCameraMtx(m);
+	tMatrix mtx = facing;
+	mtx.mPostTranslate(p.x, p.y, p.z);
+	mtx.mRotZ(*(tAngle *)&angle);
+	view->mSetModelMtx(mtx);
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_0092f830, g_0092f83c);
+	view->mVtxCoord(-g_0092f7cc, 0.0f, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f830, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, g_0092f83c);
+	view->mVtxCoord(-g_0092f7cc, 0.0f, g_0092f7d0);
+	view->mVtxTexCoord(g_0092f830, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f830, g_0092f834);
+	view->mVtxCoord(g_0092f7cc, 0.0f, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, g_0092f834);
+	view->mVtxCoord(g_0092f7cc, 0.0f, g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, g_0092f7d0);
+
+	view->mVtxTexCoord(g_0092f830, g_0092f83c);
+	view->mVtxCoord(0.0f, -g_0092f7cc, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f830, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, g_0092f83c);
+	view->mVtxCoord(0.0f, -g_0092f7cc, g_0092f7d0);
+	view->mVtxTexCoord(g_0092f830, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f830, g_0092f834);
+	view->mVtxCoord(0.0f, g_0092f7cc, -g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, g_0092f834);
+	view->mVtxCoord(0.0f, g_0092f7cc, g_0092f7d0);
+	view->mVtxTexCoord(g_0092f838, (g_0092f834 + g_0092f83c) * 0.5f);
+	view->mVtxCoord(0.0f, 0.0f, g_0092f7d0);
+	view->mEndPrimitive();
+
+	float half = g_0092f7d0 * 0.5f;
+	view->mSetCameraMtx(gMatrix_0092f7e8);
+	view->mSetModelMtx(gMatrix_0092f7e8);
+	tPoint3 pos = p + dir * half;
+	m.mTransform(pos);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_0092f840, g_0092f844);
+	view->mVtxCoord(pos.x - g_0092f7c8, pos.y - g_0092f7c8, pos.z);
+	view->mVtxTexCoord(g_0092f848, g_0092f844);
+	view->mVtxCoord(pos.x + g_0092f7c8, pos.y - g_0092f7c8, pos.z);
+	view->mVtxTexCoord(g_0092f848, g_0092f84c);
+	view->mVtxCoord(pos.x + g_0092f7c8, pos.y + g_0092f7c8, pos.z);
+	view->mVtxTexCoord(g_0092f840, g_0092f84c);
+	view->mVtxCoord(pos.x - g_0092f7c8, pos.y + g_0092f7c8, pos.z);
+	view->mEndPrimitive();
 }
 
 // FUNCTION: STARFLEETOP 0x004ee864

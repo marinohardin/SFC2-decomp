@@ -21,65 +21,82 @@ int __fastcall fn_00732110(char *region);
 
 // HYPOTHESIS: a free block links to the next and previous free blocks
 // at offsets 2 and 6. The word before its successor repeats its size.
-static __forceinline void UnlinkAdjacent(char *page, char *block)
+static __forceinline void UnlinkAdjacent(char **first, char *block)
 {
-	if (*(char **)(page + 0x1c) == block)
-		*(char **)(page + 0x1c) = *(char **)(block + 2);
+	if (block == *first)
+		*first = *(char **)(block + 2);
 	*(char **)(*(char **)(block + 6) + 2) = *(char **)(block + 2);
 	*(char **)(*(char **)(block + 2) + 6) = *(char **)(block + 6);
 }
 
 // HYPOTHESIS: resize in place, splitting off a free tail if it
 // meets the page's minimum or the tagged-block minimum of 16.
+// HYPOTHESIS: not exact. The blocks are in the original's order, but page
+// takes ebx here. The original spills page when growing, reloads it in edx for
+// the split, and keeps the next block's size in ebx.
 // FUNCTION: STARFLEETOP 0x007310b0
 int __fastcall fn_007310b0(char *block, unsigned long size)
 {
-	unsigned short &tag = *(unsigned short *)block;
-	unsigned short old = tag & 0x7ffc;
+	unsigned short old = *(unsigned short *)block & 0x7ffc;
 	unsigned short need = (unsigned short)((size + 9) & 0xfff8);
+	unsigned short left;
+	char *next;
+	char *page;
+	char *base;
+	char *head;
+	int least;
 	if (need <= 16)
 		need = 16;
-	char *page = (char *)((unsigned long)block & 0xffff0000);
-	char *next = block + old;
-	unsigned short left;
 	if (need <= old)
 	{
+		least = (*(unsigned short *)block & 0x8000) ? 16 : *(unsigned short *)(((unsigned long)block & 0xffff0000) + 0x24);
 		left = old - need;
-		if (left < ((tag & 0x8000) ? 16 : *(unsigned short *)(page + 0x24)))
-			return 1;
-		if (!(*next & 1))
+		if (left >= least)
 		{
-			left += *(unsigned short *)next & 0xfffc;
-			UnlinkAdjacent(page, next);
+			next = block + old;
+			if (!(*(unsigned short *)next & 1))
+			{
+				left += *(unsigned short *)next & 0xfffc;
+				UnlinkAdjacent((char **)(((unsigned long)block & 0xffff0000) + 0x1c), next);
+			}
+			page = (char *)((unsigned long)block & 0xffff0000);
+			if (left > **(unsigned short **)(page + 0x14))
+				**(unsigned short **)(page + 0x14) = left;
+			goto split;
 		}
-		unsigned short *largest = *(unsigned short **)(page + 0x14);
-		if (left > *largest)
-			*largest = left;
 	}
 	else
 	{
-		if ((*next & 1) || need > old + (*(unsigned short *)next & 0xfffc))
+		next = block + old;
+		if ((*(unsigned short *)next & 1) || need > old + (*(unsigned short *)next & 0xfffc))
 			return 0;
-		UnlinkAdjacent(page, next);
-		unsigned short adjacent = *(unsigned short *)next & 0xfffc;
-		left = old + adjacent - need;
-		if (left < ((tag & 0x8000) ? 16 : *(unsigned short *)(page + 0x24)))
+		base = (char *)((unsigned long)block & 0xffff0000);
+		page = base;
+		UnlinkAdjacent((char **)(base + 0x1c), next);
+		least = (*(unsigned short *)block & 0x8000) ? 16 : *(unsigned short *)(base + 0x24);
+		left = (*(unsigned short *)next & 0xfffc) - need + old;
+		if (left >= least)
 		{
-			tag += adjacent;
-			next[*(unsigned short *)next & 0xfffc] |= 2;
-			return 1;
+		split:
+			*(unsigned short *)block = (*(unsigned short *)block & 0x8003) | need;
+			block += need;
+			*(unsigned short *)block = left | 2;
+			head = *(char **)(page + 0x20);
+			*(char **)(block + 6) = head;
+			*(char **)(block + 2) = *(char **)(head + 2);
+			*(char **)(*(char **)(head + 2) + 6) = block;
+			*(char **)(head + 2) = block;
+			block += left;
+			*(unsigned short *)block &= 0xfffd;
+			*(unsigned short *)(block - 2) = left;
+		}
+		else
+		{
+			*(unsigned short *)block += *(unsigned short *)next & 0xfffc;
+			next += *(unsigned short *)next & 0xfffc;
+			*(unsigned short *)next |= 2;
 		}
 	}
-	tag = (tag & 0x8003) | need;
-	char *tail = block + need;
-	*(unsigned short *)tail = left | 2;
-	char *head = *(char **)(page + 0x20);
-	*(char **)(tail + 6) = head;
-	*(char **)(tail + 2) = *(char **)(head + 2);
-	*(char **)(*(char **)(head + 2) + 6) = tail;
-	*(char **)(head + 2) = tail;
-	*(unsigned short *)(tail + left) &= 0xfffd;
-	*(unsigned short *)(tail + left - 2) = left;
 	return 1;
 }
 
@@ -263,8 +280,7 @@ int __stdcall fn_00731450(char *pool, char **state)
 					int spins = 50;
 					while (!g_00c7fe7c)
 					{
-						void **busy = (void **)(pool + 0xc0);
-						if (*busy && poolTakeToken(busy))
+						if (*(void **)(pool + 0xc0) && poolTakeToken((void **)(pool + 0xc0)))
 							break;
 						if (!spins--)
 						{
@@ -352,19 +368,20 @@ int __fastcall fn_007315d0(char *pool, char **state, int mode, int resume)
 			break;
 		case 6:
 			if (state[0])
-			{
 				result = 0;
-				break;
+			else
+			{
+				state[0] = region;
+				*(long *)(state + 2) = 16;
+				*(long *)(state + 4) = fn_00734810(region);
+				state[3] = 0;
+				state[5] = 0;
+				state[6] = 0;
+				result = 1;
 			}
-			state[0] = region;
-			*(long *)(state + 2) = 16;
-			*(long *)(state + 4) = fn_00734810(region);
-			result = 1;
-			state[7] = entry;
-			state[3] = 0;
-			state[5] = 0;
-			state[6] = 0;
-			return result;
+			break;
+		default:
+			break;
 		}
 		if (result)
 		{
@@ -649,27 +666,21 @@ int __fastcall fn_00731b90(char *region, char **state, int check)
 
 // HYPOTHESIS: the list is bounded by the number of available slots.
 // A result of -1 means corruption, 0 means the address is on the list.
+// MATCH-ONLY: the kind is tested once per value, and the loop divides by an
+// int copy of the length. One if, or one variable, changes the registers.
 // FUNCTION: STARFLEETOP 0x00731c80
 int __fastcall fn_00731c80(char *region, char *pool, char *block)
 {
-	unsigned short size;
-	char *end;
-	if ((region[0x0a] & 7) == 1)
-	{
-		size = *(unsigned short *)(pool + 0x2c);
-		end = *(char **)(region + 0x10);
-	}
-	else
-	{
-		size = *(unsigned short *)(region + 0x20) << 2;
-		end = *(char **)(region + 0x14);
-	}
+	unsigned short kind = *(unsigned short *)(region + 0x0a) & 7;
+	unsigned short length = kind == 1 ? *(unsigned short *)(pool + 0x2c) : *(unsigned short *)(region + 0x20) << 2;
+	char *end = kind == 1 ? *(char **)(region + 0x10) : *(char **)(region + 0x14);
+	int size = length;
 	char *entry = *(char **)(region + 0x0c);
 	char *first = region + 0x28;
-	char *last = end - size;
+	char *last = end - length;
 	unsigned short bytes = (unsigned short)(end - first);
-	unsigned short count = bytes / size;
-	if (bytes % size)
+	unsigned short count = bytes / length;
+	if (bytes % length)
 		return -1;
 	while (entry)
 	{
@@ -720,8 +731,7 @@ int __stdcall fn_00731d40(char *pool)
 					int spins = 50;
 					while (!g_00c7fe7c)
 					{
-						void **busy = (void **)(pool + 0xc0);
-						if (*busy && poolTakeToken(busy))
+						if (*(void **)(pool + 0xc0) && poolTakeToken((void **)(pool + 0xc0)))
 							break;
 						if (!spins--)
 						{
@@ -859,11 +869,9 @@ int __fastcall fn_00731fa0(char *pool)
 int __fastcall fn_00731fe0(char *pool)
 {
 	int count = 0;
-	char **bin = (char **)(pool + 0x1fc);
-	for (unsigned int i = 0; i < 251; ++i, ++bin)
+	for (unsigned int i = 0; i < 251; ++i)
 	{
-		char *first = *bin;
-		char *page = first;
+		char *page = ((char **)(pool + 0x1fc))[i];
 		if (!page)
 			continue;
 		do
@@ -873,17 +881,16 @@ int __fastcall fn_00731fe0(char *pool)
 				return 0;
 			page = *(char **)(page + 0x1c);
 			++count;
-		} while (page != first);
+		} while (page != ((char **)(pool + 0x1fc))[i]);
 	}
-	char *first = *(char **)(pool + 0x14);
-	char *page = first;
+	char *page = *(char **)(pool + 0x14);
 	if (page)
 	{
 		do
 		{
 			page = *(char **)(page + 8);
 			--count;
-		} while (page != first);
+		} while (page != *(char **)(pool + 0x14));
 	}
 	return count == 0;
 }

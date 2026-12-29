@@ -165,16 +165,16 @@ public:
 };
 
 #include "unsorted/fn_006eaa00_object.h"
+#include "unsorted/WONAPI__BigInteger.h"
 
+int fn_006eaa00( const fn_006eaa00_object* number );
 
-
-
-
-
-
-
-
-
+// The number of bytes that hold the bits in use.
+// FUNCTION: STARFLEETOP 0x006ea9e0
+int WONAPI::BigInteger::fn_006ea9e0() const
+{
+	return ( fn_006eaa00( (const fn_006eaa00_object*)this ) + 7 ) / 8;
+}
 
 // The number of bits in use.
 // FUNCTION: STARFLEETOP 0x006eaa00

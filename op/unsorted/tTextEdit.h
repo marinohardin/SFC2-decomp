@@ -20,7 +20,9 @@ public:
 	virtual void vfunction37( tAsset *asset );	// 0x00697230
 	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x00697b70: handles the keys (type 8)
 	virtual void vfunction44( tPoint pt );	// 0x00697cb0
+	virtual void vfunction45( tPoint pt );	// 0x00697d80
 	virtual void vfunction46( tPoint pt );	// 0x00697da0
+	virtual void *vfunction23();	// 0x00698540: the text
 	virtual void vfunction8( const tRect *area );	// 0x00697fd0: draws
 	virtual void vfunction1( long param_1 );	// 0x00697560, the tVisNotifiee part's
 
@@ -28,6 +30,9 @@ public:
 	int fn_00697380();
 	void fn_00697400( int value );
 	void fn_006973e0();	// HYPOTHESIS: the set step's caller; its name is not known
+	// HYPOTHESIS: 0x00698550 is tVisObject's slot 24 (the symbol table lists it from the vftable);
+	// it sets the text.
+	virtual void vfunction24( const tString &s );
 
 	// HYPOTHESIS: the width of the first count characters of the text, in its font.
 	int fn_00697470( unsigned short count );

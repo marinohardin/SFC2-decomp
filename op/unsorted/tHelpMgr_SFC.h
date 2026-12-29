@@ -17,6 +17,7 @@
 class tHelpMgr_SFC : public tHelpMgr_Base
 {
 public:
+	tHelpMgr_SFC();											// 0x004c4ce6
 	virtual ~tHelpMgr_SFC();								// 0x004c4d90
 	virtual unsigned char fn_004c4fbb( void );				// slot 1
 	virtual void fn_004c500b( void );						// slot 2

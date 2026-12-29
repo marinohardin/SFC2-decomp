@@ -3,11 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
-#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: these members of basic_string are called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
+#include "unsorted/fn_0041a2f0_ostream.h"
 #include <string>
 
 // MATCH-ONLY: the library's constructor from text, with the call of _Tidy( false ) that 0x006d1ad0 keeps
@@ -27,6 +28,7 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e7f40_object.h"
 #include "unsorted/fn_006cf2d0_object.h"
+#include "unsorted/tAsset.h"
 
 // Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
 // functions and is called on an operation's socket), and so are the three that 0x006d1ad0 calls;
@@ -63,6 +65,8 @@ public:
 	virtual void fn_vfunction1( int flag );
 	virtual void fn_vfunction2();
 	virtual void fn_vfunction3( fn_006e0520_owner* op );
+	virtual void fn_vfunction4( fn_006e0520_owner* op );	// HYPOTHESIS: the parameter's type
+	virtual void fn_vfunction5( unsigned long milliseconds );
 
 	long field_04;
 	long field_08;
@@ -88,6 +92,79 @@ void fn_006d12d0( bool start, fn_006d1450_object* object )
 	}
 }
 
+#include "Common/Log/LogStream.h"
+
+// The call stack recorded with the last exception (Common/FunctionWrapper.cpp).
+namespace nFunctionWrapper
+{
+	std::string GetExceptionCallstack();
+}
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Clear)();	// MATCH-ONLY: the SDK's empty nFunctionWrapper::ClearExceptionCallstack, folded with LogThreadEvent (0x006c9980)
+
+// MATCH-ONLY: the string inserter as the original's library writes it (the out-of-line copy is
+// 0x00404e8a), inlined below; as in Common/Thread/Thread.cpp.
+inline std::ostream& operator<<( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->sputc( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
+
+// MATCH-ONLY: the library's string with its destructor written out, which 0x006d1310 expands; 0x006d1ad0
+// calls _Tidy instead, and with its body in sight VC6 emits a copy of it (0x005da20a is built for size).
+class fn_006d1310_text
+{
+public:
+	// MATCH-ONLY: the function that returns the string takes its address by hand; as its own return type
+	// VC6 copies this class.
+	typedef void (*iCallstack)( fn_006d1310_text* );
+	fn_006d1310_text( iCallstack callstack ) { callstack( this ); }
+	~fn_006d1310_text()
+	{
+		if( m_ptr == 0 )
+			;
+		else if( refcnt( m_ptr ) == 0 || refcnt( m_ptr ) == iFrozen )
+			::operator delete( m_ptr - 1 );
+		else
+			--refcnt( m_ptr );
+		m_ptr = 0, m_len = 0, m_res = 0;
+	}
+	const std::string& get() const { return *reinterpret_cast< const std::string* >( this ); }
+
+private:
+	enum { iFrozen = 0 };	// the library's _FROZEN (<xstring>)
+	static unsigned char& refcnt( const char* p ) { return ( (unsigned char*)p )[ -1 ]; }
+
+	char m_allocator;
+	char* m_ptr;
+	unsigned int m_len;
+	unsigned int m_res;
+};
+
+// The thread's entry: runs the object; an exception that leaves it is logged and ends the process.
+// FUNCTION: STARFLEETOP 0x006d1310
+void fn_006d1310( void* param )
+{
+	fn_006d1450_object* object = static_cast< fn_006d1450_object* >( param );
+	object->field_10 = ::GetCurrentThreadId();
+	try
+	{
+		object->fn_vfunction0();
+	}
+	catch( ... )
+	{
+		nLog::error << "WONAPI::ThreadFunc unhandled exception, closing down" << nLog::report;
+		const fn_006d1310_text callStack( (fn_006d1310_text::iCallstack)nFunctionWrapper::GetExceptionCallstack );
+		::operator<<( nLog::error, callStack.get() ) << nLog::report;
+		( (fn_006c9980_Clear)LogThreadEvent )();
+		HANDLE process = ::GetCurrentProcess();
+		::TerminateProcess( process, 1 );
+	}
+}
+
 // Stops the current object's thread and ends the object.
 // FUNCTION: STARFLEETOP 0x006d1450
 void fn_006d1450()
@@ -104,6 +181,12 @@ void fn_006d1450()
 	object->fn_vfunction1( 1 );
 }
 
+// FUNCTION: STARFLEETOP 0x006d14a0
+void fn_006d14a0( unsigned long milliseconds )
+{
+	g_00c7ed84->fn_vfunction5( milliseconds );
+}
+
 // FUNCTION: STARFLEETOP 0x006d14c0
 void fn_006d14c0( fn_006e0520_owner* op )
 {
@@ -111,6 +194,13 @@ void fn_006d14c0( fn_006e0520_owner* op )
 		g_00c7ed84->fn_vfunction3( op );
 	else
 		op->fn_006e0520();
+}
+
+// FUNCTION: STARFLEETOP 0x006d14e0
+void fn_006d14e0( fn_006e0520_owner* op )
+{
+	if( g_00c7ed84 )
+		g_00c7ed84->fn_vfunction4( op );
 }
 
 // HYPOTHESIS: an operation derived from the class of 0x006e0520, with two more slots and a flag.
@@ -219,95 +309,95 @@ void fn_006d1700_tree::fn_006d1700()
 	destroy();
 }
 
-// HYPOTHESIS: a member that makes and deletes its critical section.
-class fn_006d1ad0_section
-{
-public:
-	fn_006d1ad0_section() { ::InitializeCriticalSection( &m_section ); }
-	~fn_006d1ad0_section() { ::DeleteCriticalSection( &m_section ); }
+// The socket threads are in unsorted/WONAPI__SocketThreadEx.h; empty lines keep the line numbers.
+#include "unsorted/WONAPI__SocketThreadEx.h"
 
-	CRITICAL_SECTION m_section;
-};
 
-// Names from the exe's RTTI; 0x006d1ad0 stores both vftables. HYPOTHESIS: the members.
-namespace WONAPI { class SocketThread : public WONAPI::Thread
-	{
-	public:
-		SocketThread() {}
-		virtual ~SocketThread();	// 0x006d1f80 deletes through it
 
-		fn_006d1ad0_section field_18;
-	};
-}
 
-// HYPOTHESIS: a 0x14-byte value with the constructor 0x006d1e90 and the destructor 0x006d1eb0.
-class fn_006d1e90_object
-{
-public:
-	fn_006d1e90_object();
-	~fn_006d1e90_object();
 
-	char m_00[ 0x14 ];
-};
 
-// HYPOTHESIS: an array that grows; its constructor is 0x006d1e50, its destructor 0x006d2a20.
-template< class T > class fn_006d1e50_array
-{
-public:
-	fn_006d1e50_array();
-	~fn_006d1e50_array();
 
-	void reserve( int capacity )
-	{
-		if( capacity > m_capacity )
-		{
-			T* old = m_data;
-			T* data = new T[ capacity ];
-			m_data = data;
-			if( m_count )
-				memcpy( data, old, m_count * sizeof( T ) );
-			delete[] old;
-			m_capacity = capacity;
-		}
-	}
-	void add( T value )
-	{
-		if( m_count == m_capacity )
-			reserve( m_capacity * 2 < 0x20 ? 0x20 : m_capacity * 2 );
-		m_data[ m_count ] = value;
-		m_count++;
-	}
 
-	T* m_data;
-	unsigned int m_count;
-	int m_capacity;
-};
 
-// HYPOTHESIS: as the array above, with the destructor 0x006d1e60.
-class fn_006d1e60_array
-{
-public:
-	fn_006d1e60_array();
-	~fn_006d1e60_array();
 
-	void* m_data;
-	unsigned int m_count;
-	int m_capacity;
-};
 
-namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
-	{
-	public:
-		SocketThreadEx();
-		virtual ~SocketThreadEx();	// 0x006d1fa0
 
-		fn_006d1e90_object field_30[ 3 ];
-		fn_006d1e50_array< unsigned int > field_6c[ 3 ];
-		fn_006d1e50_array< void* > field_90[ 3 ];
-		WONAPI::SmartPtr< WONAPI::AsyncSocket > field_b4;
-		fn_006d1e60_array field_b8[ 3 ];
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Opens a socket connected to itself, the first one the thread waits for.
 // HYPOTHESIS: not exact: every byte agrees, but the symbol table names the arrays' constructor
@@ -332,4 +422,10 @@ WONAPI::SocketThreadEx::SocketThreadEx()
 WONAPI::Thread::Thread()
 {
 	m_stopped = true;
+}
+
+// Slot 2 of tAsset's vftable: nothing to assign. The linker shares this body.
+// FUNCTION: STARFLEETOP 0x006d1e40
+void tAsset::vfunction3( const c_00678500& x )
+{
 }

@@ -1,0 +1,18 @@
+//	unsorted/fn_005bc324_set.h
+//
+//	The functions of this class are in unsorted/fn_005BC000.cpp.
+
+#if !defined( fn_005bc324_set_h )
+#define fn_005bc324_set_h
+
+#include "unsorted/fn_005bc324_tree.h"
+
+// HYPOTHESIS: a set holding that tree at +0; this is its insert(_X).
+struct fn_005bc324_set
+{
+	fn_005bc324_tree _Tr;
+
+	fn_005bc324_tree::_Pairib FUN_005bc324(const int &_X);
+};
+
+#endif

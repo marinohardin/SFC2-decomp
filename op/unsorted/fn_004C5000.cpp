@@ -5,6 +5,7 @@
 
 #include "unsorted/tHelpWinMgr_SFC.h"
 #include "unsorted/tHtmlParser.h"
+#include "unsorted/tMapDisplay__tMapFrame.h"
 
 fn_0068d830_Item *fn_006903f0( fn_0068ff60_Root *root );
 
@@ -26,10 +27,7 @@ void fn_004c560c_owner::fn_004c560c()
 	m_c = 0;
 }
 
-// HYPOTHESIS: the browser is the root the parser takes; both keep the text at +0x68. Not exact:
-// the original sign-extends the four values for tObjBase's slot 9, which is declared with short
-// parameters. With int ones there, and the four shorts written as "tRect area( *rect );
-// area.bottom = area.top + item->fn_0068ed20();" and area's members passed, it is exact.
+// HYPOTHESIS: the browser is the root the parser takes; both keep the text at +0x68.
 // FUNCTION: STARFLEETOP 0x004c5615
 bool tHelpWinMgr_SFC::tMyBrowser::fn_004c5615( int param_1, const tRect *rect )
 {
@@ -46,11 +44,11 @@ bool tHelpWinMgr_SFC::tMyBrowser::fn_004c5615( int param_1, const tRect *rect )
 	if ( item )
 	{
 		field_90 = item;
-		short left = rect->left;
-		short top = rect->top;
-		short right = rect->right;
-		short bottom = top + item->fn_0068ed20();
-		vfunction9( left, top, right, bottom );
+		tRect area( *rect );
+		area.bottom = area.top + item->fn_0068ed20();
+
+
+		vfunction9( area.left, area.top, area.right, area.bottom );
 		return true;
 	}
 	return false;

@@ -246,7 +246,12 @@ public:
 	virtual float vfunction1(); virtual void vfunction2();
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
-	virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11();
+	virtual void vfunction9(); virtual void vfunction10();
+#ifdef TENTITYSHIP_MESSAGE_MEMBERS	// MATCH-ONLY: set by the unit of 0x00418430 alone, so the others keep the class they had
+	virtual void vfunction11(int param_1);	// HYPOTHESIS: takes the entity ID of a deep scan
+#else
+	virtual void vfunction11();
+#endif
 	virtual void vfunction12(); virtual void vfunction13(); virtual void vfunction14();
 	virtual void vfunction15();
 	// HYPOTHESIS: a test; 0x00416a0e acts on its result.
@@ -389,6 +394,8 @@ public:
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
 	void fn_00428b63();
+	// 0x004288d1 calls it on itself for a tAngle; it does not read the object.
+	int fn_004290da(short param_1);
 	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
 	int fn_00428bda(int aID, int aTargetID);
 	// HYPOTHESIS: the same kind for a direction; 0x0051bccb hands the result to 0x0051a0b1.
@@ -521,7 +528,7 @@ public:
 	// HYPOTHESIS: returns aPoint (the original leaves it in eax on both paths).
 	tPoint3 *fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
-	void fn_00415628(int param_1, int param_2);
+	void fn_00415628(short param_1, int param_2);
 	void fn_0041563f(int param_1);
 	void fn_00415652(int param_1);
 	int fn_00415672(int param_1);
@@ -542,6 +549,20 @@ public:
 	// HYPOTHESIS: a member of this class: it lies among this class's functions and reads the
 	// entity's ID and position. It beams a mine out to the point; the last argument is not read.
 	void fn_004182dd(int aType, tID aMineID, tPoint3 aPoint, int param_4);
+#ifdef TENTITYSHIP_MESSAGE_MEMBERS	// MATCH-ONLY: as above
+	// HYPOTHESIS: a member of this class, by the call in 0x00418430, which hands it the five
+	// members of a kTransportMen message.
+	void fn_00417ee8(int param_1, int param_2, int param_3, int param_4, int param_5);
+	// HYPOTHESIS: inline writers of seven floats: 0x00418430 copies each through the FPU, the way
+	// an inline function's float argument is copied. The original names are not known.
+	void fn_inline_8a0(float aValue) { field_8a0 = aValue; }
+	void fn_inline_8a4(float aValue) { field_8a4 = aValue; }
+	void fn_inline_8a8(float aValue) { field_8a8 = aValue; }
+	void fn_inline_8ac(float aValue) { field_8ac = aValue; }
+	void fn_inline_8b0(float aValue) { field_8b0 = aValue; }
+	void fn_inline_8b4(float aValue) { field_8b4 = aValue; }
+	void fn_inline_8b8(float aValue) { field_8b8 = aValue; }
+#endif
 	// HYPOTHESIS: returns fID; the symbol table's class for the address is only one of those whose
 	// vftables hold it.
 	tID fn_00754a9b();

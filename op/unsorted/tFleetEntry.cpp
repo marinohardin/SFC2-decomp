@@ -398,7 +398,7 @@ tString fn_004c24cf(tObject_0042496f *pFleet);
 
 bool fn_0046a9f3();
 // HYPOTHESIS: cdecl, two strings and a zero, as called by 0x0048c36d.
-void fn_004d3564(const char *psz1, const char *psz2, int n);
+long fn_004d3564(const char *psz1, const char *psz2, int n);
 
 
 #include "unsorted/tGenericRect.h"

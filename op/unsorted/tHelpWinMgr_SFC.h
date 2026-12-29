@@ -30,7 +30,7 @@ public:
     public:
         // No destructor is declared: 0x004c578b is the compiler's, a bare jump to tBrowser's.
         // 0x004c56b9: hands the four values on to tObjBase's slot 9 (0x0067cc70).
-        virtual void vfunction9( short left, short top, short right, short bottom );
+        virtual void vfunction9( int left, int top, int right, int bottom );
         // HYPOTHESIS: 0x004c5615 (two arguments); tFrame's 0x004c5af7 calls it on its browser
         // with its first argument and a rectangle 300 wide. The first argument is the page's
         // text, used as a const char *; true when the text gave a page.
@@ -50,13 +50,13 @@ public:
         virtual void vfunction8( const tRect *area );	// 0x004c57d4
         virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x004c5b33
         virtual tRect vfunction34( tRect r );	// 0x004c59f9
-        // HYPOTHESIS: 0x004c5ad6 hands the rectangle's four corners to slot 9 (+0x20), which
-        // tObjBase declares with short arguments; the pushes are movsx of each word.
+        // HYPOTHESIS: 0x004c5ad6 hands the rectangle's four corners to slot 9 (+0x20), each
+        // widened to an int.
         void fn_004c5ad6( const tRect *rect );
         // HYPOTHESIS: 0x004c5af7 (three arguments): builds a rectangle from the second and
         // third (left = second - 150, 300 wide) and calls the browser's fn_004c5615 with the
         // first and the rectangle.
-        void fn_004c5af7( int param_1, int param_2, int param_3 );
+        bool fn_004c5af7( int param_1, int param_2, int param_3 );
 
         tMyBrowser *field_60;
         tHelpWinMgr_SFC *field_64;
@@ -70,7 +70,7 @@ public:
     virtual void fn_004c533a();
     virtual void fn_0054f395();
     virtual void fn_004c5366();
-    virtual void fn_004c54b5();
+    virtual bool fn_004c54b5( const tString &text, int x, int y );
     virtual void fn_004c55d9();
 
     // 0x004c5328 stores the result of tBasicFile::mNewBasicFile here.

@@ -5,6 +5,8 @@
 #if !defined( nAsyncMapProcedures__tRandomNews_h )
 #define nAsyncMapProcedures__tRandomNews_h
 
+#include <string>
+
 #include "Switch/AsyncProcedure.h"
 
 class tMapRelayS;
@@ -22,8 +24,9 @@ namespace nAsyncMapProcedures { class tRandomNews : public nSwitch::tAsyncProced
 		// The callback the constructor registers.
 		void fn_005b286e( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: taken to be this class's: its page neighbour is the callback above, and
-		// both read the object at +0x48. The return type is a guess from the hidden pointer.
-		tHexPoint fn_005b2d2c();
+		// both read the object at +0x48. The first returns a string: 0x005b286e copies its result
+		// with the string's copy constructor and destroys it as a string.
+		std::string fn_005b2d2c();
 		tHexPoint fn_005b2d56();
 
 	protected:

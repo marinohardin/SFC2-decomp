@@ -60,6 +60,17 @@ int tSysMemSurf::mRelease()
 	return --field_04;
 }
 
+// FUNCTION: STARFLEETOP 0x006a2b00
+unsigned char tSysMemSurf::mUnlock()
+{
+	if (!field_54) {
+		return 0;
+	}
+
+	field_54--;
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x006a2b20
 unsigned char tSysMemSurf::mSetSurfaceDesc(const tGLPixFmt& format, unsigned int width, unsigned int height, long pitch, void* bits, const tGLRgbQuad* palette, unsigned int count)
 {

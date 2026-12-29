@@ -126,6 +126,11 @@ namespace WONAPI { class fn_006dc760_object
 // function when only the member is specialized. 0x006df3b0 calls it for the first of its two pointers
 // and expands the template's own for the second.
 namespace WONAPI { class SendMsgOp; }
+#endif
+
+// MATCH-ONLY: WONAPI_SENDMSGOP_INLINE_POINTER is set by unsorted/fn_006DA000.cpp alone: 0x006daf10
+// expands the constructor for both pointers.
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || ( defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) && !defined( WONAPI_SENDMSGOP_INLINE_POINTER ) )
 namespace WONAPI { template<> class SmartPtr< SendMsgOp >
 	{
 	public:
@@ -208,6 +213,20 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 		// HYPOTHESIS: 0x006cff90 sets the operation's socket itself.
 		friend class QueueSocket;
 #endif
+#ifdef WONAPI_CONNECTOP_INLINE_SOCKETOP
+		// MATCH-ONLY: the body of 0x005d7fc3 as an overload, for a unit that expands it in ConnectOp's
+		// constructor and calls it in SendBytesOp's.
+		SocketOp( fn_0046de63_Object* socket ) :
+			field_3c( false ),
+			field_4c( socket )
+		{
+			for( int i = 0; i < 3; i++ )
+			{
+				field_50[ i ] = false;
+				field_40[ i ] = -1;
+			}
+		}
+#endif
 		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
 		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
@@ -247,7 +266,11 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 	{
 	public:
 		ConnectOp( const fn_006cf290_object& address, long param_2 ) :
+#ifdef WONAPI_CONNECTOP_INLINE_SOCKETOP
+			SocketOp( reinterpret_cast< fn_0046de63_Object* >( param_2 ) ),
+#else
 			SocketOp( param_2 ),
+#endif
 			field_54( address )
 		{
 			field_50[ 1 ] = true;
@@ -271,11 +294,20 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 	};
 }
 
+#ifdef WONAPI_VFTABLES_BY_ADDRESS
+// MATCH-ONLY: the vftables of SendBytesOp and RecvMsgOp by address, stored by the constructors' own
+// statements: a unit that expands these constructors otherwise emits the vftables, and with them a
+// speed-built copy of the claimed deleting destructors 0x005d82d1 and 0x005d7c44.
+extern const void* const g_007b4b80[];
+extern const void* const g_007b4b04[];
+namespace WONAPI { class __declspec( novtable ) SendBytesOp; class __declspec( novtable ) RecvMsgOp; }
+#endif
+
 namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		SendBytesOp( fn_0046de63_object* data, long param_2 );	// 0x005d825f
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendBytesOp();	// 0x005d82ed
 #endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
@@ -307,6 +339,21 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 #endif
 	};
 }
+
+#ifdef WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR
+// MATCH-ONLY: 0x006e65a0 expands the constructor 0x005d825f, with the counted pointer's; only the
+// unit that sets the switch sees this body.
+inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
+	SocketOp( param_2 ),
+	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
+	field_60( reinterpret_cast< fn_0046de63_Object* >( data ) )
+{
+#ifdef WONAPI_VFTABLES_BY_ADDRESS
+	*reinterpret_cast< const void* const** >( this ) = g_007b4b80;
+#endif
+	field_50[ 1 ] = true;
+}
+#endif
 
 namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 	{
@@ -341,6 +388,9 @@ inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 
 	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
 	field_60( reinterpret_cast< SendMsgOp* >( data ) )
 {
+#ifdef WONAPI_VFTABLES_BY_ADDRESS
+	*reinterpret_cast< const void* const** >( this ) = g_007b4b80;
+#endif
 	field_50[ 1 ] = true;
 }
 
@@ -385,7 +435,12 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 	{
 	public:
-		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 ) {}
+		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 )
+		{
+#ifdef WONAPI_VFTABLES_BY_ADDRESS
+			*reinterpret_cast< const void* const** >( this ) = g_007b4b04;
+#endif
+		}
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~RecvMsgOp();	// 0x005d7c60
 #endif

@@ -21,6 +21,8 @@ public:
 	unsigned long fn_006e19d0();
 #ifdef fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: more declarations swap two register loads in 0x005d6617
 	void fn_006e16e0(const void* data, long size);
+	void fn_006e1d10();	// HYPOTHESIS: sets the position to 0
+	int fn_006e19a0();
 	// HYPOTHESIS: the parameter and return types of these six; a number of 1, 2 or 4 bytes is read
 	// as a length before the two kinds of text and before a block of bytes.
 	long fn_006e19e0(unsigned char width);

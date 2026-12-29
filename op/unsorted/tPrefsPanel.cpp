@@ -14,7 +14,7 @@
 
 long fn_004d338b( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
-void fn_004d3416( long arg1 );
+long fn_004d3416( long arg1 );
 void __cdecl fn_004aba3c( char value );
 void __cdecl fn_004aba46();
 
@@ -63,8 +63,8 @@ tPrefsPanel::tPrefsPanel( int param_1 )
 }
 
 // Handles a click on one of the panel's controls; the argument points at the control's id.
-// HYPOTHESIS: fn_004d3416 returns the control's new state; its claimed declaration says void.
-// MATCH-ONLY: the call goes through a cast until that declaration is corrected.
+// fn_004d3416 returns the control's new state.
+
 // FUNCTION: STARFLEETOP 0x0048ca35
 void tPrefsPanel::vfunction3( int *param_1 )
 {
@@ -92,7 +92,7 @@ void tPrefsPanel::vfunction3( int *param_1 )
 		{
 			int state = fn_004d338b( 0x1011f );
 			if( ( state == 0 && !g_009252b4->fn_00508f68() ) || ( state == 1 && g_009252b4->fn_00508f68() ) )
-				state = ( (long (*)( long )) fn_004d3416 )( 0x1011f );
+				state = fn_004d3416( 0x1011f );
 			// The original leaves the text unset for any other state.
 			const char *text;
 			switch( state )

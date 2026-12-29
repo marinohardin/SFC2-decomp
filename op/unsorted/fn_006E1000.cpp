@@ -11,7 +11,8 @@
 extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
 
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow is called, never emitted here
+#define XSTRING_GROW_EXPANDED
 #include <xstring>
 
 // The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp.
@@ -25,6 +26,61 @@ namespace std
 // those the other units make.
 template<> __declspec(selectany) const string::size_type string::npos = (string::size_type)-1;
 template<> __declspec(selectany) const wstring::size_type wstring::npos = (wstring::size_type)-1;
+
+// MATCH-ONLY: the header's _Grow for char, which the original expands in 0x006e1a20 and calls
+// (0x00403dae) everywhere else, and the header's append with it.
+template<> inline bool string::_Grow_expanded( size_type _N, bool _Trim )
+{
+	if ( max_size() < _N )
+		_Xlen();
+	if ( _Trim )
+		_Len = 0;
+	else if ( _N < _Len )
+		_Len = _N;
+	if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+		if ( _N == 0 )
+		{
+			_Tidy( true );
+			return ( false );
+		}
+		else
+		{
+			_Copy( _N );
+			return ( true );
+		}
+	if ( _N == 0 )
+	{
+		if ( _Trim )
+			_Tidy( true );
+		else if ( _Ptr != 0 )
+			_Eos( 0 );
+		return ( false );
+	}
+	else
+	{
+		if ( _Trim && ( _MIN_SIZE < _Res || _Res < _N ) )
+		{
+			_Tidy( true );
+			_Copy( _N );
+		}
+		else if ( !_Trim && _Res < _N )
+			_Copy( _N );
+		return ( true );
+	}
+}
+
+template<> inline string& string::append( const char* _S, size_type _M )
+{
+	if ( npos - _Len <= _M )
+		_Xlen();
+	size_type _N;
+	if ( 0 < _M && _Grow_expanded( _N = _Len + _M, false ) )
+	{
+		char_traits< char >::copy( _Ptr + _Len, _S, _M );
+		_Eos( _N );
+	}
+	return ( *this );
+}
 }
 
 #include <windows.h>
@@ -35,6 +91,7 @@ template<> __declspec(selectany) const wstring::size_type wstring::npos = (wstri
 #include "unsorted/fn_006e3730_object.h"
 #include "unsorted/fn_00424ea9_map.h"
 #include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/tObject_006e3c80.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e1db0_object.h"
@@ -47,36 +104,48 @@ public:
 		: mPtr(object ? (::InterlockedIncrement(&object->mRefCount), object) : 0) {}
 	~fn_006e1160_ref()
 	{
-		fn_006e0520_owner* object = mPtr;
-		if (object && ::InterlockedDecrement(&object->mRefCount) <= 0)
-			delete object;
+		if (mPtr)
+			fn_release(mPtr);
 	}
+	fn_006e0520_owner* operator->() const { return mPtr; }
 
 	fn_006e0520_owner* mPtr;
+
+private:
+	static void fn_release(fn_006e0520_owner* object)
+	{
+		if (::InterlockedDecrement(&object->mRefCount) <= 0)
+			delete object;
+	}
 };
+
+// The timers' it++, with the increment (0x0052e144) out of line.
+inline fn_00424ea9_map::iterator fn_006e1160_next(fn_0060ac82_tree::iterator& it)
+{
+	fn_00424ea9_map::iterator old = (fn_00424ea9_map::iterator&)it;
+	((fn_0052e144_Iterator&)it).fn_0052e144();
+	return old;
+}
 
 // Takes one entry out of both trees and frees it, as 0x006e36a0 does.
 // MATCH-ONLY: the shared members by the names they are claimed with.
 inline fn_0060ac82_tree::iterator fn_006e1280_table::fn_erase(fn_0060ac82_tree::iterator where)
 {
 	tObject_006dbc40* entry = (*where).second;
-	fn_0060ac82_tree::iterator old = where;
-	((fn_0052e144_Iterator&)where).fn_0052e144();
-	((fn_00424ea9_map*)&mTimers)->fn_0060ac82((fn_00424ea9_map::iterator&)old);
+	((fn_00424ea9_map*)&mTimers)->fn_0060ac82(fn_006e1160_next(where));
 	((tObject_006e3c80*)&m14)->FUN_006e3c80(entry->m04);
 	((fn_006e3730_object*)entry)->fn_006e3730(1);
 	return where;
 }
 
 // Drops the entry of one operation; false when there is none.
-// MATCH-ONLY: the two trees share the body of find.
+// MATCH-ONLY: the find the trees share, by the name it is claimed with.
 inline bool fn_006e1280_table::fn_remove(const fn_006e1160_ref& object)
 {
-	fn_0060ac82_tree::iterator found = ((fn_0060ac82_tree*)&m14)->FUN_006d3a60((const unsigned long&)object);
-	fn_005d9441_tree::iterator& place = (fn_005d9441_tree::iterator&)found;
-	if (place._Ptr == m14._Head)
+	fn_006d3290_tree::iterator found = ((fn_006d3290_tree*)&m14)->fn_006d3a60((const unsigned long&)object);
+	if (found == ((fn_006d3290_tree*)&m14)->end())
 		return false;
-	fn_erase((*place).second);
+	fn_erase((*(fn_005d9441_tree::iterator&)found).second);
 	return true;
 }
 
@@ -91,16 +160,48 @@ public:
 };
 
 // Drops the operation a1; false when it is not in the table.
-// HYPOTHESIS: not exact in the registers (esi and edi change places), one stack slot (the original
-// does not share the erased iterator's with the two results) and the null test of the delete, which
-// the original keeps. With the release as a function of its own that test is there, but the result
-// goes to bl and the lock's pointer to the stack.
 // FUNCTION: STARFLEETOP 0x006e1160
 bool fn_006e1160_object::fn_006e1160(int a1)
 {
 	fn_006e0530_lock lock(&mSection);
-	fn_006e1160_ref object(reinterpret_cast<fn_006e0520_owner*>(a1));
-	return m18.fn_remove(object);
+	return m18.fn_remove(fn_006e1160_ref(reinterpret_cast<fn_006e0520_owner*>(a1)));
+}
+
+// The _Min (0x006d4050) the original shares between its trees, defined in unsorted/fn_006D4000.cpp.
+char **fn_006d4050(char **node);
+
+// The timers' it++ again, with the increment expanded and its _Min out of line.
+inline fn_0060ac82_tree::iterator fn_006e1280_next(fn_0060ac82_tree::iterator& it)
+{
+	fn_0060ac82_tree::iterator old = it;
+	if (!it._Ptr->_Right->_Isnil)
+		it._Ptr = (fn_0060ac82_tree::node*)fn_006d4050((char**)it._Ptr->_Right);
+	else
+	{
+		fn_0060ac82_tree::node* _P;
+		while (it._Ptr == (_P = it._Ptr->_Parent)->_Right)
+			it._Ptr = _P;
+		if (it._Ptr->_Right != _P)
+			it._Ptr = _P;
+	}
+	return old;
+}
+
+// Takes every operation out of the table and calls its 0x006e0520.
+// MATCH-ONLY: the table through the class that declares it as a member: with a reference to the raw
+// words VC6 works out its address before the loop's first test.
+// FUNCTION: STARFLEETOP 0x006e1280
+void fn_006e1280_owner::fn_006e1280()
+{
+	fn_006e0530_lock lock(&mSection);
+	fn_0060ac82_tree::iterator it = ((fn_006e1160_object*)this)->m18.mTimers.begin();
+	while (it != ((fn_006e1160_object*)this)->m18.mTimers.end())
+	{
+		tObject_006dbc40* entry = (*it).second;
+		fn_006e1160_ref object((fn_006e0520_owner*)entry->m00);
+		((fn_006e1160_object*)this)->m18.fn_erase(fn_006e1280_next(it));
+		object->fn_006e0520();
+	}
 }
 
 // HYPOTHESIS: an asynchronous operation (state at +0x30, 0x186a0 while it runs) with a fourth
@@ -239,16 +340,16 @@ WONAPI::fn_006e16c0_object::fn_006e16c0_object( const void* data, long size )
 	reinterpret_cast<fn_006e19b0_object*>(this)->fn_006e16e0(data, size);
 }
 
-// Thrown when a read passes the end of the data. Name and base from the exe's RTTI.
-// HYPOTHESIS: the member's name.
-namespace WONAPI { class ReadBufferException : public exception
-	{
-	public:
-		ReadBufferException( const std::string& text ) { mText = text; }
-	private:
-		std::string mText;
-	};
-}
+#include "unsorted/WONAPI__ReadBufferException.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the string of the message, one level of expansion deeper: the original calls _Eos
 // (0x00619b70) there, and VC6 expands it when the string is made directly.
@@ -260,6 +361,17 @@ public:
 	{
 	}
 };
+
+// Starts reading a block of bytes.
+// HYPOTHESIS: only the name of the callee differs. 0x006e1d10 zeroes the first dword and the table
+// knows it as the default constructor closure of CryptoPP::member_ptr, which source cannot call.
+// FUNCTION: STARFLEETOP 0x006e16e0
+void fn_006e19b0_object::fn_006e16e0(const void* data, long size)
+{
+	m04 = static_cast<const char*>(data);
+	m08 = size;
+	fn_006e1d10();
+}
 
 // Takes the next bytes of the data and returns where they are.
 // FUNCTION: STARFLEETOP 0x006e1700
@@ -275,6 +387,31 @@ const void* fn_006e19b0_object::fn_006e1700(unsigned long size)
 
 // The compiler's implicit copy constructor, which the throw above names.
 // FUNCTION: STARFLEETOP 0x006e1840 ??0ReadBufferException@WONAPI@@QAE@ABV01@@Z
+
+// Reads a byte as a yes or no.
+// FUNCTION: STARFLEETOP 0x006e19a0
+int fn_006e19b0_object::fn_006e19a0()
+{
+	return fn_006e19b0() != 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e19b0
+unsigned char fn_006e19b0_object::fn_006e19b0()
+{
+	return *static_cast<const unsigned char*>(fn_006e1700(1));
+}
+
+// FUNCTION: STARFLEETOP 0x006e19c0
+short fn_006e19b0_object::fn_006e19c0()
+{
+	return *static_cast<const short*>(fn_006e1700(2));
+}
+
+// FUNCTION: STARFLEETOP 0x006e19d0
+unsigned long fn_006e19b0_object::fn_006e19d0()
+{
+	return *static_cast<const unsigned long*>(fn_006e1700(4));
+}
 
 // Reads a number of one, two or four bytes, with its sign.
 // FUNCTION: STARFLEETOP 0x006e19e0
@@ -293,11 +430,6 @@ long fn_006e19b0_object::fn_006e19e0(unsigned char width)
 }
 
 // Replaces the text by the next length characters of the data.
-// HYPOTHESIS: the original expands _Grow in the append, this build calls it (the switch above the
-// includes; without it the unit emits a copy of 0x00403dae, and the wide form below expands it too).
-// With it expanded two things are left: the original stores the last zero of the erase through
-// [esi+eax], this build through [eax+esi], and it adds the length to the string's, this build the
-// string's to the length.
 // FUNCTION: STARFLEETOP 0x006e1a20
 void fn_006e19b0_object::fn_006e1a20(std::string& text, long length)
 {
@@ -388,11 +520,6 @@ unsigned long fn_006e1db0_object::fn_006e1eb0(const std::string &name, unsigned 
 	return ::RegQueryValueExA(m04, name.c_str(), 0, &type, reinterpret_cast<BYTE*>(m1c), &length) == ERROR_SUCCESS ? type : 0;
 }
 
-// Closes the key and opens the one named by path; create makes it when it does not exist.
-// HYPOTHESIS: the original loads the path's pointer once, before the branch on create; this build
-// loads it in each arm, and from there on the registers of the string's assignment change places.
-// With the option written in the call the load is shared, but the option is then worked out after
-// the path's text. Setting m08 in each arm gives the registers of the erase, with one return less.
 // Opens the key under the root key of the number given.
 // FUNCTION: STARFLEETOP 0x006e1f60
 bool fn_006e1db0_object::fn_006e1f60(int root, const std::string &path, bool create, bool keep)
@@ -400,23 +527,22 @@ bool fn_006e1db0_object::fn_006e1f60(int root, const std::string &path, bool cre
 	return fn_006e1f90(fn_006e1d20(root), path, create, keep);
 }
 
+// Closes the key and opens the one named by path; create makes it when it does not exist.
 // FUNCTION: STARFLEETOP 0x006e1f90
 bool fn_006e1db0_object::fn_006e1f90(HKEY root, const std::string &path, bool create, bool keep)
 {
 	fn_006e1e90();
 	if (path.size() > 0)
 	{
-		LONG status;
 		if (create)
 		{
 			char className[1];	// HYPOTHESIS: passed without a value, as the original does
 			DWORD disposition;
 			DWORD options = keep ? REG_OPTION_NON_VOLATILE : REG_OPTION_VOLATILE;
-			status = ::RegCreateKeyExA(root, path.c_str(), 0, className, options, KEY_ALL_ACCESS, 0, &m04, &disposition);
+			m08 = ::RegCreateKeyExA(root, path.c_str(), 0, className, options, KEY_ALL_ACCESS, 0, &m04, &disposition) == ERROR_SUCCESS;
 		}
 		else
-			status = ::RegOpenKeyExA(root, path.c_str(), 0, KEY_ALL_ACCESS, &m04);
-		m08 = status == ERROR_SUCCESS;
+			m08 = ::RegOpenKeyExA(root, path.c_str(), 0, KEY_ALL_ACCESS, &m04) == ERROR_SUCCESS;
 		if (m08)
 			m0c = path;
 	}

@@ -84,7 +84,7 @@ public:
 	bool fn_005b7c89( tDataFactory* data );
 	bool fn_005b8060( tDataFactory* data );
 	bool fn_005b8351( tDataFactory* data );
-	void fn_005b8538( tDataFactory* data );
+	bool fn_005b8538( tDataFactory* data );
 	void fn_005b89d8( nDatabase::tID id, int32 x, int32 y );
 	void fn_005b8a41( fn_005430ad_owner& character, bool param_2 );
 	// HYPOTHESIS: takes the number 0x005434a3 returns and gives back a point by value.

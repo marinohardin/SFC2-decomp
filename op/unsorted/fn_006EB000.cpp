@@ -43,6 +43,15 @@ void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 // HYPOTHESIS: the last parameter's type; its callers here pass 1.
 void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool sign );
 
+// Sets the number to zero.
+// FUNCTION: STARFLEETOP 0x006eb040
+void fn_006eb040( fn_006eaa00_object* number )
+{
+	number->m_14[0] = 0;
+	number->m_1c = 0;
+	number->m_1a = 0;
+}
+
 // Sets the number to one.
 // FUNCTION: STARFLEETOP 0x006eb060
 void fn_006eb060( fn_006eaa00_object* number )
@@ -103,6 +112,26 @@ int fn_006eb140( unsigned long* to, const unsigned long* a, const unsigned long*
 	return borrow;
 }
 
+// Multiplies two numbers word by word; the result has the words of both.
+// FUNCTION: STARFLEETOP 0x006eb200
+void fn_006eb200( unsigned long* to, const unsigned long* a, const unsigned long* b, int countA, int countB )
+{
+	memset( to, 0, ( countA + countB ) * sizeof( unsigned long ) );
+	for( int i = 0; i < countA; i++ )
+	{
+		unsigned long carry = 0;
+		int k = i;
+		unsigned __int64 factor = a[i];
+		for( int j = 0; j < countB; k++, j++ )
+		{
+			unsigned __int64 value = b[j] * factor + carry + to[k];
+			to[k] = (unsigned long)value;
+			carry = (unsigned long)( value >> 32 );
+		}
+		to[k] = carry;
+	}
+}
+
 // Multiplies `count` words by one word; the result has one word more.
 // FUNCTION: STARFLEETOP 0x006eb2b0
 void fn_006eb2b0( unsigned long* to, const unsigned long* from, unsigned long factor, int count )
@@ -119,18 +148,82 @@ void fn_006eb2b0( unsigned long* to, const unsigned long* from, unsigned long fa
 }
 
 // Compares two numbers' words: 1, -1 or 0. The one with more words is the larger.
-// HYPOTHESIS: where the counts differ the original keeps the result in edx before it returns it.
 // FUNCTION: STARFLEETOP 0x006eb310
 int fn_006eb310( const unsigned long* a, const unsigned long* b, int countA, int countB )
 {
 	if( countA != countB )
-		return ( countA > countB ) * 2 - 1;
+		return countA > countB ? 1 : -1;
 	for( int i = countA - 1; i >= 0; i-- )
 	{
 		if( a[i] != b[i] )
 			return a[i] > b[i] ? 1 : -1;
 	}
 	return 0;
+}
+
+// Multiplies two numbers of `count` words by halves (Karatsuba): three products of half the length
+// instead of four. An odd last word is multiplied separately.
+// FUNCTION: STARFLEETOP 0x006eb380
+void fn_006eb380( unsigned long* to, unsigned long* work, const unsigned long* a, const unsigned long* b, int count, int countA, int countB )
+{
+	if( count <= 16 )
+	{
+		fn_006eb200( to, a, b, count, count );
+		return;
+	}
+	int half = count >> 1;
+	int total = count * 2;
+	const unsigned long* highA = a + half;
+	const unsigned long* highB = b + half;
+	unsigned long* upper = to + half * 2;
+	unsigned long* rest = work + count;
+	if( countB <= half )
+	{
+		memset( to, 0, total * sizeof( unsigned long ) );
+		fn_006eb380( to + half, rest, highA, b, half, half, countB );
+		fn_006eb380( work, rest, a, b, half, half, countB );
+		fn_006eb080( to, to, work, half + count, count );
+	}
+	else
+	{
+		bool negative = false;
+		if( fn_006eb310( highA, a, half, half ) > 0 )
+			fn_006eb140( to, highA, a, half, half );
+		else
+		{
+			fn_006eb140( to, a, highA, half, half );
+			negative = true;
+		}
+		if( fn_006eb310( highB, b, half, half ) > 0 )
+		{
+			fn_006eb140( upper, highB, b, half, half );
+			negative = !negative;
+		}
+		else
+			fn_006eb140( upper, b, highB, half, half );
+		fn_006eb380( work, rest, to, upper, half, half, half );
+		fn_006eb380( to, rest, a, b, half, half, half );
+		fn_006eb380( upper, rest, highA, highB, half, half, half );
+		int used = fn_006eb080( rest, to, upper, half * 2, half * 2 );
+		if( negative )
+			fn_006eb140( rest, rest, work, used, half * 2 );
+		else
+			used = fn_006eb080( rest, rest, work, used, half * 2 );
+		fn_006eb080( to + half, to + half, rest, half + count, used );
+	}
+	if( count & 1 )
+	{
+		if( b[count - 1] != 0 )
+		{
+			fn_006eb2b0( work, a, b[count - 1], count - 1 );
+			fn_006eb080( to + count - 1, to + count - 1, work, count, count );
+		}
+		fn_006eb2b0( rest, b, a[count - 1], count - 1 );
+		fn_006eb080( to + count - 1, to + count - 1, rest, count, count );
+		unsigned __int64 value = a[count - 1] * b[count - 1] + to[total - 2];
+		to[total - 2] = (unsigned long)value;
+		to[total - 1] = (unsigned long)( value >> 32 );
+	}
 }
 
 // Returns how many of the words are in use: the zero words at the top do not count.
@@ -235,9 +328,6 @@ int fn_006eb7a0( const fn_006eaa00_object* a, const fn_006eaa00_object* b )
 }
 
 // Shifts a number left by `shift` bits.
-// HYPOTHESIS: not exact: the original reads m_14 once, before the copy, and still indexes it by `i`
-// in both loops; this build reads it again in each step (with a local pointer it steps the pointer
-// instead) and needs one stack slot more, so its registers differ.
 // FUNCTION: STARFLEETOP 0x006eb7d0
 void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int shift )
 {
@@ -251,12 +341,13 @@ void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int sh
 	int count = from->m_1a;
 	fn_006ead20( to, count + words, true );
 	to->m_1a = count + words;
-	fn_006eabe0( to->m_14 + words, from->m_14, count );
+	unsigned long* data = to->m_14;
+	fn_006eabe0( data + words, from->m_14, count );
 	int i;
 	if( words > 0 )
 	{
 		for( i = words - 1; i >= 0; i-- )
-			to->m_14[i] = 0;
+			data[i] = 0;
 	}
 	if( bits != 0 )
 	{
@@ -264,8 +355,8 @@ void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int sh
 		int used = to->m_1a;
 		for( i = words; i < used; i++ )
 		{
-			unsigned long value = to->m_14[i];
-			to->m_14[i] = ( value << bits ) | carry;
+			unsigned long value = data[i];
+			data[i] = ( value << bits ) | carry;
 			carry = value >> ( 32 - bits );
 		}
 		if( carry != 0 )
@@ -375,9 +466,6 @@ void fn_006ebad0( fn_006eaa00_object* to, const fn_006eaa00_object* left, const 
 }
 
 // The compiler's own copy constructor, for the throw in 0x006ebad0.
-// HYPOTHESIS: not exact in registers only: the original keeps `this` in ebp and reads it back into
-// eax for the vftable, this build uses edi for both. Tried without effect: the constructor written
-// out, inline or not; a destructor of its own; the string's _Grow and _Freeze without their bodies.
 // FUNCTION: STARFLEETOP 0x006ebc80 ??0ArithmeticException@WONAPI@@QAE@ABV01@@Z
 
 // Multiplies two signed numbers through 0x006eb380, which needs working room: `buffer`, or its own

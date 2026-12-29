@@ -84,19 +84,19 @@ fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf* _S)
 {
 }
 
-// HYPOTHESIS: the out-of-line copy of the library's inline std::locale default constructor (the
-// header defines it in the class, so it cannot be redefined); written out as a stand-in class.
-// m0 is the implementation pointer, taken from std::locale::_Init at 0x0074c431; the global at
-// 0x00c8032c is std::locale::_Locimp::_Global.
-// MATCH-ONLY: a template, because the compiler lets a template name those two members, which
-// the library's header keeps to its own classes.
-template<class T>
-class fn_00404184_LocaleT
-{
-public:
-    fn_00404184_LocaleT();
-    std::locale::_Locimp* m0;
-};
+#include "unsorted/fn_00404184_Locale.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the reference-count increment at 0x00402b90, seen here as a no-throw call.
 #define fn_00402b90_NOTHROW
@@ -106,7 +106,7 @@ public:
 
 // FUNCTION: STARFLEETOP 0x00404184
 template<class T>
-fn_00404184_LocaleT<T>::fn_00404184_LocaleT()
+fn_00404184_LocaleT<T>::fn_00404184_LocaleT() throw()
 {
     m0 = std::locale::_Init();
     std::_Lockit lock;

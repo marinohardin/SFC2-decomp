@@ -4,7 +4,7 @@
 #include "unsorted/tWinClock.h"
 #include "Common/Thread/ThreadState.h"
 #include "Common/Exceptions/Validate.h"
-
+template<> void tFunctionCallback<long>::Callback( long result );	// 0x006f6740, unsorted/fn_006F6000.cpp
 // HYPOTHESIS: the SDK defines these destructors inline in its headers; the original inlines
 // all three into ~tHeartbeatTimerData.
 template< typename tnResult >

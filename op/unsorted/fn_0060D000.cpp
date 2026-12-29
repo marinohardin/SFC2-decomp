@@ -114,6 +114,14 @@ void C_0060d066::fn_0060d204()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x0060d21e
+void C_0060d066::fn_0060d21e()
+{
+    fn_0060d234();
+    if (m_00 == true)
+        fn_0060d42f();
+}
+
 C_0060e11e *fn_0060e11e();
 
 // MATCH-ONLY: fn_00967af4_type declares its slot 2 without the argument 0x0060d234 gives it.

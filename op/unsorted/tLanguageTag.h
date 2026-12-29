@@ -7,12 +7,12 @@
 // HYPOTHESIS: only what the pair's symbol and its destructor need.
 #include "Common/SmartPtr.h"
 
-// The count and AddRef are tRefCount's (0x00722050 calls its AddRef).
+// The count, AddRef and Release are tRefCount's (0x00722050 calls its AddRef, the smart pointer's
+// destructor 0x00729470 its Release, 0x00702da0).
 class tLanguageTag : public tRefCount
 {
 public:
     enum eType { eType_0 };
-    void Release();
 };
 
 // MATCH-ONLY: left out where a unit specializes the whole smart pointer (unsorted/fn_0071E990.cpp).

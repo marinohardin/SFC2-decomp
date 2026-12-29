@@ -7,6 +7,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "unsorted/tGLSurfMgr.h"
+
+// The original's body is a plain return, which the linker shares with other empty functions.
+// FUNCTION: STARFLEETOP 0x006c9980
+void tGLSurfMgr::mDone()
+{
+}
+
 extern char g_00c7dffc[];
 extern char g_00c7e0fc[];
 extern const char g_008884a0[];
@@ -286,6 +294,18 @@ void fn_006c9e90( fn_006c9c90_request* request )
 		request->m30 = 12;
 		break;
 	}
+}
+
+// HYPOTHESIS: passes the request's step function to the code at 0x006ca1f0, which calls it with each
+// connection; the request and the connection are the same record under two names.
+struct fn_006ca080_connection;
+void fn_006ca1f0( void (*callback)( fn_006ca080_connection* ) );
+
+// FUNCTION: STARFLEETOP 0x006c9f40
+void fn_006c9f40()
+{
+	// MATCH-ONLY: 0x006c9da0 is claimed with another parameter type and a result.
+	fn_006ca1f0( (void (*)( fn_006ca080_connection* )) fn_006c9da0 );
 }
 
 // HYPOTHESIS: takes a free request from the array and sets it up with its first three buffers.

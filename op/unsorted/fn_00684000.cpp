@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TVISNOTIFIEE_FN_00684900	// MATCH-ONLY: this unit holds the body
 #include <utility>
 #include "Tiger/tstring.h"
 #define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit emits no copy of it
@@ -64,7 +65,13 @@ inline void tNotifiee::fn_004a0384()
 	field_0x4 = 0;
 }
 
-void fn_006739b0( tNotifiee *aNotifiee, const char *aName );
+bool fn_006739b0( tNotifiee *aNotifiee, const char *aName );
+
+// FUNCTION: STARFLEETOP 0x00684900
+void tVisNotifiee::fn_00684900( const char *name )
+{
+	fn_006739b0( this, name );
+}
 
 // FUNCTION: STARFLEETOP 0x00684920
 void tVisNotifiee::fn_00684920( const tString &name )

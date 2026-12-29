@@ -24,6 +24,9 @@ public:
 	}
 	basic_ostream& operator<<( long _X );
 	basic_ostream& operator<<( unsigned long _X );
+#ifdef FN_0041A2F0_OSTREAM_POINTER	// MATCH-ONLY: for the unit that writes an address (0x005ca5da)
+	basic_ostream& operator<<( const void* _X );
+#endif
 	basic_ostream& put( char _X );
 	basic_ostream& flush();
 };

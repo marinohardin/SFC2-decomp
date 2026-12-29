@@ -5,6 +5,11 @@
 
 #include "unsorted/tWinClock.h"
 
+// FUNCTION: STARFLEETOP 0x006fe030
+tWinClock::tWinClock()
+{
+}
+
 // HYPOTHESIS: the destructor adds nothing to the base's, which the original calls directly.
 // FUNCTION: STARFLEETOP 0x006fe040
 void* tWinClock::scalar_deleting_destructor(unsigned char flags)

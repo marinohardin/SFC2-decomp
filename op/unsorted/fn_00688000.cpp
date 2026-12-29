@@ -71,6 +71,12 @@ void tScrollRange::vfunction2( long param_1 )
 		m28->fn_006884a0();
 }
 
+// FUNCTION: STARFLEETOP 0x006883d0
+void tScrollRange::fn_006883d0( long param_1 )
+{
+	tMinMaxInt::vfunction2( param_1 );
+}
+
 // FUNCTION: STARFLEETOP 0x006883e0
 void tScrollBox::fn_006883e0( short x, short y )
 {

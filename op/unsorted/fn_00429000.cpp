@@ -28,9 +28,9 @@ inline void tOptex::SetSpinCount( int32u spinCount )
 	}
 }
 
-// HYPOTHESIS: a free function; no caller is known and it does not use this.
+// A member that does not use this: 0x004288d1 loads its own this into ecx for both calls.
 // FUNCTION: STARFLEETOP 0x004290da
-int __stdcall fn_004290da( short param_1 )
+int fn_004288d1_Object::fn_004290da( short param_1 )
 {
 	return abs( param_1 - 0x2000 );
 }

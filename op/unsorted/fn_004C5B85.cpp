@@ -43,13 +43,12 @@ extern char g_00c38458;    // "ASCIICharacterSet"
 int fn_004c5f98(int);
 int fn_004c6021(int);
 // FUNCTION: STARFLEETOP 0x004c5b85
-Object_004c5b85 *Object_004c5b85::fn_004c5b85()
+Object_004c5b85::Object_004c5b85()
 {
     field_00 = 0;
     field_04 = 0;
     field_08 = 0;
     field_0c = false;
-    return this;
 }
 
 // FUNCTION: STARFLEETOP 0x004c5b95

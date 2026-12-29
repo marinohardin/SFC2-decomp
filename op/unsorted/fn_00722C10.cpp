@@ -15,6 +15,7 @@
 #include "unsorted/fn_00727690_objm30.h"
 #include "unsorted/fn_00727a30_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
+#include "unsorted/fn_0072d210_type.h"
 #include "unsorted/nSwitch__tCentralObjectDirectory.h"
 #include "unsorted/nSwitch__tUniqueNameClosed.h"
 #include "unsorted/nSwitch__tUniqueNameReplaced.h"
@@ -63,6 +64,15 @@ template<> inline tAccessPointer< iAddresses, tSingleAccessWrapper< iAddresses >
 template<> inline void iAddresses::_Imp::iterator::_Inc()
 {
 	( (fn_00723b90_owner*)this )->fn_00723b90();
+}
+
+// HYPOTHESIS: the object holds one smart pointer to an nSwitch::tAddress; this releases it.
+// FUNCTION: STARFLEETOP 0x00722c10
+void fn_0072d210_type::fn_00722c10()
+{
+	nSwitch::tAddress* address = *(nSwitch::tAddress**)this;
+	if( address )
+		address->Release();
 }
 
 namespace nSwitch

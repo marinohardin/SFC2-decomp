@@ -18,9 +18,9 @@ extern double g_00c7c148;	// the current time
 
 // Writes the count of each network command to the file.
 void fn_00459c26(std::map<int, int>* counts, FILE* file);
-
+// 0x00458b0c hands it the command, which it does not read.
 // FUNCTION: STARFLEETOP 0x00459a48
-void fn_00459a48()
+void fn_00459a48(int)
 {
 	if (g_00842c70 < 0)
 		g_00842c70 = g_p008cc580->vfunction5("Debug", "ShowNetCommands", 0) != 0;

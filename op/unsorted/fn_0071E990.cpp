@@ -22,20 +22,20 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr& copy ) :
 {
 }
 
-// HYPOTHESIS: neither the class of this member nor that of the object it takes is known; the bytes
-// show only that the object starts with its tRefCount.
-class fn_0071e990_class
-{
-public:
-	void fn_0071e990( tSmartPtr< tRefCount > object );
-	void fn_0071ea00( tSmartPtr< tRefCount > object );
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_0071e990_class.h"
 
-	// HYPOTHESIS: what the first 0xc bytes hold is not known; 0x0071ea00 uses only the list.
-	int32 field_00;
-	int32 field_04;
-	int32 field_08;
-	std::list< tSmartPtr< tRefCount > > field_0c;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0071e990
 void fn_0071e990_class::fn_0071e990( tSmartPtr< tRefCount > object )

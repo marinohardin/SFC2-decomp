@@ -16,6 +16,18 @@ void operator delete(void*) throw();
 #include <xmemory>
 #endif
 
+// MATCH-ONLY: the switch is for unsorted/fn_006F2000.cpp, which also includes <set>: the allocator is
+// then the library's own, but char_traits stays the one below, as 0x006f21b0 and 0x006f2290 fill with
+// its loop and not with memset. The library's is seen under another name, and _STRING_ keeps out
+// <string>, whose streams need that one's types.
+#ifdef FN_005DA180_STRING_LIBRARY_ALLOCATOR
+#define _STRING_
+#define _XSTRING_
+#define char_traits fn_005da180_library_traits
+#include <xmemory>
+#undef char_traits
+#endif
+
 // HYPOTHESIS: this copy's empty string, one zero character.
 extern const char g_007b4be4;
 
@@ -27,6 +39,9 @@ char* fn_006dcf20(char* _X, const char* _Y, unsigned int _N);
 #endif
 #if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006F1000)
 char* fn_006dcf50(char* _X, const char* _Y, unsigned int _N);
+#endif
+#ifdef FN_005DA180_STRING_FN_006F0000
+unsigned char* fn_006f2360(unsigned char* to, unsigned int count, const unsigned char& value);
 #endif
 
 namespace std
@@ -61,6 +76,8 @@ namespace std
 			return (_Ans);
 		}
 	};
+#endif
+#if !defined(FN_005DA180_STRING_LIBRARY_TRAITS) && !defined(FN_005DA180_STRING_LIBRARY_ALLOCATOR)
 	template <class T> class allocator
 	{
 	public:
@@ -86,6 +103,41 @@ namespace std
 			// The cast is to the class that 0x006f21b0 is claimed with.
 			((basic_string<char>*)this)->fn_006f21b0(_N, (char)_C);
 		}
+#ifdef FN_005DA180_STRING_FN_006F0000
+		// MATCH-ONLY: the two constructors as 0x006f0910 expands them, with _Tidy called; the first
+		// parameter only tells them from the others.
+		enum _TidyCalled { _tidyCalled };
+		basic_string(_TidyCalled, unsigned int _N, C _C, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_Tidy(false);
+			unsigned char _Fill = _C;
+			if (fn_005da180(_N, true))
+			{
+				fn_006f2360((unsigned char*)_Ptr, _N, _Fill);
+				_Eos(_N);
+			}
+		}
+		basic_string(_TidyCalled, const basic_string& _X)
+			: _Al(_X._Al)
+		{
+			_Tidy(false);
+			fn_006dbde0(_X, 0, (unsigned int)-1);
+		}
+		// MATCH-ONLY: append( pointer, count ) as 0x006f0bf0 expands it, with _Grow called.
+		basic_string& _AppendCalls(const C* _S, unsigned int _M)
+		{
+			if ((unsigned int)-1 - _Len <= _M)
+				_Xlen();
+			unsigned int _N;
+			if (0 < _M && fn_005da180(_N = _Len + _M, false))
+			{
+				_CopyExpanded(_Ptr + _Len, _S, _M);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+#endif
 #if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_COPY_CONSTRUCTOR)
 		// The casts are to the class that 0x006dbde0 is called with.
 		basic_string(const basic_string& _X)
@@ -99,7 +151,7 @@ namespace std
 		// HYPOTHESIS: assign( string, position, count ).
 		basic_string& fn_006dbde0(const basic_string& _X, unsigned int _P, unsigned int _M);
 #endif
-#ifdef FN_005DA180_STRING_LIBRARY_TRAITS
+#if defined(FN_005DA180_STRING_LIBRARY_TRAITS) || defined(FN_005DA180_STRING_LIBRARY_ALLOCATOR)
 		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
 #endif
 #ifdef FN_005DA180_STRING_DEFAULT_CONSTRUCTOR
@@ -292,8 +344,8 @@ namespace std
 				_Refcnt(_Ptr) = 0;
 			return (_Ptr[_P0]);
 		}
-	private:
 		void fn_006dc010();
+	private:
 		static const C* _Nullstr() { return ((const C*)&g_007b4be4); }
 		void _Tidy(bool _Built);
 		void fn_005da242(unsigned int _N);
@@ -391,7 +443,6 @@ namespace std
 			else if (_N < _Len)
 				_Len = _N;
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
-			{
 				if (_N == 0)
 				{
 #ifdef FN_005DA180_STRING_FN_006F2000
@@ -401,27 +452,30 @@ namespace std
 #endif
 					return (false);
 				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				if (_Trim)
+					_Tidy(true);
+				else if (_Ptr != 0)
+					_Eos(0);
+				return (false);
 			}
 			else
 			{
-				if (_N == 0)
+				if (_Trim && (0x1f < _Res || _Res < _N))
 				{
-					if (_Trim)
-						_Tidy(true);
-					else if (_Ptr != 0)
-						_Eos(0);
-					return (false);
-				}
-				if (_Trim)
-				{
-					if (_Res <= 0x1f && _Res >= _N)
-						return (true);
 					_Tidy(true);
+					fn_005da242(_N);
 				}
-				else if (_Res >= _N)
-					return (true);
+				else if (!_Trim && _Res < _N)
+					fn_005da242(_N);
+				return (true);
 			}
-			return (fn_005da242(_N), true);
 		}
 		// MATCH-ONLY: _Grow without trimming, _Tidy expanded in it.
 		bool _GrowExpanded(unsigned int _N)
@@ -431,25 +485,28 @@ namespace std
 			if (_N < _Len)
 				_Len = _N;
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
-			{
 				if (_N == 0)
 				{
 					_TidyExpanded(true);
 					return (false);
 				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				if (_Ptr != 0)
+					_Eos(0);
+				return (false);
 			}
 			else
 			{
-				if (_N == 0)
-				{
-					if (_Ptr != 0)
-						_Eos(0);
-					return (false);
-				}
-				if (_Res >= _N)
-					return (true);
+				if (_Res < _N)
+					fn_005da242(_N);
+				return (true);
 			}
-			return (fn_005da242(_N), true);
 		}
 		// MATCH-ONLY: this header's char_traits::copy, for the units that see the library's own.
 		static void _CopyExpanded(C* _X, const C* _Y, unsigned int _N)

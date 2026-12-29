@@ -11,6 +11,10 @@
 #ifndef OBJECT_007197C0_OPTEX
 #define OBJECT_007197C0_OPTEX tOptex
 #endif
+// MATCH-ONLY: the same for the flag, whose destructor (0x005d8ee4) that unit expands too.
+#ifndef OBJECT_007197C0_FLAG
+#define OBJECT_007197C0_FLAG tInterlockedScalar<bool>
+#endif
 
 // Defined in unsorted/fn_0071C000.cpp.
 template<> tInterlockedScalar<short>::~tInterlockedScalar();
@@ -37,7 +41,7 @@ namespace nSwitch { class tObject_007197c0
 		int8u fn_0071a2f0();
 
 		OBJECT_007197C0_OPTEX field_00;
-		tInterlockedScalar<bool> field_14;
+		OBJECT_007197C0_FLAG field_14;
 		tInterlockedScalar<short> field_34;
 		tInterlockedScalar<short> field_54;
 		// HYPOTHESIS: the pointer's type; the constructor sets it to zero and its unwind state

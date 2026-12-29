@@ -5,8 +5,64 @@
 
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of std::string is called, never emitted here
 #include <windows.h>
 #include <string>
+
+// MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that 0x006e2520 keeps.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
+
+// MATCH-ONLY: the library's _Tidy( true ), which 0x006e2520 expands in the destructor.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+{
+	if ( _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: the library's _Tidy for the wide string, which 0x006e23c0 expands.
+template<> inline void std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Tidy( bool _Built )
+{
+	if ( !_Built || _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: the library header's npos, given its value before 0x006e23c0 uses it: the original
+// has the constant -1 there, and VC6 otherwise reads npos from memory. selectany keeps it the
+// shared copy the template would give.
+template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = -1;
+
+// MATCH-ONLY: the library's constructors of 0x006e23c0, with _Tidy( false ) written out: the switch above
+// gives them a shorter _Tidy(), and VC6 then has room to expand wmemcpy and _Eos, which stay calls there.
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::allocator<wchar_t>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >& _X )
+	: allocator( _X.allocator )
+{
+	_Tidy( false ), assign( _X, 0, npos );
+}
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const wchar_t* _S, const std::allocator<wchar_t>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false ), assign( _S );
+}
+
 #include "unsorted/fn_006ee3d0_result.h"
 #include "unsorted/fn_006e1db0_object.h"
 #include "unsorted/fn_006e0520_owner.h"
@@ -14,6 +70,7 @@
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/tLock_006e3000.h"
 #include "unsorted/tObject_006e36a0.h"
+#include "unsorted/tObject_006e3000.h"
 #include "unsorted/WONAPI__Thread.h"
 
 // 0x006e24f0; the name is the SDK library's.
@@ -84,11 +141,6 @@ bool fn_006e1db0_object::fn_006e22f0(const std::string &name, long data, long si
     return true;
 }
 
-// MATCH-ONLY: the library header's npos, given its value before 0x006e23c0 uses it: the original
-// has the constant -1 there, and VC6 otherwise reads npos from memory. selectany keeps it the
-// shared copy the template would give.
-template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = -1;
-
 // HYPOTHESIS: only registers differ. In the destructor of result, expanded at the end, the original
 // holds the buffer in eax and its count in cl; this holds them in ecx and al.
 // FUNCTION: STARFLEETOP 0x006e23c0
@@ -114,6 +166,23 @@ wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length )
 	if ( src )
 		::MultiByteToWideChar( CP_ACP, 0, src, length, dest, length );
 	return dest;
+}
+
+// MATCH-ONLY: a string on a class of its own, whose destructor the unwinding calls: with std::string
+// itself this unit emits a copy of the claimed destructor (0x005f762d).
+class fn_006e2520_text : public std::string
+{
+};
+
+// Returns the text in lower case.
+// FUNCTION: STARFLEETOP 0x006e2520
+std::string fn_006e2520( const std::string& text )
+{
+	fn_006e2520_text result;
+	result.reserve( text.length() );
+	for ( unsigned int i = 0; i < text.length(); i++ )
+		result += tolower( text[i] );
+	return result;
 }
 
 // HYPOTHESIS: the library's tree (<xtree>), as far as the timer table's constructor and destructor
@@ -284,6 +353,18 @@ void fn_006e26f0()
 	reinterpret_cast< fn_006e26f0_view* >( object )->fn_vfunction1( 1 );
 }
 
+// FUNCTION: STARFLEETOP 0x006e2740
+void fn_006e2740()
+{
+	reinterpret_cast< tObject_006e3000* >( g_00c7ef5c )->FUN_006e3000();
+}
+
+// FUNCTION: STARFLEETOP 0x006e2750
+unsigned long fn_006e2750()
+{
+	return reinterpret_cast< tObject_006e3000* >( g_00c7ef5c )->FUN_006e31b0();
+}
+
 // FUNCTION: STARFLEETOP 0x006e2760
 void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 {
@@ -293,6 +374,13 @@ void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 		return;
 	}
 	owner->fn_006e0520();
+}
+
+// FUNCTION: STARFLEETOP 0x006e2790
+void fn_006e2790( fn_006e0520_owner* owner )
+{
+	if ( g_00c7ef5c )
+		g_00c7ef5c->fn_006e2e90( owner );
 }
 
 // FUNCTION: STARFLEETOP 0x006e27b0
@@ -353,6 +441,11 @@ public:
 // 0x006e2bd0 (fn_006e2bd0) is not written yet. It adds a timer as 0x006e38a0 does, to m5c when the
 // tick count would wrap and to m30 otherwise. HYPOTHESIS: the original keeps a value in edx across
 // its call of 0x006e04e0, so its compiler saw that function's body, which another unit has here.
+// Tried: with that body in this unit, not inline, VC6 does keep the value in edx and the frame is the
+// original's 0x2c bytes. The registers of the first half are right when the m30 insert takes
+// now + time by value and the m5c insert takes time - left (in a local) by reference. Still open: the
+// original spills this and holds the unwind state 4 in bl, which moves the stack slots; VC6 here
+// keeps this in ebx and merges the ends of the two inserts.
 
 // FUNCTION: STARFLEETOP 0x006e2e90
 void WONAPI::TimerThread::fn_006e2e90( fn_006e0520_owner* owner )

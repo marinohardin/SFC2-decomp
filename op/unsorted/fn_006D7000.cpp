@@ -69,12 +69,18 @@ public:
 	std::list<fn_006efb00_object>	field_1c;
 };
 
-// FUNCTION: STARFLEETOP 0x006d7380
-int fn_006d7360_owner::fn_006d7380()
+// HYPOTHESIS: the member at +0x10 is the list of 0x006d7690 and the certificate the block it is
+// offered, by the tail jump; the casts call it where it is claimed.
+// FUNCTION: STARFLEETOP 0x006d7350
+bool fn_006d7360_owner::fn_006d7350( WONAPI::AuthCertificateBase* certificate )
 {
-	if( field_10->field_18 && field_08->field_18 && field_18.fn_006eedf0() )
-		return 1;
-	return 0;
+	return reinterpret_cast< fn_006d7690_owner* >( field_10 )->fn_006d7690( reinterpret_cast< fn_006d43f0_object* >( certificate ) );
+}
+
+// FUNCTION: STARFLEETOP 0x006d7380
+bool fn_006d7360_owner::fn_006d7380()
+{
+	return field_10->field_18 && field_08->field_18 && field_18.fn_006eedf0();
 }
 
 // The time left before the expiry, less the margin of +0x1c0; nothing once that has passed.
@@ -102,8 +108,8 @@ bool fn_006d7690_owner::fn_006d7690( fn_006d43f0_object* object )
 }
 
 // Offers the block, split at the position, to the target.
-// HYPOTHESIS: not exact: the original tests the block once for the last two values it computes and
-// keeps the others in other registers; here each argument tests it again.
+// HYPOTHESIS: not exact: only registers differ: the original keeps the bytes left in edx and the
+// current position in edi, this build in edi and esi. Locals or other accessor forms change nothing.
 // FUNCTION: STARFLEETOP 0x006d76e0
 int fn_006d43f0_object::fn_006d76e0( fn_006efb00_object* target )
 {
@@ -137,9 +143,9 @@ public:
 // what the keyed object makes of the rest, which kind 1 numbers first.
 // HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
 // call the members where they are claimed.
-// HYPOTHESIS: not exact: as in 0x006d73b0, the original pushes the argument of its first call before
-// it moves this into esi, here after; and the scorer knows the callee 0x006e33f0 under a library's
-// name as well as under the claimed one.
+// HYPOTHESIS: not exact, though every instruction agrees: the SDK match table lists the callee
+// 0x006e33f0 as Put of CryptoPP's Deflator and Inflator, a body of the same 16 bytes, and the scorer
+// then refuses the claimed name.
 // FUNCTION: STARFLEETOP 0x006d7a50
 int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
 {
@@ -171,9 +177,9 @@ int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
 // 4, 6 and 8 put a byte of their own in front of the result. Kind 1 of session checks the word at
 // +0x0e and the number in front of the data.
 // HYPOTHESIS: the reader's first dword is its position and its second the start of the data.
-// HYPOTHESIS: not exact: the instructions agree to the end of the catch block, but the scorer knows
-// the callee 0x006e33f0 under a library's name as well as under the claimed one, and it takes the
-// switch's tables, which follow the function in the original too, as extra.
+// HYPOTHESIS: not exact, though the instructions agree to the end of the catch block: the callee
+// 0x006e33f0 is refused as in 0x006d7a50, and the analysis has a function at 0x006d7f49, the padding
+// before the switch's tables (0x006d7f4c, 0x006d7f60), so the scorer takes the tables as extra.
 // FUNCTION: STARFLEETOP 0x006d7c70
 int fn_006d7a50_owner::fn_006d7c70( tRef_006e15b0& message )
 {

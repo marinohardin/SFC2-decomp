@@ -346,6 +346,14 @@ void __stdcall fn_00677b90(std::pair<const tString, int>* first, std::pair<const
         first->~tPair();
 }
 
+#include "unsorted/tFileStream.h"
+
+// FUNCTION: STARFLEETOP 0x00677bc0
+long tFileStream::fn_00677bc0()
+{
+    return fFile->mFilePos();
+}
+
 #include "unsorted/fn_00677bd0_Element.h"
 
 

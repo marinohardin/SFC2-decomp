@@ -15,7 +15,7 @@
 
 #include "unsorted/WONAPI__ArithmeticException.h"
 // The class is in the header above; empty lines keep the line numbers.
-
+#include "unsorted/fn_006eaa00_object.h"
 
 
 
@@ -102,6 +102,39 @@ void fn_006ec1c0( WONAPI::BigInteger* pQuotient, WONAPI::BigInteger* pRemainder,
 		fn_006eb8d0( divisor, divisor, 1 );
 	}
 	q->field_1c = a.field_1c ^ b.field_1c;
+}
+
+int fn_006eaa00( const fn_006eaa00_object* number );
+bool fn_006eab50( const fn_006eaa00_object* number, int bit );
+void fn_006eb060( fn_006eaa00_object* number );
+void fn_006ebff0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
+void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits, int param7 );
+void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& modulus );
+
+// Raises a to the power of exponent modulo modulus, by repeated squaring; a negative exponent gives
+// the inverse. The reciprocal and its count are the ones 0x006ec5f0 gives.
+// FUNCTION: STARFLEETOP 0x006ec4c0
+void fn_006ec4c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& exponent, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits )
+{
+	WONAPI::BigInteger power;
+	fn_006ebff0( power, a, modulus );
+	int count = fn_006eaa00( (const fn_006eaa00_object*)&exponent );
+	if (exponent.field_14[0] & 1)
+		fn_006ebff0( result, a, modulus );
+	else
+		fn_006eb060( (fn_006eaa00_object*)&result );
+
+	unsigned long* work = new unsigned long[modulus.field_1a * 6];
+	for (int i = 1; i < count; i++)
+	{
+		fn_006ec800( power, power, power, modulus, reciprocal, bits, (int)work );
+		if (fn_006eab50( (const fn_006eaa00_object*)&exponent, i ))
+			fn_006ec800( result, result, power, modulus, reciprocal, bits, (int)work );
+	}
+	delete[] work;
+
+	if (exponent.field_1c)
+		fn_006eca40( result, result, modulus );
 }
 
 // The reciprocal 0x006ec800 multiplies by: 2 to the power of twice a's bit count, divided by a.

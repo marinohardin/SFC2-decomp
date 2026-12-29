@@ -226,6 +226,9 @@ public:
 	tControlAsset();
 	virtual ~tControlAsset();
 	virtual void vfunction3( const c_00678500& x );	// 0x00678f50: assigns field_60
+#ifdef TCONTROLASSET_VFUNCTION4	// MATCH-ONLY: seen by the unit that defines it (unsorted/tControlAsset.cpp)
+	virtual c_00678500 *vfunction4();	// 0x006793a0
+#endif
 	virtual tStream& vfunction5( tStream& s );	// 0x00684a30
 	virtual tStream& vfunction6( tStream& s );	// 0x00684a50
 	int field_5C;

@@ -14,7 +14,12 @@ class tMemoryPart : public tPart
 public:
 	// FUNCTION: STARFLEETOP 0x004133d3
 	GenAbstractBinding( tMemoryPart );
+#ifdef TMEMORYPART_INLINE_DESTRUCTOR
+	// MATCH-ONLY: twMemoryPart's destructor (0x00434ffc) holds this body inline.
+	virtual ~tMemoryPart( void ) {}
+#else
 	virtual ~tMemoryPart( void );
+#endif
 	virtual void vfunction6();
 	virtual void *mAllocate(int aSize, int aLine, const char *aFile);
 	// HYPOTHESIS: slot 8 (offset 0x20) resizes a block from mAllocate to the new size and

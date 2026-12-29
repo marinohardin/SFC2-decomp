@@ -304,7 +304,7 @@ void tPhysicalEntity::vfunction26(short a1, int a2, int a3, int a4, int a5)
 // FUNCTION: STARFLEETOP 0x00413541
 // HYPOTHESIS: sends damage from entity aID to the other machines; when this entity has a
 // team (0x64) and aID's team is related to it as 5, also tells the team aID is at war.
-void tPhysicalEntity::vfunction27(int aID, short aDirection, unsigned aAmount, int aSeed, char aFlags)
+void tPhysicalEntity::vfunction27(int aID, short aDirection, unsigned aAmount, int aSeed, int aFlags)
 {
 	if (aAmount > 0)
 	{

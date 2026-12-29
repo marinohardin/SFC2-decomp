@@ -443,17 +443,17 @@ int fn_005bd808(int a1, int a2, int)
 #pragma warning( default : 4716 )
 
 #include <sstream>
-#include <string>
+#include "unsorted/tMapRelayS.h"
 #include "unsorted/fn_00460e13_class.h"
 #include "unsorted/tIdiom.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
 
 // HYPOTHESIS: returns a news text in English (index 0) and German (index 1) that lists the
-// empires another one is allied with. No class is known for it; nothing in the body reads ecx,
-// so __stdcall stands in, as in unsorted/fn_005BE000.cpp.
+// empires another one is allied with. Nothing in the body reads ecx, but 0x005ba77c loads it with
+// the object 0x005c19a3 returns, as for those of unsorted/fn_005BE000.cpp.
 // FUNCTION: STARFLEETOP 0x005bd853
-tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > allies )
+tIdiom fn_005c19a3_Object::fn_005bd853( std::string empire, std::vector< std::string > allies )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -495,7 +495,7 @@ tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > all
 
 // HYPOTHESIS: as 0x005bd853, for the empires another one is at war with.
 // FUNCTION: STARFLEETOP 0x005bda5c
-tIdiom __stdcall fn_005bda5c( std::string empire, std::vector< std::string > enemies )
+tIdiom fn_005c19a3_Object::fn_005bda5c( std::string empire, std::vector< std::string > enemies )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -539,7 +539,7 @@ tIdiom __stdcall fn_005bda5c( std::string empire, std::vector< std::string > ene
 
 // HYPOTHESIS: the same kind of text for a map hex an empire has taken.
 // FUNCTION: STARFLEETOP 0x005bdc65
-tIdiom __stdcall fn_005bdc65( std::string empire, tMetaMapHex hex )
+tIdiom fn_005c19a3_Object::fn_005bdc65( std::string empire, tMetaMapHex hex )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -550,6 +550,44 @@ tIdiom __stdcall fn_005bdc65( std::string empire, tMetaMapHex hex )
 	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
 
 	fn_00404e8a( stream << "Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") wurde von den ", empire ) << " erobert.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+#include "unsorted/tMapRelayS.h"
+
+// HYPOTHESIS: the same kind of text for a map hex the first empire has lost to the second. It adds
+// a sentence for a lost capital (the value 7 of 0x0053a33c), for any other lost planet and for a
+// lost starbase. The class is the one the caller (0x005b1ce0) uses; nothing in the body reads ecx.
+// FUNCTION: STARFLEETOP 0x005bde4e
+tIdiom fn_005c19a3_Object::fn_005bde4e( std::string param_1, tMetaMapHex hex, std::string param_3 )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	bool planet = hex.fn_0053a33c() > 0;
+	bool capital = hex.fn_0053a33c() == 7;
+	bool starbase = hex.fn_0053a35c() > 0;
+
+	fn_00404e8a( fn_00404e8a( stream << "The ", param_1 ) << " has lost control of sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") due to the successful attack by the ", param_3 ) << ".";
+	if( capital )
+		fn_00404e8a( fn_00404e8a( stream << "  As a result, the ", param_1 ) << " has lost their capital to the ", param_3 ) << "!";
+	else if( planet )
+		fn_00404e8a( fn_00404e8a( stream << "  The ", param_3 ) << " have successfully taken the planet from the ", param_1 ) << ".";
+	if( starbase )
+		fn_00404e8a( fn_00404e8a( stream << "  In addition, the ", param_1 ) << " has lost their starbase at sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") to the ", param_3 ) << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( fn_00404e8a( stream << "Die ", param_1 ) << " hat die Kontrolle \xfc" "ber Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") durch den erfolgreichen Angriff der ", param_3 ) << " verloren.";
+	if( capital )
+		fn_00404e8a( fn_00404e8a( stream << "  Dadurch haben die ", param_1 ) << " ihre Hauptstadt an die ", param_3 ) << " verloren!";
+	else if( planet )
+		fn_00404e8a( fn_00404e8a( stream << "  Die ", param_3 ) << " haben den Planeten der ", param_1 ) << " erobert.";
+	if( starbase )
+		fn_00404e8a( fn_00404e8a( stream << "  Des weiteren haben die ", param_1 ) << " ihre Raumbasis im Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") an die ", param_3 ) << " verloren.";
 	idiom.fn_005d39b7( 1, stream.str() );
 
 	return idiom;

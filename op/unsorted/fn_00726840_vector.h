@@ -1,0 +1,73 @@
+//	fn_00726840_vector.h
+//
+//	MATCH-ONLY: the classes through which the StreamOut of nSwitch::tGetConnectionIP (0x00726840)
+//	and that of its response (0x00726330) expand their last write to the buffer. Include
+//	unsorted/fn_00428430_vector.h and Common/DataStore/DataStoreOutput.h before it.
+#if !defined( fn_00726840_vector_h )
+#define fn_00726840_vector_h
+
+// MATCH-ONLY: the library's range insert under a name of its own: both functions call the game's
+// copy for the writes before the last and expand the body for the last.
+class fn_00726840_vector : public std::vector< byte >
+{
+public:
+	inline void fn_insert( iterator _P, const_iterator _F, const_iterator _L )
+	{
+		size_type _M = 0;
+		std::_Distance( _F, _L, _M );
+		if( _End - _Last < _M )
+		{
+			size_type _N = size() + ( _M < size() ? size() : _M );
+			iterator _S = allocator.allocate( _N, (void *)0 );
+			iterator _Q = _Ucopy( _First, _P, _S );
+			_Q = _Ucopy( _F, _L, _Q );
+			_Ucopy( _P, _Last, _Q );
+			_Destroy( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_End = _S + _N;
+			_Last = _S + size() + _M;
+			_First = _S;
+		}
+		else if( _Last - _P < _M )
+		{
+			_Ucopy( _P, _Last, _P + _M );
+			_Ucopy( _F + ( _Last - _P ), _L, _Last );
+			std::copy( _F, _F + ( _Last - _P ), _P );
+			_Last += _M;
+		}
+		else if( 0 < _M )
+		{
+			_Ucopy( _Last - _M, _Last, _Last );
+			std::copy_backward( _P, _Last - _M, _Last );
+			std::copy( _F, _L, _P );
+			_Last += _M;
+		}
+	}
+};
+
+// MATCH-ONLY: tBuffer::Write and the writer's operator<<( int32s ) around it.
+class fn_00726840_buffer : public nDataStore::tBuffer
+{
+public:
+	inline void fn_write( const byte* data, int32u size )
+	{
+		( (fn_00726840_vector&)fBuffer ).fn_insert( fBuffer.end(), data, data + size );
+	}
+};
+
+class fn_00726840_output : public nDataStore::tOutput
+{
+public:
+	inline void fn_write( const byte* data, int32 size )
+	{
+		( (fn_00726840_buffer*)fBuffer )->fn_write( data, size );
+	}
+	inline nDataStore::tOutput& fn_write( int32s value )
+	{
+		fn_write( (const byte*)&value, sizeof( value ) );
+
+		return *this;
+	}
+};
+
+#endif

@@ -425,11 +425,11 @@ void fn_006dd980_open::fn_006dd980_use( const fn_006dbcb0_Value& value )
 // HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbd80 destroys.
 void fn_006de240( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V );
 
-// HYPOTHESIS: the value starts with the object whose six bytes 0x006cf780 compares.
-inline bool operator<( const fn_006dbd80_Value& left, const fn_006dbd80_Value& right )
-{
-	return ( (const fn_006cf780_object&)left ).fn_006cf780( (const fn_006cf780_object&)right );
-}
+#include "unsorted/fn_006dbd80_Value_less.h"
+// The values' order is in the header above; empty lines keep the line numbers.
+
+
+
 
 // The library's tree insert step, as 0x006dd980, for the tree of unsorted/fn_006dc870_tree.h.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

@@ -1222,6 +1222,9 @@ void NumToString(tString &destStr, int32 data, int32s minDigits)
 	}
 }
 
+// Compiler-generated: NumToString calls this unit's out-of-line copy.
+// FUNCTION: STARFLEETOP 0x00626260 ??0tInstanceStringControl@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00716950
 int tString::mStrLen(void) const
 {

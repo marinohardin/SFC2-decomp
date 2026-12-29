@@ -105,20 +105,20 @@ inline tObject_006e3000_shared* tRef_006e3000::operator->() const
 
 typedef fn_0060ac82_tree tTimerMap_006e3000;
 
-class tObject_006e3000
-{
-public:
-	void FUN_006e3000();
-	unsigned long FUN_006e31b0();
+#include "unsorted/tObject_006e3000.h"
 
-	char m00[0x18];
-	CRITICAL_SECTION mSection;
-	tObject_006e36a0 m30;
-	char m58[0x4];
-	tObject_006e36a0 m5c;
-	char m84[0x4];
-	unsigned long mLastTick;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an object holding a tree of the same layout as the timer table
 // and a flag at +0x28; FUN_006e3830 copies another one into it entry by entry,
@@ -977,16 +977,16 @@ fn_005d9441_tree::iterator tObject_006e3c80::FUN_006e3c80(fn_005d9441_tree::iter
 	return (_Tr.FUN_005d9441(_P));
 }
 
-// HYPOTHESIS: a counted fn_006e0520_owner and a value, built the way a pair is; the class is
-// not known.
-class fn_006e3ca0_pair
-{
-public:
-	fn_006e3ca0_pair(const fn_006e0700_ref& first, const unsigned long& second);
+#include "unsorted/fn_006e3ca0_pair.h"
 
-	fn_006e0520_owner* m00;
-	unsigned long m04;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: takes the reference; inline.
 inline fn_006e0520_owner* fn_006e3ca0_addref(fn_006e0520_owner* owner)

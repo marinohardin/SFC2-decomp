@@ -15,6 +15,14 @@
 #include "unsorted/fn_006795f0_write.h"
 
 
+extern unsigned char g_00c69384;	// HYPOTHESIS: only its address is used
+
+// FUNCTION: STARFLEETOP 0x00689030
+void *tNavRect::vfunction41()
+{
+	return &g_00c69384;
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x00689040
@@ -34,23 +42,6 @@ inline tControl::~tControl() { fn_00686060(); }
 tNavRect::~tNavRect()
 {
 }
-
-// MATCH-ONLY: tObjBase's first slots as 0x006890e0 calls them. It sign-extends the four corners
-// before the call through +0x20, as for int parameters (0x0046b776 and 0x004c5ad6 do too), while
-// tObjBase::vfunction9 (0x0067cc70) is claimed with short ones.
-class fn_006890e0_child
-{
-public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9( int left, int top, int right, int bottom );
-};
 
 // Places the frame over the part of the content the notifier says is visible, to scale.
 // FUNCTION: STARFLEETOP 0x006890e0
@@ -81,7 +72,7 @@ void tNavigatorBox::fn_006890e0()
 		if ( field_24->field_4C )
 			field_24->vfunction7( rect.left, rect.top );
 		else
-			((fn_006890e0_child *)field_24)->vfunction9( rect.left, rect.top, rect.right, rect.bottom );
+			field_24->vfunction9( rect.left, rect.top, rect.right, rect.bottom );
 	}
 }
 

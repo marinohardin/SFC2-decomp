@@ -5,15 +5,16 @@
 #include "unsorted/fn_00460e13_class.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tIdiom.h"
+#include "unsorted/tMapRelayS.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
 
 // HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for an
-// empire or a map position, as those of unsorted/fn_005BF000.cpp do. No class is known for them; nothing in the
-// bodies reads ecx, so __stdcall stands in.
+// empire or a map position, as those of unsorted/fn_005BF000.cpp do. Nothing in the
+// bodies reads ecx, but 0x005b286e loads it with the object 0x005c19a3 returns.
 
 // FUNCTION: STARFLEETOP 0x005c008d
-tIdiom __stdcall fn_005c008d( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005c008d( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -30,7 +31,7 @@ tIdiom __stdcall fn_005c008d( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005c0233
-tIdiom __stdcall fn_005c0233( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005c0233( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -47,7 +48,7 @@ tIdiom __stdcall fn_005c0233( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005c03d9
-tIdiom __stdcall fn_005c03d9( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005c03d9( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -64,7 +65,7 @@ tIdiom __stdcall fn_005c03d9( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005c057f
-tIdiom __stdcall fn_005c057f( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005c057f( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -81,7 +82,7 @@ tIdiom __stdcall fn_005c057f( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005c0725
-tIdiom __stdcall fn_005c0725( std::string name )
+tIdiom fn_005c19a3_Object::fn_005c0725( std::string name )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -98,7 +99,7 @@ tIdiom __stdcall fn_005c0725( std::string name )
 }
 
 // FUNCTION: STARFLEETOP 0x005c087e
-tIdiom __stdcall fn_005c087e( tHexPoint position )
+tIdiom fn_005c19a3_Object::fn_005c087e( tHexPoint position )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -115,7 +116,7 @@ tIdiom __stdcall fn_005c087e( tHexPoint position )
 }
 
 // FUNCTION: STARFLEETOP 0x005c0a24
-tIdiom __stdcall fn_005c0a24()
+tIdiom fn_005c19a3_Object::fn_005c0a24()
 {
 	tIdiom idiom;
 	std::stringstream stream;

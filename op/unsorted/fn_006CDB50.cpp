@@ -170,9 +170,23 @@ int fn_006cdf60()
 
 
 // FUNCTION: STARFLEETOP 0x006cdf80
-int fn_006cdf80_owner::fn_006cdf80()
+bool fn_006cdf80_owner::fn_006cdf80()
 {
 	return m_20 != INVALID_SOCKET;
+}
+
+// HYPOTHESIS: the port the socket is bound to, 0 when it is not open.
+// FUNCTION: STARFLEETOP 0x006cdf90
+unsigned short fn_006cdf80_owner::fn_006cdf90()
+{
+	if (!fn_006cdf80())
+		return 0;
+
+	sockaddr_in address;
+	int length = sizeof(address);
+	if (::getsockname(m_20, (sockaddr*)&address, &length) != 0)
+		return 0;
+	return ::ntohs(address.sin_port);
 }
 
 // FUNCTION: STARFLEETOP 0x006cdfe0
@@ -187,6 +201,16 @@ int fn_006cdfe0()
 
 #include "unsorted/fn_00727a30_owner.h"
 
+// HYPOTHESIS: ends the use of Winsock. It lies in the page of unsorted/fn_006CE000.cpp.
+// FUNCTION: STARFLEETOP 0x006ce010
+int fn_006ce010()
+{
+	if (::WSACleanup() != 0) {
+		return fn_006cdf60();
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the functions below lie in the address page of unsorted/fn_006CE000.cpp but were
 // compiled in this file: the original gives the lock's stack room to other locals, which the
 // compiler does only when it has seen the body of fn_006cdf60.
@@ -197,7 +221,7 @@ int fn_006cdf80_owner::fn_006ce030()
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if ((char)fn_006cdf80())
+	if (fn_006cdf80())
 		fn_vfunction1();
 
 	switch (m_24)
@@ -239,7 +263,7 @@ int fn_006cdf80_owner::fn_006ce1e0(unsigned short port, bool reuseAddress)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 	{
 		int error = fn_006ce030();
 		if (error != 0)
@@ -297,7 +321,7 @@ int fn_006cdf80_owner::fn_006ce420(int backlog)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	if (m_24 == 1)
 		return 100014;
@@ -312,7 +336,7 @@ int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	SOCKET s = m_20;
 	lock.fn_unlock();
@@ -354,16 +378,16 @@ void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return;
-
-	fd_set writeSet;
-	FD_ZERO(&writeSet);
-	FD_SET(m_20, &writeSet);
 
 	timeval wait;
 	wait.tv_sec = timeout / 1000;
 	wait.tv_usec = (timeout % 1000) * 1000;
+
+	fd_set writeSet;
+	FD_ZERO(&writeSet);
+	FD_SET(m_20, &writeSet);
 	lock.fn_unlock();
 	::select(FD_SETSIZE, 0, &writeSet, 0, &wait);
 }
@@ -375,7 +399,7 @@ int fn_006cdf80_owner::fn_006ce750(const char* data, int length, int* sent)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	int count = ::send(m_20, data, length, 0);
 	if (count < 0)
@@ -394,7 +418,7 @@ int fn_006cdf80_owner::fn_006ce800(char* data, int length, int* received)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	int count = ::recv(m_20, data, length, 0);
 	if (count < 0)

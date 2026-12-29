@@ -210,6 +210,15 @@ void nSwitch::tSwitchDirectory::fn_00720b30( long switchID, const std::string& a
 void fn_00722370( tSmartPtr<tLanguageTag>* _F, tSmartPtr<tLanguageTag>* _L, const tSmartPtr<tLanguageTag>& _X );
 tSmartPtr<tLanguageTag>* fn_007223c0( tSmartPtr<tLanguageTag>* _F, tSmartPtr<tLanguageTag>* _L, tSmartPtr<tLanguageTag>* _X );
 
+#include "unsorted/fn_007226f0_owner.h"
+
+// MATCH-ONLY: the cast names the scalar's conversion as it is claimed.
+// FUNCTION: STARFLEETOP 0x00720d30
+int32u nSwitch::tSwitchDirectory::fn_00720d30()
+{
+	return ( (const fn_007226f0_owner&)field_30 ).fn_007226f0();
+}
+
 // MATCH-ONLY: the vector's helpers by the names the symbol table gives the shared bodies; the first
 // copy and fill of the insert are expanded, as the library writes them.
 class fn_00720d50_helpers : public std::vector< tSmartPtr<tLanguageTag> >

@@ -426,3 +426,151 @@ float __stdcall fn_00528fbc(const tID a, const tID b)
 {
     return g_008e1060.mGetDistanceFromEntities(a, b);
 }
+
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tEntityControlShip.h"
+
+// HYPOTHESIS: whether something with the speed given, sent by the first entity at the time given,
+// catches the target ship, and after how long. The target turns away through four quarters while
+// it speeds up, and then runs straight; the search ends after ten seconds.
+// HYPOTHESIS: not exact: the original copies the float at 0x8b8 through the FPU (fld, fstp), where
+// this copies it with a mov; everything else is the same.
+// FUNCTION: STARFLEETOP 0x00528fd1
+bool tObject_0096eca8::fn_00528fd1(float param_1, int aID, int aTargetID, float param_4, float *param_5)
+{
+    *param_5 = 0.0f;
+    tEntityShip* ship = (tEntityShip*)g_008e1060.fn_0042496f(aTargetID);
+    if (!ship)
+        return false;
+    tObject_00528a11 selector(aID, 0, 0, ship->fCurrPos, 0);
+    tRealitiveFlightPath* path = fn_00528b17((int*)&selector, aTargetID);
+    if (!path)
+        return false;
+    short angle = path->fn_0052628e(param_4);
+    if (angle > 0x1000)
+        angle = 0x2000 - angle;
+    float distance = ((fn_0052645c_Type*)path)->fn_0052645c(param_4);
+    float speed = ship->vfunction63();
+    float maxSpeed = ship->field_8b8;
+    float factor = ship->vfunction55();
+    float acceleration = 100.0f;
+    tEntityControlShip* control = (tEntityControlShip*)ship->vfunction8();
+    int turn = (int)control->fn_0042222a(ship->field_8a4, 0);
+    if (param_1 <= 0.0f)
+        return false;
+    if (distance <= 0.0f)
+        return angle <= 0x800 ? true : false;
+    if (maxSpeed > 0.0f && turn > 0.0f)
+    {
+        *param_5 = 0.0f;
+        if (angle < 0x400)
+        {
+            float time = (float)(0x400 - angle) / turn;
+            speed += time * acceleration;
+            if (speed > maxSpeed)
+            {
+                speed = maxSpeed;
+                acceleration = 0.0f;
+            }
+            turn = (int)control->fn_0042222a(factor * speed, 0);
+            float closing = speed * 0.8f + param_1;
+            if (distance / closing < time)
+            {
+                *param_5 += distance / closing;
+                return true;
+            }
+            *param_5 += time;
+            angle = 0x400;
+            distance -= closing * time;
+        }
+        if (angle < 0x800)
+        {
+            float time = (float)(0x800 - angle) / turn;
+            speed += time * acceleration;
+            if (speed > maxSpeed)
+            {
+                speed = maxSpeed;
+                acceleration = 0.0f;
+            }
+            turn = (int)control->fn_0042222a(factor * speed, 0);
+            float closing = speed * 0.5f + param_1;
+            if (distance / closing < time)
+            {
+                *param_5 += distance / closing;
+                return true;
+            }
+            *param_5 += time;
+            angle = 0x800;
+            distance -= closing * time;
+        }
+        if (angle < 0xc00)
+        {
+            float time = (float)(0xc00 - angle) / turn;
+            speed += time * acceleration;
+            float closing = param_1 - speed * 0.5f;
+            if (closing < 0.0f)
+                return false;
+            if (speed > maxSpeed)
+            {
+                speed = maxSpeed;
+                acceleration = 0.0f;
+            }
+            turn = (int)control->fn_0042222a(factor * speed, 0);
+            if (distance / closing < time)
+            {
+                *param_5 += distance / closing;
+                return true;
+            }
+            *param_5 += time;
+            angle = 0xc00;
+            distance -= closing * time;
+        }
+        if (angle < 0x10cc)
+        {
+            float time = (float)(0x10cc - angle) / turn;
+            speed += time * acceleration;
+            float closing = param_1 - speed * 0.8f;
+            if (closing < 0.0f)
+                return false;
+            if (speed > maxSpeed)
+            {
+                speed = maxSpeed;
+                acceleration = 0.0f;
+            }
+            turn = (int)control->fn_0042222a(factor * speed, 0);
+            if (distance / closing < time)
+            {
+                *param_5 += distance / closing;
+                return true;
+            }
+            *param_5 += time;
+            angle = 0x10cc;
+            distance -= closing * time;
+        }
+        while (distance > 0.0f && *param_5 < 10.0f)
+        {
+            speed += acceleration;
+            float closing = param_1 - speed;
+            if (closing < 0.0f)
+                return false;
+            if (distance > closing && acceleration != 0.0f)
+            {
+                distance -= closing;
+                if (speed > maxSpeed)
+                {
+                    speed = maxSpeed;
+                    acceleration = 0.0f;
+                }
+                *param_5 += 1.0f;
+            }
+            else
+            {
+                *param_5 += distance / closing;
+                distance = 0.0f;
+            }
+        }
+        return true;
+    }
+    *param_5 = distance / param_1;
+    return true;
+}

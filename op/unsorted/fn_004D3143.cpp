@@ -282,15 +282,15 @@ void fn_004d33d4( long arg1, tString arg2 )
 }
 
 // FUNCTION: STARFLEETOP 0x004d3416
-void fn_004d3416( long arg1 )
+long fn_004d3416( long arg1 )
 {
-	fn_004d33a8( arg1, fn_004d338b( arg1 ) + 1 );
+	return fn_004d33a8( arg1, fn_004d338b( arg1 ) + 1 );
 }
 
 // FUNCTION: STARFLEETOP 0x004d342e
-void fn_004d342e( long arg1 )
+long fn_004d342e( long arg1 )
 {
-	fn_004d33a8( arg1, fn_004d338b( arg1 ) - 1 );
+	return fn_004d33a8( arg1, fn_004d338b( arg1 ) - 1 );
 }
 
 // FUNCTION: STARFLEETOP 0x004d3446
@@ -385,9 +385,9 @@ long fn_004d3551( long arg1, long arg2 )
 }
 
 // FUNCTION: STARFLEETOP 0x004d3564
-void fn_004d3564( const char* arg1, const char* arg2, int arg3 )
+long fn_004d3564( const char* arg1, const char* arg2, int arg3 )
 {
-	g_0092e4a0.fn_004d48e1( (long) arg1, (long) arg2, arg3 );
+	return g_0092e4a0.fn_004d48e1( (long) arg1, (long) arg2, arg3 );
 }
 
 // FUNCTION: STARFLEETOP 0x004d357b

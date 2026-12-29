@@ -20,15 +20,15 @@ namespace std
 template<> void _Random_shuffle( char* _F, char* _L, int* );
 };
 
-// HYPOTHESIS: the owner is unknown; it calls two functions on its own address. The symbol table
-// labels both as tID's destructor, but that symbol is 0x006fa430, so they keep their addresses.
-class fn_00581aaf_object
-{
-public:
-	void fn_00581aaf();
-	void fn_00581eb2();
-	void fn_00582480();
-};
+// The class of 0x00581aaf is declared in a shared header; empty lines keep the line numbers.
+#include "unsorted/fn_00581aaf_object.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00581aaf
 void fn_00581aaf_object::fn_00581aaf()
@@ -71,10 +71,10 @@ std::string tTaskPrepareMatchedMission::fn_00581b70()
 	return text;
 }
 
-// HYPOTHESIS: a free __stdcall function (or a member that does not use this); no caller is
-// claimed. Counts the bits set in both masks.
+// Counts the bits set in both masks. A member that does not use this: 0x00581c65 loads ecx with
+// its own this before each call.
 // FUNCTION: STARFLEETOP 0x00581c46
-int __stdcall fn_00581c46( unsigned int a, unsigned int b )
+int tTaskPrepareMatchedMission::fn_00581c46( unsigned int a, unsigned int b )
 {
 	int count = 0;
 	for( int i = 0; i < 32; i++ )

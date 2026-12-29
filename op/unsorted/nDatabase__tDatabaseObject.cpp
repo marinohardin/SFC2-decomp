@@ -35,6 +35,11 @@ extern "C" int atexit(void (*func)(void));
 namespace nDatabase
 {
 
+// FUNCTION: STARFLEETOP 0x006fc1f0
+void tDatabaseObject::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
+{
+}
+
 // Doubles every quote in the text, for a string inside an SQL statement.
 // FUNCTION: STARFLEETOP 0x006fc200
 std::string tDatabaseObject::fn_006fc200( std::string text )

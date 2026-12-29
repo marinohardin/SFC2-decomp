@@ -423,3 +423,6 @@ void tDatabaseObject::StreamIn( nDataStore::tInput& input )
 }
 
 }
+
+// The compiler's adjustor thunk of the deleting destructor, for the base at +8.
+// FUNCTION: STARFLEETOP 0x006fc450 ??_EtDatabaseObject@nDatabase@@W7AEPAXI@Z

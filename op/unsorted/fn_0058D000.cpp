@@ -8,6 +8,7 @@
 #include <string>
 
 #include "unsorted/fn_00460e13_class.h"
+#include "unsorted/fn_0058d541_owner.h"
 #include "unsorted/tFighterSpecEntry.h"
 #include "unsorted/tIdiom.h"
 #include "unsorted/tSpecEntry.h"
@@ -97,7 +98,7 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	/
 
 // HYPOTHESIS: each returns a message in English (index 0) and German (index 1), the last two for
 // a name. The buffer's str is called by the one symbol its body (0x00460e13) has. No class is
-// known for them; nothing in the bodies reads ecx, so __stdcall stands in.
+// known for the first; nothing in its body reads ecx, so __stdcall stands in.
 
 // FUNCTION: STARFLEETOP 0x0058d41e
 tIdiom __stdcall fn_0058d41e()
@@ -117,7 +118,7 @@ tIdiom __stdcall fn_0058d41e()
 }
 
 // FUNCTION: STARFLEETOP 0x0058d541
-tIdiom __stdcall fn_0058d541( std::string name )
+tIdiom fn_0058d541_owner::fn_0058d541( std::string name )
 {
 	tIdiom idiom;
 	std::stringstream stream;
@@ -134,7 +135,7 @@ tIdiom __stdcall fn_0058d541( std::string name )
 }
 
 // FUNCTION: STARFLEETOP 0x0058d68d
-tIdiom __stdcall fn_0058d68d( std::string name )
+tIdiom fn_0058d541_owner::fn_0058d68d( std::string name )
 {
 	tIdiom idiom;
 	std::stringstream stream;

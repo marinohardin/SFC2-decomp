@@ -127,42 +127,42 @@ void fn_0072a3d0_tree::fn_0072a3d0()
 
 #include "unsorted/fn_0072b7c0_tree.h"
 
-// The tree of the directory's map of names, whose single-element erase is 0x0072b7c0.
-class fn_0072a580_tree : public fn_0072b7c0_tree
-{
-public:
-	void fn_0072a580();
+#include "unsorted/fn_0072a580_tree.h"
 
-private:
-	// MATCH-ONLY: the library's _Erase and range erase, which the original expanded here; the
-	// calls go to the copies by the names they are claimed with.
-	void eraseNodes( _Nodeptr _X )
-	{
-		for( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
-		{
-			( (fn_0072bba0_Tree*)this )->fn_0072bba0( (fn_0072bba0_Node*)_Right( _Y ) );
-			_Y = _Left( _Y );
-			_Value( _X ).fn_0072a340();
-			_Freenode( _X );
-		}
-	}
-	iterator eraseRange( iterator _F, iterator _L )
-	{
-		if( size() == 0 || _F != begin() || _L != end() )
-		{
-			while( _F != _L )
-				( (fn_0072b7c0_owner*)this )->fn_0072b7c0( _F++ );
-			return _F;
-		}
-		else
-		{
-			eraseNodes( _Root() );
-			_Root() = _Nil, _Size = 0;
-			_Lmost() = _Head, _Rmost() = _Head;
-			return begin();
-		}
-	}
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The library's clear().
 // FUNCTION: STARFLEETOP 0x0072a580
@@ -373,10 +373,10 @@ void* fn_0072aaf0_use()
 }
 
 #include <vector>
+#include "unsorted/fn_0072d210_type.h"
 #include "unsorted/nSwitch__tAddress.h"
 
-// MATCH-ONLY: declared only, so that they are called (0x00722c10, 0x0072d0b0), not expanded.
-template<> tSmartPtr<nSwitch::tAddress>::~tSmartPtr();
+// MATCH-ONLY: declared only, so that it is called (0x0072d0b0), not expanded.
 namespace std { template<> void _Construct( tSmartPtr<nSwitch::tAddress>* _P, const tSmartPtr<nSwitch::tAddress>& _V ); }
 
 // The SDK's inline smart pointer assignment; SmartPtr.h only declares it.
@@ -412,6 +412,14 @@ struct fn_0072ab50_ptr : public tSmartPtr<nSwitch::tAddress>
 	}
 };
 
+// MATCH-ONLY: the library's _Destroy, with the element's destructor (0x00722c10) called by the name it is
+// claimed under.
+inline void fn_0072ab50_destroy( tSmartPtr<nSwitch::tAddress>* _F, tSmartPtr<nSwitch::tAddress>* _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_0072d210_type*)_F )->fn_00722c10();
+}
+
 // The library's insert( position, count, value ).
 // HYPOTHESIS: the element is a smart pointer to an address: its assignment is 0x005513ca.
 // FUNCTION: STARFLEETOP 0x0072ab50
@@ -424,7 +432,7 @@ template<> inline void std::vector< tSmartPtr<nSwitch::tAddress> >::insert( iter
 		iterator _Q = _Ucopy( _First, _P, _S );
 		_Ufill( _Q, _M, _X );
 		_Ucopy( _P, _Last, _Q + _M );
-		_Destroy( _First, _Last );
+		fn_0072ab50_destroy( _First, _Last );
 		allocator.deallocate( _First, _End - _First );
 		_End = _S + _N;
 		_Last = _S + size() + _M;

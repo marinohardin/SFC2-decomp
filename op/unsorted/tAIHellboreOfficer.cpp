@@ -5,14 +5,14 @@
 // before it, which a literal does not wait for. The name is its address.
 const float g_007af8c4 = 80.0f;
 
-// HYPOTHESIS: the base follows from the constructor's call to 0x00513eac; the override is
-// tAIDisruptorOfficer's slot 12, at 0x0051285f here.
-class tAIHellboreOfficer : public tAIWeaponOfficer
-{
-public:
-	tAIHellboreOfficer(int aPowerParam, int aOfficerParam);
-	virtual void vfunction12(int *param_1, int param_2);
-};
+// The class is in unsorted/tAIHellboreOfficer.h; empty lines keep the line numbers.
+#include "unsorted/tAIHellboreOfficer.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00512782
 tAIHellboreOfficer::tAIHellboreOfficer(int aPowerParam, int aOfficerParam)

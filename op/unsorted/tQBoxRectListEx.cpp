@@ -7,6 +7,14 @@
 
 #include "unsorted/tQBoxRectListEx.h"
 
+// FUNCTION: STARFLEETOP 0x006729f0
+tQBoxRectListEx::tQBoxRectListEx()
+{
+	field_04 = 0;
+	field_08 = 0;
+	field_0c = 0;
+}
+
 // The symbol table names both under tBasicFileCRT; the vftable the destructor stores is this
 // class's (0x007b799c), over tQBoxRectList's (0x007b79ac).
 // FUNCTION: STARFLEETOP 0x00672a30

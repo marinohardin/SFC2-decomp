@@ -64,12 +64,11 @@ short fn_0068baa0( tUniFont *font );
 
 
 
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x0068bb10
+void tTextLine::vfunction8( int a )
+{
+	field_24 = *(const fn_0068bb30_Flags *)a;
+}
 
 // FUNCTION: STARFLEETOP 0x0068bb30
 tTextLine::tTextLine( int a, short b )

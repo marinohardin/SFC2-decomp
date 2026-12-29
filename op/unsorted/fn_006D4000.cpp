@@ -7,6 +7,8 @@
 #include <new>
 #include <time.h>
 #include <windows.h>
+#define WONAPI_COMPLETIONBASE_EXPANDED
+#define WONAPI_PARAMCOMPLETION_POINTER
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e19b0_object.h"
 
@@ -116,20 +118,6 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 
 
 
-// MATCH-ONLY: never called; for 0x006d4340. VC6 ends the first function of a unit that has an
-// exception frame with a jump to the shared tail, and the later ones with a copy of it, as the
-// original does. To be deleted when a function with a frame is written above it.
-void fn_006d4340_frame( fn_006efb00_object* target )
-{
-	try
-	{
-		target->fn_006efb00( 0, 0, 0, 0 );
-	}
-	catch( ... )
-	{
-	}
-}
-
 // Takes the block apart; it is valid when that worked and left bytes behind the position reached.
 // HYPOTHESIS: not exact: the 0x88 bytes to the end of the catch block agree; the analysis lists
 // the code after it (0x006d43c8) as a function of its own, so the rest is not compared.
@@ -159,8 +147,8 @@ bool fn_006d43f0_object::fn_006d4340()
 }
 
 // Passes the block, split at the position, to the target.
-// HYPOTHESIS: not exact: the original tests the block once for the first two arguments and keeps
-// the position in other registers; here each argument tests it again.
+// HYPOTHESIS: not exact: the same instructions in other registers (the last argument is in edx there, in
+// edi here), and for the third argument the original loads the block's data before the position.
 // FUNCTION: STARFLEETOP 0x006d43f0
 bool fn_006d43f0_object::fn_006d43f0( fn_006efb00_object* target )
 {
@@ -299,7 +287,32 @@ void fn_006d4b60_owner::fn_006d4e50()
 	}
 }
 
-// 0x006d4ee0 is not claimed. Written as 0x006d5090 is, with a WONAPI::AsyncOp in field_38 and a
-// completion on 0x006d4cd0, it has the original's calls and size, but VC6 keeps a zero in ebp for
-// the whole function, where the original writes the constant and saves ebp only around the last
-// release; and it passes 0x006dc760 its argument from a register, where the original loads it.
+#include "unsorted/WONAPI__ParamCompletion.h"
+#include "unsorted/fn_006d7360_owner.h"
+#include "unsorted/tObject_006e3000_shared.h"
+
+typedef WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > > fn_006d4ee0_completion;
+
+// HYPOTHESIS: called when the second operation ends; the arguments follow from the completion.
+void fn_006d4cd0( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > owner );
+
+// Starts the second operation, which ends two minutes before the certificates expire, but not
+// sooner than in two minutes.
+// HYPOTHESIS: not exact: before the lock's last release the original loads its count (ebx) and then
+// its section (esi), here they are loaded in the other order; everything else agrees.
+// FUNCTION: STARFLEETOP 0x006d4ee0
+void fn_006d4b60_owner::fn_006d4ee0()
+{
+	fn_006e0530_lock lock( &field_08 );
+	fn_006d4e50();
+	if( field_40 && field_5c->fn_006d7380() )
+	{
+		int left = field_5c->fn_006d73b0() - 120;
+		if( left < 120 )
+			left = 120;
+		field_38.assign( reinterpret_cast< fn_006e0520_owner* >( new WONAPI::AsyncOp ) );
+		reinterpret_cast< fn_006d4b60_ref< fn_0046de63_Object >& >( field_38.m_00->m20 ).set(
+			reinterpret_cast< fn_0046de63_Object* >( new fn_006d4ee0_completion( fn_006d4cd0, reinterpret_cast< WONAPI::RefCount* >( this ) ) ) );
+		reinterpret_cast< tObject_006e3000_shared* >( field_38.m_00 )->fn_006e08f0( left * 1000 );
+	}
+}
