@@ -14,7 +14,7 @@
 #include "unsorted/fn_0053106a_owner.h"
 #include "unsorted/fn_00531079_target.h"
 #include "unsorted/tObject_0096ed60.h"
-
+#include "unsorted/tMapObject.h"
 
 
 
@@ -211,6 +211,12 @@ void fn_0052db22_elem::fn_0052e1cd()
 	m_14.~fn_0052e1cd_string();
 }
 
+// FUNCTION: STARFLEETOP 0x0052e216
+void fn_0052e216()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0052e222
 void fn_0052e222()
 {
@@ -222,6 +228,11 @@ void fn_0052e22e()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a global array of 0x10000 map objects at 0x0096f2e0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0052e277
+// FUNCTION: STARFLEETOP 0x0052e25b
+tMapObject g_0096f2e0[0x10000];
 
 // FUNCTION: STARFLEETOP 0x0052e2aa
 fn_0052e3a5_owner::fn_0052e3a5_owner(int a1)

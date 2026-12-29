@@ -2,6 +2,9 @@
 
 // MATCH-ONLY: StreamIn calls the out-of-line copy of tInput::Get (0x0042a309).
 #define DATASTORE_OUT_OF_LINE_GET
+// MATCH-ONLY: this unit emits the compiler's own destructor (0x0053ebd1).
+#define TPREPAREDMISSIONS_IMPLICIT_DESTRUCTOR
+#define FN_0042B0FD_OWNER_VECTOR_DESTRUCTOR
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
@@ -47,7 +50,24 @@ inline nDataStore::tBuffer::~tBuffer()
 
 #include "unsorted/fn_0053ec2d_Object.h"
 #include "unsorted/fn_0053f491_elem.h"
+#include "unsorted/fn_0053f491_owner.h"
 #include "unsorted/fn_0054340c_owner.h"
+
+// Defined in unsorted/fn_0053F000.cpp (0x0053f4ea).
+template<> std::vector< tServCharacter >::~vector();
+
+// MATCH-ONLY: the originals are the library's own destructors; the casts call them by the names
+// they are claimed under (0x0053f491, 0x0053f4ea).
+template<> inline std::vector< fn_0053f491_elem >::~vector()
+{
+	( (fn_0053f491_owner*)this )->fn_0053f491();
+}
+
+typedef std::vector< tServCharacter > fn_0053f4ea_vector;
+template<> inline std::vector< fn_0054340c_owner >::~vector()
+{
+	( (fn_0053f4ea_vector*)this )->fn_0053f4ea_vector::~fn_0053f4ea_vector();
+}
 
 // Defined in unsorted/fn_0053F000.cpp.
 template<> void std::vector< fn_0053f491_elem >::assign( const_iterator _F, const_iterator _L );
@@ -58,6 +78,9 @@ tPreparedMissions::tPreparedMissions()
 {
 	fObjectVersion = 1;
 }
+
+// The compiler's own destructor, emitted with the vftable the constructor stores.
+// FUNCTION: STARFLEETOP 0x0053ebd1 ??1tPreparedMissions@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0053ec2d
 fn_0053ec2d_Object::fn_0053ec2d_Object( unsigned long a, bool b )

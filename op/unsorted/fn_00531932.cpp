@@ -6,7 +6,7 @@
 #define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( const char*, n ) of basic_string is called, never emitted here
 #include <map>
 #include <string>
-
+#include "unsorted/fn_00533ce4_map.h"
 #include "unsorted/fn_005bc3de_tree.h"
 #include "unsorted/tObject_00529e0f.h"
 
@@ -17,16 +17,16 @@
 struct fn_0055dd78_less : public std::less<std::string> {};
 namespace std
 {
-template<> class map<char, int, less<char>, allocator<int> >
-{
-public:
-	int& operator[]( const char& _Kv );	// 0x00533ce4
-};
-template<> class map<char, string, less<char>, allocator<string> >
-{
-public:
-	string& operator[]( const char& _Kv );	// 0x00533d0d
-};
+// The two maps keyed by a character are in unsorted/fn_00533ce4_map.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 template<> class map<string, int, fn_0055dd78_less, allocator<int> >
 {
 public:
