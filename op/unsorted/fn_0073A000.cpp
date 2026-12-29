@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <ctype.h>
 #include <excpt.h>
 #include <limits.h>
 #include <mbstring.h>
@@ -13,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
 
 
 
@@ -106,6 +108,11 @@ int fn_00745616( unsigned long code, EXCEPTION_POINTERS* info );
 __declspec(noreturn) void fn_0073b683( int code );
 void fn_0073a8f4();
 
+
+extern unsigned short* g_0088ebd0;
+int fn_00745f7c( unsigned long kind, const char* bytes, int count, unsigned short* out,
+	int codePage, int locale, int strict );
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
@@ -179,6 +186,34 @@ char* fn_0073a6a6( const char* src )
 			return strcpy( dst, src );
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a6d1
+int __cdecl _isctype( int ch, int mask )
+{
+	if ( (unsigned int)ch + 1 <= 256 )
+		return g_0088ebd0[ch] & mask;
+
+	char bytes[3];
+	int count;
+	if ( g_0088ebd0[(unsigned char)( ch >> 8 )] & 0x8000 )
+	{
+		bytes[0] = (char)( ch >> 8 );
+		bytes[1] = (char)ch;
+		bytes[2] = 0;
+		count = 2;
+	}
+	else
+	{
+		bytes[0] = (char)ch;
+		bytes[1] = 0;
+		count = 1;
+	}
+
+	unsigned short flags;
+	if ( !fn_00745f7c( 1, bytes, count, &flags, 0, 0, 1 ) )
+		return 0;
+	return flags & mask;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a861
