@@ -35,16 +35,9 @@ public:
 	virtual void StreamIn( nDataStore::tInput& input );
 
 protected:
-	// HYPOTHESIS: one member, a std::pair of a tID and a bool: 0x0055e63c stores the bool before the
-	// unwind state that counts the tID as built, which two separate members do not give.
-	// MATCH-ONLY: the pair is seen only by the unit that sets the switch; the copy constructor and the
-	// assignment in unsorted/fn_0059F000.cpp still name its halves as two members, at the same offsets.
-#ifdef TEAM_UPDATE_REQUEST_PAIR_MEMBER
-	std::pair< nDatabase::tID, bool > field_18p;
-#else
-	nDatabase::tID field_18;
-	bool field_28;
-#endif
+	// HYPOTHESIS: a pair: 0x0055e63c and 0x0059f653 store the bool at +0x28 before they load the
+	// vector's arguments, which the compiler does when one member holds the ID and the bool.
+	std::pair< nDatabase::tID, bool > field_18;
 	std::vector<tShip> field_2c;
 	tCompressedPosition field_3c;
 	int32 field_50;

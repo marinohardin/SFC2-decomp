@@ -6,9 +6,6 @@
 // MATCH-ONLY: tInput::Get is called out of line (0x0042a309).
 #define DATASTORE_OUT_OF_LINE_GET
 
-// MATCH-ONLY: +0x18 and +0x28 are one std::pair member here; the header says why it is a switch.
-#define TEAM_UPDATE_REQUEST_PAIR_MEMBER
-
 #include "unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -32,13 +29,9 @@ std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
 // FUNCTION: STARFLEETOP 0x0055e63c
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate( const nDatabase::tID& param_1, bool param_2, const std::vector<tShip>& param_3, const tCompressedPosition& param_4, int32 param_5 )
-	: field_18p( param_1, param_2 ), field_2c( param_3 ), field_3c( param_4 ), field_50( param_5 )
+	: field_18( param_1, param_2 ), field_2c( param_3 ), field_3c( param_4 ), field_50( param_5 )
 {
 }
-
-// MATCH-ONLY: the bodies below name the two halves of the pair as the header's other form does.
-#define field_18 field_18p.first
-#define field_28 field_18p.second
 
 // FUNCTION: STARFLEETOP 0x0055e6ef
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate()
@@ -57,8 +50,8 @@ nStoredProcedureArguments::tRequestPostMissionTeamUpdate::~tRequestPostMissionTe
 // FUNCTION: STARFLEETOP 0x0055e7a6
 void nStoredProcedureArguments::tRequestPostMissionTeamUpdate::StreamOut( nDataStore::tOutput& output ) const
 {
-	nDataStore::tOutput& out = output << field_18;
-	out << field_28;
+	nDataStore::tOutput& out = output << field_18.first;
+	out << field_18.second;
 	( (nDataStore::tOutput&)fn_0053e8db( (nDataStore::tInput&)out, (void*)&field_2c ) )
 		<< reinterpret_cast<const tHexPoint&>( field_3c ).fn_0055f269()
 		<< reinterpret_cast<const tHexPoint&>( field_3c ).fn_005e8f21() << field_50;
@@ -70,7 +63,7 @@ void nStoredProcedureArguments::tRequestPostMissionTeamUpdate::StreamIn( nDataSt
 {
 	long x;
 	long y;
-	nDataStore::operator>>( input >> field_18 >> field_28, field_2c ) >> reinterpret_cast<float&>( x ) >> reinterpret_cast<float&>( y );
+	nDataStore::operator>>( input >> field_18.first >> field_18.second, field_2c ) >> reinterpret_cast<float&>( x ) >> reinterpret_cast<float&>( y );
 
 	union
 	{
