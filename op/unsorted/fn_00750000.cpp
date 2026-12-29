@@ -6,6 +6,7 @@
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include <istream>
+#include <limits.h>
 #include <locale.h>
 #include <locale>
 #include <new>
@@ -14,16 +15,13 @@
 #include <string.h>
 #include <wchar.h>
 
-
-
-
-
-
-
-
+// The wide _Maklocstr specialization is defined at 0x007535df in fn_00753000.cpp.
+namespace std
+{
+template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
+}
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
-
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
@@ -100,6 +98,102 @@ template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
 	return pptr() && pptr() < epptr()
 		? std::char_traits<wchar_t>::to_int_type( *_Pninc() = ch )
 		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
+}
+
+// FUNCTION: STARFLEETOP 0x007507c1
+template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getifld( char* text,
+	fn_007507c1_Iter& first, fn_007507c1_Iter& last, std::ios_base::fmtflags flags,
+	const std::locale& loc )
+{
+	wchar_t zero = btowc( '0' );
+	const std::numpunct<wchar_t>& punct =
+		std::use_facet( loc, (std::numpunct<wchar_t>*)0, true );
+	const std::string grouping = punct.grouping();
+	wchar_t separator = punct.thousands_sep();
+	char* p = text;
+	if ( first != last )
+	{
+		if ( *first == btowc( '+' ) )
+		{
+			*p++ = '+';
+			++first;
+		}
+		else if ( *first == btowc( '-' ) )
+		{
+			*p++ = '-';
+			++first;
+		}
+	}
+
+	std::ios_base::fmtflags field = flags & std::ios_base::basefield;
+	int radix = field == std::ios_base::oct ? 8 : field == std::ios_base::hex ? 16 :
+		field == 0 ? 0 : 10;
+	bool seen = false;
+	bool nonzero = false;
+	if ( first != last && *first == zero )
+	{
+		seen = true;
+		++first;
+		if ( first != last && ( *first == btowc( 'x' ) || *first == btowc( 'X' ) ) &&
+			( !radix || radix == 16 ) )
+		{
+			radix = 16;
+			seen = false;
+			++first;
+		}
+		else if ( !radix )
+			radix = 8;
+	}
+
+	int symbols = !radix || radix == 10 ? 10 : radix == 8 ? 8 : 22;
+	std::string groups( (size_t)1, (char)( seen != 0 ) );
+	size_t group = 0;
+	for ( char* const stop = text + 31; first != last; ++first )
+	{
+		if ( memchr( "0123456789abcdefABCDEF", *p = (char)wctob( *first ), symbols ) )
+		{
+			if ( ( nonzero || *p != '0' ) && p < stop )
+			{
+				++p;
+				nonzero = true;
+			}
+			seen = true;
+			if ( groups[group] != CHAR_MAX )
+				++groups[group];
+		}
+		else if ( !groups[group] || !separator || *first != separator )
+			break;
+		else
+		{
+			groups.append( (size_t)1, (char)0 );
+			++group;
+		}
+	}
+
+	if ( group )
+	{
+		if ( groups[group] > 0 )
+			++group;
+		else
+			seen = false;
+	}
+	const char* rule = grouping.c_str();
+	for ( ; seen && group > 0; --group )
+	{
+		if ( *rule == CHAR_MAX )
+			break;
+		if ( ( --group > 0 && *rule != groups[group] ) ||
+			( group == 0 && *rule < groups[group] ) )
+			seen = false;
+		else if ( rule[1] > 0 )
+			++rule;
+	}
+	if ( seen && !nonzero )
+		*p++ = '0';
+	else if ( !seen )
+		p = text;
+	*p = 0;
+	return radix;
 }
 
 // FUNCTION: STARFLEETOP 0x00750b90
@@ -209,19 +303,20 @@ template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* 
 }
 
 // MATCH-ONLY: A full num_get specialization emits the bool overload and
-// competing wide append definitions. Request only the floating-point parser.
+// competing wide append definitions. Request only the two parsers below.
 struct dc_WideNumberInput : std::num_get<wchar_t, fn_007507c1_Iter>
 {
 	void emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
-		std::ios_base::iostate& state, double& number );
+		std::ios_base::iostate& state, double& number, long& integer );
 };
 
 #pragma inline_depth( 0 )
 void dc_WideNumberInput::emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
-	std::ios_base::iostate& state, double& number )
+	std::ios_base::iostate& state, double& number, long& integer )
 {
 	typedef std::num_get<wchar_t, fn_007507c1_Iter> dc_InputFacet;
 	this->dc_InputFacet::do_get( first, last, stream, state, number );
+	this->dc_InputFacet::do_get( first, last, stream, state, integer );
 }
 #pragma inline_depth()
 
