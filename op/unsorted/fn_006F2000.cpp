@@ -183,6 +183,16 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 	return (*this);
 }
 
+// Fills count bytes with one value.
+// FUNCTION: STARFLEETOP 0x006f2360
+unsigned char* fn_006f2360( unsigned char* to, unsigned int count, const unsigned char& value )
+{
+	unsigned char* first = to;
+	for( ; 0 < count; --count, ++to )
+		*to = value;
+	return first;
+}
+
 // Starts the sockets, the socket thread, the timer thread and, when asked to, a thread that polls.
 // FUNCTION: STARFLEETOP 0x006f23c0
 fn_006f23c0_object::fn_006f23c0_object( bool start, bool threaded, bool extended )
