@@ -3,6 +3,29 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+void fn_00735d07();
+int fn_0073b1f6();
+void fn_0073b1a6();
+extern int g_00c7fea8;
+typedef int (__cdecl *tExitFunc_00735dbd)(void);
+tExitFunc_00735dbd fn_00735d3f(tExitFunc_00735dbd func);
+
+// HYPOTHESIS: the C library's floating point initialisation.
+// FUNCTION: STARFLEETOP 0x00735cf0
+void fn_00735cf0()
+{
+	fn_00735d07();
+	g_00c7fea8 = fn_0073b1f6();
+	fn_0073b1a6();
+	__asm fnclex
+}
+
+// FUNCTION: STARFLEETOP 0x00735dbd
+extern "C" int __cdecl atexit(void (__cdecl *func)(void))
+{
+	return fn_00735d3f((tExitFunc_00735dbd)func) == 0 ? -1 : 0;
+}
+
 // MATCH-ONLY: the original has no epilogue after the final jump, and VC6 SP4 writes one for a
 // function that is not naked, so the prologue is written out. [ebp+8] is the target, [ebp+0xc]
 // the registration record and [ebp-4] the frame pointer to restore. __declspec stands above the
@@ -29,6 +52,34 @@ void __stdcall fn_00735e7b(void *target, void *registration)
 		mov ebx, [ebp + 0xc]
 		mov esp, [ebx - 4]
 		mov ebp, [ebp - 4]
+		jmp eax
+	}
+}
+
+// MATCH-ONLY: the two calls of a member function through eax, written in assembly: each takes
+// its return address and the object off the stack and jumps to the function.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00735eaf
+void __stdcall fn_00735eaf(void *object, void *function)
+{
+	__asm
+	{
+		pop eax
+		pop ecx
+		xchg dword ptr [esp], eax
+		jmp eax
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00735eb6
+void __stdcall fn_00735eb6(void *object, void *function)
+{
+	__asm
+	{
+		pop eax
+		pop ecx
+		xchg dword ptr [esp], eax
 		jmp eax
 	}
 }
