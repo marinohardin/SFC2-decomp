@@ -19,6 +19,7 @@
 
 
 
+
 long fn_0073aaa1( tm* value, int local );
 
 
@@ -68,6 +69,9 @@ void fn_0073c08a( fn_0073c023_Data* data );
 extern "C" void __cdecl _amsg_exit( int code );
 extern void (__cdecl *g_0088e908)();
 
+
+extern unsigned __int64 g_00c7fed8;
+
 // FUNCTION: STARFLEETOP 0x0073a3cd
 void fn_0073a3cd( int error )
 {
@@ -87,6 +91,14 @@ int __cdecl fscanf( FILE* stream, const char* format, ... )
 	fn_0073aa41( stream );
 	va_end( args );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0073a671
+void fn_0073a671()
+{
+	FILETIME now;
+	GetSystemTimeAsFileTime( &now );
+	g_00c7fed8 = (unsigned __int64)now.dwHighDateTime * 0x100000000ui64 + now.dwLowDateTime;
 }
 
 // FUNCTION: STARFLEETOP 0x0073a6a6
