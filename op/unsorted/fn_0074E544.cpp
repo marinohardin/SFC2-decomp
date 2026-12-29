@@ -19,3 +19,14 @@ void fn_0074e550()
 {
 	atexit(fn_004bd431);
 }
+
+#include <new>
+
+// HYPOTHESIS: the guarded object at 0x00c80740 uses the bad_alloc constructor
+// at 0x0074e5a7. The throw copies it through 0x0074e604.
+// FUNCTION: STARFLEETOP 0x0074e55c
+void fn_0074e55c()
+{
+	static const std::bad_alloc g_00c80740("bad allocation");
+	throw g_00c80740;
+}
