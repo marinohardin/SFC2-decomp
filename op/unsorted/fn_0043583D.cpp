@@ -5,6 +5,8 @@
 
 #include "unsorted/tChannelGroupManagerPart.h"
 #include "Tiger/twSoundPart.h"
+#include "Tiger/taudiopriority.h"
+#include "unsorted/tSafeArray_tClassTrackingInfo.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -32,3 +34,12 @@ void fn_0043588d()
 // FUNCTION: STARFLEETOP 0x004358cc
 // FUNCTION: STARFLEETOP 0x004358c2
 tChannelGroupManagerPart g_00903b40;
+
+// FUNCTION: STARFLEETOP 0x0043590b
+tAudioPriorityManagerPart::tAudioPriorityManagerPart( void )
+{
+	f10 = 0;
+	f14 = 0;
+	f2438 = 0;
+	f18.f18 = 0;
+}
