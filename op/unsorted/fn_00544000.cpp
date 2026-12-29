@@ -215,6 +215,10 @@ void fn_005447d0_user( tSingleAccessWrapper< std::vector< fn_00544725_elem > > *
 }
 #pragma inline_depth()
 
+// MATCH-ONLY: the vector's destructor is called by the name its address is claimed with (0x00402d42).
+template<> std::vector< std::string >::~vector();
+typedef std::vector< std::string > fn_00402d42_vector;
+
 // FUNCTION: STARFLEETOP 0x005447ff
 template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete()
 {
@@ -222,7 +226,8 @@ template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete(
 	std::vector< fn_00544725_elem > *p = fpPointer;
 	if ( p != 0 )
 	{
-		delete p;
+		( (fn_00402d42_vector*)p )->~fn_00402d42_vector();
+		::operator delete( p );
 		fpPointer = 0;
 	}
 	fPointerOptex.Leave();
