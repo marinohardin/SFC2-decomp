@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <iostream>
+#include <new>
+#include <ostream>
 
 // FUNCTION: STARFLEETOP 0x0074da2e
 std::_Winit::~_Winit()
@@ -19,4 +21,18 @@ std::_Winit::~_Winit()
 		std::wcerr.flush();
 		std::wclog.flush();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0074dadb
+template<> std::basic_ostream<wchar_t, std::char_traits<wchar_t> >::basic_ostream(
+	std::_Uninitialized )
+{
+	_Addstd();
+}
+
+// MATCH-ONLY: VC6 omits the unused constructor at 0x0074dadb.
+// This call makes VC6 emit it out of line.
+void fn_emit_0074dadb( void* storage, std::_Uninitialized selector )
+{
+	new ( storage ) std::wostream( selector );
 }
