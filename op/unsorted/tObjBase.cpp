@@ -147,10 +147,12 @@ bool tObjBase::vfunction36( int x, int y )
 {
 	if ( field_34.left <= (short)x && field_34.top <= (short)y && field_34.right > (short)x && field_34.bottom > (short)y )
 	{
-		if ( field_4C == 0 )
-			return true;
-		if ( !( field_40 & 2 ) )
+		if ( field_4C )
+		{
+			if ( field_40 & 2 )
+				return true;
 			return fn_00696b40( field_4C, x - field_3C.x, y - field_3C.y );
+		}
 		return true;
 	}
 
