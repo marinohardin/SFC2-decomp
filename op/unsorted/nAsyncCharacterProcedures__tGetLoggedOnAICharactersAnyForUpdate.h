@@ -4,7 +4,7 @@
 #define nAsyncCharacterProcedures__tGetLoggedOnAICharactersAnyForUpdate_h
 
 #include "Switch/AsyncProcedure.h"
-// MATCH-ONLY: the unit that builds the constructor (unsorted/nAsyncCharacterProcedures__tGetLoggedOnAICharactersAnyForUpdate_0059646B.cpp) defines this switch
+// MATCH-ONLY: the unit that builds the constructor (unsorted/fn_0059646B.cpp) defines this switch
 // and sees the request as an object; the others see bytes of the same size.
 #ifdef TGETLOGGEDONAICHARACTERSANYFORUPDATE_MEMBERS
 #include "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate.h"

@@ -1,7 +1,7 @@
 //	nAsyncMapProcedures__tGetHexForUpdate.h
 //
 //	Name from the exe's RTTI, vftable 0x007b3dfc. The constructor is 0x005abdc0
-//	(unsorted/nAsyncMapProcedures__tGetHexForUpdate_005ABDC0.cpp), the destructor 0x005abe85.
+//	(unsorted/fn_005ABDC0.cpp), the destructor 0x005abe85.
 //
 #if !defined( nAsyncMapProcedures__tGetHexForUpdate_h )
 #define nAsyncMapProcedures__tGetHexForUpdate_h

@@ -5,7 +5,7 @@
 
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: the copy at 0x00535998
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in nDataStore__tBuffer_00428313.cpp
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp
 
 #include "unsorted/tVerification.h"
 #include "Common/DataStore/DataStoreInput.h"

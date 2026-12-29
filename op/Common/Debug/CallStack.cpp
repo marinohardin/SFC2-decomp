@@ -5,7 +5,7 @@
 
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: Read is the copy in unsorted/nDataStore__tBuffer_00428313.cpp; the expanded one is below
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: Read is the copy in unsorted/fn_00428313.cpp; the expanded one is below
 #define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: defined below, on the expanded read
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines

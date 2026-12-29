@@ -123,7 +123,7 @@ public:
 		// of 8 and 6 words and the vector at +0x48 (0x00487fc1), not the padding at +0xc.
 #ifndef tItemRates_IMPLICIT_COPY
 		// MATCH-ONLY: 0x00487b7d is the implicit copy constructor (it stores this class's vtable
-		// after it copies the members). Its unit, unsorted/tStoresState__tItemRates_00487B7D.cpp, leaves the declaration
+		// after it copies the members). Its unit, unsorted/fn_00487000.cpp, leaves the declaration
 		// out; the others keep it so that they call it out of line.
 		tItemRates( const tItemRates& source );
 #endif

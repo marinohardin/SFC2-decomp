@@ -1,7 +1,7 @@
 //	unsorted/nAsyncMapProcedures__tInitialize.h
 //
 //	nAsyncMapProcedures::tInitialize, the map server's initialize procedure. Its functions are in
-//	unsorted/nAsyncMapProcedures__tInitialize_005AD503.cpp and the map procedures' units.
+//	unsorted/fn_005AD503.cpp and the map procedures' units.
 //
 //	Name from the exe's RTTI (.?AVtInitialize@nAsyncMapProcedures@@, derived from
 //	nSwitch::tAsyncProcedure). Its vtable 0x007b3f04 replaces the destructor (slot 0, 0x005acd16;
@@ -15,7 +15,7 @@
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/nStoredProcedureArguments__tCampaignInfoRequest.h"
 
-// Declared in unsorted/nAsyncMapProcedures__tInitialize_005AD503.cpp: the classes of the two members are not recovered.
+// Declared in unsorted/fn_005AD503.cpp: the classes of the two members are not recovered.
 class fn_005b76c9_class;
 class fn_005adca2_class;
 

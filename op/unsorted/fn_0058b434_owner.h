@@ -11,7 +11,7 @@
 #include "unsorted/tMetaSpecLoader.h"
 #include "unsorted/tCurrentTime.h"
 
-// The two vector destructors are claimed in unsorted/nAsyncShipProcedures__tInitialize_00588205.cpp.
+// The two vector destructors are claimed in unsorted/fn_00588205.cpp.
 template<> std::vector< tSpecEntry >::~vector();
 template<> std::vector< tFighterSpecEntry >::~vector();
 // Defined in unsorted/fn_00604EFD.cpp.

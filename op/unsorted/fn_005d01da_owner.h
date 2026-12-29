@@ -1,4 +1,4 @@
-//	fn_005d01da_owner.h: shared by unsorted/nAsyncSecurityProcedures__tInitialize_005CF909.cpp and unsorted/fn_005D0000.cpp.
+//	fn_005d01da_owner.h: shared by unsorted/fn_005CF909.cpp and unsorted/fn_005D0000.cpp.
 
 #if !defined( fn_005d01da_owner_h )
 #define fn_005d01da_owner_h 1

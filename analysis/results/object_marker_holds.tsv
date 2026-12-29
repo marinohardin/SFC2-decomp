@@ -55,7 +55,7 @@ first_function	reason
 0x005e469e	splits unsorted/tMetaMapControl.cpp, whose file holds claims after this start; held until they move
 0x0060041c	splits unsorted/fn_006003C2.cpp, whose functions after this start are claimed in another file; held until the claims move
 0x00600c7c	splits unsorted/fn_00600BE5.cpp, whose file holds claims after this start; held until they move
-0x0060161d	splits unsorted/nAsyncClientMessengerProcedures__tAcceptMessage_00601343.cpp, whose file holds claims after this start; held until they move
+0x0060161d	splits unsorted/fn_00601343.cpp, whose file holds claims after this start; held until they move
 0x006017d1	splits unsorted/fn_00601747.cpp, whose file holds claims after this start; held until they move
 0x0060237c	splits unsorted/fn_00602000.cpp, whose file holds claims after this start; held until they move
 0x0060c1c7	splits unsorted/fn_0060C000.cpp, whose file holds claims after this start; held until they move

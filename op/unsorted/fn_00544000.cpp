@@ -4,7 +4,7 @@
 #include "unsorted/fn_005d6617_bytes.h"
 #define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in nDataStore__tBuffer_00428313.cpp (0x00428313)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #include "unsorted/tServCharacter.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/BaseException.h"

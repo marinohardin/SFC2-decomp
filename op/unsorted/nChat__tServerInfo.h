@@ -1,7 +1,7 @@
 //	unsorted/nChat__tServerInfo.h
 //
 //	nChat::tServerInfo, the chat server's description of itself. Its functions are in
-//	unsorted/nChat__tServerInfo.cpp and unsorted/nChat__tServerInfo_005C89BE.cpp.
+//	unsorted/nChat__tServerInfo.cpp and unsorted/fn_005C89BE.cpp.
 //
 //	Name from the exe's RTTI (.?AVtServerInfo@nChat@@, derived from nDataStore::tStreamable). Its
 //	vtable 0x007b45a0 holds the deleting destructor (0x005cb291), StreamOut (0x005cb32d) and

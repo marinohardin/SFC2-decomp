@@ -1,7 +1,7 @@
 //	unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOff.h
 //
 //	nAsyncClientPlayerListProcedures::tCharacterLoggedOff, the metaclient player list's procedure
-//	for a character that logged off. Its functions are in unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOff_00601983.cpp and
+//	for a character that logged off. Its functions are in unsorted/fn_00601983.cpp and
 //	unsorted/nAsyncClientPlayerListProcedures__tCharacterLoggedOff.cpp.
 //
 //	Name from the exe's RTTI (.?AVtCharacterLoggedOff@nAsyncClientPlayerListProcedures@@, derived

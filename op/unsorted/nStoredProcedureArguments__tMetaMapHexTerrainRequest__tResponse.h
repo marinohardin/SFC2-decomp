@@ -37,7 +37,7 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest::tResponse
 		int8u		field_0c[0x4];
 		tMetaMapHex	m_10;
 		// MATCH-ONLY: the unit that builds and destroys the class sees the two members with their
-		// types; the stream functions (unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest__tResponse_0054D96F.cpp) take them as untyped bytes.
+		// types; the stream functions (unsorted/fn_0054D96F.cpp) take them as untyped bytes.
 #if defined( TMETAMAPHEXTERRAINRESPONSE_TYPED_MEMBERS )
 		tPoliticalTensionMatrix	field_e0;
 		fn_0054dc44_list		field_140;	// HYPOTHESIS: the list described above.

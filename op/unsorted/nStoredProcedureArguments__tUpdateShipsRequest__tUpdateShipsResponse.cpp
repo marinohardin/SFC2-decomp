@@ -1,6 +1,6 @@
 // Unit:      unsorted/nStoredProcedureArguments__tUpdateShipsRequest__tUpdateShipsResponse.cpp
 
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// tBuffer::Read is in unsorted/nDataStore__tBuffer_00428313.cpp
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// tBuffer::Read is in unsorted/fn_00428313.cpp
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DateAndTime.h"

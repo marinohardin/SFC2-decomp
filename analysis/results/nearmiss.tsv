@@ -60,7 +60,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp	structural	99.048	3	0	
 0x004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp	order	99.251	2	0	
 0x004b0e1b	FUN_004b0e1b	unsorted/tMyHud3D.cpp	structural	73.915	111	0	
-0x004baeb1	FUN_004baeb1	unsorted/tState_Namespace_Tactical__tState_Tactical_004BA05B.cpp	reference-only	98.333	1	1	
+0x004baeb1	FUN_004baeb1	unsorted/fn_004BA000.cpp	reference-only	98.333	1	1	
 0x004bbbc6	FUN_004bbbc6	unsorted/fn_004BB000.cpp	structural	93.111	9	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.831	11	0	
 0x004be8f0	FUN_004be8f0	unsorted/fn_004BE773.cpp	structural	92.174	4	0	
@@ -106,7 +106,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00547e67	tBattles::vfunction6_for_tAllocatedClass	unsorted/tBattles.cpp	structural	0.000	477	0	
 0x0054d6ab	tObject::scalar_deleting_destructor	unsorted/tObject.cpp	structural	94.545	1	0	
 0x0054d716	nDatabase::tDatabaseObjectUpdate::scalar_deleting_destructor	Common/Database/DatabaseObjectUpdate.cpp	structural	94.545	1	0	
-0x00563335	FUN_00563335	unsorted/nAsyncDatabaseProcedure__tGetNearbyLoggedOnCharacters_00563335.cpp	structural	68.206	158	0	
+0x00563335	FUN_00563335	unsorted/fn_00563335.cpp	structural	68.206	158	0	
 0x00568b2e	FUN_00568b2e	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_RepairShips.cpp	structural	62.100	83	0	
 0x0056a9d5	FUN_0056a9d5	unsorted/fn_0056A9D5.cpp	structural	99.157	4	0	
 0x0057a4ab	FUN_0057a4ab	unsorted/fn_0057A000.cpp	structural	64.000	27	0	
@@ -119,7 +119,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0059f77e	nSwitch::tRequestWithResponse::scalar_deleting_destructor	unsorted/nSwitch__tRequestWithResponse.cpp	structural	74.286	4	0	
 0x005a768d	FUN_005a768d	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	structural	21.462	12	0	
 0x005a7924	FUN_005a7924	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	structural	99.463	20	0	
-0x005acf64	nStoredProcedureArguments::tMetaMapDescRequest::tResponse::tResponse	unsorted/nAsyncMapProcedures__tInitialize_005ACD98.cpp	structural	62.434	71	0	
+0x005acf64	nStoredProcedureArguments::tMetaMapDescRequest::tResponse::tResponse	unsorted/fn_005ACD98.cpp	structural	62.434	71	0	
 0x005b6f8a	FUN_005b6f8a	unsorted/tMapCtlrS_005B6F8A.cpp	reference-only	99.980	1	1	
 0x005b8bb0	FUN_005b8bb0	unsorted/fn_005B8000.cpp	stack	99.693	30	0	
 0x005b8e01	FUN_005b8e01	Meta/Servers/Map/MapCtlrS.cpp	stack	99.868	15	0	

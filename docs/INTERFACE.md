@@ -82,7 +82,7 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
-- `12`: 520 units under `unsorted/` are named after their class instead of their address
+- `12`: 212 units under `unsorted/` are named after their class instead of their address
   (`unsorted/fn_00401B2D.cpp` is `unsorted/tFighterSpec_00401B2D.cpp`), as
   `analysis/results/unit_names.tsv` lists. The `unit` column of `op/UNITS.tsv`, the keys of
   `harness/units.json` and the paths in `op/manifest.tsv` follow. No function changes unit, and no

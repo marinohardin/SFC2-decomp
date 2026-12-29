@@ -1,5 +1,5 @@
 //	fn_0058edf6_owner.h: shared by unsorted/fn_0058E2B1.cpp, which claims its function, and
-//	unsorted/nAsyncShipProcedures__tInitialize_00588205.cpp.
+//	unsorted/fn_00588205.cpp.
 
 #if !defined( fn_0058edf6_owner_h )
 #define fn_0058edf6_owner_h

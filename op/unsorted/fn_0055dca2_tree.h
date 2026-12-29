@@ -38,7 +38,7 @@ template<> inline fn_0055dca2_tree::iterator fn_0055dca2_tree::erase( iterator _
 // The game's out-of-line copy of the library's tree destructor.
 // HYPOTHESIS: the key and value are two 4-byte types; the body does not show them, and the
 // destructors of the int and long maps are bound to other addresses.
-// MATCH-ONLY: written as a specialization that unsorted/nChat__tServerInfo_005C89BE.cpp emits.
+// MATCH-ONLY: written as a specialization that unsorted/fn_005C89BE.cpp emits.
 // FUNCTION: STARFLEETOP 0x005c8a22
 template<> inline std::_Tree<unsigned long, std::pair<const unsigned long, unsigned long>, std::map<unsigned long, unsigned long>::_Kfn, std::less<unsigned long>, std::allocator<unsigned long> >::~_Tree()
 {

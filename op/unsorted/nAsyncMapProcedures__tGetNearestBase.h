@@ -1,6 +1,6 @@
 //	nAsyncMapProcedures__tGetNearestBase.h
 //
-//	Name from the exe's RTTI. The constructor is 0x005ac098, in unsorted/nAsyncMapProcedures__tGetNearestBase_005AC098.cpp.
+//	Name from the exe's RTTI. The constructor is 0x005ac098, in unsorted/fn_005AC000.cpp.
 //
 #if !defined( nAsyncMapProcedures__tGetNearestBase_h )
 #define nAsyncMapProcedures__tGetNearestBase_h

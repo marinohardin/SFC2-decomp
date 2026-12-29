@@ -124,10 +124,10 @@ unsorted/fn_00721000.cpp	??1tOptex@@QAE@XZ
 unsorted/fn_00721000.cpp	?TryEnter@tOptex@@QAE_NXZ
 unsorted/fn_00721000.cpp	?Leave@tOptex@@QAEXXZ
 unsorted/fn_00722000.cpp	??1tOptex@@QAE@XZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+unsorted/fn_00724000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_00724000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/fn_00724000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+unsorted/fn_00724000.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 unsorted/fn_00725000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 unsorted/fn_00725000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 unsorted/fn_00725000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
@@ -177,10 +177,10 @@ unsorted/fn_0071D1F0.cpp	??B?$tInterlockedType@_N@@QBE_NXZ
 unsorted/fn_0071D1F0.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
 unsorted/fn_0071D1F0.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 unsorted/fn_0071D1F0.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/fn_00724000.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/fn_00724000.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+unsorted/fn_00724000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_00724000.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
 unsorted/fn_00725000.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
 unsorted/fn_00725000.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
 unsorted/fn_00725000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
@@ -276,8 +276,8 @@ Common/Exceptions/Validate.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char
 Common/Exceptions/Validate.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
 unsorted/fn_0071D1F0.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
 unsorted/fn_0071D1F0.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+unsorted/fn_00724000.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+unsorted/fn_00724000.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
 unsorted/fn_00725000.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
 unsorted/fn_00725000.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
 unsorted/nSwitch__tDataHandler.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
@@ -311,7 +311,7 @@ unsorted/tStaticText.cpp	??_GtVisStateObject@@UAEPAXI@Z
 unsorted/tTextEdit.cpp	??_GtNotifiee@@UAEPAXI@Z
 # Accepted 2026-12-25 (Wave 24): built for speed; see ??_GtBasicFile in object_baseline.tsv.
 Tiger/tsound_fileio.cpp	??_GtBasicFile@@UAEPAXI@Z
-unsorted/tBasicFileCRTNamespace__tBasicFileCRT_0066D590.cpp	??_GtBasicFile@@UAEPAXI@Z
+unsorted/fn_0066D000.cpp	??_GtBasicFile@@UAEPAXI@Z
 unsorted/tBasicSoundFileZip.cpp	??_GtBasicFile@@UAEPAXI@Z
 # Accepted 2026-12-25 (Wave 24): built for speed; see ??_GtTexBmp in object_baseline.tsv.
 unsorted/fn_006A0000.cpp	??_GtTexBmp@@UAEPAXI@Z
@@ -409,7 +409,7 @@ Common/Exceptions/BaseException.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_s
 Common/Exceptions/Validate.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 Common/Thread/Thread.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/fn_0071D1F0.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00724000.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/fn_00725000.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/nSwitch__tDataHandler.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/nSwitch__tPublishUniqueName.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
@@ -418,7 +418,7 @@ Common/Exceptions/BaseException.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_st
 Common/Exceptions/Validate.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 Common/Thread/Thread.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/fn_0071D1F0.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
-unsorted/nSwitch__tProxyObjectDirectory_00724FC0.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00724000.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/fn_00725000.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/nSwitch__tDataHandler.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 unsorted/nSwitch__tPublishUniqueName.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
@@ -521,7 +521,7 @@ unsorted/fn_006E1000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$alloc
 # Accepted 2026-12-27 (Wave 25, trial landing 7): built for speed in the unit and for size in the claiming one.
 # fn_00723000: 0x007232f0 (exact) calls the claimed copy (0x0056027f) at its first exit and expands it at its end. Declared only:
 # it falls to 6.29%. With the claim's own body: still emitted, 6.58%.
-unsorted/nSwitch__tCentralObjectDirectory_007232F0.cpp	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
+unsorted/fn_00723000.cpp	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
 # nSwitch__tMessageCache: 0x0072d9b0 (exact) expands ~tBuffer. Declared only: it falls to 19.91%.
 unsorted/nSwitch__tMessageCache.cpp	??1tBuffer@nDataStore@@UAE@XZ
 # Wave 27: speed-built copies beside the game's size-built ones. Declaring each member only was built and loses

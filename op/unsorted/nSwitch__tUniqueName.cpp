@@ -4,7 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in nDataStore__tBuffer_00428313.cpp (0x00428313)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 #define UNIQUE_NAME_OPTEX fn_004296c8_optex	// MATCH-ONLY: ~tUniqueName expands ~tOptex
 #define VECTOR_BYTE_INLINE_RESERVE	// MATCH-ONLY: 0x00715cd0 expands reserve
 #define VECTOR_BYTE_INLINE_ASSIGN	// MATCH-ONLY: 0x00715500 expands the assignment
