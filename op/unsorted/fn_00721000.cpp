@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: tOptex's constructor (0x007212c0) is defined below, inline as in the header
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/tLanguageTag.h"
 extern "C" int atexit(void (*func)(void));
@@ -86,6 +87,10 @@ fn_00721100_pair* fn_00721100_pair::fn_00721100( const int32& key, tRefCount* co
 		f04->AddRef();
 	return this;
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb9; its name is not known.
+// FUNCTION: STARFLEETOP 0x00721140
+fn_0074d41f_Object g_00c7fdb9;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00721160 is not defined in a unit yet.
 void fn_00721160();

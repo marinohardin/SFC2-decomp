@@ -54,11 +54,11 @@ DWORD __stdcall fn_00712370( HANDLE process, DWORD address );
 // Describes a code address in the text.
 DWORD ConvertAddress( DWORD address, char* text );
 
-// Tells which lines of a stack CompactStack drops.
-struct tCallStack::tCompactStackPred
-{
-	bool operator()( const std::string& line );
-};
+#include "unsorted/tCompactStackPred.h"
+// The struct is in unsorted/tCompactStackPred.h; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00711450
 tCallStack::tCallStack( bool recordCurStack )

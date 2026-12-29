@@ -6,9 +6,14 @@
 #define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
 #define OPTEX_FILE "..\\Common\\Thread\\Optex.cpp"	// MATCH-ONLY: the inlined check names the original's file
 
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fd99; its name is not known.
+// FUNCTION: STARFLEETOP 0x007169a0
+fn_0074d41f_Object g_00c7fd99;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007169c0 is not defined in a unit yet.
 void fn_007169c0();

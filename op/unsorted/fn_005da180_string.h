@@ -124,6 +124,23 @@ namespace std
 			_Tidy(false);
 			fn_006dbde0(_X, 0, (unsigned int)-1);
 		}
+		// MATCH-ONLY: the constructor as 0x006f0520 expands it, with assign( count, character ) in it
+		// and _Grow and _Eos called; the first parameter only tells it from the others.
+		enum _GrowCalled { _growCalled };
+		basic_string(_GrowCalled, unsigned int _N, C _C, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_TidyExpanded();
+			if (_N == (unsigned int)-1)
+				_Xlen();
+			if (fn_005da180(_N, true))
+			{
+				C* _X = _Ptr;
+				for (unsigned int _M = _N; 0 < _M; --_M, ++_X)
+					*_X = _C;
+				fn_006dbff0(_N);
+			}
+		}
 		// MATCH-ONLY: append( pointer, count ) as 0x006f0bf0 expands it, with _Grow called.
 		basic_string& _AppendCalls(const C* _S, unsigned int _M)
 		{
@@ -349,8 +366,10 @@ namespace std
 		static const C* _Nullstr() { return ((const C*)&g_007b4be4); }
 		void _Tidy(bool _Built);
 		void fn_005da242(unsigned int _N);
-		// HYPOTHESIS: _Eos, which 0x006ee2e0 calls out of line.
+	public:
+		// HYPOTHESIS: _Eos, which 0x006ee2e0 calls out of line; public as at its claim.
 		void fn_006dbff0(unsigned int _N);
+	private:
 		void _Freeze()
 		{
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
