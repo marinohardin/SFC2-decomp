@@ -793,6 +793,13 @@ unsigned char	tPagingMechanism::mDelHandle( long handle )
 	return 1;
 }
 
+// HYPOTHESIS: the stack slots and all but two places agree; the rest of the listing is only shifted by
+// 6 bytes. (1) Shrinking with a free block before: the original adds slots - n + need from the left,
+// this build need - n + slots. Same order: six ways to write the sum, b in place of need, a cast on
+// either side. Worse: the sum in a named long. (2) Growing by exactly the next block: the
+// original keeps c in ecx and need in eax, this build the other way round. Worse: the next index in a
+// named long, c + e without c += e. need is used again for the sizes because start + need only comes
+// out in the original's order with a variable that is older than start.
 // FUNCTION: STARFLEETOP 0x0063d8c0
 long	tPagingMechanism::mResizeHandle( long handle, long size )
 {
@@ -802,7 +809,6 @@ long	tPagingMechanism::mResizeHandle( long handle, long size )
 	long	n;
 	long	b;
 	char*	name;
-	long	newEnd;
 
 	if ( handle == 0 )
 	{
@@ -875,105 +881,101 @@ long	tPagingMechanism::mResizeHandle( long handle, long size )
 		return handle;
 	}
 
-	long	end = n + index;
-	b = page->fSizes[ end - 1 ];
+	b = page->fSizes[ index + n - 1 ];
 	if ( slots < n )
 	{
 		memmove( entry + 0x14 + words * 4, entry + 0x14 + *(int*)entry * 4, *(short*)( entry + 6 ) + 8 );
-		// HYPOTHESIS: the original clears from the word b into the block, not from the new end.
-		memset( entry + *(short*)( entry + 6 ) + b * 4 + 0x1c, 0, ( *(int*)entry - words ) * 4 );
+		memset( entry + *(short*)( entry + 6 ) + words * 4 + 0x1c, 0, ( *(int*)entry - words ) * 4 );
 		if ( b > 0 )
 		{
-			long	d = page->fSizes[ end - 1 ];
-			if ( end < 0xfc )
+			need = page->fSizes[ index + n - 1 ];
+			if ( index + n < 0xfc )
 			{
-				long	c = page->fSizes[ end ];
-				page->fSizes[ end - 1 ] = 0;
-				page->fSizes[ end ] = 0;
-				page->fSizes[ n - d + index ] = (unsigned short)( slots - n + d );
-				page->fSizes[ index + slots - 1 ] = (unsigned short)( slots - n + d );
-				page->fSizes[ index + slots ] = (unsigned short)( c - slots + n );
-				page->fSizes[ c + n + index - 1 ] = (unsigned short)( c - slots + n );
-				*(int*)entry = words;
-				*(unsigned short*)( entry + 10 ) = (unsigned short)slots;
-				return handle;
+				long	c = page->fSizes[ index + n ];
+				page->fSizes[ index + n - 1 ] = 0;
+				page->fSizes[ index + n ] = 0;
+				page->fSizes[ index + n - need ] = (unsigned short)( slots - n + need );
+				page->fSizes[ index + slots - 1 ] = (unsigned short)( slots - n + need );
+				page->fSizes[ index + slots ] = (unsigned short)( c - ( slots - n ) );
+				page->fSizes[ index + n + c - 1 ] = (unsigned short)( c - ( slots - n ) );
 			}
-			page->fSizes[ n - d + index ] = (unsigned short)( slots - n + d );
-			page->fSizes[ index + slots - 1 ] = (unsigned short)( slots - n + d );
-			page->fSizes[ index + slots ] = (unsigned short)( n - slots );
-			page->fSizes[ end - 1 ] = (unsigned short)( n - slots );
-			*(int*)entry = words;
-			*(unsigned short*)( entry + 10 ) = (unsigned short)slots;
-			return handle;
+			else
+			{
+				page->fSizes[ index + n - need ] = (unsigned short)( slots - n + need );
+				page->fSizes[ index + slots - 1 ] = (unsigned short)( slots - n + need );
+				page->fSizes[ index + slots ] = (unsigned short)( n - slots );
+				page->fSizes[ index + n - 1 ] = (unsigned short)( n - slots );
+			}
 		}
-		long	start = 0;
-		long	i = page->fSizes[ 0 ];
-		if ( i <= index )
+		else
 		{
-			do
+			long	start = 0;
+			long	i = page->fSizes[ 0 ];
+			while ( i <= index )
 			{
 				start = i;
 				i += page->fSizes[ i ];
-			} while ( i <= index );
+			}
+			need = page->fSizes[ start ];
+			long	rest = n - slots;
+			long	before = slots - start + index;
+			page->fSizes[ index + slots - 1 ] = (unsigned short)before;
+			page->fSizes[ start ] = (unsigned short)before;
+			page->fSizes[ index + slots ] = (unsigned short)rest;
+			page->fSizes[ index + n - 1 ] = (unsigned short)rest;
+			long	after = need - before - rest;
+			page->fSizes[ index + n ] = (unsigned short)after;
+			page->fSizes[ start + need - 1 ] = (unsigned short)after;
 		}
-		long	f = page->fSizes[ start ];
-		page->fSizes[ slots + index - 1 ] = (unsigned short)( slots - start + index );
-		page->fSizes[ start ] = (unsigned short)( slots - start + index );
-		page->fSizes[ slots + index ] = (unsigned short)( n - slots );
-		page->fSizes[ end - 1 ] = (unsigned short)( n - slots );
-		page->fSizes[ end ] = (unsigned short)( f - ( slots - start + index ) - ( n - slots ) );
-		page->fSizes[ start + f - 1 ] = (unsigned short)( f - ( slots - start + index ) - ( n - slots ) );
 		*(int*)entry = words;
 		*(unsigned short*)( entry + 10 ) = (unsigned short)slots;
 		return handle;
 	}
 
-	newEnd = index + slots;
-	if ( newEnd < 0xfc && slots <= 4 )
+	if ( index + slots < 0xfc && slots <= 4 )
 	{
 		long	grow = slots - n;
 		if ( b > 0 )
 		{
-			if ( page->fSizes[ end ] > grow && *(unsigned short*)( entry + 0x10a ) == 0 )
+			if ( page->fSizes[ index + n ] > grow && *(unsigned short*)( entry + 0x10a ) == 0 )
 			{
 				memmove( entry + 0x14 + words * 4, entry + 0x14 + *(int*)entry * 4, *(short*)( entry + 6 ) + 8 );
 				memset( entry + 0x14 + *(int*)entry * 4, 0, ( words - *(int*)entry ) * 4 );
-				long	d = page->fSizes[ end - 1 ];
-				long	c = page->fSizes[ end ];
-				page->fSizes[ end - 1 ] = 0;
-				page->fSizes[ end ] = 0;
-				page->fSizes[ n - d + index ] = (unsigned short)( grow + d );
-				page->fSizes[ newEnd - 1 ] = (unsigned short)( grow + d );
-				page->fSizes[ newEnd ] = (unsigned short)( c - grow );
-				page->fSizes[ c + n + index - 1 ] = (unsigned short)( c - grow );
+				need = page->fSizes[ index + n - 1 ];
+				long	c = page->fSizes[ index + n ];
+				page->fSizes[ index + n - 1 ] = 0;
+				page->fSizes[ index + n ] = 0;
+				page->fSizes[ index + n - need ] = (unsigned short)( need + grow );
+				page->fSizes[ index + slots - 1 ] = (unsigned short)( need + grow );
+				page->fSizes[ index + slots ] = (unsigned short)( c - grow );
+				page->fSizes[ index + n + c - 1 ] = (unsigned short)( c - grow );
 				*(int*)entry = words;
 				*(unsigned short*)( entry + 10 ) = (unsigned short)slots;
 				return handle;
 			}
-			else if ( page->fSizes[ end ] == grow && *(unsigned short*)( entry + 0x10a ) == 0 )
+			else if ( page->fSizes[ index + n ] == grow && *(unsigned short*)( entry + 0x10a ) == 0 )
 			{
 				memmove( entry + 0x14 + words * 4, entry + 0x14 + *(int*)entry * 4, *(short*)( entry + 6 ) + 8 );
 				memset( entry + 0x14 + *(int*)entry * 4, 0, ( words - *(int*)entry ) * 4 );
-				long	c = page->fSizes[ end ];
-				long	d = page->fSizes[ end - 1 ];
-				// HYPOTHESIS: the next block is found by adding c and index to the new end.
-				long	next = newEnd + c + index;
-				if ( next < 0xfc )
+				long	c = page->fSizes[ index + n ];
+				need = page->fSizes[ index + n - 1 ];
+				if ( index + n + c < 0xfc )
 				{
-					long	e = page->fSizes[ next ];
-					page->fSizes[ end - 1 ] = 0;
-					page->fSizes[ end ] = 0;
-					page->fSizes[ next ] = 0;
-					page->fSizes[ next - 1 ] = 0;
-					page->fSizes[ n - d + index ] = (unsigned short)( c + e + d );
-					page->fSizes[ c + e + n + index - 1 ] = (unsigned short)( c + e + d );
+					long	e = page->fSizes[ index + n + c ];
+					page->fSizes[ index + n - 1 ] = 0;
+					page->fSizes[ index + n ] = 0;
+					page->fSizes[ index + n + c ] = 0;
+					page->fSizes[ index + n + c - 1 ] = 0;
+					c += e;
+					page->fSizes[ index + n - need ] = (unsigned short)( need + c );
+					page->fSizes[ index + n + c - 1 ] = (unsigned short)( need + c );
 				}
 				else
 				{
-					page->fSizes[ end - 1 ] = 0;
-					page->fSizes[ end ] = 0;
-					page->fSizes[ n - d + index ] = (unsigned short)( c + d );
-					page->fSizes[ next - 1 ] = (unsigned short)( c + d );
+					page->fSizes[ index + n - 1 ] = 0;
+					page->fSizes[ index + n ] = 0;
+					page->fSizes[ index + n - need ] = (unsigned short)( need + c );
+					page->fSizes[ index + n + c - 1 ] = (unsigned short)( need + c );
 				}
 				*(int*)entry = words;
 				*(unsigned short*)( entry + 10 ) = (unsigned short)slots;
