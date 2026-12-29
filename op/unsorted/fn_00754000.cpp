@@ -17,3 +17,14 @@ template<> inline std::messages<char>::~messages()
 
 // MATCH-ONLY: emit the ordinary messages destructor at 0x00754e43 in this unit.
 template class std::messages<char>;
+
+// HYPOTHESIS: the table at 0x007bd898 identifies the narrow time_get facet.
+// FUNCTION: STARFLEETOP 0x00754e9e
+template<> inline std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::~time_get()
+{
+	delete[] _Days;
+	delete[] _Months;
+}
+
+// MATCH-ONLY: emit the ordinary time_get destructor at 0x00754e9e in this unit.
+template class std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >;
