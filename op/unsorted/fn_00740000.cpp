@@ -13,6 +13,7 @@
 
 
 
+
 extern int g_00c800b8;
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
@@ -53,6 +54,10 @@ int fn_00740357( double value );
 
 
 extern "C" void __cdecl _amsg_exit( int code );
+
+
+void fn_007376e6( unsigned long error );
+long fn_0073c826( int fd, long offset, int origin );
 
 // FUNCTION: STARFLEETOP 0x00740227
 int fn_00740227( double base, double exponent, double* result )
@@ -165,6 +170,105 @@ int fn_0074096a( int fd, void* buffer, unsigned int count )
 	errno = EBADF;
 	*fn_00737762() = 0;
 	return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x007409cf
+int fn_007409cf( int fd, void* buffer, unsigned int count )
+{
+	char next;
+	char* src;
+	int total = 0;
+	char* dest = (char*)buffer;
+	if ( !count || ( g_00c81a20[fd >> 5][fd & 31].field_04 & 2 ) )
+		return 0;
+
+	if ( ( g_00c81a20[fd >> 5][fd & 31].field_04 & 0x48 ) &&
+		g_00c81a20[fd >> 5][fd & 31].field_05 != '\n' )
+	{
+		*dest++ = g_00c81a20[fd >> 5][fd & 31].field_05;
+		--count;
+		++total;
+		g_00c81a20[fd >> 5][fd & 31].field_05 = '\n';
+	}
+
+	DWORD received;
+	if ( !ReadFile( g_00c81a20[fd >> 5][fd & 31].field_00, dest, count, &received, 0 ) )
+	{
+		DWORD error = GetLastError();
+		if ( error == ERROR_ACCESS_DENIED )
+		{
+			errno = EBADF;
+			*fn_00737762() = error;
+		}
+		else if ( error == ERROR_BROKEN_PIPE )
+			return 0;
+		else
+			fn_007376e6( error );
+		return -1;
+	}
+
+	total += received;
+	if ( g_00c81a20[fd >> 5][fd & 31].field_04 & 0x80 )
+	{
+		if ( received && *(char*)buffer == '\n' )
+			g_00c81a20[fd >> 5][fd & 31].field_04 |= 4;
+		else
+			g_00c81a20[fd >> 5][fd & 31].field_04 &= ~4;
+
+		src = dest = (char*)buffer;
+		char* end = src + total;
+		while ( src < end )
+		{
+			if ( *src == 0x1a )
+			{
+				if ( !( g_00c81a20[fd >> 5][fd & 31].field_04 & 0x40 ) )
+					g_00c81a20[fd >> 5][fd & 31].field_04 |= 2;
+				break;
+			}
+			if ( *src != '\r' )
+				*dest++ = *src++;
+			else if ( src < end - 1 )
+			{
+				if ( src[1] == '\n' )
+				{
+					src += 2;
+					*dest++ = '\n';
+				}
+				else
+				{
+					*dest++ = '\r';
+					++src;
+				}
+			}
+			else
+			{
+				++src;
+				if ( ( !ReadFile( g_00c81a20[fd >> 5][fd & 31].field_00, &next, 1, &received, 0 ) &&
+					GetLastError() ) || !received )
+					*dest++ = '\r';
+				else if ( g_00c81a20[fd >> 5][fd & 31].field_04 & 0x48 )
+				{
+					if ( next == '\n' )
+						*dest++ = '\n';
+					else
+					{
+						*dest++ = '\r';
+						g_00c81a20[fd >> 5][fd & 31].field_05 = next;
+					}
+				}
+				else if ( dest == buffer && next == '\n' )
+					*dest++ = '\n';
+				else
+				{
+					fn_0073c826( fd, -1, 1 );
+					if ( next != '\n' )
+						*dest++ = '\r';
+				}
+			}
+		}
+		total = dest - (char*)buffer;
+	}
+	return total;
 }
 
 // FUNCTION: STARFLEETOP 0x00740ba8
