@@ -68,8 +68,6 @@ inline int32 nSwitch::tResponse::GetResult() const
 	return (int32)( (nException::tBaseException*)this )->tBaseException::GetFile();
 }
 
-int __stdcall fn_00450eed( int param_1 );
-
 c_005cf073_Object* fn_005b6e73();
 long __stdcall fn_005b6edd( long classType );
 
@@ -165,8 +163,7 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a09ac( const nDataStor
 // sends the ships back to the database.
 // MATCH-ONLY: the exe folds the getter of the response's ships (+0x10) with
 // tMetaClientMapQueue::fn_0058c2e1 (0x0058c2e1), and the members of tShip and of its vector are
-// claimed on stand-ins; the casts call them under those names. 0x00450eed is claimed as a free
-// __stdcall function, but the original sets ecx for it; the union calls it under that name.
+// claimed on stand-ins; the casts call them under those names.
 // FUNCTION: STARFLEETOP 0x005a0b3f
 void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0b3f( const nDataStore::tBuffer* pBuffer )
 {
@@ -195,13 +192,7 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0b3f( const nDataStor
 				}
 				else
 				{
-					union
-					{
-						int (__stdcall* function)( int );
-						bool (tDamageState::*member)( const tDamageState& ) const;
-					} differs;
-					differs.function = ::fn_00450eed;
-					if( ( damage.*differs.member )( *(const tDamageState*)( (c_00546027*)&ship )->fn_005462de() ) )
+					if( damage.fn_00450eed( *(const tDamageState*)( (c_00546027*)&ship )->fn_005462de() ) )
 					{
 						( (c_00546337*)&ship )->fn_00546337( (const c_00546337_arg&)damage );
 						field_7c = true;

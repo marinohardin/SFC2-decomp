@@ -644,3 +644,6 @@ address	base symbol	new symbol
 # A member taking a short first: its only caller 0x00414bfa loads its own this into ecx for the second call (mov ecx, esi before
 # 0x00414c60) and pushes the first argument from a 16-bit load (mov ax, word ptr [eax + 4]; push eax).
 0x00414bab	?fn_00414bab@@YG_NHFH@Z	?fn_00414bab@tEntityShip@@QAE_NFFH@Z
+# A member of tDamageState that takes a const reference to another: 0x005a0b3f loads the damage state into ecx (mov ecx,
+# [ebp-0x10] before 0x005a0c25) and pushes the other's address; the function hands its own ecx on to 0x00450e9c.
+0x00450eed	?fn_00450eed@@YGHH@Z	?fn_00450eed@tDamageState@@QBE_NABV1@@Z
