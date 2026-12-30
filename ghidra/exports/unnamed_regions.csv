@@ -37,7 +37,6 @@ start,end,functions,bytes,named_before,named_after
 006d4a00,006d688e,28,7267,006d49d0 wmemcpy,006d6890 WONAPI::AuthCertificateBase::vfunction3
 0074538f,00746f5e,71,7104,00745366 Replicator::operator[],00746f60 __allshl
 005b0b1e,005b26e3,21,7048,005b0a98 nAsyncMapProcedures::tProcessBattle::~tProcessBattle,"005b26e4 tMemberCallback<nAsyncMapProcedures::tProcessMap,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tProcessMap,nDataStore::tBuffer_const*>"
-0075a656,00793e81,515,6983,0075a5e0 tString::mOSString,
 0058dda5,0058f8d9,43,6903,0058dbe6 tShipRelayS::vfunction5,0058f8da tShipSettings::tShipSettings
 0051e613,005200c7,20,6837,0051e454 tAICaptain::vfunction3,005200c8 tAICaptain::vfunction4
 0057c4ec,0057df67,10,6780,0057c354 nDatabase::tID::~tID,0057df68 nAsyncMissionProcedures::tMatchCharacter::vfunction5
@@ -225,6 +224,7 @@ start,end,functions,bytes,named_before,named_after
 006927e0,00693093,13,1995,00692790 std::_Construct,006930d0 tEvtMgr::tEvtMgr_Constructor_or_Destructor
 0044c185,0044c94e,4,1993,0044b6cc tShipSystemsExt::vfunction145,0044c951 tShipSystemsExt::vfunction171
 00546027,005467d6,28,1968,00546021 tShip::vfunction9_for_tAllocatedClass,005467d7 tClassAllocator<tShip>::tClassAllocator<tShip>
+0075a656,0078252a,13,1963,0075a5e0 tString::mOSString,
 0073a484,0073acd5,20,1962,0073a450 __allmul,0073ace0 __aulldiv
 00442325,00442acc,21,1960,004422a5 tNetMsg_kClearPreviousStoresTrigger::~tNetMsg_kClearPreviousStoresTrigger,00442acd tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT::FUN_00442acd
 005ad503,005adca1,8,1951,005ad450 nStoredProcedureArguments::tAllMetaMapHexesStore::tAllMetaMapHexesStoreResponse::tAllMetaMapHexesStoreResponse,005adca2 nAsyncMapProcedures::tInitialize::vfunction5

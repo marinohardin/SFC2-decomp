@@ -78,10 +78,17 @@ def test_padding_goes_and_a_wrong_label_is_replaced():
     assert moved == {0x401000: None}
 
 
+def test_a_corrected_handler_that_is_marked_since_stays_marked():
+    table = [(0x401000, 10, [], '', 'why')]
+    new, _ = cf.correct([row(0x401000, 5)], table)
+    marked = [dict(new[0], kind='eh-funclet')]
+    assert cf.correct(marked, table) == (marked, {})
+
+
 @pytest.mark.parametrize('correction, message', [
     ((0x401000, 24, [], '', 'why'), '00401010 starts inside 00401000..00401018'),
     ((0x401000, 16, [0x401020], '', 'why'), '00401020 is no part of 00401000..00401010'),
-    ((0x401030, 16, [], '', 'why'), '00401030 is an exception funclet'),
+    ((0x401030, 20, [], '', 'why'), '00401030 is an exception funclet'),
 ])
 def test_a_correction_that_does_not_fit_stops(correction, message):
     rows = [row(0x401000, 16), row(0x401010, 16), row(0x401020, 16),

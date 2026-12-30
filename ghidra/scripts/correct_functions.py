@@ -104,6 +104,8 @@ def correct(rows, corrections):
                 head.update({k: source[k] for k in ('translation_unit', 'tu_evidence', 'headers',
                                                     'is_library', 'library')})
             head = _named(head, f'FUN_{a:08x}')
+        elif head['kind'] == 'eh-funclet' and head['size'] == str(size) and not gone:
+            continue        # an exception handler, corrected and then marked (mark_eh_handlers.py)
         elif head['kind'] == 'eh-funclet':
             raise ValueError(f'{a:08x} is an exception funclet')
         row = dict(head, size=str(size))
