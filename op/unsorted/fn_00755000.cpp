@@ -266,3 +266,28 @@ template<> std::string std::_Mpunct<char>::negative_sign() const
 // MATCH-ONLY: Request just negative_sign at 0x00755f7b. Instantiating the
 // whole class emits the library copy of the pattern builder at 0x0075606c.
 template std::string std::_Mpunct<char>::negative_sign() const;
+
+// Defined in fn_00756000.cpp (0x0075606c).
+template<> void std::_Mpunct<char>::_Makpat(std::money_base::pattern&, char, char, char);
+
+// FUNCTION: STARFLEETOP 0x00755f92
+template<> void std::_Mpunct<char>::_Init(const std::_Locinfo& info)
+{
+	const lconv* conventions = info._Getlconv();
+	_Mdp = conventions->mon_decimal_point[0];
+	_Mks = conventions->mon_thousands_sep[0];
+	// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
+	// this caller passes the null type tag as the library's _Maklocstr does.
+	_Mgr = ((char* (*)(const char*, char*))fn_004069bb)(conventions->mon_grouping, (char*)0);
+	_Mcs = ((char* (*)(const char*, char*))fn_004069bb)(_Ifl ? conventions->int_curr_symbol
+		: conventions->currency_symbol, (char*)0);
+	_Mps = ((char* (*)(const char*, char*))fn_004069bb)(conventions->p_sign_posn < 0
+		|| 4 < conventions->p_sign_posn ? "" : conventions->positive_sign, (char*)0);
+	_Mns = ((char* (*)(const char*, char*))fn_004069bb)(conventions->n_sign_posn < 0
+		|| 4 < conventions->n_sign_posn ? "-" : conventions->negative_sign, (char*)0);
+	_Mfd = _Ifl ? conventions->int_frac_digits : conventions->frac_digits;
+	if (_Mfd < 0 || CHAR_MAX <= _Mfd)
+		_Mfd = 0;
+	_Makpat(_Mpf, conventions->p_sep_by_space, conventions->p_cs_precedes, conventions->p_sign_posn);
+	_Makpat(_Mnf, conventions->n_sep_by_space, conventions->n_cs_precedes, conventions->n_sign_posn);
+}

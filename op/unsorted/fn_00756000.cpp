@@ -3,6 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <xlocale>
+// MATCH-ONLY: <locale> itself uses this instance, in locale::operator(), so the
+// specialization at 0x007560cd is declared before it.
+namespace std
+{
+template<class _E> class collate;
+template<> const collate<char>& use_facet(const locale&, const collate<char>*, bool);
+}
 #include <locale>
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
@@ -10,6 +18,7 @@
 #include "unsorted/fn_00402b22_Inner.h"
 char* fn_004069bb(const char* s);
 
+fn_00402b90_Obj* fn_007568bf(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_0075690d(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_0075695b(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_007569a9(fn_00402b90_Obj* facet);
@@ -36,6 +45,30 @@ template<> void std::_Mpunct<char>::_Makpat(std::money_base::pattern& pat,
 	else
 		source = g_007bd82c;
 	memcpy(&pat, source, 4);
+}
+
+// HYPOTHESIS: the allocation and virtual table identify the locale facet.
+// The registration at 0x007568bf supplies the fallback for the classic locale.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x007560cd
+template<> const std::collate<char>& use_facet(const std::locale& loc, const std::collate<char>*, bool classic)
+{
+	static const std::locale::facet* saved = 0;
+	std::_Lockit lock;
+	size_t id = std::collate<char>::id;
+	const std::locale::facet* facet = loc._Getfacet(id, true);
+	if (!facet)
+	{
+		if (!classic || !loc._Iscloc())
+			throw std::bad_cast("missing locale facet");
+		if (saved)
+			facet = saved;
+		else
+			facet = saved = (const std::locale::facet*)fn_007568bf((fn_00402b90_Obj*)new std::collate<char>);
+	}
+	return *static_cast<const std::collate<char>*>(facet);
+}
 }
 
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.

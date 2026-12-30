@@ -13,6 +13,7 @@ typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_00754586_Iter
 int fn_0040619c(fn_00754586_Iter& _F, fn_00754586_Iter& _L, size_t _N, const char* _S);
 
 // Defined in fn_00754000.cpp.
+template<> inline std::string std::collate<char>::do_transform(const char*, const char*) const;
 template<> inline std::string std::messages<char>::do_get(catalog, int, int, const std::string&) const;
 template<> inline std::string std::_Mpunct<char>::do_negative_sign() const;
 template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_time(fn_00754586_Iter,
