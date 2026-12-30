@@ -8,6 +8,7 @@
 void fn_0073c18b();
 // HYPOTHESIS: the int result; the bytes only show that 0x00736351 tail-jumps to it.
 int fn_0073c12a();
+int fn_00736351(EXCEPTION_POINTERS *pointers);
 
 // The frame handler's worker, and the unwind of the frames above a registration record.
 int fn_0073b765(void *except, void *registration, void *context, void *dispatcher,
@@ -57,6 +58,27 @@ const int* fn_007360e6(const int* info, int depth, int state, unsigned int* firs
 	return map + 5 * i;
 }
 
+
+// HYPOTHESIS: the element class of the array; only its destructor is called, on ecx.
+class __single_inheritance tElement_007362f3;
+
+// HYPOTHESIS: destroys the elements below ptr, last first, while an array is unwound.
+// FUNCTION: STARFLEETOP 0x007362f3
+void __stdcall fn_007362f3(void *ptr, unsigned int size, int count,
+	void (tElement_007362f3::*destructor)())
+{
+	__try
+	{
+		while (--count >= 0)
+		{
+			ptr = (char *)ptr - size;
+			(((tElement_007362f3 *)ptr)->*destructor)();
+		}
+	}
+	__except (fn_00736351(GetExceptionInformation()))
+	{
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00736351
 int fn_00736351(EXCEPTION_POINTERS* pointers)
