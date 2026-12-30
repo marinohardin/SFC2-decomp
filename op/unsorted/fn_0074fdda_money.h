@@ -12,7 +12,7 @@ typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074eff
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074f786_Iter;
 
 // MATCH-ONLY: the two facets as explicit specializations whose members are declared only, for the reason
-// fn_0074eff0_num_get.h gives. fn_00751000.cpp, which instantiates both, keeps the library's classes.
+// fn_0074eff0_num_get.h gives.
 namespace std
 {
 template<> class money_get<wchar_t, fn_0074eff0_Iter> : public locale::facet
@@ -23,9 +23,8 @@ public:
 	static locale::id id;
 	virtual ~money_get() {}
 protected:
-	// MATCH-ONLY: inline, for the kind of COMDAT the copies of fn_00751000.cpp have.
-	inline virtual fn_0074eff0_Iter do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, long double& ) const;	// 0x0074fdda
-	inline virtual fn_0074eff0_Iter do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, wstring& ) const;	// 0x0074ff0f
+	virtual fn_0074eff0_Iter do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, long double& ) const;	// 0x0074fdda
+	virtual fn_0074eff0_Iter do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, wstring& ) const;	// 0x0074ff0f
 private:
 	wstring _Getmfld( fn_0074eff0_Iter&, fn_0074eff0_Iter&, bool, ios_base& ) const;	// 0x00751568
 };
@@ -38,9 +37,8 @@ public:
 	static locale::id id;
 	virtual ~money_put() {}
 protected:
-	// MATCH-ONLY: inline, for the kind of COMDAT the copies of fn_00751000.cpp have.
-	inline virtual fn_0074f786_Iter do_put( fn_0074f786_Iter, bool, ios_base&, wchar_t, long double ) const;	// 0x0074ff99
-	inline virtual fn_0074f786_Iter do_put( fn_0074f786_Iter, bool, ios_base&, wchar_t, const wstring& ) const;	// 0x007500cd
+	virtual fn_0074f786_Iter do_put( fn_0074f786_Iter, bool, ios_base&, wchar_t, long double ) const;	// 0x0074ff99
+	virtual fn_0074f786_Iter do_put( fn_0074f786_Iter, bool, ios_base&, wchar_t, const wstring& ) const;	// 0x007500cd
 private:
 	fn_0074f786_Iter _Putmfld( fn_0074f786_Iter, bool, ios_base&, wchar_t, bool, wstring ) const;	// 0x00751e16
 	// The library's inline output loops.

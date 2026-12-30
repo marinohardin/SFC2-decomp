@@ -26,8 +26,8 @@ template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
 
-// Defined at 0x0074ef14 in another unit.
-template<> fn_0075076e_Iter std::time_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter, std::ios_base&, const tm*, char, char ) const;
+// Defined in fn_0074ef14_time_put.h, included below.
+template<> inline fn_0075076e_Iter std::time_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter, std::ios_base&, const tm*, char, char ) const;
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
@@ -95,92 +95,7 @@ template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_neg_format(
 	return _Mnf;
 }
 
-typedef std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > fn_00750487_Iter;
-
-// The token matcher is defined at 0x00753413 in fn_00753000.cpp.
-int fn_00753413( fn_00750487_Iter& first, fn_00750487_Iter& last, size_t count, const unsigned short* text );
-int fn_0075250a( fn_00750487_Iter& first, fn_00750487_Iter& last, int low, int high, int& value );
-
-// The date parser calls the virtual members themselves, not their public wrappers.
-
-// FUNCTION: STARFLEETOP 0x00750292
-template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_time( fn_00750487_Iter first,
-	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
-{
-	const unsigned short colon = btowc( ':' );
-	state |= fn_0075250a( first, last, 0, 23, time->tm_hour );
-	if( state != std::ios_base::goodbit || *first != colon )
-		state |= std::ios_base::failbit;
-	else
-		state |= fn_0075250a( ++first, last, 0, 59, time->tm_min );
-	if( state != std::ios_base::goodbit || *first != colon )
-		state |= std::ios_base::failbit;
-	else
-		state |= fn_0075250a( ++first, last, 0, 59, time->tm_sec );
-	return first;
-}
-
-// FUNCTION: STARFLEETOP 0x00750356
-template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_date( fn_00750487_Iter first,
-	fn_00750487_Iter last, std::ios_base& stream, std::ios_base::iostate& state, tm* time ) const
-{
-	first = do_get_monthname(first, last, stream, state, time );
-	if( state != std::ios_base::goodbit || *first != btowc( ' ' ) )
-		state |= std::ios_base::failbit;
-	else
-		state |= fn_0075250a( ++first, last, 1, 31, time->tm_mday );
-	if( state != std::ios_base::goodbit || *first != btowc( ',' ) )
-		state |= std::ios_base::failbit;
-	else if( ++first == last || *first != btowc( ' ' ) )
-		state |= std::ios_base::failbit;
-	else
-		first = do_get_year(++first, last, stream, state, time );
-	if( first == last )
-		state |= std::ios_base::eofbit;
-	return first;
-}
-
-// FUNCTION: STARFLEETOP 0x00750487
-template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_weekday( fn_00750487_Iter first,
-	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
-{
-	int index = fn_00753413( first, last, 0, _Days );
-	if( index < 0 )
-		state |= std::ios_base::failbit;
-	else
-		time->tm_wday = index >> 1;
-	return first;
-}
-
-// FUNCTION: STARFLEETOP 0x007504c5
-template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_monthname( fn_00750487_Iter first,
-	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
-{
-	int index = fn_00753413( first, last, 0, _Months );
-	if( index < 0 )
-		state |= std::ios_base::failbit;
-	else
-		time->tm_mon = index >> 1;
-	return first;
-}
-
-// FUNCTION: STARFLEETOP 0x00750503
-template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_year( fn_00750487_Iter first,
-	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
-{
-	int year;
-	state |= fn_0075250a( first, last, 0, 2035, year );
-	if( !( state & std::ios_base::failbit ) )
-	{
-		if( year >= 1900 )
-			year -= 1900;
-		else if( 135 < year )
-			state |= std::ios_base::failbit;
-	}
-	if( !( state & std::ios_base::failbit ) )
-		time->tm_year = year;
-	return first;
-}
+#include "unsorted/fn_00750292_time_get.h"	// 0x00750292 to 0x00750503
 
 // FUNCTION: STARFLEETOP 0x0075065b
 template<> std::messages<wchar_t>::~messages()
@@ -595,3 +510,7 @@ void fn_emit_0075067e( void* storage )
 {
 	new ( storage ) std::moneypunct<wchar_t, true>;
 }
+
+#include "unsorted/fn_0074eedb_narrow.h"
+#include "unsorted/fn_0074ef14_time_put.h"
+#include "unsorted/fn_007514e3_init.h"

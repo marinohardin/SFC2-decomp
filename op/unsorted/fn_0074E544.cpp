@@ -64,19 +64,16 @@ typedef std::codecvt<wchar_t, char, int> fn_0074e626_Codecvt;
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074ef14_Iter;
 
-// HYPOTHESIS: the library's _Strftime, not claimed yet, so it keeps its address.
-size_t fn_0074abc1( char* out, size_t count, const char* format, const tm* time, void* names );
-
 // The library's members and use_facet for each wide facet, defined in other units.
 namespace std
 {
 template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
-template<> void numpunct<wchar_t>::_Init( const _Locinfo& );
+template<> inline void numpunct<wchar_t>::_Init( const _Locinfo& );
 template<> void messages<wchar_t>::_Init( const _Locinfo& );
 template<> void time_get<wchar_t, istreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init( const _Locinfo& );
 template<> void time_put<wchar_t, ostreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init( const _Locinfo& );
 template<> fn_0074ef14_Iter& ostreambuf_iterator<wchar_t, char_traits<wchar_t> >::operator=( wchar_t );
-template<> fn_0074ef14_Iter time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, ios_base&, const tm*, char, char ) const;
+template<> inline fn_0074ef14_Iter time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, ios_base&, const tm*, char, char ) const;
 template<> wstring collate<wchar_t>::do_transform( const wchar_t*, const wchar_t* ) const;
 template<> const fn_0074e626_NumGet& use_facet( const locale&, const fn_0074e626_NumGet*, bool );
 template<> const fn_0074e626_NumPut& use_facet( const locale&, const fn_0074e626_NumPut*, bool );
@@ -307,44 +304,8 @@ template<> const char* std::ctype<unsigned short>::do_widen( const char* first, 
 	return first;
 }
 
-// FUNCTION: STARFLEETOP 0x0074eedb
-template<> char std::ctype<unsigned short>::do_narrow(unsigned short value, char) const
-{
-	return (char)fn_0074d2ae(value);
-}
-
-// FUNCTION: STARFLEETOP 0x0074eee8
-template<> const unsigned short* std::ctype<unsigned short>::do_narrow( const unsigned short* first, const unsigned short* last, char, char* dest ) const
-{
-	for( ; first != last; ++first, ++dest )
-		*dest = (char)fn_0074d2ae( *first );
-	return first;
-}
-
-// FUNCTION: STARFLEETOP 0x0074ef14
-template<> fn_0074ef14_Iter std::time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter out, std::ios_base&, const tm* time, char conversion, char modifier ) const
-{
-	char format[5] = { "!%x\0" };
-	size_t length;
-	size_t size;
-	std::string text;
-	if( modifier == 0 )
-		format[2] = conversion;
-	else
-	{
-		format[2] = modifier;
-		format[3] = conversion;
-	}
-	for( size = 16; ; size *= 2 )
-	{
-		text.append( size, '\0' );
-		if( 0 < ( length = fn_0074abc1( text.begin(), text.size(), format, time, _Tnames._Getptr() ) ) )
-			break;
-	}
-	for( char* next = text.begin(); 0 < --length; ++out )
-		*out = btowc( *++next );
-	return out;
-}
+#include "unsorted/fn_0074eedb_narrow.h"	// 0x0074eedb and 0x0074eee8
+#include "unsorted/fn_0074ef14_time_put.h"	// 0x0074ef14
 
 // FUNCTION: STARFLEETOP 0x0074eff0
 fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, bool& value ) const
@@ -379,3 +340,6 @@ fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_It
 
 // MATCH-ONLY: the table of virtual members emits the two specializations above.
 template class std::ctype<unsigned short>;
+
+#include "unsorted/fn_00750292_time_get.h"
+#include "unsorted/fn_007514e3_init.h"
