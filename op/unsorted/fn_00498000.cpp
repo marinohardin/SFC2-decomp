@@ -272,6 +272,10 @@ void tGornRedicle::fn_00498ebf(tEntity *entity, tView3D *view, int value)
 	}
 }
 
+// HYPOTHESIS: the object is unnamed; its class is read from the vftable it stores (0x007a09d8).
+// FUNCTION: STARFLEETOP 0x00498dec
+tGornOutlinedRedicle g_009172e8;
+
 // FUNCTION: STARFLEETOP 0x00498e18
 void tGornOutlinedRedicle::fn_00498e18(tView3D *view)
 {

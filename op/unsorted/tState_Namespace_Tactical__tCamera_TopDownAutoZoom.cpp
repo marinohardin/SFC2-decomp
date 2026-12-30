@@ -27,9 +27,8 @@ void tCamera_TopDownAutoZoom::vfunction2()
 	field_24 = 0.0f;
 }
 
-// The original copies field_24 to field_20 through eax, the load before the clock's and the store
-// after field_08's. Tried, worse: field_20 = field_24 before or after field_08's store, or in both
-// branches; last declared after the branches; the clock in a float local.
+// MATCH-ONLY: the clock in a double local where the mode changes; stored directly, it is loaded
+// before field_24 instead of after it.
 // FUNCTION: STARFLEETOP 0x004ae097
 void tCamera_TopDownAutoZoom::vfunction3( int arg1 )
 {
@@ -52,13 +51,13 @@ void tCamera_TopDownAutoZoom::vfunction3( int arg1 )
 	if( targetID != field_0c )
 	{
 		field_0c = targetID;
-		float last = field_24;
 		if( targetID >= 0 )
 			field_04 = 3;
 		else
 			field_04 = 2;
-		field_08 = g_00c7c150;
-		field_20 = last;
+		double now = g_00c7c150;
+		field_08 = now;
+		field_20 = field_24;
 	}
 
 	float remaining;

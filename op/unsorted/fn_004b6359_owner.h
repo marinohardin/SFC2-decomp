@@ -1,0 +1,17 @@
+//	fn_004b6359_owner.h: the class 0x004b6359 is claimed on, a view of the tactical interface.
+// Evidence:  calls (original name and file unknown)
+
+#ifndef fn_004b6359_owner_h
+#define fn_004b6359_owner_h 1
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_004b6359_owner
+{
+public:
+	char fn_004b6359();
+
+	char	pad00[0x208];
+	char	m_208;
+};
+
+#endif	// fn_004b6359_owner_h

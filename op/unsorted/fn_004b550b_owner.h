@@ -70,6 +70,10 @@ public:
 	void fn_004b54e2();
 	void fn_004b5623();
 	void fn_004b5737();
+#ifdef fn_004b550b_owner_fn_004b5776_member	// MATCH-ONLY: only the tactical state's unit sets it, so that no other unit changes
+	// HYPOTHESIS: handles a message; 0x004abadd calls it on this object with the message it took.
+	void fn_004b5776( c_0046aa10_message *msg );
+#endif
 	void fn_004b6248();
 	void fn_004b6298();
 	// MATCH-ONLY: the constructor needs about three small inline calls after its value objects are
