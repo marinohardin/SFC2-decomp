@@ -698,7 +698,7 @@ address	size	symbol	source	modes	decorated
 0x0041455b	58	fn_0041455b(int,int)	unsorted/tPhysicalEntity_004140A9.cpp	vc6 guest	?fn_0041455b@@YAXHH@Z
 0x004145d7	16	g_008e0d48 (dynamic initializer)	unsorted/tPhysicalEntity_004140A9.cpp	vc6	
 0x004145e7	12	g_008e0d48 (atexit registration)	unsorted/tPhysicalEntity_004140A9.cpp	vc6	
-0x00414602	61	fn_00414602()	unsorted/tPhysicalEntity_004140A9.cpp	partial	?fn_00414602@@YAXXZ
+0x00414602	165	fn_00414602()	unsorted/tPhysicalEntity_004140A9.cpp	partial	?fn_00414602@@YAXXZ
 0x004146a7	1155	tEntityShip::tEntityShip()	unsorted/tEntityShip_0041455B.cpp	vc6	??0tEntityShip@@QAE@XZ
 0x00414b2a	7	tEntityShip::vfunction70()	unsorted/tEntityShip_0041455B.cpp	vc6 guest	?vfunction70@tEntityShip@@UAEHXZ
 0x00414b31	7	tEntityShip::vfunction64()	unsorted/tEntityShip_0041455B.cpp	vc6 guest	?vfunction64@tEntityShip@@UAEMXZ
@@ -6811,7 +6811,7 @@ address	size	symbol	source	modes	decorated
 0x004f324a	86	fn_004f324a_Object::fn_004f324a()	unsorted/fn_004F3000.cpp	vc6 guest	?fn_004f324a@fn_004f324a_Object@@QAEXXZ
 0x004f32a0	989	fn_004f324a_Object::fn_004f32a0(tView3D *)	unsorted/fn_004F3000.cpp	vc6 guest	?fn_004f32a0@fn_004f324a_Object@@QAEXPAVtView3D@@@Z
 0x004f367d	53	fn_004f367d()	unsorted/fn_004F3000.cpp	vc6 guest	?fn_004f367d@@YAHXZ
-0x004f3be2	43	fn_004f3be2()	unsorted/fn_004F36FA.cpp	vc6 guest	?fn_004f3be2@@YAXXZ
+0x004f3be2	43	fn_004f3be2()	unsorted/fn_004F36EF.cpp	vc6 guest	?fn_004f3be2@@YAXXZ
 0x004f3c0d	72	tFx_Fissure::tFx_Fissure()	unsorted/tFx_Fissure.cpp	vc6	??0tFx_Fissure@@QAE@XZ
 0x004f3c55	40	tFx_Corpses::vfunction12(const tPoint3 &,const tPoint3 &,float)	unsorted/tFx_Fissure.cpp	vc6 guest	?vfunction12@tFx_Corpses@@UAEXABUtPoint3@@0M@Z
 0x004f3c7d	7	tFx_Fissure::vfunction14()	unsorted/tFx_Fissure.cpp	vc6 guest	?vfunction14@tFx_Fissure@@UAEMXZ
@@ -6928,7 +6928,7 @@ address	size	symbol	source	modes	decorated
 0x004fe33e	469	tFx_MineBlast::vfunction16(tView3D *)	unsorted/tFx_MineBlast.cpp	vc6 guest	?vfunction16@tFx_MineBlast@@UAEXPAVtView3D@@@Z
 0x004fe513	627	tFx_MineBlast::vfunction2(void *)	unsorted/tFx_MineBlast.cpp	vc6 guest	?vfunction2@tFx_MineBlast@@UAEXPAX@Z
 0x004fe786	99	fn_004fe786(float)	unsorted/fn_004FE786.cpp	vc6 guest	?fn_004fe786@@YAPAVtFx_MineBlast@@M@Z
-0x004fed0a	70	fn_004fed0a()	unsorted/fn_004FE832.cpp	vc6 guest	?fn_004fed0a@@YAXXZ
+0x004fed0a	70	fn_004fed0a()	unsorted/fn_004FE827.cpp	vc6 guest	?fn_004fed0a@@YAXXZ
 0x004fed50	72	tFx_NatExplosion::tFx_NatExplosion()	unsorted/tFx_NatExplosion.cpp	vc6	??0tFx_NatExplosion@@QAE@XZ
 0x004fed98	488	tFx_NatExplosion::fn_004fed98(tView3D *)	unsorted/tFx_NatExplosion.cpp	vc6 guest	?fn_004fed98@tFx_NatExplosion@@QAEXPAVtView3D@@@Z
 0x004fef80	115	tFx_NatExplosion::vfunction2(void *)	unsorted/tFx_NatExplosion.cpp	vc6 guest	?vfunction2@tFx_NatExplosion@@UAEXPAX@Z

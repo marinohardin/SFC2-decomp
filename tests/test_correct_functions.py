@@ -52,6 +52,16 @@ def test_a_start_that_moves_back_takes_the_source_file_but_not_the_name():
     assert moved == {0x401010: 0x401004}
 
 
+def test_a_row_that_covers_two_functions_goes_to_the_second():
+    # the row's first byte is the last of the function before
+    rows = [row(0x401000, 15), row(0x40100f, 22)]
+    table = [(0x401000, 16, [], '', 'why'), (0x401010, 21, [0x40100f], '', 'why')]
+    new, moved = cf.correct(rows, table)
+    assert [(r['address'], r['size']) for r in new] == [('00401000', '16'), ('00401010', '21')]
+    assert moved == {0x40100f: 0x401010}
+    assert cf.correct(new, table) == (new, {})
+
+
 def test_one_row_becomes_two_functions():
     new, _ = cf.correct([row(0x401000, 30)], [(0x401000, 10, [], '', 'why'),
                                               (0x40100a, 20, [], 'tA::tA', 'why')])

@@ -81,3 +81,66 @@ address	size	replaces	name	why
 007128c0	85			no row: 0x007128b0 passes this address to atexit; the code ends with ret at 0x00712914
 0071aaa0	1091	0071aee4 0071aeea		the catch handler at 0x0071ae70 returns to 0x0071aee4, and 0x0071aeea follows it; the last code is the second handler's throw at 0x0071af67, and the exact constructor 0x0071af70 follows
 00732830	513	007328d3 007328d9		its __try scope table names 0x007328d3 0x007328d9; the code ends with ret at 0x00732a2e
+# Static initializers of global objects. The initializer table (0x00838004 to 0x0083a274) names each
+# one, or a five-byte jump to it; the analysis started them mid-expression and ended them at a call.
+00410fbb	307	00410fc6		static initializer: slot 0x00838104 of the initializer table names 0x00410fb6, a jump to this address; one run of code to the ret at 0x004110ed
+00414602	165			static initializer: slot 0x00838154 of the initializer table names 0x004145fd, a jump to this address; one run of code to the ret at 0x004146a6
+004964c2	83	004964d1		static initializer: slot 0x0083858c of the initializer table names 0x004964bd, a jump to this address; one run of code to the ret at 0x00496514
+0049651a	83	00496529 0049653d		static initializer: slot 0x00838590 of the initializer table names 0x00496515, a jump to this address; one run of code to the ret at 0x0049656c
+004965c2	83	004965d1		static initializer: slot 0x00838598 of the initializer table names 0x004965bd, a jump to this address; one run of code to the ret at 0x00496614
+0049661a	83	00496629		static initializer: slot 0x0083859c of the initializer table names 0x00496615, a jump to this address; one run of code to the ret at 0x0049666c
+00498dec	28	00498dff		static initializer: slot 0x008385e0 of the initializer table names 0x00498de7, a jump to this address; one run of code to the ret at 0x00498e07
+0049b340	83	0049b34f		static initializer: slot 0x0083864c of the initializer table names 0x0049b33b, a jump to this address; one run of code to the ret at 0x0049b392
+0049b398	83	0049b3a7		static initializer: slot 0x00838650 of the initializer table names 0x0049b393, a jump to this address; one run of code to the ret at 0x0049b3ea
+0049b3f0	83	0049b3ff		static initializer: slot 0x00838654 of the initializer table names 0x0049b3eb, a jump to this address; one run of code to the ret at 0x0049b442
+0049b448	83	0049b457		static initializer: slot 0x00838658 of the initializer table names 0x0049b443, a jump to this address; one run of code to the ret at 0x0049b49a
+0049b4a0	83	0049b4af		static initializer: slot 0x0083865c of the initializer table names 0x0049b49b, a jump to this address; one run of code to the ret at 0x0049b4f2
+0049b4f8	83	0049b507		static initializer: slot 0x00838660 of the initializer table names 0x0049b4f3, a jump to this address; one run of code to the ret at 0x0049b54a
+0049d4a1	323	0049d4b0		static initializer: slot 0x008386a4 of the initializer table names 0x0049d49c, a jump to this address; one run of code to the ret at 0x0049d5e3
+0049d5e9	323	0049d5f8		static initializer: slot 0x008386a8 of the initializer table names 0x0049d5e4, a jump to this address; one run of code to the ret at 0x0049d72b
+004a4750	83	004a475f 004a479b		static initializer: slot 0x008386f0 of the initializer table names 0x004a474b, a jump to this address; one run of code to the ret at 0x004a47a2
+004b1ab6	243	004b1ac5		static initializer: slot 0x008387a0 of the initializer table names 0x004b1ab1, a jump to this address; one run of code to the ret at 0x004b1ba8
+004b1e3e	79	004b1e4d		static initializer: slot 0x008387a4 of the initializer table names 0x004b1e39, a jump to this address; one run of code to the ret at 0x004b1e8c
+004b1ea2	23	004b1eb1		static initializer: slot 0x008387ac of the initializer table names 0x004b1e9d, a jump to this address; one run of code to the ret at 0x004b1eb8
+004b1ebe	23	004b1ecd		static initializer: slot 0x008387b0 of the initializer table names 0x004b1eb9, a jump to this address; one run of code to the ret at 0x004b1ed4
+004ebce8	83	004ebcf7		static initializer: slot 0x00838b0c of the initializer table names 0x004ebce3, a jump to this address; one run of code to the ret at 0x004ebd3a
+004ebd40	1175	004ebd4b		static initializer: slot 0x00838b10 of the initializer table names 0x004ebd3b, a jump to this address; one run of code to the ret at 0x004ec1d6
+004ec1dc	83	004ec1eb		static initializer: slot 0x00838b14 of the initializer table names 0x004ec1d7, a jump to this address; one run of code to the ret at 0x004ec22e
+004ed391	1275	004ed39c		static initializer: slot 0x00838b3c of the initializer table names 0x004ed38c, a jump to this address; one run of code to the ret at 0x004ed88b
+004eed96	403	004eeda5		static initializer: slot 0x00838b84 of the initializer table names 0x004eed91, a jump to this address; one run of code to the ret at 0x004eef28
+004eef2e	399	004eef39		static initializer: slot 0x00838b88 of the initializer table names 0x004eef29, a jump to this address; one run of code to the ret at 0x004ef0bc
+004f36ef	1267	004f36fa		static initializer: slot 0x00838bf0 of the initializer table names 0x004f36ea, a jump to this address; one run of code to the ret at 0x004f3be1
+004f3f49	1275	004f3f54 004f4358		static initializer: slot 0x00838bfc of the initializer table names 0x004f3f44, a jump to this address; one run of code to the ret at 0x004f4443
+004f4449	619	004f4454		static initializer: slot 0x00838c00 of the initializer table names 0x004f4444, a jump to this address; one run of code to the ret at 0x004f46b3
+004f5ce5	935	004f5cf0		static initializer: slot 0x00838c24 of the initializer table names 0x004f5ce0, a jump to this address; one run of code to the ret at 0x004f608b
+004f6091	83	004f60a0		static initializer: slot 0x00838c28 of the initializer table names 0x004f608c, a jump to this address; one run of code to the ret at 0x004f60e3
+004f67c6	619	004f67d1		static initializer: slot 0x00838c44 of the initializer table names 0x004f67c1, a jump to this address; one run of code to the ret at 0x004f6a30
+004f6a36	83	004f6a45		static initializer: slot 0x00838c48 of the initializer table names 0x004f6a31, a jump to this address; one run of code to the ret at 0x004f6a88
+004f6ad2	951	004f6add		static initializer: slot 0x00838c58 of the initializer table names 0x004f6acd, a jump to this address; one run of code to the ret at 0x004f6e88
+004fdc2f	83	004fdc3e		static initializer: slot 0x00838ca8 of the initializer table names 0x004fdc2a, a jump to this address; one run of code to the ret at 0x004fdc81
+004fdc87	1175	004fdc92		static initializer: slot 0x00838cac of the initializer table names 0x004fdc82, a jump to this address; one run of code to the ret at 0x004fe11d
+004fe827	1251	004fe832		static initializer: slot 0x00838cbc of the initializer table names 0x004fe822, a jump to this address; one run of code to the ret at 0x004fed09
+004ff0dd	2539	004ff0e8		static initializer: slot 0x00838cd4 of the initializer table names 0x004ff0d8, a jump to this address; one run of code to the ret at 0x004ffac7
+00500448	935	00500453		static initializer: slot 0x00838cf0 of the initializer table names 0x00500443, a jump to this address; one run of code to the ret at 0x005007ee
+005007f4	83	00500803		static initializer: slot 0x00838cf4 of the initializer table names 0x005007ef, a jump to this address; one run of code to the ret at 0x00500846
+00500fdb	2539	00500fe6		static initializer: slot 0x00838d04 of the initializer table names 0x00500fd6, a jump to this address; one run of code to the ret at 0x005019c5
+005019cb	323	005019da		static initializer: slot 0x00838d08 of the initializer table names 0x005019c6, a jump to this address; one run of code to the ret at 0x00501b0d
+005024d1	307	005024e0		static initializer: slot 0x00838d1c of the initializer table names 0x005024cc, a jump to this address; one run of code to the ret at 0x00502603
+00502609	1251	00502614		static initializer: slot 0x00838d20 of the initializer table names 0x00502604, a jump to this address; one run of code to the ret at 0x00502aeb
+005043db	83	005043ea		static initializer: slot 0x00838d38 of the initializer table names 0x005043d6, a jump to this address; one run of code to the ret at 0x0050442d
+00504433	83	00504456		static initializer: slot 0x00838d3c of the initializer table names 0x0050442e, a jump to this address; one run of code to the ret at 0x00504485
+0050448b	79	00504496		static initializer: slot 0x00838d40 of the initializer table names 0x00504486, a jump to this address; one run of code to the ret at 0x005044d9
+00504bff	1251	00504c0a 00504c5a		static initializer: slot 0x00838d4c of the initializer table names 0x00504bfa, a jump to this address; one run of code to the ret at 0x005050e1
+0050545b	83	0050546a		static initializer: slot 0x00838d58 of the initializer table names 0x00505456, a jump to this address; one run of code to the ret at 0x005054ad
+005054b3	83	005054c2		static initializer: slot 0x00838d5c of the initializer table names 0x005054ae, a jump to this address; one run of code to the ret at 0x00505505
+0050550b	79	00505516		static initializer: slot 0x00838d60 of the initializer table names 0x00505506, a jump to this address; one run of code to the ret at 0x00505559
+00505da4	1251	00505daf		static initializer: slot 0x00838d6c of the initializer table names 0x00505d9f, a jump to this address; one run of code to the ret at 0x00506286
+0050628c	1283	0050629b 005062eb		static initializer: slot 0x00838d70 of the initializer table names 0x00506287, a jump to this address; one run of code to the ret at 0x0050678e
+00506fa1	83	00506fb0		static initializer: slot 0x00838d7c of the initializer table names 0x00506f9c, a jump to this address; one run of code to the ret at 0x00506ff3
+00524136	21			static initializer: slot 0x00838fc8 of the initializer table names 0x00524136; one run of code to the jmp at 0x00524146
+00535f36	1251	00535f41		static initializer: slot 0x00839088 of the initializer table names 0x00535f31, a jump to this address; one run of code to the ret at 0x00536418
+005f4639	18	005f4649		static initializer: slot 0x00839a60 of the initializer table names 0x005f4634, a jump to this address; one run of code to the ret at 0x005f464a
+005f4734	21			static initializer: slot 0x00839a64 of the initializer table names 0x005f4734; one run of code to the jmp at 0x005f4744
+005f4a21	1011	005f4a4e		static initializer: slot 0x00839a80 of the initializer table names 0x005f4a1c, a jump to this address; one run of code to the ret at 0x005f4e13
+005f7fd4	90			its last byte is the pop esi at 0x005f802d, after the throw it ends with; the static initializer after it starts at 0x005f802e
+005f802e	21	005f802d		static initializer: slot 0x00839aa0 of the initializer table names 0x005f802e; the byte before it is the end of the function before; one run of code to the jmp at 0x005f803e

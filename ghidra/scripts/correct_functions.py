@@ -122,8 +122,7 @@ def correct(rows, corrections):
             continue
         end = end_of(a, size, by, [s for s in starts if a <= s < a + size + 0x1000])
         for r in replaces:
-            lo, hi = r, r + int(old[r]['size'] or 0) if r in old else r
-            if hi <= a or lo >= end:
+            if r in old and (r + int(old[r]['size'] or 0) <= a or r >= end):
                 raise ValueError(f'{r:08x} is no part of {a:08x}..{end:08x}')
         inside = [s for s in starts if a < s < end and by[s]['kind'] != 'eh-funclet']
         if inside:
