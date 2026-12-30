@@ -14,6 +14,7 @@ class tFx_IonStorm : public tFx_Base
 {
 public:
 	tFx_IonStorm();
+	virtual void vfunction2(void *a);
 	virtual float vfunction14();
 
 	tPoint3 field_20;
