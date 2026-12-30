@@ -450,7 +450,15 @@ unsigned char tFile::mOpenForWrite( tPath path, unsigned char flag )
 	}
 	path.mFree();
 	fPath = g_00c808c8->mDuplicatePath( path );
-	if ( !fPath.mValid() )
+	if ( fPath.mValid() )
+	{
+		if ( fPath.mExist() )
+		{
+			mClose();
+			fPath.mDelete();
+		}
+	}
+	else
 	{
 		tDir dir = g_00c808c8->mGetSpecialDir( (eSpecialDir)6 );
 		fPath = dir.mGetNamedFile( path.mGetName() );
@@ -462,11 +470,11 @@ unsigned char tFile::mOpenForWrite( tPath path, unsigned char flag )
 			}
 			return 0;
 		}
-	}
-	if ( fPath.mExist() )
-	{
-		mClose();
-		fPath.mDelete();
+		if ( fPath.mExist() )
+		{
+			mClose();
+			fPath.mDelete();
+		}
 	}
 	fOpened = 0;
 	fUnknown[0] = 0;
@@ -918,21 +926,19 @@ long tBufFile::mRead( void* buffer, long size )
 	{
 		if ( f4c == f48 && fBuffer )
 		{
-			tFile* file = &fFile;
-			if ( file->mEOF() )
+			if ( fFile.mEOF() )
 			{
 				return done;
 			}
-			if ( file->mFilePos() != f50 )
+			unsigned long pos = f50;
+			if ( fFile.mFilePos() != pos && !fFile.mSeekSet( pos ) )
 			{
-				if ( !file->mSeekSet( f50 ) )
-				{
-					return done;
-				}
+				return done;
 			}
-			f54 = file->mFilePos();
-			f48 = file->mRead( fBuffer, fSize );
-			if ( f48 == 0xffffffff )
+			f54 = fFile.mFilePos();
+			long got = fFile.mRead( fBuffer, fSize );
+			f48 = got;
+			if ( got == -1 )
 			{
 				f48 = 0;
 				return done;
