@@ -28,6 +28,7 @@ template<int N> struct fn_00712ce0_object
 #define g_00c7fd20 fn_00712ce0_object<0>::g_00c7fd20
 
 template<>
+// FUNCTION: STARFLEETOP 0x007128c0
 // FUNCTION: STARFLEETOP 0x007128b0
 // FUNCTION: STARFLEETOP 0x007127d0
 std::string g_00c7fd58 = "_~*StatDirectoryInfo*~_";

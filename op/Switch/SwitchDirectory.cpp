@@ -548,6 +548,13 @@ void nSwitch::tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::it
 // again after the size check: the list pointers and a zero take edi. Tried there without effect: Lock
 // called directly, begin() for operator[], a member that makes the slot 22 call. The prefix form of a
 // step swaps ebx and edi.
+// The three calls, the frame and the catch block then agree, but the harness scores that build 5.56%
+// (it loses its place after the size check), so the version here stays. What is left there is the
+// weight of this in the register allocation: a second slot 22 call, as a test, gives the original's two
+// loads of edi after the size check, the list pointers in [ebp+8] and the plain zeros, but puts this
+// before the count and swaps ebx and edi. Also without effect there: the real operators with SetVal
+// only declared, the plain vector type, accessors without __forceinline, operator* through operator->,
+// a reference to field_50 taken before the third check, field_50's pointer read without Get.
 // FUNCTION: STARFLEETOP 0x0071ff00
 void nSwitch::tSwitchDirectory::fn_0071ff00( long switchID )
 {

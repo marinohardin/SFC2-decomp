@@ -12,7 +12,11 @@ class fn_006cdde0_owner
 public:
 	fn_006cdde0_owner(CRITICAL_SECTION* section);
 	~fn_006cdde0_owner();
+#ifdef FN_006CDDE0_NOTHROW	// MATCH-ONLY: for a unit whose original keeps no unwind state for the call
+	void fn_006cdde0() throw();
+#else
 	void fn_006cdde0();
+#endif
 	void fn_unlock();
 
 	CRITICAL_SECTION* mSection;
