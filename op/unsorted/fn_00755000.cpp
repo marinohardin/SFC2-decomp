@@ -214,6 +214,19 @@ template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00755e2d_Iter>:
 // MATCH-ONLY: VC6 otherwise omits the time field parser at 0x00755e2d.
 template class std::time_get<char>;
 
+// FUNCTION: STARFLEETOP 0x00755f64
+template<> inline std::string std::numpunct<char>::grouping() const
+{
+	return do_grouping();
+}
+
+// MATCH-ONLY: taking the address makes the compiler write the out-of-line copy of
+// numpunct<char>::grouping at 0x00755f64 in this unit.
+std::string (std::numpunct<char>::*fn_emit_00755f64())() const
+{
+	return &std::numpunct<char>::grouping;
+}
+
 // FUNCTION: STARFLEETOP 0x00755f7b
 template<> std::string std::_Mpunct<char>::negative_sign() const
 {
