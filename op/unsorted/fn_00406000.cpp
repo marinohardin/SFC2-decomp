@@ -110,6 +110,15 @@ template int fn_0040619c<char, std::istreambuf_iterator<char> >(std::istreambuf_
 
 fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p);
 
+// HYPOTHESIS: the library's collate<char> constructor instance (default locale info, _Init
+// inlined), written on a stand-in class of the facet's layout.
+class fn_0040657f_Collate : public std::locale::facet
+{
+public:
+    fn_0040657f_Collate(size_t _R);
+    _Collvec _Coll;
+};
+
 // HYPOTHESIS: the library's use_facet instantiation for collate<char>.
 // FUNCTION: STARFLEETOP 0x00406355
 const std::collate<char>& fn_00406355(const std::locale& _L, const std::collate<char>*, bool _Cfacet)
@@ -125,7 +134,7 @@ const std::collate<char>& fn_00406355(const std::locale& _L, const std::collate<
     else if (_Psave != 0)
         _Pf = _Psave;
     else
-        _Pf = _Psave = (const std::locale::facet*)fn_0040678d((fn_00402b90_Obj*)new std::collate<char>);
+        _Pf = _Psave = (const std::locale::facet*)fn_0040678d((fn_00402b90_Obj*)new fn_0040657f_Collate(0));
     return *(const std::collate<char>*)_Pf;
 }
 
@@ -226,15 +235,6 @@ int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::comp
 
 
 
-
-// HYPOTHESIS: the library's collate<char> constructor instance (default locale info, _Init
-// inlined), written on a stand-in class of the facet's layout.
-class fn_0040657f_Collate : public std::locale::facet
-{
-public:
-    fn_0040657f_Collate(size_t _R);
-    _Collvec _Coll;
-};
 
 // FUNCTION: STARFLEETOP 0x0040657f
 fn_0040657f_Collate::fn_0040657f_Collate(size_t _R)
