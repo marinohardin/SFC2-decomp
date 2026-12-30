@@ -718,12 +718,29 @@ void tMyHud3D::vfunction3(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg
 extern float gObject_0092f61c;
 // HYPOTHESIS: an angle step as a fraction of a turn, applied per segment.
 extern float gObject_009199b0;
-// HYPOTHESIS: two texture radii, filled by the initializers ending at 0x004b1eb1 and 0x004b1ecd.
-extern float gObject_009199ac;
-extern float gObject_009199a8;
-// HYPOTHESIS: a row of texture coordinates (u0, v0, u1, v1) filled by the initializer whose
-// fragments are 0x004b1e4d to 0x004b1e85; elements 2 and 3 are the texture centre.
-extern float gObject_00919aa8[4];
+// HYPOTHESIS: the pixel positions the textures below are taken from, held in constants.
+extern const float g_0079837c;
+extern const float g_007a0a84;
+extern const float g_007a1628;
+extern const float g_007a1630;
+extern const float g_007a1634;
+
+// HYPOTHESIS: a row of texture coordinates (u0, v0, u1, v1); elements 2 and 3 are the texture
+// centre.
+// MATCH-ONLY: the initial values are macros because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define gObject_00919aa8_VALUE { fn_005050e2( g_007a0a84 ), fn_005050e2( g_007a1630 ), fn_005050e2( g_007a1628 ), fn_005050e2( 1.0f ) }
+// FUNCTION: STARFLEETOP 0x004b1e3e
+float gObject_00919aa8[4] = gObject_00919aa8_VALUE;
+
+// HYPOTHESIS: two texture radii.
+#define gObject_009199ac_VALUE fn_005050e2( g_0079837c )
+// FUNCTION: STARFLEETOP 0x004b1ea2
+float gObject_009199ac = gObject_009199ac_VALUE;
+
+#define gObject_009199a8_VALUE fn_005050e2( g_007a1634 )
+// FUNCTION: STARFLEETOP 0x004b1ebe
+float gObject_009199a8 = gObject_009199a8_VALUE;
 
 // HYPOTHESIS: two constants of this unit, loaded from memory rather than folded, so declared as
 // const variables: pi written to 11 decimals (0x007a1580) and a ring width (0x007a1588).
