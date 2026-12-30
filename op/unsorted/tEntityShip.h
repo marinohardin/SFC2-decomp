@@ -502,6 +502,7 @@ public:
 	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
 #ifdef tEntityShip_cpp
 	void fn_004177c8(float param_1, float param_2, float param_3, float param_4);
+	void fn_00416c58(tPoint3 &aVelocity, float aScale);
 	void fn_inline_8b8(float aValue) { field_8b8 = aValue; }
 #endif
 	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.

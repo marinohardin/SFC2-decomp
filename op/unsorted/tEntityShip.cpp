@@ -1260,7 +1260,7 @@ float tEntityShip::vfunction24()
 }
 
 // FUNCTION: STARFLEETOP 0x00416c58
-void __stdcall fn_00416c58(tPoint3 &aVelocity, float aScale)
+void tEntityShip::fn_00416c58(tPoint3 &aVelocity, float aScale)
 {
 	tPoint3 delta(0.0f, 0.0f, 0.0f);
 	tPoint3 direction(aVelocity);
@@ -1343,6 +1343,11 @@ float tEntityShip::vfunction74()
 	}
 }
 
+inline short fn_inline_add_angles(short aAngle, short aOther)
+{
+	return (aAngle + aOther) & kAngleMask;
+}
+
 // HYPOTHESIS: a free ship's movement in the time given: the speed moves towards the one asked for, the
 // three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
 // with the pushes at 0x8d8 and 0x8e8 added.
@@ -1360,13 +1365,17 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	float speed = field_8a4;
 	tHelmOfficerSystem *helm = field_ad4->vfunction79();
 	float step;
+	float rate;
 	if (helm)
 	{
-		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
-		step = (double)((float)(double)rate * param_2) * (field_a8c * 100 + 1) * 10.0;
+		rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
+		step = (double)(rate * param_2) * (field_a8c * 100 + 1) * 10.0;
 	}
 	else
-		step = (double)((float)(double)fn_inline_8b4() * param_2) * (field_a8c * 100 + 1) * 10.0;
+	{
+		rate = (float)(double)fn_inline_8b4();
+		step = (double)(rate * param_2) * (field_a8c * 100 + 1) * 10.0;
+	}
 
 	bool stopping = false;
 	if (helm && !field_a8c)
@@ -1472,14 +1481,14 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	fn_004177cb(120.0f, 90.0f, 60.0f, param_2);
 	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
 
-	short facing = (heading + field_92c) & kAngleMask;
-	fn_00417582(&pitch, &facing, &roll, param_2);
-	facing &= kAngleMask;
+	heading = fn_inline_add_angles(heading, field_92c);
+	fn_00417582(&pitch, &heading, &roll, param_2);
+	heading &= kAngleMask;
 	field_0x92 = pitch;
-	field_0x90 = facing;
+	field_0x90 = heading;
 	field_0x94 = roll;
-	move.x = Cosine(facing);
-	move.y = Sine(facing);
+	move.x = Cosine(heading);
+	move.y = Sine(heading);
 	move = move * realSpeed;
 	move = move * param_2;
 	move = move + push;
