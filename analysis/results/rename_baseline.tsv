@@ -704,5 +704,5 @@ address	base symbol	new symbol
 # The base class's destructor: 0x0071d340 stores vftable 0x007bb7f4, which the executable's type information names tInterlockedType<long>, and destroys the guard; 0x0071ef80 calls it at 0x0071f123 right after storing tInterlockedScalar<long>'s own vftable 0x007bb7e8 in the same object, as a derived destructor calls its base. 0x0071d350, slot 0 of both vftables, calls it.
 0x0071d340	??1?$tInterlockedScalar@J@@UAE@XZ	??1?$tInterlockedType@J@@UAE@XZ
 0x0071d350	??_G?$tInterlockedScalar@J@@UAEPAXI@Z	??_G?$tInterlockedType@J@@UAEPAXI@Z
-# The library's streambuf _Pninc: 0x00404034 takes one from the count behind the pointer at +0x30 and returns the put pointer behind +0x20 before stepping it; its one caller is sputc (0x00404ece), which stores the character there.
+# The library's streambuf _Pninc: 0x00404034 takes one from the count behind the pointer at +0x30 and returns the put pointer behind +0x20 before stepping it; sputc (0x00404ece), 0x00402fe2 and 0x0040350a call it on the stream buffer.
 0x00404034	?fn_00404034@fn_00404034_Counters@@QAEHXZ	?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
