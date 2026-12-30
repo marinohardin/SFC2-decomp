@@ -1438,41 +1438,41 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 
 	turn = (float)(double)(spin.z * param_2) + (float)(double)(rollRate * param_2) + field_a84;
 	field_a84 = turn - (short)turn;
-	short newRoll = (short)(field_0x94 + turn);
+	short target = (short)(field_0x94 + turn);	// the roll here, the helm's heading below
 
 	turn = (float)(double)(spin.x * param_2) + (float)(double)(pitchRate * param_2) + field_a7c;
 	field_a7c = turn - (short)turn;
-	short newPitch = (short)(oldPitch + turn);
+	int newPitch = (int)(oldPitch + turn);
 
 	short pitch = newPitch & kAngleMask;
 	heading = newHeading & kAngleMask;
-	short roll = newRoll & kAngleMask;
+	short roll = target & kAngleMask;
 
-	newHeading = vfunction66(0);
-	if (heading != newHeading)
+	target = vfunction66(0);
+	if (heading != target)
 	{
-		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, newHeading) : fn_00415450(heading, oldHeading, newHeading)))
+		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, target) : fn_00415450(heading, oldHeading, target)))
 		{
-			heading = newHeading;
+			heading = target;
 			field_a80 = 0.0f;
 		}
 	}
 	if (fField14)
 	{
-		newPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
-		if (pitch != newPitch)
+		short targetPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
+		if (pitch != targetPitch)
 		{
-			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, newPitch) : fn_00415450(pitch, oldPitch, newPitch)))
+			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, targetPitch) : fn_00415450(pitch, oldPitch, targetPitch)))
 			{
-				pitch = newPitch;
+				pitch = targetPitch;
 				field_a7c = 0.0f;
 			}
 		}
 	}
 
 	float realSpeed = speed / factor;
-	field_ad4->vfunction25(realSpeed * 0.04);
-	fn_004177cb(120.0f, 610.0f, 360.0f, param_2);
+	field_ad4->vfunction25(realSpeed * 0.1);
+	fn_004177cb(440.0f,610.0f, 360.0f, param_2);
 	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
 
 	heading = (heading + field_92c) & kAngleMask;
@@ -1484,19 +1484,20 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	move.x = Cosine(heading);
 	move.y = Sine(heading);
 	move = move * realSpeed;
-	move = move * param_2;
+	move = move * (float)(double)param_2;
 	move = move + push;
 
 	if (field_8e8 != field_8f4)
 	{
 		tPoint3 delta = field_900 * param_2;
-		float reach = field_8e8.mLength() + delta.mLength();
+		float reach = field_8e8.mLength();
+		reach += delta.mLength();
 		if (field_8f4.mLength() > reach)
 		{
 			move = move + delta;
 			field_8e8 = field_8e8 + delta;
 			tPoint3 rest = field_8f4 - field_8e8;
-			if (rest.mLength() <= 1.0f)
+			if (rest.mLength() <= 0.012345f)
 			{
 				field_8e8.x = field_8f4.x;
 				field_8e8.y = field_8f4.y;
