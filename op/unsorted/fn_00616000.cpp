@@ -410,8 +410,8 @@ long fn_00616000_DirectPlayHolder::fn_00616470( long* pA, long* pB, void* pData,
 	return 0;
 }
 
-// HYPOTHESIS: the code agrees up to 0x006165f6; the function list splits the return path after the
-// catch block off as 0x006165f6, and names the stack probe __chkstk.
+// HYPOTHESIS: only the name of the stack probe differs: _alloca calls 0x007363f0 as
+// __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
 // FUNCTION: STARFLEETOP 0x00616540
 long fn_00616000_DirectPlayHolder::fn_00616540( fn_00613f80_Target* pTarget )
 {
@@ -463,8 +463,8 @@ fn_006166c0_Name fn_00616000_DirectPlayHolder::fn_006166c0( c_004329af_entry* pS
 	return name;
 }
 
-// HYPOTHESIS: the code agrees up to 0x0061697a; the function list splits the return path after the
-// catch block off as 0x0061697a and 0x0061697d, and names the stack probe __chkstk.
+// HYPOTHESIS: only the name of the stack probe differs: _alloca calls 0x007363f0 as
+// __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
 // FUNCTION: STARFLEETOP 0x00616700
 std::vector< c_004329af_entry >* fn_00616000_DirectPlayHolder::fn_00616700()
 {
