@@ -547,6 +547,141 @@ void tMapCtlrS::fn_005b99ca( tPoliticalTensionMatrix::tPoliticalTensionVector& t
 	}
 }
 
+#include "unsorted/fn_0046180d_Vector.h"
+#include "unsorted/fn_00571b81_vector.h"
+#include "unsorted/fn_005bc018_vector.h"
+#include "unsorted/fn_005bc10e_vector.h"
+#include "unsorted/fn_005bc138_vector.h"
+#include "unsorted/fn_005c4535_Holder.h"
+#include "unsorted/fn_005c455e_Holder.h"
+
+// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
+template<> std::vector< std::string >::~vector();
+
+// The copy unsorted/fn_00427382.cpp defines (0x004277ae).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::~vector();
+
+// MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
+template<> inline std::vector< std::string >::vector( const std::vector< std::string >& _X )
+{
+	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
+}
+
+// MATCH-ONLY: calls the copy constructor (0x00571b81) by the name its body is claimed under.
+inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
+{
+	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
+}
+
+// MATCH-ONLY: the library's inline push_back over the three inserts 0x005b9c7a calls, each by the
+// name it is claimed under; the inline call loads the vector before it pushes the element.
+inline void fn_emit_005b9c7a( fn_005bc138_vector& all, const fn_005bc138_elem& value )
+{
+	all.FUN_005bc138( all._Last, value );
+}
+
+inline void fn_emit_005b9c7a( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& all, const tPoliticalTensionMatrix::tPoliticalTensionVector& value )
+{
+	( (fn_005bc10e_vector&)all ).FUN_005bc10e( (fn_005bc10e_elem*)all.end(), (const fn_005bc10e_elem&)value );
+}
+
+inline void fn_emit_005b9c7a( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& all, const tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension& value )
+{
+	( (fn_005bc018_vector&)all ).FUN_005bc0de( (fn_005bb6fc_elem*)all.end(), (const fn_005bb6fc_elem&)value );
+}
+
+// Fills the matrix with a vector for each empire and in each a tension with every empire, sets the
+// tensions from the settings, and gives each its share of the highest in its vector. The original
+// copies four of the settings' lists and collects the empires, and uses none of them; its test of the
+// numbers 16 and 17 is always true.
+// HYPOTHESIS: the second loop's test and its two equal branches. The compiler merges them and leaves
+// no instruction of the test; without them the settings' address, not the index, gets ebx.
+// MATCH-ONLY: the casts name the settings' getters and the vectors' inserts as they are claimed.
+// FUNCTION: STARFLEETOP 0x005b9c7a
+void tMapCtlrS::fn_005b9c7a()
+{
+	typedef tPoliticalTensionMatrix::tPoliticalTensionVector tVector;
+	typedef tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension tTension;
+
+	tOptex::tGuard guard( &m_18 );
+
+	std::vector< std::string > firstNames( *(const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4852() );
+	fn_005717f7_vector firstValues( *(const fn_00571b81_vector*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c486f() );
+	std::vector< std::string > secondNames( *(const std::vector< std::string >*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4818() );
+	fn_005717f7_vector secondValues( *(const fn_00571b81_vector*)( (fn_005c478f_Holder*)&m_d0 )->FUN_005c4835() );
+	fn_005717f7_vector empires;
+
+	int i;
+	for( i = 0; i < 25; i++ )
+	{
+		int32 empire = ( (std::vector< int32 >&)m_58 )[i];
+		bool wanted = false;
+		if( i >= 16 || i <= 17 )
+		{
+			wanted = true;
+		}
+		if( empire != -1 || wanted )
+		{
+			fn_emit_005b9c7a( (fn_005bc138_vector&)empires, (const fn_005bc138_elem&)empire );
+			tVector tensions;
+			tensions.field_0xc = i;
+			fn_emit_005b9c7a( m_574.field_0x48, tensions );
+		}
+	}
+
+	for( i = 0; i < 25; i++ )
+	{
+		for( int j = 0; j < 25; j++ )
+		{
+			tTension tension;
+			if( i >= 16 || i <= 17 )
+			{
+				tension.field_0xc = j;
+				tension.field_0x10 = 0;
+				fn_emit_005b9c7a( m_574.field_0x48[i].field_0x10, tension );
+			}
+			else
+			{
+				tension.field_0xc = j;
+				tension.field_0x10 = 0;
+				fn_emit_005b9c7a( m_574.field_0x48[i].field_0x10, tension );
+			}
+		}
+	}
+
+	std::vector< tVector >::iterator it;
+	for( it = m_574.field_0x48.begin(); it != m_574.field_0x48.end(); ++it )
+	{
+		fn_005b99ca( *it );
+	}
+
+	for( it = m_574.field_0x48.begin(); it != m_574.field_0x48.end(); ++it )
+	{
+		int32 most = 0;
+		for( std::vector< tTension >::iterator other = it->field_0x10.begin(); other != it->field_0x10.end(); ++other )
+		{
+			if( (int32)other->field_0x10 > most )
+			{
+				most = other->field_0x10;
+			}
+		}
+		for( std::vector< tTension >::iterator tension = it->field_0x10.begin(); tension != it->field_0x10.end(); ++tension )
+		{
+			if( most > 0.0 )
+			{
+				tension->field_0x14 = (float)(int32)tension->field_0x10 / most;
+			}
+			else
+			{
+				tension->field_0x14 = 0.0f;
+			}
+		}
+	}
+
+	m_574.field_0x58 = ( (fn_005c4535_Holder*)&m_d0 )->FUN_005c4535();
+	m_574.field_0x5c = ( (fn_005c455e_Holder*)&m_d0 )->FUN_005c455e();
+}
+
 // FUNCTION: STARFLEETOP 0x005b9ec0
 tPoliticalTensionMatrix tMapCtlrS::fn_005b9ec0()
 {
@@ -873,16 +1008,6 @@ void tMapCtlrS::fn_005ba598()
 
 #include "unsorted/fn_00402d77_Obj.h"
 #include "unsorted/fn_00404044_Vector.h"
-#include "unsorted/fn_0046180d_Vector.h"
-
-// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
-template<> std::vector< std::string >::~vector();
-
-// MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
-template<> inline std::vector< std::string >::vector( const std::vector< std::string >& _X )
-{
-	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
-}
 
 // Gives out the news of each empire's allies, those it has a tension of at most the low number with,
 // and of its enemies, those with at least the high one.
