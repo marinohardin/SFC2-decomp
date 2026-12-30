@@ -154,6 +154,29 @@ std::locale::_Locimp::_Locimp( const _Locimp& other )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0074cba5
+void std::locale::_Locimp::_Addfac( facet* newFacet, size_t id )
+{
+	std::_Lockit lock;
+	const size_t minimumCount = 32;
+	if ( _Nfv <= id )
+	{
+		size_t count = id + 1;
+		if ( count < minimumCount )
+			count = minimumCount;
+		facet** facets = (facet**)realloc( _Fv, count * sizeof( facet* ) );
+		if ( facets == 0 )
+			fn_0074e55c();
+		_Fv = facets;
+		for ( ; _Nfv < count; ++_Nfv )
+			_Fv[_Nfv] = 0;
+	}
+	( (fn_00402b90_Obj*)newFacet )->fn_00402b90();
+	if ( _Fv[id] != 0 )
+		delete ( (fn_00402b22_Inner*)_Fv[id] )->fn_00402b3a();
+	_Fv[id] = newFacet;
+}
+
 // FUNCTION: STARFLEETOP 0x0074cc58
 std::_Locinfo::_Locinfo( const char* name )
 {
