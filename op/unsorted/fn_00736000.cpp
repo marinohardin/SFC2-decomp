@@ -122,6 +122,32 @@ int fn_00736351(EXCEPTION_POINTERS* pointers)
 	}
 }
 
+// The runtime library's vector constructor iterator: constructs the elements of an array in order, and
+// destroys the ones already built when a constructor throws. MATCH-ONLY: the member pointers and the
+// symbol's P6A for P6E are as for the destructor iterator above (C4234).
+#pragma warning( disable : 4234 )
+// FUNCTION: STARFLEETOP 0x00736367
+void __stdcall __ehvec_ctor(void *ptr, unsigned int size, int count, void (__thiscall *constructor)(void *), void (__thiscall *destructor)(void *))
+{
+	int i;
+	int success = 0;
+	__try
+	{
+		for (i = 0; i < count; i++)
+		{
+			(((tElement_007362f3 *)ptr)->**(void (tElement_007362f3::**)())&constructor)();
+			ptr = (char *)ptr + size;
+		}
+		success = 1;
+	}
+	__finally
+	{
+		if (!success)
+			fn_007362f3(ptr, size, i, *(void (tElement_007362f3::**)())&destructor);
+	}
+}
+#pragma warning( default : 4234 )
+
 extern int g_0088eddc;
 extern const unsigned short* g_0088ebd0;
 extern "C" int __cdecl _isctype(int, int);
