@@ -15,10 +15,11 @@ extern const float g_007a9780;	// half the width of the flash
 extern tMatrix gMatrix_0092f308;
 extern tMatrix gMatrix_0092f5b8;
 extern float g_0092f360[15][4];	// HYPOTHESIS: a set of texture coordinates for each of 15 frames
-extern float g_0092f450;	// the streak's texture coordinates: u, v, u, v
-extern float g_0092f454;
-extern float g_0092f458;
-extern float g_0092f45c;
+extern float g_0092f450[4];	// the streak's texture coordinates: u, v, u, v
+#define g_0092f450 g_0092f450[0]
+#define g_0092f454 (&g_0092f450)[1]
+#define g_0092f458 (&g_0092f450)[2]
+#define g_0092f45c (&g_0092f450)[3]
 extern long g_0092f460;
 
 // A member that ignores this: slot 2 of tFx_ADDBlast (0x004ec5f0) loads ecx for the call.

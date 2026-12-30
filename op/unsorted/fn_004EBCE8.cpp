@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004EBCE8.cpp
 // Functions: 0x004ebce8 to 0x004ebd40, 2 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+float fn_005050e2( float value );
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_0092f350_VALUE { fn_005050e2( 96.0f ), fn_005050e2( 127.0f ), fn_005050e2( 128.0f ), fn_005050e2( 95.0f ) }
+// HYPOTHESIS: one array of texture coordinates (u, v, u, v); one initializer stores all four.
+// FUNCTION: STARFLEETOP 0x004ebce8
+float g_0092f350[4] = g_0092f350_VALUE;
