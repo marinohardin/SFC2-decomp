@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 #include "unsorted/tParsePath.h"
-
+#include "unsorted/fn_00757310_vector.h"
 
 
 
@@ -58,15 +58,16 @@ void tFile::mInit( void )
 		{
 			gSoundsDir = gAssetsDir.mGetNamedDir( tString( "Sounds" ) );
 			gArtDir = gAssetsDir.mGetNamedDir( tString( "Art" ) );
-			// MATCH-ONLY: the cast to the base, here and for gQ3Dir, skips one level of tDir's
-			// assignment; the original expands all six in line, and the build stops after four.
-			(tCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
+			gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
 		}
-		(tCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
+		gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
 	}
 	std::vector<tDir> dirs;
-	dirs.push_back( gAppDir );
-	dirs.push_back( gQ3Dir );
+	// The original calls the one-element insert (0x00759930) for the first two directories and the
+	// counted one (0x00759b00) for the rest.
+	// HYPOTHESIS: the source may have six push_backs, with only the last four expanded in line.
+	dirs.insert( dirs.end(), gAppDir );
+	dirs.insert( dirs.end(), gQ3Dir );
 	dirs.push_back( gAssetsDir );
 	dirs.push_back( gSoundsDir );
 	dirs.push_back( gArtDir );
@@ -91,9 +92,7 @@ void tFile::mInit( void )
 	}
 	catch ( ... )
 	{
-		// Known difference: the original's handler (STARFLEETOP 0x00757603) rethrows, a plain
-		// "throw;". It is missing here only because it lowers this partial's score; put it back
-		// once vector::erase and ~vector stay out of line.
+		throw;
 	}
 	fInitialized = 1;
 }
