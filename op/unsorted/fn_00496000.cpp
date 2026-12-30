@@ -67,24 +67,18 @@ int tEntityConnector::fn_00496214( tString s )
 	return atoi(s.mCharStr());
 }
 
-// HYPOTHESIS: the original steps the item (ebx) after the store, this source before the call.
-// Tried: an indexed for loop (with and without a local for the record), `*value++` with an
-// indexed item, both pointers stepped in the for header or after the store in this do loop. Each
-// gives an ebp frame with the counter on the stack (79 bytes), where the original has the
-// counter in ebp and no frame.
+// The flags are tested as a whole word: the compiler narrows the test to the byte at +0x19, but
+// with a byte member there it sets up an ebp frame and keeps the counter on the stack.
 // FUNCTION: STARFLEETOP 0x00496253
 void tEntityConnector::fn_00496253()
 {
-	if( field_1c0->m19 & 4 )
+	fn_00496253_record *record = field_1c0;
+	if( record->m18 & 0x400 )
 	{
-		long *value = field_1c0->m1bc;
-		tValueI<tString> *item = field_28;
-		int count = 6;
-		do
+		for( int i = 0; i < 6; i++ )
 		{
-			*value++ = fn_00496214( *item++ );
+			record->m1bc[i] = fn_00496214( field_28[i] );
 		}
-		while( --count );
 	}
 }
 
