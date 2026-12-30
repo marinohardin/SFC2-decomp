@@ -68,6 +68,13 @@ bool tUIStage::fn_004d3dea()
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x004d3e1f
+void tUIStage::vfunction30()
+{
+	tObjBase::vfunction30();
+	g_009252b4->fn_004c4de4();
+}
+
 // FUNCTION: STARFLEETOP 0x004d3e2f
 void tUIStage::fn_004d3e2f()
 {
