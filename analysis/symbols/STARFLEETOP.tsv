@@ -11851,7 +11851,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00599a04	function	fn_00599a04		?fn_00599a04@fn_00599c87_tree@@QAEAAVfn_0059918c_entry@@ABV?$tSmartPtr@VtAddress@nSwitch@@@@@Z	claim		none
 0x00599aa1	function	fn_00599aa1		??1fn_00599aa1_entry@@QAE@XZ	claim		none
 0x00599add	function	fn_00599add		?fn_00599add@fn_00599c87_tree@@QAEXXZ	claim		none
-0x00599af1	function	fn_00599af1		?fn_00599af1@tObject_004cf9b3@@QAEXPAVtListIterator_004cf9b3@@ABQAD@Z	claim		none
+0x00599af1	function	fn_00599af1		?fn_00599af1@tObject_004cf9b3@@QAE?AVtListIterator_004cf9b3@@ABQAD@Z	claim		none
 0x00599b2b	function	fn_00599b2b		?fn_00599b2b@iterator@fn_00599c87_tree@@QAEXXZ	claim		none
 0x00599b5d	function	fn_00599b5d		??0fn_0059918c_entry@@QAE@ABV0@@Z	claim		none
 0x00599bec	function	fn_00599bec		?fn_00599bec@fn_00599c87_tree@@QAE?AU?$pair@Viterator@fn_00599c87_tree@@_N@std@@ABK@Z	claim		none
@@ -18449,7 +18449,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006abeb0	function	tView3DExt::mGetPolyNormalZ	tView3DExt	?mGetPolyNormalZ@tView3DExt@@IAEMXZ	claim		claim
 0x006abf80	function	tView3DExt::mSubmitVertices	tView3DExt	?mSubmitVertices@tView3DExt@@UAEXHPBUtPoint3@@@Z	claim		claim
 0x006abfb0	function	fn_006abfb0	tView3DExt	?vfunction80@tView3DExt@@UAEXPAX@Z	claim		none
-0x006abfc0	function	tView3DExt::mDrawPolygonListSelectTexture	tView3DExt				sdk
+0x006abfc0	function	tView3DExt::mDrawPolygonListSelectTexture	tView3DExt	?mDrawPolygonListSelectTexture@tView3DExt@@UAEEW4eTextureSelect@1@HPAPAUtPolyFaceEx@@E@Z	claim		sdk
 0x006ac5a0	function	fn_006ac5a0	tView3DExt	?vfunction81@tView3DExt@@UAEEHPAPAX_N@Z	claim		none
 0x006ac780	function	tView3DExt::tPrimitive::mInit	tView3DExt::tPrimitive	?mInit@tPrimitive@tView3DExt@@QAEXXZ	claim		claim
 0x006ac7c0	function	tView3DExt::mBeginPrimitive	tView3DExt	?mBeginPrimitive@tView3DExt@@UAEEW4ePrimitiveType@@@Z	claim		claim

@@ -24,7 +24,7 @@ class tObject_004cf9b3
 	public:
 		void fn_004d1c60(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 first, tListIterator_004cf9b3 last);
 		void fn_004d1bcf(tListIterator_004cf9b3 *result, tListIterator_004cf9b3 position, char **value);
-		void fn_00599af1(tListIterator_004cf9b3 *result, char *const &key);
+		tListIterator_004cf9b3 fn_00599af1(char *const &key);
 		int size();
 		tListIterator_004cf9b3 begin();
 		tListIterator_004cf9b3 end();
