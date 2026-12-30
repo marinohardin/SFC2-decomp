@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`12`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`13`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -82,6 +82,13 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `13`: 11 files under `Meta/MetaDatabase/StoredProcedures/` get back the rest of their original
+  file: 120 claimed functions move there from units under `unsorted/`, and the units they leave
+  empty are gone (`analysis/results/unit_evidence.tsv` gives the reason for each run). The rows of
+  `op/UNITS.tsv`, the keys of `harness/units.json` and the paths in `op/manifest.tsv` follow. No
+  symbol, score or profile of a function changes. A consumer that finds functions by address needs
+  no change beyond the version; one that links the object of a unit takes the new unit from
+  `op/manifest.tsv`.
 - `12`: 212 units under `unsorted/` are named after their class instead of their address
   (`unsorted/fn_00401B2D.cpp` is `unsorted/tFighterSpec_00401B2D.cpp`), as
   `analysis/results/unit_names.tsv` lists. The `unit` column of `op/UNITS.tsv`, the keys of
