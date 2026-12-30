@@ -527,16 +527,16 @@ private:
 
 // HYPOTHESIS: the kinds of connection are 0x006104d0's: 1 IP, 2 IPX, 3 modem, 4 serial, 6 DPSim. The
 // type of the handler is a guess from the call through slot 1; 0x006104d0 has the same handler.
-// HYPOTHESIS: the same instructions, but in the map's lookup this build uses eax, ecx and edx where
-// the original uses ecx, edx and eax, and stores the key after the two pushes instead of before. The
-// analysis also records the padding before the jump table as a function (0x0061236d), so the table
-// is not compared.
+// MATCH-ONLY: the kind is the map's key through fn_006111e0_key's conversion, as in 0x006111e0.
+// HYPOTHESIS: every instruction matches. The analysis records the padding before the jump table as a
+// function of its own (0x0061236d), so the padding and the table's six entries count as extra here
+// and are not compared.
 // FUNCTION: STARFLEETOP 0x00611f90
 long fn_0060f950_Object::fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* address, int port )
 {
 	if ( g_00c3b630 && field_40 == 3 && fn_00611f90_differs( *address, "HOST" ) )
 		return fn_00617960( fn_00611eb0() );
-	fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611f90_map *)&field_5c )[ field_40 ];
+	fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611f90_map *)&field_5c )[ (const fn_006111e0_key &)field_40 ];
 	try
 	{
 		switch ( field_40 )

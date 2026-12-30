@@ -67,7 +67,8 @@ public:
 	virtual long v38( unsigned long* pMessages, unsigned long* pBytes );
 
 	// HYPOTHESIS: lists the connections an application can use and hands out the map of them.
-	long fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders );
+	// The third argument is never read (ret 0xc); its type is unknown.
+	long fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders, int unused );
 	void fn_00614990();
 	long fn_006160a0( int a, int b );
 	long fn_00616150( int a );
