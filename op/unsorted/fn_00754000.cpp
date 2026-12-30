@@ -12,9 +12,13 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/fn_00402b90_Obj.h"
 #include "unsorted/fn_00402b22_Inner.h"
+#include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_00754586_facets.h"
 
 char* fn_004069bb(const char* s);
+
+// The library's use_facet for ctype<char>, by the name 0x00404b5e is claimed under.
+const std::ctype<char>& fn_00404b5e(const std::locale&, const std::ctype<char>*, bool);
 
 // Defined in fn_00756000.cpp.
 template<> std::_Mpunct<char>::_Mpunct(size_t, bool);
@@ -162,16 +166,39 @@ template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_pu
 	return (*_Putmfld(out, international, stream, fill, negative, digits));
 }
 
-// MATCH-ONLY: emit only do_put at 0x007547af.
+// FUNCTION: STARFLEETOP 0x007548d9
+template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
+	bool international, std::ios_base& stream, char fill, const std::string& value) const
+{
+	// MATCH-ONLY: the library's getloc by the name 0x00402b73 is claimed under.
+	const std::ctype<char>& ctype = fn_00404b5e(((const fn_00402b73_Src&)stream).fn_00402b73(), 0, true);
+	const char* text = value.c_str();
+	bool negative = false;
+	if (*text == '-')
+		negative = true, ++text;
+	size_t count;
+	for (count = 0; ctype.is(std::ctype_base::digit, text[count]); ++count)
+		;
+	std::string digits(text, count);
+	if (count == 0)
+		digits.append(1, '0');
+	// MATCH-ONLY: operator* as in the overload above.
+	return (*_Putmfld(out, international, stream, fill, negative, digits));
+}
+
+// MATCH-ONLY: emit only the two do_put overloads at 0x007547af and 0x007548d9.
 struct fn_emit_007547af : std::money_put<char, fn_007547af_Iter>
 {
-	fn_007547af_Iter emit(fn_007547af_Iter out, std::ios_base& stream, long double value) const;
+	fn_007547af_Iter emit(fn_007547af_Iter out, std::ios_base& stream, long double value,
+		const std::string& text) const;
 };
 
-fn_007547af_Iter fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, long double value) const
+fn_007547af_Iter fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, long double value,
+	const std::string& text) const
 {
 	typedef std::money_put<char, fn_007547af_Iter> tFacet;
-	return this->tFacet::do_put(out, false, stream, ' ', value);
+	this->tFacet::do_put(out, false, stream, ' ', value);
+	return this->tFacet::do_put(out, false, stream, ' ', text);
 }
 
 // FUNCTION: STARFLEETOP 0x007549f5
@@ -191,6 +218,50 @@ template<> inline std::string std::_Mpunct<char>::do_negative_sign() const
 tID tEntityShip::fn_00754a9b()
 {
 	return fID;
+}
+
+// MATCH-ONLY: the library iterator's operator*, calling _Peek (0x00405fdf) by the name equal uses.
+inline char fn_emit_00754a9f(const fn_00754586_Iter& position)
+{
+	if (!((const fn_00406540_Iter&)position)._Got)
+		((fn_00406540_Iter*)&position)->fn_00405fdf();
+	return ((const fn_00406540_Iter&)position)._Val;
+}
+
+// FUNCTION: STARFLEETOP 0x00754a9f
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_time(fn_00754586_Iter first,
+	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
+{
+	state |= _Getint(first, last, 0, 23, time->tm_hour);
+	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ':')
+		state |= std::ios_base::failbit;
+	else
+		state |= _Getint(++first, last, 0, 59, time->tm_min);
+	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ':')
+		state |= std::ios_base::failbit;
+	else
+		state |= _Getint(++first, last, 0, 59, time->tm_sec);
+	return (first);
+}
+
+// FUNCTION: STARFLEETOP 0x00754b50
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_date(fn_00754586_Iter first,
+	fn_00754586_Iter last, std::ios_base& stream, std::ios_base::iostate& state, tm* time) const
+{
+	first = do_get_monthname(first, last, stream, state, time);
+	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ' ')
+		state |= std::ios_base::failbit;
+	else
+		state |= _Getint(++first, last, 1, 31, time->tm_mday);
+	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ',')
+		state |= std::ios_base::failbit;
+	else if (++first == last || fn_emit_00754a9f(first) != ' ')
+		state |= std::ios_base::failbit;
+	else
+		first = do_get_year(++first, last, stream, state, time);
+	if (first == last)
+		state |= std::ios_base::eofbit;
+	return (first);
 }
 
 // FUNCTION: STARFLEETOP 0x00754c65

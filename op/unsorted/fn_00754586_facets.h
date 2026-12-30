@@ -15,6 +15,10 @@ int fn_0040619c(fn_00754586_Iter& _F, fn_00754586_Iter& _L, size_t _N, const cha
 // Defined in fn_00754000.cpp.
 template<> inline std::string std::messages<char>::do_get(catalog, int, int, const std::string&) const;
 template<> inline std::string std::_Mpunct<char>::do_negative_sign() const;
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_time(fn_00754586_Iter,
+	fn_00754586_Iter, std::ios_base&, std::ios_base::iostate&, tm*) const;
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_date(fn_00754586_Iter,
+	fn_00754586_Iter, std::ios_base&, std::ios_base::iostate&, tm*) const;
 template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_weekday(fn_00754586_Iter,
 	fn_00754586_Iter, std::ios_base&, std::ios_base::iostate&, tm*) const;
 template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_monthname(fn_00754586_Iter,
@@ -55,5 +59,7 @@ template<> inline fn_00754586_Iter std::money_get<char, fn_00754586_Iter>::do_ge
 	fn_00754586_Iter, bool, std::ios_base&, std::ios_base::iostate&, std::string&) const;
 template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter,
 	bool, std::ios_base&, char, long double) const;
+template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter,
+	bool, std::ios_base&, char, const std::string&) const;
 
 #endif // fn_00754586_facets_h
