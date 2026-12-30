@@ -2,18 +2,19 @@
 #include "Tiger/tstring.h"
 #include <stdlib.h>
 
-// HYPOTHESIS: tParsePath is declared here only for mGetPath; the class is not recovered.
-class tParsePath
-{
-public:
-	tPath mGetPath( tString path, tDir dir );
-protected:
-	// HYPOTHESIS: the string at +0x00 is compared with each path part (the parent directory
-	// name); the one at +0x28 is the path separator. Their original names are not recovered.
-	tString f00;
-	tString f28;
-	void mGetPathOrDir( tPath* path, tDir* dir, tString name, tDir base );
-};
+#include "unsorted/tParsePath.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the shared parser object at 0x00c80868.
 extern tParsePath g_00c80868;

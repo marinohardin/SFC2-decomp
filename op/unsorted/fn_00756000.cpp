@@ -407,6 +407,33 @@ void fn_00756cc2()
 	g_00c80838 = 0;
 }
 
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00756a45.
+// FUNCTION: STARFLEETOP 0x00756d0f
+void fn_00756d0f()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c8083c)->fn_00402b3a();
+	g_00c8083c = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00756a93.
+// FUNCTION: STARFLEETOP 0x00756d5c
+void fn_00756d5c()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c80840)->fn_00402b3a();
+	g_00c80840 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00756ae1.
+// FUNCTION: STARFLEETOP 0x00756da9
+void fn_00756da9()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c80844)->fn_00402b3a();
+	g_00c80844 = 0;
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
 

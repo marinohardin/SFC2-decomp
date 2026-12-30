@@ -5,6 +5,12 @@
 
 #include "Tiger/tFile.h"
 
+// FUNCTION: STARFLEETOP 0x007595c0
+tPath tFile::mPath( void )
+{
+	return fPath;
+}
+
 // FUNCTION: STARFLEETOP 0x00759600
 unsigned char tFile::mWrite8u( unsigned char* value )
 {
