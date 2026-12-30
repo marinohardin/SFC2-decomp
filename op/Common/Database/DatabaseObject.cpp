@@ -31,7 +31,7 @@ inline tOptex::~tOptex()
 		}
 	}
 }
-
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )

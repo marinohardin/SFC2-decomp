@@ -10,6 +10,8 @@ template <>
 bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim );
 template <>
 std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >& std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::assign( const wchar_t* _S, size_type _N );
+template <>
+void std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Copy( size_type _N );
 
 // FUNCTION: STARFLEETOP 0x0046eae8
 template <>
@@ -95,6 +97,30 @@ bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_
 	}
 	_Copy( _N );
 	return (true);
+}
+
+// FUNCTION: STARFLEETOP 0x0046ec27
+template <>
+void std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Copy( size_type _N )
+{
+	size_type _Ns = _N | _MIN_SIZE;
+	if (max_size() < _Ns)
+		_Ns = _N;
+	wchar_t* _S;
+	_TRY_BEGIN
+		_S = allocator.allocate( _Ns + 2, (void*)0 );
+	_CATCH_ALL
+		_Ns = _N;
+		_S = allocator.allocate( _Ns + 2, (void*)0 );
+	_CATCH_END
+	if (0 < _Len)
+		std::char_traits<wchar_t>::copy( _S + 1, _Ptr, _Len );
+	size_type _Olen = _Len;
+	_Tidy( true );
+	_Ptr = _S + 1;
+	_Refcnt( _Ptr ) = 0;
+	_Res = _Ns;
+	_Eos( _Olen );
 }
 
 extern "C" int atexit(void (*func)(void));
