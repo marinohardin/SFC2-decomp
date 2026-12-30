@@ -13,6 +13,17 @@
 #include "unsorted/fn_0072c2d0_elem.h"
 #include "unsorted/fn_0072c5a0_elem.h"
 #include "unsorted/fn_0072c6f0_vector.h"
+#include "Common/Thread/Thread.h"
+
+// MATCH-ONLY: the interlocked value at +0xc0, tInterlockedScalar<long> without its destructor: the
+// shared body the original calls for it is claimed as the base's (0x0071d340).
+template<> tInterlockedType<long>::~tInterlockedType();
+class fn_00727d20_value : public tInterlockedType<long>
+{
+public:
+	fn_00727d20_value( long value ) : tInterlockedType<long>( value ) {}
+};
+#define OBJECT_DIRECTORY_C0 fn_00727d20_value
 #define OBJECT_DIRECTORY_E4 fn_0072c080_pointee
 #define OBJECT_DIRECTORY_FC std::vector< fn_0072c2d0_elem >
 #define OBJECT_DIRECTORY_114 std::vector< int16u >

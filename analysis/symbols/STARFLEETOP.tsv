@@ -20605,8 +20605,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d2e0	function	fn_0071d2e0		?fn_0071d2e0@@YAXXZ	claim		none
 0x0071d310	function	fn_0071d310					none
 0x0071d320	function	fn_0071d320					none
-0x0071d340	function	tInterlockedType<long>::~tInterlockedType<long>	tInterlockedType<long>	??1?$tInterlockedScalar@J@@UAE@XZ	claim		rtti
-0x0071d350	function	tInterlockedScalar<long>::scalar_deleting_destructor	tInterlockedScalar<long>	??_G?$tInterlockedScalar@J@@UAEPAXI@Z	claim		rtti
+0x0071d340	function	tInterlockedType<long>::~tInterlockedType<long>	tInterlockedType<long>	??1?$tInterlockedType@J@@UAE@XZ	claim		rtti
+0x0071d350	function	tInterlockedType<long>::scalar_deleting_destructor	tInterlockedType<long>	??_G?$tInterlockedType@J@@UAEPAXI@Z	claim		rtti
 0x0071d3c0	function	fn_0071d3c0		?fn_0071d3c0@@YAXXZ	claim		none
 0x0071d3d0	function	fn_0071d3d0		?fn_0071d3d0@@YAXXZ	claim		none
 0x0071d3e0	function	fn_0071d3e0		?fn_0071d3e0@@YAXXZ	claim		none

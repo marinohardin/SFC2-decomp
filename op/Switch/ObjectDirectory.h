@@ -29,6 +29,7 @@
 // the unit of the class's destructor (0x00727d20), which calls them, names here the types those
 // destructors are claimed with (unsorted/nSwitch__tObjectDirectory.cpp).
 #ifndef OBJECT_DIRECTORY_E4
+#define OBJECT_DIRECTORY_C0 tInterlockedScalar<long>
 #define OBJECT_DIRECTORY_E4 std::map< tUniqueName, fn_00727a40_owner* >
 #define OBJECT_DIRECTORY_FC std::vector< int32u >
 #define OBJECT_DIRECTORY_114 std::vector< int32u >
@@ -123,7 +124,7 @@ namespace nSwitch
 		// constructor.
 		tSmartPtr<tAddress>			f_bc;
 		// +0xc0: an interlocked value, built with -1.
-		tInterlockedScalar<long>	f_c0;
+		OBJECT_DIRECTORY_C0			f_c0;
 		// +0xe0: the central directory's address; tCentralObjectDirectory copies f_bc into it.
 		tSmartPtr<tAddress>			f_e0;
 
