@@ -509,7 +509,9 @@ inline const int &fn_00696db0_Max( const int &a, const int &b )
 // does. The upright and level cases as inline functions give other registers again. That variable in one part
 // only: upright 95.09% (y2 is then in esi as in the original, y1 in edi, x1 in ebx), level 93.80%, sloping
 // 86.01%. A variable of its own for the level case's clamped x1, or y1 *= a before the address in the level
-// and sloping cases: no change.
+// and sloping cases: no change. The swaps as an inline function by reference, or dx used again for the sloping
+// line's width: no change. The clamp as max( left, x1 ) with a < b: 95.05%. The row's own variable set first and
+// flipped in place, all three parts: 84.25%; set in the two arms of an if-else: 69.00%.
 // HYPOTHESIS: not exact: the same instructions, but the original keeps y1, y2 and x1 in ebx, esi and edi,
 // and here they are in esi, edi and ebx; a few instructions beside them change places for it.
 // FUNCTION: STARFLEETOP 0x00696db0

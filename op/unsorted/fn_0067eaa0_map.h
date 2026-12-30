@@ -12,7 +12,7 @@ class tString;
 // HYPOTHESIS: the constructor of the map in c_00678500 (0x0067eaa0), out of line here.
 struct fn_0067eaa0_map
 {
-	void fn_0067eaa0( const std::less< tString >& less, const std::allocator< int >& al );
+	fn_0067eaa0_map* fn_0067eaa0( const std::less< tString >& less, const std::allocator< int >& al );
 
 	char	m_pad[ 0x14 ];
 };

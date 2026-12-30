@@ -171,7 +171,7 @@ void fn_00658990_emit() { new tSoundChannelFormat[2]; }
 
 // HYPOTHESIS: links, reread after each step, is what puts the first loop's read of field_14 where the original has it.
 // HYPOTHESIS: only the last vfn_90 call differs: the original addresses the slot as [edi+eax], ours as [eax+edi].
-// Tried there: index + field_1c, offset + j in place, index counted up, a local copy of field_1c, locals inside the loop.
+// Tried there: index + field_1c, offset + j in place, index counted up, a local copy of field_1c, locals inside the loop, mGetChannelNumberFromIndex(index) in one loop or both, links reread in the second loop. Worse: i as its counter.
 // FUNCTION: STARFLEETOP 0x00658ac0
 void tChannelGroup::mUnload(long param_1)
 {

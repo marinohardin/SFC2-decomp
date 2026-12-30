@@ -17,7 +17,7 @@
 extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 extern bool g_00883629;	// HYPOTHESIS: set, a text's background is drawn
 
-short fn_0068baa0( tUniFont *font );
+unsigned long fn_0068baa0( tUniFont *font );
 int fn_00692d40( const unsigned short *text, int font );	// HYPOTHESIS: the width of a text in a font
 
 // Breaks the text at the last space before the width, or at the last space of all when there is

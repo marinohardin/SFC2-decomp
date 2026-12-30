@@ -22,7 +22,7 @@
 
 extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 
-short fn_0068baa0( tUniFont *font );
+unsigned long fn_0068baa0( tUniFont *font );
 
 
 
