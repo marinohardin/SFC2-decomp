@@ -23,6 +23,7 @@ template<> const moneypunct<char, true>& use_facet(
 }
 
 typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_00755e2d_Iter;
+char* fn_004069bb(const char* s);
 
 // MATCH-ONLY: As in fn_00461000.cpp, _Tidy with throw() keeps the extra
 // exception state store out of the cleanup in the narrow money formatter at 0x0075580f.
@@ -177,6 +178,16 @@ std::_Mpunct<char>* fn_emit_00755dba(const std::_Locinfo& info)
 	return new std::_Mpunct<char>(info, 0, false);
 }
 #pragma inline_depth()
+
+// HYPOTHESIS: the day and month names, copied for the facet.
+// FUNCTION: STARFLEETOP 0x00755dfa
+template<> void std::time_get<char, fn_00755e2d_Iter>::_Init(const std::_Locinfo& info)
+{
+	// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
+	// this caller passes the null type tag as the library's _Maklocstr does.
+	_Days = ((char* (*)(const char*, char*))fn_004069bb)(info._Getdays(), (char*)0);
+	_Months = ((char* (*)(const char*, char*))fn_004069bb)(info._Getmonths(), (char*)0);
+}
 
 // FUNCTION: STARFLEETOP 0x00755e2d
 template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00755e2d_Iter>::_Getint(

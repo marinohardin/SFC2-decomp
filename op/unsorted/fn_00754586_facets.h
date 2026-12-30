@@ -32,4 +32,10 @@ template<> std::_Mpunct<char>::_Mpunct(const std::_Locinfo&, size_t, bool);
 template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00754586_Iter>::_Getint(
 	fn_00754586_Iter&, fn_00754586_Iter&, int, int, int&);
 
+// Defined in fn_00756000.cpp (0x00756787).
+template<> std::messages<char>::messages(size_t);
+
+// Defined in fn_00755000.cpp (0x00755dfa).
+template<> void std::time_get<char, fn_00754586_Iter>::_Init(const std::_Locinfo&);
+
 #endif // fn_00754586_facets_h
