@@ -21,7 +21,7 @@ int fn_00404014_Counters::fn_00404014()
 #include <iostream>
 // The library streambuf's _Pninc: takes one from the room left in the put area (+0x30) and steps
 // the put pointer (+0x20).
-
+template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined below (0x004042c3)
 
 
 
@@ -203,6 +203,44 @@ std::string& std::string::assign(const char* _S, size_type _N)
 // MATCH-ONLY: never called; it makes VC6 emit 0x0040428e, which nothing else in this unit
 // calls out of line. HYPOTHESIS: a caller in the original used it so.
 std::string& (std::string::*g_fn_0040428e)(const char*, std::string::size_type) = &std::string::assign;
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
+// unsorted/fn_00461000.cpp: _Copy keeps no unwind state after its try block.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// The library's basic_string<char>::_Copy. MATCH-ONLY: written as a specialization with the header's
+// body, since the copy the header instantiates carries no line of this unit.
+// FUNCTION: STARFLEETOP 0x004042c3
+template<> inline void std::string::_Copy(size_type _N)
+{
+    size_type _Ns = _N | _MIN_SIZE;
+    if (max_size() < _Ns)
+        _Ns = _N;
+    char* _S;
+    _TRY_BEGIN
+        _S = allocator.allocate(_Ns + 2, (void *)0);
+    _CATCH_ALL
+        _Ns = _N;
+        _S = allocator.allocate(_Ns + 2, (void *)0);
+    _CATCH_END
+    if (0 < _Len)
+        std::char_traits<char>::copy(_S + 1, _Ptr, _Len);
+    size_type _Olen = _Len;
+    _Tidy(true);
+    _Ptr = _S + 1;
+    _Refcnt(_Ptr) = 0;
+    _Res = _Ns;
+    _Eos(_Olen);
+}
 
 // HYPOTHESIS: the out-of-line copy of the library's std::ostream constructor, which the
 // header defines in the class. MATCH-ONLY: written as a specialization with the header's

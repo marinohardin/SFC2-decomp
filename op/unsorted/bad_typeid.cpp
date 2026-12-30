@@ -15,8 +15,6 @@ bad_typeid::bad_typeid(const bad_typeid& that) : exception(that)
 
 // The compiler's helper for typeid of a polymorphic object. The word before the vftable points to
 // the complete object locator, whose +0x0c field is the type descriptor.
-// HYPOTHESIS: not exact because the analysis counts the __except filter and handler (0x00737b27,
-// 0x00737b3b) apart and so ends the function at 0x00737b27; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x00737a93
 extern "C" void* __cdecl __RTtypeid(void* object)
 {

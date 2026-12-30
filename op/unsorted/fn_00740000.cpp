@@ -62,6 +62,12 @@ char* fn_00749da2( const char* name );
 void fn_007364c0( char* dst, const char* src );
 long fn_0073641f( const char* text );
 
+#include <malloc.h>
+
+extern int g_00c7fffc;
+extern char g_0090e434[];
+unsigned int fn_007405c5( const wchar_t* text, unsigned int limit );
+
 // MATCH-ONLY: the volatile accesses keep the original's stores and loads of each double. exponent is
 // also reached as ( &base )[1], the next argument on the stack: under one name for both, the compiler
 // joins a store and the load after it into one fst.
@@ -137,6 +143,86 @@ int fn_00740357( double value )
 			value = value / g_0079e100;
 			return fn_00740005( *(volatile double*)&value ) == value ? 2 : 1;
 		}
+	}
+	return 0;
+}
+
+// Maps a wide string for a locale through the wide API, or through the ANSI one where the system has
+// no wide version. g_00c7fffc remembers which: 1 wide, 2 ANSI.
+// HYPOTHESIS: every byte agrees; only the name of the stack probe 0x007363f0 differs: _alloca calls
+// it as __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
+// FUNCTION: STARFLEETOP 0x007403bc
+int fn_007403bc( unsigned long locale, unsigned long flags, const wchar_t* src, int count, wchar_t* dest, int size, int page )
+{
+	if ( g_00c7fffc == 0 )
+	{
+		if ( LCMapStringW( 0, LCMAP_LOWERCASE, L"", 1, 0, 0 ) != 0 )
+			g_00c7fffc = 1;
+		else if ( LCMapStringA( 0, LCMAP_LOWERCASE, g_0090e434, 1, 0, 0 ) != 0 )
+			g_00c7fffc = 2;
+		else
+			return 0;
+	}
+	if ( count > 0 )
+		count = fn_007405c5( src, count );
+	if ( g_00c7fffc == 1 )
+		return LCMapStringW( locale, flags, src, count, dest, size );
+	if ( g_00c7fffc == 2 )
+	{
+		// MATCH-ONLY: the original's frame has one word that nothing reads or writes; the unused
+		// local gives it. The names and the order of the locals decide the order of their slots.
+		char* result;
+		int inputSize;
+		char* input;
+		int outputSize = 0;
+		int mapped;
+		if ( page == 0 )
+			page = g_00c7ffec;
+		inputSize = WideCharToMultiByte( page, WC_COMPOSITECHECK | WC_SEPCHARS, src, count, 0, 0, 0, 0 );
+		if ( inputSize == 0 )
+			return 0;
+		__try
+		{
+			input = (char*)_alloca( inputSize );
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			input = 0;
+		}
+		if ( input == 0 )
+			return 0;
+		if ( WideCharToMultiByte( page, WC_COMPOSITECHECK | WC_SEPCHARS, src, count, input, inputSize, 0, 0 ) == 0 )
+			return 0;
+		mapped = LCMapStringA( locale, flags, input, inputSize, 0, 0 );
+		if ( mapped == 0 )
+			return 0;
+		__try
+		{
+			result = (char*)_alloca( mapped );
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			result = 0;
+		}
+		if ( result == 0 )
+			return 0;
+		if ( LCMapStringA( locale, flags, input, inputSize, result, mapped ) == 0 )
+			return 0;
+		if ( flags & LCMAP_SORTKEY )
+		{
+			if ( size != 0 )
+				strncpy( (char*)dest, result, size < mapped ? size : mapped );
+		}
+		else
+		{
+			if ( size == 0 )
+				mapped = MultiByteToWideChar( page, MB_PRECOMPOSED, result, mapped, 0, 0 );
+			else
+				mapped = MultiByteToWideChar( page, MB_PRECOMPOSED, result, mapped, dest, size );
+			if ( mapped == 0 )
+				return 0;
+		}
+		return mapped;
 	}
 	return 0;
 }
