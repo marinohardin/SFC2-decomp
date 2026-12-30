@@ -3,7 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <windows.h>
+
 void fn_0073c18b();
+// HYPOTHESIS: the int result; the bytes only show that 0x00736351 tail-jumps to it.
+int fn_0073c12a();
 
 // HYPOTHESIS: 0x0073b800 asks for a range of handlers at a nesting depth.
 // The table entries are five integers wide. Only offsets 4 and 8 are compared.
@@ -31,6 +35,18 @@ const int* fn_007360e6(const int* info, int depth, int state, unsigned int* firs
 	if ((unsigned int)limit > (unsigned int)info[3] || (unsigned int)i > (unsigned int)limit)
 		fn_0073c18b();
 	return map + 5 * i;
+}
+
+// FUNCTION: STARFLEETOP 0x00736351
+int fn_00736351(EXCEPTION_POINTERS* pointers)
+{
+	switch (pointers->ExceptionRecord->ExceptionCode)
+	{
+	case 0xe06d7363:
+		return fn_0073c12a();
+	default:
+		return 0;
+	}
 }
 
 extern int g_0088eddc;
