@@ -165,8 +165,9 @@ extern "C" int __cdecl _purecall()
 void fn_0073e0f8();
 void fn_00737fad();
 
+__declspec(naked)
 // FUNCTION: STARFLEETOP 0x00737f90
-__declspec(naked) void fn_00737f90()
+void fn_00737f90()
 {
 	__asm
 	{

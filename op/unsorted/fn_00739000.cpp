@@ -130,8 +130,9 @@ void fn_00739231(unsigned long value, char* text, unsigned int radix, int negati
 void fn_0073e0f8();
 void fn_007392ad();
 
+__declspec(naked)
 // FUNCTION: STARFLEETOP 0x00739290
-__declspec(naked) void fn_00739290()
+void fn_00739290()
 {
 	__asm
 	{
@@ -142,6 +143,38 @@ __declspec(naked) void fn_00739290()
 		add esp, 8
 		ret
 	}
+}
+
+// The 9-byte entries in this file load their argument and run on into the next function.
+void fn_0073937d();
+extern "C" void _fload_withFB();
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739360
+void fn_00739360()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_0073937d
+		add esp, 8
+		ret
+	}
+}
+
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739374
+double __cdecl tan(double)
+{
+	__asm
+	{
+		lea edx, [esp + 4]
+		call _fload_withFB
+	}
+}
 }
 
 #include <stdlib.h>
@@ -250,6 +283,47 @@ void fn_007395b4(char* first, char* second, unsigned int width)
 		}
 }
 
+void fn_007395fd();
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007395e0
+void fn_007395e0()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_007395fd
+		add esp, 8
+		ret
+	}
+}
+
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007395f4
+double __cdecl fn_007395f4(double)
+{
+	__asm
+	{
+		lea edx, [esp + 4]
+		call _fload_withFB
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739769
+double __cdecl fn_00739769(double, double)
+{
+	__asm
+	{
+		lea edx, [esp + 0x0c]
+		call _fload_withFB
+	}
+}
+}
+
 extern long g_00c81d4c;
 extern int g_00c81d48;
 void fn_0073b130(int index);
@@ -307,6 +381,34 @@ unsigned short fn_007399e7(unsigned short wc)
 	if (!fn_007403bc(g_00c7ffdc, 0x100, &wc, 1, result, 1, 0))
 		result[0] = wc;
 	return result[0];
+}
+
+extern char g_0088f570[];
+extern "C" void _ctrandisp2();
+extern "C" void _cintrindisp2();
+
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739a60
+double __cdecl atan2(double, double)
+{
+	__asm
+	{
+		mov edx, offset g_0088f570
+		jmp _ctrandisp2
+	}
+}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739a6a
+void fn_00739a6a()
+{
+	__asm
+	{
+		mov edx, offset g_0088f570
+		jmp _cintrindisp2
+	}
 }
 
 #include <stdio.h>
@@ -535,6 +637,32 @@ extern "C" struct tm* __cdecl localtime(const time_t* clock)
 			value->tm_yday += adjusted;
 	}
 	return value;
+}
+
+extern char g_0088f54a[];
+extern "C" void _ctrandisp1();
+extern "C" void _cintrindisp1();
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739f20
+double fn_00739f20(double)
+{
+	__asm
+	{
+		mov edx, offset g_0088f54a
+		jmp _ctrandisp1
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739f2a
+void fn_00739f2a()
+{
+	__asm
+	{
+		mov edx, offset g_0088f54a
+		jmp _cintrindisp1
+	}
 }
 
 char* fn_00741326(const struct tm*);

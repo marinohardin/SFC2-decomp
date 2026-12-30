@@ -17,8 +17,9 @@ int fn_0073d60c(FILE* stream, const char* format, va_list args);
 void fn_0073e0f8();
 void fn_0073808d();
 
+__declspec(naked)
 // FUNCTION: STARFLEETOP 0x00738070
-__declspec(naked) void fn_00738070()
+void fn_00738070()
 {
 	__asm
 	{
@@ -69,8 +70,9 @@ extern "C" FILE* __cdecl fopen(const char* path, const char* mode)
 // The same assembly stub as 0x00738070.
 void fn_007381cd();
 
+__declspec(naked)
 // FUNCTION: STARFLEETOP 0x007381b0
-__declspec(naked) void fn_007381b0()
+void fn_007381b0()
 {
 	__asm
 	{

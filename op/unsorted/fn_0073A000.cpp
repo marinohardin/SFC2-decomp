@@ -120,6 +120,39 @@ extern long g_0088f5ec;
 void fn_00740d64();
 tm* fn_0073ad48( const long* value );
 
+// The runtime library's own assembly. The log10 entry runs on into fn_0073a18d.
+void fn_0073e0f8();
+void fn_0073a18d();
+extern "C" void _fload_withFB();
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a170
+void fn_0073a170()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_0073a18d
+		add esp, 8
+		ret
+	}
+}
+
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a184
+double __cdecl log10(double)
+{
+	__asm
+	{
+		lea edx, [esp + 4]
+		call _fload_withFB
+	}
+}
+}
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
