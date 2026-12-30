@@ -361,16 +361,16 @@ void fn_00531350()
 		g_00c2f3a4 = g_00c2f3a4->vfunction1();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005315bd_owner
-{
-public:
-	int fn_005315bd(int a1);
-	int fn_00531622(int, int, int);
+#include "unsorted/fn_005315bd_owner.h"
+// The class that stood here is in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005315bd
 int fn_005315bd_owner::fn_005315bd(int a1)

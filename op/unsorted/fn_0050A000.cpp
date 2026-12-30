@@ -10,7 +10,14 @@
 
 
 
-extern fn_0050a25d_objg00967c68 g_00967c68;
+// FUNCTION: STARFLEETOP 0x0050a233
+fn_0050a25d_objg00967c68 g_00967c68;
+
+// FUNCTION: STARFLEETOP 0x0050a23d
+fn_0050a25d_objg00967c68::fn_0050a25d_objg00967c68()
+{
+	field_1068 = false;
+}
 
 #include "unsorted/fn_0050a25d.h"
 

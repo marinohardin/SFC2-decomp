@@ -347,15 +347,15 @@ int fn_0052da17_owner::fn_0052da17()
 
 #include <string>
 
-// HYPOTHESIS: the owner is unknown; the string at +0x24 is read with c_str() (0x0079564c is std::string's _Nullstr).
-class fn_0052da1d_owner
-{
-public:
-	const char * fn_0052da1d();
+#include "unsorted/fn_0052da1d_owner.h"
+// The class that stood here is in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x24];
-	std::string	m_24;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052da1d
 const char * fn_0052da1d_owner::fn_0052da1d()

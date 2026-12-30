@@ -4,15 +4,15 @@
 #include "Tiger/tvectormath.h"
 #include "unsorted/tShipCommand.h"
 
-class tCommandHelmMoveObject : public tShipCommand
-{
-public:
-	tCommandHelmMoveObject(int param_1, int param_2, tPoint3 param_3);
-	virtual int vfunction1();               // 0x00524772, clones the command
+#include "unsorted/tCommandHelmMoveObject.h"
+// The class that stood here is in that header; the blank lines keep the line numbers.
 
-	int field_10;                           // +0x10, the second constructor argument
-	tPoint3 field_14;                       // +0x14, the point, which 0x0052ecf4 passes by value
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052473d
 tCommandHelmMoveObject::tCommandHelmMoveObject(int param_1, int param_2, tPoint3 param_3)

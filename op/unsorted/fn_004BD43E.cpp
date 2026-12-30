@@ -7,21 +7,20 @@
 #include <memory>
 #include <string>
 
-// HYPOTHESIS: differs in the first loop only: the original sets up the first width call before the
-// loop and jumps back to its second push. Keeping the comparison in a bool gives that layout but
-// adds a setl; keeping the width in an int puts newlineWidth, not i, in ebx.
+// HYPOTHESIS: returns where to break a text for the list box: the space at or before the first
+// character that no longer fits; -1 when the text is narrower than the width given.
 // FUNCTION: STARFLEETOP 0x004bd443
 int tListBox_Base::fn_004bd443( tString *text, int width )
 {
 	if ( fn_004be24a( text ) < width || width <= 0 )
 		return -1;
 
+	int i = 0;
 	tString newline( "\n" );
 	int newlineWidth = field_B0->vfunction3( newline.mWideStr(), 1 );
 	unsigned short *chars = text->fn_00618920();
 	int length = text->mStrLen();
 	int lineWidth = fn_004be23f();
-	int i = 0;
 	while ( field_B0->vfunction3( chars, i ) + newlineWidth < lineWidth && i <= length )
 		i++;
 

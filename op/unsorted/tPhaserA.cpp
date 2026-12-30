@@ -1,4 +1,4 @@
-//	tPhaserA.cpp: tPhaserA's members from 0x004e4556 to 0x004e48e4 (original file unknown).
+//	tPhaserA.cpp: tPhaserA's members from 0x004e4552 to 0x004e48e4 (original file unknown).
 // Evidence:  class (functions of this class outside every evidenced unit)
 
 #include "unsorted/fn_0040ce21_type.h"
@@ -22,6 +22,29 @@ void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 // into ecx before this call, so it is probably a member of that object.
 void fn_0050bfaa(void);
 
+// HYPOTHESIS: two constants at fixed addresses, 4.0 and 2.0 by the analysis; names not known.
+extern const float g_007a82b8;
+extern const float g_007a82bc;
+
+int fn_00453c60(const char* param_1, int param_2, int param_3);
+
+// FUNCTION: STARFLEETOP 0x004e4552
+tPhaserA::tPhaserA(int param_1, fn_004e1e99_arg* param_2)
+    : tBaseWeapon(param_1)
+{
+    static fn_0040ce21_type marker("badda bing badda bang");
+    fWeaponType = param_2->field_00;
+    field_100 = param_2->field_04;
+    field_104 = param_2->field_08;
+    field_108 = param_2->field_0c;
+    vfunction65(0);
+    vfunction124(0);
+    field_18 = fn_00453c60("PhaserA", 39067, 0);
+    vfunction148();
+    field_38 = g_007a82b8;
+    field_110 = 13;
+}
+
 // FUNCTION: STARFLEETOP 0x004e4616
 unsigned tPhaserA::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -38,10 +61,6 @@ void tPhaserA::vfunction148()
     fn_004d6fd4((fn_004d77ec_type*)&field_148);
     field_148.fn_004d6f22(g_00856dd0, 9);
 }
-
-// HYPOTHESIS: two constants at fixed addresses, 4.0 and 2.0 by the analysis; names not known.
-extern const float g_007a82b8;
-extern const float g_007a82bc;
 
 // FUNCTION: STARFLEETOP 0x004e4680
 void tPhaserA::vfunction65(char param_1)

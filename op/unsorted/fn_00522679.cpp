@@ -280,11 +280,11 @@ char __fastcall fn_00522b94(fn_0090bed4_Object *self, int, vfunction33_result *p
 	return 0;
 }
 
-// HYPOTHESIS: 0x00522c00 is a member of fn_0090bed4_Object (this in ecx); it is reached through this one-member class until that header declares it.
-class tObject_00522c00 {
-public:
-	char fn_00522c00(void *pEntity, tCommandDestination *pDestination);
-};
+#include "unsorted/tObject_00522c00.h"
+// The class that stood here is in that header; the blank lines keep the line numbers.
+
+
+
 
 extern tEntityMgr g_008e1060;
 
