@@ -185,118 +185,7 @@ std::string fn_006e2520( const std::string& text )
 	return result;
 }
 
-// HYPOTHESIS: the library's tree (<xtree>), as far as the timer table's constructor and destructor
-// expand it; the two trees share one copy of _Init, 0x006e4800.
-class fn_006e4800_tree
-{
-public:
-	explicit fn_006e4800_tree( const std::less<unsigned long>& compare, bool multi,
-		const std::allocator<long>& allocator = std::allocator<long>() )
-		: mAllocator( allocator ), mCompare( compare ), mMulti( multi )
-	{
-		fn_006e4800();
-	}
-	void fn_006e4800();
-	void _Freenode( void* node ) { mAllocator.deallocate( node, 1 ); }
-	void freeNodes()
-	{
-		_Freenode( mHead );
-		mHead = 0, mSize = 0;
-		_Freenode( mNil );
-		mNil = 0;
-	}
-
-	std::allocator<long> mAllocator;
-	std::less<unsigned long> mCompare;
-	void* mHead;
-	void* mNil;
-	bool mMulti;
-	unsigned int mSize;
-};
-
-// HYPOTHESIS: the timer table's first tree: the timers by time, several of them under one time. Its
-// range erase is 0x005d9329, claimed on this layout's other declaration.
-class fn_006e28e0_timers : public fn_006e4800_tree
-{
-public:
-	fn_006e28e0_timers() : fn_006e4800_tree( std::less<unsigned long>(), true ) {}
-	~fn_006e28e0_timers()
-	{
-		fn_005d9281_tree* tree = (fn_005d9281_tree*)this;
-		tree->fn_005d9329( tree->begin(), tree->end() );
-		freeNodes();
-	}
-	fn_0060ac82_tree::iterator begin() { return ( (fn_0060ac82_tree*)this )->begin(); }
-	fn_0060ac82_tree::iterator end() { return ( (fn_0060ac82_tree*)this )->end(); }
-};
-
-// HYPOTHESIS: its second tree: the timers by object. Its range erase is 0x005d939d.
-class fn_006e28e0_objects : public fn_006e4800_tree
-{
-public:
-	fn_006e28e0_objects() : fn_006e4800_tree( std::less<unsigned long>(), false ) {}
-	~fn_006e28e0_objects()
-	{
-		fn_005d92b9_object* tree = (fn_005d92b9_object*)this;
-		tree->fn_005d939d( tree->begin(), tree->end() );
-		freeNodes();
-	}
-	fn_0060ac82_tree::iterator end() { return ( (fn_0060ac82_tree*)this )->end(); }
-};
-
-// HYPOTHESIS: the timer table (0x006e3830 copies one into another): the two trees, and whether one
-// time may have several timers.
-class fn_006e28e0_object
-{
-public:
-	fn_006e28e0_object() { m28 = true; }
-	~fn_006e28e0_object();
-
-	// HYPOTHESIS: takes an object's timer out of both trees; inline, 0x006e2e90 expands it.
-	bool fn_remove( const fn_006e0700_ref& object )
-	{
-		fn_0060ac82_tree::iterator it = ( (fn_0060ac82_tree*)&m14 )->FUN_006d3a60( (const unsigned long&)object );
-		if ( it == m14.end() )
-			return false;
-		( (tObject_006e36a0*)this )->FUN_006e36a0( ( (fn_005d9441_tree::node*)it._Mynode() )->_Value.second );
-		return true;
-	}
-
-	fn_006e28e0_timers m00;
-	fn_006e28e0_objects m14;
-	bool m28;
-};
-
-// HYPOTHESIS: a critical section that sets itself up and deletes itself; its name is not known.
-class fn_006e27b0_section
-{
-public:
-	fn_006e27b0_section() { ::InitializeCriticalSection( &m00 ); }
-	~fn_006e27b0_section() { ::DeleteCriticalSection( &m00 ); }
-
-	CRITICAL_SECTION m00;
-};
-
-// The name is the executable's (RTTI); its members' are not known.
-namespace WONAPI { class TimerThread : public WONAPI::Thread
-	{
-	public:
-		TimerThread();
-		virtual void fn_vfunction0();
-		virtual ~TimerThread();
-		virtual void fn_vfunction2();
-		void fn_006e2bd0( fn_006e0520_owner* owner, DWORD time );
-		void fn_006e2e90( fn_006e0520_owner* owner );
-
-		fn_006e27b0_section m18;
-		fn_006e28e0_object m30;
-		fn_006e28e0_object m5c;
-		DWORD m88;
-	};
-}
-
-// The name the functions below use for it.
-typedef WONAPI::TimerThread fn_006e27b0_object;
+#include "unsorted/WONAPI__TimerThread.h"
 
 void __cdecl fn_006d1310( void* param );
 // MATCH-ONLY: C linkage, as a C library function: 0x006e2670 keeps no unwind state for the call.
@@ -438,14 +327,8 @@ public:
 	}
 };
 
-// 0x006e2bd0 (fn_006e2bd0) is not written yet. It adds a timer as 0x006e38a0 does, to m5c when the
-// tick count would wrap and to m30 otherwise. HYPOTHESIS: the original keeps a value in edx across
-// its call of 0x006e04e0, so its compiler saw that function's body, which another unit has here.
-// Tried: with that body in this unit, not inline, VC6 does keep the value in edx and the frame is the
-// original's 0x2c bytes. The registers of the first half are right when the m30 insert takes
-// now + time by value and the m5c insert takes time - left (in a local) by reference. Still open: the
-// original spills this and holds the unwind state 4 in bl, which moves the stack slots; VC6 here
-// keeps this in ebx and merges the ends of the two inserts.
+// 0x006e2bd0 (fn_006e2bd0) is in unsorted/fn_006E0000.cpp: the original keeps a value in edx across
+// its call of 0x006e04e0, so its compiler saw that function's body, which is there.
 
 // FUNCTION: STARFLEETOP 0x006e2e90
 void WONAPI::TimerThread::fn_006e2e90( fn_006e0520_owner* owner )
