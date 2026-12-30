@@ -17,9 +17,6 @@ int fn_00737f63(char* object, const int* offsets);
 
 // The compiler's helper for dynamic_cast. The locator's +0x10 field addresses the class hierarchy,
 // whose second word holds the flags: 1 for multiple inheritance, 2 for virtual inheritance.
-// HYPOTHESIS: not exact because the analysis counts the __except filter and handler
-// (0x00737c57, 0x00737c6b) apart and so ends the function at 0x00737c57; every instruction before
-// that agrees.
 // FUNCTION: STARFLEETOP 0x00737b72
 extern "C" void* __cdecl __RTDynamicCast(void* object, long vfDelta, void* source, void* target, int isReference)
 {
