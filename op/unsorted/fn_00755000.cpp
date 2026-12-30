@@ -12,6 +12,7 @@
 #include <ostream>
 #include <stdlib.h>
 #include <wchar.h>
+#include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_00754586_facets.h"
 // fn_00756000.cpp defines the narrow money facets at 0x0075640d and 0x007564dc.
 namespace std
@@ -40,18 +41,29 @@ template<> inline void std::string::_Tidy( bool _Built ) throw()
 
 typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0075580f_Iter;
 
+// MATCH-ONLY: the library's two patterns, as references: the original copies each pattern through
+// the pointer the virtual call returns. Safe only because both are expanded in their caller.
+struct fn_emit_0075580f_Punct : std::_Mpunct<char>
+{
+	const pattern& emit() const { return do_neg_format(); }
+	const pattern& emit_pos() const { return do_pos_format(); }
+};
+
+// MATCH-ONLY: getloc is called by the name 0x00402b73 is claimed under. The linker folded
+// grouping, curr_symbol and positive_sign with numpunct's grouping (0x00755f64), falsename
+// (0x00405f49) and truename (0x00405f60), which call the same table slots.
 // FUNCTION: STARFLEETOP 0x0075580f
 template<> fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
 	fn_0075580f_Iter out, bool international, std::ios_base& stream, char fill, bool negative, std::string digits ) const
 {
 	const std::_Mpunct<char>* punct;
 	if ( international )
-		punct = &std::use_facet( stream.getloc(), (std::moneypunct<char, true>*)0, true );
+		punct = &std::use_facet( ((const fn_00402b73_Src&)stream).fn_00402b73(), (std::moneypunct<char, true>*)0, true );
 	else
-		punct = &std::use_facet( stream.getloc(), (std::moneypunct<char, false>*)0, true );
+		punct = &std::use_facet( ((const fn_00402b73_Src&)stream).fn_00402b73(), (std::moneypunct<char, false>*)0, true );
 
 	size_t fraction = punct->frac_digits();
-	const std::string grouping = punct->grouping();
+	const std::string grouping = ((const std::numpunct<char>*)punct)->grouping();
 	if ( fraction < digits.size() && *grouping.c_str() > 0 )
 	{
 		char separator = punct->thousands_sep();
@@ -70,17 +82,17 @@ template<> fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
 	std::string sign;
 	if ( negative )
 	{
-		format = punct->neg_format();
+		format = ((const fn_emit_0075580f_Punct*)punct)->emit();
 		sign = punct->negative_sign();
 	}
 	else
 	{
-		format = punct->pos_format();
-		sign = punct->positive_sign();
+		format = ((const fn_emit_0075580f_Punct*)punct)->emit_pos();
+		sign = ((const std::numpunct<char>*)punct)->truename();
 	}
 	std::string currency;
 	if ( stream.flags() & std::ios_base::showbase )
-		currency = punct->curr_symbol();
+		currency = ((const std::numpunct<char>*)punct)->falsename();
 
 	bool space = false;
 	size_t size = 0;
