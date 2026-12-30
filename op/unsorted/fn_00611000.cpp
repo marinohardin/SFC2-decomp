@@ -251,8 +251,8 @@ extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
 extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
 
 // Starts COM and reads the network settings; on a failure it closes DirectPlay and returns 30.
-// HYPOTHESIS: the caught type is a guess from the call through slot 1. 0x006183a0 is called here as
-// a member (ecx holds this), but its definition is a free function; the two are to be merged.
+// HYPOTHESIS: the caught type is a guess from the call through slot 1.
+
 // FUNCTION: STARFLEETOP 0x00611770
 int fn_0060f950_Object::fn_00611770()
 {

@@ -1260,7 +1260,7 @@ float tEntityShip::vfunction24()
 }
 
 // FUNCTION: STARFLEETOP 0x00416c58
-void __stdcall fn_00416c58(tPoint3 &aVelocity, float aScale)
+void tEntityShip::fn_00416c58(tPoint3 &aVelocity, float aScale)
 {
 	tPoint3 delta(0.0f, 0.0f, 0.0f);
 	tPoint3 direction(aVelocity);
@@ -1345,19 +1345,19 @@ float tEntityShip::vfunction74()
 
 #include "unsorted/tEntityControlShip.h"
 
-// MATCH-ONLY: 0x00416c58 is claimed as a free __stdcall function; the original calls it as a member
-// of the ship.
-typedef void (tEntityShip::*fn_00416c58_member)(tPoint3 &, float);
-inline fn_00416c58_member fn_inline_00416c58(void (__stdcall *function)(tPoint3 &, float))
-{
-	union
-	{
-		void (__stdcall *function)(tPoint3 &, float);
-		fn_00416c58_member member;
-	} call;
-	call.function = function;
-	return call.member;
-}
+// Empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a free ship's movement in the time given: the speed moves towards the one asked for, the
 // three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
@@ -1535,7 +1535,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 
 	field_8a4 = speed;
 	push = field_8d8;
-	(this->*fn_inline_00416c58(fn_00416c58))(push, param_2);
+	fn_00416c58(push, param_2);
 	field_8d8 = push;
 	field_8cc.mSet(0.0f, 0.0f, 0.0f);
 	*param_1 = move;

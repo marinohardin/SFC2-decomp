@@ -22,7 +22,7 @@ template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V )
 #include "unsorted/fn_00612b50_vector.h"
 // The classes are in the headers above; empty lines keep the line numbers.
 
-
+#include "unsorted/fn_0060f950_Object.h"
 
 
 
@@ -157,13 +157,13 @@ public:
 };
 
 // HYPOTHESIS: the class holding the DirectPlay object at +0x44, as
-// fn_00616000_DirectPlayHolder does; 0x00617960 takes the call's result.
+// fn_00616000_DirectPlayHolder does; 0x00617960 takes the call's result, as a member of
+// fn_0060f950_Object, which is most likely this class too.
 class fn_00612420_owner
 {
 public:
 	void fn_00612420( unsigned long* pMessages, unsigned long* pBytes );
 	void fn_006124c0( unsigned long* pMessages, unsigned long* pBytes );
-	void fn_00617960( long hr );
 
 	char	pad00[0x44];
 	fn_00612420_DirectPlayObject*	m44;
@@ -186,7 +186,7 @@ void fn_00612420_owner::fn_00612420( unsigned long* pMessages, unsigned long* pB
 	{
 		fn_006123b0( e.what() );
 	}
-	fn_00617960( hr );
+	( (fn_0060f950_Object*)this )->fn_00617960( hr );
 }
 
 // HYPOTHESIS: as 0x00612420; the table ends this one at 0x00612533 and it runs on to 0x0061255b.
@@ -205,10 +205,10 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 	{
 		fn_006123b0( e.what() );
 	}
-	fn_00617960( hr );
+	( (fn_0060f950_Object*)this )->fn_00617960( hr );
 }
 
-#include "unsorted/fn_0060f950_Object.h"
+
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 
 // Waits until the lobby has sent the connection's settings.

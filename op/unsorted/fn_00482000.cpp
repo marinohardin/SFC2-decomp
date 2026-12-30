@@ -309,15 +309,15 @@ void fn_0048270f_object::fn_004827dc( unsigned char param_1 )
 	}
 }
 
-// MATCH-ONLY: a __stdcall view of tState_Skirmish::fn_00482963 below, which reads ecx: the caller
-// here passes its own ecx on untouched, so it is probably a member of tState_Skirmish too.
-c_00546027 * __stdcall fn_00482963( tObject_0042496f *entity );
+// It passes its own ecx on untouched to tState_Skirmish::fn_00482963 below, which reads it.
+
+
 
 // HYPOTHESIS: gives an entity the damage, the stores and the officers of its stored ship, with the
-// damage state's entry 14 at least 1. __stdcall (it does not read ecx); the owner is unknown.
+// damage state's entry 14 at least 1.
 // MATCH-ONLY: the casts reach the classes the callees are claimed on.
 // FUNCTION: STARFLEETOP 0x004828ad
-void __stdcall fn_004828ad( tObject_0042496f *entity )
+void tState_Skirmish::fn_004828ad( tObject_0042496f *entity )
 {
 	if ( entity )
 	{

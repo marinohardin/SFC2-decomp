@@ -6,6 +6,7 @@
 
 struct fn_0045c2be_arg;
 struct tNetMsg_kCreateShipFromSpec;
+class tString;
 
 // HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
 // its members are guesses, and the ones not written here are padding.
@@ -24,6 +25,7 @@ public:
 	void fn_0045a3f7();
 	int fn_00458b0c();	// handles the network messages that have arrived; always returns 0
 	void fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage );	// it may store a new ID in the message
+	void fn_0045b6ec( int aID, tString *aName, char *aShipName, int aShipID, int a, int b );	// 0x0045b26e calls it on itself; it does not read this
 	void fn_0045a112( int aPlayer );	// HYPOTHESIS: argument type unknown
 	void fn_0045a76a();	// HYPOTHESIS: the application's heartbeat calls it on g_0090bf18
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.

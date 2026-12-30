@@ -464,10 +464,10 @@ int tObject_00522e1b::fn_00522e1b(int param_1)
 
 
 // FUNCTION: STARFLEETOP 0x00522e6d
-// HYPOTHESIS: a member of fn_0090bed4_Object, a fastcall like its neighbours.
-void __fastcall fn_00522e6d(fn_0090bed4_Object *self, int, char param_1, int param_2)
+// 0x0045b26e loads the object at 0x0090bed4 into ecx for it and pushes two ints.
+void fn_0090bed4_Object::fn_00522e6d(int param_1, int param_2)
 {
-	*((tObject_00479331 *)((char *)self + 0x1b90))->fn_00479331(&param_1) = param_2;
+	*((tObject_00479331 *)((char *)this + 0x1b90))->fn_00479331((char *)&param_1) = param_2;
 }
 
 // HYPOTHESIS: a member of fn_0090bed4_Object that runs after the table is filled; it takes no arguments.

@@ -716,3 +716,25 @@ address	base symbol	new symbol
 0x0040683e	?fn_0040683e@fn_0040683e_Numpunct@@QAEXABV_Locinfo@std@@@Z	?_Init@?$numpunct@D@std@@IAEXABV_Locinfo@2@@Z
 # The wide string's _Freeze: its _Grow is 0x0046eb99, basic_string<unsigned short>'s, and its callers are that class's members, erase (0x0055d0ee) among them, on their own string; the body is the header's.
 0x0055d1a4	?fn_0055d1a4@fn_0055d1a4_string@@QAEXXZ	?_Freeze@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ
+# A member of the ship: 0x0041752d loads the ship's this into ecx before the call at 0x0041752f, and the body, which does not read it, pops only its own two arguments.
+0x00416c58	?fn_00416c58@@YGXAAUtPoint3@@M@Z	?fn_00416c58@tEntityShip@@QAEXAAUtPoint3@@M@Z
+# A member of the phaser effect: 0x0050034b loads the effect's this into ecx before the call at 0x00500350, and 0x00500306 passes it on untouched to 0x004ffe39, which reads it.
+0x00500306	?fn_00500306@@YGXPAX@Z	?fn_00500306@tFx_Phaser@@QAEXPAVtView3D@@@Z
+# Members of the mission object: 0x0052d40e keeps its this in ebx and at ebp-0x10 (0x0052d421, 0x0052d42b) and loads it into ecx before each call (0x0052d538, 0x0052d4ff, 0x0052d832, 0x0052d9af, 0x0052d580); 0x0052d1c2 passes ecx on untouched to 0x0052d3a3.
+0x0052cf9c	?fn_0052cf9c@@YG?AVtString@@H@Z	?fn_0052cf9c@tObject_0096ed60@@QAE?AVtString@@H@Z
+0x0052d0f5	?fn_0052d0f5@@YG?AVtString@@H@Z	?fn_0052d0f5@tObject_0096ed60@@QAE?AVtString@@H@Z
+0x0052d1c2	?fn_0052d1c2@fn_0052d3a3_owner@@QAE?AVtString@@HH@Z	?fn_0052d1c2@tObject_0096ed60@@QAE?AVtString@@HH@Z
+0x0052d203	?fn_0052d203@@YG?AVtString@@H@Z	?fn_0052d203@tObject_0096ed60@@QAE?AVtString@@H@Z
+0x0052d224	?fn_0052d224@@YG?AVtString@@H@Z	?fn_0052d224@tObject_0096ed60@@QAE?AVtString@@H@Z
+0x0052d3a3	?fn_0052d3a3@fn_0052d3a3_owner@@QAE?AVtString@@PADJ@Z	?fn_0052d3a3@tObject_0096ed60@@QAE?AVtString@@PADJ@Z
+# A member: 0x0045b26e saves its this at ebp-0x1c (0x0045b282) and loads it into ecx (0x0045b5b4) before the call at 0x0045b5bf.
+0x0045b6ec	?fn_0045b6ec@@YGXHPAVtString@@PADHHH@Z	?fn_0045b6ec@fn_004587a5_Object@@QAEXHPAVtString@@PADHHH@Z
+# A member with two int arguments: 0x0045b671 loads the object at 0x0090bed4 into ecx, both arguments are pushed as dwords and edx is not set; the body adds 0x1b90 to ecx and ends with ret 8.
+0x00522e6d	?fn_00522e6d@@YIXPAVfn_0090bed4_Object@@HDH@Z	?fn_00522e6d@fn_0090bed4_Object@@QAEXHH@Z
+# A member of the skirmish state: 0x0045b4fd loads into ecx the object 0x0047f79f returns, the pointer at 0x00915540, which tState_Skirmish's constructor sets to its this (0x0047f851); 0x004828ad passes ecx on untouched to 0x00482963, which reads the state at +0x11a0.
+0x004828ad	?fn_004828ad@@YGXPAVtObject_0042496f@@@Z	?fn_004828ad@tState_Skirmish@@QAEXPAVtObject_0042496f@@@Z
+# The result is a tAssignShip: 0x0058e0cf allocates 0x88 bytes and builds them with 0x00586842, which stores vftable 0x007b3170, named nAsyncShipProcedures::tAssignShip by the executable's type information.
+0x0058e0cf	?fn_0058e0cf@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_fn_00586842@@@Z	?fn_0058e0cf@fn_0058e001_owner@@QAEXPAPAVtAssignShip@nAsyncShipProcedures@@@Z
+# Members of the DirectPlay object: 0x006117d7 and 0x006117e8 load its this into ecx before both calls of 0x006183a0, which returns the number as an int; 0x00617960's callers load their own this (0x00610851, 0x006109d8, 0x00610b5a, 0x00610fd1), and 0x00610fbf calls 0x00617cd0 on the same object.
+0x006183a0	?fn_006183a0@@YGIPBD0@Z	?fn_006183a0@fn_0060f950_Object@@QAEHPBD0@Z
+0x00617960	?fn_00617960@fn_00617cd0_owner@@QAEJJ@Z	?fn_00617960@fn_0060f950_Object@@QAEJJ@Z

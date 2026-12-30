@@ -598,6 +598,7 @@ public:
 	unsigned char fn_004168e2(int param_1);
 	void fn_004168f4();
 	void fn_00416bea(float param_1);
+	void fn_00416c58(tPoint3 &aVelocity, float aScale);	// 0x00416e4f calls it on itself; it does not read this
 
 	// HYPOTHESIS: inline readers of six floats: 0x00422edb copies each through the FPU, the way
 	// an inline function's float result is copied. The original names are not known.
