@@ -109,8 +109,8 @@ tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b74b8_owner::fn_005b752d(
 // The library's range erase for the vector of map hexes, claimed in unsorted/fn_0054AD3E.cpp (0x0054af72).
 template<> std::vector< tMetaMapHex >::iterator std::vector< tMetaMapHex >::erase( iterator first, iterator last );
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // The two functions called on the same object are declared on fn_005b76c9_class.
 // FUNCTION: STARFLEETOP 0x005b754a

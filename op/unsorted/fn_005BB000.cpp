@@ -229,8 +229,8 @@ tHexPoint tMapCtlrS::fn_005bb2f7( int param_1, const tHexPoint& param_2 )
 }
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // MATCH-ONLY: the map's value is read as the integer it is used as, as in unsorted/fn_005B7000.cpp.
 // FUNCTION: STARFLEETOP 0x005bb704

@@ -73,9 +73,6 @@ inline int fn_0071ef80_budget( const int* p )
 	return p[0] + p[1] * p[2] + p[3] * p[4];
 }
 
-// HYPOTHESIS: every byte of 0x0071ef80 agrees; what the harness counts as different is the name of
-// tRefCount's destructor (0x00702d80), which a fuzzy library match in its evidence gives to another
-// class.
 // FUNCTION: STARFLEETOP 0x0071ef60
 // FUNCTION: STARFLEETOP 0x0071ef80
 nSwitch::tSwitchDirectory::~tSwitchDirectory()

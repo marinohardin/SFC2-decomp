@@ -699,6 +699,10 @@ address	base symbol	new symbol
 0x006f6730	??1?$tMemberCallback@VtSwitchDirectory@nSwitch@@J@@UAE@XZ	??1?$tFunctionCallback@J@@UAE@XZ
 # The library's streambuf members: 0x00404ece reads the put pointer and room through +0x20 and +0x30 and falls back to vftable slot 1 (overflow), as the compiler's <streambuf> has sputc; its callers 0x00404e8a, 0x0041a682 and 0x006ff710 pass the stream's buffer.
 0x00404ece	?fn_00404ece@fn_00404ece_Streambuf@@QAEHE@Z	?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z
-# sbumpc and snextc: 0x00403ff1 reads the get pointer through +0x1c and +0x2c, calls _Gninc (0x00404024) and falls back to slot 5 (uflow); 0x00402cdf calls it, compares with eof and calls sgetc (0x00402cc1); getline (0x00402bb6) and operator>> (0x00404f00) call them on the stream's buffer.
+# sbumpc: 0x00403ff1 reads the get pointer through +0x1c and +0x2c, calls _Gninc (0x00404024) and falls back to slot 5 (uflow); getline (0x00402bb6) calls it on the stream's buffer.
 0x00403ff1	?fn_00403ff1@fn_00403ff1_Streambuf@@QAEHXZ	?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
-0x00402cdf	?fn_00402cdf@fn_00402bb6_Streambuf@@QAEHXZ	?snextc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
+# The base class's destructor: 0x0071d340 stores vftable 0x007bb7f4, which the executable's type information names tInterlockedType<long>, and destroys the guard; 0x0071ef80 calls it at 0x0071f123 right after storing tInterlockedScalar<long>'s own vftable 0x007bb7e8 in the same object, as a derived destructor calls its base. 0x0071d350, slot 0 of both vftables, calls it.
+0x0071d340	??1?$tInterlockedScalar@J@@UAE@XZ	??1?$tInterlockedType@J@@UAE@XZ
+0x0071d350	??_G?$tInterlockedScalar@J@@UAEPAXI@Z	??_G?$tInterlockedType@J@@UAEPAXI@Z
+# The library's streambuf _Pninc: 0x00404034 takes one from the count behind the pointer at +0x30 and returns the put pointer behind +0x20 before stepping it; sputc (0x00404ece), 0x00402fe2 and 0x0040350a call it on the stream buffer.
+0x00404034	?fn_00404034@fn_00404034_Counters@@QAEHXZ	?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ

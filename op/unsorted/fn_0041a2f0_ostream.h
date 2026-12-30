@@ -1,8 +1,8 @@
 //	fn_0041a2f0_ostream.h
 //
 //	MATCH-ONLY: the library's char output stream as an explicit specialization whose members are
-//	declared only. The game kept one copy of each, built for size (0x0041a2f0 and 0x0057a4ab the
-//	number writers, 0x00461164 the text writer). A unit built for speed that calls the library's
+//	declared only. The game kept one copy of each, built for size (0x0041a1c9, 0x0041a2f0 and
+//	0x0057a4ab the number writers, 0x00461164 the text writer). A unit built for speed that calls the library's
 //	template would emit larger copies under the same names, and with them the sentry, num_put,
 //	numpunct and string members they use. Include it before any other header that names a stream.
 #if !defined( fn_0041a2f0_ostream_h )
@@ -22,13 +22,25 @@ public:
 	{
 		return ( *_F )( *this );
 	}
+	basic_ostream& operator<<( int _X );
 	basic_ostream& operator<<( long _X );
 	basic_ostream& operator<<( unsigned long _X );
 #ifdef FN_0041A2F0_OSTREAM_POINTER	// MATCH-ONLY: for the unit that writes an address (0x005ca5da)
 	basic_ostream& operator<<( const void* _X );
 #endif
 	basic_ostream& put( char _X );
+#ifdef FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: for the unit whose 0x006fd380 expands it
+	basic_ostream& flush()
+	{
+		iostate _St = goodbit;
+		if ( !fail() && rdbuf()->pubsync() == -1 )
+			_St |= badbit;
+		setstate( _St );
+		return *this;
+	}
+#else
 	basic_ostream& flush();
+#endif
 };
 
 template<> ostream& operator<<( ostream& _O, const char* _X );
