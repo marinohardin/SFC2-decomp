@@ -190,10 +190,8 @@ bool fn_0068ba20( unsigned long fontID )
 	return font.mGetCharInfo( g_00883626 ) != 0;
 }
 
-// HYPOTHESIS: the original loads all of eax from field_c before it returns the short; this form
-// loads ax only.
 // FUNCTION: STARFLEETOP 0x0068baa0
-short fn_0068baa0( tUniFont *font )
+unsigned long fn_0068baa0( tUniFont *font )
 {
 	const tCharInfo *info = font->mGetCharInfo( 0x79 );
 	return info ? info->field_c : 0;

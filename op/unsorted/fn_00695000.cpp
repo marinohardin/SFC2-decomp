@@ -160,6 +160,8 @@ void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 // each term, and the old pixel is then worked out first. With dst++ after the store (or *dst++ = ) the
 // store comes first as in the original, but left is reloaded at the end of the runs' loop, not at its
 // start (98.5%); src declared before dst, i + count > right and the memcpy's forms do not change that.
+// Also no better: src++ inside the last term, in the for's step or before dst++; dst++ after rest; the
+// old position in a local of its own (90.5%).
 // FUNCTION: STARFLEETOP 0x00695510
 void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
