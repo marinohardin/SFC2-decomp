@@ -26,6 +26,20 @@ typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
 
+// MATCH-ONLY: inline, so the copy stays a COMDAT like the one other instantiations emit.
+// The original folds the char copies onto these two.
+// FUNCTION: STARFLEETOP 0x0075027a
+template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_pos_format() const
+{
+	return _Mpf;
+}
+
+// FUNCTION: STARFLEETOP 0x00750286
+template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_neg_format() const
+{
+	return _Mnf;
+}
+
 // FUNCTION: STARFLEETOP 0x0075065b
 template<> std::messages<wchar_t>::~messages()
 {
