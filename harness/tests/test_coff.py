@@ -25,6 +25,15 @@ def test_local_symbols_are_defined_in_the_function_section():
     assert (sym.section, sym.value) == (1, 6)
 
 
+def test_local_symbols_have_the_compilers_label_class():
+    # VC6 writes a jump target or switch table inside a function as storage class 6 (label). With
+    # class 3 (static) objdiff takes it for a named symbol, and an equal function scores low.
+    raw = coff.write_object(b'\x90' * 8, '_f', [(4, '$L1', coff.REL_DIR32)], [('$L1', 6)])
+    obj = coff.CoffObject(raw)
+    assert obj.by_name['$L1'].storage == 6
+    assert obj.by_name['.text'].storage == 3
+
+
 def test_a_relocation_to_the_function_itself_names_the_function_symbol():
     # Slot 1 of the symbol table is the `.text` auxiliary record, so the function is slot 2: a
     # self-call must point there, or a reader (objdiff) finds no relocation at all.
