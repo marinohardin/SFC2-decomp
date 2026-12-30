@@ -119,9 +119,9 @@ template<> std::codecvt<char, char, int>::codecvt(size_t _R);
 
 
 
-
+namespace std {
 // FUNCTION: STARFLEETOP 0x00406355
-namespace std { template<> const std::codecvt<char, char, int>& use_facet(const std::locale& _L, const std::codecvt<char, char, int>*, bool _Cfacet)
+template<> const std::codecvt<char, char, int>& use_facet(const std::locale& _L, const std::codecvt<char, char, int>*, bool _Cfacet)
 {
     static const std::locale::facet* _Psave = 0;
     std::_Lockit _Lk;
