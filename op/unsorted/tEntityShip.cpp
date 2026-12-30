@@ -1351,54 +1351,56 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 {
 	tPoint3 move(0.0f, 0.0f, 0.0f);
 	float turnRate = vfunction65();
-	float pitchRate = fn_inline_8b0();
-	float rollRate = fn_inline_8ac();
+	float pitchRate = (float)(double)fn_inline_8b0();
+	float rollRate = (float)(double)fn_inline_8ac();
 	float factor = vfunction55();
 	if (factor == 0.0f)
 		factor = 1.0f;
+	float maxSpeed = (double)fn_inline_8a0() * (field_a8c * 100 + 1);
 	float speed = field_8a4;
-	float maxSpeed = field_8a0 * (field_a8c * 100 + 1);
 	tHelmOfficerSystem *helm = field_ad4->vfunction79();
 	float step;
 	if (helm)
 	{
 		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
-		step = rate * param_2 * (field_a8c * 100 + 1) * 10.0;
+		step = (double)(rate * param_2) * (field_a8c * 100 + 1) * 10.0;
 	}
 	else
-		step = field_8b4 * param_2 * (field_a8c * 100 + 1) * 10.0;
+		step = (double)(field_8b4 * param_2) * (field_a8c * 100 + 1) * 10.0;
 
 	bool stopping = false;
 	if (helm && !field_a8c)
 	{
 		helm->fn_0043c108(param_2);
-		if (!helm->field_f8 || field_ad4->vfunction43())
+		if (helm->field_f8 && !field_ad4->vfunction43())
+			stopping = false;
+		else
 			stopping = true;
 	}
 	if (stopping)
 	{
 		if (field_a88 < 0.0f)
-			field_a88 = field_8b8;
+			field_a88 = fn_inline_8b8();
 	}
 	else if (field_a88 > 0.0f)
 	{
-		field_8b8 = field_a88;
+		fn_inline_8b8(field_a88);
 		field_a88 = -1.0f;
 	}
 
-	float wanted = field_8b8 * (field_a8c * 100 + 1) * factor;
+	float wanted = (double)fn_inline_8b8() * (field_a8c * 100 + 1) * factor;
 	if (speed < maxSpeed && wanted > 0.0f && !stopping)
 	{
 		if (speed + 50.0f < maxSpeed)
 		{
 			if (factor > 1.0f)
 			{
-				step = (maxSpeed - speed + 50.0f) * 0.1f * 0.07692308f * step;
+				step = (float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f * step;
 				if (speed + 100.0f < maxSpeed)
-					step = (maxSpeed - speed + 100.0f) * 0.1f * 0.07692308f * step;
+					step = (float)(double)((maxSpeed - speed + 100.0f) / 10.0f) / 13.0f * step;
 			}
 			else
-				step = (maxSpeed - speed + 50.0f) * 0.1f * 0.07692308f * step;
+				step = (float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f * step;
 		}
 		speed += step;
 		if (speed > maxSpeed)
@@ -1424,23 +1426,26 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	push.y *= param_2;
 	push.z *= param_2;
 	tPoint3 spin = field_8cc;
+	spin.x *= param_2;
+	spin.y *= param_2;
+	spin.z *= param_2;
 	short oldPitch = field_0x92;
 	short oldHeading = (field_0x90 - field_92c) & kAngleMask;
 
 	float turn = turnRate * param_2 + field_a80;
-	short whole = (short)turn;
-	field_a80 = turn - whole;
-	short newHeading = oldHeading + whole;
+	short newHeading = (short)turn;
+	field_a80 = turn - newHeading;
+	newHeading += oldHeading;
 
-	turn = spin.z * param_2 + rollRate * param_2 + field_a84;
-	whole = (short)turn;
-	field_a84 = turn - whole;
-	short newRoll = (short)(field_0x94 + turn);
+	turn = spin.z + rollRate * param_2 + field_a84;
+	short newRoll = (short)turn;
+	field_a84 = turn - newRoll;
+	newRoll = (short)(field_0x94 + turn);
 
-	turn = spin.x * param_2 + pitchRate * param_2 + field_a7c;
-	whole = (short)turn;
-	field_a7c = turn - whole;
-	short newPitch = (short)(oldPitch + turn);
+	turn = spin.x + pitchRate * param_2 + field_a7c;
+	short newPitch = (short)turn;
+	field_a7c = turn - newPitch;
+	newPitch = (short)(oldPitch + turn);
 
 	short pitch = newPitch & kAngleMask;
 	short heading = newHeading & kAngleMask;
@@ -1473,7 +1478,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	fn_004177cb(120.0f, 90.0f, 60.0f, param_2);
 	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
 
-	heading = (heading + field_92c) & kAngleMask;
+	heading = (field_92c + heading) & kAngleMask;
 	fn_00417582(&pitch, &heading, &roll, param_2);
 	heading &= kAngleMask;
 	field_0x92 = pitch;
@@ -1488,17 +1493,25 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	if (field_8e8 != field_8f4)
 	{
 		tPoint3 delta = field_900 * param_2;
-		if (field_8f4.mLength() > field_8e8.mLength() + delta.mLength())
+		float reach = field_8e8.mLength() + delta.mLength();
+		if (field_8f4.mLength() > reach)
 		{
 			move = move + delta;
 			field_8e8 = field_8e8 + delta;
-			if ((field_8f4 - field_8e8).mLength() <= 1.0f)
-				field_8e8 = field_8f4;
+			tPoint3 rest = field_8f4 - field_8e8;
+			if (rest.mLength() <= 1.0f)
+			{
+				field_8e8.x = field_8f4.x;
+				field_8e8.y = field_8f4.y;
+				field_8e8.z = field_8f4.z;
+			}
 		}
 		else
 		{
 			move = move + (field_8f4 - field_8e8);
-			field_8e8 = field_8f4;
+			field_8e8.x = field_8f4.x;
+			field_8e8.y = field_8f4.y;
+			field_8e8.z = field_8f4.z;
 		}
 	}
 
