@@ -575,7 +575,7 @@ class tSoundPart : public tPart
 {
 public:
     tSoundPart() {}
-#ifdef TGSOUND_PART_DESTRUCTORS // MATCH-ONLY: only unsorted/fn_00435318.cpp declares them
+#ifdef TGSOUND_PART_DESTRUCTORS // MATCH-ONLY: only unsorted/fn_00435318.cpp declares it
     virtual ~tSoundPart() {}
 #endif
     void* scalar_deleting_destructor(unsigned char flags);
@@ -771,9 +771,8 @@ class tgSoundPart : public tSoundPart
 {
 public:
     tgSoundPart();
-#ifdef TGSOUND_PART_DESTRUCTORS
+    // Defined in unsorted/fn_00435318.cpp (0x00435318).
     virtual ~tgSoundPart();
-#endif
     void* scalar_deleting_destructor(unsigned char flags);
 #ifdef TGSOUNDPART_FN_0043571B
     void fn_0043571b();    // MATCH-ONLY: only unsorted/tgSoundPart.cpp declares it.

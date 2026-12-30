@@ -3,12 +3,13 @@
 // Evidence:  class; the SDK library's symbols name every member. These bodies are the copies the
 //            vtable at 0x00798f44 points to; the SDK library's own copies differ in scheduling.
 
+#define T3DLISTENERPROFILE_INLINE_DESTRUCTOR
 #include "unsorted/t3DListenerProfile.h"
 
-// FUNCTION: STARFLEETOP 0x004355c7
-t3DListenerProfile::~t3DListenerProfile()
-{
-}
+// MATCH-ONLY: the call that is not expanded emits the header's destructor here (0x004355c7).
+#pragma inline_depth( 0 )
+void fn_emit_004355c7( t3DListenerProfile *aProfile ) { aProfile->t3DListenerProfile::~t3DListenerProfile(); }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x004355ce
 void t3DListenerProfile::mSet3DPosition(tPoint3 *aPoint)

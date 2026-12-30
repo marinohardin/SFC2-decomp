@@ -84,7 +84,7 @@ void fn_0074e3fa_use::apply(std::wstreambuf* buffer, bool standard)
 #include "unsorted/fn_00404184_Locale.h"
 #include "unsorted/fn_00404b1c_Streambuf.h"
 
-template<> void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
+template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
 
 // MATCH-ONLY: 0x0074e49d calls _Init, which the header defines in the class, out of line.
 #pragma inline_depth(0)
@@ -109,20 +109,4 @@ std::wfilebuf* fn_emit_0074e49d( std::wfilebuf* buffer )
 }
 #pragma inline_depth()
 
-// FUNCTION: STARFLEETOP 0x0074e4c4
-template<> void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which )
-{
-	static mbstate_t state;
-	_Closef = which == _Openfl;
-	if( which == _Newfl )
-	{
-		_Loc.locale::~locale();
-		new ( (fn_00404184_LocaleT<char>*)&_Loc ) fn_00404184_LocaleT<char>;
-		_Str = 0;
-	}
-	( (fn_00404b1c_Streambuf*)this )->fn_00404b1c();
-	_File = file;
-	_State = state;
-	_State0 = state;
-	_Pcvt = 0;
-}
+#include "unsorted/fn_0074e4c4_init.h"	// 0x0074e4c4

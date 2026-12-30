@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_00404b5e_ctype.h"
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include <errno.h>
@@ -13,7 +14,9 @@
 #include <stdlib.h>
 #include <wchar.h>
 #include "unsorted/fn_00402b73_Src.h"
+#include "unsorted/fn_007547af_money_put.h"
 #include "unsorted/fn_00754586_facets.h"
+#include "unsorted/fn_00754a9f_time_get.h"
 // fn_00756000.cpp defines the narrow money facets at 0x0075640d and 0x007564dc.
 namespace std
 {
@@ -53,7 +56,7 @@ struct fn_emit_0075580f_Punct : std::_Mpunct<char>
 // grouping, curr_symbol and positive_sign with numpunct's grouping (0x00755f64), falsename
 // (0x00405f49) and truename (0x00405f60), which call the same table slots.
 // FUNCTION: STARFLEETOP 0x0075580f
-template<> fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
+fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
 	fn_0075580f_Iter out, bool international, std::ios_base& stream, char fill, bool negative, std::string digits ) const
 {
 	const std::_Mpunct<char>* punct;
@@ -169,11 +172,8 @@ template<> fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
 	return _Rep( out, fill, padding );
 }
 
-// MATCH-ONLY: Emit the private monetary formatter at 0x0075580f.
-template class std::money_put<char, fn_0075580f_Iter>;
-
-// Defined by the library; declared so that the constructor below calls it.
-template<> void std::_Mpunct<char>::_Init(const std::_Locinfo&);
+// Defined below; declared so that the constructor below calls it.
+template<> inline void std::_Mpunct<char>::_Init(const std::_Locinfo&);
 
 // FUNCTION: STARFLEETOP 0x00755dba
 template<> std::_Mpunct<char>::_Mpunct(const std::_Locinfo& info, size_t refs, bool international)
@@ -190,16 +190,6 @@ std::_Mpunct<char>* fn_emit_00755dba(const std::_Locinfo& info)
 	return new std::_Mpunct<char>(info, 0, false);
 }
 #pragma inline_depth()
-
-// HYPOTHESIS: the day and month names, copied for the facet.
-// FUNCTION: STARFLEETOP 0x00755dfa
-template<> void std::time_get<char, fn_00755e2d_Iter>::_Init(const std::_Locinfo& info)
-{
-	// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
-	// this caller passes the null type tag as the library's _Maklocstr does.
-	_Days = ((char* (*)(const char*, char*))fn_004069bb)(info._Getdays(), (char*)0);
-	_Months = ((char* (*)(const char*, char*))fn_004069bb)(info._Getmonths(), (char*)0);
-}
 
 // FUNCTION: STARFLEETOP 0x00755e2d
 template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00755e2d_Iter>::_Getint(
@@ -279,27 +269,4 @@ template<> std::string std::_Mpunct<char>::negative_sign() const
 // whole class emits the library copy of the pattern builder at 0x0075606c.
 template std::string std::_Mpunct<char>::negative_sign() const;
 
-// Defined in fn_00756000.cpp (0x0075606c).
-template<> void std::_Mpunct<char>::_Makpat(std::money_base::pattern&, char, char, char);
-
-// FUNCTION: STARFLEETOP 0x00755f92
-template<> void std::_Mpunct<char>::_Init(const std::_Locinfo& info)
-{
-	const lconv* conventions = info._Getlconv();
-	_Mdp = conventions->mon_decimal_point[0];
-	_Mks = conventions->mon_thousands_sep[0];
-	// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
-	// this caller passes the null type tag as the library's _Maklocstr does.
-	_Mgr = ((char* (*)(const char*, char*))fn_004069bb)(conventions->mon_grouping, (char*)0);
-	_Mcs = ((char* (*)(const char*, char*))fn_004069bb)(_Ifl ? conventions->int_curr_symbol
-		: conventions->currency_symbol, (char*)0);
-	_Mps = ((char* (*)(const char*, char*))fn_004069bb)(conventions->p_sign_posn < 0
-		|| 4 < conventions->p_sign_posn ? "" : conventions->positive_sign, (char*)0);
-	_Mns = ((char* (*)(const char*, char*))fn_004069bb)(conventions->n_sign_posn < 0
-		|| 4 < conventions->n_sign_posn ? "-" : conventions->negative_sign, (char*)0);
-	_Mfd = _Ifl ? conventions->int_frac_digits : conventions->frac_digits;
-	if (_Mfd < 0 || CHAR_MAX <= _Mfd)
-		_Mfd = 0;
-	_Makpat(_Mpf, conventions->p_sep_by_space, conventions->p_cs_precedes, conventions->p_sign_posn);
-	_Makpat(_Mnf, conventions->n_sep_by_space, conventions->n_cs_precedes, conventions->n_sign_posn);
-}
+#include "unsorted/fn_00755dfa_init.h"	// 0x00755dfa and 0x00755f92

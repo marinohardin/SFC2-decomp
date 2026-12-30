@@ -1,5 +1,5 @@
-//	fn_007547af_money_put.h: the library's money_put<char>, for the units that only call its _Putmfld or
-//	build the facet (fn_00754000.cpp, fn_00756000.cpp).
+//	fn_007547af_money_put.h: the library's money_put<char>, for the units that define its members, call
+//	them or build the facet (fn_00754000.cpp to fn_00756000.cpp).
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_007547af_money_put_h
@@ -13,7 +13,7 @@ typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_007547af_Iter
 // MATCH-ONLY: money_put<char> as an explicit specialization whose members are declared only. VC6 compiles
 // the library's in-class body wherever a unit calls a member or builds the facet's table, even where the
 // member is declared as a specialization, and those copies differ from the claimed ones. Here each member
-// has the one definition that is claimed. fn_00755000.cpp, which defines _Putmfld, keeps the library's class.
+// has the one definition that is claimed.
 namespace std
 {
 template<> class money_put<char, fn_007547af_Iter> : public locale::facet

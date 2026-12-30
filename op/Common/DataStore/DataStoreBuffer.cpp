@@ -1,6 +1,7 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_NO_VECTOR_COPY	// MATCH-ONLY: see DataStoreBuffer.h; this file copies no byte vector
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read, put and flush are called, never emitted here
 #include "Common/DataStore/DataStoreBuffer.h"
 #include <istream>
 #include <ostream>

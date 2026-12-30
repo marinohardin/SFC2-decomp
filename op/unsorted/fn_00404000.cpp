@@ -17,6 +17,7 @@ int fn_00404014_Counters::fn_00404014()
     return *m_pDown;
 }
 
+#include "unsorted/fn_00404b5e_ctype.h"
 #include <string>
 #include <iostream>
 // The library streambuf's _Pninc: takes one from the room left in the put area (+0x30) and steps
@@ -611,27 +612,6 @@ void fn_00404b1c_Streambuf::fn_00404b1c()
     fn_setp(0, 0), fn_setg(0, 0, 0);
 }
 
-// HYPOTHESIS: the library's use_facet for ctype<char>, the out-of-line instantiation of the
-// header template; written here as a plain function with the header's body.
-// FUNCTION: STARFLEETOP 0x00404b5e
-const std::ctype<char>& __cdecl fn_00404b5e(const std::locale& _L,
-    const std::ctype<char> *, bool _Cfacet)
-{
-    static const std::locale::facet *_Psave = 0;
-    std::_Lockit _Lk;
-    size_t _Id = std::ctype<char>::id;
-    const std::locale::facet *_Pf = _L._Getfacet(_Id, true);
-    if (_Pf != 0)
-        ;
-    else if (!_Cfacet || !_L._Iscloc())
-        throw std::bad_cast("missing locale facet");
-    else if (_Psave == 0)
-        _Pf = _Psave = std::_Tidyfac<std::ctype<char> >::_Save(new std::ctype<char>);
-    else
-        _Pf = _Psave;
-    return (*(const std::ctype<char> *)_Pf);
-}
-
 // HYPOTHESIS: the out-of-line copy of the library's ctype<char> constructor, written as a stand-in
 // class because the header defines it in the class; +0x10 is the table, +0x14 the delete flag, and
 // 0x00404d6e is the private _Init taking a _Locinfo.
@@ -652,6 +632,29 @@ public:
     const short *m10;
     size_t m14;
 };
+
+// HYPOTHESIS: the library's use_facet for ctype<char>, the out-of-line instantiation of the
+// header template; written here as a plain function with the header's body.
+// MATCH-ONLY: the constructor (0x00404cb2) is called by its claimed name, so that this unit emits no
+// copy of the library's, whose _Init 0x0074c811 would then be bound to.
+// FUNCTION: STARFLEETOP 0x00404b5e
+const std::ctype<char>& __cdecl fn_00404b5e(const std::locale& _L,
+    const std::ctype<char> *, bool _Cfacet)
+{
+    static const std::locale::facet *_Psave = 0;
+    std::_Lockit _Lk;
+    size_t _Id = std::ctype<char>::id;
+    const std::locale::facet *_Pf = _L._Getfacet(_Id, true);
+    if (_Pf != 0)
+        ;
+    else if (!_Cfacet || !_L._Iscloc())
+        throw std::bad_cast("missing locale facet");
+    else if (_Psave == 0)
+        _Pf = _Psave = std::_Tidyfac<std::ctype<char> >::_Save((std::ctype<char>*)new fn_00404cb2_Ctype(0, false, 0));
+    else
+        _Pf = _Psave;
+    return (*(const std::ctype<char> *)_Pf);
+}
 
 // HYPOTHESIS: the atexit handler that frees the shared "C" table; defined elsewhere in the exe.
 extern void __cdecl fn_00404dc3();

@@ -3,6 +3,7 @@
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read and flush are called, never emitted here
 #include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: the block's operator<< calls the game's range insert (0x00428430)
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
@@ -10,7 +11,6 @@
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00404230_open.h"
 #include <typeinfo.h>
-template<> std::istream& std::istream::read( char* _S, std::streamsize _N );	// in unsorted/fn_005B6000.cpp
 // MATCH-ONLY: two members of the library's filebuf that the functions below call, forwarded to the
 // copies in unsorted/fn_00404000.cpp by the names they are claimed under.
 #include "unsorted/fn_0040499a_Obj.h"
@@ -36,10 +36,17 @@ template<> inline void std::basic_ios< char, std::char_traits< char > >::init( s
 // MATCH-ONLY: the library's ostream constructor, which calls init. CreateFileA expands it, and only
 // one call deep does VC6 push init's arguments where the original does, so the forwarder above does
 // not serve. The virtual base is found through the vbtable by hand: a cast to it adds a null test.
-template<> inline std::basic_ostream< char, std::char_traits< char > >::basic_ostream( std::streambuf* _S, bool _Isstd, bool _Doinit )
+inline std::basic_ostream< char, std::char_traits< char > >::basic_ostream( std::streambuf* _S, bool _Isstd, bool _Doinit )
 {
 	if( _Doinit )
 		( (fn_004043de_Ios *)( (char *)this + ( *(int **)this )[1] ) )->fn_004043de( _S, _Isstd );
+}
+
+// The library's istream constructor.
+inline std::basic_istream< char, std::char_traits< char > >::basic_istream( std::streambuf* _S, bool _Isstd )
+	: _Chcount( 0 )
+{
+	init( _S, _Isstd );
 }
 
 // MATCH-ONLY: the library's filebuf constructor, with its locale built by the game's copy of the locale's

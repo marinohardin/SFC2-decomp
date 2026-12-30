@@ -6,6 +6,7 @@
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"
+#include "unsorted/fn_0074fdda_money.h"
 #include <istream>
 #include <limits.h>
 #include <locale>
@@ -55,11 +56,6 @@ typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075121
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_00751568_Iter;
 
-// Defined at 0x0074fdda, 0x0074ff0f, 0x0074ff99 and 0x007500cd in other units.
-template<> fn_00751568_Iter std::money_get<wchar_t, fn_00751568_Iter>::do_get( fn_00751568_Iter, fn_00751568_Iter, bool, std::ios_base&, std::ios_base::iostate&, long double& ) const;
-template<> fn_00751568_Iter std::money_get<wchar_t, fn_00751568_Iter>::do_get( fn_00751568_Iter, fn_00751568_Iter, bool, std::ios_base&, std::ios_base::iostate&, std::wstring& ) const;
-template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::do_put( fn_0075121e_Iter, bool, std::ios_base&, wchar_t, long double ) const;
-template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::do_put( fn_0075121e_Iter, bool, std::ios_base&, wchar_t, const std::wstring& ) const;
 char* fn_004069bb( const char* s );
 
 // MATCH-ONLY: the linker folded the money facet's positive_sign and curr_symbol with numpunct<char>'s
@@ -175,18 +171,7 @@ template<> std::wstring std::numpunct<wchar_t>::truename() const
 	return do_truename();
 }
 
-// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
-// this caller passes the null type tag as the library's _Maklocstr does.
-// FUNCTION: STARFLEETOP 0x007514e3
-template<> void std::numpunct<wchar_t>::_Init( const std::_Locinfo& info )
-{
-	const lconv* conventions = info._Getlconv();
-	_Dp = btowc( conventions->decimal_point[0] );
-	_Ks = btowc( conventions->thousands_sep[0] );
-	_Gr = ((char* (*)( const char*, char* ))fn_004069bb)( conventions->grouping, (char*)0 );
-	_Nf = std::_Maklocstr( info._Getfalse(), (wchar_t*)0 );
-	_Nt = std::_Maklocstr( info._Gettrue(), (wchar_t*)0 );
-}
+#include "unsorted/fn_007514e3_init.h"	// 0x007514e3
 
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x007514cc.
 template class std::numpunct<wchar_t>;
@@ -212,7 +197,7 @@ struct fn_emit_00751568_Punct : std::_Mpunct<wchar_t>
 // MATCH-ONLY: getloc and grouping are called by the names 0x00402b73 and 0x00755f64 are claimed
 // under; the linker folded the money facet's grouping with numpunct<char>'s.
 // FUNCTION: STARFLEETOP 0x00751568
-template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
+std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 	fn_00751568_Iter& first, fn_00751568_Iter& last, bool international, std::ios_base& stream ) const
 {
 	const std::_Mpunct<wchar_t>* punct;
@@ -364,12 +349,9 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 	return digits;
 }
 
-// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751568.
-template class std::money_get<wchar_t, fn_00751568_Iter>;
-
 // MATCH-ONLY: getloc, grouping and the two patterns are reached as in 0x00751568 above.
 // FUNCTION: STARFLEETOP 0x00751e16
-template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
+fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
 	fn_0075121e_Iter out, bool international, std::ios_base& stream, wchar_t fill, bool negative, std::wstring digits ) const
 {
 	const std::_Mpunct<wchar_t>* punct;
@@ -484,5 +466,4 @@ template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
 	return _Rep( out, fill, padding );
 }
 
-// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751e16.
-template class std::money_put<wchar_t, fn_0075121e_Iter>;
+#include "unsorted/fn_0074eedb_narrow.h"

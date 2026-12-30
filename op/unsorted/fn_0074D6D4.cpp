@@ -13,7 +13,7 @@
 // The library's members, defined here and in unsorted/fn_0074E000.cpp.
 template<> std::wfilebuf::~wfilebuf();
 template<> std::wfilebuf* std::wfilebuf::close();
-template<> void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
+template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
 
 extern std::wfilebuf g_00c80650;
 extern std::wfilebuf g_00c805f8;
@@ -131,3 +131,5 @@ template<> std::wfilebuf::~wfilebuf()
 		close();
 	delete _Str;
 }
+
+#include "unsorted/fn_0074e4c4_init.h"

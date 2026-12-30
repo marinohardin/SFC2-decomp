@@ -2,6 +2,7 @@
 // Functions: 0x005fa004 to 0x005fafd2, 31 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <sstream>
 #include <string>
 #include <vector>

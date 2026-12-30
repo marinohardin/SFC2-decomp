@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_APPEND	// MATCH-ONLY: the wide append at 0x0055d1cb is called, never emitted here
 #include <errno.h>
 #include <limits.h>
@@ -217,7 +218,7 @@ fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_It
 	else if( value )
 		text = punct.truename();
 	else
-		text = punct.falsename();
+		text = fn_00405f49_falsename( punct );
 	size_t padding = stream.width() <= 0 || (size_t)stream.width() <= text.size() ? 0 : stream.width() - text.size();
 	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
 	if( adjust != std::ios_base::left )
