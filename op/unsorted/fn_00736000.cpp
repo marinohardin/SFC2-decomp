@@ -62,6 +62,36 @@ const int* fn_007360e6(const int* info, int depth, int state, unsigned int* firs
 // HYPOTHESIS: the element class of the array; only its destructor is called, on ecx.
 class __single_inheritance tElement_007362f3;
 
+void __stdcall fn_007362f3(void *ptr, unsigned int size, int count,
+	void (tElement_007362f3::*destructor)());
+
+// The runtime library's vector destructor iterator: destroys the elements of an array, last first,
+// and the rest of them when one destructor throws. MATCH-ONLY: VC6 reads __thiscall in a function
+// pointer's type but ignores it (C4234), so the destructor is called through a member pointer, and
+// this definition's symbol is ??_M@YGXPAXIHP6AX0@Z@Z where the calls name ??_M@YGXPAXIHP6EX0@Z@Z.
+#pragma warning( disable : 4234 )
+// FUNCTION: STARFLEETOP 0x00736273
+void __stdcall __ehvec_dtor(void *ptr, unsigned int size, int count, void (__thiscall *destructor)(void *))
+{
+	int success = 0;
+	ptr = (char *)ptr + size * count;
+	__try
+	{
+		while (--count >= 0)
+		{
+			ptr = (char *)ptr - size;
+			(((tElement_007362f3 *)ptr)->**(void (tElement_007362f3::**)())&destructor)();
+		}
+		success = 1;
+	}
+	__finally
+	{
+		if (!success)
+			fn_007362f3(ptr, size, count, *(void (tElement_007362f3::**)())&destructor);
+	}
+}
+#pragma warning( default : 4234 )
+
 // HYPOTHESIS: destroys the elements below ptr, last first, while an array is unwound.
 // FUNCTION: STARFLEETOP 0x007362f3
 void __stdcall fn_007362f3(void *ptr, unsigned int size, int count,
