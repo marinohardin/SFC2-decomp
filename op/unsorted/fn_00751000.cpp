@@ -53,10 +53,25 @@ typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075121
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_00751568_Iter;
 
+char* fn_004069bb( const char* s );
+
 // FUNCTION: STARFLEETOP 0x007514cc
 template<> std::wstring std::numpunct<wchar_t>::truename() const
 {
 	return do_truename();
+}
+
+// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
+// this caller passes the null type tag as the library's _Maklocstr does.
+// FUNCTION: STARFLEETOP 0x007514e3
+template<> void std::numpunct<wchar_t>::_Init( const std::_Locinfo& info )
+{
+	const lconv* conventions = info._Getlconv();
+	_Dp = btowc( conventions->decimal_point[0] );
+	_Ks = btowc( conventions->thousands_sep[0] );
+	_Gr = ((char* (*)( const char*, char* ))fn_004069bb)( conventions->grouping, (char*)0 );
+	_Nf = std::_Maklocstr( info._Getfalse(), (wchar_t*)0 );
+	_Nt = std::_Maklocstr( info._Gettrue(), (wchar_t*)0 );
 }
 
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x007514cc.
