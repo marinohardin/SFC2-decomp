@@ -356,16 +356,20 @@ zero:
 	return error;
 }
 
+// HYPOTHESIS: the original stores each double and loads it back (fstp, fld), as the compiler does with
+// /Op; with this unit's flags it merges the pair into one fst. Volatile locals, reference casts and
+// inline helpers all give the fst.
+// MATCH-ONLY: the volatile accesses keep the two stores.
 // FUNCTION: STARFLEETOP 0x00740357
-int fn_00740357( volatile double value )
+int fn_00740357( double value )
 {
 	if ( !( fn_00749b4b( value ) & 0x90 ) )
 	{
 		volatile double rounded = fn_00740005( value );
 		if ( rounded == value )
 		{
-			value /= g_0079e100;
-			return fn_00740005( value ) == value ? 2 : 1;
+			value = value / g_0079e100;
+			return fn_00740005( *(volatile double*)&value ) == value ? 2 : 1;
 		}
 	}
 	return 0;
