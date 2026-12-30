@@ -1343,17 +1343,14 @@ float tEntityShip::vfunction74()
 	}
 }
 
-inline short fn_inline_add_angles(short aAngle, short aOther)
-{
-	return (aAngle + aOther) & kAngleMask;
-}
-
 // HYPOTHESIS: a free ship's movement in the time given: the speed moves towards the one asked for, the
 // three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
 // with the pushes at 0x8d8 and 0x8e8 added.
 // FUNCTION: STARFLEETOP 0x00416e4f
 void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 {
+	short heading;
+	short *facing = &heading;	// MATCH-ONLY: naming heading first sets the order of the stack slots
 	tPoint3 move(0.0f, 0.0f, 0.0f);
 	float turnRate = vfunction65();
 	float pitchRate = (float)(double)fn_inline_8b0();
@@ -1365,17 +1362,14 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	float speed = field_8a4;
 	tHelmOfficerSystem *helm = field_ad4->vfunction79();
 	float step;
-	float rate;
 	if (helm)
 	{
-		rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
-		step = (double)(rate * param_2) * (field_a8c * 100 + 1) * 10.0;
+		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
+		float scale = field_a8c * 100 + 1;
+		step = scale * (double)(rate * param_2) * 10.0;
 	}
 	else
-	{
-		rate = (float)(double)fn_inline_8b4();
-		step = (double)(rate * param_2) * (field_a8c * 100 + 1) * 10.0;
-	}
+		step = (double)((float)(double)fn_inline_8b4() * param_2) * (field_a8c * 100 + 1) * 10.0;
 
 	bool stopping = false;
 	if (helm && !field_a8c)
@@ -1451,26 +1445,26 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	short newPitch = (short)(oldPitch + turn);
 
 	short pitch = newPitch & kAngleMask;
-	short heading = newHeading & kAngleMask;
+	heading = newHeading & kAngleMask;
 	short roll = newRoll & kAngleMask;
 
-	short target = vfunction66(0);
-	if (heading != target)
+	newHeading = vfunction66(0);
+	if (heading != newHeading)
 	{
-		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, target) : fn_00415450(heading, oldHeading, target)))
+		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, newHeading) : fn_00415450(heading, oldHeading, newHeading)))
 		{
-			heading = target;
+			heading = newHeading;
 			field_a80 = 0.0f;
 		}
 	}
 	if (fField14)
 	{
-		short targetPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
-		if (pitch != targetPitch)
+		newPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
+		if (pitch != newPitch)
 		{
-			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, targetPitch) : fn_00415450(pitch, oldPitch, targetPitch)))
+			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, newPitch) : fn_00415450(pitch, oldPitch, newPitch)))
 			{
-				pitch = targetPitch;
+				pitch = newPitch;
 				field_a7c = 0.0f;
 			}
 		}
@@ -1478,11 +1472,11 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 
 	float realSpeed = speed / factor;
 	field_ad4->vfunction25(realSpeed * 0.04);
-	fn_004177cb(120.0f, 90.0f, 60.0f, param_2);
+	fn_004177cb(120.0f, 610.0f, 360.0f, param_2);
 	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
 
-	heading = fn_inline_add_angles(heading, field_92c);
-	fn_00417582(&pitch, &heading, &roll, param_2);
+	heading = (heading + field_92c) & kAngleMask;
+	fn_00417582(&pitch, facing, &roll, param_2);
 	heading &= kAngleMask;
 	field_0x92 = pitch;
 	field_0x90 = heading;
