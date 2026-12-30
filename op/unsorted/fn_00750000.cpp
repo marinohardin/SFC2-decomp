@@ -23,6 +23,9 @@ template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
 
+// Defined at 0x0074ef14 in another unit.
+template<> fn_0075076e_Iter std::time_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter, std::ios_base&, const tm*, char, char ) const;
+
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
 

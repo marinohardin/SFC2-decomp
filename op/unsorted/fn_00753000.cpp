@@ -15,6 +15,9 @@ fn_00402b90_Obj* fn_00753bad(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753bfb(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753c49(fn_00402b90_Obj* facet);
 
+// Defined at 0x0074ef14 in another unit.
+template<> std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_put(std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, const tm*, char, char) const;
+
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.
 // The registration at 0x00753b5f supplies the fallback for the classic locale.
 namespace std

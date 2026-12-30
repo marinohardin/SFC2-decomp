@@ -49,6 +49,11 @@ typedef std::codecvt<wchar_t, char, int> fn_0074e626_Codecvt;
 // MATCH-ONLY: throw() stands for the library's extern "C", after which no unwind state is kept.
 _Collvec fn_00756fce() throw();
 
+typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074ef14_Iter;
+
+// HYPOTHESIS: the library's _Strftime, not claimed yet, so it keeps its address.
+size_t fn_0074abc1( char* out, size_t count, const char* format, const tm* time, void* names );
+
 // The library's members and use_facet for each wide facet, defined in other units.
 namespace std
 {
@@ -56,6 +61,8 @@ template<> void numpunct<wchar_t>::_Init( const _Locinfo& );
 template<> void messages<wchar_t>::_Init( const _Locinfo& );
 template<> void time_get<wchar_t, istreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init( const _Locinfo& );
 template<> void time_put<wchar_t, ostreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init( const _Locinfo& );
+template<> fn_0074ef14_Iter& ostreambuf_iterator<wchar_t, char_traits<wchar_t> >::operator=( wchar_t );
+template<> fn_0074ef14_Iter time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, ios_base&, const tm*, char, char ) const;
 template<> const fn_0074e626_NumGet& use_facet( const locale&, const fn_0074e626_NumGet*, bool );
 template<> const fn_0074e626_NumPut& use_facet( const locale&, const fn_0074e626_NumPut*, bool );
 template<> const numpunct<wchar_t>& use_facet( const locale&, const numpunct<wchar_t>*, bool );
@@ -123,15 +130,83 @@ void fn_0074eb78_Holder::fn_0074eb78()
 
 int fn_0074d188( char* out, unsigned short value, int* state, const _Cvtvec* locale );
 
-// HYPOTHESIS: the library's codecvt<wchar_t,char,int>::do_length, written on a stand-in class
-// because the header defines it in the class. The conversion table is at +0x08.
+extern int g_0088eddc;
+
+// HYPOTHESIS: the library's codecvt<wchar_t,char,int>::do_in, do_out and do_length, written on a
+// stand-in class because the header defines them in the class. The conversion table is at +0x08.
 class fn_0074ecd6_Codecvt
 {
 public:
+	std::codecvt_base::result fn_0074eb81( int& state, const char* first, const char* last, const char*& next, unsigned short* out, unsigned short* outEnd, unsigned short*& outNext ) const;
+	std::codecvt_base::result fn_0074ec03( int& state, const unsigned short* first, const unsigned short* last, const unsigned short*& next, char* out, char* outEnd, char*& outNext ) const;
 	int fn_0074ecd6( int& state, const unsigned short* first, const unsigned short* last, size_t count ) const;
 	char pad00[0x08];
 	_Cvtvec cvt;
 };
+
+// FUNCTION: STARFLEETOP 0x0074eb81
+std::codecvt_base::result fn_0074ecd6_Codecvt::fn_0074eb81( int& state, const char* first, const char* last, const char*& next, unsigned short* out, unsigned short* outEnd, unsigned short*& outNext ) const
+{
+	next = first;
+	outNext = out;
+	std::codecvt_base::result answer = next == last ? std::codecvt_base::ok : std::codecvt_base::partial;
+	int length;
+	while( next != last && outNext != outEnd )
+		switch( length = _Mbrtowc( outNext, next, last - next, &state, &cvt ) )
+		{
+		case -2:
+			next = last;
+			return answer;
+		case -1:
+			return std::codecvt_base::error;
+		case 0:
+			length = strlen( next ) + 1;
+		default:
+			next += length;
+			++outNext;
+			answer = std::codecvt_base::ok;
+		}
+	return answer;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ec03
+std::codecvt_base::result fn_0074ecd6_Codecvt::fn_0074ec03( int& state, const unsigned short* first, const unsigned short* last, const unsigned short*& next, char* out, char* outEnd, char*& outNext ) const
+{
+	next = first;
+	outNext = out;
+	std::codecvt_base::result answer = next == last ? std::codecvt_base::ok : std::codecvt_base::partial;
+	int length;
+	while( next != last && outNext != outEnd )
+		if( g_0088eddc <= outEnd - outNext )
+			if( ( length = fn_0074d188( outNext, *next, &state, &cvt ) ) <= 0 )
+				return std::codecvt_base::error;
+			else
+			{
+				++next;
+				outNext += length;
+				answer = std::codecvt_base::ok;
+			}
+		else
+		{
+			char buffer[MB_LEN_MAX];
+			int saved = state;
+			if( ( length = fn_0074d188( buffer, *next, &state, &cvt ) ) <= 0 )
+				return std::codecvt_base::error;
+			else if( outEnd - outNext < length )
+			{
+				state = saved;
+				return answer;
+			}
+			else
+			{
+				memcpy( outNext, buffer, length );
+				++next;
+				outNext += length;
+				answer = std::codecvt_base::ok;
+			}
+		}
+	return answer;
+}
 
 // FUNCTION: STARFLEETOP 0x0074ecd6
 int fn_0074ecd6_Codecvt::fn_0074ecd6( int& state, const unsigned short* first, const unsigned short* last, size_t count ) const
@@ -229,6 +304,31 @@ template<> const unsigned short* std::ctype<unsigned short>::do_narrow( const un
 	for( ; first != last; ++first, ++dest )
 		*dest = (char)fn_0074d2ae( *first );
 	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ef14
+template<> fn_0074ef14_Iter std::time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter out, std::ios_base&, const tm* time, char conversion, char modifier ) const
+{
+	char format[5] = { "!%x\0" };
+	size_t length;
+	size_t size;
+	std::string text;
+	if( modifier == 0 )
+		format[2] = conversion;
+	else
+	{
+		format[2] = modifier;
+		format[3] = conversion;
+	}
+	for( size = 16; ; size *= 2 )
+	{
+		text.append( size, '\0' );
+		if( 0 < ( length = fn_0074abc1( text.begin(), text.size(), format, time, _Tnames._Getptr() ) ) )
+			break;
+	}
+	for( char* next = text.begin(); 0 < --length; ++out )
+		*out = btowc( *++next );
+	return out;
 }
 
 // MATCH-ONLY: the table of virtual members emits the two specializations above.
