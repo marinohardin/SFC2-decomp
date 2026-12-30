@@ -87,7 +87,7 @@ iTruth	tAFPlayInfo::mAddClass( long theClass )
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("We've hit the class limit!"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("We've hit the class limit!"); }
 #line 254
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 137
+#line 91
 		return kFalse;
 	}
 	field_0xc4[field_0xd4] = theClass;
@@ -397,21 +397,7 @@ void	tBasicSoundFileManager::mUpdateTest( void )
 		{
 			if ( BindPart( tBasicSoundFileManager )->mIsSoundPlaying( field_0x2554 ) == 0 && aClockPart->mGetMicroseconds() > field_0x2570 )
 			{
-				// HYPOTHESIS: the original said BindPart( tBasicSoundFileManager )->mGetStatus( field_0x2554 ):
-				// the exe expands mGetStatus here and still emits it at 0x00668230, as automatic inlining
-				// does. Marked inline, this compiles exact but mGetStatus is no longer emitted, so the
-				// expansion is written out by hand until the unit's inlining is settled.
-				tBasicSoundFileManager *	manager = BindPart( tBasicSoundFileManager );
-				unsigned long	handle = field_0x2554;
-				eSoundChannelStatus	status = (eSoundChannelStatus)-1;
-				if ( manager->mValidTrackingNumber( handle ) )
-				{
-					unsigned long	group = manager->field_0x10[manager->field_0x74c[manager->mGetTrackingIndex( handle )]].mGetActualChannelGroupIndex();
-					tChannelGroup *	channelGroup = BindPart( tChannelGroupManagerPart )->mGetChannelGroup( group );
-					if ( channelGroup )
-						status = (eSoundChannelStatus)channelGroup->mGetChannelStatus( handle, -1 );
-				}
-				if ( status == 0x10 )
+				if ( BindPart( tBasicSoundFileManager )->mGetStatus( field_0x2554 ) == 0x10 )
 					BindPart( tBasicSoundFileManager )->mStop( field_0x2554 );
 				field_0x2550++;
 				if ( field_0x2550 >= field_0x2560 )
@@ -425,7 +411,7 @@ void	tBasicSoundFileManager::mUpdateTest( void )
 					if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("Could not play sound #%ld", field_0x2550); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("Could not play sound #%ld", field_0x2550); }
 #line 805
 					if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 475
+#line 415
 					field_0x2554 = BindPart( tBasicSoundFileManager )->mPlay( field_0x2550, -1, 0.0, -99999999, -1, -1, -1, NULL, NULL );
 					return;
 				}
@@ -434,7 +420,7 @@ void	tBasicSoundFileManager::mUpdateTest( void )
 				if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("Playing sound #%ld", field_0x2550); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("Playing sound #%ld", field_0x2550); }
 #line 812
 				if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 484
+#line 424
 				return;
 			}
 			if ( aClockPart->mGetMicroseconds() > field_0x2568 )
@@ -443,7 +429,7 @@ void	tBasicSoundFileManager::mUpdateTest( void )
 				if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("Stopping Sound #%ld", field_0x2550); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("Stopping Sound #%ld", field_0x2550); }
 #line 818
 				if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 493
+#line 433
 			}
 		}
 		else
@@ -858,6 +844,7 @@ unsigned long	tBasicSoundFileManager::mNewTrackingNumber( long info )
 
 #line 906
 	if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
+#line 848
 	return 0;
 }
 
@@ -1707,8 +1694,10 @@ unsigned char	tBasicSoundFileManager::mIsSoundPlaying( unsigned long handle )
 	return 0;
 }
 
+// MATCH-ONLY: inline, as the original's compiler expanded it in mUpdateTest (0x006640a0) and still
+// emitted it here; without it ours calls it there. fn_emit_00668230 below makes this unit emit it.
 // FUNCTION: STARFLEETOP 0x00668230
-eSoundChannelStatus	tBasicSoundFileManager::mGetStatus( unsigned long handle )
+inline eSoundChannelStatus	tBasicSoundFileManager::mGetStatus( unsigned long handle )
 {
 	if ( mValidTrackingNumber( handle ) )
 	{
@@ -1718,6 +1707,13 @@ eSoundChannelStatus	tBasicSoundFileManager::mGetStatus( unsigned long handle )
 			return (eSoundChannelStatus)channelGroup->mGetChannelStatus( handle, -1 );
 	}
 	return (eSoundChannelStatus)-1;
+}
+
+// MATCH-ONLY: never called; taking the address emits mGetStatus (0x00668230) out of line.
+typedef eSoundChannelStatus	(tBasicSoundFileManager::* tGetStatusFunction)( unsigned long handle );
+tGetStatusFunction	fn_emit_00668230( void )
+{
+	return &tBasicSoundFileManager::mGetStatus;
 }
 
 // FUNCTION: STARFLEETOP 0x00668310
@@ -1972,7 +1968,7 @@ signed char *	tBasicSoundFileManager::mReadInFileAsString( char *fileName, long 
 	return 0;
 }
 // MATCH-ONLY: the original line number is not known; this returns to the file's own numbering
-#line 2024
+#line 1972
 // The SDK library's symbol names this tBasicSoundFileManager::mIsReady; the type descriptors its
 // three Test_ copies cast to (0x0083f420, 0x00881fa8, 0x00881d38) give the parts it waits for.
 // FUNCTION: STARFLEETOP 0x0066b0f0
