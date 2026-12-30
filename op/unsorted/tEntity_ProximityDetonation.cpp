@@ -8,22 +8,22 @@
 extern double g_0090bef0;
 tFx_ProximityDetonation *fn_00504b65();
 
-// HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
-// functions need are declared.
-class tEntity_ProximityDetonation : public tEntity
-{
-public:
-	tEntity_ProximityDetonation();
-	virtual ~tEntity_ProximityDetonation();
-	virtual void vfunction3();
-	virtual void vfunction11(tSFCStream &s, int32u mode);
-	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
+// The class is in unsorted/tEntity_ProximityDetonation.h; empty lines keep the line numbers.
+#include "unsorted/tEntity_ProximityDetonation.h"
 
-	// HYPOTHESIS: the members are laid out as tEntity_Shockwave's.
-	double	field_0x88;
-	tFx_Base	*field_0x90;
-	float	field_0x94;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
 void fn_0040ecfd(char *, tSFCStream &s, unsigned char mode);
