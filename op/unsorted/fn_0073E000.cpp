@@ -72,6 +72,60 @@ void fn_0073e085( unsigned int control )
 	}
 }
 
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e0f8
+void fn_0073e0f8()
+{
+	__asm
+	{
+		mov eax, dword ptr [esp + 8]
+		and eax, 7ff00000h
+		cmp eax, 7ff00000h
+		je special
+		ret
+	special:
+		mov eax, dword ptr [esp + 8]
+		ret
+	}
+}
+
+// MATCH-ONLY: the last two bytes are a short jump to 0x0073e16d, inside 0x0073e159.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e145
+void fn_0073e145()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		mov eax, dword ptr [esp + 4]
+		add esp, 8
+		and eax, 7ff00000h
+		_emit 0EBh
+		_emit 14h
+	}
+}
+
+// MATCH-ONLY: the last two bytes are a short jump to 0x0073e220, inside 0x0073e217.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e200
+void fn_0073e200()
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		add esp, -20h
+		mov dword ptr [ebp - 20h], eax
+		mov eax, dword ptr [ebp + 18h]
+		mov dword ptr [ebp - 10h], eax
+		mov eax, dword ptr [ebp + 1ch]
+		mov dword ptr [ebp - 0ch], eax
+		_emit 0EBh
+		_emit 09h
+	}
+}
+
 // HYPOTHESIS: temporarily buffer terminal output on stdout and stderr.
 // 0x0073e2e0 removes the temporary buffer after the formatted write.
 // FUNCTION: STARFLEETOP 0x0073e253
@@ -538,6 +592,13 @@ char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int
 #include <stdarg.h>
 
 void fn_007364d0(char* dest, const char* source);
+
+// The initializer of the first locale category in the table at 0x0088f2b0: nothing to do.
+// FUNCTION: STARFLEETOP 0x0073ea74
+int fn_0073ea74()
+{
+	return 0;
+}
 
 // HYPOTHESIS: 0x0073e8a3 passes the number of source pointers to append.
 // FUNCTION: STARFLEETOP 0x0073ea77

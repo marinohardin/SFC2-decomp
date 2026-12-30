@@ -62,6 +62,64 @@ char* fn_00749da2( const char* name );
 void fn_007364c0( char* dst, const char* src );
 long fn_0073641f( const char* text );
 
+// The runtime library's own assembly: pieces of the x87 math routines.
+extern unsigned char g_0088f510[];
+extern unsigned char g_0088f51a[];
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740098
+void fn_00740098()
+{
+	__asm
+	{
+		fstp st(0)
+		fstp st(0)
+		fld tbyte ptr [g_0088f510]
+		mov byte ptr [ebp - 90h], 2
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400c4
+void fn_007400c4()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 90h], 2
+		fstp st(0)
+		fld tbyte ptr [g_0088f51a]
+		ret
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a jne to 0x0074012b, inside 0x00740129.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400d4
+void fn_007400d4()
+{
+	__asm
+	{
+		or cl, cl
+		_emit 75h
+		_emit 53h
+		ret
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a short jump to 0x007400df, inside 0x007400dd.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400d9
+void fn_007400d9()
+{
+	__asm
+	{
+		fldlg2
+		_emit 0EBh
+		_emit 02h
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00740227
 int fn_00740227( double base, double exponent, double* result )
 {
