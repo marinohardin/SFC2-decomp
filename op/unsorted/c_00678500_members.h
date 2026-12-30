@@ -30,7 +30,7 @@ struct c_00678500_members
 	// destructor is past VC6's inline depth and is called instead of ~tString.
 	struct vector
 	{
-#ifdef c_00678500_shared_calls
+#if defined( c_00678500_shared_calls ) || defined( c_00678500_shared_entry )
 		// MATCH-ONLY: levels of inline calls, which put the entry's deleting destructor (0x006848e0,
 		// folded with the pair of the request queue map) past VC6's inline depth, so that it is
 		// called as in the original and not expanded.
@@ -56,12 +56,16 @@ struct c_00678500_members
 		void deallocate( entry* p ) { operator delete( p ); }
 		~vector()
 		{
-#ifdef c_00678500_shared_calls
+#if defined( c_00678500_shared_calls ) || defined( c_00678500_shared_entry )
 			// MATCH-ONLY: _Destroy written out: ~tRadioGroupAsset, one inline level deeper than
 			// ~tVisGroupAsset, would call it.
 			// The last pointer is read first, as the call's arguments were.
 			for( entry *last = m_last, *first = m_first; first != last; ++first )
+#ifdef c_00678500_shared_entry	// one level less, or VC6 calls std::_Destroy
+				destroy1( (fn_00684120_tree::value_type*)first );
+#else
 				destroy2( (fn_00684120_tree::value_type*)first );
+#endif
 #else
 			_Destroy( m_first, m_last );
 #endif
