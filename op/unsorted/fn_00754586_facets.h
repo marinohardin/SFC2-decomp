@@ -5,6 +5,7 @@
 #define fn_00754586_facets_h 1
 
 #include <locale>
+#include <string.h>
 #include <string>
 
 typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_00754586_Iter;
@@ -52,6 +53,26 @@ template<> std::string std::money_get<char, fn_00754586_Iter>::_Getmfld(
 // Defined in fn_00755000.cpp (0x0075580f).
 template<> fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::_Putmfld(
 	fn_007547af_Iter, bool, std::ios_base&, char, bool, std::string) const;
+
+extern const char g_007bd82c[];
+extern const char g_007bd834[];
+
+// HYPOTHESIS: 0x00755f92 requests a positive and a negative pattern.
+// The last selector advances a single byte, even though four bytes
+// are copied for each pattern.
+// MATCH-ONLY: inline, so that every unit that emits it compiles the claimed copy.
+// FUNCTION: STARFLEETOP 0x0075606c
+template<> inline void std::_Mpunct<char>::_Makpat(std::money_base::pattern& pat,
+	char space, char precedes, char pos)
+{
+	const char* source;
+	if (!_Ifl && !(space & 0xfe) && !(precedes & 0xfe)
+		&& 0 <= pos && pos <= 4)
+		source = g_007bd834 + (space == 1 ? 40 : 0) + (precedes == 1 ? 20 : 0) + pos;
+	else
+		source = g_007bd82c;
+	memcpy(&pat, source, 4);
+}
 
 // Defined in fn_00754000.cpp.
 template<> inline fn_00754586_Iter std::money_get<char, fn_00754586_Iter>::do_get(fn_00754586_Iter,
