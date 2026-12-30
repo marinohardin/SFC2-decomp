@@ -153,11 +153,10 @@ const char* fn_0060e219(const tString& name)
 	return 0;
 }
 
-// HYPOTHESIS: the original narrows the result in al (sbb al,al; inc al); this build uses eax.
 // FUNCTION: STARFLEETOP 0x0060e2a9
 bool fn_0060e2a9(const char* a, const char* b)
 {
-	return !stricmp(a, b);
+	return stricmp(a, b) == 0 ? true : false;
 }
 
 // HYPOTHESIS: makes the entry the current one and loads the script library of its name.
