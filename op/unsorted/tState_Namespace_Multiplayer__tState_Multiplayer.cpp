@@ -426,11 +426,7 @@ inline fn_00470e13_net_method fn_00470e13_net( int ( *function )() )
 	return cast.member;
 }
 
-// HYPOTHESIS: shows the players there are, or why there are none. Not exact: every instruction is the
-// original's, but in the first two loops ebx and edi are the other way round (the node belongs in edi,
-// the player's number in ebx). No change from: one node variable for both loops, separate loop counters,
-// player declared earlier, outside or const, or a pointer to the first name; a local for player - 1 used
-// throughout gives the registers but another frame (20%).
+// HYPOTHESIS: shows the players there are, or why there are none.
 // FUNCTION: STARFLEETOP 0x00470e13
 void tState_Multiplayer::fn_00470e13()
 {
@@ -471,6 +467,7 @@ void tState_Multiplayer::fn_00470e13()
 		C_00472518 &settings = gObject_0090b730.fn_0060c97e();
 		_itoa( settings.m_08, number, 10 );
 		int player = node->field_68;
+		int index = player - 1;	// MATCH-ONLY: used once; it puts the node in edi and the player in ebx
 		tString name( node->field_4 );
 		if ( !fn_004d37c1( player + 0x10069 ) )
 		{
@@ -490,7 +487,7 @@ void tState_Multiplayer::fn_00470e13()
 		( (int *)&field_14[ 0x3c ] )[ player - 1 ] = node->field_9C;
 		( (int *)&field_14[ 0x54 ] )[ player - 1 ] = node->field_A0;
 		( (int *)&field_14[ 0x6c ] )[ player - 1 ] = node->field_A4;
-		field_8d8[ 0x18 + player - 1 ] = node->field_6E;
+		field_8d8[ 0x18 + index ] = node->field_6E;
 		fn_004d33a8( g_008484b8[ player - 1 ], fn_0046f24b( node->field_74 ) );
 		fn_004d33a8( g_008484a0[ player - 1 ], node->field_6C );
 		( (int *)field_398 )[ player - 1 ] = node->field_84;
