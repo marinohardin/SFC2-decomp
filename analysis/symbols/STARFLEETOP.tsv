@@ -546,8 +546,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040f102	function	fn_0040f102					none
 0x0040f10c	function	fn_0040f10c					none
 0x0040f15a	function	fn_0040f15a	tSphere	?vfunction2@tSphere@@UAE_NMHHUtPoint3@@M@Z	claim		none
-0x0040f868	thunk	fn_0040f868					none
-0x0040f86c	function	fn_0040f86c	tSphere	?FUN_0040f86c@tSphere@@QAE_NHHHHHHH@Z	claim		none
 0x0040f87f	function	fn_0040f87f	tSphere	?vfunction4@tSphere@@UAEXPAVfn_0040f87f_Target@@@Z	claim		none
 0x0040f8c6	function	fn_0040f8c6	tSphere	?vfunction3@tSphere@@UAEXXZ	claim		none
 0x0040f917	function	fn_0040f917	tSphere	?vfunction11@tSphere@@UAEXXZ	claim		none
@@ -14547,7 +14545,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f43fa	function	fn_005f43fa		?fn_005f43fa@@YAXXZ	claim		none
 0x005f4406	function	fn_005f4406		?fn_005f4406@@YAXXZ	claim		none
 0x005f4429	function	fn_005f4429		??0tMetaClientShipPanelCreator@@QAE@XZ	callers		none
-0x005f4444	function	tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator	tMetaClientShipPanelCreator				rtti
 0x005f4496	function	tMetaClientShipPanelCreator::scalar_deleting_destructor	tMetaClientShipPanelCreator	??_GtMetaClientShipPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005f44b2	function	tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator	tMetaClientShipPanelCreator	??1tMetaClientShipPanelCreator@@UAE@XZ	claim		claim
 0x005f44bd	function	fn_005f44bd	tMetaClientShipPanelCreator	?vfunction3@tMetaClientShipPanelCreator@@UAEXXZ	claim		none
@@ -15495,7 +15492,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00611ea0	function	fn_00611ea0					none
 0x00611eb0	function	fn_00611eb0		?fn_00611eb0@fn_0060f950_Object@@QAEJXZ	claim		none
 0x00611f90	function	fn_00611f90		?fn_00611f90@fn_0060f950_Object@@QAEJPAVfn_0060f640_str@@0H@Z	claim		none
-0x0061236d	function	fn_0061236d					none
 0x006123a0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBGAAUtGLRectI@@KH@Z	claim		claim
 0x006123b0	function	fn_006123b0		?fn_006123b0@@YAXPBD@Z	claim		none
 0x00612420	function	fn_00612420		?fn_00612420@fn_00612420_owner@@QAEXPAK0@Z	claim		none
@@ -19668,7 +19664,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006f2840	thunk	fn_006f2840		_DirectDrawCreateClipper@12	callers		none
 0x006f2846	thunk	fn_006f2846		_DirectDrawEnumerateA@8	add		none
 0x006f284c	thunk	fn_006f284c		_DirectSoundCreate@12	callers		none
-0x006f2860	function	fn_006f2860					none
 0x006f3860	thunk	fn_006f3860		_DirectInputCreateA@16	callers		none
 0x006f3870	function	fn_006f3870		?fn_006f3870@@YAHXZ	claim		none
 0x006f38b0	function	fn_006f38b0					none

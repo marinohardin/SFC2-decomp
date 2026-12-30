@@ -58,7 +58,7 @@ unsorted/fn_0040E000.cpp	0x0040e034	0x0040edfb	56	page	game-release
 unsorted/tSFCTexMgr.cpp	0x0040ee2a	0x0040eed6	4	class	game-release	
 unsorted/tSFCTexMgrEx.cpp	0x0040eedd	0x0040f0b9	4	class	game-release	
 unsorted/fn_0040F000.cpp	0x0040f102	0x0040f10c	2	marker	game-release	
-unsorted/tSphere.cpp	0x0040f15a	0x0040f99d	12	class	game-release	
+unsorted/tSphere.cpp	0x0040f15a	0x0040f99d	10	class	game-release	
 unsorted/fn_0040F9EA.cpp	0x0040f9ea	0x0040f9ea	1	marker	game-release	
 unsorted/fn_0040FA40.cpp	0x0040fa40	0x0040fb3f	2	marker	game-release	
 unsorted/fn_0040FDA6.cpp	0x0040fda6	0x0040fda6	1	marker	game-release	
@@ -2649,7 +2649,7 @@ Source/MetaClient/MetaClientShip/MetaClientShipPanel.cpp	0x005f2356	0x005f2c39	8
 unsorted/fn_005F2EA0.cpp	0x005f2ea0	0x005f2ea0	1	page	game-release	
 unsorted/fn_005F3000.cpp	0x005f34de	0x005f3ea0	15	page	game-release	
 unsorted/fn_005F4000.cpp	0x005f410b	0x005f4429	13	page	game-release	
-unsorted/tMetaClientShipPanelCreator.cpp	0x005f4444	0x005f44bd	4	class	game-release	
+unsorted/tMetaClientShipPanelCreator.cpp	0x005f4496	0x005f44bd	3	class	game-release	
 Source/MetaClient/MetaClientSupplyDock/AsyncClientSDProcedures/AsyncClientSDProcedures_CharacterChanged.cpp	0x005f452a	0x005f452a	1	assert-path	game-release	
 unsorted/nAsyncClientSupplyDockProcedures__tCharacterChanged.cpp	0x005f45be	0x005f45da	2	class	game-release	
 unsorted/fn_005F45E5.cpp	0x005f45e5	0x005f45e5	1	page	game-release	
@@ -2820,7 +2820,7 @@ unsorted/tMissionMap_0060F200.cpp	0x0060f200	0x0060f55f	7	page	game-release
 unsorted/fn_0060F600.cpp	0x0060f600	0x0060ff40	22	marker	sdk-release	
 unsorted/fn_00610000.cpp	0x00610000	0x00610f50	6	page	sdk-release	
 unsorted/fn_00611000.cpp	0x006111e0	0x00611f90	19	page	sdk-release	
-unsorted/fn_00612000.cpp	0x0061233e	0x00612e70	28	page	sdk-release	
+unsorted/fn_00612000.cpp	0x0061233e	0x00612e70	27	page	sdk-release	
 unsorted/fn_00613000.cpp	0x00613240	0x00613f80	27	page	sdk-release	
 unsorted/fn_00614000.cpp	0x006140e0	0x00614120	2	page	sdk-release	
 unsorted/twVolume.cpp	0x006141b0	0x006141b0	1	class	sdk-release	
@@ -3242,7 +3242,7 @@ unsorted/fn_006EE000.cpp	0x006ee2e0	0x006eefc0	12	page	network-release
 unsorted/fn_006EF000.cpp	0x006ef120	0x006efff0	7	page	network-release	
 unsorted/fn_006F0000.cpp	0x006f00a8	0x006f0f10	22	page	network-release	
 unsorted/fn_006F1000.cpp	0x006f1980	0x006f1f50	6	page	network-release	
-unsorted/fn_006F2000.cpp	0x006f20b0	0x006f2860	52	page	network-release	
+unsorted/fn_006F2000.cpp	0x006f20b0	0x006f284c	51	page	network-release	
 unsorted/fn_006F3000.cpp	0x006f3860	0x006f3960	9	page	sdk-release	
 Common/Thread/ThreadPool.cpp	0x006f39b0	0x006f4be0	17	assert-path	sdk-release	
 unsorted/fn_006F4000.cpp	0x006f4e40	0x006f4e40	1	page	sdk-release	

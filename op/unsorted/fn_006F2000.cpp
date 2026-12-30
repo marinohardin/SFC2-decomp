@@ -1,5 +1,5 @@
 // Unit:      unsorted/fn_006F2000.cpp
-// Functions: 0x006f20b0 to 0x006f2860, 52 in op/UNITS.tsv
+// Functions: 0x006f20b0 to 0x006f284c, 51 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 

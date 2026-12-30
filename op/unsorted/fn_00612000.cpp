@@ -1,5 +1,5 @@
 // Unit:      unsorted/fn_00612000.cpp
-// Functions: 0x0061233e to 0x00612e70, 30 in op/UNITS.tsv
+// Functions: 0x0061233e to 0x00612e70, 27 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 

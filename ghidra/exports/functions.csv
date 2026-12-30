@@ -569,10 +569,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0040f0b9,30,tSFCTexMgrEx::vfunction5,,"uint __thiscall vfunction5(tSFCTexMgrEx * this, int param_1)",rtti-class-recovery,,,,0,,function,
 0040f102,10,FUN_0040f102,,,default,,,,0,,function,
 0040f10c,12,FUN_0040f10c,,,default,,,,0,,function,
-0040f15a,1777,tSphere::vfunction2,,void __thiscall vfunction2(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+0040f15a,1800,tSphere::vfunction2,,void __thiscall vfunction2(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;corrected
 0040f84b,29,Catch@0040f84b,,undefined Catch@0040f84b(void),eh-analyzer,,,,0,,eh-funclet,
-0040f868,2,thunk_FUN_0040f86c,,,default,,,,0,,thunk,
-0040f86c,19,FUN_0040f86c,,,default,,,,0,,function,
 0040f87f,71,tSphere::vfunction4,,"void __thiscall vfunction4(tSphere * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 0040f8c6,81,tSphere::vfunction3,,void __thiscall vfunction3(tSphere * this),rtti-class-recovery,,,,0,,function,
 0040f917,30,tSphere::vfunction11,,void __thiscall vfunction11(tSphere * this),rtti-class-recovery,,,,0,,function,
@@ -14585,8 +14583,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005f43ee,12,FUN_005f43ee,,,default,,,,0,,function,
 005f43fa,12,FUN_005f43fa,,,default,,,,0,,function,
 005f4406,12,FUN_005f4406,,,default,,,,0,,function,
-005f4429,25,FUN_005f4429,,,default,,,,0,,function,eh-prolog-joined
-005f4444,82,tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator,,"void __thiscall ~tMetaClientShipPanelCreator(tMetaClientShipPanelCreator * this, undefined2 param_1)",rtti-class-recovery,,,,0,,function,
+005f4429,109,FUN_005f4429,,,default,,,,0,,function,eh-prolog-joined;corrected
 005f4496,28,tMetaClientShipPanelCreator::scalar_deleting_destructor,,"tMetaClientShipPanelCreator * __thiscall scalar_deleting_destructor(tMetaClientShipPanelCreator * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005f44b2,11,tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator,,void __thiscall ~tMetaClientShipPanelCreator(tMetaClientShipPanelCreator * this),rtti-class-recovery,,,,0,,function,
 005f44bd,53,tMetaClientShipPanelCreator::vfunction3,,void __thiscall vfunction3(tMetaClientShipPanelCreator * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
@@ -15539,9 +15536,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00611af0,283,FUN_00611af0,,,default,,,,0,,function,
 00611ea0,5,FUN_00611ea0,,,default,,,,0,,function,
 00611eb0,221,FUN_00611eb0,,,default,,,,0,,function,
-00611f90,942,FUN_00611f90,,,default,,,,0,,function,
+00611f90,993,FUN_00611f90,,,default,,,,0,,function,corrected
 0061233e,23,Catch@0061233e,,undefined Catch@0061233e(void),eh-analyzer,,,,0,,eh-funclet,
-0061236d,3,FUN_0061236d,,,default,,,,0,,function,
 006123a0,5,tGLDC::vfunction23,,undefined4 __thiscall vfunction23(tGLDC * this),rtti-class-recovery,,,,0,,function,
 006123b0,108,FUN_006123b0,,,default,,,,0,,function,
 00612420,132,FUN_00612420,,,default,,,,0,,function,corrected
@@ -19803,7 +19799,6 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006f2840,6,DDRAW.DLL::DirectDrawCreateClipper,,,default,,,,1,import-thunk,thunk,
 006f2846,6,DDRAW.DLL::DirectDrawEnumerateA,,,default,,,,1,import-thunk,thunk,
 006f284c,6,DSOUND.DLL::Ordinal_1,,,default,,,,1,import-thunk,thunk,
-006f2860,4096,FUN_006f2860,,,default,,,,0,,function,
 006f3860,6,DINPUT.DLL::DirectInputCreateA,,,default,,,,1,import-thunk,thunk,
 006f3870,16,FUN_006f3870,,,default,,,,0,,function,
 006f38b0,10,FUN_006f38b0,,,default,,,,0,,function,
@@ -21479,7 +21474,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0073a0b0,178,__allrem,,undefined __allrem(void),ghidra-fid-vs,,,,1,crt,function,
 0073a170,20,FUN_0073a170,,,default,,,,0,,function,
 0073a184,9,FUN_0073a184,,,default,,,,0,,function,
-0073a18d,188,FUN_0073a18d,,,default,,,,0,,function,
+0073a18d,175,FUN_0073a18d,,,default,,,,0,,function,corrected
 0073a240,33,__allshr,,undefined __allshr(void),ghidra-fid-vs,,,,1,crt,function,
 0073a261,63,FUN_0073a261,,,default,,,,0,,function,
 0073a2a0,253,entry,,undefined entry(void),imported,,,,0,,function,
