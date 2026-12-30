@@ -17,6 +17,14 @@ extern const float g_007a0b50;
 extern const float g_007a0b54;
 extern const float g_007a0b58;
 extern const float g_007a0b5c;
+extern const float g_007a0b60;
+extern const float g_007a0b64;
+extern const float g_007a0b68;
+extern const float g_007a0b6c;
+extern const float g_007a0b70;
+extern const float g_007a0b74;
+extern const float g_007a0b78;
+extern const float g_007a0b7c;
 extern const float g_0079de40;
 extern const float g_0079e28c;
 
@@ -33,6 +41,19 @@ tPoint2 g_009178a8[2] = g_009178a8_VALUE;
 #define g_009178b8_VALUE { { fn_005050e2( g_007a0928 ), fn_005050e2( g_007a0b5c ) }, { fn_005050e2( g_0079de40 ), fn_005050e2( g_0079e28c ) } }
 // FUNCTION: STARFLEETOP 0x0049b3f0
 tPoint2 g_009178b8[2] = g_009178b8_VALUE;
+
+#define g_009178c8_VALUE { { fn_005050e2( g_007a0928 ), fn_005050e2( g_007a0b64 ) }, { fn_005050e2( g_0079de40 ), fn_005050e2( g_007a0b60 ) } }
+// FUNCTION: STARFLEETOP 0x0049b448
+tPoint2 g_009178c8[2] = g_009178c8_VALUE;
+
+#define g_009178d8_VALUE { { fn_005050e2( g_007a0b74 ), fn_005050e2( g_007a0b70 ) }, { fn_005050e2( g_007a0b6c ), fn_005050e2( g_007a0b68 ) } }
+// FUNCTION: STARFLEETOP 0x0049b4a0
+tPoint2 g_009178d8[2] = g_009178d8_VALUE;
+
+// HYPOTHESIS: a fourth pair of texture coordinates; no decompiled code reads it yet.
+#define g_009178e8_VALUE { { fn_005050e2( g_007a0b74 ), fn_005050e2( g_007a0b7c ) }, { fn_005050e2( g_007a0b6c ), fn_005050e2( g_007a0b78 ) } }
+// FUNCTION: STARFLEETOP 0x0049b4f8
+tPoint2 g_009178e8[2] = g_009178e8_VALUE;
 
 extern char g_009178fc;
 // HYPOTHESIS: three targeting reticle texture handles.
