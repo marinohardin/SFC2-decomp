@@ -145,6 +145,91 @@ void fn_00739290()
 	}
 }
 
+extern int g_00c7fea4;
+extern char g_0088eb60[];
+extern char g_0088f170[];
+extern char g_0088f17a[];
+void fn_0073e085(unsigned int control);
+void fn_0073e09c();
+extern "C" void _math_exit();
+extern "C" void _startOneArgErrorHandling();
+
+// The runtime library's own assembly: the arc sine of st0.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007392ad
+void fn_007392ad()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		cmp word ptr [esp], 27Fh
+		je masked
+		call fn_0073e085
+	masked:
+		cmp eax, 3FF00000h
+		jae large
+		fld1
+		fadd st(0), st(1)
+		fld1
+		fsub st(0), st(2)
+		fmulp st(1), st(0)
+		fsqrt
+		fpatan
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 2Bh
+		_emit 4Eh
+		_emit 00h
+		_emit 00h
+		mov edx, 0Eh
+		lea ecx, [g_0088eb60]
+		jmp _math_exit
+	large:
+		ja invalid
+		mov eax, dword ptr [esp + 0Ch]
+		mov ecx, eax
+		and eax, 0FFFFFh
+		or eax, dword ptr [esp + 8]
+		jne invalid
+		and ecx, 80000000h
+		fstp st(0)
+		fld tbyte ptr [g_0088f17a]
+		je leaving
+		fchs
+		jmp leaving
+	other:
+		call fn_0073e09c
+		jmp failed
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+	invalid:
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0C5h
+		_emit 4Dh
+		_emit 00h
+		_emit 00h
+		mov edx, 0Eh
+		lea ecx, [g_0088eb60]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 // The 9-byte entries in this file load their argument and run on into the next function.
 void fn_0073937d();
 extern "C" void _fload_withFB();
@@ -313,13 +398,8 @@ double __cdecl fn_007395f4(double)
 }
 }
 
-extern int g_00c7fea4;
 extern char g_007bbec8[];
 extern char g_0088eb80[];
-extern char g_0088f17a[];
-void fn_0073e09c();
-extern "C" void _math_exit();
-extern "C" void _startOneArgErrorHandling();
 
 // MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code,
 // and a short jump to 0x00739660, inside 0x0073965b.
@@ -421,8 +501,6 @@ double __cdecl fn_00739769(double, double)
 	}
 }
 }
-
-void fn_0073e085(unsigned int control);
 
 // HYPOTHESIS: the routine runs on past the 78 bytes scored here; their last byte is the first of
 // the fyl2x at 0x007397bf, which is left out.

@@ -307,6 +307,122 @@ int fn_007382cd(int value)
 		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
 }
 
+extern unsigned long g_00c7ffd4[];
+
+// The runtime library's own assembly: ASCII only without a locale, else 0x007382cd under the
+// locale lock.
+// MATCH-ONLY: the emitted bytes are compares of two byte registers in the encoding (opcode 38)
+// that the inline assembler does not choose.
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007383a0
+int __cdecl stricmp(const char*, const char*)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		push esi
+		push ebx
+		mov esi, dword ptr [ebp + 0Ch]
+		mov edi, dword ptr [ebp + 8]
+		lea eax, [g_00c7ffd4]
+		cmp dword ptr [eax + 8], 0
+		jne locale
+		mov al, 0FFh
+		align 4
+	next:
+		or al, al
+		je finished
+		mov al, byte ptr [esi]
+		inc esi
+		mov ah, byte ptr [edi]
+		inc edi
+		_emit 38h	// cmp ah, al
+		_emit 0C4h
+		je next
+		sub al, 41h
+		cmp al, 1Ah
+		sbb cl, cl
+		and cl, 20h
+		add al, cl
+		add al, 41h
+		xchg ah, al
+		sub al, 41h
+		cmp al, 1Ah
+		sbb cl, cl
+		and cl, 20h
+		add al, cl
+		add al, 41h
+		_emit 38h	// cmp al, ah
+		_emit 0E0h
+		je next
+		sbb al, al
+		sbb al, 0FFh
+	finished:
+		movsx eax, al
+		jmp leaving
+	locale:
+		lock inc dword ptr [g_00c81d4c]
+		cmp dword ptr [g_00c81d48], 0
+		jg contended
+		push 0
+		jmp entered
+	contended:
+		lock dec dword ptr [g_00c81d4c]
+		push 13h
+		call fn_0073b130
+		mov dword ptr [esp], 1
+	entered:
+		mov eax, 0FFh
+		xor ebx, ebx
+		align 4
+	localeNext:
+		or al, al
+		je compared
+		mov al, byte ptr [esi]
+		inc esi
+		mov bl, byte ptr [edi]
+		inc edi
+		_emit 38h	// cmp al, bl
+		_emit 0D8h
+		je localeNext
+		push eax
+		push ebx
+		call fn_007382cd
+		mov ebx, eax
+		add esp, 4
+		call fn_007382cd
+		add esp, 4
+		_emit 38h	// cmp bl, al
+		_emit 0C3h
+		je localeNext
+		sbb eax, eax
+		sbb eax, 0FFFFFFFFh
+	compared:
+		mov ebx, eax
+		pop eax
+		or eax, eax
+		jne unlock
+		lock dec dword ptr [g_00c81d4c]
+		jmp unlocked
+	unlock:
+		push 13h
+		call fn_0073b191
+		add esp, 4
+	unlocked:
+		mov eax, ebx
+	leaving:
+		pop ebx
+		pop esi
+		pop edi
+		leave
+		ret
+	}
+}
+}
+
 // The runtime library's own assembly: a 256-bit set of the reject characters on the stack.
 extern "C" {
 __declspec(naked)
@@ -572,6 +688,142 @@ void fn_0073882a()
 		_emit 0EBh
 		_emit 8Ch
 	}
+}
+
+// The runtime library's own assembly, as 0x007383a0 with a limit on the length.
+// MATCH-ONLY: the emitted bytes are byte compares, as in 0x007383a0.
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007388f0
+int __cdecl strnicmp(const char*, const char*, size_t)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		push esi
+		push ebx
+		mov ecx, dword ptr [ebp + 10h]
+		or ecx, ecx
+		je leaving
+		mov esi, dword ptr [ebp + 8]
+		mov edi, dword ptr [ebp + 0Ch]
+		lea eax, [g_00c7ffd4]
+		cmp dword ptr [eax + 8], 0
+		jne locale
+		mov bh, 41h
+		mov bl, 5Ah
+		mov dh, 20h
+		align 4
+	next:
+		mov ah, byte ptr [esi]
+		or ah, ah
+		mov al, byte ptr [edi]
+		je ended
+		or al, al
+		je ended
+		inc esi
+		inc edi
+		_emit 38h	// cmp ah, bh
+		_emit 0FCh
+		jb firstLower
+		_emit 38h	// cmp ah, bl
+		_emit 0DCh
+		ja firstLower
+		add ah, dh
+	firstLower:
+		_emit 38h	// cmp al, bh
+		_emit 0F8h
+		jb secondLower
+		_emit 38h	// cmp al, bl
+		_emit 0D8h
+		ja secondLower
+		add al, dh
+	secondLower:
+		_emit 38h	// cmp ah, al
+		_emit 0C4h
+		jne different
+		dec ecx
+		jne next
+	ended:
+		xor ecx, ecx
+		_emit 38h	// cmp ah, al
+		_emit 0C4h
+		je leaving
+	different:
+		mov ecx, 0FFFFFFFFh
+		jb leaving
+		neg ecx
+		jmp leaving
+	locale:
+		lock inc dword ptr [g_00c81d4c]
+		cmp dword ptr [g_00c81d48], 0
+		jg contended
+		push 0
+		jmp entered
+	contended:
+		lock dec dword ptr [g_00c81d4c]
+		mov ebx, ecx
+		push 13h
+		call fn_0073b130
+		mov dword ptr [esp], 1
+		mov ecx, ebx
+	entered:
+		xor eax, eax
+		xor ebx, ebx
+		align 4
+	localeNext:
+		mov al, byte ptr [esi]
+		or eax, eax
+		mov bl, byte ptr [edi]
+		je localeEnded
+		or ebx, ebx
+		je localeEnded
+		inc esi
+		inc edi
+		push ecx
+		push eax
+		push ebx
+		call fn_007382cd
+		mov ebx, eax
+		add esp, 4
+		call fn_007382cd
+		add esp, 4
+		pop ecx
+		cmp eax, ebx
+		jne localeDifferent
+		dec ecx
+		jne localeNext
+	localeEnded:
+		xor ecx, ecx
+		cmp eax, ebx
+		je compared
+	localeDifferent:
+		mov ecx, 0FFFFFFFFh
+		jb compared
+		neg ecx
+	compared:
+		pop eax
+		or eax, eax
+		jne unlock
+		lock dec dword ptr [g_00c81d4c]
+		jmp leaving
+	unlock:
+		mov ebx, ecx
+		push 13h
+		call fn_0073b191
+		add esp, 4
+		mov ecx, ebx
+	leaving:
+		mov eax, ecx
+		pop ebx
+		pop esi
+		pop edi
+		leave
+		ret
+	}
+}
 }
 
 // FUNCTION: STARFLEETOP 0x007389f1
