@@ -88,8 +88,15 @@ reads it and stops with an error on a version it does not know.
   size of 47 claimed functions changes, and three claimed functions are in a unit with a new name
   (`fn_004F36EF.cpp`, `fn_004FE827.cpp`, `fn_00568F29.cpp`, all under `unsorted/`). 30 units leave
   `op/UNITS.tsv` and 16 are new, all with the `game-release` profile; `harness/units.json` follows.
-  No symbol or profile of a claimed function changes. A consumer that reads sizes, starts and unit
-  paths from these files needs no change beyond the version.
+  Nine claimed functions have another name, and so another `decorated` symbol: 0x00403ff1,
+  0x00404034 and 0x00404ece are `std::streambuf`'s `sbumpc`, `_Pninc` and `sputc`; 0x006f6730 and
+  0x006f6750 are `tFunctionCallback<long>`'s destructors; 0x007064b0 and 0x00706890 are the
+  `erase` and `_Erase` of one map; 0x0071d340 and 0x0071d350 are `tInterlockedType<long>`'s
+  destructors. The first three and 0x00706890 are now explicit specializations of a library
+  template, which the guest table does not take, so their mode goes from `vc6 guest` to `vc6`.
+  0x005f500e and 0x0066f040 are newly claimed, both `partial`. No profile of a claimed function
+  changes. A consumer that reads all of this from the files needs no change beyond the version; one
+  that keeps symbols of its own, or calls one of those four through the guest table, follows them.
 - `13`: 11 files under `Meta/MetaDatabase/StoredProcedures/` get back the rest of their original
   file: 120 claimed functions move there from units under `unsorted/`, and the units they leave
   empty are gone (`analysis/results/unit_evidence.tsv` gives the reason for each run). The rows of
