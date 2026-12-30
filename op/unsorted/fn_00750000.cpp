@@ -108,6 +108,9 @@ void fn_emit_0075065b( void* storage, const std::_Locinfo& info )
 	new ( storage ) std::messages<wchar_t>( info );
 }
 
+// The deleting destructor and the destructor of moneypunct<wchar_t, true>, both the compiler's own.
+// FUNCTION: STARFLEETOP 0x0075067e ??_G?$moneypunct@G$00@std@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x007506b6
 template<> std::time_get<wchar_t>::~time_get()
 {
@@ -121,6 +124,8 @@ void fn_emit_007506b6( void* storage, const std::_Locinfo& info )
 {
 	new ( storage ) std::time_get<wchar_t>( info );
 }
+
+// FUNCTION: STARFLEETOP 0x007506d9 ??1?$moneypunct@G$00@std@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x007506de
 template<> std::_Mpunct<wchar_t>::~_Mpunct()
@@ -482,3 +487,9 @@ void fn_emit_00750edb::emitField( fn_0075076e_Iter out, std::ios_base& stream, c
 	_Fput( out, stream, 0, text, 0, 1 );
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: constructing the facet emits its vftable, and so 0x0075067e and 0x007506d9.
+void fn_emit_0075067e( void* storage )
+{
+	new ( storage ) std::moneypunct<wchar_t, true>;
+}
