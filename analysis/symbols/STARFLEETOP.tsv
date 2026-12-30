@@ -10299,7 +10299,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055d00d	function	fn_0055d00d		?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@ABV12@II@Z	claim		none
 0x0055d0ee	function	fn_0055d0ee		?erase@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@II@Z	claim		none
 0x0055d15f	function	fn_0055d15f		_wmemmove	claim		none
-0x0055d1a4	function	fn_0055d1a4		?fn_0055d1a4@fn_0055d1a4_string@@QAEXXZ	claim		none
+0x0055d1a4	function	fn_0055d1a4		?_Freeze@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ	claim		none
 0x0055d1cb	function	fn_0055d1cb		?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	claim		none
 0x0055d253	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::StreamOut	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	?StreamOut@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0055d270	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::StreamIn	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	?StreamIn@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim

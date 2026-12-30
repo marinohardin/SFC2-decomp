@@ -714,3 +714,5 @@ address	base symbol	new symbol
 0x00756fce	?fn_00756fce@@YA?AU_Collvec@@XZ	__Getcoll
 # The library's numpunct<char>::_Init: 0x00406639 and 0x0074c97e call it on the facet right after storing the vftable of numpunct<char> (0x007957e8); the body is the header's.
 0x0040683e	?fn_0040683e@fn_0040683e_Numpunct@@QAEXABV_Locinfo@std@@@Z	?_Init@?$numpunct@D@std@@IAEXABV_Locinfo@2@@Z
+# The wide string's _Freeze: its _Grow is 0x0046eb99, basic_string<unsigned short>'s, and its callers are that class's members, erase (0x0055d0ee) among them, on their own string; the body is the header's.
+0x0055d1a4	?fn_0055d1a4@fn_0055d1a4_string@@QAEXXZ	?_Freeze@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ
