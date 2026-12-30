@@ -187,6 +187,7 @@ address	size	replaces	name	why
 006722c0	549		FUN_006722c0	its value is a pointer to an object: 0x004cadaa passes its own this to 0x00671d80, and 0x00671ad0 calls a virtual function through it; the insert of the map of ints is 0x00627a80, which tStrMgrCore::mLoadStringFile calls
 00674d90	585		FUN_00674d90	its nodes have the colour at +0x14 and 0x00692790 copies the pair as two dwords; the value of the map of tObjectIDInfo holds a string, copied by 0x006fa1b0
 00682c10	549		FUN_00682c10	one name has one body, and the insert of the map of ints is 0x00627a80, which tStrMgrCore::mLoadStringFile calls; this one calls another _Insert (0x00682ed0) and is only called by 0x00683590
+00684540	590		FUN_00684540	its one caller, 0x00683ef0, is the insert of the map of control factories by name, which 0x00683b30 fills with function pointers; a map's insert calls the _Insert of its own tree, and the map of ints has its insert at 0x00627a80, which calls 0x00627cb0
 006e1d10	7		FUN_006e1d10	it sets one dword to zero and its two callers, 0x006d1120 and 0x006e16e0, call it on a buffer position; no address of it is passed to an array constructor, the only use of a default constructor closure
 00720ee0	225		FUN_00720ee0	its value is one counted pointer: 0x00721100 copies the pair with an AddRef and 0x00720b30 releases it; no vector of objects
 00722420	74		FUN_00722420	it copies the elements of the vector 0x00720d50 inserts into, whose destructor is 0x005d8703; the executable has no type information for tLanguageTag, a class with virtual functions
