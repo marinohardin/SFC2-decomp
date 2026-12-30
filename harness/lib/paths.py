@@ -55,6 +55,8 @@ SYMBOL_TSVS = [os.path.join(REPO, 'analysis', 'results', n) for n in
 # --build-funclet-map): which funclet rows of functions.csv are part of a function's own bytes.
 FUNCLET_PARENTS = os.path.join(REPO, 'analysis', 'results', 'progress', 'op',
                                'eh_funclet_parents.tsv')
+# The compiler's own runtime libraries (toolchain/vc6-lib/fetch.sh); optional.
+VC6_LIB = os.path.join(TOOLS, 'vc6-lib', 'initial')
 CL_DOCKER = os.path.join(REPO, 'toolchain', 'bin', 'cl')
 CL_NATIVE = os.path.join(REPO, 'toolchain', 'bin', 'cl-native')
 # Every compiler toolchain/fetch-native.sh and the image install; the profiles name them.
