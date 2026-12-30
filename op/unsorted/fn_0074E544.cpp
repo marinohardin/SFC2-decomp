@@ -51,6 +51,38 @@ void fn_0074eb78_Holder::fn_0074eb78()
 	operator delete(m0);
 }
 
+#include <limits.h>
+
+int fn_0074d188( char* out, unsigned short value, int* state, const _Cvtvec* locale );
+
+// HYPOTHESIS: the library's codecvt<wchar_t,char,int>::do_length, written on a stand-in class
+// because the header defines it in the class. The conversion table is at +0x08.
+class fn_0074ecd6_Codecvt
+{
+public:
+	int fn_0074ecd6( int& state, const unsigned short* first, const unsigned short* last, size_t count ) const;
+	char pad00[0x08];
+	_Cvtvec cvt;
+};
+
+// FUNCTION: STARFLEETOP 0x0074ecd6
+int fn_0074ecd6_Codecvt::fn_0074ecd6( int& state, const unsigned short* first, const unsigned short* last, size_t count ) const
+{
+	const unsigned short* next;
+	char buffer[MB_LEN_MAX];
+	int length;
+	for( next = first; next != last && 0 < count; ++next, count -= length )
+		if( ( length = fn_0074d188( buffer, *next, &state, &cvt ) ) <= 0 || count < length )
+			break;
+	return next - first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ed25
+template<> bool std::ctype<unsigned short>::do_is( mask flags, unsigned short value ) const
+{
+	return ( _Ctype._Table[narrow( value )] & flags ) != 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0074ee9f
 template<> unsigned short std::ctype<unsigned short>::do_widen(char value) const
 {

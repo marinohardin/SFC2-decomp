@@ -30,3 +30,10 @@ std::_Locinfo::_Locinfo( const char* name )
 	const char* current;
 	_Nname = !name || !( current = setlocale( LC_ALL, name ) ) ? "*" : current;
 }
+
+// FUNCTION: STARFLEETOP 0x0074cd11
+std::_Locinfo::~_Locinfo()
+{
+	if( _Oname.size() > 0 )
+		setlocale( LC_ALL, _Oname.c_str() );
+}
