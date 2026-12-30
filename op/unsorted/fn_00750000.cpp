@@ -99,6 +99,45 @@ typedef std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short
 int fn_00753413( fn_00750487_Iter& first, fn_00750487_Iter& last, size_t count, const unsigned short* text );
 int fn_0075250a( fn_00750487_Iter& first, fn_00750487_Iter& last, int low, int high, int& value );
 
+// The date parser calls the virtual members themselves, not their public wrappers.
+
+// FUNCTION: STARFLEETOP 0x00750292
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_time( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	const unsigned short colon = btowc( ':' );
+	state |= fn_0075250a( first, last, 0, 23, time->tm_hour );
+	if( state != std::ios_base::goodbit || *first != colon )
+		state |= std::ios_base::failbit;
+	else
+		state |= fn_0075250a( ++first, last, 0, 59, time->tm_min );
+	if( state != std::ios_base::goodbit || *first != colon )
+		state |= std::ios_base::failbit;
+	else
+		state |= fn_0075250a( ++first, last, 0, 59, time->tm_sec );
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x00750356
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_date( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base& stream, std::ios_base::iostate& state, tm* time ) const
+{
+	first = do_get_monthname(first, last, stream, state, time );
+	if( state != std::ios_base::goodbit || *first != btowc( ' ' ) )
+		state |= std::ios_base::failbit;
+	else
+		state |= fn_0075250a( ++first, last, 1, 31, time->tm_mday );
+	if( state != std::ios_base::goodbit || *first != btowc( ',' ) )
+		state |= std::ios_base::failbit;
+	else if( ++first == last || *first != btowc( ' ' ) )
+		state |= std::ios_base::failbit;
+	else
+		first = do_get_year(++first, last, stream, state, time );
+	if( first == last )
+		state |= std::ios_base::eofbit;
+	return first;
+}
+
 // FUNCTION: STARFLEETOP 0x00750487
 template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_weekday( fn_00750487_Iter first,
 	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
