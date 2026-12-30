@@ -742,8 +742,6 @@ void tEntityShip::fn_00415b96()
 short ArcTangent(float x, float y);
 long fn_004a6cd1(void *aShip);
 
-// HYPOTHESIS: one difference: an extra lea of the member at 0x930 into ecx. A (float) cast around the whole
-// value stored at 0xb0c removes it (401 bytes), but then mov eax, [esi] follows the second fld of the clock.
 // FUNCTION: STARFLEETOP 0x00415e63
 void tEntityShip::vfunction3()
 {
@@ -759,7 +757,8 @@ void tEntityShip::vfunction3()
 	fn_00415b96();
 	double time = g_0090bef0;
 	field_b0c = field_b0c - (time - field_930);
-	field_930 = g_0090bef0;
+	time = g_0090bef0;
+	field_930 = time;
 	vfunction48();
 	fn_0041687b();
 	tObject_00416d41_ad4 *&systems = field_ad4;
