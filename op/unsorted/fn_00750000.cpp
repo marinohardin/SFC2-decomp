@@ -26,6 +26,12 @@ typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
 
+// FUNCTION: STARFLEETOP 0x00750244
+template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const
+{
+	return string_type( _Mns );
+}
+
 // MATCH-ONLY: inline, so the copy stays a COMDAT like the one other instantiations emit.
 // The original folds the char copies onto these two.
 // FUNCTION: STARFLEETOP 0x0075027a
@@ -38,6 +44,54 @@ template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_pos_format(
 template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_neg_format() const
 {
 	return _Mnf;
+}
+
+typedef std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > fn_00750487_Iter;
+
+// The token matcher is defined at 0x00753413 in fn_00753000.cpp.
+int fn_00753413( fn_00750487_Iter& first, fn_00750487_Iter& last, size_t count, const unsigned short* text );
+int fn_0075250a( fn_00750487_Iter& first, fn_00750487_Iter& last, int low, int high, int& value );
+
+// FUNCTION: STARFLEETOP 0x00750487
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_weekday( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	int index = fn_00753413( first, last, 0, _Days );
+	if( index < 0 )
+		state |= std::ios_base::failbit;
+	else
+		time->tm_wday = index >> 1;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x007504c5
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_monthname( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	int index = fn_00753413( first, last, 0, _Months );
+	if( index < 0 )
+		state |= std::ios_base::failbit;
+	else
+		time->tm_mon = index >> 1;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x00750503
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_year( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	int year;
+	state |= fn_0075250a( first, last, 0, 2035, year );
+	if( !( state & std::ios_base::failbit ) )
+	{
+		if( year >= 1900 )
+			year -= 1900;
+		else if( 135 < year )
+			state |= std::ios_base::failbit;
+	}
+	if( !( state & std::ios_base::failbit ) )
+		time->tm_year = year;
+	return first;
 }
 
 // FUNCTION: STARFLEETOP 0x0075065b

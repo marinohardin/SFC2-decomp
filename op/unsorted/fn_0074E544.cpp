@@ -141,10 +141,26 @@ template<> unsigned short std::ctype<unsigned short>::do_widen(char value) const
 	return btowc(value);
 }
 
+// FUNCTION: STARFLEETOP 0x0074eeae
+template<> const char* std::ctype<unsigned short>::do_widen( const char* first, const char* last, unsigned short* dest ) const
+{
+	for( ; first != last; ++first, ++dest )
+		*dest = btowc( *first );
+	return first;
+}
+
 // FUNCTION: STARFLEETOP 0x0074eedb
 template<> char std::ctype<unsigned short>::do_narrow(unsigned short value, char) const
 {
 	return (char)fn_0074d2ae(value);
+}
+
+// FUNCTION: STARFLEETOP 0x0074eee8
+template<> const unsigned short* std::ctype<unsigned short>::do_narrow( const unsigned short* first, const unsigned short* last, char, char* dest ) const
+{
+	for( ; first != last; ++first, ++dest )
+		*dest = (char)fn_0074d2ae( *first );
+	return first;
 }
 
 // MATCH-ONLY: the table of virtual members emits the two specializations above.
