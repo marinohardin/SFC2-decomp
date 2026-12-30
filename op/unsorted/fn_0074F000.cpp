@@ -8,7 +8,31 @@
 #include <locale>
 #include <stdlib.h>
 #include <wchar.h>
+#include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_0074eff0_num_get.h"
+
+typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074f786_Iter;
+
+int fn_0074d2ae(unsigned short value);
+
+// The library's members that other units define; declared so that this unit calls them.
+template<> void std::wstring::_Tidy( bool );
+template<> std::wstring& std::wstring::assign( const std::wstring&, size_type, size_type );
+template<> std::wstring& std::wstring::append( size_type, wchar_t );
+template<> void std::wstring::resize( size_type );
+template<> std::wstring std::numpunct<wchar_t>::truename() const;
+template<> fn_0074f786_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t );
+template<> std::wstring std::money_get<wchar_t, fn_0074eff0_Iter>::_Getmfld( fn_0074eff0_Iter&, fn_0074eff0_Iter&, bool, std::ios_base& ) const;
+namespace std
+{
+template<> const numpunct<wchar_t>& use_facet( const locale&, const numpunct<wchar_t>*, bool );
+}
+
+// MATCH-ONLY: the library's _Freeze by the name 0x0055d1a4 is claimed under.
+template<> inline void std::wstring::_Freeze()
+{
+	( (fn_0055d1a4_string*)this )->fn_0055d1a4();
+}
 
 // FUNCTION: STARFLEETOP 0x0074f19a
 template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned short& value ) const
@@ -189,6 +213,46 @@ void fn_emit_0074f19a::emit( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std:
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x0074f786
+template<> fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, bool value ) const
+{
+	const std::numpunct<wchar_t>& punct = std::use_facet( fn_0074eff0_getloc( stream ), (const std::numpunct<wchar_t>*)0, true );
+	std::wstring text;
+	if( !( stream.flags() & std::ios_base::boolalpha ) )
+		text.append( 1, btowc( value ? '1' : '0' ) );
+	else if( value )
+		text = punct.truename();
+	else
+		text = punct.falsename();
+	size_t padding = stream.width() <= 0 || (size_t)stream.width() <= text.size() ? 0 : stream.width() - text.size();
+	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
+	if( adjust != std::ios_base::left )
+	{
+		out = _Rep( out, fill, padding );
+		padding = 0;
+	}
+	out = _Put( out, text.c_str(), text.size() );
+	stream.width( 0 );
+	return _Rep( out, fill, padding );
+}
+
+// FUNCTION: STARFLEETOP 0x0074fc6b
+template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* first, const wchar_t* last ) const
+{
+	size_t needed;
+	size_t count;
+	std::wstring text;
+	for( count = last - first; ; )
+	{
+		text.append( count, (wchar_t)0 );
+		if( ( needed = std::_Strxfrm( text.begin(), text.end(), first, last, &_Coll ) ) <= text.size() )
+			break;
+		count = text.size() < needed ? needed - text.size() : 1;
+	}
+	text.resize( needed );
+	return text;
+}
+
 // FUNCTION: STARFLEETOP 0x0074fd64
 template<> int std::messages<unsigned short>::do_open(const std::string&, const std::locale&) const
 {
@@ -204,6 +268,68 @@ template<> std::basic_string<unsigned short> std::messages<unsigned short>::do_g
 		return string_type( _Yes );
 	return fallback;
 }
+
+// FUNCTION: STARFLEETOP 0x0074fdda
+template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, long double& value ) const
+{
+	std::wstring field = _Getmfld( first, last, international, stream );
+	if( first == last )
+		state |= std::ios_base::eofbit;
+	if( field.size() == 0 )
+		state |= std::ios_base::failbit;
+	else
+	{
+		std::string text;
+		text.reserve( field.size() );
+		for( size_t index = 0; index < field.size(); ++index )
+			text += (char)fn_0074d2ae( field[index] );
+		const char* begin = text.c_str();
+		char* end;
+		errno = 0;
+		const long double number = _Stold( begin, &end, 0 );
+		if( end == begin || errno != 0 )
+			state |= std::ios_base::failbit;
+		else
+			value = number;
+	}
+	return first;
+}
+
+// MATCH-ONLY: VC6 emits the three facet members above only where they are called.
+struct fn_emit_0074f786 : std::num_put<wchar_t, fn_0074f786_Iter>
+{
+	void emit( fn_0074f786_Iter out, std::ios_base& stream );
+};
+
+struct fn_emit_0074fc6b : std::collate<wchar_t>
+{
+	void emit( const wchar_t* text );
+};
+
+struct fn_emit_0074fdda : std::money_get<wchar_t, fn_0074eff0_Iter>
+{
+	void emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value );
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_0074f786::emit( fn_0074f786_Iter out, std::ios_base& stream )
+{
+	typedef std::num_put<wchar_t, fn_0074f786_Iter> OutputFacet;
+	this->OutputFacet::do_put( out, stream, 0, true );
+}
+
+void fn_emit_0074fc6b::emit( const wchar_t* text )
+{
+	typedef std::collate<wchar_t> CollateFacet;
+	this->CollateFacet::do_transform( text, text );
+}
+
+void fn_emit_0074fdda::emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value )
+{
+	typedef std::money_get<wchar_t, fn_0074eff0_Iter> MoneyFacet;
+	this->MoneyFacet::do_get( first, first, false, stream, state, value );
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: the table of virtual members emits the specialization above.
 template class std::messages<unsigned short>;

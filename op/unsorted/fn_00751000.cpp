@@ -53,6 +53,9 @@ typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075121
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_00751568_Iter;
 
+// Defined at 0x0074fdda in another unit.
+template<> fn_00751568_Iter std::money_get<wchar_t, fn_00751568_Iter>::do_get( fn_00751568_Iter, fn_00751568_Iter, bool, std::ios_base&, std::ios_base::iostate&, long double& ) const;
+
 // FUNCTION: STARFLEETOP 0x007514cc
 template<> std::wstring std::numpunct<wchar_t>::truename() const
 {
