@@ -492,8 +492,8 @@ template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, c
 	*p++ = '*';
 	if ( length )
 		*p++ = length;
-	flags &= std::ios_base::floatfield;
-	*p++ = flags == std::ios_base::fixed ? 'f' : flags == std::ios_base::scientific ? 'e' : 'g';
+	std::ios_base::fmtflags notation = flags & std::ios_base::floatfield;
+	*p++ = notation == std::ios_base::fixed ? 'f' : notation == std::ios_base::scientific ? 'e' : 'g';
 	*p = 0;
 	return buffer;
 }

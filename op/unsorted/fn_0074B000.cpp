@@ -71,7 +71,7 @@ void fn_0074b0d1( int value, unsigned int width, char** out, unsigned int* left 
 		fn_0074b140( value, out, left );
 	else if ( width < *left )
 	{
-		while ( --width != (unsigned int)-1 )
+		for ( --width; width + 1; --width )
 		{
 			(*out)[width] = (char)( value % 10 + '0' );
 			value /= 10;
