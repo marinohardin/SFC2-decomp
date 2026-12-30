@@ -500,9 +500,8 @@ public:
 	// HYPOTHESIS: a member of this class (it uses the values at 0x948 and 0xa28 and the object at
 	// 0xad4): it advances three phases by their rates and sets the wobble angles at 0x92a.
 	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
-#ifdef tEntityShip_cpp
-	void fn_004177c8(float param_1, float param_2, float param_3, float param_4);
-	void fn_00416c58(tPoint3 &aVelocity, float aScale);
+#ifdef tEntityShip_cpp	// MATCH-ONLY: only unsorted/tEntityShip.cpp uses it
+	// HYPOTHESIS: an inline writer, as those below: 0x00416e4f copies the value through the FPU.
 	void fn_inline_8b8(float aValue) { field_8b8 = aValue; }
 #endif
 	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.

@@ -1260,7 +1260,7 @@ float tEntityShip::vfunction24()
 }
 
 // FUNCTION: STARFLEETOP 0x00416c58
-void tEntityShip::fn_00416c58(tPoint3 &aVelocity, float aScale)
+void __stdcall fn_00416c58(tPoint3 &aVelocity, float aScale)
 {
 	tPoint3 delta(0.0f, 0.0f, 0.0f);
 	tPoint3 direction(aVelocity);
@@ -1343,9 +1343,29 @@ float tEntityShip::vfunction74()
 	}
 }
 
+#include "unsorted/tEntityControlShip.h"
+
+// MATCH-ONLY: 0x00416c58 is claimed as a free __stdcall function; the original calls it as a member
+// of the ship.
+typedef void (tEntityShip::*fn_00416c58_member)(tPoint3 &, float);
+inline fn_00416c58_member fn_inline_00416c58(void (__stdcall *function)(tPoint3 &, float))
+{
+	union
+	{
+		void (__stdcall *function)(tPoint3 &, float);
+		fn_00416c58_member member;
+	} call;
+	call.function = function;
+	return call.member;
+}
+
 // HYPOTHESIS: a free ship's movement in the time given: the speed moves towards the one asked for, the
 // three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
 // with the pushes at 0x8d8 and 0x8e8 added.
+// MATCH-ONLY: the double casts keep VC6 from folding or reordering the products.
+// HYPOTHESIS: not exact: the original passes four floats to 0x004177c8, which is claimed with four
+// ints; it keeps heading at -4 and step at -8 of the frame, this build the other way round; it takes
+// the turn off the FPU before it masks the pitch, and loads the time earlier for the second product.
 // FUNCTION: STARFLEETOP 0x00416e4f
 void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 {
@@ -1442,7 +1462,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 
 	turn = (float)(double)(spin.x * param_2) + (float)(double)(pitchRate * param_2) + field_a7c;
 	field_a7c = turn - (short)turn;
-	int newPitch = (int)(oldPitch + turn);
+	short newPitch = (short)(oldPitch + turn);
 
 	short pitch = newPitch & kAngleMask;
 	heading = newHeading & kAngleMask;
@@ -1472,8 +1492,8 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 
 	float realSpeed = speed / factor;
 	field_ad4->vfunction25(realSpeed * 0.1);
-	fn_004177cb(440.0f,610.0f, 360.0f, param_2);
-	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
+	fn_004177cb(440.0f, 610.0f, 360.0f, param_2);
+	((tEntityControlShip *)this)->tEntityControlShip::fn_004177c8(0, 0, 0, *(int *)&param_2);
 
 	heading = (heading + field_92c) & kAngleMask;
 	fn_00417582(&pitch, facing, &roll, param_2);
@@ -1484,7 +1504,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	move.x = Cosine(heading);
 	move.y = Sine(heading);
 	move = move * realSpeed;
-	move = move * (float)(double)param_2;
+	move = move * param_2;
 	move = move + push;
 
 	if (field_8e8 != field_8f4)
@@ -1497,7 +1517,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 			move = move + delta;
 			field_8e8 = field_8e8 + delta;
 			tPoint3 rest = field_8f4 - field_8e8;
-			if (rest.mLength() <= 0.012345f)
+			if (rest.mLength() <= 0.01f)
 			{
 				field_8e8.x = field_8f4.x;
 				field_8e8.y = field_8f4.y;
@@ -1515,7 +1535,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 
 	field_8a4 = speed;
 	push = field_8d8;
-	fn_00416c58(push, param_2);
+	(this->*fn_inline_00416c58(fn_00416c58))(push, param_2);
 	field_8d8 = push;
 	field_8cc.mSet(0.0f, 0.0f, 0.0f);
 	*param_1 = move;
