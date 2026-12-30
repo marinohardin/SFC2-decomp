@@ -138,6 +138,36 @@ int fn_00736351(EXCEPTION_POINTERS* pointers)
 	}
 }
 
+// MATCH-ONLY: takes the frame size in eax and moves the stack pointer for its caller, which only
+// assembly can say.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007363f0
+void __cdecl _chkstk()
+{
+	__asm
+	{
+		push ecx
+		cmp eax, 0x1000
+		lea ecx, [esp + 8]
+		jb last
+	probe:
+		sub ecx, 0x1000
+		sub eax, 0x1000
+		test [ecx], eax
+		cmp eax, 0x1000
+		jae probe
+	last:
+		sub ecx, eax
+		mov eax, esp
+		test [ecx], eax
+		mov esp, ecx
+		mov ecx, [eax]
+		mov eax, [eax + 4]
+		push eax
+		ret
+	}
+}
+
 extern int g_0088eddc;
 extern const unsigned short* g_0088ebd0;
 extern "C" int __cdecl _isctype(int, int);
