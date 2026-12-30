@@ -30,3 +30,13 @@ void fn_005f4706_owner::fn_005f4706( int param_1 )
 	fn_00719050();
 	m_44->fn_005f6615();
 }
+
+#include <xlocale>
+
+// FUNCTION: STARFLEETOP 0x005f4734 _$E27
+
+// MATCH-ONLY: the use makes the unit emit the initializer of std::ctype<unsigned short>::id.
+std::locale::id* fn_emit_005f4734()
+{
+	return &std::ctype<unsigned short>::id;
+}
