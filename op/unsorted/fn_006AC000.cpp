@@ -16,30 +16,30 @@ unsigned char tView3DExt::vfunction81(int count, void **faces, bool param_3)
 	if ( !( mGetCaps() & 0x20 ) )
 	{
 		vfunction54( 0 );
-		return vfunction97( 1, count, faces, param_3 );
+		return mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 	}
 	if ( vfunction53() )
-		return vfunction97( 0, count, faces, param_3 );
+		return mDrawPolygonListSelectTexture( (eTextureSelect)0, count, (tPolyFaceEx**)faces, param_3 );
 	if ( !alphaTest )
 	{
 		if ( !( modes & 1 ) )
 		{
 			vfunction54( 0 );
-			return vfunction97( 1, count, faces, param_3 );
+			return mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 		}
 	}
 	else if ( !( modes & 2 ) )
 	{
 		vfunction54( 0 );
-		return vfunction97( 1, count, faces, param_3 );
+		return mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 	}
 	vfunction54( 2 );
-	vfunction97( 2, count, faces, param_3 );
+	mDrawPolygonListSelectTexture( (eTextureSelect)2, count, (tPolyFaceEx**)faces, param_3 );
 	unsigned char lighting = mEnableLighting( 0 );
 	unsigned char blend = mBlendEnable( 1 );
 	vfunction42( 1, 4 );
 	vfunction54( 1 );
-	unsigned char result = vfunction97( 1, count, faces, param_3 );
+	unsigned char result = mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 	mBlendEnable( blend );
 	mEnableLighting( lighting );
 	vfunction54( 0 );
