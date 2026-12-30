@@ -179,3 +179,16 @@ address	size	replaces	name	why
 0060eaca	190		FUN_0060eaca	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f554, passes the this of 0x0060f3df, a member of tMissionMap
 0060eb88	130		FUN_0060eb88	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f49f, passes the this of 0x0060f3df, a member of tMissionMap
 0060f17f	129		FUN_0060f17f	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f445, passes the this of 0x0060f3df, a member of tMissionMap
+# Names of library matches that the function's own code contradicts. The right name is not known.
+005d8703	12		FUN_005d8703	0x00720540 destroys pointers to tDelayedResult<string> (vftable 0x007bb8c4) with it; the executable has no type information for tLanguageTag, a class with virtual functions
+00613280	55		FUN_00613280	its map stands at +0x80 of the DirectPlay session object (destructor 0x0060fdc0), whose insert 0x0061b7f0 compares the key as an unsigned dword, a player id: no map keyed by char
+00613810	55		FUN_00613810	its map stands at +0x94 of the DirectPlay session object (destructor 0x0060fe80); the callback 0x0061a180 fills it by group id through 0x0061b7f0, which compares the key as an unsigned dword: no map keyed by char
+006138b0	55		FUN_006138b0	its map stands at +0x11c of the DirectPlay session object (destructor 0x0060ff40), whose insert 0x0061b7f0 compares the key as an unsigned dword, a player id: no map keyed by char
+006722c0	549		FUN_006722c0	its value is a pointer to an object: 0x004cadaa passes its own this to 0x00671d80, and 0x00671ad0 calls a virtual function through it; the insert of the map of ints is 0x00627a80, which tStrMgrCore::mLoadStringFile calls
+00674d90	585		FUN_00674d90	its nodes have the colour at +0x14 and 0x00692790 copies the pair as two dwords; the value of the map of tObjectIDInfo holds a string, copied by 0x006fa1b0
+00682c10	549		FUN_00682c10	one name has one body, and the insert of the map of ints is 0x00627a80, which tStrMgrCore::mLoadStringFile calls; this one calls another _Insert (0x00682ed0) and is only called by 0x00683590
+006e1d10	7		FUN_006e1d10	it sets one dword to zero and its two callers, 0x006d1120 and 0x006e16e0, call it on a buffer position; no address of it is passed to an array constructor, the only use of a default constructor closure
+00720ee0	225		FUN_00720ee0	its value is one counted pointer: 0x00721100 copies the pair with an AddRef and 0x00720b30 releases it; no vector of objects
+00722420	74		FUN_00722420	it copies the elements of the vector 0x00720d50 inserts into, whose destructor is 0x005d8703; the executable has no type information for tLanguageTag, a class with virtual functions
+0072a490	234		FUN_0072a490	its key is an nSwitch::tUniqueName: 0x0072a620 copies one and puts the value at +0x30, and 0x00715750 destroys it; an nDatabase::tID has 16 bytes
+0072c420	33		FUN_0072c420	its elements release a tRefCount at +0xc of what they point to (0x00722c10); tLanguageTag has it at +0, and no type information in the executable
