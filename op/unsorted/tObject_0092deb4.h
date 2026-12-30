@@ -105,7 +105,13 @@ public:
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
 	virtual int vfunction67();
 	virtual void vfunction68();
+	// HYPOTHESIS: 0x0045b26e passes a string of a ship's specs.
+	// MATCH-ONLY: only that function's unit sets the switch.
+#if defined( TOBJECT_0092DEB4_VFUNCTION69_TEXT )
+	virtual void vfunction69(const char *text);
+#else
 	virtual void vfunction69();
+#endif
 	virtual void vfunction70();
 	// HYPOTHESIS: 0x0048a1b4 passes a race and a hull class and tests the answer in al.
 	// MATCH-ONLY: only that function's unit sets the switch.
