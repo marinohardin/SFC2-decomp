@@ -35,6 +35,10 @@ static inline unsigned long RegionPageSize()
 	return g_00c7fe98;
 }
 
+// MATCH-ONLY: 0x00734160 needs the page size as an expression, 0x00734fa0 as
+// the inline above; each form changes the other function's registers.
+#define REGION_PAGE_SIZE (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()))
+
 static inline char *FreeRegionEntry(char *base)
 {
 	char *entry = *(char **)base;
@@ -99,8 +103,7 @@ int __fastcall fn_00734160(char *pool, void *memory)
 				committed += *(unsigned long *)(next + 8);
 				if (node)
 				{
-					unsigned long extra = *(unsigned long *)(FreeRegionEntry(next) + 0xc);
-					*(unsigned long *)(node + 0xc) += extra;
+					*(unsigned long *)(node + 0xc) += *(unsigned long *)(((*(unsigned long *)next & 1) ? 0 : *(char **)next) + 0xc);
 					fn_00734940(pool, FreeRegionEntry(next));
 				}
 				else
@@ -127,13 +130,13 @@ int __fastcall fn_00734160(char *pool, void *memory)
 		if (trim)
 		{
 			*(unsigned long *)(*(char **)node + 8) = trim;
-			if (fn_00734d70(pool, *(char **)node, RegionPageSize(), 0))
+			if (fn_00734d70(pool, *(char **)node, REGION_PAGE_SIZE, 0))
 			{
-				g_00c7fe90 += RegionPageSize() - committed;
+				g_00c7fe90 += REGION_PAGE_SIZE - committed;
 				if (trim != committed)
 				{
-					g_00c7fe8c += trim - RegionPageSize();
-					g_00c7fe8c += RegionPageSize() - committed;
+					g_00c7fe8c += trim - REGION_PAGE_SIZE;
+					g_00c7fe8c += REGION_PAGE_SIZE - committed;
 				}
 			}
 		}

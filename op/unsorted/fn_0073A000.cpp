@@ -644,6 +644,8 @@ long fn_0073aa93( tm* value )
 	return fn_0073aaa1( value, 1 );
 }
 
+// Only the operand order of the first `part` sum differs (lea esi, [eax+ecx]).
+// Tried: both operand orders, tm_mday in a local, a separate variable for the days.
 // FUNCTION: STARFLEETOP 0x0073aaa1
 long fn_0073aaa1( tm* value, int local )
 {
@@ -663,15 +665,15 @@ long fn_0073aaa1( tm* value, int local )
 			return -1;
 	}
 
-	long days = g_0088f7ec[value->tm_mon];
+	long before = g_0088f7ec[value->tm_mon];
 	if ( !( year & 3 ) && value->tm_mon > 1 )
-		++days;
-	days = ( year - 70 ) * 365L + ( ( year - 1 ) >> 2 ) - 17 + days;
-	long part = value->tm_mday + days;
-	if ( days >= 0 ? value->tm_mday >= 0 && part < 0 : value->tm_mday < 0 && part >= 0 )
+		++before;
+	long total = ( year - 70 ) * 365L + ( ( year - 1 ) >> 2 ) - 17 + before;
+	long part = total + value->tm_mday;
+	if ( total >= 0 ? value->tm_mday >= 0 && part < 0 : value->tm_mday < 0 && part >= 0 )
 		return -1;
 
-	long total = part * 24;
+	total = part * 24;
 	if ( part ? total / part != 24 : 0 )
 		return -1;
 	part = total + value->tm_hour;
