@@ -93,6 +93,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005253e8	FUN_005253e8	unsorted/fn_00525000.cpp	structural	78.673	18	0	
 0x0052558c	FUN_0052558c	unsorted/fn_00525000.cpp	registers	98.125	3	0	
 0x00525c67	FUN_00525c67	unsorted/fn_00525C67.cpp	order	98.982	4	0	
+0x00526101	FUN_00526101	unsorted/fn_00526000.cpp	structural	21.500	10	0	
 0x0052687f	FUN_0052687f	unsorted/fn_00526000.cpp	stack	99.695	15	0	
 0x00526cdc	FUN_00526cdc	unsorted/tRealitiveFlightPath.cpp	structural	51.354	38	0	
 0x00526fa0	FUN_00526fa0	unsorted/tRealitiveFlightPath.cpp	structural	78.452	21	0	
@@ -187,6 +188,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00627fa0	tZipInfoMgr::mInit	Tiger/tZipInfoMgr.cpp	structural	95.938	28	0	
 0x00629c40	tWinDbg::mWndProc	Tiger/Twdebug.cpp	structural	27.639	413	0	
 0x0062b2da	FUN_0062b2da	unsorted/fn_0062B000.cpp	structural	81.818	8	0	
+0x0062b390	_CPU_Identify	unsorted/fn_0062B000.cpp	structural	70.781	70	0	
 0x0062c130	tINISimpleNamespace::tINIFileSimple::mInit	Tiger/tinifile.cpp	structural	80.186	103	0	
 0x0063aee0	twMemoryBlock::mReallocate	Tiger/twmemory.cpp	structural	87.547	104	0	
 0x0063be00	tPagingMechanism::mClosePage	Tiger/tpaging.cpp	order	99.024	2	0	
@@ -212,6 +214,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00674a30	FUN_00674a30	unsorted/fn_00674000.cpp	reference-only	99.918	3	3	evidence: the source names the table's symbol at 0x00674d90 and the scorer knows it elsewhere
 0x00679cf0	FUN_00679cf0	unsorted/tPushRectAsset_00679CF0.cpp	reference-only	99.938	1	1	
 0x0067a030	FUN_0067a030	unsorted/tTextButtonAsset_0067A030.cpp	reference-only	99.938	1	1	
+0x0067eaa0	FUN_0067eaa0	unsorted/fn_0067E000.cpp	structural	97.561	1	0	
 0x0067f090	FUN_0067f090	unsorted/tMachine.cpp	registers	99.870	5	0	
 0x00683590	FUN_00683590	unsorted/fn_00683000.cpp	reference-only	99.979	1	1	unnamed: no symbol yet at 0x00682c10
 0x00686220	tButton::vfunction37	unsorted/fn_00686000.cpp	order	99.259	6	0	
@@ -309,6 +312,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00734160	FUN_00734160	unsorted/fn_00734000.cpp	structural	99.570	6	0	
 0x007344b0	FUN_007344b0	unsorted/fn_00734000.cpp	structural	70.592	128	0	
 0x00734a20	FUN_00734a20	unsorted/fn_00734000.cpp	structural	80.124	54	0	
+0x00735ebd	FUN_00735ebd	unsorted/fn_00735CD5.cpp	structural	6.667	14	0	
 0x0073a2a0	entry	unsorted/fn_0073A000.cpp	structural	96.296	3	0	
 0x0073a7ea	FUN_0073a7ea	unsorted/fn_0073A000.cpp	structural	57.636	30	0	
 0x0073a861	FUN_0073a861	unsorted/fn_0073A000.cpp	structural	67.475	14	0	
