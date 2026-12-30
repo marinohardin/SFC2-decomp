@@ -14,17 +14,17 @@ template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}
 
-// HYPOTHESIS: 0x006f6730 is this destructor with ~tCallback inlined into it, the first store
+// 0x006f6730 is this destructor with ~tCallback inlined into it, the first store
 // dropped; the deleting destructor calls it.
 // FUNCTION: STARFLEETOP 0x006f6750
 // FUNCTION: STARFLEETOP 0x006f6730
 template<>
-inline tMemberCallback<nSwitch::tSwitchDirectory,long>::~tMemberCallback()
+inline tFunctionCallback<long>::~tFunctionCallback()
 {}
 
 // MATCH-ONLY: the original unit built this callback, which emitted its vtable and deleting
 // destructor here; nothing claimed here constructs one, so an explicit instantiation does it.
-template class tMemberCallback<nSwitch::tSwitchDirectory,long>;
+template class tFunctionCallback<long>;
 
 // FUNCTION: STARFLEETOP 0x006f6740
 template<>
