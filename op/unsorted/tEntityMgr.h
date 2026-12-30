@@ -80,11 +80,6 @@ public:
         else
             return NULL;
     }
-#ifdef tEntityMgr_fn_inline_2c_member	// MATCH-ONLY: only unsorted/fn_0041F000.cpp sets it, so that no other unit changes
-    // HYPOTHESIS: an inline reader of the direction of the last collision: 0x0041f5f5 reads the
-    // member from outside the class. The original name is not known.
-    tAngle fn_inline_2c() const { return fLastCollisionDir; }
-#endif
 
 protected:
     int32 fPlayerIDBase;

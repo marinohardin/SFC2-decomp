@@ -20,7 +20,6 @@ public:
 	tEntity_Seeker();
 	virtual ~tEntity_Seeker();
 
-	virtual void vfunction3();
 	virtual void vfunction5();
 	virtual void vfunction6(float aValue);
 
