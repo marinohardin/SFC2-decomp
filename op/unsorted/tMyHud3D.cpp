@@ -661,9 +661,26 @@ extern double g_00c7c148;
 // HYPOTHESIS: returns a float with no arguments (7 bytes: a load of a global and a return).
 float fn_00412f21();
 
-// HYPOTHESIS: three rows of texture coordinates (u0, v0, u1, v1), filled through fn_005050e2 by
-// the initializer at 0x004b1ab1 (whose fragments are 0x004b1ac5 to 0x004b1b3d above).
-extern float gObject_00919a78[3][4];
+// HYPOTHESIS: the pixel positions the textures below are taken from, held in constants.
+extern const float g_0079836c;
+extern const float g_0079837c;
+extern const float g_007a0a84;
+extern const float g_007a0a8c;
+extern const float g_007a0b64;
+extern const float g_007a1628;
+extern const float g_007a162c;
+extern const float g_007a1630;
+extern const float g_007a1634;
+
+// HYPOTHESIS: three rows of texture coordinates (u0, v0, u1, v1).
+// MATCH-ONLY: the initial values here and below are macros because the manifest tool reads a
+// global's definition only when its line holds no parenthesis.
+#define gObject_00919a78_VALUE { \
+	{ fn_005050e2( g_007a0a8c ), fn_005050e2( g_0079836c ), fn_005050e2( g_007a0b64 ), fn_005050e2( g_007a162c ) }, \
+	{ fn_005050e2( g_007a162c ), fn_005050e2( g_0079836c ), fn_005050e2( g_0079836c ), fn_005050e2( g_007a162c ) }, \
+	{ fn_005050e2( g_007a0a84 ), fn_005050e2( g_0079836c ), fn_005050e2( g_007a1628 ), fn_005050e2( g_007a162c ) } }
+// FUNCTION: STARFLEETOP 0x004b1ab6
+float gObject_00919a78[3][4] = gObject_00919a78_VALUE;
 
 // HYPOTHESIS: draws three squares around the entity, shrinking with time, from the texture row
 // vfunction72 and vfunction71 select.
@@ -718,17 +735,9 @@ void tMyHud3D::vfunction3(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg
 extern float gObject_0092f61c;
 // HYPOTHESIS: an angle step as a fraction of a turn, applied per segment.
 extern float gObject_009199b0;
-// HYPOTHESIS: the pixel positions the textures below are taken from, held in constants.
-extern const float g_0079837c;
-extern const float g_007a0a84;
-extern const float g_007a1628;
-extern const float g_007a1630;
-extern const float g_007a1634;
 
 // HYPOTHESIS: a row of texture coordinates (u0, v0, u1, v1); elements 2 and 3 are the texture
 // centre.
-// MATCH-ONLY: the initial values are macros because the manifest tool reads a global's definition
-// only when its line holds no parenthesis.
 #define gObject_00919aa8_VALUE { fn_005050e2( g_007a0a84 ), fn_005050e2( g_007a1630 ), fn_005050e2( g_007a1628 ), fn_005050e2( 1.0f ) }
 // FUNCTION: STARFLEETOP 0x004b1e3e
 float gObject_00919aa8[4] = gObject_00919aa8_VALUE;
