@@ -81,8 +81,8 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 // HYPOTHESIS: not exact in the registers: the original loads the block's first four bytes into esi and
 // uses only that, from the length tests to the last block; this body loads them into eax and copies
 // them to esi for operator new, which moves the registers in and after the loop. Stack slots and jumps
-// agree. Tried without effect: memcpy, a union, a structure, a reference, a pointer or an __int64 for
-// the length, a second variable for it, an inline test or minimum, other forms of the loop's test.
+// agree. No effect: memcpy, a union, a structure, a long[2], a reference, a pointer, an __int64, other
+// tests. A second variable, the block not read again: esi at the loop's start, but 4 bytes more stack.
 // FUNCTION: STARFLEETOP 0x006ee740
 fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, long size)
 {
