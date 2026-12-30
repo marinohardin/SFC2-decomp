@@ -898,11 +898,13 @@ fn_0053a73a_map::iterator fn_0053a73a_map::find( const int32& key )
 
 // The find of a std::map< long, float >, which calls the lower bound folded at 0x004793a8.
 typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+typedef std::map< long, long > fn_0053aa7a_shared;
 
 // FUNCTION: STARFLEETOP 0x0053aa7a
 template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv )
 {
-	iterator _P = lower_bound( _Kv );
+	// MATCH-ONLY: the lower bound by the name its shared body has, as in fn_0053a73a_map::find above.
+	iterator _P( (_Nodeptr)( (fn_0053aa7a_shared *)this )->lower_bound( _Kv )._Mynode() );
 	return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
 }
 
