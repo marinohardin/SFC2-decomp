@@ -10,7 +10,7 @@
 #include "unsorted/fn_00402b90_Obj.h"
 
 void fn_004bd431();
-void fn_0074c4fb();
+
 
 // The "C" locale's object: storage that _Init constructs in place.
 extern std::locale g_00c80324;
@@ -67,7 +67,7 @@ std::locale::_Locimp* __cdecl std::locale::_Init()
 	if ( _Locimp::_Global == 0 )
 	{
 		_Locimp::_Global = new _Locimp;
-		atexit( fn_0074c4fb );
+		atexit( _Tidy );
 		_Locimp::_Global->_Cat = all;
 		_Locimp::_Global->_Name = "C";
 		_Locimp::_Clocptr = _Locimp::_Global;
@@ -77,19 +77,19 @@ std::locale::_Locimp* __cdecl std::locale::_Init()
 	return _Locimp::_Global;
 }
 
-// MATCH-ONLY: a template, because the compiler lets a template name std::locale::_Locimp::_Global,
-// which the library's header keeps to its own classes. The release step is the one at 0x00402b3a.
-template<class T>
-inline fn_00402b22_Inner* fn_emit_0074c4fb( T* )
-{
-	return (fn_00402b22_Inner*)std::locale::_Locimp::_Global;
-}
+// The library's cleanup of the global locale, which _Init registers. The release step is the one at
+// 0x00402b3a.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0074c4fb
-void fn_0074c4fb()
+void __cdecl std::locale::_Tidy()
 {
 	std::_Lockit lock;
-	fn_00402b22_Inner* global = fn_emit_0074c4fb( (int*)0 );
+	fn_00402b22_Inner* global = (fn_00402b22_Inner*)_Locimp::_Global;
 	if ( global )
 		delete global->fn_00402b3a();
 }

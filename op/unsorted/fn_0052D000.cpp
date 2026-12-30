@@ -2,19 +2,19 @@
 // Functions: 0x0052d0f5 to 0x0052dda9, 29 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define tObject_0096ed60_fn_0052d40e 1	// the texts 0x0052d40e takes from itself, see tObject_0096ed60.h
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004793d2_owner.h"
 #include "unsorted/fn_0052e000_tree.h"
 #include "Tiger/tstringtag.h"
-
+#include "unsorted/tObject_0096ed60.h"
 extern char* g_0083d2a0[];
 extern char* g_0083e354[];
 
-// HYPOTHESIS: the plural name of a race; the cartels (8 to 15) have their own. A __stdcall free
-// function; it could also be a member of a class that is not known, since no object is read.
+// HYPOTHESIS: the plural name of a race; the cartels (8 to 15) have their own. It does not read
+// this; 0x0052d40e calls it on itself.
 // FUNCTION: STARFLEETOP 0x0052d0f5
-tString __stdcall fn_0052d0f5(int aRace)
+tString tObject_0096ed60::fn_0052d0f5(int aRace)
 {
 	tString text(g_0083e354[aRace]);
 
@@ -48,19 +48,19 @@ tString __stdcall fn_0052d0f5(int aRace)
 	return tString(text.mCharStr(0));
 }
 
-// HYPOTHESIS: the class is unknown. Neither function reads its object, but 0x0052d1c2 leaves ecx
-// alone up to its call, as a member does that calls another on itself.
-class fn_0052d3a3_owner
-{
-public:
-	tString fn_0052d1c2(int aRank, int aRace);
-	tString fn_0052d3a3(char* aGroup, long aIndex);
-};
+// 0x0052d40e calls 0x0052d1c2 on itself, and that one leaves ecx alone up to its call of 0x0052d3a3.
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the text of a rank from the "RaceRanks" group, five to a race and nine races; any
 // other pair gives entry 45.
 // FUNCTION: STARFLEETOP 0x0052d1c2
-tString fn_0052d3a3_owner::fn_0052d1c2(int aRank, int aRace)
+tString tObject_0096ed60::fn_0052d1c2(int aRank, int aRace)
 {
 	int index = 45;
 	if (aRank >= 0 && aRank <= 4 && aRace >= 0 && aRace <= 8)
@@ -70,9 +70,9 @@ tString fn_0052d3a3_owner::fn_0052d1c2(int aRank, int aRace)
 	return fn_0052d3a3("RaceRanks", index);
 }
 
-// HYPOTHESIS: a __stdcall free function; it could also be a member of a class that is not known, since no object is read.
+// It does not read this; 0x0052d40e calls it on itself.
 // FUNCTION: STARFLEETOP 0x0052d203
-tString __stdcall fn_0052d203(int index)
+tString tObject_0096ed60::fn_0052d203(int index)
 {
 	return tString(g_0083d2a0[index]);
 }
@@ -82,10 +82,10 @@ tString __stdcall fn_0052d203(int index)
 
 tSettings *fn_0040c868();
 
-// HYPOTHESIS: the full name of an empire from the settings; the cartels (8 to 15) have their own. A
-// __stdcall free function; it could also be a member of a class that is not known, since no object is read.
+// HYPOTHESIS: the full name of an empire from the settings; the cartels (8 to 15) have their own. It
+// does not read this; 0x0052d40e calls it on itself.
 // FUNCTION: STARFLEETOP 0x0052d224
-tString __stdcall fn_0052d224(int aRace)
+tString tObject_0096ed60::fn_0052d224(int aRace)
 {
 	tString text;
 	std::vector<std::string> names;
@@ -131,7 +131,7 @@ tString __stdcall fn_0052d224(int aRace)
 }
 
 // FUNCTION: STARFLEETOP 0x0052d3a3
-tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
+tString tObject_0096ed60::fn_0052d3a3(char* aGroup, long aIndex)
 {
 	tStringGroupTag tag(aGroup);
 	tString text(tag.mGetString(aIndex));
@@ -156,7 +156,7 @@ extern int g_0085a788[75];	// the names of the tags; 0x0052b083 fills the map at
 tMatchedMission *fn_005edc3b();
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
 template<> std::string std::stringstream::str() const;
-tString __stdcall fn_0052cf9c(int aRace);
+
 
 // MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
 // hidden result pointer out as a parameter; this object is the local the original builds in place.
@@ -179,20 +179,20 @@ public:
 	int32u		m_00[sizeof(tMatchedMission) / 4];
 };
 
-// MATCH-ONLY: the four race texts are claimed as free functions; the original calls them on this object.
-typedef tString (__stdcall *fn_0052d40e_plain)(int);
-typedef tString (tObject_0096ed60::*fn_0052d40e_member)(int);
-inline fn_0052d40e_member fn_0052d40e_asMember(fn_0052d40e_plain aFunction)
-{
-	union
-	{
-		fn_0052d40e_plain plain;
-		fn_0052d40e_member member;
-	} text;
-	text.plain = aFunction;
-	return text.member;
-}
-#define fn_0052d40e_text(name, race) (this->*fn_0052d40e_asMember(name))(race)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The text a tag stands for, or the tag itself when it is not in the table. The map at +0x10 gives the
 // tag's place in the table: the player's name, rank and race, the ship, its officers, the mission's
@@ -228,13 +228,13 @@ tString tObject_0096ed60::fn_0052d40e(const tString &aTag)
 		text = *(const tString *)gObject_0092deb4->vfunction5();
 		break;
 	case 1:
-		text = ((fn_0052d3a3_owner *)this)->fn_0052d1c2(gObject_0092deb4->vfunction90(), gObject_0092deb4->vfunction39());
+		text = fn_0052d1c2(gObject_0092deb4->vfunction90(), gObject_0092deb4->vfunction39());
 		break;
 	case 2:
-		text = fn_0052d40e_text(fn_0052cf9c, gObject_0092deb4->vfunction39());
+		text = fn_0052cf9c(gObject_0092deb4->vfunction39());
 		break;
 	case 3:
-		text = fn_0052d40e_text(fn_0052d0f5, gObject_0092deb4->vfunction39());
+		text = fn_0052d0f5(gObject_0092deb4->vfunction39());
 		break;
 	case 4:
 		{
@@ -244,7 +244,7 @@ tString tObject_0096ed60::fn_0052d40e(const tString &aTag)
 		}
 		break;
 	case 5:
-		text = fn_0052d40e_text(fn_0052d203, gObject_0092deb4->vfunction81(0));
+		text = fn_0052d203(gObject_0092deb4->vfunction81(0));
 		break;
 	case 6:
 	case 7:
@@ -304,11 +304,11 @@ tString tObject_0096ed60::fn_0052d40e(const tString &aTag)
 			{
 				found = true;
 				if (form == 0)
-					text = fn_0052d40e_text(fn_0052cf9c, it->field_0x1c);
+					text = fn_0052cf9c(it->field_0x1c);
 				else if (form == 1)
-					text = fn_0052d40e_text(fn_0052d0f5, it->field_0x1c);
+					text = fn_0052d0f5(it->field_0x1c);
 				else if (form == 2)
-					text = fn_0052d40e_text(fn_0052d224, it->field_0x1c);
+					text = fn_0052d224(it->field_0x1c);
 			}
 		}
 		if (!found)
@@ -318,11 +318,11 @@ tString tObject_0096ed60::fn_0052d40e(const tString &aTag)
 			{
 				int race = side->me0;
 				if (form == 0)
-					text = fn_0052d40e_text(fn_0052cf9c, race);
+					text = fn_0052cf9c(race);
 				else if (form == 1)
-					text = fn_0052d40e_text(fn_0052d0f5, race);
+					text = fn_0052d0f5(race);
 				else if (form == 2)
-					text = fn_0052d40e_text(fn_0052d224, race);
+					text = fn_0052d224(race);
 			}
 		}
 	}

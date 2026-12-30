@@ -89,7 +89,6 @@ start,end,functions,bytes,named_before,named_after
 005ed8e5,005eea67,42,4160,005ed86e tMetaClientMissionPanelCreator::vfunction3,005eea68 nDataStore::tStreamable::~tStreamable
 0059dac4,0059eb2e,7,4139,0059d9a9 nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequestResponse::tProcessBattleRequestResponse,0059eb2f nDataStore::tStreamable::~tStreamable
 00675ec0,00676f9b,9,4112,00675db0 tCastMgr::tCastMgr,00677010 tCastMgr::vfunction1
-006f2860,006f385f,1,4096,006f26b0 WONAPI::WONAPIPumpThread::vfunction1,006f3930 tCleanupGlobalPointer<tThreadPool>::tCleanupGlobalPointer<tThreadPool>_Constructor_or_Destructor
 00468297,00469270,18,4058,0046822d tState_Namespace_GameConnections::tState_GameConnections::vfunction15,00469271 tValueI<tString>::tValueI<tString>_Constructor_or_Destructor
 005d27bb,005d37b0,25,3975,005d275b tInfoWatchdog::vfunction3,005d37d2 tIdiom::tIdiom
 00683120,00683ee3,11,3964,"00682ed0 std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert","00684120 std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::erase"
@@ -309,6 +308,7 @@ start,end,functions,bytes,named_before,named_after
 004be0d0,004be735,14,1513,004bdffc tListBox_BigChat_Session::vfunction44,004be736 tListBox_Chat_Session::scalar_deleting_destructor
 004311ec,004317cd,16,1505,0043117a tNetControl::~tNetControl,004317ce tNetControl::vfunction2
 0041f016,0041f5f4,4,1503,0041ef62 tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint,0041f5f5 tEntity_Seeker::vfunction3
+00611af0,00612370,4,1502,00611980 tActionBase::vfunction2,006123a0 tGLDC::vfunction23
 005e100b,005e15e4,4,1498,005e0fc6 nAsyncClientMapProcedures::tRequestLogonInformation::~tRequestLogonInformation,"005e1606 tMemberCallback<nAsyncClientMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>"
 005d426f,005d4888,13,1492,005d41e4 tServerManager::~tServerManager,005d4889 tServerSettings::tServerSettings
 0040b6e7,0040bcd3,5,1488,0040b6bc tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex,0040bcd4 tSfcMouseMgr_Ex::tSfcMouseMgr_Ex
@@ -317,7 +317,6 @@ start,end,functions,bytes,named_before,named_after
 005c764f,005c7c07,12,1465,"005c75dc tMemberCallback<tMetaClientChatCtlrC,unsigned_long>::scalar_deleting_destructor",005c7c29 tClockWatchdog::tClockWatchdog
 0045849e,00458b09,25,1457,00457fb4 tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed,00458b0c tNetMsg_Header::~tNetMsg_Header
 006d85d0,006d8b83,3,1456,006d84e0 WONAPI::GetCertOp::vfunction7,006d8b90 WONAPI::GetCertOp::vfunction5
-00611af0,0061236f,5,1454,00611980 tActionBase::vfunction2,006123a0 tGLDC::vfunction23
 006dbb40,006dc14c,12,1450,"006dbb20 std::vector<unsigned_char,std::allocator<unsigned_char>_>::vector<unsigned_char,std::allocator<unsigned_char>_>","006dc150 std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>::erase"
 0041ac90,0041b231,3,1442,"0041abc6 std::num_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>::vfunction2","0041b232 std::ostreambuf_iterator<char,std::char_traits<char>_>::operator="
 0049cadc,0049d08d,2,1442,0049bf84 tKlingonOutlinedRedicle::vfunction1,0049d741 tMirakRedicle::tMirakRedicle_Constructor_or_Destructor
@@ -1081,7 +1080,6 @@ start,end,functions,bytes,named_before,named_after
 00514d8e,00514e68,1,219,00514c16 tAICloakOfficer::vfunction2,00514ea1 tAIDefensiveOfficer::tAIDefensiveOfficer
 0057ea5b,0057eb35,2,219,0057ea54 tTaskAssignTeams::~tTaskAssignTeams,0057eb36 nDatabase::tID::~tID
 0040ac19,0040ad2e,6,218,0040ab74 tSfcApp3d::vfunction12,0040ad35 tSfcApp3d::vfunction21
-0073a170,0073e11a,3,217,0073a0b0 __allrem,0073e11b __math_exit
 004876ae,00487783,6,214,0048765d tSupplyDockMisc::vfunction7,00487784 tSupplyDockShipInfo::tSupplyDockShipInfo
 0054fae2,0054fbb7,2,214,0054fa6d nStoredProcedureArguments::tAddPreparedMissionRequest::vfunction3,0054fbd9 nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection::tMissionSelection
 00491d91,00491e65,2,213,00491d53 tShieldsPanel::~tShieldsPanel,00491e66 tShieldsPanel::vfunction5
@@ -1112,6 +1110,7 @@ start,end,functions,bytes,named_before,named_after
 00558621,005586ec,3,204,005585ce nDatabase::tID::FUN_005585ce,005586ed nDatabase::tID::tID
 005fba36,005fbb01,4,204,"005fba2f tCallback<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const&>::~tCallback<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const&>",005fbb02 tCallback<tChatChannel_const&>::scalar_deleting_destructor
 006e4af0,006e4bbb,1,204,006e4950 WONAPI::ServerRequestOp::~ServerRequestOp,006e4bc0 WONAPI::DetectFirewallOp::vfunction2
+0073a170,0073e11a,3,204,0073a0b0 __allrem,0073e11b __math_exit
 005309cd,00530a97,2,203,0053080e tNetMsg::~tNetMsg,00530a98 tNetMsg_kScriptPrimitive::FUN_00530a98
 005cfe9d,005cff97,2,202,005cfe81 nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::scalar_deleting_destructor,005cff98 tSecurityCtlrS::scalar_deleting_destructor
 004af706,004af7ce,1,201,004af6f4 tState_Namespace_Tactical::tCameraMgrEx::vfunction14,004af807 tState_Namespace_Tactical::tState_Tactical::vfunction19
@@ -1129,6 +1128,7 @@ start,end,functions,bytes,named_before,named_after
 0045993d,004599ff,1,195,004598d4 tNetMsg_kCreateShipFromSpec::tNetMsg_kCreateShipFromSpec,00459a00 tNetMsg_kSetGameSpeed::vfunction1
 0046b0f7,0046b1b8,2,194,0046adfb tState_HotKeys::vfunction2,0046b1b9 tState_HotKeys::vfunction4
 004d0c48,004d0d09,3,194,004d0c20 tSFCPlayer::vfunction105,004d0d0a tSFCPlayer::vfunction94
+005f437f,005f4441,5,194,005f4378 tCallback<unsigned_long>::~tCallback<unsigned_long>,005f4496 tMetaClientShipPanelCreator::scalar_deleting_destructor
 004e0819,004e08e3,3,193,004e06cc tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker,004e08ee tHeavy_Photon_Creator::tHeavy_Photon_Creator
 004e6f66,004e7026,1,193,004e6dc6 tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker,004e7027 tDisruptorTube::vfunction134
 00551857,00551916,2,192,005517de nStoredProcedureArguments::tReadyToPlayRequest::vfunction3,00551959 nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse::tUpdatePreparedMissionResponse
@@ -1349,7 +1349,6 @@ start,end,functions,bytes,named_before,named_after
 0074e3fa,0074e468,3,111,"0074e3de std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>::scalar_deleting_destructor",0074e469 Gninc
 00428259,004282c6,1,110,0042823d tOfficer::scalar_deleting_destructor,004282c7 tTransporterHoldItem::tTransporterHoldItem
 004a46f8,004a47a2,2,110,004a46e6 tValue<float>::tValue<float>,004a47fe tRomulanRedicle::tRomulanRedicle_Constructor_or_Destructor
-005f437f,005f4441,5,110,005f4378 tCallback<unsigned_long>::~tCallback<unsigned_long>,005f4444 tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator
 0041ee42,0041eeae,1,109,0041eaf9 tEntity_Seeker::vfunction6,0041eeaf tNetMsg_kCreateSeekerAtPoint::~tNetMsg_kCreateSeekerAtPoint
 00576475,005764e1,1,109,005763f9 tSFCFileDatabaseMgr::tSFCDatabaseInfo::vfunction3,005764e2 tSFCFileDatabaseMgr::tSFCFileDatabaseMgr
 005aadda,005aae46,2,109,005aaca2 nStoredProcedureArguments::tMetaMapDescRequest::tResponse::tResponse,"005aaeae tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,nDataStore::tBuffer_const*>"
@@ -1897,7 +1896,6 @@ start,end,functions,bytes,named_before,named_after
 004bcd69,004bcd7c,1,20,004bcb55 tDropListData::tDropListData,004bcd7d tValueBase::~tValueBase
 0055c13e,0055c151,1,20,0055c0d0 nDatabase::tID::tID,0055c152 nDatabase::tID::FUN_0055c152
 005c5e5a,005c5e6d,1,20,005c5e4f nAsyncTimeProcedures::tRSVP::~tRSVP,"005c5e8f tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>"
-0040f86c,0040f87e,1,19,0040f15a tSphere::vfunction2,0040f87f tSphere::vfunction4
 004cf9b3,004cf9c5,1,19,004cf997 tSFCPlayer::scalar_deleting_destructor,004cf9cb tSFCPlayer::~tSFCPlayer
 005ed03e,005ed050,1,19,005ed022 tMetaClientMissionPanel::scalar_deleting_destructor,005ed051 tMetaClientMissionPanel::~tMetaClientMissionPanel
 00607364,00607376,1,19,00607359 tClientSettings::~tClientSettings,006073af tMetaClientCreator::tMetaClientCreator

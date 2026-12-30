@@ -11,7 +11,7 @@
 
 #include "unsorted/fn_00402b22_Inner.h"
 #include "unsorted/fn_00402b90_Obj.h"
-#include "unsorted/fn_0040683e_Numpunct.h"
+
 
 void fn_004bd431();
 void fn_0074e55c();
@@ -65,23 +65,23 @@ typedef std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>
 typedef std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > > fn_0074c811_NumPut;
 typedef std::codecvt<char, char, int> fn_0074c811_Codecvt;
 
-// The library's use_facet for each narrow facet, by the names they are claimed under. The one for
-// codecvt<char, char, int> is claimed as collate<char>'s.
+// The library's use_facet for each narrow facet, by the names they are claimed under.
+
 const std::ctype<char>& __cdecl fn_00404b5e( const std::locale&, const std::ctype<char>*, bool );
 namespace std
 {
 template<> const num_get<char, istreambuf_iterator<char, char_traits<char> > >& use_facet( const locale&, const num_get<char, istreambuf_iterator<char, char_traits<char> > >*, bool );
+template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool );
+template<> void numpunct<char>::_Init( const _Locinfo& );	// 0x0040683e
 }
 const fn_0074c811_NumPut& fn_0041a7d6( const std::locale&, const fn_0074c811_NumPut*, bool );
 const std::numpunct<char>& fn_004060d8( const std::locale&, const std::numpunct<char>*, bool );
-const std::collate<char>& fn_00406355( const std::locale&, const std::collate<char>*, bool );
 
-// MATCH-ONLY: always expanded, so that the constructor in 0x0074c811 calls the library's _Init by the
-// name it is claimed under (0x0040683e) and this unit emits no copy of its own.
-template<> inline void std::numpunct<char>::_Init( const std::_Locinfo& info )
-{
-	( (fn_0040683e_Numpunct*)this )->fn_0040683e( info );
-}
+
+
+
+
+
 
 // HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
 // no code names the object or its class.
@@ -164,7 +164,7 @@ std::locale::_Locimp* __cdecl std::locale::_Locimp::_Makeloc( const _Locinfo& in
 		if ( source == 0 )
 			result->_Addfac( new fn_0074c811_Codecvt( info ), fn_0074c811_Codecvt::id );
 		else
-			result->_Addfac( (facet*)&fn_00406355( *source, 0, true ), fn_0074c811_Codecvt::id );
+			result->_Addfac( (facet*)&std::use_facet( *source, (const fn_0074c811_Codecvt*)0, true ), fn_0074c811_Codecvt::id );
 	}
 	_Makexloc( info, categories, result, source );
 	_Makewloc( info, categories, result, source );

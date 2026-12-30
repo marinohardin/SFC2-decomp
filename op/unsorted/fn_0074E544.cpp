@@ -58,8 +58,8 @@ typedef std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_trait
 typedef std::time_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > fn_0074e626_TimePut;
 typedef std::codecvt<wchar_t, char, int> fn_0074e626_Codecvt;
 
-// MATCH-ONLY: throw() stands for the library's extern "C", after which no unwind state is kept.
-_Collvec fn_00756fce() throw();
+
+
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074ef14_Iter;
 
@@ -91,11 +91,11 @@ template<> const fn_0074e626_TimePut& use_facet( const locale&, const fn_0074e62
 template<> const fn_0074e626_Codecvt& use_facet( const locale&, const fn_0074e626_Codecvt*, bool );
 }
 
-// MATCH-ONLY: the library's _Getcoll at 0x00756fce is claimed as fn_00756fce.
-template<> inline void std::collate<wchar_t>::_Init( const std::_Locinfo& )
-{
-	_Coll = fn_00756fce();
-}
+
+
+
+
+
 
 // Adds one facet when its own category is asked for: a new one, or the one the source locale holds.
 #define fn_0074e626_ADD( Facet ) \

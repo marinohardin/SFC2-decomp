@@ -18,7 +18,7 @@ extern unsigned short* g_0088ebd4;
 int fn_00749bdd( unsigned long kind, const wchar_t* text, int count, unsigned short* out, int page, int locale );
 
 int fn_00749b4b( double value );
-double fn_00740005( double value );
+extern "C" double __cdecl _frnd( double value );
 extern const double g_0079e100;
 
 struct fn_00740ba8_File
@@ -137,11 +137,11 @@ int fn_00740357( double value )
 {
 	if ( !( fn_00749b4b( value ) & 0x90 ) )
 	{
-		volatile double rounded = fn_00740005( value );
+		volatile double rounded = _frnd( value );
 		if ( rounded == value )
 		{
 			value = value / g_0079e100;
-			return fn_00740005( *(volatile double*)&value ) == value ? 2 : 1;
+			return _frnd( *(volatile double*)&value ) == value ? 2 : 1;
 		}
 	}
 	return 0;

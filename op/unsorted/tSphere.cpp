@@ -1,5 +1,5 @@
 // Unit:      unsorted/tSphere.cpp
-// Functions: 0x0040f15a to 0x0040f99d, 13 in op/UNITS.tsv
+// Functions: 0x0040f15a to 0x0040f99d, 10 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
@@ -114,8 +114,8 @@ struct fn_0040f15a_Face
 
 // The catch block (0x0040f84b) and the shared epilogue (0x0040f86c) follow the body.
 // HYPOTHESIS: not exact by one instruction: at 0x0040f40c the original adds the address of normals
-// and the offset in the other order (lea eax, [edi+ecx]). The rest of the reported difference is
-// the shared epilogue, which the function list counts as 0x0040f86c. Tried without effect on the
+// and the offset in the other order (lea eax, [edi+ecx]).
+// Tried without effect on the
 // one instruction: normals[vertex] through a reference, a pointer, normals + vertex, vertex +
 // normals, a byte offset and a pointer stepped by vertex; mSet or three stores; vertex++ inside
 // the index or before the step of columnAngle.
@@ -292,19 +292,19 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
     return false;
 }
 
-// HYPOTHESIS: this is the shared epilogue of tSphere::vfunction2 (xor al,al; restore fs:[0];
-// pop edi/esi/ebx; leave; ret 0x1c), where the catch funclet resumes, not a function of its
-// own. The original bytes pop 0x1c: the enclosing function takes seven stack words, as its
-// declaration (float, int, int, tPoint3 by value, float) gives it.
-// MATCH-ONLY: a standalone function cannot rebuild a mid-function epilogue; this stub keeps
-// what the fragment does (return false, pop seven arguments) without the frame teardown. It is
-// a tSphere member because the epilogue belongs to one: __thiscall pops its seven stack
-// arguments like the original ret 0x1c, with this in ecx.
-// FUNCTION: STARFLEETOP 0x0040f86c
-bool tSphere::FUN_0040f86c(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
-{
-    return false;
-}
+// 0x0040f86c is the end of tSphere::vfunction2 above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: tSphere::vfunction4 sets its sphere up on the object it is given through that
 // object's vtable slots 78, 79 and 80 (offsets 0x138, 0x13c, 0x140), whose names are not known.

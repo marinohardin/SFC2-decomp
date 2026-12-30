@@ -103,6 +103,7 @@ public:
 	void fn_004826c4();
 	// HYPOTHESIS: finds the stored ship an entity stands for, in the teams at field_0x119c.
 	c_00546027 *fn_00482963( tObject_0042496f *entity );
+	void fn_004828ad( tObject_0042496f *entity );	// calls 0x00482963 on itself
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );

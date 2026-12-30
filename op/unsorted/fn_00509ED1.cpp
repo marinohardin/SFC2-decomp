@@ -39,9 +39,9 @@ void fn_0050a25d_objg00967c68::fn_00509ed1(tView3D *view)
 // HYPOTHESIS: two instructions differ: the original loads the aspect and multiplies it by the
 // widened depth, this build loads the widened depth and multiplies it by the aspect.
 // FUNCTION: STARFLEETOP 0x00509f99
-void fn_0050a25d_objg00967c68::fn_00509f99(int aView)
+void fn_0050a25d_objg00967c68::fn_00509f99(tView3D *view)
 {
-	tView3D *view = (tView3D *)aView;
+
 	if (!field_1068)
 		fn_00509ed1(view);
 	unsigned char depthTest = (unsigned char)((view->mGetCaps() >> 4) & 1);

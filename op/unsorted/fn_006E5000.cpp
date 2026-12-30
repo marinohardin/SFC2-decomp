@@ -89,11 +89,11 @@ public:
 	bool m_114;
 };
 
-void fn_00736af0(void* stream);
+
 
 // Keeps a download's results; the stored file's first character says whether there is a text.
-// MATCH-ONLY: the cast: 0x00736af0 is the library's fgetc, which another unit declares without its
-// result.
+
+
 // FUNCTION: STARFLEETOP 0x006e5350
 void fn_005d6967_object::fn_006e5350( fn_006e5350_object* download, int index )
 {
@@ -105,7 +105,7 @@ void fn_005d6967_object::fn_006e5350( fn_006e5350_object* download, int index )
 		FILE* file = fopen( m_a4[index].c_str(), "r" );
 		if( file )
 		{
-			int c = ( (int (*)( void* ))fn_00736af0 )( file );
+			int c = fgetc( file );
 			if( c == EOF )
 			{
 				(&m_90)[index] = false;
@@ -132,7 +132,7 @@ fn_006e5790_result fn_005d6967_object::fn_006e5790( int flag )
 		return fn_006e5790_result();
 
 	WONAPI::WriteBuffer buffer( 0 );
-	fn_00736af0( file );
+	fgetc( file );
 	while( !feof( file ) )
 	{
 		char data[1024];

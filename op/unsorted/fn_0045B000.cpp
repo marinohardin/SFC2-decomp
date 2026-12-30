@@ -27,7 +27,7 @@
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tObject_0096ed60.h"
-
+#include "unsorted/tState_Skirmish.h"
 class tMatchedMission;
 C_0060e11e *fn_0060e11e();
 int fn_0060e124();
@@ -53,53 +53,53 @@ extern const char g_0083b3ac[];
 short ArcTangent(float x, float y);
 tObject_0042496f *fn_00409793(tShipSpecs *specs, int param_2, int param_3, int param_4, int param_5);
 void *fn_0047f79f();
-void __stdcall fn_004828ad( tObject_0042496f *entity );
-void __fastcall fn_00522e6d(fn_0090bed4_Object *self, int, char param_1, int param_2);
+
+
 void __fastcall fn_00522e86(char *self);
 long __fastcall fn_005e8efa( void* self );
-void __stdcall fn_0045b6ec(int aID, tString *aName, char *aShipName, int aShipID, int a, int b);
 
-// MATCH-ONLY: three callees of 0x0045b26e are claimed as free functions, since they never read ecx
-// or take a dummy edx argument; the original calls each as a member, with the object in ecx and
-// the rest on the stack.
-typedef void (fn_005ee1f6_owner::*tRestoreShip)(tObject_0042496f *entity);
-static inline tRestoreShip RestoreShip(void (__stdcall *function)(tObject_0042496f *))
-{
-	union
-	{
-		void (__stdcall *function)(tObject_0042496f *);
-		tRestoreShip member;
-	} call;
-	call.function = function;
-	return call.member;
-}
 
-typedef void (fn_0090bed4_Object::*tMapShip)(int key, int id);
-static inline tMapShip MapShip(void (__fastcall *function)(fn_0090bed4_Object *, int, char, int))
-{
-	union
-	{
-		void (__fastcall *function)(fn_0090bed4_Object *, int, char, int);
-		tMapShip member;
-	} call;
-	call.function = function;
-	return call.member;
-}
 
-typedef void (fn_004587a5_Object::*tListShip)(int aID, tString *aName, char *aShipName, int aShipID, int a, int b);
-static inline tListShip ListShip(void (__stdcall *function)(int, tString *, char *, int, int, int))
-{
-	union
-	{
-		void (__stdcall *function)(int, tString *, char *, int, int, int);
-		tListShip member;
-	} call;
-	call.function = function;
-	return call.member;
-}
 
-// MATCH-ONLY: the same for 0x005e8efa, a getter that several classes share; only as a member call
-// does VC6 keep the entity manager's address in ebx from here on.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: 0x005e8efa, a getter that several classes share, is claimed as a free function; only as
+// a member call does VC6 keep the entity manager's address in ebx from here on.
 typedef long (tEntityMgr::*tGetPlayer)();
 static inline tGetPlayer GetPlayer(long (__fastcall *function)(void *))
 {
@@ -178,12 +178,12 @@ void fn_004587a5_Object::fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage )
 		}
 		else
 		{
-			fn_005ee1f6_owner *skirmish = (fn_005ee1f6_owner *)fn_0047f79f();
+			tState_Skirmish *skirmish = (tState_Skirmish *)fn_0047f79f();
 			if (skirmish)
 			{
 				tEntity *entity = g_008e1060.fn_004249c0(ship);
 				if (entity)
-					(skirmish->*RestoreShip(fn_004828ad))((tObject_0042496f *)entity);
+					skirmish->fn_004828ad((tObject_0042496f *)entity);
 			}
 		}
 		if (aMessage->field_0x44 != -1)
@@ -206,7 +206,7 @@ void fn_004587a5_Object::fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage )
 			tString name(aMessage->field_0x74);
 			int shipClass = ship->field_870;
 			int id = ship->fID;
-			(this->*ListShip(fn_0045b6ec))(id, &name, ship->field_87d, shipClass, (int)aMessage->field_0x74, ((fn_00419be0_owner *)ship)->fn_00419be0());
+			fn_0045b6ec(id, &name, ship->field_87d, shipClass, (int)aMessage->field_0x74, ((fn_00419be0_owner *)ship)->fn_00419be0());
 		}
 		tPoint3 direction = aMessage->field_0x10 - aMessage->field_0x4;
 		if (direction.mNormalize())
@@ -225,7 +225,7 @@ void fn_004587a5_Object::fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage )
 			if (g_0090b670.m00 != 2)
 			{
 				bool complete = gObject_0096ed60.fn_0052c6ac(aMessage->field_0x44, aMessage->field_0x48, id, aMessage->field_0x274);
-				(g_p0090bed4->*MapShip(fn_00522e6d))(aMessage->field_0x48, id);
+				g_p0090bed4->fn_00522e6d(aMessage->field_0x48, id);
 				if (complete)
 					fn_00522e86((char *)g_p0090bed4);
 			}
@@ -238,9 +238,9 @@ void fn_004587a5_Object::fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage )
 	}
 }
 
-// HYPOTHESIS: it never reads ecx, so it is written as a free function; 0x0045b26e passes its this.
+// It does not read this; 0x0045b26e calls it on itself.
 // FUNCTION: STARFLEETOP 0x0045b6ec
-void __stdcall fn_0045b6ec(int aID, tString *aName, char *aShipName, int aShipID, int a, int b)
+void fn_004587a5_Object::fn_0045b6ec(int aID, tString *aName, char *aShipName, int aShipID, int a, int b)
 {
 	int index = gObject_0092deb4->vfunction11(aID);
 	if (index < 0)

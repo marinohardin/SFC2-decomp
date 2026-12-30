@@ -1241,8 +1241,8 @@ void tSFCPlayer::vfunction70(char *param_1)
 inline bool tSFCPlayer::fn_004d0f61_inline(char *name, int ihull, int iclass)
 {
 	tListIterator_004cf9b3 end = View(m_61a8[ihull][iclass]).end();
-	tListIterator_004cf9b3 found;
-	View(m_61a8[ihull][iclass]).fn_00599af1(&found, name);
+	tListIterator_004cf9b3 found = View(m_61a8[ihull][iclass]).fn_00599af1(name);
+
 	return found.fpNode != end.fpNode;
 }
 

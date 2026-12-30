@@ -1,4 +1,4 @@
-#define tView3DExt_draw_list   // MATCH-ONLY: slot 96 under its own name (tView3DExt.h)
+
 #include "unsorted/tView3DExt.h"
 
 // A material (name from the SDK's symbol of mSubmitMaterials), 0x24 bytes.

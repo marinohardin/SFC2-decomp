@@ -251,8 +251,8 @@ extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
 extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
 
 // Starts COM and reads the network settings; on a failure it closes DirectPlay and returns 30.
-// HYPOTHESIS: the caught type is a guess from the call through slot 1. 0x006183a0 is called here as
-// a member (ecx holds this), but its definition is a free function; the two are to be merged.
+// HYPOTHESIS: the caught type is a guess from the call through slot 1.
+
 // FUNCTION: STARFLEETOP 0x00611770
 int fn_0060f950_Object::fn_00611770()
 {
@@ -527,10 +527,10 @@ private:
 
 // HYPOTHESIS: the kinds of connection are 0x006104d0's: 1 IP, 2 IPX, 3 modem, 4 serial, 6 DPSim. The
 // type of the handler is a guess from the call through slot 1; 0x006104d0 has the same handler.
+//
+//
+//
 // MATCH-ONLY: the kind is the map's key through fn_006111e0_key's conversion, as in 0x006111e0.
-// HYPOTHESIS: every instruction matches. The analysis records the padding before the jump table as a
-// function of its own (0x0061236d), so the padding and the table's six entries count as extra here
-// and are not compared.
 // FUNCTION: STARFLEETOP 0x00611f90
 long fn_0060f950_Object::fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* address, int port )
 {

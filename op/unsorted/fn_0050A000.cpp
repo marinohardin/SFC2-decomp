@@ -36,5 +36,5 @@ void fn_0050a247()
 // FUNCTION: STARFLEETOP 0x0050a25d
 void fn_0050a25d( int *view )
 {
-	g_00967c68.fn_00509f99((int)view);
+	g_00967c68.fn_00509f99((tView3D *)view);
 }

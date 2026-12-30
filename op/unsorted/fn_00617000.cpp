@@ -19,7 +19,7 @@
 #include "unsorted/fn_00432c88_Object.h"
 #include "unsorted/tNetSessionBase.h"
 #include "unsorted/MapObject.h"	// eMapObjectType
-
+#include "unsorted/fn_0060f950_Object.h"
 void fn_006123b0( const char* pText );
 
 // HYPOTHESIS: the value kept in the map; 0x00614270 is its destructor.
@@ -344,12 +344,12 @@ struct fn_00617cd0_Record
 	long f4c;
 };
 
-// HYPOTHESIS: 0x00617960 and 0x00617bc0 do not use this either; they are taken to be members
-// because they sit beside the two that are.
+// HYPOTHESIS: 0x00617bc0 does not use this either; it is taken to be a member because it sits beside
+// the two that are.
 class fn_00617cd0_owner
 {
 public:
-	long fn_00617960( long hr );
+
 	void fn_00617bc0( const fn_00617cd0_Record* pRecord, tNetSessionBase** ppObject );
 	long fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pData, int size );
 	void fn_00617d50( long* pValue, int* pLeft, const void* pData );
@@ -360,7 +360,7 @@ public:
 // in the argument's stack slot, so such a code comes back unchanged only by that accident.
 // With a default that returns hr, the table lookups use another register.
 // FUNCTION: STARFLEETOP 0x00617960
-long fn_00617cd0_owner::fn_00617960( long hr )
+long fn_0060f950_Object::fn_00617960( long hr )
 {
 	long result;
 	switch ( hr )

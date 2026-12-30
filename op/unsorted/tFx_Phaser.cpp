@@ -116,14 +116,14 @@ void tFx_Phaser::fn_004ffe39(tView3D *view)
 	}
 }
 
-// HYPOTHESIS: 0x00500306 is a member too and calls the member above (ecx goes through it
-// untouched); this declaration stands for that member until 0x00500306 changes its symbol.
-void __stdcall fn_004ffe39( void *arg );
+// Passes its own ecx and argument on to the member above.
+
+
 
 // FUNCTION: STARFLEETOP 0x00500306
-void __stdcall fn_00500306( void *arg )
+void tFx_Phaser::fn_00500306( tView3D *view )
 {
-	fn_004ffe39( arg );
+	fn_004ffe39( view );
 }
 
 // FUNCTION: STARFLEETOP 0x00500312
@@ -136,10 +136,10 @@ void tFx_Phaser::vfunction2(void *a)
 		unsigned char blend = view->mEnableGlobalBlend(1);
 		unsigned int shade = view->mSetShadeMode(3);
 		unsigned int cull = view->mSetCullMode(0);
-		// MATCH-ONLY: the original loads this into ecx for the call to 0x00500306, which ignores it.
-		union { void (__stdcall *plain)(void *); void (tFx_Phaser::*member)(void *); } draw;
-		draw.plain = fn_00500306;
-		(this->*draw.member)(view);
+		fn_00500306(view);
+
+
+
 		view->mEnableGlobalBlend(blend);
 		view->mSetCullMode(cull);
 		view->mSetShadeMode(shade);

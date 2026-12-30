@@ -57,14 +57,14 @@ public:
 	char pad00[0xf0];
 };
 
-// HYPOTHESIS: the 0x88-byte object built at the call site; the symbol table calls its constructor
-// (0x00586842) unnamed in the symbol table (fn_00586842), which
-// does not fit a one-argument constructor. Real name and header unknown.
-class tMemberCallback_fn_00586842 {
-public:
-	tMemberCallback_fn_00586842( void* a );
-	char pad00[0x88];
-};
+// The 0x88-byte object of 0x0058e0cf is nAsyncShipProcedures::tAssignShip.
+#include "unsorted/nAsyncShipProcedures__tAssignShip.h"
+
+
+
+
+
+
 
 // The 0x68-byte object of 0x0058e136 is nAsyncShipProcedures::tScrapShips.
 #include "unsorted/nAsyncShipProcedures__tScrapShips.h"
@@ -102,10 +102,10 @@ void fn_0058e001_owner::fn_0058e068( tMemberCallback_tUpdateStores** out )
 }
 
 // FUNCTION: STARFLEETOP 0x0058e0cf
-void fn_0058e001_owner::fn_0058e0cf( tMemberCallback_fn_00586842** out )
+void fn_0058e001_owner::fn_0058e0cf( nAsyncShipProcedures::tAssignShip** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new tMemberCallback_fn_00586842( this );
+	*out = new nAsyncShipProcedures::tAssignShip( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058e136

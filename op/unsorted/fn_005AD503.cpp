@@ -22,7 +22,7 @@ public:
 	virtual void vfunction5();
 	virtual void vfunction6();
 	virtual void vfunction7();
-	virtual int32 vfunction8( int32 param_1 );
+	virtual const nSwitch::tUniqueName& vfunction8();
 	// HYPOTHESIS: the address the census request goes to (0x005adb6d).
 	virtual tSmartPtr<nSwitch::tAddress> vfunction9();
 };
@@ -248,7 +248,7 @@ void nAsyncMapProcedures::tInitialize::fn_005adbfe( const nDataStore::tBuffer* b
 void tInitialize::vfunction5()
 {
 	tNotifierAgent agent;
-	agent.fn_005cc09f( fpMyRelay->vfunction8( 8 ) );
+	agent.fn_005cc09f( fpMyRelay->vfunction8(), 8 );
 	field_44->fn_005b76c9();
 }
 

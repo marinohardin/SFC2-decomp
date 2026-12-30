@@ -292,9 +292,9 @@ void tCharacterCtlrS::fn_005995c8( fn_0057a96e_info info )
 		case 0:
 			{
 				tVectorWrapper::iPtr addresses = ( (tVectorWrapper&)field_304 ).Lock();
-				fn_00599c87_tree::iterator it;
-				( (tObject_004cf9b3*)( (fn_005995c8_pointer&)addresses ).operator->() )->fn_00599af1(
-					(tListIterator_004cf9b3*)&it, (char* const&)tConstSmartPtr< nSwitch::tAddress >( address ) );
+				tListIterator_004cf9b3 found = ( (tObject_004cf9b3*)( (fn_005995c8_pointer&)addresses ).operator->() )->fn_00599af1(
+					(char* const&)tConstSmartPtr< nSwitch::tAddress >( address ) );
+				fn_00599c87_tree::iterator& it = (fn_00599c87_tree::iterator&)found;
 				if( it != ( (fn_005995c8_pointer&)addresses )->end() )
 				{
 					if( ( (fn_00717300_owner*)address )->fn_00717300() != 0 )
@@ -311,9 +311,9 @@ void tCharacterCtlrS::fn_005995c8( fn_0057a96e_info info )
 		case 1:
 			{
 				tVectorWrapper::iPtr addresses = ( (tVectorWrapper&)field_304 ).Lock();
-				fn_00599c87_tree::iterator it;
-				( (tObject_004cf9b3*)( (fn_005995c8_pointer&)addresses ).operator->() )->fn_00599af1(
-					(tListIterator_004cf9b3*)&it, (char* const&)tConstSmartPtr< nSwitch::tAddress >( address ) );
+				tListIterator_004cf9b3 found = ( (tObject_004cf9b3*)( (fn_005995c8_pointer&)addresses ).operator->() )->fn_00599af1(
+					(char* const&)tConstSmartPtr< nSwitch::tAddress >( address ) );
+				fn_00599c87_tree::iterator& it = (fn_00599c87_tree::iterator&)found;
 				if( it != ( (fn_005995c8_pointer&)addresses )->end() )
 				{
 					field_198->fn_0059b389( it._Ptr->_Value.m04.m04 );
@@ -404,14 +404,14 @@ void fn_00599c87_tree::fn_00599add()
 }
 
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
-// HYPOTHESIS: the original most likely returns the iterator by value: it reads the node before the
-// result pointer, this form reads them the other way round. The callers' signature is kept.
+// It returns the iterator by value: at 0x00599b1e it reads the node before the result pointer.
+
 // FUNCTION: STARFLEETOP 0x00599af1
-void tObject_004cf9b3::fn_00599af1( tListIterator_004cf9b3 *result, char *const &key )
+tListIterator_004cf9b3 tObject_004cf9b3::fn_00599af1( char *const &key )
 {
 	tListIterator_004cf9b3 p;
 	p.fpNode = (tListNode_004cf9b3*)((fn_004d2143_tree*)this)->fn_004d2143( *(const unsigned long*)&key );
-	*result = (p.fpNode == end().fpNode || key < p.fpNode->fpValue) ? end() : p;
+	return (p.fpNode == end().fpNode || key < p.fpNode->fpValue) ? end() : p;
 }
 
 // HYPOTHESIS: the iterator's increment, the library's _Inc.
