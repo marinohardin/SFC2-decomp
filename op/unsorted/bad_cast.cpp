@@ -3,15 +3,15 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "exception.h"
+#include "bad_cast.h"
 
-// The C runtime's class.
-class bad_cast : public exception
-{
-public:
-	bad_cast(const char* const& what);
-	bad_cast(const bad_cast& that);
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00737c89
 bad_cast::bad_cast(const char* const& what) : exception(what)

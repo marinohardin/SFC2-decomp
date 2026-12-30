@@ -3,21 +3,21 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "bad_typeid.h"
-
-// The C runtime's class.
+#include "__non_rtti_object.h"
 
 
 
 
 
 
-class __non_rtti_object : public bad_typeid
-{
-public:
-	__non_rtti_object(const char* what);
-	__non_rtti_object(const __non_rtti_object& that);
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00737a25
 __non_rtti_object::__non_rtti_object(const char* what) : bad_typeid(what)
