@@ -809,6 +809,9 @@ private:
 	// --- the buffer ----------------------------------------------------------------------------
 	// A new buffer of at least _N characters (rounded up to _MIN_SIZE); the old contents, all of
 	// _Len, move into it.
+#ifdef XSTRING_OUT_OF_LINE_COPY_BUFFER
+	void _Copy( size_type _N );
+#else
 	void _Copy( size_type _N )
 	{
 		size_type _Ns = _N | _MIN_SIZE;
@@ -830,6 +833,7 @@ private:
 		_Res = _Ns;
 		_Eos( _Olen );
 	}
+#endif
 	void _Eos( size_type _N )
 	{
 		_Tr::assign( _Ptr[_Len = _N], _E( 0 ) );
