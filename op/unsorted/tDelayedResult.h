@@ -4,10 +4,11 @@
 #if !defined( tDelayedResult_h )
 #define tDelayedResult_h
 
-#ifdef DELAYED_RESULT_MEMBERS
-#include <vector>
 #include "Common/SmartPtr.h"
 #include "Common/Thread/ThreadEvent.h"
+
+#ifdef DELAYED_RESULT_MEMBERS
+#include <vector>
 
 // MATCH-ONLY: the string's destructor as the original expands it, a call of _Tidy (0x005da20a). A string
 // that the unit destroys itself would bring a copy of ~basic_string (0x005f762d) for the unwind code. The
@@ -63,13 +64,10 @@ private:
 #endif
 
 // HYPOTHESIS: the layout, from the constructor that 0x00720540 expands (0x28 bytes).
-// MATCH-ONLY: a unit that makes one defines DELAYED_RESULT_MEMBERS first; the other calls the
-// destructor (0x007224e0) directly, for which it must not be virtual.
+// MATCH-ONLY: a unit that makes one defines DELAYED_RESULT_MEMBERS first; the one that defines the
+// destructor (0x007224e0) sees the result by its own type, which it destroys.
 template< class tType >
-class tDelayedResult
-#ifdef DELAYED_RESULT_MEMBERS
-	: public tRefCount
-#endif
+class tDelayedResult : public tRefCount
 {
 public:
 #ifdef DELAYED_RESULT_MEMBERS
@@ -89,9 +87,12 @@ public:
 	std::vector< int16u > field_14;
 	int32 field_24;
 #else
-	~tDelayedResult();
+	virtual ~tDelayedResult();
+
+	tThreadEvent field_08;
+	tType field_14;
+	int32 field_24;
 #endif
-	tDelayedResult* scalar_deleting_destructor( unsigned char flags );
 };
 
 #endif

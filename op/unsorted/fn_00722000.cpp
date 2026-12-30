@@ -218,8 +218,8 @@ template<> tSmartPtr<tRefCount>* copy_backward( tSmartPtr<tRefCount>* _F, tSmart
 }
 }
 
-// HYPOTHESIS: only what the deleting destructor needs; the destructor (0x007224e0) is declared
-// without virtual so that the call here is direct.
+
+
 #include "unsorted/tDelayedResult.h"
 
 
@@ -228,16 +228,16 @@ template<> tSmartPtr<tRefCount>* copy_backward( tSmartPtr<tRefCount>* _F, tSmart
 
 
 
-// MATCH-ONLY: the scalar deleting destructor is written out as a member.
 // FUNCTION: STARFLEETOP 0x007224c0
+// FUNCTION: STARFLEETOP 0x007224e0
 template<>
-tDelayedResult<std::string>* tDelayedResult<std::string>::scalar_deleting_destructor( unsigned char flags )
+tDelayedResult<std::string>::~tDelayedResult()
 {
-	this->~tDelayedResult();
-	if( flags & 1 )
-		::operator delete( this );
-	return this;
 }
+
+
+
+
 
 // MATCH-ONLY: declared before the instantiations below use them; defined at 0x00722740 and
 // 0x00722790.

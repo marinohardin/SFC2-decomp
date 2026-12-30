@@ -738,3 +738,5 @@ address	base symbol	new symbol
 # Members of the DirectPlay object: 0x006117d7 and 0x006117e8 load its this into ecx before both calls of 0x006183a0, which returns the number as an int; 0x00617960's callers load their own this (0x00610851, 0x006109d8, 0x00610b5a, 0x00610fd1), and 0x00610fbf calls 0x00617cd0 on the same object.
 0x006183a0	?fn_006183a0@@YGIPBD0@Z	?fn_006183a0@fn_0060f950_Object@@QAEHPBD0@Z
 0x00617960	?fn_00617960@fn_00617cd0_owner@@QAEJJ@Z	?fn_00617960@fn_0060f950_Object@@QAEJJ@Z
+# The compiler's deleting destructor: 0x007224c0 is slot 0 of vftable 0x007bb8c4, which the executable's type information names tDelayedResult<std::string>; it calls 0x007224e0, which stores that vftable and ends in ~tRefCount (0x00702d80), so the destructor is virtual.
+0x007224c0	?scalar_deleting_destructor@?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@QAEPAV1@E@Z	??_G?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEPAXI@Z
