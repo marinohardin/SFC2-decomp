@@ -68,7 +68,11 @@ extern fn_0042eb52_Polygon g_00932820[137];
 // the index; other orders of the first five stores; the normal through a reference or a copy. Those
 // that take &g_00932820[i] also end the loop on the polygon, where the original ends it on
 // g_0092f904, so the pointer stepped once a round is right. Leaving out the store to field_04 or
-// field_14 gives start + 8. Only a step the compiler cannot see as constant gave the start itself.
+// field_14 gives start + 8. Only a step the compiler cannot see as constant gave the start itself:
+// polygon += j / 3 does, and folds to the same add, but then &field_08 takes ebx and j goes to the
+// stack (53%). Also without effect: 40 orders of the five stores, some 20 loop forms and constant
+// steps, inline setters. Reaching the fields from field_04 on through pointers to a part of the
+// polygon moves the register to start + 8, 0xc or 0x18, in 384 combinations never to the start.
 // FUNCTION: STARFLEETOP 0x004ef881
 void fn_004ef881()
 {

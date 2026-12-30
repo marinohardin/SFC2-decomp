@@ -649,9 +649,6 @@ bool tPlasmaLauncher::vfunction134()
     return field_38 <= field_3c && vfunction106() > 0 && vfunction64();
 }
 
-// HYPOTHESIS: case 3 goes to case 4's two calls, as slot 142 does with its values. The original loads
-// the vftable before the jump the two cases share, this build after it; everything else is the same.
-// With the calls written out in both cases the load is right, but the shared code follows case 4.
 // FUNCTION: STARFLEETOP 0x004e82f0
 void tPlasmaLauncher::vfunction124(int param_1)
 {
@@ -676,21 +673,21 @@ void tPlasmaLauncher::vfunction124(int param_1)
             vfunction71(param_1 * 4.0f);
         break;
     case 2:
-        if (field_fc)
-            vfunction71(param_1 * 2.5f);
-        else
+        if (!field_fc)
             vfunction71(param_1);
+        else
+            vfunction71(param_1 * 2.5f);
         break;
     case 3:
         if (fWeaponType == 3)
-            goto L_zero;
-        goto L_one;
-    case 4:
-        if (fWeaponType == 4)
-        L_zero:
             vfunction71(0.0f);
         else
-        L_one:
+            vfunction71(param_1);
+        break;
+    case 4:
+        if (fWeaponType == 4)
+            vfunction71(0.0f);
+        else
             vfunction71(param_1);
         break;
     case 7:
