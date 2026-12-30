@@ -58,6 +58,9 @@ void fn_007364c0( char* dst, const char* src );
 extern int g_00c802c4;
 extern int g_00c802c8;
 extern unsigned int g_00c7ffec;
+extern int g_00c802cc;
+extern char g_0090e434[];
+unsigned int fn_0073eddf( const char* text, unsigned int limit );
 
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
@@ -471,6 +474,104 @@ int fn_0074b7b1( unsigned long locale, unsigned long kind, char* out, int count,
 			return WideCharToMultiByte( page, WC_COMPOSITECHECK | WC_SEPCHARS, text, -1, out, count, 0, 0 );
 	}
 	return 0;
+}
+
+// Compares two ANSI strings by a locale's rules, through wide copies where the wide API works.
+// g_00c802cc remembers which one does: 1 wide, 2 ANSI. Returns 1 less, 2 equal, 3 greater, 0 failed.
+// HYPOTHESIS: every byte agrees; only the name of the stack probe 0x007363f0 differs: _alloca calls
+// it as __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
+// FUNCTION: STARFLEETOP 0x0074b8cf
+int fn_0074b8cf( unsigned long locale, unsigned long flags, const char* first, int firstCount, const char* second, int secondCount, int page )
+{
+	if ( g_00c802cc == 0 )
+	{
+		if ( CompareStringW( 0, 0, L"", 1, L"", 1 ) != 0 )
+			g_00c802cc = 1;
+		else if ( CompareStringA( 0, 0, g_0090e434, 1, g_0090e434, 1 ) != 0 )
+			g_00c802cc = 2;
+		else
+			return 0;
+	}
+	if ( firstCount > 0 )
+		firstCount = fn_0073eddf( first, firstCount );
+	if ( secondCount > 0 )
+		secondCount = fn_0073eddf( second, secondCount );
+	if ( g_00c802cc == 2 )
+		return CompareStringA( locale, flags, first, firstCount, second, secondCount );
+	if ( g_00c802cc == 1 )
+	{
+		// MATCH-ONLY: the names and the order of the locals decide the order of their stack slots.
+		int size1;
+		int size2;
+		wchar_t* copy1;
+		wchar_t* copy2;
+		if ( page == 0 )
+			page = g_00c7ffec;
+		if ( firstCount == 0 || secondCount == 0 )
+		{
+			unsigned char* range;
+			CPINFO info;
+			if ( firstCount == secondCount )
+				return 2;
+			if ( secondCount > 1 )
+				return 1;
+			if ( firstCount > 1 )
+				return 3;
+			if ( !GetCPInfo( page, &info ) )
+				return 0;
+			if ( firstCount > 0 )
+			{
+				if ( info.MaxCharSize < 2 )
+					return 3;
+				for ( range = info.LeadByte; range[0] && range[1]; range += 2 )
+					if ( *(unsigned char*)first >= range[0] && *(unsigned char*)first <= range[1] )
+						return 2;
+				return 3;
+			}
+			if ( secondCount > 0 )
+			{
+				if ( info.MaxCharSize < 2 )
+					return 1;
+				for ( range = info.LeadByte; range[0] && range[1]; range += 2 )
+					if ( *(unsigned char*)second >= range[0] && *(unsigned char*)second <= range[1] )
+						return 2;
+				return 1;
+			}
+		}
+		size1 = MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, first, firstCount, 0, 0 );
+		if ( size1 == 0 )
+			return 0;
+		__try
+		{
+			copy1 = (wchar_t*)_alloca( size1 * sizeof( wchar_t ) );
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			copy1 = 0;
+		}
+		if ( copy1 == 0 )
+			return 0;
+		if ( MultiByteToWideChar( page, MB_PRECOMPOSED, first, firstCount, copy1, size1 ) == 0 )
+			return 0;
+		size2 = MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, second, secondCount, 0, 0 );
+		if ( size2 == 0 )
+			return 0;
+		__try
+		{
+			copy2 = (wchar_t*)_alloca( size2 * sizeof( wchar_t ) );
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			copy2 = 0;
+		}
+		if ( copy2 == 0 )
+			return 0;
+		if ( MultiByteToWideChar( page, MB_PRECOMPOSED, second, secondCount, copy2, size2 ) == 0 )
+			return 0;
+		return CompareStringW( locale, flags, copy1, size1, copy2, size2 );
+	}
+	else
+		return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0074bb4c
