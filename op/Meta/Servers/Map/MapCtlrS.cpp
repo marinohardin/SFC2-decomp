@@ -3,7 +3,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/tMetaMapHex.h"
-
+#define FN_005AAE14_VECTOR_COPY	// MATCH-ONLY: declares the copy constructor defined below
 #include "Meta/Servers/Map/MapCtlrS.h"
 // The classes are in Meta/Servers/Map/MapCtlrS.h; empty lines keep the line numbers.
 #include "unsorted/fn_00572ac3_vector.h"	// the shared copies of two library members
@@ -342,6 +342,23 @@ inline void tOptex::Leave() throw()
 			}
 		}
 	}
+}
+
+// MATCH-ONLY: the vector's copy constructor (0x005bbe42) is claimed on the library's vector, in
+// unsorted/fn_005BB000.cpp; this calls it by that name.
+typedef std::vector< fn_005bc938_elem > fn_005bbe42_vector;
+template<> fn_005bbe42_vector::vector( const std::vector< fn_005bc938_elem >& x );
+
+inline fn_005aae14_vector::fn_005aae14_vector( const fn_005aae14_vector& other )
+{
+	( (fn_005bbe42_vector*)this )->fn_005bbe42_vector::vector( (const fn_005bbe42_vector&)other );
+}
+
+// FUNCTION: STARFLEETOP 0x005b9727
+fn_005aae14_vector tMapCtlrS::fn_005b9727()
+{
+	tOptex::tGuard guard( &m_18 );
+	return m_c0;
 }
 
 // Lists, for each race with a base, the distance from the location to its nearest base, and gives each

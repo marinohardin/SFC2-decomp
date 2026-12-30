@@ -21,6 +21,9 @@ struct fn_005aae14_vector
 {
 	fn_005aae14_vector( const fn_005aae14_allocator& al = fn_005aae14_allocator() )
 		: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 ) {}
+#if defined( FN_005AAE14_VECTOR_COPY )	// MATCH-ONLY: for the one unit that copies it (0x005b9727)
+	fn_005aae14_vector( const fn_005aae14_vector& other );
+#endif
 	~fn_005aae14_vector();
 	// HYPOTHESIS: the vector's assignment (0x005aafca passes it a returned vector); not recovered.
 	fn_005aae14_vector& fn_005ab2e7( const fn_005aae14_vector& other );
