@@ -305,6 +305,43 @@ template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get
 	return (first);
 }
 
+// FUNCTION: STARFLEETOP 0x00754d47
+template<> inline fn_007547af_Iter std::time_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
+	std::ios_base&, const tm* time, char specifier, char modifier) const
+{
+	char format[] = "!%x\0";
+	std::string text;
+	size_t count;
+	if (modifier == '\0')
+		format[2] = specifier;
+	else
+		format[2] = modifier, format[3] = specifier;
+	for (size_t size = 16; ; size *= 2)
+	{
+		text.append(size, '\0');
+		if (0 < (count = _Strftime(text.begin(), text.size(), format, time, _Tnames._Getptr())))
+			break;
+	}
+	for (const char* next = text.begin(); 0 < --count; )
+	{
+		char ch = *++next;
+		*out++ = ch;
+	}
+	return (out);
+}
+
+// MATCH-ONLY: emit only do_put at 0x00754d47.
+struct fn_emit_00754d47 : std::time_put<char, fn_007547af_Iter>
+{
+	fn_007547af_Iter emit(fn_007547af_Iter out, std::ios_base& stream, const tm* time) const;
+};
+
+fn_007547af_Iter fn_emit_00754d47::emit(fn_007547af_Iter out, std::ios_base& stream, const tm* time) const
+{
+	typedef std::time_put<char, fn_007547af_Iter> tFacet;
+	return this->tFacet::do_put(out, stream, time, 'x', '\0');
+}
+
 // HYPOTHESIS: 0x00754100 installs the messages<char> table at 0x007bd930.
 // FUNCTION: STARFLEETOP 0x00754e43
 template<> inline std::messages<char>::~messages()

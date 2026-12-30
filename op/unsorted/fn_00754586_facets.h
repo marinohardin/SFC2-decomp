@@ -61,5 +61,7 @@ template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_pu
 	bool, std::ios_base&, char, long double) const;
 template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter,
 	bool, std::ios_base&, char, const std::string&) const;
+template<> inline fn_007547af_Iter std::time_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter,
+	std::ios_base&, const tm*, char, char) const;
 
 #endif // fn_00754586_facets_h
