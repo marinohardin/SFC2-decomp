@@ -363,8 +363,8 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 #include "unsorted/fn_0053baaf.h"
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // Defined in unsorted/fn_005D913F.cpp.
 void fn_005d987d( tMetaMapHex* param_1, int param_2, float* param_3, int* param_4 );

@@ -1,6 +1,7 @@
+#define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: ReportHeader expands flush
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's members are called, never emitted here
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Log/LogStream.h"
-
 namespace nException
 {
 

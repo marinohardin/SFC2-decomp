@@ -1,6 +1,6 @@
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's members are called, never emitted here
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
-
 namespace nException
 {
 

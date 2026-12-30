@@ -7,7 +7,6 @@ function	offset	symbol	target	claimed
 0x0040499a	0x27	??0locale@std@@QAE@XZ	0x00404184	??0?$fn_00404184_LocaleT@D@@QAE@XZ
 0x00404b5e	0x6b	??0?$ctype@D@std@@QAE@PBF_NI@Z	0x00404cb2	??0fn_00404cb2_Ctype@@QAE@PBF_NI@Z
 0x00404b5e	0x78	?_Save@?$_Tidyfac@V?$ctype@D@std@@@std@@SAPAV?$ctype@D@2@PAV32@@Z	0x004066a3	?fn_004066a3@@YAPAVfn_00402b90_Obj@@PAV1@@Z
-0x00404e8a	0x2f	?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z	0x00404ece	?fn_00404ece@fn_00404ece_Streambuf@@QAEHE@Z
 0x00406419	0x44	?_Incref@facet@locale@std@@QAEXXZ	0x00402b90	?fn_00402b90@fn_00402b90_Obj@@QAEXXZ
 0x0040683e	0x1d	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z
 0x0040683e	0x2c	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z

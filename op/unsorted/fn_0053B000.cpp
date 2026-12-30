@@ -15,7 +15,7 @@
 
 #include <iostream>
 #include <vector>
-#include "unsorted/fn_0053baaf.h"
+
 #include "unsorted/fn_00402b73_Src.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
@@ -294,17 +294,17 @@ std::string tPoliticalTensionMatrix::fn_0053ba92( const tPoliticalTensionVector:
 	return fn_0053b4bf( tension, param_2 );
 }
 
+
+
 // std::ostream::operator<<(float), out of line, as the library header writes it.
-// Its getloc call reaches 0x00402b73, which is claimed under a stand-in name.
-// HYPOTHESIS: short of exact in the tail only: the analysis ends the function at the jump over its catch
-// funclet, so the rebuilt setstate and sentry destructor score as extra.
+// MATCH-ONLY: getloc and use_facet are called by the names 0x00402b73 and 0x0041a7d6 are claimed under.
 // FUNCTION: STARFLEETOP 0x0053baaf
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<(float _X)
 {
 	iostate _St = goodbit;
 	const sentry _Ok(*this);
 	if (_Ok)
-		{const _Nput& _Fac = std::use_facet(getloc(), (_Nput *)0, true);
+		{const _Nput& _Fac = fn_0041a7d6(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
 		_TRY_IO_BEGIN
 		if (_Fac.put(_Iter(rdbuf()), *this, fill(), (double)_X).failed())
 			_St |= badbit;

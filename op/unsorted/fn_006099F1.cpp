@@ -39,8 +39,8 @@ int __stdcall fn_004d269b( int a, int b, char c );
 long fn_004d3564( const char *psz1, const char *psz2, int n );
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // MATCH-ONLY: tMetaClientPanel with its slot 14 taking the message whole; the class declares the
 // same eight words one by one, and the original copies them as one object here.

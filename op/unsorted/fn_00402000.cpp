@@ -511,7 +511,7 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basi
 
 
 
-
+#include "unsorted/fn_00402b73_Src.h"
 
 // FUNCTION: STARFLEETOP 0x00402a26
 fn_00402a26_Istream& fn_00402a26_Istream::fn_00402a26(long& x)
@@ -519,7 +519,7 @@ fn_00402a26_Istream& fn_00402a26_Istream::fn_00402a26(long& x)
     iostate _St = goodbit;
     const bool _Ok = fn_00403eda(false);
     if (_Ok)
-        {const _Nget& _Fac = std::use_facet(getloc(), (_Nget *)0, true);
+        {const _Nget& _Fac = std::use_facet(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nget *)0, true);
         _TRY_IO_BEGIN
         _Fac.get(_Iter(rdbuf()), _Iter(0), *this, _St, x);
         _CATCH_IO_END}
@@ -569,7 +569,7 @@ fn_00402b22_Base* fn_00402b22_Inner::fn_00402b3a()
 }
 
 // The class is in unsorted/fn_00402b73_Src.h; empty lines keep the line numbers.
-#include "unsorted/fn_00402b73_Src.h"
+
 
 
 
@@ -602,30 +602,30 @@ void fn_00402b90_Obj::fn_00402b90()
 }
 // HYPOTHESIS: std::istream::getline(char *, streamsize, char) as the library header writes it; the
 // streambuf's sgetc, snextc and sbumpc are out-of-line instances at 0x00402cc1, 0x00402cdf and 0x00403ff1.
-// The analysis ends the function at the jump over its catch funclet.
-// HYPOTHESIS: layout of the library streambuf (vtable slot 4 is underflow; m1c/m2c are the get-area pointer cells)
-class fn_00402bb6_Streambuf
-{
-public:
-    virtual void fn_v0();
-    virtual void fn_v1();
-    virtual void fn_v2();
-    virtual void fn_v3();
-    virtual int fn_underflow();
-    char pad[0x18];
-    unsigned char** m1c;
-    char pad2[0xc];
-    int* m2c;
-    int fn_00402cc1();
-    int fn_00402cdf();
-    int fn_00403ff1();
-};
+
+// MATCH-ONLY: sgetc and snextc are on a stand-in class.
+#include "unsorted/fn_00402bb6_Streambuf.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_00402bb6_Istream.h"
 #include "unsorted/fn_00403ff1_Streambuf.h"
 
-// HYPOTHESIS: the 190 bytes the analysis gives this function match; the 77 after them are its tail,
-// listed as 0x00402c74, so they score as extra. Rebuilt, it ends where 0x00402cc1 begins.
+
+
 // FUNCTION: STARFLEETOP 0x00402bb6
 fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D)
 {
@@ -642,7 +642,7 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
                 break;}
             else if (_C == _M)
                 {++_Chcount;
-                ((fn_00403ff1_Streambuf*)rdbuf())->fn_00403ff1();
+                rdbuf()->sbumpc();
                 break;}
             else if (--_N <= 0)
                 {_St |= failbit;
@@ -665,7 +665,7 @@ int fn_00402bb6_Streambuf::fn_00402cc1()
 // FUNCTION: STARFLEETOP 0x00402cdf
 int fn_00402bb6_Streambuf::fn_00402cdf()
 {
-    return (fn_00403ff1() == -1 ? -1 : fn_00402cc1());
+    return (((std::streambuf*)this)->sbumpc() == -1 ? -1 : fn_00402cc1());
 }
 
 #include "unsorted/fn_00402cf9_Vec.h"

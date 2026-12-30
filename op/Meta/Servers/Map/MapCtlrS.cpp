@@ -93,8 +93,8 @@ void tMapCtlrS::fn_005b8e01( fn_005430ad_owner& character )
 #include "unsorted/fn_005bc249_vector.h"
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // Finds the hex of the number with the highest planet or star base type.
 // HYPOTHESIS: the map's value is an integer word, as in 0x005b8e01.

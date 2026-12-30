@@ -19,7 +19,7 @@
 #include "Common/Thread/WaitForObject.h"
 #include "Common/Timer/HeartbeatTimer.h"
 #include "unsorted/fn_00571a58_owner.h"
-#include "unsorted/fn_00706890_Tree.h"
+
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
 #include "unsorted/nDatabase__tAccessViolationOnNonLockedObject.h"
@@ -132,7 +132,7 @@ public:
 	void	init()	{ _Init(); }
 };
 
-// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase goes by the name it is claimed under.
+// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator.
 class fn_00703b10_tree : public fn_007061d0_tree
 {
 public:
@@ -140,7 +140,7 @@ public:
 	{
 		for ( _Nodeptr next = root; next != _Nil; root = next )
 		{
-			( (fn_00706890_Tree *)this )->fn_00706890( (fn_00706890_Node *)_Right( next ) );
+			_Erase( _Right( next ) );
 			next = _Left( next );
 			std::_Destroy( &_Value( root ) );
 			_Freenode( root );
@@ -170,7 +170,7 @@ template<> inline fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			( (fn_007064b0_tree *)this )->erase( (fn_007064b0_tree::iterator&)_F++ );
+			erase( _F++ );
 		return ( _F );
 	}
 	( (fn_00703b10_tree *)this )->eraseNodes( _Root() );
@@ -348,7 +348,6 @@ tDatabase::tDatabase( tDatabaseStorage* storage )
 }
 
 // The destructors of the database's two maps are the compiler's own.
-// HYPOTHESIS: 0x00703b10 is exact but for two names: this map's _Erase and erase are claimed under others.
 // FUNCTION: STARFLEETOP 0x00703b10 ??1?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00703be0 ??1?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@std@@QAE@XZ

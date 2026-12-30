@@ -1,7 +1,7 @@
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's members are called, never emitted here
 #include "Switch/DataHandler.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/fn_0074d41f_Object.h"
-
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
 

@@ -342,9 +342,7 @@ nSwitch::tInterSwitchConnection::tInterSwitchConnection() :
 	fn_0071e2d0();
 }
 
-// HYPOTHESIS: every byte agrees; the differences are the names of two callees. 0x00702d80 is claimed
-// as ~tRefCount (unsorted/tRefCount.cpp), which the library matches name as another class's
-// destructor. 0x006dfe40 is the empty _Destroy that the vectors of plain values share; the buffers
+// HYPOTHESIS: every byte agrees; the difference is the name of a callee. 0x006dfe40 is the empty _Destroy that the vectors of plain values share; the buffers
 // call it for unsigned char, and the symbol table names it for other element types only.
 // FUNCTION: STARFLEETOP 0x0071db50
 nSwitch::tInterSwitchConnection::~tInterSwitchConnection()

@@ -9,8 +9,8 @@
 #include <map>
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // FUNCTION: STARFLEETOP 0x005e4789
 tMetaMapNormalHex::tMetaMapNormalHex()

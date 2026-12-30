@@ -57,9 +57,11 @@ std::_Winit::~_Winit()
 	}
 	if ( last )
 	{
-		std::wcout.flush();
-		std::wcerr.flush();
-		std::wclog.flush();
+		// MATCH-ONLY: flush (0x0074db3a) is one body for the two kinds of stream; the evidence has it as
+		// the narrow one's, which std::ios_base::Init's destructor uses.
+		( (std::ostream&)std::wcout ).flush();
+		( (std::ostream&)std::wcerr ).flush();
+		( (std::ostream&)std::wclog ).flush();
 	}
 }
 
