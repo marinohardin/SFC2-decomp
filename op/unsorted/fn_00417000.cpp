@@ -319,7 +319,7 @@ void tEntityShip::fn_00417ee8(int aKind, tID aTargetID, int aCount, tID aOtherID
 			tTransporterSystem *otherTransporters = ((tObject_0042496f_member *)other->field_ad4)->vfunction88();
 			if (targetTransporters)
 			{
-				targetTransporters->dc_AddHoldItems(aCount, 1);
+				targetTransporters->fn_00456d81(aCount, 1);
 				target->fn_004102d9(0x10000, aCount, fID, other->fID, 0);
 			}
 		}

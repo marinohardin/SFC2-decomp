@@ -24,7 +24,7 @@ void tTransporterSystem::fn_00456d49(int aID, int aCount)
 {
 	int difference = aCount - dc_HasHoldItem(aID);
 	if (difference > 0)
-		dc_AddHoldItems(aID, difference);
+		fn_00456d81(aID, difference);
 	else if (difference < 0)
 		dc_RemoveHoldItems(aID, -difference);
 }

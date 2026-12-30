@@ -150,7 +150,7 @@ void tTransporterSystem::fn_00456276()
 							tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)target->field_ad4 )->vfunction88();
 							if ( system && system->dc_RemoveHoldItems( field_c0, 1 ) )
 							{
-								dc_AddHoldItems( field_c0, 1 );
+								fn_00456d81( field_c0, 1 );
 								sent = true;
 							}
 						}
@@ -304,7 +304,7 @@ bool tTransporterSystem::fn_00456aa5( int id, tEntityShip *source, tEntityShip *
 				tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)source->field_ad4 )->vfunction88();
 				if ( system && dc_RemoveHoldItems( field_c0, 1 ) )
 				{
-					system->dc_AddHoldItems( field_c0, 1 );
+					system->fn_00456d81( field_c0, 1 );
 					result = true;
 					gNetControl.mQueueMsg( &msg, 0x24, destination, 250.0 );
 					fn_0045621a( 1 );
@@ -345,7 +345,7 @@ bool tTransporterSystem::fn_00456c50( int id, tEntityShip *source, tEntityShip *
 }
 
 // FUNCTION: STARFLEETOP 0x00456d81
-void tTransporterSystem::dc_AddHoldItems(int aID, int aCount)
+void tTransporterSystem::fn_00456d81(int aID, int aCount)
 {
 	bool found = false;
 	for (std::vector<tTransporterHoldItem>::iterator it = m_c4.begin(); it != m_c4.end(); it++) {
