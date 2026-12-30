@@ -1,10 +1,8 @@
 address	date	reason
-0x0040c3ba	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x0040f86c	2026-12-30	Not a function: the end of 0x0040f15a, where its catch handler at 0x0040f84b returns to and 0x0040f838 jumps to. Its claim was a stub, never exact, and is removed; the whole function scores higher.
 0x004bcd87	2026-12-24	Not a function: the function starts 10 bytes earlier, at 0x004bcd7d, with its exception-frame prolog. The claim moved there and is exact.
 0x004d0ab3	2026-12-24	Not a function: it is the second half of 0x004d0a97, which the analysis cut after its first call. The claim moved there.
 0x00504bff	2026-11-27	Its 11 bytes are the start of a 1,251-byte static initializer the analysis cut at its first call; a claim on them alone falls through into code that is not a function, so the claim is removed until the whole initializer is written.
-0x00568b2e	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x00627fa0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x0062c130	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x006cf310	2026-12-28	Its source was shaped to score 30.11% under a compiler the original did not use for this library; the Processor Pack compiler (toolchain/calibration/network_library.md) scores that source 15.10%. It was never exact.
