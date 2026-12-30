@@ -178,9 +178,10 @@ int fn_00734ee0(char *pool, char *start, unsigned long size, unsigned long *requ
 
 // HYPOTHESIS: resize a segment in place: shrink it and free the tail, commit more of its own
 // reservation, or join it with the free region that follows. Flag 0x100 clears the added bytes.
-// HYPOTHESIS: not exact: from 0x007346ee this source keeps a zero in edx for the test of the link,
-// the empty node and the test of 0x0088e7e4; the original loads each value and tests it. That makes
-// the rest two bytes shorter; everything before it agrees.
+// HYPOTHESIS: not exact: only the order of blocks from 0x00734706 differs. The original puts the
+// empty node, the trim and the return before the store of a found node and the test of 0x0088e7e4;
+// this source puts them after. With two stores of the empty node (if and else) the order is right,
+// but the compiler then keeps a zero in edx for them and for the tests of the link and 0x0088e7e4.
 // FUNCTION: STARFLEETOP 0x007344b0
 int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags)
 {
@@ -248,14 +249,23 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 		{
 			char *base = region;
 			char **link = (char **)(base + 4);
-			region = *(char **)(region + 4) ? 0 : region + span;
 			char *node;
-			if (region)
-				node = (*(unsigned long *)region & 1) ? 0 : *(char **)region;
-			else if (g_0088e7e4)
-				node = fn_00734a20(pool, base + span, *link, newSpan - span, 0);
+			if (!*(char **)(region + 4) && (region += span) != 0)
+			{
+				if (*(unsigned long *)region & 1)
+				{
+				none: // MATCH-ONLY: one shared store keeps the zero out of a register.
+					node = 0;
+					goto trim;
+				}
+				node = *(char **)region;
+			}
 			else
-				node = 0;
+			{
+				if (!g_0088e7e4)
+					goto none;
+				node = fn_00734a20(pool, base + span, *link, newSpan - span, 0);
+			}
 			char *extra;
 			if (node && *(unsigned long *)(node + 0xc) >= newSpan - span &&
 			    (extra = fn_00733ea0(pool, &node, size - span - 16, flags, 1)) != 0)
@@ -273,8 +283,12 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 					memset(extra, 0, 16);
 				result = 1;
 			}
-			else if (committed < *(unsigned long *)(base + 8))
-				fn_00734d70(pool, base, committed, 0);
+			else
+			{
+			trim:
+				if (committed < *(unsigned long *)(base + 8))
+					fn_00734d70(pool, base, committed, 0);
+			}
 		}
 	}
 	LeaveCriticalSection(&g_00c81980);
