@@ -276,6 +276,7 @@ void fn_0074b189( const char* format, const tm* time, char** out, unsigned int* 
 	}
 }
 
+// HYPOTHESIS: in mode 0 the original keeps the digit in bl and writes each zero as an immediate; ours keeps zero in ebx and spills the digit.
 // FUNCTION: STARFLEETOP 0x0074b458
 int fn_0074b458( int mode, unsigned long locale, unsigned long kind, void* out )
 {

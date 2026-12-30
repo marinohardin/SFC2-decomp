@@ -72,7 +72,11 @@ int fn_0074ce47( int ch, const _Ctypevec* table )
 	}
 
 	if ( !locale )
-		return ch >= 'A' && ch <= 'Z' ? ch + 32 : ch;
+	{
+		if ( ch >= 'A' && ch <= 'Z' )
+			ch += 'a' - 'A';
+		return ch;
+	}
 	if ( ch < 256 && !( g_0088eddc > 1 ? _isctype( ch, 1 ) : g_0088ebd0[ch] & 1 ) )
 		return ch;
 
@@ -95,9 +99,8 @@ int fn_0074ce47( int ch, const _Ctypevec* table )
 	int count = fn_0073ebbb( locale, LCMAP_LOWERCASE, src, length, (char*)dest, 3, page, 1 );
 	if ( !count )
 		return ch;
-	if ( count == 1 )
-		return dest[0];
-	return ( dest[1] << 8 ) | dest[0];
+	else
+		return count == 1 ? dest[0] : ( ( dest[1] << 8 ) | dest[0] );
 }
 
 // FUNCTION: STARFLEETOP 0x0074cf2f
