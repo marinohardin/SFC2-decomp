@@ -528,24 +528,35 @@ unsigned long fn_0073a7ea( void (__cdecl *entry)( void* ), unsigned int stackSiz
 {
 	unsigned long error = 0;
 	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
-	if ( data )
+	HANDLE thread;
+	if ( !data )
+		goto failed;
+	fn_0073c010( data );
+	data->field_48 = entry;
+	data->field_4c = arg;
+	data->field_04 = thread = CreateThread( 0, stackSize, fn_0073a861, data,
+		CREATE_SUSPENDED, &data->field_00 );
+	if ( !thread )
 	{
-		fn_0073c010( data );
-		data->field_48 = entry;
-		data->field_4c = arg;
-		HANDLE thread = CreateThread( 0, stackSize, fn_0073a861, data,
-			CREATE_SUSPENDED, &data->field_00 );
-		data->field_04 = thread;
-		if ( thread && ResumeThread( thread ) != (DWORD)-1 )
-			return (unsigned long)thread;
 		error = GetLastError();
+		goto failed;
 	}
+	if ( ResumeThread( thread ) == (DWORD)-1 )
+	{
+		error = GetLastError();
+		goto failed;
+	}
+	return (unsigned long)thread;
+
+failed:
 	::operator delete( data );
 	if ( error )
 		fn_007376e6( error );
 	return (unsigned long)-1;
 }
 
+// HYPOTHESIS: not exact because the analysis counts the __except filter and handler (from
+// 0x0073a8d5) apart and so ends the function there; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x0073a861
 DWORD __stdcall fn_0073a861( void* parameter )
 {
@@ -554,15 +565,14 @@ DWORD __stdcall fn_0073a861( void* parameter )
 	if ( g_0088e904 )
 		g_0088e904();
 
-	unsigned long code;
 	__try
 	{
 		((fn_0073c023_Data*)parameter)->field_48( ((fn_0073c023_Data*)parameter)->field_4c );
 		fn_0073a8f4();
 	}
-	__except ( ( code = GetExceptionCode(), fn_00745616( code, GetExceptionInformation() ) ) )
+	__except ( fn_00745616( GetExceptionCode(), GetExceptionInformation() ) )
 	{
-		fn_0073b683( code );
+		fn_0073b683( GetExceptionCode() );
 	}
 	return 0;
 }
@@ -797,6 +807,8 @@ unsigned long __cdecl _beginthreadex( void* security, unsigned int stackSize,
 	return 0;
 }
 
+// HYPOTHESIS: not exact because the analysis counts the __except filter and handler (from
+// 0x0073af3a) apart and so ends the function there; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x0073aebd
 DWORD __stdcall fn_0073aebd( void* parameter )
 {
