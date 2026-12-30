@@ -259,6 +259,20 @@ template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
 		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
 }
 
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here, as in
+// unsorted/fn_004055d4_do_get.h. The original's compiler had compiled it before _Getifld, so it knew
+// that _Tidy cannot throw and set no unwind state before the two string destructors of _Getifld.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x007507c1
 template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getifld( char* text,
 	fn_007507c1_Iter& first, fn_007507c1_Iter& last, std::ios_base::fmtflags flags,
