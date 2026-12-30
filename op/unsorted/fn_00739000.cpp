@@ -262,6 +262,80 @@ double __cdecl tan(double)
 }
 }
 
+extern char g_007bbec8[];
+extern char g_007bbeca[];
+extern char g_0088eb70[];
+
+// The runtime library's own assembly: the tangent of st0.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073937d
+void fn_0073937d()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		cmp word ptr [esp], 27Fh
+		je masked
+		fldcw word ptr [g_007bbec8]
+	masked:
+		fptan
+		fstsw ax
+		sahf
+		jp reduce
+		fstp st(0)
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 65h
+		_emit 4Dh
+		_emit 00h
+		_emit 00h
+		mov edx, 20h
+		lea ecx, [g_0088eb70]
+		jmp _math_exit
+	reduce:
+		fld tbyte ptr [g_007bbeca]
+		fxch st(1)
+	again:
+		fprem1
+		fstsw ax
+		sahf
+		jp again
+		fstp st(1)
+		fptan
+		fstp st(0)
+		jmp leaving
+	other:
+		call fn_0073e09c
+		jmp failed
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0Eh
+		_emit 4Dh
+		_emit 00h
+		_emit 00h
+		mov edx, 20h
+		lea ecx, [g_0088eb70]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 #include <stdlib.h>
 
 void fn_007395b4(char* first, char* second, unsigned int width);
@@ -398,7 +472,6 @@ double __cdecl fn_007395f4(double)
 }
 }
 
-extern char g_007bbec8[];
 extern char g_0088eb80[];
 
 // MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code,

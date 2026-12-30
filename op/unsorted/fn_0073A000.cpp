@@ -183,6 +183,91 @@ double __cdecl log10(double)
 }
 }
 
+extern int g_00c7fea4;
+extern char g_007bbec8[];
+extern char g_0088ebb0[];
+extern char g_0088f170[];
+extern char g_0088f51a[];
+void fn_0073e09c();
+extern "C" void _math_exit();
+extern "C" void _startOneArgErrorHandling();
+
+// The runtime library's own assembly: the base 10 logarithm of st0.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code.
+// HYPOTHESIS: the function ends with the ret at 0x0073a23b. The 13 bytes scored after it are four
+// of padding and the first nine of __allshr at 0x0073a240, which are left out.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a18d
+void fn_0073a18d()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		mov eax, dword ptr [esp + 0Ch]
+		cmp word ptr [esp], 27Fh
+		je masked
+		fldcw word ptr [g_007bbec8]
+	masked:
+		test eax, 7FF00000h
+		je tiny
+		test eax, 80000000h
+		jne invalid
+	compute:
+		fldlg2
+		fxch st(1)
+		fyl2x
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 47h
+		_emit 3Fh
+		_emit 00h
+		_emit 00h
+		lea ecx, [g_0088ebb0]
+		mov edx, 1Bh
+		jmp _math_exit
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		and eax, 80000000h
+		je leaving
+	invalid:
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+		jmp failed
+	other:
+		call fn_0073e09c
+		jmp failed
+	tiny:
+		test eax, 0FFFFFh
+		jne compute
+		cmp dword ptr [esp + 8], 0
+		jne compute
+		fstp st(0)
+		fld tbyte ptr [g_0088f51a]
+		mov eax, 2
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0E4h
+		_emit 3Eh
+		_emit 00h
+		_emit 00h
+		lea ecx, [g_0088ebb0]
+		mov edx, 1Bh
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
