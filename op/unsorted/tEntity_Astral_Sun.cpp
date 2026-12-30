@@ -68,6 +68,20 @@ void tEntity_Astral_Sun::fn_00410dc1(tPhysicalEntity *aEntity)
 	}
 }
 
+float fn_005050e2( float value );
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_008e0918_VALUE { \
+	{ fn_005050e2( 0.0f ), fn_005050e2( 255.0f ), fn_005050e2( 127.0f ), fn_005050e2( 128.0f ) }, \
+	{ fn_005050e2( 128.0f ), fn_005050e2( 255.0f ), fn_005050e2( 255.0f ), fn_005050e2( 128.0f ) }, \
+	{ fn_005050e2( 0.0f ), fn_005050e2( 127.0f ), fn_005050e2( 127.0f ), fn_005050e2( 0.0f ) }, \
+	{ fn_005050e2( 128.0f ), fn_005050e2( 127.0f ), fn_005050e2( 255.0f ), fn_005050e2( 0.0f ) } }
+// HYPOTHESIS: a set of texture coordinates (u, v, u, v) for each of the 4 frames in a texture, in
+// cells of 128 pixels, two to a row; one initializer stores them all.
+// FUNCTION: STARFLEETOP 0x00410fbb
+float g_008e0918[4][4] = g_008e0918_VALUE;
+
 #include "unsorted/fn_008cc620_object.h"
 
 // HYPOTHESIS: the Sun textures, loaded once by the call at 0x00411171.
@@ -95,7 +109,6 @@ void fn_004110ee()
 extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
 extern tMatrix gMatrix_0092f5b8;
 extern tMatrix gMatrix_008e08c8;
-extern float g_008e0918[4][4];	// HYPOTHESIS: a set of texture coordinates for each of the 4 frames in a texture
 extern const float g_00795f80;	// half the width of the sun
 
 // Draws the sun as a quad that faces the camera, with one of 16 frames held in four textures.
