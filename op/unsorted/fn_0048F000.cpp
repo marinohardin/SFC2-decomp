@@ -270,12 +270,8 @@ void tMultiplePanel::vfunction6()
 }
 
 // Replaces the panel of area 6 with the one for the given weapon or system. The weapons' kinds
-// are the ones their creators pass to slot 11 (vfunction12), an index into g_00841ddc.
-// HYPOTHESIS: the first 1004 bytes match; the rest is not compared, because the function list has
-// a row at 0x0048f7b6, a case of this switch, and stops the function at 0x0048fa75. Unproven
-// there: the end of the function and the switch's tables, so the kinds of the systems (0x36 to
-// 0x5a), those with no weapon creator (0x1b to 0x1e, 0x2a, 0x2b), and the kind that changes
-// nothing (the original's jump table has 24 entries, one more than there are panels).
+// are the ones their creators pass to slot 11 (vfunction12), an index into g_00841ddc. Kinds 0x1b
+// and 0x1c get no panel; a kind without a case, or no object at all, gets the empty one.
 // FUNCTION: STARFLEETOP 0x0048f689
 void fn_0048f689( fn_004a7639_Object *aObject )
 {
@@ -324,7 +320,6 @@ void fn_0048f689( fn_004a7639_Object *aObject )
 			g_00917088 = false;
 			break;
 		case 0x00:
-		case 0x01:
 			g_00917084 = new tPhotonPanel( (tBaseWeapon *)aObject );
 			g_00917088 = false;
 			break;
@@ -336,7 +331,6 @@ void fn_0048f689( fn_004a7639_Object *aObject )
 		case 0x04:
 		case 0x05:
 		case 0x06:
-		case 0x07:
 			g_00917084 = new tDisruptorPanel( (tBaseWeapon *)aObject );
 			g_00917088 = false;
 			break;
@@ -362,6 +356,7 @@ void fn_0048f689( fn_004a7639_Object *aObject )
 		case 0x27:
 		case 0x28:
 		case 0x29:
+		case 0x3f:
 			g_00917084 = new tMissilePanel( (tDroneRack *)aObject );
 			g_00917088 = false;
 			break;
@@ -378,19 +373,20 @@ void fn_0048f689( fn_004a7639_Object *aObject )
 			g_00917088 = false;
 			break;
 		case 0x09:
-		case 0x0a:
 			g_00917084 = new tFusionPanel( (tBaseWeapon *)aObject );
 			g_00917088 = false;
 			break;
 		case 0x0b:
-		case 0x0c:
 			g_00917084 = new tHellborePanel( (tBaseWeapon *)aObject );
 			g_00917088 = false;
 			break;
-		case 0x50:
+		case 0x3d:
+		case 0x59:
+		case 0x5a:
 			g_00917084 = new tSensorPanel( (tSensorGroupSystem *)aObject );
 			g_00917088 = false;
 			break;
+		case 0x36:
 		case 0x37:
 		case 0x38:
 		case 0x39:
@@ -405,19 +401,22 @@ void fn_0048f689( fn_004a7639_Object *aObject )
 			g_00917088 = true;
 			break;
 		}
-		case 0x5a:
+		case 0x1d:
+		case 0x40:
 			g_00917084 = new tShuttlePanel( (tShuttleBaySystem *)aObject );
 			g_00917088 = false;
 			break;
-		case 0x4c:
+		case 0x56:
+		case 0x58:
 			g_00917084 = new tTractorPanel( (tTractorSystem *)aObject );
 			g_00917088 = false;
 			break;
-		case 0x4f:
+		case 0x55:
 			g_00917084 = new tTransporterPanel( (tTransporterSystem *)aObject );
 			g_00917088 = false;
 			break;
-		case 0x36:
+		case 0x1b:
+		case 0x1c:
 			break;
 		default:
 			g_00917084 = new tEmptyPanelA6();
