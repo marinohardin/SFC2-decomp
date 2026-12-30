@@ -421,7 +421,7 @@ template<> std::_Mpunct<unsigned short>::_Mpunct(size_t refs, bool international
 {
 	_Init(std::_Locinfo());
 }
-
+template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> char std::ctype<unsigned short>::do_narrow(unsigned short, char) const;
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
@@ -433,7 +433,7 @@ template class std::time_get<unsigned short, std::istreambuf_iterator<unsigned s
 
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<unsigned short>;
-
+template<> int std::messages<unsigned short>::do_open(const std::string&, const std::locale&) const;
 // MATCH-ONLY: instantiate the wide constructor at 0x007537d6.
 template class std::messages<unsigned short>;
 

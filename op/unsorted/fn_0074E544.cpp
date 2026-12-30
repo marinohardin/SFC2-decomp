@@ -30,3 +30,38 @@ void fn_0074e55c()
 	static const std::bad_alloc g_00c80740("bad allocation");
 	throw g_00c80740;
 }
+
+#include <locale>
+#include <wchar.h>
+
+int fn_0074d2ae(unsigned short value);
+
+// HYPOTHESIS: deletes the one pointer an object holds at offset zero; the class is not
+// known and only unwind entries reach it.
+class fn_0074eb78_Holder
+{
+public:
+	void* m0;
+	void fn_0074eb78();
+};
+
+// FUNCTION: STARFLEETOP 0x0074eb78
+void fn_0074eb78_Holder::fn_0074eb78()
+{
+	operator delete(m0);
+}
+
+// FUNCTION: STARFLEETOP 0x0074ee9f
+template<> unsigned short std::ctype<unsigned short>::do_widen(char value) const
+{
+	return btowc(value);
+}
+
+// FUNCTION: STARFLEETOP 0x0074eedb
+template<> char std::ctype<unsigned short>::do_narrow(unsigned short value, char) const
+{
+	return (char)fn_0074d2ae(value);
+}
+
+// MATCH-ONLY: the table of virtual members emits the two specializations above.
+template class std::ctype<unsigned short>;
