@@ -9,7 +9,34 @@
 #include <string>
 #include <stdlib.h>
 
+#include "unsorted/fn_00402b22_Inner.h"
+#include "unsorted/fn_00402b90_Obj.h"
+#include "unsorted/fn_0040683e_Numpunct.h"
+
 void fn_004bd431();
+void fn_0074e55c();
+
+typedef std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > > fn_0074c811_NumGet;
+typedef std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > > fn_0074c811_NumPut;
+typedef std::codecvt<char, char, int> fn_0074c811_Codecvt;
+
+// The library's use_facet for each narrow facet, by the names they are claimed under. The one for
+// codecvt<char, char, int> is claimed as collate<char>'s.
+const std::ctype<char>& __cdecl fn_00404b5e( const std::locale&, const std::ctype<char>*, bool );
+namespace std
+{
+template<> const num_get<char, istreambuf_iterator<char, char_traits<char> > >& use_facet( const locale&, const num_get<char, istreambuf_iterator<char, char_traits<char> > >*, bool );
+}
+const fn_0074c811_NumPut& fn_0041a7d6( const std::locale&, const fn_0074c811_NumPut*, bool );
+const std::numpunct<char>& fn_004060d8( const std::locale&, const std::numpunct<char>*, bool );
+const std::collate<char>& fn_00406355( const std::locale&, const std::collate<char>*, bool );
+
+// MATCH-ONLY: always expanded, so that the constructor in 0x0074c811 calls the library's _Init by the
+// name it is claimed under (0x0040683e) and this unit emits no copy of its own.
+template<> inline void std::numpunct<char>::_Init( const std::_Locinfo& info )
+{
+	( (fn_0040683e_Numpunct*)this )->fn_0040683e( info );
+}
 
 // HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
 // no code names the object or its class.
@@ -39,6 +66,92 @@ public:
 std::string fn_0074c758_Owner::fn_0074c758() const
 {
 	return m30;
+}
+
+// FUNCTION: STARFLEETOP 0x0074c78e
+std::locale& std::locale::_Addfac( facet* newFacet, size_t id, size_t category )
+{
+	if ( _Ptr->_Refs > 1 )
+	{
+		( (fn_00402b22_Inner*)_Ptr )->fn_00402b3a();
+		_Ptr = new _Locimp( *_Ptr );
+	}
+	_Ptr->_Addfac( newFacet, id );
+	if ( category != 0 )
+		_Ptr->_Name = "*";
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0074c811
+std::locale::_Locimp* __cdecl std::locale::_Locimp::_Makeloc( const _Locinfo& info, category categories, _Locimp* result, const locale* source )
+{
+	std::_Lockit lock;
+	if ( categories & _M_CTYPE )
+	{
+		if ( source == 0 )
+			result->_Addfac( new std::ctype<char>( info ), std::ctype<char>::id );
+		else
+			result->_Addfac( (facet*)&fn_00404b5e( *source, 0, true ), std::ctype<char>::id );
+	}
+	if ( categories & _M_NUMERIC )
+	{
+		if ( source == 0 )
+			result->_Addfac( new fn_0074c811_NumGet( info ), fn_0074c811_NumGet::id );
+		else
+			result->_Addfac( (facet*)&std::use_facet( *source, (const fn_0074c811_NumGet*)0, true ), fn_0074c811_NumGet::id );
+	}
+	if ( categories & _M_NUMERIC )
+	{
+		if ( source == 0 )
+			result->_Addfac( new fn_0074c811_NumPut( info ), fn_0074c811_NumPut::id );
+		else
+			result->_Addfac( (facet*)&fn_0041a7d6( *source, 0, true ), fn_0074c811_NumPut::id );
+	}
+	if ( categories & _M_NUMERIC )
+	{
+		if ( source == 0 )
+			result->_Addfac( new std::numpunct<char>( info ), std::numpunct<char>::id );
+		else
+			result->_Addfac( (facet*)&fn_004060d8( *source, 0, true ), std::numpunct<char>::id );
+	}
+	if ( categories & _M_CTYPE )
+	{
+		if ( source == 0 )
+			result->_Addfac( new fn_0074c811_Codecvt( info ), fn_0074c811_Codecvt::id );
+		else
+			result->_Addfac( (facet*)&fn_00406355( *source, 0, true ), fn_0074c811_Codecvt::id );
+	}
+	_Makexloc( info, categories, result, source );
+	_Makewloc( info, categories, result, source );
+	result->_Cat |= categories;
+	result->_Name = ( (const fn_0074c758_Owner&)info ).fn_0074c758();
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ca85
+std::locale::_Locimp::_Locimp( const _Locimp& other )
+	: facet( 1 ), _Fv( 0 ), _Nfv( other._Nfv ), _Cat( other._Cat ), _Xpar( other._Xpar ), _Name( other._Name )
+{
+	std::_Lockit lock;
+	if ( &other == _Clocptr )
+		_Makeloc( _Locinfo(), all, this, 0 );
+	else
+	{
+		std::_Lockit copyLock;
+		if ( _Nfv > 0 )
+		{
+			if ( ( _Fv = (facet**)malloc( _Nfv * sizeof( facet* ) ) ) == 0 )
+				fn_0074e55c();
+			for ( size_t index = _Nfv; index > 0; )
+			{
+				--index;
+				facet* entry = other._Fv[index];
+				_Fv[index] = entry;
+				if ( entry != 0 )
+					( (fn_00402b90_Obj*)entry )->fn_00402b90();
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0074cc58

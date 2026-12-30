@@ -366,21 +366,21 @@ fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
 
 
 
-// HYPOTHESIS: the library's numpunct<char>::_Init instance, written on a stand-in class of
-// the facet's layout (vtable and reference count, then grouping, the two separators and the
-// two names).
-class fn_0040683e_Numpunct
-{
-public:
-    void fn_0040683e(const std::_Locinfo& _Lobj);
-    void* m_00;
-    size_t m_04;
-    const char* _Gr;
-    char _Dp;
-    char _Ks;
-    const char* _Nf;
-    const char* _Nt;
-};
+#include "unsorted/fn_0040683e_Numpunct.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040683e
 void fn_0040683e_Numpunct::fn_0040683e(const std::_Locinfo& _Lobj)
