@@ -173,6 +173,7 @@ template class std::messages<wchar_t>;
 struct fn_emit_00751568_Punct : std::_Mpunct<wchar_t>
 {
 	const pattern& emit() const { return do_neg_format(); }
+	const pattern& emit_pos() const { return do_pos_format(); }
 };
 
 // MATCH-ONLY: getloc and grouping are called by the names 0x00402b73 and 0x00755f64 are claimed
@@ -332,18 +333,19 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751568.
 template class std::money_get<wchar_t, fn_00751568_Iter>;
 
+// MATCH-ONLY: getloc, grouping and the two patterns are reached as in 0x00751568 above.
 // FUNCTION: STARFLEETOP 0x00751e16
 template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
 	fn_0075121e_Iter out, bool international, std::ios_base& stream, wchar_t fill, bool negative, std::wstring digits ) const
 {
 	const std::_Mpunct<wchar_t>* punct;
 	if ( international )
-		punct = &std::use_facet( stream.getloc(), (std::moneypunct<wchar_t, true>*)0, true );
+		punct = &std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (std::moneypunct<wchar_t, true>*)0, true );
 	else
-		punct = &std::use_facet( stream.getloc(), (std::moneypunct<wchar_t, false>*)0, true );
+		punct = &std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (std::moneypunct<wchar_t, false>*)0, true );
 
 	size_t fraction = punct->frac_digits();
-	const std::string grouping = punct->grouping();
+	const std::string grouping = ( (const std::numpunct<char>*)punct )->grouping();
 	if ( fraction < digits.size() && *grouping.c_str() > 0 )
 	{
 		wchar_t separator = punct->thousands_sep();
@@ -362,12 +364,12 @@ template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
 	std::wstring sign;
 	if ( negative )
 	{
-		format = punct->neg_format();
+		format = ((const fn_emit_00751568_Punct*)punct)->emit();
 		sign = punct->negative_sign();
 	}
 	else
 	{
-		format = punct->pos_format();
+		format = ((const fn_emit_00751568_Punct*)punct)->emit_pos();
 		sign = punct->positive_sign();
 	}
 	std::wstring currency;
@@ -420,7 +422,7 @@ template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
 			out = _Put( out, currency.begin(), currency.size() );
 			break;
 		case std::money_base::sign:
-			if ( sign.size() )
+			if ( 0 < sign.size() )
 				out = _Put( out, sign.begin(), 1 );
 			break;
 		case std::money_base::value:
