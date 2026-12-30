@@ -299,17 +299,20 @@ void fn_007401f5()
 	}
 }
 
+// MATCH-ONLY: the volatile accesses keep the original's stores and loads of each double. exponent is
+// also reached as ( &base )[1], the next argument on the stack: under one name for both, the compiler
+// joins a store and the load after it into one fst.
 // FUNCTION: STARFLEETOP 0x00740227
 int fn_00740227( double base, double exponent, double* result )
 {
-	volatile double magnitude = base < 0.0 ? -base : base;
 	int error = 0;
+	volatile double magnitude = base < 0.0 ? -base : *(volatile double*)&base;
 	if ( ( (unsigned long*)&exponent )[1] == 0x7ff00000 && !( (unsigned long*)&exponent )[0] )
 	{
 		if ( magnitude > 1.0 )
-			goto positive;
+			*result = g_0088f3d0;
 		else if ( magnitude < 1.0 )
-			goto zero;
+			*result = 0.0;
 		else
 		{
 			*result = g_0088f3d8;
@@ -319,9 +322,9 @@ int fn_00740227( double base, double exponent, double* result )
 	else if ( ( (unsigned long*)&exponent )[1] == 0xfff00000 && !( (unsigned long*)&exponent )[0] )
 	{
 		if ( magnitude > 1.0 )
-			goto zero;
+			*result = 0.0;
 		else if ( magnitude < 1.0 )
-			goto positive;
+			*result = g_0088f3d0;
 		else
 		{
 			*result = g_0088f3d8;
@@ -331,15 +334,9 @@ int fn_00740227( double base, double exponent, double* result )
 	else if ( ( (unsigned long*)&base )[1] == 0x7ff00000 && !( (unsigned long*)&base )[0] )
 	{
 		if ( exponent > 0.0 )
-		{
-positive:
 			*result = g_0088f3d0;
-		}
 		else if ( exponent < 0.0 )
-		{
-zero:
 			*result = 0.0;
-		}
 		else
 			*result = 1.0;
 	}
@@ -347,9 +344,15 @@ zero:
 	{
 		int parity = fn_00740357( exponent );
 		if ( exponent > 0.0 )
-			*result = parity == 1 ? -g_0088f3d0 : g_0088f3d0;
+		{
+			*(volatile double*)&exponent = parity == 1 ? -g_0088f3d0 : g_0088f3d0;
+			*result = ( (volatile double*)&base )[1];
+		}
 		else if ( exponent < 0.0 )
-			*result = parity == 1 ? g_0088f3f0 : 0.0;
+		{
+			( (volatile double*)&base )[1] = parity == 1 ? g_0088f3f0 : 0.0;
+			*result = *(volatile double*)&exponent;
+		}
 		else
 			*result = 1.0;
 	}

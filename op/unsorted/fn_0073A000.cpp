@@ -287,6 +287,8 @@ failed:
 	return 0;
 }
 
+// HYPOTHESIS: not exact because the analysis counts the __except handler (from 0x0073a39d) apart
+// and so ends the function at the filter's return; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x0073a2a0
 void fn_0073a2a0()
 {
