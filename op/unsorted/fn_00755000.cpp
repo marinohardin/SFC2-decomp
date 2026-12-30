@@ -12,7 +12,7 @@
 #include <ostream>
 #include <stdlib.h>
 #include <wchar.h>
-
+#include "unsorted/fn_00754586_facets.h"
 // fn_00756000.cpp defines the narrow money facets at 0x0075640d and 0x007564dc.
 namespace std
 {

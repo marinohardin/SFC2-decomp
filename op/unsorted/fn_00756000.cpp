@@ -16,7 +16,7 @@ fn_00402b90_Obj* fn_00756a45(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00756a93(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00756ae1(fn_00402b90_Obj* facet);
 #include <string.h>
-
+#include "unsorted/fn_00754586_facets.h"
 extern const char g_007bd82c[];
 extern const char g_007bd834[];
 

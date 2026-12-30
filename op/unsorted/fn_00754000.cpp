@@ -8,6 +8,42 @@
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/tFx_Base.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/fn_00402b90_Obj.h"
+#include "unsorted/fn_00402b22_Inner.h"
+#include "unsorted/fn_00754586_facets.h"
+
+extern fn_00402b90_Obj* g_00c807e0;
+extern fn_00402b90_Obj* g_00c807e4;
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753bfb.
+// FUNCTION: STARFLEETOP 0x00754045
+void fn_00754045()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807e0)->fn_00402b3a();
+	g_00c807e0 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753c49.
+// FUNCTION: STARFLEETOP 0x00754092
+void fn_00754092()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807e4)->fn_00402b3a();
+	g_00c807e4 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00754586
+template<> inline std::string std::messages<char>::do_get(catalog, int,
+	int message, const std::string& fallback) const
+{
+	if (message == 0)
+		return (_No);
+	else if (message == 1)
+		return (_Yes);
+	else
+		return (fallback);
+}
 
 // FUNCTION: STARFLEETOP 0x007549f5
 bool tFx_Base::vfunction6()
@@ -16,10 +52,57 @@ bool tFx_Base::vfunction6()
 	return *(bool*)&field_0d;
 }
 
+// FUNCTION: STARFLEETOP 0x00754a65
+template<> inline std::string std::_Mpunct<char>::do_negative_sign() const
+{
+	return (std::string(_Mns));
+}
+
 // FUNCTION: STARFLEETOP 0x00754a9b
 tID tEntityShip::fn_00754a9b()
 {
 	return fID;
+}
+
+// FUNCTION: STARFLEETOP 0x00754c65
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_weekday(fn_00754586_Iter first,
+	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
+{
+	int index = fn_0040619c(first, last, (size_t)0, _Days);
+	if (index < 0)
+		state |= std::ios_base::failbit;
+	else
+		time->tm_wday = index >> 1;
+	return (first);
+}
+
+// FUNCTION: STARFLEETOP 0x00754ca3
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_monthname(fn_00754586_Iter first,
+	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
+{
+	int index = fn_0040619c(first, last, (size_t)0, _Months);
+	if (index < 0)
+		state |= std::ios_base::failbit;
+	else
+		time->tm_mon = index >> 1;
+	return (first);
+}
+
+// FUNCTION: STARFLEETOP 0x00754ce1
+template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_year(fn_00754586_Iter first,
+	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
+{
+	int year;
+	state |= _Getint(first, last, 0, 2035, year);
+	if (state & std::ios_base::failbit)
+		;
+	else if (1900 <= year)
+		year -= 1900;
+	else if (2035 - 1900 < year)
+		state |= std::ios_base::failbit;
+	if (!(state & std::ios_base::failbit))
+		time->tm_year = year;
+	return (first);
 }
 
 // HYPOTHESIS: 0x00754100 installs the messages<char> table at 0x007bd930.
