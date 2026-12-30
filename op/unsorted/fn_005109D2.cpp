@@ -324,14 +324,14 @@ bool fn_00510a85_object::fn_00510ee6()
     return false;
 }
 
-// HYPOTHESIS: class of 0x00510f11; only the members this function touches are known.
-class fn_00510f11_object {
-public:
-    int fn_00510f11(int param_1, int param_2);
-    int pad00[4];
-    fn_00510f11_record* m10;
-    fn_00510f11_record* m14;
-};
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00510f11_object.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00510f11
 int fn_00510f11_object::fn_00510f11(int param_1, int param_2)
