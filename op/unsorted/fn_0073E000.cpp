@@ -10,6 +10,68 @@ int fn_00746a39(int fd);
 extern int g_00c7fee0;
 extern char* g_00c7ffc0[2];
 
+// The runtime library's own assembly: helpers of the x87 math routines.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e059
+void fn_0073e059()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 90h], 1
+		or cl, cl
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e063
+void fn_0073e063()
+{
+	__asm
+	{
+		or cl, cl
+		je done
+		fchs
+	done:
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e070
+void fn_0073e070()
+{
+	__asm
+	{
+		fld st(0)
+		frndint
+		fsubr st(1), st(0)
+		fxch st(1)
+		fchs
+		f2xm1
+		fld1
+		faddp st(1), st(0)
+		fscale
+		fstp st(1)
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e085
+void fn_0073e085( unsigned int control )
+{
+	__asm
+	{
+		mov edx, dword ptr [esp + 4]
+		and edx, 300h
+		or edx, 7fh
+		mov word ptr [esp + 6], dx
+		fldcw word ptr [esp + 6]
+		ret
+	}
+}
+
 // HYPOTHESIS: temporarily buffer terminal output on stdout and stderr.
 // 0x0073e2e0 removes the temporary buffer after the formatted write.
 // FUNCTION: STARFLEETOP 0x0073e253
