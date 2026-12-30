@@ -41,6 +41,8 @@
 #include "unsorted/tIndividualShipSystemList.h"
 #include "Tiger/tcrandsequence.h"
 #include "unsorted/fn_0041a7d6_use_facet.h"
+#include "unsorted/tHelmOfficerSystem.h"
+#include "unsorted/fn_0043bb8a_owner.h"
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
@@ -1339,6 +1341,173 @@ float tEntityShip::vfunction74()
 	default:
 		return 0.2f;
 	}
+}
+
+// HYPOTHESIS: a free ship's movement in the time given: the speed moves towards the one asked for, the
+// three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
+// with the pushes at 0x8d8 and 0x8e8 added.
+// FUNCTION: STARFLEETOP 0x00416e4f
+void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
+{
+	tPoint3 move(0.0f, 0.0f, 0.0f);
+	float turnRate = vfunction65();
+	float pitchRate = fn_inline_8b0();
+	float rollRate = fn_inline_8ac();
+	float factor = vfunction55();
+	if (factor == 0.0f)
+		factor = 1.0f;
+	float speed = field_8a4;
+	float maxSpeed = field_8a0 * (field_a8c * 100 + 1);
+	tHelmOfficerSystem *helm = field_ad4->vfunction79();
+	float step;
+	if (helm)
+	{
+		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
+		step = rate * param_2 * (field_a8c * 100 + 1) * 10.0;
+	}
+	else
+		step = field_8b4 * param_2 * (field_a8c * 100 + 1) * 10.0;
+
+	bool stopping = false;
+	if (helm && !field_a8c)
+	{
+		helm->fn_0043c108(param_2);
+		if (!helm->field_f8 || field_ad4->vfunction43())
+			stopping = true;
+	}
+	if (stopping)
+	{
+		if (field_a88 < 0.0f)
+			field_a88 = field_8b8;
+	}
+	else if (field_a88 > 0.0f)
+	{
+		field_8b8 = field_a88;
+		field_a88 = -1.0f;
+	}
+
+	float wanted = field_8b8 * (field_a8c * 100 + 1) * factor;
+	if (speed < maxSpeed && wanted > 0.0f && !stopping)
+	{
+		if (speed + 50.0f < maxSpeed)
+		{
+			if (factor > 1.0f)
+			{
+				step = (maxSpeed - speed + 50.0f) * 0.1f * 0.07692308f * step;
+				if (speed + 100.0f < maxSpeed)
+					step = (maxSpeed - speed + 100.0f) * 0.1f * 0.07692308f * step;
+			}
+			else
+				step = (maxSpeed - speed + 50.0f) * 0.1f * 0.07692308f * step;
+		}
+		speed += step;
+		if (speed > maxSpeed)
+			speed = maxSpeed;
+	}
+	else if (speed != maxSpeed || stopping)
+	{
+		speed -= step * field_940;
+		if (speed <= 0.0f)
+			field_940 = 4.0f;
+		if (speed < maxSpeed && !stopping)
+			speed = maxSpeed;
+		if (stopping)
+			field_8b8 = speed;
+	}
+	if (speed >= wanted)
+		speed = wanted;
+	if (speed < 0.0f)
+		speed = 0.0f;
+
+	tPoint3 push = field_8d8;
+	push.x *= param_2;
+	push.y *= param_2;
+	push.z *= param_2;
+	tPoint3 spin = field_8cc;
+	short oldPitch = field_0x92;
+	short oldHeading = (field_0x90 - field_92c) & kAngleMask;
+
+	float turn = turnRate * param_2 + field_a80;
+	short whole = (short)turn;
+	field_a80 = turn - whole;
+	short newHeading = oldHeading + whole;
+
+	turn = spin.z * param_2 + rollRate * param_2 + field_a84;
+	whole = (short)turn;
+	field_a84 = turn - whole;
+	short newRoll = (short)(field_0x94 + turn);
+
+	turn = spin.x * param_2 + pitchRate * param_2 + field_a7c;
+	whole = (short)turn;
+	field_a7c = turn - whole;
+	short newPitch = (short)(oldPitch + turn);
+
+	short pitch = newPitch & kAngleMask;
+	short heading = newHeading & kAngleMask;
+	short roll = newRoll & kAngleMask;
+
+	short target = vfunction66(0);
+	if (heading != target)
+	{
+		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, target) : fn_00415450(heading, oldHeading, target)))
+		{
+			heading = target;
+			field_a80 = 0.0f;
+		}
+	}
+	if (fField14)
+	{
+		short targetPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
+		if (pitch != targetPitch)
+		{
+			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, targetPitch) : fn_00415450(pitch, oldPitch, targetPitch)))
+			{
+				pitch = targetPitch;
+				field_a7c = 0.0f;
+			}
+		}
+	}
+
+	float realSpeed = speed / factor;
+	field_ad4->vfunction25(realSpeed * 0.04);
+	fn_004177cb(120.0f, 90.0f, 60.0f, param_2);
+	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
+
+	heading = (heading + field_92c) & kAngleMask;
+	fn_00417582(&pitch, &heading, &roll, param_2);
+	heading &= kAngleMask;
+	field_0x92 = pitch;
+	field_0x90 = heading;
+	field_0x94 = roll;
+	move.x = Cosine(heading);
+	move.y = Sine(heading);
+	move = move * realSpeed;
+	move = move * param_2;
+	move = move + push;
+
+	if (field_8e8 != field_8f4)
+	{
+		tPoint3 delta = field_900 * param_2;
+		if (field_8f4.mLength() > field_8e8.mLength() + delta.mLength())
+		{
+			move = move + delta;
+			field_8e8 = field_8e8 + delta;
+			if ((field_8f4 - field_8e8).mLength() <= 1.0f)
+				field_8e8 = field_8f4;
+		}
+		else
+		{
+			move = move + (field_8f4 - field_8e8);
+			field_8e8 = field_8f4;
+		}
+	}
+
+	field_8a4 = speed;
+	push = field_8d8;
+	fn_00416c58(push, param_2);
+	field_8d8 = push;
+	field_8cc.mSet(0.0f, 0.0f, 0.0f);
+	*param_1 = move;
 }
 
 // FUNCTION: STARFLEETOP 0x00417b57
