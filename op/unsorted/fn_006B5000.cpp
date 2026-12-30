@@ -52,7 +52,6 @@ static inline unsigned int NextChar( const void *&text, unsigned char wide )
 // pixels under the glyph; dest addresses ( x, y ).
 static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned int color, unsigned int bits, long pitch, void *dest, const tCharInfo &info )
 {
-    unsigned char *p = (unsigned char *)dest;
     int line = info.field_c + 1;
     if ( y + line < clip.top || y + line >= clip.bottom )
         return;
@@ -66,7 +65,7 @@ static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned i
         x += skip;
         if ( width <= 0 )
             return;
-        p += ( bits >> 3 ) * skip;
+        dest = (unsigned char *)dest + ( bits >> 3 ) * skip;
     }
     if ( width + x > clip.right )
         width = clip.right - x;
@@ -76,21 +75,21 @@ static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned i
     {
     case 8:
     {
-        unsigned char *out = p + line * pitch;
+        unsigned char *out = (unsigned char *)dest + line * pitch;
         for ( n = 0; n < width; n++ )
             *out++ = (unsigned char)color;
         break;
     }
     case 16:
     {
-        unsigned short *out = (unsigned short *)( p + line * pitch );
+        unsigned short *out = (unsigned short *)( (unsigned char *)dest + line * pitch );
         for ( n = 0; n < width; n++ )
             *out++ = (unsigned short)color;
         break;
     }
     case 24:
     {
-        unsigned char *out = p + line * pitch;
+        unsigned char *out = (unsigned char *)dest + line * pitch;
         for ( n = 0; n < width; n++ )
         {
             out[0] = (unsigned char)color;
@@ -102,7 +101,7 @@ static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned i
     }
     case 32:
     {
-        unsigned int *out = (unsigned int *)( p + line * pitch );
+        unsigned int *out = (unsigned int *)( (unsigned char *)dest + line * pitch );
         for ( n = 0; n < width; n++ )
             *out++ = color;
         break;
@@ -112,9 +111,13 @@ static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned i
 
 // Align bits, from their use here: 0x01 draw at the current position and move it, 0x02 right,
 // 0x06 centre, 0x08 bottom, 0x18 baseline, 0x38 vertical centre.
-// HYPOTHESIS: 94.31%, not exact. The blocks agree; before the loop the original keeps this in
+// HYPOTHESIS: 94.35%, not exact. The blocks agree; before the loop the original keeps this in
 // ebx, y in ebp and bottom in esi with clip on the stack, here this is in esi, y in ebx and clip
 // in ebp with bottom on the stack, which also moves four stack slots.
+// Tried: NextChar returning *p++ from each branch, with x + wd and y + ht written out twice instead
+// of the locals right and bottom, gives every one of those registers and slots (93.41%). Then only
+// the parameters differ: count is in edi up to the first call (original eax), and align and wide are
+// each loaded once where the original loads them again after the first test (wide in al, then cl).
 // FUNCTION: STARFLEETOP 0x006b50c0
 unsigned char tGLDC::_mTextOut(unsigned long align, int flags, int x, int y, const void *text, unsigned char wide, int count)
 {
