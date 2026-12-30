@@ -50,73 +50,69 @@ void* tFontDraw::mDrawGlyphClipped(const tGLRectI& clip, int x, int y, unsigned 
         skipBytes = skip * bpp;
     }
     if (width + x > clip.right)
-        visible += clip.right - width - x;
-    if (visible > 0)
+        visible += clip.right - (width + x);
+    if (visible <= 0)
+        return (unsigned char*)dest + width * bpp;
+    rows = height;
+    top = clip.top - y;
+    if (top > 0)
     {
-        rows = height;
-        top = clip.top - y;
-        if (top > 0)
-        {
-            rows -= top;
-            src += top * rowBytes;
-            out += top * pitch;
-        }
-        if (y + height > clip.bottom)
-            rows += clip.bottom - height - y;
-        int end = skip + visible;
-        if (rows > 0)
-        {
-            unsigned int cur = color;
-            do
-            {
-                const unsigned char* nextSrc = src + rowBytes;
-                unsigned char* nextOut = out + pitch;
-                int i;
-                if (skip != 0)
-                {
-                    src += skip / 8;
-                    if ((skip & 7) != 0)
-                    {
-                        cur = (unsigned int)*src << (skip & 7);
-                        src++;
-                    }
-                    out += skipBytes;
-                }
-                for (i = skip; i < end; i++)
-                {
-                    if ((i & 7) == 0)
-                    {
-                        cur = *src;
-                        src++;
-                    }
-                    if ((cur & 0x80) != 0)
-                    {
-                        switch (bits)
-                        {
-                        case 8:
-                            *out = (unsigned char)color;
-                            break;
-                        case 16:
-                            *(unsigned short*)out = (unsigned short)color;
-                            break;
-                        case 24:
-                            out[0] = (unsigned char)color;
-                            out[1] = (unsigned char)(color >> 8);
-                            out[2] = (unsigned char)(color >> 16);
-                            break;
-                        case 32:
-                            *(unsigned int*)out = color;
-                        }
-                    }
-                    out += bpp;
-                    cur <<= 1;
-                }
-                src = nextSrc;
-                out = nextOut;
-            } while (--rows != 0);
-        }
+        rows -= top;
+        src += top * rowBytes;
+        out += top * pitch;
     }
-    return (unsigned char*)dest + bpp * width;
+    if (y + height > clip.bottom)
+        rows += clip.bottom - height - y;
+    int end = skip + visible;
+    unsigned int cur;
+    for (int row = 0; row < rows; row++)
+    {
+        const unsigned char* nextSrc = src + rowBytes;
+        unsigned char* nextOut = out + pitch;
+        int i;
+        if (skip != 0)
+        {
+            src += skip / 8;
+            if ((skip & 7) != 0)
+            {
+                cur = (unsigned int)*src << (skip & 7);
+                src++;
+            }
+            out += skipBytes;
+        }
+        for (i = skip; i < end; i++)
+        {
+            if ((i & 7) == 0)
+            {
+                cur = *src;
+                src++;
+            }
+            if ((cur & 0x80) != 0)
+            {
+                switch (bits)
+                {
+                case 8:
+                    *out = (unsigned char)color;
+                    break;
+                case 16:
+                    *(unsigned short*)out = (unsigned short)color;
+                    break;
+                case 24:
+                    out[0] = (unsigned char)color;
+                    out[1] = (unsigned char)(color >> 8);
+                    out[2] = (unsigned char)(color >> 16);
+                    break;
+                case 32:
+                    *(unsigned int*)out = color;
+                }
+            }
+            out += bpp;
+            cur <<= 1;
+        }
+        src = nextSrc;
+        out = nextOut;
+    }
+    return (unsigned char*)dest + width * bpp;
 }
 
 // FUNCTION: STARFLEETOP 0x0075a080
@@ -124,10 +120,11 @@ void tFontDraw::mDrawString(unsigned int bits, long pitch, void* base, const tGL
 {
     if (x < clip.right && y < clip.bottom)
     {
-        int bottom = font.mGetFontHeight(*text) + y;
-        if (bottom > clip.top)
+        int height = font.mGetFontHeight(*text);
+        if (y + height > clip.top)
         {
-            base = (unsigned char*)base + pitch * y;
+            int cx = x;
+            void* row = (unsigned char*)base + pitch * y;
             if (count == -1)
             {
                 count = 0;
@@ -138,27 +135,26 @@ void tFontDraw::mDrawString(unsigned int bits, long pitch, void* base, const tGL
                     count++;
                 }
             }
-            unsigned short ch = *text++;
-            int cx = x;
-            void* dest;
             int i = 0;
+            const unsigned short* str = text;
+            unsigned short ch = *str++;
+            void* dest;
             while (i < count)
             {
                 const tCharInfo* info = font.mGetCharInfo(ch);
                 if (info != 0)
                 {
-                    if (info->field_4 + cx >= clip.left)
-                    {
-                        if (i < count && draw != 0)
-                            dest = (unsigned char*)base + (bits >> 3) * cx;
+                    int next = cx + info->field_4;
+                    if (next >= clip.left)
                         break;
-                    }
-                    cx += info->field_4;
+                    cx = next;
                 }
-                ch = *text++;
+                ch = *str++;
                 i++;
             }
             // HYPOTHESIS: dest is uninitialized when no glyph reaches the clip.
+            if (i < count && draw != 0)
+                dest = (unsigned char*)row + (bits >> 3) * cx;
             int left = cx;
             for (; i < count; i++)
             {
@@ -171,22 +167,26 @@ void tFontDraw::mDrawString(unsigned int bits, long pitch, void* base, const tGL
                         cx += info->field_4;
                     }
                 }
-                ch = *text++;
+                ch = *str++;
             }
             if (outRect != 0)
             {
-                if (left < clip.left)
-                    left = clip.left;
-                if (y < clip.top)
-                    y = clip.top;
-                if (cx > clip.right)
-                    cx = clip.right;
-                if (bottom > clip.bottom)
-                    bottom = clip.bottom;
-                outRect->left = left;
-                outRect->top = y;
-                outRect->right = cx;
-                outRect->bottom = bottom;
+                int l = left;
+                int t = y;
+                int r = cx;
+                int b = y + height;
+                if (l < clip.left)
+                    l = clip.left;
+                if (t < clip.top)
+                    t = clip.top;
+                if (r > clip.right)
+                    r = clip.right;
+                if (b > clip.bottom)
+                    b = clip.bottom;
+                outRect->left = l;
+                outRect->top = t;
+                outRect->right = r;
+                outRect->bottom = b;
             }
         }
     }
