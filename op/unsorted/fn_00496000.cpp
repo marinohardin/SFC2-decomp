@@ -227,6 +227,11 @@ float frand();
 // FUNCTION: STARFLEETOP 0x00496682
 tFederationRedicle g_00917170;
 
+// FUNCTION: STARFLEETOP 0x0049668c
+tFederationRedicle::tFederationRedicle()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004966e7
 fn_004966e7_object::fn_004966e7_object()
 {
