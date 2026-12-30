@@ -17289,7 +17289,7 @@ address	size	symbol	source	modes	decorated
 0x0069d080	545	tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &,unsigned int,unsigned int,unsigned char)	unsorted/fn_0069D000.cpp	vc6 guest	?mCreateSurface@tD3DViewSurfMgr@@UAEPAVtGLSurface@@ABVtGLPixFmt@@IIE@Z
 0x0069d2b0	227	tD3DViewMgr::mResetDataMembers()	unsorted/fn_0069D000.cpp	vc6 guest	?mResetDataMembers@tD3DViewMgr@@IAEXXZ
 0x0069d3e0	10	tD3DViewMgr::fn_0069d3e0()	unsorted/fn_0069D000.cpp	vc6 guest	?fn_0069d3e0@tD3DViewMgr@@QAEPAUtDDraw@@XZ
-0x0069d3f0	2206	tD3DViewMgr::mInitD3D(HWND__ *,_GUID *,_GUID *,_DDSURFACEDESC2 *,unsigned char,unsigned char)	unsorted/fn_0069D000.cpp	partial	?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z
+0x0069d3f0	744	tD3DViewMgr::mInitD3D(HWND__ *,_GUID *,_GUID *,_DDSURFACEDESC2 *,unsigned char,unsigned char)	unsorted/fn_0069D000.cpp	partial	?mInitD3D@tD3DViewMgr@@IAEEPAUHWND__@@PAU_GUID@@1PAU_DDSURFACEDESC2@@EE@Z
 0x0069df50	230	tD3DViewMgr::mInitView3D(const tGLRectI *)	unsorted/fn_0069D000.cpp	vc6 guest	?mInitView3D@tD3DViewMgr@@IAEXPBUtGLRectI@@@Z
 0x0069e040	261	tD3DViewMgr::mDoneD3D()	unsorted/tD3DViewMgr_0069E040.cpp	vc6 guest	?mDoneD3D@tD3DViewMgr@@IAEXXZ
 0x0069e150	5	tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback,void *)	unsorted/tD3DViewMgr.cpp	vc6 guest	?mEnumDispModes@tD3DViewMgr@@UAEEP6AEHHPAX@Z0@Z

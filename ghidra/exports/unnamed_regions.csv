@@ -15,7 +15,7 @@ start,end,functions,bytes,named_before,named_after
 005c2394,005c5657,112,12996,005c1fe5 tMapSettings::~tMapSettings,005c5679 tMapWatchdog::tMapWatchdog
 005b74b8,005ba478,41,12153,005b72e8 tMapCtlrS::~tMapCtlrS,005bc50f nDatabase::tID::tID
 00582bcf,005861fd,117,12086,00582b09 tMissionMatcherCtlrS::~tMissionMatcherCtlrS,005861fe tMissionMatcherRelayS::scalar_deleting_destructor
-0069aa00,0069e144,49,11957,0069a9f0 tApplication::vfunction18,0069e150 tD3DViewMgr::vfunction2
+0069aa00,0069e144,51,11957,0069a9f0 tApplication::vfunction18,0069e150 tD3DViewMgr::vfunction2
 00746f7f,0074a096,61,11540,00746f60 __allshl,0074a097 ___add_12
 006b5fe0,006b8fdc,21,10465,006b5fa0 twDLLMgrBase::vfunction5,006b9000 twDisplayMgr::twDisplayMgr
 004b7161,004b99f6,17,10268,004b714d tState_Namespace_Tactical::tState_Tactical::vfunction7,004b99f7 tState_Namespace_Tactical::tState_Tactical::vfunction8

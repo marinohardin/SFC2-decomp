@@ -3114,7 +3114,7 @@ unsorted/fn_00699000.cpp	0x00699660	0x00699b92	9	page	sdk-release
 unsorted/fn_0069A000.cpp	0x0069a01a	0x0069afc0	24	page	sdk-release	
 unsorted/fn_0069B000.cpp	0x0069b0e0	0x0069baf0	16	page	sdk-release	
 unsorted/fn_0069C000.cpp	0x0069c250	0x0069cda0	19	page	sdk-release	
-unsorted/fn_0069D000.cpp	0x0069d080	0x0069df50	6	page	sdk-release	
+unsorted/fn_0069D000.cpp	0x0069d080	0x0069df50	8	page	sdk-release	
 unsorted/tD3DViewMgr_0069E040.cpp	0x0069e040	0x0069e040	1	page	sdk-release	
 unsorted/tD3DViewMgr.cpp	0x0069e150	0x0069f2a0	28	class	sdk-release	
 unsorted/fn_0069F000.cpp	0x0069f350	0x0069f470	3	page	sdk-release	

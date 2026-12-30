@@ -18266,8 +18266,10 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0069d080,545,FUN_0069d080,,,default,,,,0,,function,
 0069d2b0,227,FUN_0069d2b0,,,default,,,,0,,function,
 0069d3e0,10,FUN_0069d3e0,,,default,,,,0,,function,
-0069d3f0,2206,FUN_0069d3f0,,,default,,,,0,,function,corrected
+0069d3f0,744,FUN_0069d3f0,,,default,,,,0,,function,
 0069d6d8,32,Catch@0069d6d8,,undefined Catch@0069d6d8(void),eh-analyzer,,,,0,,eh-funclet,
+0069d6f8,3,FUN_0069d6f8,,,default,,,,0,,function,
+0069d6fb,1459,FUN_0069d6fb,,,default,,,,0,,function,
 0069df50,230,FUN_0069df50,,,default,,,,0,,function,
 0069e040,261,FUN_0069e040,,,default,,,,0,,function,
 0069e150,5,tD3DViewMgr::vfunction2,,undefined1 __thiscall vfunction2(tD3DViewMgr * this),rtti-class-recovery,,,,0,,function,

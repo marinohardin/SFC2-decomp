@@ -69,7 +69,6 @@ address	size	replaces	name	why
 0064f250	1050	0064f629		the catch handler at 0x0064f623 returns to 0x0064f629; the code ends with ret at 0x0064f66f
 0066f040	151	0066f0d4		its code runs on into 0x0066f0d4; the code ends with ret at 0x0066f0d6
 0068aa30	86	0068aa44		its own jumps reach 0x0068aa44; the code ends with ret at 0x0068aa83
-0069d3f0	2206	0069d6f8 0069d6fb		the catch handler at 0x0069d6d8 returns to 0x0069d6f8; its own jumps reach 0x0069d6fb; the code ends with ret at 0x0069dcab
 006d4340	156	006d43c8		the catch handler at 0x006d43c2 returns to 0x006d43c8; the code ends with ret at 0x006d43e1
 006d7c70	757	006d7f49		between two pieces of its code lies 0x006d7f49; the code ends with ret at 0x006d7f46
 006e9b60	3660	006e9bf1 006e9d38 006e9e4f 006e9f32 006e9fc6 006ea049 006ea086 006ea0f0		its own switch jumps to 0x006e9bf1 0x006e9d38 0x006e9e4f 0x006e9f32 0x006e9fc6 0x006ea049 0x006ea086 0x006ea0f0; the code ends with ret at 0x006ea52e
