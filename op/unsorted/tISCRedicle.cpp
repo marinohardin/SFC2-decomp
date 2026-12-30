@@ -44,8 +44,8 @@ void fn_0049a897()
 	g_009177bc = 1;
 }
 
-// HYPOTHESIS: one instruction differs in order: for the bar's last vertex the original loads the
-// vftable before the push for z, this code after it. Locals for the vertices move such spots.
+// MATCH-ONLY: the bar's inner corners start from x in a local; passed directly, the last vertex
+// loads the vftable after the push for z instead of before it.
 // FUNCTION: STARFLEETOP 0x0049a8c2
 void tISCRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 {
@@ -99,17 +99,21 @@ void tISCRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 	view->mVtxTexCoord( g_00917778[index][0], g_00917778[index][1] );
 	view->mVtxCoord( field_0c.x - g_0084ef7c, field_0c.y - g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][2], g_00917778[index][1] );
-	view->mVtxCoord( field_0c.x - g_0084ef7c + g_0084ef7c * 0.4f, field_0c.y - g_0084ef7c, field_0c.z );
+	float x = field_0c.x - g_0084ef7c;
+	view->mVtxCoord( x + g_0084ef7c * 0.4f, field_0c.y - g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][2], g_00917778[index][1] + height );
-	view->mVtxCoord( field_0c.x - g_0084ef7c + g_0084ef7c * 0.4f, field_0c.y + ( time * 2.0f - 1.0f ) * g_0084ef7c, field_0c.z );
+	x = field_0c.x - g_0084ef7c;
+	view->mVtxCoord( x + g_0084ef7c * 0.4f, field_0c.y + ( time * 2.0f - 1.0f ) * g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][0], g_00917778[index][1] + height );
 	view->mVtxCoord( field_0c.x - g_0084ef7c, field_0c.y + ( time * 2.0f - 1.0f ) * g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][0], g_00917778[index][3] - height );
 	view->mVtxCoord( field_0c.x + g_0084ef7c, field_0c.y + ( 1.0f - time * 2.0f ) * g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][2], g_00917778[index][3] - height );
-	view->mVtxCoord( field_0c.x + g_0084ef7c - g_0084ef7c * 0.4f, field_0c.y + ( 1.0f - time * 2.0f ) * g_0084ef7c, field_0c.z );
+	x = field_0c.x + g_0084ef7c;
+	view->mVtxCoord( x - g_0084ef7c * 0.4f, field_0c.y + ( 1.0f - time * 2.0f ) * g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][2], g_00917778[index][3] );
-	view->mVtxCoord( field_0c.x + g_0084ef7c - g_0084ef7c * 0.4f, field_0c.y + g_0084ef7c, field_0c.z );
+	x = field_0c.x + g_0084ef7c;
+	view->mVtxCoord( x - g_0084ef7c * 0.4f, field_0c.y + g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[index][0], g_00917778[index][3] );
 	view->mVtxCoord( field_0c.x + g_0084ef7c, field_0c.y + g_0084ef7c, field_0c.z );
 	view->mEndPrimitive();
