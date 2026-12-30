@@ -261,13 +261,13 @@ tPanelMgr::~tPanelMgr()
     fn_006082e2();
 }
 
-// HYPOTHESIS: an 8-byte table entry (two 32-bit fields of unknown meaning). Six other
+// HYPOTHESIS: an 8-byte table entry (a widget's id and its name). Six other
 // modules each report the byte size of their table and hand out its first entry; this
 // function joins them into one table after four fixed entries, ending with a fifth fixed one.
-struct fn_0060810e_entry {
-    int a;
-    int b;
-};
+#include "unsorted/fn_0060810e_entry.h"	// the struct; empty lines keep the line numbers
+
+
+
 
 int fn_005fecbf();
 fn_0060810e_entry *fn_005feca4();
