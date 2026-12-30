@@ -50,7 +50,7 @@ fn_0055bf8c_Pair::~fn_0055bf8c_Pair()
 
 
 // MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
-// unsorted/fn_0055B1D7.cpp: the original sets no exception state before the two strings of
+// unsorted/fn_0055B000.cpp: the original sets no exception state before the two strings of
 // 0x0055bfc1 are destroyed.
 template<> inline void std::string::_Tidy( bool _Built ) throw()
 {

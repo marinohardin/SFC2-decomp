@@ -31,7 +31,7 @@ template<> void fn_0058a0b9_tree::_Init();
 template<> fn_0058a0b9_tree::_Tree( const std::less<std::string>& _Parg, bool _Marg, const std::allocator<float>& _Al );
 #include "unsorted/fn_00485d7f_tree.h"	// MATCH-ONLY: the tree's destructor (0x00485d47)
 
-unsigned char* __fastcall fn_0055b083( unsigned char* object );	// unsorted/fn_0055B000.cpp
+unsigned char* __fastcall fn_0055b083( unsigned char* object );	// Meta/MetaDatabase/StoredProcedures/ShipProcedures/TransactionUpdateStoresRequest.cpp
 
 // MATCH-ONLY: 0x00589d9c needs these four small inline calls after its map of rates is declared for
 // VC6 to leave the map's constructor (0x0058a0b9) out of line, as the original does. Which calls the
