@@ -233,6 +233,11 @@ void tAudioPriorityManagerPart::mSetAudioFileClass( long reference, long arg2, l
 		fileClass->mSet( arg2, arg3, preempt, arg5 );
 }
 
+// HYPOTHESIS: all that differs is the first loop's registers: the original keeps the index in esi
+// and the record in edi, this source the other way round. Loop forms (for, while, a break at the
+// bottom), a second index variable and helpers taking the index by reference do not change it.
+// MATCH-ONLY: the second loop tests its end at the bottom with a break; as a plain for loop the
+// compiler moves the throw of its BindPart further down than the original has it.
 // FUNCTION: STARFLEETOP 0x00661fa0
 unsigned char tAudioPriorityManagerPart::mAreWeAllowedToPlay( unsigned long classRef, long arg2, long arg3, long numHandles, long *handles, unsigned long &handle, double &spaceTime )
 {
@@ -251,19 +256,25 @@ unsigned char tAudioPriorityManagerPart::mAreWeAllowedToPlay( unsigned long clas
 
 	spaceTime = 0;
 	double space = 0;
-	long i;
-	for ( i = 0; i < numHandles; i++ )
+	long i = 0;
+	if ( i < numHandles )
 	{
-		tAudioFileClass *fileClass = BindPart( tAudioPriorityManagerPart )->mGetAudioFileClassPtrFromHandle( handles[i] );
-		if ( fileClass )
+		while ( true )
 		{
-			space = 0;
-			if ( atgSoundPart->vfunction125() < fileClass->f38 )
-				return false;
-			if ( !fileClass->mDoWeMeetSpaceConstraints( arg3, arg2, space ) )
-				return false;
-			if ( space > spaceTime )
-				spaceTime = space;
+			tAudioFileClass *fileClass = BindPart( tAudioPriorityManagerPart )->mGetAudioFileClassPtrFromHandle( handles[i] );
+			if ( fileClass )
+			{
+				space = 0;
+				if ( atgSoundPart->vfunction125() < fileClass->f38 )
+					return false;
+				if ( !fileClass->mDoWeMeetSpaceConstraints( arg3, arg2, space ) )
+					return false;
+				if ( space > spaceTime )
+					spaceTime = space;
+			}
+			i++;
+			if ( i >= numHandles )
+				break;
 		}
 	}
 
@@ -273,11 +284,11 @@ unsigned char tAudioPriorityManagerPart::mAreWeAllowedToPlay( unsigned long clas
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("Could not get an available class tracking info for priority"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("Could not get an available class tracking info for priority"); }
 #line 379
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 277
+#line 288
 		return false;
 	}
 
-	index = f18.mAddItem( &f38[available] );
+	unsigned long newIndex = f18.mAddItem( &f38[available] );
 	info = &f38[available];
 	for ( i = 0; i < numHandles; i++ )
 	{
@@ -289,13 +300,13 @@ unsigned char tAudioPriorityManagerPart::mAreWeAllowedToPlay( unsigned long clas
 			fileClass->mSetEarliestNextStartTime( nextStart );
 		}
 	}
-	info->mSet( index, classRef, arg2, numHandles, handles );
+	info->mSet( newIndex, classRef, arg2, numHandles, handles );
 	if ( info->vfunction4() == kTrue )
 	{
-		f18.mDropItem( index );
+		f18.mDropItem( newIndex );
 		return false;
 	}
-	handle = index;
+	handle = newIndex;
 	return true;
 }
 
@@ -424,7 +435,7 @@ void tHandleList::mInit( long size )
 			if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("trouble with memory!\n"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("trouble with memory!\n"); }
 #line 660
 			if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 429
+#line 439
 		}
 	}
 	f04 = 0;
@@ -443,7 +454,7 @@ tHandleList::tHandleList( long size )
 			if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("trouble with memory!\n"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("trouble with memory!\n"); }
 #line 682
 			if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 448
+#line 458
 		}
 	}
 	f04 = 0;
@@ -481,7 +492,7 @@ unsigned char tHandleList::mAddToFrontOfList( unsigned long handle )
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("We reached the maximum for a list!\n"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("We reached the maximum for a list!\n"); }
 #line 727
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 483
+#line 496
 		return false;
 	}
 	if ( mIsHandle( handle ) == true )
@@ -501,7 +512,7 @@ unsigned char tHandleList::mAddToBackOfList( unsigned long handle )
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("We reached the maximum for a list!\n"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("We reached the maximum for a list!\n"); }
 #line 760
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 506
+#line 516
 		return false;
 	}
 	if ( mIsHandle( handle ) == true )
@@ -552,7 +563,7 @@ unsigned char tClassActiveChannelList::mInsertHandle( unsigned long handle )
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt("We reached the maximum for a list!\n"); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt("We reached the maximum for a list!\n"); }
 #line 866
 		if (atgSoundPart->mAreWeInInterruptMode() == kTrue) { AddSoundErrorDuringInterrupt(" -- %s %d\n", __FILE__, __LINE__); } else { PrintOutBufferedErrors(); gSoundSay.mJustSayIt(" -- %s %d\n", __FILE__, __LINE__); }
-#line 556
+#line 567
 		return false;
 	}
 	for ( long i = f04 - 1; i >= 0; i-- )

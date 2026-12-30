@@ -115,7 +115,7 @@ inline unsigned long tSafeArray< T >::mAddItem( T *item )
 		index = f0c;
 	else
 	{
-		for ( long i = 0; i < f0c; i++ )
+		for ( long i = 0; i < (long) f0c; i++ )
 		{
 			if ( f04[i] == NULL )
 			{
