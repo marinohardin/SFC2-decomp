@@ -133,8 +133,11 @@ void std::basic_string<C, Tr, A>::_Tidy(bool _Built)
 	_Ptr = 0, _Len = 0, _Res = 0;
 }
 
-// The library's _Copy, 0x005da242. Unclaimed: the table splits off its tail after the catch block
-// (0x005da2a0), so the harness compares this whole body against the first 94 bytes only.
+// The library's _Copy; its tail after the catch block starts at 0x005da2a0.
+// HYPOTHESIS: one instruction differs: the store of the end character has its base and index
+// registers the other way round (the original's is [edi+eax]). Tried: _Eos written out, the index
+// first, an integer sum, _Olen declared first, _N in its place.
+// FUNCTION: STARFLEETOP 0x005da242
 template <class C, class Tr, class A>
 void std::basic_string<C, Tr, A>::fn_005da242(unsigned int _N)
 {
