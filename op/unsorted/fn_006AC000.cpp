@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define tView3DExt_vertex_unions   // MATCH-ONLY: the whole vertex record (tView3DExt.h)
+#define tView3DExt_primitive_slots   // MATCH-ONLY: slots 98 and 99 (tView3DExt.h)
 #include "unsorted/tView3DExt.h"
 
 // FUNCTION: STARFLEETOP 0x006ac5a0
@@ -111,4 +113,189 @@ void tView3DExt::mFlushPolygon( unsigned long param_1, int param_2, int param_3 
 			}
 		}
 	}
+}
+
+// Draws the cached vertices by primitive type. When the primitive goes on (`last` is 0), the
+// vertices the next part shares with this one move to the front of the cache.
+// FUNCTION: STARFLEETOP 0x006ac900
+unsigned char tView3DExt::mFlushPrimitiveVtxs( unsigned char last )
+{
+	int texture = field_0x1eec.field_0x38;
+	unsigned int flags = ( field_0x1ecc == 4 ? 4 : 0 ) | ( field_0x1ecc == 5 ? 2 : 0 ) | ( texture != 0 ? 1 : 0 );
+	int i;
+
+	switch ( field_0x1eec.field_0x00 )
+	{
+		case 0:
+			field_0x1f2c[0] += field_0x1eec.field_0x04;
+			vfunction100( texture, field_0x1eec.field_0x04 );
+			field_0x1eec.field_0x04 = 0;
+			break;
+		case 1:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 1; i < count; i += 2 )
+			{
+				field_0x14[0] = i - 1;
+				field_0x14[1] = i;
+				field_0x1f2c[1]++;
+				if ( mClipLine( flags ) )
+				{
+					field_0x1f2c[6]++;
+					vfunction99( texture );
+				}
+			}
+			if ( !last )
+				field_0x1eec.field_0x04 = 0;
+			break;
+		}
+		case 2:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 1; i < count; i++ )
+			{
+				field_0x14[0] = i - 1;
+				field_0x14[1] = i;
+				field_0x1f2c[1]++;
+				if ( mClipLine( flags ) )
+				{
+					field_0x1f2c[6]++;
+					vfunction99( texture );
+				}
+			}
+			if ( !last )
+			{
+				mVtxCache[0] = mVtxCache[count - 1];
+				field_0x1eec.field_0x04 = 1;
+			}
+			break;
+		}
+		case 3:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = field_0x1eec.field_0x3c + 1; i < count; i++ )
+			{
+				field_0x14[0] = i - 1;
+				field_0x14[1] = i;
+				field_0x1f2c[1]++;
+				if ( mClipLine( flags ) )
+				{
+					field_0x1f2c[6]++;
+					vfunction99( texture );
+				}
+			}
+			if ( last )
+			{
+				field_0x14[0] = count - 1;
+				field_0x14[1] = 0;
+				field_0x1f2c[1]++;
+				if ( mClipLine( flags ) )
+				{
+					field_0x1f2c[6]++;
+					vfunction99( texture );
+				}
+			}
+			else
+			{
+				mVtxCache[1] = mVtxCache[0x14f];
+				field_0x1eec.field_0x04 = 2;
+			}
+			break;
+		}
+		case 4:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 2; i < count; i += 3 )
+			{
+				field_0x14[0] = i - 2;
+				field_0x14[1] = i - 1;
+				field_0x14[2] = i;
+				mFlushPolygon( flags, texture, 3 );
+			}
+			field_0x1eec.field_0x04 = 0;
+			break;
+		}
+		case 5:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 2; i < count; i++ )
+			{
+				field_0x14[0] = i - 2;
+				field_0x14[1] = i - 1;
+				field_0x14[2] = i;
+				mFlushPolygon( flags, texture, 3 );
+			}
+			if ( !last )
+			{
+				mVtxCache[0] = mVtxCache[0x14e];
+				mVtxCache[1] = mVtxCache[0x14f];
+				field_0x1eec.field_0x04 = 2;
+			}
+			break;
+		}
+		case 6:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 2; i < count; i++ )
+			{
+				field_0x14[0] = 0;
+				field_0x14[1] = i - 1;
+				field_0x14[2] = i;
+				mFlushPolygon( flags, texture, 3 );
+			}
+			if ( !last )
+			{
+				mVtxCache[1] = mVtxCache[0x14f];
+				field_0x1eec.field_0x04 = 2;
+			}
+			break;
+		}
+		case 7:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 3; i < count; i += 4 )
+			{
+				field_0x14[0] = i - 3;
+				field_0x14[1] = i - 2;
+				field_0x14[2] = i - 1;
+				field_0x14[3] = i;
+				mFlushPolygon( flags, texture, 4 );
+			}
+			field_0x1eec.field_0x04 = 0;
+			break;
+		}
+		case 8:
+		{
+			int count = field_0x1eec.field_0x04;
+			for ( i = 3; i < count; i += 2 )
+			{
+				field_0x14[0] = i - 2;
+				field_0x14[1] = i - 3;
+				field_0x14[2] = i - 1;
+				field_0x14[3] = i;
+				mFlushPolygon( flags, texture, 4 );
+			}
+			if ( !last )
+			{
+				mVtxCache[0] = mVtxCache[0x14e];
+				mVtxCache[1] = mVtxCache[0x14f];
+				field_0x1eec.field_0x04 = 2;
+			}
+			break;
+		}
+		case 9:
+			for ( i = 0; i < field_0x1eec.field_0x04; i++ )
+				field_0x14[i] = i;
+			mFlushPolygon( flags, texture, field_0x1eec.field_0x04 );
+			if ( !last )
+			{
+				mVtxCache[1] = mVtxCache[0x14f];
+				field_0x1eec.field_0x04 = 2;
+			}
+			break;
+		default:
+			return false;
+	}
+	field_0x1eec.field_0x3c = 1;
+	return true;
 }

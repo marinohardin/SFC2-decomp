@@ -13,6 +13,7 @@
 #endif
 
 class tGLSurface;
+struct tPolyFaceEx;
 typedef void (*fn_006a9f20_Callback)(tGLSurface *, void *);    // the begin and end callbacks (SDK signature)
 // HYPOTHESIS: derived from tView3D (both carry the vtable slots the units call). Its size is
 // 0x1f4c: tSWView3D and tD3DViewMgr (allocated as 0x8010 bytes) both start their own members
@@ -103,6 +104,13 @@ public:
 		int					field_0x3c;
 	};
 
+	// Which of a material's two textures a list is drawn with (name from the SDK's symbol of
+	// 0x006abfc0). The enumerators are not known, so none is declared: 0 passes both textures to
+	// slot 97, 1 the first and 2 the second.
+	enum eTextureSelect
+	{
+	};
+
 	tView3DExt();    // 0x006a9c60
 	virtual ~tView3DExt();    // slot 0, 0x006a9e80 is its deleting destructor
 
@@ -171,8 +179,18 @@ public:
 	virtual unsigned long mGetTrueCountLines();
 	virtual unsigned long mGetTrueCountTris();
 	virtual int vfunction96();    // slot 95, not this class's (0x0069f470)
+#if defined( tView3DExt_draw_list )	// MATCH-ONLY: seen by the unit that defines it (unsorted/fn_006ABEB0.cpp); the callers use the placeholder
+	// slot 96, 0x006abfc0 (name and signature from the SDK's symbol)
+	virtual unsigned char mDrawPolygonListSelectTexture( eTextureSelect select, int count, tPolyFaceEx **faces, unsigned char useFaceNormals );
+#else
 	virtual bool vfunction97(int, int, void **, bool);    // slot 96, 0x006abfc0 draws a list
+#endif
 	virtual bool vfunction98(int, int, int, unsigned char) = 0;    // slot 97, pure here (+0x184); both implementations return a bool
+#ifdef tView3DExt_primitive_slots	// MATCH-ONLY: seen by the unit that defines it (unsorted/fn_006AC000.cpp)
+	// HYPOTHESIS: the return types are tSWView3D's; mFlushPrimitiveVtxs (0x006ac900) ignores them
+	virtual bool vfunction99( int ) = 0;    // slot 98 (+0x188), draws the line of the first two indices
+	virtual bool vfunction100( int, int ) = 0;    // slot 99 (+0x18c), draws the cached points
+#endif
 #ifdef TVIEW3DEXT_LUMINANCE	// MATCH-ONLY: seen by the unit that defines it (unsorted/tBltPart.cpp)
 	virtual unsigned char mEnableLuminanceTexturing( unsigned char enable );    // HYPOTHESIS: slot not known
 #endif

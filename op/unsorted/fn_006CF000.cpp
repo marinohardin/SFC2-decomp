@@ -123,7 +123,7 @@ fn_006cf290_object::fn_006cf290_object(const std::string &text)
 // The address of this machine, or an empty one when its name is not known.
 // HYPOTHESIS: not exact: three epilogues here, one in the original, which keeps the result's address in
 // esi over the call of 0x006cf290; here it stays in edx, which our 0x006cf290 leaves alone and the
-// original's writes (mov edx, eax). A conditional expression, and the branches swapped, score lower.
+// original's writes (mov edx, eax). A conditional expression (12%) copies the result through a temporary.
 // FUNCTION: STARFLEETOP 0x006cf310
 fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 {
@@ -136,7 +136,7 @@ fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 
 // Takes the host as a dotted address or a name; false when the name is not known.
 // FUNCTION: STARFLEETOP 0x006cf410
-bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short port) throw()
+bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short port)
 {
 	memset(m_00, 0, sizeof(m_00));
 	sockaddr_in *in = (sockaddr_in *)m_00;

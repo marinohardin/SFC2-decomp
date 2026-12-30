@@ -25,8 +25,7 @@ public:
 	bool fn_006cf490(const std::string &text);
 	void fn_006cf5d0(const void *data);
 #ifdef FN_006CF290_TEXT_MEMBERS	// MATCH-ONLY: the declarations swap two register loads in 0x005d6617
-	// MATCH-ONLY: throw(), as 0x006cf490 sets no unwind state for its second string before the call.
-	bool fn_006cf410(const std::string &text, unsigned short port) throw();
+	bool fn_006cf410(const std::string &text, unsigned short port);
 	bool fn_006cf600(const std::string &text, unsigned short port);
 	void fn_006cf5a0(const void *data);
 #endif

@@ -162,6 +162,11 @@ bool tSWView3D::vfunction100(int mode, int count)
 // HYPOTHESIS: not exact by registers, frame slots and scheduling. x1 and y1 become the two deltas
 // and then count the pixels, which the original's registers show. MATCH-ONLY: colour and depth are
 // read as volatile: the original keeps both in the frame; what kept them there is not known.
+// Tried, all lower: both as plain locals, as unions of integers, or through inline functions taking
+// references (last is then spilled in place of y0, 16%); both as unions with a float, copied as
+// floats (85.7%: last keeps its register, and the colour is read as a word as in the original, but
+// the loops hold the depth in a register and spill the count); that union for the colour alone
+// (86.3%). Counting up to dx and dy gives the same loops as counting them down.
 // FUNCTION: STARFLEETOP 0x006b1660
 bool tSWView3D::vfunction99(int mode)
 {
