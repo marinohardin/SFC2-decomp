@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <errno.h>
+#include <limits.h>
 #include <locale>
 #include <stdio.h>
 #include "unsorted/fn_00405f77_assign.h"
@@ -22,6 +23,13 @@ const std::ctype<char>& fn_00404b5e(const std::locale&, const std::ctype<char>*,
 
 // Defined in fn_00756000.cpp.
 template<> std::_Mpunct<char>::_Mpunct(size_t, bool);
+namespace std
+{
+template<> const moneypunct<char, false>& use_facet(
+	const locale&, const moneypunct<char, false>*, bool);
+template<> const moneypunct<char, true>& use_facet(
+	const locale&, const moneypunct<char, true>*, bool);
+}
 
 extern fn_00402b90_Obj* g_00c807e0;
 extern fn_00402b90_Obj* g_00c807e4;
@@ -221,7 +229,7 @@ tID tEntityShip::fn_00754a9b()
 }
 
 // MATCH-ONLY: the library iterator's operator*, calling _Peek (0x00405fdf) by the name equal uses.
-inline char fn_emit_00754a9f(const fn_00754586_Iter& position)
+inline const char& fn_emit_00754a9f(const fn_00754586_Iter& position)
 {
 	if (!((const fn_00406540_Iter&)position)._Got)
 		((fn_00406540_Iter*)&position)->fn_00405fdf();
@@ -411,4 +419,182 @@ template<> void std::messages<char>::_Init(const std::_Locinfo& info)
 	// this caller passes the null type tag as the library's _Maklocstr does.
 	_No = ((char* (*)(const char*, char*))fn_004069bb)(info._Getno(), (char*)0);
 	_Yes = ((char* (*)(const char*, char*))fn_004069bb)(info._Getyes(), (char*)0);
+}
+
+// MATCH-ONLY: the library iterator's postfix ++, calling _Peek as fn_emit_00754a9f does.
+inline fn_00754586_Iter fn_emit_00754f9a(fn_00754586_Iter& position)
+{
+	if (!((fn_00406540_Iter&)position)._Got)
+		((fn_00406540_Iter*)&position)->fn_00405fdf();
+	fn_00754586_Iter previous = position;
+	++position;
+	return (previous);
+}
+
+// MATCH-ONLY: the library's neg_format, as a reference: the original copies the pattern through
+// the pointer the virtual call returns. Safe only because emit is expanded in its caller.
+struct fn_emit_00754f9a_Punct : std::_Mpunct<char>
+{
+	const pattern& emit() const { return do_neg_format(); }
+};
+
+// MATCH-ONLY: the library's _Tidy, written out so that it is compiled here: before the parser
+// below, which then needs no exception state for the string it returns, and after the do_get
+// overloads at 0x007545f7 and 0x00754725, which keep theirs. A throw() would reach those too.
+template<> inline void std::string::_Tidy(bool _Built)
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt(_Ptr) == 0 || _Refcnt(_Ptr) == _FROZEN)
+		allocator.deallocate(_Ptr - 1, _Res + 2);
+	else
+		--_Refcnt(_Ptr);
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: getloc and ctype's use_facet are called by the names 0x00402b73 and 0x00404b5e are
+// claimed under. The linker folded curr_symbol and positive_sign with numpunct's falsename
+// (0x00405f49) and truename (0x00405f60), which call the same table slots.
+// FUNCTION: STARFLEETOP 0x00754f9a
+template<> inline std::string std::money_get<char, fn_00754586_Iter>::_Getmfld(
+	fn_00754586_Iter& first, fn_00754586_Iter& last, bool international, std::ios_base& stream) const
+{
+	const std::_Mpunct<char>* punct;
+	if (international)
+		punct = &std::use_facet(((const fn_00402b73_Src&)stream).fn_00402b73(), (std::moneypunct<char, true>*)0, true);
+	else
+		punct = &std::use_facet(((const fn_00402b73_Src&)stream).fn_00402b73(), (std::moneypunct<char, false>*)0, true);
+	const std::ctype<char>& ctype = fn_00404b5e(((const fn_00402b73_Src&)stream).fn_00402b73(), 0, true);
+
+	bool failed = false;
+	bool negative = false;
+	std::string sign;
+	std::string digits;
+	std::money_base::pattern format;
+	format = ((const fn_emit_00754f9a_Punct*)punct)->emit();
+	for (size_t field = 0; !failed && field < 4; ++field)
+	{
+		switch (format.field[field])
+		{
+		case std::money_base::symbol:
+			{
+				std::string currency = ((const std::numpunct<char>*)punct)->falsename();
+				if (!(stream.flags() & std::ios_base::showbase) &&
+					((field == 3 && sign.size() == 0) || first == last ||
+					 fn_emit_00754a9f(first) != *currency.c_str()))
+					currency.erase();
+				const char* symbol = currency.begin();
+				while (first != last && symbol != currency.end() && fn_emit_00754a9f(first) == *symbol)
+					++symbol, ++first;
+				if (symbol != currency.end())
+					failed = true;
+			}
+			break;
+		case std::money_base::sign:
+			if (first != last)
+			{
+				if (0 < ((const std::numpunct<char>*)punct)->truename().size() &&
+					((const std::numpunct<char>*)punct)->truename()[0] == fn_emit_00754a9f(first))
+				{
+					++first;
+					sign = ((const std::numpunct<char>*)punct)->truename();
+				}
+				else if (0 < punct->negative_sign().size() &&
+					punct->negative_sign()[0] == fn_emit_00754a9f(first))
+				{
+					++first;
+					sign = punct->negative_sign(), negative = true;
+				}
+			}
+			if (sign.size() == 1)
+				sign.erase();
+			break;
+		case std::money_base::value:
+			{
+				int decimals = 0;
+				int fraction = punct->frac_digits();
+				const std::string grouping = ((const std::numpunct<char>*)punct)->grouping();
+				if (*grouping.c_str() <= 0)
+				{
+					while (first != last && ctype.is(std::ctype_base::digit, fn_emit_00754a9f(first)))
+						digits += fn_emit_00754a9f(fn_emit_00754f9a(first));
+				}
+				else
+				{
+					char separator = punct->thousands_sep();
+					std::string groups((size_t)1, '\0');
+					size_t group = 0;
+					for (; first != last; ++first)
+					{
+						if (ctype.is(std::ctype_base::digit, fn_emit_00754a9f(first)))
+						{
+							digits += fn_emit_00754a9f(first);
+							if (groups[group] != CHAR_MAX)
+								++groups[group];
+						}
+						else if (groups[group] == 0 || fn_emit_00754a9f(first) != separator)
+							break;
+						else
+						{
+							groups.append((size_t)1, '\0');
+							++group;
+						}
+					}
+					if (group == 0)
+						;
+					else if (0 < groups[group])
+						++group;
+					else
+						failed = true;
+					for (const char* rule = grouping.c_str(); !failed && 0 < group; --group)
+					{
+						if (*rule == CHAR_MAX)
+							break;
+						else if ((0 < --group && *rule != groups[group]) ||
+							(group == 0 && *rule < groups[group]))
+							failed = true;
+						else if (0 < rule[1])
+							++rule;
+					}
+					if (failed)
+						break;
+				}
+
+				if (first != last && fn_emit_00754a9f(first) == punct->decimal_point())
+				{
+					while (++first != last && ctype.is(std::ctype_base::digit, fn_emit_00754a9f(first)))
+						if (decimals < fraction)
+						{
+							digits += fn_emit_00754a9f(first);
+							++decimals;
+						}
+				}
+				if (digits.size() == 0)
+					failed = true;
+				else
+					for (; decimals < fraction; ++decimals)
+						digits.append((size_t)1, '0');
+			}
+			break;
+		default:
+			if (field != 3)
+				while (first != last && ctype.is(std::ctype_base::space, fn_emit_00754a9f(first)))
+					++first;
+			break;
+		}
+	}
+
+	if (!failed && 0 < sign.size())
+	{
+		const char* suffix = sign.begin();
+		while (first != last && ++suffix != sign.end() && fn_emit_00754a9f(first) == *suffix)
+			++first;
+		if (suffix != sign.end())
+			failed = true;
+	}
+	if (failed)
+		digits.erase();
+	else if (negative)
+		digits.insert((size_t)0, (size_t)1, '-');
+	return (digits);
 }
