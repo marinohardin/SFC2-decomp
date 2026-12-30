@@ -261,7 +261,6 @@ address	size	mangled_name	library	tier	score	notes
 0053430f	64	??0tShipInGame@@QAE@XZ	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=19
 0053434b	16	?mGetShipPosition@tShipInGame@@QBEJXZ	SharedR.lib,ScriptInterfaceR.lib	exact-short	0.5	cands=1 ctx_agree=0 caller_votes=0.0 ntok=2
 0053434b	16	?mGetTotalSizeInBytes@tBasicAudioFile@@UAEJXZ	sfcTiger_MSVCR.lib	exact-short	0.5	cands=1 ctx_agree=0 caller_votes=0.0 ntok=2
-0053440f	32	??0?$PolynomialOver@VField@?%D:\Work\Sfc\crypto31\secshare.cpp378418273@@@CryptoPP@@QAE@XZ	cryptlibR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=10
 00535701	85	??1tStrength@@UAE@XZ	SharedR.lib,ScriptInterfaceR.lib	ref	0.844	body differs (ratio 0.13); votes=2 from .\Release\missionspec.obj:.text$x#33,.\Release\missionspec.obj:.text$x#37
 00535833	68	??0tShipStrength@@QAE@ABV0@@Z	SharedR.lib,ScriptInterfaceR.lib	fuzzy	0.8	ratio=1.000 runner_up=0.783 ctx_agree=1 calls=1/1 ntok=23/23
 0053805e	16	?mIncrementNumberOfSelectionsDependingOnUs@tBasicAudioFile@@UAEXXZ	sfcTiger_MSVCR.lib	multi	0.167	ambiguous group of 6 identical-structure addresses: 00435776 00440677 0053805e 006612e0 0066bd60 0066eb70
@@ -3484,14 +3483,9 @@ address	size	mangled_name	library	tier	score	notes
 006e0250	32	?_Construct@std@@YAXPAVtCommMessage@tTeamInfo@@ABV23@@Z	ScriptInterfaceR.lib	multi	0.333	ambiguous group of 3 identical-structure addresses: 006e0250 006e0270 0070dd70
 006e0270	32	?_Construct@std@@YAXPAVtCommMessage@tTeamInfo@@ABV23@@Z	ScriptInterfaceR.lib	multi	0.333	ambiguous group of 3 identical-structure addresses: 006e0250 006e0270 0070dd70
 006e19d0	16	?GetSecond@tDateAndTime@@QBEJXZ	SharedR.lib,ScriptInterfaceR.lib	masked	0.8	cands=1 ctx_agree=0 caller_votes=0.0 ntok=4
-006e1d10	16	??_F?$member_ptr@VBufferedTransformation@CryptoPP@@@CryptoPP@@QAEXXZ	cryptlibR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=2; libmatch=same
-006e1d10	16	??_F?$member_ptr@VByteQueue@CryptoPP@@@CryptoPP@@QAEXXZ	cryptlibR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=2; libmatch=same
-006e1d10	16	??_F?$member_ptr@VJoinInterface@CryptoPP@@@CryptoPP@@QAEXXZ	cryptlibR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=2; libmatch=same
 006e1db0	128	??0ModExpPrecomputation@CryptoPP@@QAE@ABVInteger@1@0II@Z	cryptlibR.lib	fuzzy	0.58	ratio=0.853 runner_up=0.677 ctx_agree=0 calls=1/1 ntok=30/38
 006e23c0	304	?StringToWString@tConverter@@QAE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z	SharedR.lib,ScriptInterfaceR.lib	fuzzy	0.751	ratio=0.938 runner_up=0.000 ctx_agree=7 calls=9/9 ntok=106/105
 006e24f0	48	.\Common_Release\Converter.obj|?AsciiToWide@@YAPAGPAGPBDI@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=1 caller_votes=0.0 ntok=22; libmatch=same
-006e33f0	16	?Put@Deflator@CryptoPP@@UAEXE@Z	cryptlibR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=5
-006e33f0	16	?Put@Inflator@CryptoPP@@UAEXE@Z	cryptlibR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=5
 006e3500	48	?PutSignature@VerifierFilter@CryptoPP@@QAEXPBE@Z	cryptlibR.lib	fuzzy	0.637	ratio=0.938 runner_up=0.690 ctx_agree=0 calls=0/0 ntok=15/17
 006e3830	112	?RecoverData@tFileDatabaseStorage@nDatabase@@UAEXPAVtDatabase@2@@Z	SharedR.lib,ScriptInterfaceR.lib	fuzzy	0.591	ratio=0.870 runner_up=0.000 ctx_agree=0 calls=1/1 ntok=44/48
 006e3ce0	16	??Eiterator@?$list@PAVtThread@@V?$allocator@PAVtThread@@@std@@@std@@QAE?AV012@H@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=6; libmatch=same
@@ -3929,7 +3923,6 @@ address	size	mangled_name	library	tier	score	notes
 00702cb0	112	?find_last_not_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=49; libmatch=same
 00702d50	16	??0tNetVehicle@@IAE@XZ	SharedR.lib,ScriptInterfaceR.lib	multi	0.2	ambiguous group of 5 identical-structure addresses: 006d2ac0 006f6b30 006f7f00 006fc490 00702d50
 00702d50	16	??0tRefCount@@QAE@XZ	SharedR.lib,ScriptInterfaceR.lib	multi	0.2	ambiguous group of 5 identical-structure addresses: 006d2ac0 006f6b30 006f7f00 006fc490 00702d50
-00702d80	16	??1BlockTransformation@CryptoPP@@UAE@XZ	cryptlibR.lib	exact+ctx	0.912	cands=95 ctx_agree=0 caller_votes=2.0 ntok=2
 00702d90	16	?AddRef@tRefCount@@QBEXXZ	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=1 caller_votes=0.0 ntok=4
 00702da0	32	?Release@tRefCount@@QAEXXZ	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=1 caller_votes=0.0 ntok=15; libmatch=same
 00702e70	128	??0tDatabaseObjectUpdate@nDatabase@@QAE@XZ	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=38; libmatch=same
@@ -4524,7 +4517,6 @@ address	size	mangled_name	library	tier	score	notes
 00722040	16	?Callback@?$tMemberCallback@VtJobManager@@J@@UAEXJ@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=6; libmatch=same
 00722050	32	??0?$tSmartPtr@VtLanguageTag@@@@QAE@ABV0@@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=11; libmatch=same
 007223c0	96	?copy@std@@YAPAV?$tSmartPtr@VtLanguageTag@@@@PBV2@0PAV2@@Z	SharedR.lib,ScriptInterfaceR.lib	fuzzy	0.619	ratio=0.946 runner_up=0.882 ctx_agree=2 calls=2/2 ntok=37/37
-00722420	80	?_Construct@std@@YAXPAV?$tSmartPtr@VtLanguageTag@@@@ABV2@@Z	SharedR.lib,ScriptInterfaceR.lib	exact+ctx	0.956	cands=2 ctx_agree=1 caller_votes=2.0 ntok=21
 00722470	80	?_Construct@std@@YAXPAU?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@1@ABU21@@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=23; libmatch=same
 007225a0	32	??_G?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@QAEPAXI@Z	SharedR.lib,ScriptInterfaceR.lib	exact+ctx	0.912	cands=237 ctx_agree=2 caller_votes=0.0 ntok=11
 007225c0	208	??1?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@std@@QAE@XZ	SharedR.lib,ScriptInterfaceR.lib	exact+ctx	0.994	cands=15 ctx_agree=6 caller_votes=0.0 ntok=78
@@ -4549,9 +4541,6 @@ address	size	mangled_name	library	tier	score	notes
 00725bf0	496	?StreamOut@tID@nDatabase@@UBEXAAVtOutput@nDataStore@@@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=200; libmatch=same
 007261a0	32	??_GtShipInfo@@UAEPAXI@Z	ScriptInterfaceR.lib	exact+ctx	0.912	cands=237 ctx_agree=2 caller_votes=0.0 ntok=11
 00726a50	288	?StreamIn@tStrength@@UAEXAAVtInput@nDataStore@@@Z	SharedR.lib,ScriptInterfaceR.lib	fuzzy	0.693	ratio=0.866 runner_up=0.000 ctx_agree=8 calls=5/5 ntok=110/107
-00726e40	48	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@PBD0J@Z	SharedR.lib,ScriptInterfaceR.lib	exact+ctx	0.912	cands=4 ctx_agree=2 caller_votes=0.0 ntok=15
-00726e40	48	??0tInitFailed@nException@@QAE@PBD0J@Z	SharedR.lib,ScriptInterfaceR.lib	exact+ctx	0.912	cands=4 ctx_agree=2 caller_votes=0.0 ntok=15
-00726e40	48	??0tInvalidAccess@nException@@QAE@PBD0J@Z	SharedR.lib,ScriptInterfaceR.lib	exact+ctx	0.912	cands=4 ctx_agree=2 caller_votes=0.0 ntok=15
 00727680	16	?mSetChannelAttributes@tOneChannelInfo@@UAEXPAVtChannelAttributes@@@Z	sfcTiger_MSVCR.lib	multi	0.2	ambiguous group of 5 identical-structure addresses: 00687910 006883d0 00698550 006f8d50 00727680
 00727690	16	?Peek@ByteQueue@CryptoPP@@UBEIAAE@Z	cryptlibR.lib	multi	0.5	ambiguous group of 2 identical-structure addresses: 00714150 00727690
 00727a30	16	?mGetChannelAttributes@tOneChannelInfo@@UAEPAVtChannelAttributes@@XZ	sfcTiger_MSVCR.lib	multi	0.333	ambiguous group of 3 identical-structure addresses: 005cf073 006a9ea0 00727a30
