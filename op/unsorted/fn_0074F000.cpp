@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_APPEND	// MATCH-ONLY: the wide append at 0x0055d1cb is called, never emitted here
 #include <errno.h>
 #include <limits.h>
 #include <locale>
@@ -11,8 +12,6 @@
 #include <wchar.h>
 #include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_0074eff0_num_get.h"
-
-typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0074f786_Iter;
 
 int fn_0074d2ae(unsigned short value);
 
@@ -23,21 +22,14 @@ template<> std::wstring& std::wstring::append( size_type, wchar_t );
 template<> void std::wstring::resize( size_type );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
 template<> fn_0074f786_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t );
-template<> std::wstring std::money_get<wchar_t, fn_0074eff0_Iter>::_Getmfld( fn_0074eff0_Iter&, fn_0074eff0_Iter&, bool, std::ios_base& ) const;
-template<> fn_0074f786_Iter std::money_put<wchar_t, fn_0074f786_Iter>::_Putmfld( fn_0074f786_Iter, bool, std::ios_base&, wchar_t, bool, std::wstring ) const;
 namespace std
 {
+template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
 template<> const numpunct<wchar_t>& use_facet( const locale&, const numpunct<wchar_t>*, bool );
 }
 
-// MATCH-ONLY: the library's _Freeze by the name 0x0055d1a4 is claimed under.
-template<> inline void std::wstring::_Freeze()
-{
-	( (fn_0055d1a4_string*)this )->fn_0055d1a4();
-}
-
 // FUNCTION: STARFLEETOP 0x0074f19a
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned short& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned short& value ) const
 {
 	char text[32];
 	char* end;
@@ -55,7 +47,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f266
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned int& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned int& value ) const
 {
 	char text[32];
 	char* end;
@@ -73,7 +65,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f32e
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, long& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, long& value ) const
 {
 	char text[32];
 	char* end;
@@ -89,7 +81,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f3dc
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned long& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, unsigned long& value ) const
 {
 	char text[32];
 	char* end;
@@ -105,7 +97,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f48a
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, float& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, float& value ) const
 {
 	char text[76];
 	char* end;
@@ -121,7 +113,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f534
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, double& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, double& value ) const
 {
 	char text[76];
 	char* end;
@@ -137,7 +129,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f5de
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, long double& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, long double& value ) const
 {
 	char text[76];
 	char* end;
@@ -153,7 +145,7 @@ template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_
 }
 
 // FUNCTION: STARFLEETOP 0x0074f688
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, void*& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, void*& value ) const
 {
 	const int wordCount = 1 + ( sizeof( void* ) - 1 ) / sizeof( unsigned long );
 	char text[32];
@@ -216,7 +208,7 @@ void fn_emit_0074f19a::emit( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std:
 #pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0074f786
-template<> fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, bool value ) const
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, bool value ) const
 {
 	const std::numpunct<wchar_t>& punct = std::use_facet( fn_0074eff0_getloc( stream ), (const std::numpunct<wchar_t>*)0, true );
 	std::wstring text;
@@ -272,7 +264,7 @@ template<> std::basic_string<unsigned short> std::messages<unsigned short>::do_g
 }
 
 // FUNCTION: STARFLEETOP 0x0074fdda
-template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, long double& value ) const
+fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, long double& value ) const
 {
 	std::wstring field = _Getmfld( first, last, international, stream );
 	if( first == last )
@@ -298,7 +290,7 @@ template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( f
 }
 
 // FUNCTION: STARFLEETOP 0x0074ff0f
-template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, std::wstring& value ) const
+fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, std::wstring& value ) const
 {
 	std::wstring field = _Getmfld( first, last, international, stream );
 	if( first == last )
@@ -311,7 +303,7 @@ template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( f
 }
 
 // FUNCTION: STARFLEETOP 0x0074ff99
-template<> fn_0074f786_Iter std::money_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, bool international, std::ios_base& stream, wchar_t fill, long double value ) const
+fn_0074f786_Iter std::money_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, bool international, std::ios_base& stream, wchar_t fill, long double value ) const
 {
 	bool negative = false;
 	if( value < 0 )

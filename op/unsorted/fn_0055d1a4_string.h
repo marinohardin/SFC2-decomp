@@ -20,6 +20,12 @@ public:
 	unsigned int	f_08;
 };
 
+// MATCH-ONLY: the library's _Freeze by the name 0x0055d1a4 is claimed under.
+template<> inline void std::wstring::_Freeze()
+{
+	( (fn_0055d1a4_string*)this )->fn_0055d1a4();
+}
+
 // MATCH-ONLY: an inline specialization, so that every unit that emits it compiles the same copy and
 // calls _Freeze by the name it is claimed under.
 // FUNCTION: STARFLEETOP 0x0055d0ee
