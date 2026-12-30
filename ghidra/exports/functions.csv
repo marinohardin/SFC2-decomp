@@ -3058,7 +3058,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00456aa5,427,tNetMsg_kTransportMen::~tNetMsg_kTransportMen,,"undefined1 __thiscall ~tNetMsg_kTransportMen(tNetMsg_kTransportMen * this, tNetMsg_kTransportMen_vftable * param_1, int * param_2, int param_3)",rtti-class-recovery,,,,0,,function,
 00456c50,249,tNetMsg_kTransportMen::~tNetMsg_kTransportMen,,"undefined1 __thiscall ~tNetMsg_kTransportMen(tNetMsg_kTransportMen * this, tNetMsg_kTransportMen_vftable * param_1, int * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 00456d49,56,FUN_00456d49,,,default,,,,0,,function,
-00456d81,140,tTransporterHoldItem::tTransporterHoldItem,,void __thiscall tTransporterHoldItem(tTransporterHoldItem * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+00456d81,140,FUN_00456d81,,,default,,,,0,,function,eh-prolog-joined;corrected
 00456e0d,68,FUN_00456e0d,,,default,,,,0,,function,
 00456e51,66,FUN_00456e51,,,default,,,,0,,function,
 00456e93,218,FUN_00456e93,,,default,,,,0,,function,
@@ -15473,8 +15473,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0060e9bc,62,FUN_0060e9bc,,,default,,,,0,,function,
 0060e9fa,104,kNetMsg_CreatePhysicalEntity::FUN_0060e9fa,,,rtti-class-recovery,,,,0,,function,
 0060ea62,104,kNetMsg_CreatePhysicalEntity::FUN_0060ea62,,,rtti-class-recovery,,,,0,,function,
-0060eaca,190,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060eb88,130,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
+0060eaca,190,FUN_0060eaca,,,default,,,,0,,function,corrected
+0060eb88,130,FUN_0060eb88,,,default,,,,0,,function,corrected
 0060ec0a,122,kNetMsg_CreatePhysicalEntity::FUN_0060ec0a,,,rtti-class-recovery,,,,0,,function,
 0060ec84,122,kNetMsg_CreatePhysicalEntity::FUN_0060ec84,,,rtti-class-recovery,,,,0,,function,
 0060ecfe,122,kNetMsg_CreatePhysicalEntity::FUN_0060ecfe,,,rtti-class-recovery,,,,0,,function,
@@ -15485,7 +15485,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0060ef4e,78,FUN_0060ef4e,,,default,,,,0,,function,
 0060ef9c,31,FUN_0060ef9c,,,default,,,,0,,function,
 0060efbb,452,FUN_0060efbb,,,default,,,,0,,function,eh-prolog-joined;split-joined
-0060f17f,129,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
+0060f17f,129,FUN_0060f17f,,,default,,,,0,,function,corrected
 0060f200,87,FUN_0060f200,,,default,,,,0,,function,
 0060f257,62,FUN_0060f257,,,default,,,,0,,function,
 0060f295,68,FUN_0060f295,,,default,,,,0,,function,

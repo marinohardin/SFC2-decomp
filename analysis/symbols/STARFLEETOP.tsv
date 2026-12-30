@@ -3027,7 +3027,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00456aa5	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen	?fn_00456aa5@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z	claim		rtti
 0x00456c50	function	tNetMsg_kTransportMen::~tNetMsg_kTransportMen	tNetMsg_kTransportMen	?fn_00456c50@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z	claim		rtti
 0x00456d49	function	fn_00456d49	tTransporterSystem	?fn_00456d49@tTransporterSystem@@QAEXHH@Z	claim		none
-0x00456d81	function	tTransporterHoldItem::tTransporterHoldItem	tTransporterHoldItem	?fn_00456d81@tTransporterSystem@@QAEXHH@Z	claim		rtti
+0x00456d81	function	fn_00456d81	tTransporterSystem	?fn_00456d81@tTransporterSystem@@QAEXHH@Z	claim		none
 0x00456e0d	function	fn_00456e0d	tTransporterSystem	?dc_RemoveHoldItems@tTransporterSystem@@QAE_NHH@Z	claim		none
 0x00456e51	function	fn_00456e51	tTransporterSystem	?dc_AreUncloakedAndInTransportRange@tTransporterSystem@@QAE_NPAVtEntityShip@@0@Z	claim		none
 0x00456e93	function	fn_00456e93	tTransporterSystem	?dc_CanTransportToTarget@tTransporterSystem@@QAE_NXZ	claim		none
@@ -15433,8 +15433,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060e9bc	function	tMissionMap::mGetMapData	tMissionMap	?mGetMapData@tMissionMap@@QAEABVtMapObjectType@@UtPoint3@@@Z	claim		claim
 0x0060e9fa	function	fn_0060e9fa		?fn_0060e9fa@@YGXH@Z	claim		none
 0x0060ea62	function	fn_0060ea62		?fn_0060ea62@@YGXH@Z	claim		none
-0x0060eaca	function	kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity	kNetMsg_CreatePhysicalEntity	?fn_0060eaca@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		rtti
-0x0060eb88	function	kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity	kNetMsg_CreatePhysicalEntity	?fn_0060eb88@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		rtti
+0x0060eaca	function	fn_0060eaca	tMissionMap	?fn_0060eaca@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
+0x0060eb88	function	fn_0060eb88	tMissionMap	?fn_0060eb88@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
 0x0060ec0a	function	fn_0060ec0a	tMissionMap	?dc_SendCreateWormHole@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
 0x0060ec84	function	fn_0060ec84	tMissionMap	?dc_SendCreateFissure@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
 0x0060ecfe	function	fn_0060ecfe	tMissionMap	?dc_SendCreateOrganian@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
@@ -15445,7 +15445,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0060ef4e	function	fn_0060ef4e	tMissionMap	?dc_AddShipEnd@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
 0x0060ef9c	function	fn_0060ef9c		?fn_0060ef9c@@YGXHUtMapPoint@@@Z	claim		none
 0x0060efbb	function	fn_0060efbb	tMissionMap	?dc_SendCreateShip@tMissionMap@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UtMapPoint@@@Z	claim		none
-0x0060f17f	function	kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity	kNetMsg_CreatePhysicalEntity	?fn_0060f17f@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		rtti
+0x0060f17f	function	fn_0060f17f	tMissionMap	?fn_0060f17f@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
 0x0060f200	function	fn_0060f200	tMissionMap	?dc_AddShipStart@tMissionMap@@QAEXHUtMapPoint@@@Z	claim		none
 0x0060f257	function	fn_0060f257	tMissionMap	?dc_GetShipEnd@tMissionMap@@QAE?AUtPoint3@@JPA_N@Z	claim		none
 0x0060f295	function	fn_0060f295	tMissionMap	?dc_GetShipStart@tMissionMap@@QAE?AUtPoint3@@JPA_N@Z	claim		none

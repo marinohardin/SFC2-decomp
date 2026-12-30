@@ -175,3 +175,8 @@ address	size	replaces	name	why
 0074b8cf	637	0074ba86 0074ba8a 0074ba9c 0074baf5 0074baf9 0074bb07		its __try scope table names 0x0074ba86 0x0074ba8a 0x0074baf5 0x0074baf9; its own jumps reach 0x0074ba9c 0x0074bb07; the code ends with ret at 0x0074bb4b
 00786560	10			exception handler: `mov eax, <FuncInfo>; jmp __CxxFrameHandler`, ten bytes; the row had the first five
 0078f31b	10	0078f321		exception handler: `mov eax, <FuncInfo>; jmp __CxxFrameHandler`, ten bytes; 0x0078f321 lies inside the jump
+# Labels from class recovery that name an object the function only builds and sends.
+00456d81	140		FUN_00456d81	no constructor: it takes this in ecx, looks an id up in the list at this+0xc8, and builds the tTransporterHoldItem (vftable 0x00798304) on its own stack at 0x00456dcc; it is a member of the transporter system
+0060eaca	190		FUN_0060eaca	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f554, passes the this of 0x0060f3df, a member of tMissionMap
+0060eb88	130		FUN_0060eb88	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f49f, passes the this of 0x0060f3df, a member of tMissionMap
+0060f17f	129		FUN_0060f17f	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f445, passes the this of 0x0060f3df, a member of tMissionMap
