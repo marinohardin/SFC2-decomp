@@ -21,22 +21,12 @@ template<> void fn_007133b0_tree::iterator::_Inc();
 template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P );
 template<> void fn_007133b0_tree::_Erase( _Nodeptr _X );
 
-// HYPOTHESIS: the library's single-element tree erase, for the tree of the value 0x00571ade
-// destroys; the original's key and compare are not shown by the erase.
-typedef std::set<fn_00571ade_pair>::_Imp fn_007064b0_tree;
-template<> fn_007064b0_tree::iterator fn_007064b0_tree::erase( iterator _P );
-
-// MATCH-ONLY: its iterator's _Inc, by the shared copy the original calls.
-template<> inline void fn_007064b0_tree::iterator::_Inc()
-{
-	( (fn_007133b0_tree::iterator *)this )->_Inc();
-}
-
 // The database's index of objects by allocator, by the SDK library's names for 0x007061d0,
 // 0x007064b0 (its single-element erase) and 0x00706890 (its subtree erase).
 typedef std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Imp fn_007061d0_tree;
 template<> void fn_007061d0_tree::iterator::_Inc();
 template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _P );
+template<> void fn_007061d0_tree::_Erase( _Nodeptr _X );
 
 // MATCH-ONLY: the original calls the value's destructor (0x00571ade) directly.
 template<> inline void fn_007061d0_tree::_Destval( _Tptr _P )

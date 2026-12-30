@@ -82,7 +82,7 @@ template class std::_Tree<long, std::pair<const long, std::vector<nDatabase::tDa
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x007064b0
-template<> fn_007064b0_tree::iterator fn_007064b0_tree::erase( iterator _P )
+template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _P )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( _P++ )._Mynode();
@@ -211,8 +211,8 @@ template<> fn_007064b0_tree::iterator fn_007064b0_tree::erase( iterator _P )
 	return ( _P );
 }
 
-// The tree is in unsorted/fn_00706890_Tree.h; empty lines keep the line numbers.
-#include "unsorted/fn_00706890_Tree.h"
+// The library's subtree erase of the same tree; empty lines keep the line numbers.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 
 
 
@@ -230,14 +230,15 @@ template<> fn_007064b0_tree::iterator fn_007064b0_tree::erase( iterator _P )
 
 
 // FUNCTION: STARFLEETOP 0x00706890
-void fn_00706890_Tree::fn_00706890(fn_00706890_Node* node)
+template<> void fn_007061d0_tree::_Erase( _Nodeptr _X )
 {
-    for (fn_00706890_Node* y = node; y != field_8; node = y) {
-        fn_00706890(y->right);
-        y = y->left;
-        node->value.~fn_00571ade_pair();
-        operator delete(node);
-    }
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
 }
 
 
