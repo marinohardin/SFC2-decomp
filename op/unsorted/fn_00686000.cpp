@@ -127,7 +127,9 @@ void tSpriteCntl::fn_006861a0()
 
 // HYPOTHESIS: not exact: the original copies the text's short at +0x38 after the three words at
 // +0x2c; here VC6 schedules that load and store between them, also with the short in a struct
-// of its own. All else is equal.
+// of its own. All else is equal. Tried with the same result: a written copy constructor, the string
+// and the words in a base class, the short as a bit field; a copy constructor for the three words
+// loses their pointer (43%).
 // FUNCTION: STARFLEETOP 0x00686220
 void tButton::fn_00686220( tAsset *asset )
 {
