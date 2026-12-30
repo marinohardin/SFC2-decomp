@@ -9,6 +9,7 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 extern char** g_00c7ff98;
 int fn_0074b590( const char* first, const char* second, unsigned int length );
@@ -30,6 +31,14 @@ extern int g_00c81b3c;
 extern unsigned char g_00c81c41[];
 void fn_0073b130( int lock );
 void fn_0073b191( int lock );
+
+// HYPOTHESIS: the locale's time strings; only the two at the end are used here.
+struct fn_0074b189_Strings
+{
+	char* field_00[38];
+	char* field_98[2];
+};
+void fn_0074acbb( char specifier, const tm* time, char** out, unsigned int* left, fn_0074b189_Strings* strings );
 
 extern wchar_t g_00c802bc[4];
 extern int g_0088eddc;
@@ -95,6 +104,176 @@ void fn_0074b140( int value, char** out, unsigned int* left )
 		*end-- = *start;
 		*start++ = ch;
 	} while ( start < end );
+}
+
+// FUNCTION: STARFLEETOP 0x0074b189
+void fn_0074b189( const char* format, const tm* time, char** out, unsigned int* left, fn_0074b189_Strings* strings )
+{
+	while ( *format && *left )
+	{
+		char specifier = 0;
+		const char* next;
+		int repeat;
+		g_00c819fc = 0;
+		for ( repeat = 0, next = format; *next++ == *format; ++repeat )
+			;
+		--next;
+
+		switch ( *format )
+		{
+		case 'M':
+			switch ( repeat )
+			{
+			case 1:
+				g_00c819fc = 1;
+			case 2:
+				specifier = 'm';
+				break;
+			case 3:
+				specifier = 'b';
+				break;
+			case 4:
+				specifier = 'B';
+				break;
+			}
+			break;
+		case 'd':
+			switch ( repeat )
+			{
+			case 1:
+				g_00c819fc = 1;
+			case 2:
+				specifier = 'd';
+				break;
+			case 3:
+				specifier = 'a';
+				break;
+			case 4:
+				specifier = 'A';
+				break;
+			}
+			break;
+		case 'y':
+			switch ( repeat )
+			{
+			case 2:
+				specifier = 'y';
+				break;
+			case 4:
+				specifier = 'Y';
+				break;
+			}
+			break;
+		case 'h':
+			switch ( repeat )
+			{
+			case 1:
+				g_00c819fc = 1;
+			case 2:
+				specifier = 'I';
+				break;
+			}
+			break;
+		case 'H':
+			switch ( repeat )
+			{
+			case 1:
+				g_00c819fc = 1;
+			case 2:
+				specifier = 'H';
+				break;
+			}
+			break;
+		case 'm':
+			switch ( repeat )
+			{
+			case 1:
+				g_00c819fc = 1;
+			case 2:
+				specifier = 'M';
+				break;
+			}
+			break;
+		case 's':
+			switch ( repeat )
+			{
+			case 1:
+				g_00c819fc = 1;
+			case 2:
+				specifier = 'S';
+				break;
+			}
+			break;
+		case 'A':
+		case 'a':
+			if ( !stricmp( format, "am/pm" ) )
+				next = format + 5;
+			else if ( !stricmp(format, "a/p" ) )
+				next = format + 3;
+			specifier = 'p';
+			break;
+		case 't':
+		{
+			char* half;
+			if ( time->tm_hour <= 11 )
+				half = strings->field_98[0];
+			else
+				half = strings->field_98[1];
+			while ( repeat > 0 && *left > 0 )
+			{
+				if ( g_0088ebd0[(unsigned char)*half] & 0x8000 && *left > 1 )
+				{
+					*(*out)++ = *half++;
+					--*left;
+				}
+				*(*out)++ = *half++;
+				--*left;
+				--repeat;
+			}
+			format = next;
+			continue;
+		}
+		case '\'':
+			if ( repeat & 1 )
+			{
+				format += repeat;
+				while ( *format && *left )
+				{
+					if ( *format == '\'' )
+					{
+						++format;
+						break;
+					}
+					if ( g_0088ebd0[(unsigned char)*format] & 0x8000 && *left > 1 )
+					{
+						*(*out)++ = *format++;
+						--*left;
+					}
+					*(*out)++ = *format++;
+					--*left;
+				}
+			}
+			else
+				format += repeat;
+			continue;
+		}
+
+		if ( specifier )
+		{
+			fn_0074acbb( specifier, time, out, left, strings );
+			format = next;
+		}
+		else
+		{
+			if ( g_0088ebd0[(unsigned char)*format] & 0x8000 )
+			{
+				*(*out)++ = *format++;
+				--*left;
+			}
+			*(*out)++ = *format++;
+			--*left;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0074b458
