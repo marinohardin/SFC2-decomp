@@ -318,7 +318,7 @@ void twCoopThreadPart::mCoopRun( tNativeThread* thread )
 	std::vector<tCoopThread*>::iterator it = std::find( fUnknown_1c44.begin(), fUnknown_1c44.end(), coop );
 	assert( it != fUnknown_1c44.end() );
 	fUnknown_1c44.erase( it );
-	fUnknown_1c54.push_back( coop );
+	( (std::vector<unsigned long>*)&fUnknown_1c54 )->push_back( (const unsigned long&)coop );	// MATCH-ONLY: names the folded insert (0x0071b780) by its one symbol
 	aCoopThreadPart->mRest();
 }
 

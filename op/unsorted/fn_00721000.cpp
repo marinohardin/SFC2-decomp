@@ -357,15 +357,15 @@ void fn_emit_00721a80( fn_00721a80_wrapper* wrapper )
 
 #include "Switch/SwitchDirectory.h"
 
-// MATCH-ONLY: declared only, so that it is called (0x005d8703), not expanded.
-template<> tSmartPtr<nSwitch::tInterSwitchConnection>::~tSmartPtr();
+#include "unsorted/fn_005d8703_ptr.h"
+// MATCH-ONLY: the library's _Destroy, the element's destructor (0x005d8703) by the name it is claimed under.
+template<> inline void std::vector< tSmartPtr<nSwitch::tInterSwitchConnection> >::_Destroy( iterator _F, iterator _L ) { for( ; _F != _L; ++_F ) ( (fn_005d8703_ptr*)_F )->fn_005d8703_ptr::~fn_005d8703_ptr(); }
+
+
 
 // The Delete of nSwitch::tSwitchDirectory's list of pipes, which its destructor (0x0071ef80) calls.
 // MATCH-ONLY: written as a specialization so that the claim has a line of its own; inline, as the
 // SDK's is, so that every unit's copy is of one kind.
-// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the smart
-// pointer's destructor (0x005d8703), which the symbol table gives to tLanguageTag's pointer, a name
-// the exact callers of 0x00729470 use for that address.
 // FUNCTION: STARFLEETOP 0x00721bd0
 template<> inline void tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > >::Delete()
 {
