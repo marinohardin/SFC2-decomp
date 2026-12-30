@@ -10,7 +10,7 @@
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00404230_open.h"
 #include <typeinfo.h>
-
+template<> std::istream& std::istream::read( char* _S, std::streamsize _N );	// in unsorted/fn_005B6000.cpp
 // MATCH-ONLY: two members of the library's filebuf that the functions below call, forwarded to the
 // copies in unsorted/fn_00404000.cpp by the names they are claimed under.
 #include "unsorted/fn_0040499a_Obj.h"
