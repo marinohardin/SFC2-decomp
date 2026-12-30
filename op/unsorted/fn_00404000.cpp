@@ -23,8 +23,8 @@ int fn_00404014_Counters::fn_00404014()
 // the put pointer (+0x20).
 template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined below (0x004042c3)
 
-
-
+// The library's use_facet for codecvt<char, char, int> (0x00406355), defined in unsorted/fn_00406000.cpp.
+namespace std { template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool ); }
 
 
 template<> char* std::streambuf::_Pninc();
