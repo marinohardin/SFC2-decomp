@@ -62,6 +62,34 @@ template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::do_put( f
 template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::do_put( fn_0075121e_Iter, bool, std::ios_base&, wchar_t, const std::wstring& ) const;
 char* fn_004069bb( const char* s );
 
+// MATCH-ONLY: the linker folded the money facet's positive_sign and curr_symbol with numpunct<char>'s
+// truename (0x00405f60) and falsename (0x00405f49), which call the same table slots, so they are called
+// by those names; the cast keeps the wide string the call returns.
+template<> std::string std::numpunct<char>::falsename() const;
+template<> std::string std::numpunct<char>::truename() const;
+typedef std::wstring (std::numpunct<char>::*fn_00751568_Text)() const;
+#define fn_00751568_positive_sign( punct ) \
+	( ( (const std::numpunct<char>*)( punct ) )->*(fn_00751568_Text)&std::numpunct<char>::truename )()
+#define fn_00751568_curr_symbol( punct ) \
+	( ( (const std::numpunct<char>*)( punct ) )->*(fn_00751568_Text)&std::numpunct<char>::falsename )()
+
+// MATCH-ONLY: a wide string that numpunct<char>'s falsename builds in place. VC6 copies the result of a
+// call through a member pointer, so here the address the result goes to is passed as the argument it is.
+struct fn_00751568_CurrSymbol
+{
+	typedef std::wstring Text;
+	typedef void (std::numpunct<char>::*Call)( void* ) const;
+	fn_00751568_CurrSymbol( const void* punct )
+	{
+		( (const std::numpunct<char>*)punct->*(Call)&std::numpunct<char>::falsename )( this );
+	}
+	~fn_00751568_CurrSymbol()
+	{
+		( (Text*)this )->Text::~Text();
+	}
+	void* m_text[sizeof( Text ) / sizeof( void* )];
+};
+
 // MATCH-ONLY: _Iput expands the output loops but calls iterator assignment at 0x0075076e.
 // getloc is called by the name 0x00402b73 is claimed under.
 #pragma inline_depth( 1 )
@@ -207,7 +235,8 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 		{
 		case std::money_base::symbol:
 			{
-				std::wstring currency = punct->curr_symbol();
+				fn_00751568_CurrSymbol symbolText( punct );
+				std::wstring& currency = *(std::wstring*)&symbolText;
 				if ( !( stream.flags() & std::ios_base::showbase ) &&
 					( ( field == 3 && sign.empty() ) || first == last ||
 					  *first != *currency.c_str() ) )
@@ -225,10 +254,10 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 		case std::money_base::sign:
 			if ( first != last )
 			{
-				if ( 0 < punct->positive_sign().size() && punct->positive_sign()[0] == *first )
+				if ( 0 < fn_00751568_positive_sign( punct ).size() && fn_00751568_positive_sign( punct )[0] == *first )
 				{
 					++first;
-					sign = punct->positive_sign();
+					sign = fn_00751568_positive_sign( punct );
 				}
 				else if ( 0 < punct->negative_sign().size() && punct->negative_sign()[0] == *first )
 				{
@@ -375,11 +404,11 @@ template<> fn_0075121e_Iter std::money_put<wchar_t, fn_0075121e_Iter>::_Putmfld(
 	else
 	{
 		format = ((const fn_emit_00751568_Punct*)punct)->emit_pos();
-		sign = punct->positive_sign();
+		sign = fn_00751568_positive_sign( punct );
 	}
 	std::wstring currency;
 	if ( stream.flags() & std::ios_base::showbase )
-		currency = punct->curr_symbol();
+		currency = fn_00751568_curr_symbol( punct );
 
 	bool space = false;
 	size_t size = 0;
