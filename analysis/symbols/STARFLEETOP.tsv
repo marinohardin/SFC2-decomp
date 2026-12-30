@@ -21153,7 +21153,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00735f96	function	fn_00735f96		?fn_00735f96@@YAHPAXPAUtCatchGuard_00735f42@@00@Z	claim		none
 0x00735fbb	function	fn_00735fbb					none
 0x00736071	function	fn_00736071					none
-0x007360de	function	fn_007360de					none
 0x007360e6	function	fn_007360e6		?fn_007360e6@@YAPBHPBHHHPAI1@Z	claim		none
 0x00736164	function	__global_unwind2					fid
 0x007361a6	function	__local_unwind2					fid
@@ -21162,30 +21161,21 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073623a	function	fn_0073623a					none
 0x00736254	function	fn_00736254		__EH_prolog	callers		none
 0x00736273	function	fn_00736273		??_M@YGXPAXIHP6EX0@Z@Z	callers		none
-0x007362db	function	fn_007362db					none
 0x007362f3	function	fn_007362f3					none
-0x0073632f	function	fn_0073632f					none
-0x00736339	function	fn_00736339					none
 0x00736351	function	fn_00736351					none
 0x00736367	function	fn_00736367		??_L@YGXPAXIHP6EX0@Z1@Z	callers		none
-0x007363d1	function	fn_007363d1					none
 0x007363f0	function	fn_007363f0		__chkstk	callers		none
 0x0073641f	function	fn_0073641f		?fn_0073641f@@YAJPBD@Z	claim		none
 0x007364aa	function	fn_007364aa		_atoi	claim		none
 0x007364c0	function	fn_007364c0		?fn_007364c0@@YAXPADPBD@Z	add		none
-0x007364c7	function	fn_007364c7					none
 0x007364d0	function	fn_007364d0		?fn_007364d0@@YAXPADPBD@Z	add		none
 0x007365b0	function	fn_007365b0		_memcpy	add		none
 0x00736649	function	fn_00736649					none
-0x00736689	function	fn_00736689					none
-0x007366f6	function	fn_007366f6					none
 0x00736708	function	fn_00736708					none
 0x0073672d	function	fn_0073672d					none
 0x0073676e	function	fn_0073676e					none
 0x00736779	function	fn_00736779					none
 0x007367c5	function	fn_007367c5					none
-0x00736821	function	fn_00736821					none
-0x0073688e	function	fn_0073688e					none
 0x007368a0	function	fn_007368a0					none
 0x007368b5	function	fn_007368b5					none
 0x007368e5	function	fn_007368e5		_fwrite	claim		none
@@ -21207,15 +21197,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736e30	function	_memset		_memset	callers		fid
 0x00736e90	function	fn_00736e90		_memmove	callers		none
 0x00736f29	function	fn_00736f29					none
-0x00736f69	function	fn_00736f69					none
-0x00736fd6	function	fn_00736fd6					none
 0x00736fe8	function	fn_00736fe8					none
 0x0073700d	function	fn_0073700d					none
 0x0073704e	function	fn_0073704e					none
 0x00737059	function	fn_00737059					none
 0x007370a5	function	fn_007370a5					none
-0x00737101	function	fn_00737101					none
-0x0073716e	function	fn_0073716e					none
 0x00737180	function	fn_00737180					none
 0x00737195	function	fn_00737195					none
 0x007371d0	function	_memcmp		_memcmp	callers		fid
@@ -21237,7 +21223,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737762	function	fn_00737762		?fn_00737762@@YAPAKXZ	claim		none
 0x0073776b	function	fn_0073776b		_localeconv	claim		none
 0x00737771	function	fn_00737771		_sscanf	claim		none
-0x007377b5	function	fn_007377b5					none
 0x007377c0	function	_strchr		_strchr	callers		fid
 0x0073787c	function	fn_0073787c		_sprintf	callers		none
 0x007378d0	function	_strncpy		_strncpy	callers		fid
@@ -21247,12 +21232,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737a5f	function	bad_typeid::bad_typeid	bad_typeid				rtti
 0x00737a77	function	__non_rtti_object::scalar_deleting_destructor	__non_rtti_object				rtti
 0x00737a93	function	fn_00737a93		___RTtypeid	callers		none
-0x00737b27	function	fn_00737b27					none
-0x00737b3b	function	fn_00737b3b					none
 0x00737b59	function	bad_typeid::bad_typeid	bad_typeid				rtti
 0x00737b72	function	fn_00737b72		___RTDynamicCast	callers		none
-0x00737c57	function	fn_00737c57					none
-0x00737c6b	function	fn_00737c6b					none
 0x00737c89	function	bad_cast::bad_cast	bad_cast				rtti
 0x00737ca1	thunk	fn_00737ca1					none
 0x00737ca6	function	bad_cast::bad_cast	bad_cast				rtti
@@ -21290,7 +21271,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00738748	function	fn_00738748		?fn_00738748@@YAHPBD@Z	claim		none
 0x00738772	function	fn_00738772		_fgets	claim		none
 0x007387e0	function	_strcmp		_strcmp	callers		fid
-0x0073882a	function	fn_0073882a					none
 0x00738870	function	_strstr		_strstr	callers		fid
 0x007388f0	function	fn_007388f0		_strnicmp	callers		none
 0x007389f1	function	fn_007389f1		_isdigit	claim		none
@@ -21353,7 +21333,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a2a0	function	fn_0073a2a0		?fn_0073a2a0@@YAXXZ	claim		none
 0x0073a39d	function	fn_0073a39d					none
 0x0073a3a8	function	__amsg_exit		__amsg_exit	callers		fid
-0x0073a3ca	function	fn_0073a3ca					none
 0x0073a3cd	function	fn_0073a3cd		?fn_0073a3cd@@YAXH@Z	claim		none
 0x0073a3f1	function	fn_0073a3f1		_vsprintf	claim		none
 0x0073a450	function	__allmul		__allmul	callers		fid
@@ -21369,7 +21348,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a8d5	function	fn_0073a8d5					none
 0x0073a8e9	function	fn_0073a8e9					none
 0x0073a8f4	function	fn_0073a8f4		?fn_0073a8f4@@YAXXZ	claim		none
-0x0073a931	function	fn_0073a931					none
 0x0073a9db	function	fn_0073a9db		?fn_0073a9db@@YAXXZ	claim		none
 0x0073a9ef	function	fn_0073a9ef		?fn_0073a9ef@@YAXPAU_iobuf@@@Z	claim		none
 0x0073aa1e	function	fn_0073aa1e		?fn_0073aa1e@@YAXHPAU_iobuf@@@Z	claim		none
@@ -21385,7 +21363,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073af3a	function	fn_0073af3a					none
 0x0073af4e	function	fn_0073af4e					none
 0x0073af59	function	fn_0073af59		?fn_0073af59@@YAXI@Z	claim		none
-0x0073af89	function	fn_0073af89					none
 0x0073af90	function	fn_0073af90		__mbsrchr	claim		none
 0x0073b002	function	fn_0073b002		?fn_0073b002@@YAP6AHI@ZXZ	callers		none
 0x0073b008	function	fn_0073b008		?fn_0073b008@@YAHXZ	callers		none
@@ -21512,12 +21489,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073ea9c	function	fn_0073ea9c		?fn_0073ea9c@@YAHPADPBD@Z	claim		none
 0x0073eb68	function	fn_0073eb68		?fn_0073eb68@@YAXPADPBD@Z	claim		none
 0x0073ebbb	function	fn_0073ebbb		?fn_0073ebbb@@YAHKKPBDHPADHHH@Z	callers		none
-0x0073eccb	function	fn_0073eccb					none
-0x0073eccf	function	fn_0073eccf					none
-0x0073ecde	function	fn_0073ecde					none
-0x0073ed7f	function	fn_0073ed7f					none
-0x0073ed83	function	fn_0073ed83					none
-0x0073ed91	function	fn_0073ed91					none
 0x0073eddf	function	fn_0073eddf		?fn_0073eddf@@YAIPBDI@Z	claim		none
 0x0073ee0a	function	fn_0073ee0a		?fn_0073ee0a@@YANHNI@Z	claim		none
 0x0073ee5e	function	fn_0073ee5e		?fn_0073ee5e@@YANHHNNI@Z	claim		none
@@ -21570,12 +21541,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00740227	function	fn_00740227		?fn_00740227@@YAHNNPAN@Z	claim		none
 0x00740357	function	fn_00740357		?fn_00740357@@YAHN@Z	claim		none
 0x007403bc	function	fn_007403bc		?fn_007403bc@@YAHKKPBGHPAGHH@Z	callers		none
-0x007404be	function	fn_007404be					none
-0x007404c2	function	fn_007404c2					none
-0x007404ca	function	fn_007404ca					none
-0x0074053b	function	fn_0074053b					none
-0x0074053f	function	fn_0074053f					none
-0x0074054d	function	fn_0074054d					none
 0x007405c5	function	fn_007405c5		?fn_007405c5@@YAIPBGI@Z	claim		none
 0x007405f5	function	fn_007405f5		?fn_007405f5@@YAHGG@Z	claim		none
 0x00740650	function	fn_00740650					none
@@ -21829,20 +21794,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074b5cf	function	fn_0074b5cf		?fn_0074b5cf@@YAHXZ	claim		none
 0x0074b63d	function	fn_0074b63d		?fn_0074b63d@@YAHHH@Z	claim		none
 0x0074b69e	function	fn_0074b69e					none
-0x0074b757	function	fn_0074b757					none
-0x0074b75b	function	fn_0074b75b					none
-0x0074b762	function	fn_0074b762					none
 0x0074b7b1	function	fn_0074b7b1					none
-0x0074b870	function	fn_0074b870					none
-0x0074b874	function	fn_0074b874					none
-0x0074b87b	function	fn_0074b87b					none
 0x0074b8cf	function	fn_0074b8cf					none
-0x0074ba86	function	fn_0074ba86					none
-0x0074ba8a	function	fn_0074ba8a					none
-0x0074ba9c	function	fn_0074ba9c					none
-0x0074baf5	function	fn_0074baf5					none
-0x0074baf9	function	fn_0074baf9					none
-0x0074bb07	function	fn_0074bb07					none
 0x0074bb4c	function	fn_0074bb4c		?fn_0074bb4c@@YAHPADH@Z	claim		none
 0x0074bcd3	function	fn_0074bcd3		?fn_0074bcd3@@YAHPBDI@Z	claim		none
 0x0074bd2b	function	fn_0074bd2b		?fn_0074bd2b@@YAPAPADPAPAD@Z	claim		none
@@ -22816,7 +22769,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0078cee8	function	fn_0078cee8					none
 0x0078e219	function	fn_0078e219					none
 0x0078ecb3	function	fn_0078ecb3					none
-0x0078f321	function	fn_0078f321					none
+0x0078f31b	function	fn_0078f31b					none
 0x00790133	function	fn_00790133					none
 0x007904c3	function	fn_007904c3					none
 0x00793316	function	fn_00793316					none

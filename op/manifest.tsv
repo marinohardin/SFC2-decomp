@@ -19822,7 +19822,7 @@ address	size	symbol	source	modes	decorated
 0x0073a746	164	strtok(char*,const char*)	unsorted/fn_0073A000.cpp	vc6 guest	_strtok
 0x0073a7ea	119	fn_0073a7ea(void (__cdecl *entry)( void* ),unsigned int,void*)	unsorted/fn_0073A000.cpp	partial	?fn_0073a7ea@@YAKP6AXPAX@ZI0@Z
 0x0073a861	116	fn_0073a861(void*)	unsorted/fn_0073A000.cpp	partial	?fn_0073a861@@YGKPAX@Z
-0x0073a8f4	61	fn_0073a8f4()	unsorted/fn_0073A000.cpp	partial	?fn_0073a8f4@@YAXXZ
+0x0073a8f4	63	fn_0073a8f4()	unsorted/fn_0073A000.cpp	partial	?fn_0073a8f4@@YAXXZ
 0x0073a9db	20	fn_0073a9db()	unsorted/fn_0073A000.cpp	vc6 guest	?fn_0073a9db@@YAXXZ
 0x0073a9ef	47	fn_0073a9ef(FILE*)	unsorted/fn_0073A000.cpp	vc6 guest	?fn_0073a9ef@@YAXPAU_iobuf@@@Z
 0x0073aa1e	35	fn_0073aa1e(int,FILE*)	unsorted/fn_0073A000.cpp	vc6 guest	?fn_0073aa1e@@YAXHPAU_iobuf@@@Z
@@ -19834,7 +19834,7 @@ address	size	symbol	source	modes	decorated
 0x0073ad48	266	fn_0073ad48(const long*)	unsorted/fn_0073A000.cpp	vc6 guest	?fn_0073ad48@@YAPAUtm@@PBJ@Z
 0x0073ae52	107	_beginthreadex(void*,unsigned int,unsigned (__stdcall *entry)( void* ),void*,unsigned int,unsigned*)	unsorted/fn_0073A000.cpp	vc6 guest	__beginthreadex
 0x0073aebd	125	fn_0073aebd(void*)	unsorted/fn_0073A000.cpp	partial	?fn_0073aebd@@YGKPAX@Z
-0x0073af59	48	fn_0073af59(unsigned int)	unsorted/fn_0073A000.cpp	partial	?fn_0073af59@@YAXI@Z
+0x0073af59	50	fn_0073af59(unsigned int)	unsorted/fn_0073A000.cpp	partial	?fn_0073af59@@YAXI@Z
 0x0073af90	114	_mbsrchr(const unsigned char*,unsigned int)	unsorted/fn_0073A000.cpp	vc6 guest	__mbsrchr
 0x0073e253	141	fn_0073e253(FILE*)	unsorted/fn_0073E000.cpp	vc6 guest	?fn_0073e253@@YAHPAU_iobuf@@@Z
 0x0073e2e0	42	fn_0073e2e0(int,FILE*)	unsorted/fn_0073E000.cpp	vc6 guest	?fn_0073e2e0@@YAXHPAU_iobuf@@@Z

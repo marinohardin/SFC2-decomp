@@ -184,8 +184,8 @@ string_address,function_address,function,via,string
 007bbb84,00733d10,FUN_00733d10,direct,"Out of memory.  Please free some memory, then choose retry."
 007bbbcc,00735c10,FUN_00735c10,direct,SmartHeap Library
 007bbc20,0073746c,exception::vfunction2,direct,Unknown exception
-007bbc58,00737b3b,FUN_00737b3b,direct,Access violation - no RTTI data!
-007bbc58,00737c6b,FUN_00737c6b,direct,Access violation - no RTTI data!
+007bbc58,00737a93,FUN_00737a93,direct,Access violation - no RTTI data!
+007bbc58,00737b72,FUN_00737b72,direct,Access violation - no RTTI data!
 007bbc94,00737a93,FUN_00737a93,direct,Bad read pointer - no RTTI data!
 007bbcb8,00737a93,FUN_00737a93,direct,Attempted a typeid of NULL pointer!
 007bbcec,00737b72,FUN_00737b72,direct,Bad dynamic_cast!

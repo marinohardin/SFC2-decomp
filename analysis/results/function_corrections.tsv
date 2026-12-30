@@ -144,3 +144,34 @@ address	size	replaces	name	why
 005f4a21	1011	005f4a4e		static initializer: slot 0x00839a80 of the initializer table names 0x005f4a1c, a jump to this address; one run of code to the ret at 0x005f4e13
 005f7fd4	90			its last byte is the pop esi at 0x005f802d, after the throw it ends with; the static initializer after it starts at 0x005f802e
 005f802e	21	005f802d		static initializer: slot 0x00839aa0 of the initializer table names 0x005f802e; the byte before it is the end of the function before; one run of code to the jmp at 0x005f803e
+# The runtime library: __try blocks cut at their filters and handlers, returns cut off after a call
+# that does not come back, exception handlers cut short, alignment padding.
+00736071	117	007360de		between two pieces of its code lies 0x007360de; the code ends with ret at 0x007360e5
+00736273	128	007362db		its __try scope table names 0x007362db; the code ends with ret at 0x007362f2
+007362f3	94	0073632f 00736339		its __try scope table names 0x0073632f 0x00736339; the code ends with ret at 0x0073634e
+00736367	130	007363d1		its __try scope table names 0x007363d1; the code ends with ret at 0x007363e8
+007364c7	0			alignment padding: 9 bytes of instructions that do nothing before 0x007364d0
+007364d0	224			the code ends with ret at 0x007365af
+00736689	0			alignment padding: 3 bytes of instructions that do nothing before a table
+007366f6	0			alignment padding: 2 bytes of instructions that do nothing before a table
+00736821	0			alignment padding: 3 bytes of instructions that do nothing before a table
+0073688e	0			alignment padding: 2 bytes of instructions that do nothing before a table
+00736f69	0			alignment padding: 3 bytes of instructions that do nothing before a table
+00736fd6	0			alignment padding: 2 bytes of instructions that do nothing before a table
+00737101	0			alignment padding: 3 bytes of instructions that do nothing before a table
+0073716e	0			alignment padding: 2 bytes of instructions that do nothing before a table
+007377b5	0			alignment padding: 11 bytes of instructions that do nothing before 0x007377c0
+007377c0	188			the code ends with ret at 0x0073787b
+00737a93	198	00737b27 00737b3b		its __try scope table names 0x00737b27 0x00737b3b; the code ends with call at 0x00737b54
+00737b72	279	00737c57 00737c6b		its __try scope table names 0x00737c57 0x00737c6b; the code ends with call at 0x00737c84
+007387e0	132	0073882a		between two pieces of its code lies 0x0073882a; the code ends with jmp at 0x00738862
+0073a3a8	37	0073a3ca		its code runs on into 0x0073a3ca; the code ends with ret at 0x0073a3cc
+0073a8f4	63	0073a931		its code runs on into 0x0073a931; the code ends with ret at 0x0073a932
+0073af59	50	0073af89		its code runs on into 0x0073af89; the code ends with ret at 0x0073af8a
+0073ebbb	548	0073eccb 0073eccf 0073ecde 0073ed7f 0073ed83 0073ed91		its __try scope table names 0x0073eccb 0x0073eccf 0x0073ed7f 0x0073ed83; its own jumps reach 0x0073ecde 0x0073ed91; the code ends with jmp at 0x0073edda
+007403bc	521	007404be 007404c2 007404ca 0074053b 0074053f 0074054d		its __try scope table names 0x007404be 0x007404c2 0x0074053b 0x0074053f; its own jumps reach 0x007404ca 0x0074054d; the code ends with ret at 0x007405c4
+0074b69e	275	0074b757 0074b75b 0074b762		its __try scope table names 0x0074b757 0x0074b75b; its own jumps reach 0x0074b762; the code ends with ret at 0x0074b7b0
+0074b7b1	286	0074b870 0074b874 0074b87b		its __try scope table names 0x0074b870 0x0074b874; its own jumps reach 0x0074b87b; the code ends with ret at 0x0074b8ce
+0074b8cf	637	0074ba86 0074ba8a 0074ba9c 0074baf5 0074baf9 0074bb07		its __try scope table names 0x0074ba86 0x0074ba8a 0x0074baf5 0x0074baf9; its own jumps reach 0x0074ba9c 0x0074bb07; the code ends with ret at 0x0074bb4b
+00786560	10			exception handler: `mov eax, <FuncInfo>; jmp __CxxFrameHandler`, ten bytes; the row had the first five
+0078f31b	10	0078f321		exception handler: `mov eax, <FuncInfo>; jmp __CxxFrameHandler`, ten bytes; 0x0078f321 lies inside the jump
