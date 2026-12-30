@@ -65,6 +65,8 @@ long fn_0073641f( const char* text );
 // The runtime library's own assembly: pieces of the x87 math routines.
 extern unsigned char g_0088f510[];
 extern unsigned char g_0088f51a[];
+extern unsigned char g_0088f17a[];
+void fn_0074068c();
 
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00740098
@@ -117,6 +119,70 @@ void fn_007400d9()
 		fldlg2
 		_emit 0EBh
 		_emit 02h
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a jne to 0x00740093, inside the code before 0x00740098.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400dd
+void fn_007400dd()
+{
+	__asm
+	{
+		fldln2
+		fxch st(1)
+		or cl, cl
+		_emit 75h
+		_emit 0AEh
+		fyl2x
+		ret
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a jump to 0x0073e048, inside 0x0073e046.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740129
+void fn_00740129()
+{
+	__asm
+	{
+		fstp st(0)
+		_emit 0E9h
+		_emit 18h
+		_emit 0DFh
+		_emit 0FFh
+		_emit 0FFh
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074015f
+void fn_0074015f()
+{
+	__asm
+	{
+		fstp st(0)
+		fstp st(0)
+		fld tbyte ptr [g_0088f510]
+		mov byte ptr [ebp - 90h], 3
+		ret
+	}
+}
+
+// HYPOTHESIS: the function ends at 0x0074017e; the extent scored here runs on into the routine that starts there.
+// MATCH-ONLY: the emitted bytes are a jne to 0x00740124, inside 0x007400ed.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740171
+void fn_00740171()
+{
+	__asm
+	{
+		or cl, cl
+		_emit 75h
+		_emit 0AFh
+		fstp st(0)
+		fld tbyte ptr [g_0088f510]
+		ret
 	}
 }
 
@@ -215,6 +281,62 @@ int fn_007405f5( wchar_t ch, unsigned short mask )
 	else if ( !fn_00749bdd( 1, &ch, 1, &flags, 0, 0 ) )
 		return 0;
 	return flags & mask;
+}
+
+// MATCH-ONLY: the emitted bytes are a short jump to 0x0074067b, inside 0x00740662.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740650
+void fn_00740650()
+{
+	__asm
+	{
+		call fn_0074068c
+		xchg ch, cl
+		_emit 0EBh
+		_emit 22h
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a short jump to 0x0074067b, inside 0x00740662.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740659
+void fn_00740659()
+{
+	__asm
+	{
+		call fn_0074068c
+		fxch st(1)
+		_emit 0EBh
+		_emit 19h
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007406bc
+void fn_007406bc()
+{
+	__asm
+	{
+		fstp st(0)
+		fld tbyte ptr [g_0088f17a]
+		ret
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a jump to 0x0073e048, inside 0x0073e046.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007406db
+void fn_007406db()
+{
+	__asm
+	{
+		fstp st(0)
+		_emit 0E9h
+		_emit 66h
+		_emit 0D9h
+		_emit 0FFh
+		_emit 0FFh
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0074096a
