@@ -250,18 +250,18 @@ void fn_005ca57f(void* chat, int success, const char* channel, void* param)
 	}
 }
 
+
+
 // std::ostream::operator<<(const void*), out of line, as the library header writes it (the call goes
 // through num_put's vtable +0x4, do_put for const void*).
-// MATCH-ONLY: getloc is called by the name 0x00402b73 is claimed under, as in 0x0053baaf.
-// HYPOTHESIS: short of exact in the tail only: the analysis ends the function at the jump over its catch
-// funclet, so the rebuilt setstate and sentry destructor score as extra.
+// MATCH-ONLY: getloc and use_facet are called by the names they are claimed under, as in 0x0053baaf.
 // FUNCTION: STARFLEETOP 0x005ca5da
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<(const void *_X)
 {
 	iostate _St = goodbit;
 	const sentry _Ok(*this);
 	if (_Ok)
-		{const _Nput& _Fac = std::use_facet(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
+		{const _Nput& _Fac = fn_0041a7d6(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
 		_TRY_IO_BEGIN
 		if (_Fac.put(_Iter(rdbuf()), *this, fill(), _X).failed())
 			_St |= badbit;

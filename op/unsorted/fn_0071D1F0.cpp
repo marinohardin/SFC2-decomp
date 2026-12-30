@@ -1,7 +1,7 @@
+#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
 #include "Switch/DataHandler.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/fn_0074d41f_Object.h"
-
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
 

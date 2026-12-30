@@ -357,15 +357,15 @@ void fn_0053f25c_owner::fn_0053f30f()
 // analysis/results/boundary_errors.tsv.
 //
 //
-//
+
 
 // The vector of bytes the two members below belong to is declared in fn_0053f5ad_owner.h, which
 // tNotify.cpp includes as well.
 #include "unsorted/fn_0053f5ad_owner.h"
 
 // HYPOTHESIS: the library's operator<<(unsigned long), by the argument its exact callers pass; the
-// other instance of these bytes (0x0057a4ab). Not exact: the analysis splits off the tail after the
-// catch block (0x0053f41a), so the rebuilt tail scores as extra. MATCH-ONLY: written as a specialization.
+// other instance of these bytes (0x0057a4ab). MATCH-ONLY: written as a specialization;
+// getloc and use_facet are called by the names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0053f34e
 template<>
 inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X )
@@ -373,7 +373,7 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 	iostate _St = goodbit;
 	const sentry _Ok( *this );
 	if ( _Ok )
-		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		{const _Nput &_Fac = fn_0041a7d6( ((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
 		_TRY_IO_BEGIN
 		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
 			_St |= badbit;

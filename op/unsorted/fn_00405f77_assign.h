@@ -25,7 +25,7 @@ template<> inline std::string& std::string::assign(size_type _N, char _C)
 template<> inline void std::istreambuf_iterator<char, std::char_traits<char> >::_Inc()
 {
     if (_Sbuf == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(),
-        ((fn_00403ff1_Streambuf*)_Sbuf)->fn_00403ff1()))
+        _Sbuf->sbumpc()))
         _Sbuf = 0, _Got = true;
     else
         _Got = false;

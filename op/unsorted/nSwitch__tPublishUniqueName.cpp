@@ -2,7 +2,7 @@
 // Functions: 0x007230b0 to 0x007232d0, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
 #include "Common/DataStore/Streamable.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/Validate.h"

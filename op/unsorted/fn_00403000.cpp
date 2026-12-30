@@ -242,9 +242,13 @@ std::istream::istream(std::streambuf* _Strbuf, bool _Isstd)
 
 
 // FUNCTION: STARFLEETOP 0x00403ff1
-std::streambuf::int_type fn_00403ff1_Streambuf::fn_00403ff1()
+template<> std::streambuf::int_type std::streambuf::sbumpc()
 {
     return (gptr() != 0 && gptr() < egptr()
         ? std::char_traits<char>::to_int_type(*_Gninc())
         : uflow());
 }
+// MATCH-ONLY: never called; makes this unit emit the function above.
+#pragma inline_depth( 0 )
+void fn_00403ff1_use(std::streambuf& buffer) { buffer.sbumpc(); }
+#pragma inline_depth()

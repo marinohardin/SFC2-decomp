@@ -127,8 +127,8 @@ void tEntityShip::fn_0041a164()
 	}
 }
 
-// HYPOTHESIS: the library's operator<<(int). Not exact: the analysis splits off the tail after
-// the catch block (0x0041a2a9), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+
+// The library's operator<<(int). MATCH-ONLY: written as a
 // specialization; getloc and use_facet are called by the names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0041a1c9
 template<>
@@ -153,8 +153,8 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 template<class _Ty> void fn_0041a1c9_use( std::ostream &stream, _Ty value ) { stream << value; }
 template void fn_0041a1c9_use( std::ostream &stream, int value );
 
-// HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
-// the catch block (0x0041a3bc), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+
+// The library's operator<<(long). MATCH-ONLY: written as a
 // specialization; getloc and use_facet are called by the names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0041a2f0
 template<>
@@ -177,7 +177,7 @@ template<class _Ty> void fn_0041a2f0_use( std::ostream &stream, _Ty value ) { st
 template void fn_0041a2f0_use( std::ostream &stream, long value );
 
 // 0x0041a403 is the library's basic_ostream<char>::put, unclaimed: written as the library header has
-// it, with sputc called as fn_00404ece_Streambuf::fn_00404ece, all the instructions the analysis
+// it, with sputc (0x00404ece) called, all the instructions the analysis
 // gives it match, but the analysis splits off the tail after the catch block, and the rebuilt tail
 // scored as extra holds it at 37%.
 
@@ -227,8 +227,8 @@ void fn_0041a652_use( std::ostream &stream ) { stream.opfx(); }
 
 namespace std
 {
-// HYPOTHESIS: the library's operator<<(ostream&, char). Not exact: the analysis splits off the tail
-// after the catch block (0x0041a786), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+
+// The library's operator<<(ostream&, char). MATCH-ONLY: written as a
 // specialization.
 // FUNCTION: STARFLEETOP 0x0041a682
 template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( basic_ostream<char, char_traits<char> >& _O, char _C )
