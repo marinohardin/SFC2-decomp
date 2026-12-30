@@ -14,7 +14,7 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 
 // HYPOTHESIS: the second way of making the connection 0x006739b0 asks for.
 bool fn_00674c20( tNotifiee *aNotifiee, const char *aName );
-inline void fn_00673a60( tObjBase *object );	// HYPOTHESIS: 0x00673a20 expands it once
+void fn_00673a60( tObjBase *object );
 
 // FUNCTION: STARFLEETOP 0x00673940
 unsigned char tSysMemSurf::mRestore()
@@ -46,12 +46,21 @@ bool fn_006739b0( tNotifiee *aNotifiee, const char *aName )
 	return true;
 }
 
-// HYPOTHESIS: the original takes the address of m4c4 after testing for a first child; here it is
-// taken before the test, which swaps two registers.
+// The walk of fn_00673a60 below, over the children of m4c4.
+// MATCH-ONLY: the pointer is set inside the loop, so that VC6 takes the address after the first test.
 // FUNCTION: STARFLEETOP 0x00673a20
 void tMainStage::fn_00673a20()
 {
-	fn_00673a60( &m4c4 );
+	tVisObject *child = m4c4.field_24;
+	while ( child )
+	{
+		tObjBase *object = &m4c4;
+		tVisObject *next = child->field_04;
+		object->vfunction6( child, 1 );
+		fn_00673a60( child );
+		delete child;
+		child = next;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00673a60
