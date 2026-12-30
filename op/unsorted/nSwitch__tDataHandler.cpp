@@ -1,9 +1,9 @@
 #define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x0071d170 calls the <bool> assignment (0x005d8e25)
+#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
 #include "Switch/DataHandler.h"
 #include "Switch/Switch.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Log/LogStream.h"
-
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
 

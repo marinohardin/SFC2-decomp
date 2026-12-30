@@ -37,7 +37,7 @@ int fn_00404034_Counters::fn_00404034()
 
 #include <string>
 #include <iostream>
-
+template<> std::streambuf::int_type std::streambuf::sputc(char _C);	// MATCH-ONLY: defined below (0x00404ece)
 #include "unsorted/fn_00404044_Vector.h"
 // The class is in the header; empty lines keep the line numbers.
 
@@ -697,7 +697,7 @@ void *fn_00404cb2_Ctype::fn_00404e4e(unsigned char flags)
 #pragma inline_depth()
 
 // HYPOTHESIS: the library's string insertion: writes each character of the string through the
-// helper at 0x00404ece (the stream's per-character put), stopping when it reports failure.
+// streambuf's sputc (0x00404ece), stopping when it reports failure.
 // FUNCTION: STARFLEETOP 0x00404e8a
 std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str)
 {
@@ -709,10 +709,10 @@ std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str)
     return os;
 }
 
-#include "unsorted/fn_00404ece_Streambuf.h"
-// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00402b73_Src.h"
 
-
+#include "unsorted/fn_00402bb6_Streambuf.h"
+#include "unsorted/fn_00403ff1_Streambuf.h"
 
 
 
@@ -725,18 +725,17 @@ std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str)
 
 
 // FUNCTION: STARFLEETOP 0x00404ece
-int fn_00404ece_Streambuf::fn_00404ece(unsigned char c)
+template<> std::streambuf::int_type std::streambuf::sputc(char _C)
 {
-    unsigned int put = *m_ppPut;
-    if (put == 0 || put >= *m_pRoom + put)
-        return fn_00404ece_overflow(c);
-    *(unsigned char*)fn_00404034() = c;
-    return c;
+    // MATCH-ONLY: _Pninc by the name 0x00404034 is claimed under.
+    return (pptr() != 0 && pptr() < epptr()
+        ? std::char_traits<char>::to_int_type(*(char*)((fn_00404034_Counters*)this)->fn_00404034() = _C)
+        : overflow(std::char_traits<char>::to_int_type(_C)));
 }
 
-// HYPOTHESIS: the library's operator>>(istream&, string&), written as a plain function. Every byte
-// the analysis gives it matches; its tail after the catch funclet is listed as 0x00404fee, so the
-// rebuilt tail scores as extra.
+
+// The library's operator>>(istream&, string&), written as a plain function. MATCH-ONLY: getloc and
+// sgetc are called by the names 0x00402b73 and 0x00402cc1 are claimed under.
 // FUNCTION: STARFLEETOP 0x00404f00
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
 {
@@ -748,11 +747,11 @@ std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
     const std::istream::sentry _Ok(_I);
     if (_Ok)
     {
-        const _Ctype& _Fac = fn_00404b5e(_I.getloc(), 0, true);
+        const _Ctype& _Fac = fn_00404b5e(((const fn_00402b73_Src*)((const char*)&_I + (*(const int**)&_I)[1]))->fn_00402b73(), 0, true);
         _TRY_IO_BEGIN
         std::string::size_type _N = 0 < _I.width() && _I.width() < _X.max_size()
             ? _I.width() : _X.max_size();
-        int _C = _I.rdbuf()->sgetc();
+        int _C = ((fn_00402bb6_Streambuf*)_I.rdbuf())->fn_00402cc1();
         for (; 0 < --_N; _C = _I.rdbuf()->snextc())
             if (_C == EOF)
             {

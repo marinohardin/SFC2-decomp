@@ -35,7 +35,7 @@ inline tOptex::~tOptex() throw()
 
 
 #include <ostream>
-#include "unsorted/fn_00404ece_Streambuf.h"
+
 
 // Defined in unsorted/fn_0041A000.cpp (0x0041a630, 0x0041a652).
 template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();

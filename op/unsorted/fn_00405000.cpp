@@ -128,12 +128,12 @@ template<> std::string& std::string::assign(size_type _N, char _C)
     return (*this);
 }
 
-// MATCH-ONLY: the body calls the claimed copy of sbumpc (0x00403ff1) through its stand-in class.
+// The iterator's step, as the library header writes it.
 // FUNCTION: STARFLEETOP 0x00405fbd
 template<> void std::istreambuf_iterator<char, std::char_traits<char> >::_Inc()
 {
     if (_Sbuf == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(),
-        ((fn_00403ff1_Streambuf*)_Sbuf)->fn_00403ff1()))
+        _Sbuf->sbumpc()))
         _Sbuf = 0, _Got = true;
     else
         _Got = false;
