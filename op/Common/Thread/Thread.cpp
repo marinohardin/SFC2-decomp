@@ -1,7 +1,7 @@
 // Common/Thread/Thread.cpp
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
+#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
 #include <process.h>
-
 #include "Common/Thread/Thread.h"
 
 // The inlined basic_string::_Tidy of the second event's name lacks the toolchain's _FROZEN
@@ -216,8 +216,8 @@ bool tThread::Alive() const
 
 #include "Common/Thread/WaitForObject.h"
 
-// HYPOTHESIS: short of exact in the tail only: the analysis starts a function of its own at
-// 0x006ff9dc, the code after the catch funclets, so the rebuilt tail scores as extra.
+// The code after the catch funclets, at 0x006ff9dc, is the end of this function.
+//
 // FUNCTION: STARFLEETOP 0x006ff710
 void tThread::fn_006ff710()
 {
