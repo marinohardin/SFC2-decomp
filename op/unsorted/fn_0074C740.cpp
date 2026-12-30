@@ -7,6 +7,24 @@
 #include <locale.h>
 #include <locale>
 #include <string>
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0074c740
+void fn_0074c740()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: as above.
+// FUNCTION: STARFLEETOP 0x0074c74c
+void fn_0074c74c()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: no caller or class name is known; the function returns a copy of a string at +0x30.
 class fn_0074c758_Owner

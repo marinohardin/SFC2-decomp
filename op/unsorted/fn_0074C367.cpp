@@ -4,8 +4,38 @@
 // Profile:   game-release (harness/units.json)
 
 #include <locale>
+#include <stdlib.h>
 
 #include "unsorted/fn_00402b22_Inner.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0074c367
+void fn_0074c367()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: as above.
+// FUNCTION: STARFLEETOP 0x0074c373
+void fn_0074c373()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the class and name of this global are not known; no code names it. Its constructor
+// does nothing and its destructor is out of line (the function pushed at 0x0074c38a).
+class fn_0074c389_Global
+{
+public:
+	~fn_0074c389_Global();
+};
+
+// FUNCTION: STARFLEETOP 0x0074c38a
+// FUNCTION: STARFLEETOP 0x0074c389
+fn_0074c389_Global g_0074c389;
 
 // FUNCTION: STARFLEETOP 0x0074c3a0
 const std::locale::facet* std::locale::_Getfacet( size_t id, bool useGlobal ) const
