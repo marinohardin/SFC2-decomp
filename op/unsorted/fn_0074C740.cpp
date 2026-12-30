@@ -16,6 +16,51 @@
 void fn_004bd431();
 void fn_0074e55c();
 
+typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_0074c811_InIter;
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0074c811_Iter;
+
+// MATCH-ONLY: num_get<char> and num_put<char> with their members declared only. This unit builds the
+// facets and so their tables, for which VC6 compiles every library member; the claimed ones are defined
+// in other units, those of num_get in fn_00405000.cpp and do_put for bool at 0x0041a8b2 in
+// fn_0041A000.cpp.
+namespace std
+{
+template<> class num_get<char, fn_0074c811_InIter> : public locale::facet
+{
+public:
+	num_get( const _Locinfo&, size_t refs = 0 ) : locale::facet( refs ) {}
+	static size_t __cdecl _Getcat() { return _LC_NUMERIC; }
+	static locale::id id;
+	virtual ~num_get() {}
+protected:
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, bool& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, unsigned short& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, unsigned int& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, long& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, unsigned long& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, float& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, double& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, long double& ) const;
+	virtual fn_0074c811_InIter do_get( fn_0074c811_InIter, fn_0074c811_InIter, ios_base&, ios_base::iostate&, void*& ) const;
+};
+
+template<> class num_put<char, fn_0074c811_Iter> : public locale::facet
+{
+public:
+	num_put( const _Locinfo&, size_t refs = 0 ) : locale::facet( refs ) {}
+	static size_t __cdecl _Getcat() { return _LC_NUMERIC; }
+	static locale::id id;
+	virtual ~num_put() {}
+protected:
+	virtual fn_0074c811_Iter do_put( fn_0074c811_Iter, ios_base&, char, bool ) const;
+	virtual fn_0074c811_Iter do_put( fn_0074c811_Iter, ios_base&, char, long ) const;
+	virtual fn_0074c811_Iter do_put( fn_0074c811_Iter, ios_base&, char, unsigned long ) const;
+	virtual fn_0074c811_Iter do_put( fn_0074c811_Iter, ios_base&, char, double ) const;
+	virtual fn_0074c811_Iter do_put( fn_0074c811_Iter, ios_base&, char, long double ) const;
+	virtual fn_0074c811_Iter do_put( fn_0074c811_Iter, ios_base&, char, const void* ) const;
+};
+}
+
 typedef std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > > fn_0074c811_NumGet;
 typedef std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > > fn_0074c811_NumPut;
 typedef std::codecvt<char, char, int> fn_0074c811_Codecvt;
