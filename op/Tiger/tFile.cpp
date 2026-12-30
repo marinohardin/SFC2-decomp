@@ -310,7 +310,8 @@ tPath tFile::mSearchOpen( tString& name, unsigned char flag )
 	{
 		fUnknown[0] = 0;
 		fUnknown[1] = 0;
-		return tPath();
+		tPath none;
+		return none;
 	}
 	return mSearchOpen( name, 0 );
 }
@@ -416,12 +417,7 @@ tPath tFile::mSearchOpen( tPath path, unsigned char flag )
 			if ( flag == 0 )
 			{
 				path.mFree();
-				// MATCH-ONLY: field copies stand for the inline path assignment, as in the
-				// tString overload.
-				tPath dup = g_00c808c8->mDuplicatePath( path );
-				tPath* p = &fPath;
-				p->fCookie = dup.fCookie;
-				p->fSession.fCookie = dup.fSession.fCookie;
+				fPath = g_00c808c8->mDuplicatePath( path );
 				fUnknown[1] = fPath.mGetSize();
 			}
 			fUnknown[0] = 0;
