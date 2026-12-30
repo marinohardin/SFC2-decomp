@@ -106,123 +106,107 @@ template<> fn_00673b20_map::_Imp::_Pairib fn_00673b20_map::_Imp::insert( const v
 class tCoopThread;
 extern int g_00882c4c;	// HYPOTHESIS: the id the next string gets
 
-// HYPOTHESIS: inline helpers that join the two bytes of a character, high byte first.
-// MATCH-ONLY: three forms of one helper, for 0x00673b20; each loop below comes closest with its own.
-inline unsigned short fn_00673b20_Join( unsigned char hi, unsigned short lo )
+// HYPOTHESIS: an inline helper that joins the two bytes of a character, high byte first.
+// MATCH-ONLY: both casts are needed: with fewer, VC6 inlines vector's _Ufill (0x00675000) below.
+inline unsigned short fn_00673b20_Join( unsigned char hi, unsigned char lo )
 {
-	return ( hi << 8 ) | lo;
-}
-inline unsigned short fn_00673b20_JoinB( unsigned char hi, unsigned char lo )
-{
-	unsigned short c = hi << 8;
-	unsigned short d = lo;
-	return c | d;
-}
-inline unsigned short fn_00673b20_JoinC( unsigned short hi, unsigned char lo )
-{
-	unsigned short d = lo;
-	return ( hi << 8 ) | d;
+	return (unsigned short)( ( (unsigned short)hi << 8 ) | (unsigned short)lo );
 }
 
 // Reads a file of 16-bit characters, high byte first: |name|text, one string to a line.
-// HYPOTHESIS: 78.34%; the two bytes of a character sit in each other's stack slot, joining them
-// takes other registers, size and count have each other's kind of register, and the original puts
-// the throw after the return.
+// MATCH-ONLY: the joined character is never kept in a variable, and a failed read clears `more`
+// rather than leaving the loop, which puts the throw after the return.
 // FUNCTION: STARFLEETOP 0x00673b20
 void c_00c690d0_Strings::fn_00673b20( const tString &name, bool namesOnly )
 {
 	tString unused;
 	tBufFile file( 4000 );
-	if ( file.mOpenForRead( ( (tString &)name ).mCharStr() ) )
+	unsigned char more = file.mOpenForRead( ( (tString &)name ).mCharStr() );
+	while ( more )
 	{
-		unsigned char more;
+		unsigned short text[ 0x1000 ];
+		unsigned char raw[ 0x1000 ];
+		char tag[ 0x1000 ] = { ' ' };
+		unsigned char pair[ 2 ];
+		bool ok;
 		do
 		{
-			unsigned short text[ 0x1000 ];
-			unsigned char raw[ 0x1000 ];
-			char tag[ 0x1000 ] = { ' ' };
-			unsigned char lo, hi;
-			unsigned short c;
-			bool ok;
-			do
-			{
-				ok = file.mReadByte( &hi ) && file.mReadByte( &lo );
-				c = fn_00673b20_Join( hi, lo );
-			} while ( c != '|' && ok );
-			if ( !ok )
-				break;
+			ok = file.mReadByte( &pair[ 0 ] ) && file.mReadByte( &pair[ 1 ] );
+		} while ( fn_00673b20_Join( pair[ 0 ], pair[ 1 ] ) != '|' && ok );
+		if ( !ok )
+		{
+			more = 0;
+			continue;
+		}
 
-			int count = 0;
-			int size = 0;
-			unsigned char *p = raw;
-			int i;
-			int j = 0;
-			while ( true )
+		int count = 0;
+		int size = 0;
+		unsigned char *p = raw;
+		int i;
+		int j = 0;
+		while ( true )
+		{
+			if ( size == sizeof( raw ) )
+				throw c_00692f60_Error( "String tag entry too big.  Possible buffer overrun.", 1 );
+			more = file.mReadByte( p );
+			if ( more )
+				more = file.mReadByte( p + 1 );
+			if ( fn_00673b20_Join( p[ 0 ], p[ 1 ] ) == '|' )
+				break;
+			size += 2;
+			p += 2;
+		}
+		for ( i = 0; i < size; i += 2 )
+			tag[ j++ ] = raw[ i + 1 ];
+		*p = 0;
+		if ( tag[ 0 ] )
+			( *(fn_00673b20_map *)( pad_000 + 0x4a0 ) )[ tag ] = g_00882c4c;
+		g_00882c4c++;
+
+		if ( !namesOnly )
+		{
+			size = 0;
+			p = raw;
+			while ( size < sizeof( raw ) - 2 )
 			{
-				if ( size == sizeof( raw ) )
-					throw c_00692f60_Error( "String tag entry too big.  Possible buffer overrun.", 1 );
 				more = file.mReadByte( p );
-				if ( more )
-					more = file.mReadByte( p + 1 );
-				c = ( p[ 0 ] << 8 ) | p[ 1 ];
-				if ( c == '|' )
+				if ( !more )
+					break;
+				more = file.mReadByte( p + 1 );
+				if ( !more )
+					break;
+				if ( fn_00673b20_Join( p[ 0 ], p[ 1 ] ) == '\n' || fn_00673b20_Join( p[ 0 ], p[ 1 ] ) == '\r' )
 					break;
 				size += 2;
 				p += 2;
 			}
-			for ( i = 0; i < size; i += 2 )
-				tag[ j++ ] = raw[ i + 1 ];
 			*p = 0;
-			if ( tag[ 0 ] )
-				( *(fn_00673b20_map *)( pad_000 + 0x4a0 ) )[ tag ] = g_00882c4c;
-			g_00882c4c++;
-
-			if ( !namesOnly )
+			if ( size == sizeof( raw ) - 2 )
 			{
-				size = 0;
-				p = raw;
-				while ( size < sizeof( raw ) - 2 )
+				if ( !g_00c69414 )
 				{
-					more = file.mReadByte( p );
-					if ( !more )
-						break;
-					more = file.mReadByte( p + 1 );
-					if ( !more )
-						break;
-					c = fn_00673b20_JoinB( p[ 0 ], p[ 1 ] );
-					if ( c == '\n' || c == '\r' )
-						break;
-					size += 2;
-					p += 2;
+					const char *message = "WARNING!\n";
+					( (fn_006c9980_Message)LogThreadEvent )( message );
+					g_00c693a0.mSay( message );
 				}
-				*p = 0;
-				if ( size == sizeof( raw ) - 2 )
+				if ( !g_00c69414 )
 				{
-					if ( !g_00c69414 )
-					{
-						const char *message = "WARNING!\n";
-						( (fn_006c9980_Message)LogThreadEvent )( message );
-						g_00c693a0.mSay( message );
-					}
-					if ( !g_00c69414 )
-					{
-						const char *message = "String for tag %s is greater than %d bytes.  It will be truncated!\n";
-						( (fn_006c9980_Message)LogThreadEvent )( message, tag, size );
-						g_00c693a0.mSay( message, tag, size );
-					}
+					const char *message = "String for tag %s is greater than %d bytes.  It will be truncated!\n";
+					( (fn_006c9980_Message)LogThreadEvent )( message, tag, size );
+					g_00c693a0.mSay( message, tag, size );
 				}
-				for ( i = 0; i < size; i += 2 )
-				{
-					hi = raw[ i ];
-					lo = raw[ i + 1 ];
-					text[ count++ ] = fn_00673b20_JoinC( hi, lo );
-				}
-				text[ count ] = 0;
-				// MATCH-ONLY: the cast names the vector's folded members (0x00675000, 0x0068eda0) by the
-				// element type the symbol table knows them under.
-				( (std::vector< tCoopThread * > *)&m4b4 )->push_back( (tCoopThread *)new tString( text ) );
 			}
-		} while ( more );
+			for ( i = 0; i < size; i += 2 )
+			{
+				pair[ 0 ] = raw[ i ];
+				pair[ 1 ] = raw[ i + 1 ];
+				text[ count++ ] = fn_00673b20_Join( pair[ 0 ], pair[ 1 ] );
+			}
+			text[ count ] = 0;
+			// MATCH-ONLY: the cast names the vector's folded members (0x00675000, 0x0068eda0) by the
+			// element type the symbol table knows them under.
+			( (std::vector< tCoopThread * > *)&m4b4 )->push_back( (tCoopThread *)new tString( text ) );
+		}
 	}
 	file.mClose();
 }
