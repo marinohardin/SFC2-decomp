@@ -13,6 +13,24 @@ int fn_0073e253(FILE* stream);
 void fn_0073e2e0(int temporary, FILE* stream);
 int fn_0073d60c(FILE* stream, const char* format, va_list args);
 
+// The runtime library's own assembly: it stores st0 on the stack and calls two helpers.
+void fn_0073e0f8();
+void fn_0073808d();
+
+// FUNCTION: STARFLEETOP 0x00738070
+__declspec(naked) void fn_00738070()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_0073808d
+		add esp, 8
+		ret
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0073812a
 extern "C" int __cdecl fprintf(FILE* stream, const char* format, ...)
 {
@@ -46,6 +64,23 @@ FILE* fn_00738166(const char* path, const char* mode, int sharing)
 extern "C" FILE* __cdecl fopen(const char* path, const char* mode)
 {
 	return fn_00738166(path, mode, 0x40);
+}
+
+// The same assembly stub as 0x00738070.
+void fn_007381cd();
+
+// FUNCTION: STARFLEETOP 0x007381b0
+__declspec(naked) void fn_007381b0()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_007381cd
+		add esp, 8
+		ret
+	}
 }
 
 #include <windows.h>

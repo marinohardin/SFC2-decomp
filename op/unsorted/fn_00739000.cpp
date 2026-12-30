@@ -126,6 +126,24 @@ void fn_00739231(unsigned long value, char* text, unsigned int radix, int negati
 	} while (first < text);
 }
 
+// The runtime library's own assembly: it stores st0 on the stack and calls two helpers.
+void fn_0073e0f8();
+void fn_007392ad();
+
+// FUNCTION: STARFLEETOP 0x00739290
+__declspec(naked) void fn_00739290()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_007392ad
+		add esp, 8
+		ret
+	}
+}
+
 #include <stdlib.h>
 
 void fn_007395b4(char* first, char* second, unsigned int width);
