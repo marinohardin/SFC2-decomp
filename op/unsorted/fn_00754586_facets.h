@@ -38,4 +38,22 @@ template<> std::messages<char>::messages(size_t);
 // Defined in fn_00755000.cpp (0x00755dfa).
 template<> void std::time_get<char, fn_00754586_Iter>::_Init(const std::_Locinfo&);
 
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_007547af_Iter;
+
+// The library's own, at 0x00754f9a.
+template<> std::string std::money_get<char, fn_00754586_Iter>::_Getmfld(
+	fn_00754586_Iter&, fn_00754586_Iter&, bool, std::ios_base&) const;
+
+// Defined in fn_00755000.cpp (0x0075580f).
+template<> fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::_Putmfld(
+	fn_007547af_Iter, bool, std::ios_base&, char, bool, std::string) const;
+
+// Defined in fn_00754000.cpp.
+template<> inline fn_00754586_Iter std::money_get<char, fn_00754586_Iter>::do_get(fn_00754586_Iter,
+	fn_00754586_Iter, bool, std::ios_base&, std::ios_base::iostate&, long double&) const;
+template<> inline fn_00754586_Iter std::money_get<char, fn_00754586_Iter>::do_get(fn_00754586_Iter,
+	fn_00754586_Iter, bool, std::ios_base&, std::ios_base::iostate&, std::string&) const;
+template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter,
+	bool, std::ios_base&, char, long double) const;
+
 #endif // fn_00754586_facets_h

@@ -3,7 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <errno.h>
 #include <locale>
+#include <stdio.h>
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/tFx_Base.h"
@@ -80,6 +82,96 @@ template<> inline std::string std::messages<char>::do_get(catalog, int,
 		return (_Yes);
 	else
 		return (fallback);
+}
+
+// FUNCTION: STARFLEETOP 0x007545f7
+template<> inline fn_00754586_Iter std::money_get<char, fn_00754586_Iter>::do_get(fn_00754586_Iter first,
+	fn_00754586_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, long double& value) const
+{
+	std::string field = _Getmfld(first, last, international, stream);
+	if (first == last)
+		state |= std::ios_base::eofbit;
+	if (field.size() == 0)
+		state |= std::ios_base::failbit;
+	else
+	{
+		std::string digits;
+		digits.reserve(field.size());
+		for (size_t i = 0; i < field.size(); ++i)
+			digits += (char)field[i];
+		const char* text = digits.c_str();
+		char* end;
+		errno = 0;
+		// MATCH-ONLY: _Stof is the name 0x0074d173 is claimed under; the result is stored as a double.
+		const long double result = _Stof(text, &end, 0);
+		if (end == text || errno != 0)
+			state |= std::ios_base::failbit;
+		else
+			value = result;
+	}
+	return (first);
+}
+
+// FUNCTION: STARFLEETOP 0x00754725
+template<> inline fn_00754586_Iter std::money_get<char, fn_00754586_Iter>::do_get(fn_00754586_Iter first,
+	fn_00754586_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, std::string& value) const
+{
+	std::string field = _Getmfld(first, last, international, stream);
+	if (first == last)
+		state |= std::ios_base::eofbit;
+	if (field.size() == 0)
+		state |= std::ios_base::failbit;
+	else
+		value = field;
+	return (first);
+}
+
+// MATCH-ONLY: emit only the two do_get overloads at 0x007545f7 and 0x00754725.
+struct fn_emit_007545f7 : std::money_get<char, fn_00754586_Iter>
+{
+	fn_00754586_Iter emit(fn_00754586_Iter first, fn_00754586_Iter last, std::ios_base& stream,
+		std::ios_base::iostate& state, long double& value, std::string& text) const;
+};
+
+fn_00754586_Iter fn_emit_007545f7::emit(fn_00754586_Iter first, fn_00754586_Iter last, std::ios_base& stream,
+	std::ios_base::iostate& state, long double& value, std::string& text) const
+{
+	typedef std::money_get<char, fn_00754586_Iter> tFacet;
+	this->tFacet::do_get(first, last, false, stream, state, value);
+	return this->tFacet::do_get(first, last, false, stream, state, text);
+}
+
+// FUNCTION: STARFLEETOP 0x007547af
+template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
+	bool international, std::ios_base& stream, char fill, long double value) const
+{
+	bool negative = false;
+	if (value < 0)
+		negative = true, value = -value;
+	size_t exponent;
+	for (exponent = 0; 1e35 <= value && exponent < 5000; exponent += 10)
+		value /= 1e10;
+	std::string digits;
+	char buffer[40];
+	int count = sprintf(buffer, "%.0Lf", value);
+	for (int i = 0; i < count; ++i)
+		digits += (char)buffer[i];
+	digits.append(exponent, '0');
+	// MATCH-ONLY: the iterator's operator*, which returns itself, makes VC6 copy the result
+	// instead of building it in place.
+	return (*_Putmfld(out, international, stream, fill, negative, digits));
+}
+
+// MATCH-ONLY: emit only do_put at 0x007547af.
+struct fn_emit_007547af : std::money_put<char, fn_007547af_Iter>
+{
+	fn_007547af_Iter emit(fn_007547af_Iter out, std::ios_base& stream, long double value) const;
+};
+
+fn_007547af_Iter fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, long double value) const
+{
+	typedef std::money_put<char, fn_007547af_Iter> tFacet;
+	return this->tFacet::do_put(out, false, stream, ' ', value);
 }
 
 // FUNCTION: STARFLEETOP 0x007549f5
