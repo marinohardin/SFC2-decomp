@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include <istream>
 #include <limits.h>
@@ -23,8 +24,161 @@ template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
 
+// Defined at 0x0074ef14 in another unit.
+template<> fn_0075076e_Iter std::time_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter, std::ios_base&, const tm*, char, char ) const;
+
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
+
+// The library's members that other units define; declared so that this unit calls them.
+template<> void std::wstring::_Tidy( bool );
+template<> std::wstring& std::wstring::assign( const wchar_t*, size_type );
+template<> std::wstring& std::wstring::assign( const std::wstring&, size_type, size_type );
+template<> std::wstring& std::wstring::append( size_type, wchar_t );
+template<> fn_0075076e_Iter std::money_put<wchar_t, fn_0075076e_Iter>::_Putmfld( fn_0075076e_Iter, bool, std::ios_base&, wchar_t, bool, std::wstring ) const;
+
+// FUNCTION: STARFLEETOP 0x007500cd
+template<> fn_0075076e_Iter std::money_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter out, bool international, std::ios_base& stream, wchar_t fill, const std::wstring& value ) const
+{
+	// MATCH-ONLY: the library's getloc by the name 0x00402b73 is claimed under.
+	const std::ctype<wchar_t>& facet = std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (const std::ctype<wchar_t>*)0, true );
+	const wchar_t* text = value.c_str();
+	bool negative = false;
+	if ( *text == std::_Widen( '-', (wchar_t*)0 ) )
+	{
+		negative = true;
+		++text;
+	}
+	size_t count;
+	for ( count = 0; facet.is( std::ctype_base::digit, text[count] ); ++count )
+		;
+	std::wstring digits( text, count );
+	if ( count == 0 )
+		digits.append( 1, std::_Widen( '0', (wchar_t*)0 ) );
+	// MATCH-ONLY: the conversion keeps the result in a temporary first, as the original does.
+	return fn_0075076e_Iter( _Putmfld( out, international, stream, fill, negative, digits ) );
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_007500cd : std::money_put<wchar_t, fn_0075076e_Iter>
+{
+	void emit( fn_0075076e_Iter out, std::ios_base& stream, const std::wstring& value );
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_007500cd::emit( fn_0075076e_Iter out, std::ios_base& stream, const std::wstring& value )
+{
+	typedef std::money_put<wchar_t, fn_0075076e_Iter> MoneyFacet;
+	this->MoneyFacet::do_put( out, false, stream, 0, value );
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00750244
+template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const
+{
+	return string_type( _Mns );
+}
+
+// MATCH-ONLY: inline, so the copy stays a COMDAT like the one other instantiations emit.
+// The original folds the char copies onto these two.
+// FUNCTION: STARFLEETOP 0x0075027a
+template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_pos_format() const
+{
+	return _Mpf;
+}
+
+// FUNCTION: STARFLEETOP 0x00750286
+template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_neg_format() const
+{
+	return _Mnf;
+}
+
+typedef std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > fn_00750487_Iter;
+
+// The token matcher is defined at 0x00753413 in fn_00753000.cpp.
+int fn_00753413( fn_00750487_Iter& first, fn_00750487_Iter& last, size_t count, const unsigned short* text );
+int fn_0075250a( fn_00750487_Iter& first, fn_00750487_Iter& last, int low, int high, int& value );
+
+// The date parser calls the virtual members themselves, not their public wrappers.
+
+// FUNCTION: STARFLEETOP 0x00750292
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_time( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	const unsigned short colon = btowc( ':' );
+	state |= fn_0075250a( first, last, 0, 23, time->tm_hour );
+	if( state != std::ios_base::goodbit || *first != colon )
+		state |= std::ios_base::failbit;
+	else
+		state |= fn_0075250a( ++first, last, 0, 59, time->tm_min );
+	if( state != std::ios_base::goodbit || *first != colon )
+		state |= std::ios_base::failbit;
+	else
+		state |= fn_0075250a( ++first, last, 0, 59, time->tm_sec );
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x00750356
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_date( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base& stream, std::ios_base::iostate& state, tm* time ) const
+{
+	first = do_get_monthname(first, last, stream, state, time );
+	if( state != std::ios_base::goodbit || *first != btowc( ' ' ) )
+		state |= std::ios_base::failbit;
+	else
+		state |= fn_0075250a( ++first, last, 1, 31, time->tm_mday );
+	if( state != std::ios_base::goodbit || *first != btowc( ',' ) )
+		state |= std::ios_base::failbit;
+	else if( ++first == last || *first != btowc( ' ' ) )
+		state |= std::ios_base::failbit;
+	else
+		first = do_get_year(++first, last, stream, state, time );
+	if( first == last )
+		state |= std::ios_base::eofbit;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x00750487
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_weekday( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	int index = fn_00753413( first, last, 0, _Days );
+	if( index < 0 )
+		state |= std::ios_base::failbit;
+	else
+		time->tm_wday = index >> 1;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x007504c5
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_monthname( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	int index = fn_00753413( first, last, 0, _Months );
+	if( index < 0 )
+		state |= std::ios_base::failbit;
+	else
+		time->tm_mon = index >> 1;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x00750503
+template<> fn_00750487_Iter std::time_get<unsigned short, fn_00750487_Iter>::do_get_year( fn_00750487_Iter first,
+	fn_00750487_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time ) const
+{
+	int year;
+	state |= fn_0075250a( first, last, 0, 2035, year );
+	if( !( state & std::ios_base::failbit ) )
+	{
+		if( year >= 1900 )
+			year -= 1900;
+		else if( 135 < year )
+			state |= std::ios_base::failbit;
+	}
+	if( !( state & std::ios_base::failbit ) )
+		time->tm_year = year;
+	return first;
+}
 
 // FUNCTION: STARFLEETOP 0x0075065b
 template<> std::messages<wchar_t>::~messages()
@@ -40,6 +194,9 @@ void fn_emit_0075065b( void* storage, const std::_Locinfo& info )
 	new ( storage ) std::messages<wchar_t>( info );
 }
 
+// The deleting destructor and the destructor of moneypunct<wchar_t, true>, both the compiler's own.
+// FUNCTION: STARFLEETOP 0x0075067e ??_G?$moneypunct@G$00@std@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x007506b6
 template<> std::time_get<wchar_t>::~time_get()
 {
@@ -53,6 +210,8 @@ void fn_emit_007506b6( void* storage, const std::_Locinfo& info )
 {
 	new ( storage ) std::time_get<wchar_t>( info );
 }
+
+// FUNCTION: STARFLEETOP 0x007506d9 ??1?$moneypunct@G$00@std@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x007506de
 template<> std::_Mpunct<wchar_t>::~_Mpunct()
@@ -98,6 +257,20 @@ template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
 	return pptr() && pptr() < epptr()
 		? std::char_traits<wchar_t>::to_int_type( *_Pninc() = ch )
 		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
+}
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here, as in
+// unsorted/fn_004055d4_do_get.h. The original's compiler had compiled it before _Getifld, so it knew
+// that _Tidy cannot throw and set no unwind state before the two string destructors of _Getifld.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x007507c1
@@ -333,8 +506,8 @@ template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, c
 	*p++ = '*';
 	if ( length )
 		*p++ = length;
-	flags &= std::ios_base::floatfield;
-	*p++ = flags == std::ios_base::fixed ? 'f' : flags == std::ios_base::scientific ? 'e' : 'g';
+	std::ios_base::fmtflags notation = flags & std::ios_base::floatfield;
+	*p++ = notation == std::ios_base::fixed ? 'f' : notation == std::ios_base::scientific ? 'e' : 'g';
 	*p = 0;
 	return buffer;
 }
@@ -414,3 +587,9 @@ void fn_emit_00750edb::emitField( fn_0075076e_Iter out, std::ios_base& stream, c
 	_Fput( out, stream, 0, text, 0, 1 );
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: constructing the facet emits its vftable, and so 0x0075067e and 0x007506d9.
+void fn_emit_0075067e( void* storage )
+{
+	new ( storage ) std::moneypunct<wchar_t, true>;
+}

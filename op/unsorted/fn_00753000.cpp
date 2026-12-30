@@ -15,6 +15,9 @@ fn_00402b90_Obj* fn_00753bad(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753bfb(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753c49(fn_00402b90_Obj* facet);
 
+// Defined at 0x0074ef14 in another unit.
+template<> std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_put(std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, const tm*, char, char) const;
+
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.
 // The registration at 0x00753b5f supplies the fallback for the classic locale.
 namespace std
@@ -421,7 +424,7 @@ template<> std::_Mpunct<unsigned short>::_Mpunct(size_t refs, bool international
 {
 	_Init(std::_Locinfo());
 }
-
+template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> char std::ctype<unsigned short>::do_narrow(unsigned short, char) const; template<> const unsigned short* std::ctype<unsigned short>::do_is(const unsigned short*, const unsigned short*, mask*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_is(mask, const unsigned short*, const unsigned short*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_not(mask, const unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_tolower(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_tolower(unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_toupper(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_toupper(unsigned short*, const unsigned short*) const; template<> const char* std::ctype<unsigned short>::do_widen(const char*, const char*, unsigned short*) const; template<> const unsigned short* std::ctype<unsigned short>::do_narrow(const unsigned short*, const unsigned short*, char, char*) const;
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
@@ -429,11 +432,11 @@ template class std::ctype<unsigned short>;
 template class std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >;
 
 // MATCH-ONLY: emit the constructor in this unit.
-template class std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
+template<> std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_get_time(std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, std::ios_base::iostate&, tm*) const; template<> std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_get_date(std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, std::ios_base::iostate&, tm*) const; template<> std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_get_weekday(std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, std::ios_base::iostate&, tm*) const; template<> std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_get_monthname(std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, std::ios_base::iostate&, tm*) const; template<> std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_get_year(std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, std::ios_base::iostate&, tm*) const; template class std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
 
 // MATCH-ONLY: emit the constructor in this unit.
-template class std::_Mpunct<unsigned short>;
-
+template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const; template class std::_Mpunct<unsigned short>;
+template<> int std::messages<unsigned short>::do_open(const std::string&, const std::locale&) const; template<> std::basic_string<unsigned short> std::messages<unsigned short>::do_get(catalog, int, int, const std::basic_string<unsigned short>&) const;
 // MATCH-ONLY: instantiate the wide constructor at 0x007537d6.
 template class std::messages<unsigned short>;
 

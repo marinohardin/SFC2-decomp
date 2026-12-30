@@ -527,27 +527,27 @@ fn_00402a26_Istream& fn_00402a26_Istream::fn_00402a26(long& x)
     return (*this);
 }
 
-class fn_00402b22_Base
-{
-public:
-    virtual ~fn_00402b22_Base();
-};
+// The classes are in unsorted/fn_00402b22_Inner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00402b22_Inner.h"
 
-// HYPOTHESIS: a reference-counted facet; this is its release step
-class fn_00402b22_Inner : public fn_00402b22_Base
-{
-public:
-    fn_00402b22_Base* fn_00402b3a();
-    unsigned long m4;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an owner that deletes what its first member yields; 0x00402b3a is a method of that member
-class fn_00402b22_Obj
-{
-public:
-    void fn_00402b22();
-    fn_00402b22_Inner* m0;
-};
+#include "unsorted/fn_00402b22_Obj.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00402b22
 void fn_00402b22_Obj::fn_00402b22()
