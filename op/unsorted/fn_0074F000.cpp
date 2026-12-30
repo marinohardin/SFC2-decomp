@@ -218,7 +218,7 @@ fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_It
 	else if( value )
 		text = punct.truename();
 	else
-		text = punct.falsename();
+		text = fn_00405f49_falsename( punct );
 	size_t padding = stream.width() <= 0 || (size_t)stream.width() <= text.size() ? 0 : stream.width() - text.size();
 	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
 	if( adjust != std::ios_base::left )

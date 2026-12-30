@@ -7,7 +7,7 @@
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_0055d1cb_append.h"
-#include "unsorted/fn_0074fdda_money.h"
+#include "unsorted/fn_0074eff0_num_get.h"
 #include <istream>
 #include <limits.h>
 #include <locale.h>
@@ -25,9 +25,6 @@ template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
 }
 
 typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075076e_Iter;
-
-// Defined in fn_0074ef14_time_put.h, included below.
-template<> inline fn_0075076e_Iter std::time_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter, std::ios_base&, const tm*, char, char ) const;
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
@@ -148,8 +145,19 @@ template<> void std::time_put<wchar_t>::_Init( const std::_Locinfo& info )
 	_Tnames = info._Gettnames();
 }
 
-// MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x0075072e.
-template class std::time_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > >;
+// MATCH-ONLY: emit the member at 0x0075072e alone. Instantiating the facet would emit a do_put that
+// differs from 0x0074ef14, by the _Tidy this unit specializes for _Getifld.
+struct fn_emit_0075072e : std::time_put<wchar_t>
+{
+	void emit( const std::_Locinfo& info );
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_0075072e::emit( const std::_Locinfo& info )
+{
+	_Init( info );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0075076e
 template<> fn_0075076e_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t ch )
@@ -176,10 +184,10 @@ template<> std::wstreambuf::int_type std::wstreambuf::sputc( wchar_t ch )
 		: overflow( std::char_traits<wchar_t>::to_int_type( ch ) );
 }
 
-// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here, as in
-// unsorted/fn_004055d4_do_get.h. The original's compiler had compiled it before _Getifld, so it knew
-// that _Tidy cannot throw and set no unwind state before the two string destructors of _Getifld.
-template<> inline void std::string::_Tidy( bool _Built )
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw(), as in unsorted/fn_00751000.cpp.
+// The original's compiler had compiled it before _Getifld, so it knew that _Tidy cannot throw and set
+// no unwind state before the two string destructors of _Getifld.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
 {
 	if (!_Built || _Ptr == 0)
 		;
@@ -191,7 +199,7 @@ template<> inline void std::string::_Tidy( bool _Built )
 }
 
 // FUNCTION: STARFLEETOP 0x007507c1
-template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getifld( char* text,
+int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getifld( char* text,
 	fn_007507c1_Iter& first, fn_007507c1_Iter& last, std::ios_base::fmtflags flags,
 	const std::locale& loc )
 {
@@ -287,7 +295,7 @@ template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getifld( char* 
 }
 
 // FUNCTION: STARFLEETOP 0x00750b90
-template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* text,
+int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* text,
 	fn_007507c1_Iter& first, fn_007507c1_Iter& last, const std::locale& loc )
 {
 	wchar_t zero = btowc( '0' );
@@ -392,26 +400,8 @@ template<> int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* 
 	return power;
 }
 
-// MATCH-ONLY: A full num_get specialization emits the bool overload and
-// competing wide append definitions. Request only the two parsers below.
-struct fn_emit_007507c1 : std::num_get<wchar_t, fn_007507c1_Iter>
-{
-	void emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
-		std::ios_base::iostate& state, double& number, long& integer );
-};
-
-#pragma inline_depth( 0 )
-void fn_emit_007507c1::emit( fn_007507c1_Iter first, fn_007507c1_Iter last, std::ios_base& stream,
-	std::ios_base::iostate& state, double& number, long& integer )
-{
-	typedef std::num_get<wchar_t, fn_007507c1_Iter> InputFacet;
-	this->InputFacet::do_get( first, last, stream, state, number );
-	this->InputFacet::do_get( first, last, stream, state, integer );
-}
-#pragma inline_depth()
-
 // FUNCTION: STARFLEETOP 0x00750edb
-template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
+char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
 {
 	char* p = buffer;
 	*p++ = '%';
@@ -432,7 +422,7 @@ template<> char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, c
 // MATCH-ONLY: _Fput expands the output loops but calls iterator assignment at 0x0075076e.
 #pragma inline_depth( 1 )
 // FUNCTION: STARFLEETOP 0x00750f39
-template<> fn_0075076e_Iter __cdecl std::num_put<wchar_t, fn_0075076e_Iter>::_Fput(
+fn_0075076e_Iter __cdecl std::num_put<wchar_t, fn_0075076e_Iter>::_Fput(
 	fn_0075076e_Iter out, std::ios_base& stream, wchar_t fill, const char* text, size_t zeroes, size_t size )
 {
 	size_t width = stream.width() <= 0 || (size_t)stream.width() <= zeroes + size
@@ -485,26 +475,6 @@ template<> fn_0075076e_Iter __cdecl std::num_put<wchar_t, fn_0075076e_Iter>::_Fp
 
 #pragma inline_depth()
 
-// MATCH-ONLY: Access the two protected numeric helpers without instantiating
-// unrelated overloads that emit a second wide string append at 0x0055d1cb.
-struct fn_emit_00750edb : std::num_put<wchar_t, fn_0075076e_Iter>
-{
-	static void emitFormat( char* buffer );
-	static void emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text );
-};
-
-#pragma inline_depth( 0 )
-void fn_emit_00750edb::emitFormat( char* buffer )
-{
-	_Ffmt( buffer, 0, 0 );
-}
-
-void fn_emit_00750edb::emitField( fn_0075076e_Iter out, std::ios_base& stream, const char* text )
-{
-	_Fput( out, stream, 0, text, 0, 1 );
-}
-#pragma inline_depth()
-
 // MATCH-ONLY: constructing the facet emits its vftable, and so 0x0075067e and 0x007506d9.
 void fn_emit_0075067e( void* storage )
 {
@@ -512,5 +482,4 @@ void fn_emit_0075067e( void* storage )
 }
 
 #include "unsorted/fn_0074eedb_narrow.h"
-#include "unsorted/fn_0074ef14_time_put.h"
 #include "unsorted/fn_007514e3_init.h"

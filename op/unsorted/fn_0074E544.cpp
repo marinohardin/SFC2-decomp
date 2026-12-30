@@ -315,7 +315,7 @@ fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_It
 	{
 		const std::numpunct<wchar_t>& punct = std::use_facet( fn_0074eff0_getloc( stream ), (const std::numpunct<wchar_t>*)0, true );
 		std::wstring names( 1, (wchar_t)0 );
-		names += punct.falsename();
+		names += fn_00405f49_falsename( punct );
 		names += (wchar_t)0;
 		names += punct.truename();
 		answer = fn_00753413( first, last, 2, names.c_str() );
