@@ -67,6 +67,36 @@ extern unsigned char g_0088f510[];
 extern unsigned char g_0088f51a[];
 extern unsigned char g_0088f17a[];
 void fn_0074068c();
+void fn_0073e059();
+void fn_0074017e();
+void fn_007401c1();
+int fn_00740227( double base, double exponent, double* result );
+
+// MATCH-ONLY: the emitted bytes are a jne to 0x00740076; the code runs on into what follows 0x0074004e.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740020
+void fn_00740020()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 90h], 0feh
+		or ch, ch
+		_emit 75h
+		_emit 4Bh
+		fxch st(1)
+		fyl2x
+		jmp join
+		mov byte ptr [ebp - 90h], 0feh
+		xor ch, ch
+		fldl2e
+		fmulp st(1), st
+	join:
+		call fn_0074017e
+		fld1
+		faddp st(1), st
+		test byte ptr [ebp - 9fh], 1
+	}
+}
 
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00740098
@@ -78,6 +108,27 @@ void fn_00740098()
 		fstp st(0)
 		fld tbyte ptr [g_0088f510]
 		mov byte ptr [ebp - 90h], 2
+		ret
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a jne to 0x00740093, inside the code before 0x00740098.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400aa
+void fn_007400aa()
+{
+	__asm
+	{
+		fldln2
+		fxch st(1)
+		ftst
+		wait
+		fnstsw word ptr [ebp - 0a0h]
+		wait
+		test byte ptr [ebp - 9fh], 41h
+		_emit 75h
+		_emit 0D2h
+		fyl2x
 		ret
 	}
 }
@@ -139,6 +190,37 @@ void fn_007400dd()
 	}
 }
 
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400ed
+void fn_007400ed()
+{
+	__asm
+	{
+		call fn_007401c1
+		fstp st(0)
+		fstp st(0)
+		or cl, cl
+		jne infinite
+		fldz
+		cmp eax, 1
+		jne done
+		or ch, ch
+		je done
+		fchs
+	done:
+		ret
+	infinite:
+		mov byte ptr [ebp - 90h], 2
+		fld tbyte ptr [g_0088f510]
+		cmp eax, 1
+		jne done
+		or ch, ch
+		je done
+		fchs
+		jmp done
+	}
+}
+
 // MATCH-ONLY: the emitted bytes are a jump to 0x0073e048, inside 0x0073e046.
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00740129
@@ -182,6 +264,36 @@ void fn_00740171()
 		_emit 0AFh
 		fstp st(0)
 		fld tbyte ptr [g_0088f510]
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007401f5
+void fn_007401f5()
+{
+	__asm
+	{
+		push esi
+		sub esp, 74h
+		mov esi, esp
+		push esi
+		sub esp, 8
+		fstp qword ptr [esp]
+		sub esp, 8
+		fstp qword ptr [esp]
+		wait
+		fnsave [esi + 8]
+		call fn_00740227
+		add esp, 14h
+		frstor [esi + 8]
+		fld qword ptr [esi]
+		add esp, 74h
+		pop esi
+		test eax, eax
+		je done
+		jmp fn_0073e059
+	done:
 		ret
 	}
 }
