@@ -558,8 +558,10 @@ tINISection* tINIFileSimple::mGetSection(const char* name, unsigned char create)
 // The original keeps line in ebx across the back edge, zeroes edx only around the new section and
 // joins both mLast branches in one tail; this body keeps zero in esi for the whole second half,
 // reloads line at the loop head and duplicates the tail. Tried without effect: inline helpers for
-// the line split and for linking the record, unsigned char for isHeader. Worse: a for loop, and a
-// helper that also allocates the record (it moves the throw out of line).
+// the line split (by value, reference or pointer) and for linking the record or the section, throws
+// inside those helpers, all locals at the top, a second variable for line, mLast in a local, end
+// from mText. Worse: a for loop, line taken from next at the loop head, an int isHeader, and a
+// helper that allocates the record and returns a result (it moves the throw out of line).
 // FUNCTION: STARFLEETOP 0x0062c130
 unsigned char tINIFileSimple::mInit(const char* name)
 {
