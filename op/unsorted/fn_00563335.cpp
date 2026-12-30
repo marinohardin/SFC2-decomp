@@ -48,6 +48,11 @@ namespace nAsyncDatabaseProcedure
 // operands, ==/else, a cast on one side, a reference to the element, the character as a pointer and
 // one iterator for both loops keep that order; a local for the first result or an inline comparison
 // gives the original's order but keeps the iterator in its register and drops its stack slot.
+// Also keeping that order: an inline getter, comparison by reference or increment, an iterator class,
+// declaration order and names, casts to an enum or __int64, a difference tested against 0, switch.
+// An inline comparison of two values, called with them swapped, gives the original's order with the
+// first result on the stack; so does ?: on it. An index computed from the iterator puts that result in
+// a register (ebx), with the index's own code extra.
 // FUNCTION: STARFLEETOP 0x00563335
 void tGetNearbyLoggedOnCharacters::fn_00563335( const nDataStore::tBuffer* pBuffer )
 {
