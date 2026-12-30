@@ -172,7 +172,7 @@ extern const float g_007b04f0;
 
 // HYPOTHESIS: the callbacks 0x0052e41e hands to the script; their arguments are not known.
 void __stdcall fn_0052ea12(fn_0052ea12_arg *a1);
-void fn_0052ecf4();
+void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo);
 void fn_005309cd();
 void fn_00531022();
 void __stdcall fn_0053080e(int aPlayer, const char *aText, int a3, int a4);

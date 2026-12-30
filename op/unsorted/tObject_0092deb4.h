@@ -118,7 +118,7 @@ public:
 	// HYPOTHESIS: takes three arguments: 0x00416a0e and 0x00437db7 push a 1 before the two, and
 	// 0x0052ca48, called in between, takes one. tEntityMgr's 0x00423831 is written with two and waits
 	// for that unit.
-#if defined( tEntityShip_cpp ) || defined( fn_00437000_cpp )
+#if defined( tEntityShip_cpp ) || defined( fn_00437000_cpp ) || defined( fn_0052E000_cpp )
 	virtual void vfunction73(int aKind, int aValue, int a3);
 #else
 	virtual void vfunction73(int aKind, int aValue);

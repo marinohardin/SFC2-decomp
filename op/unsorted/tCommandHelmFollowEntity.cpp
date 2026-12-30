@@ -3,14 +3,14 @@
 
 #include "unsorted/tShipCommand.h"
 
-class tCommandHelmFollowEntity : public tShipCommand
-{
-public:
-	tCommandHelmFollowEntity(int param_1, int param_2);
-	virtual int vfunction1();               // 0x00524440
+#include "unsorted/tCommandHelmFollowEntity.h"
+// The class that stood here is in that header; the blank lines keep the line numbers.
 
-	int field_10;                           // +0x10, the first constructor argument
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052441f
 tCommandHelmFollowEntity::tCommandHelmFollowEntity(int param_1, int param_2)
