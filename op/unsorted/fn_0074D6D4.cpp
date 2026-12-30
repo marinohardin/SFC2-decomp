@@ -92,9 +92,10 @@ void fn_emit_0074dadb( void* storage, std::_Uninitialized selector )
 	new ( storage ) std::wostream( selector );
 }
 
-// The wide stream's flush: 0x0074da2e calls it on wcout, wcerr and wclog.
+// One body for the two kinds of stream, under the narrow one's name: 0x0074da2e calls it on wcout,
+// wcerr and wclog.
 // FUNCTION: STARFLEETOP 0x0074db3a
-template<> std::wostream& std::wostream::flush()
+template<> std::ostream& std::ostream::flush()
 {
 	ios_base::iostate state = ios_base::goodbit;
 	if( !fail() && rdbuf()->pubsync() == -1 )
