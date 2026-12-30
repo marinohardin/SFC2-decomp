@@ -303,12 +303,24 @@ void	tAsynchSoundQueue::mReadNextInterrupt( void )
 
 // 0x0066f0d4 is AsynchSoundIOMain's own `return 0` after its ExitThread( 0 ), which the compiler
 // does not know never returns; it is part of AsynchSoundIOMain (0x0066f040), not a function.
-
-
-
-
-
-
+//
+// FUNCTION: STARFLEETOP 0x0066f040
+DWORD	AsynchSoundIOMain( void *data )
+{
+	while ( !theAsynchSoundQueue->field_e58 )
+	{
+		atgSoundPart->vfunction118();
+		while ( theAsynchSoundQueue->mReadNext() == 1 )
+			;
+		atgSoundPart->vfunction119();
+		atgSoundPart->mUpdate();
+		Sleep( 20 );
+	}
+	while ( theAsynchSoundQueue->mReadNext() == 1 )
+		;
+	ExitThread( 0 );
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0066f110
 tAsynchSoundQueue::~tAsynchSoundQueue( void )
