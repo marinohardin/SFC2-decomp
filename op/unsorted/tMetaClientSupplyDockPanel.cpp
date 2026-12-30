@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "Common/Thread/Optex.h"
+#define tMetaClientSupplyDockPanel_constructor
 #include "unsorted/tMetaClientSupplyDockPanel.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
@@ -74,6 +75,58 @@ void __fastcall fn_005f6c0c( fn_005f6c0c_owner* owner );
 void __fastcall fn_005f6c3d( void* owner );
 template<> inline void tSingleAccessWrapper< fn_00558656_map >::Delete() { fn_005f6c0c( (fn_005f6c0c_owner*)this ); }
 template<> inline void tSingleAccessWrapper< bool >::Delete() { fn_005f6c3d( this ); }
+
+// Defined in unsorted/fn_00485000.cpp (0x004857c8).
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init();
+#include "unsorted/fn_00485818_init.h"
+#include "unsorted/fn_00558136_tree.h"
+#include "unsorted/fn_005d2a41_Object.h"
+#include "unsorted/tAddressMgr.h"
+#include "unsorted/tObject_005d27f1.h"
+
+// MATCH-ONLY: the ships' map (fn_00558656_map) with the library tree's constructor written out; its
+// _Init is the one claimed on fn_00558136_tree.
+struct fn_005f4e14_tree
+{
+	struct tAllocator {};
+	struct tCompare {};
+
+	explicit fn_005f4e14_tree( const tCompare& compare = tCompare(), bool multi = false, const tAllocator& allocator = tAllocator() )
+		: field_00( allocator ), field_01( compare ), field_0c( multi )
+	{
+		( (fn_00558136_tree*)this )->fn_005581aa();
+	}
+
+	tAllocator	field_00;
+	tCompare	field_01;
+	void*	field_04;
+	void*	field_08;
+	bool	field_0c;
+	unsigned int	field_10;
+};
+
+// MATCH-ONLY: the casts name each callee by the class it is claimed with.
+// FUNCTION: STARFLEETOP 0x005f4e14
+tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel() :
+	field_13c( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress() ),
+	fShipRelay( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d2bdc() ),
+	field_144( 0 ),
+	field_148( -1 ),
+	field_14c( 0 ),
+	field_150( (fn_00558656_map*)new fn_005f4e14_tree ),
+	field_168( 0 ),
+	field_16c( new std::map< std::string, double > ),
+	field_184( new std::map< std::string, double > ),
+	field_19c( new std::map< std::string, float > ),
+	field_1b4( new bool( false ) )
+{
+	field_144 = new tSupplyDockShipInfo*[3];
+	for( int index = 0; index < 3; index++ )
+	{
+		field_144[index] = 0;
+	}
+	( (fn_005f58f4_object*)this )->fn_005f58f4();
+}
 
 // MATCH-ONLY: the cast names 0x005f5953 by the class it is claimed with.
 // FUNCTION: STARFLEETOP 0x005f4ff2

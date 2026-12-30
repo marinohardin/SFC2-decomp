@@ -367,18 +367,18 @@ float fn_005c43e2_Holder::FUN_005c450c()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the float
-// value read under the lock at offset 0x484.
-class fn_005c4535_Holder
-{
-public:
-	float FUN_005c4535();
+#include "unsorted/fn_005c4535_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x484 - 4 - sizeof(tOptex)];
-	float	m484;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4535
 float fn_005c4535_Holder::FUN_005c4535()

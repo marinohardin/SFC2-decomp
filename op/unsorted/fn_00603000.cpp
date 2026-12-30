@@ -341,8 +341,8 @@ done:
 	return index;
 }
 
-// HYPOTHESIS: equal up to the last string: the original loads its text into eax and pops edi at
-// once, this form loads it over name in edi. The index declared inside the if keeps it in ebx.
+// Adds an entry to the list ahead of the first one whose text sorts after the name.
+// The item is a variable of its own: with the call in the condition, the last text goes to edi.
 // FUNCTION: STARFLEETOP 0x00603873
 void fn_006032e7_object::fn_00603873( const std::string& name, int a, int b )
 {
@@ -353,7 +353,8 @@ void fn_006032e7_object::fn_00603873( const std::string& name, int a, int b )
 		int count = field_13c->fn_count();
 		for ( ; index < count; ++index )
 		{
-			if ( field_13c->fn_item( index ) )
+			void* item = field_13c->fn_item( index );
+			if ( item )
 			{
 				tString* text = field_13c->fn_slot56( index );
 				if ( text->mStrICmp( name.c_str() ) > 0 )
