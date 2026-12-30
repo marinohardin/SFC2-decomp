@@ -160,6 +160,57 @@ int fn_007382cd(int value)
 		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
 }
 
+// The runtime library's own assembly: a 256-bit set of the reject characters on the stack.
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007384e0
+size_t __cdecl strcspn(const char*, const char*)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push esi
+		xor eax, eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		mov edx, dword ptr [ebp + 0Ch]
+		align 4
+	collect:
+		mov al, byte ptr [edx]
+		or al, al
+		je collected
+		inc edx
+		bts dword ptr [esp], eax
+		jmp collect
+	collected:
+		mov esi, dword ptr [ebp + 8]
+		or ecx, 0FFFFFFFFh
+		align 4
+	scan:
+		inc ecx
+		mov al, byte ptr [esi]
+		or al, al
+		je done
+		inc esi
+		bt dword ptr [esp], eax
+		jae scan
+	done:
+		mov eax, ecx
+		add esp, 20h
+		pop esi
+		leave
+		ret
+	}
+}
+}
+
 #include <math.h>
 
 unsigned int fn_0073f623(unsigned int control, unsigned int mask);
@@ -330,6 +381,50 @@ extern "C" char* __cdecl fgets(char* dest, int count, FILE* stream)
 unlock:
 	fn_0073aa41(stream);
 	return result;
+}
+
+// MATCH-ONLY: the unaligned path of strcmp at 0x007387e0. The emitted bytes are short jumps
+// into 0x007387e0: 0x007387f0, 0x00738820 and 0x00738824.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073882a
+void fn_0073882a()
+{
+	__asm
+	{
+		mov edi, edi
+		test edx, 1
+		je words
+		mov al, byte ptr [edx]
+		inc edx
+		cmp al, byte ptr [ecx]
+		_emit 75h
+		_emit 0E9h
+		inc ecx
+		or al, al
+		_emit 74h
+		_emit 0E0h
+		test edx, 2
+		_emit 74h
+		_emit 0A8h
+	words:
+		mov ax, word ptr [edx]
+		add edx, 2
+		cmp al, byte ptr [ecx]
+		_emit 75h
+		_emit 0D2h
+		or al, al
+		_emit 74h
+		_emit 0CAh
+		cmp ah, byte ptr [ecx + 1]
+		_emit 75h
+		_emit 0C9h
+		or ah, ah
+		_emit 74h
+		_emit 0C1h
+		add ecx, 2
+		_emit 0EBh
+		_emit 8Ch
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x007389f1

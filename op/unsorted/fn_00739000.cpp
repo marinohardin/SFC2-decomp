@@ -311,6 +311,104 @@ double __cdecl fn_007395f4(double)
 		call _fload_withFB
 	}
 }
+}
+
+extern int g_00c7fea4;
+extern char g_007bbec8[];
+extern char g_0088eb80[];
+extern char g_0088f17a[];
+void fn_0073e09c();
+extern "C" void _math_exit();
+extern "C" void _startOneArgErrorHandling();
+
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code,
+// and a short jump to 0x00739660, inside 0x0073965b.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007395fd
+void fn_007395fd()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		cmp word ptr [esp], 27Fh
+		je masked
+		fldcw word ptr [g_007bbec8]
+	masked:
+		fld1
+		fpatan
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0EBh
+		_emit 4Ah
+		_emit 00h
+		_emit 00h
+		mov edx, 0Fh
+		lea ecx, [g_0088eb80]
+		jmp _math_exit
+	other:
+		call fn_0073e09c
+		_emit 0EBh
+		_emit 26h
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		fstp st(0)
+		fld tbyte ptr [g_0088f17a]
+		test eax, 80000000h
+		je leaving
+		fchs
+		jmp leaving
+	}
+}
+
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, as in 0x007395fd.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073965b
+void fn_0073965b()
+{
+	__asm
+	{
+		mov eax, 1
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0A1h
+		_emit 4Ah
+		_emit 00h
+		_emit 00h
+		mov edx, 0Fh
+		lea ecx, [g_0088eb80]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
+void fn_00739772();
+
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739750
+void __cdecl _CIpow()
+{
+	__asm
+	{
+		sub esp, 10h
+		fxch st(1)
+		fstp qword ptr [esp]
+		fst qword ptr [esp + 8]
+		mov eax, dword ptr [esp + 0Ch]
+		call fn_00739772
+		add esp, 10h
+		ret
+	}
+}
 
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00739769
@@ -322,6 +420,58 @@ double __cdecl fn_00739769(double, double)
 		call _fload_withFB
 	}
 }
+}
+
+void fn_0073e085(unsigned int control);
+
+// HYPOTHESIS: the routine runs on past the 78 bytes scored here; their last byte is the first of
+// the fyl2x at 0x007397bf, which is left out.
+// MATCH-ONLY: the emitted bytes are jumps to 0x00739839, 0x00739835, 0x007398a8 and 0x00739920.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739772
+void fn_00739772()
+{
+	__asm
+	{
+		mov ecx, eax
+		push eax
+		fstcw word ptr [esp]
+		cmp word ptr [esp], 27Fh
+		je masked
+		call fn_0073e085
+	masked:
+		and ecx, 7FF00000h
+		lea edx, [esp + 8]
+		cmp ecx, 7FF00000h
+		_emit 0Fh
+		_emit 84h
+		_emit 9Dh
+		_emit 00h
+		_emit 00h
+		_emit 00h
+		call _fload_withFB
+		_emit 0Fh
+		_emit 84h
+		_emit 8Eh
+		_emit 00h
+		_emit 00h
+		_emit 00h
+		test eax, 7FF00000h
+		_emit 0Fh
+		_emit 84h
+		_emit 0F6h
+		_emit 00h
+		_emit 00h
+		_emit 00h
+		mov cl, byte ptr [esp + 0Fh]
+		and cl, 80h
+		_emit 0Fh
+		_emit 85h
+		_emit 61h
+		_emit 01h
+		_emit 00h
+		_emit 00h
+	}
 }
 
 extern long g_00c81d4c;
