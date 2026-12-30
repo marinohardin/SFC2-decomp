@@ -316,20 +316,20 @@ long tWinDbg::mWndProc( HWND hwnd, unsigned int msg, unsigned int wParam, long l
 				AppendMenu( menu, MF_STRING, 100, "Always on top" );
 				CheckMenuItem( menu, 100, MF_UNCHECKED );
 			}
-			return 0;
+			break;
 		}
 
 	case WM_SIZE:
 		SetWindowPos( (HWND)fUnk08, NULL, 0, 0, LOWORD( lParam ), HIWORD( lParam ), SWP_NOZORDER );
-		return 0;
+		break;
 
 	case WM_SETFOCUS:
 		SetFocus( (HWND)fUnk08 );
-		return 0;
+		break;
 
 	case WM_DESTROY:
 		fUnk04 = 0;
-		break;
+		return DefWindowProc( hwnd, msg, wParam, lParam );
 
 	case WM_PAINT:
 		{
@@ -341,7 +341,7 @@ long tWinDbg::mWndProc( HWND hwnd, unsigned int msg, unsigned int wParam, long l
 				BeginPaint( hwnd, &ps );
 				EndPaint( hwnd, &ps );
 			}
-			return 0;
+			break;
 		}
 
 	case WM_MEASUREITEM:
@@ -391,12 +391,15 @@ long tWinDbg::mWndProc( HWND hwnd, unsigned int msg, unsigned int wParam, long l
 					CheckMenuItem( menu, 100, MF_CHECKED );
 				}
 			}
-			return 0;
+			break;
 		}
+		return DefWindowProc( hwnd, msg, wParam, lParam );
+
+	default:
 		return DefWindowProc( hwnd, msg, wParam, lParam );
 	}
 
-	return DefWindowProc( hwnd, msg, wParam, lParam );
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0062a050
