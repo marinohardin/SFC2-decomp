@@ -269,7 +269,13 @@ public:
 	// HYPOTHESIS: takes a float and returns one; 0x00416bea forwards its argument and drops the result.
 	virtual float vfunction22(float param_1);
 	virtual void vfunction23();
-	virtual void vfunction24(); virtual void vfunction25(); virtual void vfunction26();
+	virtual void vfunction24();
+#ifdef tEntityShip_cpp	// MATCH-ONLY: only unsorted/tEntityShip.cpp calls slot 25
+	virtual void vfunction25(float param_1);	// HYPOTHESIS: takes the ship's speed (0x00416e4f)
+#else
+	virtual void vfunction25();
+#endif
+	virtual void vfunction26();
 	// HYPOTHESIS: returns a record with a float at 0x18; 0x004198e0 reads it.
 	virtual tObject_00416d41_bounds *vfunction27();
 	// HYPOTHESIS: returns a record with a float at 0x18; 0x0041687b reads it.
@@ -494,6 +500,10 @@ public:
 	// HYPOTHESIS: a member of this class (it uses the values at 0x948 and 0xa28 and the object at
 	// 0xad4): it advances three phases by their rates and sets the wobble angles at 0x92a.
 	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
+#ifdef tEntityShip_cpp	// MATCH-ONLY: only unsorted/tEntityShip.cpp uses it
+	// HYPOTHESIS: an inline writer, as those below: 0x00416e4f copies the value through the FPU.
+	void fn_inline_8b8(float aValue) { field_8b8 = aValue; }
+#endif
 	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.
 	// It lays a mine at the point, and beams it out when the last argument is set.
 	void fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTransport);

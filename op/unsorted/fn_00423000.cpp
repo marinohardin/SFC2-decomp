@@ -187,7 +187,8 @@ void fn_00423232_List::fn_004231e9(tObject_0042310b_entry* node, tObject_0042310
 }
 
 // HYPOTHESIS: the same instructions except for registers: the original keeps node in esi and the
-// current entry in edi, this build the other way round.
+// current entry in edi, this build the other way round. No change: a local copy of node, reading the
+// link through done and last, fHead[0xe] = 0, a do loop under a test. A next variable is worse (57%).
 // FUNCTION: STARFLEETOP 0x00423232
 void fn_00423232_List::fn_00423232(int* node)
 {

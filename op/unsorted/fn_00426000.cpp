@@ -633,23 +633,20 @@ void fn_00426988_Class::fn_00426c5e(int aValue)
 }
 
 // HYPOTHESIS: mc4 points to mc8 entries of two ints each; the entry whose first int is aValue
-// is removed by shifting the later ones down. Not exact: the original tests i, not its copy last,
-// before the loop. Writing mc8-- for mc8 = last brings that test, but swaps the two registers (90%).
+// is removed by shifting the later ones down. The inner loop needs an index of its own: with one
+// index for both loops VC6 swaps the registers of the index and the new count.
 // FUNCTION: STARFLEETOP 0x00426d48
 void fn_00426988_Class::fn_00426d48(int aValue)
 {
-	int last = mc8 - 1;
-	int i = last;
-	for (; i >= 0; i--)
+	for (int i = mc8 - 1; i >= 0; i--)
 	{
-		int v = ((int*)mc4)[i * 2];
-		if (v == aValue)
+		if (((int*)mc4)[i * 2] == aValue)
 		{
-			mc8 = last;
-			for (; i < mc8; i++)
+			mc8--;
+			for (int j = i; j < mc8; j++)
 			{
-				((int*)mc4)[i * 2] = ((int*)mc4)[i * 2 + 2];
-				((int*)mc4)[i * 2 + 1] = ((int*)mc4)[i * 2 + 3];
+				((int*)mc4)[j * 2] = ((int*)mc4)[j * 2 + 2];
+				((int*)mc4)[j * 2 + 1] = ((int*)mc4)[j * 2 + 3];
 			}
 			return;
 		}
