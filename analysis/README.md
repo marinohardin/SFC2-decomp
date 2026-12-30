@@ -118,8 +118,9 @@ RTTI, globals and string literals, taken from the same relocation evidence.
 ### Rows withheld from the committed 2.5.5.2 evidence
 
 The two files the harness reads as evidence (`StarFleetOP_2552_sdklib_fuzzy.tsv` and `_fuzzy_data.tsv`)
-are the script's output minus the 14 rows (13 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
-(columns `file` = `fuzzy` or `data`, `address`, `name`, `tier`, `score`, `reason`, `claimed_functions`).
+are the script's output minus the 26 rows (25 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
+(columns `file` = `fuzzy`, `data` or `matches`, `address`, `name`, `tier`, `score`, `reason`,
+`claimed_functions`). Its three `matches` rows are held out of `StarFleetOP_2552_sdklib_matches.tsv` below.
 - `reason` = `claim` (8 rows): the claimed source in `op/` still refers to that address by a
   placeholder symbol or another name, and a row there fails the claim's relocation check, which would
   lower the claim's score (`harness/README.md`). The row is not wrong; the claim has to be corrected
@@ -133,7 +134,7 @@ are the script's output minus the 14 rows (13 and 1) listed in `StarFleetOP_2552
     constructor and `tDDSurface::mSetDDSurface` (for 0x6a8930), and `tD3DViewMgr::tD3DBatch::mRealFlush`
     (for 0x69e490): those claims reach them through stand-in classes, because `tD3DViewMgr` and
     `tGLPixFmt` are declared only inside their own units; they need a shared header first.
-- `reason` = `wrong-placement` (6 rows), where the executable's own bytes contradict the name:
+- `reason` = `wrong-placement` (21 rows), where the executable's own bytes contradict the name:
   - `twDLLMgrBase::mDone` at 0x6b5c80, a fuzzy placement (score 0.708) that libmatch's exact match
     at 0x6b5ca0 contradicts.
   - `tFile::gSetFileCallback` at 0x67d030, a three-instruction setter that any global fits. It sets
@@ -153,6 +154,20 @@ are the script's output minus the 14 rows (13 and 1) listed in `StarFleetOP_2552
     slot 31 (0x7296c0) calls it at 0x729781 to erase from the vector whose elements it hands to slot
     17, which takes a `tPacket`: that vector's `_Destroy`, the claim there. The name stays at
     0x7212e0, whose elements' destructor is 0x5d8703.
+  - `CryptoPP::PolynomialOver`'s constructor at 0x53440f. Its one caller, 0x5344a3, keeps twenty of
+    the 16-byte objects at +0x2c; 0x53455b appends pointers to them, and 0x534461 searches one for a
+    string: a vector of pointers.
+  - The default constructor closures of three `CryptoPP::member_ptr` classes at 0x6e1d10 (`fuzzy` and
+    `matches`). The body sets one dword to zero; its two callers, 0x6d1120 and 0x6e16e0, call it on a
+    buffer position, and no address of it goes to an array constructor, the use of a closure.
+  - `Put` of `CryptoPP::Deflator` and `Inflator` at 0x6e33f0. `Put` is virtual and no vftable holds
+    this address; it appends one byte to a message buffer, beside the two-byte append 0x6e3420.
+  - `CryptoPP::BlockTransformation`'s destructor at 0x702d80, which stores `tRefCount`'s vftable
+    (0x7bb48c).
+  - `_Construct` of `tSmartPtr<tLanguageTag>` at 0x722420. The executable has no type information for
+    `tLanguageTag`, a class with virtual functions; the elements it copies are the switch directory's.
+  - Three exception constructors at 0x726e40, which stores the vftable of `nSwitch::tInvalidSwitchID`
+    (0x7bb8a0).
 
 After a rerun of the commands above, drop the rows of that file (match `file`, `address` and `name`;
 for `claim` rows every row at the address) from the two outputs before committing them. The table

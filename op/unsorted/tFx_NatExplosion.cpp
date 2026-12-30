@@ -12,7 +12,7 @@ extern tMatrix gMatrix_00946540;
 // HYPOTHESIS: 16 sets of texture coordinates, one for each frame of a texture.
 extern float g_00946588[16][4];
 
-void fn_004fed0a();	// 0x004fed0a, defined in unsorted/fn_004FE832.cpp
+void fn_004fed0a();	// 0x004fed0a, defined in unsorted/fn_004FE827.cpp
 
 // FUNCTION: STARFLEETOP 0x004fed50
 tFx_NatExplosion::tFx_NatExplosion()

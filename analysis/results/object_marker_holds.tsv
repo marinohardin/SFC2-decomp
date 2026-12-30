@@ -14,7 +14,7 @@ first_function	reason
 0x004292ab	splits unsorted/fn_00429000.cpp, whose functions after this start are claimed in another file; held until the claims move
 0x0042cc61	splits unsorted/fn_0042C000.cpp, whose file holds claims after this start; held until they move
 0x004364b6	splits unsorted/fn_00436000.cpp, whose file holds claims after this start; held until they move
-0x004964d1	splits unsorted/fn_00496000.cpp, whose file holds claims after this start; held until they move
+0x004964c2	splits unsorted/fn_00496000.cpp, whose file holds claims after this start; held until they move
 0x004add21	splits unsorted/fn_004AD000.cpp, whose file holds claims after this start; held until they move
 0x004af807	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
 0x004afa1c	splits unsorted/fn_004AF000.cpp, whose file holds claims after this start; held until they move
@@ -38,8 +38,8 @@ first_function	reason
 0x004d2238	splits unsorted/fn_004D2000.cpp, whose file holds claims after this start; held until they move
 0x004d39aa	splits unsorted/fn_004D3143.cpp, whose file holds claims after this start; held until they move
 0x004d3b6a	splits unsorted/fn_004D3143.cpp, whose file holds claims after this start; held until they move
-0x00500453	splits unsorted/fn_00500000.cpp, whose file holds claims after this start; held until they move
-0x005024e0	splits unsorted/fn_00502000.cpp, whose file holds claims after this start; held until they move
+0x00500448	splits unsorted/fn_00500000.cpp, whose file holds claims after this start; held until they move
+0x005024d1	splits unsorted/fn_00502000.cpp, whose file holds claims after this start; held until they move
 0x00503e41	splits unsorted/fn_00503DAC.cpp, whose file holds claims after this start; held until they move
 0x00507903	splits unsorted/fn_0050786E.cpp, whose file holds claims after this start; held until they move
 0x00520966	splits unsorted/fn_00520000.cpp, whose file holds claims after this start; held until they move

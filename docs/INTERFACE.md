@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`13`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`14`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -82,6 +82,14 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `14`: the function list is corrected (`analysis/results/function_corrections.tsv` gives each row and
+  its reason): functions it cut in two are joined, wrong starts and sizes are right, and 502
+  ten-byte exception handlers count as `eh-funclet`, not as functions. In `op/manifest.tsv` the
+  size of 47 claimed functions changes, and three claimed functions are in a unit with a new name
+  (`fn_004F36EF.cpp`, `fn_004FE827.cpp`, `fn_00568F29.cpp`, all under `unsorted/`). 30 units leave
+  `op/UNITS.tsv` and 16 are new, all with the `game-release` profile; `harness/units.json` follows.
+  No symbol or profile of a claimed function changes. A consumer that reads sizes, starts and unit
+  paths from these files needs no change beyond the version.
 - `13`: 11 files under `Meta/MetaDatabase/StoredProcedures/` get back the rest of their original
   file: 120 claimed functions move there from units under `unsorted/`, and the units they leave
   empty are gone (`analysis/results/unit_evidence.tsv` gives the reason for each run). The rows of

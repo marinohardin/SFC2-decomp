@@ -1,0 +1,194 @@
+# Corrections of ghidra/exports/functions.csv, applied by ghidra/scripts/correct_functions.py, which
+# describes the columns. Each reason is read from the executable's own instructions.
+address	size	replaces	name	why
+# Functions the list cuts at a catch handler, a switch case or a split instruction; two functions
+# in one row; functions without a row.
+00402a26	215	00402ae6		the catch handler at 0x00402ac1 returns to 0x00402ae6; the code ends with ret at 0x00402b1f
+00402bb6	230	00402c74		the catch handler at 0x00402c4f returns to 0x00402c74; the code ends with ret at 0x00402cbe
+00403eda	242	00403fb0		the catch handler at 0x00403f8b returns to 0x00403fb0; the code ends with ret at 0x00403fee
+004042c3	146	00404321		the catch handler at 0x00404302 returns to 0x00404321; the code ends with ret at 0x00404371
+00404f00	278	00404fee		the catch handler at 0x00404fc9 returns to 0x00404fee; the code ends with ret at 0x0040503a
+0040c3ba	281	0040c5d5		the catch handler at 0x0040c56e returns to 0x0040c5d5; the code ends with ret at 0x0040c5e5
+0041a1c9	258	0041a2a9		the catch handler at 0x0041a284 returns to 0x0041a2a9; the code ends with ret at 0x0041a2ed
+0041a2f0	238	0041a3bc		the catch handler at 0x0041a397 returns to 0x0041a3bc; the code ends with ret at 0x0041a400
+0041a403	162	0041a483		the catch handler at 0x0041a45e returns to 0x0041a483; the code ends with ret at 0x0041a4c7
+0041a682	303	0041a786		the catch handler at 0x0041a761 returns to 0x0041a786; the code ends with ret at 0x0041a7d5
+00424b5a	10			`mov ecx, <object>; jmp` to the next byte: a static initializer that ends in its constructor's call, before 0x00424b64
+00424b64	44		tEntityNameManager::tEntityNameManager	constructor: 0x00424b81 stores the vftable 0x007980f8 and it returns this; the initializer 0x00424b5a jumps here; the code ends with ret at 0x00424b8f
+0042fef9	654	004301aa		the catch handler at 0x0043018f returns to 0x004301aa; the code ends with ret at 0x004301ba
+00435318	121	00435349		one of its instructions holds 0x00435349; the code ends with ret at 0x00435390
+0045a112	617	0045a182		its own jumps reach 0x0045a182; the code ends with ret at 0x0045a378
+0045ad95	1234	0045ae3e		its own switch jumps to 0x0045ae3e; the code ends with ret at 0x0045b214
+00461164	319	00461283		the catch handler at 0x0046125e returns to 0x00461283; the code ends with ret at 0x004612c7
+0046ec27	163	0046ec8c		the catch handler at 0x0046ec6b returns to 0x0046ec8c; the code ends with ret at 0x0046ece8
+00485285	853	00485352 0048535e		its code runs on into 0x00485352 0x0048535e; the code ends with ret at 0x004855d9
+00488195	20			no row: 0x00488189 passes this address to atexit; the code ends with ret at 0x004881a8
+0048f689	1258	0048f7b6		its own switch jumps to 0x0048f7b6; the code ends with ret at 0x0048fab7
+00496682	10			`mov ecx, <object>; jmp` to the next byte: a static initializer that ends in its constructor's call, before 0x0049668c
+0049668c	75			constructor: 0x004966cb stores the vftable 0x007a0934 and it returns this; the initializer 0x00496682 jumps here; the code ends with ret at 0x004966d6
+004b0e1b	1679	004b0eb6		its code runs on into 0x004b0eb6; the code ends with ret at 0x004b14a9
+004b5776	2757	004b5dee		its own switch jumps to 0x004b5dee; the code ends with jmp at 0x004b6206
+004d29c5	243	004d2a96		the catch handler at 0x004d2a71 returns to 0x004d2a96; the code ends with ret at 0x004d2ada
+004e4552	195	004e4556	tPhaserA::tPhaserA	constructor: 0x004e456f stores the vftable 0x007a82c8 and it returns this; one of its instructions holds 0x004e4556; the code ends with ret at 0x004e4612
+0050a233	10			`mov ecx, <object>; jmp` to the next byte: a static initializer that ends in its constructor's call, before 0x0050a23d
+0050a23d	10			the initializer 0x0050a233 jumps here; the code ends with ret at 0x0050a246
+0050a745	1025	0050ab5c 0050ab99		between two pieces of its code lies 0x0050ab5c; the catch handler at 0x0050ab5e returns to 0x0050ab99; the code ends with ret at 0x0050aba9
+00538e72	238	00538f3e		the catch handler at 0x00538f19 returns to 0x00538f3e; the code ends with ret at 0x00538f82
+0053baaf	243	0053bb80		the catch handler at 0x0053bb5b returns to 0x0053bb80; the code ends with ret at 0x0053bbc4
+0053f34e	238	0053f41a		the catch handler at 0x0053f3f5 returns to 0x0053f41a; the code ends with ret at 0x0053f45e
+00568b2e	1013	00568dfb		the catch handler at 0x00568df5 returns to 0x00568dfb; the code ends with ret at 0x00568f26
+0057a4ab	238	0057a577		the catch handler at 0x0057a552 returns to 0x0057a577; the code ends with ret at 0x0057a5bb
+00586842	273	00586851		constructor: 0x00586877 stores the vftable 0x007b3170 and it returns this; its code runs on into 0x00586851; the code ends with ret at 0x00586950
+0059e496	649	0059e678		its own jumps reach 0x0059e678; the code ends with ret at 0x0059e6fc
+005acf64	628	005ad1c8		the catch handler at 0x005ad0d3 returns to 0x005ad1c8; the code ends with ret at 0x005ad2ca
+005b6086	143	005b60fe		the catch handler at 0x005b60d9 returns to 0x005b60fe; the code ends with ret at 0x005b6137
+005b613a	142	005b61b0		the catch handler at 0x005b618b returns to 0x005b61b0; the code ends with ret at 0x005b61ec
+005ca5da	238	005ca6a6		the catch handler at 0x005ca681 returns to 0x005ca6a6; the code ends with ret at 0x005ca6ea
+005cfa62	880	005cfd75		the catch handler at 0x005cfd3e returns to 0x005cfd75; the code ends with ret at 0x005cfe06
+005d30c2	209	005d315c 005d3165		one of its instructions holds 0x005d315c; its code runs on into 0x005d3165; the code ends with ret at 0x005d3190
+005da242	149	005da2a0		the catch handler at 0x005da281 returns to 0x005da2a0; the code ends with ret at 0x005da2f3
+005f4e14	478	005f4f4f	tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel	constructor: 0x005f4fb5 stores the vftable 0x007b57b4 and it returns this; one of its instructions holds 0x005f4f4f; the code ends with ret at 0x005f4ff1
+005f500e	327			the code ends with ret at 0x005f5154
+005f7249	27			no row: 0x005f723d passes this address to atexit; the code ends with ret at 0x005f7263
+00612420	132	00612493		the catch handler at 0x0061247c returns to 0x00612493; the code ends with ret at 0x006124b8
+006124c0	132	00612533		the catch handler at 0x0061251c returns to 0x00612533; the code ends with ret at 0x00612558
+00614460	163	006144f1		the catch handler at 0x006144eb returns to 0x006144f1; the code ends with ret at 0x00614506
+00614520	213	0061460b 0061460e		the catch handler at 0x006145f4 returns to 0x0061460b; its own jumps reach 0x0061460e; the code ends with ret at 0x00614620
+00614630	780	00614969		the catch handler at 0x00614952 returns to 0x00614969; the code ends with ret at 0x00614984
+00614d70	360	00614eee 00614ef1		the catch handler at 0x00614ed7 returns to 0x00614eee; its own jumps reach 0x00614ef1; the code ends with ret at 0x00614f03
+00614f10	299	0061503a		the catch handler at 0x00615023 returns to 0x0061503a; the code ends with ret at 0x0061504f
+00615060	196	00615123		the catch handler at 0x0061510c returns to 0x00615123; the code ends with ret at 0x00615138
+00615ec0	247	00615fcd 00615fd0		the catch handler at 0x00615fb6 returns to 0x00615fcd; its own jumps reach 0x00615fd0; the code ends with ret at 0x00615fe2
+006161f0	272	00616313 00616316		the catch handler at 0x006162fc returns to 0x00616313; its own jumps reach 0x00616316; the code ends with ret at 0x0061632b
+00616330	291	00616451 00616454		the catch handler at 0x0061643a returns to 0x00616451; its own jumps reach 0x00616454; the code ends with ret at 0x00616467
+00616540	186	006165f6		the catch handler at 0x006165df returns to 0x006165f6; the code ends with ret at 0x0061660e
+00616700	627	0061697a 0061697d		the catch handler at 0x00616956 returns to 0x0061697a; its own jumps reach 0x0061697d; the code ends with ret at 0x00616996
+0061a550	175	0061a5e2 0061a5e8 0061a5f2		its code runs on into 0x0061a5e2; between two pieces of its code lies 0x0061a5e8; the catch handler at 0x0061a5da returns to 0x0061a5f2; the code ends with ret at 0x0061a604
+00629c40	1031	00629e8d 00629f49		its own switch jumps to 0x00629e8d; its switch table holds 0x00629f49; the code ends with jmp at 0x00629f10
+00640db0	838	00640fa3 00640fa8		the catch handler at 0x00640f9d returns to 0x00640fa3; its own jumps reach 0x00640fa8; the code ends with ret at 0x006410f9
+0064f250	1050	0064f629		the catch handler at 0x0064f623 returns to 0x0064f629; the code ends with ret at 0x0064f66f
+0066f040	151	0066f0d4		its code runs on into 0x0066f0d4; the code ends with ret at 0x0066f0d6
+0068aa30	86	0068aa44		its own jumps reach 0x0068aa44; the code ends with ret at 0x0068aa83
+006d4340	156	006d43c8		the catch handler at 0x006d43c2 returns to 0x006d43c8; the code ends with ret at 0x006d43e1
+006d7c70	757	006d7f49		between two pieces of its code lies 0x006d7f49; the code ends with ret at 0x006d7f46
+006e9b60	3660	006e9bf1 006e9d38 006e9e4f 006e9f32 006e9fc6 006ea049 006ea086 006ea0f0		its own switch jumps to 0x006e9bf1 0x006e9d38 0x006e9e4f 0x006e9f32 0x006e9fc6 0x006ea049 0x006ea086 0x006ea0f0; the code ends with ret at 0x006ea52e
+006ff710	342	006ff9dc		the catch handler at 0x006ff899 returns to 0x006ff9dc; the code ends with ret at 0x006ffa6a
+00702a10	342	00702b2f		the catch handler at 0x00702b09 returns to 0x00702b2f; the code ends with ret at 0x00702b89
+00702b90	249	00702c6c		the catch handler at 0x00702c46 returns to 0x00702c6c; the code ends with ret at 0x00702cac
+0070c780	302	0070c832		the catch handler at 0x0070c80b returns to 0x0070c832; the code ends with ret at 0x0070c8d2
+0070e110	213	0070e1c7 0070e1cd		the catch handler at 0x0070e1a1 returns to 0x0070e1c7; its own jumps reach 0x0070e1cd; the code ends with ret at 0x0070e20a
+007128c0	85			no row: 0x007128b0 passes this address to atexit; the code ends with ret at 0x00712914
+0071aaa0	1091	0071aee4 0071aeea		the catch handler at 0x0071ae70 returns to 0x0071aee4, and 0x0071aeea follows it; the last code is the second handler's throw at 0x0071af67, and the exact constructor 0x0071af70 follows
+00732830	513	007328d3 007328d9		its __try scope table names 0x007328d3 0x007328d9; the code ends with ret at 0x00732a2e
+# Static initializers of global objects. The initializer table (0x00838004 to 0x0083a274) names each
+# one, or a five-byte jump to it; the analysis started them mid-expression and ended them at a call.
+00410fbb	307	00410fc6		static initializer: slot 0x00838104 of the initializer table names 0x00410fb6, a jump to this address; one run of code to the ret at 0x004110ed
+00414602	165			static initializer: slot 0x00838154 of the initializer table names 0x004145fd, a jump to this address; one run of code to the ret at 0x004146a6
+004964c2	83	004964d1		static initializer: slot 0x0083858c of the initializer table names 0x004964bd, a jump to this address; one run of code to the ret at 0x00496514
+0049651a	83	00496529 0049653d		static initializer: slot 0x00838590 of the initializer table names 0x00496515, a jump to this address; one run of code to the ret at 0x0049656c
+004965c2	83	004965d1		static initializer: slot 0x00838598 of the initializer table names 0x004965bd, a jump to this address; one run of code to the ret at 0x00496614
+0049661a	83	00496629		static initializer: slot 0x0083859c of the initializer table names 0x00496615, a jump to this address; one run of code to the ret at 0x0049666c
+00498dec	28	00498dff		static initializer: slot 0x008385e0 of the initializer table names 0x00498de7, a jump to this address; one run of code to the ret at 0x00498e07
+0049b340	83	0049b34f		static initializer: slot 0x0083864c of the initializer table names 0x0049b33b, a jump to this address; one run of code to the ret at 0x0049b392
+0049b398	83	0049b3a7		static initializer: slot 0x00838650 of the initializer table names 0x0049b393, a jump to this address; one run of code to the ret at 0x0049b3ea
+0049b3f0	83	0049b3ff		static initializer: slot 0x00838654 of the initializer table names 0x0049b3eb, a jump to this address; one run of code to the ret at 0x0049b442
+0049b448	83	0049b457		static initializer: slot 0x00838658 of the initializer table names 0x0049b443, a jump to this address; one run of code to the ret at 0x0049b49a
+0049b4a0	83	0049b4af		static initializer: slot 0x0083865c of the initializer table names 0x0049b49b, a jump to this address; one run of code to the ret at 0x0049b4f2
+0049b4f8	83	0049b507		static initializer: slot 0x00838660 of the initializer table names 0x0049b4f3, a jump to this address; one run of code to the ret at 0x0049b54a
+0049d4a1	323	0049d4b0		static initializer: slot 0x008386a4 of the initializer table names 0x0049d49c, a jump to this address; one run of code to the ret at 0x0049d5e3
+0049d5e9	323	0049d5f8		static initializer: slot 0x008386a8 of the initializer table names 0x0049d5e4, a jump to this address; one run of code to the ret at 0x0049d72b
+004a4750	83	004a475f 004a479b		static initializer: slot 0x008386f0 of the initializer table names 0x004a474b, a jump to this address; one run of code to the ret at 0x004a47a2
+004b1ab6	243	004b1ac5		static initializer: slot 0x008387a0 of the initializer table names 0x004b1ab1, a jump to this address; one run of code to the ret at 0x004b1ba8
+004b1e3e	79	004b1e4d		static initializer: slot 0x008387a4 of the initializer table names 0x004b1e39, a jump to this address; one run of code to the ret at 0x004b1e8c
+004b1ea2	23	004b1eb1		static initializer: slot 0x008387ac of the initializer table names 0x004b1e9d, a jump to this address; one run of code to the ret at 0x004b1eb8
+004b1ebe	23	004b1ecd		static initializer: slot 0x008387b0 of the initializer table names 0x004b1eb9, a jump to this address; one run of code to the ret at 0x004b1ed4
+004ebce8	83	004ebcf7		static initializer: slot 0x00838b0c of the initializer table names 0x004ebce3, a jump to this address; one run of code to the ret at 0x004ebd3a
+004ebd40	1175	004ebd4b		static initializer: slot 0x00838b10 of the initializer table names 0x004ebd3b, a jump to this address; one run of code to the ret at 0x004ec1d6
+004ec1dc	83	004ec1eb		static initializer: slot 0x00838b14 of the initializer table names 0x004ec1d7, a jump to this address; one run of code to the ret at 0x004ec22e
+004ed391	1275	004ed39c		static initializer: slot 0x00838b3c of the initializer table names 0x004ed38c, a jump to this address; one run of code to the ret at 0x004ed88b
+004eed96	403	004eeda5		static initializer: slot 0x00838b84 of the initializer table names 0x004eed91, a jump to this address; one run of code to the ret at 0x004eef28
+004eef2e	399	004eef39		static initializer: slot 0x00838b88 of the initializer table names 0x004eef29, a jump to this address; one run of code to the ret at 0x004ef0bc
+004f36ef	1267	004f36fa		static initializer: slot 0x00838bf0 of the initializer table names 0x004f36ea, a jump to this address; one run of code to the ret at 0x004f3be1
+004f3f49	1275	004f3f54 004f4358		static initializer: slot 0x00838bfc of the initializer table names 0x004f3f44, a jump to this address; one run of code to the ret at 0x004f4443
+004f4449	619	004f4454		static initializer: slot 0x00838c00 of the initializer table names 0x004f4444, a jump to this address; one run of code to the ret at 0x004f46b3
+004f5ce5	935	004f5cf0		static initializer: slot 0x00838c24 of the initializer table names 0x004f5ce0, a jump to this address; one run of code to the ret at 0x004f608b
+004f6091	83	004f60a0		static initializer: slot 0x00838c28 of the initializer table names 0x004f608c, a jump to this address; one run of code to the ret at 0x004f60e3
+004f67c6	619	004f67d1		static initializer: slot 0x00838c44 of the initializer table names 0x004f67c1, a jump to this address; one run of code to the ret at 0x004f6a30
+004f6a36	83	004f6a45		static initializer: slot 0x00838c48 of the initializer table names 0x004f6a31, a jump to this address; one run of code to the ret at 0x004f6a88
+004f6ad2	951	004f6add		static initializer: slot 0x00838c58 of the initializer table names 0x004f6acd, a jump to this address; one run of code to the ret at 0x004f6e88
+004fdc2f	83	004fdc3e		static initializer: slot 0x00838ca8 of the initializer table names 0x004fdc2a, a jump to this address; one run of code to the ret at 0x004fdc81
+004fdc87	1175	004fdc92		static initializer: slot 0x00838cac of the initializer table names 0x004fdc82, a jump to this address; one run of code to the ret at 0x004fe11d
+004fe827	1251	004fe832		static initializer: slot 0x00838cbc of the initializer table names 0x004fe822, a jump to this address; one run of code to the ret at 0x004fed09
+004ff0dd	2539	004ff0e8		static initializer: slot 0x00838cd4 of the initializer table names 0x004ff0d8, a jump to this address; one run of code to the ret at 0x004ffac7
+00500448	935	00500453		static initializer: slot 0x00838cf0 of the initializer table names 0x00500443, a jump to this address; one run of code to the ret at 0x005007ee
+005007f4	83	00500803		static initializer: slot 0x00838cf4 of the initializer table names 0x005007ef, a jump to this address; one run of code to the ret at 0x00500846
+00500fdb	2539	00500fe6		static initializer: slot 0x00838d04 of the initializer table names 0x00500fd6, a jump to this address; one run of code to the ret at 0x005019c5
+005019cb	323	005019da		static initializer: slot 0x00838d08 of the initializer table names 0x005019c6, a jump to this address; one run of code to the ret at 0x00501b0d
+005024d1	307	005024e0		static initializer: slot 0x00838d1c of the initializer table names 0x005024cc, a jump to this address; one run of code to the ret at 0x00502603
+00502609	1251	00502614		static initializer: slot 0x00838d20 of the initializer table names 0x00502604, a jump to this address; one run of code to the ret at 0x00502aeb
+005043db	83	005043ea		static initializer: slot 0x00838d38 of the initializer table names 0x005043d6, a jump to this address; one run of code to the ret at 0x0050442d
+00504433	83	00504456		static initializer: slot 0x00838d3c of the initializer table names 0x0050442e, a jump to this address; one run of code to the ret at 0x00504485
+0050448b	79	00504496		static initializer: slot 0x00838d40 of the initializer table names 0x00504486, a jump to this address; one run of code to the ret at 0x005044d9
+00504bff	1251	00504c0a 00504c5a		static initializer: slot 0x00838d4c of the initializer table names 0x00504bfa, a jump to this address; one run of code to the ret at 0x005050e1
+0050545b	83	0050546a		static initializer: slot 0x00838d58 of the initializer table names 0x00505456, a jump to this address; one run of code to the ret at 0x005054ad
+005054b3	83	005054c2		static initializer: slot 0x00838d5c of the initializer table names 0x005054ae, a jump to this address; one run of code to the ret at 0x00505505
+0050550b	79	00505516		static initializer: slot 0x00838d60 of the initializer table names 0x00505506, a jump to this address; one run of code to the ret at 0x00505559
+00505da4	1251	00505daf		static initializer: slot 0x00838d6c of the initializer table names 0x00505d9f, a jump to this address; one run of code to the ret at 0x00506286
+0050628c	1283	0050629b 005062eb		static initializer: slot 0x00838d70 of the initializer table names 0x00506287, a jump to this address; one run of code to the ret at 0x0050678e
+00506fa1	83	00506fb0		static initializer: slot 0x00838d7c of the initializer table names 0x00506f9c, a jump to this address; one run of code to the ret at 0x00506ff3
+00524136	21			static initializer: slot 0x00838fc8 of the initializer table names 0x00524136; one run of code to the jmp at 0x00524146
+00535f36	1251	00535f41		static initializer: slot 0x00839088 of the initializer table names 0x00535f31, a jump to this address; one run of code to the ret at 0x00536418
+005f4639	18	005f4649		static initializer: slot 0x00839a60 of the initializer table names 0x005f4634, a jump to this address; one run of code to the ret at 0x005f464a
+005f4734	21			static initializer: slot 0x00839a64 of the initializer table names 0x005f4734; one run of code to the jmp at 0x005f4744
+005f4a21	1011	005f4a4e		static initializer: slot 0x00839a80 of the initializer table names 0x005f4a1c, a jump to this address; one run of code to the ret at 0x005f4e13
+005f7fd4	90			its last byte is the pop esi at 0x005f802d, after the throw it ends with; the static initializer after it starts at 0x005f802e
+005f802e	21	005f802d		static initializer: slot 0x00839aa0 of the initializer table names 0x005f802e; the byte before it is the end of the function before; one run of code to the jmp at 0x005f803e
+# The runtime library: __try blocks cut at their filters and handlers, returns cut off after a call
+# that does not come back, exception handlers cut short, alignment padding.
+00736071	117	007360de		between two pieces of its code lies 0x007360de; the code ends with ret at 0x007360e5
+00736273	128	007362db		its __try scope table names 0x007362db; the code ends with ret at 0x007362f2
+007362f3	94	0073632f 00736339		its __try scope table names 0x0073632f 0x00736339; the code ends with ret at 0x0073634e
+00736367	130	007363d1		its __try scope table names 0x007363d1; the code ends with ret at 0x007363e8
+007364c7	0			alignment padding: 9 bytes of instructions that do nothing before 0x007364d0
+007364d0	224			the code ends with ret at 0x007365af
+00736689	0			alignment padding: 3 bytes of instructions that do nothing before a table
+007366f6	0			alignment padding: 2 bytes of instructions that do nothing before a table
+00736821	0			alignment padding: 3 bytes of instructions that do nothing before a table
+0073688e	0			alignment padding: 2 bytes of instructions that do nothing before a table
+00736f69	0			alignment padding: 3 bytes of instructions that do nothing before a table
+00736fd6	0			alignment padding: 2 bytes of instructions that do nothing before a table
+00737101	0			alignment padding: 3 bytes of instructions that do nothing before a table
+0073716e	0			alignment padding: 2 bytes of instructions that do nothing before a table
+007377b5	0			alignment padding: 11 bytes of instructions that do nothing before 0x007377c0
+007377c0	188			the code ends with ret at 0x0073787b
+00737a93	198	00737b27 00737b3b		its __try scope table names 0x00737b27 0x00737b3b; the code ends with call at 0x00737b54
+00737b72	279	00737c57 00737c6b		its __try scope table names 0x00737c57 0x00737c6b; the code ends with call at 0x00737c84
+007387e0	132	0073882a		between two pieces of its code lies 0x0073882a; the code ends with jmp at 0x00738862
+0073a3a8	37	0073a3ca		its code runs on into 0x0073a3ca; the code ends with ret at 0x0073a3cc
+0073a8f4	63	0073a931		its code runs on into 0x0073a931; the code ends with ret at 0x0073a932
+0073af59	50	0073af89		its code runs on into 0x0073af89; the code ends with ret at 0x0073af8a
+0073ebbb	548	0073eccb 0073eccf 0073ecde 0073ed7f 0073ed83 0073ed91		its __try scope table names 0x0073eccb 0x0073eccf 0x0073ed7f 0x0073ed83; its own jumps reach 0x0073ecde 0x0073ed91; the code ends with jmp at 0x0073edda
+007403bc	521	007404be 007404c2 007404ca 0074053b 0074053f 0074054d		its __try scope table names 0x007404be 0x007404c2 0x0074053b 0x0074053f; its own jumps reach 0x007404ca 0x0074054d; the code ends with ret at 0x007405c4
+0074b69e	275	0074b757 0074b75b 0074b762		its __try scope table names 0x0074b757 0x0074b75b; its own jumps reach 0x0074b762; the code ends with ret at 0x0074b7b0
+0074b7b1	286	0074b870 0074b874 0074b87b		its __try scope table names 0x0074b870 0x0074b874; its own jumps reach 0x0074b87b; the code ends with ret at 0x0074b8ce
+0074b8cf	637	0074ba86 0074ba8a 0074ba9c 0074baf5 0074baf9 0074bb07		its __try scope table names 0x0074ba86 0x0074ba8a 0x0074baf5 0x0074baf9; its own jumps reach 0x0074ba9c 0x0074bb07; the code ends with ret at 0x0074bb4b
+00786560	10			exception handler: `mov eax, <FuncInfo>; jmp __CxxFrameHandler`, ten bytes; the row had the first five
+0078f31b	10	0078f321		exception handler: `mov eax, <FuncInfo>; jmp __CxxFrameHandler`, ten bytes; 0x0078f321 lies inside the jump
+# Labels from class recovery that name an object the function only builds and sends.
+00456d81	140		FUN_00456d81	no constructor: it takes this in ecx, looks an id up in the list at this+0xc8, and builds the tTransporterHoldItem (vftable 0x00798304) on its own stack at 0x00456dcc; it is a member of the transporter system
+0060eaca	190		FUN_0060eaca	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f554, passes the this of 0x0060f3df, a member of tMissionMap
+0060eb88	130		FUN_0060eb88	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f49f, passes the this of 0x0060f3df, a member of tMissionMap
+0060f17f	129		FUN_0060f17f	no destructor: it takes two arguments and builds the kNetMsg_CreatePhysicalEntity (vftable 0x0079e6e0) on its own stack; the one call, at 0x0060f445, passes the this of 0x0060f3df, a member of tMissionMap
+# Names of library matches that the function's own code contradicts. The right name is not known.
+005d8703	12		FUN_005d8703	0x00720540 destroys pointers to tDelayedResult<string> (vftable 0x007bb8c4) with it; the executable has no type information for tLanguageTag, a class with virtual functions
+00613280	55		FUN_00613280	its map stands at +0x80 of the DirectPlay session object (destructor 0x0060fdc0), whose insert 0x0061b7f0 compares the key as an unsigned dword, a player id: no map keyed by char
+00613810	55		FUN_00613810	its map stands at +0x94 of the DirectPlay session object (destructor 0x0060fe80); the callback 0x0061a180 fills it by group id through 0x0061b7f0, which compares the key as an unsigned dword: no map keyed by char
+006138b0	55		FUN_006138b0	its map stands at +0x11c of the DirectPlay session object (destructor 0x0060ff40), whose insert 0x0061b7f0 compares the key as an unsigned dword, a player id: no map keyed by char
+006722c0	549		FUN_006722c0	its value is a pointer to an object: 0x004cadaa passes its own this to 0x00671d80, and 0x00671ad0 calls a virtual function through it; the insert of the map of ints is 0x00627a80, which tStrMgrCore::mLoadStringFile calls
+00674d90	585		FUN_00674d90	its nodes have the colour at +0x14 and 0x00692790 copies the pair as two dwords; the value of the map of tObjectIDInfo holds a string, copied by 0x006fa1b0
+00682c10	549		FUN_00682c10	one name has one body, and the insert of the map of ints is 0x00627a80, which tStrMgrCore::mLoadStringFile calls; this one calls another _Insert (0x00682ed0) and is only called by 0x00683590
+006e1d10	7		FUN_006e1d10	it sets one dword to zero and its two callers, 0x006d1120 and 0x006e16e0, call it on a buffer position; no address of it is passed to an array constructor, the only use of a default constructor closure
+00720ee0	225		FUN_00720ee0	its value is one counted pointer: 0x00721100 copies the pair with an AddRef and 0x00720b30 releases it; no vector of objects
+00722420	74		FUN_00722420	it copies the elements of the vector 0x00720d50 inserts into, whose destructor is 0x005d8703; the executable has no type information for tLanguageTag, a class with virtual functions
+0072a490	234		FUN_0072a490	its key is an nSwitch::tUniqueName: 0x0072a620 copies one and puts the value at +0x30, and 0x00715750 destroys it; an nDatabase::tID has 16 bytes
+0072c420	33		FUN_0072c420	its elements release a tRefCount at +0xc of what they point to (0x00722c10); tLanguageTag has it at +0, and no type information in the executable

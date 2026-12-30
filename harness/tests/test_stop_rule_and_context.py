@@ -295,7 +295,10 @@ def test_lean_session_command_line_carries_the_lean_flags(tmp_path):
     if not (os.path.exists(paths.EXE) and os.path.exists(paths.FUNCTIONS_CSV)):
         pytest.skip('the original exe or the Ghidra exports are not here')
     import csv
-    recorded = matched.load(paths.MATCHED_SET).get('functions', {})
+    # Neither recorded nor on the boundary list, which the queue never takes from.
+    recorded = set(matched.load(paths.MATCHED_SET).get('functions', {}))
+    with open(paths.BOUNDARIES, newline='') as f:
+        recorded |= {r['address'] for r in csv.DictReader(f, delimiter='\t')}
     with open(paths.FUNCTIONS_CSV, newline='') as f:
         address = next(a for a in (f'0x{int(r["address"], 16):08x}' for r in csv.DictReader(f)
                                    if r['kind'] == 'function' and r['is_library'] != '1'

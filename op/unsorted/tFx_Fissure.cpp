@@ -7,7 +7,7 @@ extern const float g_007aa2c0;
 
 #include "unsorted/tFx_Fissure.h"
 #include "unsorted/tFx_Corpses.h"
-void fn_004f3be2();		// unsorted/fn_004F36FA.cpp: loads the rift texture once
+void fn_004f3be2();		// unsorted/fn_004F36EF.cpp: loads the rift texture once
 
 // FUNCTION: STARFLEETOP 0x004f3c0d
 tFx_Fissure::tFx_Fissure()

@@ -2,6 +2,7 @@ file	address	name	tier	score	reason	claimed_functions
 data	007b8f38	??_7tSWView3D@@6B@	data	0.938	claim	0x0069f3b0
 fuzzy	00429a18	??1?$SecBlock@E@CryptoPP@@QAE@XZ	ref	0.891	wrong-placement	
 fuzzy	0052132e	??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ	exact	1.0	wrong-placement	
+fuzzy	0053440f	??0?$PolynomialOver@VField@?%D:\Work\Sfc\crypto31\secshare.cpp378418273@@@CryptoPP@@QAE@XZ	exact	1.0	wrong-placement	
 fuzzy	00679310	?_Copy@?$_Tree@DU?$pair@$$CBDV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@DV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@D@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@D@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAU_Node@12@PAU312@0@Z	masked	0.8	wrong-placement	
 fuzzy	0067d030	?gSetFileCallback@tFile@@SAXPAVtFileCallback@@@Z	exact	1.0	wrong-placement	
 fuzzy	0069cda0	?TraceErrorD3D@@YAXJPADH@Z	exact	1.0	claim	0x006a8930
@@ -12,5 +13,18 @@ fuzzy	006a7760	?mSetDDSurface@tDDSurface@@QAEXPAUIDirectDrawSurface4@@ABU_DDSURF
 fuzzy	006a9c60	??0tView3DExt@@QAE@XZ	exact	1.0	claim	0x0069f3b0
 fuzzy	006ab380	?mRealFlush@tD3DBatch@tD3DViewMgr@@IAEXXZ	exact	1.0	claim	0x0069e490
 fuzzy	006b5c80	?mDone@twDLLMgrBase@@UAEXXZ	fuzzy	0.708	wrong-placement
+fuzzy	006e1d10	??_F?$member_ptr@VBufferedTransformation@CryptoPP@@@CryptoPP@@QAEXXZ	exact	1.0	wrong-placement	
+fuzzy	006e1d10	??_F?$member_ptr@VByteQueue@CryptoPP@@@CryptoPP@@QAEXXZ	exact	1.0	wrong-placement	
+fuzzy	006e1d10	??_F?$member_ptr@VJoinInterface@CryptoPP@@@CryptoPP@@QAEXXZ	exact	1.0	wrong-placement	
+fuzzy	006e33f0	?Put@Deflator@CryptoPP@@UAEXE@Z	exact	1.0	wrong-placement	
+fuzzy	006e33f0	?Put@Inflator@CryptoPP@@UAEXE@Z	exact	1.0	wrong-placement	
+fuzzy	00702d80	??1BlockTransformation@CryptoPP@@UAE@XZ	exact+ctx	0.912	wrong-placement	
+fuzzy	00722420	?_Construct@std@@YAXPAV?$tSmartPtr@VtLanguageTag@@@@ABV2@@Z	exact+ctx	0.956	wrong-placement	
+fuzzy	00726e40	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@PBD0J@Z	exact+ctx	0.912	wrong-placement	
+fuzzy	00726e40	??0tInitFailed@nException@@QAE@PBD0J@Z	exact+ctx	0.912	wrong-placement	
+fuzzy	00726e40	??0tInvalidAccess@nException@@QAE@PBD0J@Z	exact+ctx	0.912	wrong-placement	
 fuzzy	0072a7e0	?_Destroy@?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@IAEXPAV?$tSmartPtr@VtLanguageTag@@@@0@Z	exact+ctx	0.823	wrong-placement	
 fuzzy	00733550	?mRest@tAsynchSoundQueue@@QAEXXZ	masked	0.9	wrong-placement	
+matches	006e1d10	??_F?$member_ptr@VBufferedTransformation@CryptoPP@@@CryptoPP@@QAEXXZ			wrong-placement	
+matches	006e1d10	??_F?$member_ptr@VByteQueue@CryptoPP@@@CryptoPP@@QAEXXZ			wrong-placement	
+matches	006e1d10	??_F?$member_ptr@VJoinInterface@CryptoPP@@@CryptoPP@@QAEXXZ			wrong-placement	
