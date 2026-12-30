@@ -421,7 +421,7 @@ template<> std::_Mpunct<unsigned short>::_Mpunct(size_t refs, bool international
 {
 	_Init(std::_Locinfo());
 }
-template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> char std::ctype<unsigned short>::do_narrow(unsigned short, char) const;
+template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> char std::ctype<unsigned short>::do_narrow(unsigned short, char) const; template<> const unsigned short* std::ctype<unsigned short>::do_is(const unsigned short*, const unsigned short*, mask*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_is(mask, const unsigned short*, const unsigned short*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_not(mask, const unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_tolower(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_tolower(unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_toupper(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_toupper(unsigned short*, const unsigned short*) const;
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 

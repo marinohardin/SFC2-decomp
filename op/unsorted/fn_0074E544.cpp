@@ -83,6 +83,58 @@ template<> bool std::ctype<unsigned short>::do_is( mask flags, unsigned short va
 	return ( _Ctype._Table[narrow( value )] & flags ) != 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0074ed4c
+template<> const unsigned short* std::ctype<unsigned short>::do_is( const unsigned short* first, const unsigned short* last, mask* dest ) const
+{
+	for( ; first != last; ++first, ++dest )
+		*dest = _Ctype._Table[narrow( *first )];
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ed8b
+template<> const unsigned short* std::ctype<unsigned short>::do_scan_is( mask flags, const unsigned short* first, const unsigned short* last ) const
+{
+	for( ; first != last && !is( flags, *first ); ++first )
+		;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074edb7
+template<> const unsigned short* std::ctype<unsigned short>::do_scan_not( mask flags, const unsigned short* first, const unsigned short* last ) const
+{
+	for( ; first != last && is( flags, *first ); ++first )
+		;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ede3
+template<> unsigned short std::ctype<unsigned short>::do_tolower( unsigned short value ) const
+{
+	return widen( _Tolower( narrow( value ), &_Ctype ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074ee14
+template<> const unsigned short* std::ctype<unsigned short>::do_tolower( unsigned short* first, const unsigned short* last ) const
+{
+	for( ; first != last; ++first )
+		*first = _Tolower( *first, &_Ctype );
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ee41
+template<> unsigned short std::ctype<unsigned short>::do_toupper( unsigned short value ) const
+{
+	return widen( _Toupper( narrow( value ), &_Ctype ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074ee72
+template<> const unsigned short* std::ctype<unsigned short>::do_toupper( unsigned short* first, const unsigned short* last ) const
+{
+	for( ; first != last; ++first )
+		*first = _Toupper( *first, &_Ctype );
+	return first;
+}
+
 // FUNCTION: STARFLEETOP 0x0074ee9f
 template<> unsigned short std::ctype<unsigned short>::do_widen(char value) const
 {
