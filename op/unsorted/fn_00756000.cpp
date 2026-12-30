@@ -30,7 +30,9 @@ fn_00402b90_Obj* fn_00756a93(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00756ae1(fn_00402b90_Obj* facet);
 #include <string.h>
 #include "unsorted/fn_007547af_money_put.h"
+#include "unsorted/fn_007545f7_money_get.h"
 #include "unsorted/fn_00754586_facets.h"
+#include "unsorted/fn_00754a9f_time_get.h"
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.
 // The registration at 0x007568bf supplies the fallback for the classic locale.
 namespace std
@@ -459,3 +461,5 @@ template class std::time_get<char, std::istreambuf_iterator<char, std::char_trai
 
 // MATCH-ONLY: emit the time_put constructor for 0x00756852.
 template class std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >;
+
+#include "unsorted/fn_00755dfa_init.h"

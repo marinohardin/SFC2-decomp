@@ -195,6 +195,21 @@ fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter
 	return (*_Putmfld(out, international, stream, fill, negative, digits));
 }
 
+// MATCH-ONLY: emit the two do_put overloads at 0x007547af and 0x007548d9, which VC6 otherwise leaves out.
+struct fn_emit_007547af : std::money_put<char, fn_007547af_Iter>
+{
+	void emit(fn_007547af_Iter out, std::ios_base& stream, const std::string& text) const;
+};
+
+#pragma inline_depth(0)
+void fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, const std::string& text) const
+{
+	typedef std::money_put<char, fn_007547af_Iter> tFacet;
+	this->tFacet::do_put(out, false, stream, ' ', (long double)0);
+	this->tFacet::do_put(out, false, stream, ' ', text);
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x007549f5
 bool tFx_Base::vfunction6()
 {
@@ -214,90 +229,7 @@ tID tEntityShip::fn_00754a9b()
 	return fID;
 }
 
-// MATCH-ONLY: the library iterator's operator*, calling _Peek (0x00405fdf) by the name equal uses.
-inline const char& fn_emit_00754a9f(const fn_00754586_Iter& position)
-{
-	if (!((const fn_00406540_Iter&)position)._Got)
-		((fn_00406540_Iter*)&position)->fn_00405fdf();
-	return ((const fn_00406540_Iter&)position)._Val;
-}
-
-// FUNCTION: STARFLEETOP 0x00754a9f
-template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_time(fn_00754586_Iter first,
-	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
-{
-	state |= _Getint(first, last, 0, 23, time->tm_hour);
-	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ':')
-		state |= std::ios_base::failbit;
-	else
-		state |= _Getint(++first, last, 0, 59, time->tm_min);
-	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ':')
-		state |= std::ios_base::failbit;
-	else
-		state |= _Getint(++first, last, 0, 59, time->tm_sec);
-	return (first);
-}
-
-// FUNCTION: STARFLEETOP 0x00754b50
-template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_date(fn_00754586_Iter first,
-	fn_00754586_Iter last, std::ios_base& stream, std::ios_base::iostate& state, tm* time) const
-{
-	first = do_get_monthname(first, last, stream, state, time);
-	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ' ')
-		state |= std::ios_base::failbit;
-	else
-		state |= _Getint(++first, last, 1, 31, time->tm_mday);
-	if (state != std::ios_base::goodbit || fn_emit_00754a9f(first) != ',')
-		state |= std::ios_base::failbit;
-	else if (++first == last || fn_emit_00754a9f(first) != ' ')
-		state |= std::ios_base::failbit;
-	else
-		first = do_get_year(++first, last, stream, state, time);
-	if (first == last)
-		state |= std::ios_base::eofbit;
-	return (first);
-}
-
-// FUNCTION: STARFLEETOP 0x00754c65
-template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_weekday(fn_00754586_Iter first,
-	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
-{
-	int index = fn_0040619c(first, last, (size_t)0, _Days);
-	if (index < 0)
-		state |= std::ios_base::failbit;
-	else
-		time->tm_wday = index >> 1;
-	return (first);
-}
-
-// FUNCTION: STARFLEETOP 0x00754ca3
-template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_monthname(fn_00754586_Iter first,
-	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
-{
-	int index = fn_0040619c(first, last, (size_t)0, _Months);
-	if (index < 0)
-		state |= std::ios_base::failbit;
-	else
-		time->tm_mon = index >> 1;
-	return (first);
-}
-
-// FUNCTION: STARFLEETOP 0x00754ce1
-template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_year(fn_00754586_Iter first,
-	fn_00754586_Iter last, std::ios_base&, std::ios_base::iostate& state, tm* time) const
-{
-	int year;
-	state |= _Getint(first, last, 0, 2035, year);
-	if (state & std::ios_base::failbit)
-		;
-	else if (1900 <= year)
-		year -= 1900;
-	else if (2035 - 1900 < year)
-		state |= std::ios_base::failbit;
-	if (!(state & std::ios_base::failbit))
-		time->tm_year = year;
-	return (first);
-}
+#include "unsorted/fn_00754a9f_time_get.h"	// 0x00754a9f to 0x00754ce1
 
 // FUNCTION: STARFLEETOP 0x00754d47
 template<> inline fn_007547af_Iter std::time_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
@@ -584,3 +516,5 @@ template<> inline std::string std::money_get<char, fn_00754586_Iter>::_Getmfld(
 		digits.insert((size_t)0, (size_t)1, '-');
 	return (digits);
 }
+
+#include "unsorted/fn_00755dfa_init.h"
