@@ -4357,15 +4357,6 @@
    "exact": false,
    "recorded": "2026-12-29"
   },
-  "0x0040f86c": {
-   "name": "FUN_0040f86c",
-   "symbol": "?FUN_0040f86c@tSphere@@QAE_NHHHHHHH@Z",
-   "unit": "unsorted/tSphere.cpp",
-   "size": 19,
-   "score": 25.0,
-   "exact": false,
-   "recorded": "2026-11-09"
-  },
   "0x0040f87f": {
    "name": "tSphere::vfunction4",
    "symbol": "?vfunction4@tSphere@@UAEXPAVfn_0040f87f_Target@@@Z",
