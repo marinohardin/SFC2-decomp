@@ -29,8 +29,6 @@ float tTractorSystem::vfunction95()
     return result;
 }
 
-// HYPOTHESIS: only the scheduling before field_a0's first call differs: the original loads its
-// vftable before clearing field_128 and pushes the argument's slot after fld1.
 // FUNCTION: STARFLEETOP 0x00454403
 tTractorSystem::tTractorSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4)
 {
@@ -45,7 +43,10 @@ tTractorSystem::tTractorSystem(fn_owner_type* param_1, int param_2, int* param_3
     field_78 = 7;
     vfunction94(3, -1);
     field_18 = fn_00453c60("Tractor", 15000, 0);
-    field_130 = g_0090bef0 + 0.025f;
+    // MATCH-ONLY: the sum has its own variable; stored directly, it changes the instruction order
+    // at field_a0's first call.
+    double time = g_0090bef0 + 0.025f;
+    field_130 = time;
     tMinMaxFloat* value = &field_e4;
     value->vfunction3(0.0f);
     field_124 = -1;
