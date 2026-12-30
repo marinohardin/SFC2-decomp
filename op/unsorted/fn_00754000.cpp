@@ -12,6 +12,11 @@
 #include "unsorted/fn_00402b22_Inner.h"
 #include "unsorted/fn_00754586_facets.h"
 
+char* fn_004069bb(const char* s);
+
+// Defined in fn_00756000.cpp.
+template<> std::_Mpunct<char>::_Mpunct(size_t, bool);
+
 extern fn_00402b90_Obj* g_00c807e0;
 extern fn_00402b90_Obj* g_00c807e4;
 
@@ -116,6 +121,10 @@ template<> inline std::messages<char>::~messages()
 // MATCH-ONLY: emit the ordinary messages destructor at 0x00754e43 in this unit.
 template class std::messages<char>;
 
+// HYPOTHESIS: the facet's own destructor is compiler-made; the table at 0x007bd8e4
+// identifies the deleting destructor at 0x00754e66.
+// FUNCTION: STARFLEETOP 0x00754e66 ??_G?$moneypunct@D$0A@@std@@UAEPAXI@Z
+
 // HYPOTHESIS: the table at 0x007bd898 identifies the narrow time_get facet.
 // FUNCTION: STARFLEETOP 0x00754e9e
 template<> inline std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::~time_get()
@@ -137,6 +146,11 @@ template<> inline std::_Mpunct<char>::~_Mpunct()
 	delete[] _Mns;
 }
 
+// MATCH-ONLY: the facet table of moneypunct, for its deleting destructor and the thunk to
+// ~_Mpunct at 0x00754ef7.
+// FUNCTION: STARFLEETOP 0x00754ef7 ??1?$moneypunct@D$0A@@std@@UAE@XZ
+template class std::moneypunct<char, false>;
+
 // MATCH-ONLY: emit only the destructor. fn_00756000.cpp owns _Makpat.
 void fn_emit_00754efc(std::_Mpunct<char>* facet)
 {
@@ -157,3 +171,12 @@ template<> inline void std::string::resize(size_type count)
 
 // MATCH-ONLY: taking the address emits the one-argument resize at 0x00754f4c.
 void (std::string::*g_fn_00754f4c)(std::string::size_type) = &std::string::resize;
+
+// FUNCTION: STARFLEETOP 0x00754f72
+template<> void std::messages<char>::_Init(const std::_Locinfo& info)
+{
+	// MATCH-ONLY: the narrow copy at 0x004069bb is claimed with one parameter, but
+	// this caller passes the null type tag as the library's _Maklocstr does.
+	_No = ((char* (*)(const char*, char*))fn_004069bb)(info._Getno(), (char*)0);
+	_Yes = ((char* (*)(const char*, char*))fn_004069bb)(info._Getyes(), (char*)0);
+}

@@ -22,6 +22,12 @@ template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get
 template<> inline fn_00754586_Iter std::time_get<char, fn_00754586_Iter>::do_get_year(fn_00754586_Iter,
 	fn_00754586_Iter, std::ios_base&, std::ios_base::iostate&, tm*) const;
 
+// Defined in fn_00754000.cpp (0x00754f72).
+template<> void std::messages<char>::_Init(const std::_Locinfo&);
+
+// Defined in fn_00755000.cpp (0x00755dba).
+template<> std::_Mpunct<char>::_Mpunct(const std::_Locinfo&, size_t, bool);
+
 // Defined in fn_00755000.cpp (0x00755e2d).
 template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00754586_Iter>::_Getint(
 	fn_00754586_Iter&, fn_00754586_Iter&, int, int, int&);

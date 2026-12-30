@@ -159,6 +159,25 @@ template<> fn_0075580f_Iter std::money_put<char, fn_0075580f_Iter>::_Putmfld(
 // MATCH-ONLY: Emit the private monetary formatter at 0x0075580f.
 template class std::money_put<char, fn_0075580f_Iter>;
 
+// Defined by the library; declared so that the constructor below calls it.
+template<> void std::_Mpunct<char>::_Init(const std::_Locinfo&);
+
+// FUNCTION: STARFLEETOP 0x00755dba
+template<> std::_Mpunct<char>::_Mpunct(const std::_Locinfo& info, size_t refs, bool international)
+	: std::money_base(refs), _Ifl(international)
+{
+	_Init(info);
+}
+
+// MATCH-ONLY: the specialization of an inline constructor is written only where it is
+// called and not expanded.
+#pragma inline_depth(0)
+std::_Mpunct<char>* fn_emit_00755dba(const std::_Locinfo& info)
+{
+	return new std::_Mpunct<char>(info, 0, false);
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00755e2d
 template<> std::ios_base::iostate __cdecl std::time_get<char, fn_00755e2d_Iter>::_Getint(
 	fn_00755e2d_Iter& first, fn_00755e2d_Iter& last, int low, int high, int& result )
