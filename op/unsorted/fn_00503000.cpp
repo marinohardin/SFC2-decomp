@@ -42,9 +42,16 @@ struct fn_00503354_Cell
 };
 extern fn_00503354_Cell g_00966dd0[8][8];
 
-// HYPOTHESIS: u and v are doubles. The one remaining difference: the original reads the constants
-// 5.0 and 1.0 as floats, this build as doubles; with u and v as floats the constants match, but
-// the compiler no longer keeps both values on the floating-point stack.
+// HYPOTHESIS: a point whose constructor takes both coordinates. The original keeps both on the
+// floating-point stack until the root's argument is stored; plain float locals do not, nor does
+// a point without a constructor, and double locals turn the constants into doubles.
+struct fn_00503354_Point
+{
+	float x;
+	float y;
+	fn_00503354_Point( float aX, float aY ) : x( aX ), y( aY ) {}
+};
+
 // FUNCTION: STARFLEETOP 0x00503354
 void fn_00503354()
 {
@@ -66,9 +73,8 @@ void fn_00503354()
 					g_00966dd0[i][j].field_10 = 0.0f;
 				else
 				{
-					double u = g_00966dd0[i][j].field_08;
-					double v = g_00966dd0[i][j].field_0c;
-					g_00966dd0[i][j].field_10 = sqrt( 1.0f - ( u * u + v * v ) * 5.0f );
+					fn_00503354_Point point( g_00966dd0[i][j].field_08, g_00966dd0[i][j].field_0c );
+					g_00966dd0[i][j].field_10 = sqrt( 1.0f - ( point.x * point.x + point.y * point.y ) * 5.0f );
 				}
 			}
 		}

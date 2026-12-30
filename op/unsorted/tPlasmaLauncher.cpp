@@ -46,10 +46,10 @@ struct fn_004e72fd_elem
 // MATCH-ONLY: the search the launcher's step expands: whether the IDs hold this one.
 inline bool fn_004e72fd_contains(std::vector<void*> &ids, tID id)
 {
-    tID *first = (tID *)ids.begin();
-    tID *last = (tID *)ids.end();
-    for (; first != last; ++first)
-        if (*first == id)
+    // The end is read in the loop's test: a local for it swaps two registers in
+    // 0x004e72fd.
+    for (tID *entry = (tID *)ids.begin(); entry != (tID *)ids.end(); ++entry)
+        if (*entry == id)
             return true;
     return false;
 }
@@ -78,7 +78,7 @@ void tPlasmaLauncher::vfunction39(float param_1)
         field_488 -= param_1;
         if (field_488 <= 0.0f)
         {
-            tBaseWeapon::vfunction80();
+            fn_004e7be1();
             field_488 = 0.0f;
         }
     }
@@ -386,6 +386,14 @@ void tPlasmaLauncher::vfunction80()
     }
     else
         tBaseWeapon::vfunction80();
+}
+
+// HYPOTHESIS: a member that only passes on to the base class; 0x004e72fd calls it when the timer
+// at field_488 runs out.
+// FUNCTION: STARFLEETOP 0x004e7be1
+void tPlasmaLauncher::fn_004e7be1()
+{
+    tBaseWeapon::vfunction80();
 }
 
 // FUNCTION: STARFLEETOP 0x004e7be6
