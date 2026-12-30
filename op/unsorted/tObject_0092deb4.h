@@ -59,7 +59,13 @@ public:
 	virtual int vfunction27();
 	virtual void vfunction28(char value); // HYPOTHESIS: 0x00463975 passes a byte.
 	virtual bool vfunction29(); // HYPOTHESIS: returns a flag; 0x00463726 tests it in al.
+	// HYPOTHESIS: 0x0046f292 passes slot 30 the value of a player's control and slot 110 a player's number.
+	// MATCH-ONLY: only that function's unit sets the switch.
+#if defined( TOBJECT_0092DEB4_VFUNCTION30_110_ONE_ARGUMENT )
+	virtual void vfunction30(int n);
+#else
 	virtual void vfunction30();
+#endif
 	virtual void vfunction31();
 	virtual void vfunction32(int a);
 	// HYPOTHESIS: returns an integer; 0x0051e275 compares it with the value 0x004b94dc returns.
@@ -179,7 +185,11 @@ public:
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
+#if defined( TOBJECT_0092DEB4_VFUNCTION30_110_ONE_ARGUMENT )
+	virtual void vfunction110(int player);
+#else
 	virtual void vfunction110();
+#endif
 	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
 	virtual void vfunction112(int player, unsigned int index, int id, tString *className, tString *name);	// HYPOTHESIS: 0x00472d0e passes the members of a ship's entry.
 	// HYPOTHESIS: 0x004b49d6 passes a ship of the entity list.
