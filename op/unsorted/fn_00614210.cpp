@@ -242,9 +242,9 @@ private:
 
 // HYPOTHESIS: opens the connection of the given kind: with the connection data as it is, or with a
 // compound address made from its elements.
-// HYPOTHESIS: the analysis ends this function at 0x00614969, after its catch blocks. The bytes up
-// to there match this body, with the stack probe known there as __chkstk; the return path after it,
-// and so the result, is not compared.
+// HYPOTHESIS: every byte agrees, the return path included; only the name of the callee at 0x007363f0
+// differs. _alloca calls it as __alloca_probe, the symbol table has the runtime's other name for the
+// address, __chkstk.
 // FUNCTION: STARFLEETOP 0x00614630
 long fn_0060f950_Object::fn_00614630( int kind )
 {
