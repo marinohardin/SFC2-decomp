@@ -168,24 +168,33 @@ template<> void std::messages<wchar_t>::_Init( const std::_Locinfo& info )
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x00751540.
 template class std::messages<wchar_t>;
 
+// MATCH-ONLY: the library's neg_format, as a reference: the original copies the pattern through
+// the pointer the virtual call returns. Safe only because emit is expanded in its caller.
+struct fn_emit_00751568_Punct : std::_Mpunct<wchar_t>
+{
+	const pattern& emit() const { return do_neg_format(); }
+};
+
+// MATCH-ONLY: getloc and grouping are called by the names 0x00402b73 and 0x00755f64 are claimed
+// under; the linker folded the money facet's grouping with numpunct<char>'s.
 // FUNCTION: STARFLEETOP 0x00751568
 template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 	fn_00751568_Iter& first, fn_00751568_Iter& last, bool international, std::ios_base& stream ) const
 {
 	const std::_Mpunct<wchar_t>* punct;
 	if ( international )
-		punct = &std::use_facet( stream.getloc(), (std::moneypunct<wchar_t, true>*)0, true );
+		punct = &std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (std::moneypunct<wchar_t, true>*)0, true );
 	else
-		punct = &std::use_facet( stream.getloc(), (std::moneypunct<wchar_t, false>*)0, true );
+		punct = &std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (std::moneypunct<wchar_t, false>*)0, true );
 	const std::ctype<wchar_t>& type =
-		std::use_facet( stream.getloc(), (std::ctype<wchar_t>*)0, true );
+		std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (std::ctype<wchar_t>*)0, true );
 
 	bool failed = false;
 	bool negative = false;
 	std::wstring sign;
 	std::wstring digits;
 	std::money_base::pattern format;
-	format = punct->neg_format();
+	format = ((const fn_emit_00751568_Punct*)punct)->emit();
 	for ( size_t field = 0; !failed && field < 4; ++field )
 	{
 		switch ( format.field[field] )
@@ -210,16 +219,15 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 		case std::money_base::sign:
 			if ( first != last )
 			{
-				if ( punct->positive_sign().size() && punct->positive_sign()[0] == *first )
+				if ( 0 < punct->positive_sign().size() && punct->positive_sign()[0] == *first )
 				{
 					++first;
 					sign = punct->positive_sign();
 				}
-				else if ( punct->negative_sign().size() && punct->negative_sign()[0] == *first )
+				else if ( 0 < punct->negative_sign().size() && punct->negative_sign()[0] == *first )
 				{
 					++first;
-					sign = punct->negative_sign();
-					negative = true;
+					sign = punct->negative_sign(), negative = true;
 				}
 			}
 			if ( sign.size() == 1 )
@@ -229,7 +237,7 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 			{
 				int decimals = 0;
 				int fraction = punct->frac_digits();
-				const std::string grouping = punct->grouping();
+				const std::string grouping = ( (const std::numpunct<char>*)punct )->grouping();
 				if ( *grouping.c_str() <= 0 )
 				{
 					while ( first != last && type.is( std::ctype_base::digit, *first ) )
@@ -305,7 +313,7 @@ template<> std::wstring std::money_get<wchar_t, fn_00751568_Iter>::_Getmfld(
 		}
 	}
 
-	if ( !failed && sign.size() )
+	if ( !failed && 0 < sign.size() )
 	{
 		const wchar_t* suffix = sign.begin();
 		while ( first != last && ++suffix != sign.end() && *first == *suffix )
