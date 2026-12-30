@@ -49,8 +49,13 @@ inline t3DListenerProfile::t3DListenerProfile()
     fVelocity.x = 0.0f; fVelocity.y = 0.0f; fVelocity.z = 0.0f;
     fUnitScaleInMeters = 1.0;
 }
-// MATCH-ONLY: ~tgSoundPart (0x00435318) expands the destructor; only its unit sets this.
+// MATCH-ONLY: ~tgSoundPart (0x00435318) expands the destructor, so it is inline. Only that function's
+// unit and unsorted/t3DListenerProfile.cpp set this; the others call it (0x00650b70 falls to 94.55%
+// where Tiger/tgSound.cpp sees the body).
 #ifdef T3DLISTENERPROFILE_INLINE_DESTRUCTOR
-inline t3DListenerProfile::~t3DListenerProfile() {}
+// FUNCTION: STARFLEETOP 0x004355c7
+inline t3DListenerProfile::~t3DListenerProfile()
+{
+}
 #endif
 #endif
