@@ -1190,10 +1190,10 @@ int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f*
     tPoint3 from = ((tEntity*)owner)->fCurrPos;
     tPoint3 to = target->field_0x34;
     unsigned int x1, y1, x2, y2, t;
-    tMapPoint cell = g_0090b734->fn_0060f35f(from);
+    tMapPoint cell = g_0090b734->dc_ConvertLocationToSquare(from);
     x1 = cell.x;
     y1 = cell.y;
-    cell = g_0090b734->fn_0060f35f(to);
+    cell = g_0090b734->dc_ConvertLocationToSquare(to);
     y2 = cell.y;
     x2 = cell.x;
     if (y2 < y1)

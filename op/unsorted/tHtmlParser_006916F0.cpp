@@ -195,7 +195,7 @@ void tHtmlParser::fn_006916f0( char size, int b )
 	entry.f_size = old;
 	entry.f_00 = 1;
 	( (fn_006916f0_vector *)&f_94 )->push_back( (const fn_00692720_vector::entry &)entry );
-	fn_0068fc80( size );
+	dc_SetFontSize( size );
 }
 
 // Sets the typeface by its name and keeps the old value.
@@ -230,7 +230,7 @@ void tHtmlParser::fn_00691b70( int color )
 	entry.f_value = old.f_00;
 	entry.f_00 = 4;
 	( (fn_00691b70_vector *)&f_94 )->push( (const fn_00692720_vector::entry &)entry );
-	fn_0068fcc0( value );
+	dc_SetTextColor( value );
 }
 
 // The font tag: reads one attribute, the size (a sign makes it relative), the typeface or the color.
@@ -265,7 +265,7 @@ void tHtmlParser::fn_00691d80()
 		}
 	}
 	else if ( name == "color" )
-		fn_00691b70( fn_0068fd00() );
+		fn_00691b70( dc_ReadColorAttribute() );
 	else
 		fn_0068f480();
 }
@@ -281,11 +281,11 @@ void tHtmlParser::fn_00691ed0()
 	{
 		fn_006916f0_Entry	entry = ( (tEntries *)&f_94 )->top();
 		if ( entry.f_00 & 1 )
-			fn_0068fc80( entry.f_size );
+			dc_SetFontSize( entry.f_size );
 		if ( entry.f_00 & 2 )
 			fn_0068fc50( entry.f_value );
 		if ( entry.f_00 & 4 )
-			fn_0068fcc0( entry.f_value );
+			dc_SetTextColor( entry.f_value );
 		( (tEntries *)&f_94 )->pop();
 		f_40->fn_0068e7b0( &f_80 );
 	}

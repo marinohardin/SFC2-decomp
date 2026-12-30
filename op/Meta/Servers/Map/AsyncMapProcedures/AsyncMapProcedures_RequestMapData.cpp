@@ -96,7 +96,7 @@ void nAsyncMapProcedures::tRequestMapData::fn_005b2e77( const nDataStore::tBuffe
 			for( int32u y = 0; y < height; y++ )
 			{
 				tMetaMapHex hex = ( (fn_005b77ce_owner*)fpMapCtlrS )->fn_005b77ce( x, y );
-				response.fn_0054c311( hex, maxEconomyValue, maxVictoryValue );
+				response.dc_SetHex( hex, maxEconomyValue, maxVictoryValue );
 			}
 		}
 
@@ -107,7 +107,7 @@ void nAsyncMapProcedures::tRequestMapData::fn_005b2e77( const nDataStore::tBuffe
 		nStoredProcedureArguments::tMetaMapDataRequest::tResponse response( true );
 
 		tMetaMapHex hex = ( (fn_005b77ce_owner*)fpMapCtlrS )->fn_005b77ce( fn_0054c645( &request ), fn_0054c64a( &request ) );
-		response.fn_0054c311( hex, maxEconomyValue, maxVictoryValue );
+		response.dc_SetHex( hex, maxEconomyValue, maxVictoryValue );
 
 		field_1c->fn_00714020( request.vfunction8().Get(), request.vfunction9(), &response );
 	}

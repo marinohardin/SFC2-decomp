@@ -189,7 +189,7 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899fb( std::str
 	fn_004d3306( (long) g_0079ff28 );
 	fn_004d31b2( (long) g_0079ff28, 0 );
 	fn_004d3340( g_0079ff28 );
-	if ( g_008949a0.fn_0040a621( name.c_str(), &specs ) )
+	if ( g_008949a0.dc_FindShipSpecs( name.c_str(), &specs ) )
 	{
 		m_28 = specs.m_10;
 		m_1150 = gObject_0092deb4->vfunction39();
@@ -457,11 +457,11 @@ bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a1b4( long val
 	if ( value == race )
 	{
 		char *names = new char[0x80 * 0x20];
-		int count = g_008949a0.fn_0040a6cd( value, filter, names, 0x80, 0x20 );
+		int count = g_008949a0.dc_GetNamesOfMatchingSpecs( value, filter, names, 0x80, 0x20 );
 		while ( count-- )
 		{
 			tShipSpecs specs;
-			if ( g_008949a0.fn_0040a621( names + count * 0x20, &specs ) )
+			if ( g_008949a0.dc_FindShipSpecs( names + count * 0x20, &specs ) )
 			{
 				long level = specs.m_5e0;
 				if ( level <= fn_005c7fb3( (char *)&gObject_0090b730 ) )
@@ -484,7 +484,7 @@ char tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a2b1( void *en
 {
 	bool allowed = false;
 	tShipSpecs specs;
-	bool found = g_008949a0.fn_0040a621( (const char *)entry, &specs );
+	bool found = g_008949a0.dc_FindShipSpecs( (const char *)entry, &specs );
 	if ( found )
 	{
 		long level = specs.m_5e0;
@@ -600,7 +600,7 @@ bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a52c( int filt
 {
 	char name[0x20];
 	const int race = gObject_0092deb4->vfunction39();
-	return g_008949a0.fn_0040a6cd( race, filter, name, 1, 0x20 ) > 0 ? true : false;
+	return g_008949a0.dc_GetNamesOfMatchingSpecs( race, filter, name, 1, 0x20 ) > 0 ? true : false;
 }
 
 // 0x0048a59c maps inputs 0 through 8 to arguments 0, 0, 1, 2, 3, 7, 6, 4, 5. The cases follow ascending target addresses.

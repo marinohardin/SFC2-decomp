@@ -12,7 +12,7 @@
 class fn_0055c039_map
 {
 public:
-	tStoresState& fn_0055c039( const nDatabase::tID& key );
+	tStoresState& dc_GetOrInsertStores( const nDatabase::tID& key );
 
 	fn_0055c249_tree m_0x00;
 };

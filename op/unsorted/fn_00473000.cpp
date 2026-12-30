@@ -68,7 +68,7 @@ char tState_Multiplayer::fn_00473049( void *entry )
 {
 	bool allowed = false;
 	tShipSpecs specs;
-	bool found = g_008949a0.fn_0040a621( (const char *)entry, &specs );
+	bool found = g_008949a0.dc_FindShipSpecs( (const char *)entry, &specs );
 	if ( found )
 	{
 		long level = specs.m_5e0;

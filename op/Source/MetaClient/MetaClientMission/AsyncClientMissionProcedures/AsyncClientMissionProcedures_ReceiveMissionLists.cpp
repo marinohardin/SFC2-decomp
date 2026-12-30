@@ -38,7 +38,7 @@ namespace nAsyncClientMissionProcedures
 
 // FUNCTION: STARFLEETOP 0x005ec60e
 tReceiveMissionLists::tReceiveMissionLists( void* relay ) :
-	fpMetaClientMissionPanel( ( (tPanelMgr *)fn_00607d61() )->fn_0060a500() ),
+	fpMetaClientMissionPanel( ( (tPanelMgr *)fn_00607d61() )->dc_GetMissionPanel() ),
 	fpMissionRelayC( relay )
 {
 	validate( fpMetaClientMissionPanel );

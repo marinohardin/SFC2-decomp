@@ -12,7 +12,7 @@ class tMetaClientPanel;
 class fn_0060a61e_owner
 {
 public:
-	tMetaClientNewsPanel * fn_0060a61e();
+	tMetaClientNewsPanel * dc_GetNewsPanel();
 
 	char	pad00[0x1f0];
 	std::map< int, tMetaClientPanel * >	m_1f0;

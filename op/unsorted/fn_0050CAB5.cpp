@@ -208,7 +208,7 @@ void fn_0050cec5_Owner::fn_0050cec5(const char *aName)
 {
 	char buf[16];
 	fn_007364c0(buf, aName);
-	field_24.fn_0050deb5(&aName, field_28, buf);
+	field_24.dc_InsertName(&aName, field_28, buf);
 }
 
 // FUNCTION: STARFLEETOP 0x0050cef5

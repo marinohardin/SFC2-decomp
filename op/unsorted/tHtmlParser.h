@@ -139,14 +139,14 @@ public:
 	void *scalar_deleting_destructor( unsigned char flags );
 
 	// HYPOTHESIS: a parser member; the constructor calls it on itself.
-	void	fn_0068fbf0();
+	void	dc_ResetParser();
 	// HYPOTHESIS: unclaimed; the argument is a typeface in bits 8 to 15 (fn_00691940).
 	void	fn_0068fc50( int value );
-	void	fn_0068fc80( unsigned char c );
-	void	fn_0068fcc0( int value );
-	void	fn_0068fce0();
+	void	dc_SetFontSize( unsigned char size );
+	void	dc_SetTextColor( int color );
+	void	dc_StartHtmlTag();
 	// HYPOTHESIS: reads a tag's bgcolor, link and text attributes; a parser member by its use of this.
-	void	fn_0068fda0();
+	void	dc_ParseBodyTag();
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
@@ -190,7 +190,7 @@ public:
 	void	fn_00691460();
 	void	fn_006914a0();
 	// HYPOTHESIS: a parser member; fn_006914f0 calls it with this still in ecx.
-	int	fn_0068fd00();
+	int	dc_ReadColorAttribute();
 	void	fn_006914f0();
 	void	fn_00691510();
 	void	fn_00691530();
@@ -214,7 +214,7 @@ public:
 	// HYPOTHESIS: state fn_00690a20 hands to the item; its type is not known.
 	int	f_80;
 	fn_00690a60_Value	f_84;
-	// HYPOTHESIS: the value fn_006914f0 takes from fn_0068fd00; its type is not known.
+	// HYPOTHESIS: the value fn_006914f0 takes from dc_ReadColorAttribute; its type is not known.
 	int	f_88;
 	// HYPOTHESIS: the current alignment; fn_00690900 passes it on unless an align attribute sets one.
 	fn_0068bb00_Value	f_8c;
@@ -228,7 +228,7 @@ public:
 	short	f_c6;
 	short	f_c8;
 	char	pad_ca[0xcc - 0xca];
-	// HYPOTHESIS: three values fn_0068fbf0 clears; their types are not known.
+	// HYPOTHESIS: three values dc_ResetParser clears; their types are not known.
 	int	f_cc;
 	int	f_d0;
 	int	f_d4;

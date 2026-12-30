@@ -85,7 +85,7 @@ void tMetaClientMapPanel::fn_005e80ef()
 	tOptex::tGuard guard( &field_dc );
 	nLog::debug << "The map server is not responding, please try again in a few minutes." << nLog::report;
 }
-#define FN_0060A54D_CLASS_EMPIRE_NAME	// the class with fn_00609f3f
+#define FN_0060A54D_CLASS_EMPIRE_NAME	// the class with dc_GetEmpireName
 #include "unsorted/fn_0060a54d_class.h"
 // The object fn_00607d61 returns is declared there.
 
@@ -93,7 +93,7 @@ void tMetaClientMapPanel::fn_005e80ef()
 void tMetaClientMapPanel::fn_005e8140( long param_1, const std::string& message )
 {
 	tOptex::tGuard guard( &field_dc );
-	fn_00607d61()->fn_0060a4b8( message, 0x53c05 );
+	fn_00607d61()->dc_QueueMessage( message, 0x53c05 );
 }
 
 
@@ -162,7 +162,7 @@ void tMetaClientMapPanel::fn_005e81db( nStoredProcedureArguments::tMetaMapMoveRe
 			// MATCH-ONLY: 0x0060b6d0 is claimed as void, but this caller hands on what it leaves in eax.
 			int (c_0060b6d0::*getText)( int ) = (int (c_0060b6d0::*)( int )) &c_0060b6d0::fn_0060b6d0;
 			fn_005e818f();
-			( (tPanelMgr*) fn_00607d61() )->fn_00609e57( 1 );
+			( (tPanelMgr*) fn_00607d61() )->dc_SelectPanel( 1 );
 			int text = ( ( (c_0060b6d0*) fn_0060b666() )->*getText )( 3 );
 			fn_00600ab8( text, 1, 0 )->fn_00600b4a();
 		}
@@ -278,7 +278,7 @@ void tMetaClientMapPanel::fn_005e843a( tMetaMapNormalHex& hex )
 	}
 
 	std::stringstream title;
-	fn_00404e8a( fn_00404e8a( title, position ) << " ( " << hex.field_18.fn_0055f269() << " , " << hex.field_18.fn_005e8f21() << " ) : ", fn_00607d61()->fn_00609f3f( empire ) );
+	fn_00404e8a( fn_00404e8a( title, position ) << " ( " << hex.field_18.fn_0055f269() << " , " << hex.field_18.fn_005e8f21() << " ) : ", fn_00607d61()->dc_GetEmpireName( empire ) );
 	std::stringstream defense;
 	fn_00404e8a( fn_00404e8a( defense, empireDefense ) << " : " <<(float&) hex.field_30 * 100.0f << "  |  ", cartelDefense ) << " : " <<(float&) hex.field_34 * 100.0f;
 	std::stringstream economyLine;
@@ -286,10 +286,10 @@ void tMetaClientMapPanel::fn_005e843a( tMetaMapNormalHex& hex )
 	std::stringstream impedanceLine;
 	fn_00404e8a( impedanceLine, impedance ) << " : " <<(float&) hex.field_3c;
 
-	fn_00607d61()->fn_0060a4b8( title.str(), 0x145514 );
-	fn_00607d61()->fn_0060a4b8( defense.str(), 0x806000 );
-	fn_00607d61()->fn_0060a4b8( economyLine.str(), 0x806000 );
-	fn_00607d61()->fn_0060a4b8( impedanceLine.str(), 0x806000 );
+	fn_00607d61()->dc_QueueMessage( title.str(), 0x145514 );
+	fn_00607d61()->dc_QueueMessage( defense.str(), 0x806000 );
+	fn_00607d61()->dc_QueueMessage( economyLine.str(), 0x806000 );
+	fn_00607d61()->dc_QueueMessage( impedanceLine.str(), 0x806000 );
 }
 
 // fn_005e89fd_layout is in unsorted/fn_005e89fd_layout.h; empty lines keep the line numbers.

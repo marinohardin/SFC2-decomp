@@ -213,12 +213,12 @@ void tMetaClientShipPanel::fn_005f34de()
 		if( selected )
 		{
 			nDatabase::tID shipID = field_194.at( field_1c8 );
-			tAuctionItem& item = ( (fn_00557334_map&)field_168 ).fn_00557334( shipID );
+			tAuctionItem& item = ( (fn_00557334_map&)field_168 ).dc_GetOrInsertAuctionItem( shipID );
 			for( int j = 0; j < 4; ++j )
 			{
 				std::stringstream stream;
-				int32u bid = item.fn_005454c1( g_00877fac[j], ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
-				int32u cost = item.fn_00545451( g_00877fac[j], ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+				int32u bid = item.dc_GetBidForOption( g_00877fac[j], ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+				int32u cost = item.dc_GetCostOfBid( g_00877fac[j], ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
 				bool canPay = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aaab() >= cost;
 				stream << (long)bid;
 				if( canPay )
@@ -237,8 +237,8 @@ void tMetaClientShipPanel::fn_005f34de()
 		if( selected )
 		{
 			nDatabase::tID shipID = field_194.at( field_1c8 );
-			tAuctionItem& item = ( (fn_00557334_map&)field_168 ).fn_00557334( shipID );
-			int32u cost = item.fn_00545451( 0, ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+			tAuctionItem& item = ( (fn_00557334_map&)field_168 ).dc_GetOrInsertAuctionItem( shipID );
+			int32u cost = item.dc_GetCostOfBid( 0, ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
 			bool canPay = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aaab() >= cost;
 			( field_e0.*enable.member )( field_160, (int)"BuyShip", canPay );
 		}
@@ -294,15 +294,15 @@ void tMetaClientShipPanel::fn_005f3afb( const tAuctionItem* item, int result )
 {
 	tOptex::tGuard guard( &field_b8 );
 
-	if( item->fn_005455b7().IsValid() )
+	if( item->dc_GetItemID().IsValid() )
 	{
 		if( result == 3 )
 		{
-			( (fn_00557334_map&)field_168 ).fn_005f3ce1( item->fn_005455b7() );
+			( (fn_00557334_map&)field_168 ).fn_005f3ce1( item->dc_GetItemID() );
 		}
 		else
 		{
-			( (fn_00557334_map&)field_168 ).fn_00557334( item->fn_005455b7() ) = *item;
+			( (fn_00557334_map&)field_168 ).dc_GetOrInsertAuctionItem( item->dc_GetItemID() ) = *item;
 		}
 		fn_005f2ea0();
 	}
@@ -367,7 +367,7 @@ unsigned int fn_00557334_map::fn_005f3ce1( const nDatabase::tID& key )
 	fn_00556ae8_tree::iterator first( (fn_00556ae8_tree::node*)( (const fn_005598e2_tree&)m_0x00 ).fn_0056eeb2( key ) );
 	unsigned int count = 0;
 	{
-		for( fn_00556ae8_tree::iterator it = first; it != last; ( (fn_00557011_Iterator&)it ).fn_00557011() )
+		for( fn_00556ae8_tree::iterator it = first; it != last; ( (fn_00557011_Iterator&)it ).dc_MoveToNext() )
 			++count;
 	}
 	( (fn_00556ae8_tree&)m_0x00 ).erase( first, last );

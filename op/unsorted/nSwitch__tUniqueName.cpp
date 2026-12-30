@@ -189,7 +189,7 @@ struct fn_007158e0_vector : public std::vector< int8u >
 };
 
 class fn_007134c0_Object;
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 // MATCH-ONLY: reaches the members of a tUniqueName; it adds nothing to it.
 struct fn_00715500_access : public nSwitch::tUniqueName
@@ -217,7 +217,7 @@ void* tUniqueName::scalar_deleting_destructor(unsigned char flags)
 // the assignment is declared on fn_00715500_Object.
 // FUNCTION: STARFLEETOP 0x00715380
 tUniqueName::tUniqueName( const tUniqueName& copy ) :
-	fAccess( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() )
+	fAccess( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() )
 {
 	( (fn_00715500_Object*)this )->fn_00715500( (int32u)&copy );
 }

@@ -24,7 +24,7 @@ void fn_006945c0()
 }
 
 // FUNCTION: STARFLEETOP 0x00694610
-int tFader::fn_00694610()
+int tFader::dc_UpdateRect()
 {
 	int y = field_92;
 	int x = field_90;
@@ -36,7 +36,7 @@ int tFader::fn_00694610()
 
 // HYPOTHESIS: gives the fader its picture, width by height 16-bit pixels.
 // FUNCTION: STARFLEETOP 0x00694650
-int tFader::fn_00694650( unsigned short *pixels, int width, int height )
+int tFader::dc_SetPicture( unsigned short *pixels, int width, int height )
 {
 	if ( !pixels )
 		return 0;
@@ -47,7 +47,7 @@ int tFader::fn_00694650( unsigned short *pixels, int width, int height )
 	field_88 = height;
 	field_8C = width * height;
 	field_104 = true;
-	fn_00694610();
+	dc_UpdateRect();
 	field_98 = pixels;
 	field_9C = pixels;
 	field_40 &= ~8;

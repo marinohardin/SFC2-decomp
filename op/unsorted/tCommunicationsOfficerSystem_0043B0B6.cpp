@@ -85,7 +85,7 @@ void tCommunicationsOfficerSystem::fn_0043b17f(long param_1, long param_2, long 
 }
 
 // FUNCTION: STARFLEETOP 0x0043b1eb
-void tCommunicationsOfficerSystem::fn_0043b1eb(char param_1, char param_2, char param_3, char param_4)
+void tCommunicationsOfficerSystem::dc_SetMessageFilter(char param_1, char param_2, char param_3, char param_4)	// the text below shows only the kinds whose flag is set
 {
     field_18c[0] = param_1;
     field_18c[1] = param_2;
@@ -95,11 +95,11 @@ void tCommunicationsOfficerSystem::fn_0043b1eb(char param_1, char param_2, char 
         field_18c[4] = true;
     else
         field_18c[4] = false;
-    fn_0043b23e();
+    dc_UpdateMessageText();
 }
 
 // FUNCTION: STARFLEETOP 0x0043b23e
-void tCommunicationsOfficerSystem::fn_0043b23e()
+void tCommunicationsOfficerSystem::dc_UpdateMessageText()
 {
     int count = 0;
     int i;

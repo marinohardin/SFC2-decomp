@@ -18,7 +18,7 @@ struct fn_00557011_Node
 class fn_00557011_Iterator
 {
 public:
-	void fn_00557011();
+	void dc_MoveToNext();
 
 	fn_00557011_Node* ptr;
 };

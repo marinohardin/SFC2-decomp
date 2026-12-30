@@ -20,7 +20,7 @@ namespace nAsyncClientMissionProcedures
 
 	protected:
 		// The names are from the validate() texts; the types are not known. The panel is what
-		// tPanelMgr::fn_0060a500 returns.
+		// tPanelMgr::dc_GetMissionPanel returns.
 		void* fpMetaClientMissionPanel;
 		void* fpMissionRelayC;
 	};

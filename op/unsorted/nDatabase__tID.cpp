@@ -27,7 +27,7 @@ fn_0055bf8c_Pair::fn_0055bf8c_Pair( const fn_0055bf8c_Pair& source ) : first( so
 
 // HYPOTHESIS: the value is the (tID, string) pair of fn_0055beb5_elem, by its members.
 // FUNCTION: STARFLEETOP 0x0055bf76
-void fn_0055bf76_value::fn_0055bf76()
+void fn_0055bf76_value::dc_DestroyStringPair()
 {
 	// MATCH-ONLY: the members' destructors in turn; the pair's own is not expanded here.
 	((fn_0055beb5_elem*)this)->second.~basic_string();
@@ -64,7 +64,7 @@ template<> inline void std::string::_Tidy( bool _Built ) throw()
 }
 
 // FUNCTION: STARFLEETOP 0x0055bfc1
-std::string& fn_0055bfc1_map::fn_0055bfc1( const nDatabase::tID& key )
+std::string& fn_0055bfc1_map::dc_GetOrInsertString( const nDatabase::tID& key )
 {
 	fn_0055c1a4_tree::_Pairib r = m_0x00.fn_0055c1a4( fn_0055beb5_elem( key, std::string() ).first );
 	return ((fn_0055beb5_elem*)&r.first._Ptr->_Value)->second;
@@ -92,14 +92,14 @@ struct fn_0055c152_Pair
 
 
 // FUNCTION: STARFLEETOP 0x0055c039
-tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )
+tStoresState& fn_0055c039_map::dc_GetOrInsertStores( const nDatabase::tID& key )
 {
 	fn_0055c249_tree::_Pairib r = m_0x00.fn_0055c249( fn_0055c152_Pair( key, tStoresState() ).first );
 	return ((fn_0055c152_Pair*)&r.first._Ptr->_Value)->second;
 }
 
 // FUNCTION: STARFLEETOP 0x0055c0bc
-void fn_0055b247_tree::fn_0055c0bc()
+void fn_0055b247_tree::dc_ClearStrings()
 {
 	erase( iterator( m_head->left ), iterator( m_head ) );
 }
@@ -110,7 +110,7 @@ fn_0055beb5_elem::fn_0055beb5_elem( const nDatabase::tID& a, const std::string& 
 }
 
 // FUNCTION: STARFLEETOP 0x0055c13e
-void fn_0055b36d_tree::fn_0055c13e()
+void fn_0055b36d_tree::dc_ClearStores()
 {
 	erase( iterator( m_head->left ), iterator( m_head ) );
 }

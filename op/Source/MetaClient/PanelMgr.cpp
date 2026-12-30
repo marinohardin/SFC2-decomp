@@ -45,13 +45,13 @@ inline const std::string& fn_006094c7_name( const tCampaignInfo& campaign ) { re
 // HYPOTHESIS: the member at +0x1b4 maps a control id to its list box; the tree functions it calls are
 // claimed for maps of 4-byte types, so the pointers are cast here.
 // FUNCTION: STARFLEETOP 0x006094c7
-void tPanelMgr::fn_006094c7()
+void tPanelMgr::dc_ShowSavedGames()
 {
 	typedef std::map<unsigned long, unsigned long> tInsertMap;
 	typedef std::map<unsigned long, int> tListMap;
 
-	fn_0060a6fd();
-	fn_006093aa();
+	dc_LeaveNavigatorPanel();
+	dc_OpenSavedGamesWindow();
 
 	std::vector<std::string> empireNames;
 	fn_0040c868()->GetList( "RaceNames/FullEmpireNames", &empireNames, NULL );
@@ -113,7 +113,7 @@ void tPanelMgr::fn_006094c7()
 			m_0x1b4.m_14 = 0;
 
 		( (c_00468677_source*)( *(tListMap*)&m_0x1b4 )[0x10009] )->vfunction69( m_0x1b4.m_14 );
-		fn_006091ef( ( *(tListMap*)&m_0x1b4 )[0x10009] );
+		dc_SelectSavedGame( ( *(tListMap*)&m_0x1b4 )[0x10009] );
 	}
 	else
 		m_0x1b4.m_14 = -1;

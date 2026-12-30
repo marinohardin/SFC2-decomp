@@ -45,7 +45,7 @@ void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601498( const std::st
 {
 	std::stringstream stream;
 	fn_00404e8a( stream << "*** ", param_1 ) << " ***";
-	fn_00607d61()->fn_0060a4b8( stream.str(), param_2 );
+	fn_00607d61()->dc_QueueMessage( stream.str(), param_2 );
 }
 
 #include "unsorted/tMessageDialog.h"

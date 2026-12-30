@@ -32,7 +32,7 @@ public:
 	// HYPOTHESIS: the tree's destructor.
 	void fn_0055b20f();
 	// HYPOTHESIS: the clear of the map of stores states by tID (0x0055bd9d).
-	void fn_0055c13e();
+	void dc_ClearStores();
 
 	char	m_00[4];
 	node*	m_head;

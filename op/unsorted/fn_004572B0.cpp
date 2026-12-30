@@ -77,7 +77,7 @@ void fn_004572d6_Object::fn_00457338(int param_1)
 	char key[64];
 	long value;
 
-	ini.fn_0040cf12(fileName.mCharStr());
+	ini.dc_OpenFile(fileName.mCharStr());
 	sprintf(section, "%s", ((tEntityShip *)field_0)->field_87d);
 	sprintf(key, "%s", "RedAlertOverride");
 	field_5 = GetPrivateProfileInt(section, key, 0, fileName.mCharStr());
@@ -85,65 +85,65 @@ void fn_004572d6_Object::fn_00457338(int param_1)
 	{
 		value = field_8[0];
 		sprintf(key, "%s", "RedAlertEnginePriority");
-		field_8[0] = ini.fn_0040cf58((int)section, (int)key, value);
+		field_8[0] = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_8[1];
 		sprintf(key, "%s", "RedAlertWeaponPriority");
-		field_8[1] = ini.fn_0040cf58((int)section, (int)key, value);
+		field_8[1] = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_8[2];
 		sprintf(key, "%s", "RedAlertShieldPriority");
-		field_8[2] = ini.fn_0040cf58((int)section, (int)key, value);
+		field_8[2] = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_8[3];
 		sprintf(key, "%s", "RedAlertTractorPriority");
-		field_8[3] = ini.fn_0040cf58((int)section, (int)key, value);
+		field_8[3] = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_8[4];
 		sprintf(key, "%s", "RedAlertEWPriority");
-		field_8[4] = ini.fn_0040cf58((int)section, (int)key, value);
+		field_8[4] = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		((tEntityShip *)field_0)->field_ad4->vfunction93();
 		value = field_1c;
 		sprintf(key, "%s", "RedAlertShieldReinforcement");
-		field_1c = ini.fn_0040cf58((int)section, (int)key, value);
+		field_1c = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		sprintf(key, "%s", "RedAlertShield1");
-		field_20 = ini.fn_0040cf58((int)section, (int)key, 0);
+		field_20 = ini.dc_ReadUnsigned((int)section, (int)key, 0);
 		sprintf(key, "%s", "RedAlertShield2");
-		field_21 = ini.fn_0040cf58((int)section, (int)key, 0);
+		field_21 = ini.dc_ReadUnsigned((int)section, (int)key, 0);
 		sprintf(key, "%s", "RedAlertShield3");
-		field_22 = ini.fn_0040cf58((int)section, (int)key, 0);
+		field_22 = ini.dc_ReadUnsigned((int)section, (int)key, 0);
 		sprintf(key, "%s", "RedAlertShield4");
-		field_23 = ini.fn_0040cf58((int)section, (int)key, 0);
+		field_23 = ini.dc_ReadUnsigned((int)section, (int)key, 0);
 		sprintf(key, "%s", "RedAlertShield5");
-		field_24 = ini.fn_0040cf58((int)section, (int)key, 0);
+		field_24 = ini.dc_ReadUnsigned((int)section, (int)key, 0);
 		sprintf(key, "%s", "RedAlertShield6");
-		field_25 = ini.fn_0040cf58((int)section, (int)key, 0);
+		field_25 = ini.dc_ReadUnsigned((int)section, (int)key, 0);
 		value = field_28;
 		sprintf(key, "%s", "RedAlertECM");
-		field_28 = ini.fn_0040cf58((int)section, (int)key, value);
+		field_28 = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_2c;
 		sprintf(key, "%s", "RedAlertECCM");
-		field_2c = ini.fn_0040cf58((int)section, (int)key, value);
+		field_2c = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_30;
 		sprintf(key, "%s", "RedAlertSpeed");
-		field_30 = ini.fn_0040cf58((int)section, (int)key, value);
+		field_30 = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		for (int i = 0; i < 10; i++)
 		{
 			sprintf(key, "%s%i", "RedAlertWeapon", i + 1);
-			ini.fn_0040d025((int)section, (int)key, 0, (int)&field_34[i], 1);
+			ini.dc_ReadString((int)section, (int)key, 0, (int)&field_34[i], 1);
 		}
 		for (int j = 0; j < 10; j++)
 		{
 			sprintf(key, "%s%i", "RedAlertProjectileType", j + 1);
-			ini.fn_0040d025((int)section, (int)key, 0, (int)&field_3f[j], 1);
+			ini.dc_ReadString((int)section, (int)key, 0, (int)&field_3f[j], 1);
 		}
 		value = field_4c;
 		sprintf(key, "%s", "RedAlertPhaserCap");
-		field_4c = ini.fn_0040cf58((int)section, (int)key, value);
+		field_4c = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_50;
 		sprintf(key, "%s", "RedAlertESGCap");
-		field_50 = ini.fn_0040cf58((int)section, (int)key, value);
+		field_50 = ini.dc_ReadUnsigned((int)section, (int)key, value);
 		value = field_54;
 		sprintf(key, "%s", "RedAlertESGRadius");
-		field_54 = ini.fn_0040cf58((int)section, (int)key, value);
-		ini.fn_0040cf4b();
-		ini.fn_0040cf2e();
+		field_54 = ini.dc_ReadUnsigned((int)section, (int)key, value);
+		ini.dc_FlushFile();
+		ini.dc_CloseFile();
 	}
 }
 

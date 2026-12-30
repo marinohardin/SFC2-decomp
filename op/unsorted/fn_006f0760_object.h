@@ -27,7 +27,7 @@ public:
 	void fn_006f0bd0( const fn_006f0760_bytes& bytes );
 	void fn_006f0bf0( const char* data, int size );
 	void fn_006f0f10( const unsigned long* x );
-	void fn_006f1980();
+	void dc_LoadBlock();
 
 	fn_006f0760_bytes field_0;
 	unsigned long	field_10[16];	// HYPOTHESIS: a 64-byte block as words

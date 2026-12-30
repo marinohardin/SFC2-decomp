@@ -49,7 +49,7 @@ tMetaMapDataRequest::tResponse::tClientHex::tClientHex( tMetaMapHex& hex, int32 
 	m_29 = hex.fn_0053a414( 1 );
 	m_2a = hex.fn_0053a39c();
 
-	fn_0054c0d5();
+	dc_ComputeFractions();
 }
 
 // FUNCTION: STARFLEETOP 0x0054bf43
@@ -85,11 +85,11 @@ void tMetaMapDataRequest::tResponse::tClientHex::StreamIn( nDataStore::tInput& i
 
 	m_24 = value * 0.01f;
 
-	fn_0054c0d5();
+	dc_ComputeFractions();
 }
 
 // FUNCTION: STARFLEETOP 0x0054c0d5
-void tMetaMapDataRequest::tResponse::tClientHex::fn_0054c0d5()
+void tMetaMapDataRequest::tResponse::tClientHex::dc_ComputeFractions()
 {
 	m_18 = m_28 * 0.01f;
 	m_1c = m_29 * 0.01f;
@@ -175,7 +175,7 @@ void tMetaMapDataRequest::tResponse::StreamIn( nDataStore::tInput& input )
 }
 
 // FUNCTION: STARFLEETOP 0x0054c311
-void tMetaMapDataRequest::tResponse::fn_0054c311( tMetaMapHex& hex, int32 maxEconomyValue, int32 maxVictoryValue )
+void tMetaMapDataRequest::tResponse::dc_SetHex( tMetaMapHex& hex, int32 maxEconomyValue, int32 maxVictoryValue )
 {
 	tClientHex clientHex( hex, maxEconomyValue, maxVictoryValue );
 
@@ -213,15 +213,15 @@ tMetaMapDataRequest::tResponse::tClientHex& tMetaMapDataRequest::tResponse::tCli
 }
 
 // FUNCTION: STARFLEETOP 0x0054c471
-tMetaMapDataRequest::tResponse::tClientHex& tMetaMapDataRequest::tResponse::fn_0054c471( long param_1, long param_2 )
+tMetaMapDataRequest::tResponse::tClientHex& tMetaMapDataRequest::tResponse::dc_GetHex( long x, long y )
 {
-	int32 index = fn_0054c4e3( param_1, param_2 );
+	int32 index = fn_0054c4e3( x, y );
 	return m_10[ index ];
 }
 
 // HYPOTHESIS: the single hex of a one-hex response, with its two coordinates.
 // FUNCTION: STARFLEETOP 0x0054c48b
-tMetaMapDataRequest::tResponse::tClientHex* tMetaMapDataRequest::tResponse::fn_0054c48b( int32* x, int32* y )
+tMetaMapDataRequest::tResponse::tClientHex* tMetaMapDataRequest::tResponse::dc_GetSingleHex( int32* x, int32* y )
 {
 #line 245
 	validate( x && y );
@@ -233,11 +233,11 @@ tMetaMapDataRequest::tResponse::tClientHex* tMetaMapDataRequest::tResponse::fn_0
 }
 
 // FUNCTION: STARFLEETOP 0x0054c4e3
-int32 tMetaMapDataRequest::tResponse::fn_0054c4e3( long param_1, long param_2 )
+int32 tMetaMapDataRequest::tResponse::fn_0054c4e3( long x, long y )
 {
-	unsigned int index = m_24 * param_2 + param_1;
+	unsigned int index = m_24 * y + x;
 
-	if( (unsigned int)param_1 >= (unsigned int)m_24 || (unsigned int)param_2 >= (unsigned int)m_28 || index >= (unsigned int)m_10.size() )
+	if( (unsigned int)x >= (unsigned int)m_24 || (unsigned int)y >= (unsigned int)m_28 || index >= (unsigned int)m_10.size() )
 	{
 #line 257
 		throw nException::tBaseException( "X/Y position not in bounds", __FILE__, __LINE__ );

@@ -16,24 +16,24 @@ public:
 	tFader();
 	virtual ~tFader();
 	virtual void vfunction8( const tRect *area );	// 0x00694d60: one step of the dissolve
-	int fn_00694c30(); // HYPOTHESIS: no stack arguments and a status in EAX, 5 when it went well.
-	int fn_00694610(); // HYPOTHESIS: no stack arguments and a status value of 5 in EAX.
-	int fn_00694650( unsigned short *pixels, int width, int height );
-	int fn_00694790();
-	int fn_00694910( tPoint point, int *offset );
-	int fn_00694980( tPoint point );
-	int fn_00694a00();
-	int fn_00694ac0();
-	int fn_00694e00(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
-	int fn_00694e90( int value );
-	int fn_00694eb0( int value );
-	int fn_00694ed0( unsigned int count );
-	int fn_00694f20( int mode );
-	int fn_00694f60( int mode );
-	int fn_00694fb0( void (*first)(int, int), int second, int third, int mode );
-	int fn_00694ff0( int x, int y );
-	void fn_00695040();
-	int fn_00694880();
+	int dc_StepDissolve(); // HYPOTHESIS: no stack arguments and a status in EAX, 5 when it went well.
+	int dc_UpdateRect(); // HYPOTHESIS: no stack arguments and a status value of 5 in EAX.
+	int dc_SetPicture( unsigned short *pixels, int width, int height );
+	int dc_InitializeBucket();
+	int dc_GetSurfaceOffset( tPoint point, int *offset );
+	int dc_CopyPixel( tPoint point );
+	int dc_DissolveByShiftRegister();
+	int dc_DissolveFromBucket();
+	int dc_ReadSurfaceInfo(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
+	int dc_SetPixelsPerStep( int count );
+	int dc_SetDissolveTime( int milliseconds );
+	int dc_SetBucketSize( unsigned int count );
+	int dc_SetDissolveOrder( int order );
+	int dc_StartDissolve( int order );
+	int dc_StartDissolveWithCallback( void (*callback)(int, int), int firstArgument, int secondArgument, int order );
+	int dc_SetPicturePosition( int x, int y );
+	void dc_Reset();
+	int dc_FinishDissolveOrInitializeBucket();
 	void fn_006948c0();
 
 	void (*field_60)(int, int);

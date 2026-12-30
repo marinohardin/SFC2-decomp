@@ -484,7 +484,7 @@ void tObject_0096ed60::fn_0052c900(fn_0052c900_ship *aShip)
 	if (gValue_0090b670 != 2 && *(int32 *)((char *)this + 0x48))
 	{
 		tShipSpecs specs;
-		if (g_008949a0.fn_0040a621(aShip->m_04.c_str(), &specs))
+		if (g_008949a0.dc_FindShipSpecs(aShip->m_04.c_str(), &specs))
 		{
 			((int32 *)((char *)this + 0x138))[aShip->m_00] += specs.m_5dc;
 			(*(fn_00531079_owner **)((char *)this + 0x48))->fn_00531342((int)aShip);

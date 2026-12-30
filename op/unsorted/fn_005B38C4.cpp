@@ -176,7 +176,7 @@ void nAsyncMapProcedures::tTakeCensus::fn_005b3ad5()
 	for( std::vector<tDistanceToEmpireBase>::iterator base = ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).begin();
 		base != ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).end(); ++base )
 	{
-		int empire = base->fn_005b649e();
+		int empire = base->dc_GetEmpire();
 		if( empire != 0x17 )
 		{
 			int present = aiCounts[empire] + playerCounts[empire];
@@ -260,7 +260,7 @@ void nAsyncMapProcedures::tTakeCensus::fn_005b3dd4( int value, int count )
 	for( base = ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).begin();
 		base != ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).end(); ++base )
 	{
-		if( base->fn_005b649e() == value )
+		if( base->dc_GetEmpire() == value )
 		{
 			found = true;
 			break;

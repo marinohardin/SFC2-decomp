@@ -52,20 +52,20 @@ void fn_005567fc_use( fn_005567fc_Response* response )
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DateAndTime.h"
 
-nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value );
-nDataStore::tInput& fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& value );
+nDataStore::tOutput& dc_WriteAuctionItems( nDataStore::tOutput& output, const fn_00556ab0_Member& value );
+nDataStore::tInput& dc_ReadAuctionItems( nDataStore::tInput& input, fn_00556ab0_Member& value );
 
 // FUNCTION: STARFLEETOP 0x00556831
 void nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse::StreamOut( nDataStore::tOutput& output ) const
 {
 	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
 	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
-	fn_00557049( output, field_10 );
+	dc_WriteAuctionItems( output, field_10 );
 }
 
 // FUNCTION: STARFLEETOP 0x00556850
 void nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse::StreamIn( nDataStore::tInput& input )
 {
 	tResponse::StreamIn( input );
-	fn_005570b5( input, field_10 );
+	dc_ReadAuctionItems( input, field_10 );
 }

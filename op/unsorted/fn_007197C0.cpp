@@ -30,7 +30,7 @@ public:
 #include "unsorted/tObject_007197c0.h"
 
 class fn_007134c0_Object;
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 // MATCH-ONLY: the destructor below expands the SDK's inline member.
 template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
@@ -41,7 +41,7 @@ template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // FUNCTION: STARFLEETOP 0x007197c0
 nSwitch::tObject_007197c0::tObject_007197c0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object ) :
-	field_00( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	field_00( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() ),
 	field_74( NULL )
 {
 	fn_00719ad0( arg, id, object );

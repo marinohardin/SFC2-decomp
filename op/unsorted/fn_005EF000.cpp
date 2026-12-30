@@ -189,7 +189,7 @@ void fn_005ee1f6_owner::fn_005ef462()
 					fn_005eccbb_Object briefing;
 					briefing.fn_005ecde8();
 					fn_005ef111( 0 );
-					( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+					( (fn_00607d61_class*) fn_00607d61() )->dc_SelectPanel( 0 );
 				}
 				else if ( f_188 == 2 )
 				{
@@ -210,7 +210,7 @@ void fn_005ee1f6_owner::fn_005ef462()
 					fn_005eccbb_Object briefing;
 					briefing.fn_005ecde8();
 					fn_005ef111( 0 );
-					( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+					( (fn_00607d61_class*) fn_00607d61() )->dc_SelectPanel( 0 );
 				}
 				else if ( f_18c == 2 )
 				{
@@ -418,7 +418,7 @@ int fn_005ef938_object::fn_005efa6e( std::string name, bool flag )
 // FUNCTION: STARFLEETOP 0x005efaf1
 void fn_005ef938_object::fn_005efaf1( int index )
 {
-	((tPanelMgr*)fn_00607d61())->fn_0060a500()->fn_005ed50e( index, 1 );
+	((tPanelMgr*)fn_00607d61())->dc_GetMissionPanel()->fn_005ed50e( index, 1 );
 }
 
 #include "unsorted/tMessageDialog.h"
@@ -432,18 +432,18 @@ tMessageDialogGlobal* fn_00600ab8();
 // FUNCTION: STARFLEETOP 0x005efb0d
 void fn_005ef938_object::fn_005efb0d( int index )
 {
-	fn_00600ab8()->fn_0060072f( 5, 1 );
+	fn_00600ab8()->dc_ShowMessage( 5, 1 );
 	if ( !g_00c38458 )
 	{
-		fn_00600ab8()->fn_00600922( &std::string( "Forfeit Mission" ) );
-		fn_00600ab8()->fn_00600857( &std::string( "In forfeiting, you have lost your most powerful ship and suffered a loss of prestige." ) );
+		fn_00600ab8()->dc_SetTitle( &std::string( "Forfeit Mission" ) );
+		fn_00600ab8()->dc_SetMessage( &std::string( "In forfeiting, you have lost your most powerful ship and suffered a loss of prestige." ) );
 	}
 	else
 	{
-		fn_00600ab8()->fn_00600922( &std::string( "Forfeit Mission" ) );
-		fn_00600ab8()->fn_00600857( &std::string( "Indem Sie aufgeben, verlieren Sie Ihr m\344chtigstes Schiff und Sie haben auch an Prestige verloren." ) );
+		fn_00600ab8()->dc_SetTitle( &std::string( "Forfeit Mission" ) );
+		fn_00600ab8()->dc_SetMessage( &std::string( "Indem Sie aufgeben, verlieren Sie Ihr m\344chtigstes Schiff und Sie haben auch an Prestige verloren." ) );
 	}
-	( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
-	fn_00600ab8()->fn_0060072f( 0, 0 );
-	( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed50e( index, false );
+	( (fn_00607d61_class*) fn_00607d61() )->dc_SelectPanel( 0 );
+	fn_00600ab8()->dc_ShowMessage( 0, 0 );
+	( (tPanelMgr*) fn_00607d61() )->dc_GetMissionPanel()->fn_005ed50e( index, false );
 }

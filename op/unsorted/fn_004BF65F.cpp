@@ -22,7 +22,7 @@ struct fn_004bf6b9_layout
 };
 
 // FUNCTION: STARFLEETOP 0x004bf65f
-tValueBase* fn_004bf6b9_owner::fn_004bf65f( const char* name )
+tValueBase* fn_004bf6b9_owner::dc_FindValueByName( const char* name )
 {
 	fn_004bf6b9_layout* self = (fn_004bf6b9_layout*)this;
 	tValueBase* result = 0;
@@ -37,9 +37,9 @@ tValueBase* fn_004bf6b9_owner::fn_004bf65f( const char* name )
 }
 
 // FUNCTION: STARFLEETOP 0x004bf6b9
-bool fn_004bf6b9_owner::fn_004bf6b9( long arg1, long arg2 )
+bool fn_004bf6b9_owner::dc_SetStringValue( long arg1, long arg2 )
 {
-	tValue<tString>* value = (tValue<tString>*)fn_004bf65f( (const char*)arg1 );
+	tValue<tString>* value = (tValue<tString>*)dc_FindValueByName( (const char*)arg1 );
 	if( value == 0 )
 		return false;
 	*value = *(const tString*)arg2;
@@ -64,7 +64,7 @@ tValueBase* fn_004bf6b9_owner::fn_004bf6ea( long name )
 	fn_004bf7d9_tree::iterator it;
 	{
 		tString key( (const char*)name );
-		self->m04.fn_004bf7d9( it, key );
+		self->m04.dc_FindKey( it, key );
 	}
 	if( !( it == self->m04.end() ) )
 		result = it.fNode->value;
@@ -72,9 +72,9 @@ tValueBase* fn_004bf6b9_owner::fn_004bf6ea( long name )
 }
 
 // FUNCTION: STARFLEETOP 0x004bf74f
-bool fn_004bf6b9_owner::fn_004bf74f( long arg1, float arg2 )
+bool fn_004bf6b9_owner::dc_SetFloatValue( long arg1, float arg2 )
 {
-	tMinMaxFloat* value = fn_004bf774( arg1 );
+	tMinMaxFloat* value = dc_FindFloatValue( arg1 );
 	if( value == 0 )
 		return false;
 	value->vfunction3( arg2 );
@@ -82,7 +82,7 @@ bool fn_004bf6b9_owner::fn_004bf74f( long arg1, float arg2 )
 }
 
 // FUNCTION: STARFLEETOP 0x004bf774
-tMinMaxFloat* fn_004bf6b9_owner::fn_004bf774( long name )
+tMinMaxFloat* fn_004bf6b9_owner::dc_FindFloatValue( long name )
 {
 	fn_004bf6ea_layout* self = (fn_004bf6ea_layout*)this;
 	unsigned int count = self->m04.size();
@@ -92,7 +92,7 @@ tMinMaxFloat* fn_004bf6b9_owner::fn_004bf774( long name )
 	fn_004bf7d9_tree::iterator it;
 	{
 		tString key( (const char*)name );
-		self->m04.fn_004bf7d9( it, key );
+		self->m04.dc_FindKey( it, key );
 	}
 	if( !( it == self->m04.end() ) )
 		result = (tMinMaxFloat*)it.fNode->value;
@@ -100,15 +100,15 @@ tMinMaxFloat* fn_004bf6b9_owner::fn_004bf774( long name )
 }
 
 // FUNCTION: STARFLEETOP 0x004bf7d9
-fn_004bf7d9_tree::iterator& fn_004bf7d9_tree::fn_004bf7d9( iterator& result, const tString& key ) const
+fn_004bf7d9_tree::iterator& fn_004bf7d9_tree::dc_FindKey( iterator& result, const tString& key ) const
 {
-	iterator p = fn_004bf81a( key );
+	iterator p = dc_FindLowerBound( key );
 	result = ( p == end() || key.mStrCmp( p.fNode->key ) < 0 ) ? end() : p;
 	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x004bf81a
-fn_004bf7d9_tree::node* fn_004bf7d9_tree::fn_004bf81a( const tString& key ) const
+fn_004bf7d9_tree::node* fn_004bf7d9_tree::dc_FindLowerBound( const tString& key ) const
 {
 	node* x = fHead->parent;
 	node* y = fHead;

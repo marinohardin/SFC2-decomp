@@ -500,7 +500,7 @@ struct fn_0040a699_record
 // reads; 0x0040a699 returns the record of the given index, or 0. Its real type is not known.
 class tObject_005b69d0
 {
-public: int32 fn_005e8f21(); fn_0040a699_record* fn_0040a699( int32 index ); int32u fPad_00[0x5];
+public: int32 fn_005e8f21(); fn_0040a699_record* dc_GetSpecsAt( int32 index ); int32u fPad_00[0x5];
 };
 extern tObject_005b69d0 g_008949a0;
 
@@ -515,7 +515,7 @@ void fn_00534950_object::fn_00534ad0()
         used[i] = 0;
     for (i = 0; i < g_008949a0.fn_005e8f21(); i++)
     {
-        fn_0040a699_record* record = g_008949a0.fn_0040a699(i);
+        fn_0040a699_record* record = g_008949a0.dc_GetSpecsAt(i);
         if (!record)
             return;
         int row = record->field_0c;

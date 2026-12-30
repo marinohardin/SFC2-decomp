@@ -154,7 +154,7 @@ int fn_004587a5_Object::fn_004589a0()
 			for (int i = 0; i < count; i++)
 			{
 				if (items[i]->field_0x4)
-					items[i]->fn_004556aa(elapsed);
+					items[i]->dc_ComputeMovement(elapsed);
 			}
 		}
 		while (entity)
@@ -323,7 +323,7 @@ int fn_004587a5_Object::fn_00458b0c()
 					if (target && !(target->fClassification & 1))
 					{
 						target->vfunction39(header.field_14);
-						g_0090be5c->fn_00455a1a(header.field_14, msg.fID, 0);
+						g_0090be5c->dc_SplitClump(header.field_14, msg.fID, 0);
 					}
 				}
 			}

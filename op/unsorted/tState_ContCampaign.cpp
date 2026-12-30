@@ -123,9 +123,9 @@ bool tState_ContCampaign::vfunction2()
 	{
 		int mode = gObject_0090b730.fn_0060ca4f();
 		if ( mode == 4 )
-			m_1110 = (int)reinterpret_cast<fn_0047b31b_name>( fn_006003c8 )( ( (fn_0060a597_owner *)fn_00607d61() )->fn_0060a597() )->c_str();
+			m_1110 = (int)reinterpret_cast<fn_0047b31b_name>( fn_006003c8 )( ( (fn_0060a597_owner *)fn_00607d61() )->dc_GetBriefing() )->c_str();
 		else if ( mode == 5 )
-			m_1110 = (int)reinterpret_cast<fn_0047b31b_name>( fn_006003d4 )( ( (fn_0060a597_owner *)fn_00607d61() )->fn_0060a597() )->c_str();
+			m_1110 = (int)reinterpret_cast<fn_0047b31b_name>( fn_006003d4 )( ( (fn_0060a597_owner *)fn_00607d61() )->dc_GetBriefing() )->c_str();
 	}
 	else
 		m_1110 = (int)"DebriefingSP";
@@ -253,7 +253,7 @@ bool tState_ContCampaign::vfunction4()
 			nLog::info << "Stop Meta message caching" << nLog::report;
 			( (fn_00714180_owner *)nSwitch::tSwitch::fn_00713b20() )->fn_00714180();
 		}
-		( (fn_005ed4d1_owner *)( (tPanelMgr *)fn_00607d61() )->fn_0060a500() )->fn_005ed4d1();
+		( (fn_005ed4d1_owner *)( (tPanelMgr *)fn_00607d61() )->dc_GetMissionPanel() )->fn_005ed4d1();
 	}
 	return true;
 }

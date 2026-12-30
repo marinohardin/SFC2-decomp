@@ -695,7 +695,7 @@ void tHtmlParser::fn_006914a0()
 // FUNCTION: STARFLEETOP 0x006914f0
 void tHtmlParser::fn_006914f0()
 {
-	f_88 = fn_0068fd00();
+	f_88 = dc_ReadColorAttribute();
 	f_40->fn_0068e7b0( &f_80 );
 }
 

@@ -262,14 +262,14 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 }
 
 class fn_007134c0_Object;
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 // MATCH-ONLY: the cast undoes the placeholder type 0x007134c0 is declared with; what it returns is
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // HYPOTHESIS: the callback's argument is the packet's address, which the work item receives as a long.
 // FUNCTION: STARFLEETOP 0x0071c7b0
 nSwitch::tDataHandler::tDataHandler() :
-	f_04( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	f_04( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() ),
 	f_18( 0 ),
 	f_38( false ),
 	f_58( true ),

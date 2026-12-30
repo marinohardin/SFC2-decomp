@@ -62,7 +62,7 @@ void tAITBombOfficer::vfunction2(int *param_1, int param_2)
 		return;
 	tTransporterSystem *transporter =
 		(tTransporterSystem *)((tShipSystems *)ship->field_0xad4)->vfunction88();
-	if (!transporter || !transporter->fn_00455de9())
+	if (!transporter || !transporter->dc_HasReadyTransporter())
 		return;
 	tObject_0044715d_system *system = ship->field_0xad4->vfunction79();
 	if (!system)
@@ -105,7 +105,7 @@ void tAITBombOfficer::vfunction2(int *param_1, int param_2)
 		int count = transporter->fn_00455db3();
 		for (int i = 0; i < count; i++)
 		{
-			if (transporter->fn_00455db8(i) == 1)
+			if (transporter->dc_GetTransporterStatus(i) == 1)
 			{
 				field_0x34++;
 				if (field_0x34 >= available)

@@ -151,8 +151,8 @@ void tMakeBid::fn_0056b097( const nDataStore::tBuffer* pBuffer )
 					if( classType > -1 && classType < rates.size() )
 						rate = rates[classType];
 					tAuctionItem newItem( ( (fn_00556587_owner&)request ).fn_00556587() * rate, ship );
-					newItem.fn_005455c9( turn );
-					newItem.fn_005455d6( turnToClose );
+					newItem.dc_SetTurnOpened( turn );
+					newItem.dc_SetTurnToClose( turnToClose );
 					fpAsyncDatabase->vfunction30( &newItem );
 					fpAsyncDatabase->vfunction11( shipIDs, (std::vector<tAuctionItem>*)&items, 0 );
 					item = items.begin();
@@ -162,13 +162,13 @@ void tMakeBid::fn_0056b097( const nDataStore::tBuffer* pBuffer )
 				{
 					( (fn_0056babd_owner*)&lockedItems )->fn_0056babd( (int)item );
 					result = 0;
-					int32u cost = item->fn_00545451( ( (fn_00556583_owner&)request ).fn_00556583(), character->GetID() );
-					int32u bid = item->fn_005454c1( ( (fn_00556583_owner&)request ).fn_00556583(), character->GetID() );
+					int32u cost = item->dc_GetCostOfBid( ( (fn_00556583_owner&)request ).fn_00556583(), character->GetID() );
+					int32u bid = item->dc_GetBidForOption( ( (fn_00556583_owner&)request ).fn_00556583(), character->GetID() );
 					if( ( (tObject_00543551*)character )->fn_0054a8c8() >= cost )
 					{
 						nDatabase::tID ownerID;
 						int32u ownerBid;
-						bidResult = item->fn_0054522d( character->GetID(), turn, bid, ownerID, &ownerBid );
+						bidResult = item->dc_PlaceBid( character->GetID(), turn, bid, ownerID, &ownerBid );
 						switch( bidResult )
 						{
 						case 2:
@@ -207,7 +207,7 @@ void tMakeBid::fn_0056b097( const nDataStore::tBuffer* pBuffer )
 							( (std::vector<tAuctionItem>&)lockedItems ).erase( lockedItems.begin(), lockedItems.end() );
 							if( turnsUntilClose == 0 )
 							{
-								m_50.push_back( item->fn_005455b7() );
+								m_50.push_back( item->dc_GetItemID() );
 								bidResult = 3;
 							}
 							fpAsyncDatabase->vfunction42( *character );

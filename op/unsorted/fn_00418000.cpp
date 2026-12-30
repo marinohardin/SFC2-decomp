@@ -96,12 +96,12 @@ void tEntityShip::fn_004182dd(int aType, tID aMineID, tPoint3 aPoint, int param_
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tTacticalStoresManager.h"
 
-tEntity_DirectFire* fn_00421740();
-tEntity_PPDFire* fn_00421775();
-tEntity_ESG* fn_004217aa();
-tEntity_Seeker* fn_004217df();
-tEntity_HellboreSeeker* fn_00421814();
-tEntity_DriftingSeeker* fn_00421855();
+tEntity_DirectFire* dc_CreateDirectFire();
+tEntity_PPDFire* dc_CreatePPDFire();
+tEntity_ESG* dc_CreateESG();
+tEntity_Seeker* dc_CreateSeeker();
+tEntity_HellboreSeeker* dc_CreateHellboreSeeker();
+tEntity_DriftingSeeker* dc_CreateDriftingSeeker();
 
 extern int32 gValue_0090b670;
 extern float g_0090bedc;
@@ -263,7 +263,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 			break;
 		if (weapon->fWeaponType != (signed char)msg.field_0xc)
 			g_008e1060.fn_00423598(fID);
-		tEntity_DirectFire *shot = fn_00421740();
+		tEntity_DirectFire *shot = dc_CreateDirectFire();
 		if (!shot)
 			break;
 		shot->vfunction67(msg.field_0x8, fID, msg.field_0x4, (signed char)msg.field_0xc, msg.field_0xe, (int *)weapon, msg.field_0x14, (float)msg.field_0x10);
@@ -357,7 +357,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		case 0x15:
 		case 0x16:
 			g_0084b47c->vfunction7(0x17, fID);
-			seeker = fn_00421814();
+			seeker = dc_CreateHellboreSeeker();
 			break;
 		case 0x25:
 		case 0x26:
@@ -373,7 +373,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		case 0x31:
 			g_0084b47c->vfunction7(8, fID);
 		case 0x30:
-			seeker = fn_00421855();
+			seeker = dc_CreateDriftingSeeker();
 			break;
 		case 0x39:
 		{
@@ -391,7 +391,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 			return;
 		}
 		default:
-			seeker = fn_004217df();
+			seeker = dc_CreateSeeker();
 			break;
 		}
 		if (!seeker)
@@ -432,7 +432,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		case 0x15:
 		case 0x16:
 			g_0084b47c->vfunction7(0x17, fID);
-			seeker = fn_00421814();
+			seeker = dc_CreateHellboreSeeker();
 			break;
 		case 0x25:
 		case 0x26:
@@ -446,7 +446,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		case 0x2f:
 		case 0x30:
 		case 0x31:
-			seeker = fn_00421855();
+			seeker = dc_CreateDriftingSeeker();
 			break;
 		case 0x17:
 		case 0x18:
@@ -458,7 +458,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 			if (++*(unsigned char *)&field_87c > 2)
 				*(unsigned char *)&field_87c = 0;
 		default:
-			seeker = fn_004217df();
+			seeker = dc_CreateSeeker();
 			break;
 		}
 		if (!seeker)
@@ -521,7 +521,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 			break;
 		if (weapon->fWeaponType != (signed char)msg.field_0xc)
 			g_008e1060.fn_00423598(fID);
-		tEntity_PPDFire *shot = fn_00421775();
+		tEntity_PPDFire *shot = dc_CreatePPDFire();
 		if (!shot)
 			break;
 		shot->vfunction67(msg.field_0x8, fID, msg.field_0x4, (signed char)msg.field_0xc, msg.field_0xe, (int *)weapon, msg.field_0x14, (float)msg.field_0x10);
@@ -538,7 +538,7 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		int weapon = systems->vfunction148((signed char)msg.field_0c);
 		if (!weapon)
 			break;
-		tEntity_ESG *field = fn_004217aa();
+		tEntity_ESG *field = dc_CreateESG();
 		if (!field)
 			break;
 		field->vfunction70(msg.field_08, fID, msg.field_04, msg.field_0d, (int *)weapon, msg.field_14, (float)msg.field_10);

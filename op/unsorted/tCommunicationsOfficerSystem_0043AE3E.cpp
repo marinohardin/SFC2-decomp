@@ -44,7 +44,7 @@ void tCommunicationsOfficerSystem::fn_0043ae3e(long param_1, const tString &para
             }
         }
     }
-    fn_0043b23e();
+    dc_UpdateMessageText();
 }
 
 // FUNCTION: STARFLEETOP 0x0043af3f

@@ -163,7 +163,7 @@ void tState_SupplyDock::vfunction3()
 	{
 		total += gObject_0092deb4->vfunction36(gObject_0092deb4->vfunction19(i));
 		total += gObject_0092deb4->vfunction23(i);
-		total += m_10[i]->fn_00487cf8(&stores);
+		total += m_10[i]->dc_GetTotalCostAndStores(&stores);
 	}
 	stream << total;
 	((fn_004d27fa_owner *)&m_14)->fn_004d288f(g_0084badc)->fn_004d2573(stream.str());
@@ -192,7 +192,7 @@ void tState_SupplyDock::vfunction3()
 				break;
 			case 0x11001:
 				if (m_7c != 0 && m_10[m_b4] != 0)
-					m_10[m_b4]->fn_00487cb9();
+					m_10[m_b4]->dc_ResetShownItemPanel();
 				break;
 			case 0x1100a:
 			case 0x1100b:
@@ -251,7 +251,7 @@ void tState_SupplyDock::fn_00485137()
 	{
 		for (int i = 0; i < m_7c; i++)
 		{
-			g_00915724[i] = m_10[i]->fn_00487cf8(&stores);
+			g_00915724[i] = m_10[i]->dc_GetTotalCostAndStores(&stores);
 			((c_004280f1 *)&stores.m0c)->fn_0045193a(stores.m0c.m14);
 			tShipSystemMask *mask = gObject_0092deb4->vfunction85(i);
 			if (mask)
@@ -277,15 +277,15 @@ void tState_SupplyDock::fn_004855da(long ship)
 		if (ship == m_b4)
 		{
 			if (m_10[m_b4] != 0)
-				m_10[m_b4]->fn_00487d9b(1);
+				m_10[m_b4]->dc_SetSelected(1);
 		}
 		else if (m_b4 != -1 && m_10[m_b4] != 0)
 		{
-			panel = m_10[m_b4]->fn_00487ddd();
-			m_10[m_b4]->fn_00487d9b(0);
+			panel = m_10[m_b4]->dc_GetShownItemPanel();
+			m_10[m_b4]->dc_SetSelected(0);
 		}
 		m_b4 = ship;
-		m_78 = m_10[ship]->fn_00487d25(panel);
+		m_78 = m_10[ship]->dc_SelectShip(panel);
 	}
 }
 

@@ -73,7 +73,7 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 // FUNCTION: STARFLEETOP 0x00544b5c
 tAuctionItem::tAuctionItem()
 {
-	fn_00544d20( nDatabase::tID(), "", 0, 0, 1.0 );
+	dc_InitializeItem( nDatabase::tID(), "", 0, 0, 1.0 );
 }
 
 // The destructor is the compiler's; the constructors emit the vftable that holds its deleting form.
@@ -84,23 +84,23 @@ tAuctionItem::tAuctionItem()
 // FUNCTION: STARFLEETOP 0x00544c79
 tAuctionItem::tAuctionItem( double arg5, tShip* ship )
 {
-	fn_00544d20( ship->GetID(), ship->fn_00546296(), ship->fn_00410223(), ship->fn_00410223(), arg5 );
+	dc_InitializeItem( ship->GetID(), ship->fn_00546296(), ship->fn_00410223(), ship->fn_00410223(), arg5 );
 }
 
 // FUNCTION: STARFLEETOP 0x00544d20
-void tAuctionItem::fn_00544d20( const nDatabase::tID& id, std::string name, int arg3, int arg4, double arg5 )
+void tAuctionItem::dc_InitializeItem( const nDatabase::tID& id, std::string name, int info, int auctionValue, double auctionRate )
 {
-	fBool_48 = false;
-	fString_4c = name;
-	fID_5c = id;
-	fInt_6c = arg3;
-	fInt_70 = arg4;
-	fDouble_78 = arg5;
-	fInt_80 = 0;
-	fInt_84 = 0;
-	fInt_88 = arg4 * arg5;
-	fInt_9c = 0;
-	fInt_a0 = 0;
+	dc_biddingHasBegun = false;
+	dc_itemName = name;
+	dc_itemID = id;
+	dc_itemInfo = info;
+	dc_auctionValue = auctionValue;
+	dc_auctionRate = auctionRate;
+	dc_turnOpened = 0;
+	dc_turnToClose = 0;
+	dc_currentBid = auctionValue * auctionRate;
+	dc_turnBidMade = 0;
+	dc_bidMaximum = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00544db7
@@ -108,8 +108,8 @@ void tAuctionItem::StreamOut( nDataStore::tOutput& output ) const
 {
 	tDatabaseObject::StreamOut( output );
 
-	output << fBool_48;
-	output << fString_4c << fID_5c << fInt_6c << fInt_70 << fDouble_78 << fInt_80 << fInt_84 << fInt_88 << fID_8c << fInt_9c << fInt_a0;
+	output << dc_biddingHasBegun;
+	output << dc_itemName << dc_itemID << dc_itemInfo << dc_auctionValue << dc_auctionRate << dc_turnOpened << dc_turnToClose << dc_currentBid << dc_bidOwnerID << dc_turnBidMade << dc_bidMaximum;
 }
 
 // FUNCTION: STARFLEETOP 0x00544e66
@@ -117,8 +117,8 @@ void tAuctionItem::StreamIn( nDataStore::tInput& input )
 {
 	tDatabaseObject::StreamIn( input );
 
-	input >> fBool_48;
-	input >> fString_4c >> fID_5c >> fInt_6c >> fInt_70 >> fDouble_78 >> fInt_80 >> fInt_84 >> fInt_88 >> fID_8c >> fInt_9c >> fInt_a0;
+	input >> dc_biddingHasBegun;
+	input >> dc_itemName >> dc_itemID >> dc_itemInfo >> dc_auctionValue >> dc_auctionRate >> dc_turnOpened >> dc_turnToClose >> dc_currentBid >> dc_bidOwnerID >> dc_turnBidMade >> dc_bidMaximum;
 }
 
 // The two tID::GetObjectID calls reach 0x006fd600, a body the linker shares with another class's
@@ -128,7 +128,7 @@ void tAuctionItem::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillInsertStream( SQL );
 
-	fn_00404e8a( *SQL << fBool_48 << ", '", fn_006fc200( fString_4c ) ) << "', " << fID_5c.GetObjectID() << ", " << fInt_6c << ", " << fInt_70 << ", " << fDouble_78 << ", " << fInt_80 << ", " << fInt_84 << ", " << fInt_88 << ", " << fID_8c.GetObjectID() << ", " << fInt_9c << ", " << fInt_a0 << " )";
+	fn_00404e8a( *SQL << dc_biddingHasBegun << ", '", fn_006fc200( dc_itemName ) ) << "', " << dc_itemID.GetObjectID() << ", " << dc_itemInfo << ", " << dc_auctionValue << ", " << dc_auctionRate << ", " << dc_turnOpened << ", " << dc_turnToClose << ", " << dc_currentBid << ", " << dc_bidOwnerID.GetObjectID() << ", " << dc_turnBidMade << ", " << dc_bidMaximum << " )";
 }
 
 // FUNCTION: STARFLEETOP 0x00545084
@@ -136,7 +136,7 @@ void tAuctionItem::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
 
-	fn_00404e8a( *SQL << "BiddingHasBegun=" << fBool_48 << ", ItemName='", fn_006fc200( fString_4c ) ) << "', ItemID=" << fID_5c.GetObjectID() << ", ItemInfo=" << fInt_6c << ", AuctionValue=" << fInt_70 << ", AuctionRate=" << fDouble_78 << ", TurnOpened=" << fInt_80 << ", TurnToClose=" << fInt_84 << ", CurrentBid=" << fInt_88 << ", BidOwnerID=" << fID_8c.GetObjectID() << ", TurnBidMade=" << fInt_9c << ", BidMaximum=" << fInt_a0;
+	fn_00404e8a( *SQL << "BiddingHasBegun=" << dc_biddingHasBegun << ", ItemName='", fn_006fc200( dc_itemName ) ) << "', ItemID=" << dc_itemID.GetObjectID() << ", ItemInfo=" << dc_itemInfo << ", AuctionValue=" << dc_auctionValue << ", AuctionRate=" << dc_auctionRate << ", TurnOpened=" << dc_turnOpened << ", TurnToClose=" << dc_turnToClose << ", CurrentBid=" << dc_currentBid << ", BidOwnerID=" << dc_bidOwnerID.GetObjectID() << ", TurnBidMade=" << dc_turnBidMade << ", BidMaximum=" << dc_bidMaximum;
 }
 
 // FUNCTION: STARFLEETOP 0x00545221
@@ -155,7 +155,7 @@ const char* tAuctionItem::SQLFieldNames() const
 }
 
 // FUNCTION: STARFLEETOP 0x0054522d
-int tAuctionItem::fn_0054522d( const nDatabase::tID& bidder, int arg2, int32u bid, nDatabase::tID& owner, int32u* outBid )
+int tAuctionItem::dc_PlaceBid( const nDatabase::tID& bidder, int turn, int32u bid, nDatabase::tID& owner, int32u* ownerMaximum )
 {
 	// MATCH-ONLY: a named tID in its own block; a temporary copies from the constructor's
 	// return register, the original copies from the stack and destroys the tID at once.
@@ -164,28 +164,28 @@ int tAuctionItem::fn_0054522d( const nDatabase::tID& bidder, int arg2, int32u bi
 		owner = none;
 	}
 
-	if ( !bidder.IsValid() || fn_00545560( arg2 ) || ( fn_00545401() && bid <= fn_004b94dc() ) )
+	if ( !bidder.IsValid() || fn_00545560( turn ) || ( dc_HasBiddingBegun() && bid <= fn_004b94dc() ) )
 		return 0;
 
-	if ( fn_00545401() )
+	if ( dc_HasBiddingBegun() )
 	{
-		if ( bid < fn_005455c2() )
+		if ( bid < dc_GetBidMaximum() )
 		{
-			if ( !( bidder != fn_005455bb() ) )
+			if ( !( bidder != dc_GetBidOwnerID() ) )
 				return 0;
-			fn_005455e3( bid + 1 );
-			owner = fn_005455bb();
+			dc_SetCurrentBid( bid + 1 );
+			owner = dc_GetBidOwnerID();
 		}
-		else if ( bid == fn_005455c2() )
+		else if ( bid == dc_GetBidMaximum() )
 		{
-			fn_005455e3( bid );
+			dc_SetCurrentBid( bid );
 		}
 		else
 		{
-			if ( bidder != fn_005455bb() )
-				fn_005455e3( fn_005455c2() + 1 );
-			owner = fn_005455bb();
-			*outBid = fn_005455c2();
+			if ( bidder != dc_GetBidOwnerID() )
+				dc_SetCurrentBid( dc_GetBidMaximum() + 1 );
+			owner = dc_GetBidOwnerID();
+			*ownerMaximum = dc_GetBidMaximum();
 			// The original's layout: the two "return 1" cases share one exit and this case runs on
 			// into the code below.
 			goto lead;
@@ -194,52 +194,52 @@ int tAuctionItem::fn_0054522d( const nDatabase::tID& bidder, int arg2, int32u bi
 	}
 
 lead:
-	fn_00545405( true );
-	fn_005455f0( bidder );
-	fn_00420f2f( arg2 );
+	dc_SetBiddingBegun( true );
+	dc_SetBidOwnerID( bidder );
+	fn_00420f2f( turn );
 	fn_00420f3c( bid );
 	return 2;
 }
 
 // HYPOTHESIS: withdraws the leading bid unless the given bidder holds it.
 // FUNCTION: STARFLEETOP 0x00545385
-bool tAuctionItem::fn_00545385( const nDatabase::tID& bidder )
+bool tAuctionItem::dc_ClearBidOwnerUnless( const nDatabase::tID& bidder )	// the copy sent to a client hides the leader from the others
 {
-	if ( !fn_005455bb().IsValid() || fn_005455bb() == bidder )
+	if ( !dc_GetBidOwnerID().IsValid() || dc_GetBidOwnerID() == bidder )
 		return false;
 
-	fn_005455f0( nDatabase::tID() );
+	dc_SetBidOwnerID( nDatabase::tID() );
 	fn_00420f2f( 0 );
 	fn_00420f3c( 0 );
 	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00545401
-bool tAuctionItem::fn_00545401() const
+bool tAuctionItem::dc_HasBiddingBegun() const	// the SQL field BiddingHasBegun
 {
-	return fBool_48;
+	return dc_biddingHasBegun;
 }
 
 // FUNCTION: STARFLEETOP 0x00545405
-void tAuctionItem::fn_00545405( bool value )
+void tAuctionItem::dc_SetBiddingBegun( bool value )	// the SQL field BiddingHasBegun
 {
-	fBool_48 = value;
+	dc_biddingHasBegun = value;
 }
 
 // HYPOTHESIS: true when the given bidder holds the leading bid.
 // FUNCTION: STARFLEETOP 0x0054540f
-bool tAuctionItem::fn_0054540f( const nDatabase::tID& bidder )
+bool tAuctionItem::dc_IsLeadingBidder( const nDatabase::tID& bidder )
 {
-	return bidder.IsValid() && fn_005455bb().IsValid() && bidder == fn_005455bb();
+	return bidder.IsValid() && dc_GetBidOwnerID().IsValid() && bidder == dc_GetBidOwnerID();
 }
 
 // FUNCTION: STARFLEETOP 0x00545451
-int32u tAuctionItem::fn_00545451( int arg1, const nDatabase::tID& bidder )
+int32u tAuctionItem::dc_GetCostOfBid( int option, const nDatabase::tID& bidder )
 {
-	if ( fn_0054540f( bidder ) )
-		return fn_005454c1( arg1, bidder ) - fn_005455c2();
+	if ( dc_IsLeadingBidder( bidder ) )
+		return dc_GetBidForOption( option, bidder ) - dc_GetBidMaximum();
 
-	return fn_005454c1( arg1, nDatabase::tID() );
+	return dc_GetBidForOption( option, nDatabase::tID() );
 }
 
 // HYPOTHESIS: the three bid multipliers are doubles at fixed exe addresses.
@@ -248,18 +248,18 @@ extern double g_007b0c28;
 extern double g_007b0c30;
 
 // FUNCTION: STARFLEETOP 0x005454c1
-int32u tAuctionItem::fn_005454c1( int arg1, const nDatabase::tID& bidder )
+int32u tAuctionItem::dc_GetBidForOption( int option, const nDatabase::tID& bidder )
 {
 	int32u bid;
-	if ( fn_0054540f( bidder ) )
-		bid = fn_005455c2();
+	if ( dc_IsLeadingBidder( bidder ) )
+		bid = dc_GetBidMaximum();
 	else
 		bid = fn_004b94dc();
 
-	switch ( arg1 )
+	switch ( option )
 	{
 	case 0:
-		if ( !fn_00545401() )
+		if ( !dc_HasBiddingBegun() )
 			bid = fn_004b94dc();
 		break;
 	case 2:
@@ -289,55 +289,55 @@ int32u tAuctionItem::fn_005454c1( int arg1, const nDatabase::tID& bidder )
 // FUNCTION: STARFLEETOP 0x00545560
 bool tAuctionItem::fn_00545560( int arg )
 {
-	return fn_00545401() ? arg >= fInt_84 : 0;
+	return dc_HasBiddingBegun() ? arg >= dc_turnToClose : 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00545581
-std::string tAuctionItem::fn_00545581() const
+std::string tAuctionItem::dc_GetItemName() const	// the SQL field ItemName
 {
-	return fString_4c;
+	return dc_itemName;
 }
 
 // FUNCTION: STARFLEETOP 0x005455b7
-const nDatabase::tID& tAuctionItem::fn_005455b7() const
+const nDatabase::tID& tAuctionItem::dc_GetItemID() const	// the SQL field ItemID
 {
-	return fID_5c;
+	return dc_itemID;
 }
 
 // FUNCTION: STARFLEETOP 0x005455bb
-const nDatabase::tID& tAuctionItem::fn_005455bb() const
+const nDatabase::tID& tAuctionItem::dc_GetBidOwnerID() const	// the SQL field BidOwnerID
 {
-	return fID_8c;
+	return dc_bidOwnerID;
 }
 
 // FUNCTION: STARFLEETOP 0x005455c2
-int32u tAuctionItem::fn_005455c2() const
+int32u tAuctionItem::dc_GetBidMaximum() const	// the SQL field BidMaximum
 {
-	return fInt_a0;
+	return dc_bidMaximum;
 }
 
 // FUNCTION: STARFLEETOP 0x005455c9
-void tAuctionItem::fn_005455c9( int32u value )
+void tAuctionItem::dc_SetTurnOpened( int32u value )	// the SQL field TurnOpened
 {
-	fInt_80 = value;
+	dc_turnOpened = value;
 }
 
 // FUNCTION: STARFLEETOP 0x005455d6
-void tAuctionItem::fn_005455d6( int32u value )
+void tAuctionItem::dc_SetTurnToClose( int32u value )	// the SQL field TurnToClose
 {
-	fInt_84 = value;
+	dc_turnToClose = value;
 }
 
 // FUNCTION: STARFLEETOP 0x005455e3
-void tAuctionItem::fn_005455e3( int32u value )
+void tAuctionItem::dc_SetCurrentBid( int32u value )	// the SQL field CurrentBid
 {
-	fInt_88 = value;
+	dc_currentBid = value;
 }
 
 // FUNCTION: STARFLEETOP 0x005455f0
-void tAuctionItem::fn_005455f0( const nDatabase::tID& id )
+void tAuctionItem::dc_SetBidOwnerID( const nDatabase::tID& id )	// the SQL field BidOwnerID
 {
-	fID_8c = id;
+	dc_bidOwnerID = id;
 }
 
 // FUNCTION: STARFLEETOP 0x0054560f

@@ -35,7 +35,7 @@ public:
 
 	// HYPOTHESIS: the lookup of a name in the sorted directory (0x0066cec0), as
 	// tZipInfoMgr::mFindEntry is for the data zip; its name is not known.
-	const tSndZipEntry	*fn_0066cec0( const char * ) const;
+	const tSndZipEntry	*dc_FindEntry( const char * ) const;
 
 protected:
 	tSndZipEntry	*field_0;

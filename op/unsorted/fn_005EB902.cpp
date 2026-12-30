@@ -16,5 +16,5 @@ void nAsyncClientMissionProcedures::tClearMissionLists::fn_005eb902( const nData
 {
 	nLog::info << "MetaClient: kClearMissionLists" << nLog::report;
 
-	reinterpret_cast<tMetaClientMissionPanel*>( reinterpret_cast<tPanelMgr*>( fn_00607d61() )->fn_0060a500() )->fn_005ed6d1();
+	reinterpret_cast<tMetaClientMissionPanel*>( reinterpret_cast<tPanelMgr*>( fn_00607d61() )->dc_GetMissionPanel() )->fn_005ed6d1();
 }

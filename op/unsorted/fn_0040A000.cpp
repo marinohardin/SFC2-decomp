@@ -46,7 +46,7 @@ void fn_0040a5f5_Object::fn_0040a5f5(int a)
 
 // 0x0040a9ca, the string constructor it calls, is at the end.
 // FUNCTION: STARFLEETOP 0x0040a621
-bool fn_0040a621_List::fn_0040a621(const char *name, tShipSpecs *specs)
+bool fn_0040a621_List::dc_FindShipSpecs(const char *name, tShipSpecs *specs)
 {
 	if (!name)
 		return false;
@@ -64,7 +64,7 @@ bool fn_0040a621_List::fn_0040a621(const char *name, tShipSpecs *specs)
 }
 
 // FUNCTION: STARFLEETOP 0x0040a699
-fn_00402452_Record *fn_0040a621_List::fn_0040a699(int index)
+fn_00402452_Record *fn_0040a621_List::dc_GetSpecsAt(int index)
 {
 	if (!index)
 		return (fn_00402452_Record *)vfunction3();
@@ -82,7 +82,7 @@ void fn_0040a6c3_owner::fn_0040a6c3(int a1)
 
 // Copies the name of each entry that matches both numbers into the next element of the buffer.
 // FUNCTION: STARFLEETOP 0x0040a6cd
-int fn_0040a621_List::fn_0040a6cd(int a, int b, char *buffer, int maxCount, int elementSize)
+int fn_0040a621_List::dc_GetNamesOfMatchingSpecs(int a, int b, char *buffer, int maxCount, int elementSize)
 {
 	int count = 0;
 	int length = 0x20;

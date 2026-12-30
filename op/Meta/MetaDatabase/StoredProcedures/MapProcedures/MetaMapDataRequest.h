@@ -54,12 +54,12 @@ namespace nStoredProcedureArguments
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
-			void fn_0054c311( tMetaMapHex& hex, int32 maxEconomyValue, int32 maxVictoryValue );
+			void dc_SetHex( tMetaMapHex& hex, int32 maxEconomyValue, int32 maxVictoryValue );
 			// HYPOTHESIS: the index of a hex in m_10 from its two coordinates.
-			int32 fn_0054c4e3( long param_1, long param_2 );
+			int32 fn_0054c4e3( long x, long y );
 			// HYPOTHESIS: the hex at two coordinates.
-			tClientHex& fn_0054c471( long param_1, long param_2 );
-			tClientHex* fn_0054c48b( int32* param_1, int32* param_2 );
+			tClientHex& dc_GetHex( long x, long y );
+			tClientHex* dc_GetSingleHex( int32* param_1, int32* param_2 );
 
 #ifndef MAP_DATA_CHANNEL_VECTOR
 			std::vector< tClientHex >	m_10;
@@ -90,7 +90,7 @@ namespace nStoredProcedureArguments
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-		void fn_0054c0d5();
+		void dc_ComputeFractions();
 		tClientHex& operator=( const tClientHex& other );
 
 		int8u	m_0c;

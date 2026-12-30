@@ -12,22 +12,22 @@
 #include "unsorted/fn_006f1ae0_object.h"
 
 // HYPOTHESIS: packs the bytes into count words.
-void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
+void dc_PackBytesIntoWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
 
 // HYPOTHESIS: makes a seed for 0x006f1ba0; its body never reads the parameter.
-std::basic_string<unsigned char> fn_006f1f50( int size );
+std::basic_string<unsigned char> dc_MakeSeed( int size );
 
 // Turns the string's bytes into the block's sixteen words and empties the string.
 // FUNCTION: STARFLEETOP 0x006f1980
-void fn_006f0760_object::fn_006f1980()
+void fn_006f0760_object::dc_LoadBlock()
 {
-	fn_006f1a80( field_0.c_str(), 0, field_10, 0, 16 );
+	dc_PackBytesIntoWords( field_0.c_str(), 0, field_10, 0, 16 );
 	field_0._EraseExpanded();
 }
 
 // Stores count words, each from four bytes, low byte first.
 // FUNCTION: STARFLEETOP 0x006f1a80
-void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex, int count )
+void dc_PackBytesIntoWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count )
 {
 	for( int i = 0; i < count; ++i )
 	{
@@ -41,13 +41,13 @@ void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex,
 // FUNCTION: STARFLEETOP 0x006f1ae0
 fn_006f1ae0_object::fn_006f1ae0_object()
 {
-	fn_006f1ba0( fn_006f1f50( 20 ) );
+	dc_AddSeed( dc_MakeSeed( 20 ) );
 }
 
 // Takes the bytes in: digests what the object holds, then the new bytes, and keeps the result.
 // The casts are to the classes that the called members are claimed with.
 // FUNCTION: STARFLEETOP 0x006f1ba0
-void fn_006f1ae0_object::fn_006f1ba0( const std::basic_string<unsigned char>& bytes )
+void fn_006f1ae0_object::dc_AddSeed( const std::basic_string<unsigned char>& bytes )
 {
 	if( m_0x00.size() != 0 )
 		m_0x10.fn_006f0bd0( (std::basic_string<char>&)m_0x00 );
@@ -56,7 +56,7 @@ void fn_006f1ae0_object::fn_006f1ba0( const std::basic_string<unsigned char>& by
 
 // Fills the string with bytes, digest after digest.
 // FUNCTION: STARFLEETOP 0x006f1d30
-void fn_006f1ae0_object::fn_006f1d30( std::basic_string<unsigned char>& bytes )
+void fn_006f1ae0_object::dc_FillWithDigestBytes( std::basic_string<unsigned char>& bytes )
 {
 	int size = bytes.size();
 	int i = 0;
@@ -78,7 +78,7 @@ extern LONG g_00c7f3ac;
 
 // Makes an eight-byte seed from the free disk space, the tick count, the time and a count.
 // FUNCTION: STARFLEETOP 0x006f1f50
-std::basic_string<unsigned char> fn_006f1f50( int size )
+std::basic_string<unsigned char> dc_MakeSeed( int size )
 {
 	std::basic_string<unsigned char> bytes( 8, 0 );
 	LONG count = InterlockedIncrement( &g_00c7f3ac );

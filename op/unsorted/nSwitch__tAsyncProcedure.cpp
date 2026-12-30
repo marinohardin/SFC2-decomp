@@ -13,7 +13,7 @@
 #include "Switch/Switch.h"
 
 class fn_007134c0_Object;
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 // The SDK defines this constructor inline; SmartPtr.h only declares it.
 template< typename tnPtr >
@@ -48,7 +48,7 @@ namespace nSwitch
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // FUNCTION: STARFLEETOP 0x007186f0
 tAsyncProcedure::tAsyncProcedure() :
-	field_08( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	field_08( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() ),
 	field_1c( tSwitch::fn_00713b20() ),
 	field_20( 0 ),
 	field_34( true ),

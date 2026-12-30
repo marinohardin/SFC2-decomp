@@ -300,7 +300,7 @@ void tMetaClientNewsCtlrC::fn_005dd92c()
 	for (void** i = fSubscriptions.m_first; i != fSubscriptions.m_last; ++i)
 		delete (fn_005dd986_owner*)*i;
 	fn_005e30ac_images( fSubscriptions ).clear();
-	fn_00607d61()->fn_0060a672();
+	fn_00607d61()->dc_ClearDropLists();
 	((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	fn_005dddd1();
 }

@@ -145,7 +145,7 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 			((tStoresState *) field_0xe8)->fn_004525bb();
 			for (int i = 0; i < 29; i++)
 			{
-				int count = transporters->fn_00456a73(i);
+				int count = transporters->dc_HasHoldItem(i);
 				if (count > 0)
 				{
 					tTransporterHoldItem item;

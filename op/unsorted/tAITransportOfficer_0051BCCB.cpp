@@ -27,7 +27,7 @@ void tAITransportOfficer::fn_0051bccb(int aTargetID)
 		field_0x14 = g_008e1060.mGetDistanceFromEntities(ship, target);
 		tTransporterSystem *transporter =
 			(tTransporterSystem *)((tShipSystems *)ship->field_ad4)->vfunction88();
-		if (transporter && transporter->fn_00455de9() && field_0x14 <= 59.999f)
+		if (transporter && transporter->dc_HasReadyTransporter() && field_0x14 <= 59.999f)
 		{
 			field_0x18 = 0;
 

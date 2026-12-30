@@ -9,7 +9,7 @@ class tAuctionItem;
 
 // HYPOTHESIS: the tree insert(_V) of fn_0055873f_tree (unsorted/fn_005580F9.cpp), for another
 // instance: here the key sits at +0x10 of the node, after four bytes of unknown use.
-// fn_0055763a is the iterator's decrement and fn_005574c2 the _Insert(_X, _Y, _V).
+// dc_MoveToPrevious is the iterator's decrement and dc_InsertNode the _Insert(_X, _Y, _V).
 // HYPOTHESIS: the node of that tree: the colour and the nil flag sit at +0xc8 and +0xc9.
 struct fn_0055763a_Node
 {
@@ -24,7 +24,7 @@ struct fn_0055763a_Node
 class fn_0055763a_Iterator
 {
 public:
-	void fn_0055763a();
+	void dc_MoveToPrevious();
 
 	fn_0055763a_Node* ptr;
 };
@@ -49,7 +49,7 @@ struct fn_0055741d_tree
 	public:
 		iterator() {}
 		iterator(node *_P) { ptr = (fn_0055763a_Node*)_P; }
-		iterator &operator--() { fn_0055763a(); return (*this); }
+		iterator &operator--() { dc_MoveToPrevious(); return (*this); }
 		bool operator==(const iterator &_X) const { return (ptr == _X.ptr); }
 		node *_Node() const { return ((node *)ptr); }
 	};
@@ -72,17 +72,17 @@ struct fn_0055741d_tree
 	// The left and the right rotation.
 	void fn_00556fd0(node *_X);
 	void fn_00558526(node *_X);
-	iterator fn_005574c2(node *_X, node *_Y, const nDatabase::tID &_V);
-	_Pairib fn_0055741d(const nDatabase::tID &_V);
+	iterator dc_InsertNode(node *_X, node *_Y, const nDatabase::tID &_V);
+	_Pairib dc_InsertUniqueKey(const nDatabase::tID &_V);
 };
 
 // HYPOTHESIS: the owner of that tree, a map from tID to tAuctionItem.
 class fn_00557334_map
 {
 public:
-	tAuctionItem& fn_00557334(const nDatabase::tID& key);
+	tAuctionItem& dc_GetOrInsertAuctionItem(const nDatabase::tID& key);
 	// HYPOTHESIS: the map's clear(), from its one known caller, 0x005570b5.
-	void fn_005573b7();
+	void dc_ClearAuctionItems();
 	// HYPOTHESIS: the map's erase of a key, from its one known caller, 0x005f3afb, which drops the
 	// count the library's returns.
 	unsigned int fn_005f3ce1(const nDatabase::tID& key);

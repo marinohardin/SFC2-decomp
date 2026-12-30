@@ -60,7 +60,7 @@ extern fn_004bf6b9_owner g_009254f8;
 // FUNCTION: STARFLEETOP 0x004d3179
 void fn_004d3179( const char* arg1, const tString& arg2 )
 {
-	g_009254f8.fn_004bf6b9( (long) arg1, (long) &arg2 );
+	g_009254f8.dc_SetStringValue( (long) arg1, (long) &arg2 );
 }
 
 // FUNCTION: STARFLEETOP 0x004d318c
@@ -72,7 +72,7 @@ void fn_004d318c( long arg1 )
 // FUNCTION: STARFLEETOP 0x004d319b
 void fn_004d319b( long arg1, float arg2 )
 {
-	g_009254f8.fn_004bf74f( arg1, arg2 );
+	g_009254f8.dc_SetFloatValue( arg1, arg2 );
 }
 
 // HYPOTHESIS: method 0x004d3ef7 of the global at 0x0092e4a0 looks up an object from a

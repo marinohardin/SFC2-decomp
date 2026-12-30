@@ -28,14 +28,14 @@ public:
     int field_0;
     int field_4;
     fn_00713370_Node* field_8;
-    void fn_00713370(fn_00713370_Node* node);
+    void dc_EraseSubtree(fn_00713370_Node* node);
 };
 
 // FUNCTION: STARFLEETOP 0x00713370
-void fn_00713370_Tree::fn_00713370(fn_00713370_Node* node)
+void fn_00713370_Tree::dc_EraseSubtree(fn_00713370_Node* node)
 {
     for (fn_00713370_Node* y = node; y != field_8; node = y) {
-        fn_00713370(y->right);
+        dc_EraseSubtree(y->right);
         y = y->left;
         node->value.~pair();
         operator delete(node);
@@ -99,7 +99,7 @@ void fn_00713470()
 }
 
 // FUNCTION: STARFLEETOP 0x007134c0
-fn_007134c0_Object* fn_007134c0()
+fn_007134c0_Object* dc_GetSwitchThreadState()
 {
 	if( g_p00c7fd70.get() == 0 )
 		g_p00c7fd70 = std::auto_ptr<tSwitchThreadState>( new tSwitchThreadState );

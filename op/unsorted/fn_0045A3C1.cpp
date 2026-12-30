@@ -218,7 +218,7 @@ void fn_004587a5_Object::fn_0045a720()
 		tObject_00455897 *clumps = g_0090be5c;
 		if (clumps)
 		{
-			clumps->fn_00455897();
+			clumps->dc_DeleteClumps();
 			operator delete(clumps);
 		}
 		g_0090be5c = 0;
@@ -267,7 +267,7 @@ void fn_004587a5_Object::fn_0045a8e2( int a1, int a2, short aIndex )
 	gObject_0090b730.m_04 = (int)(reinterpret_cast<fn_0060ceba_Object *>(gObject_0090b730.m_00)->*reinterpret_cast<fn_0060cf1a_map>(&fn_0060ceba_Object::fn_0060cf1a))(a2);
 	bool found;
 	tPoint3 point;
-	point = ((tMissionMap *)gObject_0090b730.m_04)->fn_0060f295(aIndex, &found);
+	point = ((tMissionMap *)gObject_0090b730.m_04)->dc_GetShipStart(aIndex, &found);
 	gObject_0092deb4->vfunction64(point);
 }
 
@@ -283,7 +283,7 @@ void fn_004587a5_Object::fn_0045a9c4( const char *aClassName, int aID, int aTeam
 	if (aClassName)
 	{
 		tShipSpecs specs;
-		bool known = g_008949a0.fn_0040a621(aClassName, &specs);
+		bool known = g_008949a0.dc_FindShipSpecs(aClassName, &specs);
 		if (known)
 		{
 			tNetMsg_kCreateShipFromSpec msg;

@@ -70,13 +70,13 @@ tTransporterSystem::~tTransporterSystem()
 }
 
 // FUNCTION: STARFLEETOP 0x00455dac
-int tTransporterSystem::fn_00455dac()
+int tTransporterSystem::dc_GetTransporterCount()
 {
 	return field_14 >> 7;
 }
 
 // FUNCTION: STARFLEETOP 0x00455db8
-int tTransporterSystem::fn_00455db8(int index)
+int tTransporterSystem::dc_GetTransporterStatus(int index)	// streamed as "fTransporterStatus[]"
 {
 	if (index < 25)
 		return m_458[index];
@@ -84,7 +84,7 @@ int tTransporterSystem::fn_00455db8(int index)
 }
 
 // FUNCTION: STARFLEETOP 0x00455dcf
-tMinMaxFloat* tTransporterSystem::fn_00455dcf(int index)
+tMinMaxFloat* tTransporterSystem::dc_GetTransporterTimer(int index)	// streamed as "fTransporterTimer[]"
 {
 	if (index < 25)
 		return &m_d4[index];
@@ -92,11 +92,11 @@ tMinMaxFloat* tTransporterSystem::fn_00455dcf(int index)
 }
 
 // FUNCTION: STARFLEETOP 0x00455de9
-bool tTransporterSystem::fn_00455de9()
+bool tTransporterSystem::dc_HasReadyTransporter()
 {
 	int i = 0;
 	if (field_2c->vfunction44() != true) {
-		for (; i < fn_00455dac(); i++) {
+		for (; i < dc_GetTransporterCount(); i++) {
 			if (m_d4[i] == 1.0f && m_458[i] == 1)
 				return true;
 		}
@@ -105,10 +105,10 @@ bool tTransporterSystem::fn_00455de9()
 }
 
 // FUNCTION: STARFLEETOP 0x00455e46
-int tTransporterSystem::fn_00455e46()
+int tTransporterSystem::dc_CountReadyTransporters()
 {
 	int count = 0;
-	for (int i = 0; i < fn_00455dac(); i++) {
+	for (int i = 0; i < dc_GetTransporterCount(); i++) {
 		if (m_d4[i] == 1.0f && m_458[i] == 1)
 			count++;
 	}
@@ -192,13 +192,13 @@ void tTransporterSystem::vfunction39(float param_1)
 		field_50 = 0.0f;
 		tRepairableShipSystem::vfunction39(param_1);
 		int working = fn_00455db3();
-		int damaged = fn_00455dac() - working;
+		int damaged = dc_GetTransporterCount() - working;
 		for (int i = 0; i < 25; i++) {
 			tMinMaxFloat* value = &m_d4[i];
 			if (i < damaged) {
 				value->vfunction3(0.0f);
 				m_458[i] = 3;
-			} else if (i < fn_00455dac()) {
+			} else if (i < dc_GetTransporterCount()) {
 				value->vfunction3(*value + param_1);
 				if (m_458[i] == 3)
 					m_458[i] = 2;

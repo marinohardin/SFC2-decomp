@@ -3,115 +3,115 @@
 
 // HYPOTHESIS: the five tables below hold one value per row and range bracket: first the upper
 // bounds of the brackets, then the six rows. Nothing names them or the functions.
-extern const float g_00856a40[11];
-extern const unsigned char g_008569fc[6][11];
-extern const float g_00856a9c[8];
-extern const unsigned char g_00856a6c[6][8];
-extern const float g_00856ae0[6];
-extern const unsigned char g_00856abc[6][6];
-extern const float g_00856b48[13];
-extern const unsigned char g_00856af8[6][13];
-extern const float g_00856bac[8];
-extern const unsigned char g_00856b7c[6][8];
+extern const float dc_g_phaser1Ranges[11];	// 0x00856a40
+extern const unsigned char dc_g_phaser1Damage[6][11];	// 0x008569fc
+extern const float dc_g_phaser2Ranges[8];	// 0x00856a9c
+extern const unsigned char dc_g_phaser2Damage[6][8];	// 0x00856a6c
+extern const float dc_g_phaser3Ranges[6];	// 0x00856ae0
+extern const unsigned char dc_g_phaser3Damage[6][6];	// 0x00856abc
+extern const float dc_g_phaser4Ranges[13];	// 0x00856b48
+extern const unsigned char dc_g_phaser4Damage[6][13];	// 0x00856af8
+extern const float dc_g_phaserG2Ranges[8];	// 0x00856bac
+extern const unsigned char dc_g_phaserG2Damage[6][8];	// 0x00856b7c
 
 // Members that do not use this: 0x004e3598 loads the bank into ecx for each call.
 // FUNCTION: STARFLEETOP 0x004e3c0b
-int tPhaserBank::fn_004e3c0b(int row, int range)
+int tPhaserBank::dc_GetPhaser1Damage(int row, int range)	// the caller logs "Phaser1"
 {
     float distance = range;
-    int i = 0;
-    while (distance >= g_00856a40[i])
+    int bracket = 0;
+    while (distance >= dc_g_phaser1Ranges[bracket])
     {
-        if (++i >= 11)
+        if (++bracket >= 11)
             return 0;
     }
     while (row > 6)
     {
         row--;
-        if (++i >= 11)
+        if (++bracket >= 11)
             return 0;
     }
-    return g_008569fc[row - 1][i];
+    return dc_g_phaser1Damage[row - 1][bracket];
 }
 
 // FUNCTION: STARFLEETOP 0x004e3c5c
-int tPhaserBank::fn_004e3c5c(int row, int range)
+int tPhaserBank::dc_GetPhaser2Damage(int row, int range)	// the caller logs "Phaser2"
 {
     float distance = range;
-    int i = 0;
-    while (distance >= g_00856a9c[i])
+    int bracket = 0;
+    while (distance >= dc_g_phaser2Ranges[bracket])
     {
-        if (++i >= 8)
+        if (++bracket >= 8)
             return 0;
     }
     while (row > 6)
     {
         row--;
-        if (++i >= 8)
+        if (++bracket >= 8)
             return 0;
     }
-    return g_00856a6c[row - 1][i];
+    return dc_g_phaser2Damage[row - 1][bracket];
 }
 
 // FUNCTION: STARFLEETOP 0x004e3caa
-int tPhaserBank::fn_004e3caa(int row, int range)
+int tPhaserBank::dc_GetPhaser3Damage(int row, int range)	// the caller logs "Phaser3"; the first phaser G (type 12) uses it too
 {
     float distance = range;
-    int i = 0;
-    while (distance >= g_00856ae0[i])
+    int bracket = 0;
+    while (distance >= dc_g_phaser3Ranges[bracket])
     {
-        if (++i >= 6)
+        if (++bracket >= 6)
             return 0;
     }
     while (row > 6)
     {
         row--;
-        if (++i >= 6)
+        if (++bracket >= 6)
             return 0;
     }
-    return g_00856abc[row - 1][i];
+    return dc_g_phaser3Damage[row - 1][bracket];
 }
 
 // FUNCTION: STARFLEETOP 0x004e3cfb
-int tPhaserBank::fn_004e3cfb(int row, int range)
+int tPhaserBank::dc_GetPhaser4Damage(int row, int range)	// the caller logs "Phaser4"
 {
     float distance = range;
-    int i = 0;
-    while (distance >= g_00856b48[i])
+    int bracket = 0;
+    while (distance >= dc_g_phaser4Ranges[bracket])
     {
-        if (++i >= 13)
+        if (++bracket >= 13)
             return 0;
     }
     while (row > 6)
     {
         row--;
-        if (++i >= 13)
+        if (++bracket >= 13)
             return 0;
     }
-    return g_00856af8[row - 1][i];
+    return dc_g_phaser4Damage[row - 1][bracket];
 }
 
 // FUNCTION: STARFLEETOP 0x004e3d4c
-int tPhaserBank::fn_004e3d4c(int row, int range)
+int tPhaserBank::dc_GetPhaserG2Damage(int row, int range)	// for weapon type 13, which tPhG2_Creator makes
 {
     float distance = range;
-    int i = 0;
-    while (distance >= g_00856bac[i])
+    int bracket = 0;
+    while (distance >= dc_g_phaserG2Ranges[bracket])
     {
-        if (++i >= 8)
+        if (++bracket >= 8)
             return 0;
     }
     while (row > 6)
     {
         row--;
-        if (++i >= 8)
+        if (++bracket >= 8)
             return 0;
     }
-    return g_00856b7c[row - 1][i];
+    return dc_g_phaserG2Damage[row - 1][bracket];
 }
 
 // FUNCTION: STARFLEETOP 0x004e3d9a
-bool tPhaserBank::fn_004e3d9a()
+bool tPhaserBank::dc_IsPhaserG()	// the types logged as "PhaserG"
 {
     if (fWeaponType == 0xc || fWeaponType == 0xd)
         return true;

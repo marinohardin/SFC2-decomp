@@ -185,7 +185,7 @@ void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float
 // FUNCTION: STARFLEETOP 0x00417b2a
 void tEntityShip::vfunction72(tPoint3 *param_1, float param_2)
 {
-	tObject_0045565f *item = g_0090be5c->fn_00455a40(field_0x194);
+	tObject_0045565f *item = g_0090be5c->dc_GetClump(field_0x194);
 	if (item)
 		*param_1 = item->field_0x10;
 }

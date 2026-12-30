@@ -73,7 +73,7 @@ void tTransporterSystem::fn_00456276()
 					g_0096908c->vfunction5( "TransWarn", 5, (long)g_0079e440, g_00795bf0 );
 				return;
 			}
-			if ( !fn_00455de9() && !( field_b0 == 6 && field_c0 == 3 ) )
+			if ( !dc_HasReadyTransporter() && !( field_b0 == 6 && field_c0 == 3 ) )
 			{
 				g_0084b47c->vfunction7( 0x73, -1 );
 				field_80 = -1;
@@ -82,7 +82,7 @@ void tTransporterSystem::fn_00456276()
 					g_0096908c->vfunction5( "TransWarn", 3, (long)g_0079e440, g_00795bf0 );
 				return;
 			}
-			int ready = fn_00455e46();
+			int ready = dc_CountReadyTransporters();
 			if ( ready < 1 && !( field_b0 == 6 && field_c0 == 3 ) )
 			{
 				g_0084b47c->vfunction7( 0x73, -1 );
@@ -99,7 +99,7 @@ void tTransporterSystem::fn_00456276()
 			case 6:
 				if ( field_c0 == 3 && g_008cc580->fn_vtbl_10( "Debug", "TransportCaptain", 0 ) )
 					break;
-				if ( ( targetID >= 0 || field_80 >= 0 ) && fn_00456a73( field_c0 ) )
+				if ( ( targetID >= 0 || field_80 >= 0 ) && dc_HasHoldItem( field_c0 ) )
 				{
 					if ( !gObject_0092deb4->vfunction57() )
 						sent = fn_00456aa5( targetID, target, own );
@@ -113,18 +113,18 @@ void tTransporterSystem::fn_00456276()
 				if ( ( targetID >= 0 || field_80 >= 0 ) && !g_00918734 && g_008e1060.fn_004235fa( targetID ) )
 				{
 					tShieldSystem *shield = 0;
-					int state = fn_00456f83( target, own, &shield );
+					int state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
 					if ( state == -1 && own->fTeam == target->fTeam )
 					{
 						tShieldSystem *other = 0;
-						state = fn_00456f83( own, target, &other );
+						state = dc_CheckShieldsAndFindSecondShipShield( own, target, &other );
 						if ( other )
 						{
 							other->vfunction105();
-							state = fn_00456f83( target, own, &shield );
+							state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
 						}
 					}
-					if ( ( state == 0 || state == 1 ) && fn_00456e51( target, own ) )
+					if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( target, own ) )
 					{
 						if ( state == 1 )
 							shield->vfunction105();
@@ -148,7 +148,7 @@ void tTransporterSystem::fn_00456276()
 						else
 						{
 							tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)target->field_ad4 )->vfunction88();
-							if ( system && system->fn_00456e0d( field_c0, 1 ) )
+							if ( system && system->dc_RemoveHoldItems( field_c0, 1 ) )
 							{
 								fn_00456d81( field_c0, 1 );
 								sent = true;
@@ -166,8 +166,8 @@ void tTransporterSystem::fn_00456276()
 					if ( relation == 2 || relation == 3 || relation == 1 )
 						return;
 					tShieldSystem *shield = 0;
-					int state = fn_00456f83( target, own, &shield );
-					if ( ( state == 0 || state == 1 ) && fn_00456e51( target, own ) )
+					int state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
+					if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( target, own ) )
 					{
 						if ( state == 1 )
 							shield->vfunction105();
@@ -185,7 +185,7 @@ void tTransporterSystem::fn_00456276()
 				if ( ( targetID >= 0 || field_80 >= 0 ) && target->field_86c != 0x11 )
 				{
 					tShieldSystem *shield = 0;
-					int state = fn_00456f83( target, own, &shield );
+					int state = dc_CheckShieldsAndFindSecondShipShield( target, own, &shield );
 					if ( state != 0 && state != 1 )
 					{
 						// HYPOTHESIS: the two calls are the same; the original tests the state and
@@ -195,7 +195,7 @@ void tTransporterSystem::fn_00456276()
 						else
 							g_0084b47c->vfunction7( 0x73, -1 );
 					}
-					else if ( fn_00456e51( target, own ) )
+					else if ( dc_AreUncloakedAndInTransportRange( target, own ) )
 					{
 						if ( state == 1 )
 							shield->vfunction105();
@@ -248,7 +248,7 @@ void tTransporterSystem::fn_00456276()
 }
 
 // FUNCTION: STARFLEETOP 0x00456a73
-int tTransporterSystem::fn_00456a73(int aID)
+int tTransporterSystem::dc_HasHoldItem(int aID)
 {
 	bool found = false;
 	for (std::vector<tTransporterHoldItem>::iterator it = m_c4.begin(); it != m_c4.end(); it++) {
@@ -267,18 +267,18 @@ bool tTransporterSystem::fn_00456aa5( int id, tEntityShip *source, tEntityShip *
 	if ( g_008e1060.fn_004235fa( id ) && source )
 	{
 		tShieldSystem *shield = 0;
-		int state = fn_00456f83( source, target, &shield );
+		int state = dc_CheckShieldsAndFindSecondShipShield( source, target, &shield );
 		if ( state == -1 && target->fTeam == source->fTeam )
 		{
 			tShieldSystem *other = 0;
-			state = fn_00456f83( target, source, &other );
+			state = dc_CheckShieldsAndFindSecondShipShield( target, source, &other );
 			if ( other )
 			{
 				other->vfunction105();
-				state = fn_00456f83( source, target, &shield );
+				state = dc_CheckShieldsAndFindSecondShipShield( source, target, &shield );
 			}
 		}
-		if ( ( state == 0 || state == 1 ) && fn_00456e51( source, target ) )
+		if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( source, target ) )
 		{
 			if ( state == 1 )
 				shield->vfunction105();
@@ -302,7 +302,7 @@ bool tTransporterSystem::fn_00456aa5( int id, tEntityShip *source, tEntityShip *
 			else
 			{
 				tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)source->field_ad4 )->vfunction88();
-				if ( system && fn_00456e0d( field_c0, 1 ) )
+				if ( system && dc_RemoveHoldItems( field_c0, 1 ) )
 				{
 					system->fn_00456d81( field_c0, 1 );
 					result = true;
@@ -324,10 +324,10 @@ bool tTransporterSystem::fn_00456c50( int id, tEntityShip *source, tEntityShip *
 	if ( ( id >= 0 || field_80 >= 0 ) && source->field_86c != 0x11 )
 	{
 		tShieldSystem *shield = 0;
-		int state = fn_00456f83( source, target, &shield );
-		if ( ( state == 0 || state == 1 ) && fn_00456e51( source, target ) )
+		int state = dc_CheckShieldsAndFindSecondShipShield( source, target, &shield );
+		if ( ( state == 0 || state == 1 ) && dc_AreUncloakedAndInTransportRange( source, target ) )
 		{
-			fn_00456e0d( field_c0, 1 );
+			dc_RemoveHoldItems( field_c0, 1 );
 			if ( state == 1 )
 				shield->vfunction105();
 			msg.field_4 = 3;

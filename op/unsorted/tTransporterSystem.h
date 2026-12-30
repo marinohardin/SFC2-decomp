@@ -23,20 +23,20 @@ public:
 	virtual ~tTransporterSystem();
 	// HYPOTHESIS: a non-virtual member of this class; the symbol table gives no class, and only
 	// the address (between this class's functions) and the ECX use point here.
-	int fn_00455dac();
+	int dc_GetTransporterCount();
 	// HYPOTHESIS: a member of this class too: a jump to tRepairableShipSystem::vfunction10
 	// (0x0043d710). 0x00518231 calls it directly on the ship's transporters and takes the result as
-	// the bound for fn_00455db8's index; 0x0045604d subtracts it from fn_00455dac.
+	// the bound for dc_GetTransporterStatus's index; 0x0045604d subtracts it from dc_GetTransporterCount.
 	int fn_00455db3();
 	// HYPOTHESIS: also a member of this class; the symbol table gives none. Its bound matches the
 	// 25 elements of m_d4, and the offset it reads is right after that array.
-	int fn_00455db8(int index);
+	int dc_GetTransporterStatus(int index);
 	// HYPOTHESIS: a member of this class too; the symbol table gives none. It returns an element
 	// of m_d4 by index.
-	tMinMaxFloat* fn_00455dcf(int index);
-	bool fn_00455de9();
+	tMinMaxFloat* dc_GetTransporterTimer(int index);
+	bool dc_HasReadyTransporter();
 	// HYPOTHESIS: a member of this class too; the symbol table gives none.
-	int fn_00455e46();
+	int dc_CountReadyTransporters();
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
 	// header still has it as void vfunction76()). The second argument is popped and never read.
@@ -54,7 +54,7 @@ public:
 	int fn_0045621a( int count );
 	// HYPOTHESIS: 0x00456a73 to 0x00456f83 are members of this class too: 0x00456aa5 and
 	// 0x00456c50 call each other's neighbours with this unchanged.
-	int fn_00456a73(int aID);
+	int dc_HasHoldItem(int aID);
 	// Sends the transported units: from a ship to another, and from the bay when the first
 	// cannot. HYPOTHESIS: the names of the parameters.
 	bool fn_00456aa5( int id, tEntityShip *source, tEntityShip *target );
@@ -63,15 +63,15 @@ public:
 	// 0x00456aa5) and the engineering officer's count at +0xb0.
 	void fn_00456d49(int aID, int aCount);
 	void fn_00456d81(int aID, int aCount);
-	bool fn_00456e0d( int id, int count );
-	bool fn_00456e51( tEntityShip *source, tEntityShip *target );
+	bool dc_RemoveHoldItems( int id, int count );
+	bool dc_AreUncloakedAndInTransportRange( tEntityShip *ship1, tEntityShip *ship2 );
 	// HYPOTHESIS: a member of this class: 0x0051842c calls it on the ship's
 	// transporters, with no argument, and sends the units only when it returns true.
-	bool fn_00456e93();
-	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does fn_00456f83's.
-	int fn_00456f6d( tEntityShip *source, tEntityShip *target );
-	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
-	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
+	bool dc_CanTransportToTarget();
+	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does dc_CheckShieldsAndFindSecondShipShield's.
+	int dc_CheckShieldsBetween( tEntityShip *ship1, tEntityShip *ship2 );
+	// HYPOTHESIS: -1, 0 or 1; 1 when the second ship's shield facing the first, which it stores, is up.
+	int dc_CheckShieldsAndFindSecondShipShield( tEntityShip *ship1, tEntityShip *ship2, tShieldSystem **shield );
 	// HYPOTHESIS: a member of this class: tAITBombOfficer's 0x0051b5cc calls it on the ship's
 	// transporters with a point. The symbol table's name for the address is a destructor's.
 	void fn_00457026( struct tPoint3 aPoint );

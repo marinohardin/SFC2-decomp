@@ -287,7 +287,7 @@ void tState_Tactical::fn_004bc712(long *event)
 			if (weapons)
 				supply = &weapons->field_d8;
 			if (supply->m18 && g_008e1060.mGetDistanceFromEntityToPoint(ship, point) <= 50.0
-				&& transporter->fn_00455de9())
+				&& transporter->dc_HasReadyTransporter())
 				transporter->fn_00457026(point);
 		}
 	}

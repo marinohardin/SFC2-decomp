@@ -245,7 +245,7 @@ fn_00556ae8_tree::iterator fn_00556ae8_tree::fn_00556c26( iterator where )
 
 // HYPOTHESIS: 0x00557180 constructs the value from another; it is declared with the value's
 // address as its integer argument.
-void fn_00557180(nDatabase::tID* _P, int32u _V);
+void dc_ConstructAuctionPair(nDatabase::tID* _P, int32u _V);
 
 // FUNCTION: STARFLEETOP 0x00556f08
 fn_00556f08_Node* fn_00556f08_Tree::fn_00556f08(fn_00556f08_Node* x, fn_00556f08_Node* parent)
@@ -258,7 +258,7 @@ fn_00556f08_Node* fn_00556f08_Tree::fn_00556f08(fn_00556f08_Node* x, fn_00556f08
 		y->m04_parent = parent;
 		y->mc9_isnil = 0;
 		y->mc8_color = color;
-		fn_00557180((nDatabase::tID*)&y->m10_value, (int32u)&x->m10_value);
+		dc_ConstructAuctionPair((nDatabase::tID*)&y->m10_value, (int32u)&x->m10_value);
 		y->m00_left = m08_head;
 		y->m08_right = m08_head;
 		if (root == m08_head)

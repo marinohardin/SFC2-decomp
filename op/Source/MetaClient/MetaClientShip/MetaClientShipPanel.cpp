@@ -152,7 +152,7 @@ void tMetaClientShipPanel::fn_005f2736()
 	reinterpret_cast< fn_004d2636_object* >( field_e0 )->fn_004d290d();
 	fn_004d3306( field_160 );
 	fn_004d3306( field_164 );
-	fn_00607d61()->fn_0060a672();
+	fn_00607d61()->dc_ClearDropLists();
 }
 
 #include <string>
@@ -212,7 +212,7 @@ void tMetaClientShipPanel::fn_005f27ad( c_0046aa10_message msg )
 	case 0x202:
 		if( fn_005f2a9e( msg.m_04 ) && msg.m_0C == 6 && msg.m_08 > -1 )
 		{
-			field_d0->fn_00609ed9( fBidListBox_Class->vfunction68()->mCharStr() );
+			field_d0->dc_OpenVesselLibrary( fBidListBox_Class->vfunction68()->mCharStr() );
 		}
 		break;
 	}
@@ -231,7 +231,7 @@ void tMetaClientShipPanel::fn_slot15( void )
 	{
 		changed = true;
 		field_168 = (fn_00556ab0_Member&)*(tAccessPointer< int, int >&)ships;
-		( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).fn_005573b7();
+		( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).dc_ClearAuctionItems();
 	}
 	( (tAccessPointer_0060422e&)ships ).Done();
 

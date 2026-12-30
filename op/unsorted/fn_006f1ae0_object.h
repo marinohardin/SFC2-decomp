@@ -16,8 +16,8 @@ class fn_006f1ae0_object
 {
 public:
 	fn_006f1ae0_object();
-	void fn_006f1ba0( const std::basic_string<unsigned char>& bytes );	// HYPOTHESIS: the parameter
-	void fn_006f1d30( std::basic_string<unsigned char>& bytes );
+	void dc_AddSeed( const std::basic_string<unsigned char>& bytes );	// HYPOTHESIS: the parameter
+	void dc_FillWithDigestBytes( std::basic_string<unsigned char>& bytes );
 	std::basic_string<char> fn_006f20b0( __int64 value );	// HYPOTHESIS: a string made from the number
 
 	std::basic_string<unsigned char> m_0x00;

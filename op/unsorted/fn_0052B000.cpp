@@ -506,7 +506,7 @@ bool tObject_0096ed60::fn_0052b327(tNetMsg_Header *aHeader, const unsigned char 
 					square.x = msg.fFieldC;
 					square.y = msg.fField10;
 					tPoint3 point;
-					point = g_0090b734->fn_0060f2d9(square);
+					point = g_0090b734->dc_ConvertSquareToLocation(square);
 					g_009199c8->vfunction7(&point, (tEntity *)g_008e1060.fn_0042496f(msg.fField14));
 				}
 			}

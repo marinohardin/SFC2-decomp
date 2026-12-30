@@ -7,7 +7,7 @@
 // HYPOTHESIS: the two trees' node values, at +0xc; only their destroying calls are known.
 struct fn_0055bf76_value
 {
-	void fn_0055bf76();
+	void dc_DestroyStringPair();
 };
 
 #endif // fn_0055bf76_value_h

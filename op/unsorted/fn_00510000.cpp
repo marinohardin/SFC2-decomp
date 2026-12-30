@@ -71,9 +71,9 @@ void tSndMgr_Miles::fn_00510470( unsigned long param_1 )
 			return;
 		}
 	}
-	if ( (char)vfunction32( param_1 ) && fn_0050fc69( param_1, field_10[param_1].field_18 ) )
+	if ( (char)vfunction32( param_1 ) && dc_SetUpSampleFromWaveHeader( param_1, field_10[param_1].field_18 ) )
 	{
-		field_10[param_1].field_10 = fn_0050ffb1( param_1 );
+		field_10[param_1].field_10 = dc_ServiceSample( param_1 );
 		field_10[param_1].field_3c = field_10[param_1].field_10;
 	}
 	else

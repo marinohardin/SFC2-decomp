@@ -11,7 +11,7 @@
 int		fn_00628540( const char *, const char ** );
 
 // FUNCTION: STARFLEETOP 0x0066cec0
-const tSndZipInfoMgr::tSndZipEntry *tSndZipInfoMgr::fn_0066cec0( const char *pName ) const
+const tSndZipInfoMgr::tSndZipEntry *tSndZipInfoMgr::dc_FindEntry( const char *pName ) const
 {
 	if ( field_4 == 0 )
 		return 0;

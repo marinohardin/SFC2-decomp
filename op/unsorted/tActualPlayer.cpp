@@ -363,13 +363,13 @@ void tActualPlayer::fn_004a20ad( tEntityShip *aShip )
 	tTransporterSystem *transporters = (tTransporterSystem *)((tShipSystems *)aShip->field_ad4)->vfunction88();
 	if (transporters)
 	{
-		int count = transporters->fn_00455dac();
+		int count = transporters->dc_GetTransporterCount();
 		if (count > 6)
 			count = 6;
 		for (i = 0; i < count; ++i)
 		{
-			field_0x804[i].fn_004a68e2(transporters->fn_00455dcf(i));
-			field_0x804[i].fn_004a6c14(transporters->fn_00455db8(i));
+			field_0x804[i].fn_004a68e2(transporters->dc_GetTransporterTimer(i));
+			field_0x804[i].fn_004a6c14(transporters->dc_GetTransporterStatus(i));
 		}
 	}
 	field_0x514.fn_004a68e2(none);
@@ -1287,7 +1287,7 @@ void tActualPlayer::vfunction26()
 		if (transporters)
 		{
 			for (int j = 0; j < 6; j++)
-				field_0x804[j].fn_004a6c14(transporters->fn_00455db8(j));
+				field_0x804[j].fn_004a6c14(transporters->dc_GetTransporterStatus(j));
 		}
 
 		fn_004a9803_Object *marines = (fn_004a9803_Object *)((tShipSystems *)ship->field_ad4)->vfunction84();

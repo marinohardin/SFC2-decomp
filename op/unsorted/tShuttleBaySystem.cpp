@@ -262,7 +262,7 @@ void tShuttleBaySystem::vfunction100()
         field_4fc = (int)(total * 0.5f);
         std::string name = vfunction112(i);
         tShipSpecs specs;
-        bool found = g_008949a0.fn_0040a621(name.c_str(), &specs);
+        bool found = g_008949a0.dc_FindShipSpecs(name.c_str(), &specs);
         if (found)
         {
             if (specs.m_628 != 0)

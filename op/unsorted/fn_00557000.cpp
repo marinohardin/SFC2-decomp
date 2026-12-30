@@ -32,7 +32,7 @@
 
 
 // FUNCTION: STARFLEETOP 0x00557011
-void fn_00557011_Iterator::fn_00557011()
+void fn_00557011_Iterator::dc_MoveToNext()
 {
 	if (!ptr->right->isnil) {
 		fn_00557011_Node* r = ptr->right;
@@ -50,13 +50,13 @@ void fn_00557011_Iterator::fn_00557011()
 
 // HYPOTHESIS: the stream output of the map from tID to tAuctionItem: the count, then each pair.
 // FUNCTION: STARFLEETOP 0x00557049
-nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value )
+nDataStore::tOutput& dc_WriteAuctionItems( nDataStore::tOutput& output, const fn_00556ab0_Member& value )
 {
 	int32u count = value.field_10;
 	output.Write( (const byte*)&count, sizeof( count ) );
 	fn_00557011_Node* head = (fn_00557011_Node*)value.field_04;
 	fn_00557011_Iterator i;
-	for( i.ptr = head->left; i.ptr != (fn_00557011_Node*)value.field_04; i.fn_00557011() )
+	for( i.ptr = head->left; i.ptr != (fn_00557011_Node*)value.field_04; i.dc_MoveToNext() )
 	{
 		const tAuctionItem* second = &( (const fn_005572ff_Pair*)( (char*)i.ptr + 0x10 ) )->second;
 		output << ( (const fn_005572ff_Pair*)( (char*)i.ptr + 0x10 ) )->first << *second;
@@ -142,9 +142,9 @@ nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0
 
 // HYPOTHESIS: the stream input of that map: the count, then each key and item.
 // FUNCTION: STARFLEETOP 0x005570b5
-nDataStore::tInput& fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& value )
+nDataStore::tInput& dc_ReadAuctionItems( nDataStore::tInput& input, fn_00556ab0_Member& value )
 {
-	( (fn_00557334_map*)&value )->fn_005573b7();
+	( (fn_00557334_map*)&value )->dc_ClearAuctionItems();
 
 	int32u count = 0;
 	input.Read( (byte*)&count, sizeof( count ) );
@@ -154,7 +154,7 @@ nDataStore::tInput& fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& 
 		nDatabase::tID first;
 		tAuctionItem second;
 		input >> first >> second;
-		( (fn_00557334_map*)&value )->fn_00557334( first ) = second;
+		( (fn_00557334_map*)&value )->dc_GetOrInsertAuctionItem( first ) = second;
 	}
 
 	return input;
@@ -163,7 +163,7 @@ nDataStore::tInput& fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& 
 // HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers
 // declare it with the key's type and pass the address of the pair to copy as the integer.
 // FUNCTION: STARFLEETOP 0x00557180
-void fn_00557180(nDatabase::tID* _P, int32u _V)
+void dc_ConstructAuctionPair(nDatabase::tID* _P, int32u _V)
 {
 	new ((void*)_P) fn_005572ff_Pair(*(const fn_005572ff_Pair*)_V);
 }
@@ -198,15 +198,15 @@ void fn_005572ff_use( fn_005572ff_Pair* pair )
 
 // HYPOTHESIS: the map's operator[], as 0x0055c039.
 // FUNCTION: STARFLEETOP 0x00557334
-tAuctionItem& fn_00557334_map::fn_00557334(const nDatabase::tID& key)
+tAuctionItem& fn_00557334_map::dc_GetOrInsertAuctionItem(const nDatabase::tID& key)
 {
-	fn_0055741d_tree::_Pairib r = m_0x00.fn_0055741d(fn_005572ff_Pair(key, tAuctionItem()).first);
+	fn_0055741d_tree::_Pairib r = m_0x00.dc_InsertUniqueKey(fn_005572ff_Pair(key, tAuctionItem()).first);
 	return ((fn_005572ff_Pair*)&r.first._Node()->_Value)->second;
 }
 
 // HYPOTHESIS: the tree's clear.
 // FUNCTION: STARFLEETOP 0x005573b7
-void fn_00556ae8_tree::fn_005573b7()
+void fn_00556ae8_tree::dc_ClearAuctionItems()
 {
 	erase( iterator( m_head->left ), iterator( m_head ) );
 }
@@ -218,7 +218,7 @@ fn_005572ff_Pair::fn_005572ff_Pair(const nDatabase::tID& a, const tAuctionItem& 
 }
 
 // FUNCTION: STARFLEETOP 0x0055741d
-fn_0055741d_tree::_Pairib fn_0055741d_tree::fn_0055741d(const nDatabase::tID &_V)
+fn_0055741d_tree::_Pairib fn_0055741d_tree::dc_InsertUniqueKey(const nDatabase::tID &_V)
 {
 	node *_X = _Head->_Parent;
 	node *_Y = _Head;
@@ -228,22 +228,22 @@ fn_0055741d_tree::_Pairib fn_0055741d_tree::fn_0055741d(const nDatabase::tID &_V
 		_Ans = _V < _X->_Value;
 		_X = _Ans ? _X->_Left : _X->_Right; }
 	if (_Multi)
-		return (_Pairib(fn_005574c2(_X, _Y, _V), true));
+		return (_Pairib(dc_InsertNode(_X, _Y, _V), true));
 	iterator _P = iterator(_Y);
 	if (!_Ans)
 		;
 	else if (_P == begin())
-		return (_Pairib(fn_005574c2(_X, _Y, _V), true));
+		return (_Pairib(dc_InsertNode(_X, _Y, _V), true));
 	else
 		--_P;
 	if (_P._Node()->_Value < _V)
-		return (_Pairib(fn_005574c2(_X, _Y, _V), true));
+		return (_Pairib(dc_InsertNode(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }
 
 // HYPOTHESIS: the tree's _Insert.
 // FUNCTION: STARFLEETOP 0x005574c2
-fn_0055741d_tree::iterator fn_0055741d_tree::fn_005574c2(node *_X, node *_Y, const nDatabase::tID &_V)
+fn_0055741d_tree::iterator fn_0055741d_tree::dc_InsertNode(node *_X, node *_Y, const nDatabase::tID &_V)
 {
 	node *_Z = (node *)operator new(sizeof(node));
 	_Z->_Color = 0;
@@ -251,7 +251,7 @@ fn_0055741d_tree::iterator fn_0055741d_tree::fn_005574c2(node *_X, node *_Y, con
 	_Z->_Parent = _Y;
 	_Z->_Left = _Nil;
 	_Z->_Right = _Nil;
-	fn_00557180(&_Z->_Value, (int32u)&_V);
+	dc_ConstructAuctionPair(&_Z->_Value, (int32u)&_V);
 	++_Size;
 	if (_Y == _Head || _X != _Nil || _V < _Y->_Value)
 	{
@@ -321,7 +321,7 @@ fn_0055741d_tree::iterator fn_0055741d_tree::fn_005574c2(node *_X, node *_Y, con
 
 // HYPOTHESIS: the iterator's decrement (_Dec).
 // FUNCTION: STARFLEETOP 0x0055763a
-void fn_0055763a_Iterator::fn_0055763a()
+void fn_0055763a_Iterator::dc_MoveToPrevious()
 {
 	if (ptr->color == 0 && ptr->parent->parent == ptr)
 		ptr = ptr->right;

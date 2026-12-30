@@ -73,14 +73,14 @@ void fn_005f58f4_object::fn_005f59f7( long index )
 		long panel = field_168;
 		if ( index == field_148 ) {
 			if ( field_144[field_148] != 0 ) {
-				field_144[field_148]->fn_00487d9b( 1 );
+				field_144[field_148]->dc_SetSelected( 1 );
 			}
 		} else if ( field_148 != -1 && field_144[field_148] != 0 ) {
-			panel = field_144[field_148]->fn_00487ddd();
-			field_144[field_148]->fn_00487d9b( 0 );
+			panel = field_144[field_148]->dc_GetShownItemPanel();
+			field_144[field_148]->dc_SetSelected( 0 );
 		}
 		field_148 = index;
-		field_168 = field_144[index]->fn_00487d25( panel );
+		field_168 = field_144[index]->dc_SelectShip( panel );
 	}
 	lock.Leave();
 }
@@ -229,7 +229,7 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 	fn_005598e2_tree::iterator repairRate, itemRate, tradeInRate;
 
 	tOptex::tGuard guard( &field_b8 );
-	if( !fn_006076c1() )
+	if( !dc_IsEntered() )
 		return;
 
 	( (fn_005f58f4_object*)this )->fn_005f5953();
@@ -269,7 +269,7 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 			( (c_0054628e&)ship ).fn_0054628e(), (long)( (nException::tBaseException&)ship.GetID() ).tBaseException::GetFile() );
 
 		tradeInRate = fn_005f5b18_find( (fn_005598e2_tree&)*(tAccessPointer< int, int >&)tradeInRates, ship.GetID() );
-		field_144[field_14c]->fn_00487e64( 1, ( (c_00546027&)ship.*(tItemCost)(tCost)&c_00546027::fn_0054606f )(
+		field_144[field_14c]->dc_SetTradeInValue( 1, ( (c_00546027&)ship.*(tItemCost)(tCost)&c_00546027::fn_0054606f )(
 			*(double*)( fn_005f6a75( (int*)&tradeInRate ) + 0x10 ), *(double*)( fn_005f6a75( (int*)&repairRate ) + 0x10 ), rates ) );
 
 		if( !(unsigned char)( (c_00546027&)ship ).fn_00546264() )
@@ -280,7 +280,7 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 	}
 
 	if( count == 1 )
-		field_144[last]->fn_00487e4c( 0 );
+		field_144[last]->dc_EnableTradeIn( 0 );
 	if( ( (fn_005f58f4_object*)this )->fn_005f5abd() )
 		( (fn_005f58f4_object*)this )->fn_005f59f7( field_148 );
 }

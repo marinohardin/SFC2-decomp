@@ -9,7 +9,7 @@ public:
 	{
 	public:
 		// HYPOTHESIS: the list's insert before param_2; answers param_1, which receives the node
-		const char **fn_0050deb5(const char **, const char *, char *);
+		const char **dc_InsertName(const char **, const char *, char *);
 	};
 
 	void fn_0050cec5(const char *);

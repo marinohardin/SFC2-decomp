@@ -103,13 +103,13 @@ void tEntity_ADDBlast::vfunction11(tSFCStream &s, int32u mode)
 // FUNCTION: STARFLEETOP 0x00420f2f
 void tAuctionItem::fn_00420f2f( int value )
 {
-	fInt_9c = value;
+	dc_turnBidMade = value;
 }
 
 // FUNCTION: STARFLEETOP 0x00420f3c
 void tAuctionItem::fn_00420f3c( int32u value )
 {
-	fInt_a0 = value;
+	dc_bidMaximum = value;
 }
 
 // FUNCTION: STARFLEETOP 0x00420f49

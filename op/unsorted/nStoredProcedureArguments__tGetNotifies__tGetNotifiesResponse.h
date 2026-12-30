@@ -16,7 +16,7 @@
 // and tMoveAIRequest: the base's only, so it has no member of its own.
 
 
-void __fastcall fn_0055eb81( void* object );
+void __fastcall dc_DestroyNotifies( void* object );
 
 struct fn_0055eb81_Allocator {};
 
@@ -28,7 +28,7 @@ struct fn_0055eb81_Member
 	void* field_04;
 	void* field_08;
 	void* field_0c;
-	~fn_0055eb81_Member() { fn_0055eb81( this ); }
+	~fn_0055eb81_Member() { dc_DestroyNotifies( this ); }
 	fn_0055eb81_Member( const fn_0055eb81_Allocator& allocator = fn_0055eb81_Allocator() ) :
 		field_00( allocator ), field_04( 0 ), field_08( 0 ), field_0c( 0 ) {}
 	// HYPOTHESIS: the copy constructor at 0x0055eb16.

@@ -4,7 +4,7 @@
 // HYPOTHESIS: the destructor was defined inline: the original inlines its body (vftable
 // store, then a call to 0x0040cf2e) into both the scalar deleting destructor at 0x0040cec0
 // and the atexit destructor of the global at 0x0040ceee. 0x0040cf2e (unnamed, so
-// fn_0040cf2e) releases the object at +4 through two virtual calls and clears the member.
+// dc_CloseFile) releases the object at +4 through two virtual calls and clears the member.
 // tINIFile, the INI file the manager holds, and tINISection, the section its slot +0xc returns,
 // are declared in Tiger/tinifile.h.
 #include "Tiger/tinifile.h"
@@ -50,18 +50,18 @@ tINIMgr* tINIMgr::fn_0040cec0(unsigned int flags)
 }
 
 // FUNCTION: STARFLEETOP 0x0040cf12
-// HYPOTHESIS: releases the current INI file, then opens param_1 with the default
+// HYPOTHESIS: releases the current INI file, then opens fileName with the default
 // (null) tBasicFile factory.
-void tINIMgr::fn_0040cf12(const char* param_1)
+void tINIMgr::dc_OpenFile(const char* fileName)
 {
-	fn_0040cf2e();
-	m_field4 = tINIFile::mNewINIFile(param_1, 0);
+	dc_CloseFile();
+	m_field4 = tINIFile::mNewINIFile(fileName, 0);
 }
 
 // FUNCTION: STARFLEETOP 0x0040cf2e
 // HYPOTHESIS: closes the current INI file (slot +0x10), releases it (slot +0x8),
 // and clears the member.
-void tINIMgr::fn_0040cf2e()
+void tINIMgr::dc_CloseFile()
 {
 	if (m_field4) {
 		m_field4->mFlush();
@@ -73,7 +73,7 @@ void tINIMgr::fn_0040cf2e()
 // FUNCTION: STARFLEETOP 0x0040cf4b
 // HYPOTHESIS: forwards to the current INI file's slot +0x10 (the call 0x0040cf2e makes
 // before releasing it) without releasing the file.
-void tINIMgr::fn_0040cf4b()
+void tINIMgr::dc_FlushFile()
 {
 	if (m_field4)
 		m_field4->mFlush();
@@ -81,83 +81,83 @@ void tINIMgr::fn_0040cf4b()
 
 // FUNCTION: STARFLEETOP 0x0040cf58
 // HYPOTHESIS: a lookup with a default: asks the current INI file (slot +0xc) for the
-// object named by param_1, and when one is found asks it (slot +0x0) for param_2,
-// passing param_3 as the default; otherwise returns param_3.
-int tINIMgr::fn_0040cf58(int param_1, int param_2, int param_3)
+// object named by section, and when one is found asks it (slot +0x0) for key,
+// passing defaultValue as the default; otherwise returns defaultValue.
+int tINIMgr::dc_ReadUnsigned(int section, int key, int defaultValue)
 {
 	if (m_field4) {
-		tINISection* entry = m_field4->mGetSection((const char*)param_1, 0);
-		if (param_1 && entry)
-			return entry->mGetInt32u((const char*)param_2, param_3);
+		tINISection* entry = m_field4->mGetSection((const char*)section, 0);
+		if (section && entry)
+			return entry->mGetInt32u((const char*)key, defaultValue);
 	}
-	return param_3;
+	return defaultValue;
 }
 
 // FUNCTION: STARFLEETOP 0x0040cf8b
-// HYPOTHESIS: the truth-value counterpart of 0x0040cf58: looks up the object named by param_1
-// (slot +0xc) and passes param_2 and param_3 to its slot +0x4; false when there is none.
-unsigned char tINIMgr::fn_0040cf8b(int param_1, int param_2, int param_3)
+// HYPOTHESIS: the truth-value counterpart of 0x0040cf58: looks up the object named by section
+// (slot +0xc) and passes key and value to its slot +0x4; false when there is none.
+unsigned char tINIMgr::dc_WriteUnsigned(int section, int key, int value)
 {
 	if (m_field4) {
-		tINISection* entry = m_field4->mGetSection((const char*)param_1, 0);
-		if (param_1 && entry)
-			return entry->mPutInt32u((const char*)param_2, param_3);
+		tINISection* entry = m_field4->mGetSection((const char*)section, 0);
+		if (section && entry)
+			return entry->mPutInt32u((const char*)key, value);
 	}
 	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x0040cfbe
 // HYPOTHESIS: the third typed counterpart of 0x0040cf58: looks up the object named by
-// param_1 (slot +0xc) and asks its slot +0x8 for param_2 with param_3 as the default.
+// section (slot +0xc) and asks its slot +0x8 for key with defaultValue as the default.
 // The return type is not known; int is a guess.
-int tINIMgr::fn_0040cfbe(int param_1, int param_2, int param_3)
+int tINIMgr::dc_ReadSigned(int section, int key, int defaultValue)
 {
 	if (m_field4) {
-		tINISection* entry = m_field4->mGetSection((const char*)param_1, 0);
-		if (param_1 && entry)
-			return entry->mGetInt32s((const char*)param_2, param_3);
+		tINISection* entry = m_field4->mGetSection((const char*)section, 0);
+		if (section && entry)
+			return entry->mGetInt32s((const char*)key, defaultValue);
 	}
-	return param_3;
+	return defaultValue;
 }
 
 // FUNCTION: STARFLEETOP 0x0040cff2
 // HYPOTHESIS: the second truth-value counterpart of 0x0040cf58: looks up the object named by
-// param_1 (slot +0xc) and passes param_2 and param_3 to its slot +0xc; false when there
+// section (slot +0xc) and passes key and value to its slot +0xc; false when there
 // is none.
-unsigned char tINIMgr::fn_0040cff2(int param_1, int param_2, int param_3)
+unsigned char tINIMgr::dc_WriteSigned(int section, int key, int value)
 {
 	if (m_field4) {
-		tINISection* entry = m_field4->mGetSection((const char*)param_1, 0);
-		if (param_1 && entry)
-			return entry->mPutInt32s((const char*)param_2, param_3);
+		tINISection* entry = m_field4->mGetSection((const char*)section, 0);
+		if (section && entry)
+			return entry->mPutInt32s((const char*)key, value);
 	}
 	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x0040d025
 // HYPOTHESIS: the four-argument counterpart of 0x0040cf58: looks up the object named by
-// param_1 (slot +0xc) and passes param_2 to param_5 to its slot +0x10; 0 when there is
+// section (slot +0xc) and passes key to size to its slot +0x10; 0 when there is
 // none. The return type is not known; int is a guess.
-int tINIMgr::fn_0040d025(int param_1, int param_2, int param_3, int param_4, int param_5)
+int tINIMgr::dc_ReadString(int section, int key, int defaultValue, int buffer, int size)
 {
 	if (m_field4) {
-		tINISection* entry = m_field4->mGetSection((const char*)param_1, 0);
-		if (param_1 && entry)
-			return entry->mGetString((const char*)param_2, (const char*)param_3, (char*)param_4, param_5);
+		tINISection* entry = m_field4->mGetSection((const char*)section, 0);
+		if (section && entry)
+			return entry->mGetString((const char*)key, (const char*)defaultValue, (char*)buffer, size);
 	}
 	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0040d05e
 // HYPOTHESIS: the third truth-value counterpart of 0x0040cf58: looks up the object named by
-// param_1 (slot +0xc) and passes param_2 and param_3 to its slot +0x14; false when there
+// section (slot +0xc) and passes key and value to its slot +0x14; false when there
 // is none.
-unsigned char tINIMgr::fn_0040d05e(int param_1, int param_2, int param_3)
+unsigned char tINIMgr::dc_WriteString(int section, int key, int value)
 {
 	if (m_field4) {
-		tINISection* entry = m_field4->mGetSection((const char*)param_1, 0);
-		if (param_1 && entry)
-			return entry->mPutString((const char*)param_2, (const char*)param_3);
+		tINISection* entry = m_field4->mGetSection((const char*)section, 0);
+		if (section && entry)
+			return entry->mPutString((const char*)key, (const char*)value);
 	}
 	return false;
 }

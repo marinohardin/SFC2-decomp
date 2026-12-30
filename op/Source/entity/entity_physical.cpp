@@ -153,8 +153,8 @@ public:
 
 #include "Source/network/NetMsgClass.h"
 // HYPOTHESIS: the object at 0x0090be5c; 0x00413614 tells it when a tractor beam starts and stops.
-class tObject_0090be5c { public: void fn_004559b7(tID aEntity, tID aTarget);
-	void fn_00455a1a(tID aEntity, tID aTarget, int aValue); };
+class tObject_0090be5c { public: void dc_MergeClumps(tID aEntity, tID aTarget);
+	void dc_SplitClump(tID aEntity, tID aTarget, int aValue); };
 extern tObject_0090be5c *gObject_0090be5c;
 extern int gValue_0090bf1c;
 
@@ -367,7 +367,7 @@ void tPhysicalEntity::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 				if (gObject_008e1060.fn_0042496f(msg.fID)) fn_004102d9(0x2000, msg.fID, 0, 0, 0);
 				vfunction36(msg.fID);
 				target->vfunction38(fn_EntityID(this), msg.fValue);
-				gObject_0090be5c->fn_004559b7(fn_EntityID(this), msg.fID);
+				gObject_0090be5c->dc_MergeClumps(fn_EntityID(this), msg.fID);
 				for (item = (tTractorItem *)field_0x1a4.vfunction3(); item && item->fTargetID != msg.fID; item = (tTractorItem *)field_0x1a4.mGetNextListMember(item));
 				if (item) return;
 				tEntity_Tractor *tractor = new tEntity_Tractor(fn_EntityID(this), msg.fID);
@@ -390,7 +390,7 @@ void tPhysicalEntity::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 			}
 			vfunction37(msg.fID);
 			target->vfunction39(fID);
-			gObject_0090be5c->fn_00455a1a(fID, msg.fID, field_0x194);
+			gObject_0090be5c->dc_SplitClump(fID, msg.fID, field_0x194);
 			for (item = (tTractorItem *)field_0x1a4.vfunction3(); ; item = (tTractorItem *)field_0x1a4.mGetNextListMember(item)) {
 				if (!item) return; if (item->fTargetID == msg.fID) break; }
 			if (tEntity *beam = gObject_008e1060.fn_lookup(item->fEntityID)) beam->vfunction5();
@@ -399,7 +399,7 @@ void tPhysicalEntity::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 			return;
 		}
 		vfunction37(msg.fID);
-		gObject_0090be5c->fn_00455a1a(fID, msg.fID, field_0x194);
+		gObject_0090be5c->dc_SplitClump(fID, msg.fID, field_0x194);
 		for (item = (tTractorItem *)field_0x1a4.vfunction3(); ; item = (tTractorItem *)field_0x1a4.mGetNextListMember(item)) {
 			if (!item) return; if (item->fTargetID == msg.fID) break; }
 		if (tEntity *beam = gObject_008e1060.fn_lookup(item->fEntityID)) beam->vfunction5();

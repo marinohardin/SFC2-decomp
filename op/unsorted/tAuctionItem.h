@@ -27,47 +27,47 @@ public:
 	// The exe's vtable holds 0x00545227 in tDatabaseObject's SQLFieldNames slot; the slots
 	// after it are the base's, so the class adds no virtual of its own.
 	virtual const char* SQLFieldNames() const;
-	// HYPOTHESIS: the two integer arguments' meaning is unknown; fn_00544d20 stores their
-	// product with the double at +0x88 (fild, so arg4 is a signed int).
-	void fn_00544d20( const nDatabase::tID& id, std::string name, int arg3, int arg4, double arg5 );
+	// The two integer arguments are the item's info and its auction value; the function stores the value's
+	// product with the double at +0x88 (fild, so auctionValue is a signed int).
+	void dc_InitializeItem( const nDatabase::tID& id, std::string name, int info, int auctionValue, double auctionRate );
 	// HYPOTHESIS: places a bid; returns 0 when refused, 1 when outbid, 2 when the bidder leads.
-	int fn_0054522d( const nDatabase::tID& bidder, int arg2, int32u bid, nDatabase::tID& owner, int32u* outBid );
+	int dc_PlaceBid( const nDatabase::tID& bidder, int turn, int32u bid, nDatabase::tID& owner, int32u* ownerMaximum );
 	// HYPOTHESIS: small accessors read from their callers; 0x004b94dc, 0x00420f2f and 0x00420f3c
 	// are bodies the linker shares with other classes' one-line members.
-	bool fn_00545401() const;
-	void fn_00545405( bool value );
+	bool dc_HasBiddingBegun() const;
+	void dc_SetBiddingBegun( bool value );
 	bool fn_00545560( int arg );
-	std::string fn_00545581() const;
-	const nDatabase::tID& fn_005455b7() const;
+	std::string dc_GetItemName() const;
+	const nDatabase::tID& dc_GetItemID() const;
 	int32u fn_004b94dc() const;
-	const nDatabase::tID& fn_005455bb() const;
-	int32u fn_005455c2() const;
-	void fn_005455c9( int32u value );
-	void fn_005455d6( int32u value );
-	void fn_005455e3( int32u value );
-	void fn_005455f0( const nDatabase::tID& id );
+	const nDatabase::tID& dc_GetBidOwnerID() const;
+	int32u dc_GetBidMaximum() const;
+	void dc_SetTurnOpened( int32u value );
+	void dc_SetTurnToClose( int32u value );
+	void dc_SetCurrentBid( int32u value );
+	void dc_SetBidOwnerID( const nDatabase::tID& id );
 	void fn_00420f2f( int value );
 	void fn_00420f3c( int32u value );
-	bool fn_00545385( const nDatabase::tID& bidder );
+	bool dc_ClearBidOwnerUnless( const nDatabase::tID& bidder );
 	// HYPOTHESIS: returns bool; the caller 0x00545451 tests al.
-	bool fn_0054540f( const nDatabase::tID& bidder );
+	bool dc_IsLeadingBidder( const nDatabase::tID& bidder );
 	// HYPOTHESIS: the first argument's type and meaning are unknown; it is passed through to
-	// fn_005454c1.
-	int32u fn_00545451( int arg1, const nDatabase::tID& bidder );
-	int32u fn_005454c1( int arg1, const nDatabase::tID& bidder );
+	// dc_GetBidForOption.
+	int32u dc_GetCostOfBid( int option, const nDatabase::tID& bidder );
+	int32u dc_GetBidForOption( int option, const nDatabase::tID& bidder );
 protected:
-	bool fBool_48;
-	std::string fString_4c;
-	nDatabase::tID fID_5c;
-	int32s fInt_6c;
-	int32s fInt_70;
-	double fDouble_78;
-	int32u fInt_80;
-	int32u fInt_84;
-	int32u fInt_88;
-	nDatabase::tID fID_8c;
-	int32u fInt_9c;
-	int32u fInt_a0;
+	bool dc_biddingHasBegun;	// +0x48
+	std::string dc_itemName;	// +0x4c
+	nDatabase::tID dc_itemID;	// +0x5c
+	int32s dc_itemInfo;	// +0x6c
+	int32s dc_auctionValue;	// +0x70
+	double dc_auctionRate;	// +0x78
+	int32u dc_turnOpened;	// +0x80
+	int32u dc_turnToClose;	// +0x84
+	int32u dc_currentBid;	// +0x88
+	nDatabase::tID dc_bidOwnerID;	// +0x8c
+	int32u dc_turnBidMade;	// +0x9c
+	int32u dc_bidMaximum;	// +0xa0
 };
 
 #endif

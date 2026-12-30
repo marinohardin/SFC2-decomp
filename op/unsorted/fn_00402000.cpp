@@ -254,7 +254,7 @@ void fn_004023bb_Object::fn_00402452(int a, int b)
 {
     for (int i = 0; i < ((tHexPoint*)&g_008949a0)->fn_005e8f21(); i++)
     {
-        fn_00402452_Record* rec = g_008949a0.fn_0040a699(i);
+        fn_00402452_Record* rec = g_008949a0.dc_GetSpecsAt(i);
         if (rec == 0)
             break;
         if (rec->m34 == 1)

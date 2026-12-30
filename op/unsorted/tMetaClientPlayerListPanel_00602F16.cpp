@@ -72,19 +72,19 @@ void tMetaClientPlayerListPanel::fn_00602f16( tClientCharacter* param_1 )
 	{
 		std::string name = fn_005c8caf( character->FUN_0042aa0b(), std::string( " " ) );
 		std::stringstream stream;
-		fn_00404e8a( fn_00404e8a( stream, fn_00607d61()->fn_0060a077( character->FUN_0042aa6b() ) ) << " ", name )
+		fn_00404e8a( fn_00404e8a( stream, fn_00607d61()->dc_GetRankName( character->FUN_0042aa6b() ) ) << " ", name )
 			<< " ( " << (unsigned long)character->FUN_0042aa8b() << " )";
-		fn_00607d61()->fn_0060a4b8( stream.str(), 0x145514 );
+		fn_00607d61()->dc_QueueMessage( stream.str(), 0x145514 );
 	}
 	{
 		std::stringstream stream;
-		fn_00404e8a( stream << "Empire : ", fn_00607d61()->fn_00609f3f( character->FUN_0042aa4b() ) );
-		fn_00607d61()->fn_0060a4b8( stream.str(), 0x806000 );
+		fn_00404e8a( stream << "Empire : ", fn_00607d61()->dc_GetEmpireName( character->FUN_0042aa4b() ) );
+		fn_00607d61()->dc_QueueMessage( stream.str(), 0x806000 );
 	}
 	{
 		std::stringstream stream;
 		stream << "Prestige : " << (unsigned long)character->FUN_0042aaab() << " / " <<(unsigned long)character->FUN_0042aacb();
-		fn_00607d61()->fn_0060a4b8( stream.str(), 0x806000 );
+		fn_00607d61()->dc_QueueMessage( stream.str(), 0x806000 );
 	}
 
 	tSingleAccessWrapper< std::vector< tServCharacter::tShipCache > >::iPtr ships = character->FUN_0042aaeb();
@@ -92,9 +92,9 @@ void tMetaClientPlayerListPanel::fn_00602f16( tClientCharacter* param_1 )
 		ship != ( (std::vector< tServCharacter::tShipCache >&)*(tAccessPointer< int, int >&)ships ).end(); ++ship )
 	{
 		std::stringstream stream;
-		fn_00404e8a( fn_00404e8a( stream << "( ", fn_00607d61()->fn_0060a21f( ( (fn_005e89fd_layout*)ship )->fn_005e8f29() ) ) << " ) ",
+		fn_00404e8a( fn_00404e8a( stream << "( ", fn_00607d61()->dc_GetShipClassName( ( (fn_005e89fd_layout*)ship )->fn_005e8f29() ) ) << " ) ",
 			*(const std::string*)( (tServerWatchdog*)ship )->tServerWatchdog::vfunction6() ) << "  ";
-		fn_00607d61()->fn_0060a4b8( stream.str(), 0x806000 );
+		fn_00607d61()->dc_QueueMessage( stream.str(), 0x806000 );
 	}
 	fn_00602f16_budget( (const int*)this ); fn_00602f16_budget( (const int*)this ); fn_00602f16_budget( (const int*)this );
 	fn_00602f16_budget( (const int*)this ); fn_00602f16_budget( (const int*)this ); fn_00602f16_budget( (const int*)this );

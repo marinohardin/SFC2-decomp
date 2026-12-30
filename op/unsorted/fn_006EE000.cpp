@@ -148,7 +148,7 @@ bool fn_006ed560_object::fn_006eead0(int size)
 
 	fn_006f1ae0_object source;
 	std::basic_string<unsigned char> key(size, 0);
-	source.fn_006f1d30(key);
+	source.dc_FillWithDigestBytes(key);
 	return fn_006ed560(key.c_str(), key.size());
 }
 

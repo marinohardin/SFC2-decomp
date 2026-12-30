@@ -19,7 +19,7 @@ void fn_emit_0068fb30( tHtmlParser *p )
 unsigned short fn_0068f980( unsigned short c );
 
 // FUNCTION: STARFLEETOP 0x0068fbf0
-void tHtmlParser::fn_0068fbf0()
+void tHtmlParser::dc_ResetParser()
 {
 	f_40 = 0;
 	f_38 = 0;
@@ -37,22 +37,22 @@ void tHtmlParser::fn_0068fbf0()
 }
 
 // FUNCTION: STARFLEETOP 0x0068fc80
-void tHtmlParser::fn_0068fc80( unsigned char c )
+void tHtmlParser::dc_SetFontSize( unsigned char size )
 {
-	c = fn_0068f980( c );
-	((fn_0068fc50_Bits *)&f_80)->f_b0 = c;
+	size = fn_0068f980( size );
+	((fn_0068fc50_Bits *)&f_80)->f_b0 = size;
 	f_40->fn_0068e7b0( &f_80 );
 }
 
 // FUNCTION: STARFLEETOP 0x0068fcc0
-void tHtmlParser::fn_0068fcc0( int value )
+void tHtmlParser::dc_SetTextColor( int color )
 {
-	f_84 = value;
+	f_84 = color;
 	f_40->fn_0068e7b0( &f_80 );
 }
 
 // FUNCTION: STARFLEETOP 0x0068fce0
-void tHtmlParser::fn_0068fce0()
+void tHtmlParser::dc_StartHtmlTag()	// the handler of the "html" tag
 {
 	f_c4 = 0;
 	f_c6 = 0;
@@ -64,7 +64,7 @@ void tHtmlParser::fn_0068fce0()
 int fn_0068f940( char *text );
 
 // FUNCTION: STARFLEETOP 0x0068fd00
-int tHtmlParser::fn_0068fd00()
+int tHtmlParser::dc_ReadColorAttribute()
 {
 	tString	value;
 
@@ -76,7 +76,7 @@ int tHtmlParser::fn_0068fd00()
 
 // FUNCTION: STARFLEETOP 0x0068fda0
 // HYPOTHESIS: the body tag: its attributes set the page's colors, the rest are skipped.
-void tHtmlParser::fn_0068fda0()
+void tHtmlParser::dc_ParseBodyTag()	// the handler of the "body" tag
 {
 	tString	name;
 
@@ -84,17 +84,17 @@ void tHtmlParser::fn_0068fda0()
 	{
 		if ( name == "bgcolor" )
 		{
-			unsigned int	color = fn_0068fd00();
+			unsigned int	color = dc_ReadColorAttribute();
 			f_40->fn_0068fda0_SetBack( color >> 16, color >> 8, color );
 		}
 		else if ( name == "link" )
 		{
-			unsigned int	color = fn_0068fd00();
+			unsigned int	color = dc_ReadColorAttribute();
 			f_40->fn_0068fda0_SetLink( color >> 16, color >> 8, color );
 		}
 		else if ( name == "text" )
 		{
-			unsigned int	color = fn_0068fd00();
+			unsigned int	color = dc_ReadColorAttribute();
 			f_40->fn_0068fda0_SetText( color >> 16, color >> 8, color );
 		}
 		else

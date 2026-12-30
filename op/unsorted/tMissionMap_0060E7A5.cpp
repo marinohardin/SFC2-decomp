@@ -53,7 +53,7 @@ bool tMissionMap::fn_0060e817(long a1, long a2)
 	square.x = (short)a1;
 	square.y = (short)a2;
 	tPoint3 position;
-	position = g_0090b734->fn_0060f2d9(square);
+	position = g_0090b734->dc_ConvertSquareToLocation(square);
 	std::vector<tPhysicalEntity *> *list = gObject_008f5170.fn_004255b5(position, 500.0f);
 	for (std::vector<tPhysicalEntity *>::iterator i = list->begin(); i != list->end(); i++)
 	{
@@ -125,6 +125,6 @@ tMapPoint tMissionMap::fn_0060e904(long a1, long a2)
 // FUNCTION: STARFLEETOP 0x0060e9bc
 const tMapObjectType& tMissionMap::mGetMapData(tPoint3 locationIn3D)
 {
-	tMapPoint square = fn_0060f35f(locationIn3D);
+	tMapPoint square = dc_ConvertLocationToSquare(locationIn3D);
 	return mGetMapData(square.x, square.y);
 }

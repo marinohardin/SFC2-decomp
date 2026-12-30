@@ -105,9 +105,9 @@ int tPhaserBank::fn_004e3598(int param_1, int param_2)
 		step += shift;
 		((fn_004e20f4_field2c_type *)field_2c)->vfunction115(field_38 * 0.25f);
 		if (fWeaponType == 13)
-			damage = fn_004e3d4c(step, (int)range);
+			damage = dc_GetPhaserG2Damage(step, (int)range);
 		else
-			damage = fn_004e3caa(step, (int)range);
+			damage = dc_GetPhaser3Damage(step, (int)range);
 		// MATCH-ONLY: the casts; 0x004d8916 is claimed with its text parameter as an int.
 		if (g_0092eabd)
 			fn_004d8916(shipID, fTarget, range, damage, (int)"PhaserG");
@@ -116,7 +116,7 @@ int tPhaserBank::fn_004e3598(int param_1, int param_2)
 		break;
 	case 11:
 		((fn_004e20f4_field2c_type *)field_2c)->vfunction115(field_38);
-		damage = fn_004e3cfb(shift + step, (int)range);
+		damage = dc_GetPhaser4Damage(shift + step, (int)range);
 		if (g_0092eabd)
 			fn_004d8916(shipID, fTarget, range, damage, (int)"Phaser4");
 		field_470[field_4c8] = g_007a7fbc;
@@ -124,7 +124,7 @@ int tPhaserBank::fn_004e3598(int param_1, int param_2)
 		break;
 	case 10:
 		((fn_004e20f4_field2c_type *)field_2c)->vfunction115(field_38);
-		damage = fn_004e3caa(shift + step, (int)range);
+		damage = dc_GetPhaser3Damage(shift + step, (int)range);
 		if (g_0092eabd)
 			fn_004d8916(shipID, fTarget, range, damage, (int)"Phaser3");
 		field_470[field_4c8] = g_007a7fb0;
@@ -132,7 +132,7 @@ int tPhaserBank::fn_004e3598(int param_1, int param_2)
 		break;
 	case 9:
 		((fn_004e20f4_field2c_type *)field_2c)->vfunction115(field_38);
-		damage = fn_004e3c5c(shift + step, (int)range);
+		damage = dc_GetPhaser2Damage(shift + step, (int)range);
 		if (g_0092eabd)
 			fn_004d8916(shipID, fTarget, range, damage, (int)"Phaser2");
 		field_470[field_4c8] = g_007a7fac;
@@ -140,7 +140,7 @@ int tPhaserBank::fn_004e3598(int param_1, int param_2)
 		break;
 	case 8:
 		((fn_004e20f4_field2c_type *)field_2c)->vfunction115(field_38);
-		damage = fn_004e3c0b(shift + step, (int)range);
+		damage = dc_GetPhaser1Damage(shift + step, (int)range);
 		if (g_0092eabd)
 			fn_004d8916(shipID, fTarget, range, damage, (int)"Phaser1");
 		field_470[field_4c8] = g_007a7fa8;

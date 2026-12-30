@@ -231,8 +231,8 @@ long tTaskAssignTeams::fn_0057efe0( int32u param_1, int32u param_2, int race )
 	std::list< tEmpireEconomicStatus >& statuses = *(std::list< tEmpireEconomicStatus >*)( (fn_0057a481_object*)field_0c )->fn_0057a496();
 	for( std::list< tEmpireEconomicStatus >::iterator status = statuses.begin(); status != statuses.end(); ++status )
 	{
-		if( param_2 & ( 1 << ( (tDistanceToEmpireBase&)*status ).fn_005b649e() ) )
-			( (fn_0057f84d_map&)economics ).fn_0057f84d( ( (tDistanceToEmpireBase&)*status ).fn_005b649e() ) = (*status).fn_005b681f();
+		if( param_2 & ( 1 << ( (tDistanceToEmpireBase&)*status ).dc_GetEmpire() ) )
+			( (fn_0057f84d_map&)economics ).fn_0057f84d( ( (tDistanceToEmpireBase&)*status ).dc_GetEmpire() ) = (*status).fn_005b681f();
 	}
 
 	int count = ( (std::vector< int >&)races ).size();

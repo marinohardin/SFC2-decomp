@@ -11,9 +11,9 @@ struct fn_00402452_Record;
 class fn_0040a621_List : public tDynamicMemoryFreeList
 {
 public:
-	bool fn_0040a621(const char *name, tShipSpecs *specs);
-	fn_00402452_Record *fn_0040a699(int index);
-	int fn_0040a6cd(int a, int b, char *buffer, int maxCount, int elementSize);
+	bool dc_FindShipSpecs(const char *name, tShipSpecs *specs);
+	fn_00402452_Record *dc_GetSpecsAt(int index);
+	int dc_GetNamesOfMatchingSpecs(int a, int b, char *buffer, int maxCount, int elementSize);
 };
 
 #endif	// fn_0040a621_List_h

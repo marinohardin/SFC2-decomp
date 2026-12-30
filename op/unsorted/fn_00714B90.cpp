@@ -163,7 +163,7 @@ void fn_00714d90()
 #include "Common/Thread/Optex.inl"
 
 class fn_007134c0_Object;
-fn_007134c0_Object* fn_007134c0();
+fn_007134c0_Object* dc_GetSwitchThreadState();
 
 namespace nSwitch
 {
@@ -172,7 +172,7 @@ namespace nSwitch
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // FUNCTION: STARFLEETOP 0x00714da0
 tUniqueName::tUniqueName() :
-	fAccess( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() )
+	fAccess( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() )
 {
 }
 

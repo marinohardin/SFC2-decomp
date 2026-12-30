@@ -27,24 +27,24 @@ public:
 
 	// Arguments follow the call to m08.fn_004d269b at 0x00487f84.
 	virtual void vfunction1( void *a, bool b );
-	void fn_00487cb9();
-	long fn_00487cd1();
+	void dc_ResetShownItemPanel();
+	long dc_GetTotalCost();
 	// HYPOTHESIS: 0x00484e77 passes a stores state and adds the result to the total cost.
-	long fn_00487cf8( tStoresState *stores );
-	long fn_00487d25( long panel );
-	void fn_00487d9b( unsigned char arg1 );
-	long fn_00487ddd();
+	long dc_GetTotalCostAndStores( tStoresState *stores );
+	long dc_SelectShip( long panel );
+	void dc_SetSelected( unsigned char selected );
+	long dc_GetShownItemPanel();
 	long fn_00487de4( long panel );
-	long fn_00487df0();
-	void fn_00487df7( long arg1 );
-	long fn_00487e45();
-	void fn_00487e4c( long arg1 );
+	long dc_GetRepairCost();
+	void dc_SetRepairCost( long cost );
+	long dc_GetTradeInValue();
+	void dc_EnableTradeIn( long enabled );
 	// HYPOTHESIS: 0x00487e4c passes arg1 and the value of m220.
-	void fn_00487e64( long arg1, long arg2 );
-	std::string fn_00487eb6();
-	long fn_00487ef8();
-	long fn_00487eff( long panel );
-	void fn_00487f68();
+	void dc_SetTradeInValue( long enabled, long value );
+	std::string dc_GetShipName();
+	long dc_GetShipID();
+	long dc_ShowItemPanel( long panel );
+	void dc_HideShownItemPanel();
 
 	long m04;
 	tObject_0045e574 m08;

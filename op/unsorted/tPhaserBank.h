@@ -15,7 +15,7 @@ public:
     float fn_004e2aaa(int param_1, char param_2);
     float fn_004e2243(int i);
     // HYPOTHESIS: a test on the bank that returns a bool; 0x004e2542 calls it.
-    bool fn_004e3d9a();
+    bool dc_IsPhaserG();
     // HYPOTHESIS: 0x004e28fc calls these two when a bank fires; their roles are not known.
     void fn_004e3b3e(float param_1);
     void fn_004e39c1();
@@ -29,11 +29,11 @@ public:
     int fn_004e3598(int param_1, int param_2);
     // The damage of a shot of each phaser type, by step and range; 0x004e3598 calls them on the
     // bank, which they do not read.
-    int fn_004e3c0b(int row, int range);
-    int fn_004e3c5c(int row, int range);
-    int fn_004e3caa(int row, int range);
-    int fn_004e3cfb(int row, int range);
-    int fn_004e3d4c(int row, int range);
+    int dc_GetPhaser1Damage(int row, int range);
+    int dc_GetPhaser2Damage(int row, int range);
+    int dc_GetPhaser3Damage(int row, int range);
+    int dc_GetPhaser4Damage(int row, int range);
+    int dc_GetPhaserG2Damage(int row, int range);
     virtual float vfunction79();
     virtual float vfunction109();
     virtual float vfunction110();

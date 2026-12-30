@@ -363,7 +363,7 @@ fn_0054dc44_list tMapCtlrS::fn_005b9779( tHexPoint location )
 		fn_0054dc44_node* node;
 		for( node = distances.head->next; node != distances.head; node = node->next )
 		{
-			if( base->m_1c == ( (tDistanceToEmpireBase*)node->value )->fn_005b649e() )
+			if( base->m_1c == ( (tDistanceToEmpireBase*)node->value )->dc_GetEmpire() )
 			{
 				found = true;
 				break;
@@ -693,7 +693,7 @@ void tMapCtlrS::fn_005b9f79()
 	int rank;
 	for( status = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(), rank = 1; status != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end(); ++status, ++rank )
 	{
-		int empire = status->fn_005b649e();
+		int empire = status->dc_GetEmpire();
 		statusOf[empire] = status;
 		empireAt[rank] = empire;
 		rankOf[empire] = rank;
@@ -742,7 +742,7 @@ void tMapCtlrS::fn_005b9f79()
 	{
 		for( status = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(), rank = 1; status != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end(); ++status, ++rank )
 		{
-			int empire = status->fn_005b649e();
+			int empire = status->dc_GetEmpire();
 			if( ( (std::map<int, long>&)empireAt )[rank] != empire )
 			{
 				fn_005a616c_class().fn_005a61c0(
@@ -760,7 +760,7 @@ void tMapCtlrS::fn_005b9f79()
 	if( first->fn_005b64dc() > second->fn_005b64dc() + third->fn_005b64dc() )
 	{
 		fn_005a616c_class().fn_005a61c0(
-			NEWS_TEXTS->fn_005be45b( fn_005bac96( first->fn_005b649e() ), fn_005bac96( second->fn_005b649e() ), fn_005bac96( third->fn_005b649e() ) ),
+			NEWS_TEXTS->fn_005be45b( fn_005bac96( first->dc_GetEmpire() ), fn_005bac96( second->dc_GetEmpire() ), fn_005bac96( third->dc_GetEmpire() ) ),
 			1, 3, 3, 0 );
 	}
 
@@ -790,7 +790,7 @@ void tMapCtlrS::fn_005ba488()
 	for( int rank = 1; it != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(); --it, ++rank )
 	{
 		fn_005a616c_class().fn_005a61c0(
-			NEWS_TEXTS->fn_005be851( fn_005bac96( ( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b649e() ), rank,
+			NEWS_TEXTS->fn_005be851( fn_005bac96( ( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->dc_GetEmpire() ), rank,
 				( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b64dc() ),
 			1, 3, 3, 0 );
 	}
