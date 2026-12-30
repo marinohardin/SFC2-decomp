@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include <istream>
 #include <limits.h>
@@ -28,6 +29,49 @@ template<> fn_0075076e_Iter std::time_put<wchar_t, fn_0075076e_Iter>::do_put( fn
 
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_007507c1_Iter;
 bool fn_00406487( char ch, const std::locale& loc );
+
+// The library's members that other units define; declared so that this unit calls them.
+template<> void std::wstring::_Tidy( bool );
+template<> std::wstring& std::wstring::assign( const wchar_t*, size_type );
+template<> std::wstring& std::wstring::assign( const std::wstring&, size_type, size_type );
+template<> std::wstring& std::wstring::append( size_type, wchar_t );
+template<> fn_0075076e_Iter std::money_put<wchar_t, fn_0075076e_Iter>::_Putmfld( fn_0075076e_Iter, bool, std::ios_base&, wchar_t, bool, std::wstring ) const;
+
+// FUNCTION: STARFLEETOP 0x007500cd
+template<> fn_0075076e_Iter std::money_put<wchar_t, fn_0075076e_Iter>::do_put( fn_0075076e_Iter out, bool international, std::ios_base& stream, wchar_t fill, const std::wstring& value ) const
+{
+	// MATCH-ONLY: the library's getloc by the name 0x00402b73 is claimed under.
+	const std::ctype<wchar_t>& facet = std::use_facet( ( (const fn_00402b73_Src&)stream ).fn_00402b73(), (const std::ctype<wchar_t>*)0, true );
+	const wchar_t* text = value.c_str();
+	bool negative = false;
+	if ( *text == std::_Widen( '-', (wchar_t*)0 ) )
+	{
+		negative = true;
+		++text;
+	}
+	size_t count;
+	for ( count = 0; facet.is( std::ctype_base::digit, text[count] ); ++count )
+		;
+	std::wstring digits( text, count );
+	if ( count == 0 )
+		digits.append( 1, std::_Widen( '0', (wchar_t*)0 ) );
+	// MATCH-ONLY: the conversion keeps the result in a temporary first, as the original does.
+	return fn_0075076e_Iter( _Putmfld( out, international, stream, fill, negative, digits ) );
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_007500cd : std::money_put<wchar_t, fn_0075076e_Iter>
+{
+	void emit( fn_0075076e_Iter out, std::ios_base& stream, const std::wstring& value );
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_007500cd::emit( fn_0075076e_Iter out, std::ios_base& stream, const std::wstring& value )
+{
+	typedef std::money_put<wchar_t, fn_0075076e_Iter> MoneyFacet;
+	this->MoneyFacet::do_put( out, false, stream, 0, value );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00750244
 template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const

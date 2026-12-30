@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <limits.h>
 #include <locale>
+#include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
 #include "unsorted/fn_0055d1a4_string.h"
@@ -23,6 +24,7 @@ template<> void std::wstring::resize( size_type );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
 template<> fn_0074f786_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t );
 template<> std::wstring std::money_get<wchar_t, fn_0074eff0_Iter>::_Getmfld( fn_0074eff0_Iter&, fn_0074eff0_Iter&, bool, std::ios_base& ) const;
+template<> fn_0074f786_Iter std::money_put<wchar_t, fn_0074f786_Iter>::_Putmfld( fn_0074f786_Iter, bool, std::ios_base&, wchar_t, bool, std::wstring ) const;
 namespace std
 {
 template<> const numpunct<wchar_t>& use_facet( const locale&, const numpunct<wchar_t>*, bool );
@@ -295,7 +297,42 @@ template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( f
 	return first;
 }
 
-// MATCH-ONLY: VC6 emits the three facet members above only where they are called.
+// FUNCTION: STARFLEETOP 0x0074ff0f
+template<> fn_0074eff0_Iter std::money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, bool international, std::ios_base& stream, std::ios_base::iostate& state, std::wstring& value ) const
+{
+	std::wstring field = _Getmfld( first, last, international, stream );
+	if( first == last )
+		state |= std::ios_base::eofbit;
+	if( field.size() == 0 )
+		state |= std::ios_base::failbit;
+	else
+		value = field;
+	return first;
+}
+
+// FUNCTION: STARFLEETOP 0x0074ff99
+template<> fn_0074f786_Iter std::money_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, bool international, std::ios_base& stream, wchar_t fill, long double value ) const
+{
+	bool negative = false;
+	if( value < 0 )
+	{
+		negative = true;
+		value = -value;
+	}
+	size_t exponent;
+	for( exponent = 0; 1e35 <= value && exponent < 5000; exponent += 10 )
+		value /= 1e10;
+	std::wstring digits;
+	char text[40];
+	const int count = sprintf( text, "%.0Lf", value );
+	for( int index = 0; index < count; ++index )
+		digits += btowc( text[index] );
+	digits.append( exponent, btowc( '0' ) );
+	// MATCH-ONLY: the conversion keeps the result in a temporary first, as the original does.
+	return fn_0074f786_Iter( _Putmfld( out, international, stream, fill, negative, digits ) );
+}
+
+// MATCH-ONLY: VC6 emits the five facet members above only where they are called.
 struct fn_emit_0074f786 : std::num_put<wchar_t, fn_0074f786_Iter>
 {
 	void emit( fn_0074f786_Iter out, std::ios_base& stream );
@@ -308,7 +345,12 @@ struct fn_emit_0074fc6b : std::collate<wchar_t>
 
 struct fn_emit_0074fdda : std::money_get<wchar_t, fn_0074eff0_Iter>
 {
-	void emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value );
+	void emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value, std::wstring& text );
+};
+
+struct fn_emit_0074ff99 : std::money_put<wchar_t, fn_0074f786_Iter>
+{
+	void emit( fn_0074f786_Iter out, std::ios_base& stream, long double value );
 };
 
 #pragma inline_depth( 0 )
@@ -324,10 +366,17 @@ void fn_emit_0074fc6b::emit( const wchar_t* text )
 	this->CollateFacet::do_transform( text, text );
 }
 
-void fn_emit_0074fdda::emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value )
+void fn_emit_0074fdda::emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value, std::wstring& text )
 {
 	typedef std::money_get<wchar_t, fn_0074eff0_Iter> MoneyFacet;
 	this->MoneyFacet::do_get( first, first, false, stream, state, value );
+	this->MoneyFacet::do_get( first, first, false, stream, state, text );
+}
+
+void fn_emit_0074ff99::emit( fn_0074f786_Iter out, std::ios_base& stream, long double value )
+{
+	typedef std::money_put<wchar_t, fn_0074f786_Iter> MoneyFacet;
+	this->MoneyFacet::do_put( out, false, stream, 0, value );
 }
 #pragma inline_depth()
 

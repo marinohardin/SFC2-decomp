@@ -75,6 +75,9 @@ template<> fn_0074ef14_Iter time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074
 template<> fn_0074ef14_Iter num_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, ios_base&, wchar_t, bool ) const;
 template<> wstring collate<wchar_t>::do_transform( const wchar_t*, const wchar_t* ) const;
 template<> fn_0074eff0_Iter money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, long double& ) const;
+template<> fn_0074eff0_Iter money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, wstring& ) const;
+template<> fn_0074ef14_Iter money_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, bool, ios_base&, wchar_t, long double ) const;
+template<> fn_0074ef14_Iter money_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, bool, ios_base&, wchar_t, const wstring& ) const;
 template<> const fn_0074e626_NumGet& use_facet( const locale&, const fn_0074e626_NumGet*, bool );
 template<> const fn_0074e626_NumPut& use_facet( const locale&, const fn_0074e626_NumPut*, bool );
 template<> const numpunct<wchar_t>& use_facet( const locale&, const numpunct<wchar_t>*, bool );
