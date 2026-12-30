@@ -438,8 +438,6 @@ void fn_00617cd0_owner::fn_00617bc0( const fn_00617cd0_Record* pRecord, tNetSess
 		pRecord->f28, pRecord->f2c, data, sizeof( data ) );
 }
 
-// HYPOTHESIS: all but the last call's argument matches: the original forms it with
-// lea eax,[esi+4], the rebuilt code advances esi and pushes it.
 // FUNCTION: STARFLEETOP 0x00617cd0
 long fn_00617cd0_owner::fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pData, int size )
 {
@@ -451,8 +449,8 @@ long fn_00617cd0_owner::fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pD
 		const long* pValues = (const long*)pData;
 		fn_00617d50( &pRecord->f40, &left, pValues++ );
 		fn_00617d50( &pRecord->f44, &left, pValues++ );
-		fn_00617d50( &pRecord->f48, &left, pValues );
-		fn_00617d50( &pRecord->f4c, &left, pValues + 1 );
+		fn_00617d50( &pRecord->f48, &left, pValues++ );
+		fn_00617d50( &pRecord->f4c, &left, pValues++ );
 	}
 	return 0;
 }
