@@ -112,8 +112,7 @@ void fn_006bd250(void **connection)
 	state[0x404 / 4] = 0;
 }
 
-// HYPOTHESIS: the original loads key before the first loop and reads at its top only; here the
-// compiler copies the first read and the end-of-file test to the loop's bottom.
+// Reads one "key=value" line; each part must fit in 512 bytes.
 // FUNCTION: STARFLEETOP 0x006bd280
 int fn_006bd280(void **connection, int *failed, char *key, char *value)
 {
@@ -122,35 +121,35 @@ int fn_006bd280(void **connection, int *failed, char *key, char *value)
 	int i = 0;
 	int ch;
 	do {
+		if (i == 512) {
+			*failed = 1;
+			return 0;
+		}
 		ch = fgetc(file);
-		if (ch == EOF || ch == '\n')
-			goto bad;
+		if (ch == EOF || ch == '\n') {
+			*failed = 1;
+			return 0;
+		}
 		key[i++] = (char)ch;
-		if (ch == '=')
-			goto found;
-	} while (i != 512);
-	*failed = 1;
-	return 0;
-found:
+	} while (ch != '=');
 	key[--i] = 0;
-	if (i) {
-		i = 0;
-		do {
-			ch = fgetc(file);
-			if (ch == EOF)
-				ch = '\n';
-			value[i++] = (char)ch;
-			if (ch != '\n' && i == 512) {
-				*failed = 1;
-				return 0;
-			}
-		} while (ch != '\n');
-		value[i - 1] = 0;
-		*failed = 0;
+	if (!i) {
+		*failed = 1;
 		return 0;
 	}
-bad:
-	*failed = 1;
+	i = 0;
+	do {
+		if (i == 512) {
+			*failed = 1;
+			return 0;
+		}
+		ch = fgetc(file);
+		if (ch == EOF)
+			ch = '\n';
+		value[i++] = (char)ch;
+	} while (ch != '\n');
+	value[i - 1] = 0;
+	*failed = 0;
 	return 0;
 }
 
