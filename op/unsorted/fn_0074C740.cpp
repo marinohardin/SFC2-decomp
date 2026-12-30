@@ -3,8 +3,25 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x0074c758 calls the string's assign (0x00403b49)
 #include <locale.h>
 #include <locale>
+#include <string>
+
+// HYPOTHESIS: no caller or class name is known; the function returns a copy of a string at +0x30.
+class fn_0074c758_Owner
+{
+public:
+	std::string fn_0074c758() const;
+	char m0[0x30];
+	std::string m30;
+};
+
+// FUNCTION: STARFLEETOP 0x0074c758
+std::string fn_0074c758_Owner::fn_0074c758() const
+{
+	return m30;
+}
 
 // FUNCTION: STARFLEETOP 0x0074cc58
 std::_Locinfo::_Locinfo( const char* name )
