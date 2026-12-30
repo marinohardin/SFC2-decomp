@@ -551,29 +551,36 @@ public:
 	bool	m_48;
 };
 
-// HYPOTHESIS: 78.67%. The original places the shared `return true` between the leader tests and
-// the search; here the compiler puts it at the end and merges the two tests of +0x48 differently.
+// HYPOTHESIS: 82.04%, same size. The original places the shared `return true` between the leader
+// tests and the search, here it follows the search; and the original clears bl once, before the
+// ID is compared with the leader's, where the rebuild clears it in each of the two branches.
 // FUNCTION: STARFLEETOP 0x005253e8
 bool tObject_00525081::fn_005253e8(int aID, bool param_2)
 {
 	fn_005253e8_owner * self = (fn_005253e8_owner *)this;
-	if (fn_00525228(aID) && self->m_24 != -1) {
-		if ((aID == self->m_24 && !self->m_48) ||
-			(aID != self->m_24 && !self->m_48 && fn_005251e5(aID) != 3)) {
+	if (!fn_00525228(aID)) {
+		return true;
+	}
+	if (self->m_24 == -1) {
+		return true;
+	}
+	if (aID == self->m_24) {
+		if (!self->m_48) {
 			return true;
 		}
-		for (fn_005253e8_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
-			if (p->m_8 == aID && (p->m_20 || p->m_21)) {
-				if (param_2) {
-					p->m_20 = false;
-					p->m_21 = false;
-				}
-				return true;
-			}
-		}
-		return false;
+	} else if (!self->m_48 && fn_005251e5(aID) != 3) {
+		return true;
 	}
-	return true;
+	for (fn_005253e8_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
+		if (p->m_8 == aID && (p->m_20 || p->m_21)) {
+			if (param_2) {
+				p->m_20 = false;
+				p->m_21 = false;
+			}
+			return true;
+		}
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00525458
@@ -639,12 +646,14 @@ void tObject_004274f4::fn_005254c2(int param_1)
 
 #include "unsorted/c_00511881_Field10.h"
 
-// HYPOTHESIS: 98%: the original keeps the field at +0x5c in edx; the rebuild reuses ecx.
+// The most IDs the list at +0x54 may hold less its size, or 0 when it holds more.
 // FUNCTION: STARFLEETOP 0x0052558c
 unsigned short c_00511881_Field10::fn_0052558c()
 {
-	if (field_0x5c <= field_0x60)
-		return field_0x60 - field_0x5c;
+	fn_005254c2_owner * self = (fn_005254c2_owner *)this;
+	int count = self->m_54.size();
+	if (count <= self->m_60)
+		return self->m_60 - count;
 	return 0;
 }
 

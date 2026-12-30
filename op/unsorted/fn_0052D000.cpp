@@ -138,6 +138,197 @@ tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
 	return tString(text.mCharStr(0));
 }
 
+#include <sstream>
+#include "Source/entity/entity_physical.h"
+#include "unsorted/fn_00426988_Class.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_0052db55_owner.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tObject_0090be60.h"
+#define TOBJECT_0092DEB4_VFUNCTION81_ONE_ARGUMENT 1	// see tObject_0092deb4.h
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
+#include "unsorted/tOfficerSystem.h"
+
+extern tEntityMgr g_008e1060;
+extern int g_0085a788[75];	// the names of the tags; 0x0052b083 fills the map at +0x10 from it
+tMatchedMission *fn_005edc3b();
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+template<> std::string std::stringstream::str() const;
+tString __stdcall fn_0052cf9c(int aRace);
+
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter; this object is the local the original builds in place.
+class fn_0052d40e_mission
+{
+public:
+	fn_0052d40e_mission(tMatchedMission *aMission)
+	{
+		reinterpret_cast<fn_00427145_Owner *>(aMission)->fn_00427145(reinterpret_cast<fn_00427145_Owner *>(this));
+	}
+	~fn_0052d40e_mission()
+	{
+		mGet().tMatchedMission::~tMatchedMission();
+	}
+	tMatchedMission &mGet()
+	{
+		return *reinterpret_cast<tMatchedMission *>(this);
+	}
+
+	int32u		m_00[sizeof(tMatchedMission) / 4];
+};
+
+// MATCH-ONLY: the four race texts are claimed as free functions; the original calls them on this object.
+typedef tString (__stdcall *fn_0052d40e_plain)(int);
+typedef tString (tObject_0096ed60::*fn_0052d40e_member)(int);
+inline fn_0052d40e_member fn_0052d40e_asMember(fn_0052d40e_plain aFunction)
+{
+	union
+	{
+		fn_0052d40e_plain plain;
+		fn_0052d40e_member member;
+	} text;
+	text.plain = aFunction;
+	return text.member;
+}
+#define fn_0052d40e_text(name, race) (this->*fn_0052d40e_asMember(name))(race)
+
+// The text a tag stands for, or the tag itself when it is not in the table. The map at +0x10 gives the
+// tag's place in the table: the player's name, rank and race, the ship, its officers, the mission's
+// position and date, and from 12 to 71 three texts for the race of each of twenty teams.
+// HYPOTHESIS: slot 5 of the object at 0x0092deb4 returns a tString here, as the assignment called shows;
+// tObject_0092deb4.h has it as a const char *, as another caller uses it.
+// FUNCTION: STARFLEETOP 0x0052d40e
+tString tObject_0096ed60::fn_0052d40e(const tString &aTag)
+{
+	tString text(aTag);
+	bool known = false;
+	int i;
+	for (i = 0; i < 75; i++)
+	{
+		if (strcmp(text.mCharStr(0), ((char **)g_0085a788)[i]) == 0)
+		{
+			known = true;
+			break;
+		}
+	}
+	if (!known)
+		return aTag;
+
+	tMatchedMission *current = fn_005edc3b();
+	if (!current)
+		return text;
+
+	fn_0052d40e_mission mission(current);
+	int kind = *((fn_0052db55_owner *)((char *)this + 0x10))->fn_0052db55(&g_0085a788[i]);
+	switch (kind)
+	{
+	case 0:
+		text = *(const tString *)gObject_0092deb4->vfunction5();
+		break;
+	case 1:
+		text = ((fn_0052d3a3_owner *)this)->fn_0052d1c2(gObject_0092deb4->vfunction90(), gObject_0092deb4->vfunction39());
+		break;
+	case 2:
+		text = fn_0052d40e_text(fn_0052cf9c, gObject_0092deb4->vfunction39());
+		break;
+	case 3:
+		text = fn_0052d40e_text(fn_0052d0f5, gObject_0092deb4->vfunction39());
+		break;
+	case 4:
+		{
+			tEntity *ship = g_008e1060.mGetPlayersControledEntity();
+			if (ship)
+				text = ((tPhysicalEntity *)ship)->vfunction42();
+		}
+		break;
+	case 5:
+		text = fn_0052d40e_text(fn_0052d203, gObject_0092deb4->vfunction81(0));
+		break;
+	case 6:
+	case 7:
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+		{
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+			if (ship && ship->field_0xad4)
+			{
+				tOfficerSystem *officer = 0;
+				if (kind == 7)
+					officer = (tOfficerSystem *)ship->field_0xad4->vfunction77();
+				if (kind == 6)
+					officer = (tOfficerSystem *)ship->field_0xad4->vfunction79();
+				if (kind == 11)
+					officer = (tOfficerSystem *)ship->field_0xad4->vfunction78();
+				if (kind == 10)
+					officer = (tOfficerSystem *)ship->field_0xad4->vfunction80();
+				if (kind == 9)
+					officer = (tOfficerSystem *)ship->field_0xad4->vfunction81();
+				if (kind == 8)
+					officer = (tOfficerSystem *)ship->field_0xad4->vfunction83();
+				if (officer)
+					text = *officer->vfunction106();
+			}
+		}
+		break;
+	case 72:
+	case 73:
+		{
+			std::stringstream stream;
+			stream << "System " << mission.mGet().field_60.fn_0055f269() << "x." << mission.mGet().field_60.fn_005e8f21() << "y";
+			std::string position = stream.str();
+			text = position.c_str();
+		}
+		break;
+	case 74:
+		{
+			std::stringstream stream;
+			fn_00404e8a(stream, mission.mGet().field_30.fn_005c7eb6());
+			std::string date = stream.str();
+			text = date.c_str();
+		}
+		break;
+	}
+
+	if (kind >= 12 && kind <= 71)
+	{
+		int team = (kind - 12) / 3;
+		int form = kind % 3;
+		bool found = false;
+		for (std::vector<tPlayingTeamInfo>::iterator it = mission.mGet().field_9c.begin(); it != mission.mGet().field_9c.end(); ++it)
+		{
+			if (it->field_0x28 == team)
+			{
+				found = true;
+				if (form == 0)
+					text = fn_0052d40e_text(fn_0052cf9c, it->field_0x1c);
+				else if (form == 1)
+					text = fn_0052d40e_text(fn_0052d0f5, it->field_0x1c);
+				else if (form == 2)
+					text = fn_0052d40e_text(fn_0052d224, it->field_0x1c);
+			}
+		}
+		if (!found)
+		{
+			fn_00426988_Class *side = (fn_00426988_Class *)gObject_0090be60->fn_00426f1a(team);
+			if (side)
+			{
+				int race = side->me0;
+				if (form == 0)
+					text = fn_0052d40e_text(fn_0052cf9c, race);
+				else if (form == 1)
+					text = fn_0052d40e_text(fn_0052d0f5, race);
+				else if (form == 2)
+					text = fn_0052d40e_text(fn_0052d224, race);
+			}
+		}
+	}
+	return text;
+}
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0096f0d4;

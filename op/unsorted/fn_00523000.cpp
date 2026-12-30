@@ -540,8 +540,8 @@ tObject_005237d1::tObject_005237d1()
 
 // HYPOTHESIS: 88.65%; only the first loop differs. The original keeps its index in eax and stores
 // through [esi+eax*4]; here the compiler walks a pointer over m_00 and counts down from 4.
-// Tried with the same result: an enum index, m_150 as [4][6], the inner loop or the m_00 element behind
-// an inline function. A pointer walking all of m_150 is worse (88.60%): it uses up edi.
+// Tried, still a pointer: an enum index (with operator++ too), m_150 as [4][6], goto and do loops, the
+// loops or the element inline, a volatile or class m_00. Walking all of m_150 (88.60%) uses up edi.
 // FUNCTION: STARFLEETOP 0x005237dc
 tObject_005237dc::tObject_005237dc(int aShipID)
 	: m_d8(false)
