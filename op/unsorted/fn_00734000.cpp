@@ -430,9 +430,6 @@ static inline unsigned long RegionSpan(char *base)
 
 // HYPOTHESIS: a set low bit stores the size directly instead of a
 // descriptor. Extend the last reservation or link a new one at the end.
-// HYPOTHESIS: not exact: only the head of the loop differs, 0x00734ac2 to 0x00734ade and the size
-// after it. The original tests the start once and keeps the branches for a given start and for no
-// previous entry behind the loop's last jump; this source tests it twice, with those branches in line.
 // FUNCTION: STARFLEETOP 0x00734a20
 char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, unsigned long flags)
 {
@@ -462,12 +459,9 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 	char *region;
 	for (;;)
 	{
-		char *address = start;
-		if (!address)
-			address = previous ? *(char **)previous + RegionSpan(*(char **)previous) : 0;
-		size = need;
-		if (!start && need <= g_0088e7d4)
-			size = g_0088e7d4;
+		char *address = start ? start
+			: previous ? *(char **)previous + RegionSpan(*(char **)previous) : 0;
+		size = start ? need : need > g_0088e7d4 ? need : g_0088e7d4;
 		region = fn_007323b0(pool, address, need, &size, flags);
 		if (region)
 			break;
