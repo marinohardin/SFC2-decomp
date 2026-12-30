@@ -32,6 +32,85 @@ void fn_00738070()
 	}
 }
 
+extern int g_00c7fea4;
+extern char g_007bbec8[];
+extern char g_007bbeca[];
+extern char g_0088eb40[];
+extern char g_0088eb50[];
+extern char g_0088f170[];
+void fn_0073e085(unsigned int control);
+void fn_0073e09c();
+extern "C" void _math_exit();
+extern "C" void _startOneArgErrorHandling();
+
+// The runtime library's own assembly: the square root of st0.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073808d
+void fn_0073808d()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		mov eax, dword ptr [esp + 0Ch]
+		je special
+		cmp word ptr [esp], 27Fh
+		je masked
+		call fn_0073e085
+	masked:
+		test eax, 80000000h
+		jne negative
+		fsqrt
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 53h
+		_emit 60h
+		_emit 00h
+		_emit 00h
+		mov edx, 5
+		lea ecx, [g_0088eb40]
+		jmp _math_exit
+	negative:
+		test eax, 7FF00000h
+		jne invalid
+		test eax, 0FFFFFh
+		jne invalid
+		cmp dword ptr [esp + 8], 0
+		jne invalid
+		jmp leaving
+	other:
+		call fn_0073e09c
+		jmp failed
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		and eax, 80000000h
+		je leaving
+	invalid:
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0F6h
+		_emit 5Fh
+		_emit 00h
+		_emit 00h
+		mov edx, 5
+		lea ecx, [g_0088eb40]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0073812a
 extern "C" int __cdecl fprintf(FILE* stream, const char* format, ...)
 {
@@ -81,6 +160,74 @@ void fn_007381b0()
 		call fn_0073e0f8
 		call fn_007381cd
 		add esp, 8
+		ret
+	}
+}
+
+// The runtime library's own assembly: the cosine of st0, reduced first when it is out of range.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, as in 0x0073808d.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007381cd
+void fn_007381cd()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		cmp word ptr [esp], 27Fh
+		je masked
+		fldcw word ptr [g_007bbec8]
+	masked:
+		fcos
+		fstsw ax
+		sahf
+		jp reduce
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 17h
+		_emit 5Fh
+		_emit 00h
+		_emit 00h
+		mov edx, 12h
+		lea ecx, [g_0088eb50]
+		jmp _math_exit
+	reduce:
+		fld tbyte ptr [g_007bbeca]
+		fxch st(1)
+	again:
+		fprem1
+		fstsw ax
+		sahf
+		jp again
+		fstp st(1)
+		fcos
+		jmp leaving
+	other:
+		call fn_0073e09c
+		jmp failed
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0C2h
+		_emit 5Eh
+		_emit 00h
+		_emit 00h
+		mov edx, 12h
+		lea ecx, [g_0088eb50]
+		call _startOneArgErrorHandling
+		pop edx
 		ret
 	}
 }
