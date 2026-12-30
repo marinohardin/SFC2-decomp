@@ -38,6 +38,38 @@ void fn_00754092()
 	g_00c807e4 = 0;
 }
 
+// Defined below; declared before its first use.
+template<> inline void std::string::resize(size_type);
+
+// FUNCTION: STARFLEETOP 0x00754496
+template<> inline std::string std::collate<char>::do_transform(const char* first, const char* last) const
+{
+	std::string result;
+	size_t size = last - first;
+	for (size_t count = size; ; count = size - result.size())
+	{
+		result.append(count, '\0');
+		size = std::_Strxfrm(result.begin(), result.end(), first, last, &_Coll);
+		if (result.size() >= size)
+			break;
+	}
+	result.resize(size);
+	return (result);
+}
+
+// MATCH-ONLY: emit only do_transform at 0x00754496. Instantiating the whole class would also emit
+// its constructors.
+struct fn_emit_00754496 : std::collate<char>
+{
+	std::string emit(const char* first, const char* last) const;
+};
+
+std::string fn_emit_00754496::emit(const char* first, const char* last) const
+{
+	typedef std::collate<char> tFacet;
+	return this->tFacet::do_transform(first, last);
+}
+
 // FUNCTION: STARFLEETOP 0x00754586
 template<> inline std::string std::messages<char>::do_get(catalog, int,
 	int message, const std::string& fallback) const
