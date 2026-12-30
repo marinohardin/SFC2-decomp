@@ -110,6 +110,7 @@ invalid:
 	goto invalid;
 }
 
+// MATCH-ONLY: the cast widens the result to int, as the original's zero extension does.
 // FUNCTION: STARFLEETOP 0x00756f8d
 wint_t __cdecl btowc( int c )
 {
@@ -118,7 +119,7 @@ wint_t __cdecl btowc( int c )
 	char byte = (char)c;
 	mbstate_t state = 0;
 	wchar_t result;
-	return _Mbrtowc( &result, &byte, 1, &state, 0 ) < 0 ? WEOF : result;
+	return _Mbrtowc( &result, &byte, 1, &state, 0 ) < 0 ? WEOF : (int)result;
 }
 
 // FUNCTION: STARFLEETOP 0x00756fce

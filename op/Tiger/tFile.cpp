@@ -99,8 +99,10 @@ void tFile::mInit( void )
 }
 
 // The SDK library names the function at this address ??0tFile@@QAE@XZ.
+// MATCH-ONLY: inline, as tBufFile's constructor (0x00758390) expands it twice;
+// fn_emit_00757630 makes this unit emit the copy.
 // FUNCTION: STARFLEETOP 0x00757630
-tFile::tFile()
+inline tFile::tFile()
 {
 }
 
@@ -531,6 +533,14 @@ tBufFile::tBufFile( unsigned long size )
 	fBuffer = malloc( size );
 	fSize = size;
 }
+
+// MATCH-ONLY: never called; it calls the constructor out of line, so VC6 emits 0x00757630.
+#pragma inline_depth( 0 )
+tFile* fn_emit_00757630()
+{
+	return new tFile;
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00758400
 // FUNCTION: STARFLEETOP 0x00758420
