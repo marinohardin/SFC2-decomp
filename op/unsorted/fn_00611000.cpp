@@ -247,6 +247,40 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 	return 0;
 }
 
+extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
+extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+
+// Starts COM and reads the network settings; on a failure it closes DirectPlay and returns 30.
+// HYPOTHESIS: the caught type is a guess from the call through slot 1. 0x006183a0 is called here as
+// a member (ecx holds this), but its definition is a free function; the two are to be merged.
+// FUNCTION: STARFLEETOP 0x00611770
+int fn_0060f950_Object::fn_00611770()
+{
+	try
+	{
+		if ( CoInitialize( 0 ) < 0 )
+			throw fn_00619b50_Error( "CoInitialize failed", fn_00619a20_Context() );
+		field_138 = fn_006183a0( "Network", "MulticastServer" );
+		if ( fn_006183a0( "Network", "NetDbgFile" ) )
+			g_00c3b468.fn_0060f810( "dpnetdbg.txt" );
+		else
+			g_00c3b468.fn_0060f810( "" );
+		return 0;
+	}
+	catch ( exception& e )
+	{
+		fn_006123b0( e.what() );
+		( (fn_00616000_DirectPlayHolder*)this )->fn_006169a0();
+		return 30;
+	}
+	catch ( ... )
+	{
+		fn_006123b0( "Unhandled Exception!!!" );
+		( (fn_00616000_DirectPlayHolder*)this )->fn_006169a0();
+		throw;
+	}
+}
+
 // HYPOTHESIS: its class is not known; this is passed on to both callees.
 class fn_00611880_owner
 {
