@@ -149,3 +149,110 @@ int fn_00737f63(char* object, const int* offsets)
 	}
 	return offsets[0] + delta;
 }
+
+extern "C" void __cdecl _amsg_exit(int code);
+
+// The pure virtual call handler that unfilled vftable slots hold.
+// MATCH-ONLY: the library declares an int result, but the body returns none.
+#pragma warning(disable : 4716)
+// FUNCTION: STARFLEETOP 0x00737f86
+extern "C" int __cdecl _purecall()
+{
+	_amsg_exit(0x19);
+}
+
+// The runtime library's own assembly: it stores st0 on the stack and calls two helpers.
+void fn_0073e0f8();
+void fn_00737fad();
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00737f90
+void fn_00737f90()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_00737fad
+		add esp, 8
+		ret
+	}
+}
+
+extern int g_00c7fea4;
+extern char g_007bbec8[];
+extern char g_007bbeca[];
+extern char g_0088eb30[];
+extern char g_0088f170[];
+void fn_0073e09c();
+extern "C" void _math_exit();
+extern "C" void _startOneArgErrorHandling();
+
+// The runtime library's own assembly: the sine of st0, reduced first when it is out of range.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00737fad
+void fn_00737fad()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		cmp word ptr [esp], 27Fh
+		je masked
+		fldcw word ptr [g_007bbec8]
+	masked:
+		fsin
+		fstsw ax
+		sahf
+		jp reduce
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 37h
+		_emit 61h
+		_emit 00h
+		_emit 00h
+		mov edx, 1Eh
+		lea ecx, [g_0088eb30]
+		jmp _math_exit
+	reduce:
+		fld tbyte ptr [g_007bbeca]
+		fxch st(1)
+	again:
+		fprem1
+		fstsw ax
+		sahf
+		jp again
+		fstp st(1)
+		fsin
+		jmp leaving
+	other:
+		call fn_0073e09c
+		jmp failed
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0E2h
+		_emit 60h
+		_emit 00h
+		_emit 00h
+		mov edx, 1Eh
+		lea ecx, [g_0088eb30]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}

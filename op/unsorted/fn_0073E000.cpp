@@ -10,6 +10,229 @@ int fn_00746a39(int fd);
 extern int g_00c7fee0;
 extern char* g_00c7ffc0[2];
 
+// The runtime library's own assembly: helpers of the x87 math routines.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e059
+void fn_0073e059()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 90h], 1
+		or cl, cl
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e063
+void fn_0073e063()
+{
+	__asm
+	{
+		or cl, cl
+		je done
+		fchs
+	done:
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e070
+void fn_0073e070()
+{
+	__asm
+	{
+		fld st(0)
+		frndint
+		fsubr st(1), st(0)
+		fxch st(1)
+		fchs
+		f2xm1
+		fld1
+		faddp st(1), st(0)
+		fscale
+		fstp st(1)
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e085
+void fn_0073e085( unsigned int control )
+{
+	__asm
+	{
+		mov edx, dword ptr [esp + 4]
+		and edx, 300h
+		or edx, 7fh
+		mov word ptr [esp + 6], dx
+		fldcw word ptr [esp + 6]
+		ret
+	}
+}
+
+extern double g_007bbec0;
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e09c
+void fn_0073e09c()
+{
+	__asm
+	{
+		test eax, 80000h
+		je quiet
+		mov eax, 7
+		ret
+	quiet:
+		fadd qword ptr [g_007bbec0]
+		mov eax, 1
+		ret
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e0f8
+void fn_0073e0f8()
+{
+	__asm
+	{
+		mov eax, dword ptr [esp + 8]
+		and eax, 7ff00000h
+		cmp eax, 7ff00000h
+		je special
+		ret
+	special:
+		mov eax, dword ptr [esp + 8]
+		ret
+	}
+}
+
+// MATCH-ONLY: the last two bytes are a short jump to 0x0073e16d, inside 0x0073e159.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e145
+void fn_0073e145()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		mov eax, dword ptr [esp + 4]
+		add esp, 8
+		and eax, 7ff00000h
+		_emit 0EBh
+		_emit 14h
+	}
+}
+
+extern "C" void _startOneArgErrorHandling();
+void fn_0073e200();
+extern double g_007bbed4;
+extern double g_007bbedc;
+extern double g_007bbee4;
+extern double g_007bbeec;
+extern double g_007bbef4;
+extern double g_007bbefc;
+
+// Checks the result of a math routine in st0 for underflow, overflow and precision loss, then
+// restores the control word the routine saved on the stack.
+// MATCH-ONLY: the emitted bytes are "and ax, 20h" with an 8-bit constant; the inline assembler
+// picks the form with a 16-bit one.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e159
+void fn_0073e159()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		mov eax, dword ptr [esp + 4]
+		add esp, 8
+		and eax, 7ff00000h
+		je tiny
+		cmp eax, 7ff00000h
+		je large
+		mov ax, word ptr [esp]
+		cmp ax, 27fh
+		je leaving
+		_emit 66h
+		_emit 83h
+		_emit 0E0h
+		_emit 20h
+		jne restore
+		fstsw ax
+		_emit 66h
+		_emit 83h
+		_emit 0E0h
+		_emit 20h
+		je restore
+		mov eax, 8
+	failed:
+		cmp edx, 1dh
+		je twoArguments
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	twoArguments:
+		call fn_0073e200
+		pop edx
+		ret
+	restore:
+		fldcw word ptr [esp]
+	leaving:
+		pop edx
+		ret
+	tiny:
+		fld qword ptr [g_007bbeec]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bbedc]
+		fstsw ax
+		sahf
+		mov eax, 4
+		jae failed
+		fmul qword ptr [g_007bbefc]
+		jmp failed
+	large:
+		fld qword ptr [g_007bbee4]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bbed4]
+		fstsw ax
+		sahf
+		mov eax, 3
+		jbe failed
+		fmul qword ptr [g_007bbef4]
+		jmp failed
+	}
+}
+
+// MATCH-ONLY: the last two bytes are a short jump to 0x0073e220, inside 0x0073e217.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e200
+void fn_0073e200()
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		add esp, -20h
+		mov dword ptr [ebp - 20h], eax
+		mov eax, dword ptr [ebp + 18h]
+		mov dword ptr [ebp - 10h], eax
+		mov eax, dword ptr [ebp + 1ch]
+		mov dword ptr [ebp - 0ch], eax
+		_emit 0EBh
+		_emit 09h
+	}
+}
+
 // HYPOTHESIS: temporarily buffer terminal output on stdout and stderr.
 // 0x0073e2e0 removes the temporary buffer after the formatted write.
 // FUNCTION: STARFLEETOP 0x0073e253
@@ -476,6 +699,13 @@ char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int
 #include <stdarg.h>
 
 void fn_007364d0(char* dest, const char* source);
+
+// The initializer of the first locale category in the table at 0x0088f2b0: nothing to do.
+// FUNCTION: STARFLEETOP 0x0073ea74
+int fn_0073ea74()
+{
+	return 0;
+}
 
 // HYPOTHESIS: 0x0073e8a3 passes the number of source pointers to append.
 // FUNCTION: STARFLEETOP 0x0073ea77

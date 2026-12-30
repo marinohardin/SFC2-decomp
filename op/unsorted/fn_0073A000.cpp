@@ -15,6 +15,17 @@
 #include <string.h>
 #include <time.h>
 
+// The compiler's <typeinfo.h> declaration, repeated here so the manifest can see the class.
+class type_info
+{
+public:
+	virtual ~type_info();
+	const char* name() const;
+private:
+	void* _m_data;
+	char _m_d_name[1];
+};
+
 long fn_0073aaa1( tm* value, int local );
 
 void fn_00736d7c();
@@ -120,6 +131,143 @@ extern long g_0088f5ec;
 void fn_00740d64();
 tm* fn_0073ad48( const long* value );
 
+char* fn_00741418( char* output, const char* name, int length,
+	void* (__cdecl *allocate)( size_t ), void (__cdecl *release)( void* ), unsigned short flags );
+
+// FUNCTION: STARFLEETOP 0x0073a032
+const char* type_info::name() const
+{
+	if ( !_m_data )
+	{
+		char* text = fn_00741418( 0, &_m_d_name[1], 0, malloc, ::operator delete, 0x2800 );
+		for ( size_t last = strlen( text ) - 1; text[last] == ' '; --last )
+			text[last] = 0;
+		fn_0073b130( 27 );
+		fn_007364c0( (char*)( ((type_info*)this)->_m_data = malloc( strlen( text ) + 1 ) ), text );
+		::operator delete( text );
+		fn_0073b191( 27 );
+	}
+	return (const char*)_m_data;
+}
+
+// The runtime library's own assembly. The log10 entry runs on into fn_0073a18d.
+void fn_0073e0f8();
+void fn_0073a18d();
+extern "C" void _fload_withFB();
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a170
+void fn_0073a170()
+{
+	__asm
+	{
+		sub esp, 8
+		fst qword ptr [esp]
+		call fn_0073e0f8
+		call fn_0073a18d
+		add esp, 8
+		ret
+	}
+}
+
+extern "C" {
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a184
+double __cdecl log10(double)
+{
+	__asm
+	{
+		lea edx, [esp + 4]
+		call _fload_withFB
+	}
+}
+}
+
+extern int g_00c7fea4;
+extern char g_007bbec8[];
+extern char g_0088ebb0[];
+extern char g_0088f170[];
+extern char g_0088f51a[];
+void fn_0073e09c();
+extern "C" void _math_exit();
+extern "C" void _startOneArgErrorHandling();
+
+// The runtime library's own assembly: the base 10 logarithm of st0.
+// MATCH-ONLY: the emitted bytes are a jne to 0x0073e10e, inside the runtime's math exit code.
+// HYPOTHESIS: the function ends with the ret at 0x0073a23b. The 13 bytes scored after it are four
+// of padding and the first nine of __allshr at 0x0073a240, which are left out.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a18d
+void fn_0073a18d()
+{
+	__asm
+	{
+		push edx
+		fstcw word ptr [esp]
+		je special
+		mov eax, dword ptr [esp + 0Ch]
+		cmp word ptr [esp], 27Fh
+		je masked
+		fldcw word ptr [g_007bbec8]
+	masked:
+		test eax, 7FF00000h
+		je tiny
+		test eax, 80000000h
+		jne invalid
+	compute:
+		fldlg2
+		fxch st(1)
+		fyl2x
+	leaving:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 47h
+		_emit 3Fh
+		_emit 00h
+		_emit 00h
+		lea ecx, [g_0088ebb0]
+		mov edx, 1Bh
+		jmp _math_exit
+	special:
+		test eax, 0FFFFFh
+		jne other
+		cmp dword ptr [esp + 8], 0
+		jne other
+		and eax, 80000000h
+		je leaving
+	invalid:
+		fstp st(0)
+		fld tbyte ptr [g_0088f170]
+		mov eax, 1
+		jmp failed
+	other:
+		call fn_0073e09c
+		jmp failed
+	tiny:
+		test eax, 0FFFFFh
+		jne compute
+		cmp dword ptr [esp + 8], 0
+		jne compute
+		fstp st(0)
+		fld tbyte ptr [g_0088f51a]
+		mov eax, 2
+	failed:
+		cmp dword ptr [g_00c7fea4], 0
+		_emit 0Fh
+		_emit 85h
+		_emit 0E4h
+		_emit 3Eh
+		_emit 00h
+		_emit 00h
+		lea ecx, [g_0088ebb0]
+		mov edx, 1Bh
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0073a261
 int fn_0073a261( const char* name, int mode )
 {
@@ -139,6 +287,8 @@ failed:
 	return 0;
 }
 
+// HYPOTHESIS: not exact because the analysis counts the __except handler (from 0x0073a39d) apart
+// and so ends the function at the filter's return; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x0073a2a0
 void fn_0073a2a0()
 {
@@ -380,24 +530,35 @@ unsigned long fn_0073a7ea( void (__cdecl *entry)( void* ), unsigned int stackSiz
 {
 	unsigned long error = 0;
 	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
-	if ( data )
+	HANDLE thread;
+	if ( !data )
+		goto failed;
+	fn_0073c010( data );
+	data->field_48 = entry;
+	data->field_4c = arg;
+	data->field_04 = thread = CreateThread( 0, stackSize, fn_0073a861, data,
+		CREATE_SUSPENDED, &data->field_00 );
+	if ( !thread )
 	{
-		fn_0073c010( data );
-		data->field_48 = entry;
-		data->field_4c = arg;
-		HANDLE thread = CreateThread( 0, stackSize, fn_0073a861, data,
-			CREATE_SUSPENDED, &data->field_00 );
-		data->field_04 = thread;
-		if ( thread && ResumeThread( thread ) != (DWORD)-1 )
-			return (unsigned long)thread;
 		error = GetLastError();
+		goto failed;
 	}
+	if ( ResumeThread( thread ) == (DWORD)-1 )
+	{
+		error = GetLastError();
+		goto failed;
+	}
+	return (unsigned long)thread;
+
+failed:
 	::operator delete( data );
 	if ( error )
 		fn_007376e6( error );
 	return (unsigned long)-1;
 }
 
+// HYPOTHESIS: not exact because the analysis counts the __except filter and handler (from
+// 0x0073a8d5) apart and so ends the function there; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x0073a861
 DWORD __stdcall fn_0073a861( void* parameter )
 {
@@ -406,15 +567,14 @@ DWORD __stdcall fn_0073a861( void* parameter )
 	if ( g_0088e904 )
 		g_0088e904();
 
-	unsigned long code;
 	__try
 	{
 		((fn_0073c023_Data*)parameter)->field_48( ((fn_0073c023_Data*)parameter)->field_4c );
 		fn_0073a8f4();
 	}
-	__except ( ( code = GetExceptionCode(), fn_00745616( code, GetExceptionInformation() ) ) )
+	__except ( fn_00745616( GetExceptionCode(), GetExceptionInformation() ) )
 	{
-		fn_0073b683( code );
+		fn_0073b683( GetExceptionCode() );
 	}
 	return 0;
 }
@@ -484,6 +644,8 @@ long fn_0073aa93( tm* value )
 	return fn_0073aaa1( value, 1 );
 }
 
+// Only the operand order of the first `part` sum differs (lea esi, [eax+ecx]).
+// Tried: both operand orders, tm_mday in a local, a separate variable for the days.
 // FUNCTION: STARFLEETOP 0x0073aaa1
 long fn_0073aaa1( tm* value, int local )
 {
@@ -503,15 +665,15 @@ long fn_0073aaa1( tm* value, int local )
 			return -1;
 	}
 
-	long days = g_0088f7ec[value->tm_mon];
+	long before = g_0088f7ec[value->tm_mon];
 	if ( !( year & 3 ) && value->tm_mon > 1 )
-		++days;
-	days = ( year - 70 ) * 365L + ( ( year - 1 ) >> 2 ) - 17 + days;
-	long part = value->tm_mday + days;
-	if ( days >= 0 ? value->tm_mday >= 0 && part < 0 : value->tm_mday < 0 && part >= 0 )
+		++before;
+	long total = ( year - 70 ) * 365L + ( ( year - 1 ) >> 2 ) - 17 + before;
+	long part = total + value->tm_mday;
+	if ( total >= 0 ? value->tm_mday >= 0 && part < 0 : value->tm_mday < 0 && part >= 0 )
 		return -1;
 
-	long total = part * 24;
+	total = part * 24;
 	if ( part ? total / part != 24 : 0 )
 		return -1;
 	part = total + value->tm_hour;
@@ -649,6 +811,8 @@ unsigned long __cdecl _beginthreadex( void* security, unsigned int stackSize,
 	return 0;
 }
 
+// HYPOTHESIS: not exact because the analysis counts the __except filter and handler (from
+// 0x0073af3a) apart and so ends the function there; every instruction before that agrees.
 // FUNCTION: STARFLEETOP 0x0073aebd
 DWORD __stdcall fn_0073aebd( void* parameter )
 {
