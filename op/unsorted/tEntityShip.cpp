@@ -1356,17 +1356,17 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	float factor = vfunction55();
 	if (factor == 0.0f)
 		factor = 1.0f;
-	float maxSpeed = (double)fn_inline_8a0() * (field_a8c * 100 + 1);
+	float maxSpeed = fn_inline_a8c(field_8a0);
 	float speed = field_8a4;
 	tHelmOfficerSystem *helm = field_ad4->vfunction79();
 	float step;
 	if (helm)
 	{
 		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
-		step = (double)(rate * param_2) * (field_a8c * 100 + 1) * 10.0;
+		step = fn_inline_a8c(rate * param_2) * 10.0;
 	}
 	else
-		step = (double)(field_8b4 * param_2) * (field_a8c * 100 + 1) * 10.0;
+		step = fn_inline_a8c(field_8b4 * param_2) * 10.0;
 
 	bool stopping = false;
 	if (helm && !field_a8c)
@@ -1388,19 +1388,19 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 		field_a88 = -1.0f;
 	}
 
-	float wanted = (double)fn_inline_8b8() * (field_a8c * 100 + 1) * factor;
+	float wanted = fn_inline_a8c(field_8b8) * factor;
 	if (speed < maxSpeed && wanted > 0.0f && !stopping)
 	{
 		if (speed + 50.0f < maxSpeed)
 		{
 			if (factor > 1.0f)
 			{
-				step = (float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f * step;
+				step = (float)(double)((float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f) * step;
 				if (speed + 100.0f < maxSpeed)
-					step = (float)(double)((maxSpeed - speed + 100.0f) / 10.0f) / 13.0f * step;
+					step = (float)(double)((float)(double)((maxSpeed - speed + 100.0f) / 10.0f) / 13.0f) * step;
 			}
 			else
-				step = (float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f * step;
+				step = (float)(double)((float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f) * step;
 		}
 		speed += step;
 		if (speed > maxSpeed)
@@ -1426,26 +1426,20 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	push.y *= param_2;
 	push.z *= param_2;
 	tPoint3 spin = field_8cc;
-	spin.x *= param_2;
-	spin.y *= param_2;
-	spin.z *= param_2;
 	short oldPitch = field_0x92;
 	short oldHeading = (field_0x90 - field_92c) & kAngleMask;
 
 	float turn = turnRate * param_2 + field_a80;
-	short newHeading = (short)turn;
-	field_a80 = turn - newHeading;
-	newHeading += oldHeading;
+	short newHeading = oldHeading + (short)turn;
+	field_a80 = turn - (short)turn;
 
-	turn = spin.z + rollRate * param_2 + field_a84;
-	short newRoll = (short)turn;
-	field_a84 = turn - newRoll;
-	newRoll = (short)(field_0x94 + turn);
+	turn = (float)(double)(spin.z * param_2) + (float)(double)(rollRate * param_2) + field_a84;
+	field_a84 = turn - (short)turn;
+	short newRoll = (short)(field_0x94 + turn);
 
-	turn = spin.x + pitchRate * param_2 + field_a7c;
-	short newPitch = (short)turn;
-	field_a7c = turn - newPitch;
-	newPitch = (short)(oldPitch + turn);
+	turn = (float)(double)(spin.x * param_2) + (float)(double)(pitchRate * param_2) + field_a7c;
+	field_a7c = turn - (short)turn;
+	short newPitch = (short)(oldPitch + turn);
 
 	short pitch = newPitch & kAngleMask;
 	short heading = newHeading & kAngleMask;
