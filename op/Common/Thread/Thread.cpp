@@ -1,9 +1,9 @@
 // Common/Thread/Thread.cpp
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
 #include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's members are called, never emitted here
 #include <process.h>
 #include "Common/Thread/Thread.h"
-
 // The inlined basic_string::_Tidy of the second event's name lacks the toolchain's _FROZEN
 // test (the library difference noted at 0x00708820); the rest of 0x006fefd0 lines up.
 // FUNCTION: STARFLEETOP 0x006fefd0

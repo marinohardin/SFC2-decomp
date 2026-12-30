@@ -1,5 +1,5 @@
 #define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x0071d170 calls the <bool> assignment (0x005d8e25)
-#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's members are called, never emitted here
 #include "Switch/DataHandler.h"
 #include "Switch/Switch.h"
 #include "Common/Thread/ThreadPool.h"
