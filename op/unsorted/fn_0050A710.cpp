@@ -70,12 +70,14 @@ struct fn_0050ac31_Object
 };
 
 // Writes the surface to the next screenshot file as a bitmap, then deletes the surface.
-// HYPOTHESIS: not exact in the loop over the rows: the original keeps the line size in edi and the
-// counter and the height in memory, and loads the row's pointer into esi in each pass; here the
-// counter and the height take the registers, and the stack slots move with them. With the step of
-// bits, pad and y = 0 all written before lineSize and padSize, the line size stays in edi and the
-// counter and the height in memory as in the original, but padSize then keeps esi. The symbol table
-// lists the second handler (from 0x0050ab5c) as a function of its own, so the score leaves it out.
+// HYPOTHESIS: not exact by the order of two instructions at the end of the loop over the rows: the
+// original steps the row's pointer (sub esi) before the counter (inc), here the counter comes first.
+// With the pointer's step in both branches, and the counter's in the for, the instructions are all
+// in order but the stack slots move. One step of each after a plain if keeps the counter in esi.
+// A try block around the two mPut calls gives the original's order, registers and slots, but adds
+// the stores of its state: something in the original's loop may have that effect and leave no code.
+// The symbol table lists the second handler (from 0x0050ab5c) as a function of its own, so the
+// score leaves it out.
 // FUNCTION: STARFLEETOP 0x0050a745
 unsigned long __stdcall fn_0050a745(void* param)
 {
@@ -183,14 +185,22 @@ unsigned long __stdcall fn_0050a745(void* param)
 					fileHeader.fn_0050abac(&stream);
 					info.fn_0050ac31(&stream);
 
+					bits += (height - 1) * pitch;
 					unsigned long lineSize = pixelSize * width;
-					bits +=(height - 1) * pitch;
 					unsigned long padSize = rowSize - lineSize;
 					unsigned char pad[4] = { 0, 0, 0, 0 };
-					for (int y = 0; y < height; y++, bits -= pitch) {
+					int y = 0;
+					while (y < height) {
 						stream.mPut(bits, lineSize);
-						if (padSize != 0)
+						// MATCH-ONLY: the counter's step is in both branches; the compiler joins them,
+						// and only then keeps the row's pointer, not the counter, in a register.
+						if (padSize != 0) {
 							stream.mPut(pad, padSize);
+							y++;
+						} else {
+							y++;
+						}
+						bits -= pitch;
 					}
 
 					surface->mUnlock();
