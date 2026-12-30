@@ -76,9 +76,9 @@ address	size	symbol	source	modes	decorated
 0x00403dae	138	std::string::_Grow(size_type,bool)	unsorted/fn_00403000.cpp	vc6	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 0x00403e38	58	std::fpos<int>::fpos(std::streamoff)	unsorted/fn_00403000.cpp	vc6	??0?$fpos@H@std@@QAE@J@Z
 0x00403e72	104	std::istream::istream(std::streambuf*,bool)	unsorted/fn_00403000.cpp	vc6	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
-0x00403ff1	35	std::streambuf::sbumpc()	unsorted/fn_00403000.cpp	vc6	?fn_00403ff1@fn_00403ff1_Streambuf@@QAEHXZ
+0x00403ff1	35	std::streambuf::sbumpc()	unsorted/fn_00403000.cpp	vc6	?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
 0x00404014	16	fn_00404014_Counters::fn_00404014()	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404014@fn_00404014_Counters@@QAEHXZ
-0x00404034	16	std::streambuf::_Pninc()	unsorted/fn_00404000.cpp	vc6	?fn_00404034@fn_00404034_Counters@@QAEHXZ
+0x00404034	16	std::streambuf::_Pninc()	unsorted/fn_00404000.cpp	vc6	?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
 0x00404044	96	fn_00404044_Vector::fn_00404044(std::string*,std::string*)	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404044@fn_00404044_Vector@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV23@0@Z
 0x004040a4	122	fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf*)	unsorted/fn_00404000.cpp	vc6	??0fn_004040a4_Iostream@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x00404184	46	fn_00404184_LocaleT<T>::fn_00404184_LocaleT()	unsorted/fn_00404000.cpp	vc6	??0?$fn_00404184_LocaleT@D@@QAE@XZ
@@ -105,7 +105,7 @@ address	size	symbol	source	modes	decorated
 0x00404e23	43	fn_00404cb2_Ctype::fn_00404e23(char *,const char *)	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404e23@fn_00404cb2_Ctype@@QAEPADPADPBD@Z
 0x00404e4e	28	fn_00404cb2_Ctype::fn_00404e4e(unsigned char)	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404e4e@fn_00404cb2_Ctype@@QAEPAXE@Z
 0x00404e8a	68	fn_00404e8a(std::ostream&,const std::string&)	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404e8a@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
-0x00404ece	50	std::streambuf::sputc(char)	unsorted/fn_00404000.cpp	vc6	?fn_00404ece@fn_00404ece_Streambuf@@QAEHE@Z
+0x00404ece	50	std::streambuf::sputc(char)	unsorted/fn_00404000.cpp	vc6	?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z
 0x00404f00	278	fn_00404f00(std::istream&,std::string&)	unsorted/fn_00404000.cpp	partial	?fn_00404f00@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@std@@AAV12@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
 0x0040503b	35	fn_0040503b(const std::string&,char*)	unsorted/fn_00405000.cpp	vc6 guest	?fn_0040503b@@YADABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAD@Z
 0x0040505e	220	use_facet(const std::locale&,const std::num_get<char, fn_004055d4_Iter>*,bool)	unsorted/fn_00405000.cpp	vc6	?use_facet@std@@YAABV?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z
@@ -13952,7 +13952,7 @@ address	size	symbol	source	modes	decorated
 0x005f49d4	33	g_00c39900 (dynamic initializer)	unsorted/fn_005F49D4.cpp	vc6	
 0x005f49f5	12	g_00c39900 (atexit registration)	unsorted/fn_005F49D4.cpp	vc6	
 0x005f4ff2	28	tMetaClientSupplyDockPanel::`scalar deleting destructor'	unsorted/tMetaClientSupplyDockPanel.cpp	vc6	??_GtMetaClientSupplyDockPanel@@UAEPAXI@Z
-0x005f500e	327	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel()	unsorted/tMetaClientSupplyDockPanel.cpp	partial	
+0x005f500e	327	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel()	unsorted/tMetaClientSupplyDockPanel.cpp	partial	??1tMetaClientSupplyDockPanel@@UAE@XZ
 0x005f5155	205	tMetaClientSupplyDockPanel::fn_slot3()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_slot3@tMetaClientSupplyDockPanel@@UAE_NXZ
 0x005f5222	217	tMetaClientSupplyDockPanel::fn_slot4()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_slot4@tMetaClientSupplyDockPanel@@UAEXXZ
 0x005f52fb	27	fn_005f52fb()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ
@@ -16314,7 +16314,7 @@ address	size	symbol	source	modes	decorated
 0x0066ebd0	127	tAsynchSoundQueue::tAsynchSoundQueue()	Tiger/tsound_fileio.cpp	vc6	??0tAsynchSoundQueue@@QAE@XZ
 0x0066ec50	554	tAsynchSoundQueue::mReadNext()	Tiger/tsound_fileio.cpp	vc6 guest	?mReadNext@tAsynchSoundQueue@@QAEEXZ
 0x0066ee80	436	tAsynchSoundQueue::mReadNextInterrupt()	Tiger/tsound_fileio.cpp	vc6 guest	?mReadNextInterrupt@tAsynchSoundQueue@@QAEXXZ
-0x0066f040	151	AsynchSoundIOMain(void *)	Tiger/tsound_fileio.cpp	partial	
+0x0066f040	151	AsynchSoundIOMain(void *)	Tiger/tsound_fileio.cpp	partial	?AsynchSoundIOMain@@YAKPAX@Z
 0x0066f110	83	tAsynchSoundQueue::~tAsynchSoundQueue()	Tiger/tsound_fileio.cpp	vc6	??1tAsynchSoundQueue@@QAE@XZ
 0x0066f170	30	tSoundFileIO::`scalar deleting destructor'	Tiger/tsound_fileio.cpp	vc6	??_GtSoundFileIO@@UAEPAXI@Z
 0x0066f190	306	tSoundFileIO::~tSoundFileIO()	Tiger/tsound_fileio.cpp	vc6	??1tSoundFileIO@@UAE@XZ
@@ -18603,9 +18603,9 @@ address	size	symbol	source	modes	decorated
 0x006f6400	374	tHeartbeatTimer::TimePassedSinceStart()	Common/Timer/HeartbeatTimer.cpp	vc6 guest	?TimePassedSinceStart@tHeartbeatTimer@@UAEKXZ
 0x006f6580	66	tHeartbeatTimer::OnAutoRunHB(int32)	Common/Timer/HeartbeatTimer.cpp	vc6 guest	?OnAutoRunHB@tHeartbeatTimer@@SAXJ@Z
 0x006f65d0	316	tHeartbeatTimer::Heartbeat()	Common/Timer/HeartbeatTimer.cpp	vc6 guest	?Heartbeat@tHeartbeatTimer@@SAXXZ
-0x006f6730	7	tFunctionCallback<long>::~tFunctionCallback()	unsorted/fn_006F6000.cpp	vc6	??1?$tMemberCallback@VtSwitchDirectory@nSwitch@@J@@UAE@XZ
+0x006f6730	7	tFunctionCallback<long>::~tFunctionCallback()	unsorted/fn_006F6000.cpp	vc6	??1?$tFunctionCallback@J@@UAE@XZ
 0x006f6740	12	tFunctionCallback<long>::Callback(long)	unsorted/fn_006F6000.cpp	vc6	?Callback@?$tFunctionCallback@J@@UAEXJ@Z
-0x006f6750	30	tFunctionCallback<long>::`scalar deleting destructor'	unsorted/fn_006F6000.cpp	partial	??_G?$tMemberCallback@VtSwitchDirectory@nSwitch@@J@@UAEPAXI@Z
+0x006f6750	30	tFunctionCallback<long>::`scalar deleting destructor'	unsorted/fn_006F6000.cpp	partial	??_G?$tFunctionCallback@J@@UAEPAXI@Z
 0x006f67b0	10	g_00c7f855 (dynamic initializer)	unsorted/fn_006F6000.cpp	vc6	
 0x006f67c0	12	fn_006f67c0()	unsorted/fn_006F6000.cpp	vc6 guest	?fn_006f67c0@@YAXXZ
 0x006f67f0	10	g_00c7f854 (dynamic initializer)	unsorted/fn_006F6000.cpp	vc6	
@@ -18892,8 +18892,8 @@ address	size	symbol	source	modes	decorated
 0x00705d10	30	??_GtInvalidSwitchID@nSwitch@@UAEPAXI@Z	unsorted/nSwitch__tInvalidSwitchID.cpp	vc6	??_GtInvalidSwitchID@nSwitch@@UAEPAXI@Z
 0x00706070	99	std::vector<nDatabase::tDatabaseObject*>::vector(const std::vector<nDatabase::tDatabaseObject*>&)	unsorted/fn_00706000.cpp	vc6	??0?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@QAE@ABV01@@Z
 0x007061d0	174	fn_007061d0_tree::erase(iterator,iterator)	unsorted/fn_00706000.cpp	vc6	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z
-0x007064b0	978	fn_007061d0_tree::erase(iterator)	unsorted/fn_00706000.cpp	vc6	?erase@?$_Tree@Ufn_00571ade_pair@@U1@U_Kfn@?$set@Ufn_00571ade_pair@@U?$less@Ufn_00571ade_pair@@@std@@V?$allocator@Ufn_00571ade_pair@@@3@@std@@U?$less@Ufn_00571ade_pair@@@4@V?$allocator@Ufn_00571ade_pair@@@4@@std@@QAE?AViterator@12@V312@@Z
-0x00706890	63	fn_007061d0_tree::_Erase(_Nodeptr)	unsorted/fn_00706000.cpp	vc6	?fn_00706890@fn_00706890_Tree@@QAEXPAUfn_00706890_Node@@@Z
+0x007064b0	978	fn_007061d0_tree::erase(iterator)	unsorted/fn_00706000.cpp	vc6	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@@Z
+0x00706890	63	fn_007061d0_tree::_Erase(_Nodeptr)	unsorted/fn_00706000.cpp	vc6	?_Erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@IAEXPAU_Node@12@@Z
 0x00706af0	978	fn_007133b0_tree::erase(iterator)	unsorted/fn_00706000.cpp	vc6	?erase@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@PAVtDatabaseObject@2@@std@@U_Kfn@?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@PAVtDatabaseObject@nDatabase@@@4@@std@@QAE?AViterator@12@V312@@Z
 0x00706fa0	63	fn_00706fa0_Tree::fn_00706fa0(fn_00706fa0_Node*)	unsorted/fn_00706000.cpp	vc6 guest	?fn_00706fa0@fn_00706fa0_Tree@@QAEXPAUfn_00706fa0_Node@@@Z
 0x00707350	30	tMemberCallback<nDatabase::tDatabase, unsigned long>::`scalar deleting destructor'	unsorted/fn_00707000.cpp	vc6	??_G?$tMemberCallback@VtDatabase@nDatabase@@K@@UAEPAXI@Z
