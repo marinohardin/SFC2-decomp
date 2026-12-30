@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_00404b5e_ctype.h"
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include <errno.h>

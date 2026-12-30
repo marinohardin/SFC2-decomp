@@ -5,6 +5,7 @@
 
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <xlocale>
+#include "unsorted/fn_00404b5e_ctype.h"
 // MATCH-ONLY: <locale> itself uses this instance, in locale::operator(), so the
 // specialization at 0x007560cd is declared before it.
 namespace std

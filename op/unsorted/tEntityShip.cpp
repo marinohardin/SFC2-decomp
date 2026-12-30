@@ -6,6 +6,7 @@
 // Profile:   game-release (harness/units.json)
 #define tvectormath_all_members
 #define tEntityShip_fn_00414bab_member
+#include "unsorted/fn_00404b5e_ctype.h"
 #include "unsorted/tNetMsg_kKillEntity.h"
 #include <string.h>
 #include <stdlib.h>
