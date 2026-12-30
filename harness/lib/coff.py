@@ -142,7 +142,7 @@ def write_object(code, func_name, relocs, local_symbols=(), data=()):
     for name, value in local_symbols:
         if name not in index and name != func_name and name != '.text':
             index[name] = slot()
-            symbols.append((name, value, 1, 0, SYM_CLASS_STATIC, b''))
+            symbols.append((name, value, 1, 0, SYM_CLASS_LABEL, b''))
     for _, target, _ in relocs:
         if target not in index:
             index[target] = slot()
