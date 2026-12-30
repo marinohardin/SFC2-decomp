@@ -530,3 +530,6 @@ unsorted/nSwitch__tMessageCache.cpp	??1tBuffer@nDataStore@@UAE@XZ
 Tiger/twfsys.cpp	??0tCookie@@QAE@ABV0@@Z
 unsorted/fn_006EF000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 unsorted/fn_006EF000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# Wave 28: the same speed-built copy of tCookie's copy constructor as in twfsys.cpp, tgfsys.cpp and fn_00636000.cpp. tFile.cpp's
+# 0x007579f0 calls it and other functions there expand it. Declared only: ten functions fall, 0x00757250 and 0x00757ce0 among them.
+Tiger/tFile.cpp	??0tCookie@@QAE@ABV0@@Z

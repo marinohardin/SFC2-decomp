@@ -5,6 +5,24 @@
 #define c_00678500_members_h 1
 
 #include "unsorted/tAsset.h"
+#ifdef c_00678500_shared_entry
+// MATCH-ONLY: the pair of the request queue map with the vector entry's members, for the two units whose
+// 0x00679cf0 and 0x0067a030 call its deleting destructor (0x006848e0, folded with the entry's). As the
+// entry itself it leaves their copies of the base destructors as the other units compile them.
+#include <utility>
+#include "Tiger/tstring.h"
+class twQueueName;
+class twIORequestQueue;
+namespace std
+{
+template<> struct pair< const twQueueName, twIORequestQueue* >
+{
+	tString	first;
+	twIORequestQueue*	second;
+	int	m_pad;
+};
+}
+#endif
 #include "unsorted/fn_00678ea0_tree.h"
 #ifdef c_00678500_calls	// MATCH-ONLY: the units that see the inline members (c_00678500_inline.h)
 #include "unsorted/fn_006791a0_vector.h"
@@ -20,17 +38,21 @@
 // and a tString; the names are not known.
 struct c_00678500_members
 {
+#ifdef c_00678500_shared_entry
+	typedef std::pair< const twQueueName, twIORequestQueue* > entry;
+#else
 	struct entry
 	{
 		tString	m_string;
 		char	m_pad[8];
 	};
+#endif
 
 	// MATCH-ONLY: the library vector's destructor, written out: with std::vector the entry's
 	// destructor is past VC6's inline depth and is called instead of ~tString.
 	struct vector
 	{
-#if defined( c_00678500_shared_calls ) || defined( c_00678500_shared_entry )
+#ifdef c_00678500_shared_calls
 		// MATCH-ONLY: levels of inline calls, which put the entry's deleting destructor (0x006848e0,
 		// folded with the pair of the request queue map) past VC6's inline depth, so that it is
 		// called as in the original and not expanded.
@@ -50,22 +72,22 @@ struct c_00678500_members
 		void _Destroy( entry* first, entry* last )
 		{
 			for( ; first != last; ++first )
+#ifdef c_00678500_shared_entry
+				first->~pair();
+#else
 				first->~entry();
+#endif
 		}
 #endif
 		void deallocate( entry* p ) { operator delete( p ); }
 		~vector()
 		{
-#if defined( c_00678500_shared_calls ) || defined( c_00678500_shared_entry )
+#ifdef c_00678500_shared_calls
 			// MATCH-ONLY: _Destroy written out: ~tRadioGroupAsset, one inline level deeper than
 			// ~tVisGroupAsset, would call it.
 			// The last pointer is read first, as the call's arguments were.
 			for( entry *last = m_last, *first = m_first; first != last; ++first )
-#ifdef c_00678500_shared_entry	// one level less, or VC6 calls std::_Destroy
-				destroy1( (fn_00684120_tree::value_type*)first );
-#else
 				destroy2( (fn_00684120_tree::value_type*)first );
-#endif
 #else
 			_Destroy( m_first, m_last );
 #endif

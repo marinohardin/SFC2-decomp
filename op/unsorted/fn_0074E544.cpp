@@ -20,6 +20,7 @@ void fn_0074e550()
 	atexit(fn_004bd431);
 }
 
+#define XSTRING_OUT_OF_LINE_APPEND	// MATCH-ONLY: the wide appends at 0x0055d1cb and 0x006e7fa0 are called, never emitted here
 #include <new>
 
 // HYPOTHESIS: the guarded object at 0x00c80740 uses the bad_alloc constructor
@@ -34,6 +35,8 @@ void fn_0074e55c()
 #include <errno.h>
 #include <locale>
 #include <wchar.h>
+#include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_0074eff0_num_get.h"
 
 // The wide string's members at 0x0046eb1e, 0x006e7fa0 and 0x0055d1cb, and truename at 0x007514cc,
@@ -66,18 +69,14 @@ size_t fn_0074abc1( char* out, size_t count, const char* format, const tm* time,
 // The library's members and use_facet for each wide facet, defined in other units.
 namespace std
 {
+template<> wchar_t* __cdecl _Maklocstr( const char*, wchar_t* );
 template<> void numpunct<wchar_t>::_Init( const _Locinfo& );
 template<> void messages<wchar_t>::_Init( const _Locinfo& );
 template<> void time_get<wchar_t, istreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init( const _Locinfo& );
 template<> void time_put<wchar_t, ostreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init( const _Locinfo& );
 template<> fn_0074ef14_Iter& ostreambuf_iterator<wchar_t, char_traits<wchar_t> >::operator=( wchar_t );
 template<> fn_0074ef14_Iter time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, ios_base&, const tm*, char, char ) const;
-template<> fn_0074ef14_Iter num_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, ios_base&, wchar_t, bool ) const;
 template<> wstring collate<wchar_t>::do_transform( const wchar_t*, const wchar_t* ) const;
-template<> fn_0074eff0_Iter money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, long double& ) const;
-template<> fn_0074eff0_Iter money_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, bool, ios_base&, ios_base::iostate&, wstring& ) const;
-template<> fn_0074ef14_Iter money_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, bool, ios_base&, wchar_t, long double ) const;
-template<> fn_0074ef14_Iter money_put<wchar_t, fn_0074ef14_Iter>::do_put( fn_0074ef14_Iter, bool, ios_base&, wchar_t, const wstring& ) const;
 template<> const fn_0074e626_NumGet& use_facet( const locale&, const fn_0074e626_NumGet*, bool );
 template<> const fn_0074e626_NumPut& use_facet( const locale&, const fn_0074e626_NumPut*, bool );
 template<> const numpunct<wchar_t>& use_facet( const locale&, const numpunct<wchar_t>*, bool );
@@ -347,7 +346,7 @@ template<> fn_0074ef14_Iter std::time_put<wchar_t, fn_0074ef14_Iter>::do_put( fn
 }
 
 // FUNCTION: STARFLEETOP 0x0074eff0
-template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, bool& value ) const
+fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter first, fn_0074eff0_Iter last, std::ios_base& stream, std::ios_base::iostate& state, bool& value ) const
 {
 	int answer = -1;
 	if( stream.flags() & std::ios_base::boolalpha )

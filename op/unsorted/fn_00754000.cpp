@@ -14,6 +14,7 @@
 #include "unsorted/fn_00402b90_Obj.h"
 #include "unsorted/fn_00402b22_Inner.h"
 #include "unsorted/fn_00402b73_Src.h"
+#include "unsorted/fn_007547af_money_put.h"
 #include "unsorted/fn_00754586_facets.h"
 
 char* fn_004069bb(const char* s);
@@ -154,7 +155,7 @@ fn_00754586_Iter fn_emit_007545f7::emit(fn_00754586_Iter first, fn_00754586_Iter
 }
 
 // FUNCTION: STARFLEETOP 0x007547af
-template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
+fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
 	bool international, std::ios_base& stream, char fill, long double value) const
 {
 	bool negative = false;
@@ -175,7 +176,7 @@ template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_pu
 }
 
 // FUNCTION: STARFLEETOP 0x007548d9
-template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
+fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_put(fn_007547af_Iter out,
 	bool international, std::ios_base& stream, char fill, const std::string& value) const
 {
 	// MATCH-ONLY: the library's getloc by the name 0x00402b73 is claimed under.
@@ -192,21 +193,6 @@ template<> inline fn_007547af_Iter std::money_put<char, fn_007547af_Iter>::do_pu
 		digits.append(1, '0');
 	// MATCH-ONLY: operator* as in the overload above.
 	return (*_Putmfld(out, international, stream, fill, negative, digits));
-}
-
-// MATCH-ONLY: emit only the two do_put overloads at 0x007547af and 0x007548d9.
-struct fn_emit_007547af : std::money_put<char, fn_007547af_Iter>
-{
-	fn_007547af_Iter emit(fn_007547af_Iter out, std::ios_base& stream, long double value,
-		const std::string& text) const;
-};
-
-fn_007547af_Iter fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, long double value,
-	const std::string& text) const
-{
-	typedef std::money_put<char, fn_007547af_Iter> tFacet;
-	this->tFacet::do_put(out, false, stream, ' ', value);
-	return this->tFacet::do_put(out, false, stream, ' ', text);
 }
 
 // FUNCTION: STARFLEETOP 0x007549f5

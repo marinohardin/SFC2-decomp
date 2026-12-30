@@ -6,6 +6,8 @@
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"
+#include "unsorted/fn_0055d1cb_append.h"
+#include "unsorted/fn_0074fdda_money.h"
 #include <istream>
 #include <limits.h>
 #include <locale.h>
