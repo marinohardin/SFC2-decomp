@@ -503,6 +503,132 @@ void fn_007406db()
 	}
 }
 
+extern int g_00c7fea4;
+extern double g_007bc040;
+extern double g_007bc048;
+extern double g_007bc050;
+extern double g_007bc058;
+extern double g_007bc060;
+extern double g_007bc068;
+void fn_00747512();
+
+// Checks the result of a math routine in st0, reports an error through 0x00747512, then restores
+// the control word saved in the caller's frame.
+// MATCH-ONLY: the emitted bytes are "and ax, 20h" with an 8-bit constant; the inline assembler
+// picks the form with a 16-bit one.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x007407ca
+void fn_007407ca()
+{
+	__asm
+	{
+		cmp dword ptr [g_00c7fea4], 0
+		jne restore
+		fst qword ptr [ebp - 2d0h]
+		mov al, byte ptr [ebp - 90h]
+		or al, al
+		je precision
+		cmp al, 0ffh
+		je range
+		cmp al, 0feh
+		je range
+		or al, al
+		je restore
+		movsx eax, al
+		mov dword ptr [ebp - 8eh], eax
+		jmp failed
+	precision:
+		mov ax, word ptr [ebp - 0a4h]
+		_emit 66h
+		_emit 83h
+		_emit 0E0h
+		_emit 20h
+		jne restore
+		fstsw ax
+		_emit 66h
+		_emit 83h
+		_emit 0E0h
+		_emit 20h
+		je restore
+		mov dword ptr [ebp - 8eh], 8
+		jmp failed
+	restore:
+		fldcw word ptr [ebp - 0a4h]
+		wait
+		ret
+	range:
+		mov ax, word ptr [ebp - 2cah]
+		and ax, 7ff0h
+		or ax, ax
+		je tiny
+		cmp ax, 7ff0h
+		je large
+		jmp precision
+	tiny:
+		mov dword ptr [ebp - 8eh], 4
+		fld qword ptr [g_007bc058]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bc048]
+		fstsw ax
+		sahf
+		jae failed
+		fmul qword ptr [g_007bc068]
+		jmp failed
+	large:
+		mov dword ptr [ebp - 8eh], 3
+		fld qword ptr [g_007bc050]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bc040]
+		fstsw ax
+		sahf
+		jbe failed
+		fmul qword ptr [g_007bc060]
+	failed:
+		push esi
+		push edi
+		mov ebx, dword ptr [ebp - 94h]
+		inc ebx
+		mov dword ptr [ebp - 8ah], ebx
+		test byte ptr [ebp - 2c8h], 1
+		jne copied
+		cld
+		lea esi, [ebp + 8]
+		lea edi, [ebp - 86h]
+		movsd
+		movsd
+		cmp byte ptr [ebx + 0ch], 1
+		je copied
+		lea esi, [ebp + 10h]
+		lea edi, [ebp - 7eh]
+		movsd
+		movsd
+	copied:
+		fstp qword ptr [ebp - 76h]
+		lea eax, [ebp - 8eh]
+		lea ebx, [ebp - 0a4h]
+		push ebx
+		push eax
+		mov ebx, dword ptr [ebp - 94h]
+		mov al, byte ptr [ebx + 0eh]
+		movsx eax, al
+		push eax
+		call fn_00747512
+		add esp, 0ch
+		pop edi
+		pop esi
+		fld qword ptr [ebp - 76h]
+		jmp restore
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0074096a
 int fn_0074096a( int fd, void* buffer, unsigned int count )
 {
