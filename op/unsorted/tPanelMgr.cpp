@@ -656,8 +656,8 @@ void fn_004be0d0();
 void fn_004bd534();
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // Pumps messages through fn_0046aa10: while the flag at +0x170 is set it only waits for
 // message 0x10032 (or, the first time, opens a box); otherwise it dispatches each message by id,

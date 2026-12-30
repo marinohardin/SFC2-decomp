@@ -109,8 +109,8 @@ inline void tOptex::Leave() throw()
 }
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // The constructor of the tree of 0x0055dd78, claimed in unsorted/fn_00533000.cpp (0x00533da0).
 template<> fn_0055dd78_tree::_Tree( const fn_0055dd78_less& _Parg, bool _Marg, const std::allocator<int>& _Al );

@@ -21,8 +21,8 @@ extern void *g_0087b68c;	// points to "MetaMainNavigatorRadio"
 extern void *g_0087b690;	// points to "MetaSideBarRadio"
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // MATCH-ONLY: the value's destructor, inline as in unsorted/fn_005F745F.cpp.
 inline fn_0055fe12_value::~fn_0055fe12_value()

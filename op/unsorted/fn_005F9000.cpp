@@ -29,7 +29,7 @@
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tMetaClientChatCtlrC.h"
 #include "unsorted/tObject_0092deb4.h"
-
+#include "unsorted/fn_0053aa7a_find.h"
 class fn_005fa766_owner;
 class fn_005fa8b1_owner;
 class fn_005fad13_owner;

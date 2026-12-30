@@ -118,8 +118,8 @@ int * fn_0057e167_owner::fn_0057e167()
 #include "unsorted/fn_00598e8d_owner.h"
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
-typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
-template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+#include "unsorted/fn_0053aa7a_find.h"
+
 
 // HYPOTHESIS: a roll from 0 to 99 against the chance the settings give the kind; for kind 1 the
 // roll gains a bonus that depends on who holds the hex and on the character's rank.
