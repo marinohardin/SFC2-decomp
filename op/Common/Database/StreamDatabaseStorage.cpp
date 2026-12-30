@@ -3,7 +3,7 @@
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
-#include "unsorted/fn_0074db3a_stream.h"	// MATCH-ONLY: read and flush are called, never emitted here
+#include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read and flush are called, never emitted here
 #include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: the block's operator<< calls the game's range insert (0x00428430)
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
