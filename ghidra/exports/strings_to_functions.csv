@@ -3841,7 +3841,7 @@ We will not knowingly use information collected from visitors under 13 years of 
 0085339c,004b5776,FUN_004b5776,direct,Scotty!
 008533a4,004b5776,FUN_004b5776,direct,Spock!
 008533ac,004b5776,FUN_004b5776,direct,Mr. Worf!
-008533b8,004b5dee,switchD_004b5d97::caseD_10113,direct,Sulu!!
+008533b8,004b5776,FUN_004b5776,direct,Sulu!!
 008533c0,004b5776,FUN_004b5776,direct,Uhuru!!
 008533c8,004b5776,FUN_004b5776,direct,CanDestruct
 008533d4,004b5776,FUN_004b5776,direct,who write to me!
@@ -4253,11 +4253,11 @@ Will default to being horizontal.
 00856c48,004e3598,FUN_004e3598,direct,Phaser4
 00856c50,004e20f4,FUN_004e20f4,direct,PhaserG
 00856c50,004e3598,FUN_004e3598,direct,PhaserG
-00856e10,004e4556,tPhaserA::tPhaserA,direct,PhaserA
+00856e10,004e4552,tPhaserA::tPhaserA,direct,PhaserA
 00856e10,004e475a,FUN_004e475a,direct,PhaserA
 00856e10,004eb2fd,tTRBeam::tTRBeam,direct,PhaserA
 00856e10,004eb5a7,FUN_004eb5a7,direct,PhaserA
-00856e18,004e4556,tPhaserA::tPhaserA,direct,badda bing badda bang
+00856e18,004e4552,tPhaserA::tPhaserA,direct,badda bing badda bang
 00856e18,004eb2fd,tTRBeam::tTRBeam,direct,badda bing badda bang
 00856e30,004e4616,tPhaserA::vfunction23,direct,tPhaserA::mStreamOutSystemSpecificData
 00856ef0,004e4c0f,tPhaserB::tPhaserB,direct,PhaserB
@@ -5544,8 +5544,8 @@ Will default to being horizontal.
 0086c1dc,0059dac4,FUN_0059dac4,direct,", and race="
 0086c1e8,0059dac4,FUN_0059dac4,direct,", had a result="
 0086c1f8,0059dac4,FUN_0059dac4,direct,", the current high score is="
-0086c218,0059e678,switchD_0059e4d1::default,direct,Mystery Rank
-0086c228,0059e678,switchD_0059e4d1::default,direct,Could not find the rank name for rank #: 
+0086c218,0059e496,FUN_0059e496,direct,Mystery Rank
+0086c228,0059e496,FUN_0059e496,direct,Could not find the rank name for rank #: 
 0086c254,0059e71f,FUN_0059e71f,direct,Score/RankBonusPrestige/
 0086c270,0059e81b,FUN_0059e81b,direct,fpDataValidatorS->GetSettings().GetVictoryLevelIndxs().size() > level
 0086c2b8,0059e81b,FUN_0059e81b,direct,Received an unknown victory level. Using 0.0
@@ -6496,7 +6496,7 @@ Will default to being horizontal.
 00878880,005f48a9,"tMemberCallback<nAsyncClientSupplyDockProcedures::tUpdateStoresResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tUpdateStoresResponse,nDataStore::tBuffer_const*>",direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\AsyncClientSDProcedures\AsyncClientSDProcedures_UpdateStoresResponse.cpp
 00878914,005f4964,FUN_005f4964,direct,MetaClient: kUpdateStoresResponse
 00878b14,00484e77,tState_Namespace_SupplyDock::tState_SupplyDock::vfunction3,ptr@00878974,MetaSpacedockRadio
-00878b14,0048535e,FUN_0048535e,ptr@00878974,MetaSpacedockRadio
+00878b14,00485285,FUN_00485285,ptr@00878974,MetaSpacedockRadio
 00878b14,005f54c6,tMetaClientSupplyDockPanel::vfunction19,ptr@00878974,MetaSpacedockRadio
 00878b14,005f55f4,tMetaClientSupplyDockPanel::vfunction15,ptr@00878974,MetaSpacedockRadio
 00878b14,005f5b18,FUN_005f5b18,ptr@00878974,MetaSpacedockRadio
@@ -8876,7 +8876,7 @@ gpiInitialize
 0088a41c,006e9b60,FUN_006e9b60,direct,WS_WSAEACCES
 0088a42c,006e9b60,FUN_006e9b60,direct,WS_WSAEBADF
 0088a438,006e9b60,FUN_006e9b60,direct,WS_WSAEINTR
-0088a444,006ea0f0,switchD_006ea0a7::caseD_fffffff5,direct,WS_CommServ_TimedOut
+0088a444,006e9b60,FUN_006e9b60,direct,WS_CommServ_TimedOut
 0088a45c,006e9b60,FUN_006e9b60,direct,WS_CommServ_NoPortAvailable
 0088a478,006e9b60,FUN_006e9b60,direct,WS_CommServ_ResourcesLow
 0088a494,006e9b60,FUN_006e9b60,direct,WS_CommServ_NotAuthorized
@@ -8889,14 +8889,14 @@ gpiInitialize
 0088a55c,006e9b60,FUN_006e9b60,direct,WS_CommServ_Failure
 0088a570,006e9b60,FUN_006e9b60,direct,WS_Success
 0088a57c,006e9b60,FUN_006e9b60,direct,WS_CommServ_NotSupported
-0088a598,006ea086,switchD_006ea061::caseD_ffffffee,direct,WS_CommServ_BadPeerCertificate
+0088a598,006e9b60,FUN_006e9b60,direct,WS_CommServ_BadPeerCertificate
 0088a5b8,006e9b60,FUN_006e9b60,direct,WS_CommServ_BehindFirewall
 0088a5d4,006e9b60,FUN_006e9b60,direct,WS_CommServ_InvalidMessage
 0088a5f0,006e9b60,FUN_006e9b60,direct,WS_CommServ_InvalidSequenceNumber
 0088a614,006e9b60,FUN_006e9b60,direct,WS_CommServ_InvalidSessionId
 0088a634,006e9b60,FUN_006e9b60,direct,WS_CommServ_DecryptionFailed
 0088a654,006e9b60,FUN_006e9b60,direct,WS_CommServ_ExpiredPeerCertificate
-0088a678,006ea049,switchD_006e9fe8::caseD_fffffb42,direct,WS_DirServ_InvalidDataObject
+0088a678,006e9b60,FUN_006e9b60,direct,WS_DirServ_InvalidDataObject
 0088a698,006e9b60,FUN_006e9b60,direct,WS_DirServ_InvalidLifespan
 0088a6b4,006e9b60,FUN_006e9b60,direct,WS_DirServ_InvalidMode
 0088a6cc,006e9b60,FUN_006e9b60,direct,WS_DirServ_InvalidKey
@@ -8913,7 +8913,7 @@ gpiInitialize
 0088a7f0,006e9b60,FUN_006e9b60,direct,WS_DirServ_DirNotFound
 0088a808,006e9b60,FUN_006e9b60,direct,WS_DirServ_FailureStart
 0088a820,006e9b60,FUN_006e9b60,direct,WS_DirServ_NoDataObjects
-0088a83c,006e9fc6,switchD_006e9fa7::caseD_fffffb3c,direct,WS_DirServ_PermissionNotFound
+0088a83c,006e9b60,FUN_006e9b60,direct,WS_DirServ_PermissionNotFound
 0088a85c,006e9b60,FUN_006e9b60,direct,WS_DirServ_PermissionExists
 0088a878,006e9b60,FUN_006e9b60,direct,WS_DirServ_InvalidACLType
 0088a894,006e9b60,FUN_006e9b60,direct,WS_DirServ_DataObjectNotFound
@@ -8925,7 +8925,7 @@ gpiInitialize
 0088a938,006e9b60,FUN_006e9b60,direct,WS_AuthServ_CDKeyBanned
 0088a950,006e9b60,FUN_006e9b60,direct,WS_AuthServ_BadCDKey
 0088a968,006e9b60,FUN_006e9b60,direct,WS_AuthServ_CDKeyInUse
-0088a980,006e9f32,switchD_006e9f13::caseD_fffffa1c,direct,WS_AuthServ_InvalidUserName
+0088a980,006e9b60,FUN_006e9b60,direct,WS_AuthServ_InvalidUserName
 0088a99c,006e9b60,FUN_006e9b60,direct,WS_AuthServ_BadPassword
 0088a9b4,006e9b60,FUN_006e9b60,direct,WS_AuthServ_UserNotFound
 0088a9d0,006e9b60,FUN_006e9b60,direct,WS_AuthServ_UserExists
@@ -8938,7 +8938,7 @@ gpiInitialize
 0088aa90,006e9b60,FUN_006e9b60,direct,WS_EventServ_BufferingError
 0088aaac,006e9b60,FUN_006e9b60,direct,WS_EventServ_FailureStart
 0088aac8,006e9b60,FUN_006e9b60,direct,WS_EventServ_InvalidDataType
-0088aae8,006e9e4f,switchD_006e9d64::caseD_fffff809,direct,WS_RoutingServ_ClientNotMuted
+0088aae8,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_ClientNotMuted
 0088ab08,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_ClientAlreadyMuted
 0088ab2c,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_ClientMuted
 0088ab48,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_GroupIsPermanent
@@ -8978,7 +8978,7 @@ gpiInitialize
 0088afec,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_ClientAlreadyExists
 0088b010,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_FailureStart
 0088b02c,006e9b60,FUN_006e9b60,direct,WS_RoutingServ_MustBeHostOrModerator
-0088b054,006e9d38,switchD_006e9c1d::caseD_fffff60e,direct,WS_RoutingServG2_SubscriptionDoesNotExist
+0088b054,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_SubscriptionDoesNotExist
 0088b080,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_SubscriptionAlreadyExists
 0088b0ac,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_ShutdownTimerDoesNotExist
 0088b0d8,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_ShutdownTimerAlreadyExists
@@ -9026,7 +9026,7 @@ gpiInitialize
 0088b6b0,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_CaptainRejectedYou
 0088b6d4,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_BlankNamesNotAllowed
 0088b6fc,006e9b60,FUN_006e9b60,direct,WS_RoutingServG2_SubscriptionDoesNotExists
-0088b728,006e9bf1,switchD_006e9b84::caseD_fffff5c7,direct,WS_ProfileServ_RemoveNewsLettersFailed
+0088b728,006e9b60,FUN_006e9b60,direct,WS_ProfileServ_RemoveNewsLettersFailed
 0088b750,006e9b60,FUN_006e9b60,direct,WS_ProfileServ_NoNewslettersProvided
 0088b778,006e9b60,FUN_006e9b60,direct,WS_ProfileServ_TooManyNewsletters
 0088b79c,006e9b60,FUN_006e9b60,direct,WS_ProfileServ_UnfoundNewsletterName

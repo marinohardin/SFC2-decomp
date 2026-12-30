@@ -15,6 +15,9 @@ python3 -I "$SCRIPTS/join_split_functions.py" "$EXPORTS" "$EXE" | tee "$RESULTS/
 # Name the game's own copies of library functions from their evidence (see name_game_copies.py).
 python3 -I "$SCRIPTS/name_game_copies.py" "$EXPORTS" "$REPO/analysis/results/game_copy_names.tsv" \
 	| tee "$RESULTS/name_game_copies.txt"
+# Apply the corrections that are listed by address with their proof (see correct_functions.py).
+python3 -I "$SCRIPTS/correct_functions.py" "$EXPORTS" "$REPO/analysis/results/function_corrections.tsv" \
+	| tee "$RESULTS/correct_functions.txt"
 grep -h -E "^INFO  Sfc[A-Za-z]+\.java> " "$LOGS/05_export.out" | sed -E 's/ \(GhidraScript\) *$//' \
 	> "$RESULTS/export_summary.txt" || true
 

@@ -1,0 +1,83 @@
+# Corrections of ghidra/exports/functions.csv, applied by ghidra/scripts/correct_functions.py, which
+# describes the columns. Each reason is read from the executable's own instructions.
+address	size	replaces	name	why
+# Functions the list cuts at a catch handler, a switch case or a split instruction; two functions
+# in one row; functions without a row.
+00402a26	215	00402ae6		the catch handler at 0x00402ac1 returns to 0x00402ae6; the code ends with ret at 0x00402b1f
+00402bb6	230	00402c74		the catch handler at 0x00402c4f returns to 0x00402c74; the code ends with ret at 0x00402cbe
+00403eda	242	00403fb0		the catch handler at 0x00403f8b returns to 0x00403fb0; the code ends with ret at 0x00403fee
+004042c3	146	00404321		the catch handler at 0x00404302 returns to 0x00404321; the code ends with ret at 0x00404371
+00404f00	278	00404fee		the catch handler at 0x00404fc9 returns to 0x00404fee; the code ends with ret at 0x0040503a
+0040c3ba	281	0040c5d5		the catch handler at 0x0040c56e returns to 0x0040c5d5; the code ends with ret at 0x0040c5e5
+0041a1c9	258	0041a2a9		the catch handler at 0x0041a284 returns to 0x0041a2a9; the code ends with ret at 0x0041a2ed
+0041a2f0	238	0041a3bc		the catch handler at 0x0041a397 returns to 0x0041a3bc; the code ends with ret at 0x0041a400
+0041a403	162	0041a483		the catch handler at 0x0041a45e returns to 0x0041a483; the code ends with ret at 0x0041a4c7
+0041a682	303	0041a786		the catch handler at 0x0041a761 returns to 0x0041a786; the code ends with ret at 0x0041a7d5
+00424b5a	10			`mov ecx, <object>; jmp` to the next byte: a static initializer that ends in its constructor's call, before 0x00424b64
+00424b64	44		tEntityNameManager::tEntityNameManager	constructor: 0x00424b81 stores the vftable 0x007980f8 and it returns this; the initializer 0x00424b5a jumps here; the code ends with ret at 0x00424b8f
+0042fef9	654	004301aa		the catch handler at 0x0043018f returns to 0x004301aa; the code ends with ret at 0x004301ba
+00435318	121	00435349		one of its instructions holds 0x00435349; the code ends with ret at 0x00435390
+0045a112	617	0045a182		its own jumps reach 0x0045a182; the code ends with ret at 0x0045a378
+0045ad95	1234	0045ae3e		its own switch jumps to 0x0045ae3e; the code ends with ret at 0x0045b214
+00461164	319	00461283		the catch handler at 0x0046125e returns to 0x00461283; the code ends with ret at 0x004612c7
+0046ec27	163	0046ec8c		the catch handler at 0x0046ec6b returns to 0x0046ec8c; the code ends with ret at 0x0046ece8
+00485285	853	00485352 0048535e		its code runs on into 0x00485352 0x0048535e; the code ends with ret at 0x004855d9
+00488195	20			no row: 0x00488189 passes this address to atexit; the code ends with ret at 0x004881a8
+0048f689	1258	0048f7b6		its own switch jumps to 0x0048f7b6; the code ends with ret at 0x0048fab7
+00496682	10			`mov ecx, <object>; jmp` to the next byte: a static initializer that ends in its constructor's call, before 0x0049668c
+0049668c	75			constructor: 0x004966cb stores the vftable 0x007a0934 and it returns this; the initializer 0x00496682 jumps here; the code ends with ret at 0x004966d6
+004b0e1b	1679	004b0eb6		its code runs on into 0x004b0eb6; the code ends with ret at 0x004b14a9
+004b5776	2757	004b5dee		its own switch jumps to 0x004b5dee; the code ends with jmp at 0x004b6206
+004d29c5	243	004d2a96		the catch handler at 0x004d2a71 returns to 0x004d2a96; the code ends with ret at 0x004d2ada
+004e4552	195	004e4556	tPhaserA::tPhaserA	constructor: 0x004e456f stores the vftable 0x007a82c8 and it returns this; one of its instructions holds 0x004e4556; the code ends with ret at 0x004e4612
+0050a233	10			`mov ecx, <object>; jmp` to the next byte: a static initializer that ends in its constructor's call, before 0x0050a23d
+0050a23d	10			the initializer 0x0050a233 jumps here; the code ends with ret at 0x0050a246
+0050a745	1025	0050ab5c 0050ab99		between two pieces of its code lies 0x0050ab5c; the catch handler at 0x0050ab5e returns to 0x0050ab99; the code ends with ret at 0x0050aba9
+00538e72	238	00538f3e		the catch handler at 0x00538f19 returns to 0x00538f3e; the code ends with ret at 0x00538f82
+0053baaf	243	0053bb80		the catch handler at 0x0053bb5b returns to 0x0053bb80; the code ends with ret at 0x0053bbc4
+0053f34e	238	0053f41a		the catch handler at 0x0053f3f5 returns to 0x0053f41a; the code ends with ret at 0x0053f45e
+00568b2e	1013	00568dfb		the catch handler at 0x00568df5 returns to 0x00568dfb; the code ends with ret at 0x00568f26
+0057a4ab	238	0057a577		the catch handler at 0x0057a552 returns to 0x0057a577; the code ends with ret at 0x0057a5bb
+00586842	273	00586851		constructor: 0x00586877 stores the vftable 0x007b3170 and it returns this; its code runs on into 0x00586851; the code ends with ret at 0x00586950
+0059e496	649	0059e678		its own jumps reach 0x0059e678; the code ends with ret at 0x0059e6fc
+005acf64	628	005ad1c8		the catch handler at 0x005ad0d3 returns to 0x005ad1c8; the code ends with ret at 0x005ad2ca
+005b6086	143	005b60fe		the catch handler at 0x005b60d9 returns to 0x005b60fe; the code ends with ret at 0x005b6137
+005b613a	142	005b61b0		the catch handler at 0x005b618b returns to 0x005b61b0; the code ends with ret at 0x005b61ec
+005ca5da	238	005ca6a6		the catch handler at 0x005ca681 returns to 0x005ca6a6; the code ends with ret at 0x005ca6ea
+005cfa62	880	005cfd75		the catch handler at 0x005cfd3e returns to 0x005cfd75; the code ends with ret at 0x005cfe06
+005d30c2	209	005d315c 005d3165		one of its instructions holds 0x005d315c; its code runs on into 0x005d3165; the code ends with ret at 0x005d3190
+005da242	149	005da2a0		the catch handler at 0x005da281 returns to 0x005da2a0; the code ends with ret at 0x005da2f3
+005f4e14	478	005f4f4f	tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel	constructor: 0x005f4fb5 stores the vftable 0x007b57b4 and it returns this; one of its instructions holds 0x005f4f4f; the code ends with ret at 0x005f4ff1
+005f500e	327			the code ends with ret at 0x005f5154
+005f7249	27			no row: 0x005f723d passes this address to atexit; the code ends with ret at 0x005f7263
+00612420	132	00612493		the catch handler at 0x0061247c returns to 0x00612493; the code ends with ret at 0x006124b8
+006124c0	132	00612533		the catch handler at 0x0061251c returns to 0x00612533; the code ends with ret at 0x00612558
+00614460	163	006144f1		the catch handler at 0x006144eb returns to 0x006144f1; the code ends with ret at 0x00614506
+00614520	213	0061460b 0061460e		the catch handler at 0x006145f4 returns to 0x0061460b; its own jumps reach 0x0061460e; the code ends with ret at 0x00614620
+00614630	780	00614969		the catch handler at 0x00614952 returns to 0x00614969; the code ends with ret at 0x00614984
+00614d70	360	00614eee 00614ef1		the catch handler at 0x00614ed7 returns to 0x00614eee; its own jumps reach 0x00614ef1; the code ends with ret at 0x00614f03
+00614f10	299	0061503a		the catch handler at 0x00615023 returns to 0x0061503a; the code ends with ret at 0x0061504f
+00615060	196	00615123		the catch handler at 0x0061510c returns to 0x00615123; the code ends with ret at 0x00615138
+00615ec0	247	00615fcd 00615fd0		the catch handler at 0x00615fb6 returns to 0x00615fcd; its own jumps reach 0x00615fd0; the code ends with ret at 0x00615fe2
+006161f0	272	00616313 00616316		the catch handler at 0x006162fc returns to 0x00616313; its own jumps reach 0x00616316; the code ends with ret at 0x0061632b
+00616330	291	00616451 00616454		the catch handler at 0x0061643a returns to 0x00616451; its own jumps reach 0x00616454; the code ends with ret at 0x00616467
+00616540	186	006165f6		the catch handler at 0x006165df returns to 0x006165f6; the code ends with ret at 0x0061660e
+00616700	627	0061697a 0061697d		the catch handler at 0x00616956 returns to 0x0061697a; its own jumps reach 0x0061697d; the code ends with ret at 0x00616996
+0061a550	175	0061a5e2 0061a5e8 0061a5f2		its code runs on into 0x0061a5e2; between two pieces of its code lies 0x0061a5e8; the catch handler at 0x0061a5da returns to 0x0061a5f2; the code ends with ret at 0x0061a604
+00629c40	1031	00629e8d 00629f49		its own switch jumps to 0x00629e8d; its switch table holds 0x00629f49; the code ends with jmp at 0x00629f10
+00640db0	838	00640fa3 00640fa8		the catch handler at 0x00640f9d returns to 0x00640fa3; its own jumps reach 0x00640fa8; the code ends with ret at 0x006410f9
+0064f250	1050	0064f629		the catch handler at 0x0064f623 returns to 0x0064f629; the code ends with ret at 0x0064f66f
+0066f040	151	0066f0d4		its code runs on into 0x0066f0d4; the code ends with ret at 0x0066f0d6
+0068aa30	86	0068aa44		its own jumps reach 0x0068aa44; the code ends with ret at 0x0068aa83
+0069d3f0	2206	0069d6f8 0069d6fb		the catch handler at 0x0069d6d8 returns to 0x0069d6f8; its own jumps reach 0x0069d6fb; the code ends with ret at 0x0069dcab
+006d4340	156	006d43c8		the catch handler at 0x006d43c2 returns to 0x006d43c8; the code ends with ret at 0x006d43e1
+006d7c70	757	006d7f49		between two pieces of its code lies 0x006d7f49; the code ends with ret at 0x006d7f46
+006e9b60	3660	006e9bf1 006e9d38 006e9e4f 006e9f32 006e9fc6 006ea049 006ea086 006ea0f0		its own switch jumps to 0x006e9bf1 0x006e9d38 0x006e9e4f 0x006e9f32 0x006e9fc6 0x006ea049 0x006ea086 0x006ea0f0; the code ends with ret at 0x006ea52e
+006ff710	342	006ff9dc		the catch handler at 0x006ff899 returns to 0x006ff9dc; the code ends with ret at 0x006ffa6a
+00702a10	342	00702b2f		the catch handler at 0x00702b09 returns to 0x00702b2f; the code ends with ret at 0x00702b89
+00702b90	249	00702c6c		the catch handler at 0x00702c46 returns to 0x00702c6c; the code ends with ret at 0x00702cac
+0070c780	302	0070c832		the catch handler at 0x0070c80b returns to 0x0070c832; the code ends with ret at 0x0070c8d2
+0070e110	213	0070e1c7 0070e1cd		the catch handler at 0x0070e1a1 returns to 0x0070e1c7; its own jumps reach 0x0070e1cd; the code ends with ret at 0x0070e20a
+007128c0	85			no row: 0x007128b0 passes this address to atexit; the code ends with ret at 0x00712914
+0071aaa0	1091	0071aee4 0071aeea		the catch handler at 0x0071ae70 returns to 0x0071aee4, and 0x0071aeea follows it; the last code is the second handler's throw at 0x0071af67, and the exact constructor 0x0071af70 follows
+00732830	513	007328d3 007328d9		its __try scope table names 0x007328d3 0x007328d9; the code ends with ret at 0x00732a2e
