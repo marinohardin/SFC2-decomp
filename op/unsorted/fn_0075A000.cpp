@@ -190,6 +190,61 @@ unsigned short fn_0075a991(unsigned short ch, FILE* stream)
 	return result;
 }
 
+void fn_0073c4e9(FILE* stream);
+
+// HYPOTHESIS: the caller at 0x0075a991 brackets this push-back with the stream's lock.
+// A text descriptor takes the character back as one or two bytes.
+// FUNCTION: STARFLEETOP 0x0075a9bb
+unsigned short fn_0075a9bb(unsigned short ch, FILE* stream)
+{
+	if (ch == 0xffff ||
+		!((stream->_flag & 1) || ((stream->_flag & 0x80) && !(stream->_flag & 2))))
+		return 0xffff;
+	if (!stream->_base)
+		fn_0073c4e9(stream);
+	if (!(stream->_flag & 0x40) &&
+		((stream->_file != -1 ? g_00c81a20[stream->_file >> 5] +
+			(stream->_file & 31) * 36 : g_0088f5c0)[4] & 0x80))
+	{
+		char bytes[4];
+		int n = fn_00746f7f(bytes, ch);
+		if (n == -1)
+		{
+			errno = EILSEQ;
+			return 0xffff;
+		}
+		if (stream->_ptr == stream->_base)
+		{
+			if (stream->_cnt)
+				return 0xffff;
+			stream->_ptr += n;
+		}
+		if (n == 1)
+			*--stream->_ptr = bytes[0];
+		else
+		{
+			*--stream->_ptr = bytes[1];
+			*--stream->_ptr = bytes[0];
+		}
+		stream->_cnt += n;
+		stream->_flag &= ~0x10;
+		stream->_flag |= 1;
+		return (unsigned short)(ch & 0xffff);
+	}
+	if (stream->_ptr == stream->_base)
+	{
+		if (stream->_cnt)
+			return 0xffff;
+		stream->_ptr += 2;
+	}
+	stream->_cnt += 2;
+	stream->_flag &= ~0x10;
+	stream->_flag |= 1;
+	stream->_ptr -= 2;
+	*(unsigned short*)stream->_ptr = (unsigned short)(ch & 0xffff);
+	return *(unsigned short*)stream->_ptr;
+}
+
 unsigned short fn_0075aacb(FILE* stream);
 
 // HYPOTHESIS: 0x0074e0e5 tests the returned word against the wide EOF sentinel.

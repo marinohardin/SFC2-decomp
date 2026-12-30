@@ -2,18 +2,19 @@
 #include "Tiger/tstring.h"
 #include <stdlib.h>
 
-// HYPOTHESIS: tParsePath is declared here only for mGetPath; the class is not recovered.
-class tParsePath
-{
-public:
-	tPath mGetPath( tString path, tDir dir );
-protected:
-	// HYPOTHESIS: the string at +0x00 is compared with each path part (the parent directory
-	// name); the one at +0x28 is the path separator. Their original names are not recovered.
-	tString f00;
-	tString f28;
-	void mGetPathOrDir( tPath* path, tDir* dir, tString name, tDir base );
-};
+#include "unsorted/tParsePath.h"
+#include "unsorted/fn_00757310_vector.h"
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the shared parser object at 0x00c80868.
 extern tParsePath g_00c80868;
@@ -57,15 +58,16 @@ void tFile::mInit( void )
 		{
 			gSoundsDir = gAssetsDir.mGetNamedDir( tString( "Sounds" ) );
 			gArtDir = gAssetsDir.mGetNamedDir( tString( "Art" ) );
-			// MATCH-ONLY: the cast to the base, here and for gQ3Dir, skips one level of tDir's
-			// assignment; the original expands all six in line, and the build stops after four.
-			(tCookie&)gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
+			gMoviesDir = gAssetsDir.mGetNamedDir( tString( "Movies" ) );
 		}
-		(tCookie&)gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
+		gQ3Dir = gAppDir.mGetNamedDir( tString( "Q3" ) );
 	}
 	std::vector<tDir> dirs;
-	dirs.push_back( gAppDir );
-	dirs.push_back( gQ3Dir );
+	// The original calls the one-element insert (0x00759930) for the first two directories and the
+	// counted one (0x00759b00) for the rest.
+	// HYPOTHESIS: the source may have six push_backs, with only the last four expanded in line.
+	dirs.insert( dirs.end(), gAppDir );
+	dirs.insert( dirs.end(), gQ3Dir );
 	dirs.push_back( gAssetsDir );
 	dirs.push_back( gSoundsDir );
 	dirs.push_back( gArtDir );
@@ -90,16 +92,16 @@ void tFile::mInit( void )
 	}
 	catch ( ... )
 	{
-		// Known difference: the original's handler (STARFLEETOP 0x00757603) rethrows, a plain
-		// "throw;". It is missing here only because it lowers this partial's score; put it back
-		// once vector::erase and ~vector stay out of line.
+		throw;
 	}
 	fInitialized = 1;
 }
 
 // The SDK library names the function at this address ??0tFile@@QAE@XZ.
+// MATCH-ONLY: inline, as tBufFile's constructor (0x00758390) expands it twice;
+// fn_emit_00757630 makes this unit emit the copy.
 // FUNCTION: STARFLEETOP 0x00757630
-tFile::tFile()
+inline tFile::tFile()
 {
 }
 
@@ -308,7 +310,8 @@ tPath tFile::mSearchOpen( tString& name, unsigned char flag )
 	{
 		fUnknown[0] = 0;
 		fUnknown[1] = 0;
-		return tPath();
+		tPath none;
+		return none;
 	}
 	return mSearchOpen( name, 0 );
 }
@@ -414,12 +417,7 @@ tPath tFile::mSearchOpen( tPath path, unsigned char flag )
 			if ( flag == 0 )
 			{
 				path.mFree();
-				// MATCH-ONLY: field copies stand for the inline path assignment, as in the
-				// tString overload.
-				tPath dup = g_00c808c8->mDuplicatePath( path );
-				tPath* p = &fPath;
-				p->fCookie = dup.fCookie;
-				p->fSession.fCookie = dup.fSession.fCookie;
+				fPath = g_00c808c8->mDuplicatePath( path );
 				fUnknown[1] = fPath.mGetSize();
 			}
 			fUnknown[0] = 0;
@@ -452,7 +450,15 @@ unsigned char tFile::mOpenForWrite( tPath path, unsigned char flag )
 	}
 	path.mFree();
 	fPath = g_00c808c8->mDuplicatePath( path );
-	if ( !fPath.mValid() )
+	if ( fPath.mValid() )
+	{
+		if ( fPath.mExist() )
+		{
+			mClose();
+			fPath.mDelete();
+		}
+	}
+	else
 	{
 		tDir dir = g_00c808c8->mGetSpecialDir( (eSpecialDir)6 );
 		fPath = dir.mGetNamedFile( path.mGetName() );
@@ -464,11 +470,11 @@ unsigned char tFile::mOpenForWrite( tPath path, unsigned char flag )
 			}
 			return 0;
 		}
-	}
-	if ( fPath.mExist() )
-	{
-		mClose();
-		fPath.mDelete();
+		if ( fPath.mExist() )
+		{
+			mClose();
+			fPath.mDelete();
+		}
 	}
 	fOpened = 0;
 	fUnknown[0] = 0;
@@ -530,6 +536,14 @@ tBufFile::tBufFile( unsigned long size )
 	fBuffer = malloc( size );
 	fSize = size;
 }
+
+// MATCH-ONLY: never called; it calls the constructor out of line, so VC6 emits 0x00757630.
+#pragma inline_depth( 0 )
+tFile* fn_emit_00757630()
+{
+	return new tFile;
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00758400
 // FUNCTION: STARFLEETOP 0x00758420
@@ -912,21 +926,19 @@ long tBufFile::mRead( void* buffer, long size )
 	{
 		if ( f4c == f48 && fBuffer )
 		{
-			tFile* file = &fFile;
-			if ( file->mEOF() )
+			if ( fFile.mEOF() )
 			{
 				return done;
 			}
-			if ( file->mFilePos() != f50 )
+			unsigned long pos = f50;
+			if ( fFile.mFilePos() != pos && !fFile.mSeekSet( pos ) )
 			{
-				if ( !file->mSeekSet( f50 ) )
-				{
-					return done;
-				}
+				return done;
 			}
-			f54 = file->mFilePos();
-			f48 = file->mRead( fBuffer, fSize );
-			if ( f48 == 0xffffffff )
+			f54 = fFile.mFilePos();
+			long got = fFile.mRead( fBuffer, fSize );
+			f48 = got;
+			if ( got == -1 )
 			{
 				f48 = 0;
 				return done;

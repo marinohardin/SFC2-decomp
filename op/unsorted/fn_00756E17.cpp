@@ -71,25 +71,22 @@ int fn_00756e7a( wchar_t* out, const char* bytes, size_t count, mbstate_t* state
 	{
 		if ( out )
 			*out = (unsigned char)*bytes;
-one_byte:
 		return 1;
 	}
 
 	if ( *state )
 	{
 		( (char*)state )[1] = *bytes;
-		if ( g_0088eddc > 1 &&
+		if ( g_0088eddc <= 1 ||
 			MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
-				(const char*)state, 2, out, out != 0 ) )
+				(const char*)state, 2, out, out != 0 ) == 0 )
 		{
 			*state = 0;
-complete:
-			return g_0088eddc;
+			errno = EILSEQ;
+			return -1;
 		}
 		*state = 0;
-invalid:
-		errno = EILSEQ;
-		return -1;
+		return g_0088eddc;
 	}
 	else if ( g_0088ebd0[(unsigned char)*bytes] & 0x8000 )
 	{
@@ -98,18 +95,32 @@ invalid:
 			*(char*)state = *bytes;
 			return -2;
 		}
-		if ( ( g_0088eddc > 1 &&
+		else if ( g_0088eddc <= 1 ||
 			MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
-				bytes, g_0088eddc, out, out != 0 ) ) || bytes[1] )
-			goto complete;
-		*state = 0;
+				bytes, g_0088eddc, out, out != 0 ) == 0 )
+		{
+			if ( !bytes[1] )
+			{
+				*state = 0;
+				errno = EILSEQ;
+				return -1;
+			}
+		}
+		return g_0088eddc;
 	}
-	else if ( MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
-		bytes, 1, out, out != 0 ) )
-		goto one_byte;
-	goto invalid;
+	else
+	{
+		if ( MultiByteToWideChar( page, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS,
+			bytes, 1, out, out != 0 ) == 0 )
+		{
+			errno = EILSEQ;
+			return -1;
+		}
+		return 1;
+	}
 }
 
+// MATCH-ONLY: the cast widens the result to int, as the original's zero extension does.
 // FUNCTION: STARFLEETOP 0x00756f8d
 wint_t __cdecl btowc( int c )
 {
@@ -118,7 +129,7 @@ wint_t __cdecl btowc( int c )
 	char byte = (char)c;
 	mbstate_t state = 0;
 	wchar_t result;
-	return _Mbrtowc( &result, &byte, 1, &state, 0 ) < 0 ? WEOF : result;
+	return _Mbrtowc( &result, &byte, 1, &state, 0 ) < 0 ? WEOF : (int)result;
 }
 
 // FUNCTION: STARFLEETOP 0x00756fce
