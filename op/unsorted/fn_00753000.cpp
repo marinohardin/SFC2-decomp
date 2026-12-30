@@ -476,3 +476,66 @@ void fn_00753ddd()
 	delete ((fn_00402b22_Inner*)g_00c807c0)->fn_00402b3a();
 	g_00c807c0 = 0;
 }
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x007539d9.
+// FUNCTION: STARFLEETOP 0x00753e2a
+void fn_00753e2a()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807c4)->fn_00402b3a();
+	g_00c807c4 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753a27.
+// FUNCTION: STARFLEETOP 0x00753e77
+void fn_00753e77()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807c8)->fn_00402b3a();
+	g_00c807c8 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753a75.
+// FUNCTION: STARFLEETOP 0x00753ec4
+void fn_00753ec4()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807cc)->fn_00402b3a();
+	g_00c807cc = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753ac3.
+// FUNCTION: STARFLEETOP 0x00753f11
+void fn_00753f11()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807d0)->fn_00402b3a();
+	g_00c807d0 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753b11.
+// FUNCTION: STARFLEETOP 0x00753f5e
+void fn_00753f5e()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807d4)->fn_00402b3a();
+	g_00c807d4 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753b5f.
+// FUNCTION: STARFLEETOP 0x00753fab
+void fn_00753fab()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807d8)->fn_00402b3a();
+	g_00c807d8 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753bad.
+// FUNCTION: STARFLEETOP 0x00753ff8
+void fn_00753ff8()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807dc)->fn_00402b3a();
+	g_00c807dc = 0;
+}
