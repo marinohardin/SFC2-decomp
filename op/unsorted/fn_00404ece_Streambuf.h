@@ -18,8 +18,8 @@
 #undef sputc
 
 // MATCH-ONLY: declared only, for the same reason: the units call the game's copy of the text writer
-// (0x00461164, in fn_00461000.cpp).
+// (0x00461164, in fn_00461000.cpp) and of the stream's members.
+#include "unsorted/fn_0041a2f0_ostream.h"
 #include <ostream>
-namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
 
 #endif
