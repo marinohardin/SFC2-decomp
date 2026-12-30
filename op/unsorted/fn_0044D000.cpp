@@ -407,3 +407,146 @@ char tShipSystemsExt::fn_0044d8fe( char param_1 )
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0044dd86
+char tShipSystemsExt::fn_0044dd86( char param_1 )
+{
+	char result = 0;
+	int chosen = 0;
+	int count = 0;
+	int best = 0;
+	FILE* file = 0;
+	if( g_0090b4c5 )
+	{
+		file = fopen( "DACWeaponHit.txt", "a+" );
+		if( file )
+		{
+			fprintf( file, "----------------------------\n" );
+			fprintf( file, "Checking for weapon hit...\n" );
+		}
+	}
+
+	m95c++;
+	if( m95c % 3 == 0 )
+		best = 1000;
+
+	int i;
+	for( i = 0x31; i <= 0x3a; i++ )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+		if( weapon != 0 && weapon->vfunction32() == true && weapon->vfunction56() > 0 && !weapon->vfunction97() )
+		{
+			int priority = weapon->field_cc < 0 ? 1 : weapon->field_cc;
+			if( weapon->vfunction134() )
+				priority--;
+			if( file )
+			{
+				fprintf( file, "Priority %i...\n", priority );
+				fprintf( file, "Hardpoint #: %i\n", i );
+				fprintf( file, "Dmg Priority: %i\n", priority );
+				fprintf( file, "Current Priority: %i\n", best );
+			}
+			if( m95c % 3 == 0 )
+			{
+				if( priority < best )
+				{
+					best = priority;
+					chosen = i;
+				}
+			}
+			else
+			{
+				if( ( weapon->field_cc < 0 ? 1 : weapon->field_cc ) > best )
+				{
+					best = priority;
+					chosen = i;
+				}
+			}
+		}
+	}
+
+	if( chosen == 0 )
+	{
+		m95c--;
+		if( file )
+		{
+			fprintf( file, "No drone available for hit\n" );
+			fclose( file );
+		}
+		return 0;
+	}
+
+	if( file )
+	{
+		fprintf( file, "Initial drone hit pass results:\n" );
+		fprintf( file, "Originally selected drone to damage - %i\n", chosen );
+		fprintf( file, "Damage priority of selected drone   - %i\n", best );
+	}
+
+	for( i = 0x31; i <= 0x3a; i++ )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+		if( weapon != 0 && weapon->vfunction32() == true && weapon->vfunction56() > 0 && !weapon->vfunction97() )
+		{
+			int priority = weapon->field_cc < 0 ? 1 : weapon->field_cc;
+			if( weapon->vfunction134() )
+				priority--;
+			if( priority == best )
+				count++;
+		}
+	}
+
+	int pick = ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( count ) + 1;
+	if( file )
+	{
+		fprintf( file, "Randomizing:\n" );
+		fprintf( file, "Number of equal priority hardpoints (randomfactor): %i\n", count );
+		fprintf( file, "Random result to be chose (randomweapon): %i\n", pick );
+	}
+
+	count = 0;
+	for( i = 0x31; i <= 0x3a; i++ )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+		if( weapon != 0 && weapon->vfunction32() == true && weapon->vfunction56() > 0 && !weapon->vfunction97() )
+		{
+			int priority = weapon->field_cc < 0 ? 1 : weapon->field_cc;
+			if( weapon->vfunction134() )
+				priority--;
+			if( priority == best )
+				count++;
+			if( count == pick )
+			{
+				chosen = i;
+				i = 0x3b;
+			}
+		}
+	}
+
+	if( file )
+		fprintf( file, "Chose hardpoint: #%i\n", chosen );
+
+	if( chosen >= 0x31 )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[chosen] );
+		if( weapon != 0 && weapon->vfunction32() == true && weapon->vfunction56() > 0 && !weapon->vfunction97() )
+		{
+			if( file )
+			{
+				fprintf( file, "Damaging drone: %i\n", chosen );
+				fprintf( file, "Health before: %i\n", weapon->vfunction56() );
+			}
+			weapon->vfunction53( param_1 );
+			result = 1;
+			if( file )
+				fprintf( file, "Health after: %i\n", weapon->vfunction56() );
+		}
+	}
+	if( file )
+	{
+		fprintf( file, "Leaving drone routine.\n" );
+		fprintf( file, "---------------------------\n\n" );
+		fclose( file );
+	}
+	return result;
+}
