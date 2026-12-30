@@ -23,7 +23,7 @@ public:
 	void fn_0045a720();
 	void fn_0045a3f7();
 	int fn_00458b0c();	// handles the network messages that have arrived; always returns 0
-	void fn_0045b26e( const tNetMsg_kCreateShipFromSpec *aMessage );	// HYPOTHESIS: 0x00458b0c passes the message
+	void fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage );	// it may store a new ID in the message
 	void fn_0045a112( int aPlayer );	// HYPOTHESIS: argument type unknown
 	void fn_0045a76a();	// HYPOTHESIS: the application's heartbeat calls it on g_0090bf18
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.

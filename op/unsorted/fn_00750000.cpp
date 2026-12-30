@@ -2,7 +2,7 @@
 // Functions: 0x007500cd to 0x00750f39, 34 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"

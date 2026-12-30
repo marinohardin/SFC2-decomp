@@ -49,4 +49,8 @@ inline t3DListenerProfile::t3DListenerProfile()
     fVelocity.x = 0.0f; fVelocity.y = 0.0f; fVelocity.z = 0.0f;
     fUnitScaleInMeters = 1.0;
 }
+// MATCH-ONLY: ~tgSoundPart (0x00435318) expands the destructor; only its unit sets this.
+#ifdef T3DLISTENERPROFILE_INLINE_DESTRUCTOR
+inline t3DListenerProfile::~t3DListenerProfile() {}
+#endif
 #endif

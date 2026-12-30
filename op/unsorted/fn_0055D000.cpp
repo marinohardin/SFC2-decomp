@@ -4,7 +4,7 @@
 #include <wchar.h>
 #undef wmemmove
 extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, size_t _N );
-
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 #define DATASTORE_OUT_OF_LINE_WRITE// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"

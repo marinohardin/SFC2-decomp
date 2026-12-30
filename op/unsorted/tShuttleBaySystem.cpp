@@ -324,6 +324,9 @@ extern float g_00797058;
 
 // HYPOTHESIS: the code agrees, but the original compares the list's size in memory and places the
 // two blocks for a missing ship and a missing slot 86 result after the call of fn_0044fb1f.
+// Tried without effect on either: the arms in both orders, continue or else, goto, a ternary, and
+// size() by reference, in a variable or negated. With the new expression in the function, size()
+// always goes through a register; only a direct read of the list's count compares in memory.
 // FUNCTION: STARFLEETOP 0x0044ea7e
 void tShuttleBaySystem::fn_0044ea7e()
 {

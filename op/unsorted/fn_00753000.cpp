@@ -2,7 +2,7 @@
 // Functions: 0x007530a4 to 0x00753ff8, 39 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 // MATCH-ONLY: keep the existing wide erase at 0x0055d0ee when the
 // messages vtable reaches string assignment through do_get.
 #define XSTRING_OUT_OF_LINE_ERASE

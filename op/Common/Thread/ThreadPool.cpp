@@ -5,7 +5,7 @@
 #include <vector>
 #include <list>
 #include <ostream>
-
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 #include "Common/Thread/Thread.h"	// int32, int32u, tCallback (forward), tThread; the lines below stay blank
 
 

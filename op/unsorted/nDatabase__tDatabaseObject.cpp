@@ -29,7 +29,7 @@ template<> inline std::string& std::string::insert( size_type _P0, const char* _
 #include "Common/Database/DatabaseObject.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/fn_00403d05_String.h"
-
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 extern "C" int atexit(void (*func)(void));
 
 namespace nDatabase

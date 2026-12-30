@@ -17,4 +17,9 @@
 #include <streambuf>
 #undef sputc
 
+// MATCH-ONLY: declared only, for the same reason: the units call the game's copy of the text writer
+// (0x00461164, in fn_00461000.cpp).
+#include <ostream>
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
+
 #endif

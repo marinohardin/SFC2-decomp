@@ -1,5 +1,5 @@
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 #include <string>
-
 // The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp, declared before the headers
 // below use the class.
 template <>
