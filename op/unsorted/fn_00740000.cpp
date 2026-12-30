@@ -67,6 +67,7 @@ extern unsigned char g_0088f510[];
 extern unsigned char g_0088f51a[];
 extern unsigned char g_0088f17a[];
 void fn_0074068c();
+void fn_0073e046();
 void fn_0073e059();
 void fn_0074017e();
 void fn_007401c1();
@@ -420,6 +421,57 @@ void fn_00740659()
 		fxch st(1)
 		_emit 0EBh
 		_emit 19h
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740662
+void fn_00740662()
+{
+	__asm
+	{
+		fabs
+		fld1
+		mov ch, cl
+		xor cl, cl
+		jmp join
+		mov byte ptr [ebp - 90h], 0feh
+		fabs
+		fxch st(1)
+		fabs
+		fxch st(1)
+	join:
+		fpatan
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074068c
+void fn_0074068c()
+{
+	__asm
+	{
+		fabs
+		fld st(0)
+		fld st(0)
+		fld1
+		fsubrp st(1), st
+		fxch st(1)
+		fld1
+		faddp st(1), st
+		fmulp st(1), st
+		ftst
+		wait
+		fnstsw word ptr [ebp - 0a0h]
+		wait
+		test byte ptr [ebp - 9fh], 1
+		jne invalid
+		xor ch, ch
+		fsqrt
+		ret
+	invalid:
+		pop eax
+		jmp fn_0073e046
 	}
 }
 
