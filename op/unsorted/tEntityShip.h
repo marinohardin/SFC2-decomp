@@ -503,9 +503,6 @@ public:
 #ifdef tEntityShip_cpp
 	void fn_004177c8(float param_1, float param_2, float param_3, float param_4);
 	void fn_inline_8b8(float aValue) { field_8b8 = aValue; }
-	// HYPOTHESIS: an inline scaling of a speed by the kind at 0xa8c; each product in 0x00416e4f loads
-	// its float by itself, the way an inline function's argument is.
-	float fn_inline_a8c(float aValue) const { return (field_a8c * 100 + 1) * aValue; }
 #endif
 	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.
 	// It lays a mine at the point, and beams it out when the last argument is set.

@@ -1356,17 +1356,17 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	float factor = vfunction55();
 	if (factor == 0.0f)
 		factor = 1.0f;
-	float maxSpeed = fn_inline_a8c(field_8a0);
+	float maxSpeed = (double)fn_inline_8a0() * (field_a8c * 100 + 1);
 	float speed = field_8a4;
 	tHelmOfficerSystem *helm = field_ad4->vfunction79();
 	float step;
 	if (helm)
 	{
 		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
-		step = fn_inline_a8c(rate * param_2) * 10.0;
+		step = (double)((float)(double)rate * param_2) * (field_a8c * 100 + 1) * 10.0;
 	}
 	else
-		step = fn_inline_a8c(field_8b4 * param_2) * 10.0;
+		step = (double)((float)(double)fn_inline_8b4() * param_2) * (field_a8c * 100 + 1) * 10.0;
 
 	bool stopping = false;
 	if (helm && !field_a8c)
@@ -1388,7 +1388,7 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 		field_a88 = -1.0f;
 	}
 
-	float wanted = fn_inline_a8c(field_8b8) * factor;
+	float wanted = (double)fn_inline_8b8() * (field_a8c * 100 + 1) * factor;
 	if (speed < maxSpeed && wanted > 0.0f && !stopping)
 	{
 		if (speed + 50.0f < maxSpeed)
@@ -1421,17 +1421,17 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	if (speed < 0.0f)
 		speed = 0.0f;
 
+	short oldPitch = field_0x92;
+	short oldHeading = (field_0x90 - field_92c) & kAngleMask;
 	tPoint3 push = field_8d8;
+	tPoint3 spin = field_8cc;
 	push.x *= param_2;
 	push.y *= param_2;
 	push.z *= param_2;
-	tPoint3 spin = field_8cc;
-	short oldPitch = field_0x92;
-	short oldHeading = (field_0x90 - field_92c) & kAngleMask;
 
 	float turn = turnRate * param_2 + field_a80;
-	short newHeading = oldHeading + (short)turn;
 	field_a80 = turn - (short)turn;
+	short newHeading = oldHeading + (short)turn;
 
 	turn = (float)(double)(spin.z * param_2) + (float)(double)(rollRate * param_2) + field_a84;
 	field_a84 = turn - (short)turn;
@@ -1472,14 +1472,14 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	fn_004177cb(120.0f, 90.0f, 60.0f, param_2);
 	fn_004177c8(0.0f, 0.0f, 0.0f, param_2);
 
-	heading = (field_92c + heading) & kAngleMask;
-	fn_00417582(&pitch, &heading, &roll, param_2);
-	heading &= kAngleMask;
+	short facing = (heading + field_92c) & kAngleMask;
+	fn_00417582(&pitch, &facing, &roll, param_2);
+	facing &= kAngleMask;
 	field_0x92 = pitch;
-	field_0x90 = heading;
+	field_0x90 = facing;
 	field_0x94 = roll;
-	move.x = Cosine(heading);
-	move.y = Sine(heading);
+	move.x = Cosine(facing);
+	move.y = Sine(facing);
 	move = move * realSpeed;
 	move = move * param_2;
 	move = move + push;
