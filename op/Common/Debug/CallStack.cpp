@@ -3,6 +3,7 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: Read is the copy in unsorted/fn_00428313.cpp; the expanded one is below

@@ -1,3 +1,4 @@
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <locale>
 #include "unsorted/fn_00405f77_assign.h"
 

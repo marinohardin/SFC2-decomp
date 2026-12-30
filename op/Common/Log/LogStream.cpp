@@ -1,4 +1,5 @@
 // Common/Log/LogStream.cpp
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define OPTEX_OWNER_TEST	// MATCH-ONLY: declares tOptex::CurThreadOwnsOptex
 
 #include "Common/BaseTypes.h"

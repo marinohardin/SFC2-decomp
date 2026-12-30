@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <xlocale>
 // MATCH-ONLY: <locale> itself uses this instance, in locale::operator(), so the
 // specialization at 0x007560cd is declared before it.
