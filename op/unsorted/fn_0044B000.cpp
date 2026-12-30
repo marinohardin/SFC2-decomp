@@ -8,16 +8,44 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tBatterySystem.h"
 #include "unsorted/fn_004369e7_owner.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "Tiger/tcrandsequence.h"
 #include <stdio.h>
+#include <string.h>
+
+// MATCH-ONLY: 0x0044b6cc clears its table inline.
+#pragma intrinsic(memset)
 
 extern tEntityMgr g_008e1060;
 extern float g_0090bee0;
 // HYPOTHESIS: set while the batteries are drained; only 0x0044b121 uses it.
 extern bool g_0090b4c6;
+extern double g_0090bef0;
+extern tScrollText_Base* g_0096908c;
+extern const char g_0079d520[];
+extern float g_00795bf0;
+extern double g_0079de48;
+extern float g_0079de40;
+// HYPOTHESIS: a multiplier for every hit, used when it is above zero.
+extern char g_00840d02;
+// HYPOTHESIS: the damage chart: a row for each roll of two dice (0 to 10), 13 systems to a row. The
+// low seven bits are the system's number; bit 7 marks an entry that takes one hit a volley.
+extern int g_00840d04[11][13];
+// HYPOTHESIS: the column each row of the chart has reached in this volley.
+extern int g_0090b428[11];
 
 int fn_00454339(short);
 float frand();
 int __fastcall fn_004b94dc(void *self);
+
+class fn_0044c185_object;
+void FUN_0044c185(fn_0044c185_object * object);
+void FUN_0044c308(fn_0044c185_object * object);
 
 // HYPOTHESIS: a factor picked by the ship's value at +0x944 (tShieldGroup reads the same
 // offset as a 1-based index); m6ac is the ship.
@@ -242,4 +270,325 @@ int* tShipSystemsExt::vfunction157( short param_1 )
 void tShipSystemsExt::vfunction46( int param_1 )
 {
     vfunction45(true);
+}
+
+// HYPOTHESIS: a volley hits the ship: param_1 is the direction, param_2 the amount, param_3 the
+// seed and param_4 the kind of damage. The shields take their part first (what they took goes to
+// m9b0, what came through to m9b4), then the armor, and each point left is a roll on the chart.
+// FUNCTION: STARFLEETOP 0x0044b6cc
+bool tShipSystemsExt::vfunction145( int param_1, unsigned int param_2, int param_3, int param_4, int param_5 )
+{
+    m9b0 = 0;
+    m9b4 = 0;
+    int amount = param_2;
+    int id = ((tEntity*)m6ac)->fID;
+    if ( g_00840d02 > 0 )
+        param_2 = g_00840d02 * param_2;
+    if ( g_0090bef0 > m938 || param_4 == 16 )
+    {
+        m944++;
+        vfunction153();
+        double now = g_0090bef0;
+        memset( g_0090b428, 0, sizeof( g_0090b428 ) );
+        m938 = now + 0.05;
+        m94d = 0;
+        m94e = 0;
+        m954 = 0;
+        m958 = 0;
+    }
+    ((tCRandomSequence*)g_0090be9c)->mSetSeed( param_3 );
+    if ( ((tIndividualShipSystem**)m584)[12] == 0 )
+        return false;
+    if ( ((tIndividualShipSystem**)m584)[12]->vfunction56() < 1 )
+        return false;
+
+    bool result = false;
+    tShieldGroup* shields = ((tShieldGroup**)m584)[28];
+    int hits = param_2;
+    int facing;
+    switch ( param_4 )
+    {
+    case 0:
+        facing = fn_00454339( param_1 );
+        break;
+    case 1:
+    case 6:
+    case 7:
+        facing = 0;
+        break;
+    case 2:
+        facing = 0x40;
+        break;
+    case 3:
+        facing = 0x3f;
+        break;
+    default:
+        facing = fn_00454339( param_1 );
+        break;
+    }
+    m9b0 = 0;
+    m9b4 = 0;
+    if ( param_4 == 11 && id == ((tObject_00525081*)&g_008e1060)->fn_00525081() )
+        g_0096908c->vfunction6( "ShipCaught", (long)g_0079d520, g_00795bf0 );
+
+    if ( shields != 0 )
+    {
+        if ( param_4 == 9 || param_4 == 10 || param_4 == 11 )
+        {
+            unsigned int third = param_2 / 3;
+            hits = shields->vfunction89( facing, third << 6 ) >> 6;
+            if ( param_4 != 12 )
+                m9b0 = third - hits;
+            else
+                m9b0 = 0;
+            if ( m9b0 == 0 )
+                hits *= 3;
+        }
+        else if ( param_4 == 14 )
+        {
+            int quarter = param_2 >> 2;
+            if ( quarter < 1 )
+                quarter = 1;
+            param_2 -= quarter;
+            if ( param_2 < 1 )
+                param_2 = 1;
+            hits = ( shields->vfunction89( facing, param_2 << 6 ) >> 6 ) + quarter;
+            m9b0 = param_2 - hits;
+        }
+        else
+        {
+            hits = shields->vfunction89( facing, param_2 << 6 );
+            fn_0044d38c( facing );
+            hits >>= 6;
+            if ( param_4 == 12 )
+                m9b0 = 0;
+            else
+                m9b0 = param_2 - hits;
+        }
+        fn_0044d38c( facing );
+    }
+    if ( m9b0 > 0 && m94e == 0 )
+    {
+        if ( m9b0 > 7 )
+            g_0084b47c->vfunction7( 0x4b, id );
+        else
+            g_0084b47c->vfunction7( 0x4a, id );
+        m94d++;
+    }
+    if ( hits != param_2 )
+        result = true;
+    if ( hits > 0 && param_4 == 13 )
+    {
+        tIndividualShipSystem** list = (tIndividualShipSystem**)vfunction58();
+        for ( int i = 0; i < amount; i++ )
+        {
+            tIndividualShipSystem* system = 0;
+            for ( int tries = 0; system == 0 && tries < 5; tries++ )
+            {
+                tIndividualShipSystem* pick = list[(int)((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( 25 )];
+                if ( pick != 0 )
+                    system = pick;
+            }
+            if ( system != 0 && system->vfunction13() != 0x18 )
+                ((tRepairableShipSystem*)system)->vfunction88();
+        }
+    }
+    if ( param_4 == 15 )
+    {
+        if ( m6ac != 0 )
+            ((tEntityShip*)m6ac)->fn_0041a061();
+    }
+    if ( param_4 != 12 )
+        m9b4 = hits;
+    else
+        m9b4 = 0;
+    if ( hits > 7 && m94d == 0 )
+    {
+        g_0084b47c->vfunction7( 0x4e, id );
+        m94e++;
+    }
+    else if ( hits > 0 && m94d == 0 )
+    {
+        g_0084b47c->vfunction7( 0x4d, id );
+        m94e++;
+    }
+    param_2 = hits;
+    vfunction154( hits );
+    if ( hits != 0 )
+    {
+        fn_0044d272( ((tEntity*)m6ac)->fID, param_1, hits, param_3, m944 );
+        if ( param_4 != 7 )
+        {
+            if ( frand() > 0.8f )
+                FUN_0044c185( (fn_0044c185_object*)m6ac );
+            FUN_0044c308( (fn_0044c185_object*)m6ac );
+        }
+    }
+
+    tIndividualShipSystem* armor = (tIndividualShipSystem*)vfunction95();
+    while ( param_2 > 0 && armor != 0 && armor->vfunction56() > 0 )
+    {
+        armor->vfunction51();
+        param_2--;
+    }
+    vfunction176( param_2 );
+
+    tIndividualShipSystem* target = 0;
+    int kind;
+    for ( unsigned int i = 0; i < param_2; i++ )
+    {
+        char done = 0;
+        int roll;
+        if ( param_4 != 5 && param_4 != 6 && param_4 != 7 )
+        {
+            roll = ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( 6 ) + 1;
+            roll += 1 - ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -6 );
+            roll -= 2;
+        }
+        else
+        {
+            int die = 1 - (int)((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -6 );
+            if ( die >= 3 || die <= 5 )
+                done = 1;
+            if ( die == 1 )
+            {
+                roll = ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( 6 ) + 1;
+                roll += 1 - ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -6 );
+                switch ( roll )
+                {
+                case 2:
+                case 12:
+                    target = (tIndividualShipSystem*)vfunction64();
+                    break;
+                case 3:
+                    target = (tIndividualShipSystem*)vfunction69();
+                    break;
+                case 4:
+                {
+                    int next = 0x31 - (int)((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -10 );
+                    for ( int count = 0x31; count <= 0x3a; count++, next++ )
+                    {
+                        if ( next > 0x3a )
+                            next = 0x31;
+                        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[next] );
+                        if ( weapon != 0 && weapon->vfunction31() == true && weapon->vfunction131( param_1 ) == true && weapon->vfunction56() > 0 && !weapon->vfunction97() )
+                        {
+                            target = weapon;
+                            count = 0x3b;
+                        }
+                    }
+                    break;
+                }
+                case 7:
+                {
+                    int next = 0x3b - (int)((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -15 );
+                    for ( int count = 0x3b; count <= 0x49; count++, next++ )
+                    {
+                        if ( next > 0x49 )
+                            next = 0x3b;
+                        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[next] );
+                        if ( weapon != 0 && weapon->vfunction56() > 0 && !weapon->vfunction97() && weapon->vfunction131( param_1 ) == true )
+                        {
+                            target = weapon;
+                            count = 0x4a;
+                            static tObject_0040ce21 marker( "Blah Blash Bluie:)!" );
+                        }
+                    }
+                    break;
+                }
+                case 10:
+                {
+                    int next = 0x31 - (int)((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -10 );
+                    for ( int count = 0x31; count <= 0x3a; count++, next++ )
+                    {
+                        if ( next > 0x3a )
+                            next = 0x31;
+                        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[next] );
+                        if ( weapon != 0 && weapon->vfunction32() == true && weapon->vfunction56() > 0 && !weapon->vfunction97() )
+                        {
+                            target = weapon;
+                            count = 0x3b;
+                        }
+                    }
+                    break;
+                }
+                case 11:
+                    target = (tIndividualShipSystem*)vfunction68();
+                    break;
+                }
+                done = 1;
+            }
+            else if ( die == 2 )
+            {
+                roll = 1 - (int)((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -6 );
+                switch ( roll )
+                {
+                case 1:
+                    if ( m5cc != 0 )
+                        target = *(tIndividualShipSystem**)( (char*)m5cc + 0x64 );
+                    break;
+                case 2:
+                    if ( m5cc != 0 )
+                        target = *(tIndividualShipSystem**)( (char*)m5cc + 0x68 );
+                    break;
+                case 3:
+                case 4:
+                {
+                    float scaled;
+                    if ( ( scaled = (float)( (double)(short)param_1 * g_0079de48 ) ) < g_0079de40 )
+                    {
+                        target = (tIndividualShipSystem*)vfunction60();
+                        if ( target == 0 )
+                        {
+                            target = (tIndividualShipSystem*)vfunction59();
+                            if ( target == 0 )
+                                target = (tIndividualShipSystem*)vfunction61();
+                        }
+                    }
+                    else
+                    {
+                        target = (tIndividualShipSystem*)vfunction59();
+                        if ( target == 0 )
+                        {
+                            target = (tIndividualShipSystem*)vfunction60();
+                            if ( target == 0 )
+                                target = (tIndividualShipSystem*)vfunction61();
+                        }
+                    }
+                    break;
+                }
+                }
+                done = 1;
+            }
+            else
+            {
+                roll = ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( 6 ) + 1;
+                roll += 1 - ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( -6 );
+                roll -= 2;
+            }
+            if ( target != 0 )
+                target->vfunction51();
+        }
+        while ( !done && roll < 11 )
+        {
+            int* column = &g_0090b428[roll];
+            if ( *column >= 13 )
+                break;
+            kind = g_00840d04[roll][*column] & 0x7f;
+            done = fn_0044c35d( kind, param_1, 1 );
+            if ( ((tIndividualShipSystem**)m584)[12] != 0 && ((tIndividualShipSystem**)m584)[12]->vfunction56() < 1 )
+            {
+                FUN_0044cfc2( kind, roll, 1 );
+                return result;
+            }
+            if ( !done )
+                ( *column )++;
+            else if ( g_00840d04[roll][*column] & 0x80 )
+                ( *column )++;
+        }
+        FUN_0044cfc2( kind, roll, 0 );
+    }
+    vfunction173();
+    vfunction177();
+    return result;
 }
