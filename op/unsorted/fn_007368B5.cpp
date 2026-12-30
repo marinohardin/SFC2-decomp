@@ -155,6 +155,19 @@ extern "C" int __cdecl fseek(FILE* stream, long offset, int origin)
 
 #include <errno.h>
 
+int fn_0073c52d(FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00736af0
+extern "C" int __cdecl fgetc(FILE* stream)
+{
+	fn_0073a9ef(stream);
+	int result = --stream->_cnt >= 0
+		? (unsigned char)*stream->_ptr++
+		: fn_0073c52d(stream);
+	fn_0073aa41(stream);
+	return result;
+}
+
 long fn_00739bad(FILE* stream);
 long fn_0073c7c1(int fd, long offset, int origin);
 

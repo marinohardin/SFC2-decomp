@@ -657,7 +657,7 @@ void fn_006d5c50_owner::fn_006d5c50( tObject_006e3240& buffer )
 
 #include "unsorted/fn_006d3290_tree.h"
 
-void fn_00736af0( void* stream );
+
 
 class tThread;
 
@@ -720,8 +720,8 @@ bool fn_006d5c50_owner::fn_006d5fe0()
 	FILE* file = fopen( field_80.c_str(), "rb" );
 	if( !file )
 		return false;
-	// MATCH-ONLY: the callee is declared without its result elsewhere; it returns the byte read.
-	unsigned char count = reinterpret_cast< int (*)( void* ) >( fn_00736af0 )( file );
+	unsigned char count = fgetc( file );
+
 	for( int i = 0; !feof( file ) && i < count; i++ )
 	{
 		unsigned long id = 0;

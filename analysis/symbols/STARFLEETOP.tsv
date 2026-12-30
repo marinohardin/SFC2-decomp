@@ -182,14 +182,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040608b	function	fn_0040608b		?fn_0040608b@@YA_NPBEPAXI@Z	claim		none
 0x004060d8	function	fn_004060d8		?fn_004060d8@@YAABV?$numpunct@D@std@@ABVlocale@2@PBV12@_N@Z	claim		none
 0x0040619c	function	fn_0040619c		?fn_0040619c@@YAHAAV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@0IPBD@Z	claim		none
-0x00406355	function	fn_00406355		?fn_00406355@@YAABV?$collate@D@std@@ABVlocale@2@PBV12@_N@Z	claim		none
+0x00406355	function	fn_00406355		?use_facet@std@@YAABV?$codecvt@DDH@1@ABVlocale@1@PBV21@_N@Z	claim		none
 0x00406419	function	fn_00406419		?fn_00406419@@YA?AVlocale@std@@V12@H@Z	claim		none
 0x00406487	function	fn_00406487		?fn_00406487@@YA_NDABVlocale@std@@@Z	claim		none
 0x004064a8	function	fn_004064a8		?fn_004064a8@@YAXPAVtFighterSpec@@ABV1@@Z	claim		none
 0x004064d5	function	fn_004064d5		?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z	claim		none
 0x0040651e	function	fn_0040651e		?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z	claim		none
 0x00406540	function	fn_00406540		?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z	claim		none
-0x0040657f	function	fn_0040657f		??0fn_0040657f_Collate@@QAE@I@Z	claim		none
+0x0040657f	function	fn_0040657f		??0?$codecvt@DDH@std@@QAE@I@Z	claim		none
 0x004065d3	function	fn_004065d3	std::codecvt<char,char,int>	?fn_004065d3@fn_004065d3_Codecvt@@QBEHAAHPBD1AAPBDPAD3AAPAD@Z	claim		vtable
 0x004065ed	function	fn_004065ed	std::codecvt<char,char,int>	?fn_004065ed@fn_004065d3_Codecvt@@QBEHAAHPBD1I@Z	claim		vtable
 0x00406602	function	std::numpunct<char>::numpunct<char>	std::numpunct<char>	??0?$numpunct@D@std@@QAE@I@Z	callers		rtti
@@ -200,7 +200,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040673f	function	fn_0040673f		?fn_0040673f@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x0040678d	function	fn_0040678d		?fn_0040678d@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x004067db	function	fn_004067db		?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z	claim		none
-0x0040683e	function	fn_0040683e		?fn_0040683e@fn_0040683e_Numpunct@@QAEXABV_Locinfo@std@@@Z	claim		none
+0x0040683e	function	fn_0040683e		?_Init@?$numpunct@D@std@@IAEXABV_Locinfo@2@@Z	claim		none
 0x00406887	function	fn_00406887		?fn_00406887@@YAXXZ	claim		none
 0x004068d4	function	fn_004068d4		?fn_004068d4@@YAXXZ	claim		none
 0x00406921	function	fn_00406921		?fn_00406921@@YAXXZ	claim		none
@@ -21185,7 +21185,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736a1e	function	fn_00736a1e		?fn_00736a1e@@YAHHPAU_iobuf@@@Z	claim		none
 0x00736a59	function	fn_00736a59		?fn_00736a59@@YAHHPAU_iobuf@@@Z	claim		none
 0x00736a82	function	fn_00736a82		?fn_00736a82@@YAHHPAU_iobuf@@@Z	claim		none
-0x00736af0	function	fn_00736af0		?fn_00736af0@@YAXPAX@Z	callers		none
+0x00736af0	function	fn_00736af0		_fgetc	claim		none
 0x00736b21	function	fn_00736b21		?fn_00736b21@@YAHPAU_iobuf@@PA_J@Z	claim		none
 0x00736b43	function	fn_00736b43		_fseek	claim		none
 0x00736b6f	function	fn_00736b6f		?fn_00736b6f@@YAHPAU_iobuf@@JH@Z	claim		none
@@ -21830,7 +21830,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074c3a0	function	std::locale::_Getfacet	std::locale	?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z	claim		claim
 0x0074c3f6	function	std::locale::_Iscloc	std::locale	?_Iscloc@locale@std@@QBE_NXZ	claim		claim
 0x0074c431	function	std::locale::_Init	std::locale	?_Init@locale@std@@CAPAV_Locimp@12@XZ	callers		sdk
-0x0074c4fb	function	fn_0074c4fb					none
+0x0074c4fb	function	fn_0074c4fb		?_Tidy@locale@std@@CAXXZ	claim		none
 0x0074c545	function	std::locale::_Locimp::_Locimp	std::locale::_Locimp				rtti
 0x0074c5b7	function	std::locale::_Locimp::scalar_deleting_destructor	std::locale::_Locimp				rtti
 0x0074c5d3	function	std::locale::_Locimp::~_Locimp	std::locale::_Locimp				rtti
@@ -21857,7 +21857,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074d173	function	fn_0074d173		__Stof	claim		none
 0x0074d188	function	fn_0074d188		?fn_0074d188@@YAHPADGPAHPBU_Cvtvec@@@Z	claim		none
 0x0074d1e7	function	fn_0074d1e7		?fn_0074d1e7@@YAHPADGPAHPBU_Cvtvec@@@Z	claim		none
-0x0074d25a	function	fn_0074d25a		__Getcoll	claim		none
+0x0074d25a	function	fn_0074d25a		__Getcvt	claim		none
 0x0074d2ae	function	fn_0074d2ae		?fn_0074d2ae@@YAHG@Z	claim		none
 0x0074d2e6	function	fn_0074d2e6					none
 0x0074d2f3	function	fn_0074d2f3					none
@@ -22173,7 +22173,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00756e17	function	fn_00756e17		__Mbrtowc	claim		none
 0x00756e7a	function	fn_00756e7a		?fn_00756e7a@@YAHPAGPBDIPAHPBU_Cvtvec@@@Z	claim		none
 0x00756f8d	function	fn_00756f8d		_btowc	claim		none
-0x00756fce	function	fn_00756fce		?fn_00756fce@@YA?AU_Collvec@@XZ	claim		none
+0x00756fce	function	fn_00756fce		__Getcoll	claim		none
 0x00757030	function	fn_00757030					none
 0x00757060	function	fn_00757060					none
 0x007570a0	function	fn_007570a0					none

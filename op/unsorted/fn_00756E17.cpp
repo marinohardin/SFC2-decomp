@@ -133,7 +133,7 @@ wint_t __cdecl btowc( int c )
 }
 
 // FUNCTION: STARFLEETOP 0x00756fce
-_Collvec fn_00756fce()
+extern "C" _Collvec __cdecl _Getcoll()
 {
 	InterlockedIncrement( &g_00c81d4c );
 	int locked = 0;

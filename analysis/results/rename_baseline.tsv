@@ -706,3 +706,11 @@ address	base symbol	new symbol
 0x0071d350	??_G?$tInterlockedScalar@J@@UAEPAXI@Z	??_G?$tInterlockedType@J@@UAEPAXI@Z
 # The library's streambuf _Pninc: 0x00404034 takes one from the count behind the pointer at +0x30 and returns the put pointer behind +0x20 before stepping it; sputc (0x00404ece), 0x00402fe2 and 0x0040350a call it on the stream buffer.
 0x00404034	?fn_00404034@fn_00404034_Counters@@QAEHXZ	?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
+# The facet 0x0040657f builds stores vftable 0x007957c8, which the executable's type information names codecvt<char, char, int> (collate<char>'s is 0x007bd944); the body is the header's constructor. 0x00406355 allocates and builds that facet (0x004063bb), and 0x0074ca08 and 0x00404a30 use it for codecvt.
+0x0040657f	??0fn_0040657f_Collate@@QAE@I@Z	??0?$codecvt@DDH@std@@QAE@I@Z
+0x00406355	?fn_00406355@@YAABV?$collate@D@std@@ABVlocale@2@PBV12@_N@Z	?use_facet@std@@YAABV?$codecvt@DDH@1@ABVlocale@1@PBV21@_N@Z
+# The library's _Getcvt and _Getcoll, two bodies alike: 0x0074d25a's four callers (0x004065af, 0x0074c9da, 0x0074eb20, 0x007533ef) call it right after storing a codecvt vftable (0x007957c8, 0x007bd570), 0x00756fce's four (0x0074e800, 0x007537b2, 0x0075413d, 0x00756763) right after storing a collate one (0x007bd648, 0x007bd944), as the header's _Init of each does.
+0x0074d25a	__Getcoll	__Getcvt
+0x00756fce	?fn_00756fce@@YA?AU_Collvec@@XZ	__Getcoll
+# The library's numpunct<char>::_Init: 0x00406639 and 0x0074c97e call it on the facet right after storing the vftable of numpunct<char> (0x007957e8); the body is the header's.
+0x0040683e	?fn_0040683e@fn_0040683e_Numpunct@@QAEXABV_Locinfo@std@@@Z	?_Init@?$numpunct@D@std@@IAEXABV_Locinfo@2@@Z

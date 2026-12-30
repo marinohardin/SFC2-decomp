@@ -23,7 +23,7 @@ std::string& std::string::append(const std::string& _X, size_type _P, size_type 
 std::string& (std::string::*g_fn_00406003)(const std::string&, std::string::size_type, std::string::size_type) = &std::string::append;
 
 int fn_00736a59(int ch, void* stream);
-void fn_00736af0(void* stream);
+extern "C" int __cdecl fgetc(struct _iobuf* stream);
 
 // FUNCTION: STARFLEETOP 0x0040608b
 bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count)
@@ -44,14 +44,14 @@ bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count)
         unsigned int n = want - count;
         do
         {
-            fn_00736af0(stream);
+            fgetc((struct _iobuf*)stream);
         } while (--n != 0);
     }
     return false;
 }
 class fn_00402b90_Obj;
 fn_00402b90_Obj* fn_0040673f(fn_00402b90_Obj* p);
-
+template<> void std::numpunct<char>::_Init(const std::_Locinfo& _Lobj);	// 0x0040683e
 // HYPOTHESIS: the original is the library's use_facet instantiation for numpunct<char>.
 // FUNCTION: STARFLEETOP 0x004060d8
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet)
@@ -110,22 +110,22 @@ template int fn_0040619c<char, std::istreambuf_iterator<char> >(std::istreambuf_
 
 fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p);
 
-// HYPOTHESIS: the library's collate<char> constructor instance (default locale info, _Init
-// inlined), written on a stand-in class of the facet's layout.
-class fn_0040657f_Collate : public std::locale::facet
-{
-public:
-    fn_0040657f_Collate(size_t _R);
-    _Collvec _Coll;
-};
+// The library's codecvt<char, char, int> constructor (0x0040657f), before its first use. The table at
+// 0x007957c8 that it stores is named for this facet by its type information.
+template<> std::codecvt<char, char, int>::codecvt(size_t _R);
 
-// HYPOTHESIS: the library's use_facet instantiation for collate<char>.
+// The library's use_facet for codecvt<char, char, int>: it builds that facet (0x0040657f).
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00406355
-const std::collate<char>& fn_00406355(const std::locale& _L, const std::collate<char>*, bool _Cfacet)
+namespace std { template<> const std::codecvt<char, char, int>& use_facet(const std::locale& _L, const std::codecvt<char, char, int>*, bool _Cfacet)
 {
     static const std::locale::facet* _Psave = 0;
     std::_Lockit _Lk;
-    size_t _Id = std::collate<char>::id;
+    size_t _Id = std::codecvt<char, char, int>::id;
     const std::locale::facet* _Pf = _L._Getfacet(_Id, true);
     if (_Pf != 0)
         ;
@@ -134,9 +134,9 @@ const std::collate<char>& fn_00406355(const std::locale& _L, const std::collate<
     else if (_Psave != 0)
         _Pf = _Psave;
     else
-        _Pf = _Psave = (const std::locale::facet*)fn_0040678d((fn_00402b90_Obj*)new fn_0040657f_Collate(0));
-    return *(const std::collate<char>*)_Pf;
-}
+        _Pf = _Psave = (const std::locale::facet*)fn_0040678d((fn_00402b90_Obj*)new std::codecvt<char, char, int>(0));
+    return *(const std::codecvt<char, char, int>*)_Pf;
+} }
 
 // HYPOTHESIS: a locale-valued helper of the library; the types below only name what the
 // instructions call (0x00404c82 id lookup, 0x0074c78e facet lookup on the locale argument).
@@ -237,12 +237,12 @@ int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::comp
 
 
 // FUNCTION: STARFLEETOP 0x0040657f
-fn_0040657f_Collate::fn_0040657f_Collate(size_t _R)
-    : std::locale::facet(_R)
+template<> std::codecvt<char, char, int>::codecvt(size_t _R)
+    : std::codecvt_base(_R)
 {
-    std::_Locinfo _Lobj;
-    _Coll = _Lobj._Getcoll();
+    _Init(std::_Locinfo());
 }
+
 
 // HYPOTHESIS: the library's codecvt<char,char,int>::do_in and do_length instances (identity
 // conversion), written on a stand-in class; do_in returns noconv.
@@ -366,7 +366,7 @@ fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
 
 
 
-#include "unsorted/fn_0040683e_Numpunct.h"
+
 
 
 
@@ -383,7 +383,7 @@ fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
 
 
 // FUNCTION: STARFLEETOP 0x0040683e
-void fn_0040683e_Numpunct::fn_0040683e(const std::_Locinfo& _Lobj)
+template<> void std::numpunct<char>::_Init(const std::_Locinfo& _Lobj)
 {
     const lconv* _Ptr = _Lobj._Getlconv();
     _Dp = _Ptr->decimal_point[0];
