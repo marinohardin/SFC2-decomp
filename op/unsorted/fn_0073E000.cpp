@@ -72,6 +72,25 @@ void fn_0073e085( unsigned int control )
 	}
 }
 
+extern double g_007bbec0;
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e09c
+void fn_0073e09c()
+{
+	__asm
+	{
+		test eax, 80000h
+		je quiet
+		mov eax, 7
+		ret
+	quiet:
+		fadd qword ptr [g_007bbec0]
+		mov eax, 1
+		ret
+	}
+}
+
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x0073e0f8
 void fn_0073e0f8()

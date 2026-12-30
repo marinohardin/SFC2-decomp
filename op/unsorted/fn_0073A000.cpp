@@ -15,6 +15,17 @@
 #include <string.h>
 #include <time.h>
 
+// The compiler's <typeinfo.h> declaration, repeated here so the manifest can see the class.
+class type_info
+{
+public:
+	virtual ~type_info();
+	const char* name() const;
+private:
+	void* _m_data;
+	char _m_d_name[1];
+};
+
 long fn_0073aaa1( tm* value, int local );
 
 void fn_00736d7c();
@@ -119,6 +130,25 @@ extern long g_0088f5e4;
 extern long g_0088f5ec;
 void fn_00740d64();
 tm* fn_0073ad48( const long* value );
+
+char* fn_00741418( char* output, const char* name, int length,
+	void* (__cdecl *allocate)( size_t ), void (__cdecl *release)( void* ), unsigned short flags );
+
+// FUNCTION: STARFLEETOP 0x0073a032
+const char* type_info::name() const
+{
+	if ( !_m_data )
+	{
+		char* text = fn_00741418( 0, &_m_d_name[1], 0, malloc, ::operator delete, 0x2800 );
+		for ( size_t last = strlen( text ) - 1; text[last] == ' '; --last )
+			text[last] = 0;
+		fn_0073b130( 27 );
+		fn_007364c0( (char*)( ((type_info*)this)->_m_data = malloc( strlen( text ) + 1 ) ), text );
+		::operator delete( text );
+		fn_0073b191( 27 );
+	}
+	return (const char*)_m_data;
+}
 
 // The runtime library's own assembly. The log10 entry runs on into fn_0073a18d.
 void fn_0073e0f8();

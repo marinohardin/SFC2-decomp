@@ -474,6 +474,97 @@ void fn_00739772()
 	}
 }
 
+int fn_00740227(double x, double y, double* result);
+extern double g_0088eb90;
+
+// MATCH-ONLY: the emitted bytes are jumps to 0x007397ea and 0x00739809, before this address.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739812
+void fn_00739812()
+{
+	__asm
+	{
+		test byte ptr [esp + 16h], 8
+		jne one
+		inc ecx
+		jmp classify
+	one:
+		faddp st(1), st(0)
+		mov eax, 1
+		_emit 0EBh
+		_emit 0C5h
+	second:
+		test byte ptr [esp + 0Eh], 8
+		jne one
+	seven:
+		faddp st(1), st(0)
+		mov eax, 7
+		_emit 0EBh
+		_emit 0B5h
+		xor ecx, ecx
+		jmp classify
+		xor ecx, ecx
+		and eax, 0FFFFFh
+		or eax, dword ptr [esp + 10h]
+		_emit 75h
+		_emit 0C3h
+		lea edx, [esp + 8]
+		call _fload_withFB
+	classify:
+		mov eax, dword ptr [esp + 0Ch]
+		mov edx, eax
+		and eax, 7FF00000h
+		and edx, 0FFFFFh
+		cmp eax, 7FF00000h
+		jne finite
+		or edx, dword ptr [esp + 8]
+		jne second
+	finite:
+		test ecx, ecx
+		jne seven
+		sub esp, 74h
+		mov ecx, esp
+		push ecx
+		sub esp, 10h
+		fstp qword ptr [esp]
+		fstp qword ptr [esp + 8]
+		fsave [ecx + 8]
+		call fn_00740227
+		add esp, 10h
+		pop ecx
+	}
+}
+
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739945
+void fn_00739945()
+{
+	__asm
+	{
+		fld st(0)
+		frndint
+		fcomp st(1)
+		mov cl, 0
+		fstsw ax
+		sahf
+		jne fraction
+		fmul qword ptr [g_0088eb90]
+		inc cl
+		fld st(0)
+		frndint
+		fcompp
+		fstsw ax
+		sahf
+		jne done
+		inc cl
+	done:
+		ret
+	fraction:
+		fstp st(0)
+		ret
+	}
+}
+
 extern long g_00c81d4c;
 extern int g_00c81d48;
 void fn_0073b130(int index);
