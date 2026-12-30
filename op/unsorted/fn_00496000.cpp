@@ -166,6 +166,31 @@ void fn_00496330_object::fn_0049647e()
 
 float fn_005050e2( float value );
 
+// HYPOTHESIS: the Federation reticle's texture coordinates, from pixel positions held in
+// constants (also the tables tFederationRedicle.cpp and tFederationOutlinedRedicle.cpp read).
+extern const float g_00796d60;
+extern const float g_007a08f4;
+extern const float g_007a08f8;
+extern const float g_007a08fc;
+extern const float g_007a0900;
+extern const float g_007a0904;
+extern const float g_007a0910;
+extern const float g_007a0914;
+extern const float g_007a0918;
+extern const float g_007a091c;
+extern const float g_007a0920;
+extern const float g_007a0924;
+extern const float g_007a0928;
+extern const float g_007a092c;
+
+#define g_00917298_VALUE { fn_005050e2( g_00796d60 ), fn_005050e2( g_007a08fc ), fn_005050e2( g_007a08f8 ), fn_005050e2( g_007a08f4 ) }
+// FUNCTION: STARFLEETOP 0x004964c2
+float g_00917298[4] = g_00917298_VALUE;
+
+#define g_009172a8_VALUE { { fn_005050e2( g_00796d60 ), fn_005050e2( g_007a0904 ) }, { fn_005050e2( g_007a08f8 ), fn_005050e2( g_007a0900 ) } }
+// FUNCTION: STARFLEETOP 0x0049651a
+tPoint2 g_009172a8[2] = g_009172a8_VALUE;
+
 // HYPOTHESIS: the bars' colour of the Federation reticle.
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no parenthesis.
@@ -173,10 +198,19 @@ float fn_005050e2( float value );
 // FUNCTION: STARFLEETOP 0x00496572
 tPoint3 g_00917240 = g_00917240_VALUE;
 
+#define g_009172b8_VALUE { { fn_005050e2( g_007a091c ), fn_005050e2( g_007a0918 ) }, { fn_005050e2( g_007a0914 ), fn_005050e2( g_007a0910 ) } }
+// FUNCTION: STARFLEETOP 0x004965c2
+float g_009172b8[2][2] = g_009172b8_VALUE;
+
+#define g_009172c8_VALUE { { fn_005050e2( g_007a092c ), fn_005050e2( g_007a0928 ) }, { fn_005050e2( g_007a0924 ), fn_005050e2( g_007a0920 ) } }
+// FUNCTION: STARFLEETOP 0x0049661a
+float g_009172c8[2][2] = g_009172c8_VALUE;
+
 // HYPOTHESIS: a free function at 0x0069b0e0 returning a float on the FPU stack (a random value).
 float frand();
 
 #include "unsorted/fn_004966e7_object.h"
+#include "unsorted/tFederationRedicle.h"
 
 
 
@@ -188,6 +222,10 @@ float frand();
 
 
 
+
+// HYPOTHESIS: the Federation reticle object.
+// FUNCTION: STARFLEETOP 0x00496682
+tFederationRedicle g_00917170;
 
 // FUNCTION: STARFLEETOP 0x004966e7
 fn_004966e7_object::fn_004966e7_object()
