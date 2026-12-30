@@ -13,7 +13,7 @@ public:
 // HYPOTHESIS: a shared block of bytes and a position in it; the members' names.
 struct fn_006d43f0_block
 {
-	const void* data() const { return m_08; }
+	char* data() const { return m_08; }
 	long size() const { return m_0c; }
 
 	char m_00[ 0x8 ];
@@ -24,10 +24,10 @@ struct fn_006d43f0_block
 class fn_006d43f0_object
 {
 public:
-	char* data() const { return field_08 ? field_08->m_08 : 0; }
+	char* data() const { return field_08 ? field_08->data() : 0; }
 	unsigned int used() const { return field_08 ? field_0c : 0; }
-	char* current() const { return field_08 ? field_08->m_08 + field_0c : 0; }
-	unsigned int left() const { return field_08 ? field_08->m_0c - field_0c : 0; }
+	char* current() const { return field_08 ? field_08->data() + field_0c : 0; }
+	unsigned int left() const { return field_08 ? field_08->size() - used() : 0; }
 	bool fn_006d4340();
 	bool fn_006d43f0( fn_006efb00_object* target );
 	int fn_006d76e0( fn_006efb00_object* target );

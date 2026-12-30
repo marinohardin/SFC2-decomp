@@ -107,6 +107,8 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 // Try extending a short page before requesting a fresh one.
 // HYPOTHESIS: not exact. The original copies first to page before the null
 // test and tests the copy; here first is tested and the copy follows.
+// Tried: testing page in any form (chained assignment, do-while, first as an
+// integer, reading the list head twice) keeps pool in ebx and spills first, 25%.
 // FUNCTION: STARFLEETOP 0x00730370
 char *__fastcall fn_00730370(char *pool, unsigned long flags, unsigned long size)
 {
@@ -230,10 +232,6 @@ expand:
 
 // HYPOTHESIS: walk the circular list starting at the saved cursor.
 // A block too small to split is removed whole. Otherwise use its tail.
-// HYPOTHESIS: not exact. When unlinking, the original forms &link before it
-// copies entry to block, and stores link through a second register (edi).
-// Tried without effect: integer reads, a named copy, a one-member struct.
-// A separate variable for the new cursor scores lower.
 // FUNCTION: STARFLEETOP 0x00730660
 char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags)
 {
@@ -256,11 +254,10 @@ char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flag
 	char *block;
 	if (left < *(unsigned short *)(page + 0x14))
 	{
-		char *&link = *(char **)(entry + 2);
 		block = entry;
-		entry = link;
-		*(char **)(*(char **)(block + 6) + 2) = link;
-		*(char **)(link + 6) = *(char **)(block + 6);
+		entry = *(char **)(block + 2);
+		*(char **)(*(char **)(block + 6) + 2) = *(char **)(block + 2);
+		*(char **)(*(char **)(block + 2) + 6) = *(char **)(block + 6);
 		*(unsigned short *)block |= 1;
 		size = *(unsigned short *)block & 0xfffc;
 		block[size] |= 2;
