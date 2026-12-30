@@ -53,6 +53,12 @@ int fn_0074b5cf();
 int fn_0074bcd3( const char* name, unsigned int length );
 void fn_007364c0( char* dst, const char* src );
 
+#include <malloc.h>
+
+extern int g_00c802c4;
+extern int g_00c802c8;
+extern unsigned int g_00c7ffec;
+
 // FUNCTION: STARFLEETOP 0x0074b0aa
 void fn_0074b0aa( const char* src, char** out, unsigned int* left )
 {
@@ -365,6 +371,106 @@ int fn_0074b63d( int fd, int mode )
 		return -1;
 	}
 	return old ? _O_TEXT : _O_BINARY;
+}
+
+// Reads a locale setting as wide text, converting it where only the ANSI API works. g_00c802c4
+// remembers which one does: 1 wide, 2 ANSI.
+// HYPOTHESIS: every byte agrees; only the name of the stack probe 0x007363f0 differs: _alloca calls
+// it as __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
+// FUNCTION: STARFLEETOP 0x0074b69e
+int fn_0074b69e( unsigned long locale, unsigned long kind, wchar_t* out, int count, int page )
+{
+	if ( g_00c802c4 == 0 )
+	{
+		if ( GetLocaleInfoW( 0, LOCALE_ILANGUAGE, 0, 0 ) != 0 )
+			g_00c802c4 = 1;
+		else if ( GetLocaleInfoA( 0, LOCALE_ILANGUAGE, 0, 0 ) != 0 )
+			g_00c802c4 = 2;
+		else
+			return 0;
+	}
+	if ( g_00c802c4 == 1 )
+		return GetLocaleInfoW( locale, kind, out, count );
+	if ( g_00c802c4 == 2 )
+	{
+		// MATCH-ONLY: the original's frame has one word that nothing reads or writes; the unused
+		// local gives it.
+		int mapped = 0;
+		int size;
+		char* text;
+		if ( page == 0 )
+			page = g_00c7ffec;
+		size = GetLocaleInfoA( locale, kind, 0, 0 );
+		if ( size == 0 )
+			return 0;
+		__try
+		{
+			text = (char*)_alloca( size );
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			text = 0;
+		}
+		if ( text == 0 )
+			return 0;
+		if ( GetLocaleInfoA( locale, kind, text, size ) == 0 )
+			return 0;
+		if ( count == 0 )
+			return MultiByteToWideChar( page, MB_PRECOMPOSED, text, -1, 0, 0 );
+		else
+			return MultiByteToWideChar( page, MB_PRECOMPOSED, text, -1, out, count );
+	}
+	return 0;
+}
+
+// Reads a locale setting as ANSI text, converting it where the wide API works. g_00c802c8 remembers
+// which one does: 1 wide, 2 ANSI.
+// HYPOTHESIS: every byte agrees; only the name of the stack probe 0x007363f0 differs: _alloca calls
+// it as __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
+// FUNCTION: STARFLEETOP 0x0074b7b1
+int fn_0074b7b1( unsigned long locale, unsigned long kind, char* out, int count, int page )
+{
+	if ( g_00c802c8 == 0 )
+	{
+		if ( GetLocaleInfoW( 0, LOCALE_ILANGUAGE, 0, 0 ) != 0 )
+			g_00c802c8 = 1;
+		else if ( GetLocaleInfoA( 0, LOCALE_ILANGUAGE, 0, 0 ) != 0 )
+			g_00c802c8 = 2;
+		else
+			return 0;
+	}
+	if ( g_00c802c8 == 2 )
+		return GetLocaleInfoA( locale, kind, out, count );
+	if ( g_00c802c8 == 1 )
+	{
+		// MATCH-ONLY: the original's frame has one word that nothing reads or writes; the unused
+		// local gives it.
+		int mapped = 0;
+		int size;
+		wchar_t* text;
+		if ( page == 0 )
+			page = g_00c7ffec;
+		size = GetLocaleInfoW( locale, kind, 0, 0 );
+		if ( size == 0 )
+			return 0;
+		__try
+		{
+			text = (wchar_t*)_alloca( size * sizeof( wchar_t ) );
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			text = 0;
+		}
+		if ( text == 0 )
+			return 0;
+		if ( GetLocaleInfoW( locale, kind, text, size ) == 0 )
+			return 0;
+		if ( count == 0 )
+			return WideCharToMultiByte( page, WC_COMPOSITECHECK | WC_SEPCHARS, text, -1, 0, 0, 0, 0 );
+		else
+			return WideCharToMultiByte( page, WC_COMPOSITECHECK | WC_SEPCHARS, text, -1, out, count, 0, 0 );
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0074bb4c
