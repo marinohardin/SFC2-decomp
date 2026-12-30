@@ -1,4 +1,4 @@
-//	fn_0074eff0_num_get.h: std::num_get<wchar_t>'s do_get for bool, the integer types and float, and what they call.
+//	fn_0074eff0_num_get.h: std::num_get<wchar_t>'s do_get for bool, the integer, the floating and the pointer types, and what they call.
 // Evidence:  vtable (the library's class; original file unknown)
 
 #ifndef fn_0074eff0_num_get_h
@@ -26,5 +26,8 @@ template<> int __cdecl std::num_get<wchar_t, fn_0074eff0_Iter>::_Getffld( char*,
 template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, std::ios_base&, std::ios_base::iostate&, long& ) const;
 template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, std::ios_base&, std::ios_base::iostate&, unsigned long& ) const;
 template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, std::ios_base&, std::ios_base::iostate&, float& ) const;
+template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, std::ios_base&, std::ios_base::iostate&, double& ) const;
+template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, std::ios_base&, std::ios_base::iostate&, long double& ) const;
+template<> fn_0074eff0_Iter std::num_get<wchar_t, fn_0074eff0_Iter>::do_get( fn_0074eff0_Iter, fn_0074eff0_Iter, std::ios_base&, std::ios_base::iostate&, void*& ) const;
 
 #endif	// fn_0074eff0_num_get_h
