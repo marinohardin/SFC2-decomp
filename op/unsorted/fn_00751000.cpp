@@ -4,11 +4,13 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include <istream>
 #include <limits.h>
 #include <locale>
 #include <ostream>
+#include <string.h>
 #include <wchar.h>
 
 // The wide _Maklocstr specialization is defined at 0x007535df in fn_00753000.cpp.
@@ -54,6 +56,85 @@ typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_0075121
 typedef std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_00751568_Iter;
 
 char* fn_004069bb( const char* s );
+
+// MATCH-ONLY: _Iput expands the output loops but calls iterator assignment at 0x0075076e.
+// getloc is called by the name 0x00402b73 is claimed under.
+#pragma inline_depth( 1 )
+// FUNCTION: STARFLEETOP 0x0075121e
+template<> fn_0075121e_Iter __cdecl std::num_put<wchar_t, fn_0075121e_Iter>::_Iput(
+	fn_0075121e_Iter out, std::ios_base& stream, wchar_t fill, char* text, size_t size )
+{
+	size_t prefix = *text == '+' || *text == '-' ? 1
+		: *text == '0' && ( text[1] == 'x' || text[1] == 'X' ) ? 2
+		: 0;
+	const std::numpunct<wchar_t>& punct = std::use_facet(
+		( (const fn_00402b73_Src&)stream ).fn_00402b73(), (std::numpunct<wchar_t>*)0, true );
+	const std::string grouping = punct.grouping();
+	const wchar_t separator = punct.thousands_sep();
+	bool grouped = *grouping.c_str() > 0;
+	if ( grouped )
+	{
+		const char* rule = grouping.c_str();
+		size_t pos = size;
+		for ( grouped = false; *rule != CHAR_MAX && *rule > 0 && (size_t)*rule < pos - prefix; grouped = true )
+		{
+			pos -= *rule;
+			memmove( &text[pos + 1], &text[pos], size + 1 - pos );
+			text[pos] = ',';
+			++size;
+			if ( rule[1] > 0 )
+				++rule;
+		}
+	}
+
+	size_t padding = stream.width() <= 0 || (size_t)stream.width() <= size
+		? 0 : stream.width() - size;
+	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
+	if ( adjust != std::ios_base::left && adjust != std::ios_base::internal )
+	{
+		out = _Rep( out, fill, padding );
+		padding = 0;
+	}
+	else if ( adjust == std::ios_base::internal )
+	{
+		out = _Putc( out, text, prefix );
+		text += prefix;
+		size -= prefix;
+		out = _Rep( out, fill, padding );
+		padding = 0;
+	}
+
+	if ( !grouped )
+		out = _Putc( out, text, size );
+	else
+		for ( ; ; ++text, --size )
+		{
+			size_t span = strcspn( text, "," );
+			out = _Putc( out, text, span );
+			text += span;
+			size -= span;
+			if ( size == 0 )
+				break;
+			if ( separator != (wchar_t)0 )
+				out = _Rep( out, separator, 1 );
+		}
+	stream.width( 0 );
+	return _Rep( out, fill, padding );
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: a derived class reaches the protected member, so this unit emits it.
+struct fn_emit_0075121e : std::num_put<wchar_t, fn_0075121e_Iter>
+{
+	static void emit( fn_0075121e_Iter out, std::ios_base& stream, char* text );
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_0075121e::emit( fn_0075121e_Iter out, std::ios_base& stream, char* text )
+{
+	_Iput( out, stream, 0, text, 1 );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x007514cc
 template<> std::wstring std::numpunct<wchar_t>::truename() const
