@@ -17,26 +17,26 @@ int fn_00404014_Counters::fn_00404014()
     return *m_pDown;
 }
 
-// HYPOTHESIS: another counter pair, held through pointers at +0x20 and +0x30; class and name unknown.
-class fn_00404034_Counters
-{
-public:
-    char pad_00[0x20];
-    int* m_pUp;
-    char pad_24[0x0c];
-    int* m_pDown;
-    int fn_00404034();
-};
-
-// FUNCTION: STARFLEETOP 0x00404034
-int fn_00404034_Counters::fn_00404034()
-{
-    *m_pDown = *m_pDown - 1;
-    return (*m_pUp)++;
-}
-
 #include <string>
 #include <iostream>
+// The library streambuf's _Pninc: takes one from the room left in the put area (+0x30) and steps
+// the put pointer (+0x20).
+
+
+
+
+
+
+template<> char* std::streambuf::_Pninc();
+// FUNCTION: STARFLEETOP 0x00404034
+template<> char* std::streambuf::_Pninc()
+{
+    --*_IPcnt;
+    return ((*_IPnext)++);
+}
+
+
+
 template<> std::streambuf::int_type std::streambuf::sputc(char _C);	// MATCH-ONLY: defined below (0x00404ece)
 #include "unsorted/fn_00404044_Vector.h"
 // The class is in the header; empty lines keep the line numbers.
@@ -727,15 +727,15 @@ std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str)
 // FUNCTION: STARFLEETOP 0x00404ece
 template<> std::streambuf::int_type std::streambuf::sputc(char _C)
 {
-    // MATCH-ONLY: _Pninc by the name 0x00404034 is claimed under.
     return (pptr() != 0 && pptr() < epptr()
-        ? std::char_traits<char>::to_int_type(*(char*)((fn_00404034_Counters*)this)->fn_00404034() = _C)
+        ? std::char_traits<char>::to_int_type(*_Pninc() = _C)
         : overflow(std::char_traits<char>::to_int_type(_C)));
+
 }
 
 
-// The library's operator>>(istream&, string&), written as a plain function. MATCH-ONLY: getloc and
-// sgetc are called by the names 0x00402b73 and 0x00402cc1 are claimed under.
+// The library's operator>>(istream&, string&), written as a plain function. MATCH-ONLY: getloc, sgetc
+// and snextc are called by the names 0x00402b73, 0x00402cc1 and 0x00402cdf are claimed under.
 // FUNCTION: STARFLEETOP 0x00404f00
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
 {
@@ -752,7 +752,7 @@ std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
         std::string::size_type _N = 0 < _I.width() && _I.width() < _X.max_size()
             ? _I.width() : _X.max_size();
         int _C = ((fn_00402bb6_Streambuf*)_I.rdbuf())->fn_00402cc1();
-        for (; 0 < --_N; _C = _I.rdbuf()->snextc())
+        for (; 0 < --_N; _C = ((fn_00402bb6_Streambuf*)_I.rdbuf())->fn_00402cdf())
             if (_C == EOF)
             {
                 _St |= std::ios_base::eofbit;

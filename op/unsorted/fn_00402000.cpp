@@ -603,9 +603,9 @@ void fn_00402b90_Obj::fn_00402b90()
 // HYPOTHESIS: std::istream::getline(char *, streamsize, char) as the library header writes it; the
 // streambuf's sgetc, snextc and sbumpc are out-of-line instances at 0x00402cc1, 0x00402cdf and 0x00403ff1.
 
-// MATCH-ONLY: snextc is written as a specialization, defined below; sgetc is on a stand-in class.
+// MATCH-ONLY: sgetc and snextc are on a stand-in class.
 #include "unsorted/fn_00402bb6_Streambuf.h"
-template<> std::streambuf::int_type std::streambuf::snextc();
+
 
 
 
@@ -636,7 +636,7 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
         {int _M = (unsigned char)_D;
         _TRY_IO_BEGIN
         int _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cc1();
-        for (; ; _C = rdbuf()->snextc())
+        for (; ; _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cdf())
             if (_C == -1)
                 {_St |= eofbit;
                 break;}
@@ -663,9 +663,9 @@ int fn_00402bb6_Streambuf::fn_00402cc1()
 }
 
 // FUNCTION: STARFLEETOP 0x00402cdf
-template<> std::streambuf::int_type std::streambuf::snextc()
+int fn_00402bb6_Streambuf::fn_00402cdf()
 {
-    return (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), sbumpc()) ? std::char_traits<char>::eof() : ((fn_00402bb6_Streambuf*)this)->fn_00402cc1());
+    return (((std::streambuf*)this)->sbumpc() == -1 ? -1 : fn_00402cc1());
 }
 
 #include "unsorted/fn_00402cf9_Vec.h"
