@@ -125,6 +125,15 @@ std::string fn_0059a17e_object::fn_0059a17e()
 
 #include "unsorted/tStatTracker.h"
 
+// MATCH-ONLY: specialize the counter's inlined ownership cleanup here so the
+// claim follows the emitted destructor in this unit, as at 0x0048586d.
+// FUNCTION: STARFLEETOP 0x0059a24e
+template<> inline fn_0059a1cf_pointer<long>::~fn_0059a1cf_pointer()
+{
+	if( fOwns )
+		delete fPtr;
+}
+
 // MATCH-ONLY: the counter's auto_ptr as the flag and the pointer the assignment reads and writes.
 template<class T>
 struct fn_0059a1f8_view

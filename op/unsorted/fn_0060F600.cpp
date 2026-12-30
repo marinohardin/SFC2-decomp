@@ -40,6 +40,18 @@ fn_0060f640_str::~fn_0060f640_str()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0060f6d0
+const char *fn_0060f640_str::fn_0060f6d0()
+{
+	return m04 ? m04 : "";
+}
+
+// FUNCTION: STARFLEETOP 0x0060f6e0
+int fn_0060f640_str::fn_0060f6e0()
+{
+	return m08;
+}
+
 // FUNCTION: STARFLEETOP 0x0060f6f0
 bool fn_0060f640_str::fn_0060f6f0( const fn_0060f640_str & other ) const
 {
@@ -48,6 +60,12 @@ bool fn_0060f640_str::fn_0060f6f0( const fn_0060f640_str & other ) const
 	if ( !m08 && !other.m08 )
 		return true;
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0060f770
+bool fn_0060f640_str::fn_0060f770( const fn_0060f640_str & other ) const
+{
+	return !fn_0060f6f0( other );
 }
 
 // HYPOTHESIS: 0x0060f790 is this class's assignment; it is named for Integer's (library lead).
@@ -271,6 +289,15 @@ fn_0060f950_Object::fn_0060f950_Object()
 	InitializeCriticalSection( &field_168 );
 	InitializeCriticalSection( &field_180 );
 	InitializeCriticalSection( &field_198 );
+}
+
+// MATCH-ONLY: define this after 0x0060f950. Seeing the constructor before the caller
+// changes the caller from byte 349 onward.
+// FUNCTION: STARFLEETOP 0x0060f600
+fn_0060f640_str::fn_0060f640_str()
+{
+	m04 = 0;
+	m08 = 0;
 }
 
 // MATCH-ONLY: the scalar deleting destructor is written out as a member.

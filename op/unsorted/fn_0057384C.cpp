@@ -1,16 +1,21 @@
 //	fn_0057384C.cpp: functions of 0x0057384c to 0x00573c31 with no unit or class evidence.
 // Evidence:  marker (original file unknown)
-
+#include "unsorted/fn_005717f7_vector.h"
+#define DATASTORE_FOLDED_BUFFER_VECTOR
+#define DATASTORE_BUFFER_VECTOR std::vector<byte>
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "Source/entity/entity_physical.h"
-
 #include <string>
-#include <stdio.h>
-#include <sstream>
 #include "unsorted/fn_00573a8a_Object.h"
 #include "unsorted/c_005cf073_Object.h"
 #include "unsorted/tDynamicMemoryFreeListViaHandles.h"
 #line 14
+#undef DATASTORE_OUT_OF_LINE_BUFFER_READ
+#undef DATASTORE_BUFFER_VECTOR
+#undef DATASTORE_FOLDED_BUFFER_VECTOR
+#include <stdio.h>
+#include <sstream>
 #include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
 #include "Common/MemberCallback.h"
 
@@ -85,6 +90,20 @@ void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string par
 	fn_005739a2(param_1, param_2, param_3,
 		((tDynamicMemoryFreeListViaHandles*)&param_4)->tDynamicMemoryFreeListViaHandles::mNumberOfMembers(),
 		param_4.Size(), param_5);
+}
+
+namespace nDataStore
+{
+// MATCH-ONLY: the switches above leave Size out of the header in this unit.
+// The member remains the SDK byte vector. The unit uses neither Read nor Put.
+// Taking the address emits its out-of-line copy, as at 0x0042a309.
+tBuffer::iBufferSize (tBuffer::*gEmit00573b12)() const = &tBuffer::Size;
+
+// FUNCTION: STARFLEETOP 0x00573b12
+tBuffer::iBufferSize tBuffer::Size() const
+{
+	return fBuffer.size();
+}
 }
 
 // FUNCTION: STARFLEETOP 0x00573b22

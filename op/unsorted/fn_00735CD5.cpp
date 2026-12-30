@@ -20,6 +20,38 @@ void fn_00735cf0()
 	__asm fnclex
 }
 
+// HYPOTHESIS: the exit table spans these pointers. The helpers take and release lock 13.
+extern tExitFunc_00735dbd *g_00c81d5c;
+extern tExitFunc_00735dbd *g_00c81d58;
+void fn_0073b739();
+void fn_0073b742();
+unsigned long fn_0072f110(void *memory);
+extern "C" void *__cdecl realloc(void *memory, unsigned int bytes);
+
+// HYPOTHESIS: register an exit callback, growing the table by four entries if necessary.
+// FUNCTION: STARFLEETOP 0x00735d3f
+tExitFunc_00735dbd fn_00735d3f(tExitFunc_00735dbd func)
+{
+	fn_0073b739();
+	tExitFunc_00735dbd result;
+	if (fn_0072f110(g_00c81d5c) < (unsigned long)((char *)g_00c81d58 - (char *)g_00c81d5c) + sizeof(func))
+	{
+		tExitFunc_00735dbd *next = (tExitFunc_00735dbd *)realloc(g_00c81d5c, fn_0072f110(g_00c81d5c) + 4 * sizeof(func));
+		if (!next)
+		{
+			result = 0;
+			goto done;
+		}
+		g_00c81d58 = next + (g_00c81d58 - g_00c81d5c);
+		g_00c81d5c = next;
+	}
+	*g_00c81d58++ = func;
+	result = func;
+done:
+	fn_0073b742();
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x00735dbd
 extern "C" int __cdecl atexit(void (__cdecl *func)(void))
 {
@@ -81,6 +113,49 @@ void __stdcall fn_00735eb6(void *object, void *function)
 		pop ecx
 		xchg dword ptr [esp], eax
 		jmp eax
+	}
+}
+
+extern "C" void __stdcall RtlUnwind(void *frame, void *target, void *record, void *value);
+
+// HYPOTHESIS: unwind to the supplied frame, clear the unwinding flag and relink the saved record.
+// MATCH-ONLY: the unwind target is a label inside this frame. The chain is at fs:[0], like 0x00735e7b.
+__declspec(naked)
+// FUNCTION: STARFLEETOP 0x00735ebd
+void __stdcall fn_00735ebd(void *frame, void *record)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push ecx
+		push ecx
+		push ebx
+		push esi
+		push edi
+		mov eax, fs:[0]
+		mov [ebp - 8], eax
+		mov dword ptr [ebp - 4], offset resume
+		push 0
+		push record
+		push dword ptr [ebp - 4]
+		push frame
+		call RtlUnwind
+	resume:
+		mov eax, record
+		mov eax, [eax + 4]
+		and al, 0fdh
+		mov ecx, record
+		mov [ecx + 4], eax
+		mov eax, fs:[0]
+		mov ebx, [ebp - 8]
+		mov [ebx], eax
+		mov fs:[0], ebx
+		pop edi
+		pop esi
+		pop ebx
+		leave
+		ret 8
 	}
 }
 

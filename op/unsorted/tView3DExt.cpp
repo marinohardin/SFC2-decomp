@@ -182,6 +182,15 @@ unsigned char tView3DExt::mEnableLight(unsigned long index, unsigned char enable
 	return false;
 }
 
+#include "unsorted/tGLLightDesc.h"
+
+// The SDK light descriptor leaves its fields uninitialized.
+// FUNCTION: STARFLEETOP 0x006a9ea0
+tGLLightDesc::tGLLightDesc()
+	: field_04(), field_10(), field_1c()
+{
+}
+
 // HYPOTHESIS: the cache is freed twice; the original's bytes repeat the same block, perhaps from
 // an inlined helper the source called in two places.
 // FUNCTION: STARFLEETOP 0x006a9e80

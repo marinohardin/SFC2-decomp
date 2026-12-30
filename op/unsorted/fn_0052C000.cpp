@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tObject_0096ed60_fn_0052b327 1	// expose fn_0052c692 as in fn_0052B000.cpp
+struct tNetMsg_Header;
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tShipSystemsInfo.h"
 #include "unsorted/tNetControl.h"
@@ -311,6 +313,13 @@ void tObject_0096ed60::fn_0052c5e6(int aPlayer)
 	}
 }
 
+// HYPOTHESIS: the same team object as the call to 0x00426ed2 above.
+// FUNCTION: STARFLEETOP 0x0052c643
+void fn_0052c643()
+{
+	((fn_00426e9b_Class *)gObject_0090be60)->fn_00426ec0();
+}
+
 // HYPOTHESIS: per team, two flag bytes from +0xbd and +0xd1 and the race as an int from +0xe8.
 // FUNCTION: STARFLEETOP 0x0052c64e
 void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)
@@ -330,6 +339,14 @@ void tObject_0096ed60::fn_0052c670(int32 aTeam, int32 aRace)
 }
 
 #include "unsorted/fn_00531079_owner.h"
+
+// FUNCTION: STARFLEETOP 0x0052c692
+void tObject_0096ed60::fn_0052c692()
+{
+	fn_00531079_owner *script = (fn_00531079_owner *)m_48;
+	if (script)
+		script->fn_00531079();
+}
 
 // MATCH-ONLY: 0x0053108f hands on the byte its interface returns. Its claimed declaration returns
 // nothing, and the cast of the member keeps that symbol.
@@ -508,6 +525,15 @@ void tObject_0096ed60::fn_0052c995()
 	}
 	fn_0046aa2b(&msg);
 	g_0084b47c->vfunction19(music);
+}
+
+#include "unsorted/fn_00534950_object.h"
+
+// HYPOTHESIS: the pointer at +0x50 is the owner of the ship-name lookup.
+// FUNCTION: STARFLEETOP 0x0052ca48
+int32 tObject_0096ed60::fn_0052ca48(char *aText)
+{
+	return (*(fn_00534950_object **)((char *)this + 0x50))->fn_00534d66(aText);
 }
 
 #include "Common/Thread/SingleAccessWrapper.h"

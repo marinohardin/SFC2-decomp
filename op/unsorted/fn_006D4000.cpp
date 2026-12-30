@@ -3,6 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+// MATCH-ONLY: give the inline copy in wchar.h a separate name so this unit can
+// emit wmemcpy as the same inline COMDAT as the other network units.
+#define wmemcpy wmemcpy_expanded
+#include <wchar.h>
+#undef wmemcpy
+extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t );
+
 #include <set>
 #include <new>
 #include <time.h>
@@ -174,6 +181,18 @@ bool fn_006d4450_object::fn_006d4450( int margin )
 		return true;
 	return field_14 <= time( 0 ) + margin;
 }
+
+// FUNCTION: STARFLEETOP 0x006d49d0
+extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *dest, const wchar_t *src, size_t count )
+{
+	wchar_t *out = dest;
+	for( ; count > 0; --count )
+		*out++ = *src++;
+	return dest;
+}
+
+// MATCH-ONLY: taking the address emits the inline copy for the annotation.
+wchar_t * (__cdecl *g_fn_006d49d0)( wchar_t *, const wchar_t *, size_t ) = &wmemcpy;
 
 #include "unsorted/fn_006dd420_tree.h"
 extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set< fn_006dbcb0_Value >::_Kfn, std::less< fn_006dbcb0_Value >, std::allocator< fn_006dbcb0_Value > >;	// MATCH-ONLY: emitted by unsorted/fn_006DD000.cpp

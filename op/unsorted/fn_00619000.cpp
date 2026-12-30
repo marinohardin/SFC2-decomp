@@ -242,11 +242,14 @@ class fn_00619a20_Context;
 #include "unsorted/fn_00619af0_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00619a20
+fn_00619a20_Context::fn_00619a20_Context() throw()
+{
+	fA = 0;
+	fB = 0;
+	fC = 0;
+	fD = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x00619a50
 fn_00619af0_owner::fn_00619af0_owner( const char* pName, const fn_00619a20_Context& context )

@@ -20,6 +20,13 @@ void tSSMan::vfunction2(int param_1)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0040c78e
+void fn_004bc976_Node::fn_0040c78e(fn_004bc976_Node **head)
+{
+	field_04 = *head;
+	*head = this;
+}
+
 // HYPOTHESIS: a member of the list node: it takes this in ecx and walks the list by the word at
 // +0x4.
 // FUNCTION: STARFLEETOP 0x0040c79c

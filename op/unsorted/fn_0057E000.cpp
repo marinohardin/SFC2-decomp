@@ -332,3 +332,24 @@ void tMemberCallback<tnMemberClass,tnResult>::Callback( tnResult result )
 }
 
 template class tMemberCallback<fn_0057e517_owner, fn_0057a96e_info>;
+
+// HYPOTHESIS: the shared cleanup registered at exit, as at 0x005fbc4c.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0057e615
+void fn_0057e615()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0057e621
+void fn_0057e621()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0057e62d
+void fn_0057e62d()
+{
+	atexit(fn_004bd431);
+}

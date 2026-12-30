@@ -347,6 +347,15 @@ void fn_0060def5(char* record)
 	((fn_00571a58_owner*)&g_00c3abc0)->fn_00571a69((int)&found);
 }
 
+// The range erase at 0x00425ed6 is in unsorted/fn_00425000.cpp.
+template<> std::vector<tObject*>::iterator std::vector<tObject*>::erase(iterator first, iterator last);
+
+// FUNCTION: STARFLEETOP 0x0060df57
+void fn_0060df57()
+{
+	g_00c3abc0.erase(g_00c3abc0.begin(), g_00c3abc0.end());
+}
+
 // FUNCTION: STARFLEETOP 0x0060df6e
 void* fn_0060df6e()
 {

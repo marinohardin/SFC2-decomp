@@ -81,6 +81,17 @@ struct fn_0059f0f0_vector
 
 #include "unsorted/fn_0059ed42_elem.h"
 
+#include "unsorted/fn_00565382_Vec.h"
+
+// HYPOTHESIS: push_back for the 0x54-byte updates passed by 0x0059e8bf.
+// MATCH-ONLY: insert for these elements is claimed on fn_0059f0f0_vector.
+// FUNCTION: STARFLEETOP 0x0059f06b
+void fn_00565382_Vec::fn_0059f06b( const nStoredProcedureArguments::tRequestPostMissionTeamUpdate& value )
+{
+	fn_0059f0f0_vector *v = (fn_0059f0f0_vector *)this;
+	v->fn_0059f0f0( v->_Last, 1, (const fn_0059f5fc_elem&)value );
+}
+
 // MATCH-ONLY: the library's destructor of the vector of those elements, written out so that the
 // claim has a line of its own; fn_emit_0059f07c makes this unit emit it.
 // FUNCTION: STARFLEETOP 0x0059f07c
@@ -91,6 +102,16 @@ inline std::vector< fn_0059ed42_elem >::~vector()
 	allocator.deallocate( _First, _End - _First );
 	_First = 0, _Last = 0, _End = 0;
 }
+
+// HYPOTHESIS: push_back for the same elements as the insert at 0x0059f0c0.
+// FUNCTION: STARFLEETOP 0x0059f0af
+template<> inline void std::vector< fn_0059ed42_elem >::push_back( const fn_0059ed42_elem& value )
+{
+	insert( end(), value );
+}
+
+// MATCH-ONLY: make VC6 emit this specialization out of line.
+void (std::vector< fn_0059ed42_elem >::*gEmit0059f0af)( const fn_0059ed42_elem& ) = &std::vector< fn_0059ed42_elem >::push_back;
 
 // The one-element insert (0x0059f0c0) of the same vector is in unsorted/fn_0059ed42_elem.h.
 

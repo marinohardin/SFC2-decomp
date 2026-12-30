@@ -365,3 +365,16 @@ tVisObject* fn_0067ea20( int id )
 	}
 	return object;
 }
+
+// HYPOTHESIS: the map in fn_0067e430_Desc, with a per-instance nil node.
+// MATCH-ONLY: fn_0067eaa0_map holds the 0x14-byte tree as bytes.
+// Initialize its fields directly, without placement new and its cleanup path.
+// FUNCTION: STARFLEETOP 0x0067eaa0
+void fn_0067eaa0_map::fn_0067eaa0( const std::less< tString >& less, const std::allocator< int >& al )
+{
+	fn_00678ea0_tree *tree = (fn_00678ea0_tree *)m_pad;
+	tree->m_allocator = al;
+	tree->m_less = less;
+	tree->m_multi = false;
+	tree->_Init();
+}
