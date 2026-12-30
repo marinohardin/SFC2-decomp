@@ -59,7 +59,7 @@ address	size	symbol	source	modes	decorated
 0x00402b90	38	fn_00402b90_Obj::fn_00402b90()	unsorted/fn_00402000.cpp	vc6 guest	?fn_00402b90@fn_00402b90_Obj@@QAEXXZ
 0x00402bb6	230	fn_00402bb6_Istream::fn_00402bb6(char*,long,char)	unsorted/fn_00402000.cpp	partial	?fn_00402bb6@fn_00402bb6_Istream@@QAEAAV1@PADJD@Z
 0x00402cc1	30	fn_00402bb6_Streambuf::fn_00402cc1()	unsorted/fn_00402000.cpp	vc6 guest	?fn_00402cc1@fn_00402bb6_Streambuf@@QAEHXZ
-0x00402cdf	26	std::streambuf::snextc()	unsorted/fn_00402000.cpp	vc6	?fn_00402cdf@fn_00402bb6_Streambuf@@QAEHXZ
+0x00402cdf	26	fn_00402bb6_Streambuf::fn_00402cdf()	unsorted/fn_00402000.cpp	vc6 guest	?fn_00402cdf@fn_00402bb6_Streambuf@@QAEHXZ
 0x00402cf9	56	fn_00402cf9_Vec::fn_00402cf9()	unsorted/fn_00402000.cpp	vc6 guest	?fn_00402cf9@fn_00402cf9_Vec@@QAEXXZ
 0x00402d31	17	fn_00402d31_Obj::fn_00402d31(int)	unsorted/fn_00402000.cpp	vc6 guest	?fn_00402d31@fn_00402d31_Obj@@QAEXH@Z
 0x00402d42	53	std::vector<std::string>::~vector()	unsorted/fn_00402000.cpp	vc6	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
@@ -78,7 +78,7 @@ address	size	symbol	source	modes	decorated
 0x00403e72	104	std::istream::istream(std::streambuf*,bool)	unsorted/fn_00403000.cpp	vc6	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
 0x00403ff1	35	std::streambuf::sbumpc()	unsorted/fn_00403000.cpp	vc6	?fn_00403ff1@fn_00403ff1_Streambuf@@QAEHXZ
 0x00404014	16	fn_00404014_Counters::fn_00404014()	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404014@fn_00404014_Counters@@QAEHXZ
-0x00404034	16	fn_00404034_Counters::fn_00404034()	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404034@fn_00404034_Counters@@QAEHXZ
+0x00404034	16	std::streambuf::_Pninc()	unsorted/fn_00404000.cpp	vc6	?fn_00404034@fn_00404034_Counters@@QAEHXZ
 0x00404044	96	fn_00404044_Vector::fn_00404044(std::string*,std::string*)	unsorted/fn_00404000.cpp	vc6 guest	?fn_00404044@fn_00404044_Vector@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV23@0@Z
 0x004040a4	122	fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf*)	unsorted/fn_00404000.cpp	vc6	??0fn_004040a4_Iostream@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x00404184	46	fn_00404184_LocaleT<T>::fn_00404184_LocaleT()	unsorted/fn_00404000.cpp	vc6	??0?$fn_00404184_LocaleT@D@@QAE@XZ
