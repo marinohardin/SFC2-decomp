@@ -20,6 +20,11 @@ tSettings* fn_005d481f();
 // MATCH-ONLY: by a name of its own: named as the library's, VC6 would emit a second copy here.
 struct fn_0058eeed_owner { tSingleAccessWrapper<tObject_005391b0>& fn_0058eeed( const int& _Kv ); };
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0058d7ee _$E27
+fn_004bd431_Object g_0058d7ee_object;
+
 // HYPOTHESIS: the wrapped object is a tShipYard, by the constructor called; the wrapper's Delete
 // (0x005ff84a) is named for tObject_005391b0.
 // MATCH-ONLY: the cast views the member as the owner of that index operator.
