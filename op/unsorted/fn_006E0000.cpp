@@ -281,14 +281,31 @@ WONAPI::AsyncOp::~AsyncOp()
 }
 #pragma auto_inline()
 
+// HYPOTHESIS: the counted pointer to an operation, with the constructor and destructor that
+// fn_006e0700_ref does not declare.
+class fn_006e0cd0_ref : public fn_006e0700_ref
+{
+public:
+	fn_006e0cd0_ref(fn_006e0520_owner* object = 0) { mPtr = object ? object->fn_addref() : 0; }
+	fn_006e0cd0_ref(const fn_006e0cd0_ref& other) { mPtr = other.mPtr ? other.mPtr->fn_addref() : 0; }
+	~fn_006e0cd0_ref()
+	{
+		if (mPtr)
+			mPtr->fn_release();
+	}
+	fn_006e0520_owner* get() const { return mPtr; }
+};
+
 // Name from the exe's RTTI. HYPOTHESIS: the 0x40-byte object fn_006e0700_elem stands for above.
 namespace WONAPI { class TimeoutOp : public WONAPI::AsyncOp
 	{
 	public:
 		TimeoutOp() {}
+		virtual void fn_006e0a20();
+		virtual void fn_006e0a60();
 
 	private:
-		fn_006e0440_ref field_3c;	// HYPOTHESIS: the owner that fn_006e0700_elem's constructor keeps here
+		fn_006e0cd0_ref field_3c;	// HYPOTHESIS: the owner that fn_006e0700_elem's constructor keeps here
 	};
 }
 
@@ -492,6 +509,23 @@ fn_006e0700_elem::fn_006e0700_elem(fn_006e0520_owner* owner) : fn_006e0700_holde
 
 // FUNCTION: STARFLEETOP 0x006e09b0 ??1TimeoutOp@WONAPI@@UAE@XZ
 
+// Ends the operation held with the result 0x186a1 and drops it.
+// FUNCTION: STARFLEETOP 0x006e0a20
+void WONAPI::TimeoutOp::fn_006e0a20()
+{
+	field_3c.mPtr->fn_006e0530(0x186a1);
+	field_3c.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0a60
+void WONAPI::TimeoutOp::fn_006e0a60()
+{
+	if (field_3c.mPtr) {
+		field_3c.mPtr->fn_006e0520();
+		field_3c.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+	}
+}
+
 // HYPOTHESIS: the original's scoped lock, as fn_006e0530_lock but with an unsigned count that
 // fn_unlock tests.
 class fn_006e0de0_lock
@@ -526,21 +560,6 @@ public:
 
 #define WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: this unit emits ~Event (0x006e0b50)
 #include "unsorted/WONAPI__Thread.h"
-
-// HYPOTHESIS: the counted pointer to an operation, with the constructor and destructor that
-// fn_006e0700_ref does not declare.
-class fn_006e0cd0_ref : public fn_006e0700_ref
-{
-public:
-	fn_006e0cd0_ref(fn_006e0520_owner* object = 0) { mPtr = object ? object->fn_addref() : 0; }
-	fn_006e0cd0_ref(const fn_006e0cd0_ref& other) { mPtr = other.mPtr ? other.mPtr->fn_addref() : 0; }
-	~fn_006e0cd0_ref()
-	{
-		if (mPtr)
-			mPtr->fn_release();
-	}
-	fn_006e0520_owner* get() const { return mPtr; }
-};
 
 typedef std::list<fn_006e0cd0_ref> fn_006e0cd0_list;
 

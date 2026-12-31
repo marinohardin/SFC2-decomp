@@ -85,6 +85,7 @@ template<> inline string& string::append( const char* _S, size_type _M )
 }
 
 #include <windows.h>
+#define WONAPI_SMARTPTR_RELEASE_EXPANDED	// MATCH-ONLY: see unsorted/WONAPI__SocketOp.h
 #include "unsorted/fn_006e1660_object.h"
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e0530_lock.h"
@@ -234,7 +235,9 @@ void fn_006e13c0_owner::fn_006e13c0(int a1, int a2)
 
 // What an operation calls when it is done. Name and argument from the exe's RTTI.
 // HYPOTHESIS: the members' names; the count is at +4, as fn_0046de63_Object has it.
-namespace WONAPI { template< class T > class CompletionBase
+// Its base: 0x006e1520 ends by storing the vftable at 0x007b4a74, not this class's (0x007b9d44).
+#include "unsorted/tWONMemberCallback.h"
+namespace WONAPI { template< class T > class CompletionBase : public WONAPI::RefCount
 	{
 	public:
 		CompletionBase() : mRefCount( 0 ) {}
@@ -266,8 +269,6 @@ namespace WONAPI { class AsyncOpWithTracker::TrackerCompletion : public WONAPI::
 			m0c( param_2 )
 		{
 		}
-		// MATCH-ONLY: declared, so that this unit emits no copy of it.
-		virtual ~TrackerCompletion();
 		virtual void fn_vfunction1( WONAPI::SmartPtr< WONAPI::AsyncOp > op );	// 0x006e1490
 
 	private:
@@ -303,6 +304,18 @@ int fn_006deec0_owner::fn_006e13f0(int a1, int a2)
 	((fn_006e13f0_ref&)op->m20).set(new WONAPI::AsyncOpWithTracker::TrackerCompletion(reinterpret_cast<WONAPI::AsyncOpWithTracker*>(this), a2));
 	return reinterpret_cast<int>(reinterpret_cast<fn_006e1280_owner*>(pad00 + 0x3c)->fn_006e0fd0(op, a2));
 }
+
+// Tells the tracker that one of its operations is done.
+// FUNCTION: STARFLEETOP 0x006e1490
+void WONAPI::AsyncOpWithTracker::TrackerCompletion::fn_vfunction1( WONAPI::SmartPtr< WONAPI::AsyncOp > op )
+{
+	reinterpret_cast<fn_006e13c0_owner*>(mTracker.get())->fn_006e13c0(reinterpret_cast<int>(op.get()), m0c);
+}
+
+// The deleting destructor and the compiler's implicit destructor.
+// FUNCTION: STARFLEETOP 0x006e1500 ??_GTrackerCompletion@AsyncOpWithTracker@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006e1520 ??1TrackerCompletion@AsyncOpWithTracker@WONAPI@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x006e1580
 void WONAPI::AsyncOpWithTracker::fn_006e1580()

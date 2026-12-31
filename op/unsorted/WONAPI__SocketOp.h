@@ -39,8 +39,17 @@ namespace WONAPI { template< class T > class SmartPtr
 		T* get() const { return m_value; }
 		~SmartPtr()
 		{
+#if defined( WONAPI_SMARTPTR_RELEASE_EXPANDED )	// MATCH-ONLY: 0x006e1490 and 0x006e1520 expand the release
+			if( m_value )
+			{
+				fn_0046de63_Object* value = reinterpret_cast< fn_0046de63_Object* >( m_value );
+				if( ::InterlockedDecrement( reinterpret_cast< LONG* >( value ) + 1 ) <= 0 )
+					delete value;
+			}
+#else
 			if( m_value )
 				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+#endif
 		}
 
 	private:
