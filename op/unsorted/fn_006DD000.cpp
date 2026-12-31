@@ -250,15 +250,15 @@ void fn_006dd840_Tree::fn_006dd840(fn_006dd840_Node* node)
 	}
 }
 
-// HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
-// next, as 0x006e3750 does.
-class tObject_006dd8c0
-{
-public:
-	std::list<tElement_006d56b0>::iterator fn_006dd8c0( std::list<tElement_006d56b0>::iterator where );
+#include "unsorted/tObject_006dd8c0.h"
 
-	std::list<tElement_006d56b0> mList;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd8c0
 std::list<tElement_006d56b0>::iterator tObject_006dd8c0::fn_006dd8c0( std::list<tElement_006d56b0>::iterator where )

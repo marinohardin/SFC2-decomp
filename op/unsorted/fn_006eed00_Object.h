@@ -4,7 +4,7 @@
 #include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006f1ae0_object.h"
 
-// HYPOTHESIS: an unnamed 0x1c0-byte class: six big integers behind a 0x006f1ae0 object, filled from
+// HYPOTHESIS: an unnamed 0x1a8-byte class: six big integers behind a 0x006f1ae0 object, filled from
 // a block of DER-encoded data by 0x006eee10 or 0x006eefc0 and destroyed by 0x006d56b0.
 class fn_006eed00_Object
 {
@@ -13,7 +13,9 @@ public:
 	// MATCH-ONLY: the size and the flag are default arguments so that the global g_00c7ed90 can be
 	// written without a parameter list, the form tools/manifest.py reads; the call is the same.
 	fn_006eed00_Object( const unsigned char * data, int size = 0x331, bool flag = false );
+#ifndef FN_006EED00_OBJECT_DTOR_EXPANDED	// MATCH-ONLY: 0x006d73f0 expands the destructor
 	~fn_006eed00_Object();
+#endif
 	void fn_006eede0();
 	bool fn_006eee10( const unsigned char * data, int size );
 	bool fn_006eefc0( const unsigned char * data, int size );
@@ -33,7 +35,7 @@ public:
 	int		m_0x19c;	// the whole bytes in m_0xd8
 	bool	m_0x1a0;	// set by 0x006eee10 only
 	bool	m_0x1a1;	// set once the integers are read
-	char	pad1a2[0x1e];
+	char	pad1a2[0x6];	// the size is that of the local in 0x006d73f0
 };
 
 #endif	// fn_006eed00_Object_h

@@ -102,6 +102,79 @@ int fn_006d7360_owner::fn_006d73b0()
 	return expires - field_1c0 - time( 0 );
 }
 
+#define FN_006EED00_OBJECT_DTOR_EXPANDED	// MATCH-ONLY: see the header
+#include "unsorted/fn_006eed00_Object.h"
+#include "unsorted/WONAPI__AuthBase.h"
+#include "unsorted/tObject_006dd8c0.h"
+
+// MATCH-ONLY: the library's clear and push_back, over the erase (0x006dd8c0) and the element's copy
+// (0x006ddee0) that the original calls.
+// HYPOTHESIS: tElement_006d56b0, fn_006ddee0_Value and fn_006eed00_Object are one class, the key.
+void fn_006ddee0( fn_006ddee0_Value* _P, const fn_006ddee0_Value& _V );
+class fn_006d73f0_list : public std::list< tElement_006d56b0 >
+{
+public:
+	void clear()
+	{
+		iterator _F = begin(), _L = end();
+		while( _F != _L )
+			reinterpret_cast< tObject_006dd8c0* >( this )->fn_006dd8c0( _F++ );
+	}
+	void push_back( const fn_006eed00_Object& _X )
+	{
+		_Nodeptr _S = end()._Mynode();
+		_Acc::_Prev( _S ) = buyNode( _S, _Acc::_Prev( _S ) );
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		fn_006ddee0( reinterpret_cast< fn_006ddee0_Value* >( &_Acc::_Value( _S ) ), reinterpret_cast< const fn_006ddee0_Value& >( _X ) );
+		++_Size;
+	}
+	// The library's _Buynode without its test of the next node, which the original does not have.
+	_Nodeptr buyNode( _Nodeptr _Narg, _Nodeptr _Parg )
+	{
+		_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+		_Acc::_Next( _S ) = _Narg;
+		_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+		return _S;
+	}
+};
+
+// HYPOTHESIS: fn_006d7690_owner is this class. The members' names and what the word at +0x28 means
+// are not known.
+namespace WONAPI { class AuthPubKeyBlock : public WONAPI::AuthBase
+	{
+	public:
+		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );	// slot 1
+
+		fn_006d73f0_list field_1c;
+		unsigned short field_28;
+	};
+}
+
+// Goes on with a word and the keys: their number, then each behind its length. A block without keys
+// is not valid.
+// FUNCTION: STARFLEETOP 0x006d73f0
+bool WONAPI::AuthPubKeyBlock::fn_vfunction1( WONAPI::fn_006e16c0_object& buffer )
+{
+	if( !AuthBase::fn_vfunction1( buffer ) )
+		return false;
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	field_28 = reader.fn_006e19c0();
+	unsigned short count = reader.fn_006e19c0();
+	if( count == 0 )
+		return false;
+	field_1c.clear();
+	for( int i = 0; i < count; i++ )
+	{
+		unsigned short length = reader.fn_006e19c0();
+		fn_006eed00_Object key;
+		if( !key.fn_006eefc0( (const unsigned char*)reader.fn_006e1700( length ), length ) )
+			return false;
+		field_1c.push_back( key );
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x006d7690
 bool fn_006d7690_owner::fn_006d7690( fn_006d43f0_object* object )
 {

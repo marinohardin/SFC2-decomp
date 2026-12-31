@@ -79,7 +79,17 @@ public:
 		return ( *this );
 	}
 #endif
+#ifdef FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: 0x006d73f0 expands it
+	~basic_string() { _Tidy( true ); }
+	// MATCH-ONLY: _Tidy( true ) without its throw(), which the pointer's type leaves out.
+	void _TidyThrowing()
+	{
+		void (basic_string::*tidy)( bool ) = &basic_string::_Tidy;
+		( this->*tidy )( true );
+	}
+#else
 	~basic_string();
+#endif
 	basic_string& operator=( const char* _S );
 	basic_string& fn_006db9e0( size_type _P0, size_type _M );
 	basic_string& fn_006dbde0( const basic_string& _X, size_type _P, size_type _M );
@@ -99,7 +109,11 @@ private:
 	enum { _MIN_SIZE = 31 };
 	enum _Mref { _FROZEN = 0 };
 
+#ifdef FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: throw(): 0x006d73f0 has no unwind state between the calls
+	void _Tidy( bool _Built ) throw();
+#else
 	void _Tidy( bool _Built );
+#endif
 	void fn_005da242( size_type _N );
 	unsigned char& _Refcnt( const char* _U ) { return ( ( (unsigned char*)_U )[-1] ); }
 	void _Eos( size_type _N ) { char_traits< char >::assign( _Ptr[_Len = _N], char( 0 ) ); }

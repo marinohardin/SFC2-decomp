@@ -7,6 +7,9 @@
 #ifdef FN_006ED560_OBJECT_FN_005DA180_STRING
 #include "unsorted/fn_005da180_string.h"
 typedef std::basic_string<char> fn_006f0760_bytes;
+#elif defined( FN_006EED00_OBJECT_DTOR_EXPANDED )	// MATCH-ONLY: 0x006d73f0 calls the _Tidy claimed with char
+#include "unsorted/fn_006db000_string.h"
+typedef std::basic_string<char> fn_006f0760_bytes;
 #else
 #include <string>
 typedef std::basic_string<unsigned char> fn_006f0760_bytes;

@@ -282,7 +282,7 @@ WONAPI::SmartPtr< fn_006d5300_item > fn_006d5300_owner::fn_006d54d0( const fn_00
 	return 0;
 }
 
-// HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1c0-byte class, built by 0x006eed00 from
+// HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1a8-byte class, built by 0x006eed00 from
 // the 0x331-byte block of DER-encoded data at 0x00888b10 and a zero, and destroyed by 0x006d56b0.
 #include "unsorted/fn_006eed00_Object.h"
 
