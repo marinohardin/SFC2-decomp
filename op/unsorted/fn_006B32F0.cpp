@@ -8,6 +8,7 @@
 #include "unsorted/tSysMemSurf.h"
 #include "unsorted/tD3DViewSurfMgr.h"
 #include "Tiger/tSndMemMgr.h"
+#include "dmp3d/glsurface/tDDSurfMgr.h"
 
 // HYPOTHESIS: the slot name follows the field read, the lock count.
 // FUNCTION: STARFLEETOP 0x006b32f0
@@ -50,4 +51,12 @@ unsigned char tD3DViewSurfMgr::mInitFullScreenFlipping(unsigned int, unsigned in
 long tListMemberWithHandle::vfunc_1c()
 {
     return field_0c;
+}
+
+// Also the slot of mIsCopyComplete: both hold this address.
+// FUNCTION: STARFLEETOP 0x006b3bb0
+unsigned char tDDSurfMgr::mIsSwapComplete()
+{
+    field_0004 = 0;
+    return 1;
 }

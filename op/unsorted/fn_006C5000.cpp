@@ -269,6 +269,14 @@ int fn_006c5480(int chat)
 
 #include <ctype.h>
 
+int fn_006c5500(const char *name);
+
+// FUNCTION: STARFLEETOP 0x006c54f0
+int fn_006c54f0(const void *key, int buckets)
+{
+	return fn_006c5500((const char *)key);
+}
+
 // FUNCTION: STARFLEETOP 0x006c5500
 int fn_006c5500(const char *name)
 {
@@ -309,6 +317,12 @@ void fn_006c55a0(int chat, const char *channel)
 	memset(entry, 0, sizeof(entry));
 	strcpy(entry, channel);
 	fn_006c15e0((fn_006c1510_pool *)((int *)chat)[0x380 / 4], entry);
+}
+
+// FUNCTION: STARFLEETOP 0x006c5600
+int fn_006c5600(const void *a, const void *b)
+{
+	return stricmp((const char *)a, (const char *)b);
 }
 
 // FUNCTION: STARFLEETOP 0x006c5620
@@ -357,6 +371,18 @@ void fn_006c5680(int chat, const char *channel, const int *callbacks)
 }
 
 int fn_006bf700(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006c57a0
+int fn_006c57a0(const void *key, int buckets)
+{
+	return fn_006c5500((const char *)key);
+}
+
+// FUNCTION: STARFLEETOP 0x006c57b0
+int fn_006c57b0(const void *a, const void *b)
+{
+	return stricmp((const char *)a, (const char *)b);
+}
 
 // FUNCTION: STARFLEETOP 0x006c57e0
 void fn_006c57e0(int chat, const char *channel)

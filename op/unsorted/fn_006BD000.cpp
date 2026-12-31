@@ -67,6 +67,12 @@ int fn_006bd130(void **connection)
 
 void fn_006be930(int *profile);
 
+// FUNCTION: STARFLEETOP 0x006bd180
+int fn_006bd180(const void *entry, int buckets)
+{
+	return *(const int *)entry % buckets;
+}
+
 // FUNCTION: STARFLEETOP 0x006bd190
 void fn_006bd190(void *entry)
 {
@@ -443,4 +449,11 @@ int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void
 	context.callback = callback;
 	context.param = param;
 	return !fn_006bf7e0((fn_006bf5f0_table *)state[0x40c / 4], fn_006bdff0, &context);
+}
+
+// FUNCTION: STARFLEETOP 0x006bdff0
+int fn_006bdff0(void *entry, void *context)
+{
+	fn_006bdfb0_context *search = (fn_006bdfb0_context *)context;
+	return search->callback(search->connection, (int *)entry, search->param);
 }

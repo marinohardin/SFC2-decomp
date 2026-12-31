@@ -205,3 +205,15 @@ tGLSurfMgr *dmpCreateDDSurfMgr()
 		gDDSurfMgr->mAddRef();
 	return (tGLSurfMgr *)gDDSurfMgr;
 }
+
+// FUNCTION: STARFLEETOP 0x006b5040
+tGLSurface *tDDSurfMgr::mGetFrontBuffer()
+{
+	return (tGLSurface *)m620;
+}
+
+// FUNCTION: STARFLEETOP 0x006b5050
+tGLSurface *tDDSurfMgr::mGetBackBuffer()
+{
+	return (tGLSurface *)m6a4;
+}
