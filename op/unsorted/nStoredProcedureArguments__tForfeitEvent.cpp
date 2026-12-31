@@ -1,6 +1,13 @@
 #include "unsorted/nStoredProcedureArguments__tForfeitEvent.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x005509d6
+void fn_005509d6() { atexit( fn_004bd431 ); }
 
 // FUNCTION: STARFLEETOP 0x005509e2
 void nStoredProcedureArguments::tForfeitEvent::StreamIn( nDataStore::tInput& input )

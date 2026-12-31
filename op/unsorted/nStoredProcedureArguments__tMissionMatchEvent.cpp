@@ -1,6 +1,13 @@
 #include "unsorted/nStoredProcedureArguments__tMissionMatchEvent.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00550f12
+void fn_00550f12() { atexit( fn_004bd431 ); }
 
 // FUNCTION: STARFLEETOP 0x00550f1e
 nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent()
