@@ -524,6 +524,13 @@ BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, 
 	return 1;
 }
 
+// The enumeration without a monitor, which passes on no context.
+// FUNCTION: STARFLEETOP 0x006b7f00
+BOOL WINAPI DirectDrawEnumCallback(GUID *guid, char *description, char *name, void *context)
+{
+	return DirectDrawEnumCallbackEx(guid, description, name, 0, 0);
+}
+
 // Makes a device current. Flags 4, 8, 0x10 and 0x20 ask for the RGB emulation, the reference
 // rasterizer, the first driver's hardware or another driver's; without them the search tries
 // hardware before software and windowed before full screen, where 1 skips hardware and 2 windowed.

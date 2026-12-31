@@ -67,6 +67,7 @@ protected:
 	unsigned char mDDCheck( HRESULT hr, const char* file, int line, const char* format, ... );
 	static LRESULT CALLBACK mWndProcStub( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );    // 0x006b4b90
 	LRESULT __stdcall fn_006b4be0( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );    // called by mWndProcStub
+	static HRESULT WINAPI mEnumDisplayModesCallback( DDSURFACEDESC2 *desc, LPVOID context );    // 0x006b3570
 
 	static tDDSurfMgr *fMaster;    // 0x00c7c600
 	static HWND fHWnd;    // 0x00c7c604

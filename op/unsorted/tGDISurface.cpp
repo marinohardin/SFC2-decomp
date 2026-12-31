@@ -1,6 +1,10 @@
 #include <new>
 
 #include "unsorted/tGDISurface.h"
+#include "unsorted/tGDISurfMgr.h"
+#include "unsorted/tOSDisplayMgr.h"
+
+extern tOSDisplayMgr &gOSDisplayMgr;    // 0x00c7c680
 
 // HYPOTHESIS: tGLPixFmt's destructor is inline in the original, which stores its vtable
 // (0x007959d8) here; tGLPixFmt.h only declares it, so this body calls it.
@@ -65,4 +69,12 @@ unsigned char tGDISurface::mGetPaletteEntries( unsigned long start, unsigned lon
 	}
 
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006b2860
+unsigned char tGDISurfMgr::mEnumDispModes( unsigned char (*callback)( int, int, int, void * ), void *data )
+{	if ( !gOSDisplayMgr.mInit() )
+		return 0;
+
+	return gOSDisplayMgr.mEnumDispModes( callback, data );
 }

@@ -72,6 +72,15 @@ unsigned char tDDSurfMgr::mPause( unsigned char a1 )
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x006b4b90
+LRESULT CALLBACK tDDSurfMgr::mWndProcStub( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam )
+{
+	if (!fMaster)
+		return DefWindowProc(hwnd, msg, wParam, lParam);
+
+	return fMaster->fn_006b4be0(hwnd, msg, wParam, lParam);
+}
+
 // FUNCTION: STARFLEETOP 0x006b4be0
 LRESULT __stdcall tDDSurfMgr::fn_006b4be0( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam )
 {
