@@ -1863,6 +1863,13 @@ void	tBasicSoundFileManager::mParseAllSoundsFile( char *fileName, long a2, long 
 		return;
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c66a70, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x0066ac30
+tMatrix g_00c66a70;
+
 // FUNCTION: STARFLEETOP 0x0066ac50
 signed char *	tBasicSoundFileManager::mGetNextToken( char *token, const char *text, long tokenSize, long *remaining, char delimiter )
 {
