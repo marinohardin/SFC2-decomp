@@ -107,6 +107,13 @@ template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Buynode( _Nodept
 
 typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070dc60_vector;
 
+// The library's _Construct for one block, which the two members below call; defined at 0x0070dd70.
+namespace std
+{
+template<> inline void _Construct( nDatabase::tStreamDatabaseStorage::tBlock* _P,
+	const nDatabase::tStreamDatabaseStorage::tBlock& _V );
+}
+
 // FUNCTION: STARFLEETOP 0x0070dc60
 template<> inline fn_0070dc60_vector::iterator fn_0070dc60_vector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
 {
@@ -147,6 +154,28 @@ template<> inline nDatabase::tStreamDatabaseStorage::tBlock* copy( nDatabase::tS
 	for ( ; _F != _L; ++_X, ++_F )
 		*_X = *_F;
 	return ( _X );
+}
+
+// FUNCTION: STARFLEETOP 0x0070dd70
+template<> inline void _Construct( nDatabase::tStreamDatabaseStorage::tBlock* _P,
+	const nDatabase::tStreamDatabaseStorage::tBlock& _V )
+{
+	new ( (void*)_P ) nDatabase::tStreamDatabaseStorage::tBlock( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0070dd90
+template<> inline void _Construct( pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >* _P,
+	const pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >& _V )
+{
+	new ( (void*)_P ) pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0070ddd0
+template<> inline void _Distance( fn_0070d560_tree::iterator _F, fn_0070d560_tree::iterator _L, unsigned int& _N,
+	bidirectional_iterator_tag )
+{
+	for ( ; _F != _L; ++_F )
+		++_N;
 }
 }
 
@@ -201,6 +230,25 @@ void fn_emit_0070dd30( nDatabase::tStreamDatabaseStorage::tBlock* first,
 	nDatabase::tStreamDatabaseStorage::tBlock* last, nDatabase::tStreamDatabaseStorage::tBlock* result )
 {
 	std::copy( first, last, result );
+}
+
+// MATCH-ONLY: these calls make this unit emit the three inline functions above, which nothing
+// else here calls out of line.
+void fn_emit_0070dd70( nDatabase::tStreamDatabaseStorage::tBlock* where,
+	const nDatabase::tStreamDatabaseStorage::tBlock& value )
+{
+	std::_Construct( where, value );
+}
+
+void fn_emit_0070dd90( std::pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >* where,
+	const std::pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >& value )
+{
+	std::_Construct( where, value );
+}
+
+void fn_emit_0070ddd0( fn_0070d560_tree::iterator first, fn_0070d560_tree::iterator last, unsigned int& count )
+{
+	std::_Distance( first, last, count, std::bidirectional_iterator_tag() );
 }
 #pragma inline_depth()
 
