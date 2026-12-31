@@ -4,9 +4,9 @@ start,end,functions,bytes,named_before,named_after
 006ed020,006f2661,74,21415,006ecf80 WONAPI::BigInteger::BigInteger,006f2670 WONAPI::WONAPIPumpThread::scalar_deleting_destructor
 0074096a,0074531e,81,18644,0074092e __fload,0074531f Replicator::operator+=
 0072f030,00733533,97,16769,0072f020 CryptoPP::DSABase::MaxDigestLength,00735c90 type_info::~type_info
+00613e50,00618923,97,16536,00613e10 std::copy_backward,00618930 tSoundSelection::mGetSoundPartHasNoMoreUseForThis
 0052c8c8,005307d8,74,15900,0052c7cc tNetMsg::~tNetMsg,005307d9 tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed
 006c9990,006cdb42,109,15795,006c9980 tDynamicMemoryFreeList::vfunction21,006cdb50 WONAPI::AsyncSocket::AsyncSocket
-00614210,00618923,87,15667,006141b0 twVolume::~twVolume,00618930 tSoundSelection::mGetSoundPartHasNoMoreUseForThis
 0056edfe,0057291d,104,15136,0056edb9 nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction66,0057291e tTurn::tTurn
 006ad7b0,006b104b,28,14330,006ad410 GetDXVersion,006b1050 tSWView3D::vfunction98
 00530b70,0053430e,45,14192,00530b28 tNetMsg_kScriptPrimitive::FUN_00530b28,0053430f tShipInGame::tShipInGame
@@ -571,7 +571,6 @@ start,end,functions,bytes,named_before,named_after
 0048565e,004859b6,17,785,00485658 tState_Namespace_SupplyDock::tState_SupplyDock::vfunction13,0048612c tSupplyDockItem::~tSupplyDockItem
 00541a1a,00541d32,5,783,005419ed nDatabase::tID::FUN_005419ed,00541d33 tServCharacter::scalar_deleting_destructor
 0074d859,0074db83,9,781,"0074d83a std::basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>::~basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>","0074db84 std::basic_ios<unsigned_short,std::char_traits<unsigned_short>_>::~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>"
-00613e50,006141ab,9,779,00613e10 std::copy_backward,006141b0 twVolume::~twVolume
 0068ded0,0068e1f0,7,779,0068dd20 tParagraphBreak::vfunction10,0068e200 tRulerBreak::vfunction10
 006b1c30,006b1f50,3,778,006b1c10 tGLPixFmt::tGLPixFmt_Constructor_or_Destructor,006b1f60 tTexInfo::scalar_deleting_destructor
 00693640,00693948,1,777,006935b0 tStageBase::~tStageBase,00693950 tStageBase::vfunction43
@@ -741,6 +740,7 @@ start,end,functions,bytes,named_before,named_after
 0048d6f8,0048d8f5,2,510,0048d683 tWeaponsPanel::tWeaponsPanel,0048d8f6 tWeaponsPanel::vfunction6
 00487f9d,004881bc,8,508,00487f84 tSupplyDockShipInfo::vfunction1,004881bd tState_Namespace_TutorialSelector::tState_TutorialSelector::tState_TutorialSelector
 005df816,005dfa30,6,508,005df80b nAsyncClientMapProcedures::tGetEmpireInfo::~tGetEmpireInfo,"005dfa31 tMemberCallback<nAsyncClientMapProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tInitialize,nDataStore::tBuffer_const*>"
+006128a0,00612abf,7,507,"00612880 std::vector<tMapTerrain,std::allocator<tMapTerrain>_>::size","00612ac0 std::list<tJobManager::tJob,std::allocator<tJobManager::tJob>_>::erase"
 0055eb16,0055ed0e,5,505,0055eb0b nStoredProcedureArguments::tGetNotifies::~tGetNotifies,0055ed0f tNotify::tNotify
 006734e0,00673858,4,505,006734b0 tTigerQ3Glue::vfunction3,00673860 tQBoxRectList::scalar_deleting_destructor
 0074c33c,0074c544,9,501,0074c2e3 std::out_of_range::~out_of_range,0074c545 std::locale::_Locimp::_Locimp
@@ -767,7 +767,7 @@ start,end,functions,bytes,named_before,named_after
 0057300b,005731f8,3,473,00573000 nAsyncDatabaseProcedure::tAddNews::~tAddNews,005731f9 nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor
 005d7a18,005d7bef,2,472,005d77d2 tWONInterSwitchConnection::tWONInterSwitchConnection,005d7bf0 WONAPI::RecvMsgOp::vfunction6
 00609cfc,00609ed3,5,472,00609ca5 tPanelMgr::vfunction21,0060a7ce tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene
-00714570,00714747,1,472,"00714550 std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'","00714750 std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>"
+00714570,00714747,1,472,"00714550 std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",00714750 nSwitch::tGetConnectionIP::~tGetConnectionIP
 004c2488,004c265e,3,471,004c2478 tDropList::vfunction2_for_tVisNotifiee,004c265f tFleetEntry::tFleetEntry
 0067c520,0067c70a,4,471,0067c4d0 std::_Construct,"0067c710 std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::size"
 00520cba,00520e8f,6,470,00520bea tAIUnitData::tAIUnitData,00520e90 tAIUnitData::vfunction2
@@ -1200,6 +1200,7 @@ start,end,functions,bytes,named_before,named_after
 005560f7,005561a6,1,176,00556063 nStoredProcedureArguments::tBidRequest::tBidResponse::tBidResponse,005561a7 nStoredProcedureArguments::tBidRequest::tBidResponse::vfunction2
 005c5870,005c5934,2,176,005c5865 nAsyncTimeProcedures::tCauseTurnBreak::~tCauseTurnBreak,"005c5935 tMemberCallback<nAsyncTimeProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tInitialize,nDataStore::tBuffer_const*>"
 004103e2,004104aa,6,175,00410391 tEntity::vfunction20,004104ab tEntityAsteroid::tEntityAsteroid
+006127d0,0061287e,1,175,00612790 ??1?$vector@V?$PolynomialOver@VField@?%D:\Work\Sfc\crypto31\secshare.cpp378418273@@@CryptoPP@@V?$allocator@V?$PolynomialOver@VField@?%D:\Work\Sfc\crypto31\secshare.cpp378418273@@@CryptoPP@@@std@@@std@@QAE@XZ,"00612880 std::vector<tMapTerrain,std::allocator<tMapTerrain>_>::size"
 00661220,006612bb,1,175,00661160 tSoundPart::Test_tSoundPart,006612e0 tChannelGroup::mAddOwner
 0066bae0,0066bb7b,1,175,0066b330 tBasicSoundFileManager::mPlay,0066bba0 tChannelGroupManagerPart::Search_tChannelGroupManagerPart
 0066bc20,0066bcbb,1,175,0066bba0 tChannelGroupManagerPart::Search_tChannelGroupManagerPart,0066bce0 tAFPlayInfo::mGetMinimumDelay
@@ -1231,6 +1232,7 @@ start,end,functions,bytes,named_before,named_after
 006d7690,006d773e,2,167,006d73f0 WONAPI::AuthPubKeyBlock::vfunction2,006d7740 WONAPI::AuthSession::AuthSession
 00565382,0056543c,3,166,00565366 nStoredProcedureArguments::tMetaMapDescRequest::tResponse::scalar_deleting_destructor,0056543d nAsyncDatabaseProcedure::tAsyncDatabaseProcedure_GetMetaMapHexForUpdate::scalar_deleting_destructor
 005eacad,005ead52,1,166,005eac36 tMovementArrow::tMovementArrow,005ead53 tMovementArrow::~tMovementArrow
+00612dc0,00612e65,1,166,"00612d10 std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>::erase","00612e70 std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>::erase"
 004033ab,0040344f,1,165,"004032e8 std::basic_stringbuf<char,std::char_traits<char>,std::allocator<char>_>::vfunction10","00403450 std::basic_istream<char,std::char_traits<char>_>::~basic_istream<char,std::char_traits<char>_>"
 005d8f12,005d8ff4,6,165,005d8ef2 tInterlockedType<bool>::tInterlockedType<bool>,005d8ff5 WONAPI::ServerRequestOp::~ServerRequestOp
 00427bb2,00427c6a,3,164,00427b96 tPlayingTeamInfo::scalar_deleting_destructor,00427c6b tShip::tShip
@@ -1256,7 +1258,6 @@ start,end,functions,bytes,named_before,named_after
 004a9ecb,004a9f82,4,158,004a9ebc tShadowTarget::vfunction26,004a9f83 tShuttleConversionBase::tShuttleConversionBase
 00576269,0057631a,7,158,0057621f tDatabaseWatchdog::vfunction3,0057631b tSFCFileDatabaseMgr::tSFCDatabaseInfo::tSFCDatabaseInfo
 00576602,0057669e,1,157,005765dc tSFCFileDatabaseMgr::vfunction2,0057669f tSFCFileDatabaseMgr::vfunction5
-00612a00,00612abf,5,157,"00612950 std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>::~_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>","00612ac0 std::list<tJobManager::tJob,std::allocator<tJobManager::tJob>_>::erase"
 006e9290,006e932c,1,157,006e9190 WONAPI::GetDirOp::vfunction7,006e9330 WONAPI::GetDirOp::vfunction5
 0041613e,004161d9,1,156,004160ee tEntityShip::vfunction68,004161da tEntityShip::vfunction67
 004ec2a9,004ec344,1,156,004ec28d tPrimitiveSphere::scalar_deleting_destructor,004ec345 tFx_ADDBlast::tFx_ADDBlast

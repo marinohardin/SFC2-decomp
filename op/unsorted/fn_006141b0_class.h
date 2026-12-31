@@ -32,8 +32,8 @@ public:
 };
 #endif
 
-// HYPOTHESIS: a class with three of the short strings; the symbol table calls it twVolume, a name
-// another class in Tiger/tFSSession.h has. The other members are not recovered.
+// HYPOTHESIS: a class with three of the short strings, whose destructor has the form of ~twVolume
+// (0x00620ee0) but is another function. The other members are not recovered.
 // HYPOTHESIS: 0x00614120, just before the destructor, is its constructor; the member 0x0060f950
 // builds with it at +0xd8 has room for 0x44 bytes.
 class fn_006141b0_class

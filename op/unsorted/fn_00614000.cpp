@@ -1,5 +1,6 @@
 // Unit:      unsorted/fn_00614000.cpp
-// Functions: 0x006140e0 to 0x00614120, 2 in op/UNITS.tsv
+// Functions: 0x006140e0 to 0x00614f10, 31 in op/UNITS.tsv; those from 0x00614210 on are in
+//            unsorted/fn_00614210.cpp
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
@@ -29,5 +30,10 @@ fn_00613f80_Target::~fn_00613f80_Target()
 // FUNCTION: STARFLEETOP 0x00614120
 fn_006141b0_class::fn_006141b0_class()
 	: m00( 0 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x006141b0
+fn_006141b0_class::~fn_006141b0_class()
 {
 }

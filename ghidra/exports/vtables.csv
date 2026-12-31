@@ -2923,7 +2923,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bb984,nSwitch::tFindUniqueName::tResponse,vftable,0,007236e0,nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor
 007bb984,nSwitch::tFindUniqueName::tResponse,vftable,1,0072ea70,nSwitch::tUniqueNameReplaced::vfunction2
 007bb984,nSwitch::tFindUniqueName::tResponse,vftable,2,0072eaa0,nSwitch::tUniqueNameReplaced::vfunction3
-007bba38,nSwitch::tGetConnectionIP,vftable,0,007267d0,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bba38,nSwitch::tGetConnectionIP,vftable,0,007267d0,nSwitch::tGetConnectionIP::`scalar_deleting_destructor'
 007bba38,nSwitch::tGetConnectionIP,vftable,1,00726840,nSwitch::tGetConnectionIP::vfunction2
 007bba38,nSwitch::tGetConnectionIP,vftable,2,00726a50,nSwitch::tGetConnectionIP::vfunction3
 007bba28,nSwitch::tGetConnectionIP::tResponse,vftable,0,007261a0,nSwitch::tGetConnectionIP::tResponse::scalar_deleting_destructor

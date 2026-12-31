@@ -101,8 +101,33 @@ public:
 	unsigned int	m_size;
 };
 typedef fn_00612d10_tree	fn_0060f950_map5c;
+
+// MATCH-ONLY: the ~_Tree of the other three maps, each a body of its own that calls its map's _Erase
+// (0x00613280, 0x00613810, 0x006138b0).
+class fn_006127d0_members
+{
+	std::allocator<void*>	m_allocator;
+	void	*m_head;
+	void	*m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+class fn_006127d0_tree : public fn_006127d0_members { public: ~fn_006127d0_tree(); };
+class fn_006128a0_tree : public fn_006127d0_members { public: ~fn_006128a0_tree(); };
+class fn_00612950_tree : public fn_006127d0_members { public: ~fn_00612950_tree(); };
+typedef fn_006127d0_tree	fn_0060f950_map80;
+typedef fn_006128a0_tree	fn_0060f950_map94;
+typedef fn_00612950_tree	fn_0060f950_map11c;
+
+// MATCH-ONLY: the range erase of the map at +0x11c (0x00612dc0), under the name the library's
+// template gives it for an unsigned key. HYPOTHESIS: the value type, one dword.
+typedef std::map<unsigned long, void*>::_Imp fn_00612dc0_erase_tree;
+template<> fn_00612dc0_erase_tree::iterator fn_00612dc0_erase_tree::erase( iterator first, iterator last );
 #else
 typedef fn_0060fd00_map	fn_0060f950_map5c;
+typedef fn_0060fdc0_map	fn_0060f950_map80;
+typedef fn_0060fe80_map	fn_0060f950_map94;
+typedef fn_0060ff40_map	fn_0060f950_map11c;
 #endif
 
 class fn_00613f80_Target;
@@ -215,8 +240,8 @@ public:
 	std::vector<c_004329af_entry>	field_4c;
 	fn_0060f950_map5c	field_5c;
 	std::vector<int>	field_70;
-	fn_0060fdc0_map		field_80;
-	fn_0060fe80_map		field_94;
+	fn_0060f950_map80	field_80;
+	fn_0060f950_map94	field_94;
 	int					field_a8;
 	int					field_ac;	// HYPOTHESIS: a block of memory, freed by the destructor
 	std::list<fn_0060f950_Entry*>	field_b0;
@@ -224,7 +249,7 @@ public:
 	fn_0060f640_str		field_c0;
 	fn_0060f640_str		field_cc;
 	fn_006141b0_class	field_d8;
-	fn_0060ff40_map		field_11c;
+	fn_0060f950_map11c	field_11c;
 	bool				field_130;
 	int					field_134;
 	unsigned char		field_138;	// 0x00611770 stores the low byte of an int
