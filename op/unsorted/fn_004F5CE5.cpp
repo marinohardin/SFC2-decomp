@@ -3,7 +3,37 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
 float fn_005050e2( float value );
+
+extern double g_007aa438;	// pi
+extern const double g_007aa448;	// 16.0
+extern const double g_007aa450;	// 8.0
+
+// The destructor the atexit stubs of the library's statics register: it only returns.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id (its guard is at
+// 0x00c8193c); the harness cannot claim the library's own copy, which has source lines.
+// FUNCTION: STARFLEETOP 0x004f5c8d
+void fn_004f5c8d()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x00934588; its name is not known.
+// FUNCTION: STARFLEETOP 0x004f5c9e
+tMatrix g_00934588;
+
+// HYPOTHESIS: a global float at 0x00934580; its name is not known.
+// FUNCTION: STARFLEETOP 0x004f5cb5
+float g_00934580 = g_007aa448 * g_007aa438;
+
+// HYPOTHESIS: a global float at 0x0093457c; its name is not known.
+// FUNCTION: STARFLEETOP 0x004f5ccd
+float g_0093457c = g_007aa450 * g_007aa438;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
