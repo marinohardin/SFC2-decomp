@@ -96,7 +96,6 @@ start,end,functions,bytes,named_before,named_after
 004285cb,004295ae,30,4042,004285be tShip::vfunction1_for_tStreamable,004295af tClientCharacter::scalar_deleting_destructor
 004bb629,004bc5fb,30,3989,004bb5d6 tNetMsg_kOrbit::tNetMsg_kOrbit_Constructor_or_Destructor,004bc5fc tNetMsg_kMoveInDirection::tNetMsg_kMoveInDirection_Constructor_or_Destructor
 00683120,00683ee3,12,3976,"00682ed0 std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert","00684120 std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::erase"
-00537bb6,00538b64,26,3973,00537b87 tETrait_Creator_PlasmaVent::vfunction2,00538b65 tCompressedPosition::tCompressedPosition
 0074c685,0074d69e,43,3898,0074c5d3 std::locale::_Locimp::~_Locimp,"0074d69f std::basic_filebuf<char,std::char_traits<char>_>::~basic_filebuf<char,std::char_traits<char>_>"
 00478485,004793a7,23,3865,00478375 tValueI<tString>::tValueI<tString>_Constructor_or_Destructor,"004793a8 std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>::_Lbound"
 005e96ee,005ea5e4,16,3831,005e96d6 std::out_of_range::out_of_range,005ea5e5 std::length_error::~length_error
@@ -110,6 +109,7 @@ start,end,functions,bytes,named_before,named_after
 0044d38c,0044e235,6,3728,0044d343 tShipSystemsExt::vfunction172,0044e236 tShuttleBaySystem::tShuttleBaySystem
 0059cb25,0059d9a8,5,3716,0059ca3c nAsyncScoreProcedures::tMissionComplete::~tMissionComplete,0059d9a9 nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequestResponse::tProcessBattleRequestResponse
 005cba1f,005cc8b2,43,3711,005cba09 tNotifierAgent::~tNotifierAgent,005cc8b3 tNotifyCtrlS::tNotifyCtrlS
+00537cbe,00538b64,20,3709,00537c73 fn_00537bc2_Object::`vector_deleting_destructor',00538b65 tCompressedPosition::tCompressedPosition
 0055b083,0055beb4,27,3634,0055b028 nStoredProcedureArguments::tTransactionUpdateStoresRequest::vfunction3,0055beb5 nDatabase::tID::tID
 00684c00,00685aef,13,3586,00684bb0 tSpriteCntl::~tSpriteCntl,00685af0 tVisSprite::vfunction37
 005bc570,005bd365,20,3574,005bc50f nDatabase::tID::tID,005bd366 nDatabase::tID::tID
@@ -1164,6 +1164,7 @@ start,end,functions,bytes,named_before,named_after
 00620720,006207dd,1,190,006206d0 tQueue<tDirIterator>::scalar_deleting_destructor,006207e0 tQueue<tDirIterator>::tQueueObj::scalar_deleting_destructor
 00620ab0,00620b6d,1,190,00620a80 tQueueList<tDir>::tQueueListObj::scalar_deleting_destructor,00620b70 tPathIterParent::mAdd
 00450e41,00450efd,3,189,00450e04 tDamageState::tDamageState,00450efe tDamageState::vfunction2
+00537bb6,00537c72,5,189,00537b87 tETrait_Creator_PlasmaVent::vfunction2,00537c73 fn_00537bc2_Object::`vector_deleting_destructor'
 006205e0,0062069c,1,189,006205a0 tVolume::tVolume,006206a0 tQueue<tVolIterator>::tQueueObj::scalar_deleting_destructor
 006209c0,00620a7c,1,189,00620980 tDir::tDir,00620a80 tQueueList<tDir>::tQueueListObj::scalar_deleting_destructor
 0067cf70,0067d039,2,189,0067cf10 tObjBase::vfunction36,0067d040 tObjBase::vfunction8

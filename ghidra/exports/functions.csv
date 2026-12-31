@@ -10147,7 +10147,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00537bd8,37,FUN_00537bd8,,,default,,,,0,,function,
 00537bfd,77,FUN_00537bfd,,,default,,,,0,,function,
 00537c4a,41,FUN_00537c4a,,,default,,,,0,,function,
-00537c73,75,FUN_00537c73,,,default,,,,0,,function,
+00537c73,75,fn_00537bc2_Object::`vector_deleting_destructor',,,rtti-class-recovery,,,,0,,function,corrected
 00537cbe,55,FUN_00537cbe,,,default,,,,0,,function,
 00537cf5,26,FUN_00537cf5,,,default,,,,0,,function,
 00537d0f,87,FUN_00537d0f,,,default,,,,0,,function,

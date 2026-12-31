@@ -2961,3 +2961,4 @@ address	size	replaces	name	why
 006128a0	175		FUN_006128a0	it calls 0x00613810, the _Erase of the map of groups at +0x94 of the DirectPlay session object, whose keys are unsigned dwords: no map keyed by char
 00612950	175		FUN_00612950	it calls 0x006138b0, the _Erase of the map at +0x11c of the DirectPlay session object, whose keys are unsigned dwords: no map keyed by char
 00612dc0	166		FUN_00612dc0	0x00610000 empties the map at +0x11c of the DirectPlay session object with it, whose keys are unsigned dwords (0x0061b7f0): no map of longs
+00537c73	75		fn_00537bc2_Object::`vector_deleting_destructor'	~tBitmapFontEx deletes the array of 0x18-byte glyph records with it (0x00537cd0): flag 2 runs the element destructor 0x004afa40 over the count stored before the array, flag 1 frees it

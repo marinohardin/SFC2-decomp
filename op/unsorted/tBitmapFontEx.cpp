@@ -59,35 +59,14 @@ tBitmapFontEx::tBitmapFontEx()
 }
 
 void __fastcall fn_004afa40(void* self);
-void __stdcall fn_00736273(void* self, unsigned size, int count, void (__fastcall *dtor)(void*));
 
-// HYPOTHESIS: vector deleting destructor of an unknown 0x18-byte class (destructor 0x004afa40);
-// the class is not in a header, so it is written as a free function
-// FUNCTION: STARFLEETOP 0x00537c73
-void* __fastcall fn_00537c73(void* self, int, unsigned char flags)
-{
-    if (flags & 2) {
-        int* base = (int*)self - 1;
-        fn_00736273(self, 0x18, *base, fn_004afa40);
-        if (flags & 1) {
-            operator delete(base);
-        }
-        return base;
-    }
-    fn_004afa40(self);
-    if (flags & 1) {
-        operator delete(self);
-    }
-    return self;
-}
-
-// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2, its destructor shares the body at
-// 0x004afa40, and 0x00537c73 is its vector deleting destructor.
+// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2 and its destructor shares the body at
+// 0x004afa40.
 class fn_00537bc2_Object
 {
 public:
     fn_00537bc2_Object() { fn_00537bc2((int *)this); }
-    ~fn_00537bc2_Object() { fn_004afa40(this); }
+    ~fn_00537bc2_Object();
 
     unsigned char *m00;     // the pixels, m08 * m0c bytes
     int m04;
@@ -96,6 +75,13 @@ public:
     int m10;
     int m14;
 };
+
+// The vector deleting destructor, which the array's delete below calls.
+// FUNCTION: STARFLEETOP 0x00537c73
+inline fn_00537bc2_Object::~fn_00537bc2_Object()
+{
+    fn_004afa40(this);
+}
 
 // FUNCTION: STARFLEETOP 0x00537cbe
 tBitmapFontEx::~tBitmapFontEx()
