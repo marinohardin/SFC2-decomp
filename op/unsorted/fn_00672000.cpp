@@ -178,6 +178,153 @@ void fn_006721f0_tree::fn_006721f0()
 	destroy();
 }
 
+#include "unsorted/fn_00678ea0_tree.h"
+#include "unsorted/fn_00556ae8_tree.h"
+#include "unsorted/fn_00558136_tree.h"
+
+// HYPOTHESIS: the value node of a map keyed by tString with a four-byte mapped value, that of the
+// map of connectors. A stand-in class, as std::pair<const tString, int>'s _Construct already names
+// the copy at 0x0067c4d0.
+struct fn_00672800_value
+{
+	tString	first;
+	int		second;
+};
+
+class tConnector;
+
+// HYPOTHESIS: the map of the connectors by name (0x00c68b98), which 0x00671d80 fills.
+typedef std::map<tString, tConnector *, less_ss> fn_00671d80_map;
+
+// MATCH-ONLY: the library's members that the original calls out of line, declared as specializations,
+// so that VC6 calls them and emits no copy of them.
+namespace std
+{
+template<> void _Construct( fn_00672800_value* _P, const fn_00672800_value& _V );	// 0x00672800
+}
+template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
+template<> fn_00671d80_map::_Imp::iterator fn_00671d80_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00672530
+template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
+
+// MATCH-ONLY: the library's _Insert, which the original expands once in 0x006722c0 and calls
+// (0x00672530) elsewhere in it, as in 0x00627a80. The rotations are the bodies every tree shares,
+// and those, _Buynode and _Construct are called by the names they are claimed under.
+struct fn_006722c0_access : public fn_006373b0_tree
+{
+	void	rotateLeft( _Nodeptr _X ) { ( (fn_00556ae8_tree*)this )->fn_00556fd0( (fn_00556ae8_tree::node*)_X ); }
+	void	rotateRight( _Nodeptr _X ) { ( (fn_00558136_tree*)this )->fn_00558526( (fn_00558136_tree::node*)_X ); }
+	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+	{
+		_Nodeptr _Z = _Buynode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		std::_Construct( (fn_00672800_value*)&_Value( _Z ), *(const fn_00672800_value*)&_V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateLeft( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateRight( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateRight( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateLeft( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( iterator( _Z ) );
+	}
+};
+
+// The library's insert of the connectors' map, with the first _Insert expanded.
+// MATCH-ONLY: written as a specialization, so that the members the original shares between its trees
+// are called by the names their addresses have; its own _Insert is 0x00672530.
+// HYPOTHESIS: 99.95%; every byte agrees and only the names of the _Construct at 0x00672800 and of the
+// _Insert at 0x00672530 differ. The symbol table names both as those of the map of ints, whose own
+// are 0x0067c4d0 and 0x00627cb0.
+// FUNCTION: STARFLEETOP 0x006722c0
+template<> fn_00671d80_map::_Imp::_Pairib fn_00671d80_map::_Imp::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( *(iterator*)&( (fn_006722c0_access*)this )->insertNode( (fn_006722c0_access::_Nodeptr)_X, (fn_006722c0_access::_Nodeptr)_Y, *(const fn_006722c0_access::value_type*)&_V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	else
+		( (fn_00684120_tree::iterator&)_P )._Dec();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the insert above. Not a function of
+// the original.
+struct fn_emit_006722c0 : public fn_00671d80_map::_Imp { void use( const value_type& value ); };
+#pragma inline_depth( 0 )
+void fn_emit_006722c0::use( const value_type& value ) { insert( value ); }
+#pragma inline_depth()
+
 // HYPOTHESIS: the _Min of a tree: a node starts with its left pointer and has its nil flag at
 // +0x11; the node's value type is not known.
 #include "unsorted/fn_006724f0_pair.h"
@@ -264,15 +411,7 @@ void _Construct( tCoopThread **_P, tCoopThread *const& _V )
 }
 }
 
-// HYPOTHESIS: the value node of a map keyed by tString with a four-byte mapped value, likely that
-// of the map of connectors. A stand-in class, as std::pair<const tString, int>'s _Construct already
-// names the copy at 0x0067c4d0.
-struct fn_00672800_value
-{
-	tString	first;
-	int		second;
-};
-
+// The value node is declared above, with the insert that uses it.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00672800
