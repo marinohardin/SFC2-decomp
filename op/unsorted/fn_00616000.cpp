@@ -712,8 +712,10 @@ unsigned long fn_00616000_DirectPlayHolder::fn_00616fb0()
 
 // The analysis ends this function inside its catch block (0x00617066); the bytes up to there
 // match this body, and the epilogue follows.
-// MATCH-ONLY: the casts name the shared erase (0x00612e70) by its one symbol.
+// MATCH-ONLY: the casts name the shared erase (0x00612e70) by its one symbol; declared as a
+// specialization, so that VC6 calls it and emits no copy of it.
 typedef std::map< char, eMapObjectType > fn_00612e70_map;
+template<> fn_00612e70_map::_Imp::iterator fn_00612e70_map::_Imp::erase( iterator where );
 // FUNCTION: STARFLEETOP 0x00616fd0
 void fn_00616000_DirectPlayHolder::fn_00616fd0( std::map< long, long >* pProviders )
 {

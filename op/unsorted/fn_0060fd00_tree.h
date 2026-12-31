@@ -14,6 +14,9 @@ typedef std::map<char, eMapObjectType>::_Imp fn_0060fd00_imp;
 #ifndef fn_0060fd00_tree_ERASE_BODY	// MATCH-ONLY: VC6 emits no body for one declared first
 template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X );	// 0x00613280
 #endif
+#ifndef fn_0060fd00_tree_SINGLE_ERASE_BODY	// MATCH-ONLY: as above
+template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator where );	// 0x00612e70
+#endif
 template<class tMap>
 class fn_0060fd00_tree : public fn_0060fd00_imp
 {
