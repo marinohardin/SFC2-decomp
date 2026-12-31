@@ -20,6 +20,14 @@
 // MATCH-ONLY: declared only; unsorted/fn_0053D000.cpp holds the element's _Construct (0x0053d1bd).
 namespace std { template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V ); }
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00551413
+void fn_00551413() { atexit( fn_004bd431 ); }
+
 namespace nStoredProcedureArguments {
 
 // FUNCTION: STARFLEETOP 0x0055141f

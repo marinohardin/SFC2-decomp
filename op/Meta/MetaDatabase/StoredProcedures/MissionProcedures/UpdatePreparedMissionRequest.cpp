@@ -13,6 +13,14 @@
 #include "unsorted/nStoredProcedureArguments__tUpdatePreparedMissionRequest__tUpdatePreparedMissionResponse.h"
 #include "unsorted/nStoredProcedureArguments__tTakeCensusRequest.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055194d
+void fn_0055194d() { atexit( fn_004bd431 ); }
+
 // FUNCTION: STARFLEETOP 0x00551959
 nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse::tUpdatePreparedMissionResponse( int32 result )
 	: nSwitch::tResponse( result )
