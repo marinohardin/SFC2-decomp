@@ -9,6 +9,7 @@
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/less_ps.h"
+#include "unsorted/fn_00683590_insert.h"
 
 // tInterpreter's destructor is inline in unsorted/tInterpreter.h.
 
@@ -43,6 +44,13 @@ template<> fn_00682a40_base::iterator fn_00682a40_base::erase( iterator _P );
 // VC6 calls it and emits no copy of it.
 typedef std::map<char, long>::_Imp fn_00682a40_named;
 template<> void fn_00682a40_named::_Erase( _Nodeptr _X );
+// MATCH-ONLY: likewise the members that the insert at 0x00682c10 calls out of line, by the names
+// their addresses have.
+template<> void fn_00682a40_named::_Lrotate( _Nodeptr _X );	// 0x00613b70
+template<> void fn_00682a40_named::_Rrotate( _Nodeptr _X );	// 0x006d3d60
+template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
+template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
+template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
 struct fn_00682a40_access : public fn_00682a40_named
 {
 	void	eraseRight( void *node ) { _Erase( (_Nodeptr)node ); }
@@ -141,6 +149,119 @@ void* tInterpreter::scalar_deleting_destructor(unsigned char flags)
     if (flags & 1)
         ::operator delete(this);
     return this;
+}
+
+// MATCH-ONLY: reaches the protected rotations that the original shares between its trees.
+struct fn_00682c10_rotate : public fn_00682a40_named
+{
+	void	left( void* node ) { _Lrotate( (_Nodeptr)node ); }
+	void	right( void* node ) { _Rrotate( (_Nodeptr)node ); }
+};
+
+// MATCH-ONLY: the library's _Insert, which the original expands once in 0x00682c10 and calls
+// (0x00682ed0) elsewhere in it, as in 0x00683ef0.
+struct fn_00682c10_access : public fn_006373b0_tree
+{
+	void	rotateLeft( _Nodeptr _X ) { ( (fn_00682c10_rotate*)this )->left( _X ); }
+	void	rotateRight( _Nodeptr _X ) { ( (fn_00682c10_rotate*)this )->right( _X ); }
+	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+	{
+		_Nodeptr _Z = _Buynode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		std::_Construct( &_Value( _Z ), _V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateLeft( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateRight( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateRight( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateLeft( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( iterator( _Z ) );
+	}
+};
+
+// The library's plain insert (<xtree>) of a map keyed by tString, with the first _Insert expanded.
+// FUNCTION: STARFLEETOP 0x00682c10
+fn_00683590_insert::_Pairib fn_00683590_insert::fn_00682c10( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _V.first, _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( ( (fn_00682c10_access*)this )->insertNode( _X, _Y, _V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	else
+		( (fn_00684120_tree::iterator&)_P )._Dec();
+	if ( key_compare( _Key( _P._Mynode() ), _V.first ) )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
 }
 
 // HYPOTHESIS: the lower_bound of a map keyed by const tString* and compared by less_ps; the

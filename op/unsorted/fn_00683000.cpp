@@ -331,11 +331,11 @@ struct fn_00683590_access : public fn_006373b0_tree
 	}
 };
 
-// MATCH-ONLY: the plain insert that 0x00683590 calls, by its address.
-struct fn_00683590_insert : public fn_006373b0_tree
-{
-	_Pairib	fn_00682c10( const value_type& _V );
-};
+// MATCH-ONLY: the plain insert that 0x00683590 calls, by its address (unsorted/fn_00682000.cpp).
+#include "unsorted/fn_00683590_insert.h"
+
+
+
 
 // The library's insert next to a given place, for the map of names and values.
 // HYPOTHESIS: 99.98%; every byte agrees and only the name of the insert at 0x00682c10 differs. The
