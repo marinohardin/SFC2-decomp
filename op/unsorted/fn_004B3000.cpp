@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tEntity.h"
@@ -278,6 +280,11 @@ void tState_Tactical::vfunction17( int *param_1 )
 }
 
 }	// namespace tState_Namespace_Tactical
+
+// HYPOTHESIS: a global tMatrix at 0x00919b68; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b390a
+// FUNCTION: STARFLEETOP 0x004b391b
+tMatrix g_00919b68;
 
 // HYPOTHESIS: the argument is the screen width; at 640 or less the 800-wide panels are hidden.
 // FUNCTION: STARFLEETOP 0x004b3f79

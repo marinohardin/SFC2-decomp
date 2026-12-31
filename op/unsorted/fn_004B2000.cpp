@@ -1,4 +1,5 @@
 #include <math.h>
+#define tvectormath_destructor
 #include "Tiger/tvectormath.h"
 #include "Tiger/tinifile.h"
 #include "unsorted/tState_Tactical.h"
@@ -28,6 +29,11 @@ const double gObject_007977c8 = 0.5;
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x00919ab8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b2cb0
+// FUNCTION: STARFLEETOP 0x004b2cc1
+tMatrix g_00919ab8;
 
 // FUNCTION: STARFLEETOP 0x004b2cd3
 void fn_004b2cd3_View::fn_004b2cd3(float fov, float distance, float width, float height)
@@ -94,6 +100,11 @@ bool fn_004b2cd3_View::fn_004b2eb9(int sx, int sy, tPoint2 *out)
 // function taking the object in ecx.
 void fn_004b3055();
 void __fastcall fn_004c5f0a( void *self );
+
+// HYPOTHESIS: a global tMatrix at 0x00919b00; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b2f49
+// FUNCTION: STARFLEETOP 0x004b2f5a
+tMatrix g_00919b00;
 
 // FUNCTION: STARFLEETOP 0x004b2f6c
 void fn_004b2f6c()
