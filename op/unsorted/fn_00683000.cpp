@@ -17,7 +17,7 @@ template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X );	// 0x00613b70
 template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
 template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
-template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
+
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V );	// 0x00683590
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Lbound( const tString& _Kv ) const;	// 0x00684790
 
@@ -338,8 +338,8 @@ struct fn_00683590_access : public fn_006373b0_tree
 
 
 // The library's insert next to a given place, for the map of names and values.
-// HYPOTHESIS: 99.98%; every byte agrees and only the name of the insert at 0x00682c10 differs. The
-// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
+
+
 // MATCH-ONLY: written as a specialization: it hands _Insert the head where op/xtree has other nodes,
 // and leaves the empty tree to the plain insert.
 // FUNCTION: STARFLEETOP 0x00683590
@@ -350,12 +350,12 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 	else if ( _P == begin() )
 	{
 		if ( key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
-			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const value_type*)0 ) );
+			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const fn_0067c4d0_value*)0 ) );
 	}
 	else if ( _P == end() )
 	{
 		if ( key_compare( _Key( _Rmost() ), _Kfn()( _V ) ) )
-			return ( _Insert( _Nil, _Rmost(), _V ) );
+			return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Nil, _Rmost(), _V ) );
 	}
 	else
 	{
@@ -365,9 +365,9 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 			&& key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
 		{
 			if ( _Right( _S._Mynode() ) == _Nil )
-				return ( _Insert( _Nil, _S._Mynode(), _V ) );
+				return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Nil, _S._Mynode(), _V ) );
 			else
-				return ( _Insert( _Head, _P._Mynode(), _V ) );
+				return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Head, _P._Mynode(), _V ) );
 		}
 	}
 	return ( ( (fn_00683590_insert*)this )->fn_00682c10( _V ).first );

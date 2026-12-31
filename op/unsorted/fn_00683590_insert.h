@@ -8,4 +8,5 @@
 struct fn_00683590_insert : public fn_006373b0_tree
 {
 	_Pairib	fn_00682c10( const value_type& _V );
+	iterator	fn_00682ed0( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// the tree's _Insert
 };

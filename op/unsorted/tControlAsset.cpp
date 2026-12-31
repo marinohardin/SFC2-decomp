@@ -291,7 +291,7 @@ inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* 
 	if( !root->isnil )
 	{
 		node* n = _Buynode( where, root->color );
-		std::_Construct( &n->value, root->value );
+		std::_Construct( (fn_0067c4d0_value*)&n->value, (const fn_0067c4d0_value&)root->value );
 		n->left = m_nil;
 		n->right = m_nil;
 		if( newroot == m_nil )

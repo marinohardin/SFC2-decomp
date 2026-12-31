@@ -649,8 +649,8 @@ private:
 	iterator	_First, _Last, _End;
 };
 
-// HYPOTHESIS: 99.98%; every byte agrees and only the name of the insert at 0x00612c20 differs: the
-// function list gives it the name of 0x007060e0, the insert of another map.
+
+
 // FUNCTION: STARFLEETOP 0x00611c30
 long fn_0060f950_Object::fn_00611c30( std::vector< c_004329af_entry >* list, int unused )
 {
