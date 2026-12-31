@@ -239,6 +239,26 @@ tDatabase* tFileDatabaseMgr::Load(int32 index)
     return NULL;
 }
 
+// FUNCTION: STARFLEETOP 0x007095b0
+void tFileDatabaseMgr::Save(const std::string& name)
+{
+    // The assertion below carries its line number, 248, into the code: keep it on that line of
+    // this file. Its text gives the member's name, fCurDB.
+
+    validate(fCurDB);
+
+    fCurDB->Flush();
+
+    std::string saveDirectory = fField14 + kDatabaseSaveDirectory + "\\" + name;
+    CopyDirectory(fField14, saveDirectory);
+
+    fField24.fField0c = name;
+    fField24.fField1c.SetToCurrentTime();
+
+    WriteDatabaseInfo(fField24, saveDirectory);
+    WriteVersionInfo(saveDirectory);
+}
+
 // FUNCTION: STARFLEETOP 0x00709740
 void tFileDatabaseMgr::Delete(const tDatabaseInfo& info)
 {
@@ -253,6 +273,35 @@ void tFileDatabaseMgr::Delete(int32 index)
     if (info)
     {
         Delete(*info);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x007098c0
+void tFileDatabaseMgr::FilterName(std::string* name)
+{
+    for (std::string::iterator it = name->begin(); it != name->end(); ++it)
+    {
+        if ((byte)*it < ' ')
+        {
+            *it = '_';
+        }
+        else
+        {
+            switch (*it)
+            {
+            case '"':
+            case '*':
+            case '/':
+            case ':':
+            case '<':
+            case '>':
+            case '?':
+            case '\\':
+            case '|':
+                *it = '_';
+                break;
+            }
+        }
     }
 }
 

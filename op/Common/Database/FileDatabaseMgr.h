@@ -71,7 +71,13 @@ protected:
     std::string fField04;
     std::string fField14;
     tDatabaseInfo fField24;
-    tDatabase* fField50;
+    // The original's name is fCurDB (the text of Save's assertion, 0x007095b0); fField50 is the
+    // name the functions written before it use.
+    union
+    {
+        tDatabase* fField50;
+        tDatabase* fCurDB;
+    };
     std::vector<tDatabaseInfo> fField54;
 
     static const std::string kDatabaseInfoFileName;
