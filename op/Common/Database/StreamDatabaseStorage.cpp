@@ -68,23 +68,22 @@ template<> inline std::basic_filebuf< char, std::char_traits< char > >::basic_fi
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
 
-// The index's iterator increment.
-// MATCH-ONLY: written inline, where op/xtree leaves it out of line: ReleaseObjectsFromMemory has it
-// expanded in its first loop, and the other functions here call it (0x0070d680).
-typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >::_Imp fn_0070d680_tree;
-template<> inline void fn_0070d680_tree::iterator::_Inc()
-{
-	if ( !_Isnil( _Right( _Ptr ) ) )
-		_Ptr = _Min( _Right( _Ptr ) );
-	else
-	{
-		_Nodeptr _P;
-		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
-			_Ptr = _P;
-		if ( _Right( _Ptr ) != _P )
-			_Ptr = _P;
-	}
-}
+// The index's iterator increment (0x0070d680), in a header for the unit that claims it.
+#include "unsorted/fn_0070d680_tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace nDatabase
 {

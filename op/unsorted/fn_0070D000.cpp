@@ -7,6 +7,7 @@
 
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_0070d680_tree.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -84,6 +85,131 @@ fn_0070d560_access::tErase fn_0070d560_access::fn_emit_0070d5e0()
 fn_0070d560_access::tInit fn_0070d560_access::fn_emit_0070d620()
 {
 	return &fn_0070d560_access::_Init;
+}
+
+// FUNCTION: STARFLEETOP 0x0070dc20
+template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Min( _Nodeptr _P )
+{
+	while ( !_Isnil( _Left( _P ) ) )
+		_P = _Left( _P );
+	return ( _P );
+}
+
+// FUNCTION: STARFLEETOP 0x0070dc40
+template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Buynode( _Nodeptr _Parg, char _Carg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof ( _Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_Isnil( _S ) = false;
+	return ( _S );
+}
+
+typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070dc60_vector;
+
+// FUNCTION: STARFLEETOP 0x0070dc60
+template<> inline fn_0070dc60_vector::iterator fn_0070dc60_vector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
+{
+	for ( ; _F != _L; ++_P, ++_F )
+		allocator.construct( _P, *_F );
+	return ( _P );
+}
+
+// FUNCTION: STARFLEETOP 0x0070dca0
+template<> inline void fn_0070dc60_vector::_Ufill( iterator _F, size_type _N, const nDatabase::tStreamDatabaseStorage::tBlock& _X )
+{
+	for ( ; 0 < _N; --_N, ++_F )
+		allocator.construct( _F, _X );
+}
+
+// FUNCTION: STARFLEETOP 0x0070dcd0
+template<> inline void fn_0070d560_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0070dd30
+template<> inline nDatabase::tStreamDatabaseStorage::tBlock* copy( nDatabase::tStreamDatabaseStorage::tBlock* _F,
+	nDatabase::tStreamDatabaseStorage::tBlock* _L, nDatabase::tStreamDatabaseStorage::tBlock* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		*_X = *_F;
+	return ( _X );
+}
+}
+
+// MATCH-ONLY: taking the addresses makes this unit emit the inline members and functions above.
+struct fn_0070dc20_access : public fn_0070d560_tree
+{
+	typedef _Nodeptr ( *tMin )( _Nodeptr );
+	typedef _Nodeptr ( fn_0070d560_tree::*tBuynode )( _Nodeptr, char );
+
+	static tMin fn_emit_0070dc20();
+	static tBuynode fn_emit_0070dc40();
+};
+
+fn_0070dc20_access::tMin fn_0070dc20_access::fn_emit_0070dc20()
+{
+	return &fn_0070dc20_access::_Min;
+}
+
+fn_0070dc20_access::tBuynode fn_0070dc20_access::fn_emit_0070dc40()
+{
+	return &fn_0070dc20_access::_Buynode;
+}
+
+struct fn_0070dc60_access : public fn_0070dc60_vector
+{
+	typedef iterator ( fn_0070dc60_vector::*tUcopy )( const_iterator, const_iterator, iterator );
+	typedef void ( fn_0070dc60_vector::*tUfill )( iterator, size_type, const nDatabase::tStreamDatabaseStorage::tBlock& );
+
+	static tUcopy fn_emit_0070dc60();
+	static tUfill fn_emit_0070dca0();
+};
+
+fn_0070dc60_access::tUcopy fn_0070dc60_access::fn_emit_0070dc60()
+{
+	return &fn_0070dc60_access::_Ucopy;
+}
+
+fn_0070dc60_access::tUfill fn_0070dc60_access::fn_emit_0070dca0()
+{
+	return &fn_0070dc60_access::_Ufill;
+}
+
+typedef void ( fn_0070d560_tree::iterator::*fn_0070dcd0_member )();
+
+fn_0070dcd0_member fn_emit_0070dcd0()
+{
+	return &fn_0070d560_tree::iterator::_Dec;
+}
+
+#pragma inline_depth( 0 )
+void fn_emit_0070dd30( nDatabase::tStreamDatabaseStorage::tBlock* first,
+	nDatabase::tStreamDatabaseStorage::tBlock* last, nDatabase::tStreamDatabaseStorage::tBlock* result )
+{
+	std::copy( first, last, result );
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: and the increment, defined in the header above.
+typedef void ( fn_0070d560_tree::iterator::*fn_0070d680_member )();
+
+fn_0070d680_member fn_emit_0070d680()
+{
+	return &fn_0070d560_tree::iterator::_Inc;
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
