@@ -59,11 +59,17 @@ extern tMatrix gMatrix_00933ab0;
 extern float g_00933aa0;
 extern float g_00933aa4;
 extern float g_00933aa8;
-extern float g_00933b00[16][4];
 extern const float g_007aa120;
 
 float fn_004f0944(float value);
+extern const float g_0079836c;
 extern const float g_0079837c;
+extern const float g_007a0a84;
+extern const float g_007a0a8c;
+extern const float g_007a0b64;
+extern const float g_007a1628;
+extern const float g_007a162c;
+extern const float g_007a1630;
 extern const float g_007a1634;
 
 // MATCH-ONLY: the original stores the number from a dynamic initializer, which a constant
@@ -78,6 +84,31 @@ static inline float fn_emit_00933aa8(float count)
 #define g_00933aa8_VALUE fn_emit_00933aa8( 32.0f )
 #define g_00933aa4_VALUE fn_004f0944( g_0079837c )
 #define g_00933aa0_VALUE fn_004f0944( g_007a1634 )
+
+#define g_00933af8_VALUE { \
+	{ fn_004f0944( 1.0f ), fn_004f0944( g_007a1628 ), fn_004f0944( g_007a1630 ), fn_004f0944( g_007a0a84 ) }, \
+	{ fn_004f0944( g_007a0a8c ), fn_004f0944( g_007a1628 ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_007a0a84 ) }, \
+	{ fn_004f0944( g_007a162c ), fn_004f0944( g_007a1628 ), fn_004f0944( g_0079836c ), fn_004f0944( g_007a0a84 ) }, \
+	{ fn_004f0944( g_007a0a84 ), fn_004f0944( g_007a1628 ), fn_004f0944( g_007a1628 ), fn_004f0944( g_007a0a84 ) }, \
+	{ fn_004f0944( 1.0f ), fn_004f0944( g_0079836c ), fn_004f0944( g_007a1630 ), fn_004f0944( g_007a162c ) }, \
+	{ fn_004f0944( g_007a0a8c ), fn_004f0944( g_0079836c ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_007a162c ) }, \
+	{ fn_004f0944( g_007a162c ), fn_004f0944( g_0079836c ), fn_004f0944( g_0079836c ), fn_004f0944( g_007a162c ) }, \
+	{ fn_004f0944( g_007a0a84 ), fn_004f0944( g_0079836c ), fn_004f0944( g_007a1628 ), fn_004f0944( g_007a162c ) }, \
+	{ fn_004f0944( 1.0f ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_007a1630 ), fn_004f0944( g_007a0a8c ) }, \
+	{ fn_004f0944( g_007a0a8c ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_007a0a8c ) }, \
+	{ fn_004f0944( g_007a162c ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_0079836c ), fn_004f0944( g_007a0a8c ) }, \
+	{ fn_004f0944( g_007a0a84 ), fn_004f0944( g_007a0b64 ), fn_004f0944( g_007a1628 ), fn_004f0944( g_007a0a8c ) }, \
+	{ fn_004f0944( 1.0f ), fn_004f0944( g_007a1630 ), fn_004f0944( g_007a1630 ), fn_004f0944( 1.0f ) }, \
+	{ fn_004f0944( g_007a0a8c ), fn_004f0944( g_007a1630 ), fn_004f0944( g_007a0b64 ), fn_004f0944( 1.0f ) }, \
+	{ fn_004f0944( g_007a162c ), fn_004f0944( g_007a1630 ), fn_004f0944( g_0079836c ), fn_004f0944( 1.0f ) }, \
+	{ fn_004f0944( g_007a0a84 ), fn_004f0944( g_007a1630 ), fn_004f0944( g_007a1628 ), fn_004f0944( 1.0f ) } }
+// HYPOTHESIS: the ring's texture coordinates (u, v, u, v), one set for each of its sixteen frames;
+// one initializer stores them all.
+// FUNCTION: STARFLEETOP 0x004f0a12
+float g_00933af8[16][4] = g_00933af8_VALUE;
+
+// The second (u, v) pair of each frame, at 0x00933b00, which 0x004f0f3d reads.
+#define g_00933b00 ( (float (*)[4])&g_00933af8[0][2] )
 
 // HYPOTHESIS: the angle between two of the ring's corners, in half revolutions.
 // FUNCTION: STARFLEETOP 0x004f0efa
