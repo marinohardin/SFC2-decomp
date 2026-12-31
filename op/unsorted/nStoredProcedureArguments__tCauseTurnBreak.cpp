@@ -5,6 +5,17 @@
 
 #include "unsorted/nStoredProcedureArguments__tCauseTurnBreak.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// nothing names the object or its class.
+// FUNCTION: STARFLEETOP 0x0054efff
+void fn_0054efff()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x0054f00b
 nStoredProcedureArguments::tCauseTurnBreak::tCauseTurnBreak()
