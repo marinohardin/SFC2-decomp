@@ -5,12 +5,16 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_004bf6b9_owner.h"
 #include "unsorted/tValueBase.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
-extern tMinMaxFloat g_009250a0;
-extern tMinMaxFloat g_00925078;
-extern tMinMaxFloat g_00925050;
-extern tMinMaxFloat g_00925028;
-extern tMinMaxFloat g_00925000;
+#include "unsorted/g_009250a0_Owner.h"
+#include "unsorted/g_00925078_Owner.h"
+#include "unsorted/g_00925050_Owner.h"
+#include "unsorted/g_00925028_Owner.h"
+#include "unsorted/g_00925000_Owner.h"
+
+void fn_004bd431();
 
 #include "unsorted/fn_004bf7d9_tree.h"
 
@@ -125,14 +129,26 @@ fn_004bf7d9_tree::node* fn_004bf7d9_tree::dc_FindLowerBound( const tString& key 
 	return y;
 }
 
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object is not known.
+// FUNCTION: STARFLEETOP 0x004bf864
+void fn_004bf864()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix whose name is not known.
+// FUNCTION: STARFLEETOP 0x004bf875
+tMatrix g_009250c8;
+
 // FUNCTION: STARFLEETOP 0x004bf887
 void fn_004bf887()
 {
-	fn_004d35ac( &g_009250a0, "DesireGameSpeed" );
-	fn_004d35ac( &g_00925078, "DesireSoundVolume" );
-	fn_004d35ac( &g_00925050, "DesireMusicVolume" );
-	fn_004d35ac( &g_00925028, "DesireVoiceVolume" );
-	fn_004d35ac( &g_00925000, "DesireScrollSpeed" );
+	fn_004d35ac( &g_009250a0_Owner::g_009250a0, "DesireGameSpeed" );
+	fn_004d35ac( &g_00925078_Owner::g_00925078, "DesireSoundVolume" );
+	fn_004d35ac( &g_00925050_Owner::g_00925050, "DesireMusicVolume" );
+	fn_004d35ac( &g_00925028_Owner::g_00925028, "DesireVoiceVolume" );
+	fn_004d35ac( &g_00925000_Owner::g_00925000, "DesireScrollSpeed" );
 }
 
 // FUNCTION: STARFLEETOP 0x004bf8d6
