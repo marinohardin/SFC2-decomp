@@ -254,18 +254,18 @@ bool WONAPI::AuthCertificateBase::fn_006d6890( long first, long second, long thi
 
 
 
-// Name from the exe's RTTI. HYPOTHESIS: the members' types; its destructor is the compiler's own.
-namespace WONAPI { class AuthPeerData : public WONAPI::RefCount
-	{
-	public:
-		long field_4;	// HYPOTHESIS: the reference count
-		fn_006d4b60_ref< fn_0046de63_Object > field_8;
-		fn_006d4b60_ref< fn_0046de63_Object > field_c;
-		fn_006d4b60_ref< fn_0046de63_Object > field_10;
-		long field_14;
-		fn_006d6a10_key field_18;
-	};
-}
+#include "unsorted/WONAPI__AuthPeerData.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: each of these makes this unit emit a class's vftable, and with it the class's two
 // destructors.

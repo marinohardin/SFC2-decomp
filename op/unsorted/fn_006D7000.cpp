@@ -33,23 +33,23 @@
 
 namespace WONAPI { class AuthPubKeyBlock; }
 
-// HYPOTHESIS: fn_006d7360_owner is this class. The names of the parameters and members, and what the
-// pointers at +0x08 to +0x10 point at, go by how that class uses them. The value is the object of
-// fn_006eed00_Object.h, whose copy 0x006ddee0 has too.
-namespace WONAPI { class AuthPeerData : public WONAPI::RefCount
-	{
-	public:
-		AuthPeerData( AuthCertificateBase* certificate, AuthPubKeyBlock* keys, const fn_006ddee0_Value& key, int margin, AuthCertificateBase* other );
-		virtual ~AuthPeerData();	// 0x006d6fc0
+#include "unsorted/WONAPI__AuthPeerData.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	private:
-		SmartPtr< AuthCertificateBase > field_08;
-		SmartPtr< AuthCertificateBase > field_0c;
-		SmartPtr< AuthPubKeyBlock > field_10;
-		fn_006ddee0_Value field_18;
-		int field_1c0;	// what fn_006d7360 adds to its margin
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006d7100
 WONAPI::AuthPeerData::AuthPeerData( AuthCertificateBase* certificate, AuthPubKeyBlock* keys, const fn_006ddee0_Value& key, int margin, AuthCertificateBase* other ) :
@@ -141,17 +141,17 @@ public:
 	}
 };
 
-// HYPOTHESIS: fn_006d7690_owner is this class. The members' names and what the word at +0x28 means
-// are not known.
-namespace WONAPI { class AuthPubKeyBlock : public WONAPI::AuthBase
-	{
-	public:
-		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );	// slot 1
+#define WONAPI_AUTHPUBKEYBLOCK_READER	// MATCH-ONLY: the block with the list above
+#include "unsorted/WONAPI__AuthPubKeyBlock.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-		fn_006d73f0_list field_1c;
-		unsigned short field_28;
-	};
-}
+
+
+
+
+
+
+
 
 // Goes on with a word and the keys: their number, then each behind its length. A block without keys
 // is not valid.

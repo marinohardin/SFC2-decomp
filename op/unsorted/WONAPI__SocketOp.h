@@ -83,26 +83,42 @@ namespace WONAPI { template< class T > class SmartPtr
 #include "unsorted/fn_006e0aa0_section.h"
 #endif
 
-// The exe's RTTI gives it a base of its own (WONAPI::RefCount), kept here in the unnamed bytes.
+// The exe's RTTI gives it the base WONAPI::RefCount.
+// MATCH-ONLY: only the unit of the constructor sees that base. For the others the count is in the
+// unnamed bytes: a base, even an empty one, swaps two reloads in 0x005d6617.
 #ifdef WONAPI_ASYNCOP_MEMBERS
-namespace WONAPI { class AsyncOp : public WONAPI::RefCount
-	{
+#define AsyncOp AsyncOp : public WONAPI::RefCount
+#endif
+namespace WONAPI { class AsyncOp {
+#undef AsyncOp
 	public:
 		AsyncOp();	// 0x006e03d0
 		virtual ~AsyncOp();	// 0x006e0440
 
 	private:
+#ifdef WONAPI_ASYNCOP_MEMBERS
 		fn_006e0aa0_section field_08;
+#else
+		char field_04[ 0x20 - 0x04 ];
+#endif
 
 	public:
 		// HYPOTHESIS: 0x005d7ed9 assigns it the connection's member at +0x128 through 0x005d91cc.
+#ifdef WONAPI_ASYNCOP_MEMBERS
 		fn_006e0440_ref field_20;
+#else
+		fn_005d91cc_object field_20;
+#endif
 
 	private:
+#ifdef WONAPI_ASYNCOP_MEMBERS
 		// HYPOTHESIS: the types and meaning; the constructor stores these values.
 		unsigned long field_24;
 		unsigned long field_28;
 		long field_2c;
+#else
+		char field_24[ 0x30 - 0x24 ];
+#endif
 
 	public:
 		// HYPOTHESIS: the dword 0x005d8ab2 tests before it queues its work item; type and meaning
@@ -110,38 +126,15 @@ namespace WONAPI { class AsyncOp : public WONAPI::RefCount
 		long field_30;
 
 	private:
+#ifdef WONAPI_ASYNCOP_MEMBERS
 		bool field_34;
 		// HYPOTHESIS: a counted pointer; the constructor zeroes it.
 		fn_006e0440_ref field_38;
-	};
-}
 #else
-namespace WONAPI { class AsyncOp
-	{
-	public:
-		AsyncOp();	// 0x006e03d0
-		virtual ~AsyncOp();	// 0x006e0440
-
-	private:
-		char field_04[ 0x20 - 0x04 ];
-
-	public:
-		// HYPOTHESIS: 0x005d7ed9 assigns it the connection's member at +0x128 through 0x005d91cc.
-		fn_005d91cc_object field_20;
-
-	private:
-		char field_24[ 0x30 - 0x24 ];
-
-	public:
-		// HYPOTHESIS: the dword 0x005d8ab2 tests before it queues its work item; type and meaning
-		// are not known.
-		long field_30;
-
-	private:
 		char field_34[ 0x3c - 0x34 ];
+#endif
 	};
 }
-#endif
 
 // HYPOTHESIS: the buffer at +0x54 of a receive operation. Its members are those of tObject_006e3240
 // (tObject_006e3240.h), the name under which the other members of this class are claimed.
