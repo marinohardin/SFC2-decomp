@@ -403,11 +403,7 @@ long fn_0060f950_Object::fn_00610a00( const GUID* guid, int b, fn_0060f640_str* 
 }
 
 // MATCH-ONLY: the library's range erase of the players' map, on the tree whose _Erase and erase the
-// original shares, with the increment by the shared _Inc it calls (0x00613c70).
-template<> inline void fn_0060fd00_imp::iterator::_Inc()
-{
-	( (fn_00613c70_tree::iterator *)this )->_Inc();
-}
+// original shares; its increment is the shared _Inc (0x00613c70, fn_0060f950_Object.h).
 class fn_00610b80_map : public fn_0060fdc0_map
 {
 public:
@@ -431,11 +427,22 @@ public:
 
 typedef std::map<long, fn_006141b0_class*>	fn_00610b80_records;
 
+// MATCH-ONLY: the range erase of the map at +0x11c by its own name (0x00612dc0), taking the
+// iterators the way the library's begin and end leave them for a map of longs.
+class fn_00610b80_times : public fn_00612dc0_erase_tree
+{
+public:
+	__forceinline void	erase( fn_006104d0_map::iterator _F, fn_006104d0_map::iterator _L )
+	{
+		fn_00612dc0_erase_tree::erase( *(iterator *)&_F, *(iterator *)&_L );
+	}
+};
+
 // HYPOTHESIS: leaves the session: forgets the times and the records of all players, takes the
 // player with the given number out of the group and closes the session.
-// HYPOTHESIS: two things differ. The original keeps the loop's iterator in the argument's stack slot
-// and the erases' iterators in a local one, the rebuilt code the other way round; and the callee
-// 0x006141b0 is claimed as ~fn_006141b0_class, where a library match names it ~twVolume.
+// HYPOTHESIS: one thing differs. The original keeps the loop's iterator in the argument's stack slot
+// and the erases' iterators in a local one, the rebuilt code the other way round.
+
 // FUNCTION: STARFLEETOP 0x00610b80
 long fn_0060f950_Object::fn_00610b80( long number )
 {
@@ -449,14 +456,14 @@ long fn_0060f950_Object::fn_00610b80( long number )
 		return 0x83e;
 	}
 	EnterCriticalSection( &field_198 );
-	( (fn_006104d0_map *)&field_11c )->erase( ( (fn_006104d0_map *)&field_11c )->begin(), ( (fn_006104d0_map *)&field_11c )->end() );
+	( (fn_00610b80_times *)&field_11c )->erase( ( (fn_006104d0_map *)&field_11c )->begin(), ( (fn_006104d0_map *)&field_11c )->end() );
 	LeaveCriticalSection( &field_198 );
 	EnterCriticalSection( &field_180 );
 	// MATCH-ONLY: the increment is the shared _Inc the original calls (0x00613c70).
 	for ( fn_00610b80_records::iterator it = ( (fn_00610b80_records *)&field_80 )->begin(); it != ( (fn_00610b80_records *)&field_80 )->end();
 			( (fn_00613c70_tree::iterator *)&it )->_Inc() )
 		delete ( *it ).second;
-	( (fn_00610b80_map *)&field_80 )->eraseAll( field_80.begin(), field_80.end() );
+	( (fn_00610b80_map *)&field_80 )->eraseAll( ( (fn_00610b80_map *)&field_80 )->begin(), ( (fn_00610b80_map *)&field_80 )->end() );
 	LeaveCriticalSection( &field_180 );
 	if ( field_138 )
 		( (fn_00616000_DirectPlayHolder *)this )->fn_006160a0( field_18.field_00, player );
