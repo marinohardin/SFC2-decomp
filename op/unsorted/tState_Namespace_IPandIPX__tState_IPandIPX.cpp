@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <string>
 #include "Tiger/tstring.h"
 #include "unsorted/tListBox_Select.h"
@@ -69,6 +71,11 @@ inline tNetControlFlag NetControlFlag( bool (*function)() )
 	flag.function = function;
 	return flag.member;
 }
+
+// HYPOTHESIS: a global matrix at 0x009107f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00473c61
+// FUNCTION: STARFLEETOP 0x00473c72
+tMatrix g_009107f8;
 
 namespace tState_Namespace_IPandIPX
 {
