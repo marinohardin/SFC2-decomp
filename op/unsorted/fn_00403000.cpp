@@ -48,7 +48,82 @@ inline int std::basic_stringbuf<char, std::char_traits<char>, std::allocator<cha
     }
 }
 
-// MATCH-ONLY: exists only to make this unit emit the two functions above; not a function of the
+// FUNCTION: STARFLEETOP 0x004031ca
+template<>
+inline std::stringbuf::pos_type std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::seekoff(std::stringbuf::off_type _O,
+    std::ios_base::seekdir _Way, std::ios_base::openmode _Which)
+{
+    if (pptr() != 0 && _Seekhigh < pptr())
+        _Seekhigh = pptr();
+    if (_Which & std::ios_base::in && gptr() != 0)
+    {
+        if (_Way == std::ios_base::end)
+            _O += _Seekhigh - eback();
+        else if (_Way == std::ios_base::cur && !(_Which & std::ios_base::out))
+            _O += gptr() - eback();
+        else if (_Way != std::ios_base::beg)
+            _O = std::_BADOFF;
+        if (0 <= _O && _O <= _Seekhigh - eback())
+        {
+            gbump(eback() - gptr() + _O);
+            if (_Which & std::ios_base::out && pptr() != 0)
+                setp(pbase(), gptr(), epptr());
+        }
+        else
+            _O = std::_BADOFF;
+    }
+    else if (_Which & std::ios_base::out && pptr() != 0)
+    {
+        if (_Way == std::ios_base::end)
+            _O += _Seekhigh - eback();
+        else if (_Way == std::ios_base::cur)
+            _O += pptr() - eback();
+        else if (_Way != std::ios_base::beg)
+            _O = std::_BADOFF;
+        if (0 <= _O && _O <= _Seekhigh - eback())
+            pbump(eback() - pptr() + _O);
+        else
+            _O = std::_BADOFF;
+    }
+    else
+        _O = std::_BADOFF;
+    return (pos_type(_O));
+}
+
+// FUNCTION: STARFLEETOP 0x004032e8
+template<>
+inline std::stringbuf::pos_type std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::seekpos(std::stringbuf::pos_type _P,
+    std::ios_base::openmode _Which)
+{
+    std::streamoff _O = (std::streamoff)_P;
+    if (pptr() != 0 && _Seekhigh < pptr())
+        _Seekhigh = pptr();
+    if (_O == std::_BADOFF)
+        ;
+    else if (_Which & std::ios_base::in && gptr() != 0)
+    {
+        if (0 <= _O && _O <= _Seekhigh - eback())
+        {
+            gbump(eback() - gptr() + _O);
+            if (_Which & std::ios_base::out && pptr() != 0)
+                setp(pbase(), gptr(), epptr());
+        }
+        else
+            _O = std::_BADOFF;
+    }
+    else if (_Which & std::ios_base::out && pptr() != 0)
+    {
+        if (0 <= _O && _O <= _Seekhigh - eback())
+            pbump(eback() - pptr() + _O);
+        else
+            _O = std::_BADOFF;
+    }
+    else
+        _O = std::_BADOFF;
+    return (std::streampos(_O));
+}
+
+// MATCH-ONLY: exists only to make this unit emit the four functions above; not a function of the
 // original.
 #pragma inline_depth( 0 )
 void fn_emit_00403131()
