@@ -34,6 +34,20 @@ extern tEntityMgr g_008e1060;
 // FUNCTION: STARFLEETOP 0x0049a86b
 tISCRedicle g_00917710;
 
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_0049a88c()
+{
+	return &g_00917710;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_0049a88c_value fn_emit_0049a88c()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x0049a88c
+tTargetRedicle* g_00917708 = fn_emit_0049a88c_value;
+
 // FUNCTION: STARFLEETOP 0x0049a897
 void fn_0049a897()
 {
