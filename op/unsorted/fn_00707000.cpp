@@ -190,6 +190,7 @@ template<> inline bool std::deque<nDatabase::tDatabase::tLockInfo>::iterator::op
 namespace std
 {
 template<> inline nDatabase::tDatabase::tLockInfo _Median( nDatabase::tDatabase::tLockInfo _X, nDatabase::tDatabase::tLockInfo _Y, nDatabase::tDatabase::tLockInfo _Z );	// 0x00707bc0
+template<> inline deque<nDatabase::tDatabase::tLockInfo>::iterator _Unguarded_partition( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo _P );	// 0x00707c60
 
 // FUNCTION: STARFLEETOP 0x007074e0
 template<> inline void _Sort( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo* )
@@ -244,9 +245,24 @@ template<> inline nDatabase::tDatabase::tLockInfo _Median( nDatabase::tDatabase:
 	else
 		return ( _X < _Z ? _X : _Y < _Z ? _Z : _Y );
 }
+
+// FUNCTION: STARFLEETOP 0x00707c60
+template<> inline deque<nDatabase::tDatabase::tLockInfo>::iterator _Unguarded_partition( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo _P )
+{
+	for ( ; ; ++_F )
+	{
+		for ( ; *_F < _P; ++_F )
+			;
+		for ( ; _P < *--_L; )
+			;
+		if ( _L <= _F )
+			return ( _F );
+		iter_swap( _F, _L );
+	}
+}
 }
 
-// MATCH-ONLY: makes VC6 emit the six copies above out of line.
+// MATCH-ONLY: makes VC6 emit the seven copies above out of line.
 #pragma inline_depth( 0 )
 void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it, int& n,
 	const nDatabase::tDatabase::tLockInfo& lock )
@@ -257,6 +273,7 @@ void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it,
 	std::_Distance( it, it, n );
 	std::_Insertion_sort_1( it, it, (nDatabase::tDatabase::tLockInfo*)0 );
 	std::_Median( lock, lock, lock );
+	std::_Unguarded_partition( it, it, lock );
 }
 #pragma inline_depth()
 
