@@ -88,6 +88,16 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 
 #include "unsorted/fn_006d43f0_object.h"
 
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006d41e0_Type
+{
+	~g_006d41e0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006d41e0 _$E16
+g_006d41e0_Type g_006d41e0;
+
 
 
 
