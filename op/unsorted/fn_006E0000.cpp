@@ -563,6 +563,30 @@ public:
 
 typedef std::list<fn_006e0cd0_ref> fn_006e0cd0_list;
 
+// MATCH-ONLY: the list iterator's step the original shares (0x006e3ce0), by list<tThread*>'s name;
+// declared as a specialization, so that VC6 calls it.
+class tThread;
+typedef std::list<tThread*> fn_006e3ce0_list;
+template<> fn_006e3ce0_list::iterator fn_006e3ce0_list::iterator::operator++(int);
+
+// MATCH-ONLY: the library's destructor of the list, with the step and the erase (0x006e3750) by the
+// names their addresses have.
+typedef std::list<tObject_005d6a66>::iterator fn_006e3750_iterator;
+template<> inline fn_006e0cd0_list::~list()
+{
+	// MATCH-ONLY: the step through a pointer, because VC6 expands a plain call; its hidden argument is
+	// written out.
+	typedef fn_006e3750_iterator* (fn_006e3ce0_list::iterator::*tStep)(fn_006e3750_iterator* result, int);
+	tStep step = (tStep)(fn_006e3ce0_list::iterator (fn_006e3ce0_list::iterator::*)(int))&fn_006e3ce0_list::iterator::operator++;
+	iterator _F = begin(), _L = end();
+	while (_F != _L) {
+		fn_006e3750_iterator before;
+		((tObject_006e3640*)this)->FUN_006e3750(*(((fn_006e3ce0_list::iterator&)_F).*step)(&before, 0));
+	}
+	_Freenode(_Head);
+	_Head = 0, _Size = 0;
+}
+
 // MATCH-ONLY: the list's node maker (0x006d2bc0) and element copy (0x006d4130) are folded with
 // those of other lists. 0x006e0cd0 adds its element through the list whose name the symbol table
 // has for the first. That list is a specialization that only declares _Buynode, so that the unit
@@ -653,6 +677,22 @@ extern fn_006e0cd0_owner* g_00c7ef58;
 WONAPI::AsyncOpContainer::AsyncOpContainer()
 {
 	mCurrent.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+}
+
+// Ends the operations that still wait: one that is still running is ended with 0x186a2 first.
+// FUNCTION: STARFLEETOP 0x006e0b70
+// FUNCTION: STARFLEETOP 0x006e0b90
+WONAPI::AsyncOpContainer::~AsyncOpContainer()
+{
+	while (mOps.size() != 0) {
+		((fn_006e7f40_ref&)mCurrent).set(mOps.front().mPtr);
+		// MATCH-ONLY: the library's pop_front, with the erase by the name its address has.
+		tObject_006e3640* ops = (tObject_006e3640*)&mOps;
+		ops->FUN_006e3750(ops->mList.begin());
+		if (mCurrent.mPtr->m30 == 0x186a0)
+			mCurrent.mPtr->fn_006e0520();
+		mCurrent.mPtr->fn_006e05d0();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006e0cd0

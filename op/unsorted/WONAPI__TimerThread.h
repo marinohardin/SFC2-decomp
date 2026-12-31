@@ -100,6 +100,40 @@ public:
 	bool m28;
 };
 
+#ifdef WONAPI_TIMERTHREAD_DESTRUCTOR	// MATCH-ONLY: for the unit of 0x006e2a10
+// MATCH-ONLY: the timer thread's two tables are fn_006e28e0_object too; its destructor is written
+// apart for them, because 0x006e2a10 expands it with the library's functions called, where 0x006e28e0
+// has those expanded.
+class fn_006e2a10_timers : public fn_006e4800_tree
+{
+public:
+	fn_006e2a10_timers() : fn_006e4800_tree( std::less<unsigned long>(), true ) {}
+	~fn_006e2a10_timers() { ( (fn_005d9281_tree*)this )->fn_005d9281_tree::~fn_005d9281_tree(); }
+	fn_0060ac82_tree::iterator begin() { return ( (fn_0060ac82_tree*)this )->begin(); }
+	fn_0060ac82_tree::iterator end() { return ( (fn_0060ac82_tree*)this )->end(); }
+};
+
+class fn_006e2a10_objects : public fn_006e4800_tree
+{
+public:
+	fn_006e2a10_objects() : fn_006e4800_tree( std::less<unsigned long>(), false ) {}
+	~fn_006e2a10_objects() { ( (fn_005d92b9_object*)this )->fn_005d92b9_object::~fn_005d92b9_object(); }
+};
+
+class fn_006e2a10_table
+{
+public:
+	fn_006e2a10_table() { m28 = true; }
+	~fn_006e2a10_table();
+
+	bool fn_remove( const fn_006e0700_ref& object ) { return ( (fn_006e28e0_object*)this )->fn_remove( object ); }
+
+	fn_006e2a10_timers m00;
+	fn_006e2a10_objects m14;
+	bool m28;
+};
+#endif
+
 // HYPOTHESIS: a critical section that sets itself up and deletes itself; its name is not known.
 class fn_006e27b0_section
 {
@@ -122,8 +156,13 @@ namespace WONAPI { class TimerThread : public WONAPI::Thread
 		void fn_006e2e90( fn_006e0520_owner* owner );
 
 		fn_006e27b0_section m18;
+#ifdef WONAPI_TIMERTHREAD_DESTRUCTOR
+		fn_006e2a10_table m30;
+		fn_006e2a10_table m5c;
+#else
 		fn_006e28e0_object m30;
 		fn_006e28e0_object m5c;
+#endif
 		DWORD m88;
 	};
 }

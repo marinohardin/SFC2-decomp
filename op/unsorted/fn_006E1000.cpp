@@ -324,17 +324,41 @@ void WONAPI::AsyncOpWithTracker::fn_006e1580()
 }
 
 // The exe's type information names the class and its base.
-// HYPOTHESIS: the members' names. The constructor (0x006e15b0) is claimed nowhere; the units that
-// make one see the class as tObject_006e15b0.
-namespace WONAPI { class ByteBuffer : public WONAPI::RefCount
+// MATCH-ONLY: RefCount with its count at +4, which tWONMemberCallback.h declares only behind a switch
+// that the other classes here cannot take: 0x006e15b0 clears it before it stores its own vftable.
+class fn_006e15b0_count : public WONAPI::RefCount
 {
 public:
-	virtual ~ByteBuffer();
+	fn_006e15b0_count() : mRefCount(0) {}
 
 	long mRefCount;
+};
+
+// HYPOTHESIS: the members' names. The units that make one see the class as tObject_006e15b0.
+namespace WONAPI { class ByteBuffer : public fn_006e15b0_count
+{
+public:
+	ByteBuffer(const void* data, unsigned long length, bool owned);
+	virtual ~ByteBuffer();
+
 	char* mData;
 	unsigned long mLength;
 }; }
+
+// Keeps the data itself when it is handed over as owned, and a copy of it otherwise.
+// FUNCTION: STARFLEETOP 0x006e15b0
+WONAPI::ByteBuffer::ByteBuffer(const void* data, unsigned long length, bool owned)
+{
+	if (owned) {
+		mData = (char*)data;
+		mLength = length;
+	} else {
+		mData = new char[length];
+		mLength = length;
+		if (length > 0)
+			memcpy(mData, data, length);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006e1590
 // FUNCTION: STARFLEETOP 0x006e1640
