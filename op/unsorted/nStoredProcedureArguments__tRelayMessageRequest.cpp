@@ -42,6 +42,7 @@ tMetaMessage::tMetaMessage( const tMetaMessage& other )
 
 // FUNCTION: STARFLEETOP 0x0055f61e ??1tMetaMessage@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x0055f50d
 // FUNCTION: STARFLEETOP 0x0055f664
 nStoredProcedureArguments::tRelayMessageRequest::~tRelayMessageRequest()
 {

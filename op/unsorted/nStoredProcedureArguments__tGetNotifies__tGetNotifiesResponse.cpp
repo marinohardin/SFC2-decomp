@@ -18,6 +18,8 @@ void fn_0055ea2c_use( const fn_0055eb81_Member& value )
 	fn_0055ea2c_call();
 }
 
+// FUNCTION: STARFLEETOP 0x0055ea10 ??_GtGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055ea2c ??1tGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAE@XZ
 
