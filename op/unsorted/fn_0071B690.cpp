@@ -194,12 +194,27 @@ inline void tSingleAccessWrapper<tPtrType>::Delete()
 }
 
 namespace nSwitch { class tObject_007197c0; }
+namespace nDatabase { class tDatabaseObject; }
 
 // HYPOTHESIS: the two instantiations are the wrappers nSwitch::tAsyncDataHandler::tImpl holds at
 // +0x38 and +0x20 (Switch/AsyncDataHandler.cpp). The bytes show a wrapped vector of elements with
 // no destructor, not the element types or which of the two is which.
 typedef tSingleAccessWrapper< std::vector< int16 > > fn_0071bba0_wrapper;
 typedef tSingleAccessWrapper< std::vector< nSwitch::tObject_007197c0* > > fn_0071bef0_wrapper;
+
+// The library's range erase of a vector of objects, claimed where the linker kept it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0071b700
+template<> std::vector< nDatabase::tDatabaseObject* >::iterator std::vector< nDatabase::tDatabaseObject* >::erase( iterator _F, iterator _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
+
+// MATCH-ONLY: its address is taken so that the specialization above is emitted.
+std::vector< nDatabase::tDatabaseObject* >::iterator ( std::vector< nDatabase::tDatabaseObject* >::*g_fn_emit_0071b700 )( std::vector< nDatabase::tDatabaseObject* >::iterator, std::vector< nDatabase::tDatabaseObject* >::iterator ) = &std::vector< nDatabase::tDatabaseObject* >::erase;
 
 // The library's one-element erase of a vector of 16-bit elements, claimed where the linker kept it.
 // HYPOTHESIS: int16, the element type of the wrapped vectors here; the bytes show only its size.

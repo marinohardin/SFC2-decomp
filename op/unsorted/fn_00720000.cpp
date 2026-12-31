@@ -284,3 +284,20 @@ fn_00720d50_vector::iterator fn_00720d50_vector::fn_00720d50( iterator _P, const
 	}
 	return begin() + _O;
 }
+
+// The library's constructor of the tree of map<char, eMapObjectType>.
+// MATCH-ONLY: written as a specialization so that the unit emits it.
+// FUNCTION: STARFLEETOP 0x00720fd0
+template<> std::_Tree< char, std::pair< const char, eMapObjectType >, std::map< char, eMapObjectType >::_Kfn, std::less< char >, std::allocator< eMapObjectType > >::_Tree( const std::less< char >& _Parg, bool _Marg, const std::allocator< eMapObjectType >& _Al )
+	: allocator( _Al ), key_compare( _Parg ), _Multi( _Marg )
+{
+	_Init();
+}
+
+// MATCH-ONLY: a user that does not expand it, so that the specialization above is emitted.
+#pragma inline_depth( 0 )
+void fn_emit_00720fd0( void* tree )
+{
+	new ( tree ) std::map< char, eMapObjectType >::_Imp( std::less< char >(), false, std::allocator< eMapObjectType >() );
+}
+#pragma inline_depth()
