@@ -68,6 +68,454 @@ extern int g_00c7fffc;
 extern char g_0090e434[];
 unsigned int fn_007405c5( const wchar_t* text, unsigned int limit );
 
+// The compiler's runtime library, floating-point mathematics: the routines that do the work of
+// exp, atan2 and their relatives. They share a frame, set up by _ctrandisp1 or _ctrandisp2. At 0x90
+// below ebp is the kind of the result: 0xfe "check its size", 1 outside the domain, 2 division by
+// zero, 3 too large, 4 too small. At 0xa0 below ebp is a copy of the x87 status, two bytes. cl and
+// ch are not 0 where the last and the first argument is negative.
+extern "C" void _rttospop();			// 0x0073df98
+extern "C" void _rtzeronpop();			// 0x0073dfa6
+extern "C" void _rtonepop();			// 0x0073dfab
+extern "C" void _rtindfpop();			// 0x0073e046
+extern "C" void _rtindfnpop();			// 0x0073e048
+extern "C" void _rttosnpopde();
+extern "C" void _rtchsifneg();
+extern "C" void _ffexpm1();
+extern "C" void _fFATN2();
+extern "C" void _rtpiby2();
+extern "C" void _safe_fdivr();			// 0x007495b1, a division for faulty Pentium processors
+extern int g_00c7fea8;			// 1 on a Pentium that divides wrongly
+extern "C" char _infinity[10];			// 0x0088f510, 10-byte float
+extern "C" char _minfinity[10];			// 0x0088f51a, minus infinity
+extern "C" char _piby2[10];			// 0x0088f17a, half of pi
+extern char g_0088f52e[10];			// the largest exponent of 2 a 10-byte float has room for
+extern double g_0088f542;			// 0.5
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes x to the power y, for the form of pow() that works through the shared frame.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is y, st(1) is x, ch is not 0 if x is negative.
+// Out: st(0) is the result.
+// Changes: eax, edx, the flags.
+// Uses: x86, x87.
+// Replace with: nothing. Nothing in this game reaches it: the library's code came with it.
+// Layout: jumps by a short distance into _fFEXP (0x00740031), which stands straight after it:
+//   13 bytes into it, and 69 bytes into it.
+// Evidence: no name: the library's object 87tran.obj has no symbol for it.
+// Unclaimed (STARFLEETOP 0x00740020): the function list gives it 46 bytes, which run into
+// _fFEXP. With a row of 17 bytes it is exact.
+extern "C" __declspec(naked)
+void __cdecl fn_00740020()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 0x90], 0xfe
+		// A negative x needs a whole-number y: that is settled at 0x00740076.
+		or ch, ch
+		_emit 0x75		// jne to 0x00740076
+		_emit 0x4b
+		// y * log2(x), then on as for the exponential.
+		fxch st(1)
+		fyl2x
+		_emit 0xeb		// jmp to 0x0074003e
+		_emit 0x0d
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes e to the power x, through 2 to the power x. The code for x to the power y,
+//   just before it, ends here too.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is x.
+// Out: st(0) is the result.
+// Changes: eax, ch, edx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp).
+// Layout: the code at 0x00740020 jumps into it by a short distance.
+// Evidence: the compiler library's own symbol, __fFEXP: the code of 87tran.obj in LIBCMT.LIB
+//   is the code here.
+// Unclaimed (STARFLEETOP 0x00740031): the function list cuts this function in pieces
+// (0x00740031 and 0x0074008e; the one before runs into it), so the harness cannot compare it
+// whole. The bytes are the original's 103.
+extern "C" __declspec(naked)
+void __cdecl _fFEXP()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 0x90], 0xfe
+		// e to the power x is 2 to the power (x * log2(e)). ch = 0: a positive result.
+		xor ch, ch
+		fldl2e
+		fmulp st(1), st(0)
+	power:
+		// 2 to the power of the part after the point, less 1; then add the 1.
+		call _ffexpm1
+		fld1
+		faddp st(1), st(0)
+		// The part after the point was taken without its sign: if it was negative, divide 1 by
+		// the result. On a Pentium that divides wrongly, a library routine divides.
+		test byte ptr [ebp - 0x9f], 1
+		je scaleUp
+		fld1
+		cmp dword ptr [g_00c7fea8], 1
+		_emit 0x74		// je to 0x0074005f
+		_emit 0x04
+		fdivrp st(1), st(0)
+		jmp scaleUp
+		call _safe_fdivr
+	scaleUp:
+		// Multiply by 2 to the power of the whole part, unless that is zero.
+		test dl, 0x40
+		jne setSign
+		fscale
+	setSign:
+		// Change the sign if ch asks for it.
+		or ch, ch
+		je done
+		fchs
+	done:
+		jmp _rttospop
+	negativeBase:
+		// x to the power y with a negative x (from 0x00740020). Is y whole? eax = 0 no, 1 odd,
+		// 2 even. ch = "change the sign" for an odd one. Go back to do the work on x without
+		// its sign.
+		call _ffexpm1 + 0x43
+		or eax, eax
+		je invalid
+		xor ch, ch
+		cmp eax, 2
+		je whole
+		not ch
+	whole:
+		fxch st(1)
+		fabs
+		_emit 0xeb		// jmp to 0x0074002d
+		_emit 0x9f
+	one:
+		jmp _rtonepop
+	invalid:
+		// No result: "not a number".
+		jmp _rtindfpop
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives infinity as the result of the mathematical function at work, and reports it as
+//   a division by zero.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) and st(1) are the arguments.
+// Out: st(0) is infinity; the arguments are gone; the kind of the result at 0x90 below ebp is
+//   2.
+// Changes: nothing else.
+// Uses: x86, x87.
+// Replace with: nothing. Nothing in this game reaches it: the library's code came with it.
+// Evidence: the compiler library's own symbol, __rtinfpopse: the code of 87tran.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740098
+void __cdecl _rtinfpopse()
+{
+	__asm
+	{
+		fstp st(0)
+		// A second entry, _rtinfnpopse, for when only one number is to go.
+		fstp st(0)
+		fld tbyte ptr [_infinity]
+		// The kind of the result: 2, division by zero.
+		mov byte ptr [ebp - 0x90], 2
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the natural logarithm of x. After it, in the same piece of code, stand short
+//   endings that the exponential and the power use for zero, infinity and exponents out of
+//   range.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is x.
+// Out: st(0) is the result.
+// Changes: eax and the flags; the kind of the result.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp).
+// Layout: jumps by a short distance into _fFEXP (to 0x00740093, before it); _rtforexpinf and
+//   _ffexpm1, after it, jump into it in the same way.
+// Evidence: the compiler library's own symbol, __fFLN: the code of 87tran.obj in LIBCMT.LIB
+//   is the code here.
+// Note: nothing in this game reaches the logarithm itself; the endings are reached through
+//   _ffexpm1 and _rtforexpinf.
+// Unclaimed (STARFLEETOP 0x007400aa): the function list cuts this function in pieces
+// (0x007400aa, 0x007400c4, 0x007400d4, 0x007400d9, 0x007400dd, 0x007400e8, 0x007400ed and
+// 0x00740129), so the harness cannot compare it whole. The bytes are the original's 181.
+extern "C" __declspec(naked)
+void __cdecl _fFLN()
+{
+	__asm
+	{
+		// ln(2) * log2(x), for an x above zero.
+		fldln2
+		fxch st(1)
+		ftst
+		fstsw word ptr [ebp - 0xa0]
+		wait
+		test byte ptr [ebp - 0x9f], 0x41
+		_emit 0x75		// jne to 0x00740093
+		_emit 0xd2
+		fyl2x
+		ret
+	ofZero:
+		// The logarithm of zero: minus infinity, as a division by zero.
+		mov byte ptr [ebp - 0x90], 2
+		fstp st(0)
+		fld tbyte ptr [_minfinity]
+		ret
+	ofInfinity:
+		// The logarithm of an infinity: itself if positive, else no result.
+		or cl, cl
+		jne invalid
+		ret
+	base10:
+		// The logarithm to base 10, and below it the natural one, with a test of the sign in
+		// cl.
+		fldlg2
+		jmp signedLogarithm
+	signedNatural:
+		fldln2
+	signedLogarithm:
+		fxch st(1)
+		or cl, cl
+		_emit 0x75		// jne to 0x00740093
+		_emit 0xae
+		fyl2x
+		ret
+	one:
+		// Something to the power zero: 1.
+		jmp _rtonepop
+	powerOfZero:
+		// Zero to the power y. eax = 0 if y is no whole number, 1 odd, 2 even. For a positive
+		// y the result is zero, for a negative one infinity; it takes the sign of the zero for
+		// an odd y.
+		call _ffexpm1 + 0x43
+		fstp st(0)
+		fstp st(0)
+		or cl, cl
+		jne negativePower
+		fldz
+		cmp eax, 1
+		jne done
+		or ch, ch
+		je done
+		fchs
+	done:
+		ret
+	negativePower:
+		mov byte ptr [ebp - 0x90], 2
+		fld tbyte ptr [_infinity]
+		cmp eax, 1
+		jne done
+		or ch, ch
+		je done
+		fchs
+		jmp done
+	dropOne:
+		// The result is zero.
+		fstp st(0)
+	zero:
+		jmp _rtzeronpop
+	dropInvalid:
+		// There is no result: "not a number".
+		fstp st(0)
+	invalid:
+		jmp _rtindfnpop
+	outOfRange:
+		// From _ffexpm1, for an exponent too large to work with: leave that function for good.
+		// The result is infinity, with its sign from ch, for a positive exponent.
+		pop eax
+		ftst
+		fstsw word ptr [ebp - 0xa0]
+		wait
+		test byte ptr [ebp - 0x9f], 1
+		jne tooSmall
+		fstp st(0)
+		fld tbyte ptr [_infinity]
+		or ch, ch
+		je doneInfinity
+		fchs
+	doneInfinity:
+		ret
+	tooSmall:
+		// For a negative one it is zero, and too small.
+		mov byte ptr [ebp - 0x90], 4
+		jmp _rtzeronpop
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives infinity as the result of the mathematical function at work, and reports it as
+//   too large.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) and st(1) are the arguments.
+// Out: st(0) is infinity; the arguments are gone; the kind of the result at 0x90 below ebp is
+//   3.
+// Changes: nothing else.
+// Uses: x86, x87.
+// Replace with: nothing. Nothing in this game reaches it: the library's code came with it.
+// Evidence: the compiler library's own symbol, __rtinfpop: the code of 87tran.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074015f
+void __cdecl _rtinfpop()
+{
+	__asm
+	{
+		fstp st(0)
+		// A second entry, _rtinfnpop, for when only one number is to go.
+		fstp st(0)
+		fld tbyte ptr [_infinity]
+		// The kind of the result: 3, too large.
+		mov byte ptr [ebp - 0x90], 3
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives e to the power of an infinity: zero for minus infinity, infinity for plus
+//   infinity.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is the infinity; cl is not 0 if it is negative.
+// Out: st(0) is the result.
+// Changes: the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp).
+// Layout: jumps by a short distance into _fFLN (to 0x00740124, before it).
+// Evidence: the compiler library's own symbol, _rtforexpinf: the code of 87tran.obj in
+//   LIBCMT.LIB is the code here.
+// Unclaimed (STARFLEETOP 0x00740171): the function list gives it 18 bytes, which run into
+// _ffexpm1. With a row of 13 bytes it is exact.
+extern "C" __declspec(naked)
+void __cdecl _rtforexpinf()
+{
+	__asm
+	{
+		// Negative: the result is zero (0x00740124).
+		or cl, cl
+		_emit 0x75		// jne to 0x00740124
+		_emit 0xaf
+		// Positive: it is infinity.
+		fstp st(0)
+		fld tbyte ptr [_infinity]
+		ret
+	}
+}
+
+int __cdecl fn_00740227(double x, double y, double* result);
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes 2 to the power of the part of x after the point, less 1, and hands over the
+//   whole part. Two more small routines stand after it.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is x; ch says whether the final result is to change its
+//   sign.
+// Out: st(0) is the result, for the part after the point without its sign; st(1) is the whole
+//   part; dl and the status below ebp describe both.
+// Changes: eax, dl and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp).
+// Layout: jumps by a short distance into _fFLN (to 0x00740130, before it).
+// Evidence: the compiler library's own symbol, __ffexpm1: the code of 87tran.obj in
+//   LIBCMT.LIB is the code here.
+// Unclaimed (STARFLEETOP 0x0074017e): the function list cuts this function in pieces
+// (0x0074017e, 0x007401c1 and 0x007401f5), so the harness cannot compare it whole. The bytes
+// are the original's 169.
+extern "C" __declspec(naked)
+void __cdecl _ffexpm1()
+{
+	__asm
+	{
+		// Is x too large for the result to have an exponent at all? Then 0x00740130 ends the
+		// work.
+		fld st(0)
+		fabs
+		fld tbyte ptr [g_0088f52e]
+		fcompp
+		fstsw word ptr [ebp - 0xa0]
+		wait
+		test byte ptr [ebp - 0x9f], 0x41
+		_emit 0x75		// jne to 0x00740130
+		_emit 0x95
+		// Split x into the nearest whole number and the rest. dl keeps the status of the whole
+		// number (zero or not).
+		fld st(0)
+		frndint
+		ftst
+		fstsw word ptr [ebp - 0xa0]
+		wait
+		mov dl, byte ptr [ebp - 0x9f]
+		fxch st(1)
+		fsub st(0), st(1)
+		// Keep the status of the rest (its sign) for the caller, then drop that sign.
+		ftst
+		fstsw word ptr [ebp - 0xa0]
+		fabs
+		// 2 to the power of the rest, less 1.
+		f2xm1
+		ret
+	oddOrEven:
+		// A small routine of its own: is st(0) whole? eax = 0 no, 1 odd, 2 even.
+		fld st(0)
+		frndint
+		fcomp st(1)
+		fstsw ax
+		sahf
+		jne notWhole
+		// Half of it whole too: even.
+		fld st(0)
+		fmul qword ptr [g_0088f542]
+		fld st(0)
+		frndint
+		fcompp
+		fstsw ax
+		sahf
+		je isEven
+		mov eax, 1
+	known:
+		ret
+	notWhole:
+		mov eax, 0
+		jmp known
+	isEven:
+		mov eax, 2
+		jmp known
+	specialPower:
+		// Another: x to the power y with an infinity among them. Save the whole state of the
+		// floating-point unit, let the C function at 0x00740227 decide by cases, and restore
+		// the state. If it found no answer, mark the result as an error.
+		push esi
+		sub esp, 0x74
+		mov esi, esp
+		push esi
+		sub esp, 8
+		fstp qword ptr [esp]
+		sub esp, 8
+		fstp qword ptr [esp]
+		fsave [esi + 8]
+		call fn_00740227
+		add esp, 0x14
+		frstor [esi + 8]
+		fld qword ptr [esi]
+		add esp, 0x74
+		pop esi
+		test eax, eax
+		je done
+		jmp _rttosnpopde
+	done:
+		ret
+	}
+}
+
 // MATCH-ONLY: the volatile accesses keep the original's stores and loads of each double. exponent is
 // also reached as ( &base )[1], the next argument on the stack: under one name for both, the compiler
 // joins a store and the load after it into one fst.
@@ -250,6 +698,394 @@ int fn_007405f5( wchar_t ch, unsigned short mask )
 	else if ( !fn_00749bdd( 1, &ch, 1, &flags, 0, 0 ) )
 		return 0;
 	return flags & mask;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Three short beginnings, for the arc sine, the arc cosine and the arc tangent. Each
+//   arranges two numbers and the signs and goes on inside _fFATN2, which computes the angle.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is x; cl is not 0 if x is negative.
+// Out: st(0) is the angle.
+// Changes: cl, ch and the flags.
+// Uses: x86, x87.
+// Replace with: nothing. Nothing in this game reaches it: the library's code came with it.
+// Layout: jumps by a short distance into _fFATN2 (to 0x0074067b), which stands straight after
+//   it.
+// Evidence: no name: the library's object 87triga.obj has no symbol for it.
+// Unclaimed (STARFLEETOP 0x00740650): the function list cuts this function in pieces
+// (0x00740650, 0x00740659 and 0x00740662), so the harness cannot compare it whole. The bytes
+// are the original's 28.
+extern "C" __declspec(naked)
+void __cdecl fn_00740650()
+{
+	__asm
+	{
+		// The arc sine: the angle whose tangent is |x| divided by the square root of (1 - x *
+		// x). It takes the sign of x.
+		call _fFATN2 + 0x20
+		xchg ch, cl
+		_emit 0xeb		// jmp to 0x0074067b
+		_emit 0x22
+		// The arc cosine: the same with the two numbers exchanged, and pi minus the result for
+		// a negative x.
+		call _fFATN2 + 0x20
+		fxch st(1)
+		_emit 0xeb		// jmp to 0x0074067b
+		_emit 0x19
+		// The arc tangent: the tangent is |x| divided by 1, and the result takes the sign of
+		// x.
+		fabs
+		fld1
+		mov ch, cl
+		xor cl, cl
+		_emit 0xeb		// jmp to 0x0074067b
+		_emit 0x0f
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the angle of the point (x, y) seen from the origin.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp; st(0) is x and st(1) is y; cl is not 0 if x is negative, ch if y
+//   is.
+// Out: st(0) is the angle, in radians.
+// Changes: ch and the flags; the kind of the result is "check its size".
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (atan2).
+// Layout: the code at 0x00740650 jumps into it by a short distance.
+// Evidence: the compiler library's own symbol, __fFATN2: the code of 87triga.obj in
+//   LIBCMT.LIB is the code here.
+// Unclaimed (STARFLEETOP 0x0074066c): the function list cuts this function in pieces
+// (0x0074066c and 0x0074068c), so the harness cannot compare it whole. The bytes are the
+// original's 80.
+extern "C" __declspec(naked)
+void __cdecl _fFATN2()
+{
+	__asm
+	{
+		mov byte ptr [ebp - 0x90], 0xfe
+		// Drop the signs of both; cl and ch have them.
+		fabs
+		fxch st(1)
+		fabs
+		fxch st(1)
+		// The angle whose tangent is y / x.
+		fpatan
+		// x negative: pi minus the angle.
+		or cl, cl
+		je setSign
+		fldpi
+		fsubrp st(1), st(0)
+	setSign:
+		// y negative: change the sign.
+		or ch, ch
+		je done
+		fchs
+	done:
+		ret
+	sideOfTriangle:
+		// A small routine of its own, for the arc sine and arc cosine: the square root of (1 -
+		// |x|) * (1 + |x|), with |x| under it. ch = 0.
+		fabs
+		fld st(0)
+		fld st(0)
+		fld1
+		fsubrp st(1), st(0)
+		fxch st(1)
+		fld1
+		faddp st(1), st(0)
+		fmulp st(1), st(0)
+		ftst
+		fstsw word ptr [ebp - 0xa0]
+		wait
+		test byte ptr [ebp - 0x9f], 1
+		jne invalid
+		xor ch, ch
+		fsqrt
+		ret
+	invalid:
+		// x is outside -1 to 1: leave that function for good, the result is "not a number".
+		pop eax
+		jmp _rtindfpop
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives half of pi as the result of the mathematical function at work.
+// In: st(0) is a number no longer needed.
+// Out: st(0) is half of pi.
+// Changes: nothing else.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (atan2).
+// Evidence: the compiler library's own symbol, __rtpiby2: the code of 87triga.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007406bc
+void __cdecl _rtpiby2()
+{
+	__asm
+	{
+		fstp st(0)
+		fld tbyte ptr [_piby2]
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives the angle of the point (x, y) when y is zero (or x an infinity): zero or pi.
+// In: st(0) is x and st(1) is y; cl is not 0 if x is negative, ch if y is.
+// Out: st(0) is the angle, in radians.
+// Changes: the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (atan2).
+// Evidence: the compiler library's own symbol, _rtforatn20: the code of 87triga.obj in
+//   LIBCMT.LIB is the code here.
+// Unclaimed (STARFLEETOP 0x007406c5): the function list cuts this function in pieces
+// (0x007406c5 and 0x007406db), so the harness cannot compare it whole. The bytes are the
+// original's 29.
+extern "C" __declspec(naked)
+void __cdecl _rtforatn20()
+{
+	__asm
+	{
+		fstp st(0)
+		// x positive: the angle is zero.
+		or cl, cl
+		je zero
+		// x negative: it is pi, with the sign of y.
+		fstp st(0)
+		fldpi
+		or ch, ch
+		je done
+		fchs
+	done:
+		ret
+	zero:
+		jmp _rtzeronpop
+	invalid:
+		// A separate ending, reached only through the tables: "not a number".
+		fstp st(0)
+		jmp _rtindfnpop
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives the angle of the point (x, y) when x is zero (or y an infinity): half of pi,
+//   with the sign of y.
+// In: st(0) is x and st(1) is y; ch is not 0 if y is negative.
+// Out: st(0) is the angle, in radians.
+// Changes: cl and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (atan2).
+// Evidence: the compiler library's own symbol, _rtforatnby0: the code of 87triga.obj in
+//   LIBCMT.LIB is the code here.
+// Unclaimed (STARFLEETOP 0x007406e2): the function list has no row for it. With a row of 16
+// bytes it is exact.
+extern "C" __declspec(naked)
+void __cdecl _rtforatnby0()
+{
+	__asm
+	{
+		fstp st(0)
+		// The sign of y is the one to use.
+		mov cl, ch
+		jmp half
+	half:
+		call _rtpiby2
+		jmp _rtchsifneg
+	}
+}
+
+extern "C" void _fload();				// 0x0074092e, loads a double on the x87 stack
+extern "C" void _trandisp2();			// 0x0073df07, the search in the table
+extern "C" int __fastflag;			// 0x00c7fea4, not 0: skip the checks of results
+// 0x00747512, the report of an error
+extern "C" void __cdecl _87except(int function, void* record, unsigned short* settings);
+extern double g_007bc040;				// the largest double
+extern double g_007bc048;				// the smallest double with full precision
+extern double g_007bc050;				// -1536.0
+extern double g_007bc058;				// 1536.0
+extern double g_007bc060;				// infinity
+extern double g_007bc068;				// 0.0
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Runs a mathematical function of two arguments given as a table: loads the arguments,
+//   goes to the routine the table names for their kinds, checks the result and reports an
+//   error if there is one.
+// In: edx is the table of the function; the return address and the function's two doubles are
+//   on the stack, as the function got them.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (atan2).
+// Evidence: the compiler library's own symbol, __ctrandisp2: the code of 87cdisp.obj in
+//   LIBCMT.LIB is the code here.
+// Note: _ctrandisp1 and the two _cintrindisp routines use its second half, from 0x007407c3 or
+//   0x007407ca.
+// Unclaimed (STARFLEETOP 0x0074077b): the function list cuts this function in pieces
+// (0x0074077b, 0x007407c3 and 0x007407ca), so the harness cannot compare it whole. The bytes
+// are the original's 384.
+extern "C" __declspec(naked)
+void __cdecl _ctrandisp2()
+{
+	__asm
+	{
+		// A frame of 720 bytes. ebx is kept, for the C convention.
+		push ebp
+		mov ebp, esp
+		add esp, 0xfffffd30
+		push ebx
+		// Load both arguments on the x87 stack.
+		push dword ptr [ebp + 0xc]
+		push dword ptr [ebp + 8]
+		call _fload
+		add esp, 8
+		push dword ptr [ebp + 0x14]
+		push dword ptr [ebp + 0x10]
+		call _fload
+		add esp, 8
+		// Keep the program's floating-point settings.
+		fstcw word ptr [ebp - 0xa4]
+		// Say that there are two arguments and that the result starts as "right".
+		or byte ptr [ebp - 0x2c8], 2
+		mov byte ptr [ebp - 0x8f], 1
+		// Look up the kinds of the two arguments in the table and run the routine it names;
+		// the result is left in st(0).
+		call _trandisp2
+		// Check it, and return.
+		call withArguments
+		pop ebx
+		leave
+		ret
+	withArguments:
+		// The check, a routine of its own. This entry says that the arguments are on the
+		// stack.
+		and byte ptr [ebp - 0x2c8], 0xfe
+	checkResult:
+		// Fast mathematics: no check.
+		cmp dword ptr [__fastflag], 0
+		jne done
+		// By the kind of the result: 0 look for lost precision, 0xfe or 0xff look at its size,
+		// anything else is an error.
+		fst qword ptr [ebp - 0x2d0]
+		mov al, byte ptr [ebp - 0x90]
+		or al, al
+		je lostPrecision
+		cmp al, 0xff
+		je checkSize
+		cmp al, 0xfe
+		je checkSize
+		or al, al
+		je done
+		movsx eax, al
+		mov dword ptr [ebp - 0x8e], eax
+		jmp report
+	lostPrecision:
+		// Error 8, lost precision, if the program cares about it.
+		mov ax, word ptr [ebp - 0xa4]
+		_emit 0x66		// and ax, 0x20
+		_emit 0x83
+		_emit 0xe0
+		_emit 0x20
+		jne done
+		fstsw ax
+		_emit 0x66		// and ax, 0x20
+		_emit 0x83
+		_emit 0xe0
+		_emit 0x20
+		je done
+		mov dword ptr [ebp - 0x8e], 8
+		jmp report
+	done:
+		// Restore the program's floating-point settings.
+		fldcw word ptr [ebp - 0xa4]
+		wait
+		ret
+	checkSize:
+		// The exponent bits of the result as a double: all clear too small, all set too large.
+		mov ax, word ptr [ebp - 0x2ca]
+		and ax, 0x7ff0
+		or ax, ax
+		je tooSmall
+		cmp ax, 0x7ff0
+		je tooLarge
+		jmp lostPrecision
+	tooSmall:
+		// Error 4. Give the result with its exponent raised by 1,536; if it is too small even
+		// then, zero.
+		mov dword ptr [ebp - 0x8e], 4
+		fld qword ptr [g_007bc058]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bc048]
+		fstsw ax
+		sahf
+		jae report
+		fmul qword ptr [g_007bc068]
+		jmp report
+	tooLarge:
+		// Error 3. Give the result with its exponent lowered by 1,536; if it is too large even
+		// then, infinity.
+		mov dword ptr [ebp - 0x8e], 3
+		fld qword ptr [g_007bc050]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bc040]
+		fstsw ax
+		sahf
+		jbe report
+		fmul qword ptr [g_007bc060]
+	report:
+		// Fill in the error record: the name of the function, then the arguments, one or two
+		// as the table says.
+		push esi
+		push edi
+		mov ebx, dword ptr [ebp - 0x94]
+		inc ebx
+		mov dword ptr [ebp - 0x8a], ebx
+		test byte ptr [ebp - 0x2c8], 1
+		jne argumentsKnown
+		cld
+		lea esi, [ebp + 8]
+		lea edi, [ebp - 0x86]
+		movsd
+		movsd
+		cmp byte ptr [ebx + 0xc], 1
+		je argumentsKnown
+		lea esi, [ebp + 0x10]
+		lea edi, [ebp - 0x7e]
+		movsd
+		movsd
+	argumentsKnown:
+		// The result; then let the library handle the error (it may change the result), with
+		// the number of the function from the table.
+		fstp qword ptr [ebp - 0x76]
+		lea eax, [ebp - 0x8e]
+		lea ebx, [ebp - 0xa4]
+		push ebx
+		push eax
+		mov ebx, dword ptr [ebp - 0x94]
+		mov al, byte ptr [ebx + 0xe]
+		movsx eax, al
+		push eax
+		call _87except
+		add esp, 0xc
+		pop edi
+		pop esi
+		fld qword ptr [ebp - 0x76]
+		jmp done
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0074096a
