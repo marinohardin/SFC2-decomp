@@ -79,8 +79,9 @@ void fn_00428430_use( std::vector< unsigned char >* bytes, const unsigned char* 
 
 
 
-
-
+// HYPOTHESIS: a global matrix, built with the default mode; its name is not known.
+// FUNCTION: STARFLEETOP 0x004285cb
+tMatrix g_008f52d0;
 
 // FUNCTION: STARFLEETOP 0x004285dd
 fn_004285dd_Holder::fn_004285dd_Holder()
