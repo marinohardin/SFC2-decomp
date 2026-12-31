@@ -23,6 +23,50 @@ namespace std
 	};
 }
 
+// The tree's specializations; its header names the pair specialized above.
+#include "unsorted/fn_007133b0_tree.h"
+
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+// FUNCTION: STARFLEETOP 0x00707230
+template<> fn_007133b0_tree::_Nodeptr fn_007133b0_tree::_Buynode( _Nodeptr _Parg, char _Carg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof ( _Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_Isnil( _S ) = false;
+	return ( _S );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the member above out of line; not a function of
+// the original.
+class fn_emit_00707230 : public fn_007133b0_tree
+{
+public:
+	void	emit( _Nodeptr parent, char color );
+};
+#pragma inline_depth( 0 )
+void fn_emit_00707230::emit( _Nodeptr parent, char color )
+{
+	_Buynode( parent, color );
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00707250
+template<> void fn_007133b0_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
 template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}

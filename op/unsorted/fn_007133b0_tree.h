@@ -20,6 +20,10 @@ typedef std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Imp fn_007133b0_
 template<> void fn_007133b0_tree::iterator::_Inc();
 template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P );
 template<> void fn_007133b0_tree::_Erase( _Nodeptr _X );
+template<> fn_007133b0_tree::const_iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv ) const;
+template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatabase::tID& _Kv );
+template<> fn_007133b0_tree::_Nodeptr fn_007133b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );
+template<> void fn_007133b0_tree::iterator::_Dec();
 
 // The database's index of objects by allocator, by the SDK library's names for 0x007061d0,
 // 0x007064b0 (its single-element erase) and 0x00706890 (its subtree erase).

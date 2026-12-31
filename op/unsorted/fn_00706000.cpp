@@ -37,6 +37,34 @@
 
 
 
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+// FUNCTION: STARFLEETOP 0x00706010
+template<> inline nDatabase::tDatabase::tLockInfo& std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator*() const
+{
+	size_type block = _Idx / _Blocksize;
+	size_type index = _Idx - block * _Blocksize;
+	if ( _Cont->_Mapsize <= block )
+	{
+		block -= _Cont->_Mapsize;
+	}
+	return _Cont->_Map[block][index];
+}
+
+// FUNCTION: STARFLEETOP 0x00706040
+template<> inline bool std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator==( const std::deque<nDatabase::tDatabase::tLockInfo>::iterator& _X ) const
+{
+	return ( _Cont == _X._Cont && _Idx == _X._Idx );
+}
+
+// MATCH-ONLY: makes VC6 emit the two copies above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00706010( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it )
+{
+	*it;
+	it == it;
+}
+#pragma inline_depth()
+
 // The library's copy constructor of that tree's value, the vector of database objects.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00706070
@@ -79,6 +107,20 @@ template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iter
 
 // MATCH-ONLY: makes VC6 emit the range erase above out of line.
 template class std::_Tree<long, std::pair<const long, std::vector<nDatabase::tDatabaseObject*> >, std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Kfn, std::less<long>, std::allocator<std::vector<nDatabase::tDatabaseObject*> > >;
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00706280
+template<> inline std::pair<const long, std::vector<nDatabase::tDatabaseObject*> >::pair( const long& _V1, const std::vector<nDatabase::tDatabaseObject*>& _V2 )
+	: first(_V1), second(_V2)
+{}
+
+// MATCH-ONLY: makes VC6 emit the constructor above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00706280( const long& id, const std::vector<nDatabase::tDatabaseObject*>& v )
+{
+	std::pair<const long, std::vector<nDatabase::tDatabaseObject*> > value( id, v );
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00706490
@@ -396,6 +438,48 @@ template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P )
 	_Freenode( _Y );
 	--_Size;
 	return ( _P );
+}
+
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+// FUNCTION: STARFLEETOP 0x00706ed0
+template<> fn_007133b0_tree::const_iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv ) const
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_Y = _X, _X = _Left( _X );
+	return ( const_iterator( _Y ) );
+}
+
+// MATCH-ONLY: makes VC6 emit the search above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00706ed0( const fn_007133b0_tree& tree, const nDatabase::tID& id )
+{
+	tree.lower_bound( id );
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00706f20
+template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatabase::tID& _Kv )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _U = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Kv, _Key( _X ) ) )
+			_U = _X, _X = _Left( _X );
+		else
+			_X = _Right( _X );
+	_X = _Root();
+	_Nodeptr _L = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_L = _X, _X = _Left( _X );
+	return ( _Pairii( iterator( _L ), iterator( _U ) ) );
 }
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
