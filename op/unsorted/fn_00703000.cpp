@@ -6,7 +6,35 @@
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
+#include <vector>
+
 extern "C" int atexit(void (*func)(void));
+
+// The library's vector::_Ufill for bytes.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as the
+// library's template is, so that a linker takes it beside the copies other units emit.
+// FUNCTION: STARFLEETOP 0x00703750
+template<> inline void std::vector< unsigned char >::_Ufill( unsigned char* _F, size_type _N, const unsigned char& _X )
+{
+	for ( ; 0 < _N; --_N, ++_F )
+		std::_Construct( _F, _X );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+class fn_00703750_use : public std::vector< unsigned char >
+{
+public:
+	void use( unsigned char* first, const unsigned char& value )
+	{
+		void (fn_00703750_use::*fill)( unsigned char*, size_type, const unsigned char& ) = &fn_00703750_use::_Ufill;
+		(this->*fill)( first, 1, value );
+	}
+};
+
+void fn_00703750_emit( fn_00703750_use* v, const unsigned char& value )
+{
+	v->use( v->begin(), value );
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007037e0 is not defined in a unit yet.
 void fn_007037e0();

@@ -241,42 +241,42 @@ void fn_00571a58_owner::fn_0057253a(fn_00571a58_inner* pos, unsigned int m, int 
 	}
 }
 
-// HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005728e6 copies the value.
-struct fn_005727a2_key
-{
-	int m_0x00;
-};
+// The tree and its node are declared in unsorted/fn_005727a2_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_005727a2_map.h"
 
-struct fn_005727a2_node
-{
-	fn_005727a2_node* m_0x00;
-	fn_005727a2_node* m_0x04;
-	fn_005727a2_node* m_0x08;
-	fn_005727a2_key m_0x0c;
-	char m_0x10[0x10];
-	bool m_0x20;
-	bool m_0x21;
-};
 
-struct fn_005727a2_iterator
-{
-	fn_005727a2_iterator() {}
-	fn_005727a2_iterator(fn_005727a2_node* p) : m_0x00(p) {}
-	fn_005727a2_node* m_0x00;
-};
 
-class fn_005727a2_map
-{
-public:
-	fn_005727a2_iterator fn_005727a2(fn_005727a2_node* x, fn_005727a2_node* y, fn_005727a2_key* value);
-	char m_0x00[4];
-	fn_005727a2_node* m_0x04;
-	fn_005727a2_node* m_0x08;
-	bool m_0x0c;
-	int m_0x10;
-	void fn_00556fd0(fn_005727a2_node* x);
-	void fn_00558526(fn_005727a2_node* x);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_005728e6(fn_005727a2_key* dest, fn_005727a2_key* src);
 
