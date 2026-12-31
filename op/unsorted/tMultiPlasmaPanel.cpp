@@ -143,16 +143,16 @@ void tMultiPlasmaPanel::vfunction8()
 // FUNCTION: STARFLEETOP 0x00495a02
 tBaseWeapon *tMultiPlasmaPanel::vfunction9( int n )
 {
-	tBaseWeapon *pWeapon;
-	do
+	tBaseWeapon *pWeapon = 0;
+	while ( pWeapon == 0 )
 	{
 		pWeapon = tMultiplePanel::vfunction9( n );
-		if ( !pWeapon )
-			break;
+		if ( pWeapon == 0 )
+			return 0;
 		int type = pWeapon->vfunction13();
 		if ( type < 13 || type > 20 )
 			pWeapon = 0;
-	} while ( !pWeapon );
+	}
 	return pWeapon;
 }
 
