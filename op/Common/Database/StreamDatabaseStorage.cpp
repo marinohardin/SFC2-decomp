@@ -3,6 +3,7 @@
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: the constructor calls the string's assign (0x00403b49)
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in unsorted/fn_0042A000.cpp (0x0042a31c)
 #define DATASTORE_OUT_OF_LINE_READ	// MATCH-ONLY: operator>> calls the out-of-line tInput::Read (0x0042a377)
 #define VECTOR_BYTE_FOLDED_CONSTRUCTOR	// MATCH-ONLY: operator>> builds its buffer's vector through 0x006dbb20
@@ -89,6 +90,18 @@ template<> inline std::basic_filebuf< char, std::char_traits< char > >::basic_fi
 
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
+
+// Declared as defined elsewhere, so this unit only calls it (0x00450d17).
+namespace std
+{
+template<> string __cdecl operator+( const string& _L, const char* _R );
+}
+
+namespace nDatabase
+{
+// 0x0088c884, by its name in the SDK library: the storage's file in the database's directory.
+extern const char* DEFAULT_FILENAME;
+}
 
 // The index's iterator increment (0x0070d680), in a header for the unit that claims it.
 #include "unsorted/fn_0070d680_tree.h"
@@ -204,6 +217,28 @@ nDataStore::tOutput& operator<<( nDataStore::tOutput& output, tStreamDatabaseSto
 
 	return output;
 }
+
+// MATCH-ONLY: leaves no code. Its call in the constructor takes the share of VC6's inline budget that
+// keeps _Tidy (0x005da20a) a call for field_08 while the two temporaries' destructors expand it, as in
+// the original; what used that budget there is not recovered.
+inline int fn_0070b1b0_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6];
+}
+
+// FUNCTION: STARFLEETOP 0x0070b1b0
+tStreamDatabaseStorage::tStreamDatabaseStorage( const std::string& name ) :
+	field_04( true ),
+	field_18( 0 )
+{
+	field_08 = name + "\\" + DEFAULT_FILENAME;
+
+	ReadObjectsFromFile();
+	fn_0070b1b0_budget( (const int*)this );
+}
+
+// The destructor of the storage's index is the compiler's own.
+// FUNCTION: STARFLEETOP 0x0070b300 ??1?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@std@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0070b2e0
 // FUNCTION: STARFLEETOP 0x0070b3f0
