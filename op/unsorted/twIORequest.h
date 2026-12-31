@@ -61,7 +61,11 @@ public:
 	// of its own: twIORequestQueueManager's destructor builds a name this way and its unwind table
 	// tracks the string and the whole name as two states.
 	twQueueName( const tString &name ) { f_00 = name; }
+#ifdef TWQUEUENAME_INLINE_COPY	// MATCH-ONLY: std::_Construct (STARFLEETOP 0x00637750) expands it.
+	twQueueName( const twQueueName &other ) { f_00 = other.f_00; }
+#else
 	twQueueName( const twQueueName &other );
+#endif
 	~twQueueName() {}
 
 	tString	f_00;

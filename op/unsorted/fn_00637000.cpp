@@ -34,6 +34,37 @@ template<> tCountMap<tDir,twDir,std::less<tDir> > &tValueCountMap<tDir,twDir,std
 	return fMaps[key.fCookie & 0xff];
 }
 
+// HYPOTHESIS: the position's last word is the pair it stands on.
+// FUNCTION: STARFLEETOP 0x00637590
+template<> tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair &tValueCountMap<tVolume,twVolume,std::less<tVolume> >::iterator::operator*()
+{
+	if ( f_00 != 0 && f_04 < 0x100 )
+	{
+		if ( f_08 != 0 )
+			return *(tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair *)f_08;
+		throw "Access to uninitialized iterator";
+	}
+	throw "Dereference of uninitialized or invalid iterator";
+}
+
+// FUNCTION: STARFLEETOP 0x006376b0
+template<> iTruth tValueCountMap<tVolume,twVolume,std::less<tVolume> >::iterator::operator==( const iterator &other )
+{
+	return f_00 == other.f_00 && f_04 == other.f_04 && f_08 == other.f_08;
+}
+
+// FUNCTION: STARFLEETOP 0x006376e0
+template<> tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::less<tPath> >::find( tPath &key )
+{
+	iterator	it( fHead );
+
+	// MATCH-ONLY: the step is written out, as the original expands operator++ here.
+	for ( ; it.fNode != 0; it.fNode = it.fNode->fNext )
+		if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
+			break;
+	return it;
+}
+
 // MATCH-ONLY: with inline expansion off, makes this unit emit the _Buynode above. Not a function of
 // the original.
 struct fn_006373b0_use : public std::map<tString, int, less_ss>::_Imp { void use(); };

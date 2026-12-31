@@ -7,6 +7,7 @@
 #include <mmsystem.h>
 
 #include "unsorted/tScrollBar.h"	// fn_00672870
+#include "Tiger/tstring.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -260,6 +261,24 @@ namespace std
 void _Construct( tCoopThread **_P, tCoopThread *const& _V )
 {
 	new ((void *)_P) tCoopThread*( _V );
+}
+}
+
+// HYPOTHESIS: the value node of a map keyed by tString with a four-byte mapped value, likely that
+// of the map of connectors. A stand-in class, as std::pair<const tString, int>'s _Construct already
+// names the copy at 0x0067c4d0.
+struct fn_00672800_value
+{
+	tString	first;
+	int		second;
+};
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00672800
+template<> void _Construct( fn_00672800_value* _P, const fn_00672800_value& _V )
+{
+	new ( (void*)_P ) fn_00672800_value( _V );
 }
 }
 
