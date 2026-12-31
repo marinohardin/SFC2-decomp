@@ -752,3 +752,23 @@ address	base symbol	new symbol
 0x00735f96	?fn_00735f96@@YAHPAXPAUtCatchGuard_00735f42@@00@Z	?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z
 # The _Erase of the map from IDs to database objects: that map's range erase, 0x007063e0, expands it once and calls it for the right subtree at 0x00706411.
 0x00706fa0	?fn_00706fa0@fn_00706fa0_Tree@@QAEXPAUfn_00706fa0_Node@@@Z	?_Erase@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@PAVtDatabaseObject@2@@std@@U_Kfn@?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@PAVtDatabaseObject@nDatabase@@@4@@std@@IAEXPAU_Node@12@@Z
+# A constructor of the repair record: the start-up code at 0x0056887a makes the 35 records at 0x00c38500 with it, the ones 0x00568f29 applies.
+0x0056867c	??0fn_0056867c_owner@@QAE@HH_N@Z	??0fn_005686b8_owner@@QAE@HHD@Z
+# The repair record's other constructor: the start-up code at 0x0056887a calls it for records of the same array.
+0x00568699	??0fn_00568699_owner@@QAE@_NH0@Z	??0fn_005686b8_owner@@QAE@_NHD@Z
+# Every call (0x006997c0, 0x00699ba0, 0x0069a4c0) pushes the window and takes 4 bytes off the stack.
+0x00699770	?fn_00699770@@YAXXZ	?fn_00699770@@YAXPAUHWND__@@@Z
+# Its one call (0x00699f88) pushes lParam, wParam and the message and takes 12 bytes off the stack.
+0x0069a1f0	?fn_0069a1f0@@YAHPAUHWND__@@I@Z	?fn_0069a1f0@@YAHIIJ@Z
+# The deleting destructor in the vftable that RTTI names WONAPI::SocketThread, 0x006d1f80, calls it; the compiler's own destructor gives the same bytes.
+0x006d16d0	??1fn_006d16d0_thread@@UAE@XZ	??1SocketThread@WONAPI@@UAE@XZ
+# The library's form for a tree's iterators takes the iterator category as a fourth argument, and the call at 0x006d191f pushes one.
+0x006d4160	?_Distance@std@@YAXViterator@?$_Tree@Vfn_006d4160_elem@@V1@U_Kfn@?$set@Vfn_006d4160_elem@@U?$less@Vfn_006d4160_elem@@@std@@V?$allocator@Vfn_006d4160_elem@@@3@@std@@U?$less@Vfn_006d4160_elem@@@4@V?$allocator@Vfn_006d4160_elem@@@4@@1@0AAI@Z	?_Distance@std@@YAXViterator@?$_Tree@Vfn_006d4160_elem@@V1@U_Kfn@?$set@Vfn_006d4160_elem@@U?$less@Vfn_006d4160_elem@@@std@@V?$allocator@Vfn_006d4160_elem@@@3@@std@@U?$less@Vfn_006d4160_elem@@@4@V?$allocator@Vfn_006d4160_elem@@@4@@1@0AAIUbidirectional_iterator_tag@1@@Z
+# It stores the vftable 0x007b9ec8, whose first slot is the deleting destructor of WONAPI::TimeoutOp (RTTI).
+0x006e0950	??0fn_006e0700_elem@@QAE@PAVfn_006e0520_owner@@@Z	??0TimeoutOp@WONAPI@@QAE@PAVfn_006e0520_owner@@@Z
+# The destructor of tStats' map of shared memory by name, 0x00712da0, expands this once and calls it for the right subtree.
+0x00713370	?dc_EraseSubtree@fn_00713370_Tree@@QAEXPAUfn_00713370_Node@@@Z	?_Erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVtSharedMemoryInfo@tStats@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVtSharedMemoryInfo@tStats@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVtSharedMemoryInfo@tStats@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVtSharedMemoryInfo@tStats@@@2@@std@@IAEXPAU_Node@12@@Z
+# The library's form for a tree's iterators takes the iterator category as a fourth argument, and the call in 0x00727890 pushes one.
+0x0072d3b0	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAI@Z	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAIUbidirectional_iterator_tag@1@@Z
+# The SDK library's mInit of this class has the same code; the three public initializers call it.
+0x006b4090	?fn_006b4090@tDDSurfMgr@@QAE_NHHHHH_N0HPAUHWND__@@H@Z	?mInit@tDDSurfMgr@@IAEEIIIIIEEIPAX0@Z

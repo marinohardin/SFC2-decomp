@@ -73,9 +73,9 @@ void fn_006996e0()
 	}
 }
 
-// Takes back what 0x006996e0 did.
+// Takes back what 0x006996e0 did. The window is not used.
 // FUNCTION: STARFLEETOP 0x00699770
-void fn_00699770()
+void fn_00699770( HWND window )
 {
 	BOOL old;
 
@@ -210,12 +210,12 @@ int fn_006997c0( HINSTANCE instance, char *commandLine, int show )
 			}
 
 			fn_00699b30();
-			( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+			fn_00699770( (HWND)g_00c69d08 );
 			return 0;
 		}
 		catch ( ... )
 		{
-			( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+			fn_00699770( (HWND)g_00c69d08 );
 			throw;
 		}
 	}
@@ -253,7 +253,7 @@ extern int g_00c69fe0;	// HYPOTHESIS: set while the application itself changes t
 
 int fn_0069a170();
 void fn_0069a190();
-int fn_0069a1f0( HWND window, WPARAM wParam );
+int fn_0069a1f0( UINT message, WPARAM wParam, LPARAM lParam );
 int fn_0069a230( unsigned int key );
 int fn_0069a440( unsigned int key );
 
@@ -410,7 +410,7 @@ LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM l
 			break;
 
 		case WM_COMMAND:
-			if ( ( (int (*)( UINT, WPARAM, LPARAM ))fn_0069a1f0 )( message, wParam, lParam ) )
+			if ( fn_0069a1f0( message, wParam, lParam ) )
 				return 0;
 			break;
 
@@ -431,7 +431,7 @@ LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM l
 			break;
 
 		case WM_DESTROY:
-			( (void (*)( HWND ))fn_00699770 )( window );
+			fn_00699770( window );
 			PostQuitMessage( 0 );
 			return 0;
 

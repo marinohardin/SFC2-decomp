@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
+#include <map>
 #include <string>
 #include <utility>
 #include "unsorted/tStats.h"
@@ -13,33 +15,25 @@
 
 
 
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-struct fn_00713370_Node
-{
-    fn_00713370_Node* left;
-    fn_00713370_Node* parent;
-    fn_00713370_Node* right;
-    std::pair<const std::string, tStats::tSharedMemoryInfo*> value;
-};
+typedef std::map<std::string, tStats::tSharedMemoryInfo*>::_Imp fn_00713370_tree;
 
-class fn_00713370_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_00713370_Node* field_8;
-    void dc_EraseSubtree(fn_00713370_Node* node);
-};
-
+// The library's _Erase of the tree of tStats' shared memory by name.
 // FUNCTION: STARFLEETOP 0x00713370
-void fn_00713370_Tree::dc_EraseSubtree(fn_00713370_Node* node)
+template<> void fn_00713370_tree::_Erase( _Nodeptr _X )
 {
-    for (fn_00713370_Node* y = node; y != field_8; node = y) {
-        dc_EraseSubtree(y->right);
-        y = y->left;
-        node->value.~pair();
-        operator delete(node);
-    }
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the function above.
+void fn_emit_00713370( std::map<std::string, tStats::tSharedMemoryInfo*>& infos )
+{
+	infos.erase( infos.begin(), infos.end() );
 }
 
 // HYPOTHESIS: a class with a virtual destructor, itself folded with the pair's above; only its
@@ -71,7 +65,6 @@ void fn_00713440()
 	atexit( fn_004bd431 );
 }
 
-#include "Common/AutoPtr.h"
 #include "unsorted/tSwitchThreadState.h"
 
 class fn_007134c0_Object;

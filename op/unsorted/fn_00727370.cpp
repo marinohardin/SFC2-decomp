@@ -387,7 +387,7 @@ void fn_00727a40_owner::fn_007276a0( int32u arg )
 // The shared copy the erase by key calls, claimed in unsorted/fn_0072D000.cpp.
 namespace std
 {
-template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N );
+template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N, bidirectional_iterator_tag );
 }
 
 // MATCH-ONLY: the library's equal_range and erase by key, which the original expanded. The bounds
@@ -395,11 +395,8 @@ template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_e
 class fn_00727890_tree : public fn_00613c70_tree
 {
 public:
-	// The original pushes a fourth argument for _Distance, the iterators' category, which the claimed
-	// declaration of 0x0072d3b0 does not have.
 	typedef std::set<fn_0072d3b0_elem>::iterator iSharedIterator;
-	typedef void (*iSharedDistance)( iSharedIterator, iSharedIterator, unsigned int& );
-	typedef void (*iTaggedDistance)( iSharedIterator, iSharedIterator, unsigned int&, std::bidirectional_iterator_tag );
+	typedef void (*iSharedDistance)( iSharedIterator, iSharedIterator, unsigned int&, std::bidirectional_iterator_tag );
 
 	size_type eraseKey( const int32u& _X )
 	{
@@ -408,7 +405,7 @@ public:
 		_Pairii _P = _Pairii( (this->*lower)( (const key_type&)_X ), (this->*upper)( (const key_type&)_X ) );
 		size_type _N = 0;
 		iSharedDistance distance = &std::_Distance;
-		( (iTaggedDistance)distance )( (iSharedIterator&)_P.first, (iSharedIterator&)_P.second, _N, std::bidirectional_iterator_tag() );
+		distance( (iSharedIterator&)_P.first, (iSharedIterator&)_P.second, _N, std::bidirectional_iterator_tag() );
 		( (fn_0072aa40_tree*)this )->fn_0072aa40( (fn_0072aa40_tree::iterator&)_P.first, (fn_0072aa40_tree::iterator&)_P.second );
 		return _N;
 	}

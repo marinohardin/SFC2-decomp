@@ -6,6 +6,9 @@
 class fn_005686b8_owner
 {
 public:
+	fn_005686b8_owner( int offset, int param_2, char param_3 );	// 0x0056867c
+	fn_005686b8_owner( bool param_1, int param_2, char param_3 );	// 0x00568699
+
 	int fKind;
 	int m_04;
 	char m_08;

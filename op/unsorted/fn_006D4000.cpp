@@ -123,7 +123,7 @@ void fn_006d4130(unsigned long *_P, const unsigned long& _V)
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x006d4160
-template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_elem>::iterator _L, unsigned int& _N )
+template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_elem>::iterator _L, unsigned int& _N, bidirectional_iterator_tag )
 {
 	for ( ; _F != _L; ++_F )
 		++_N;

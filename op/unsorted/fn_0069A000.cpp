@@ -57,9 +57,9 @@ void fn_0069a190()
 	EndPaint( (HWND)g_00c69d08, &paint );
 }
 
-// Hands a menu or accelerator command to the application. The first argument is not used.
+// Hands a menu or accelerator command to the application. The first and last arguments are not used.
 // FUNCTION: STARFLEETOP 0x0069a1f0
-int fn_0069a1f0( HWND window, WPARAM wParam )
+int fn_0069a1f0( UINT message, WPARAM wParam, LPARAM lParam )
 {
 	if ( !g_00c69fd0 )
 	{
@@ -165,7 +165,7 @@ extern DWORD g_00c69fe8;	// the window's style
 
 bool fn_0040135f();
 void fn_006996e0();
-void fn_00699770();
+void fn_00699770( HWND window );
 void fn_00699b30();
 LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM lParam );
 int fn_006997c0( HINSTANCE instance, char *commandLine, int show );
@@ -268,12 +268,12 @@ int fn_0069a4c0( HINSTANCE instance, char *commandLine, int show )
 		}
 
 		fn_00699b30();
-		( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+		fn_00699770( (HWND)g_00c69d08 );
 		return 0;
 	}
 	catch ( ... )
 	{
-		( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+		fn_00699770( (HWND)g_00c69d08 );
 		( (fn_0069a170_Object *)fn_0040c28c() )->vfunction4();
 		fn_00699b30();
 		return 1;
