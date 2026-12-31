@@ -43,3 +43,9 @@ template<> void fn_0048605e_tree::iterator::_Inc()
 
 // MATCH-ONLY: instantiating the tree keeps an out-of-line copy of the members above.
 template class std::_Tree<nDatabase::tID, std::pair<const nDatabase::tID, fn_00486000_value>, std::map<nDatabase::tID, fn_00486000_value>::_Kfn, std::less<nDatabase::tID>, std::allocator<fn_00486000_value> >;
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x009157e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048611a
+tMatrix g_009157e8;

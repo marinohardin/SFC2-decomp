@@ -22,6 +22,23 @@
 #include "unsorted/c_00447bbb.h"
 #include "unsorted/c_004280f1.h"
 #include "unsorted/tShip.h"
+#include "Tiger/tvectormath.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004848d9
+void fn_004848d9()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00915740; its name is not known.
+// FUNCTION: STARFLEETOP 0x004848ea
+tMatrix g_00915740;
 
 // HYPOTHESIS: declared free, as the symbol table has it; 0x00485137 loads the state into ecx
 // before the call, so the original's is a member.
