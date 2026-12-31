@@ -196,6 +196,40 @@ template struct std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorag
 
 typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070ce80_vector;
 
+// MATCH-ONLY: the vector's _Destroy by the name the symbol table knows the folded copy (0x006dfe40)
+// under, for the insert below.
+class tCoopThread;
+template<> void std::vector<tCoopThread*>::_Destroy( iterator _F, iterator _L );
+
+class fn_0070cc80_vector : public std::vector<tCoopThread*>
+{
+public:
+	void destroyRange( iterator _F, iterator _L ) { _Destroy( _F, _L ); }
+};
+
+template<> __forceinline void fn_0070ce80_vector::_Destroy( iterator _F, iterator _L )
+{
+	( (fn_0070cc80_vector*)this )->destroyRange( (tCoopThread**)_F, (tCoopThread**)_L );
+}
+
+template<> inline fn_0070ce80_vector::size_type fn_0070ce80_vector::size() const;	// 0x0070ce80, below
+
+// FUNCTION: STARFLEETOP 0x0070cc80
+template<> inline fn_0070ce80_vector::iterator fn_0070ce80_vector::insert( iterator _P, const nDatabase::tStreamDatabaseStorage::tBlock& _X )
+{
+	size_type _O = _P - begin();
+	insert( _P, 1, _X );
+	return ( begin() + _O );
+}
+
+// MATCH-ONLY: taking the address makes this unit emit the inline member.
+typedef fn_0070ce80_vector::iterator ( fn_0070ce80_vector::*fn_0070cc80_member )( fn_0070ce80_vector::iterator, const nDatabase::tStreamDatabaseStorage::tBlock& );
+
+fn_0070cc80_member fn_emit_0070cc80()
+{
+	return &fn_0070ce80_vector::insert;
+}
+
 // FUNCTION: STARFLEETOP 0x0070ce80
 template<> inline fn_0070ce80_vector::size_type fn_0070ce80_vector::size() const
 {
@@ -209,3 +243,22 @@ fn_0070ce80_member fn_emit_0070ce80()
 {
 	return &fn_0070ce80_vector::size;
 }
+
+// FUNCTION: STARFLEETOP 0x0070ceb0
+template<> inline std::streambuf::streambuf()
+{
+	_Init();
+}
+
+// MATCH-ONLY: a derived class, for the protected constructor, makes this unit emit it.
+class fn_0070ceb0_streambuf : public std::streambuf
+{
+public:
+	fn_0070ceb0_streambuf();
+};
+
+#pragma inline_depth( 0 )
+fn_0070ceb0_streambuf::fn_0070ceb0_streambuf()
+{
+}
+#pragma inline_depth()
