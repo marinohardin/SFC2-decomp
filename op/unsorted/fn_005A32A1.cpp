@@ -10,6 +10,11 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005a32a1_Object.h"
 #include "unsorted/fn_005c799e_Object.h"
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005a3295 _$E21
+fn_004bd431_Object g_005a3295_object;
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();
