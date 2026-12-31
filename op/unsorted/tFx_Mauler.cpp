@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+
 #include "unsorted/tFx_Mauler.h"
 #include "unsorted/tFx_ESGLance.h"
 #include "unsorted/tApp3dBase.h"
@@ -12,8 +14,16 @@ extern char g_00946294;
 extern long g_00946248;	// HYPOTHESIS: the beam's texture handle
 
 float fn_004baeb1(float x);
+void fn_004bd431();	// the empty exit destructor
 
 static const float kFloatToInt = 12582912.0f;	// 0x007aa6a8
+
+// HYPOTHESIS: the atexit registration of a global whose initializer (not listed) jumps here.
+// FUNCTION: STARFLEETOP 0x004fcc10
+void fn_004fcc10()
+{
+	atexit(fn_004bd431);
+}
 
 // FUNCTION: STARFLEETOP 0x004fcc33
 tFx_Mauler::tFx_Mauler()

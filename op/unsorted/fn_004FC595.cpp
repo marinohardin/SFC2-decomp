@@ -5,10 +5,34 @@
 #include "unsorted/fn_008cc620_object.h"
 
 float fn_004fc632();
+void fn_004bd431();	// the empty exit destructor
+
+extern const float g_007aa638;
+extern const float g_0079686c;
+extern const float g_007aa640;
 
 extern float g_0092f61c;
 extern const float g_007aa63c;
 extern const float g_007aa644;
+
+// HYPOTHESIS: the atexit registration of a global whose initializer (not listed) jumps here.
+// FUNCTION: STARFLEETOP 0x004fc546
+void fn_004fc546()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix; its name is not known.
+// FUNCTION: STARFLEETOP 0x004fc557
+tMatrix g_009461e0;
+
+// HYPOTHESIS: the name of this global is not known.
+// FUNCTION: STARFLEETOP 0x004fc56e
+float g_009461dc = g_007aa638 * g_0079686c;
+
+// HYPOTHESIS: the type; tFx_IonStorm scales a point's time left with it.
+// FUNCTION: STARFLEETOP 0x004fc586
+float g_009461d8 = 1.0f / g_007aa640;
 
 // HYPOTHESIS: a member function of an unidentified class that returns its object; written as __fastcall on its eight floats.
 // FUNCTION: STARFLEETOP 0x004fc595
