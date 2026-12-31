@@ -14,8 +14,15 @@ namespace WONAPI { class ServerOp : public WONAPI::AsyncOpWithTracker
 	public:
 		virtual ~ServerOp();
 #endif
+#ifdef WONAPI_SERVEROP_CONSTRUCTOR_DECLARED	// MATCH-ONLY: for the unit of WONAPI::PeerAuthOp's constructor
+	public:
+		ServerOp();	// 0x006de820
+
+	protected:
+#else
 
 	private:
+#endif
 		SmartPtr< fn_0046de63_Object > field_80;
 		SmartPtr< fn_0046de63_Object > field_84;
 	};

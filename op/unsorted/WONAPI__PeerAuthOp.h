@@ -7,19 +7,40 @@
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006de910_owner.h"
 
-// Name from the exe's RTTI.HYPOTHESIS: the parameters' types and the members, from 0x006ded20,
+// MATCH-ONLY: unsorted/fn_006DA000.cpp sets the switch to see the real base and the members, which
+// the constructor builds; the other unit only calls it.
+#ifdef WONAPI_PEERAUTHOP_MEMBERS
+#define WONAPI_SERVEROP_DTOR_DECLARED
+#define WONAPI_SERVEROP_CONSTRUCTOR_DECLARED
+#include "unsorted/WONAPI__ServerOp.h"
+#include "unsorted/fn_006d9a90_object.h"
+#define WONAPI_PEERAUTHOP_BASE WONAPI::ServerOp
+#else
+#define WONAPI_PEERAUTHOP_BASE WONAPI::AsyncOp
+#endif
+
+// Name from the exe's RTTI. HYPOTHESIS: the parameters' types and the members, from 0x006ded20,
 // which allocates 0x2238 bytes. No destructor is declared: the original's code for it is not known.
-namespace WONAPI { class PeerAuthOp : public WONAPI::AsyncOp
+namespace WONAPI { class PeerAuthOp : public WONAPI_PEERAUTHOP_BASE
 	{
 	public:
 		PeerAuthOp( const fn_006cf290_object& address, fn_006d5300_store* store, int param_3,
 			fn_006d0110_owner* socket, bool param_5 );	// 0x006da830
 
+#ifdef WONAPI_PEERAUTHOP_MEMBERS
+		int field_88;	// the kind of the session
+		char field_8c[ 0x9c - 0x8c ];
+		fn_006cf290_object field_9c;
+		int field_b0;
+		fn_006d9a90_ref field_b4;	// HYPOTHESIS: the owner of the certificates
+		fn_006d9a90_object field_b8;
+#else
 		char field_3c[ 0xb0 - 0x3c ];
 		int field_b0;
 		char field_b4[ 0x2230 - 0xb4 ];
 		fn_0046de63_Object* field_2230;
 		char field_2234[ 0x04 ];
+#endif
 	};
 }
 

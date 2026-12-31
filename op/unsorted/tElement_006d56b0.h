@@ -33,7 +33,7 @@ public:
 	WONAPI::BigInteger field_138;
 	WONAPI::BigInteger field_158;
 	WONAPI::BigInteger field_178;
-	char m_198[ 0x1c0 - 0x198 ];	// the size of the global at 0x00c7ed90, which 0x006d56b0 destroys
+	char m_198[ 0x1a8 - 0x198 ];	// the size by the list nodes of 0x1b0 bytes that 0x006d9870 allocates
 };
 
 #endif	// tElement_006d56b0_h

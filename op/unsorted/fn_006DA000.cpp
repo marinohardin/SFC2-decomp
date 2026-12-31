@@ -260,6 +260,33 @@ inline fn_006d9a90_ref::~fn_006d9a90_ref()
 		static_cast< fn_0046de63_Object* >( m00 )->fn_0046de63();
 }
 
+#define WONAPI_PEERAUTHOP_MEMBERS
+#include "unsorted/WONAPI__PeerAuthOp.h"
+
+// HYPOTHESIS: the assignment of a counted object to one of the base's pointers, as
+// fn_006da560_assign above.
+inline void fn_006da830_assign( WONAPI::SmartPtr< fn_0046de63_Object >& pointer, void* object )
+{
+	fn_006d9a90_ref& ref = reinterpret_cast< fn_006d9a90_ref& >( pointer );
+	if( ref.m00 != object )
+	{
+		if( ref.m00 )
+			static_cast< fn_0046de63_Object* >( ref.m00 )->fn_0046de63();
+		ref.m00 = object ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 ), object ) : 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006da830
+WONAPI::PeerAuthOp::PeerAuthOp( const fn_006cf290_object& address, fn_006d5300_store* store, int param_3,
+	fn_006d0110_owner* socket, bool param_5 ) :
+	field_9c( address )
+{
+	fn_006da830_assign( field_84, store );
+	field_88 = param_3;
+	fn_006da830_assign( field_80, socket );
+	field_b8.field_2171 = param_5;
+}
+
 // The members' destructors only: both references, both keyed objects and the owner.
 // FUNCTION: STARFLEETOP 0x006da980
 fn_006d9a90_object::~fn_006d9a90_object()

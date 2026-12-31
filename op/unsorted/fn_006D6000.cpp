@@ -244,15 +244,15 @@ bool WONAPI::AuthCertificateBase::fn_006d6890( long first, long second, long thi
 	return false;
 }
 
-// Name from the exe's RTTI. HYPOTHESIS: the members between the counted pointer and the list are
-// not known; its destructor is the compiler's own.
-namespace WONAPI { class AuthPubKeyBlock : public fn_006d68c0_base
-	{
-	public:
-		char field_c[ 0x1c - 0xc ];
-		std::list< tElement_006d56b0 > field_1c;
-	};
-}
+#include "unsorted/WONAPI__AuthPubKeyBlock.h"
+// The class that stood here is in the header above; the blank lines keep this unit's line numbers.
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI. HYPOTHESIS: the members' types; its destructor is the compiler's own.
 namespace WONAPI { class AuthPeerData : public WONAPI::RefCount

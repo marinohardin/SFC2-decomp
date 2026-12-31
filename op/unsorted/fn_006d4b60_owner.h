@@ -147,6 +147,8 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		int fn_006d89e0();
 		int fn_006d9740( fn_006e19b0_object& reader );
 		int fn_006d8b90();
+		int fn_006d8bc0( fn_006e19b0_object& reader );
+		int fn_006d9870();
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
 #ifndef WONAPI_GETCERTOP_MEMBERS
 		int result() const { return m30; }
