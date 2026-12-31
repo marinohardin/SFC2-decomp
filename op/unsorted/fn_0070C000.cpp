@@ -8,6 +8,7 @@
 
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_0070d680_tree.h"	// the iterator's increment, which operator++ below expands
 
 // HYPOTHESIS: the global's name is not known.
 extern bool g_00c7fc9e;
@@ -69,6 +70,25 @@ fn_0070c8e0_member fn_emit_0070c8e0()
 	return &std::ostream::seekp;
 }
 
+typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> fn_0070c920_map;
+
+// MATCH-ONLY: the library's member, written out so that the claim has a line of its own; inline, so
+// that other units may emit their own copy.
+// FUNCTION: STARFLEETOP 0x0070c920
+template<> inline nDatabase::tStreamDatabaseStorage::tBlock& fn_0070c920_map::operator[]( const nDatabase::tID& _Kv )
+{
+	iterator _P = insert( value_type( _Kv, nDatabase::tStreamDatabaseStorage::tBlock() ) ).first;
+	return ( ( *_P ).second );
+}
+
+// MATCH-ONLY: taking the address makes this unit emit the inline member.
+typedef nDatabase::tStreamDatabaseStorage::tBlock& ( fn_0070c920_map::*fn_0070c920_member )( const nDatabase::tID& );
+
+fn_0070c920_member fn_emit_0070c920()
+{
+	return &fn_0070c920_map::operator[];
+}
+
 typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::_Imp fn_0070ca00_tree;
 typedef std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> fn_0070ca00_value;
 
@@ -88,22 +108,6 @@ fn_0070ca00_member fn_emit_0070ca00()
 
 // MATCH-ONLY: the library's members below are written out as specializations so that each claim
 // has a line of its own; inline, so that other units may emit their own copies.
-
-// MATCH-ONLY: the library's increment, repeated here because VC6 does not expand the template's
-// member into a specialization written after it.
-template<> inline void fn_0070ca00_tree::iterator::_Inc()
-{
-	if ( !_Isnil( _Right( _Ptr ) ) )
-		_Ptr = _Min( _Right( _Ptr ) );
-	else
-	{
-		_Nodeptr _P;
-		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
-			_Ptr = _P;
-		if ( _Right( _Ptr ) != _P )
-			_Ptr = _P;
-	}
-}
 
 // FUNCTION: STARFLEETOP 0x0070ca10
 template<> inline fn_0070ca00_tree::iterator fn_0070ca00_tree::iterator::operator++( int )
@@ -133,6 +137,52 @@ typedef std::streampos ( std::streambuf::*fn_0070ca80_member )( std::streambuf::
 fn_0070ca80_member fn_emit_0070ca80()
 {
 	return &std::streambuf::pubseekoff;
+}
+
+// MATCH-ONLY: declared only: the two members below call the copies in unsorted/fn_0070D000.cpp
+// (0x0070dcd0 and 0x0070d5e0).
+template<> void fn_0070ca00_tree::iterator::_Dec();
+template<> void fn_0070ca00_tree::_Erase( _Nodeptr _X );
+
+// FUNCTION: STARFLEETOP 0x0070caa0
+template<> inline fn_0070c920_map::_Pairib fn_0070c920_map::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
+// MATCH-ONLY: taking the address makes this unit emit the inline member.
+typedef fn_0070c920_map::_Pairib ( fn_0070c920_map::*fn_0070caa0_member )( const fn_0070c920_map::value_type& );
+
+fn_0070caa0_member fn_emit_0070caa0()
+{
+	return &fn_0070c920_map::insert;
+}
+
+// FUNCTION: STARFLEETOP 0x0070cb90
+template<> inline fn_0070ca00_tree::iterator fn_0070ca00_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// MATCH-ONLY: taking the address makes this unit emit the inline member.
+typedef fn_0070ca00_tree::iterator ( fn_0070ca00_tree::*fn_0070cb90_member )( fn_0070ca00_tree::iterator, fn_0070ca00_tree::iterator );
+
+fn_0070cb90_member fn_emit_0070cb90()
+{
+	return &fn_0070ca00_tree::erase;
 }
 
 // FUNCTION: STARFLEETOP 0x0070cc40
