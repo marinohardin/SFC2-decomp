@@ -283,6 +283,22 @@ void tEntityControlShip::fn_004177c8(int param_1, int param_2, int param_3, int 
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0042190c
+void fn_0042190c()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix of unknown name; its initializer is tMatrix's default constructor.
+// FUNCTION: STARFLEETOP 0x0042191d
+tMatrix g_008e0ff0;
+
 // FUNCTION: STARFLEETOP 0x0042192f
 tEntityControlShip::tEntityControlShip(tEntity *entity)
     : tEntityControl(entity)
