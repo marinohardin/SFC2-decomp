@@ -53,6 +53,21 @@ extern float g_0092f618;
 extern float g_0090bedc;
 float fn_004baeb1(float x);
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00503e1e
+void fn_00503e1e()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: an identity matrix (the name tFx_Probe uses).
+// FUNCTION: STARFLEETOP 0x00503e2f
+tMatrix gMatrix_00967488;
+
 // FUNCTION: STARFLEETOP 0x00503e41
 tProbeCell::tProbeCell(const float* a, const float* b)
 {
