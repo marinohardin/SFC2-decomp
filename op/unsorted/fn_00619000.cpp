@@ -8,6 +8,7 @@
 #include <exception>
 #include <vector>
 
+#define CryptoPP_Integer_DESTRUCTOR	// MATCH-ONLY: for 0x00619470
 #include "unsorted/fn_00612b50_vector.h"
 #include "unsorted/fn_00618f70_owner.h"
 
@@ -22,6 +23,12 @@ template<> inline void std::allocator< fn_00619a00_owner >::construct( pointer _
 
 // The library's fill insert for a port is defined below, at 0x00619750.
 template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, size_type _M, const fn_00619a00_owner& _X );
+
+// The element copy construction 0x00613d40 (the library's _Construct).
+namespace std
+{
+template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V );
+};
 
 // Lists the serial ports that can be opened, COM1 to COM4.
 // FUNCTION: STARFLEETOP 0x00619080
@@ -187,6 +194,47 @@ void fn_00618f70_owner::fn_006191a0( const fn_00619a00_owner* pPort, int baudRat
 	if ( m_24 > 3 )
 		throw fn_00616000_Error( "Too many address elements", fn_00619a20_Context() );
 	m_18 = 0;
+}
+
+// MATCH-ONLY: the library's insert( iterator, size_type, const T& ) for CryptoPP::Integer, written
+// as a specialization so that this unit emits it; its caller is in unsorted/fn_00618940.cpp.
+// FUNCTION: STARFLEETOP 0x00619470
+template<> void std::vector< CryptoPP::Integer >::insert( iterator _P, size_type _M, const CryptoPP::Integer& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; the specialization of 0x00619470 is inline, and this makes VC6 emit it.
+void fn_emit_00619470( std::vector< CryptoPP::Integer >* v, const CryptoPP::Integer& value )
+{
+	void (std::vector< CryptoPP::Integer >::*insert)( CryptoPP::Integer*, unsigned int, const CryptoPP::Integer& ) = &std::vector< CryptoPP::Integer >::insert;
+	(v->*insert)( v->end(), 1, value );
 }
 
 // MATCH-ONLY: the library's insert( iterator, size_type, const T& ) for a port, written as a
