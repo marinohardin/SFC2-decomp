@@ -22,6 +22,7 @@ struct tTexFormat;
 struct tTexSlot;
 struct tTexNode;
 struct IDirect3DTexture2;
+enum eBlendFactor;    // one bit each, 0x1 to 0x400 (0x0069e700); the enumerators' names are not known
 
 // HYPOTHESIS: the Direct3D device at +0x7f64, used through its C interface (explicit this
 // argument, stdcall slots); only the slots 0x0069e490, 0x006a8860 and 0x006ab380 call are named.
@@ -119,6 +120,10 @@ public:
 	virtual unsigned long mGetDstBlendCaps();    // 0x0069e9b0
 	virtual unsigned char mSinglePassMultiTexturing() const;    // 0x0069f260
 	virtual unsigned long mGetTexturingCaps() const;    // 0x0069f270
+
+	// HYPOTHESIS: the slot +0xa4, which tView3D declares as vfunction42(int, int); name and
+	// signature are the SDK's symbol. Declared here so that no known slot moves.
+	virtual unsigned char mBlendFunc(eBlendFactor, eBlendFactor);    // 0x0069e700
 
 	virtual unsigned long mGetSrcBlendCaps();    // +0xa8 0x0069e940
 	// HYPOTHESIS: the SDK's parameter (int) differs from tView3D's at this slot, +0x14c (long).

@@ -256,6 +256,119 @@ unsigned char tD3DViewMgr::mBlendEnable(unsigned char enable)
 	return old;
 }
 
+// MATCH-ONLY: in 0x0069e700 both defaults go to the last return 0; with a return of their own the
+// compiler places a copy of the exit after each switch.
+// FUNCTION: STARFLEETOP 0x0069e700
+unsigned char tD3DViewMgr::mBlendFunc(eBlendFactor srcFactor, eBlendFactor destFactor)
+{
+	int srcBlend, destBlend;
+	switch (srcFactor)
+	{
+	case 0x1:
+		srcBlend = D3DBLEND_ZERO;
+		break;
+	case 0x2:
+		srcBlend = D3DBLEND_ONE;
+		break;
+	case 0x4:
+		srcBlend = D3DBLEND_SRCCOLOR;
+		break;
+	case 0x8:
+		srcBlend = D3DBLEND_INVSRCCOLOR;
+		break;
+	case 0x10:
+		srcBlend = D3DBLEND_DESTCOLOR;
+		break;
+	case 0x20:
+		srcBlend = D3DBLEND_INVDESTCOLOR;
+		break;
+	case 0x40:
+		srcBlend = D3DBLEND_SRCALPHA;
+		break;
+	case 0x80:
+		srcBlend = D3DBLEND_INVSRCALPHA;
+		break;
+	case 0x100:
+		srcBlend = D3DBLEND_DESTALPHA;
+		break;
+	case 0x200:
+		srcBlend = D3DBLEND_INVDESTALPHA;
+		break;
+	case 0x400:
+		srcBlend = D3DBLEND_SRCALPHASAT;
+		break;
+	default:
+		goto fail;
+	}
+	switch (destFactor)
+	{
+	case 0x1:
+		destBlend = D3DBLEND_ZERO;
+		break;
+	case 0x2:
+		destBlend = D3DBLEND_ONE;
+		break;
+	case 0x4:
+		destBlend = D3DBLEND_SRCCOLOR;
+		break;
+	case 0x8:
+		destBlend = D3DBLEND_INVSRCCOLOR;
+		break;
+	case 0x10:
+		destBlend = D3DBLEND_DESTCOLOR;
+		break;
+	case 0x20:
+		destBlend = D3DBLEND_INVDESTCOLOR;
+		break;
+	case 0x40:
+		destBlend = D3DBLEND_SRCALPHA;
+		break;
+	case 0x80:
+		destBlend = D3DBLEND_INVSRCALPHA;
+		break;
+	case 0x100:
+		destBlend = D3DBLEND_DESTALPHA;
+		break;
+	case 0x200:
+		destBlend = D3DBLEND_INVDESTALPHA;
+		break;
+	case 0x400:
+		destBlend = D3DBLEND_SRCALPHASAT;
+		break;
+	default:
+		goto fail;
+	}
+	if (!field_3c28)
+		return 0;
+	if (field_3c2c)
+		return 0;
+	if (field_3c30 <= 0)
+		return 0;
+	if (srcBlend != field_3f4c || destBlend != field_3f50)
+	{
+		tD3DBatch *sub;
+		sub = &field_1f4c;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		if (srcBlend != field_3f4c)
+		{
+			field_3f4c = srcBlend;
+			if (field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_SRCBLEND, srcBlend) != 0)
+				return 0;
+		}
+		if (destBlend != field_3f50)
+		{
+			field_3f50 = destBlend;
+			if (field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_DESTBLEND, destBlend) != 0)
+			{
+fail:
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
 unsigned long fn_0069e950(unsigned long flags);
 
 // FUNCTION: STARFLEETOP 0x0069e940
@@ -297,6 +410,65 @@ unsigned long fn_0069e950(unsigned long flags)
 unsigned long tD3DViewMgr::mGetDstBlendCaps()
 {
 	return fn_0069e950(((D3DDEVICEDESC *)field_3c58)->dpcTriCaps.dwDestBlendCaps);
+}
+
+// FUNCTION: STARFLEETOP 0x0069e9c0
+unsigned char tD3DViewMgr::mAlphaTestEnable(unsigned char enable)
+{
+	unsigned char old = field_3f54;
+	if (!field_3c28 || field_3c2c || field_3c30 <= 0)
+		return old;
+	int func;
+	unsigned long caps = ((D3DDEVICEDESC *)field_3c58)->dpcTriCaps.dwAlphaCmpCaps;
+	if (caps & D3DPCMPCAPS_GREATER)
+		func = D3DCMP_GREATER;
+	else if (caps & D3DPCMPCAPS_GREATEREQUAL)
+		func = D3DCMP_GREATEREQUAL;
+	else
+		return old;
+	if (old != enable)
+	{
+		tD3DBatch *sub = &field_1f4c;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		field_3f54 = enable != 0;
+		if (enable)
+		{
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHATESTENABLE, TRUE);
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHAREF, 8);
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHAFUNC, func);
+		}
+		else
+		{
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHATESTENABLE, FALSE);
+		}
+	}
+	return old;
+}
+
+// FUNCTION: STARFLEETOP 0x0069eaa0
+unsigned char tD3DViewMgr::mClear(int left, int top, int right, int bottom, unsigned char clearColor, unsigned char clearZ)
+{
+	if (!field_3c28)
+		return 0;
+	if (field_3c2c)
+		return 0;
+	if (field_3c30 > 0)
+		return 0;
+	unsigned long flags = (clearColor ? D3DCLEAR_TARGET : 0) | (clearZ ? D3DCLEAR_ZBUFFER : 0);
+	flags &= field_3c3c;
+	if (flags)
+	{
+		int x = (int)field_0x75c;
+		int y = (int)field_0x760;
+		D3DRECT rect;
+		rect.x1 = x + left;
+		rect.y1 = y + top;
+		rect.x2 = x + right;
+		rect.y2 = y + bottom;
+		return field_3c54->GetViewport()->Clear2(1, &rect, flags, field_3c38, 1.0f, 0) == 0;
+	}
+	return 1;
 }
 
 // FUNCTION: STARFLEETOP 0x0069eb90
