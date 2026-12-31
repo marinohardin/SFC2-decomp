@@ -10,6 +10,9 @@
 #include <xutility>
 // MATCH-ONLY: StreamIn calls the library's byte copy (0x006f89c0) instead of expanding it.
 namespace std { byte* copy( const byte* _F, const byte* _L, byte* _X ); }
+#define VECTOR_BYTE_FOLDED_DESTRUCTOR	// MATCH-ONLY: ReadDatabaseInfo destroys its buffer through 0x00571a7a
+#define VECTOR_BYTE_INLINE_RANGE_INSERT	// MATCH-ONLY: StreamOut expands the library's range insert
+#include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: declares reserve only (0x0053bbc7)
 #include "Common/Object.h"
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Exceptions/OutOfBounds.h"
@@ -29,8 +32,6 @@ nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::t
 }
 #include "unsorted/fn_00576edb_vector.h"
 #include <fstream>
-#include <string>
-#include <vector>
 #include "unsorted/fn_00709d90_stream.h"
 // MATCH-ONLY: the stream members that GetVersionInfo calls, declared only: the game's copies are the
 // ones built for size (0x00403e72, 0x004041d0, 0x00404230, 0x004034a5).
@@ -38,7 +39,6 @@ template<> std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf(FILE
 template<> std::filebuf::~filebuf();
 template<> std::filebuf* std::filebuf::open(const char* _S, std::ios_base::openmode _M);
 template<> std::basic_istream<char, std::char_traits<char> >::basic_istream(std::streambuf* _S, bool _Isstd);
-
 // The library's operator>>(istream&, string&), by the name it is claimed under.
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);
 
@@ -357,6 +357,63 @@ void tFileDatabaseMgr::CopyDirectory(const std::string& from, const std::string&
 
         FindClose(find);
     }
+}
+
+} // namespace nDatabase
+
+// The SDK's inline functions of the buffer and its reader, expanded into the function below as in
+// the original.
+inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+{
+	fBuffer.reserve( initSize );
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
+	fInputFlags( fDefaultInputFlags ),
+	fCleanUpBuffer( false ),
+	fGetPos( 0 ),
+	fBuffer( buffer )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", ".\\DataStore\\DataStoreInput.cpp", 43 );
+		failed.ReportException();
+	}
+}
+
+inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewFlags )
+{
+	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
+}
+
+namespace nDatabase
+{
+
+// Reads the information file of a save directory.
+// FUNCTION: STARFLEETOP 0x0070a1b0
+bool tFileDatabaseMgr::ReadDatabaseInfo(const std::string& path, tDatabaseInfo* info)
+{
+    std::string filename = path + "\\" + kDatabaseInfoFileName;
+
+    std::ifstream file(filename.c_str(), std::ios::in | std::ios::binary);
+    if (file.fail())
+    {
+        return false;
+    }
+
+    nDataStore::tBuffer buffer;
+    file >> buffer;
+
+    nDataStore::tInput input(&buffer);
+    input.AddFlags(nDataStore::tInput::kReadVersion | nDataStore::tInput::kReadCRC, true);
+    input >> *info;
+
+    return true;
 }
 
 } // namespace nDatabase
