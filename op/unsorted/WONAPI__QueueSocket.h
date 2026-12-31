@@ -62,6 +62,15 @@ public:
 };
 
 #define WONAPI_QUEUESOCKET_BASE WONAPI::AsyncSocket
+#elif defined( WONAPI_QUEUESOCKET_POLYMORPHIC )
+// MATCH-ONLY: the socket is an AsyncSocket (0x006cea30 ends with that class's destructor); only the
+// units that need the base and the counted members set the switch.
+#include <list>
+#include "unsorted/WONAPI__AsyncSocket.h"
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/tElement_006dbc40.h"
+template<> std::list<tElement_006dbc40>::iterator std::list<tElement_006dbc40>::erase( iterator _F, iterator _L );	// 0x006d2b70
+#define WONAPI_QUEUESOCKET_BASE AsyncSocket
 #else
 #define WONAPI_QUEUESOCKET_BASE fn_0046de63_object
 #endif
@@ -96,6 +105,19 @@ namespace WONAPI { class QueueSocket : public WONAPI_QUEUESOCKET_BASE
 		fn_006cf830_ptr< SocketOp > field_5c_ptr;
 		fn_006cf830_ptr< fn_0046de63_Object > field_60;
 		std::list< tElement_006dbc40 > field_64;
+#elif defined( WONAPI_QUEUESOCKET_POLYMORPHIC )
+		// It declares no destructor: the original's stores no vftable.
+		void fn_006d03e0();	// slot 1, over AsyncSocket's 0x006ce960
+		void fn_006d0500();	// a slot of the vftable
+
+		// HYPOTHESIS: counted pointers; the class each one points at is not told apart here.
+		SmartPtr< fn_0046de63_Object > field_4c;	// the completion an operation without one gets
+		SmartPtr< fn_0046de63_Object > field_50;	// the running operation's own completion
+		SmartPtr< fn_0046de63_Object > field_54;	// the completions 0x006cfaa0 and 0x006cfb50 set
+		SmartPtr< fn_0046de63_Object > field_58;
+		SmartPtr< fn_0046de63_Object > field_5c;	// the receive operation
+		SmartPtr< fn_0046de63_Object > field_60;	// the running operation
+		std::list<tElement_006dbc40> field_64;	// the waiting operations
 #else
 	private:
 		char field_10[ 0x20 - 0x10 ];
@@ -104,7 +126,12 @@ namespace WONAPI { class QueueSocket : public WONAPI_QUEUESOCKET_BASE
 		unsigned int field_20;	// the socket handle: 0x005d837b passes it to getpeername
 
 	private:
-		char field_24[ 0x54 - 0x24 ];
+	public:
+		// HYPOTHESIS: 0x006ce9b0 passes it to the new socket's constructor.
+		long field_24;
+
+	private:
+		char field_28[ 0x54 - 0x28 ];
 
 	public:
 		// HYPOTHESIS: counted pointers to the completion objects that 0x006cfaa0 and 0x006cfb50

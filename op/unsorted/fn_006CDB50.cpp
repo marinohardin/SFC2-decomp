@@ -9,14 +9,37 @@
 #include <list>
 
 #include "unsorted/fn_006cdd20_owner.h"
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see unsorted/tWONMemberCallback.h
+#include "unsorted/WONAPI__AsyncSocket.h"
 
+// FUNCTION: STARFLEETOP 0x006cdb50
+WONAPI::AsyncSocket::AsyncSocket( int type )
+{
+	field_24 = type;
+	field_20 = INVALID_SOCKET;
+	field_3c = 4;
+	field_3d = false;
+}
 
+// MATCH-ONLY: not a function of the original. The constructor makes VC6 emit two destructors of the
+// headers here; a function of this file after them puts the file's name back in the compiler's
+// listing, by which the harness finds 0x006cdbe0.
+void fn_emit_006cdbe0() {}
 
+// FUNCTION: STARFLEETOP 0x006cdbe0
+WONAPI::AsyncSocket* WONAPI::AsyncSocket::fn_006cdbe0()
+{
+	return new WONAPI::AsyncSocket( field_24 );
+}
 
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006cdc40
+// FUNCTION: STARFLEETOP 0x006cdc60
+WONAPI::AsyncSocket::~AsyncSocket()
+{
+	fn_006ce960();
+	for (std::list<tThread*>::iterator it = field_40.begin(); it != field_40.end(); ++it)
+		delete reinterpret_cast<fn_006cdc60_entry*>(*it);
+}
 
 // FUNCTION: STARFLEETOP 0x006cdd20
 void fn_006cdd20_owner::fn_006cdd20(char a1)
@@ -24,15 +47,14 @@ void fn_006cdd20_owner::fn_006cdd20(char a1)
 	m_3c = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006cdd30_owner
-{
-public:
-	char fn_006cdd30();
+#include "unsorted/fn_006cdd30_owner.h"
 
-	char	pad00[0x3c];
-	char	m_3c;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006cdd30
 char fn_006cdd30_owner::fn_006cdd30()

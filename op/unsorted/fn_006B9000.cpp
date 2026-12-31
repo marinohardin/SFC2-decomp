@@ -264,6 +264,25 @@ fn_004021d1_Checksum::fn_004021d1_Checksum()
 	m04 = -1;
 }
 
+// HYPOTHESIS: only these members of the class are known here.
+namespace CryptoPP { class CRC32
+{
+public:
+	virtual unsigned int DigestSize() const;
+	virtual void Update( const unsigned char* input, unsigned int length );
+	virtual void Final( unsigned char* digest );
+
+	unsigned long field_04;	// the checksum so far
+}; }
+
+extern const unsigned long g_007b98a0[];	// the checksum's table
+
+// FUNCTION: STARFLEETOP 0x006b9b10
+unsigned int CryptoPP::CRC32::DigestSize() const
+{
+	return 4;
+}
+
 // HYPOTHESIS: only the destructor (0x006b9b40) and its deleting form are known.
 class fn_006b9b20_object
 {
@@ -328,6 +347,39 @@ struct fn_006b9d00_argument
 
 typedef void (*fn_006b9d00_callback)( fn_006b9c80_object** handle, fn_006b9d00_argument* argument, void* context );
 void fn_006bb790( fn_006b9c80_object** handle, int );
+
+// FUNCTION: STARFLEETOP 0x006b9b50
+void CryptoPP::CRC32::Update( const unsigned char* input, unsigned int length )
+{
+	while ( length-- )
+		field_04 = g_007b98a0[ (unsigned char) field_04 ^ *input++ ] ^ ( field_04 >> 8 );
+}
+
+// FUNCTION: STARFLEETOP 0x006b9b90
+void CryptoPP::CRC32::Final( unsigned char* digest )
+{
+	unsigned long value = ~field_04;
+	for ( int i = 0; i < 4; ++i )
+		digest[ i ] = (unsigned char) ( value >> ( i * 8 ) );
+	field_04 = 0xffffffff;
+}
+
+// HYPOTHESIS: only these virtual functions are known; the name of slot 0 is not.
+namespace CryptoPP { class HashModule
+{
+public:
+	virtual void fn_vfunction0();
+	virtual void Update( const unsigned char* input, unsigned int length );
+	virtual void Final( unsigned char* digest );
+	virtual void CalculateDigest( unsigned char* digest, const unsigned char* input, int length );
+}; }
+
+// FUNCTION: STARFLEETOP 0x006b9bf0
+void CryptoPP::HashModule::CalculateDigest( unsigned char* digest, const unsigned char* input, int length )
+{
+	Update( input, length );
+	Final( digest );
+}
 
 // MATCH-ONLY: stands in for a compiler-generated scalar deleting destructor with the
 // destructor inlined; it stores the same vftable as 0x006b9b40.

@@ -55,6 +55,31 @@ c_tMachine_Field04::~c_tMachine_Field04()
 {
 }
 
+// MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
+// 0x0067ecc0 has it expanded.
+template<> inline void fn_0067ecc0_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+// The library's iterator::operator++( int ) (<xtree>), of the map of states.
+// FUNCTION: STARFLEETOP 0x0067ecc0
+template<> fn_0067ecc0_tree::iterator fn_0067ecc0_tree::iterator::operator++( int )
+{
+	iterator _Tmp = *this;
+	_Inc();
+	return ( _Tmp );
+}
+
 // Takes the asset's description and keeps a copy of its string as a plain character array.
 // FUNCTION: STARFLEETOP 0x0067ed50
 void tMachine::fn_0067ed50( const c_00678500 &desc )

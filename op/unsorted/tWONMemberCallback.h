@@ -14,13 +14,14 @@ namespace WONAPI { class RefCount
 #else
 		RefCount() {}
 #endif
-#ifdef WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: for the unit whose original calls it (0x006d42c0)
 		virtual ~RefCount();
-#else
-		virtual ~RefCount() {}
-#endif
 	};
 }
+
+#ifndef WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: for the unit whose original calls it (0x006d42c0)
+// FUNCTION: STARFLEETOP 0x006d2860
+inline WONAPI::RefCount::~RefCount() {}
+#endif
 
 // HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
 template< class tnObject, class tnArgument >

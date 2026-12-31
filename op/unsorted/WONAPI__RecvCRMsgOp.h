@@ -26,6 +26,9 @@ namespace WONAPI { class RecvCRMsgOp : public WONAPI::SocketOp
 		// HYPOTHESIS: a slot of the vftable; makes a new receive operation over the same socket.
 		RecvCRMsgOp* fn_006cf0e0();
 #endif
+		// HYPOTHESIS: empties the received data and calls slot 4.
+		void fn_006d0cf0();
+		int fn_006d0d30();
 
 	private:
 		WriteBuffer field_54;

@@ -356,14 +356,14 @@ WONAPI::AsyncSocket* WONAPI::QueueSocket::fn_006cf8b0()
 // FUNCTION: STARFLEETOP 0x006cfaa0
 void WONAPI::QueueSocket::fn_006cfaa0( fn_0046de63_object* completion )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	reinterpret_cast<fn_006cee90_ref&>(field_54) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
 // FUNCTION: STARFLEETOP 0x006cfb50
 void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
@@ -420,7 +420,7 @@ static inline long fn_006cfc90_result( WONAPI::AsyncOp* op )
 // FUNCTION: STARFLEETOP 0x006cfc90
 void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	fn_006d0110_owner* self = reinterpret_cast<fn_006d0110_owner*>(this);
 	bool done = op->field_30 == 0;
 	// MATCH-ONLY: 0x006cdf80 returns a bool; the registers here are the original's when it is called as an int.
@@ -477,7 +477,7 @@ void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
 // FUNCTION: STARFLEETOP 0x006cfee0
 void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
 	fn_006cff90();
 }
@@ -505,7 +505,7 @@ public:
 // FUNCTION: STARFLEETOP 0x006cff90
 void WONAPI::QueueSocket::fn_006cff90()
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	if (field_5c == 0 || field_5c->field_30 == 100000)
 		return;
 

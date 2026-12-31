@@ -80,3 +80,23 @@ void fn_00671d80( long arg1, long arg2 )
 		g_00c68b98 = (tObject_00c68b98 *)new fn_00c68b98_map;
 	( *(fn_00671d80_map *)g_00c68b98 )[ (const char *)arg2 ] = (tConnector *)arg1;
 }
+
+// The destructor of a vector of two-byte elements, which the original shares with other vectors.
+// MATCH-ONLY: the library's body, written out so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x00671eb0
+template<>
+inline std::vector<unsigned short>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the destructor above. Not a function
+// of the original.
+#pragma inline_depth( 0 )
+void fn_emit_00671eb0( std::vector<unsigned short> *value )
+{
+	value->~vector();
+}
+#pragma inline_depth()

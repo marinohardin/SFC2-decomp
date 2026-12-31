@@ -7,6 +7,7 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tGenericBitmap.h"
 #include "unsorted/tSlider.h"
+#include "Common/Database/Database.h"
 
 // The class is in unsorted/tSliderThumb.h; empty lines keep the line numbers.
 #include "unsorted/tSliderThumb.h"
@@ -41,6 +42,19 @@ class fn_00401038_Object { public: void fn_00401038( tPoint pt ); };
 
 
 
+
+// The library's std::copy of the lock pointers, one copy of which the original shares.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00687860
+nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
+	nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		*_X = *_F;
+	return _X;
+}
+}
 
 // FUNCTION: STARFLEETOP 0x006878c0
 void tSliderThumb::fn_006878c0( int *x, int *y )

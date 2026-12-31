@@ -6,6 +6,7 @@
 #define THTMLLINE_SHORT_LINK	// MATCH-ONLY: see unsorted/tHTMLLine.h
 #include <new>
 #include <vector>
+#include "unsorted/fn_0068ed80_vector.h"
 #include "unsorted/tHtmlParser.h"
 #include "unsorted/tImageSegment.h"
 #include "unsorted/tTextLine.h"
@@ -14,6 +15,10 @@
 #include "Tiger/tUniFont.h"
 
 bool fn_0068ba20( unsigned long fontID );	// unsorted/fn_0068B000.cpp
+
+class tCoopThread;
+// MATCH-ONLY: defined at the end; declared before the first use.
+template<> inline tCoopThread** std::vector< tCoopThread* >::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
 
 extern char g_00883628;	// HYPOTHESIS: set, a link whose +0x50 is set can be followed too
 
@@ -279,6 +284,15 @@ void fn_0068ed40_Vec::fn_0068ed40()
 	mc = m8 = m4 = 0;
 }
 
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0068ed80
+unsigned int vector< tSmartPtr< tLanguageTag > >::capacity() const
+{
+	return _First == 0 ? 0 : _End - _First;
+}
+}
+
 #include "unsorted/fn_0068edd0_owner.h"
 // The class is in the header; the empty lines keep the line numbers.
 
@@ -288,6 +302,23 @@ void fn_0068ed40_Vec::fn_0068ed40()
 
 
 
+
+// The library's _Ucopy of the vector of the threads' pointers, which the original's vectors of
+// pointers share.
+// FUNCTION: STARFLEETOP 0x0068eda0
+template<> inline tCoopThread** std::vector< tCoopThread* >::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
+{
+	for ( ; _F != _L; ++_P, ++_F )
+		allocator.construct( _P, *_F );
+	return ( _P );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the _Ucopy above. Not a function of
+// the original.
+struct fn_0068eda0_use : public std::vector< tCoopThread* > { void use(); };
+#pragma inline_depth( 0 )
+void fn_0068eda0_use::use() { _Ucopy( 0, 0, 0 ); }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0068edd0
 int * fn_0068edd0_owner::fn_0068edd0()

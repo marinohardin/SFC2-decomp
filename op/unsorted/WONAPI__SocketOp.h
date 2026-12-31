@@ -52,7 +52,11 @@ namespace WONAPI { template< class T > class SmartPtr
 		~SmartPtr()
 		{
 			if( m_value )
+#ifdef FN_0046DE63_CALLED	// MATCH-ONLY: for unsorted/fn_006D2000.cpp: the const one is expanded, the other called
+				reinterpret_cast< const fn_0046de63_Object* >( m_value )->fn_0046de63();
+#else
 				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+#endif
 		}
 #endif
 
@@ -236,6 +240,9 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	{
 	public:
 		SocketOp( long param_1 );	// 0x005d7fc3
+#ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: set by unsorted/fn_006D0000.cpp alone
+		void fn_006d12c0();
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SocketOp( fn_0046de63_Object* socket ) :
 			field_3c( false ),
@@ -482,7 +489,13 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )	// MATCH-ONLY: as in SocketOp
+#ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		long fn_006d0cd0();
+		int fn_006d0880();
+		// HYPOTHESIS: makes another operation with the same length and socket.
+		RecvBytesOp* fn_006d06f0();
+#endif
+#if ( defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED ) ) && !defined( WONAPI_RECVBYTESOP_DTOR_IMPLICIT )	// MATCH-ONLY: as in SocketOp
 		virtual ~RecvBytesOp();	// 0x005d7c9c
 #endif
 #ifdef WONAPI_RECVMSGOP_MEMBERS
@@ -526,6 +539,7 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		// HYPOTHESIS: members of this class: they use the message at +0x9c and the dword after it.
 		// HYPOTHESIS: returns its own reference to a byte block; the class it belongs to.
 		tRef_006e15b0 fn_006ced70();
+		int fn_006d0e80();	// a slot of the vftable
 		int fn_006d0ed0();
 		int fn_006d1030();
 		int fn_006d10f0();

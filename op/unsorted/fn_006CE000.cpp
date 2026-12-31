@@ -10,6 +10,9 @@
 #include "unsorted/fn_006cdde0_owner.h"
 #include "unsorted/fn_006cdf80_owner.h"
 #include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/WONAPI__AsyncSocket.h"
+#define WONAPI_QUEUESOCKET_POLYMORPHIC	// MATCH-ONLY: see WONAPI__QueueSocket.h
+#include "unsorted/WONAPI__BlockingSocket.h"
 
 // HYPOTHESIS: ends a connection: a datagram socket is connected to the null address, and any
 // other one, or one for which that fails, is closed (slot 1).
@@ -30,6 +33,36 @@ void fn_006cdf80_owner::fn_006ce8c0()
 			fn_vfunction1();
 	}
 }
+
+// HYPOTHESIS: closes the socket and forgets the connection.
+// FUNCTION: STARFLEETOP 0x006ce960
+void WONAPI::AsyncSocket::fn_006ce960()
+{
+	if (reinterpret_cast<fn_006cdf80_owner*>(this)->fn_006cdf80())
+		::closesocket(field_20);
+	field_20 = INVALID_SOCKET;
+	field_3d = false;
+}
+
+// FUNCTION: STARFLEETOP 0x006ce990
+WONAPI::BlockingSocket::BlockingSocket( long param_1 ) : WONAPI::QueueSocket( param_1 )
+{
+}
+
+// MATCH-ONLY: not a function of the original, as fn_emit_006cdbe0 in unsorted/fn_006CDB50.cpp: the
+// constructor makes VC6 emit the destructors of the headers here, and a function of this file after
+// them puts the file's name back in the compiler's listing, by which the harness finds 0x006ce9b0.
+void fn_emit_006ce9b0() {}
+
+// FUNCTION: STARFLEETOP 0x006ce9b0
+WONAPI::BlockingSocket* WONAPI::BlockingSocket::fn_006ce9b0()
+{
+	return new WONAPI::BlockingSocket( field_24 );
+}
+
+// FUNCTION: STARFLEETOP 0x006cea10 ??_GBlockingSocket@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006cea30 ??1BlockingSocket@WONAPI@@UAE@XZ
 
 // MATCH-ONLY: an operation seen through slot 0 of its vftable, the deleting destructor. The
 // original calls it with 1 and no test for null, which this compiler adds to a delete here.

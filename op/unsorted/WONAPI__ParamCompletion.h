@@ -58,7 +58,11 @@ namespace WONAPI { template<> class SmartPtr< fn_006dbaf0_Value >
 		~SmartPtr()
 		{
 			if( m_value )
+#ifdef FN_0046DE63_CALLED	// MATCH-ONLY: for unsorted/fn_006D2000.cpp: the const one is expanded, the other called
+				reinterpret_cast< const fn_0046de63_Object* >( m_value )->fn_0046de63();
+#else
 				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+#endif
 		}
 #endif
 
@@ -131,7 +135,7 @@ namespace WONAPI { template< class tnResult > class CompletionBase : public WONA
 #if defined( WONAPI_REFCOUNT_COUNT )	// as below, with the count in RefCount
 		CompletionBase() {}
 #elif defined( WONAPI_COMPLETIONBASE_EXPANDED )	// MATCH-ONLY: for a unit where the original expands it
-		CompletionBase() : m_count( 0 ) {}
+		CompletionBase();	// defined below
 #else
 		CompletionBase();	// 0x006d2ac0
 #endif
@@ -144,6 +148,17 @@ namespace WONAPI { template< class tnResult > class CompletionBase : public WONA
 #endif
 	};
 }
+
+#if defined( WONAPI_COMPLETIONBASE_EXPANDED ) && !defined( WONAPI_REFCOUNT_COUNT )
+// FUNCTION: STARFLEETOP 0x006d2ac0
+template< class tnResult > inline WONAPI::CompletionBase< tnResult >::CompletionBase() : m_count( 0 ) {}
+#endif
+
+#ifdef WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: the unit of 0x006d2ad0 expands the base's destructor
+// MATCH-ONLY: the empty body is what the deleting destructor expands.
+// FUNCTION: STARFLEETOP 0x006d2a80
+template< class tnResult > inline WONAPI::CompletionBase< tnResult >::~CompletionBase() {}
+#endif
 
 namespace WONAPI { template< class tnResult, class tnParam > class ParamCompletion : public WONAPI::CompletionBase< tnResult >
 	{
@@ -170,7 +185,9 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 		{
 		}
 #endif
+#ifndef WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: the destructor of 0x006d2ad0 is the compiler's own
 		virtual ~ParamCompletion();
+#endif
 		virtual void vfunction2( tnResult result );	// 0x006d2870
 
 	private:

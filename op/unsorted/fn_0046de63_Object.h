@@ -26,6 +26,9 @@ public:
 	void fn_0046de63() volatile;
 #elif defined( FN_0046DE63_EXPANDED )	// MATCH-ONLY: const gives the copy such a unit emits a name of its own
 	void fn_0046de63() const;
+#ifdef FN_0046DE63_CALLED	// MATCH-ONLY: set by unsorted/fn_006D2000.cpp alone, which also calls it
+	void fn_0046de63();
+#endif
 #else
 	void fn_0046de63();
 #endif
