@@ -7,8 +7,16 @@
 namespace WONAPI { class RefCount
 	{
 	public:
+#ifdef WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: for the unit of 0x006e03d0, whose constructor zeroes the count
+		// HYPOTHESIS: the count at +4.
+		RefCount() : m_count( 0 ) {}
+		virtual ~RefCount() {}
+
+		long m_count;
+#else
 		RefCount() {}
 		virtual ~RefCount() {}
+#endif
 	};
 }
 

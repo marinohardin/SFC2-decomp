@@ -100,8 +100,14 @@ namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
 		virtual ~ServerRequestOp();
 
+		void fn_006df7d0();
+
 	protected:
-		char field_3c[ 0xd4 - 0x3c ];
+		char field_3c[ 0x80 - 0x3c ];
+		void* field_80;	// HYPOTHESIS: a counted pointer to the socket
+		char field_84[ 0xac - 0x84 ];
+		void* field_ac;	// HYPOTHESIS: a counted pointer
+		char field_b0[ 0xd4 - 0xb0 ];
 		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
 		char field_d8[ 0xdc - 0xd8 ];
 	};

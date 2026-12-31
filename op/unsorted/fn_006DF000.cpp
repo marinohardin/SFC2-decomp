@@ -22,8 +22,8 @@
 
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/WONAPI__BlockingSocket.h"
-
-
+#include "unsorted/fn_006d4b60_owner.h"
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 
 
@@ -184,6 +184,20 @@ int fn_006de910_owner::fn_006df630()
 			return 0x186d4;
 		}
 	}
+}
+
+// HYPOTHESIS: ends the request: tells the socket at +0x80 to close, then drops it and the pointer
+// at +0xac. The classes they point at are those 0x006df130 gives them.
+// FUNCTION: STARFLEETOP 0x006df7d0
+void WONAPI::ServerRequestOp::fn_006df7d0()
+{
+	reinterpret_cast<WONAPI::AsyncOpWithTracker*>(this)->fn_006e1580();
+	fn_006d4b60_ref<fn_006d03e0_object>& socket = reinterpret_cast<fn_006d4b60_ref<fn_006d03e0_object>&>(field_80);
+	if (socket.get()) {
+		socket.get()->vfunction2();
+		socket.clear();
+	}
+	reinterpret_cast<fn_006d4b60_ref<fn_0046de63_Object>&>(field_ac).clear();
 }
 
 // The library's erase and insert (<list>), as 0x006df850 expands them.
