@@ -28,6 +28,44 @@ void fn_006fa320_use( fn_006fa320_pair* p )
 	p->~fn_006fa320_pair();
 }
 
+typedef nDataStore::tStreamable::iObjectIDInfoLookup::_Imp fn_006fa190_tree;
+
+// The library's making of a node (<xtree>), written as a specialization so its body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006fa190
+template<> fn_006fa190_tree::_Nodeptr fn_006fa190_tree::_Buynode( _Nodeptr _Parg, char _Carg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof ( _Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_Isnil( _S ) = false;
+	return ( _S );
+}
+
+// MATCH-ONLY: opens the protected _Buynode to the function below, which is never called and only
+// makes the unit emit it: the library defines it inline.
+struct fn_emit_006fa190_open : public fn_006fa190_tree
+{
+	void fn_emit_006fa190();
+};
+
+#pragma inline_depth(0)
+void fn_emit_006fa190_open::fn_emit_006fa190()
+{
+	_Buynode( 0, _Red );
+}
+#pragma inline_depth()
+
+// The library's copy of a value into raw memory (<xmemory>), written as a specialization so its body
+// sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006fa1b0
+template<> void _Construct( pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* _P, const pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>& _V )
+{
+	new ( (void *)_P ) pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>( _V );
+}
+}
+
 // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
 #pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x006fa320

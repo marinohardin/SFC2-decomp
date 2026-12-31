@@ -6,10 +6,11 @@
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor has its body in the exception's header
+#define XSTRING_FN_005DA180	// MATCH-ONLY: _Grow by its claimed name, for the byte string below
 #include <exception>
 #include <memory>
 #include <string>
-
+#include "unsorted/fn_006eaa30_string.h"
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
 
@@ -18,7 +19,6 @@
 #include "unsorted/fn_006eaa00_object.h"
 #include "unsorted/g_00c7f388_Owner.h"
 #include "unsorted/g_00c7f368_Owner.h"
-
 
 
 
@@ -317,3 +317,52 @@ WONAPI::BigInteger g_00c7f388_Owner::g_00c7f388 = 0;
 // FUNCTION: STARFLEETOP 0x006ece90
 // FUNCTION: STARFLEETOP 0x006ece80
 WONAPI::BigInteger g_00c7f368_Owner::g_00c7f368 = 1;
+
+// FUNCTION: STARFLEETOP 0x006ecec0
+WONAPI::BigInteger::BigInteger()
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+}
+
+// The copy below is written on the number's other view.
+void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
+
+// FUNCTION: STARFLEETOP 0x006ecee0
+WONAPI::BigInteger::BigInteger( const BigInteger& other )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	fn_006eacf0( (fn_006eaa00_object*)this, (const fn_006eaa00_object*)&other );
+}
+
+// FUNCTION: STARFLEETOP 0x006ecf10
+WONAPI::BigInteger::BigInteger( int value )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	field_1c = value < 0;
+	if (field_1c)
+		field_14[0] = -value;
+	else
+		field_14[0] = value;
+	field_1a = 1;
+	if (value == 0)
+		field_1a = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006ecf60
+WONAPI::BigInteger::BigInteger( const fn_006eaa30_string& bytes )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	((fn_006eaa00_object*)this)->fn_006eaf60( bytes );
+}
+
+class fn_006f1d30_object;
+fn_006eaa30_string fn_006eaa30( int bits, fn_006f1d30_object* source );
+
+// HYPOTHESIS: the source of the bytes is one class under two names; the cast gives 0x006eaa30 the
+// one it is claimed with.
+// FUNCTION: STARFLEETOP 0x006ecf80
+WONAPI::BigInteger::BigInteger( int bits, fn_006f1ae0_object& source )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	((fn_006eaa00_object*)this)->fn_006eaf60( fn_006eaa30( bits, (fn_006f1d30_object*)&source ) );
+}

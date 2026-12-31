@@ -5,7 +5,23 @@
 #define WONAPI__ServerRequestOp_h 1
 
 #include "unsorted/fn_0046de63_Object.h"
-#ifdef WONAPI_SERVERREQUESTOP_MEMBERS	// MATCH-ONLY: for the unit that defines the constructor
+#ifdef WONAPI_GETDIROP_MEMBERS	// MATCH-ONLY: for the unit of 0x006e8fb0 (GetDirOp's destructor), which expands this one's
+#define WONAPI_SERVEROP_DTOR_DECLARED
+#include <list>
+#include "unsorted/WONAPI__ServerOp.h"
+#include "unsorted/fn_005d6a66_value.h"
+#include "unsorted/tElement_006dbc40.h"
+typedef WONAPI::ServerOp fn_006dea40_base;
+#define SERVERREQUESTOP_RESULT field_30
+// HYPOTHESIS: a counted pointer that is released through 0x005d6a66.
+class fn_006e8fb0_ref
+{
+public:
+	~fn_006e8fb0_ref() { m_00.fn_005d6a66(); }
+
+	fn_005d6a66_value m_00;
+};
+#elif defined( WONAPI_SERVERREQUESTOP_MEMBERS )	// MATCH-ONLY: for the unit that defines the constructor
 #include <list>
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/WONAPI__ServerOp.h"
@@ -57,7 +73,7 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 	{
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
-#if defined( WONAPI_GETCERTOP_MEMBERS ) || defined( WONAPI_SERVERREQUESTOP_EXPANDED )
+#if defined( WONAPI_GETCERTOP_MEMBERS ) || defined( WONAPI_SERVERREQUESTOP_EXPANDED ) || defined( WONAPI_GETDIROP_MEMBERS )
 		virtual ~ServerRequestOp() {}
 #else
 		virtual ~ServerRequestOp();
@@ -73,7 +89,16 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 #endif
 
 	protected:
-#ifdef WONAPI_SERVERREQUESTOP_MEMBERS
+#ifdef WONAPI_GETDIROP_MEMBERS
+		// HYPOTHESIS: the types of the members, from the calls that destroy them.
+		std::list< unsigned long > field_9c;	// HYPOTHESIS: the element is one word without a destructor
+		char field_a8[ 0xac - 0xa8 ];
+		tElement_006dbc40 field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		fn_006e8fb0_ref field_d0;
+		SmartPtr< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
+		SmartPtr< fn_0046de63_Object > field_d8;	// HYPOTHESIS: the reply, a byte block
+#elif defined( WONAPI_SERVERREQUESTOP_MEMBERS )
 		// HYPOTHESIS: the members, as fn_006de910_owner has them, whose functions are this class's.
 		std::list< fn_006cf290_object > field_9c;
 		void* field_a8;

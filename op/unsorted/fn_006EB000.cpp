@@ -468,7 +468,9 @@ void fn_006ebad0( fn_006eaa00_object* to, const fn_006eaa00_object* left, const 
 	to->m_1a = fn_006eb5f0( to->m_14, to->m_1a );
 }
 
-// The compiler's own copy constructor, for the throw in 0x006ebad0.
+// The compiler's own deleting destructor and copy constructor, for the throw in 0x006ebad0.
+// FUNCTION: STARFLEETOP 0x006ebc60 ??_GArithmeticException@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x006ebc80 ??0ArithmeticException@WONAPI@@QAE@ABV01@@Z
 
 // Multiplies two signed numbers through 0x006eb380, which needs working room: `buffer`, or its own

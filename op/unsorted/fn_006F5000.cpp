@@ -6,10 +6,71 @@
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/Thread/ThreadPool.h"
+#include "Common/Database/Database.h"
+#include <list>
 #include "unsorted/tGLSurfMgr.h"
 
 extern "C" int atexit(void (*func)(void));
 void fn_004bd431();
+
+// The library's pop_back; the destroy leaves no code, since a queued item has no destructor.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f51a0
+template<> void std::deque<tThreadPool::tWork>::pop_back()
+{
+	if( !empty() )
+	{
+		if( --_Size == 0 )
+		{
+			_Offset = 0;
+		}
+	}
+}
+
+// The library's insert.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f51c0
+template<> std::list<tThread*>::iterator std::list<tThread*>::insert( std::list<tThread*>::iterator _P, tThread* const& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Acc::_Prev( _S ) = _Buynode( _S, _Acc::_Prev( _S ) );
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// MATCH-ONLY: the specialization above is inline, so only this makes the compiler emit it.
+template class std::list<tThread*>;
+
+// MATCH-ONLY: written as a specialization so the deque's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f5220
+template<> void std::deque<nDatabase::tDatabase::tLockInfo>::_Freemap()
+{
+	for( size_type index = _Mapsize; 0 < index; )
+	{
+		_Alval.deallocate( _Map[--index], 4096 / sizeof( nDatabase::tDatabase::tLockInfo ) );
+	}
+	_Alval.deallocate( (nDatabase::tDatabase::tLockInfo*)_Map, _Mapsize );
+	_Mapsize = 0;
+	_Map = 0;
+}
+
+// The library's fill_n.
+// MATCH-ONLY: written as an overload, which VC6 gives the instantiation's symbol, since it cannot
+// specialize the library's template for a pointer.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006f5260
+void fill_n( nDatabase::tDatabase::tLockInfo** _F, unsigned int _N, nDatabase::tDatabase::tLockInfo* const& _X )
+{
+	for( ; 0 < _N; --_N, ++_F )
+	{
+		*_F = _X;
+	}
+}
+}
 
 // The deleting destructor of tCleanupGlobalPointer<tThreadPool>.
 // ~tCleanupGlobalPointer is expanded in it, so no source line leads to it.
