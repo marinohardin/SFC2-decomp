@@ -94,6 +94,43 @@ std::ostream& operator<<( std::ostream& stream, tCallStack& callStack )
 	return stream;
 }
 
+// MATCH-ONLY: the library's string::find, as op/xstring has it, with the step to the next candidate
+// written through a second count; find itself gives the count and the position each other's register.
+inline std::string::size_type fn_emit_00711330( const std::string& line, const char* text,
+	std::string::size_type start, std::string::size_type length )
+{
+	if( length == 0 && start <= line.size() )
+		return start;
+	std::string::size_type count;
+	if( start < line.size() && length <= ( count = line.size() - start ) )
+	{
+		const char* found;
+		const char* position;
+		for( count -= length - 1, position = line.begin() + start;
+			( found = std::char_traits<char>::find( position, count, *text ) ) != 0; )
+		{
+			if( std::char_traits<char>::compare( found, text, length ) == 0 )
+				return found - line.begin();
+			std::string::size_type remaining = count - ( found - position + 1 );
+			position = found + 1;
+			count = remaining;
+		}
+	}
+	return std::string::npos;
+}
+
+// FUNCTION: STARFLEETOP 0x00711330
+bool tCallStack::tCompactStackPred::operator()( const std::string& line )
+{
+	for( int32u i = 0; i < fSkipLinePhraseList.size(); i++ )
+	{
+		if( fn_emit_00711330( line, fSkipLinePhraseList[i].c_str(), 0, fSkipLinePhraseList[i].size() ) != std::string::npos )
+			return true;
+	}
+
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x00711450
 tCallStack::tCallStack( bool recordCurStack )
 	: fCallStackSize( 0 )
