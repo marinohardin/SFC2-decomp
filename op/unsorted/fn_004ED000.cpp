@@ -1,9 +1,25 @@
 #include "unsorted/fn_008cc620_object.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
 extern char g_0092f7b0;
 extern long g_008577b8;
 
 float fn_005050e2( float value );
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004ed369
+void fn_004ed369()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x0092f668; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ed37a
+tMatrix g_0092f668;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
