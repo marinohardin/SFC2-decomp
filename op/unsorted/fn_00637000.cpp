@@ -197,6 +197,30 @@ template<> tValueCountMap<tVolume,twVolume,std::less<tVolume> >::iterator tValue
 	throw "Access to uninitialized or invalid iterator";
 }
 
+// The directories' step to the next pair, as the directory iterators' above.
+// FUNCTION: STARFLEETOP 0x006374a0
+template<> tValueCountMap<tDir,twDir,std::less<tDir> >::iterator tValueCountMap<tDir,twDir,std::less<tDir> >::iterator::operator++( int )
+{
+	if ( f_00 != 0 && f_04 < 0x100 )
+	{
+		iterator	old( *this );
+		tCountMap<tDir,twDir,std::less<tDir> >::iterator	*position = &f_08;
+
+		fn_006370a0_step( *position );
+		if ( position->fNode != 0 )
+			return old;
+		while ( ++f_04 < 0x100 )
+			if ( f_00[f_04].fHead != 0 )
+			{
+				position->fNode = f_00[f_04].fHead;
+				return old;
+			}
+		position->fNode = 0;
+		return old;
+	}
+	throw "Access to uninitialized or invalid iterator";
+}
+
 // FUNCTION: STARFLEETOP 0x00637570
 template<> tCountMap<tDir,twDir,std::less<tDir> > &tValueCountMap<tDir,twDir,std::less<tDir> >::mResolve( tDir &key )
 {
@@ -213,6 +237,30 @@ template<> tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair &tValueCoun
 		throw "Access to uninitialized iterator";
 	}
 	throw "Dereference of uninitialized or invalid iterator";
+}
+
+// The paths' step to the next pair, as the directory iterators' above.
+// FUNCTION: STARFLEETOP 0x006375e0
+template<> tValueCountMap<tPath,twPath,std::less<tPath> >::iterator tValueCountMap<tPath,twPath,std::less<tPath> >::iterator::operator++( int )
+{
+	if ( f_00 != 0 && f_04 < 0x100 )
+	{
+		iterator	old( *this );
+		tCountMap<tPath,twPath,std::less<tPath> >::iterator	*position = &f_08;
+
+		fn_006370a0_step( *position );
+		if ( position->fNode != 0 )
+			return old;
+		while ( ++f_04 < 0x100 )
+			if ( f_00[f_04].fHead != 0 )
+			{
+				position->fNode = f_00[f_04].fHead;
+				return old;
+			}
+		position->fNode = 0;
+		return old;
+	}
+	throw "Access to uninitialized or invalid iterator";
 }
 
 // FUNCTION: STARFLEETOP 0x006376b0
