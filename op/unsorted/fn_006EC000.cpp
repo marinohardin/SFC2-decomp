@@ -6,17 +6,17 @@
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor has its body in the exception's header
+#define XSTRING_FN_005DA180	// MATCH-ONLY: _Grow by its claimed name, for the byte string below
 #include <exception>
 #include <memory>
 #include <string>
-
+#include "unsorted/fn_006eaa30_string.h"
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
 
 #include "unsorted/WONAPI__ArithmeticException.h"
 // The class is in the header above; empty lines keep the line numbers.
 #include "unsorted/fn_006eaa00_object.h"
-
 
 
 
@@ -369,4 +369,16 @@ WONAPI::BigInteger::BigInteger( const fn_006eaa30_string& bytes )
 {
 	((fn_006eaa00_object*)this)->fn_006eac90();
 	((fn_006eaa00_object*)this)->fn_006eaf60( bytes );
+}
+
+class fn_006f1d30_object;
+fn_006eaa30_string fn_006eaa30( int bits, fn_006f1d30_object* source );
+
+// HYPOTHESIS: the source of the bytes is one class under two names; the cast gives 0x006eaa30 the
+// one it is claimed with.
+// FUNCTION: STARFLEETOP 0x006ecf80
+WONAPI::BigInteger::BigInteger( int bits, fn_006f1ae0_object& source )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	((fn_006eaa00_object*)this)->fn_006eaf60( fn_006eaa30( bits, (fn_006f1d30_object*)&source ) );
 }

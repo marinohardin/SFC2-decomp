@@ -27,6 +27,7 @@ namespace WONAPI { class GetDirOp : public WONAPI_GETDIROP_BASE
 	{
 	public:
 		GetDirOp( fn_0046de63_object* servers );	// 0x006e8e20
+		virtual int fn_006e9330();	// slot 4; writes the request
 		// HYPOTHESIS: virtual, from its slot in the vftable; reads the reply's entries.
 		virtual int fn_006e94f0();
 		virtual void fn_006e9190();	// slot 6; empties the two members the reply fills

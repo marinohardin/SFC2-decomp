@@ -523,3 +523,53 @@ WONAPI::GetDirOp::GetDirOp( fn_0046de63_object* servers ) :
 // FUNCTION: STARFLEETOP 0x006e8f90 ??_GGetDirOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x006e8fb0 ??1GetDirOp@WONAPI@@UAE@XZ
+
+// MATCH-ONLY: the library's step of the tree's iterator with its _Min, which 0x006e9330 expands.
+template<> inline void fn_006e8e20_names::iterator::_Inc()
+{
+	if( !_Isnil( _Right( _Ptr ) ) )
+	{
+		_Nodeptr least = _Right( _Ptr );
+		while( !_Isnil( _Left( least ) ) )
+			least = _Left( least );
+		_Ptr = least;
+	}
+	else
+	{
+		_Nodeptr parent;
+		while( _Ptr == _Right( parent = _Parent( _Ptr ) ) )
+			_Ptr = parent;
+		if( _Right( _Ptr ) != parent )
+			_Ptr = parent;
+	}
+}
+
+// Writes the request: the message's header, the flags, the path and the names of the tree, and keeps
+// it for sending. Returns 0x186d6, the status of an operation that is not complete.
+// It is in this file, not in fn_006E9000.cpp, because the original keeps the flags in ecx over the
+// calls of 0x006e8800 and 0x006e8810, which the compiler does only when it has seen their bodies.
+// HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; so are the
+// counted pointer to the request and tRef_006e15b0.
+// FUNCTION: STARFLEETOP 0x006e9330
+int WONAPI::GetDirOp::fn_006e9330()
+{
+	WONAPI::WriteBuffer buffer( reinterpret_cast< fn_006e8e00_object* >( this )->m8c );
+	tObject_006e3240& request = reinterpret_cast< tObject_006e3240& >( buffer );
+	request.FUN_006e33f0( 5 );
+	request.FUN_006e3420( 2 );
+	request.FUN_006e3420( 0x67 );
+
+	unsigned long flags = field_dc;
+	if( !(char)fn_006e8800( flags ) && !(char)fn_006e8810( flags ) )
+		flags |= 0x10;
+	request.FUN_006e3430( flags );
+	request.FUN_006e3420( 0 );
+	request.FUN_006e34c0( field_e0, 2 );
+
+	request.FUN_006e3420( field_f0.size() );
+	for( std::set< std::string >::iterator i = field_f0.begin(); i != field_f0.end(); ++i )
+		request.FUN_006e3480( *i, 1 );
+
+	reinterpret_cast< tRef_006e15b0& >( field_d4 ) = request.FUN_006e3570();
+	return 0x186d6;
+}
