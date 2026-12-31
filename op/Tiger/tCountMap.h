@@ -208,16 +208,15 @@ public:
 	typedef tCountMap<tKeyType,tValueType,tCompare>	tMap;
 
 	// HYPOTHESIS: a position in the maps, 12 bytes cleared by the constructor, as
-	// tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP 0x00621250) builds and copies it. The
-	// class and its operators are named by the exe; the meaning of the members is not recovered.
+	// tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP 0x00621250) builds and copies it: the
+	// maps, the index of one and the pair it stands on, as operator++ (STARFLEETOP 0x006370a0) steps
+	// them. The class and its operators are named by the exe; the members' names are not recovered.
 	class iterator
 	{
 	public:
 		iterator(): f_00( 0 ), f_04( 0 ), f_08( 0 ) {}
 #ifdef TVALUECOUNTMAP_ITERATOR_AT	// MATCH-ONLY: seen by the unit of begin (0x00637010) alone; the SDK's symbols name it.
 		iterator( tCountMap<tKeyType,tValueType,tCompare> *maps, int32u index, tCountMap<tKeyType,tValueType,tCompare>::iterator position );
-		// MATCH-ONLY: begin copies the position member by member into its result.
-		iterator( const iterator &other ) { f_00 = other.f_00; f_04 = other.f_04; f_08 = other.f_08; }
 #endif
 
 		iTruth	operator==( const iterator &other );
@@ -226,9 +225,13 @@ public:
 		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	&operator*();
 		iterator	operator++( int );
 
-		int32u	f_00;
+		tCountMap<tKeyType,tValueType,tCompare>	*f_00;
 		int32u	f_04;
-		int32u	f_08;
+#ifdef TVALUECOUNTMAP_ITERATOR_AT	// MATCH-ONLY: 0x006367b0 is exact only with the bare pointer, as its unit copies the position.
+		tCountMap<tKeyType,tValueType,tCompare>::iterator	f_08;
+#else
+		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	*f_08;
+#endif
 	};
 
 	iterator	begin( void );
