@@ -339,3 +339,34 @@ WONAPI::BigInteger::BigInteger()
 {
 	((fn_006eaa00_object*)this)->fn_006eac90();
 }
+
+// The copy below is written on the number's other view.
+void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
+
+// FUNCTION: STARFLEETOP 0x006ecee0
+WONAPI::BigInteger::BigInteger( const BigInteger& other )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	fn_006eacf0( (fn_006eaa00_object*)this, (const fn_006eaa00_object*)&other );
+}
+
+// FUNCTION: STARFLEETOP 0x006ecf10
+WONAPI::BigInteger::BigInteger( int value )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	field_1c = value < 0;
+	if (field_1c)
+		field_14[0] = -value;
+	else
+		field_14[0] = value;
+	field_1a = 1;
+	if (value == 0)
+		field_1a = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006ecf60
+WONAPI::BigInteger::BigInteger( const fn_006eaa30_string& bytes )
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+	((fn_006eaa00_object*)this)->fn_006eaf60( bytes );
+}

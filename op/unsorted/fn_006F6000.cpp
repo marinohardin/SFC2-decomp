@@ -7,8 +7,23 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/MemberCallback.h"
 #include "Common/FunctionCallback.h"
+#include "Common/Timer/HeartbeatTimer.h"
 
 namespace nSwitch { class tSwitchDirectory; }
+
+// The library's destructor.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f6710
+template<> std::auto_ptr<tHeartbeatTimer::tHeartbeatTimerData>::~auto_ptr()
+{
+	if( _Owns )
+	{
+		delete _Ptr;
+	}
+}
+
+// MATCH-ONLY: the specialization above is inline, so only this makes the compiler emit it.
+template class std::auto_ptr<tHeartbeatTimer::tHeartbeatTimerData>;
 
 template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
