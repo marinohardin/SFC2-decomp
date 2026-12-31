@@ -21242,17 +21242,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737f86	function	fn_00737f86	tSfcMouseMgr	__purecall	claim		vtable
 0x00737f90	function	fn_00737f90					none
 0x00737fa4	function	fn_00737fa4		_sin	add		none
-0x00737fad	function	fn_00737fad					none
 0x00738040	function	__ftol		__ftol	callers		fid
 0x00738070	function	fn_00738070					none
 0x00738084	function	fn_00738084		_sqrt	callers		none
-0x0073808d	function	fn_0073808d					none
 0x0073812a	function	fn_0073812a		_fprintf	claim		none
 0x00738166	function	fn_00738166		?fn_00738166@@YAPAU_iobuf@@PBD0H@Z	claim		none
 0x00738197	function	fn_00738197		_fopen	claim		none
 0x007381b0	function	fn_007381b0					none
 0x007381c4	function	fn_007381c4		_cos	add		none
-0x007381cd	function	fn_007381cd					none
 0x0073825e	function	fn_0073825e		_tolower	claim		none
 0x007382cd	function	fn_007382cd		?fn_007382cd@@YAHH@Z	claim		none
 0x007383a0	function	fn_007383a0		_stricmp	callers		none
@@ -21288,24 +21285,16 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739231	function	fn_00739231		?fn_00739231@@YAXKPADIH@Z	claim		none
 0x00739290	function	fn_00739290					none
 0x007392a4	function	fn_007392a4		_asin	add		none
-0x007392ad	function	fn_007392ad					none
 0x00739360	function	fn_00739360					none
 0x00739374	function	fn_00739374		_tan	add		none
-0x0073937d	function	fn_0073937d					none
 0x00739412	function	fn_00739412		_qsort	claim		none
 0x00739566	function	fn_00739566		?fn_00739566@@YAXPAD0IP6AHPBX1@Z@Z	claim		none
 0x007395b4	function	fn_007395b4		?fn_007395b4@@YAXPAD0I@Z	claim		none
 0x007395e0	function	fn_007395e0					none
 0x007395f4	function	fn_007395f4		_atan	add		none
-0x007395fd	function	fn_007395fd					none
-0x0073965b	function	fn_0073965b					none
 0x0073967f	function	fn_0073967f		_floor	add		none
 0x00739750	function	fn_00739750		__CIpow	add		none
 0x00739769	function	fn_00739769		_pow	add		none
-0x00739772	function	fn_00739772					none
-0x007397a1	function	fn_007397a1					none
-0x00739812	function	fn_00739812					none
-0x00739945	function	fn_00739945					none
 0x0073996d	function	fn_0073996d		?fn_0073996d@@YAGG@Z	claim		none
 0x007399e7	function	fn_007399e7		?fn_007399e7@@YAGG@Z	claim		none
 0x00739a60	function	fn_00739a60		_atan2	add		none
@@ -21324,7 +21313,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a0b0	function	__allrem		__allrem	callers		fid
 0x0073a170	function	fn_0073a170					none
 0x0073a184	function	fn_0073a184		_log10	callers		none
-0x0073a18d	function	fn_0073a18d					none
 0x0073a240	function	__allshr		__allshr	add		fid
 0x0073a261	function	fn_0073a261		?fn_0073a261@@YAHPBDH@Z	claim		none
 0x0073a2a0	function	fn_0073a2a0		?fn_0073a2a0@@YAXXZ	claim		none
@@ -21468,6 +21456,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073e09c	function	fn_0073e09c					none
 0x0073e0b5	function	__fload_withFB					fid
 0x0073e0f8	function	fn_0073e0f8					none
+0x0073e10e	function	fn_0073e10e					none
 0x0073e11b	function	__math_exit					fid
 0x0073e145	function	fn_0073e145					none
 0x0073e159	function	fn_0073e159					none
@@ -21520,37 +21509,24 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00740005	function	__frnd					fid
 0x00740020	function	fn_00740020					none
 0x00740031	function	fn_00740031					none
-0x0074008e	thunk	fn_0074008e					none
 0x00740098	function	fn_00740098					none
 0x007400aa	function	fn_007400aa					none
-0x007400c4	function	fn_007400c4					none
-0x007400d4	function	fn_007400d4					none
-0x007400d9	function	fn_007400d9					none
-0x007400dd	function	fn_007400dd					none
-0x007400e8	thunk	fn_007400e8					none
-0x007400ed	function	fn_007400ed					none
-0x00740129	function	fn_00740129					none
 0x0074015f	function	fn_0074015f					none
 0x00740171	function	fn_00740171					none
 0x0074017e	function	fn_0074017e					none
-0x007401c1	function	fn_007401c1					none
-0x007401f5	function	fn_007401f5					none
 0x00740227	function	fn_00740227		?fn_00740227@@YAHNNPAN@Z	claim		none
 0x00740357	function	fn_00740357		?fn_00740357@@YAHN@Z	claim		none
 0x007403bc	function	fn_007403bc		?fn_007403bc@@YAHKKPBGHPAGHH@Z	claim		none
 0x007405c5	function	fn_007405c5		?fn_007405c5@@YAIPBGI@Z	claim		none
 0x007405f5	function	fn_007405f5		?fn_007405f5@@YAHGG@Z	claim		none
 0x00740650	function	fn_00740650					none
-0x00740659	function	fn_00740659					none
-0x00740662	function	fn_00740662					none
-0x0074068c	function	fn_0074068c					none
+0x0074066c	function	fn_0074066c					none
 0x007406bc	function	fn_007406bc					none
-0x007406db	function	fn_007406db					none
+0x007406c5	function	fn_007406c5					none
+0x007406e2	function	fn_007406e2					none
 0x00740700	function	__cintrindisp2					fid
 0x0074073e	function	__cintrindisp1					fid
 0x0074077b	function	__ctrandisp2					fid
-0x007407c3	function	fn_007407c3					none
-0x007407ca	function	fn_007407ca					none
 0x007408fb	function	__ctrandisp1					fid
 0x0074092e	function	__fload					fid
 0x0074096a	function	fn_0074096a		?fn_0074096a@@YAHHPAXI@Z	claim		none

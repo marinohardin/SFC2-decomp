@@ -313,10 +313,8 @@ void __cdecl _CIlog10()
 // Replace with: log10 from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _log10: the code of log10.obj in LIBCMT.LIB is
 //   the code here.
-// Unclaimed (STARFLEETOP 0x0073a184): the function list cuts this function in pieces
-// (0x0073a184 and 0x0073a18d), so the harness cannot compare it whole. The bytes are the
-// original's 184.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a184
 double __cdecl log10(double x)
 {
 	__asm

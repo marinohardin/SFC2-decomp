@@ -280,9 +280,8 @@ void __cdecl _checkTOS_withFB()
 //   it goes away when they are replaced (sin, cos, tan, asin, atan, sqrt, log10, pow).
 // Evidence: the compiler library's own symbol, __fast_exit: the code of common.obj in
 //   LIBCMT.LIB is the code here.
-// Unclaimed (STARFLEETOP 0x0073e10e): the function list has no row for it, so nothing can be
-// claimed at this address yet. With a row of 13 bytes it is exact.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e10e
 void __cdecl _fast_exit()
 {
 	__asm

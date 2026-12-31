@@ -140,11 +140,11 @@ Two things are still open:
 ## Version history
 
 - `16`: new: `op/X86_ASSEMBLY.tsv` and the `X86-ASSEMBLY` marker, which list and mark every function
-  and inline helper written in x86 assembly ("x86 assembly" above). 63 functions of Microsoft's runtime
+  and inline helper written in x86 assembly ("x86 assembly" above). 82 functions of Microsoft's runtime
   library are newly claimed, under their original names where C++ allows them, among them `strlen`,
   `strcpy`, `strcat`, `memset`, `memcmp`, `memchr`, `strchr`, `strrchr`, `strstr`, `strncpy`, `strncmp`,
-  `_ftol` and the 64-bit arithmetic (`_alldiv`, `_allrem`, `_allmul`, `_allshr`, `_aulldiv`). The list
-  is complete for that library; 48 of its rows have no code under `op/` yet, and what it cannot promise
+  `_ftol` the 64-bit arithmetic (`_alldiv`, `_allrem`, `_allmul`, `_allshr`, `_aulldiv`), and `sin`, `cos`,
+  `tan`, `asin`, `atan`, `sqrt`, `pow` and `log10`. The list is complete for that library; 48 of its rows have no code under `op/` yet, and what it cannot promise
   for the game's own code is said above. Nine functions have their original names instead of placeholders:
   0x0062b2da and 0x00735cf0, 0x00735e7b, 0x00735eaf, 0x00735eb6, 0x00735ebd, 0x00735f0c, 0x00735f42 and
   0x00735f96; a consumer that calls one by its old symbol follows it. A consumer for x86 that links the
@@ -154,6 +154,13 @@ Two things are still open:
   vector routines and the processor check: the flags of `sdk-release` with `/Od /Gy` for `/O2`
   (`toolchain/calibration/vector_routines.md`). A consumer that takes each unit's profile from
   `harness/units.json` needs no change for it. 18 functions of these units are newly claimed.
+  The function list has 28 rows less and four more, all in the runtime library: pieces of 19 routines are
+  joined and four missing starts added (`analysis/results/function_corrections.tsv` gives the reasons).
+  None of the rows that went was claimed.
+  In the source, the calls of `sin` and `cos` were the wrong way round, and are corrected: 0x00737fa4 is `sin`
+  and 0x007381c4 is `cos`. A consumer that supplied its own functions under the old names, `_fn_00737fa4` for
+  sine and `_sin` for cosine, swaps them. `asin`, `atan`, `pow` and `exp` have their own names too, in
+  place of `fn_007392a4`, `fn_007395f4`, `fn_00739769` and `fn_00739f20`.
 - `15`: the function list is corrected again (`analysis/results/function_corrections.tsv` gives the
   reasons): 0x0040f868, 0x0040f86c, 0x005f4444, 0x0061236d and 0x006f2860 are not functions and are gone,
   and 0x0040f15a, 0x005f4429, 0x00611f90 and 0x0073a18d have their full or right size. 0x0040f86c was

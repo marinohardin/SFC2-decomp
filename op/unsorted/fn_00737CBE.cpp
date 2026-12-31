@@ -216,10 +216,8 @@ void __cdecl _CIsin()
 // Replace with: sin from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _sin: the code of sin.obj in LIBCMT.LIB is the
 //   code here.
-// Unclaimed (STARFLEETOP 0x00737fa4): the function list cuts this function in pieces
-// (0x00737fa4 and 0x00737fad), so the harness cannot compare it whole. The bytes are the
-// original's 154.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00737fa4
 double __cdecl sin(double x)
 {
 	__asm

@@ -19936,12 +19936,15 @@ address	size	symbol	source	modes	decorated
 0x00737f63	35	fn_00737f63(char*,const int*)	unsorted/fn_00737CBE.cpp	vc6 guest	?fn_00737f63@@YAHPADPBH@Z
 0x00737f86	9	_purecall()	unsorted/fn_00737CBE.cpp	vc6 guest	__purecall
 0x00737f90	20	_CIsin()	unsorted/fn_00737CBE.cpp	partial	
+0x00737fa4	154	sin(double)	unsorted/fn_00737CBE.cpp	partial	
 0x00738040	39	_ftol()	unsorted/fn_00738000.cpp	partial	
 0x00738070	20	_CIsqrt()	unsorted/fn_00738000.cpp	partial	
+0x00738084	166	sqrt(double)	unsorted/fn_00738000.cpp	partial	
 0x0073812a	60	fprintf(FILE*,const char*,...)	unsorted/fn_00738000.cpp	vc6 guest	_fprintf
 0x00738166	49	fn_00738166(const char*,const char*,int)	unsorted/fn_00738000.cpp	vc6 guest	?fn_00738166@@YAPAU_iobuf@@PBD0H@Z
 0x00738197	19	fopen(const char*,const char*)	unsorted/fn_00738000.cpp	vc6 guest	_fopen
 0x007381b0	20	_CIcos()	unsorted/fn_00738000.cpp	partial	
+0x007381c4	154	cos(double)	unsorted/fn_00738000.cpp	partial	
 0x0073825e	111	tolower(int)	unsorted/fn_00738000.cpp	vc6 guest	_tolower
 0x007382cd	203	fn_007382cd(int)	unsorted/fn_00738000.cpp	vc6 guest	?fn_007382cd@@YAHH@Z
 0x007383a0	208	_stricmp(const char*,const char*)	unsorted/fn_00738000.cpp	partial	
@@ -19975,12 +19978,16 @@ address	size	symbol	source	modes	decorated
 0x00739204	45	_itoa(int,char*,int)	unsorted/fn_00739000.cpp	vc6 guest	__itoa
 0x00739231	92	fn_00739231(unsigned long,char*,unsigned int,int)	unsorted/fn_00739000.cpp	vc6 guest	?fn_00739231@@YAXKPADIH@Z
 0x00739290	20	_CIasin()	unsorted/fn_00739000.cpp	partial	
+0x007392a4	183	asin(double)	unsorted/fn_00739000.cpp	partial	
 0x00739360	20	_CItan()	unsorted/fn_00739000.cpp	partial	
+0x00739374	158	tan(double)	unsorted/fn_00739000.cpp	partial	
 0x00739412	340	qsort(void*,size_t,size_t,int (__cdecl *compare)(const void*, const void*))	unsorted/fn_00739000.cpp	vc6 guest	_qsort
 0x00739566	78	fn_00739566(char*,char*,unsigned int,int (__cdecl *compare)(const void*, const void*))	unsorted/fn_00739000.cpp	vc6 guest	?fn_00739566@@YAXPAD0IP6AHPBX1@Z@Z
 0x007395b4	44	fn_007395b4(char*,char*,unsigned int)	unsorted/fn_00739000.cpp	vc6 guest	?fn_007395b4@@YAXPAD0I@Z
 0x007395e0	20	_CIatan()	unsorted/fn_00739000.cpp	partial	
+0x007395f4	139	atan(double)	unsorted/fn_00739000.cpp	partial	
 0x00739750	25	_CIpow()	unsorted/fn_00739000.cpp	partial	
+0x00739769	516	pow(double,double)	unsorted/fn_00739000.cpp	partial	
 0x0073996d	122	fn_0073996d(unsigned short)	unsorted/fn_00739000.cpp	vc6 guest	?fn_0073996d@@YAGG@Z
 0x007399e7	117	fn_007399e7(unsigned short)	unsorted/fn_00739000.cpp	vc6 guest	?fn_007399e7@@YAGG@Z
 0x00739a60	10	atan2(double,double)	unsorted/fn_00739000.cpp	partial	
@@ -19998,6 +20005,7 @@ address	size	symbol	source	modes	decorated
 0x0073a032	115	type_info::name() const	unsorted/fn_0073A000.cpp	vc6 guest	?name@type_info@@QBEPBDXZ
 0x0073a0b0	178	_allrem()	unsorted/fn_0073A000.cpp	partial	
 0x0073a170	20	_CIlog10()	unsorted/fn_0073A000.cpp	partial	
+0x0073a184	184	log10(double)	unsorted/fn_0073A000.cpp	partial	
 0x0073a240	33	_allshr()	unsorted/fn_0073A000.cpp	partial	
 0x0073a261	63	fn_0073a261(const char*,int)	unsorted/fn_0073A000.cpp	vc6 guest	?fn_0073a261@@YAHPBDH@Z
 0x0073a2a0	253	fn_0073a2a0()	unsorted/fn_0073A000.cpp	partial	?fn_0073a2a0@@YAXXZ
@@ -20036,6 +20044,7 @@ address	size	symbol	source	modes	decorated
 0x0073e09c	25	_convertTOStoQNaN()	unsorted/fn_0073E000.cpp	partial	
 0x0073e0b5	67	_fload_withFB()	unsorted/fn_0073E000.cpp	partial	
 0x0073e0f8	22	_checkTOS_withFB()	unsorted/fn_0073E000.cpp	partial	
+0x0073e10e	13	_fast_exit()	unsorted/fn_0073E000.cpp	partial	
 0x0073e11b	42	_math_exit()	unsorted/fn_0073E000.cpp	partial	
 0x0073e145	20	_check_overflow_exit()	unsorted/fn_0073E000.cpp	partial	
 0x0073e159	163	_check_range_exit()	unsorted/fn_0073E000.cpp	partial	
@@ -20059,16 +20068,26 @@ address	size	symbol	source	modes	decorated
 0x0073ee5e	152	fn_0073ee5e(int,int,double,double,unsigned int)	unsorted/fn_0073E000.cpp	vc6 guest	?fn_0073ee5e@@YANHHNNI@Z
 0x0073eef6	691	fn_0073eef6(_FPIEEE_RECORD*,unsigned int*,int,int,double*,double*)	unsorted/fn_0073E000.cpp	vc6 guest	?fn_0073eef6@@YAXPAU_FPIEEE_RECORD@@PAIHHPAN2@Z
 0x00740005	18	_frnd(double)	unsorted/fn_00740000.cpp	partial	
+0x00740020	17	fn_00740020()	unsorted/fn_00740000.cpp	partial	
+0x00740031	103	_fFEXP()	unsorted/fn_00740000.cpp	partial	
 0x00740098	18	_rtinfpopse()	unsorted/fn_00740000.cpp	partial	
+0x007400aa	181	_fFLN()	unsorted/fn_00740000.cpp	partial	
 0x0074015f	18	_rtinfpop()	unsorted/fn_00740000.cpp	partial	
+0x00740171	13	_rtforexpinf()	unsorted/fn_00740000.cpp	partial	
+0x0074017e	169	_ffexpm1()	unsorted/fn_00740000.cpp	partial	
 0x00740227	304	fn_00740227(double,double,double*)	unsorted/fn_00740000.cpp	vc6 guest	?fn_00740227@@YAHNNPAN@Z
 0x00740357	101	fn_00740357(double)	unsorted/fn_00740000.cpp	partial	?fn_00740357@@YAHN@Z
 0x007403bc	521	fn_007403bc(unsigned long,unsigned long,const wchar_t*,int,wchar_t*,int,int)	unsorted/fn_00740000.cpp	partial	?fn_007403bc@@YAHKKPBGHPAGHH@Z
 0x007405c5	48	fn_007405c5(const wchar_t*,unsigned int)	unsorted/fn_00740000.cpp	vc6 guest	?fn_007405c5@@YAIPBGI@Z
 0x007405f5	82	fn_007405f5(wchar_t,unsigned short)	unsorted/fn_00740000.cpp	vc6 guest	?fn_007405f5@@YAHGG@Z
+0x00740650	28	fn_00740650()	unsorted/fn_00740000.cpp	partial	
+0x0074066c	80	_fFATN2()	unsorted/fn_00740000.cpp	partial	
 0x007406bc	9	_rtpiby2()	unsorted/fn_00740000.cpp	partial	
+0x007406c5	29	_rtforatn20()	unsorted/fn_00740000.cpp	partial	
+0x007406e2	16	_rtforatnby0()	unsorted/fn_00740000.cpp	partial	
 0x00740700	62	_cintrindisp2()	unsorted/fn_00740000.cpp	partial	
 0x0074073e	61	_cintrindisp1()	unsorted/fn_00740000.cpp	partial	
+0x0074077b	384	_ctrandisp2()	unsorted/fn_00740000.cpp	partial	
 0x007408fb	51	_ctrandisp1()	unsorted/fn_00740000.cpp	partial	
 0x0074092e	60	_fload()	unsorted/fn_00740000.cpp	partial	
 0x0074096a	101	fn_0074096a(int,void*,unsigned int)	unsorted/fn_00740000.cpp	vc6 guest	?fn_0074096a@@YAHHPAXI@Z

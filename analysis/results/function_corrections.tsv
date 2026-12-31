@@ -199,4 +199,23 @@ address	size	replaces	name	why
 0061236d	0			alignment padding: 3 bytes of instructions that do nothing before the jump table at 0x00612370
 00611f90	993			the catch handler at 0x0061233e returns to 0x00612355; the code ends with ret 0xc at 0x0061236a, and its jump table of six entries runs from 0x00612370 to 0x00612387
 006f2860	0			data, not code: 256 records of 16 bytes, each the GUID at 0x007bb148, its own number, 0x8000000c with that number in bits 8 to 23, and 0; only the keyboard's data format structure names it, at 0x007bb1fc, and nothing calls it
-0073a18d	175			the code ends with ret at 0x0073a23b; four int3 follow, and 0x0073a240 is __allshr
+# Routines of the compiler's runtime library, cut at places other functions jump to; bounds and names from its own objects (2026-12-30).
+00737fa4	154	00737fad	_sin	one function of sin.obj; 0x00737fad is its body after the load, which __CIsin calls
+00738084	166	0073808d	_sqrt	one function of sqrt.obj; as above, __CIsqrt
+007381c4	154	007381cd	_cos	one function of cos.obj; as above, __CIcos
+007392a4	183	007392ad	_asin	one function of asin.obj; as above, __CIasin
+00739374	158	0073937d	_tan	one function of tan.obj; as above, __CItan
+007395f4	139	007395fd 0073965b	_atan	one function of atan.obj; as above, __CIatan; 0x0073965b is an instruction inside it
+00739769	516	00739772 007397a1 00739812 00739945	_pow	one function of pow.obj; the rows are places inside it, 0x00739772 the one __CIpow calls
+0073a184	184	0073a18d	_log10	one function of log10.obj; the earlier correction of 0x0073a18d to 175 bytes goes
+0073e10e	13		__fast_exit	new row: common.obj has a symbol here and the mathematical functions jump to it
+00740020	17			ends with the jump at 0x0074002f; the next function is __fFEXP at 0x00740031
+00740031	103	0074008e	__fFEXP	87tran.obj; 0x0074008e is a jump inside it
+007400aa	181	007400c4 007400d4 007400d9 007400dd 007400e8 007400ed 00740129	__fFLN	87tran.obj; no symbol between it and __rtinfpop at 0x0074015f
+00740171	13			ends with ret at 0x0074017d; the next function is __ffexpm1
+0074017e	169	007401c1 007401f5	__ffexpm1	87tran.obj; no symbol between it and the end of the object
+00740650	28	00740659 00740662		87triga.obj; three entries before its first symbol, __fFATN2
+0074066c	80	0074068c	__fFATN2	87triga.obj; no symbol between it and __rtpiby2
+007406c5	29	007406db		87triga.obj, static _rtforatn20; the next symbol is at 0x007406e2
+007406e2	16			new row: 87triga.obj, static _rtforatnby0, reached through the table of atan2
+0074077b	384	007407c3 007407ca	__ctrandisp2	87cdisp.obj; no symbol between it and __ctrandisp1 at 0x007408fb

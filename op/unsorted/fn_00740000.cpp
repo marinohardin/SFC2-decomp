@@ -92,6 +92,33 @@ extern char g_0088f52e[10];			// the largest exponent of 2 a 10-byte float has r
 extern double g_0088f542;			// 0.5
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Rounds a number to a whole number, as the floating-point settings say: to the nearest
+//   one, or up or down. floor and the check of pow use it, after they set the rounding they
+//   want.
+// In: x, on the stack (the normal C convention).
+// Out: st(0) is the result.
+// Changes: nothing.
+// Uses: x86, x87.
+// Replace with: nothing of its own: only the library's floor (0x0073967f) and a helper of pow
+//   (0x00740357) reach it, and it goes away when they are replaced. Standard C has the same
+//   as rint (<math.h>).
+// Evidence: the compiler library's own symbol, __frnd: the code of frnd.obj in LIBCMT.LIB is
+//   the code here.
+// FUNCTION: STARFLEETOP 0x00740005
+extern "C" double __cdecl _frnd(double x)
+{
+	double result;
+	__asm
+	{
+		fld x
+		// Round it.
+		frndint
+		fstp result
+	}
+	return result;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Computes x to the power y, for the form of pow() that works through the shared frame.
 // In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
 //   routines) through ebp; st(0) is y, st(1) is x, ch is not 0 if x is negative.
@@ -102,9 +129,8 @@ extern double g_0088f542;			// 0.5
 // Layout: jumps by a short distance into _fFEXP (0x00740031), which stands straight after it:
 //   13 bytes into it, and 69 bytes into it.
 // Evidence: no name: the library's object 87tran.obj has no symbol for it.
-// Unclaimed (STARFLEETOP 0x00740020): the function list gives it 46 bytes, which run into
-// _fFEXP. With a row of 17 bytes it is exact.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740020
 void __cdecl fn_00740020()
 {
 	__asm
@@ -135,10 +161,8 @@ void __cdecl fn_00740020()
 // Layout: the code at 0x00740020 jumps into it by a short distance.
 // Evidence: the compiler library's own symbol, __fFEXP: the code of 87tran.obj in LIBCMT.LIB
 //   is the code here.
-// Unclaimed (STARFLEETOP 0x00740031): the function list cuts this function in pieces
-// (0x00740031 and 0x0074008e; the one before runs into it), so the harness cannot compare it
-// whole. The bytes are the original's 103.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740031
 void __cdecl _fFEXP()
 {
 	__asm
@@ -201,33 +225,6 @@ void __cdecl _fFEXP()
 }
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
-// Does: Rounds a number to a whole number, as the floating-point settings say: to the nearest
-//   one, or up or down. floor and the check of pow use it, after they set the rounding they
-//   want.
-// In: x, on the stack (the normal C convention).
-// Out: st(0) is the result.
-// Changes: nothing.
-// Uses: x86, x87.
-// Replace with: nothing of its own: only the library's floor (0x0073967f) and a helper of pow
-//   (0x00740357) reach it, and it goes away when they are replaced. Standard C has the same
-//   as rint (<math.h>).
-// Evidence: the compiler library's own symbol, __frnd: the code of frnd.obj in LIBCMT.LIB is
-//   the code here.
-// FUNCTION: STARFLEETOP 0x00740005
-extern "C" double __cdecl _frnd(double x)
-{
-	double result;
-	__asm
-	{
-		fld x
-		// Round it.
-		frndint
-		fstp result
-	}
-	return result;
-}
-
-// X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Gives infinity as the result of the mathematical function at work, and reports it as
 //   a division by zero.
 // In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
@@ -272,10 +269,8 @@ void __cdecl _rtinfpopse()
 //   is the code here.
 // Note: nothing in this game reaches the logarithm itself; the endings are reached through
 //   _ffexpm1 and _rtforexpinf.
-// Unclaimed (STARFLEETOP 0x007400aa): the function list cuts this function in pieces
-// (0x007400aa, 0x007400c4, 0x007400d4, 0x007400d9, 0x007400dd, 0x007400e8, 0x007400ed and
-// 0x00740129), so the harness cannot compare it whole. The bytes are the original's 181.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007400aa
 void __cdecl _fFLN()
 {
 	__asm
@@ -419,9 +414,8 @@ void __cdecl _rtinfpop()
 // Layout: jumps by a short distance into _fFLN (to 0x00740124, before it).
 // Evidence: the compiler library's own symbol, _rtforexpinf: the code of 87tran.obj in
 //   LIBCMT.LIB is the code here.
-// Unclaimed (STARFLEETOP 0x00740171): the function list gives it 18 bytes, which run into
-// _ffexpm1. With a row of 13 bytes it is exact.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740171
 void __cdecl _rtforexpinf()
 {
 	__asm
@@ -454,10 +448,8 @@ int __cdecl fn_00740227(double x, double y, double* result);
 // Layout: jumps by a short distance into _fFLN (to 0x00740130, before it).
 // Evidence: the compiler library's own symbol, __ffexpm1: the code of 87tran.obj in
 //   LIBCMT.LIB is the code here.
-// Unclaimed (STARFLEETOP 0x0074017e): the function list cuts this function in pieces
-// (0x0074017e, 0x007401c1 and 0x007401f5), so the harness cannot compare it whole. The bytes
-// are the original's 169.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074017e
 void __cdecl _ffexpm1()
 {
 	__asm
@@ -739,10 +731,8 @@ int fn_007405f5( wchar_t ch, unsigned short mask )
 // Layout: jumps by a short distance into _fFATN2 (to 0x0074067b), which stands straight after
 //   it.
 // Evidence: no name: the library's object 87triga.obj has no symbol for it.
-// Unclaimed (STARFLEETOP 0x00740650): the function list cuts this function in pieces
-// (0x00740650, 0x00740659 and 0x00740662), so the harness cannot compare it whole. The bytes
-// are the original's 28.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740650
 void __cdecl fn_00740650()
 {
 	__asm
@@ -783,10 +773,8 @@ void __cdecl fn_00740650()
 // Layout: the code at 0x00740650 jumps into it by a short distance.
 // Evidence: the compiler library's own symbol, __fFATN2: the code of 87triga.obj in
 //   LIBCMT.LIB is the code here.
-// Unclaimed (STARFLEETOP 0x0074066c): the function list cuts this function in pieces
-// (0x0074066c and 0x0074068c), so the harness cannot compare it whole. The bytes are the
-// original's 80.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074066c
 void __cdecl _fFATN2()
 {
 	__asm
@@ -870,10 +858,8 @@ void __cdecl _rtpiby2()
 //   it goes away when they are replaced (atan2).
 // Evidence: the compiler library's own symbol, _rtforatn20: the code of 87triga.obj in
 //   LIBCMT.LIB is the code here.
-// Unclaimed (STARFLEETOP 0x007406c5): the function list cuts this function in pieces
-// (0x007406c5 and 0x007406db), so the harness cannot compare it whole. The bytes are the
-// original's 29.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007406c5
 void __cdecl _rtforatn20()
 {
 	__asm
@@ -910,9 +896,8 @@ void __cdecl _rtforatn20()
 //   it goes away when they are replaced (atan2).
 // Evidence: the compiler library's own symbol, _rtforatnby0: the code of 87triga.obj in
 //   LIBCMT.LIB is the code here.
-// Unclaimed (STARFLEETOP 0x007406e2): the function list has no row for it. With a row of 16
-// bytes it is exact.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007406e2
 void __cdecl _rtforatnby0()
 {
 	__asm
@@ -1055,10 +1040,8 @@ extern double g_007bc068;				// 0.0
 //   LIBCMT.LIB is the code here.
 // Note: _ctrandisp1 and the two _cintrindisp routines use its second half, from 0x007407c3 or
 //   0x007407ca.
-// Unclaimed (STARFLEETOP 0x0074077b): the function list cuts this function in pieces
-// (0x0074077b, 0x007407c3 and 0x007407ca), so the harness cannot compare it whole. The bytes
-// are the original's 384.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074077b
 void __cdecl _ctrandisp2()
 {
 	__asm

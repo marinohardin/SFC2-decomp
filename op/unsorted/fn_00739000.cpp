@@ -184,10 +184,8 @@ void __cdecl _CIasin()
 // Replace with: asin from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _asin: the code of asin.obj in LIBCMT.LIB is
 //   the code here.
-// Unclaimed (STARFLEETOP 0x007392a4): the function list cuts this function in pieces
-// (0x007392a4 and 0x007392ad), so the harness cannot compare it whole. The bytes are the
-// original's 183.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007392a4
 double __cdecl asin(double x)
 {
 	__asm
@@ -310,10 +308,8 @@ void __cdecl _CItan()
 // Replace with: tan from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _tan: the code of tan.obj in LIBCMT.LIB is the
 //   code here.
-// Unclaimed (STARFLEETOP 0x00739374): the function list cuts this function in pieces
-// (0x00739374 and 0x0073937d), so the harness cannot compare it whole. The bytes are the
-// original's 158.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739374
 double __cdecl tan(double x)
 {
 	__asm
@@ -537,10 +533,8 @@ void __cdecl _CIatan()
 // Replace with: atan from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _atan: the code of atan.obj in LIBCMT.LIB is
 //   the code here.
-// Unclaimed (STARFLEETOP 0x007395f4): the function list cuts this function in pieces
-// (0x007395f4, 0x007395fd and 0x0073965b), so the harness cannot compare it whole. The bytes
-// are the original's 139.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007395f4
 double __cdecl atan(double x)
 {
 	__asm
@@ -653,10 +647,8 @@ extern char g_0088eb98[];			// "pow"
 // Replace with: pow from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _pow: the code of pow.obj in LIBCMT.LIB is the
 //   code here.
-// Unclaimed (STARFLEETOP 0x00739769): the function list cuts this function in pieces
-// (0x00739769, 0x00739772, 0x007397a1, 0x00739812 and 0x00739945), so the harness cannot
-// compare it whole. The bytes are the original's 516.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739769
 double __cdecl pow(double x, double y)
 {
 	__asm

@@ -111,10 +111,8 @@ void __cdecl _CIsqrt()
 // Replace with: sqrt from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _sqrt: the code of sqrt.obj in LIBCMT.LIB is
 //   the code here.
-// Unclaimed (STARFLEETOP 0x00738084): the function list cuts this function in pieces
-// (0x00738084 and 0x0073808d), so the harness cannot compare it whole. The bytes are the
-// original's 166.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00738084
 double __cdecl sqrt(double x)
 {
 	__asm
@@ -265,10 +263,8 @@ void __cdecl _CIcos()
 // Replace with: cos from the standard C library (<math.h>).
 // Evidence: the compiler library's own symbol, _cos: the code of cos.obj in LIBCMT.LIB is the
 //   code here.
-// Unclaimed (STARFLEETOP 0x007381c4): the function list cuts this function in pieces
-// (0x007381c4 and 0x007381cd), so the harness cannot compare it whole. The bytes are the
-// original's 154.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007381c4
 double __cdecl cos(double x)
 {
 	__asm
