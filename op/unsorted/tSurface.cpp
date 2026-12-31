@@ -256,3 +256,14 @@ void tSurface::vfunction8( const tRect *area )
 	static tString sEmpty( g_0083b344 );
 	throw c_00692f60_Error( g_00c690d0 ? g_00c690d0->fn_006740f0( id ) : sEmpty, 1 );
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; the destructor it pushes is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00675b70
+void fn_00675b70()
+{
+	atexit( fn_004bd431 );
+}

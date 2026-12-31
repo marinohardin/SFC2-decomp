@@ -321,7 +321,7 @@ long fn_0060f950_Object::fn_00611750( int unused )
 }
 
 extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
-extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+#include "unsorted/g_00c3b468_Owner.h"
 
 // Starts COM and reads the network settings; on a failure it closes DirectPlay and returns 30.
 // HYPOTHESIS: the caught type is a guess from the call through slot 1.
@@ -335,9 +335,9 @@ int fn_0060f950_Object::fn_00611770()
 			throw fn_00619b50_Error( "CoInitialize failed", fn_00619a20_Context() );
 		field_138 = fn_006183a0( "Network", "MulticastServer" );
 		if ( fn_006183a0( "Network", "NetDbgFile" ) )
-			g_00c3b468.fn_0060f810( "dpnetdbg.txt" );
+			g_00c3b468_Owner::g_00c3b468.fn_0060f810( "dpnetdbg.txt" );
 		else
-			g_00c3b468.fn_0060f810( "" );
+			g_00c3b468_Owner::g_00c3b468.fn_0060f810( "" );
 		return 0;
 	}
 	catch ( exception& e )
@@ -728,7 +728,7 @@ long fn_0060f950_Object::fn_00611eb0()
 #include "unsorted/fn_00619190_owner.h"
 
 extern bool g_00c3b630;	// HYPOTHESIS: set once the sessions were looked for over a modem
-extern fn_0060f640_str g_00c3b638;	// the empty string
+#include "unsorted/g_00c3b638_Owner.h"	// the empty string
 void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
 
 // HYPOTHESIS: the string class's other comparison with a C string, expanded as fn_00611670_equal is.
@@ -877,7 +877,7 @@ long fn_0060f950_Object::fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* 
 				}
 			}
 			if ( fn_00611670_equal( *address, "HOST" ) )
-				target->fn_00618df0( modem, g_00c3b638 );
+				target->fn_00618df0( modem, g_00c3b638_Owner::g_00c3b638 );
 			else
 			{
 				if ( field_bc )

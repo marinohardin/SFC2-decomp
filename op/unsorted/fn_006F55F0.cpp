@@ -32,6 +32,18 @@ void fn_006f55f0_object::fn_006f55f0()
 	}
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006f5630
+void fn_006f5630()
+{
+	atexit( fn_004bd431 );
+}
+
 // MATCH-ONLY: SetDefaultThreadObjectUse, called by address. Slot 1 of tThreadState's vftable
 // (0x007bb20c) holds 0x006f5730, a body the original shares with tAllocatedClass::mSetAllocatorID,
 // the name it is claimed under.

@@ -1728,6 +1728,15 @@ unsigned char tChannelGroup::mAddDelayCommand(unsigned long param_1, double para
     return result;
 }
 
+// MATCH-ONLY: back to the file's own numbering, so the harness can tell the initializer's line.
+#line 1733 "taudiochannel.cpp"
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c669d8, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x0065f920
+tMatrix g_00c669d8;
+
 // FUNCTION: STARFLEETOP 0x0065f940
 unsigned char tChannelGroup::mFadeToVolume(unsigned long param_1, long param_2, double param_3, long param_4, unsigned char param_5)
 {

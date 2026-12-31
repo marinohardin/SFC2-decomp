@@ -384,6 +384,18 @@ void *fn_006e9b10_object::fn_006e9b10( unsigned int flags )
 	return this;
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006e9b50
+void fn_006e9b50()
+{
+	atexit( fn_004bd431 );
+}
+
 // The name of a network status code.
 // HYPOTHESIS: no difference from the original is known. The harness compares only the first 2,463
 // bytes (functions.csv leaves out eight case bodies, which it lists as functions of their own), so
@@ -711,4 +723,12 @@ const char* fn_006e9b60( long status )
 
 	sprintf( s_unknown, "%d", status );
 	return s_unknown;
+}
+
+// HYPOTHESIS: the atexit registration of another object file's copy of std::ctype<unsigned short>::id,
+// written out as at 0x006e9b50.
+// FUNCTION: STARFLEETOP 0x006ea9d0
+void fn_006ea9d0()
+{
+	atexit( fn_004bd431 );
 }

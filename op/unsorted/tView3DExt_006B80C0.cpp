@@ -41,6 +41,10 @@ D3DEnum_DriverInfo *D3DEnum_GetFirstDriver()
 	return g_pFirstDriver;
 }
 
+// HYPOTHESIS: a global matrix at 0x00c7c638; its name is not known.
+// FUNCTION: STARFLEETOP 0x006b8170
+tMatrix g_00c7c638;
+
 // FUNCTION: STARFLEETOP 0x006b8190
 int tView3DExt::mClip( int count, unsigned int flags )
 {

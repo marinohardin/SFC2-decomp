@@ -10,10 +10,11 @@
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include <ostream>
+#include <ios>
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00718590 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global; its destructor wrapper is at 0x00718590.
 void fn_00718590();
 
 // MATCH-ONLY: the members of nSwitch::tAddress this function reads, which the class declares only
@@ -51,6 +52,14 @@ fn_0074d41f_Object g_00c7fd9d;
 void fn_00718580()
 {
 	atexit(fn_00718590);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the ios_base::Init object
+// at 0x00c7fd9d; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x00718590
+void fn_00718590()
+{
+	((std::ios_base::Init*)&g_00c7fd9d)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fd9c; its name is not known.

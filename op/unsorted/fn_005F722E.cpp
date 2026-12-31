@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include <stdlib.h>
+
+void fn_004bd431();
 
 // HYPOTHESIS: a global of a byte-sized flag and a dword, both zeroed by its inline constructor.
 class fn_005f722e_Object
@@ -17,13 +20,36 @@ public:
 	long field_4;
 };
 
+// HYPOTHESIS: the two objects below are static members of classes not identified: the optex's atexit
+// destructor tests bit 2 of a guard byte, which VC6 writes only for static data members.
+class g_00c399c0_Owner
+{
+public:
+	static fn_005f722e_Object g_00c399c0;
+};
+
+class g_00c399a8_Owner
+{
+public:
+	static tOptex g_00c399a8;
+};
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f7218
+void fn_005f7218()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005f723d
 // FUNCTION: STARFLEETOP 0x005f722e
-fn_005f722e_Object g_00c399c0;
+fn_005f722e_Object g_00c399c0_Owner::g_00c399c0;
 // HYPOTHESIS: a global optex at 0x00c399a8; the original's name is not known.
+// FUNCTION: STARFLEETOP 0x005f7290
 // FUNCTION: STARFLEETOP 0x005f7284
 // FUNCTION: STARFLEETOP 0x005f726e
-tOptex g_00c399a8;
+tOptex g_00c399a8_Owner::g_00c399a8;
 
 #include <memory>
 #include "unsorted/fn_00607364_holder.h"
@@ -79,9 +105,9 @@ struct fn_005f72ab_ptr
 // FUNCTION: STARFLEETOP 0x005f72ab
 fn_005f745f_object* fn_005f72ab()
 {
-	tOptex::tGuard guard( &g_00c399a8 );
+	tOptex::tGuard guard( &g_00c399a8_Owner::g_00c399a8 );
 
-	if( g_00c399c0.field_4 == 0 )
-		(std::auto_ptr<tSFCFileDatabaseMgr>&)g_00c399c0 = (const std::auto_ptr<tSFCFileDatabaseMgr>&)fn_005f72ab_ptr( new tClientChatData );
-	return (fn_005f745f_object*)g_00c399c0.field_4;
+	if( g_00c399c0_Owner::g_00c399c0.field_4 == 0 )
+		(std::auto_ptr<tSFCFileDatabaseMgr>&)g_00c399c0_Owner::g_00c399c0 = (const std::auto_ptr<tSFCFileDatabaseMgr>&)fn_005f72ab_ptr( new tClientChatData );
+	return (fn_005f745f_object*)g_00c399c0_Owner::g_00c399c0.field_4;
 }

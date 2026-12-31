@@ -1,8 +1,25 @@
+#include <stdlib.h>
 #include <string>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005ec937
+void fn_005ec937()
+{
+    atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005ec98c
 // FUNCTION: STARFLEETOP 0x005ec980
 // FUNCTION: STARFLEETOP 0x005ec94d
 std::string g_00c39388 = "MissionRelayNameC";
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005ec99e
+tMatrix g_00c39340;
 
 #include <stdio.h>
 #include <string.h>

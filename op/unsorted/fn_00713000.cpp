@@ -61,6 +61,16 @@ void* fn_00713400_class::fn_00713400(unsigned char flags)
 	return this;
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00713440
+void fn_00713440()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c7fd70;
 extern int g_00c7fd74;

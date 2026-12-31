@@ -27,3 +27,13 @@ int32u tCRC32::UpdateCRC( int32u crc_accum, const char *data_blk_ptr, int32 data
 	}
 	return crc_accum;
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fdb00
+void fn_006fdb00()
+{
+	atexit( fn_004bd431 );
+}

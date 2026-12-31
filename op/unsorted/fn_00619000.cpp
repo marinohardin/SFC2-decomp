@@ -360,6 +360,16 @@ fn_00619b50_Error::fn_00619b50_Error( const char* pName, const fn_00619a20_Conte
 {
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is empty (0x004bd431); neither
+// the global nor its class is identified.
+// FUNCTION: STARFLEETOP 0x00619bb0
+void fn_00619bb0()
+{
+	atexit( fn_004bd431 );
+}
+
 #include "unsorted/fn_00613f80_Target.h"
 
 class tCoopThread;

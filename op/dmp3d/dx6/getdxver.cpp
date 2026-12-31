@@ -190,3 +190,10 @@ VOID GetDXVersion( DWORD* pdwDXVersion, DWORD* pdwDXPlatform )
     FreeLibrary( DDHinst );
     return;
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c7c4b8, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006ad7b0
+tMatrix g_00c7c4b8;

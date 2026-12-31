@@ -576,38 +576,29 @@ void fn_006728d0()
 //
 //
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00672910
+void fn_00672910()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x00672950
+// FUNCTION: STARFLEETOP 0x00672940
 // FUNCTION: STARFLEETOP 0x00672930
 tTigerQ3BltPart g_00c68c68;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672950 is not defined in a unit yet.
-void fn_00672950();
-
-// FUNCTION: STARFLEETOP 0x00672940
-void fn_00672940()
-{
-	atexit(fn_00672950);
-}
-
+// HYPOTHESIS: 0x00672990 differs only in the name of its jump's target: the harness knows 0x00672a30
+// as another class's destructor too (bodies folded into one address).
+// FUNCTION: STARFLEETOP 0x00672990
+// FUNCTION: STARFLEETOP 0x00672980
 // FUNCTION: STARFLEETOP 0x00672970
 tQBoxRectListEx g_00c68c10;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672990 is not defined in a unit yet.
-void fn_00672990();
-
-// FUNCTION: STARFLEETOP 0x00672980
-void fn_00672980()
-{
-	atexit(fn_00672990);
-}
-
+// FUNCTION: STARFLEETOP 0x006729d0
+// FUNCTION: STARFLEETOP 0x006729c0
 // FUNCTION: STARFLEETOP 0x006729b0
 tSysMemSurf g_00c68ba8;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006729d0 is not defined in a unit yet.
-void fn_006729d0();
-
-// FUNCTION: STARFLEETOP 0x006729c0
-void fn_006729c0()
-{
-	atexit(fn_006729d0);
-}

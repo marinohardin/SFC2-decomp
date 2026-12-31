@@ -73,12 +73,12 @@ template<>
 tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem* > CreateCallback( tMetaClientNewsCtlrC* object, void (tMetaClientNewsCtlrC::*func)( tMetaClientNewsCtlrC::tMenuItem* result ) );
 
 extern char g_00c38458;    // "ASCIICharacterSet"
-// The strings are defined in unsorted/fn_005DD000.cpp and unsorted/fn_005DCB96.cpp, but for
-// 0x00c38990, which no unit defines yet.
-extern std::string g_00c38980;
-extern std::string g_00c38990;
-extern std::string g_00c389a0;
-extern std::string g_00c389b0;
+// The strings are defined in unsorted/fn_005DCB96.cpp.
+#include "unsorted/g_00c38980_Owner.h"
+#include "unsorted/g_00c38990_Owner.h"
+#include "unsorted/g_00c389a0_Owner.h"
+#include "unsorted/g_00c389b0_Owner.h"
+
 extern std::string g_00c389c0;
 extern std::string g_00c389d0;
 extern std::string g_00c389e0;
@@ -259,7 +259,7 @@ const std::string& fn_005dd5f6()
 // FUNCTION: STARFLEETOP 0x005dd60a
 const std::string& fn_005dd60a()
 {
-	return g_00c38458 ? g_00c389b0 : g_00c38a38;
+	return g_00c38458 ? g_00c389b0_Owner::g_00c389b0 : g_00c38a38;
 }
 
 // HYPOTHESIS: 0x0055e60f is one folded body, claimed on another class; its result is not used here.
@@ -282,9 +282,9 @@ void tMetaClientNewsCtlrC::fn_005dd61e()
 	}
 	if (g_00c38458)
 	{
-		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c389a0, (void*)0 ) );
-		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38990, (void*)2 ) );
-		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38980, (void*)1 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c389a0_Owner::g_00c389a0, (void*)0 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38990_Owner::g_00c38990, (void*)2 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38980_Owner::g_00c38980, (void*)1 ) );
 	}
 	else
 	{

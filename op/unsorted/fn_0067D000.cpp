@@ -184,6 +184,17 @@ tString fn_0067d950( int id )
 	return *fn_00675f70( id );
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; the destructor it pushes is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0067d9a0
+void fn_0067d9a0()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0067d9b0
 tStream& fn_0067d9b0( tStream& stream, fn_0067d9b0_Object& object )
 {

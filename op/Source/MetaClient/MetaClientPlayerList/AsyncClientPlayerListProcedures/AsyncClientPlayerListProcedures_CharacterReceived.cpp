@@ -14,21 +14,21 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-// Empty lines keep the validate on the original's line, 37.
+#include "Tiger/tvectormath.h"
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431. The lines up to here keep the validate on line 37.
+// FUNCTION: STARFLEETOP 0x00601d46
+void fn_00601d46()
+{
+	atexit( fn_004bd431 );
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x00601d57
+tMatrix g_00c3a0a0;
 
 // FUNCTION: STARFLEETOP 0x00601d69
 nAsyncClientPlayerListProcedures::tCharacterReceived::tCharacterReceived( void* relay ) :

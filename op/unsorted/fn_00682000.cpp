@@ -13,26 +13,26 @@
 
 // tInterpreter's destructor is inline in unsorted/tInterpreter.h.
 
-// HYPOTHESIS: a std::map tree's Erase(node), as at 0x006786d0: left at +0, right at +8, and the
-// nil node at +8 of the tree.
-struct fn_00682e90_Node
-{
-    fn_00682e90_Node* left;
-    fn_00682e90_Node* parent;
-    fn_00682e90_Node* right;
-};
+#include "unsorted/fn_00682e90_Tree.h"
+// The class is in unsorted/fn_00682e90_Tree.h; empty lines keep the line numbers.
 
-class fn_00682e90_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_00682e90_Node* field_8;
-    void fn_00682e90(fn_00682e90_Node* node);
-    fn_00682e90_Node* Nil() { return field_8; }
-};
 
-extern std::map<char, long> g_00c692d8;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/g_00c692d8_Owner.h"
 
 // MATCH-ONLY: the map type the executable's one copy of erase (0x00612e70) is named for; declared as
 // a specialization, so that VC6 calls it and emits no copy of it.
@@ -40,7 +40,7 @@ typedef std::map<char, eMapObjectType>::_Imp fn_00682a40_base;
 template<> fn_00682a40_base::iterator fn_00682a40_base::erase( iterator _P );
 
 // MATCH-ONLY: the map's own _Erase (0x00682e90, claimed below as fn_00682e90), by the name that the
-// map's destructor (unsorted/fn_00680000.cpp) calls it with; declared as a specialization, so that
+// library gives it for the map's declared type; declared as a specialization, so that
 // VC6 calls it and emits no copy of it.
 typedef std::map<char, long>::_Imp fn_00682a40_named;
 template<> void fn_00682a40_named::_Erase( _Nodeptr _X );
@@ -114,10 +114,10 @@ struct fn_00682a40_map
 // FUNCTION: STARFLEETOP 0x00682a40
 void fn_00682a40()
 {
-	for ( fn_00682a40_map::iterator it = ( (fn_00682a40_map&)g_00c692d8 ).begin(); it != ( (fn_00682a40_map&)g_00c692d8 ).end();
+	for ( fn_00682a40_map::iterator it = ( (fn_00682a40_map&)g_00c692d8_Owner::g_00c692d8).begin(); it != ( (fn_00682a40_map&)g_00c692d8_Owner::g_00c692d8).end();
 		fn_00682a40_tree::next( it ) )
 		delete (fn_00680270_value *)(*it).second;
-	( (fn_00682a40_map&)g_00c692d8 ).erase( ( (fn_00682a40_map&)g_00c692d8 ).begin(), ( (fn_00682a40_map&)g_00c692d8 ).end() );
+	( (fn_00682a40_map&)g_00c692d8_Owner::g_00c692d8).erase( ( (fn_00682a40_map&)g_00c692d8_Owner::g_00c692d8).begin(), ( (fn_00682a40_map&)g_00c692d8_Owner::g_00c692d8).end() );
 }
 
 // FUNCTION: STARFLEETOP 0x00682b30

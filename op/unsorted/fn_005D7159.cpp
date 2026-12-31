@@ -4,6 +4,17 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_005d70c1_element.h"
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is the empty one at 0x004bd431.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d714d
+void fn_005d714d()
+{
+	atexit(fn_004bd431);
+}
 
 // HYPOTHESIS: the library's sort helpers (<algorithm>), instantiated for the campaign record.
 // MATCH-ONLY: written as specializations so the bodies sit in this unit.

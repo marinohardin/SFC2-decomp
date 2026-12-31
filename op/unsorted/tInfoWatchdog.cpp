@@ -27,6 +27,17 @@ class tInfoRelayS;
 
 // The class is in the header above; empty lines keep the line numbers.
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d265e
+void fn_005d265e()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005d266a
 tInfoWatchdog::tInfoWatchdog()
 	: tServerWatchdog( "InfoServer", typeid( tInfoRelayS ) )

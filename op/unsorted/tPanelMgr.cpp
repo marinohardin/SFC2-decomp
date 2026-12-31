@@ -502,7 +502,7 @@ template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0
 }
 
 extern bool g_00c3a688;
-extern std::string g_00c3a5b0;	// "cRaceIcons"
+#include "unsorted/g_00c3a5b0_Owner.h"
 extern void *g_0087b684;	// points to "InitialMeta"
 extern void *g_0087b68c;	// points to "MetaMainNavigatorRadio"
 extern void *g_0087b690;	// points to "MetaSideBarRadio"
@@ -572,7 +572,7 @@ bool tPanelMgr::vfunction2()
 	fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, current + 1 );
 	dc_EnterSelectedNavigatorPanel();
 
-	tValueBtn *icons = dynamic_cast<tValueBtn *>( ( (tVisObject *(*)( long, long ))fn_004d353e )( (long)g_0087b684, (long)g_00c3a5b0.c_str() ) );
+	tValueBtn *icons = dynamic_cast<tValueBtn *>( ( (tVisObject *(*)( long, long ))fn_004d353e )( (long)g_0087b684, (long)g_00c3a5b0_Owner::g_00c3a5b0.c_str() ) );
 	if( icons )
 	{
 		icons->vfunction21( ( (fn_0042a480_object &)*(tAccessPointer< int, int > &)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa2b() + 1 );
@@ -580,7 +580,7 @@ bool tPanelMgr::vfunction2()
 		icons->vfunction13();
 		icons->vfunction15( true );
 	}
-	fn_004d3564( (const char *)g_0087b684, g_00c3a5b0.c_str(), 4 );
+	fn_004d3564( (const char *)g_0087b684, g_00c3a5b0_Owner::g_00c3a5b0.c_str(), 4 );
 
 	for( void **panel = m_0x1e0.begin(); panel != m_0x1e0.end(); ++panel )
 		( (tMetaClientPanel *)*panel )->dc_EnterPanel();

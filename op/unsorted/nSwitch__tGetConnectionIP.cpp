@@ -45,3 +45,13 @@ void nSwitch::tGetConnectionIP::StreamIn( nDataStore::tInput& input )
 {
 	input >> field_0c >> field_54 >> field_58;
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00726b90
+void fn_00726b90()
+{
+	atexit( fn_004bd431 );
+}

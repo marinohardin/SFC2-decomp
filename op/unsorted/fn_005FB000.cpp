@@ -6,6 +6,9 @@
 #include "unsorted/fn_005fb1c2_map.h"
 #include "unsorted/fn_0045cabb_map.h"
 #include "unsorted/fn_005fb3df_tree.h"
+#include "Tiger/tvectormath.h"
+#include "unsorted/g_00c39a70_Owner.h"
+#include "unsorted/g_00c39a10_Owner.h"
 
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types.
 // HYPOTHESIS: key and value are int; the insert it calls (0x0057f946) does not tell 4-byte types apart.
@@ -703,29 +706,94 @@ void fn_005fbc64()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+unsigned int __fastcall fn_006078f5( const unsigned char* p );
+
+// HYPOTHESIS: 29 three-byte entries at 0x007b58c0 and the values read from them, at 0x00c39ac4;
+// their names are not known.
+extern unsigned char g_007b58c0[][ 3 ];
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00c39ac4_VALUE { \
+	fn_006078f5( g_007b58c0[0] ), \
+	fn_006078f5( g_007b58c0[1] ), \
+	fn_006078f5( g_007b58c0[2] ), \
+	fn_006078f5( g_007b58c0[3] ), \
+	fn_006078f5( g_007b58c0[4] ), \
+	fn_006078f5( g_007b58c0[5] ), \
+	fn_006078f5( g_007b58c0[6] ), \
+	fn_006078f5( g_007b58c0[7] ), \
+	fn_006078f5( g_007b58c0[8] ), \
+	fn_006078f5( g_007b58c0[9] ), \
+	fn_006078f5( g_007b58c0[10] ), \
+	fn_006078f5( g_007b58c0[11] ), \
+	fn_006078f5( g_007b58c0[12] ), \
+	fn_006078f5( g_007b58c0[13] ), \
+	fn_006078f5( g_007b58c0[14] ), \
+	fn_006078f5( g_007b58c0[15] ), \
+	fn_006078f5( g_007b58c0[16] ), \
+	fn_006078f5( g_007b58c0[17] ), \
+	fn_006078f5( g_007b58c0[18] ), \
+	fn_006078f5( g_007b58c0[19] ), \
+	fn_006078f5( g_007b58c0[20] ), \
+	fn_006078f5( g_007b58c0[21] ), \
+	fn_006078f5( g_007b58c0[22] ), \
+	fn_006078f5( g_007b58c0[23] ), \
+	fn_006078f5( g_007b58c0[24] ), \
+	fn_006078f5( g_007b58c0[25] ), \
+	fn_006078f5( g_007b58c0[26] ), \
+	fn_006078f5( g_007b58c0[27] ), \
+	fn_006078f5( g_007b58c0[28] ) }
+
+typedef unsigned long ULONG;	// as <windows.h> has it; the manifest reads a one-word type only
+
+// FUNCTION: STARFLEETOP 0x005fbc75
+ULONG g_00c39ac4[29] = g_00c39ac4_VALUE;
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005fbe2e
+tMatrix g_00c39a80;
+
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbe89
 // FUNCTION: STARFLEETOP 0x005fbe7d
 // FUNCTION: STARFLEETOP 0x005fbe4a
-std::string g_s00c39a70 = "MetaChatBar";
+std::string g_00c39a70_Owner::g_s00c39a70 = "MetaChatBar";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbeef
 // FUNCTION: STARFLEETOP 0x005fbee3
 // FUNCTION: STARFLEETOP 0x005fbeb0
-std::string g_s00c39a58 = "MetaChat";
+std::string g_00c39a70_Owner::g_s00c39a58 = "MetaChat";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbf55
 // FUNCTION: STARFLEETOP 0x005fbf49
 // FUNCTION: STARFLEETOP 0x005fbf16
-std::string g_s00c39a48 = "BigAssChat";
+std::string g_00c39a70_Owner::g_s00c39a48 = "BigAssChat";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbfbb
 // FUNCTION: STARFLEETOP 0x005fbfaf
 // FUNCTION: STARFLEETOP 0x005fbf7c
-std::string g_s00c39a38 = "MaxChat";
+std::string g_00c39a70_Owner::g_s00c39a38 = "MaxChat";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its dynamic initializer. Its registration is 0x005fc015 and
+// its destructor 0x005fc021, in unsorted/fn_005FC000.cpp.
 // FUNCTION: STARFLEETOP 0x005fbfe2
-std::string g_s00c39a28 = "MinChat";
+std::string g_00c39a70_Owner::g_s00c39a28 = "MinChat";
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
+// MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
+#define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
+
+// HYPOTHESIS: a static optex at 0x00c39a10; its name is not known.
+// FUNCTION: STARFLEETOP 0x005fc075
+// FUNCTION: STARFLEETOP 0x005fc069
+// FUNCTION: STARFLEETOP 0x005fc048
+tOptex g_00c39a10_Owner::g_00c39a10 = DEFAULT_THREAD_USE;
 
 // MATCH-ONLY: the caller of 0x005fb00a is not written yet; VC6 emits the specialization only
 // once the class is instantiated. Drop this line when the caller lands.

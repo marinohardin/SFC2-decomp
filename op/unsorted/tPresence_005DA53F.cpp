@@ -44,6 +44,18 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005da533
+void fn_005da533()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005da53f
 tPresence::tPresence() :
 	m08( 0 ),

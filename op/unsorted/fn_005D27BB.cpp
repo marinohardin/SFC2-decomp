@@ -52,54 +52,40 @@ inline bool tConstSmartPtr<tnPtr>::IsValid() const
 #include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/fn_005d3794_object.h"
 
-extern fn_005d3794_object g_00c388d8;
-// HYPOTHESIS: the global the function below fills; its name is not known.
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d27a5
+void fn_005d27a5()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the owner of the global the function below fills is not known. Its atexit destructor
+// runs once behind a guard bit, the shape VC6 gives a static data member.
+class g_00c388d8_Owner
+{
+public:
+	static fn_005d3794_object g_00c388d8;
+};
+
+// FUNCTION: STARFLEETOP 0x005d27d6
 // FUNCTION: STARFLEETOP 0x005d27ca
 // FUNCTION: STARFLEETOP 0x005d27bb
-fn_005d3794_object g_00c388d8;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+fn_005d3794_object g_00c388d8_Owner::g_00c388d8;
 
 // FUNCTION: STARFLEETOP 0x005d27f1
 tObject_005d27f1* fn_005d27f1()
 {
-	if( !g_00c388d8.m_value )
+	if( !g_00c388d8_Owner::g_00c388d8.m_value )
 	{
-		g_00c388d8 = fn_005d3794_object( (fn_005d28c1_object*)new fn_005d2a41_Object );
+		g_00c388d8_Owner::g_00c388d8 = fn_005d3794_object( (fn_005d28c1_object*)new fn_005d2a41_Object );
 	}
 
-	return (tObject_005d27f1*)g_00c388d8.m_value;
+	return (tObject_005d27f1*)g_00c388d8_Owner::g_00c388d8.m_value;
 }
 
 // FUNCTION: STARFLEETOP 0x005d285b

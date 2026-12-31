@@ -1840,6 +1840,13 @@ unsigned char twStandardSoundChannel::mSet3DSoundPosition( tPoint3* position )
 	return kTrue;
 }
 
+#line 1844 "twSound.cpp"
+// HYPOTHESIS: a global tMatrix at 0x00c64740, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x00644950
+tMatrix g_00c64740;
+#line 1924 "twSound.cpp"
+
 // FUNCTION: STARFLEETOP 0x00644970
 unsigned char twStandardSoundChannel::mSet3DSoundOrientation( tPoint3* orientation )
 {

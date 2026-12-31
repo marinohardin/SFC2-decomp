@@ -9,6 +9,10 @@
 #include "unsorted/fn_0060b5e6_Object.h"
 #include "unsorted/fn_0052aa9b_value.h"
 #include "unsorted/fn_0052a30b_elem.h"
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0060be49.
 struct fn_0060be49_elem
@@ -449,4 +453,104 @@ void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V)
 fn_0060be49_elem::fn_0060be49_elem(const fn_0060be49_elem& other)
 	: m_00(other.m_00), m_04(other.m_04)
 {
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060be96
+void fn_0060be96()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060beb7
+void fn_0060beb7()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060bed8
+void fn_0060bed8()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060bee9
+tMatrix g_00c3a6b8;
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060bf10
+void fn_0060bf10()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060bf21
+tMatrix g_00c3a700;
+
+unsigned int __fastcall fn_006078f5( const unsigned char* p );
+
+// HYPOTHESIS: 29 three-byte entries at 0x007b6338 and the values read from them, at 0x00c3a744;
+// their names are not known.
+extern const unsigned char g_007b6338[29][3];
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00c3a744_VALUE { \
+	fn_006078f5( g_007b6338[0] ), \
+	fn_006078f5( g_007b6338[1] ), \
+	fn_006078f5( g_007b6338[2] ), \
+	fn_006078f5( g_007b6338[3] ), \
+	fn_006078f5( g_007b6338[4] ), \
+	fn_006078f5( g_007b6338[5] ), \
+	fn_006078f5( g_007b6338[6] ), \
+	fn_006078f5( g_007b6338[7] ), \
+	fn_006078f5( g_007b6338[8] ), \
+	fn_006078f5( g_007b6338[9] ), \
+	fn_006078f5( g_007b6338[10] ), \
+	fn_006078f5( g_007b6338[11] ), \
+	fn_006078f5( g_007b6338[12] ), \
+	fn_006078f5( g_007b6338[13] ), \
+	fn_006078f5( g_007b6338[14] ), \
+	fn_006078f5( g_007b6338[15] ), \
+	fn_006078f5( g_007b6338[16] ), \
+	fn_006078f5( g_007b6338[17] ), \
+	fn_006078f5( g_007b6338[18] ), \
+	fn_006078f5( g_007b6338[19] ), \
+	fn_006078f5( g_007b6338[20] ), \
+	fn_006078f5( g_007b6338[21] ), \
+	fn_006078f5( g_007b6338[22] ), \
+	fn_006078f5( g_007b6338[23] ), \
+	fn_006078f5( g_007b6338[24] ), \
+	fn_006078f5( g_007b6338[25] ), \
+	fn_006078f5( g_007b6338[26] ), \
+	fn_006078f5( g_007b6338[27] ), \
+	fn_006078f5( g_007b6338[28] ) }
+
+typedef unsigned int UINT;	// as <windows.h> has it; the manifest reads a one-word type only
+
+// FUNCTION: STARFLEETOP 0x0060bf38
+UINT g_00c3a744[29] = g_00c3a744_VALUE;
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c101
+void fn_0060c101()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c122
+void fn_0060c122()
+{
+	atexit( fn_004bd431 );
 }

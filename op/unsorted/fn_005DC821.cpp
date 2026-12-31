@@ -13,6 +13,18 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005dc815
+void fn_005dc815()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005dc821
 nAsyncClientNewsProcedure::tNewsFlash::tNewsFlash()
 {

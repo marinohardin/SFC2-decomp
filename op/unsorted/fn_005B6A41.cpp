@@ -82,3 +82,14 @@ bool tHexPoint::fn_005b6b81( int y )
 	m_10 = y;
 	return true;
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b6ba2
+void fn_005b6ba2()
+{
+	atexit( fn_004bd431 );
+}

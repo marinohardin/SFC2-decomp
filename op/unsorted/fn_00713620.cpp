@@ -20,6 +20,16 @@ tSwitchThreadState::~tSwitchThreadState()
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00713670
+void fn_00713670()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c7fd88;
 extern int g_00c7fd8c;

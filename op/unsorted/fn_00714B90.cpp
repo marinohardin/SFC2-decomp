@@ -8,6 +8,7 @@
 
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
+#include <ios>
 
 extern "C" int atexit(void (*func)(void));
 
@@ -87,6 +88,13 @@ void fn_00714c60();
 void fn_00714c50()
 {
 	atexit(fn_00714c60);
+}
+
+// HYPOTHESIS: the destructor of the global at 0x00c7fd81, a std::ios_base::Init by what it calls.
+// FUNCTION: STARFLEETOP 0x00714c60
+void fn_00714c60()
+{
+	((std::ios_base::Init*)&g_00c7fd81)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fd80; its name is not known.

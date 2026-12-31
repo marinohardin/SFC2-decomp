@@ -26,3 +26,13 @@ tWinClockGlobal* tWinClockGlobal::fn_006fe230( unsigned int flags )
 tWinClockGlobal::~tWinClockGlobal()
 {
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fe280
+void fn_006fe280()
+{
+	atexit( fn_004bd431 );
+}

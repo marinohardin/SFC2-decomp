@@ -7,57 +7,107 @@
 
 #include "Common/Log/LogStream.h"
 
-// The initializers, as macros so that tools/manifest.py reads each definition as one of a global.
-#define NAME_00C388A0 { "ListeningPost" }
-#define NAME_00C38888 { "BaseStation" }
-#define NAME_00C38878 { "BattleStation" }
-#define NAME_00C38868 { "StarBase" }
-#define NAME_00C38858 { "Weapons Platform" }
-#define NAME_00C38848 { "Unknown Base Type" }
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
-// HYPOTHESIS: six global std::strings; their names are not known.
-// MATCH-ONLY: each is an array of one, so that fn_005b6f26 returns its address by its name.
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b6bc3
+void fn_005b6bc3()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: six static std::string members, as their guarded destructors show; their classes and
+// names are not known.
+class g_00c388a0_Owner
+{
+public:
+	static std::string g_00c388a0;
+};
+
+// FUNCTION: STARFLEETOP 0x005b6c18
 // FUNCTION: STARFLEETOP 0x005b6c0c
 // FUNCTION: STARFLEETOP 0x005b6bd9
-std::string g_00c388a0[1] = NAME_00C388A0;
+std::string g_00c388a0_Owner::g_00c388a0 = "ListeningPost";
 
+class g_00c38888_Owner
+{
+public:
+	static std::string g_00c38888;
+};
+
+// FUNCTION: STARFLEETOP 0x005b6c7e
 // FUNCTION: STARFLEETOP 0x005b6c72
 // FUNCTION: STARFLEETOP 0x005b6c3f
-std::string g_00c38888[1] = NAME_00C38888;
+std::string g_00c38888_Owner::g_00c38888 = "BaseStation";
 
+class g_00c38878_Owner
+{
+public:
+	static std::string g_00c38878;
+};
+
+// FUNCTION: STARFLEETOP 0x005b6ce4
 // FUNCTION: STARFLEETOP 0x005b6cd8
 // FUNCTION: STARFLEETOP 0x005b6ca5
-std::string g_00c38878[1] = NAME_00C38878;
+std::string g_00c38878_Owner::g_00c38878 = "BattleStation";
 
+class g_00c38868_Owner
+{
+public:
+	static std::string g_00c38868;
+};
+
+// FUNCTION: STARFLEETOP 0x005b6d4a
 // FUNCTION: STARFLEETOP 0x005b6d3e
 // FUNCTION: STARFLEETOP 0x005b6d0b
-std::string g_00c38868[1] = NAME_00C38868;
+std::string g_00c38868_Owner::g_00c38868 = "StarBase";
 
+class g_00c38858_Owner
+{
+public:
+	static std::string g_00c38858;
+};
+
+// FUNCTION: STARFLEETOP 0x005b6db0
 // FUNCTION: STARFLEETOP 0x005b6da4
 // FUNCTION: STARFLEETOP 0x005b6d71
-std::string g_00c38858[1] = NAME_00C38858;
+std::string g_00c38858_Owner::g_00c38858 = "Weapons Platform";
 
+class g_00c38848_Owner
+{
+public:
+	static std::string g_00c38848;
+};
+
+// FUNCTION: STARFLEETOP 0x005b6e16
 // FUNCTION: STARFLEETOP 0x005b6e0a
 // FUNCTION: STARFLEETOP 0x005b6dd7
-std::string g_00c38848[1] = NAME_00C38848;
+std::string g_00c38848_Owner::g_00c38848 = "Unknown Base Type";
 
 #include "unsorted/c_005cf073_Object.h"
 #include "unsorted/c_auto_ptr.h"
 
-extern c_auto_ptr<c_005cf073_Object> g_00c38840;
+class g_00c38840_Owner
+{
+public:
+	static c_auto_ptr<c_005cf073_Object> g_00c38840;
+};
 
-// HYPOTHESIS: the definition of the global at 0x00c38840; the compiler emits its initializer and
-// its atexit registration.
+// HYPOTHESIS: a static member, as its guarded destructor shows; its class is not known. The
+// compiler emits its initializer, its atexit registration and its destructor.
+// FUNCTION: STARFLEETOP 0x005b6e58
 // FUNCTION: STARFLEETOP 0x005b6e4c
 // FUNCTION: STARFLEETOP 0x005b6e3d
-c_auto_ptr<c_005cf073_Object> g_00c38840;
+c_auto_ptr<c_005cf073_Object> g_00c38840_Owner::g_00c38840;
 
 // FUNCTION: STARFLEETOP 0x005b6e73
 c_005cf073_Object *fn_005b6e73()
 {
-	if ( g_00c38840.get() == 0 )
-		g_00c38840 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
-	return g_00c38840.get();
+	if ( g_00c38840_Owner::g_00c38840.get() == 0 )
+		g_00c38840_Owner::g_00c38840 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
+	return g_00c38840_Owner::g_00c38840.get();
 }
 
 // FUNCTION: STARFLEETOP 0x005b6edd
@@ -89,16 +139,16 @@ void* __stdcall fn_005b6f26( long classFlag )
 	switch( classFlag )
 	{
 	case 1:
-		return g_00c38868;
+		return &g_00c38868_Owner::g_00c38868;
 	case 2:
-		return g_00c38878;
+		return &g_00c38878_Owner::g_00c38878;
 	case 4:
-		return g_00c38888;
+		return &g_00c38888_Owner::g_00c38888;
 	case 8:
-		return g_00c38858;
+		return &g_00c38858_Owner::g_00c38858;
 	case 0x10:
-		return g_00c388a0;
+		return &g_00c388a0_Owner::g_00c388a0;
 	default:
-		return g_00c38848;
+		return &g_00c38848_Owner::g_00c38848;
 	}
 }

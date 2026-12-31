@@ -15,6 +15,22 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005cfeb7
+void fn_005cfeb7()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global copied at startup from the one at 0x00873724; the type of both is not known.
+extern int g_00873724;
+// FUNCTION: STARFLEETOP 0x005cfec8
+int g_00c388c8 = g_00873724;
+
 // FUNCTION: STARFLEETOP 0x005cfed3
 tSecurityCtlrS::tSecurityCtlrS() :
 	m04( new tVerification ),

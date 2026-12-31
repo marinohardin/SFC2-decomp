@@ -21,3 +21,13 @@ void fn_emit_006fdfe0( std::auto_ptr<tStatTracker>* pointer )
 	pointer->~auto_ptr();
 }
 #pragma inline_depth()
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fe020
+void fn_006fe020()
+{
+	atexit( fn_004bd431 );
+}

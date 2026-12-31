@@ -110,18 +110,18 @@ void nSwitch::tProxyObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 	}
 }
 
-// HYPOTHESIS: a global of an unnamed class at 0x00c7fdc1; its name is not known.
-// FUNCTION: STARFLEETOP 0x00725500
-fn_0074d41f_Object g_00c7fdc1;
+// The global at 0x00c7fdc1 is the one <iostream> defines in every unit that includes it. Only <ios>
+// is included, so that no second copy of the global after it is emitted.
+#include <ios>
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725520 is not defined in a unit yet.
-void fn_00725520();
-
+// FUNCTION: STARFLEETOP 0x00725520
 // FUNCTION: STARFLEETOP 0x00725510
-void fn_00725510()
-{
-	atexit(fn_00725520);
-}
+// FUNCTION: STARFLEETOP 0x00725500
+static std::ios_base::Init _Ios_init;
+
+
+
+
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdc0; its name is not known.
 // FUNCTION: STARFLEETOP 0x00725560
@@ -390,4 +390,13 @@ fn_0074d8ad_Object g_00c7fdc4;
 void tDateAndTime::StreamOut( nDataStore::tOutput& output ) const
 {
 	output << fTime;
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00725e00
+void fn_00725e00()
+{
+	atexit(fn_004bd431);
 }

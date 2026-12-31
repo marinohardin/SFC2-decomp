@@ -10,8 +10,11 @@
 #include <windows.h>
 #include <d3d.h>
 
+// MATCH-ONLY: inline, as the original's compiler expanded it in kIdentityMtx's initializer
+// (0x0069ccf0) and still emitted it here; without it ours calls it there. fn_emit_0069c250 at the
+// end of the file makes this unit emit it.
 // FUNCTION: STARFLEETOP 0x0069c250
-void tMatrix::mIdentity(void)
+inline void tMatrix::mIdentity(void)
 {
 	fM[0][0] = 1.0f;	fM[0][1] = 0.0f;	fM[0][2] = 0.0f;	fM[0][3] = 0.0f;
 	fM[1][0] = 0.0f;	fM[1][1] = 1.0f;	fM[1][2] = 0.0f;	fM[1][3] = 0.0f;
@@ -356,6 +359,10 @@ void IntelSquareRoot( float value, float *result )
 	*result = (float)sqrt( value );
 }
 
+// STARFLEETOP 0x00c74010. HYPOTHESIS: static and const; nothing else in this file reads it.
+// FUNCTION: STARFLEETOP 0x0069ccf0
+static const tMatrix kIdentityMtx;
+
 // The formatted text is used no further in the exe. The parameter names are descriptive, after
 // the callers.
 // FUNCTION: STARFLEETOP 0x0069cda0
@@ -473,4 +480,11 @@ void fn_0069cda0( long hr, const char *file, int line )
 		break;
 	}
 	sprintf(message, "Direct3D Error %s\nin file %s at line %d", error, file, line);
+}
+
+// MATCH-ONLY: never called; taking the address emits mIdentity (0x0069c250) out of line.
+typedef void (tMatrix::*tIdentityFunction)(void);
+tIdentityFunction fn_emit_0069c250(void)
+{
+	return &tMatrix::mIdentity;
 }

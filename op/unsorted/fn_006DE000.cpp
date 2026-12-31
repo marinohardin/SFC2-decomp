@@ -296,6 +296,18 @@ public:
 
 
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its destructor is the empty
+// one at 0x004bd431. Defining such a global puts an empty initializer piece, which has no address
+// here, before the registration in the stack, so the registration is written out.
+// FUNCTION: STARFLEETOP 0x006de390
+void fn_006de390()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x006de3a0
 bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 {

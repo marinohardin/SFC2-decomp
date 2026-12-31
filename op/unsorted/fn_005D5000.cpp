@@ -114,11 +114,11 @@ struct fn_005d6ad5_owner { std::auto_ptr<fn_005d4ee3_class>& fn_005d6ad5(
 	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw(); };
 
 #include "unsorted/fn_005d6b1f_object.h"
-// MATCH-ONLY: the pointer's destructor is called by the name its address is claimed with (0x005d6b1f).
-template<> inline std::auto_ptr<fn_005d4ee3_class>::~auto_ptr() { ( (fn_005d6b1f_object*)this )->fn_005d6b1f_object::~fn_005d6b1f_object(); }
+#include "unsorted/g_00c38958_Owner.h"
+// The pointer and its destructor's specialization are in the header above.
 
 // HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
-extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
+
 
 // FUNCTION: STARFLEETOP 0x005d5377
 WONAPI::ServerContext::ServerContext()
@@ -152,9 +152,9 @@ void fn_005d5410_section::fn_005d5410()
 // FUNCTION: STARFLEETOP 0x005d5643
 fn_005d4ee3_class *fn_005d5643()
 {
-	if ( g_00c38958.get() == 0 )
-		( (fn_005d6ad5_owner*)&g_00c38958 )->fn_005d6ad5( std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class ) );
-	return g_00c38958.get();
+	if ( g_00c38958_Owner::g_00c38958.get() == 0 )
+		( (fn_005d6ad5_owner*)&g_00c38958_Owner::g_00c38958 )->fn_005d6ad5( std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class ) );
+	return g_00c38958_Owner::g_00c38958.get();
 }
 
 tSettings *fn_005d481f();

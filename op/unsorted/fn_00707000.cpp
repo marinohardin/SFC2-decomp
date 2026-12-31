@@ -8,6 +8,7 @@
 #include "unsorted/fn_00571ade_pair.h"
 #define fn_007073a0_OPAQUE_INDEX	// MATCH-ONLY: the pair specialized below must not be instantiated yet
 #include "Common/Database/Database.h"
+#include <ios>
 
 namespace nDatabase { class tID; }
 
@@ -170,6 +171,16 @@ void fn_emit_00707400( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it,
 }
 #pragma inline_depth()
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x007074b0
+void fn_007074b0()
+{
+	atexit(fn_004bd431);
+}
+
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x007074c0
 template<> inline std::deque<nDatabase::tDatabase::tLockInfo>::iterator std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator+( ptrdiff_t _N ) const
@@ -281,15 +292,20 @@ void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it,
 // FUNCTION: STARFLEETOP 0x00707e10
 fn_0074d41f_Object g_00c7fc99;
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00707e30 is not defined in a unit yet.
 void fn_00707e30();
 
 // FUNCTION: STARFLEETOP 0x00707e20
 void fn_00707e20()
 {
 	atexit(fn_00707e30);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the ios_base::Init object
+// at 0x00c7fc99.
+// FUNCTION: STARFLEETOP 0x00707e30
+void fn_00707e30()
+{
+	((std::ios_base::Init*)&g_00c7fc99)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fc98; its name is not known.

@@ -22,6 +22,17 @@ void tAllocatedClass::mSetAllocatorID( iAllocatorID allocID )
 	fAllocID = allocID;
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006f5760
+void fn_006f5760()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f851; its name is not known.
 // FUNCTION: STARFLEETOP 0x006f57a0
 // FUNCTION: STARFLEETOP 0x006f5790
@@ -40,8 +51,6 @@ void fn_006f5800_owner::fn_006f5800()
 	g_00c7f848 = 0;
 	g_00c7f84c = 0;
 }
-
-extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006f5820 is not defined in a unit yet.
 void fn_006f5820();

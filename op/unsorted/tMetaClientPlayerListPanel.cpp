@@ -216,13 +216,13 @@ void tMetaClientPlayerListPanel::fn_00602670()
 struct fn_0060810e_entry;
 
 // HYPOTHESIS: a global optex guards the table answered below; the original's names are not known.
-extern tOptex g_00c3a138;
+#include "unsorted/g_00c3a138_Owner.h"
 extern fn_0060810e_entry g_0087ae10;
 
 // FUNCTION: STARFLEETOP 0x00602749
 fn_0060810e_entry* fn_00602749()
 {
-	tOptex::tGuard guard( &g_00c3a138 );
+	tOptex::tGuard guard( &g_00c3a138_Owner::g_00c3a138 );
 
 	return &g_0087ae10;
 }
@@ -233,7 +233,7 @@ extern int g_0087ae18;
 // FUNCTION: STARFLEETOP 0x00602764
 int fn_00602764()
 {
-	tOptex::tGuard guard( &g_00c3a138 );
+	tOptex::tGuard guard( &g_00c3a138_Owner::g_00c3a138 );
 
 	return g_0087ae18;
 }

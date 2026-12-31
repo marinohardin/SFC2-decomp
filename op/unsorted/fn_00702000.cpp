@@ -110,3 +110,13 @@ void fn_00702cb0_use( const std::string* s, const char* set )
 	std::string::size_type (std::string::*find)( const char*, std::string::size_type, std::string::size_type ) const = &std::string::find_last_not_of;
 	(s->*find)( set, 0, 1 );
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00702d40
+void fn_00702d40()
+{
+	atexit( fn_004bd431 );
+}

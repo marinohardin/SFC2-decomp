@@ -47,6 +47,18 @@ void fn_006142c0_owner::fn_006142c0()
 // The class is in the header above; empty lines keep the line numbers.
 #include "unsorted/fn_00614330_Owner.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; its destructor is the shared
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006142f0
+void fn_006142f0()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the original stores field_0c after it pushes the call's argument; this stores it
 // before. Everything else matches.
 // FUNCTION: STARFLEETOP 0x00614300
@@ -119,6 +131,14 @@ void fn_006123b0( const char* pText );
 
 // HYPOTHESIS: the connection callback 0x00614520 hands to EnumConnections.
 int __stdcall fn_00619dc0( const GUID* pId, void* pConnection, unsigned long size, const void* pName, unsigned long flags, void* pContext );
+
+// HYPOTHESIS: the atexit registration of a global not identified; its destructor is the shared
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00614450
+void fn_00614450()
+{
+	atexit( fn_004bd431 );
+}
 
 // The name is not used: the base always gets the same text.
 // HYPOTHESIS: the analysis ends this function at 0x006144f1, after its catch block. The bytes up

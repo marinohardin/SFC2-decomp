@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 // The class is in unsorted/tHelpSettings.h; empty lines keep the line numbers.
+#include "Tiger/tvectormath.h"
 #include "unsorted/tHelpSettings.h"
 #include "unsorted/fn_00604930_object.h"
 
@@ -21,6 +22,22 @@
 
 
 
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id (its guard, 0x00c8193c, is
+// tested just before), written out: the compiler gives its own copy a stray library line, so it
+// cannot be claimed by symbol. The destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060480e
+void fn_0060480e()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c3a250; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060481f
+tMatrix g_00c3a250;
 
 // FUNCTION: STARFLEETOP 0x00604831
 tHelpSettings::tHelpSettings()

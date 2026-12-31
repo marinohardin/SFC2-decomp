@@ -13,7 +13,10 @@ public:
 	// MATCH-ONLY: the size and the flag are default arguments so that the global g_00c7ed90 can be
 	// written without a parameter list, the form tools/manifest.py reads; the call is the same.
 	fn_006eed00_Object( const unsigned char * data, int size = 0x331, bool flag = false );
-#ifndef FN_006EED00_OBJECT_DTOR_EXPANDED	// MATCH-ONLY: 0x006d73f0 expands the destructor
+#ifdef FN_006EED00_DESTRUCTOR_INLINE
+	// MATCH-ONLY: 0x006d5690 jumps to 0x006d56b0, claimed as the destructor of tElement_006d56b0.
+	~fn_006eed00_Object() { reinterpret_cast< tElement_006d56b0* >( this )->~tElement_006d56b0(); }
+#elif !defined( FN_006EED00_OBJECT_DTOR_EXPANDED )	// MATCH-ONLY: 0x006d73f0 expands the destructor
 	~fn_006eed00_Object();
 #endif
 	void fn_006eede0();

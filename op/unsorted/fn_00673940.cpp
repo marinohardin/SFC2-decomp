@@ -30,6 +30,17 @@ iTruth	tPart::mIsCommon( tPart* otherPart )
 	return (otherPart==this);
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006739a0
+void fn_006739a0()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x006739b0
 bool fn_006739b0( tNotifiee *aNotifiee, const char *aName )
 {

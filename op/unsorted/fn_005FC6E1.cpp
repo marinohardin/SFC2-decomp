@@ -44,7 +44,7 @@ inline void tOptex::Leave() throw()
 struct fn_0060810e_entry;
 
 // HYPOTHESIS: a global optex guards the table answered below; the original's names are not known.
-extern tOptex g_00c39a10;
+#include "unsorted/g_00c39a10_Owner.h"
 extern fn_0060810e_entry g_00879390;
 
 int fn_00607906( int param_1, int param_2, int param_3 );
@@ -74,7 +74,7 @@ int __stdcall fn_005fc762( unsigned int color )
 // FUNCTION: STARFLEETOP 0x005fc781
 fn_0060810e_entry* fn_005fc781()
 {
-	tOptex::tGuard guard( &g_00c39a10 );
+	tOptex::tGuard guard( &g_00c39a10_Owner::g_00c39a10 );
 
 	return &g_00879390;
 }
@@ -85,7 +85,7 @@ extern int g_00879398;
 // FUNCTION: STARFLEETOP 0x005fc79c
 int fn_005fc79c()
 {
-	tOptex::tGuard guard( &g_00c39a10 );
+	tOptex::tGuard guard( &g_00c39a10_Owner::g_00c39a10 );
 
 	return g_00879398;
 }

@@ -13,6 +13,9 @@
 
 extern std::auto_ptr<CSymbolEngine> fSymbolEngine;
 
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
 // The callback StackWalk asks for a module's base address (tCallStack::BuildCallStack).
 // FUNCTION: STARFLEETOP 0x00712370
 DWORD __stdcall fn_00712370( HANDLE process, DWORD address )
@@ -122,9 +125,23 @@ DWORD ConvertAddress( DWORD address, char* text )
 	return end - text;
 }
 
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00712660
+void fn_00712660()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00712670
 nDatabase::tAccessViolationOnNonLockedObject::tAccessViolationOnNonLockedObject( const char* pDescription, const char* pFile, int32 lineNumber )
 	: nException::tBaseException( "Access violation on non locked object", pFile, lineNumber ),
 	  field_14( pDescription )
 {
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x007126c0
+void fn_007126c0()
+{
+	atexit( fn_004bd431 );
 }

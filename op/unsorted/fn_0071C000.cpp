@@ -264,6 +264,16 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 class fn_007134c0_Object;
 fn_007134c0_Object* dc_GetSwitchThreadState();
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0071c7a0
+void fn_0071c7a0()
+{
+	atexit( fn_004bd431 );
+}
+
 // MATCH-ONLY: the cast undoes the placeholder type 0x007134c0 is declared with; what it returns is
 // the switch's tThreadState (unsorted/fn_00713000.cpp).
 // HYPOTHESIS: the callback's argument is the packet's address, which the work item receives as a long.

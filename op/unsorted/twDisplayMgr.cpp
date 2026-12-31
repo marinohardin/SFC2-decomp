@@ -32,6 +32,13 @@ twDisplayMgr::~twDisplayMgr()
 	}
 }
 
+// HYPOTHESIS: the display mode manager, a global at 0x00c7c688; its name is not known.
+// FUNCTION: STARFLEETOP 0x006b9090 _$E2
+twDisplayMgr g_00c7c688;
+
+// FUNCTION: STARFLEETOP 0x006b90a0
+tOSDisplayMgr &gOSDisplayMgr = g_00c7c688;
+
 // FUNCTION: STARFLEETOP 0x006b90b0
 unsigned char twDisplayMgr::mInit()
 {

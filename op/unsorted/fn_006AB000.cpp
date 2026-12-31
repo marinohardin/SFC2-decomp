@@ -55,6 +55,13 @@ unsigned char CanRenderAtMode( D3DEnum_DriverInfo *driver, tParams &params )
 	return 0;
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c7c2a8, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006ab360
+tMatrix g_00c7c2a8;
+
 // FUNCTION: STARFLEETOP 0x006ab380
 void tD3DViewMgr::tD3DBatch::mRealFlush()
 {
@@ -329,3 +336,13 @@ unsigned char tD3DViewMgr::mDrawPoints( int texture, int count )
 	}
 	return 1;
 }
+
+// HYPOTHESIS: a global tMatrix at 0x00c7c2f0, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006abdc0
+tMatrix g_00c7c2f0;
+
+// HYPOTHESIS: a global tMatrix at 0x00c7c338, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006abde0
+tMatrix g_00c7c338;

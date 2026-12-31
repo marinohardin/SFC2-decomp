@@ -548,6 +548,18 @@ void fn_00613ea0( fn_00613be0_entry* _P, const fn_00613be0_entry& _V )
 	new ( (void*)_P ) fn_00613be0_entry( _V );
 }
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; its destructor is the shared
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00613f10
+void fn_00613f10()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00613f20
 fn_00613f80_Target::fn_00613f80_Target()
 {

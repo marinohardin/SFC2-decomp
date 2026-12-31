@@ -125,8 +125,24 @@ void fn_007161a0()
 	atexit(fn_007161b0);
 }
 
+// HYPOTHESIS: the destructor of the global at 0x00c7fd95, a std::ios_base::Init by what it calls.
+// FUNCTION: STARFLEETOP 0x007161b0
+void fn_007161b0()
+{
+	((std::ios_base::Init*)&g_00c7fd95)->~Init();
+}
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fd94; its name is not known.
 // FUNCTION: STARFLEETOP 0x007161f0
 // FUNCTION: STARFLEETOP 0x007161e0
 // FUNCTION: STARFLEETOP 0x007161d0
 fn_0074d8ad_Object g_00c7fd94;
+
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00716220
+void fn_00716220()
+{
+	atexit( fn_004bd431 );
+}

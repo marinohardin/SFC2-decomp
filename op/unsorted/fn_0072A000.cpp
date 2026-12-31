@@ -8,6 +8,7 @@
 #include "unsorted/nSwitch__tUniqueName.h"
 
 #include <map>
+#include <ios>
 
 class fn_00727a40_owner;
 
@@ -34,13 +35,21 @@ void fn_0072a340_Value::fn_0072a340()
 // FUNCTION: STARFLEETOP 0x0072a360
 fn_0074d41f_Object g_00c7fde1;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072a380 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global.
 void fn_0072a380();
 
 // FUNCTION: STARFLEETOP 0x0072a370
 void fn_0072a370()
 {
 	atexit(fn_0072a380);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the object at 0x00c7fde1,
+// a std::ios_base::Init by what it calls; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x0072a380
+void fn_0072a380()
+{
+	((std::ios_base::Init*)&g_00c7fde1)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fde0; its name is not known.

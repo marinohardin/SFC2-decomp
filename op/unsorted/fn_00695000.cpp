@@ -56,6 +56,16 @@ void fn_006966e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 
 // HYPOTHESIS: copies the part of an image inside a rectangle to pixels; only the low byte of the
 // last value is tested, so it was probably a truth value.
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006951d0_Type
+{
+	~g_006951d0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006951d0 _$E4
+g_006951d0_Type g_006951d0;
+
 // FUNCTION: STARFLEETOP 0x006951e0
 void fn_006951e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip, int c, int d )

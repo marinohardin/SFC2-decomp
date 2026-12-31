@@ -5,6 +5,10 @@
 
 #include <string>
 #include <string.h>
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
 
 #include "Common/MemberCallback.h"
 #include "Common/Timer/HeartbeatTimer.h"
@@ -74,6 +78,18 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 {}
 
 typedef tMemberCallback<tMetaClientChatCtlrC, int32u> fn_005f8066_callback;
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f8043
+void fn_005f8043()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005f8054
+tMatrix g_00c399c8;
 
 // The class by the vftable it stores (0x007b5884, RTTI).
 // FUNCTION: STARFLEETOP 0x005f8066

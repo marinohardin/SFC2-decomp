@@ -171,14 +171,14 @@ struct fn_0060810e_entry;
 
 // HYPOTHESIS: the global optex of unsorted/fn_005F49D4.cpp guards the table below and its byte
 // size; the original's names are not known.
-extern tOptex g_00c39900;
+#include "unsorted/g_00c39900_Owner.h"
 extern fn_0060810e_entry g_00878978;
 extern int g_00878b10;
 
 // FUNCTION: STARFLEETOP 0x005f52fb
 fn_0060810e_entry* fn_005f52fb()
 {
-	tOptex::tGuard guard( &g_00c39900 );
+	tOptex::tGuard guard( &g_00c39900_Owner::g_00c39900 );
 
 	return &g_00878978;
 }
@@ -186,7 +186,7 @@ fn_0060810e_entry* fn_005f52fb()
 // FUNCTION: STARFLEETOP 0x005f5316
 int fn_005f5316()
 {
-	tOptex::tGuard guard( &g_00c39900 );
+	tOptex::tGuard guard( &g_00c39900_Owner::g_00c39900 );
 
 	return g_00878b10;
 }

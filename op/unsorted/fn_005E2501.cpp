@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "Tiger/tvectormath.h"
 #include "unsorted/tCompassRose.h"
 
 // 0x0079564c is std::string's _Nullstr, so this global is a std::string whose
@@ -59,6 +60,61 @@ void tCompassRose::fn_005e254f( long *msg )
 		break;
 	}
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005e25ca
+void fn_005e25ca()
+{
+	atexit( fn_004bd431 );
+}
+
+unsigned int __fastcall fn_006078f5( const unsigned char* p );
+
+// HYPOTHESIS: 29 three-byte entries at 0x007b5038 and the values read from them, at 0x00c39058;
+// their names are not known.
+extern unsigned char g_007b5038[][ 3 ];
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00c39058_VALUE { \
+	fn_006078f5( g_007b5038[0] ), \
+	fn_006078f5( g_007b5038[1] ), \
+	fn_006078f5( g_007b5038[2] ), \
+	fn_006078f5( g_007b5038[3] ), \
+	fn_006078f5( g_007b5038[4] ), \
+	fn_006078f5( g_007b5038[5] ), \
+	fn_006078f5( g_007b5038[6] ), \
+	fn_006078f5( g_007b5038[7] ), \
+	fn_006078f5( g_007b5038[8] ), \
+	fn_006078f5( g_007b5038[9] ), \
+	fn_006078f5( g_007b5038[10] ), \
+	fn_006078f5( g_007b5038[11] ), \
+	fn_006078f5( g_007b5038[12] ), \
+	fn_006078f5( g_007b5038[13] ), \
+	fn_006078f5( g_007b5038[14] ), \
+	fn_006078f5( g_007b5038[15] ), \
+	fn_006078f5( g_007b5038[16] ), \
+	fn_006078f5( g_007b5038[17] ), \
+	fn_006078f5( g_007b5038[18] ), \
+	fn_006078f5( g_007b5038[19] ), \
+	fn_006078f5( g_007b5038[20] ), \
+	fn_006078f5( g_007b5038[21] ), \
+	fn_006078f5( g_007b5038[22] ), \
+	fn_006078f5( g_007b5038[23] ), \
+	fn_006078f5( g_007b5038[24] ), \
+	fn_006078f5( g_007b5038[25] ), \
+	fn_006078f5( g_007b5038[26] ), \
+	fn_006078f5( g_007b5038[27] ), \
+	fn_006078f5( g_007b5038[28] ) }
+
+typedef unsigned long ULONG;	// as <windows.h> has it; the manifest reads a one-word type only
+
+// FUNCTION: STARFLEETOP 0x005e25db
+ULONG g_00c39058[29] = g_00c39058_VALUE;
 
 // FUNCTION: STARFLEETOP 0x005e27d8
 // FUNCTION: STARFLEETOP 0x005e27cc
@@ -174,6 +230,10 @@ std::string g_00c38ef8 = "GreyTinyHexP";
 // FUNCTION: STARFLEETOP 0x005e2f30
 // FUNCTION: STARFLEETOP 0x005e2efd
 std::string g_00c38ee8 = "GreyTinyHexSB";
+
+// HYPOTHESIS: a global tMatrix at 0x00c38ea0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e2f4e
+tMatrix g_00c38ea0;
 
 #include "unsorted/tMetaMapControl.h"
 

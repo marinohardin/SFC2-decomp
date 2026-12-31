@@ -17,3 +17,13 @@ tStatTracker::~tStatTracker()
 {
 	delete field_08;
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070f590
+void fn_0070f590()
+{
+	atexit( fn_004bd431 );
+}

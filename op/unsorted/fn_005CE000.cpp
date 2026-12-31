@@ -102,3 +102,14 @@ fn_005ce102_Node* fn_005ce102_Tree::fn_005ce102(fn_005ce102_Node* x, fn_005ce102
 	}
 	return root;
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005ce198
+void fn_005ce198()
+{
+	atexit( fn_004bd431 );
+}

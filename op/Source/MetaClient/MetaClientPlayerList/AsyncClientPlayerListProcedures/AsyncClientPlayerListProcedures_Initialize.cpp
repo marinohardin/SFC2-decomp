@@ -31,12 +31,30 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 
 
+#include "Tiger/tvectormath.h"
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00601ee5
+void fn_00601ee5()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x00601ef6
+tMatrix g_00c3a0e8;
+
 // FUNCTION: STARFLEETOP 0x00601f08
 nAsyncClientPlayerListProcedures::tInitialize::tInitialize( void* relay ) :
 	fRelay( relay )
 {
 
+#line 39
 	validate( relay );
+#line 58
 	fn_00718f10( 0, new tMemberCallback<tInitialize,const nDataStore::tBuffer*>( this, fn_00601fec ) );
 	fn_00718f10( 1, new tMemberCallback<tInitialize,const nDataStore::tBuffer*>( this, fn_006020f9 ) );
 	fn_00719050();
@@ -77,6 +95,8 @@ void nAsyncClientPlayerListProcedures::tInitialize::fn_00601fec( const nDataStor
 
 	nStoredProcedureArguments::tGetClientCharacterRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ), 1 );
 
+#line 80
 	validate( tAddressMgr::Instance()->GetCharacterRelayAddress() );
+#line 101
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress(), 8, &request );
 }

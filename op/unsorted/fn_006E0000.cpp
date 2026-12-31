@@ -242,6 +242,18 @@ template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L,
 }
 };
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its destructor is the empty
+// one at 0x004bd431. Defining such a global puts an empty initializer piece, which has no address
+// here, before the registration in the stack, so the registration is written out.
+// FUNCTION: STARFLEETOP 0x006e0340
+void fn_006e0340()
+{
+	atexit( fn_004bd431 );
+}
+
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 

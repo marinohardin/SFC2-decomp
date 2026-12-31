@@ -284,15 +284,24 @@ WONAPI::SmartPtr< fn_006d5300_item > fn_006d5300_owner::fn_006d54d0( const fn_00
 
 // HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1a8-byte class, built by 0x006eed00 from
 // the 0x331-byte block of DER-encoded data at 0x00888b10 and a zero, and destroyed by 0x006d56b0.
+#define FN_006EED00_DESTRUCTOR_INLINE
+#include "unsorted/tElement_006d56b0.h"
 #include "unsorted/fn_006eed00_Object.h"
 
 extern const unsigned char g_00888b10[];
 
+// HYPOTHESIS: a static member, by the guard on its destructor; its class is not known.
+class g_00c7ed90_Owner
+{
+public:
+	static fn_006eed00_Object g_00c7ed90;
+};
+
+// FUNCTION: STARFLEETOP 0x006d5690
 // FUNCTION: STARFLEETOP 0x006d5680
 // FUNCTION: STARFLEETOP 0x006d5660
-fn_006eed00_Object g_00c7ed90 = g_00888b10;
+fn_006eed00_Object g_00c7ed90_Owner::g_00c7ed90 = g_00888b10;
 
-#include "unsorted/tElement_006d56b0.h"
 
 // MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte: the original
 // keeps that pointer in the register it read the buffer into, which the header's form does not (nor,
@@ -345,9 +354,19 @@ public:
 	CRITICAL_SECTION m_section;
 };
 
+// HYPOTHESIS: a static member, by the guard on its destructor; its class is not known.
+class g_00c7ef38_Owner
+{
+public:
+	static fn_006d5880_section g_00c7ef38;
+};
+
+// HYPOTHESIS: 0x006d58a0 differs in one byte: the original tests bit 2 of the guard byte it shares
+// with g_00c7ed90, and this build gives each member a guard byte of its own.
+// FUNCTION: STARFLEETOP 0x006d58a0
 // FUNCTION: STARFLEETOP 0x006d5890
 // FUNCTION: STARFLEETOP 0x006d5880
-fn_006d5880_section g_00c7ef38;
+fn_006d5880_section g_00c7ef38_Owner::g_00c7ef38;
 
 // FUNCTION: STARFLEETOP 0x006d58c0
 fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0_owner::fn_006d58c0()

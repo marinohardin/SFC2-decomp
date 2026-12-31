@@ -23,24 +23,54 @@ class tObject;
 #include "unsorted/fn_0052cd0f_owner.h"
 #include "unsorted/tObject_0096ed60.h"
 #include <string.h>
+#include "Tiger/tvectormath.h"
+#include "unsorted/g_00c3abe8_Owner.h"
+#include "unsorted/g_00c3abd0_Owner.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060d4fc
+void fn_0060d4fc()
+{
+	atexit( fn_004bd431 );
+}
 
+// HYPOTHESIS: a global tMatrix at 0x00c3abf8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060d50d
+tMatrix g_00c3abf8;
 
-// HYPOTHESIS: a global vector; the element type is taken from the erase its clear calls.
+// HYPOTHESIS: a vector; the element type is taken from the erase its clear calls.
+// FUNCTION: STARFLEETOP 0x0060d552
 // FUNCTION: STARFLEETOP 0x0060d546
 // FUNCTION: STARFLEETOP 0x0060d529
-std::vector<tObject*> g_00c3abe8;
+fn_005717f7_vector g_00c3abe8_Owner::g_00c3abe8;
 
 // HYPOTHESIS: a vector of pointers used as a stack; the element type is taken from the same erase.
+// FUNCTION: STARFLEETOP 0x0060d5a0
 // FUNCTION: STARFLEETOP 0x0060d594
 // FUNCTION: STARFLEETOP 0x0060d577
-std::vector<tObject*> g_00c3abd0;
+fn_005717f7_vector g_00c3abd0_Owner::g_00c3abd0;
 
-// HYPOTHESIS: a global vector; the element type is taken to be that of the other two.
+// HYPOTHESIS: a static member of a class not recovered; the element type is that of the other two.
+class g_00c3abc0_Owner
+{
+public:
+	static fn_005717f7_vector g_00c3abc0;
+};
+
+// FUNCTION: STARFLEETOP 0x0060d5ee
 // FUNCTION: STARFLEETOP 0x0060d5e2
 // FUNCTION: STARFLEETOP 0x0060d5c5
-std::vector<tObject*> g_00c3abc0;
+fn_005717f7_vector g_00c3abc0_Owner::g_00c3abc0;
+
+// MATCH-ONLY: the three members seen as the library vectors their users call; a macro does not
+// expand again inside itself.
+#define g_00c3abe8 (*(std::vector<tObject*>*)&g_00c3abe8_Owner::g_00c3abe8)
+#define g_00c3abd0 (*(std::vector<tObject*>*)&g_00c3abd0_Owner::g_00c3abd0)
+#define g_00c3abc0 (*(std::vector<tObject*>*)&g_00c3abc0_Owner::g_00c3abc0)
 
 // MATCH-ONLY: the initializer list is a macro because tools/manifest.py reads a global's
 // definition only as one line without braces.

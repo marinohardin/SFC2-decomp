@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 #include <string.h>
+#define c_00684c00_from_words 1	// MATCH-ONLY: see c_00684c00.h
+#include "unsorted/c_00684c00.h"
 #include "unsorted/tScrollBar.h"	// c_tScrollBar_FieldA8
 
 extern unsigned int g_00c69854[ 256 ];
@@ -502,6 +504,26 @@ inline const int &fn_00696db0_Max( const int &a, const int &b )
 	return a > b ? a : b;
 }
 
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_00696d70_Type
+{
+	~g_00696d70_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x00696d70 _$E4
+g_00696d70_Type g_00696d70;
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_00696da0_Type
+{
+	~g_00696da0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x00696da0 _$E9
+g_00696da0_Type g_00696da0;
+
 // Draws a line one pixel wide in a colour, clipped to a rectangle.
 // Tried without effect on the registers: other forms of the swap, the clamps, the flip of y1, the pixel's
 // address and the final loop, else-if for the returns. A variable of its own for the flipped row in all three
@@ -514,6 +536,7 @@ inline const int &fn_00696db0_Max( const int &a, const int &b )
 // flipped in place, all three parts: 84.25%; set in the two arms of an if-else: 69.00%.
 // HYPOTHESIS: not exact: the same instructions, but the original keeps y1, y2 and x1 in ebx, esi and edi,
 // and here they are in esi, edi and ebx; a few instructions beside them change places for it.
+
 // FUNCTION: STARFLEETOP 0x00696db0
 void fn_00696db0( int color, int x1, int y1, int x2, int y2, const tRect *clip, void *pixels, int a,
 	int height, unsigned char b )
@@ -678,3 +701,29 @@ void fn_00696db0( int color, int x1, int y1, int x2, int y2, const tRect *clip, 
 		}
 	}
 }
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006970f0_Type
+{
+	~g_006970f0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006970f0 _$E14
+g_006970f0_Type g_006970f0;
+
+// HYPOTHESIS: the table of words at 0x00883f90; its name is not known.
+extern const unsigned int g_00883f90[ 4 ][ 3 ];
+
+// FUNCTION: STARFLEETOP 0x00697110
+c_00684c00 g_00c69c98 = &g_00883f90[ 0 ][ 0 ];
+
+// MATCH-ONLY: an inline function keeps the zero from being stored at compile time.
+inline unsigned int fn_emit_00697150() { return 0; }
+#define fn_emit_00697150_value fn_emit_00697150()	// MATCH-ONLY: the manifest reads no call here
+
+typedef unsigned int UINT;	// as <windows.h> has it; the manifest reads a one-word type only
+
+// HYPOTHESIS: a colour (tTextEdit uses it when set); the expression that gives zero is not known.
+// FUNCTION: STARFLEETOP 0x00697150
+UINT g_00c69c94 = fn_emit_00697150_value;

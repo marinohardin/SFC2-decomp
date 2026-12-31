@@ -7,6 +7,7 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
+#include <ios>
 
 extern "C" int atexit(void (*func)(void));
 
@@ -39,6 +40,16 @@ fn_006fa320_object* fn_006fa320_object::fn_006fa320( unsigned int flags )
 }
 #pragma inline_depth()
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006fa360
+void fn_006fa360()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f881; its name is not known.
 // FUNCTION: STARFLEETOP 0x006fa380
 fn_0074d41f_Object g_00c7f881;
@@ -49,6 +60,14 @@ void fn_006fa3a0();
 void fn_006fa390()
 {
 	atexit(fn_006fa3a0);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the ios_base::Init object
+// at 0x00c7f881; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x006fa3a0
+void fn_006fa3a0()
+{
+	((std::ios_base::Init*)&g_00c7f881)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f880; its name is not known.

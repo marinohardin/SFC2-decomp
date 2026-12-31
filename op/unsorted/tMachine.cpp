@@ -80,6 +80,17 @@ template<> fn_0067ecc0_tree::iterator fn_0067ecc0_tree::iterator::operator++( in
 	return ( _Tmp );
 }
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
+// destructor are empty, both folded into 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0067ed40
+void fn_0067ed40()
+{
+	atexit( fn_004bd431 );
+}
+
 // Takes the asset's description and keeps a copy of its string as a plain character array.
 // FUNCTION: STARFLEETOP 0x0067ed50
 void tMachine::fn_0067ed50( const c_00678500 &desc )

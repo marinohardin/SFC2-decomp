@@ -803,3 +803,10 @@ tSoundFileIOBase *	_NewSoundFileIO( void )
 	}
 	return new tSoundFileIO;
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c68160, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x00670160
+tMatrix g_00c68160;

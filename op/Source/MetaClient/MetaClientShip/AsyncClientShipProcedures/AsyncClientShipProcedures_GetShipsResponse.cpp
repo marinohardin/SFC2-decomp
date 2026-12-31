@@ -13,20 +13,20 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncClientShipProcedures;
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f1b26
+void fn_005f1b26()
+{
+	atexit( fn_004bd431 );
+}
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005f1b37
+tMatrix g_00c396e0;
 
 // FUNCTION: STARFLEETOP 0x005f1b49
 nAsyncClientShipProcedures::tGetShipsResponse::tGetShipsResponse( void* relay ) :

@@ -470,8 +470,8 @@ void fn_005d973a()
 // HYPOTHESIS: a global at 0x00c38968 holding a byte flag and the dword after it, both cleared
 // by an inline constructor; its destructor (0x005d978b) tests the flag before releasing the
 // dword, like an owning pointer. The type's name is not known. The original's atexit destructor
-// (0x005d976b) is guarded by a bit at 0x00c38960, which a plain global does not produce; it
-// may have been a static data member of a template. The flag and pointer pair, cleared together
+// (0x005d976b) is guarded by a bit at 0x00c38960, so it is a static data member.
+// The flag and pointer pair, cleared together
 // and deleted only while the flag is set, has the shape of the standard library's auto_ptr.
 // HYPOTHESIS: the pointee's destructor is 0x005d97a8 (reached through the jump at 0x005d9786);
 // tCampaignState.cpp assigns that address to its c_0045dece, declared only in that unit.
@@ -498,11 +498,20 @@ private:
     fn_005d9786_object *m_value;
 };
 
+// HYPOTHESIS: the original's atexit destructor is guarded, as a static data member's is; the
+// class that declares it is not known.
+class g_00c38968_Owner
+{
+public:
+    static fn_005d978b_object g_00c38968;
+};
+
 // The compiler generates from this definition the dynamic initializer (0x005d9750, the inline
-// constructor expanded) and the atexit registration of the destructor (0x005d975f).
+// constructor expanded), the atexit registration (0x005d975f) and the guarded atexit destructor.
+// FUNCTION: STARFLEETOP 0x005d976b
 // FUNCTION: STARFLEETOP 0x005d975f
 // FUNCTION: STARFLEETOP 0x005d9750
-fn_005d978b_object g_00c38968;
+fn_005d978b_object g_00c38968_Owner::g_00c38968;
 
 // Unclaimed: the jump at 0x005d9786, which this compiles to; the claim waits for the matched set.
 fn_005d9786_object::~fn_005d9786_object()
@@ -532,6 +541,20 @@ void fn_005d97a8_object::fn_005d97c1()
     operator delete(m_items);
     m_count = 0;
     m_items = 0;
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d9804
+void fn_005d9804()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d9825
+void fn_005d9825()
+{
+    atexit(fn_004bd431);
 }
 
 // FUNCTION: STARFLEETOP 0x005d9831
@@ -605,6 +628,24 @@ std::string fn_005d9901(unsigned int param_1)
         return names[param_1];
     return "UNKNOWN RACE";
 }
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d9a4c
+void fn_005d9a4c()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the text whose length is the size of the key's data; its name is not known.
+extern const char *g_00874870;
+
+// MATCH-ONLY: the manifest tool reads a global's definition only with a one-word type and no
+// parenthesis on its line, so DWORD stands for unsigned long and the initial value is a macro.
+#define FN_005D9A5D_LENGTH strlen(g_00874870)
+
+// HYPOTHESIS: the length of that text, computed at startup.
+// FUNCTION: STARFLEETOP 0x005d9a5d
+DWORD g_00c38970 = FN_005D9A5D_LENGTH;
 
 // FUNCTION: STARFLEETOP 0x005d9a6f
 BOOL fn_005d9a6f(const char *param_1)

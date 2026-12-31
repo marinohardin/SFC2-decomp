@@ -181,3 +181,14 @@ tMapPoint tMissionMap::dc_FindObject(const fn_005298b0_Object& aObject)
 	square.y = -1;
 	return square;
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060f5f2
+void fn_0060f5f2()
+{
+	atexit( fn_004bd431 );
+}

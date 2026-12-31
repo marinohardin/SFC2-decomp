@@ -200,6 +200,35 @@ extern std::ostream g_00c803e0;
 extern std::ostream g_00c80508;
 extern std::ostream g_00c80350;
 
+// HYPOTHESIS: the standard stream objects, built uninitialized and set up later by Init.
+// FUNCTION: STARFLEETOP 0x0074d2f3
+// FUNCTION: STARFLEETOP 0x0074d2e6
+std::filebuf g_00c804b0 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d320
+// FUNCTION: STARFLEETOP 0x0074d313
+std::filebuf g_00c80388 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d34f
+// FUNCTION: STARFLEETOP 0x0074d340
+std::istream g_00c80470 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d37e
+// FUNCTION: STARFLEETOP 0x0074d36f
+std::ostream g_00c803e0 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d3ab
+// FUNCTION: STARFLEETOP 0x0074d39e
+std::filebuf g_00c80418 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d3da
+// FUNCTION: STARFLEETOP 0x0074d3cb
+std::ostream g_00c80508 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d409
+// FUNCTION: STARFLEETOP 0x0074d3fa
+std::ostream g_00c80350 = std::_Noinit;
+
 // HYPOTHESIS: initialize the standard streams once. The two error
 // streams share the buffer built over stderr. Only one sets unitbuf.
 // FUNCTION: STARFLEETOP 0x0074d41f

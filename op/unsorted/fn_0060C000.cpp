@@ -19,13 +19,42 @@ public:
     virtual ~C_00c3a7c0();
 };
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c143
+void fn_0060c143()
+{
+    atexit( fn_004bd431 );
+}
+
+#include "unsorted/fn_00607364_holder.h"
+
 // HYPOTHESIS: a static auto_ptr at 0x00c3a7c0 (the bool _Owns, then the pointer); name unknown.
-// The compiler's code for it: the initializer pair at 0x0060c14f (call, jmp), the inline
-// constructor expanded at 0x0060c159, the atexit registration at 0x0060c168 and the atexit
-// destructor at 0x0060c174.
+// Its inline destructor is the holder's at 0x00607364.
+class fn_00c3a7c0_ptr
+{
+public:
+    fn_00c3a7c0_ptr() : field_0(false), field_4(0) {}
+    ~fn_00c3a7c0_ptr() { reinterpret_cast<fn_00607364_holder *>( this )->fn_00607364(); }
+
+    bool field_0;
+    C_00c3a7c0 *field_4;
+};
+
+// HYPOTHESIS: a stand-in; the guarded destructor shows a static member, of a class not known.
+class g_00c3a7c0_Owner
+{
+public:
+    static fn_00c3a7c0_ptr g_00c3a7c0;
+};
+
+// FUNCTION: STARFLEETOP 0x0060c174
 // FUNCTION: STARFLEETOP 0x0060c168
 // FUNCTION: STARFLEETOP 0x0060c159
-std::auto_ptr<C_00c3a7c0> g_00c3a7c0;
+fn_00c3a7c0_ptr g_00c3a7c0_Owner::g_00c3a7c0;
 
 // C_00c3a80c, the pointer to it and C_0060c1c7 are declared in unsorted/C_00c3a80c.h; empty lines
 // keep the line numbers.
@@ -83,6 +112,20 @@ C_0060e11e *fn_0060e11e();
 
 
 
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c1a4
+void fn_0060c1a4()
+{
+    atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060c1b5
+tMatrix g_00c3a7c8;
 
 // FUNCTION: STARFLEETOP 0x0060c1c7
 // HYPOTHESIS: reports the end of a mission: prestige, mission time, then every entry.
@@ -403,6 +446,18 @@ public:
 
 
 
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c7b9
+void fn_0060c7b9()
+{
+    atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060c7ca
+tMatrix g_00c3a818;
 
 // FUNCTION: STARFLEETOP 0x0060c7dc
 tObject_0090b730::tObject_0090b730()
