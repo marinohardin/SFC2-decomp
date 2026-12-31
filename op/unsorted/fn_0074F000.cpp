@@ -317,6 +317,18 @@ template<> std::wstring std::numpunct<wchar_t>::do_falsename() const
 	return std::wstring( _Nf );
 }
 
+// FUNCTION: STARFLEETOP 0x0074fbf2
+template<> std::wstring std::numpunct<wchar_t>::do_truename() const
+{
+	return std::wstring( _Nt );
+}
+
+// FUNCTION: STARFLEETOP 0x0074fc28
+template<> int std::collate<wchar_t>::do_compare( const wchar_t* first1, const wchar_t* last1, const wchar_t* first2, const wchar_t* last2 ) const
+{
+	return std::_Strcoll( first1, last1, first2, last2, &_Coll );
+}
+
 // FUNCTION: STARFLEETOP 0x0074fc6b
 template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* first, const wchar_t* last ) const
 {
@@ -332,6 +344,15 @@ template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* firs
 	}
 	text.resize( needed );
 	return text;
+}
+
+// FUNCTION: STARFLEETOP 0x0074fd42
+template<> long std::collate<wchar_t>::do_hash( const wchar_t* first, const wchar_t* last ) const
+{
+	unsigned long value = 0;
+	for( ; first != last; ++first )
+		value = ( value << 8 | value >> 24 ) + *first;
+	return (long)value;
 }
 
 // FUNCTION: STARFLEETOP 0x0074fd64
@@ -443,6 +464,20 @@ void fn_emit_0074fc6b::emit( const wchar_t* text )
 {
 	typedef std::collate<wchar_t> CollateFacet;
 	this->CollateFacet::do_transform( text, text );
+	this->CollateFacet::do_compare( text, text, text, text );
+	this->CollateFacet::do_hash( text, text );
+}
+
+// MATCH-ONLY: emits do_truename at 0x0074fbf2.
+struct fn_emit_0074fbf2 : std::numpunct<wchar_t>
+{
+	std::wstring emit() const;
+};
+
+std::wstring fn_emit_0074fbf2::emit() const
+{
+	typedef std::numpunct<wchar_t> NameFacet;
+	return this->NameFacet::do_truename();
 }
 
 void fn_emit_0074fdda::emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value, std::wstring& text )

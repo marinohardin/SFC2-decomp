@@ -33,6 +33,8 @@ fn_00402b90_Obj* fn_00756ae1(fn_00402b90_Obj* facet);
 #include "unsorted/fn_007545f7_money_get.h"
 #include "unsorted/fn_00754586_facets.h"
 #include "unsorted/fn_00754a9f_time_get.h"
+// The constructor at 0x00756733, defined below.
+template<> std::collate<char>::collate(size_t refs);
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.
 // The registration at 0x007568bf supplies the fallback for the classic locale.
 namespace std
@@ -223,6 +225,13 @@ template<> const std::time_put<char, std::ostreambuf_iterator<char, std::char_tr
 	}
 	return *static_cast<const std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >*>(facet);
 }
+}
+
+// FUNCTION: STARFLEETOP 0x00756733
+template<> std::collate<char>::collate(size_t refs)
+	: std::locale::facet(refs)
+{
+	_Init(std::_Locinfo());
 }
 
 // HYPOTHESIS: the table at 0x007bd930 identifies the narrow messages facet.
