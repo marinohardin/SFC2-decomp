@@ -4,7 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define tView3DExt_vertex_unions   // MATCH-ONLY: the whole vertex record (tView3DExt.h)
-#define tView3DExt_primitive_slots   // MATCH-ONLY: slots 98 and 99 (tView3DExt.h)
+
 #include "unsorted/tView3DExt.h"
 
 // FUNCTION: STARFLEETOP 0x006ac5a0
@@ -15,7 +15,7 @@ unsigned char tView3DExt::vfunction81(int count, void **faces, bool param_3)
 	mAlphaTestEnable( alphaTest );
 	if ( !( mGetCaps() & 0x20 ) )
 	{
-		vfunction54( 0 );
+		mSetupTexture( (eMultipassTextures)0 );
 		return mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 	}
 	if ( vfunction53() )
@@ -24,25 +24,25 @@ unsigned char tView3DExt::vfunction81(int count, void **faces, bool param_3)
 	{
 		if ( !( modes & 1 ) )
 		{
-			vfunction54( 0 );
+			mSetupTexture( (eMultipassTextures)0 );
 			return mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 		}
 	}
 	else if ( !( modes & 2 ) )
 	{
-		vfunction54( 0 );
+		mSetupTexture( (eMultipassTextures)0 );
 		return mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 	}
-	vfunction54( 2 );
+	mSetupTexture( (eMultipassTextures)2 );
 	mDrawPolygonListSelectTexture( (eTextureSelect)2, count, (tPolyFaceEx**)faces, param_3 );
 	unsigned char lighting = mEnableLighting( 0 );
 	unsigned char blend = mBlendEnable( 1 );
 	vfunction42( 1, 4 );
-	vfunction54( 1 );
+	mSetupTexture( (eMultipassTextures)1 );
 	unsigned char result = mDrawPolygonListSelectTexture( (eTextureSelect)1, count, (tPolyFaceEx**)faces, param_3 );
 	mBlendEnable( blend );
 	mEnableLighting( lighting );
-	vfunction54( 0 );
+	mSetupTexture( (eMultipassTextures)0 );
 	return result;
 }
 
@@ -114,7 +114,7 @@ void tView3DExt::mFlushPolygon( unsigned long param_1, int param_2, int param_3 
 			if ( !field_0x1ec8 || ( ( field_0x1ebc == 7 ) ^ field_0x1ec8 ^ back ) & 1 )
 			{
 				field_0x1f2c[7] += count - 2;
-				vfunction98( count, 0, param_2, field_0x1ec0 ^ back );
+				mDrawPolygon( count, 0, param_2, field_0x1ec0 ^ back );
 			}
 		}
 	}
@@ -133,7 +133,7 @@ unsigned char tView3DExt::mFlushPrimitiveVtxs( unsigned char last )
 	{
 		case 0:
 			field_0x1f2c[0] += field_0x1eec.field_0x04;
-			vfunction100( texture, field_0x1eec.field_0x04 );
+			mDrawPoints( texture, field_0x1eec.field_0x04 );
 			field_0x1eec.field_0x04 = 0;
 			break;
 		case 1:
@@ -147,7 +147,7 @@ unsigned char tView3DExt::mFlushPrimitiveVtxs( unsigned char last )
 				if ( mClipLine( flags ) )
 				{
 					field_0x1f2c[6]++;
-					vfunction99( texture );
+					mDrawLine( texture );
 				}
 			}
 			if ( !last )
@@ -165,7 +165,7 @@ unsigned char tView3DExt::mFlushPrimitiveVtxs( unsigned char last )
 				if ( mClipLine( flags ) )
 				{
 					field_0x1f2c[6]++;
-					vfunction99( texture );
+					mDrawLine( texture );
 				}
 			}
 			if ( !last )
@@ -186,7 +186,7 @@ unsigned char tView3DExt::mFlushPrimitiveVtxs( unsigned char last )
 				if ( mClipLine( flags ) )
 				{
 					field_0x1f2c[6]++;
-					vfunction99( texture );
+					mDrawLine( texture );
 				}
 			}
 			if ( last )
@@ -197,7 +197,7 @@ unsigned char tView3DExt::mFlushPrimitiveVtxs( unsigned char last )
 				if ( mClipLine( flags ) )
 				{
 					field_0x1f2c[6]++;
-					vfunction99( texture );
+					mDrawLine( texture );
 				}
 			}
 			else

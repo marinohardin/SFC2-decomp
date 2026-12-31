@@ -469,23 +469,8 @@ void WONAPI::Thread::fn_006d16a0()
 	::SetEvent( m_event.m_handle );
 }
 
-// HYPOTHESIS: a thread class with a lock of its own.
-// MATCH-ONLY: novtable, as the original stores no vftable of this class in its destructor. The
-// macro puts it into the class's header line, which tools/manifest.py reads without it.
-#define fn_006d16d0_thread __declspec(novtable) fn_006d16d0_thread
-class fn_006d16d0_thread : public WONAPI::Thread {
-#undef fn_006d16d0_thread
-public:
-	~fn_006d16d0_thread();
-
-	CRITICAL_SECTION m_section;
-};
-
-// FUNCTION: STARFLEETOP 0x006d16d0
-fn_006d16d0_thread::~fn_006d16d0_thread()
-{
-	::DeleteCriticalSection( &m_section );
-}
+// The compiler's own destructor of the socket thread.
+// FUNCTION: STARFLEETOP 0x006d16d0 ??1SocketThread@WONAPI@@UAE@XZ
 
 // HYPOTHESIS: a library tree with the erase 0x006d2e00; its _Erase is 0x006d3ad0.
 class fn_006d1700_tree : public fn_006d2e00_tree
@@ -554,11 +539,8 @@ void WONAPI::SocketThreadSimple::fn_006d17d0( fn_006d1500_operation* op )
 class fn_006d1890_tree : public fn_006d2e00_tree
 {
 public:
-	// The original pushes a fourth argument for _Distance, the iterators' category, which the claimed
-	// declaration of 0x006d4160 does not have.
 	typedef fn_006d4160_tree::iterator iSharedIterator;
-	typedef void (*iSharedDistance)( iSharedIterator, iSharedIterator, unsigned int& );
-	typedef void (*iTaggedDistance)( iSharedIterator, iSharedIterator, unsigned int&, std::bidirectional_iterator_tag );
+	typedef void (*iSharedDistance)( iSharedIterator, iSharedIterator, unsigned int&, std::bidirectional_iterator_tag );
 
 	size_type	eraseKey( const fn_006d1540_ref& key )
 	{
@@ -566,7 +548,7 @@ public:
 			iterator( (_Nodeptr)((fn_00672780_tree *)this)->fn_006727b0( (const unsigned long &)key ) ) );
 		size_type count = 0;
 		iSharedDistance distance = &std::_Distance;
-		((iTaggedDistance)distance)( (iSharedIterator &)range.first, (iSharedIterator &)range.second, count, std::bidirectional_iterator_tag() );
+		distance( (iSharedIterator &)range.first, (iSharedIterator &)range.second, count, std::bidirectional_iterator_tag() );
 		// The result is named so that it keeps a stack slot of its own, as in the original.
 		iterator next = ((fn_006d31e0_Tree *)this)->fn_006d31e0( range.first, range.second );
 		return count;
@@ -787,6 +769,8 @@ fn_006d1e90_object::~fn_006d1e90_object()
 {
 	reinterpret_cast< fn_006d1eb0_tree* >( this )->destroy();
 }
+
+// FUNCTION: STARFLEETOP 0x006d1f80 ??_GSocketThread@WONAPI@@UAEPAXI@Z
 
 // Runs the operations that are left to their end.
 // FUNCTION: STARFLEETOP 0x006d1e70

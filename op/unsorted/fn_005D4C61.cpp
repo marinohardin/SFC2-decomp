@@ -14,19 +14,6 @@
 
 
 
-#include "unsorted/fn_00607364_holder.h"
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c38910;
-extern char g_00c38918;
-extern int g_00c3891c;
-
-class fn_005d4c61_owner
-{
-public:
-	void fn_005d4c61();
-};
-
 extern "C" int atexit( void (*func)( void ) );
 void fn_004bd431();
 
@@ -38,41 +25,23 @@ void fn_005d4c4b()
 	atexit( fn_004bd431 );
 }
 
-// FUNCTION: STARFLEETOP 0x005d4c61
-void fn_005d4c61_owner::fn_005d4c61()
+// HYPOTHESIS: a static member, for its destructor tests a guard byte; the class that declares it is not
+// known.
+class g_00c38918_Owner
 {
-	g_00c38918 = 0;
-	g_00c3891c = 0;
-}
+public:
+	static std::auto_ptr<tSFCThreadState> g_00c38918;	// 0x00c38918
+};
 
-extern "C" int atexit( void (*func)( void ) );
-
-// HYPOTHESIS: the atexit registration of a global; its destructor is below.
-void fn_005d4c7c();
-
-// FUNCTION: STARFLEETOP 0x005d4c70
-void fn_005d4c70()
-{
-	atexit( fn_005d4c7c );
-}
-
-// HYPOTHESIS: the atexit destructor the compiler makes for a static auto_ptr member (hence the guard
-// byte); written out because the initializer and registration above are claimed as functions.
 // FUNCTION: STARFLEETOP 0x005d4c7c
-void fn_005d4c7c()
-{
-	if ( !( g_00c38910 & 1 ) )
-	{
-		g_00c38910 |= 1;
-		reinterpret_cast<fn_00607364_holder *>( &g_00c38918 )->fn_00607364();
-	}
-}
+// FUNCTION: STARFLEETOP 0x005d4c70
+// FUNCTION: STARFLEETOP 0x005d4c61
+std::auto_ptr<tSFCThreadState> g_00c38918_Owner::g_00c38918;
 
-// HYPOTHESIS: the two globals above are one std::auto_ptr (owner flag, then the pointer).
 // FUNCTION: STARFLEETOP 0x005d4c97
 tThreadState *fn_005d4c97()
 {
-	if ( reinterpret_cast<std::auto_ptr<tSFCThreadState> &>( g_00c38918 ).get() == 0 )
-		reinterpret_cast<std::auto_ptr<tSFCThreadState> &>( g_00c38918 ) = std::auto_ptr<tSFCThreadState>( new tSFCThreadState );
-	return reinterpret_cast<std::auto_ptr<tSFCThreadState> &>( g_00c38918 ).get();
+	if ( g_00c38918_Owner::g_00c38918.get() == 0 )
+		g_00c38918_Owner::g_00c38918 = std::auto_ptr<tSFCThreadState>( new tSFCThreadState );
+	return g_00c38918_Owner::g_00c38918.get();
 }

@@ -18,32 +18,6 @@
 #include "unsorted/Integer.h"
 #include "Common/DataStore/Streamable.h"
 
-// MATCH-ONLY: map's insert (0x00612c20) by the name the symbol table has for the folded function, for
-// 0x00611c30: a specialization with that member only, so that this unit emits no copy of the
-// library's functions. It comes before Database.h, which has a member of this type.
-namespace nDatabase { class tDatabaseObject; }
-typedef std::vector< nDatabase::tDatabaseObject* > fn_00611c30_value;
-namespace std
-{
-template<> class map< long, fn_00611c30_value >
-{
-public:
-	typedef pair< const long, fn_00611c30_value > value_type;
-	struct _Kfn :
-		public unary_function< value_type, long > {
-		const long& operator()( const value_type& _X ) const { return _X.first; }
-	};
-	typedef _Tree< long, value_type, _Kfn, less< long >, allocator< fn_00611c30_value > > _Imp;
-	typedef _Imp::iterator iterator;
-
-	pair< iterator, bool > insert( const value_type& _X );
-
-private:
-	_Imp	_Tr;
-};
-}
-typedef std::map< long, fn_00611c30_value > fn_00611c30_index;
-
 #include "Common/Database/Database.h"
 #define fn_00612a20_class_CONSTRUCTOR	// MATCH-ONLY: for 0x006111e0
 #define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x006111e0
@@ -543,6 +517,7 @@ long fn_0060f950_Object::fn_00611c20( int value )
 #include "unsorted/fn_00612b90_Owner.h"
 #include "unsorted/fn_00612bb0_vector.h"
 #include "unsorted/fn_00612be0_vector.h"
+#include "unsorted/fn_00612c20_map.h"
 #include "unsorted/fn_006132c0_vector.h"
 #include "unsorted/fn_00618830_owner.h"
 #include "unsorted/fn_00619190_owner.h"
@@ -551,13 +526,13 @@ long fn_0060f950_Object::fn_00611c20( int value )
 CryptoPP::Integer* fn_00613cc0( CryptoPP::Integer* first, CryptoPP::Integer* last, CryptoPP::Integer* dest );
 
 // MATCH-ONLY: map's operator[] for the map at +0x5c, written on the insert the original calls here
-// (0x00612c20), which is declared at the top of the file.
+// (0x00612c20), by the name it is claimed under in unsorted/fn_00612000.cpp.
 class fn_00611c30_map : public std::map<long, long>
 {
 public:
 	long&	insertValue( const value_type& value )
 	{
-		iterator it = *(iterator *)&( (fn_00611c30_index *)this )->insert( *(const fn_00611c30_index::value_type *)&value ).first;
+		iterator it = ( (fn_00612c20_map *)this )->fn_00612c20( value ).first;
 		return ( *it ).second;
 	}
 	long&	operator[]( const long& key ) { return insertValue( value_type( key, long() ) ); }
@@ -674,6 +649,8 @@ private:
 	iterator	_First, _Last, _End;
 };
 
+// HYPOTHESIS: 99.98%; every byte agrees and only the name of the insert at 0x00612c20 differs: the
+// function list gives it the name of 0x007060e0, the insert of another map.
 // FUNCTION: STARFLEETOP 0x00611c30
 long fn_0060f950_Object::fn_00611c30( std::vector< c_004329af_entry >* list, int unused )
 {

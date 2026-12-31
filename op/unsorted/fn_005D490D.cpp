@@ -6,19 +6,6 @@
 #include <memory>
 #include "unsorted/tServerStats.h"
 
-#include "unsorted/fn_00607364_holder.h"
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c38900;
-extern char g_00c38908;
-extern int g_00c3890c;
-
-class fn_005d490d_owner
-{
-public:
-	void fn_005d490d();
-};
-
 extern "C" int atexit(void (*func)(void));
 void fn_004bd431();
 
@@ -30,41 +17,23 @@ void fn_005d48f7()
 	atexit(fn_004bd431);
 }
 
-// FUNCTION: STARFLEETOP 0x005d490d
-void fn_005d490d_owner::fn_005d490d()
+// HYPOTHESIS: a static member, for its destructor tests a guard byte; the class that declares it is not
+// known.
+class g_00c38908_Owner
 {
-	g_00c38908 = 0;
-	g_00c3890c = 0;
-}
+public:
+	static std::auto_ptr<tServerStats> g_00c38908;	// 0x00c38908
+};
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; its destructor is below.
-void fn_005d4928();
-
-// FUNCTION: STARFLEETOP 0x005d491c
-void fn_005d491c()
-{
-	atexit(fn_005d4928);
-}
-
-// HYPOTHESIS: the atexit destructor the compiler makes for a static auto_ptr member (hence the guard
-// byte); written out because the initializer and registration above are claimed as functions.
 // FUNCTION: STARFLEETOP 0x005d4928
-void fn_005d4928()
-{
-	if ( !( g_00c38900 & 1 ) )
-	{
-		g_00c38900 |= 1;
-		reinterpret_cast<fn_00607364_holder *>( &g_00c38908 )->fn_00607364();
-	}
-}
+// FUNCTION: STARFLEETOP 0x005d491c
+// FUNCTION: STARFLEETOP 0x005d490d
+std::auto_ptr<tServerStats> g_00c38908_Owner::g_00c38908;
 
-// HYPOTHESIS: the two globals above are one std::auto_ptr (owner flag, then the pointer).
 // FUNCTION: STARFLEETOP 0x005d4943
 tServerStats *fn_005d4943()
 {
-	if ( reinterpret_cast<std::auto_ptr<tServerStats> &>( g_00c38908 ).get() == 0 )
-		reinterpret_cast<std::auto_ptr<tServerStats> &>( g_00c38908 ) = std::auto_ptr<tServerStats>( new tServerStats );
-	return reinterpret_cast<std::auto_ptr<tServerStats> &>( g_00c38908 ).get();
+	if ( g_00c38908_Owner::g_00c38908.get() == 0 )
+		g_00c38908_Owner::g_00c38908 = std::auto_ptr<tServerStats>( new tServerStats );
+	return g_00c38908_Owner::g_00c38908.get();
 }

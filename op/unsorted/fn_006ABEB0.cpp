@@ -238,13 +238,13 @@ unsigned char tView3DExt::mDrawPolygonListSelectTexture( eTextureSelect select, 
 		switch ( select )
 		{
 		case 0:
-			vfunction98( clipped, texture, texture2, field_0x1ec0 ^ back );
+			mDrawPolygon( clipped, texture, texture2, field_0x1ec0 ^ back );
 			break;
 		case 1:
-			vfunction98( clipped, 0, texture, field_0x1ec0 ^ back );
+			mDrawPolygon( clipped, 0, texture, field_0x1ec0 ^ back );
 			break;
 		case 2:
-			vfunction98( clipped, 0, texture2, field_0x1ec0 ^ back );
+			mDrawPolygon( clipped, 0, texture2, field_0x1ec0 ^ back );
 			break;
 		}
 	}

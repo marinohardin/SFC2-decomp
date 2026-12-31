@@ -12,7 +12,7 @@ class tGLSurfMgr;
 // The layout below puts tSWView3D's first member at 0x1f4c, where tView3DExt ends (its own code
 // touches members up to 0x1f48, 0x006aa6e0 to 0x006aa790; the sibling tD3DViewMgr also starts
 // its own members there). The vtable is 0x007b8f38, 100 slots: slots 0 to 96 are tView3D's and
-// tView3DExt's, and 97 to 99 (vfunction98 to vfunction100, declared pure in tView3DExt) are
+// tView3DExt's, and 97 to 99 (mDrawPolygon, mDrawLine and mDrawPoints, declared pure in tView3DExt) are
 // implemented here. The allocation 0x0069fd44 (operator new of 0x5fc8 bytes, then the
 // constructor 0x0069f3b0) gives the size. Slots 85 and 95 hold a shared "return 0" function
 // (0x0069f470) in tView3DExt and slot 85 is this class's 0x0069f480 (see below).
@@ -57,9 +57,11 @@ public:
 	virtual tGLSurface *mGetTexture(long);    // +0x14c 0x006b2500
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150 0x006b23c0
 	virtual tGLSurfMgr *mGetSurfMgr();    // +0x154 0x0069f480, returns field_1f68
-	virtual bool vfunction98(int, int, int, unsigned char);    // +0x184 0x006b1050
-	virtual bool vfunction99(int);    // +0x188 0x006b1660
-	virtual bool vfunction100(int, int);    // +0x18c 0x006b1230
+protected:
+	virtual unsigned char mDrawPolygon(int count, int texture, int texture2, unsigned char reversed);    // +0x184 0x006b1050
+	virtual unsigned char mDrawLine(int texture);    // +0x188 0x006b1660
+	virtual unsigned char mDrawPoints(int texture, int count);    // +0x18c 0x006b1230
+public:
 
 	// MATCH-ONLY: the original's is virtual, slot +0x1c (?mDispose@tSWView3D@@UAEPAXXZ), where
 	// tView3D declares vfunction8 returning bool; declared non-virtual to add no slot.

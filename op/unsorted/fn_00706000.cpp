@@ -46,27 +46,27 @@ template<> inline fn_007061d0_tree::_Pairib fn_007061d0_tree::insert( const valu
 	return ( _Pairib( _P, false ) );
 }
 
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-// MATCH-ONLY: the value's destructor (0x0070ca70) carries the name of the storage's block map, whose
-// value is 8-byte aligned; the pack keeps this tree's value at +0xc.
-#pragma pack(push, 4)
-struct fn_00706fa0_Node
-{
-    fn_00706fa0_Node* left;
-    fn_00706fa0_Node* parent;
-    fn_00706fa0_Node* right;
-    std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> value;
-};
-#pragma pack(pop)
 
-class fn_00706fa0_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_00706fa0_Node* field_8;
-    void fn_00706fa0(fn_00706fa0_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x00706010
@@ -180,10 +180,7 @@ template<> std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Pairib std::m
 }
 
 // The library's range erase of that map's tree.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the subtree erase is
-// written out, as the original expands it once here and calls its copy (0x00706fa0) for the rest.
-// HYPOTHESIS: every byte agrees; the one difference is the name of that copy, claimed below as
-// fn_00706fa0_Tree::fn_00706fa0, which 0x00703be0 calls as this tree's _Erase.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x007063e0
 template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _F, iterator _L )
 {
@@ -195,14 +192,7 @@ template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _F, iter
 	}
 	else
 	{
-		_Nodeptr _X = _Root();
-		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
-		{
-			( (fn_00706fa0_Tree *)this )->fn_00706fa0( (fn_00706fa0_Node *)_Right( _Y ) );
-			_Y = _Left( _Y );
-			_Destval( &_Value( _X ) );
-			_Freenode( _X );
-		}
+		_Erase( _Root() );
 		_Root() = _Nil, _Size = 0;
 		_Lmost() = _Head, _Rmost() = _Head;
 		return ( begin() );
@@ -611,15 +601,16 @@ template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatab
 	return ( _Pairii( iterator( _L ), iterator( _U ) ) );
 }
 
+// The library's subtree erase of that map's tree, which the range erase (0x007063e0) expands once.
 // FUNCTION: STARFLEETOP 0x00706fa0
-void fn_00706fa0_Tree::fn_00706fa0(fn_00706fa0_Node* node)
+template<> void fn_007133b0_tree::_Erase( _Nodeptr _X )
 {
-    for (fn_00706fa0_Node* y = node; y != field_8; node = y) {
-        fn_00706fa0(y->right);
-        y = y->left;
-        node->value.~pair();
-        operator delete(node);
-    }
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y ) {
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
 }
 
 // MATCH-ONLY: the rotations that the original shares between its trees (0x00613b70, 0x006d3d60), by the

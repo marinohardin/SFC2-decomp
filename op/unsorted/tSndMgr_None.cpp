@@ -6,6 +6,8 @@
 #include "unsorted/tSndMgr_None.h"
 
 // The dynamic initializer; the constructor it jumps to follows it, at 0x00484036.
+// FUNCTION: STARFLEETOP 0x0048409c
+// FUNCTION: STARFLEETOP 0x00484090
 // FUNCTION: STARFLEETOP 0x0048402c
 tSndMgr_None g_00915608;
 

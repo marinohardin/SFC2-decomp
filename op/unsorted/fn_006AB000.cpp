@@ -1,7 +1,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define tD3DViewMgr_draw_slots    // MATCH-ONLY: mDrawPolygon, mDrawLine, mDrawPoints (tD3DViewMgr.h)
+
 #include "dmp3d/dx6/d3denum.h"
 #include <d3dtypes.h>
 #include "dmp3d/d3d/tD3DViewMgr.h"

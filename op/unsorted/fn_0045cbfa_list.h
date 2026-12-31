@@ -28,7 +28,6 @@ public:
 
 	iterator fn_0045cb86(iterator first, iterator last);
 	void fn_0045cbfa();
-	void fn_0045cb07();
 	iterator fn_0060ac82(iterator where);
 	void fn_0045cc74(node* root);
 

@@ -5,7 +5,7 @@
 #include "unsorted/tPrimitiveSphere.h"
 
 extern float g_0092f61c;
-extern tPrimitiveSphere g_009463a8;	// the sphere every mine blast draws
+#include "unsorted/g_009463a8_Owner.h"
 
 // FUNCTION: STARFLEETOP 0x004fe28d
 tFx_MineBlast::tFx_MineBlast(float aScale)
@@ -53,7 +53,7 @@ void tFx_MineBlast::vfunction16(tView3D *view)
 		mtx.mIdentity();
 		mtx.mTranslate(field_68.x, field_68.y, field_68.z);
 		mtx.mScale(scale, scale, scale);
-		g_009463a8.vfunction10(mtx);
+		g_009463a8_Owner::g_009463a8.vfunction10(mtx);
 
 		float fade = 1.0f - time / field_60;
 		if (fade > 0.0f)
@@ -61,14 +61,14 @@ void tFx_MineBlast::vfunction16(tView3D *view)
 			tGLRgbQuad color;
 			color.field_0x02 = color.field_0x01 = color.field_0x00 = (unsigned char)(fade * 255.0f);
 			color.field_0x03 = 255;
-			g_009463a8.vfunction8((int *)&color);
-			g_009463a8.vfunction4(view);
+			g_009463a8_Owner::g_009463a8.vfunction8((int *)&color);
+			g_009463a8_Owner::g_009463a8.vfunction4(view);
 		}
 
 		mtx.mIdentity();
 		mtx.mScale(invScale, invScale, invScale);
 		mtx.mTranslate(-field_68.x, -field_68.y, -field_68.z);
-		g_009463a8.vfunction10(mtx);
+		g_009463a8_Owner::g_009463a8.vfunction10(mtx);
 	}
 
 	view->mEnableLighting(oldLighting);

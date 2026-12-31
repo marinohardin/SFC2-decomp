@@ -35,7 +35,7 @@ template<> inline void fn_006d4160_tree::iterator::_Inc()
 // Defined in unsorted/fn_006D4000.cpp.
 namespace std
 {
-template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_elem>::iterator _L, unsigned int& _N );
+template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_elem>::iterator _L, unsigned int& _N, bidirectional_iterator_tag );
 }
 
 #endif	// fn_006d4160_tree_h

@@ -13,7 +13,7 @@
 // callback's arguments are not recovered.
 int fn_006b9c40( void* object );
 int fn_006b9cb0( void* object, int, void (*callback)(), void* context );
-void fn_005daee6();
+void fn_005daee6( void* handle, const fn_005dac76_argument* value, void* context );
 
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
@@ -68,7 +68,7 @@ tPresence::tPresence() :
 	if (fn_006b9c40( m04 ))
 		((fn_005da821_owner*)this)->fn_005dabfa( "Unable to initialize authorization system.  Try rebooting machine.\n" );
 
-	if (fn_006b9cb0( m04, 0, fn_005daee6, this ))
+	if (fn_006b9cb0( m04, 0, (void (*)())fn_005daee6, this ))
 		((fn_005da821_owner*)this)->fn_005dabfa( "Unable to initialize authorization system.  Try rebooting machine.\n" );
 
 	m68 = new tMemberCallback<tPresence,unsigned long>( this, fn_005daed9 );

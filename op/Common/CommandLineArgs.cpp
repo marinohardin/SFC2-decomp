@@ -6,6 +6,9 @@
 
 #include "Common/CommandLineArgs.h"
 
+// FUNCTION: STARFLEETOP 0x006fdb40
+// FUNCTION: STARFLEETOP 0x006fdb30
+// FUNCTION: STARFLEETOP 0x006fdb20
 tCommandLineArgs::iAutoPtr tCommandLineArgs::g_00c7f8b8;
 
 // FUNCTION: STARFLEETOP 0x006fdb80

@@ -158,28 +158,6 @@ std::string g_00c39490_Owner::g_00c39490 = "CountdownTimerA";
 // FUNCTION: STARFLEETOP 0x005edb9f
 std::string g_00c39480_Owner::g_00c39480 = "CountdownTimerB";
 
-// HYPOTHESIS: a global at 0x00c39478 whose constructor clears a byte at +0
-// and a word at +4; its class, member types and name are not known.
-class fn_005edc05_Object {
-public:
-    fn_005edc05_Object() : field_0(false), field_4(0) {}
-
-    bool field_0;
-    long field_4;
-};
-
-// FUNCTION: STARFLEETOP 0x005edc05
-fn_005edc05_Object g_00c39478;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005edc20 is not defined in a unit yet.
-void fn_005edc20();
-
-// FUNCTION: STARFLEETOP 0x005edc14
-void fn_005edc14()
-{
-	atexit(fn_005edc20);
-}
-
 // HYPOTHESIS: the 0x1b0-byte object 0x005edca8 constructs; it is handed out as a tMatchedMission.
 class fn_005edca8_class : public tMatchedMission
 {
@@ -189,13 +167,25 @@ public:
 	char field_134[0x1b0 - 0x134];
 };
 
-// HYPOTHESIS: g_00c39478, declared above by its fields, is the std::auto_ptr that owns the object.
+// HYPOTHESIS: the std::auto_ptr that owns the object, a static member (its destructor is guarded); its
+// class and name are not known.
+class g_00c39478_Owner
+{
+public:
+	static std::auto_ptr<fn_005edca8_class> g_00c39478;	// 0x00c39478
+};
+
+// FUNCTION: STARFLEETOP 0x005edc20
+// FUNCTION: STARFLEETOP 0x005edc14
+// FUNCTION: STARFLEETOP 0x005edc05
+std::auto_ptr<fn_005edca8_class> g_00c39478_Owner::g_00c39478;
+
 // FUNCTION: STARFLEETOP 0x005edc3b
 tMatchedMission *fn_005edc3b()
 {
-	if ( reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get() == 0 )
-		reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ) = std::auto_ptr<fn_005edca8_class>( new fn_005edca8_class );
-	return reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get();
+	if ( g_00c39478_Owner::g_00c39478.get() == 0 )
+		g_00c39478_Owner::g_00c39478 = std::auto_ptr<fn_005edca8_class>( new fn_005edca8_class );
+	return g_00c39478_Owner::g_00c39478.get();
 }
 
 // HYPOTHESIS: the object 0x005edc3b makes; that function names it fn_005edca8_class, a

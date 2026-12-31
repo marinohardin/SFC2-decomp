@@ -314,7 +314,7 @@ template<> inline void fn_0072d3b0_tree::iterator::_Inc()
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x0072d3b0
-template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N )
+template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N, bidirectional_iterator_tag )
 {
 	for ( ; _F != _L; ++_F )
 		++_N;

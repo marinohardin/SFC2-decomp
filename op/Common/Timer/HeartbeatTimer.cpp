@@ -41,6 +41,9 @@ inline tOptex::~tOptex()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006f5820
+// FUNCTION: STARFLEETOP 0x006f5810
+// FUNCTION: STARFLEETOP 0x006f5800
 tHeartbeatTimer::tHeartbeatTimerData::iPtr tHeartbeatTimer::tHeartbeatTimerData::fHeartbeatTimerData;
 
 // FUNCTION: STARFLEETOP 0x006f5860

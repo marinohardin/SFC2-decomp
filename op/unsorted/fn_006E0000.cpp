@@ -108,24 +108,24 @@ inline fn_006e0700_ref& fn_006e0700_ref::operator=(fn_006e0520_owner* object)
 	return *this;
 }
 
-// HYPOTHESIS: the 0x40-byte object 0x006e0700 makes; 0x006e0950 is its constructor.
-// MATCH-ONLY: the counted pointer at +0x3c as a second base: the original stores the vftable
-// after it takes the reference.
-class fn_006e0700_holder
-{
-public:
-	fn_006e0700_holder(fn_006e0520_owner* owner) : m3c(owner ? owner->fn_addref() : 0) {}
 
-	fn_006e0520_owner* m3c;
-};
 
-class fn_006e0700_elem : public WONAPI::AsyncOp, public fn_006e0700_holder
-{
-public:
-	fn_006e0700_elem(fn_006e0520_owner* owner);
-};
 
-inline fn_006e0700_ref& fn_006e0700_ref::operator=(fn_006e0700_elem* object)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+inline fn_006e0700_ref& fn_006e0700_ref::operator=(WONAPI::TimeoutOp* object)
 {
 	return *this = reinterpret_cast<fn_006e0520_owner*>(object);
 }
@@ -308,25 +308,19 @@ public:
 	fn_006e0520_owner* get() const { return mPtr; }
 };
 
-// Name from the exe's RTTI. HYPOTHESIS: the 0x40-byte object fn_006e0700_elem stands for above.
+// Name from the exe's RTTI: the constructor stores the vftable (0x007b9ec8) whose first slot is this
+// class's deleting destructor (0x006e0990).
 namespace WONAPI { class TimeoutOp : public WONAPI::AsyncOp
 	{
 	public:
-		TimeoutOp() {}
+		TimeoutOp(fn_006e0520_owner* owner);
 		virtual void fn_006e0a20();
 		virtual void fn_006e0a60();
 
 	private:
-		fn_006e0cd0_ref field_3c;	// HYPOTHESIS: the owner that fn_006e0700_elem's constructor keeps here
+		fn_006e0cd0_ref field_3c;	// HYPOTHESIS: the owner that the constructor keeps here
 	};
 }
-
-// MATCH-ONLY: never called; the construction makes VC6 emit the vftable and the deleting destructor.
-void fn_emit_006e0990()
-{
-	new WONAPI::TimeoutOp;
-}
-
 
 // FUNCTION: STARFLEETOP 0x006e04e0
 void fn_006e0520_owner::fn_006e04e0(int a1)
@@ -450,7 +444,7 @@ void fn_006e0520_owner::fn_006e0700()
 	if (m30 == 0x186a0) {
 		if (m28 > 0) {
 			if (m28 != 0xffffffff) {
-				m38 = new fn_006e0700_elem(this);
+				m38 = new WONAPI::TimeoutOp(this);
 				fn_006e2760(m38.mPtr, m28);
 			}
 		} else {
@@ -512,7 +506,7 @@ DWORD fn_006e0520_owner::fn_006e0920()
 }
 
 // FUNCTION: STARFLEETOP 0x006e0950
-fn_006e0700_elem::fn_006e0700_elem(fn_006e0520_owner* owner) : fn_006e0700_holder(owner)
+WONAPI::TimeoutOp::TimeoutOp(fn_006e0520_owner* owner) : field_3c(owner)
 {
 	reinterpret_cast<fn_006e0520_owner*>(this)->fn_006e04e0(2);
 }
