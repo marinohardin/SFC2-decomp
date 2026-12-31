@@ -11,12 +11,14 @@
 #include "Common/GenericFile.h"
 #include "unsorted/fn_00403d05_String.h"
 
-// Declared as defined elsewhere, so this unit only calls them (0x00403af0, 0x0057aa2e, 0x00450d17,
-// 0x00461358).
+// Declared as defined elsewhere, so this unit only calls them (0x00403af0, 0x0042d2fd, 0x00702cb0,
+// 0x0057aa2e, 0x00450d17, 0x00461358).
 // MATCH-ONLY: append is not left out with XSTRING_OUT_OF_LINE_APPEND: VC6 then expands _Eos in 0x006ffcc0.
 namespace std
 {
 template<> string& string::append( size_t _M, char _C );
+template<> string::size_type string::find_first_not_of( const char* _S, size_type _P, size_type _N ) const;
+template<> string::size_type string::find_last_not_of( const char* _S, size_type _P, size_type _N ) const;
 template<> string __cdecl operator+(const char* _L, const string& _R);
 template<> string __cdecl operator+(const string& _L, const char* _R);
 template<> string __cdecl operator+(const string& _L, const string& _R);
@@ -517,4 +519,70 @@ tGFEntry* tGFSection::AddEntry( std::string name, std::string value, tGFEntry::e
 
 	entry = section->CreateEntry( first, value, type );
 	return entry;
+}
+
+// FUNCTION: STARFLEETOP 0x007017b0
+tGFEntry* tGFSection::AddEntry( std::string line )
+{
+	std::string name;
+	std::string value;
+	std::string blanks = " \t\n\f\r\v";
+	std::string comment = "//";
+	tGFEntry::eGFEntryType type;
+	char mark;
+
+	int end = ( (const fn_00403d05_String*)&line )->fn_00403d05( comment.c_str(), 0, comment.size() );
+	if( end != std::string::npos )
+	{
+		line.resize( end );
+	}
+
+	if( line.length() != 0 )
+	{
+		mark = '=';
+		int position = ( (const fn_00403d05_String*)&line )->fn_00403d05( &mark, 0, 1 );
+		if( position < 1 )
+		{
+			return 0;
+		}
+
+		name = line.substr( 0, position );
+		int last = name.find_last_not_of( blanks );
+		if( last + 1 != name.length() )
+		{
+			name = name.substr( 0, last + 1 );
+		}
+
+		value = line.substr( position + 1 );
+		int first = value.find_first_not_of( blanks );
+		if( first != 0 )
+		{
+			value = value.substr( first );
+		}
+		last = value.find_last_not_of( blanks );
+		if( last != std::string::npos )
+		{
+			value = value.substr( 0, last + 1 );
+		}
+
+		// The values are those of eGFEntryType (Common/GenericFile.h).
+		if( value[0] != '"' && value[0] != '\'' )
+		{
+			mark = '.';
+			type = (tGFEntry::eGFEntryType)( ( (const fn_00403d05_String*)&value )->fn_00403d05( &mark, 0, 1 ) != -1 );
+		}
+		else
+		{
+			type = (tGFEntry::eGFEntryType)2;
+			value.erase( 0, 1 );
+			if( value[value.length() - 1] == '"' || value[value.length() - 1] == '\'' )
+			{
+				value.erase( value.length() - 1, 1 );
+			}
+		}
+
+		return AddEntry( name, value, type );
+	}
+
+	return 0;
 }
