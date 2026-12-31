@@ -164,6 +164,8 @@ Two things are still open:
   and 0x007381c4 is `cos`. A consumer that supplied its own functions under the old names, `_fn_00737fa4` for
   sine and `_sin` for cosine, swaps them. `asin`, `atan`, `pow` and `exp` have their own names too, in
   place of `fn_007392a4`, `fn_007395f4`, `fn_00739769` and `fn_00739f20`.
+  `strcpy` (0x007364c0) and `strcat` (0x007364d0) replace `fn_007364c0` and `fn_007364d0` in the 54 files that
+  call them; they are C functions now (`_strcpy`, `_strcat`) and return their first argument.
 - `15`: the function list is corrected again (`analysis/results/function_corrections.tsv` gives the
   reasons): 0x0040f868, 0x0040f86c, 0x005f4444, 0x0061236d and 0x006f2860 are not functions and are gone,
   and 0x0040f15a, 0x005f4429, 0x00611f90 and 0x0073a18d have their full or right size. 0x0040f86c was

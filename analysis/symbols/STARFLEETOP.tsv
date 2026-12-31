@@ -2722,8 +2722,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044d343	function	fn_0044d343	tShipSystemsExt	?vfunction172@tShipSystemsExt@@UAEXFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x0044d38c	function	fn_0044d38c	tShipSystemsExt	?fn_0044d38c@tShipSystemsExt@@QAEXH@Z	claim		none
 0x0044d50b	function	fn_0044d50b	tShipSystemsExt	?fn_0044d50b@tShipSystemsExt@@QAEDFD@Z	claim		none
-0x0044d8fe	function	fn_0044d8fe		?fn_0044d8fe@tShipSystemsExt@@QAEDD@Z	claim		none
-0x0044dd86	function	fn_0044dd86		?fn_0044dd86@tShipSystemsExt@@QAEDD@Z	claim		none
+0x0044d8fe	function	fn_0044d8fe	tShipSystemsExt	?fn_0044d8fe@tShipSystemsExt@@QAEDD@Z	claim		none
+0x0044dd86	function	fn_0044dd86	tShipSystemsExt	?fn_0044dd86@tShipSystemsExt@@QAEDD@Z	claim		none
 0x0044e236	function	tShuttleBaySystem::tShuttleBaySystem	tShuttleBaySystem	??0tShuttleBaySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z	claim		claim
 0x0044e547	function	fn_0044e547	tOfficerSystem	?vfunction100@tOfficerSystem@@UAEXJ@Z	claim		none
 0x0044e554	function	fn_0044e554	tShuttleBaySystem	?vfunction102@tShuttleBaySystem@@UAEPAV?$tValue@J@@XZ	claim		none
@@ -21140,19 +21140,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00735d3f	function	fn_00735d3f		?fn_00735d3f@@YAP6AHXZP6AHXZ@Z	claim		none
 0x00735dbd	function	fn_00735dbd		_atexit	claim		none
 0x00735e00	function	_strlen		_strlen	claim		fid
-0x00735e7b	function	fn_00735e7b		?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z	claim		none
+0x00735e7b	function	_JumpToContinuation		?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z	claim		claim
 0x00735ea8	function	fn_00735ea8					none
-0x00735eaf	function	fn_00735eaf		?_CallMemberFunction0@@YGXPAX0@Z	claim		none
-0x00735eb6	function	fn_00735eb6		?_CallMemberFunction2@@YGXPAX00H@Z	claim		none
-0x00735ebd	function	fn_00735ebd		?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z	claim		none
+0x00735eaf	function	_CallMemberFunction0		?_CallMemberFunction0@@YGXPAX0@Z	claim		claim
+0x00735eb6	function	_CallMemberFunction2		?_CallMemberFunction2@@YGXPAX00H@Z	claim		claim
+0x00735ebd	function	_UnwindNestedFrames		?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z	claim		claim
 0x00735f0c	function	fn_00735f0c		___CxxFrameHandler	claim		none
-0x00735f42	function	fn_00735f42		?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z	claim		none
-0x00735f96	function	fn_00735f96		?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z	claim		none
-0x00735fbb	function	fn_00735fbb		?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z	claim		none
-0x00736071	function	fn_00736071		?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z	claim		none
+0x00735f42	function	_CallCatchBlock2		?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z	claim		claim
+0x00735f96	function	CatchGuardHandler		?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z	claim		claim
+0x00735fbb	function	_CallSETranslator		?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z	claim		claim
+0x00736071	function	TranslatorGuardHandler		?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z	claim		claim
 0x007360e6	function	fn_007360e6		?fn_007360e6@@YAPBHPBHHHPAI1@Z	claim		none
 0x00736164	function	__global_unwind2		__global_unwind2	claim		fid
-0x00736184	function	fn_00736184		__unwind_handler	claim		none
+0x00736184	function	__unwind_handler		__unwind_handler	claim		rtti
 0x007361a6	function	__local_unwind2		__local_unwind2	claim		fid
 0x0073620e	function	__abnormal_termination		_fn_0073620e	claim		fid
 0x00736231	function	__NLG_Notify1		__NLG_Notify1	claim		fid
@@ -21167,7 +21167,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007364aa	function	fn_007364aa		_atoi	claim		none
 0x007364c0	function	fn_007364c0		_strcpy	claim		none
 0x007364d0	function	fn_007364d0		_strcat	claim		none
-0x007365b0	function	fn_007365b0		_memcpy	add		none
+0x007365b0	function	_memcpy		_memcpy	add		rtti
 0x007368e5	function	fn_007368e5		_fwrite	claim		none
 0x00736914	function	fn_00736914		?fn_00736914@@YAIPBXIIPAU_iobuf@@@Z	claim		none
 0x00736a1e	function	fn_00736a1e		?fn_00736a1e@@YAHHPAU_iobuf@@@Z	claim		none
@@ -21185,7 +21185,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736d7c	function	fn_00736d7c		?fn_00736d7c@@YAHXZ	claim		none
 0x00736d85	function	fn_00736d85		?fn_00736d85@@YAHH@Z	claim		none
 0x00736e30	function	_memset		_memset	claim		fid
-0x00736e90	function	fn_00736e90		_memmove	callers		none
+0x00736e90	function	_memmove		_memmove	callers		rtti
 0x007371d0	function	_memcmp		_memcmp	claim		fid
 0x00737280	function	_memchr		_memchr	claim		fid
 0x00737325	function	fn_00737325		_fclose	claim		none
@@ -21227,15 +21227,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737f63	function	fn_00737f63		?fn_00737f63@@YAHPADPBH@Z	claim		none
 0x00737f86	function	fn_00737f86	tSfcMouseMgr	__purecall	claim		vtable
 0x00737f90	function	fn_00737f90		__CIsin	claim		none
-0x00737fa4	function	fn_00737fa4		_sin	claim		none
+0x00737fa4	function	_sin		_sin	claim		rtti
 0x00738040	function	__ftol		__ftol	claim		fid
 0x00738070	function	fn_00738070		__CIsqrt	claim		none
-0x00738084	function	fn_00738084		_sqrt	claim		none
+0x00738084	function	_sqrt		_sqrt	claim		rtti
 0x0073812a	function	fn_0073812a		_fprintf	claim		none
 0x00738166	function	fn_00738166		?fn_00738166@@YAPAU_iobuf@@PBD0H@Z	claim		none
 0x00738197	function	fn_00738197		_fopen	claim		none
 0x007381b0	function	fn_007381b0		__CIcos	claim		none
-0x007381c4	function	fn_007381c4		_cos	claim		none
+0x007381c4	function	_cos		_cos	claim		rtti
 0x0073825e	function	fn_0073825e		_tolower	claim		none
 0x007382cd	function	fn_007382cd		?fn_007382cd@@YAHH@Z	claim		none
 0x007383a0	function	fn_007383a0		__stricmp	claim		none
@@ -21270,17 +21270,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739204	function	fn_00739204		__itoa	claim		none
 0x00739231	function	fn_00739231		?fn_00739231@@YAXKPADIH@Z	claim		none
 0x00739290	function	fn_00739290		__CIasin	claim		none
-0x007392a4	function	fn_007392a4		_asin	claim		none
+0x007392a4	function	_asin		_asin	claim		rtti
 0x00739360	function	fn_00739360		__CItan	claim		none
-0x00739374	function	fn_00739374		_tan	claim		none
+0x00739374	function	_tan		_tan	claim		rtti
 0x00739412	function	fn_00739412		_qsort	claim		none
 0x00739566	function	fn_00739566		?fn_00739566@@YAXPAD0IP6AHPBX1@Z@Z	claim		none
 0x007395b4	function	fn_007395b4		?fn_007395b4@@YAXPAD0I@Z	claim		none
 0x007395e0	function	fn_007395e0		__CIatan	claim		none
-0x007395f4	function	fn_007395f4		_atan	claim		none
+0x007395f4	function	_atan		_atan	claim		rtti
 0x0073967f	function	fn_0073967f		_floor	add		none
 0x00739750	function	fn_00739750		__CIpow	claim		none
-0x00739769	function	fn_00739769		_pow	claim		none
+0x00739769	function	_pow		_pow	claim		rtti
 0x0073996d	function	fn_0073996d		?fn_0073996d@@YAGG@Z	claim		none
 0x007399e7	function	fn_007399e7		?fn_007399e7@@YAGG@Z	claim		none
 0x00739a60	function	fn_00739a60		_atan2	claim		none
@@ -21298,7 +21298,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073a032	function	type_info::name	type_info	?name@type_info@@QBEPBDXZ	claim		claim
 0x0073a0b0	function	__allrem		__allrem	claim		fid
 0x0073a170	function	fn_0073a170		__CIlog10	claim		none
-0x0073a184	function	fn_0073a184		_log10	claim		none
+0x0073a184	function	_log10		_log10	claim		rtti
 0x0073a240	function	__allshr		__allshr	claim		fid
 0x0073a261	function	fn_0073a261		?fn_0073a261@@YAHPBDH@Z	claim		none
 0x0073a2a0	function	fn_0073a2a0		?fn_0073a2a0@@YAXXZ	claim		none
@@ -21426,13 +21426,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073ddf8	function	fn_0073ddf8					none
 0x0073de08	function	fn_0073de08					none
 0x0073de16	function	fn_0073de16		?fn_0073de16@@YAPAUfn_0073de16_result@@PAU1@PBDIHH@Z	callers		none
-0x0073dea0	function	__trandisp1					fid
-0x0073df07	function	__trandisp2					fid
+0x0073dea0	function	__trandisp1		__trandisp1	callers		fid
+0x0073df07	function	__trandisp2		__trandisp2	callers		fid
 0x0073df93	function	fn_0073df93					none
 0x0073df9d	function	fn_0073df9d					none
 0x0073dfa4	function	fn_0073dfa4					none
-0x0073dfa6	function	fn_0073dfa6					none
-0x0073dfab	function	fn_0073dfab					none
+0x0073dfa6	function	fn_0073dfa6		__rtzeronpop	callers		none
+0x0073dfab	function	fn_0073dfab		__rtonepop	callers		none
 0x0073dfb2	function	fn_0073dfb2					none
 0x0073e046	function	fn_0073e046		__rtindfpop	claim		none
 0x0073e059	function	fn_0073e059		__rttosnpopde	claim		none
@@ -21442,7 +21442,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073e09c	function	fn_0073e09c		__convertTOStoQNaN	claim		none
 0x0073e0b5	function	__fload_withFB		__fload_withFB	claim		fid
 0x0073e0f8	function	fn_0073e0f8		__checkTOS_withFB	claim		none
-0x0073e10e	function	fn_0073e10e		__fast_exit	claim		none
+0x0073e10e	function	__fast_exit		__fast_exit	claim		rtti
 0x0073e11b	function	__math_exit		__math_exit	claim		fid
 0x0073e145	function	fn_0073e145		__check_overflow_exit	claim		none
 0x0073e159	function	fn_0073e159		__check_range_exit	claim		none
@@ -21494,19 +21494,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073ff90	function	__aullrem		__aullrem	callers		fid
 0x00740005	function	__frnd		__frnd	claim		fid
 0x00740020	function	fn_00740020		_fn_00740020	claim		none
-0x00740031	function	fn_00740031		__fFEXP	claim		none
+0x00740031	function	__fFEXP		__fFEXP	claim		rtti
 0x00740098	function	fn_00740098		__rtinfpopse	claim		none
-0x007400aa	function	fn_007400aa		__fFLN	claim		none
+0x007400aa	function	__fFLN		__fFLN	claim		rtti
 0x0074015f	function	fn_0074015f		__rtinfpop	claim		none
 0x00740171	function	fn_00740171		__rtforexpinf	claim		none
-0x0074017e	function	fn_0074017e		__ffexpm1	claim		none
+0x0074017e	function	__ffexpm1		__ffexpm1	claim		rtti
 0x00740227	function	fn_00740227		?fn_00740227@@YAHNNPAN@Z	claim		none
 0x00740357	function	fn_00740357		?fn_00740357@@YAHN@Z	claim		none
 0x007403bc	function	fn_007403bc		?fn_007403bc@@YAHKKPBGHPAGHH@Z	claim		none
 0x007405c5	function	fn_007405c5		?fn_007405c5@@YAIPBGI@Z	claim		none
 0x007405f5	function	fn_007405f5		?fn_007405f5@@YAHGG@Z	claim		none
 0x00740650	function	fn_00740650		_fn_00740650	claim		none
-0x0074066c	function	fn_0074066c		__fFATN2	claim		none
+0x0074066c	function	__fFATN2		__fFATN2	claim		rtti
 0x007406bc	function	fn_007406bc		__rtpiby2	claim		none
 0x007406c5	function	fn_007406c5		__rtforatn20	claim		none
 0x007406e2	function	fn_007406e2		__rtforatnby0	claim		none
@@ -21673,7 +21673,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00746f7f	function	fn_00746f7f		?fn_00746f7f@@YAHPADG@Z	callers		none
 0x00746fd8	function	fn_00746fd8					none
 0x00747041	function	fn_00747041					none
-0x00747512	function	fn_00747512					none
+0x00747512	function	fn_00747512		__87except	callers		none
 0x007475e2	function	fn_007475e2		?fn_007475e2@@YAHPBDHZZ	callers		none
 0x007475f9	function	fn_007475f9		?fn_007475f9@@YAHPBDHHZZ	callers		none
 0x007478c8	function	fn_007478c8					none
@@ -21708,7 +21708,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007493e8	function	fn_007493e8					none
 0x00749434	function	fn_00749434					none
 0x00749468	function	fn_00749468					none
-0x007495b1	function	fn_007495b1					none
+0x007495b1	function	fn_007495b1		__safe_fdivr	callers		none
 0x007495c6	function	fn_007495c6					none
 0x007497cc	function	fn_007497cc					none
 0x0074987e	function	fn_0074987e					none
