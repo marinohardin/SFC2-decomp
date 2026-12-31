@@ -242,6 +242,21 @@ int fn_006d7a50_owner::fn_006d7c70( tRef_006e15b0& message )
 	}
 }
 
+extern const char* g_00888e48;
+
+// MATCH-ONLY: the length in a constructor, so that the global can be written without a parameter
+// list, the form tools/manifest.py reads; the code is that of a size_t set from strlen.
+struct fn_006d7f80_length
+{
+	fn_006d7f80_length( const char* text ) : value( strlen( text ) ) {}
+
+	size_t value;
+};
+
+// HYPOTHESIS: a global at 0x00c7ed88 holding the length of the string at 0x00888e48.
+// FUNCTION: STARFLEETOP 0x006d7f80
+fn_006d7f80_length g_00c7ed88 = g_00888e48;
+
 // FUNCTION: STARFLEETOP 0x006d7fa0
 fn_0046de28_object::fn_0046de28_object()
 	: m10( 0 ), m14( 0 )
