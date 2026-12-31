@@ -34,10 +34,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005885d1 _$E30
+fn_004bd431_Object g_005885d1_object;
 using namespace nAsyncShipProcedures;
 
 // FUNCTION: STARFLEETOP 0x005885dd
