@@ -156,6 +156,13 @@ template<> twPath *tCookieManager<tPath,twPath>::mResolve( tPath &cookie )
 	return &fValues.fMaps[cookie.fCookie & 0xff][cookie];
 }
 
+// The library's equal_range of the map of request queues.
+// FUNCTION: STARFLEETOP 0x00636e70
+template<> fn_00684120_tree::_Paircc fn_00684120_tree::equal_range( const twQueueName& _Kv ) const
+{
+	return ( _Paircc( const_iterator( _Lbound( _Kv ) ), const_iterator( _Ubound( _Kv ) ) ) );
+}
+
 // The _Erase of the tree 0x006353f0 destroys. The original's tree keeps its nil node at +8, which
 // the toolchain's library does not, so it is read from there.
 // FUNCTION: STARFLEETOP 0x00636ef0
@@ -212,4 +219,50 @@ tgPath &tgPath::operator=( const tgPath &other )
 	f_3c = other.f_3c;
 	f_44 = other.f_44;
 	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x00636f30
+template<> int32u tValueCountMap<tVolume,twVolume,std::less<tVolume> >::count( tVolume &key )
+{
+	tMap::tMapPair	*pair;
+
+	for ( pair = fMaps[key.fCookie & 0xff].fHead; pair != 0; pair = pair->fNext )
+		if ( pair->fKey.fCookie == key.fCookie )
+			break;
+	if ( pair == 0 )
+		return 0;
+	return pair->fCount;
+}
+
+// FUNCTION: STARFLEETOP 0x00636f70
+template<> int32u tValueCountMap<tDir,twDir,std::less<tDir> >::count( tDir &key )
+{
+	tMap::tMapPair	*pair;
+
+	for ( pair = fMaps[key.fCookie & 0xff].fHead; pair != 0; pair = pair->fNext )
+		if ( pair->fKey.fCookie == key.fCookie )
+			break;
+	if ( pair == 0 )
+		return 0;
+	return pair->fCount;
+}
+
+// FUNCTION: STARFLEETOP 0x00636fb0
+template<> twPath &tValueCountMap<tPath,twPath,std::less<tPath> >::operator[]( tPath &key )
+{
+	tMap	&map = fMaps[key.fCookie & 0xff];
+	return map[key];
+}
+
+// FUNCTION: STARFLEETOP 0x00636fd0
+template<> int32u tValueCountMap<tPath,twPath,std::less<tPath> >::count( tPath &key )
+{
+	tMap::tMapPair	*pair;
+
+	for ( pair = fMaps[key.fCookie & 0xff].fHead; pair != 0; pair = pair->fNext )
+		if ( pair->fKey.fCookie == key.fCookie )
+			break;
+	if ( pair == 0 )
+		return 0;
+	return pair->fCount;
 }
