@@ -2,7 +2,7 @@
 #define fn_tstring_cpp	// MATCH-ONLY: see tstring.h
 #include "Tiger/tstring.h"
 #include "Tiger/tcglue.h"
-
+template<> void std::vector< int16u >::insert( iterator _P, size_type _M, const int16u& _X );	// 0x0071b990
 // MATCH-ONLY: inline and throw() stand for the original's /Ob2, where VC6 may inline this member and
 // already knows that it cannot throw; operator+ below then calls it without an unwind state of its own.
 // FUNCTION: STARFLEETOP 0x006230b0

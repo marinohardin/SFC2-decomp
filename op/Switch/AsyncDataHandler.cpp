@@ -43,7 +43,7 @@ inline T& tAccessPointer<T, Guard>::operator*()
 	tOptex::tGuard lock( &fAccess );
 	return *fPointer;
 }
-
+template<> void std::vector< int16u >::insert( iterator _P, size_type _M, const int16u& _X );	// 0x0071b990
 #include "unsorted/tObject_007197c0.h"
 #include "unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.h"
 #include "unsorted/fn_00719a70_optex.h"

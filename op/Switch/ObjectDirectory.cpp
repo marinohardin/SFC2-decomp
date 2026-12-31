@@ -449,7 +449,7 @@ private:
 // MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) and Done (0x0072cae0) the original shares,
 // folded, with the directory's own wrappers; the evidence names only this one.
 typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > iJobs;
-
+template<> tSingleAccessWrapper< std::list< tJobManager::tJob > >::iPtr tSingleAccessWrapper< std::list< tJobManager::tJob > >::Lock();
 // MATCH-ONLY: the map's iterator step, by the copy the original calls.
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
 {
