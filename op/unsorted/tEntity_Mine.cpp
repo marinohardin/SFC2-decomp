@@ -93,7 +93,7 @@ tMatrix g_008e0ac0;
 
 // HYPOTHESIS: the name is not known.
 // FUNCTION: STARFLEETOP 0x004128cd
-float g_008e0abc = g_00796ab0 + g_007962f8;
+float g_008e0abc = g_007962f8 + g_00796ab0;
 
 // FUNCTION: STARFLEETOP 0x004128e0
 tEntity_Mine::tEntity_Mine()

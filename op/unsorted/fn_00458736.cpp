@@ -42,6 +42,7 @@ tMatrix g_0090bf30;
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;
 
+extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read
 extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
 
 // FUNCTION: STARFLEETOP 0x00458776
@@ -240,7 +241,7 @@ int fn_004587a5_Object::fn_004589a0()
 #define TSTATE_MULTIPLAYER_OWN_ENTRY
 #include "unsorted/tState_Multiplayer.h"
 
-extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read
+
 extern int g_0090bf74;
 extern const char g_0079e5f8[];	// HYPOTHESIS: a color, as tScrollText_Base::vfunction7 takes one
 extern c_008cc580 *g_008cc580;

@@ -63,4 +63,4 @@ tPoint2* fn_00412146()
 
 // HYPOTHESIS: a global float at 0x008e09b8; its name is not known.
 // FUNCTION: STARFLEETOP 0x0041220f
-float g_008e09b8 = g_007969ac * g_007969c0;
+float g_008e09b8 = g_007969c0 * g_007969ac;

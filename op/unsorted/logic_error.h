@@ -10,16 +10,16 @@
 #include <exception>
 #include <xstring>
 
-// MATCH-ONLY: a unit whose ~logic_error has no exception frame defines this as throw().
-#ifndef LOGIC_ERROR_DESTRUCTOR_THROW
-#define LOGIC_ERROR_DESTRUCTOR_THROW
-#endif
 
 namespace std { class logic_error : public ::exception
 {
 public:
 	explicit logic_error( const string& message ) : ::exception( "" ), _Str( message ) {}
-	virtual ~logic_error() LOGIC_ERROR_DESTRUCTOR_THROW;
+#ifdef LOGIC_ERROR_DESTRUCTOR_THROW	// MATCH-ONLY: for a unit whose copy has no exception frame
+	virtual ~logic_error() throw();
+#else
+	virtual ~logic_error();
+#endif
 	virtual const char* what() const;
 
 protected:
@@ -43,7 +43,7 @@ namespace std { class out_of_range : public logic_error
 {
 public:
 	explicit out_of_range( const string& message ) : logic_error( message ) {}
-	virtual ~out_of_range() LOGIC_ERROR_DESTRUCTOR_THROW;
+	virtual ~out_of_range() throw();
 
 protected:
 	virtual void _Doraise() const;

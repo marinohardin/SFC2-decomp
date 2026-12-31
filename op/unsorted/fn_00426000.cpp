@@ -33,10 +33,6 @@ void fn_004260a4(unsigned int* first, unsigned int* last)
 	}
 }
 
-// HYPOTHESIS: a global matrix at 0x008f51e8; its name is not known.
-// FUNCTION: STARFLEETOP 0x00426104
-tMatrix g_008f51e8;
-
 // HYPOTHESIS: the object held by the global at 0x008cc620 (also declared inside fn_00496000.cpp);
 // its third virtual loads a texture by file name and returns a handle.
 class fn_00426116_Loader
@@ -59,6 +55,10 @@ char __fastcall fn_004260fa(tEntity *aEntity)
 {
 	return aEntity->vfunction9();
 }
+
+// HYPOTHESIS: a global matrix at 0x008f51e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00426104
+tMatrix g_008f51e8;
 
 // FUNCTION: STARFLEETOP 0x00426116
 void fn_00426116()

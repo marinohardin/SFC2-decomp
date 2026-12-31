@@ -6,7 +6,7 @@
 
 // MATCH-ONLY: throw(), to keep the compiler from setting up an exception frame, as the original has
 // none.
-#define LOGIC_ERROR_DESTRUCTOR_THROW throw()
+#define LOGIC_ERROR_DESTRUCTOR_THROW
 #include "unsorted/logic_error.h"
 
 inline std::logic_error::~logic_error() throw() {}
