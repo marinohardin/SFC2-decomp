@@ -286,8 +286,42 @@ int fn_006bda10(void **connection)
 	return 0;
 }
 
-int fn_006bdaa0(void **connection, int *profile, void *param);
 int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void *param);
+
+// MATCH-ONLY: called through a plain function type, fprintf keeps the original's merged stack cleanup.
+typedef int (*fn_006bdaa0_Print)(FILE *, const char *, ...);
+
+// FUNCTION: STARFLEETOP 0x006bdaa0
+int fn_006bdaa0(void **connection, int *profile, void *param)
+{
+	int *state = (int *)*connection;
+	FILE *file = (FILE *)state[0x404 / 4];
+	((fn_006bdaa0_Print)fprintf)(file, "[%d]\n", profile[0]);
+	if (profile[1])
+		((fn_006bdaa0_Print)fprintf)(file, "userid=%d\n", profile[1]);
+	if (profile[3]) {
+		((fn_006bdaa0_Print)fprintf)(file, "valid=1\n");
+		((fn_006bdaa0_Print)fprintf)(file, "nick=%s\n", ((fn_006be190_info *)profile[3])->nick);
+		((fn_006bdaa0_Print)fprintf)(file, "firstname=%s\n", ((fn_006be190_info *)profile[3])->first);
+		((fn_006bdaa0_Print)fprintf)(file, "lastname=%s\n", ((fn_006be190_info *)profile[3])->last);
+		((fn_006bdaa0_Print)fprintf)(file, "homepage=%s\n", ((fn_006be190_info *)profile[3])->homepage);
+		((fn_006bdaa0_Print)fprintf)(file, "icquin=%d\n", ((fn_006be190_info *)profile[3])->icq);
+		((fn_006bdaa0_Print)fprintf)(file, "zipcode=%s\n", ((fn_006be190_info *)profile[3])->zip);
+		((fn_006bdaa0_Print)fprintf)(file, "countrycode=%s\n", ((fn_006be190_info *)profile[3])->country);
+		((fn_006bdaa0_Print)fprintf)(file, "birthday=%d\n", ((fn_006be190_info *)profile[3])->day);
+		((fn_006bdaa0_Print)fprintf)(file, "birthmonth=%d\n", ((fn_006be190_info *)profile[3])->month);
+		((fn_006bdaa0_Print)fprintf)(file, "birthyear=%d\n", ((fn_006be190_info *)profile[3])->year);
+		if (((fn_006be190_info *)profile[3])->sex == 0x500)
+			((fn_006bdaa0_Print)fprintf)(file, "sex=Male\n");
+		if (((fn_006be190_info *)profile[3])->sex == 0x501)
+			((fn_006bdaa0_Print)fprintf)(file, "sex=Female\n");
+		if (((fn_006be190_info *)profile[3])->sex == 0x502)
+			((fn_006bdaa0_Print)fprintf)(file, "sex=Pat\n");
+		((fn_006bdaa0_Print)fprintf)(file, "publicmask=%d\n", ((fn_006be190_info *)profile[3])->mask);
+	}
+	((fn_006bdaa0_Print)fprintf)(file, "\n");
+	return 1;
+}
 
 // FUNCTION: STARFLEETOP 0x006bdc30
 int fn_006bdc30(void **connection)
@@ -428,6 +462,19 @@ int fn_006bdec0(void **connection, const char *nick, const char *email, int **ou
 	if (!search.found)
 		*out = NULL;
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006bdf10
+int fn_006bdf10(void **connection, int *profile, void *param)
+{
+	fn_006bdec0_search *search = (fn_006bdec0_search *)param;
+	fn_006be190_info *info = (fn_006be190_info *)profile[3];
+	if (info && !strcmp(search->nick, info->nick) && !strcmp(search->email, info->email)) {
+		*search->out = profile;
+		search->found = 1;
+		return 0;
+	}
+	return 1;
 }
 
 int fn_006bdff0(void *entry, void *context);

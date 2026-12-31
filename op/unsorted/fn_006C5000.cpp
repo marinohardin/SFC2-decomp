@@ -571,6 +571,37 @@ void fn_006c5cb0(int chat, void *callback, void *param)
 
 int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
 
+// HYPOTHESIS: the arguments of callback type 8; the layout is taken from the stores below.
+struct fn_006c5cf0_args
+{
+	const char *m_channel;
+	const char *m_oldNick;
+	const char *m_newNick;
+};
+
+// FUNCTION: STARFLEETOP 0x006c5cf0
+void fn_006c5cf0(void *entry, void *data)
+{
+	int *channel = (int *)entry;
+	int *change = (int *)data;
+	fn_006c5aa0_member *found =
+		(fn_006c5aa0_member *)fn_006bf750((fn_006bf5f0_table *)channel[0xb0 / 4], (void *)change[1]);
+	if (!found)
+		return;
+	fn_006c5aa0_member member = *found;
+	fn_006bf700((fn_006bf5f0_table *)channel[0xb0 / 4], found);
+	strcpy(member.m_00, (const char *)change[2]);
+	fn_006bf6a0((fn_006bf5f0_table *)channel[0xb0 / 4], &member);
+	if (fn_006c5a40(change[0], (const char *)channel) && channel[0x90 / 4]) {
+		fn_006c5cf0_args args;
+		args.m_channel = (const char *)channel;
+		args.m_oldNick = (const char *)change[1];
+		args.m_newNick = (const char *)change[2];
+		fn_006c3f80(change[0], 8, (void *)channel[0x90 / 4], &args, (void *)channel[0xac / 4], 0,
+			(const char *)channel, sizeof(args));
+	}
+}
+
 // HYPOTHESIS: the arguments of callback type 11; the layout is taken from the stores below.
 struct fn_006c5dd0_args
 {
