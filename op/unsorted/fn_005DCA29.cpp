@@ -18,6 +18,18 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005dca1d
+void fn_005dca1d()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005dca29
 nAsyncClientNewsProcedures::tInitialize::tInitialize( fn_005dcb27_class* pMyRelay, fn_005dd5a9_class* param_2 ) :
 	fpMyRelay( pMyRelay ),
