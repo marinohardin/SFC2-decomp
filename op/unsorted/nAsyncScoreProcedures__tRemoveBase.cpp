@@ -16,7 +16,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x005a2276
 // FUNCTION: STARFLEETOP 0x005a2292
 nAsyncScoreProcedures::tRemoveBase::~tRemoveBase()
 {
