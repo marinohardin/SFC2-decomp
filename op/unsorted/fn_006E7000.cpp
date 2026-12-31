@@ -4,9 +4,11 @@
 // Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign( string, pos, n ) is called, never emitted here
+#define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( text, length ) is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY// MATCH-ONLY: the copy constructor is given its body below
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: erase of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
@@ -162,6 +164,9 @@ void fn_006e7ac0_object::fn_006e7220()
 
 #include "unsorted/WONAPI__HTTPGetOp.h"
 #include "unsorted/tObject_006e3240.h"
+#include "unsorted/WONAPI__BlockingSocket.h"
+#include "unsorted/fn_006ceb80_owner.h"
+#include "unsorted/fn_006cefc0_ref.h"
 
 // HYPOTHESIS: the assignment of one counted pointer to another, which the original expands here.
 inline void fn_006e7460_assign( fn_006e7f40_ref& ref, const WONAPI::SmartPtr< fn_0046de63_Object >& other )
@@ -373,6 +378,81 @@ void fn_006e7ac0_object::fn_006e7ac0()
 		fn_006e7910();
 	else
 		fn_006e7220();
+}
+
+// MATCH-ONLY: the library's resize( n ), which erases from n on, with the body of erase (claimed in
+// unsorted/fn_00403000.cpp) written out: 0x006e7ae0 expands erase, 0x006e77a0 calls it, and this unit
+// must emit no copy. The original's author may have written m_f8.erase().
+template<> inline void std::string::resize( size_type _N0 )
+{
+	if ( _N0 <= _Len )
+	{
+		size_type _M = npos;
+		if ( _Len - _N0 < _M )
+			_M = _Len - _N0;
+		if ( 0 < _M )
+		{
+			_Freeze();
+			std::char_traits<char>::move( _Ptr + _N0, _Ptr + _N0 + _M, _Len - _N0 - _M );
+			size_type _N = _Len - _M;
+			if ( _Grow( _N ) )
+				_Eos( _N );
+		}
+	}
+	else
+		append( _N0 - _Len, char( 0 ) );
+}
+
+// HYPOTHESIS: an inline member that receives a line within the time the operation has left.
+inline int fn_006e7ae0_receive( fn_006e5cf0_object* download, WONAPI::SmartPtr< fn_0046de63_Object >& line )
+{
+	fn_006d0110_owner* socket = download->m_80;
+	return reinterpret_cast< fn_006ceb80_owner* >( socket )->fn_006cefc0(
+		reinterpret_cast< fn_006cefc0_ref& >( line ), download->fn_006e0920() );
+}
+
+// Runs the whole download on a socket that waits: connects, sends the request, reads the line with the
+// reply's status and the lines of its header, and goes on with the body after the empty line that ends it.
+// MATCH-ONLY: the casts call the members where they are claimed. The empty calls take a share of VC6's
+// inline budget, so that the first return calls the release and the later ones expand it.
+// FUNCTION: STARFLEETOP 0x006e7ae0
+void WONAPI::HTTPGetOp::fn_006e7ae0()
+{
+	m_ec = 0;
+	m_f8.resize( 0 );
+	m_108 = 0;
+	reinterpret_cast< fn_006e7f40_ref& >( m_10c ).set( 0 );
+	m110 = 0;
+	m_f0 = 0;
+	m_120 = 0;
+	m_114 = true;
+	reinterpret_cast< fn_006e7f40_ref& >( m_80 ).fn_006e7f40(
+		reinterpret_cast< fn_006e0520_owner* >( new WONAPI::BlockingSocket( 0 ) ) );
+	m_cc = "";
+	m_dc = "";
+	if( !fn_006e6460() || !fn_006e65a0() )
+		return;
+
+	WONAPI::SmartPtr< fn_0046de63_Object > line( 0 );
+	if( !fn_006e5c50( fn_006e7ae0_receive( this, line ) ) )
+		return;
+	fn_006e7220_nothing();
+	fn_006e7220_nothing();
+	fn_006e7220_nothing();
+	fn_006e7220_nothing();
+	if( !fn_006e5c70( fn_006e7460_text( line ) ) )
+		return;
+	do
+	{
+		if( !fn_006e5c50( fn_006e7ae0_receive( this, line ) ) )
+			return;
+		if( line.get() && fn_006e7460_length( line ) == 1 )
+		{
+			reinterpret_cast< fn_006e7ac0_object* >( this )->fn_006e7ac0();
+			break;
+		}
+	}
+	while( fn_006e5e90( fn_006e7460_text( line ) ) );
 }
 
 // Ends the operation and lets the socket go.
