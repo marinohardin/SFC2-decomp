@@ -3,6 +3,17 @@
 
 #include "unsorted/tTacticalSubStateMan.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a static whose initializer has
+// no code of its own.
+// FUNCTION: STARFLEETOP 0x004bc905
+void fn_004bc905()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x004bc911
 tTacticalSubStateMan::tTacticalSubStateMan()
 {

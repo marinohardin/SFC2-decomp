@@ -3,13 +3,5 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bca65 is not defined in a unit yet.
-void fn_004bca65();
-
-// FUNCTION: STARFLEETOP 0x004bca59
-void fn_004bca59()
-{
-	atexit(fn_004bca65);
-}
+// 0x004bca59 is the atexit registration of g_0091a1d8, claimed on its definition in
+// unsorted/tStandardTacticalSubState.cpp.
