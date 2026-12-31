@@ -251,7 +251,31 @@ void fn_006c75b0(int chat, fn_006c77a0_message *message)
 }
 
 void fn_006c5bf0(int chat, const char *nick, void (*callback)(int, const char *, const char *, void *), void *param);
-void fn_006c76f0(int chat, const char *nick, const char *channel, void *param);
+
+// FUNCTION: STARFLEETOP 0x006c76f0
+void fn_006c76f0(int chat, const char *nick, const char *channel, void *param)
+{
+	fn_006c5b80(chat, nick, channel);
+	if (fn_006c5a40(chat, channel)) {
+		int *events = fn_006c5870(chat, channel);
+		if (events) {
+			if (events[0xc / 4]) {
+				fn_006c74c0_args args;
+				args.m_channel = channel;
+				args.m_nick = nick;
+				args.m_why = 1;
+				args.m_reason = (const char *)param;
+				args.m_kicker = NULL;
+				fn_006c3f80(chat, 7, (void *)events[0xc / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+			}
+			if (events[0x20 / 4]) {
+				fn_006c7300_channel_args args;
+				args.m_channel = channel;
+				fn_006c3f80(chat, 12, (void *)events[0x20 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+			}
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006c77a0
 void fn_006c77a0(int chat, fn_006c77a0_message *message)
@@ -260,7 +284,30 @@ void fn_006c77a0(int chat, fn_006c77a0_message *message)
 		fn_006c5bf0(chat, message->field_08, fn_006c76f0, (void *)message->field_20[0]);
 }
 
-void fn_006c77d0(int chat, const char *nick, const char *channel, void *param);
+// FUNCTION: STARFLEETOP 0x006c77d0
+void fn_006c77d0(int chat, const char *nick, const char *channel, void *param)
+{
+	fn_006c5b80(chat, nick, channel);
+	if (fn_006c5a40(chat, channel)) {
+		int *events = fn_006c5870(chat, channel);
+		if (events) {
+			if (events[0xc / 4]) {
+				fn_006c74c0_args args;
+				args.m_channel = channel;
+				args.m_nick = nick;
+				args.m_why = 3;
+				args.m_reason = (const char *)param;
+				args.m_kicker = NULL;
+				fn_006c3f80(chat, 7, (void *)events[0xc / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+			}
+			if (events[0x20 / 4]) {
+				fn_006c7300_channel_args args;
+				args.m_channel = channel;
+				fn_006c3f80(chat, 12, (void *)events[0x20 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+			}
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006c7880
 void fn_006c7880(int chat, fn_006c77a0_message *message)
@@ -293,6 +340,55 @@ void fn_006c78b0(int chat, fn_006c77a0_message *message)
 			fn_006c3f80(chat, 9, (void *)events[0x14 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
 		}
 	}
+}
+
+#include <stdlib.h>
+#include "unsorted/fn_006c6ad0_mode.h"
+
+int fn_006c5910(int chat, const char *channel, int *mode);
+void fn_006c5950(int chat, const char *channel, const int *mode);
+void fn_006c5dd0(int chat, const char *nick, const char *channel, int mode, int enable);
+fn_006c6ad0_mode *fn_006c6ad0(const char *text, void **params, int count);
+void fn_006c6d00(int *flags, fn_006c6ad0_mode *modes);
+
+// FUNCTION: STARFLEETOP 0x006c7920
+void fn_006c7920(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 < 2)
+		return;
+	const char *channel = message->field_20[0];
+	const char *text = message->field_20[1];
+	if (!fn_006c58f0(chat, channel))
+		return;
+	fn_006c6ad0_mode *modes = fn_006c6ad0(text, (void **)(message->field_20 + 2), message->field_24 - 2);
+	if (!modes)
+		return;
+	for (fn_006c6ad0_mode *mode = modes; mode->m_type; mode++) {
+		switch (mode->m_type) {
+		case 11:
+			if (mode->m_param)
+				fn_006c5dd0(chat, (const char *)mode->m_param, channel, 1, mode->m_enable);
+			break;
+		case 10:
+			if (mode->m_param)
+				fn_006c5dd0(chat, (const char *)mode->m_param, channel, 2, mode->m_enable);
+			break;
+		case 6:
+			if (mode->m_enable)
+				fn_006c5990(chat, channel, (const char *)mode->m_param);
+			else
+				fn_006c5990(chat, channel, NULL);
+			break;
+		}
+	}
+	int flags[7];
+	if (!fn_006c5910(chat, channel, flags)) {
+		free(modes);
+		return;
+	}
+	fn_006c6d00(flags, modes);
+	fn_006c5950(chat, channel, flags);
+	free(modes);
 }
 
 // FUNCTION: STARFLEETOP 0x006c7a30

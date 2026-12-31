@@ -379,13 +379,13 @@ int fn_006c6a40(int chat, const char *channel, void (*callback)(void *, int, con
 	return id;
 }
 
-// HYPOTHESIS: one parsed channel mode; the layout is taken from the stores below.
-struct fn_006c6ad0_mode
-{
-	int m_type;
-	int m_enable;
-	void *m_param;
-};
+#include "unsorted/fn_006c6ad0_mode.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006c6ad0
 fn_006c6ad0_mode *fn_006c6ad0(const char *text, void **params, int count)
