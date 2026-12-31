@@ -24,6 +24,18 @@ public:
 	virtual void v9() = 0;
 };
 
+// HYPOTHESIS: a global matrix at 0x00c32168. It has a destructor that does nothing (the one
+// registered at exit is folded to 0x004bd431), so its class is a stand-in derived from tMatrix.
+class g_00c32168_Matrix : public tMatrix
+{
+public:
+	~g_00c32168_Matrix() {}
+};
+
+// FUNCTION: STARFLEETOP 0x00536ef2
+// FUNCTION: STARFLEETOP 0x00536f03
+g_00c32168_Matrix g_00c32168;
+
 // FUNCTION: STARFLEETOP 0x00536f15
 tETrait_Explosion::tETrait_Explosion()
 {
