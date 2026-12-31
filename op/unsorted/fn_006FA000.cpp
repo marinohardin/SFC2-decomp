@@ -54,6 +54,17 @@ void fn_emit_006fa190_open::fn_emit_006fa190()
 }
 #pragma inline_depth()
 
+// The library's copy of a value into raw memory (<xmemory>), written as a specialization so its body
+// sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006fa1b0
+template<> void _Construct( pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* _P, const pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>& _V )
+{
+	new ( (void *)_P ) pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>( _V );
+}
+}
+
 // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
 #pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x006fa320
