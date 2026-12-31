@@ -224,6 +224,51 @@ fn_0070d560_access::tInit fn_0070d560_access::fn_emit_0070d620()
 	return &fn_0070d560_access::_Init;
 }
 
+typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070dc60_vector;
+
+// The library's _Construct for one block, which the members below call; defined at 0x0070dd70.
+namespace std
+{
+template<> inline void _Construct( nDatabase::tStreamDatabaseStorage::tBlock* _P,
+	const nDatabase::tStreamDatabaseStorage::tBlock& _V );
+}
+
+// The two members the insert expands; defined at 0x0070dc60 and 0x0070dca0.
+template<> inline fn_0070dc60_vector::iterator fn_0070dc60_vector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
+template<> inline void fn_0070dc60_vector::_Ufill( iterator _F, size_type _N, const nDatabase::tStreamDatabaseStorage::tBlock& _X );
+
+// FUNCTION: STARFLEETOP 0x0070d6d0
+template<> inline void fn_0070dc60_vector::insert( iterator _P, size_type _M, const nDatabase::tStreamDatabaseStorage::tBlock& _X )
+{
+	if ( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		std::fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		std::copy_backward( _P, _Last - _M, _Last );
+		std::fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0070dc20
 template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Min( _Nodeptr _P )
 {
@@ -240,15 +285,6 @@ template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Buynode( _Nodept
 	_Color( _S ) = _Carg;
 	_Isnil( _S ) = false;
 	return ( _S );
-}
-
-typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070dc60_vector;
-
-// The library's _Construct for one block, which the two members below call; defined at 0x0070dd70.
-namespace std
-{
-template<> inline void _Construct( nDatabase::tStreamDatabaseStorage::tBlock* _P,
-	const nDatabase::tStreamDatabaseStorage::tBlock& _V );
 }
 
 // FUNCTION: STARFLEETOP 0x0070dc60
@@ -334,6 +370,14 @@ fn_0070dc20_access::tMin fn_0070dc20_access::fn_emit_0070dc20()
 fn_0070dc20_access::tBuynode fn_0070dc20_access::fn_emit_0070dc40()
 {
 	return &fn_0070dc20_access::_Buynode;
+}
+
+typedef void ( fn_0070dc60_vector::*fn_0070d6d0_member )( fn_0070dc60_vector::iterator, fn_0070dc60_vector::size_type,
+	const nDatabase::tStreamDatabaseStorage::tBlock& );
+
+fn_0070d6d0_member fn_emit_0070d6d0()
+{
+	return &fn_0070dc60_vector::insert;
 }
 
 struct fn_0070dc60_access : public fn_0070dc60_vector
