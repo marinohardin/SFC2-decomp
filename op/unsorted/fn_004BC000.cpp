@@ -89,8 +89,6 @@ void __fastcall fn_004bc256(void *self)
     }
 }
 
-extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
-
 // FUNCTION: STARFLEETOP 0x004bc282
 void fn_004bc256_List::fn_004bc282( float range, int count )
 {
@@ -105,8 +103,8 @@ void fn_004bc256_List::fn_004bc282( float range, int count )
 		double angle = frand() * kPi * 2.0;
 		double z = frand() * 2.0 - 1.0;
 		double radius = sqrt( 1.0 - z * z );
-		field_04[i].x = sin( angle ) * range * radius;
-		field_04[i].y = fn_00737fa4( angle ) * range * radius;
+		field_04[i].x = cos( angle ) * range * radius;
+		field_04[i].y = sin( angle ) * range * radius;
 		field_04[i].z = range * z;
 
 		unsigned int shade = rand() & 0xff;

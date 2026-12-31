@@ -6,7 +6,6 @@
 #define tvectormath_spark_members	// for tPoint3::operator/=
 #include <math.h>
 #include <string.h>
-extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 
 #include "Tiger/tvectormath.h"
 
@@ -179,12 +178,12 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
         float rowAngle = rowStep;
         int vertex = 1;
         for (int row = 0; row <= param_2; row++) {
-            float y = radius * sin(rowAngle);
-            float ring = (float)(fn_00737fa4(rowAngle) * radius);
+            float y = radius * cos(rowAngle);
+            float ring = (float)(sin(rowAngle) * radius);
             float columnAngle = 0.0f;
             for (int column = 0; column < param_3; column++) {
-                float x = (float)fn_00737fa4((double)columnAngle) * ring;
-                float z = (float)sin((double)columnAngle) * ring;
+                float x = (float)sin((double)columnAngle) * ring;
+                float z = (float)cos((double)columnAngle) * ring;
                 tPoint3 *point = &field_0x04[vertex];
                 point->mSet(x * param_4.x, y * param_4.y, z * param_4.z);
                 point = &normals[vertex];

@@ -330,9 +330,6 @@ void * __fastcall fn_004afd4d(void *self)
 	return self;
 }
 
-extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
-extern "C" double fn_007395f4( double );	// HYPOTHESIS: the C library's atan
-
 // HYPOTHESIS: a rectangle's size, never negative, as in unsorted/fn_004B9000.cpp.
 static inline int InlineWidth( const fn_004b7f9e_Rect &rect )
 {
@@ -355,19 +352,19 @@ void fn_0092f478_object::fn_004afdb6( float fov, float nearDistance, float farDi
 	int height = InlineHeight( *rect );
 	int width = InlineWidth( *rect );
 	double half = tan( angle ) * nearDistance;
-	double angleX = fn_007395f4( half / nearDistance );
-	double angleY = fn_007395f4( (double)height / width * half / nearDistance );
+	double angleX = atan( half / nearDistance );
+	double angleY = atan( (double)height / width * half / nearDistance );
 	field_30 = *rect;
 	field_28 = nearDistance;
 	field_2c = farDistance;
-	double c = fn_00737fa4( angleX );
 	double s = sin( angleX );
-	field_40[2].mSet( 0.0f, -c, -s );
-	field_40[3].mSet( 0.0f, c, -s );
-	c = fn_00737fa4( angleY );
+	double c = cos( angleX );
+	field_40[2].mSet( 0.0f, -s, -c );
+	field_40[3].mSet( 0.0f, s, -c );
 	s = sin( angleY );
-	field_40[0].mSet( c, 0.0f, -s );
-	field_40[1].mSet( -c, 0.0f, -s );
+	c = cos( angleY );
+	field_40[0].mSet( s, 0.0f, -c );
+	field_40[1].mSet( -s, 0.0f, -c );
 }
 
 // Moves the view volume to a point: keeps the point and the view's position, takes the view's

@@ -3,7 +3,6 @@
 #include "unsorted/tObject_00918888.h"
 #include <math.h>
 
-extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 extern tState_Namespace_Tactical::tCameraMgrEx g_00918890;
 
@@ -88,8 +87,8 @@ void tCamera_TopDownAutoZoom::vfunction3( int arg1 )
 		float dy;
 		if( field_28 )
 		{
-			float a = sin( -field_10 );
-			float b = fn_00737fa4( -field_10 );
+			float a = cos( -field_10 );
+			float b = sin( -field_10 );
 			dx = delta.x * a;
 			dx -= delta.y * b;
 			dy = delta.x * b + delta.y * a;

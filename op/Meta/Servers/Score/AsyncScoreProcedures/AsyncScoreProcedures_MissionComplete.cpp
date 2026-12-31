@@ -38,8 +38,7 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	/
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
 
-// HYPOTHESIS: 0x00739f20 takes and returns a double (an exponential, from its use here).
-double fn_00739f20(double x);
+extern "C" double exp(double);
 
 // HYPOTHESIS: 0x0059e496 turns a rank into the last part of a settings key (from the key it is
 // appended to); its argument type is not known.
@@ -698,7 +697,7 @@ int nAsyncScoreProcedures::tMissionComplete::fn_0059e793( unsigned int value )
 // FUNCTION: STARFLEETOP 0x0059e7f6
 double nAsyncScoreProcedures::tMissionComplete::fn_0059e7f6(double x, double scale)
 {
-    return 1.0 / (fn_00739f20(-(x / scale)) + 1.0);
+    return 1.0 / (exp(-(x / scale)) + 1.0);
 }
 
 // The value the server's settings give for a victory level; 0.0 for an unknown one (-1).

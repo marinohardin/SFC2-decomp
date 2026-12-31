@@ -269,8 +269,7 @@ float tRealitiveFlightPath::fn_005267d4(float a, float b)
     return g_007b038c;
 }
 
-// HYPOTHESIS: the C library's asin, declared as in unsorted/fn_00498000.cpp.
-extern "C" double fn_007392a4(double);
+extern "C" double asin(double);
 
 // HYPOTHESIS: the original keeps heading in the stack slot of the last argument and first in a
 // slot of its own; here the two are the other way round, which moves three more locals.
@@ -298,7 +297,7 @@ float tRealitiveFlightPath::fn_0052687f(float a, float b, unsigned char index)
         float range = m898[index].m0;
         double ratio = Sine(heading) * range / b;
         if (ratio >= 0.0 && ratio <= 1.0) {
-            double radians = fn_007392a4(ratio);
+            double radians = asin(ratio);
             short angle = (short)(kAngle180 / kPi * (float)radians);
             short third = kAngle180 - angle - heading;
             first = Sine(third) * b / Sine(heading) / field_38[index].field_14;

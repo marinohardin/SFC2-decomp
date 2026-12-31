@@ -795,46 +795,46 @@ void tMyHud3D::vfunction5(tObject_004b0a39_entity *aEntity, tObject_004b1ed5_arg
 
 	for (int i = 0; i < 8; i++)
 	{
-		float s0 = sin(i * gObject_009199b0 * gObject_007a1580 * 2.0);
 		float c0 = cos(i * gObject_009199b0 * gObject_007a1580 * 2.0);
-		float s1 = sin((i + 1) * gObject_009199b0 * gObject_007a1580 * 2.0);
+		float s0 = sin(i * gObject_009199b0 * gObject_007a1580 * 2.0);
 		float c1 = cos((i + 1) * gObject_009199b0 * gObject_007a1580 * 2.0);
+		float s1 = sin((i + 1) * gObject_009199b0 * gObject_007a1580 * 2.0);
 
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s0, gObject_009199ac * c0 + gObject_00919aa8[3]);
-		aView->vfunction69(s0 * count, c0 * count, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s1, gObject_009199ac * c1 + gObject_00919aa8[3]);
-		aView->vfunction69(s1 * count, c1 * count, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s1, gObject_009199a8 * c1 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * s1, (count - gObject_007a1588) * c1, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s0, gObject_009199a8 * c0 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * s0, (count - gObject_007a1588) * c0, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c0, gObject_009199ac * s0 + gObject_00919aa8[3]);
+		aView->vfunction69(c0 * count, s0 * count, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c1, gObject_009199ac * s1 + gObject_00919aa8[3]);
+		aView->vfunction69(c1 * count, s1 * count, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c1, gObject_009199a8 * s1 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * c1, (count - gObject_007a1588) * s1, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c0, gObject_009199a8 * s0 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * c0, (count - gObject_007a1588) * s0, 0.0f);
 
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s0, gObject_009199ac * c0 + gObject_00919aa8[3]);
-		aView->vfunction69(-(s0 * count), c0 * count, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s1, gObject_009199ac * c1 + gObject_00919aa8[3]);
-		aView->vfunction69(-(s1 * count), c1 * count, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s1, gObject_009199a8 * c1 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * -s1, (count - gObject_007a1588) * c1, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s0, gObject_009199a8 * c0 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * -s0, (count - gObject_007a1588) * c0, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c0, gObject_009199ac * s0 + gObject_00919aa8[3]);
+		aView->vfunction69(-(c0 * count), s0 * count, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c1, gObject_009199ac * s1 + gObject_00919aa8[3]);
+		aView->vfunction69(-(c1 * count), s1 * count, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c1, gObject_009199a8 * s1 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * -c1, (count - gObject_007a1588) * s1, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c0, gObject_009199a8 * s0 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * -c0, (count - gObject_007a1588) * s0, 0.0f);
 
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s0, gObject_009199ac * c0 + gObject_00919aa8[3]);
-		aView->vfunction69(-(s0 * count), -(c0 * count), 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s1, gObject_009199ac * c1 + gObject_00919aa8[3]);
-		aView->vfunction69(-(s1 * count), -(c1 * count), 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s1, gObject_009199a8 * c1 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * -s1, (count - gObject_007a1588) * -c1, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s0, gObject_009199a8 * c0 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * -s0, (count - gObject_007a1588) * -c0, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c0, gObject_009199ac * s0 + gObject_00919aa8[3]);
+		aView->vfunction69(-(c0 * count), -(s0 * count), 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c1, gObject_009199ac * s1 + gObject_00919aa8[3]);
+		aView->vfunction69(-(c1 * count), -(s1 * count), 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c1, gObject_009199a8 * s1 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * -c1, (count - gObject_007a1588) * -s1, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c0, gObject_009199a8 * s0 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * -c0, (count - gObject_007a1588) * -s0, 0.0f);
 
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s0, gObject_009199ac * c0 + gObject_00919aa8[3]);
-		aView->vfunction69(s0 * count, -(c0 * count), 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * s1, gObject_009199ac * c1 + gObject_00919aa8[3]);
-		aView->vfunction69(s1 * count, -(c1 * count), 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s1, gObject_009199a8 * c1 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * s1, (count - gObject_007a1588) * -c1, 0.0f);
-		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * s0, gObject_009199a8 * c0 + gObject_00919aa8[3]);
-		aView->vfunction69((count - gObject_007a1588) * s0, (count - gObject_007a1588) * -c0, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c0, gObject_009199ac * s0 + gObject_00919aa8[3]);
+		aView->vfunction69(c0 * count, -(s0 * count), 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199ac * c1, gObject_009199ac * s1 + gObject_00919aa8[3]);
+		aView->vfunction69(c1 * count, -(s1 * count), 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c1, gObject_009199a8 * s1 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * c1, (count - gObject_007a1588) * -s1, 0.0f);
+		aView->vfunction73(gObject_00919aa8[2] - gObject_009199a8 * c0, gObject_009199a8 * s0 + gObject_00919aa8[3]);
+		aView->vfunction69((count - gObject_007a1588) * c0, (count - gObject_007a1588) * -s0, 0.0f);
 	}
 	aView->vfunction68();
 	aView->vfunction54(&saved);

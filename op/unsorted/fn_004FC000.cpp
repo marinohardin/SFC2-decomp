@@ -15,10 +15,8 @@ extern const float g_007aa55c;
 extern const float g_007aa560;
 extern tPoint3 g_00946158;
 extern float g_0092f61c;
-extern "C" double fn_00737fa4(double);
 
 extern char g_009461c8;		// set once the N = 36 grid is built
-extern "C" double fn_00739769(double, double);	// HYPOTHESIS: the C library's pow
 
 // The N = 36 instance of 0x004fa526 (row stride 36 cells).
 // FUNCTION: STARFLEETOP 0x004fc09b
@@ -38,27 +36,27 @@ tPoint3 tHypermass<36>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 36 instance of 0x004fa58f (row stride 36 cells).
-// HYPOTHESIS: s first holds half the grid, then the sine; the order of the operands in the two
-// products with s shows that it is assigned before x and y.
+// HYPOTHESIS: c first holds half the grid, then the cosine; the order of the operands in the two
+// products with c shows that it is assigned before x and y.
 // FUNCTION: STARFLEETOP 0x004fc104
 template<>
 tPoint2 tHypermass<36>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float s = n * 0.5f;
-	float x = ((int) param_3 - s) * field_10;
+	float c = n * 0.5f;
+	float x = ((int) param_3 - c) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - s) * field_10;
+	float y = ((int) param_2 - c) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	s = (float) sin(field_1c[param_2 * 36 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
-	double c = fn_00737fa4(field_1c[param_2 * 36 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	c = (float) cos(field_1c[param_2 * 36 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	double s = sin(field_1c[param_2 * 36 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
-	p.x = x * s - y * c;
-	p.y = x * c + y * s;
+	p.x = x * c - y * s;
+	p.y = x * s + y * c;
 	return p;
 }
 
@@ -98,7 +96,7 @@ void tHypermass<36>::fn_004fa6ec()
 				float half = field_04 * 0.5f;
 				int dx = (int) (j - half);
 				int dy = (int) (i - half);
-				field_1c[i * 36 + j][3] = field_14 / fn_00739769(2.71828182845904, (dx * dx + dy * dy) / field_0c);
+				field_1c[i * 36 + j][3] = field_14 / pow(2.71828182845904, (dx * dx + dy * dy) / field_0c);
 			}
 		}
 		for (i = 0; i < field_04; i++)

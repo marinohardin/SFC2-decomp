@@ -8,8 +8,6 @@
 #include "unsorted/tEntityMgr.h"
 #include <math.h>
 
-extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
-
 extern tEntityMgr g_008e1060;
 extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
 extern tMatrix gMatrix_0092f5b8;
@@ -74,7 +72,7 @@ void tFx_HellboreBlast::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a
 // FUNCTION: STARFLEETOP 0x004f798e
 void tFx_HellboreBlast::fn_004f798e(tView3D *view, float angle, float t)
 {
-	float radius = fn_00737fa4(t * kPi) * field_44;
+	float radius = sin(t * kPi) * field_44;
 	float offset = t * field_44 * 2;
 
 	tMatrix matrix;
@@ -90,12 +88,12 @@ void tFx_HellboreBlast::fn_004f798e(tView3D *view, float angle, float t)
 	for (int i = 0; i < 12; i++)
 	{
 		double a = i * (1.0f / 12) * kPi * 2;
+		float c = cos(a);
 		float s = sin(a);
-		float c = fn_00737fa4(a);
-		tPoint3 position(0.0f, s * radius, c * radius);
+		tPoint3 position(0.0f, c * radius, s * radius);
 		double b = t * kPi;
-		float s2 = sin(b);
-		tPoint3 direction(-fn_00737fa4(b), s2 * s, s2 * c);
+		float c2 = cos(b);
+		tPoint3 direction(-sin(b), c2 * c, c2 * s);
 		tPoint3 end = position + direction;
 		matrix.mTransform(position);
 		matrix.mTransform(end);
