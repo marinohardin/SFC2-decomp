@@ -676,7 +676,7 @@ struct fn_006dfc40_open : public fn_006dfc10_vector
 };
 
 // FUNCTION: STARFLEETOP 0x006dfc40
-fn_006dfc40_blocks::iterator fn_006dfc40_blocks::insert( iterator _P, const fn_006e0250_block& _X )
+template<> std::vector< fn_006e0250_block >::iterator std::vector< fn_006e0250_block >::insert( iterator _P, const fn_006e0250_block& _X )
 {
 	return ( (iterator)( (fn_006dfc40_open*)this )->fn_insert( (fn_006dfc10_elem*)_P, (const fn_006dfc10_elem&)_X ) );
 }

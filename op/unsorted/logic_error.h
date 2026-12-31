@@ -53,12 +53,22 @@ protected:
 namespace std { class runtime_error : public ::exception
 {
 public:
+#ifdef RUNTIME_ERROR_MEMBERS_DECLARED	// MATCH-ONLY: for unsorted/fn_0074B000.cpp, which defines them
+	explicit runtime_error( const string& what );
+	runtime_error( const runtime_error& that );
+	virtual ~runtime_error();
+	virtual const char* what() const;
+
+protected:
+	virtual void _Doraise() const;
+#else
 	explicit runtime_error( const string& message ) : ::exception( "" ), _Str( message ) {}
 	virtual ~runtime_error() {}
 	virtual const char* what() const { return _Str.c_str(); }
 
 protected:
 	virtual void _Doraise() const { throw *this; }
+#endif
 
 private:
 	string _Str;

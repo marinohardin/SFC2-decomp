@@ -56,21 +56,21 @@ extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include <malloc.h>
 
-// The C++ library's class, as far as its claimed functions need it.
-namespace std { class runtime_error : public exception
-{
-public:
-	explicit runtime_error( const string& what );
-	runtime_error( const runtime_error& that );
-	virtual ~runtime_error();
-	virtual const char* what() const;
-protected:
-	virtual void _Doraise() const;
-private:
-	string _Str;
-}; }
-// MATCH-ONLY: the library's guard for <stdexcept>, so that <xiosbase> takes the class above.
-#define _STDEXCEPT_
+// The C++ library's exception classes; this unit defines runtime_error's members.
+#define RUNTIME_ERROR_MEMBERS_DECLARED
+#include "unsorted/logic_error.h"
+
+
+
+
+
+
+
+
+
+
+
+
 #include <xiosbase>
 
 extern unsigned long g_00c81d44;
