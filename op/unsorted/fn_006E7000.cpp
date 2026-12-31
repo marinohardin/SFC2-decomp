@@ -160,6 +160,115 @@ void fn_006e7ac0_object::fn_006e7220()
 	}
 }
 
+#include "unsorted/WONAPI__HTTPGetOp.h"
+#include "unsorted/tObject_006e3240.h"
+
+// HYPOTHESIS: the assignment of one counted pointer to another, which the original expands here.
+inline void fn_006e7460_assign( fn_006e7f40_ref& ref, const WONAPI::SmartPtr< fn_0046de63_Object >& other )
+{
+	ref.set( reinterpret_cast< fn_006e0520_owner* >( other.get() ) );
+}
+
+// HYPOTHESIS: the text of a received block, or 0 when there is no block, and the block's length.
+inline const char* fn_006e7460_text( const WONAPI::SmartPtr< fn_0046de63_Object >& received )
+{
+	return received.get() ? static_cast< const char* >( reinterpret_cast< tObject_006e15b0* >( received.get() )->m08 ) : 0;
+}
+inline unsigned long fn_006e7460_length( const WONAPI::SmartPtr< fn_0046de63_Object >& received )
+{
+	return reinterpret_cast< tObject_006e15b0* >( received.get() )->m0c;
+}
+
+// MATCH-ONLY: leaves no code. One more use of the constant 1 makes VC6 keep it in ebx for step 3 of
+// 0x006e7460, as the original does; what used it there is not recovered.
+inline void fn_emit_006e7460( int )
+{
+}
+
+// Takes the end of an operation it started: 1 the connection, 2 a line with the reply's status, 3 a
+// line of the reply's header, where an empty one ends it, 4 the body, 5 the download that follows a
+// redirect. Goes on with the next one, or ends with the operation's error.
+// HYPOTHESIS: the operation is of the class the member it needs is declared in.
+// MATCH-ONLY: the casts call the members where they are claimed. The empty calls take a share of VC6's
+// inline budget, so that step 2 and the assignment in step 4 call the release and the rest expand it.
+// FUNCTION: STARFLEETOP 0x006e7460
+bool WONAPI::HTTPGetOp::fn_006e7460( fn_006e5cf0_object* op, int kind )
+{
+	if( op->m30 == 100002 )
+	{
+		fn_006e0520();
+		return true;
+	}
+	if( op->m30 != 0 )
+	{
+		fn_006e0530( op->m30 );
+		return true;
+	}
+	switch( kind )
+	{
+	case 1:
+		fn_006e65a0();
+		break;
+	case 2:
+	{
+		WONAPI::SmartPtr< fn_0046de63_Object > received( reinterpret_cast< fn_006ced70_owner* >( op )->fn_006ced70() );
+		const char* text = fn_006e7460_text( received );
+		if( !fn_006e5c70( text ) )
+			break;
+		reinterpret_cast< fn_006deec0_owner* >( this )->fn_006e7160( 3 );
+		break;
+	}
+	case 3:
+	{
+		WONAPI::SmartPtr< fn_0046de63_Object > received( reinterpret_cast< fn_006ced70_owner* >( op )->fn_006ced70() );
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_emit_006e7460( 1 );
+		if( received.get() && fn_006e7460_length( received ) == 1 )
+		{
+			reinterpret_cast< fn_006e7ac0_object* >( this )->fn_006e7ac0();
+			break;
+		}
+		if( !fn_006e5e90( fn_006e7460_text( received ) ) )
+			break;
+		reinterpret_cast< fn_006deec0_owner* >( this )->fn_006e7160( 3 );
+		break;
+	}
+	case 4:
+		if( m_a4.length() == 0 )
+			fn_006e7460_assign( reinterpret_cast< fn_006e7f40_ref& >( m_10c ),
+				reinterpret_cast< fn_006ced70_owner* >( op )->fn_006ced70() );
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e7220_nothing();
+		fn_006e0530( op->m30 );
+		break;
+	case 5:
+		fn_006e77a0( op );
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
 // MATCH-ONLY: leaves no code. Its call below takes a share of VC6's inline budget, so that the
 // string's _Eos stays a call, as in the original; what used that budget is not recovered.
 inline int fn_006e77a0_budget( const int* p )
@@ -189,8 +298,6 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 {
 	_Tidy( false ), assign( _X, 0, npos );
 }
-
-#include "unsorted/WONAPI__HTTPGetOp.h"
 
 // MATCH-ONLY: the deleting destructor in slot 0 as a plain virtual function: for a delete VC6 tests
 // the pointer first, which 0x006e7910 does not.

@@ -56,6 +56,7 @@ namespace WONAPI { class HTTPGetOp : public WONAPI_HTTPGETOP_BASE
 #ifndef WONAPI_HTTPGETOP_MEMBERS
 		virtual ~HTTPGetOp();	// 0x006e5a30
 #endif
+		bool fn_006e7460( fn_006e5cf0_object* op, int kind );	// HYPOTHESIS: a slot of the vftable, declared as a plain member
 		void fn_006e7d40();
 
 		// HYPOTHESIS: an inline setter: with a plain assignment 0x006e7910 differs in registers.
