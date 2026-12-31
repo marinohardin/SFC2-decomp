@@ -14,14 +14,14 @@ struct fn_006c7260_node
 	unsigned long field_04;
 	char *field_08;
 	char *field_0c;
-	char field_10[0xc];
+	int field_10;
+	char field_14[8];
 	int *field_1c;
 	int field_20;
 	fn_006c7260_node *field_24;
 };
 
 #include "unsorted/fn_006c7260_key.h"
-
 
 
 
@@ -423,5 +423,191 @@ void fn_006c7aa0(int chat, fn_006c77a0_message *message)
 		args.m_first = message->field_20[1];
 		args.m_second = message->field_08;
 		fn_006c3f80(chat, 3, (void *)state[0x374 / 4], &args, (void *)state[0x378 / 4], 0, 0, sizeof(args));
+	}
+}
+
+// HYPOTHESIS: the names a request of type 3 or 15 collects; the layout is taken from the uses below.
+struct fn_006c7af0_names
+{
+	int m_capacity;
+	int m_count;
+	char **m_nicks;
+	int *m_modes;
+};
+
+// FUNCTION: STARFLEETOP 0x006c7af0
+void fn_006c7af0(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 4)
+		return;
+	const char *channel = message->field_20[2];
+	char *names = (char *)message->field_20[3];
+	fn_006c7260_key keys[4];
+	memset(keys, 0, sizeof(keys));
+	keys[0].field_00 = 1;
+	keys[0].field_04 = (char *)channel;
+	keys[1].field_00 = 15;
+	keys[1].field_04 = (char *)channel;
+	keys[2].field_00 = 3;
+	keys[2].field_04 = (char *)channel;
+	keys[3].field_00 = 3;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 4, keys);
+	if (!node)
+		return;
+	fn_006c7af0_names *data;
+	if (node->field_00 != 1)
+		data = (fn_006c7af0_names *)node->field_1c;
+	for (char *nick = strtok(names, " "); nick; nick = strtok(NULL, " ")) {
+		int mode;
+		if (*nick == '@') {
+			mode = 2;
+			nick++;
+		}
+		else if (*nick == '+') {
+			mode = 1;
+			nick++;
+		}
+		else
+			mode = 0;
+		if (node->field_00 != 1) {
+			if (data->m_count == data->m_capacity) {
+				void *grown = realloc(data->m_nicks, (data->m_capacity + 100) * sizeof(char *));
+				if (!grown)
+					return;
+				data->m_nicks = (char **)grown;
+				grown = realloc(data->m_modes, (data->m_capacity + 100) * sizeof(int));
+				if (!grown)
+					return;
+				data->m_modes = (int *)grown;
+				data->m_capacity += 100;
+			}
+			int size = strlen(nick) + 1;
+			char *copy = (char *)malloc(size);
+			if (!copy)
+				return;
+			memcpy(copy, nick, size);
+			data->m_nicks[data->m_count] = copy;
+			data->m_modes[data->m_count] = mode;
+			data->m_count++;
+		}
+		if (node->field_00 == 1 || node->field_00 == 15)
+			fn_006c5aa0(chat, nick, channel, mode, NULL, NULL);
+	}
+}
+
+void fn_006c5a10(int chat, const char *channel);
+void fn_006c63b0(int chat, int *request, int *args);
+
+// HYPOTHESIS: the arguments of callback type 16; the layout is taken from the stores below.
+struct fn_006c7cb0_channel_args
+{
+	int m_success;
+	const char *m_channel;
+};
+
+// HYPOTHESIS: the arguments a request of type 15 gets; the layout is taken from the stores below.
+struct fn_006c7cb0_names_args
+{
+	const char *m_channel;
+	int m_count;
+	char **m_nicks;
+	int *m_modes;
+};
+
+// HYPOTHESIS: the arguments of callback type 20; the layout is taken from the stores below.
+struct fn_006c7cb0_success_args
+{
+	int m_success;
+	const char *m_channel;
+	int m_count;
+	char **m_nicks;
+	int *m_modes;
+};
+
+// FUNCTION: STARFLEETOP 0x006c7cb0
+void fn_006c7cb0(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 3)
+		return;
+	const char *channel = message->field_20[1];
+	if (strcmp(channel, "*") == 0)
+		channel = NULL;
+	fn_006c7260_key keys[4];
+	memset(keys, 0, sizeof(keys));
+	keys[0].field_00 = 1;
+	keys[0].field_04 = (char *)channel;
+	keys[1].field_00 = 15;
+	keys[1].field_04 = (char *)channel;
+	keys[2].field_00 = 3;
+	keys[2].field_04 = (char *)channel;
+	keys[3].field_00 = 3;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 4, keys);
+	if (!node)
+		return;
+	if (node->field_00 == 1) {
+		fn_006c7cb0_channel_args args;
+		args.m_success = 1;
+		args.m_channel = channel;
+		if (!node->field_10)
+			fn_006c5a10(chat, channel);
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else if (node->field_00 == 15) {
+		fn_006c7af0_names *data = (fn_006c7af0_names *)node->field_1c;
+		fn_006c7cb0_names_args args;
+		args.m_channel = channel;
+		args.m_count = data->m_count;
+		args.m_nicks = data->m_nicks;
+		args.m_modes = data->m_modes;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else if (node->field_00 == 3) {
+		fn_006c7af0_names *data = (fn_006c7af0_names *)node->field_1c;
+		fn_006c7cb0_success_args args;
+		args.m_success = 1;
+		args.m_channel = channel;
+		args.m_count = data->m_count;
+		args.m_nicks = data->m_nicks;
+		args.m_modes = data->m_modes;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+}
+
+// HYPOTHESIS: the arguments of callback type 17; the layout is taken from the stores below.
+struct fn_006c7e10_args
+{
+	int m_success;
+	const char *m_channel;
+	const char *m_text;
+};
+
+// FUNCTION: STARFLEETOP 0x006c7e10
+void fn_006c7e10(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 3)
+		return;
+	const char *channel = message->field_20[1];
+	const char *text = message->field_20[2];
+	fn_006c5a60(chat, channel, text);
+	fn_006c7260_key key;
+	memset(&key, 0, sizeof(key));
+	key.field_00 = 2;
+	key.field_04 = (char *)channel;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 1, &key);
+	if (node) {
+		fn_006c7e10_args args;
+		args.m_success = 1;
+		args.m_channel = channel;
+		args.m_text = text;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else {
+		int *events = fn_006c5870(chat, channel);
+		if (events && events[0x14 / 4]) {
+			fn_006c78b0_args args;
+			args.m_channel = channel;
+			args.m_password = text;
+			fn_006c3f80(chat, 9, (void *)events[0x14 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+		}
 	}
 }
