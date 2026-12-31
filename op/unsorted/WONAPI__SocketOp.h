@@ -499,7 +499,7 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 			*reinterpret_cast< const void* const** >( this ) = g_007b4b04;
 #endif
 		}
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_RECVMSGOP_DTOR_DECLARED )	// MATCH-ONLY: as in SocketOp; the last is set by unsorted/fn_006DE000.cpp alone
 		virtual ~RecvMsgOp();	// 0x005d7c60
 #endif
 		// HYPOTHESIS: makes a new receive operation over the same object at +0x4c.

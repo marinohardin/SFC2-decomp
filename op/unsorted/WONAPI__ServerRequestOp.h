@@ -23,6 +23,11 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
 		virtual ~ServerRequestOp();
+#ifdef WONAPI_SERVERREQUESTOP_MEMBERS
+		// HYPOTHESIS: the slot of the vftable that AsyncOpWithTracker::fn_006de8e0 fills with a refusal;
+		// not declared virtual, because the two placeholder names cannot override each other.
+		bool fn_006deef0( WONAPI::AsyncOp* op, int kind );
+#endif
 
 	protected:
 #ifdef WONAPI_SERVERREQUESTOP_MEMBERS

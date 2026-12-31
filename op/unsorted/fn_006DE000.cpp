@@ -14,7 +14,7 @@
 
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006de910_owner.h"
-
+#define WONAPI_RECVMSGOP_DTOR_DECLARED	// MATCH-ONLY: 0x006deef0 expands the constructor; another unit defines the destructor
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006de100 calls these three, which other units define
 #define XSTRING_OUT_OF_LINE_ERASE
 #define XSTRING_OUT_OF_LINE_GROW
@@ -654,4 +654,70 @@ void fn_006deec0_owner::fn_006deec0(int a1, int a2)
 {
 	fn_006d0110_owner* target = m_80;
 	target->fn_006d0110(fn_006e13f0(a1, 1), a2);
+}
+
+// Goes on with the request when one of the operations it started has ended: 1 is a message received,
+// 2 a session opened with the peer.
+// HYPOTHESIS: fn_006de910_owner, fn_006deec0_owner and fn_006e0520_owner are this class; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006deef0
+bool WONAPI::ServerRequestOp::fn_006deef0( WONAPI::AsyncOp* op, int kind )
+{
+	long error = op->field_30;
+	if ( error == 0x186a2 )
+	{
+		reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0520();
+		return true;
+	}
+	if ( error != 0 )
+	{
+		if ( kind == 2 && error == 0x186d0 )
+		{
+			field_cc = static_cast< WONAPI::PeerAuthOp* >( op )->field_b0;
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0x186d8 );
+			return true;
+		}
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+		return true;
+	}
+	switch ( kind )
+	{
+	case 2:
+		reinterpret_cast< fn_006cefc0_ref& >( field_ac ) = static_cast< WONAPI::PeerAuthOp* >( op )->field_2230;
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006df3b0();
+		break;
+	case 1:
+		{
+			WONAPI::RecvMsgOp* receive = dynamic_cast< WONAPI::RecvMsgOp* >( op );
+			if ( receive )
+			{
+				reinterpret_cast< fn_006cefc0_ref& >( field_d8 ) = receive->fn_005d86d8().get();
+				if ( reinterpret_cast< fn_006de910_owner* >( this )->fn_006df560() )
+					reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+				else
+				{
+					try
+					{
+						int result = reinterpret_cast< fn_006de910_owner* >( this )->fn_vfunction5();
+						if ( result == 0x186d4 )
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+						else if ( result == 0x186d5 )
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006df3b0();
+						else if ( result == 0x186d6 )
+							reinterpret_cast< fn_006deec0_owner* >( this )->fn_006deec0( reinterpret_cast< int >( new WONAPI::RecvMsgOp( 0, 0 ) ), reinterpret_cast< fn_006de910_owner* >( this )->fn_006de9a0() );
+						else
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006deb50( result );
+					}
+					catch ( ... )
+					{
+						reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+					}
+				}
+			}
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
 }
