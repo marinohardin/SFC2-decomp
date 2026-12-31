@@ -20,6 +20,13 @@ void fn_0050ebae()
 	atexit(fn_0050ebba);
 }
 
+// HYPOTHESIS: the atexit destructor that 0x0050ebae registers, written as a function of its own.
+// FUNCTION: STARFLEETOP 0x0050ebba
+void fn_0050ebba()
+{
+	g_00969340.tSndMgr_Miles::~tSndMgr_Miles();
+}
+
 class fn_0084b47c_type;
 extern fn_0084b47c_type* g_0084b47c;
 
