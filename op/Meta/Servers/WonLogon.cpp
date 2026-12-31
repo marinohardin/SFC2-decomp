@@ -84,13 +84,13 @@ typedef char GetDirOp_size_is_0x128[ sizeof( WONAPI::GetDirOp ) == 0x128 ? 1 : -
 typedef char DetectFirewallOp_size_is_0xec[ sizeof( WONAPI::DetectFirewallOp ) == 0xec ? 1 : -1 ];
 
 // HYPOTHESIS: the text GetMOTDOp is made with; defined in unsorted/fn_005D4D67.cpp.
-extern std::string g_00c38920;
+#include "unsorted/g_00c38920_Owner.h"
 
 // HYPOTHESIS: the directory path 0x005d5fb4 asks for; it assigns it as a wide string.
-extern std::wstring g_00c38940;
+#include "unsorted/g_00c38940_Owner.h"
 
 // HYPOTHESIS: the name of the directory entries 0x005d6173 takes the firewall servers from.
-extern std::wstring g_00c38930;
+#include "unsorted/g_00c38930_Owner.h"
 
 // "Cannot connect to the firewall server."
 extern const char g_008742f0[];
@@ -164,7 +164,7 @@ bool fn_005d4ee3_class::fn_005d5ae0()
 void fn_005d4ee3_class::fn_005d5b53()
 {
 	tGuard guard( this );
-	WONAPI::SmartPtr< WONAPI::GetMOTDOp > operation( new WONAPI::GetMOTDOp( &g_00c38920 ) );
+	WONAPI::SmartPtr< WONAPI::GetMOTDOp > operation( new WONAPI::GetMOTDOp( &g_00c38920_Owner::g_00c38920 ) );
 	operation.get()->field_20 = field_1a4.m_00;
 	reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
 	reinterpret_cast< fn_005d6ef7_object* >( &field_0a4 )->fn_005d6ef7( 100000 );
@@ -286,7 +286,7 @@ void fn_005d4ee3_class::fn_005d5fb4()
 		{
 			WONAPI::SmartPtr< WONAPI::GetDirOp > operation( new WONAPI::GetDirOp( field_060.m00 ) );
 			operation.get()->field_20 = field_018.m00;
-			operation.get()->field_e0 = g_00c38940;
+			operation.get()->field_e0 = g_00c38940_Owner::g_00c38940;
 			operation.get()->field_dc |= 0x6000012;
 			reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
 		}
@@ -339,7 +339,7 @@ void fn_005d6617_owner::fn_005d6173( WONAPI::SmartPtr< WONAPI::AsyncOp > operati
 		{
 			fn_006e87b0_object* entry = *i;
 			if( entry->m_08 == 'S' &&
-				( (const fn_005d6fea_String*)( (const char*)entry + 0x1c ) )->fn_005d6fea( (const fn_005d6fea_String&)g_00c38930 ) == 0 )
+				( (const fn_005d6fea_String*)( (const char*)entry + 0x1c ) )->fn_005d6fea( (const fn_005d6fea_String&)g_00c38930_Owner::g_00c38930 ) == 0 )
 			{
 				fn_006de3a0_owner* servers = (fn_006de3a0_owner*)reinterpret_cast< fn_005d4ee3_class* >( this )->field_020.m00;
 				servers->fn_006de3a0( entry->fn_006e87b0() );

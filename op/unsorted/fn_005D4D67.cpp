@@ -16,27 +16,46 @@
 // The class is in unsorted/fn_005d4ecf_Object.h; empty lines keep the line numbers.
 #include "unsorted/fn_005d4ecf_Object.h"
 #include <memory>
+#include <stdlib.h>
+#include "unsorted/g_00c38958_Owner.h"
+#include "unsorted/g_00c38940_Owner.h"
+#include "unsorted/g_00c38930_Owner.h"
+#include "unsorted/g_00c38920_Owner.h"
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is the empty one at 0x004bd431.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d4d51
+void fn_005d4d51()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: the std::auto_ptr that owns the logon object 0x005d5643 returns; its name is not
 // known.
+// FUNCTION: STARFLEETOP 0x005d4d82
 // FUNCTION: STARFLEETOP 0x005d4d76
 // FUNCTION: STARFLEETOP 0x005d4d67
-std::auto_ptr<fn_005d4ee3_class> g_00c38958;
+std::auto_ptr<fn_005d4ee3_class> g_00c38958_Owner::g_00c38958;
 
 // HYPOTHESIS: the directory path 0x005d5fb4 asks for; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d4de6
 // FUNCTION: STARFLEETOP 0x005d4dda
 // FUNCTION: STARFLEETOP 0x005d4da7
-std::wstring g_00c38940 = L"/TitanServers/Firewall";
+std::wstring g_00c38940_Owner::g_00c38940 = L"/TitanServers/Firewall";
 
 // HYPOTHESIS: the name of the firewall servers' directory entries; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d4e4c
 // FUNCTION: STARFLEETOP 0x005d4e40
 // FUNCTION: STARFLEETOP 0x005d4e0d
-std::wstring g_00c38930 = L"TitanFirewallDetector";
+std::wstring g_00c38930_Owner::g_00c38930 = L"TitanFirewallDetector";
 
 // HYPOTHESIS: the text the message-of-the-day operation is made with; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d4eb2
 // FUNCTION: STARFLEETOP 0x005d4ea6
 // FUNCTION: STARFLEETOP 0x005d4e73
-std::string g_00c38920 = "StarFleetCommand2";
+std::string g_00c38920_Owner::g_00c38920 = "StarFleetCommand2";
 
 // FUNCTION: STARFLEETOP 0x005d4ecf
 bool fn_005d4ecf_Object::fn_005d4ecf(const std::string& name) const
