@@ -6,6 +6,7 @@
 
 #define WONAPI_SENDMSGOP_POINTER_DECLARED	// MATCH-ONLY: 0x005d8476 calls the constructor claimed at 0x005d8e02
 #define FN_005D6A66_VALUE_INLINE	// MATCH-ONLY: 0x005d8476 expands the body
+#define WONAPI_SOCKETOP_FN_005D800E	// MATCH-ONLY: this unit defines 0x005d800e
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "Common/Exceptions/Validate.h"
@@ -276,6 +277,26 @@ WONAPI::SocketOp::SocketOp( long param_1 ) :
 	}
 }
 
+// HYPOTHESIS: the operation seen through its vftable, of which only slot 4 is called here; what
+// the slots are is not known.
+class fn_005d800e_view
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+};
+
+// FUNCTION: STARFLEETOP 0x005d800e
+void WONAPI::SocketOp::fn_005d800e()
+{
+	reinterpret_cast< fn_005d800e_view* >( this )->vfunction5();
+}
+
+// FUNCTION: STARFLEETOP 0x005d8013 ??_GSocketOp@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x005d802f ??_GConnectOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x005d804b
@@ -295,6 +316,41 @@ void tWONInterSwitchConnection::vfunction4()
 bool tWONInterSwitchConnection::vfunction5()
 {
 	return field_170 ? false : true;
+}
+
+// Sends the bytes to the other switch, in messages of at most 0x7fff bytes behind a byte 0.
+// MATCH-ONLY: the casts call the members where they are claimed, as in 0x005d870f.
+// FUNCTION: STARFLEETOP 0x005d80e1
+void tWONInterSwitchConnection::vfunction14( int32u size, const byte* data )
+{
+	if( field_170 )
+	{
+		while( static_cast< int32 >( size ) > 0 )
+		{
+			int32u count = size;
+			if( count > 0x7fff )
+			{
+				count = 0x7fff;
+			}
+			WONAPI::WriteBuffer buffer( 4 );
+			reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 0 );
+			reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( data, count );
+			tOptex::tGuard guard( &field_108 );
+			if( field_11c.m00 )
+			{
+				// HYPOTHESIS: the socket's own member; its class is known only by this address.
+				reinterpret_cast< fn_006d0110_owner* >( field_11c.m00 )->fn_006d0110( reinterpret_cast< int >(
+					new WONAPI::SendMsgOp( reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().get(), 0 ) ), -1 );
+			}
+			guard.Leave();
+			size -= count;
+			data += count;
+		}
+	}
+	else
+	{
+		nLog::warning << "Tried to send a packet to Switch " << field_0c << " but the socket is closed" << nLog::report;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005d825f

@@ -80,6 +80,16 @@ long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def)
 	return def;
 }
 
+// FUNCTION: STARFLEETOP 0x00452f29
+void fn_00452f29()
+{
+	if (g_0090b514)
+	{
+		g_0090b514->mRelease();
+		g_0090b514 = 0;
+	}
+}
+
 // HYPOTHESIS: a table of system type names, indexed by the type index at +0xc
 extern char* g_00841c34[];
 

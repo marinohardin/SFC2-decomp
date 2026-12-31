@@ -48,6 +48,12 @@ fn_0045849e_Object::fn_0045849e_Object()
     m08 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004584a8
+fn_0045849e_Object::~fn_0045849e_Object()
+{
+    fn_004584ad();
+}
+
 // FUNCTION: STARFLEETOP 0x004584ad
 void fn_0045849e_Object::fn_004584ad()
 {

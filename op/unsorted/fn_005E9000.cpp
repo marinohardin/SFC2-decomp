@@ -4,8 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 // The class is in unsorted/fn_005e907e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005E9000_stdexcept.h"
 #include "unsorted/fn_005e907e_owner.h"
-
 
 
 
@@ -390,6 +390,27 @@ void fn_005e95d1_use( std::vector< tMetaMapNormalHex >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
+// HYPOTHESIS: the element type of the vector whose range check this is; the table names it after
+// the exception it throws.
+// FUNCTION: STARFLEETOP 0x005e9627
+template<> void std::vector< fn_005eaa12_elem >::_Xran() const
+{
+	_THROW( out_of_range, "invalid vector<T> subscript" );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_emit_005e9627( std::vector< fn_005eaa12_elem >& v )
+{
+	v.at( 0 );
+}
+
+// The exception's members, which the throw above makes this unit use.
+// FUNCTION: STARFLEETOP 0x005e969d
+void std::out_of_range::_Doraise() const
+{
+	_RAISE( *this );
+}
+
 // MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
 #include "unsorted/fn_0060b19d_insert.h"
 
@@ -407,6 +428,9 @@ template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value
 // MATCH-ONLY: the caller of 0x005e9402 is not written yet; VC6 emits the specialization only
 // once the class is instantiated, as in unsorted/fn_005BB000.cpp.
 template class std::map<int, long>;
+
+// The exception's copy constructor, compiler-made; the throw above uses it.
+// FUNCTION: STARFLEETOP 0x005e96d6 ??0out_of_range@std@@QAE@ABV01@@Z
 
 // HYPOTHESIS: the library's vector insert of one element, for the vector of 100-byte elements whose
 // push_back is 0x005e907e; returns the iterator at the position inserted at.

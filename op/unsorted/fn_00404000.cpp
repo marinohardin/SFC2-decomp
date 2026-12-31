@@ -28,6 +28,16 @@ template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined 
 namespace std { template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool ); }
 
 
+// The library streambuf's _Gninc: takes one from the count of the get area (+0x2c) and steps the
+// get pointer (+0x1c).
+template<> char* std::streambuf::_Gninc();
+// FUNCTION: STARFLEETOP 0x00404024
+template<> char* std::streambuf::_Gninc()
+{
+    --*_IGcnt;
+    return ((*_IGnext)++);
+}
+
 template<> char* std::streambuf::_Pninc();
 // FUNCTION: STARFLEETOP 0x00404034
 template<> char* std::streambuf::_Pninc()
@@ -85,9 +95,56 @@ fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf* _S)
 {
 }
 
+#include <sstream>
+#include <fstream>
 #include "unsorted/fn_00404184_Locale.h"
+#include "unsorted/fn_00404b1c_Streambuf.h"
+#include "unsorted/fn_0040499a_Obj.h"
 
+// HYPOTHESIS: the buffer setup of a string-stream buffer; the pointers at +0x0c to +0x30 are the
+// streambuf's get and put area pointers, held by address.
+class fn_004048dd_Buf
+{
+public:
+    void fn_004048dd(char* _G, int _N, int _Mode);
+    char pad0[0x0c];
+    char** m0c;
+    char** m10;
+    char pad14[0x08];
+    char** m1c;
+    char** m20;
+    char pad24[0x08];
+    char** m2c;
+    char** m30;
+    char pad34[0x04];
+    char* m38;
+    char* m3c;
+    int m40;
+    int m44;
+};
 
+// fn_00404184_build, which both library constructors here use, is in this header.
+#include "unsorted/fn_004041d0_filebuf.h"
+
+// MATCH-ONLY: the library's streambuf constructor, with its two calls under their claimed names.
+template<> inline std::basic_streambuf<char, std::char_traits<char> >::basic_streambuf() : _Loc(fn_00404184_build(&_Loc))
+{
+    ((fn_00404b1c_Streambuf*)this)->fn_00404b1c();
+}
+
+// The library's stringbuf constructor.
+// FUNCTION: STARFLEETOP 0x0040411e
+template<> std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::basic_stringbuf(std::ios_base::openmode _W)
+{
+    ((fn_004048dd_Buf*)this)->fn_004048dd(0, 0, _Mode(_W));
+}
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth(0)
+void fn_emit_0040411e(void* p)
+{
+    new (p) std::stringbuf(std::ios_base::in);
+}
+#pragma inline_depth()
 
 
 
@@ -139,6 +196,15 @@ void fn_004041b2_Obj::fn_004041b2()
     m3c = 0;
     m44 &= 0xfffffffe;
 }
+
+// The library's filebuf constructor is in unsorted/fn_004041d0_filebuf.h.
+// MATCH-ONLY: never called; makes VC6 emit that constructor.
+#pragma inline_depth(0)
+void fn_emit_004041d0(void* p)
+{
+    new (p) std::filebuf((FILE*)0);
+}
+#pragma inline_depth()
 
 // The class is declared in a header, which unsorted/fn_00404230_open.h also includes.
 #include "unsorted/fn_00404230_Obj.h"
@@ -336,28 +402,6 @@ void fn_0040441e_Vector::fn_0040441e(iterator _P, size_type _M, const fn_0040441
         _Last += _M;
     }
 }
-
-// HYPOTHESIS: the buffer setup of a string-stream buffer; the pointers at +0x0c to +0x30 are the
-// streambuf's get and put area pointers, held by address.
-class fn_004048dd_Buf
-{
-public:
-    void fn_004048dd(char* _G, int _N, int _Mode);
-    char pad0[0x0c];
-    char** m0c;
-    char** m10;
-    char pad14[0x08];
-    char** m1c;
-    char** m20;
-    char pad24[0x08];
-    char** m2c;
-    char** m30;
-    char pad34[0x04];
-    char* m38;
-    char* m3c;
-    int m40;
-    int m44;
-};
 
 void* fn_007365b0(void* dst, const void* src, unsigned int n);
 
@@ -656,7 +700,38 @@ const std::ctype<char>& __cdecl fn_00404b5e(const std::locale& _L,
     return (*(const std::ctype<char> *)_Pf);
 }
 
-// HYPOTHESIS: the atexit handler that frees the shared "C" table; defined elsewhere in the exe.
+// HYPOTHESIS: the library's bad_cast::_Doraise and its deleting destructor, which the header
+// defines in the class, written on a stand-in class.
+class fn_00404c31_Cast : public std::bad_cast
+{
+public:
+    void fn_00404c31() const;
+    void *fn_00404c4e(unsigned char flags);
+};
+
+// FUNCTION: STARFLEETOP 0x00404c31
+void fn_00404c31_Cast::fn_00404c31() const
+{
+    throw *(const std::bad_cast *)this;
+}
+
+// MATCH-ONLY: the original calls the destructor out of line.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x00404c4e
+void *fn_00404c31_Cast::fn_00404c4e(unsigned char flags)
+{
+    typedef std::bad_cast _Bc;
+    ((_Bc *)this)->_Bc::~_Bc();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}
+#pragma inline_depth()
+
+// The library's bad_cast copy constructor, which the compiler generates.
+// FUNCTION: STARFLEETOP 0x00404c6a ??0bad_cast@std@@QAE@ABV01@@Z
+
+// The atexit handler that frees the shared "C" table; defined below (0x00404dc3).
 extern void __cdecl fn_00404dc3();
 
 // FUNCTION: STARFLEETOP 0x00404d6e
@@ -689,8 +764,17 @@ fn_00404cb2_Ctype::fn_00404cb2_Ctype(const short *_Tab, bool _Df, size_t _Refs)
         m10 = _Tab, m14 = _Df;
 }
 
+// The library facet's deleting destructor, which the compiler generates.
+// FUNCTION: STARFLEETOP 0x00404d51 ??_Gfacet@locale@std@@UAEPAXI@Z
+
 // HYPOTHESIS: callee 0x0074cdc8 is a library helper taking a flag and the facet's _Ctypevec at +8.
 extern char __cdecl fn_0074cdc8(int, void *);
+
+// FUNCTION: STARFLEETOP 0x00404dc3
+void __cdecl fn_00404dc3()
+{
+    operator delete((void *)g_00c80334);
+}
 
 // FUNCTION: STARFLEETOP 0x00404dd0
 void fn_00404cb2_Ctype::fn_00404dd0(unsigned char flag)

@@ -1,4 +1,5 @@
 #include "unsorted/tPowerGauge.h"
+#include "unsorted/tSystemGauge.h"
 #include "unsorted/fn_004D3143.h"	// fn_004d35bf
 #include "unsorted/tObject_0040ce21.h"
 
@@ -25,6 +26,13 @@ void tPowerGauge::vfunction42()
 	( (fn_004c45e5_value *)&field_ac )->vfunction2( field_94 );
 	// HYPOTHESIS: a one-time named marker object; the class's real name is not known.
 	static tObject_0040ce21 marker( "power plant blows up" );
+}
+
+// HYPOTHESIS: the factory of tSystemGauge (the object is 0xc8 bytes).
+// FUNCTION: STARFLEETOP 0x004c4886
+tSystemGauge* fn_004c4886()
+{
+	return new tSystemGauge;
 }
 
 // The adjustor thunk of the deleting destructor, in the second base's vftable.

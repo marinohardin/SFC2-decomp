@@ -8,11 +8,12 @@
 extern "C" int CPU_Identify(char* vendor, int* a, int* b, int* c, char* name);
 
 void fn_0040ccff();
-void fn_0040cd8d();
-void fn_0040cda1();
+void fn_0040cd8d(float value, float *result);
+void fn_0040cda1(float value, float *result);
+extern "C" void M3DK6_LpSqrt(float value, float *result);
 
 // HYPOTHESIS: a pointer to one of two routines, chosen by a feature bit.
-extern void (*g_008ac574)();
+extern void (*g_008ac574)(float, float *);
 // HYPOTHESIS: a square root table over the top 14 mantissa bits, one half for each parity of the
 // exponent.
 extern int g_008ac578[0x8000];
@@ -39,6 +40,18 @@ void fn_0040ccff()
 		f = (float)sqrt(f);
 		g_008ac578[i + 0x4000] = *bits & 0x7fffff & mask;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0040cd8d
+void fn_0040cd8d(float value, float *result)
+{
+	M3DK6_LpSqrt(value, result);
+}
+
+// FUNCTION: STARFLEETOP 0x0040cda1
+void fn_0040cda1(float value, float *result)
+{
+	*result = (float)sqrt(value);
 }
 
 // HYPOTHESIS: the parameter types of CPU_Identify and what its outputs hold.

@@ -30,6 +30,8 @@ public:
 	tDamageState* fn_005915fe();
 	std::string fn_0059156b();
 	tStoresState* fn_0054a889();
+	// HYPOTHESIS: reads the members from one line of text, as tFighterSpecEntry::fn_0058a589 does.
+	bool fn_00590a34( const std::string& text );
 
 	int				field_0xc;
 	std::string		field_0x10;

@@ -547,6 +547,10 @@ tSFCPlayer::~tSFCPlayer()
 // The default constructor closure of the arrays' sets: VC6 generates it, with no source line.
 // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ
 
+// The destructor of the arrays' sets, which the constructor and the destructor hand to the vector
+// iterators.
+// FUNCTION: STARFLEETOP 0x004cf9c6 ??1?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004cfb31
 void tSFCPlayer::vfunction2(tSFCStream &s, unsigned mode)
 {

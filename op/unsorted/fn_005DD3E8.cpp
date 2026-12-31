@@ -28,6 +28,9 @@
 #include "unsorted/fn_005de1b8_Pred.h"
 #include "unsorted/fn_005de222_Pred.h"
 
+// Defined in unsorted/fn_00425000.cpp (0x0042500f).
+template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator first, iterator last );
+
 // The specializations are defined in unsorted/fn_005DE000.cpp.
 namespace std {
 template<>
@@ -498,6 +501,14 @@ void tMetaClientNewsCtlrC::fn_005dde77( tMenuItem* item )
 	// MATCH-ONLY: the label is the vftable's one slot, and the item's type is read through the
 	// folded getter at 0x005e8efa.
 	lists[ fn_005e8efa( item ) ].push_back( ((fn_005dda37_item*)item)->vfunction1() );
+}
+
+// HYPOTHESIS: empties the labels of one menu item type, in the array 0x005dde77 adds to.
+// FUNCTION: STARFLEETOP 0x005ddef3
+void tMetaClientNewsCtlrC::fn_005ddef3( tMenuItem::eType type )
+{
+	std::vector<tString>* lists = (std::vector<tString>*)((c_00427db2*)fn_00607d61())->fn_0055e60f();
+	lists[ type ].clear();
 }
 
 // HYPOTHESIS: the color 0x005ddf18 takes, as bit fields; its type's own name is not known.

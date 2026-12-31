@@ -139,6 +139,7 @@ typedef fn_0060ff40_map	fn_0060f950_map11c;
 #endif
 
 class fn_00613f80_Target;
+class tNetSessionBase;
 struct fn_0060f950_Entry;	// HYPOTHESIS: an element of the list at +0xb0; its type is not known
 
 // MATCH-ONLY: the library's ~list, with the erase under its shared name (0x00612ac0).
@@ -162,12 +163,25 @@ public:
 	fn_0060f950_Object();
 	~fn_0060f950_Object();
 	fn_0060f950_Object* fn_0060fce0( unsigned char flags );
+	// Fills the list with the names of the valid connections; returns 0 on success.
+	long fn_00610250( std::vector< c_004329af_entry >* list );
 	// HYPOTHESIS: slot 2 of the vtable, which 0x004325a9 calls with a connection's name; returns 0
 	// on success and 8 when a connection is already chosen.
 	int fn_006104d0( fn_0060f640_str* name );
 	// HYPOTHESIS: slot 5 of the vtable, which opens a session: its name, a value this does not
 	// read, the password, a count, the settings and their size. Returns 0 on success.
 	long fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_str* password, int d, void* e, int f );
+	// HYPOTHESIS: slot 6 of the vtable, which joins the session with the given id; it does not read
+	// the second argument. Returns 0 on success.
+	long fn_00610a00( const GUID* guid, int b, fn_0060f640_str* password );
+	// HYPOTHESIS: slot 7 of the vtable, which leaves the session as the player with the given number.
+	long fn_00610b80( long number );
+	// HYPOTHESIS: adds the session's id to the list at +0x13c, which 0x00610a00 refuses to join, and
+	// leaves the session as the player with the given number. The return type is not known.
+	void fn_00610d20( long number );
+	// HYPOTHESIS: copies the description of the session with the given id, this one or one of the
+	// list at +0x70. Returns 0 on success.
+	long fn_00611000( const GUID* guid, tNetSessionBase* session );
 	// HYPOTHESIS: slot 11 of the vtable, which changes the session's flags and player limit.
 	long fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e );
 	// HYPOTHESIS: slot 14 of the vtable (fn_vtbl_38), which lists the players of the session with the
@@ -246,6 +260,35 @@ public:
 	long fn_00612560( long* value );
 	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
 	void fn_00618560();
+	// HYPOTHESIS: small members, placed on this class by the offsets they use; 0x00610f20 and
+	// 0x00610f30 leave their first argument unread.
+	long fn_00610810();
+	long fn_00610f20( int unused, fn_00432c88_Object** out );
+	long fn_00610f30( int unused, long* out );
+	int fn_006115d0();
+	bool fn_006115e0();
+	long fn_00611c20( int value );
+	// HYPOTHESIS: takes the oldest message from the queue: the numbers of the players it is to and
+	// from (0 for none), its data and its size. It does not read the first two arguments. Returns
+	// 0x835 when a player is not known and 0x401 when the buffer is smaller than the message.
+	long fn_006119c0( int a, int b, long* to, long* from, void* data, unsigned long capacity, unsigned long* size );
+	// HYPOTHESIS: lists the names of the modems or the serial ports, for the kind of connection that
+	// is chosen; it does not read the second argument.
+	long fn_00611c30( std::vector< c_004329af_entry >* list, int unused );
+	// HYPOTHESIS: lists sessions with flags chosen by the last argument; the first is not read.
+	long fn_00610820( int unused, std::vector< void* >* list, bool flag );
+	// HYPOTHESIS: creates a player with the flags 0x200.
+	int fn_006115f0( fn_0060f640_str* name, fn_0060f640_str* b );
+	// HYPOTHESIS: destroys the player with the given number.
+	long fn_00611610( long number );
+	// HYPOTHESIS: sets the short name of the player with the given number.
+	long fn_00611640( long number, fn_0060f640_str* name );
+	// HYPOTHESIS: marks this machine's record and sends its data; it does not read the argument.
+	long fn_00611750( int unused );
+	// HYPOTHESIS: its callee's arguments are this machine's player, 0 and 10.
+	long fn_00611960();
+	// HYPOTHESIS: keeps the two strings at +0xc0 and +0xcc.
+	long fn_00611990( fn_0060f640_str* a, fn_0060f640_str* b );
 
 	bool				field_04;
 	fn_00432c88_Object	field_08;

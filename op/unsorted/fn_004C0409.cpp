@@ -155,6 +155,12 @@ void tScrollSpeedBar::vfunction55( float value )
 	static tObject_0040ce21 report( "Evelyn Wood" );
 }
 
+// FUNCTION: STARFLEETOP 0x004c07a3
+tDragBar* fn_004c07a3()
+{
+	return new tDragBar;
+}
+
 // FUNCTION: STARFLEETOP 0x004c07d8
 tDragBar::tDragBar()
 	: field_114( 0.0f ), field_118( 0.0f ), field_11c( 0.0f )

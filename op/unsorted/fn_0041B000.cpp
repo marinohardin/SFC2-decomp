@@ -169,6 +169,12 @@ void tEntity_ShipPiece::fn_0041b386()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0041b51e
+tMatrix *fn_0041b51e(void *aPiece)
+{
+	return &((tEntity_ShipPiece *)aPiece)->field_0xe8;
+}
+
 #include "unsorted/tETrait_PlasmaVent.h"
 
 // HYPOTHESIS: gives the piece a plasma vent at one of the points of its visual.

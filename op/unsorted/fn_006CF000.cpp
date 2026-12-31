@@ -317,15 +317,15 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 #define WONAPI_PARAMCOMPLETION_BY_VALUE
 #include "unsorted/WONAPI__ParamCompletion.h"
 
-// Name and vftable (0x007b4bcc) from the exe's RTTI; 0x006cfc90 allocates 0x54 bytes.
-// HYPOTHESIS: the base; the constructor calls SocketOp's.
-namespace WONAPI { class CloseOp : public WONAPI::SocketOp
-	{
-	public:
-		CloseOp( long socket ) : SocketOp( socket ) {}
-		virtual ~CloseOp();
-	};
-}
+#include "unsorted/WONAPI__CloseOp.h"
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an operation that has run; slot 5 returns the operation that follows it.
 class fn_006cfc90_operation

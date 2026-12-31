@@ -16,8 +16,13 @@ struct fn_00401862_entry
     char m0c;
 };
 
+// FUNCTION: STARFLEETOP 0x0040195f
 inline fn_00401862_entry::fn_00401862_entry()
 {
+    m00 = 0;
+    m04 = -1;
+    m0c = -1;
+    m08 = 8;
 }
 
 // Declared only: the empty destructor is the one-byte function at 0x004bd431, shared by folding.

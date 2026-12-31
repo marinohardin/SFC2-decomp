@@ -562,6 +562,13 @@ void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
 	a3->fn_005fa8b1(a1, a2);
 }
 
+// HYPOTHESIS: the word the chat library hands back is the controller, which 0x005f97fd passes.
+// FUNCTION: STARFLEETOP 0x005faebb
+void fn_005faebb( int chat, int a2, const char* nick, void* param )
+{
+	( (tMetaClientChatCtlrC*)param )->fn_005fa96e( chat, a2, nick );
+}
+
 // FUNCTION: STARFLEETOP 0x005faed1
 void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)
 {

@@ -1002,3 +1002,6 @@ void fn_00406c9b()
     g_00894930.fn_00406ba3_Obj::fn_00406ba3_Obj("Full Name", (int)fn_00407595);
     g_00894968.fn_00406ba3_Obj::fn_00406ba3_Obj("refits", (int)fn_004075aa);
 }
+
+// The ship list columns' setters of single fields of a ship's specs.
+#include "unsorted/fn_004075bf_setters.h"

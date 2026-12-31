@@ -5,12 +5,16 @@
 
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005da821_owner.h"
+#include "unsorted/tPresence.h"
 
 #include <sstream>
 #include <string>
 
 // HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.
 void fn_006b9e20( void* object );
+
+struct fn_006b9c80_object;
+int fn_006b9c80( fn_006b9c80_object** handle );
 
 // HYPOTHESIS: a free function on the same object; the callback's arguments are not recovered.
 int fn_006b9e50( void* object, const char* name, int, void (*callback)(), void* context );
@@ -212,4 +216,11 @@ void fn_005da821_owner::fn_005dad90( void* unused, const fn_005dad90_argument* v
 	}
 	else
 		fn_005dabfa( "The email supplied is not valid.\n" );
+}
+
+// The callback that the constructor (0x005da53f) gives the object at +0x68.
+// FUNCTION: STARFLEETOP 0x005daed9
+void tPresence::fn_005daed9( unsigned long context )
+{
+	fn_006b9c80( (fn_006b9c80_object**)m04 );
 }

@@ -471,6 +471,18 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 
 
 
+// Erases every element, then frees the head and nil nodes.
+// FUNCTION: STARFLEETOP 0x0045cb07
+void fn_0045cbfa_list::fn_0045cb07()
+{
+	fn_0045cb86(iterator(m_4->next), iterator(m_4));
+	operator delete(m_4);
+	m_4 = 0;
+	m_10 = 0;
+	operator delete(m_8);
+	m_8 = 0;
+}
+
 #pragma inline_depth( 0 )
 // FUNCTION: STARFLEETOP 0x0045cb3f
 void fn_0045cb3f_vector::fn_0045cb3f()

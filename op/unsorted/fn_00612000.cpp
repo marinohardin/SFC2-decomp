@@ -48,16 +48,16 @@ template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V )
 
 
 
+#include "unsorted/fn_00612b90_Owner.h"
 
 
-// HYPOTHESIS: the owner of a vector of 0xc-byte elements at its start; only its capacity is read.
-class fn_00612b90_Owner
-{
-public:
-	int fn_00612b90();
 
-	std::vector<fn_00612be0_vector::entry> field_0;
-};
+
+
+
+
+
+
 
 
 

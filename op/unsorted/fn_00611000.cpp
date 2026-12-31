@@ -17,6 +17,33 @@
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 #include "unsorted/Integer.h"
 #include "Common/DataStore/Streamable.h"
+
+// MATCH-ONLY: map's insert (0x00612c20) by the name the symbol table has for the folded function, for
+// 0x00611c30: a specialization with that member only, so that this unit emits no copy of the
+// library's functions. It comes before Database.h, which has a member of this type.
+namespace nDatabase { class tDatabaseObject; }
+typedef std::vector< nDatabase::tDatabaseObject* > fn_00611c30_value;
+namespace std
+{
+template<> class map< long, fn_00611c30_value >
+{
+public:
+	typedef pair< const long, fn_00611c30_value > value_type;
+	struct _Kfn :
+		public unary_function< value_type, long > {
+		const long& operator()( const value_type& _X ) const { return _X.first; }
+	};
+	typedef _Tree< long, value_type, _Kfn, less< long >, allocator< fn_00611c30_value > > _Imp;
+	typedef _Imp::iterator iterator;
+
+	pair< iterator, bool > insert( const value_type& _X );
+
+private:
+	_Imp	_Tr;
+};
+}
+typedef std::map< long, fn_00611c30_value > fn_00611c30_index;
+
 #include "Common/Database/Database.h"
 #define fn_00612a20_class_CONSTRUCTOR	// MATCH-ONLY: for 0x006111e0
 #define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x006111e0
@@ -25,6 +52,7 @@
 #include "unsorted/fn_00610860_Object.h"
 #include "unsorted/fn_006182b0_owner.h"
 #include "unsorted/tActionBase.h"
+#include "unsorted/fn_00617da0_owner.h"
 
 char* fn_004307c5();
 void fn_006123b0( const char* pText );
@@ -222,6 +250,44 @@ fn_00611580_owner::fn_00611580_owner( const fn_00611580_owner& other )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x006115d0
+int fn_0060f950_Object::fn_006115d0()
+{
+	return field_d8.m20;
+}
+
+// FUNCTION: STARFLEETOP 0x006115e0
+bool fn_0060f950_Object::fn_006115e0()
+{
+	return field_d8.m24;
+}
+
+// FUNCTION: STARFLEETOP 0x006115f0
+int fn_0060f950_Object::fn_006115f0( fn_0060f640_str* name, fn_0060f640_str* b )
+{
+	return fn_00615520( name, b, false, 0x200 );
+}
+
+// FUNCTION: STARFLEETOP 0x00611610
+long fn_0060f950_Object::fn_00611610( long number )
+{
+	long player = ( (fn_00617da0_owner*)this )->fn_00618480( number );
+	if ( player == 0 )
+		return 0x83e;
+	fn_00615a00( player );
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00611640
+long fn_0060f950_Object::fn_00611640( long number, fn_0060f640_str* name )
+{
+	long player = ( (fn_00617da0_owner*)this )->fn_00618480( number );
+	if ( player == 0 )
+		return 0x83e;
+	fn_00615d00( player, name );
+	return 0;
+}
+
 // HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used, as in
 // 0x006104d0.
 inline bool fn_00611670_equal( const fn_0060f640_str& a, const char* b )
@@ -245,6 +311,13 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 			return player->m1c;
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00611750
+long fn_0060f950_Object::fn_00611750( int unused )
+{
+	field_d8.m24 = true;
+	return ( (fn_00616000_DirectPlayHolder*)this )->fn_00616e30( field_d8.m00, (fn_00616d30_Data*)&field_d8.m20 );
 }
 
 extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
@@ -319,9 +392,81 @@ int fn_0060f950_Object::fn_006118a0( int time )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00611960
+long fn_0060f950_Object::fn_00611960()
+{
+	g_00c3b62c->fn_006143c0( field_d8.m00, 0, 10 );
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00611980
 int tActionBase::vfunction2( void *sender, long code )
 {
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00611990
+long fn_0060f950_Object::fn_00611990( fn_0060f640_str* a, fn_0060f640_str* b )
+{
+	// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+	*(CryptoPP::Integer*)&field_c0 = *(const CryptoPP::Integer*)a;
+	*(CryptoPP::Integer*)&field_cc = *(const CryptoPP::Integer*)b;
+	return 0;
+}
+
+#include "unsorted/fn_00613240_tree.h"
+#include "unsorted/fn_00672780_tree.h"
+
+// HYPOTHESIS: the map at +0x80 again, whose key is a player's id.
+// MATCH-ONLY: the library's find, once with the lower bound 0x00613240 and once with the one whose
+// node 0x00672780 finds.
+class fn_006119c0_map : public fn_00613240_tree
+{
+public:
+	__forceinline iterator	lower( const unsigned long& key )
+	{
+		return iterator( (_Nodeptr)( (fn_00672780_tree *)this )->fn_00672780( key ) );
+	}
+	__forceinline iterator	findFirst( const unsigned long& key )
+	{
+		iterator _P = fn_00613240( key );
+		return ( _P == end() || key < ( (fn_00672780_node *)_P._Mynode() )->m0c ? end() : _P );
+	}
+	__forceinline iterator	findSecond( const unsigned long& key )
+	{
+		iterator _P = lower( key );
+		return ( _P == end() || key < ( (fn_00672780_node *)_P._Mynode() )->m0c ? end() : _P );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x006119c0
+long fn_0060f950_Object::fn_006119c0( int a, int b, long* to, long* from, void* data, unsigned long capacity, unsigned long* size )
+{
+	*to = 0;
+	*from = 0;
+	unsigned long receiver = 0;
+	unsigned long sender = 0;
+	( (fn_00616000_DirectPlayHolder *)this )->fn_00616470( (long *)&sender, (long *)&receiver, data, size, 1 );
+	if ( *size == 0 )
+		return 0;
+	if ( receiver != 0 )
+	{
+		fn_006119c0_map::iterator it = ( (fn_006119c0_map *)&field_80 )->findFirst( receiver );
+		if ( it != ( (fn_006119c0_map *)&field_80 )->end() )
+			*to = ( (fn_006141b0_class *)( *it ).second )->m20;
+		else
+			return 0x835;
+	}
+	if ( sender != 0 )
+	{
+		fn_006119c0_map::iterator it = ( (fn_006119c0_map *)&field_80 )->findSecond( sender );
+		if ( it != ( (fn_006119c0_map *)&field_80 )->end() )
+			*from = ( (fn_006141b0_class *)( *it ).second )->m20;
+		else
+			return 0x835;
+	}
+	if ( capacity < *size )
+		return 0x401;
 	return 0;
 }
 
@@ -385,6 +530,171 @@ long fn_0060f950_Object::fn_00611af0( int to, int from, const void* data, unsign
 		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616330( field_d8.m00, player, flags, data, size, 0, 1000, 0, 0 );
 	}
 	return fn_00617960( hr );
+}
+
+// FUNCTION: STARFLEETOP 0x00611c20
+long fn_0060f950_Object::fn_00611c20( int value )
+{
+	field_bc = value;
+	return 0;
+}
+
+#include "unsorted/fn_00612b50_vector.h"
+#include "unsorted/fn_00612b90_Owner.h"
+#include "unsorted/fn_00612bb0_vector.h"
+#include "unsorted/fn_00612be0_vector.h"
+#include "unsorted/fn_006132c0_vector.h"
+#include "unsorted/fn_00618830_owner.h"
+#include "unsorted/fn_00619190_owner.h"
+#include "unsorted/tMapTerrain_vector.h"
+
+CryptoPP::Integer* fn_00613cc0( CryptoPP::Integer* first, CryptoPP::Integer* last, CryptoPP::Integer* dest );
+
+// MATCH-ONLY: map's operator[] for the map at +0x5c, written on the insert the original calls here
+// (0x00612c20), which is declared at the top of the file.
+class fn_00611c30_map : public std::map<long, long>
+{
+public:
+	long&	insertValue( const value_type& value )
+	{
+		iterator it = *(iterator *)&( (fn_00611c30_index *)this )->insert( *(const fn_00611c30_index::value_type *)&value ).first;
+		return ( *it ).second;
+	}
+	long&	operator[]( const long& key ) { return insertValue( value_type( key, long() ) ); }
+};
+
+// HYPOTHESIS: a serial port's name and a flag.
+struct fn_00611c30_port
+{
+	fn_0060f640_str	m00;
+	bool			m0c;
+};
+
+// MATCH-ONLY: the port's deleting destructor, by its address.
+struct fn_00613ed0_port
+{
+	void	fn_00613ed0( unsigned int flags );
+};
+
+// MATCH-ONLY: the library's vector of the ports, as far as 0x00611c30 expands it.
+class fn_00611c30_ports
+{
+public:
+	typedef fn_00611c30_port	*iterator;
+	typedef const fn_00611c30_port	*const_iterator;
+
+	fn_00611c30_ports( const fn_00611c30_ports& other )
+		: allocator( other.allocator )
+	{
+		_First = allocator.allocate( other.size(), (void *)0 );
+		_Last = (iterator)( (fn_00612b50_vector *)this )->fn_00612b50( (fn_00612b50_vector::entry *)other.begin(),
+			(fn_00612b50_vector::entry *)other.end(), (fn_00612b50_vector::entry *)_First );
+		_End = _Last;
+	}
+	~fn_00611c30_ports()
+	{
+		destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+	}
+	iterator	begin() { return _First; }
+	iterator	end() { return _Last; }
+	const_iterator	begin() const { return _First; }
+	const_iterator	end() const { return _Last; }
+	unsigned int	size() const { return _First == 0 ? 0 : _Last - _First; }
+
+private:
+	void	destroy( iterator first, iterator last )
+	{
+		for ( ; first != last; ++first )
+			( (fn_00613ed0_port *)first )->fn_00613ed0( 0 );
+	}
+
+	std::allocator<fn_00611c30_port>	allocator;
+	iterator	_First, _Last, _End;
+};
+
+// MATCH-ONLY: the library's assignment of a vector of the names, with the functions it calls by the
+// names they are claimed with.
+class fn_00611c30_names
+{
+public:
+	typedef fn_0060f640_str	*iterator;
+	typedef const fn_0060f640_str	*const_iterator;
+	typedef fn_00612be0_vector::entry	entry;
+
+	const_iterator	begin() const { return _First; }
+	const_iterator	end() const { return _Last; }
+	unsigned int	size() const { return ( (const std::vector< tMapTerrain > *)this )->size(); }
+	unsigned int	capacity() const { return ( (fn_00612b90_Owner *)this )->fn_00612b90(); }
+	unsigned int	count() const { return _First == 0 ? 0 : _Last - _First; }
+	__forceinline fn_00611c30_names&	operator=( const fn_00611c30_names& _X )
+	{
+		if ( this == &_X )
+			;
+		else if ( _X.count() <= size() )
+		{
+			iterator _S = copy( _X.begin(), _X.end(), _First );
+			destroy( _S, _Last );
+			_Last = _First + _X.size();
+		}
+		else
+		{
+			unsigned int _N = _X.size();
+			if ( _N <= capacity() )
+			{
+				const_iterator _S = _X.begin() + size();
+				copy( _X.begin(), _S, _First );
+				ucopy( _S, _X.end(), _Last );
+				_Last = _First + _X.size();
+			}
+			else
+			{
+				destroy( _First, _Last );
+				allocator.deallocate( _First, _End - _First );
+				_First = allocator.allocate( _X.size(), (void *)0 );
+				_Last = ucopy( _X.begin(), _X.end(), _First );
+				_End = _Last;
+			}
+		}
+		return *this;
+	}
+
+private:
+	static iterator	copy( const_iterator _F, const_iterator _L, iterator _P )
+	{
+		return (iterator)fn_00613cc0( (CryptoPP::Integer *)_F, (CryptoPP::Integer *)_L, (CryptoPP::Integer *)_P );
+	}
+	iterator	ucopy( const_iterator _F, const_iterator _L, iterator _P )
+	{
+		return (iterator)( (fn_00612be0_vector *)this )->fn_00612be0( (entry *)_F, (entry *)_L, (entry *)_P );
+	}
+	void	destroy( iterator _F, iterator _L ) { ( (fn_00612bb0_vector *)this )->fn_00612bb0( _F, _L ); }
+
+	std::allocator<fn_0060f640_str>	allocator;
+	iterator	_First, _Last, _End;
+};
+
+// FUNCTION: STARFLEETOP 0x00611c30
+long fn_0060f950_Object::fn_00611c30( std::vector< c_004329af_entry >* list, int unused )
+{
+	switch ( field_40 )
+	{
+	case 4:
+	{
+		fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611c30_map *)&field_5c )[ 4 ];
+		fn_00611c30_ports ports( *(fn_00611c30_ports *)connection->m_1c->fn_00619190() );
+		for ( fn_00611c30_ports::iterator it = ports.begin(); it != ports.end(); ++it )
+		{
+			fn_00611c30_port port( *it );
+			( (fn_006132c0_vector *)list )->fn_006132c0( (fn_0060f640_str *)list->end(), 1, port.m00 );
+		}
+		break;
+	}
+	case 3:
+		*(fn_00611c30_names *)list = *(const fn_00611c30_names *)&field_4c;
+		break;
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the two results are DirectPlay's "connecting" and "no connection".

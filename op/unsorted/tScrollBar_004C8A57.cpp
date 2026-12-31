@@ -145,6 +145,34 @@ void tScrollBar::fn_004c8c6a( int x, int y )
 	}
 }
 
+class tVisObject;
+typedef tVisObject *(*fn_00683b30_factory)();
+bool fn_00683b30( const char *name, fn_00683b30_factory factory );
+
+tScrollBar* fn_004c8de0();
+tScrollBarButton* fn_004c8e15();
+
+// HYPOTHESIS: an object whose construction registers the scroll bar's two control factories once;
+// its class's real name is not known.
+class fn_004c8da8_owner
+{
+public:
+	fn_004c8da8_owner();	// 0x004c8da8
+};
+
+extern unsigned char g_00c81928;	// set once the two factories are registered
+
+// FUNCTION: STARFLEETOP 0x004c8da8
+fn_004c8da8_owner::fn_004c8da8_owner()
+{
+	if ( !g_00c81928 )
+	{
+		g_00c81928 = 1;
+		fn_00683b30( "scrollbar", (fn_00683b30_factory)fn_004c8de0 );
+		fn_00683b30( "scrollbarbutton", (fn_00683b30_factory)fn_004c8e15 );
+	}
+}
+
 // HYPOTHESIS: the factory of tScrollBar (the object is 0xdc bytes).
 // FUNCTION: STARFLEETOP 0x004c8de0
 tScrollBar* fn_004c8de0()

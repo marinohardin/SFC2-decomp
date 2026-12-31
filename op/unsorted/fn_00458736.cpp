@@ -59,6 +59,12 @@ fn_004587a5_Object::fn_004587a5_Object()
 	m12 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004587bd
+fn_004587a5_Object::~fn_004587a5_Object()
+{
+	fn_00458928();
+}
+
 // MATCH-ONLY: the manifest reads a global's definition only without parentheses, so the bit size
 // that selects the constructor is a typed constant instead of a cast argument.
 const int8u kBitSize_0090bea0 = 31;
@@ -602,3 +608,7 @@ int fn_004587a5_Object::fn_00458b0c()
 	while (buffer);
 	return 0;
 }
+
+// MATCH-ONLY: the atexit destructor of fn_00458b0c's static list of ships, which VC6 generates with
+// no source line.
+// FUNCTION: STARFLEETOP 0x0045a0e7 _$E55

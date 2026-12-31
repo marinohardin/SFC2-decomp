@@ -51,19 +51,19 @@ inline std::basic_istream< char, std::char_traits< char > >::basic_istream( std:
 
 // MATCH-ONLY: the library's filebuf constructor, with its locale built by the game's copy of the locale's
 // constructor (0x00404184) under the name it is claimed by. CreateFileA expands the filebuf's.
-#include "unsorted/fn_00404184_Locale.h"
+#include "unsorted/fn_004041d0_filebuf.h"
 
-__forceinline std::_Uninitialized fn_00404184_build( std::locale* pLocale )
-{
-	( (fn_00404184_LocaleT<char> *)pLocale )->fn_00404184_LocaleT<char>::fn_00404184_LocaleT();
-	return std::_Noinit;
-}
 
-template<> inline std::basic_filebuf< char, std::char_traits< char > >::basic_filebuf( FILE* _F )
-	: _Loc( fn_00404184_build( &_Loc ) )
-{
-	_Init( _F, _Newfl );
-}
+
+
+
+
+
+
+
+
+
+
 
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
