@@ -8,6 +8,21 @@
 // HYPOTHESIS: a global string manager, as in tSFCStatic.cpp.
 extern tStrMgrCore g_0092e458;
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431), at the
+// start of the object; written as a function.
+// FUNCTION: STARFLEETOP 0x004c2461
+void fn_004c2461()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00925110; its name is not known.
+// FUNCTION: STARFLEETOP 0x004c2488
+tMatrix g_00925110;
+
 // FUNCTION: STARFLEETOP 0x004c249a
 tFleetEntry *fn_004c249a()
 {
