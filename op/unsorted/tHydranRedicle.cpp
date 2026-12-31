@@ -64,6 +64,24 @@ tMatrix gMatrix_00917638;
 // FUNCTION: STARFLEETOP 0x004992c2
 tPoint3 g_00917628 = OUTLINE_COLOUR;
 
+// HYPOTHESIS: the pixel positions of two texture rectangles, held in constants, as in
+// fn_00496000.cpp: the original loads each one from memory.
+extern const float g_007961b8;
+extern const float g_007a0918;
+extern const float g_007a0978;
+extern const float g_007a0a84;
+extern const float g_007a0a88;
+extern const float g_007a0a8c;
+
+// MATCH-ONLY: a macro for the same reason as OUTLINE_COLOUR.
+#define g_00917680_VALUE { \
+	fn_004baeb1( g_007a0a8c ), fn_004baeb1( g_007a0978 ), fn_004baeb1( g_007a0a88 ), fn_004baeb1( g_007a0a84 ), \
+	fn_004baeb1( g_007961b8 ), fn_004baeb1( g_007a0978 ), fn_004baeb1( g_007a0918 ), fn_004baeb1( g_007a0a84 ) }
+// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of two rectangles; 0x00499b2d
+// reads the first one, for the four corners.
+// FUNCTION: STARFLEETOP 0x00499316
+float g_00917680[8] = g_00917680_VALUE;
+
 // FUNCTION: STARFLEETOP 0x0049950e
 float g_00917624 = g_007a0a60;
 
@@ -195,7 +213,7 @@ void tHydranRedicle::fn_004999da( tView3D *view, bool large, int sign, float x, 
 
 
 
-extern float g_00917680[4];	// HYPOTHESIS: the four corners' texture coordinates: left, top, right, bottom
+
 extern float g_009176e4;	// the time in seconds at which the entity was first marked
 extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;

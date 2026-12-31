@@ -104,6 +104,25 @@ void fn_004982cf()
 // FUNCTION: STARFLEETOP 0x004982e0
 tMatrix gMatrix_00917448;
 
+// HYPOTHESIS: the pixel positions of the marker's texture rectangles, held in constants, as in
+// fn_00496000.cpp: the original loads each one from memory.
+extern float g_007962f8;	// 10.0f
+extern const float g_007a08f4;
+extern const float g_007a091c;
+extern const float g_007a0978;
+extern const float g_007a097c;
+extern const float g_007a0980;
+extern const float g_007a0984;
+
+// MATCH-ONLY: a macro because the manifest tool reads a global's definition only when its line
+// holds no brace or parenthesis.
+#define g_00917490_VALUE { \
+	{ fn_004baeb1( g_007a091c ), fn_004baeb1( g_007a0984 ), fn_004baeb1( g_007a0984 ), fn_004baeb1( g_007962f8 ) }, \
+	{ fn_004baeb1( g_007a0980 ), fn_004baeb1( g_007a0984 ), fn_004baeb1( g_007a08f4 ), fn_004baeb1( g_007962f8 ) }, \
+	{ fn_004baeb1( g_007a097c ), fn_004baeb1( g_007a0984 ), fn_004baeb1( g_007a0978 ), fn_004baeb1( g_007962f8 ) } }
+// FUNCTION: STARFLEETOP 0x004982f7
+float g_00917490[3][4] = g_00917490_VALUE;
+
 // HYPOTHESIS: a colour of the Gorn reticle, the three floats declared above as one object.
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no parenthesis.
