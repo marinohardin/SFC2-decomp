@@ -156,6 +156,133 @@ void fn_006132c0_vector::fn_006132c0( fn_0060f640_str* _P, unsigned int _M, cons
 	}
 }
 
+// MATCH-ONLY: the library's members that the original shares between its trees with 8-byte values,
+// by the names their addresses have; declared as specializations, so that VC6 calls them.
+typedef std::map< char, long >::_Imp fn_00613b70_tree;
+template<> fn_00613b70_tree::_Nodeptr fn_00613b70_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x00613bc0
+template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X );	// 0x00613b70
+template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
+template<> void fn_00613b70_tree::iterator::_Dec();	// 0x006d40d0
+namespace std {
+template<> void _Construct( pair<const long, long>* _P, const pair<const long, long>& _V );	// 0x00692790
+}
+typedef std::map< long, long >::_Imp fn_006135a0_tree;
+template<> fn_006135a0_tree::iterator fn_006135a0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00613920
+
+// MATCH-ONLY: these members are protected, hence the class.
+class fn_006135a0_shared : public fn_00613b70_tree
+{
+public:
+	void*	buynode( void* parent, char color ) { return _Buynode( (_Nodeptr)parent, color ); }
+	void	lrotate( void* node ) { _Lrotate( (_Nodeptr)node ); }
+	void	rrotate( void* node ) { _Rrotate( (_Nodeptr)node ); }
+};
+// MATCH-ONLY: VC6 expands the library's _Insert where insert calls it directly; through this member
+// it calls it, as the original does. The reference to the temporary saves a copy of the iterator.
+class fn_006135a0_sharedInsert : public fn_006135a0_tree
+{
+public:
+	typedef _Nodeptr	nodeptr;
+	const iterator&	insertNode( nodeptr x, nodeptr y, const value_type& value ) { return (const iterator&)_Insert( x, y, value ); }
+};
+
+// MATCH-ONLY: the library's insert and, for the multi flag, its _Insert (<xtree>) written out, with
+// the shared members above.
+// FUNCTION: STARFLEETOP 0x006135a0
+template<> fn_006135a0_tree::_Pairib fn_006135a0_tree::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _V.first, _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+	{
+		_Nodeptr _Z = (_Nodeptr)( (fn_006135a0_shared *)this )->buynode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		std::_Construct( &_Value( _Z ), _V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_006135a0_shared *)this )->lrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_006135a0_shared *)this )->rrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_006135a0_shared *)this )->rrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_006135a0_shared *)this )->lrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return _Pairib( iterator( _Z ), true );
+	}
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return _Pairib( ( (fn_006135a0_sharedInsert *)this )->insertNode( _X, _Y, _V ), true );
+	else
+		( (fn_00613b70_tree::iterator *)&_P )->_Dec();
+	if ( key_compare( _Key( _P._Mynode() ), _V.first ) )
+		return _Pairib( ( (fn_006135a0_sharedInsert *)this )->insertNode( _X, _Y, _V ), true );
+	return _Pairib( _P, false );
+}
+
 // FUNCTION: STARFLEETOP 0x006137d0
 void fn_006137d0_Tree::fn_006137d0(fn_006137d0_Node* node)
 {
@@ -207,8 +334,7 @@ template<> void std::vector< tMapTerrain >::_Ufill( iterator _F, size_type _N, c
 }
 
 // MATCH-ONLY: the library tree's members that the original shares between its maps, written out
-// under the names their addresses have.
-typedef std::map< char, long >::_Imp fn_00613b70_tree;
+// under the names their addresses have (fn_00613b70_tree, above).
 
 // FUNCTION: STARFLEETOP 0x00613b70
 template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X )
@@ -432,5 +558,9 @@ void fn_emit_006138f0( fn_emit_006138f0_vector* object, fn_emit_00613b70_tree* t
 {
 	object->fill( tMapTerrain() );
 	tree->use();
+}
+void fn_emit_006135a0( fn_006135a0_tree* tree, const fn_006135a0_tree::value_type& value )
+{
+	tree->insert( value );
 }
 #pragma inline_depth()
