@@ -76,3 +76,32 @@ tPoint3 g_009185c0[21] = POINTS_009185C0;
 
 // FUNCTION: STARFLEETOP 0x004aaa52
 tPoint3 g_009184c0[21] = POINTS_009184C0;
+
+// A third table of 21 points, indexed the same way by the same function (0x004ab0f1).
+#define POINTS_009183C0 \
+{ \
+	tPoint3( 0.0f, 1.0f, 0.1f ), \
+	tPoint3( 1.0f, 1.0f, 0.6f ), \
+	tPoint3( 0.96f, 0.56f, 0.92f ), \
+	tPoint3( 0.16f, 0.98f, 0.22f ), \
+	tPoint3( 0.67f, 0.02f, 0.81f ), \
+	tPoint3( 0.0f, 0.5f, 0.0f ), \
+	tPoint3( 0.81f, 0.37f, 0.9f ), \
+	tPoint3( 0.07f, 0.86f, 0.8f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ) \
+}
+
+// FUNCTION: STARFLEETOP 0x004aac32
+tPoint3 g_009183c0[21] = POINTS_009183C0;
