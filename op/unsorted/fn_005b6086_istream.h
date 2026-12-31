@@ -85,6 +85,7 @@ inline bool basic_istream<char, char_traits<char> >::ipfx( bool _Noskip )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0070e110
 inline basic_istream<char, char_traits<char> >::int_type basic_istream<char, char_traits<char> >::get()
 {
 	int_type _C;
