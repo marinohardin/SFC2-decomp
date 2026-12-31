@@ -147,6 +147,8 @@ protected:
 	// Name and signature from the SDK's symbol. HYPOTHESIS: it is the slot +0x184 that tView3DExt
 	// declares as vfunction98; declared here so that no known slot moves.
 	virtual unsigned char mDrawPolygon( int count, int texture, int texture2, unsigned char reversed );    // 0x006ab410
+	// Likewise, the slot +0x188 (vfunction99).
+	virtual unsigned char mDrawLine( int texture );    // 0x006ab830
 #endif
 
 	// Members the virtuals call (SDK symbols, protected and not virtual).
