@@ -22,3 +22,13 @@ void nSwitch::tAssignCentralDirectoryID::StreamIn( nDataStore::tInput& input )
 {
 	input >> (int32u&)field_0c >> field_10;
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x007260d0
+void fn_007260d0()
+{
+	atexit( fn_004bd431 );
+}
