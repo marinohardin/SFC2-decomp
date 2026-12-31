@@ -12,6 +12,17 @@
 
 tThreadState *fn_005d4c97();
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b65ec
+void fn_005b65ec()
+{
+	atexit( fn_004bd431 );
+}
+
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. 0x005b676a sets no unwind state before
 // the guard's release, so the compiler knew Leave cannot throw; here that takes the throw().
 inline void tOptex::Leave() throw()
