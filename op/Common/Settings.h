@@ -32,6 +32,10 @@ public:
 
 protected:
 	void CreateProfileList();	// 0x006f6d90
+#if defined( SETTINGS_READ_PROFILE )
+	// MATCH-ONLY: behind a switch, so that the units that do not call it compile as before.
+	void ReadProfile( const std::string& name );	// 0x006f6fc0
+#endif
 
 private:
 	// HYPOTHESIS: member names; the types and offsets are the constructor's and destructor's.

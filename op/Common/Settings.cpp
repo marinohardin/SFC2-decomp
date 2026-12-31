@@ -1,6 +1,16 @@
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COMPARE	// MATCH-ONLY: compare of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define SETTINGS_READ_PROFILE
+#include <ios>
+// MATCH-ONLY: the library's stream members that the constructor calls are declared only: the game keeps
+// one copy of each, and none may be emitted here.
+template<> void std::basic_ios< char, std::char_traits< char > >::setstate( std::ios_base::iostate _St, bool _Ex );	// 0x006f7ed0
+#include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: the istream constructor is called, never emitted here
+#include <fstream>
+template<> std::basic_filebuf< char, std::char_traits< char > >::basic_filebuf( FILE* _F );	// 0x004041d0
+template<> std::basic_filebuf< char, std::char_traits< char > >::~basic_filebuf();	// 0x004034a5
+template<> std::filebuf* std::filebuf::open( const char* _S, std::ios_base::openmode _M );	// 0x00404230
 #include <windows.h>
 #include <string.h>
 #include <algorithm>
@@ -8,6 +18,30 @@
 #include "Common/Settings.h"
 #include "Common/GenericFile.h"
 #include "Common/Exceptions/Validate.h"
+
+// Reads the profiles' folder from the settings file and lists the profiles in it.
+// FUNCTION: STARFLEETOP 0x006f6820
+tSettings::tSettings( std::string name, bool flag )
+	: fSection( 0 ), fString08( name )
+{
+	tGFSection serverSettings;
+	std::ifstream serverSettingsFile( name.c_str(), std::ios::in | std::ios::binary );
+	if( !serverSettingsFile.good() )
+	{
+		nException::tValidationFailed failed( "serverSettingsFile.good()", "F:\\Projects\\Taldren\\Projects\\Common\\Settings.cpp", 24 );
+		failed.ReportException();
+	}
+
+	serverSettings.ReadStream( &serverSettingsFile );
+	serverSettings.GetEntry( "ProfilesPath", &fString18, 0 );
+
+	CreateProfileList();
+
+	if( flag )
+	{
+		SelectProfile( "" );
+	}
+}
 
 // The two inlined basic_string::_Tidy calls lack the toolchain's _FROZEN test (the library
 // difference noted at 0x00708820); the rest of 0x006f6b80 lines up.
@@ -19,6 +53,21 @@ tSettings::~tSettings()
 	{
 		delete fSection;
 		fSection = 0;
+	}
+}
+
+// Reads the profile ".", then the named one into the same section.
+// FUNCTION: STARFLEETOP 0x006f6c60
+void tSettings::SelectProfile( const std::string& name )
+{
+	if( fSection )
+		delete fSection;
+	fSection = new tGFSection;
+
+	ReadProfile( "." );
+	if( !name.empty() )
+	{
+		ReadProfile( name );
 	}
 }
 
@@ -67,5 +116,5 @@ void tSettings::GetValue( const std::string& name, std::string* value )
 	bool result = fSection->GetEntry( name, value, &type );
 #line 187 "..\\Common\\Settings.cpp"
 	validate( result && type == tGFEntry::eGFEntryType_String );
-#line 74 "Settings.cpp"
+#line 120 "Settings.cpp"
 }
