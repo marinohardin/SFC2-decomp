@@ -2,9 +2,9 @@
 #define XSTRING_OUT_OF_LINE_COMPARE	// MATCH-ONLY: compare of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define SETTINGS_READ_PROFILE
+#define SETTINGS_GET_SECTION_LIST
 #include <ios>
-// MATCH-ONLY: the library's stream members that the constructor calls are declared only: the game keeps
-// one copy of each, and none may be emitted here.
+// MATCH-ONLY: the library's stream members that the constructor calls are declared, never emitted here.
 template<> void std::basic_ios< char, std::char_traits< char > >::setstate( std::ios_base::iostate _St, bool _Ex );	// 0x006f7ed0
 #include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: the istream constructor is called, never emitted here
 #include <fstream>
@@ -19,7 +19,7 @@ template<> std::filebuf* std::filebuf::open( const char* _S, std::ios_base::open
 #include "Common/Settings.h"
 #include "Common/GenericFile.h"
 #include "Common/Exceptions/Validate.h"
-
+#include "unsorted/fn_006f7fa0_sort.h"	// MATCH-ONLY: std::sort's _Sort is called, never emitted here
 // Reads the profiles' folder from the settings file and lists the profiles in it.
 // FUNCTION: STARFLEETOP 0x006f6820
 tSettings::tSettings( std::string name, bool flag )
@@ -255,5 +255,56 @@ void tSettings::GetList( const std::string& name, std::vector< long >* values, s
 		}
 
 		entry = entry->GetNextEntry();
+	}
+}
+
+// MATCH-ONLY: the insert for four-byte values that the list of floats calls, claimed at 0x0043463f
+// under this element type (unsorted/tNetControl_00434289.cpp); it is called, never emitted here.
+class fn_00534461_entry;
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
+
+// FUNCTION: STARFLEETOP 0x006f7be0
+void tSettings::GetList( const std::string& name, std::vector< float >* values, std::vector< std::string >* strings )
+{
+	tGFSection* section = fSection->FindSection( name );
+#line 271 "..\\Common\\Settings.cpp"
+	validate( section );
+#line 273 "Settings.cpp"
+
+	tGFEntry* entry = section->GetFirstEntry();
+	while( entry )
+	{
+#line 277 "..\\Common\\Settings.cpp"
+		validate( entry->GetEntryType() == tGFEntry::eGFEntryType_Float );
+#line 280 "Settings.cpp"
+
+		std::string value;
+		entry->GetEntryValue( &value, NULL );
+		float number = atof( value.c_str() );
+		( (std::vector< fn_00534461_entry* >*)values )->push_back( *(fn_00534461_entry**)&number );
+
+		if( strings )
+		{
+			strings->push_back( entry->GetName() );
+		}
+
+		entry = entry->GetNextEntry();
+	}
+}
+
+// The names of the sections directly below the named one.
+// FUNCTION: STARFLEETOP 0x006f7dc0
+void tSettings::GetSectionList( const std::string& name, std::vector<std::string>* list )
+{
+	tGFSection* section = fSection->FindSection( name );
+#line 360 "..\\Common\\Settings.cpp"
+	validate( section );
+#line 303 "Settings.cpp"
+
+	tGFSection* subSection = section->GetFirstSection();
+	while( subSection )
+	{
+		list->push_back( subSection->GetName() );
+		subSection = subSection->GetNextSection();
 	}
 }
