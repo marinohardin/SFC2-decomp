@@ -17693,7 +17693,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006119c0	function	fn_006119c0					none
 0x00611af0	function	fn_00611af0		?fn_00611af0@fn_0060f950_Object@@QAEJHHPBXKHHH@Z	claim		none
 0x00611c20	function	fn_00611c20					none
-0x00611c30	function	fn_00611c30					none
+0x00611c30	function	fn_00611c30		?fn_00611c30@fn_0060f950_Object@@QAEJPAV?$vector@Vc_004329af_entry@@V?$allocator@Vc_004329af_entry@@@std@@@std@@H@Z	claim		none
 0x00611ea0	function	fn_00611ea0					none
 0x00611eb0	function	fn_00611eb0		?fn_00611eb0@fn_0060f950_Object@@QAEJXZ	claim		none
 0x00611f90	function	fn_00611f90		?fn_00611f90@fn_0060f950_Object@@QAEJPAVfn_0060f640_str@@0H@Z	claim		none
@@ -17724,7 +17724,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00612b90	function	fn_00612b90		?fn_00612b90@fn_00612b90_Owner@@QAEHXZ	claim		none
 0x00612bb0	function	fn_00612bb0		?fn_00612bb0@fn_00612bb0_vector@@QAEXPAVfn_0060f640_str@@0@Z	claim		none
 0x00612be0	function	fn_00612be0		?fn_00612be0@fn_00612be0_vector@@QAEPAUentry@1@PAU21@00@Z	claim		none
-0x00612c20	function	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>::insert	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>				mangled
+0x00612c20	function	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>::insert	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>	?fn_00612c20@fn_00612c20_map@@QAE?AU?$pair@Viterator@?$_Tree@JU?$pair@$$CBJJ@std@@U_Kfn@?$map@JJU?$less@J@std@@V?$allocator@J@2@@2@U?$less@J@2@V?$allocator@J@2@@std@@_N@std@@ABU?$pair@$$CBJJ@3@@Z	claim		mangled
 0x00612d10	function	std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>::erase	std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>				mangled
 0x00612dc0	function	std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>::erase	std::_Tree<long,std::pair<long_const_,long>,std::map<long,long,std::less<long>,std::allocator<long>_>::_Kfn,std::less<long>,std::allocator<long>_>				mangled
 0x00612e70	function	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>::erase	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	?erase@?$_Tree@DU?$pair@$$CBDW4eMapObjectType@@@std@@U_Kfn@?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@2@U?$less@D@2@V?$allocator@W4eMapObjectType@@@2@@std@@QAE?AViterator@12@V312@@Z	mangled		mangled
@@ -18194,9 +18194,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006276a0	function	tWideCharFile::mGetChar	tWideCharFile	?mGetChar@tWideCharFile@@QAEGXZ	claim		claim
 0x00627750	function	tStrMgrCore::mLoadStringFile	tStrMgrCore	?mLoadStringFile@tStrMgrCore@@UAEEAAVtBasicFile@@_N@Z	claim		claim
 0x00627a30	function	tStrMgrCore::mLoadStringFile	tStrMgrCore	?mLoadStringFile@tStrMgrCore@@UAEEPBD_N@Z	claim		claim
-0x00627a80	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>	?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@_N@2@ABU?$pair@$$CBVtString@@H@2@@Z	add		mangled
-0x00627cb0	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>				mangled
-0x00627f00	function	std::_Construct					mangled
+0x00627a80	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>	?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@_N@2@ABU?$pair@$$CBVtString@@H@2@@Z	claim		mangled
+0x00627cb0	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>	?_Insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBVtString@@H@2@@Z	claim		mangled
+0x00627f00	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBVtString@@H@1@ABU21@@Z	claim		mangled
 0x00627f50	function	tZipInfoMgr::tZipInfoMgr	tZipInfoMgr	??0tZipInfoMgr@@QAE@XZ	claim		claim
 0x00627f60	function	tZipInfoMgr::mDone	tZipInfoMgr	?mDone@tZipInfoMgr@@QAEXXZ	claim		claim
 0x00627fa0	function	tZipInfoMgr::mInit	tZipInfoMgr	?mInit@tZipInfoMgr@@QAEEPBD@Z	claim		claim
@@ -19433,14 +19433,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00671ee0	function	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Insert	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>				mangled
 0x00672130	function	fn_00672130		?fn_00672130@fn_00672130_set@@QAEXXZ	claim		none
 0x006721f0	function	fn_006721f0		?fn_006721f0@fn_006721f0_tree@@QAEXXZ	claim		none
-0x006722c0	function	fn_006722c0		?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@_N@2@ABU?$pair@$$CBVtString@@PAVtConnector@@@2@@Z	callers		none
+0x006722c0	function	fn_006722c0		?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@_N@2@ABU?$pair@$$CBVtString@@PAVtConnector@@@2@@Z	claim		none
 0x006724f0	function	std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>	std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>	??0?$pair@Viterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@std@@_N@std@@QAE@ABViterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@1@AB_N@Z	mangled		mangled
 0x00672510	function	fn_00672510		?fn_00672510@@YAPAPADPAPAD@Z	claim		none
-0x00672530	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>				mangled
+0x00672530	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>	?_Insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBVtString@@PAVtConnector@@@2@@Z	claim		mangled
 0x00672780	function	fn_00672780		?fn_00672780@fn_00672780_tree@@QAEPAUfn_00672780_node@@ABK@Z	claim		none
 0x006727b0	function	fn_006727b0		?fn_006727b0@fn_00672780_tree@@QAEPAUfn_00672780_node@@ABK@Z	claim		none
 0x006727e0	function	std::_Construct		?_Construct@std@@YAXPAPAVtCoopThread@@ABQAV2@@Z	mangled		mangled
-0x00672800	function	std::_Construct					mangled
+0x00672800	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBVtString@@PAVtConnector@@@1@ABU21@@Z	claim		mangled
 0x00672850	function	fn_00672850		?fn_00672850@fn_00672850_type@@QAEPAXI@Z	claim		none
 0x00672870	function	fn_00672870		?fn_00672870@@YAKXZ	claim		none
 0x006728a0	function	fn_006728a0		?fn_006728a0@@YAXK@Z	claim		none
@@ -19677,7 +19677,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0067c3d0	function	std::fill		?fill@std@@YAXPAUProjectivePoint@CryptoPP@@0ABU23@@Z	claim		claim
 0x0067c410	function	std::copy_backward		?copy_backward@std@@YAPAUProjectivePoint@CryptoPP@@PAU23@00@Z	claim		claim
 0x0067c460	function	fn_0067c460		?fn_0067c460@@YAXPAUentry@fn_006791d0_vector@@0@Z	claim		none
-0x0067c4d0	function	std::_Construct					mangled
+0x0067c4d0	function	std::_Construct		?_Construct@std@@YAXPAUfn_0067c4d0_value@@ABU2@@Z	claim		mangled
 0x0067c520	function	std::_Construct		?_Construct@std@@YAXPAUProjectivePoint@CryptoPP@@ABU23@@Z	claim		claim
 0x0067c580	function	fn_0067c580		?fn_0067c580@fn_0067c580_Record@@QAEAAU1@ABU1@@Z	claim		none
 0x0067c5b0	function	fn_0067c5b0		?reserve@?$vector@UProjectivePoint@CryptoPP@@V?$allocator@UProjectivePoint@CryptoPP@@@std@@@std@@QAEXI@Z	claim		none
@@ -19801,7 +19801,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00682b30	function	fn_00682b30		??1fn_00680270_value@@QAE@XZ	claim		none
 0x00682b80	function	std::map<char,long,std::less<char>,std::allocator<long>_>::map<char,long,std::less<char>,std::allocator<long>_>	std::map<char,long,std::less<char>,std::allocator<long>_>	??0?$map@DJU?$less@D@std@@V?$allocator@J@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@J@1@@Z	mangled		mangled
 0x00682bf0	function	tInterpreter::scalar_deleting_destructor	tInterpreter	?scalar_deleting_destructor@tInterpreter@@QAEPAXE@Z	claim		claim
-0x00682c10	function	fn_00682c10					none
+0x00682c10	function	fn_00682c10		?fn_00682c10@fn_00683590_insert@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@_N@std@@ABU?$pair@$$CBVtString@@H@3@@Z	claim		none
 0x00682e40	function	fn_00682e40		?fn_00682e40@fn_00682e40_tree@@QAE?AViterator@?$_Tree@PBVtString@@U?$pair@QBVtString@@PAX@std@@U_Kfn@?$map@PBVtString@@PAXVless_ps@@V?$allocator@PAX@std@@@3@Vless_ps@@V?$allocator@PAX@3@@std@@ABQBVtString@@@Z	claim		none
 0x00682e90	function	fn_00682e90		?fn_00682e90@fn_00682e90_Tree@@QAEXPAUfn_00682e90_Node@@@Z	claim		none
 0x00682ed0	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>				mangled
@@ -22995,14 +22995,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00714190	function	fn_00714190	nSwitch::tSwitch	?fn_00714190@tSwitch@nSwitch@@QAE?AVfn_005d8703_ptr@@K@Z	claim		none
 0x007141c0	function	nSwitch::tAssignSwitchID::tAssignSwitchID	nSwitch::tAssignSwitchID	?fn_007141c0@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
 0x00714380	function	nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID	nSwitch::tAssignCentralDirectoryID	?fn_00714380@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
-0x00714500	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
-0x00714550	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00714500	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tAssignCentralDirectoryID@nSwitch@@UAE@XZ	claim		mangled
+0x00714550	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtAssignCentralDirectoryID@nSwitch@@UAEPAXI@Z	claim		mangled
 0x00714570	function	fn_00714570	nSwitch::tSwitch	?fn_00714570@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
-0x00714750	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00714750	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tGetConnectionIP@nSwitch@@UAE@XZ	claim		mangled
 0x007147a0	function	nSwitch::tGetConnectionIP::tResponse::~tResponse	nSwitch::tGetConnectionIP::tResponse	??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ	claim		claim
 0x007147f0	function	fn_007147f0	nSwitch::tSwitch	?fn_007147f0@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
 0x00714900	function	fn_00714900	nSwitch::tSwitch	?fn_00714900@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
-0x00714a40	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00714a40	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tPing@nSwitch@@UAE@XZ	claim		mangled
 0x00714a90	thunk	fn_00714a90		?fn_00714a90@tPong@nSwitch@@QAEXXZ	callers		none
 0x00714aa0	function	nSwitch::tPong::scalar_deleting_destructor	nSwitch::tPong	?scalar_deleting_destructor@tPong@nSwitch@@QAEPAXE@Z	claim		claim
 0x00714ac0	function	nSwitch::tPong::tPong	nSwitch::tPong	?fn_00714ac0@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
@@ -23211,8 +23211,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d560	function	fn_0071d560					none
 0x0071d570	function	fn_0071d570					none
 0x0071d580	function	nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader	nSwitch::tInterSwitchConnection::tInterSwitchHeader	??0tInterSwitchHeader@tInterSwitchConnection@nSwitch@@QAE@XZ	claim		claim
-0x0071d5e0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
-0x0071d600	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x0071d5e0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAEPAXI@Z	claim		mangled
+0x0071d600	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAE@XZ	claim		mangled
 0x0071d650	function	nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader	nSwitch::tInterSwitchConnection::tInterSwitchHeader	??0tInterSwitchHeader@tInterSwitchConnection@nSwitch@@QAE@ABVtAddress@2@J@Z	claim		claim
 0x0071d6b0	function	nDatabase::tDatabaseObject::StreamOut	nDatabase::tDatabaseObject	?StreamOut@fn_0071d8b0_object@@UBEXAAVtOutput@nDataStore@@@Z	claim		mangled
 0x0071d8b0	function	nDatabase::tDatabaseObject::StreamIn	nDatabase::tDatabaseObject	?StreamIn@fn_0071d8b0_object@@UAEXAAVtInput@nDataStore@@@Z	claim		mangled
@@ -23273,7 +23273,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00720d30	function	fn_00720d30	nSwitch::tSwitchDirectory	?fn_00720d30@tSwitchDirectory@nSwitch@@QAEKXZ	claim		none
 0x00720d40	function	std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>::~pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>	std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>	??1?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@QAE@XZ	mangled		mangled
 0x00720d50	function	fn_00720d50		?fn_00720d50@fn_00720d50_vector@@QAEPAV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@PAV2@ABV2@@Z	claim		none
-0x00720ee0	function	fn_00720ee0		?insert@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@JU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@Z	callers		none
+0x00720ee0	function	fn_00720ee0		?insert@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@JU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@Z	claim		none
 0x00720fd0	function	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	??0?$_Tree@DU?$pair@$$CBDW4eMapObjectType@@@std@@U_Kfn@?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@2@U?$less@D@2@V?$allocator@W4eMapObjectType@@@2@@std@@QAE@ABU?$less@D@1@_NABV?$allocator@W4eMapObjectType@@@1@@Z	mangled		mangled
 0x00721040	function	fn_00721040		?fn_00721040@fn_00721040_tree@@QAEXXZ	claim		none
 0x00721100	function	fn_00721100		?fn_00721100@fn_00721100_pair@@QAEPAV1@ABJABQAVtRefCount@@@Z	claim		none
@@ -23332,13 +23332,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00722c10	function	fn_00722c10		?fn_00722c10@fn_0072d210_type@@QAEXXZ	claim		none
 0x00722c20	function	nSwitch::tCentralObjectDirectory::fn_slot28	nSwitch::tCentralObjectDirectory	?fn_slot28@tCentralObjectDirectory@nSwitch@@UAEXABVtAddress@2@PAVfn_00727a40_owner@@@Z	claim		claim
 0x00722fe0	function	nSwitch::tUniqueNameReplaced::~tUniqueNameReplaced	nSwitch::tUniqueNameReplaced	??1tUniqueNameReplaced@nSwitch@@UAE@XZ	claim		claim
-0x00723040	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00723040	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tUniqueNameClosed@nSwitch@@UAE@XZ	claim		mangled
 0x00723090	function	nSwitch::tUniqueNameReplaced::scalar_deleting_destructor	nSwitch::tUniqueNameReplaced	?scalar_deleting_destructor@tUniqueNameReplaced@nSwitch@@QAEPAV12@E@Z	claim		claim
 0x007230b0	function	nSwitch::tPublishUniqueName::tPublishUniqueName	nSwitch::tPublishUniqueName	?fn_007230b0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		rtti
 0x00723270	function	nSwitch::tPublishUniqueName::~tPublishUniqueName	nSwitch::tPublishUniqueName	??1tPublishUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x007232d0	function	nSwitch::tPublishUniqueName::scalar_deleting_destructor	nSwitch::tPublishUniqueName	?scalar_deleting_destructor@tPublishUniqueName@nSwitch@@QAEPAV12@E@Z	claim		claim
 0x007232f0	function	fn_007232f0	nSwitch::tCentralObjectDirectory	?fn_007232f0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x00723630	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00723630	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tFindUniqueName@nSwitch@@UAE@XZ	claim		mangled
 0x00723680	function	nSwitch::tFindUniqueName::tResponse::~tResponse	nSwitch::tFindUniqueName::tResponse	??1tResponse@tFindUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x007236e0	function	nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor	nSwitch::tFindUniqueName::tResponse	?scalar_deleting_destructor@tResponse@tFindUniqueName@nSwitch@@QAEPAV123@E@Z	claim		claim
 0x00723700	function	fn_00723700	nSwitch::tCentralObjectDirectory	?fn_00723700@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
@@ -23412,7 +23412,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00726330	function	nSwitch::tGetConnectionIP::tResponse::StreamOut	nSwitch::tGetConnectionIP::tResponse	?StreamOut@tResponse@tGetConnectionIP@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00726570	function	nSwitch::tGetConnectionIP::tResponse::StreamIn	nSwitch::tGetConnectionIP::tResponse	?StreamIn@tResponse@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00726760	function	nSwitch::tGetConnectionIP::tGetConnectionIP	nSwitch::tGetConnectionIP	??0tGetConnectionIP@nSwitch@@QAE@ABVtAddress@1@JJ@Z	claim		claim
-0x007267d0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x007267d0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtGetConnectionIP@nSwitch@@UAEPAXI@Z	claim		mangled
 0x007267f0	function	nSwitch::tGetConnectionIP::tGetConnectionIP	nSwitch::tGetConnectionIP	??0tGetConnectionIP@nSwitch@@QAE@XZ	claim		claim
 0x00726840	function	nSwitch::tGetConnectionIP::StreamOut	nSwitch::tGetConnectionIP	?StreamOut@tGetConnectionIP@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00726a50	function	nSwitch::tGetConnectionIP::StreamIn	nSwitch::tGetConnectionIP	?StreamIn@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
@@ -23431,7 +23431,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00726c90	function	fn_00726c90					none
 0x00726ca0	function	fn_00726ca0	tBrowser	?vfunction43@tBrowser@@UAEXAAVtString@@@Z	claim		none
 0x00726cd0	function	fn_00726cd0					none
-0x00726ce0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00726ce0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtPing@nSwitch@@UAEPAXI@Z	claim		mangled
 0x00726d00	function	nSwitch::tPing::tPing	nSwitch::tPing	??0tPing@nSwitch@@QAE@XZ	claim		claim
 0x00726d50	function	nSwitch::tPing::StreamOut	nSwitch::tPing	?StreamOut@tPing@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00726d70	function	nSwitch::tPing::StreamIn	nSwitch::tPing	?StreamIn@tPing@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
@@ -23586,7 +23586,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072e790	function	fn_0072e790					none
 0x0072e7a0	function	fn_0072e7a0					none
 0x0072e7b0	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed	??0tUniqueNameClosed@nSwitch@@QAE@XZ	claim		claim
-0x0072e800	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x0072e800	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtUniqueNameClosed@nSwitch@@UAEPAXI@Z	claim		mangled
 0x0072e820	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed	??0tUniqueNameClosed@nSwitch@@QAE@ABVtUniqueName@1@@Z	claim		claim
 0x0072e880	function	nDatabase::tDatabaseObjectUpdate::GetUpdateID	nDatabase::tDatabaseObjectUpdate	?GetUpdateID@tDatabaseObjectUpdate@nDatabase@@QBEABVtID@2@XZ	claim		claim
 0x0072e8b0	function	fn_0072e8b0					none
@@ -23612,7 +23612,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072ea70	function	nSwitch::tUniqueNameReplaced::StreamOut	nSwitch::tUniqueNameReplaced	?StreamOut@tUniqueNameReplaced@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0072eaa0	function	nSwitch::tUniqueNameReplaced::StreamIn	nSwitch::tUniqueNameReplaced	?StreamIn@tUniqueNameReplaced@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x0072ead0	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName	??0tFindUniqueName@nSwitch@@QAE@XZ	claim		claim
-0x0072eb20	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x0072eb20	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtFindUniqueName@nSwitch@@UAEPAXI@Z	claim		mangled
 0x0072eb40	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName	??0tFindUniqueName@nSwitch@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		claim
 0x0072ebd0	function	nSwitch::tFindUniqueName::StreamOut	nSwitch::tFindUniqueName	?StreamOut@tFindUniqueName@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0072ebf0	function	nSwitch::tFindUniqueName::StreamIn	nSwitch::tFindUniqueName	?StreamIn@tFindUniqueName@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim

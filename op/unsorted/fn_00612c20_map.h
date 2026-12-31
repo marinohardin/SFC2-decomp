@@ -11,8 +11,8 @@
 typedef std::map<char, long>::_Imp fn_00612c20_decTree;
 template<> void fn_00612c20_decTree::iterator::_Dec();
 
-// HYPOTHESIS: a map with a signed 32-bit key; its value type is not known. The SDK library match
-// gives this insert, 0x007060e0 and 0x00720ee0 one name, so it keeps its address as its name.
+// HYPOTHESIS: a map with a signed 32-bit key; its value, one dword, points to an object of a
+// type that is not known, so the insert keeps its address as its name.
 class fn_00612c20_map : public std::map<long, long>::_Imp
 {
 public:

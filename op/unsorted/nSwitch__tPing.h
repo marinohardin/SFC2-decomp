@@ -6,7 +6,7 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/nSwitch__tAddress.h"
 
-// No destructor is declared: slot 0 (0x00726ce0) is a body the linker shares with other classes.
+// No destructor is declared: slot 0 (0x00726ce0) calls the implicit one (0x00714a40).
 namespace nSwitch { class tPing : public nDataStore::tStreamable
 	{
 	public:

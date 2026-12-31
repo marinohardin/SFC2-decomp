@@ -50,7 +50,7 @@ template<> void fn_00682a40_named::_Lrotate( _Nodeptr _X );	// 0x00613b70
 template<> void fn_00682a40_named::_Rrotate( _Nodeptr _X );	// 0x006d3d60
 template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
-template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
+
 struct fn_00682a40_access : public fn_00682a40_named
 {
 	void	eraseRight( void *node ) { _Erase( (_Nodeptr)node ); }
@@ -168,7 +168,7 @@ struct fn_00682c10_access : public fn_006373b0_tree
 	{
 		_Nodeptr _Z = _Buynode( _Y, _Red );
 		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-		std::_Construct( &_Value( _Z ), _V );
+		std::_Construct( (fn_0067c4d0_value*)&_Value( _Z ), (const fn_0067c4d0_value&)_V );
 		++_Size;
 		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
 		{
@@ -256,11 +256,11 @@ fn_00683590_insert::_Pairib fn_00683590_insert::fn_00682c10( const value_type& _
 	if ( !_Ans )
 		;
 	else if ( _P == begin() )
-		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+		return ( _Pairib( fn_00682ed0( _X, _Y, _V ), true ) );
 	else
 		( (fn_00684120_tree::iterator&)_P )._Dec();
 	if ( key_compare( _Key( _P._Mynode() ), _V.first ) )
-		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+		return ( _Pairib( fn_00682ed0( _X, _Y, _V ), true ) );
 	return ( _Pairib( _P, false ) );
 }
 

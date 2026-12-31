@@ -182,14 +182,14 @@ void fn_006721f0_tree::fn_006721f0()
 #include "unsorted/fn_00556ae8_tree.h"
 #include "unsorted/fn_00558136_tree.h"
 
-// HYPOTHESIS: the value node of a map keyed by tString with a four-byte mapped value, that of the
-// map of connectors. A stand-in class, as std::pair<const tString, int>'s _Construct already names
-// the copy at 0x0067c4d0.
-struct fn_00672800_value
-{
-	tString	first;
-	int		second;
-};
+
+
+
+
+
+
+
+
 
 class tConnector;
 
@@ -200,7 +200,7 @@ typedef std::map<tString, tConnector *, less_ss> fn_00671d80_map;
 // so that VC6 calls them and emits no copy of them.
 namespace std
 {
-template<> void _Construct( fn_00672800_value* _P, const fn_00672800_value& _V );	// 0x00672800
+template<> void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V );	// 0x00672800
 }
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
 template<> fn_00671d80_map::_Imp::iterator fn_00671d80_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00672530
@@ -217,7 +217,7 @@ struct fn_006722c0_access : public fn_006373b0_tree
 	{
 		_Nodeptr _Z = _Buynode( _Y, _Red );
 		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-		std::_Construct( (fn_00672800_value*)&_Value( _Z ), *(const fn_00672800_value*)&_V );
+		std::_Construct( (fn_00671d80_map::value_type*)&_Value( _Z ), *(const fn_00671d80_map::value_type*)&_V );
 		++_Size;
 		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
 		{
@@ -289,9 +289,9 @@ struct fn_006722c0_access : public fn_006373b0_tree
 // The library's insert of the connectors' map, with the first _Insert expanded.
 // MATCH-ONLY: written as a specialization, so that the members the original shares between its trees
 // are called by the names their addresses have; its own _Insert is 0x00672530.
-// HYPOTHESIS: 99.95%; every byte agrees and only the names of the _Construct at 0x00672800 and of the
-// _Insert at 0x00672530 differ. The symbol table names both as those of the map of ints, whose own
-// are 0x0067c4d0 and 0x00627cb0.
+
+
+
 // FUNCTION: STARFLEETOP 0x006722c0
 template<> fn_00671d80_map::_Imp::_Pairib fn_00671d80_map::_Imp::insert( const value_type& _V )
 {
@@ -348,14 +348,14 @@ char **fn_00672510(char **node)
 // The library's _Insert (<xtree>) of the connectors' map, which the insert above calls.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Construct is called
 // by the name it is claimed under.
-// HYPOTHESIS: 99.98%; every byte agrees and only the name of the _Construct at 0x00672800 differs. The
-// symbol table names it as that of std::pair<const tString, int>; it is claimed on a stand-in below.
+
+
 // FUNCTION: STARFLEETOP 0x00672530
 template<> fn_00671d80_map::_Imp::iterator fn_00671d80_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
 {
 	_Nodeptr _Z = _Buynode( _Y, _Red );
 	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	std::_Construct( (fn_00672800_value*)&_Value( _Z ), *(const fn_00672800_value*)&_V );
+	std::_Construct( &_Value( _Z ), _V );
 	++_Size;
 	if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
 	{
@@ -489,13 +489,13 @@ void _Construct( tCoopThread **_P, tCoopThread *const& _V )
 }
 }
 
-// The value node is declared above, with the insert that uses it.
+// The library's _Construct of the map's value.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00672800
-template<> void _Construct( fn_00672800_value* _P, const fn_00672800_value& _V )
+template<> void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V )
 {
-	new ( (void*)_P ) fn_00672800_value( _V );
+	new ( (void*)_P ) fn_00671d80_map::value_type( _V );
 }
 }
 

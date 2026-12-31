@@ -5,9 +5,9 @@
 
 #include "unsorted/nSwitch__tPing.h"
 
-// The deleting destructor of the ping, which its vftable holds; the compiler generates it.
-// HYPOTHESIS: every byte agrees; the difference is the name of the destructor it calls (0x00714a40),
-// which the symbol table still lists as a std::pair's.
+// The deleting destructor of the ping, which its vftable holds; the compiler generates it. The
+// destructor it calls is 0x00714a40.
+
 // FUNCTION: STARFLEETOP 0x00726ce0 ??_GtPing@nSwitch@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00726d00

@@ -99,9 +99,9 @@ void fn_0067c460( fn_006791d0_vector::entry* dest, fn_006791d0_vector::entry* sr
 namespace std {
 // The library's _Construct of the value of a tree keyed by tString (fn_00678ea0_tree.h).
 // FUNCTION: STARFLEETOP 0x0067c4d0
-template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V )
+template<> void _Construct( fn_0067c4d0_value* _P, const fn_0067c4d0_value& _V )
 {
-	new ( (void*)_P ) std::pair< const tString, int >( _V );
+	new ( (void*)_P ) fn_0067c4d0_value( _V );
 }
 }
 

@@ -9,20 +9,20 @@
 #include "unsorted/fn_00556ae8_tree.h"
 #include "unsorted/fn_00558136_tree.h"
 
-// HYPOTHESIS: the value node of a map keyed by tString with a four-byte mapped value, likely
-// std::pair<const tString, int>. A stand-in class, as that pair's _Construct already names the copy
-// at 0x0067c4d0.
-struct fn_00627f00_value
-{
-	tString	first;
-	int		second;
-};
+// The map is the one tStrMgrCore::mLoadStringFile fills (0x006278c9), std::map< tString, int, less_ss >
+// in the SDK libraries.
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's members that the original calls out of line, declared as specializations,
 // so that VC6 calls them and emits no copy of them.
 namespace std
 {
-template<> void _Construct( fn_00627f00_value* _P, const fn_00627f00_value& _V );	// 0x00627f00
+template<> void _Construct( fn_006373b0_tree::value_type* _P, const fn_006373b0_tree::value_type& _V );	// 0x00627f00
 }
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00627cb0
@@ -39,7 +39,7 @@ struct fn_00627a80_access : public fn_006373b0_tree
 	{
 		_Nodeptr _Z = _Buynode( _Y, _Red );
 		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-		std::_Construct( (fn_00627f00_value*)&_Value( _Z ), *(const fn_00627f00_value*)&_V );
+		std::_Construct( &_Value( _Z ), _V );
 		++_Size;
 		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
 		{
@@ -111,8 +111,8 @@ struct fn_00627a80_access : public fn_006373b0_tree
 // The library's insert of the map of ints by name, with the first _Insert expanded.
 // MATCH-ONLY: written as a specialization, so that the members the original shares between its trees
 // are called by the names their addresses have.
-// HYPOTHESIS: 99.98%; every byte agrees and only the name of the _Construct at 0x00627f00 differs. The
-// symbol table names it as that of std::pair<const tString, int>; it is claimed on a stand-in below.
+
+
 // FUNCTION: STARFLEETOP 0x00627a80
 template<> fn_006373b0_tree::_Pairib fn_006373b0_tree::insert( const value_type& _V )
 {
@@ -141,8 +141,8 @@ template<> fn_006373b0_tree::_Pairib fn_006373b0_tree::insert( const value_type&
 
 // The library's _Insert of the same map, with _Buynode and the rotations expanded.
 // MATCH-ONLY: _Buynode is written out, as the out-of-line copy (0x006373b0) is declared above.
-// HYPOTHESIS: 99.98%; every byte agrees and only the name of the _Construct at 0x00627f00 differs, as
-// in 0x00627a80 above.
+
+
 // FUNCTION: STARFLEETOP 0x00627cb0
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
 {
@@ -151,7 +151,7 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _N
 	_Color( _Z ) = _Red;
 	_Isnil( _Z ) = false;
 	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	std::_Construct( (fn_00627f00_value*)&_Value( _Z ), *(const fn_00627f00_value*)&_V );
+	std::_Construct( &_Value( _Z ), _V );
 	++_Size;
 	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
 	{
@@ -222,9 +222,9 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _N
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00627f00
-template<> void _Construct( fn_00627f00_value* _P, const fn_00627f00_value& _V )
+template<> void _Construct( fn_006373b0_tree::value_type* _P, const fn_006373b0_tree::value_type& _V )
 {
-	new ( (void*)_P ) fn_00627f00_value( _V );
+	new ( (void*)_P ) fn_006373b0_tree::value_type( _V );
 }
 }
 

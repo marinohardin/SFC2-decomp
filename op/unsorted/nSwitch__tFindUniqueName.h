@@ -10,8 +10,8 @@
 #include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/nSwitch__tAddress.h"
 
-// The constructor is 0x0072ead0. The vtable's deleting destructor is a folded one, so nothing
-// shows whether the class declares a destructor.
+// The constructor is 0x0072ead0. The vtable's deleting destructor is 0x0072eb20, which calls
+// the implicit destructor (0x00723630).
 namespace nSwitch { class tFindUniqueName : public tRequestWithResponse
 	{
 	public:

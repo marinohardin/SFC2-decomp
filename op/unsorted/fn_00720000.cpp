@@ -188,9 +188,9 @@ public:
 };
 
 // Hands the address of a connection to the thread that asked for it.
-// HYPOTHESIS: every byte agrees; the differences are the names of the insert (0x00720ee0) and of the
-// smart pointer's destructor (0x005d8703), which the symbol table also gives to 0x007060e0 and
-// 0x00729470, the bodies their exact callers mean by them.
+
+
+
 // FUNCTION: STARFLEETOP 0x00720b30
 void nSwitch::tSwitchDirectory::fn_00720b30( long switchID, const std::string& address )
 {
