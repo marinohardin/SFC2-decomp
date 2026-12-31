@@ -6,6 +6,7 @@
 #include "Common/MemberCallback.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"
+#include "unsorted/fn_004bd431_Object.h"
 
 // The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.
 template< typename tnMemberClass, typename tnResult >
@@ -21,10 +22,9 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 
 
-
-
-
-
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005974e1 _$E22
+fn_004bd431_Object g_005974e1_object;
 
 // FUNCTION: STARFLEETOP 0x005974ed
 nAsyncCharacterProcedures::tLogOnCharacter::tLogOnCharacter( void* relay, void* ctlr ) :
