@@ -4,6 +4,18 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tZipInfoMgr.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040f0ec
+void fn_0040f0ec()
+{
+    atexit(fn_004bd431);
+}
 
 // FUNCTION: STARFLEETOP 0x0040f118
 // FUNCTION: STARFLEETOP 0x0040f10c
