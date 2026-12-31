@@ -13,7 +13,7 @@
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tLanguageTag.h"
-
+#include "unsorted/WONAPI__SocketThreadEx.h"
 // HYPOTHESIS: a scoped critical-section lock that counts how often it holds the section, as
 // 0x006e3000 has it.
 class fn_006d2360_lock
@@ -233,6 +233,12 @@ public:
 	unsigned int field_4;
 	int field_8;
 };
+
+// FUNCTION: STARFLEETOP 0x006d2a20
+template<> fn_006d1e50_array< unsigned int >::~fn_006d1e50_array()
+{
+	delete[] m_data;
+}
 
 // FUNCTION: STARFLEETOP 0x006d2a30
 void fn_006d2a30_object::fn_006d2a30( int capacity )

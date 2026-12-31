@@ -26,10 +26,10 @@
 #include "unsorted/fn_006dbd80_Value.h"
 #include "unsorted/fn_006e0530_lock.h"
 #include "unsorted/fn_006dc5c0_tree.h"	// above every function, or VC6 expands begin()
-
-
-
-
+#define WONAPI_TRACKER_SLOT_DECLARED
+#define WONAPI_SOCKETOP_DTOR_DECLARED	// as below: this header includes WONAPI__SocketOp.h first
+#define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 // HYPOTHESIS: the tree's value as a pair of a key and a counted pointer.
 struct fn_006de0c0_ref
@@ -466,6 +466,13 @@ void fn_006de3a0_owner::fn_006de710( const fn_006cf290_object& address )
 		return;
 	m_38.erase( where->second );
 	where->second = ( (fn_006de710_list&)m_38 ).append( where->first );
+}
+
+// HYPOTHESIS: a slot of this class's vftable that refuses; the parameters' types are not known.
+// FUNCTION: STARFLEETOP 0x006de8e0
+bool WONAPI::AsyncOpWithTracker::fn_006de8e0( long a1, long a2 )
+{
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x006de910

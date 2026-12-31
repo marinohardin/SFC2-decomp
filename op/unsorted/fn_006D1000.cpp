@@ -455,3 +455,15 @@ WONAPI::Thread::Thread()
 void tAsset::vfunction3( const c_00678500& x )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x006d1e50
+template<> fn_006d1e50_array< unsigned int >::fn_006d1e50_array()
+	: m_data( 0 ), m_count( 0 ), m_capacity( 0 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x006d1e60
+fn_006d1e60_array::~fn_006d1e60_array()
+{
+	delete[] m_data;
+}
