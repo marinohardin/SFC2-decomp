@@ -4,6 +4,7 @@
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
 #include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
+#include "unsorted/fn_0074db3a_stream.h"	// MATCH-ONLY: put and flush are called, never emitted here
 #include <windows.h>
 #undef GetCurrentTime	// windows.h defines it as GetTickCount(); tDateAndTime has a member of that name
 #include "Common/BaseTypes.h"
@@ -39,7 +40,6 @@ template<> std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf(FILE
 template<> std::filebuf::~filebuf();
 template<> std::filebuf* std::filebuf::open(const char* _S, std::ios_base::openmode _M);
 template<> std::basic_istream<char, std::char_traits<char> >::basic_istream(std::streambuf* _S, bool _Isstd);
-template<> std::basic_ostream<char, std::char_traits<char> >::basic_ostream(std::streambuf* _S, bool _Isstd, bool _Doinit);
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);	// the library's operator>>, by its claimed name
 
 namespace nDatabase
@@ -494,5 +494,33 @@ void tFileDatabaseMgr::WriteDatabaseInfo(const tDatabaseInfo& info, const std::s
     fn_0070a480_budget((const int*)this);
 }
 #line 497
+
+// MATCH-ONLY: the library's string inserter, as the out-of-line copy (0x00404e8a) has it. A second one
+// beside that of fn_00709d90_stream.h, because this function expands the string's operator[].
+inline std::ostream& fn_0070a720_insert(std::ostream& stream, const std::string& text)
+{
+    for (size_t i = 0; i < text.size(); ++i)
+    {
+        if (stream.rdbuf()->sputc(text[i]) == EOF)
+            break;
+    }
+    return stream;
+}
+
+// Writes the version file of a save directory: one line, the string that the constructor was given.
+// FUNCTION: STARFLEETOP 0x0070a720
+void tFileDatabaseMgr::WriteVersionInfo(const std::string& path)
+{
+    std::string filename = path + "\\" + kDatabaseVersionFileName;
+
+    std::ofstream dbVersionFile(filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    // MATCH-ONLY: the original's assertion carries line 466 of this unit; its text gives the stream's name.
+#line 466
+    validate(!dbVersionFile.fail());
+#line 521
+
+    std::string version = fField04;
+    std::endl(fn_0070a720_insert(dbVersionFile, version));
+}
 
 } // namespace nDatabase

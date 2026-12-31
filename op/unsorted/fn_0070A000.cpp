@@ -89,6 +89,29 @@ fn_0070aa40_member fn_emit_0070aa40()
 	return &std::ios::clear;
 }
 
+// MATCH-ONLY: the library's copy of these elements, written out as above.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0070aa60
+template<>
+inline nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::tDatabaseInfo* _F,
+	nDatabase::tFileDatabaseMgr::tDatabaseInfo* _L, nDatabase::tFileDatabaseMgr::tDatabaseInfo* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		*_X = *_F;
+	return ( _X );
+}
+}
+
+// MATCH-ONLY: never called; makes this unit emit the function above.
+#pragma inline_depth( 0 )
+nDatabase::tFileDatabaseMgr::tDatabaseInfo* fn_emit_0070aa60( nDatabase::tFileDatabaseMgr::tDatabaseInfo* first,
+	nDatabase::tFileDatabaseMgr::tDatabaseInfo* last, nDatabase::tFileDatabaseMgr::tDatabaseInfo* destination )
+{
+	return std::copy( first, last, destination );
+}
+#pragma inline_depth()
+
 // MATCH-ONLY: the library's subscript of a constant string, written out as above.
 // FUNCTION: STARFLEETOP 0x0070aba0
 template<>
