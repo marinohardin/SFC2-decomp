@@ -107,7 +107,15 @@ namespace WONAPI { class fn_006e16c0_object
 namespace WONAPI { class fn_006dc760_object
 	{
 	public:
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: the body of 0x006dc760, expanded in 0x006cf0e0
+		fn_006dc760_object( fn_0046de63_Object* value ) :
+			m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
+		{
+		}
+		fn_0046de63_Object* get() const { return m_value; }
+#else
 		fn_006dc760_object( fn_0046de63_Object* value );	// 0x006dc760
+#endif
 		~fn_006dc760_object()
 		{
 #ifdef WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: the body of 0x0046de63, expanded in 0x006cf1c0

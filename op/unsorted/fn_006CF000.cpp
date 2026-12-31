@@ -91,6 +91,13 @@ template<> __declspec(selectany) const std::string::size_type std::string::npos 
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/WONAPI__RecvCRMsgOp.h"
 
+// A new receive operation on the same socket.
+// FUNCTION: STARFLEETOP 0x006cf0e0
+WONAPI::RecvCRMsgOp* WONAPI::RecvCRMsgOp::fn_006cf0e0()
+{
+	return new RecvCRMsgOp( field_4c.get() );
+}
+
 // MATCH-ONLY: the class's vftable, and with it its two implicit destructors, comes out of this unit.
 void fn_emit_006cf1a0( long socket )
 {
@@ -342,8 +349,6 @@ WONAPI::AsyncSocket* WONAPI::QueueSocket::fn_006cf8b0()
 
 // FUNCTION: STARFLEETOP 0x006cf910 ??_GQueueSocket@WONAPI@@UAEPAXI@Z
 
-// HYPOTHESIS: not exact: the members are probably the class's own, not bases; as bases their
-// destructors test the pointer to the socket, which the original does not.
 // FUNCTION: STARFLEETOP 0x006cf930 ??1QueueSocket@WONAPI@@UAE@XZ
 
 // HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
