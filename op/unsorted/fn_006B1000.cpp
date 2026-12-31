@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: fPixFmt's atexit destructor calls it
 #include <math.h>
 #include "unsorted/tSWView3D.h"
 #include "unsorted/tClut.h"
@@ -367,6 +368,21 @@ bool tSWView3D::vfunction99(int mode)
 	}
 	return true;
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c7c5b0, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006b1bd0
+tMatrix g_00c7c5b0;
+
+// MATCH-ONLY: the manifest tool reads a global's definition only without a parenthesis.
+#define CLUT_PIX_FMT_ID ( (tGLPixFmt::ePixFmtID)2 )
+
+// HYPOTHESIS: the original registers the atexit destructor (0x006b1c10) inside the initializer; VC6
+// emits the registration as a function of its own here.
+// FUNCTION: STARFLEETOP 0x006b1bf0
+tGLPixFmt tClut::fPixFmt = CLUT_PIX_FMT_ID;
 
 // FUNCTION: STARFLEETOP 0x006b1c30
 tClut *tClut::mNew( const tGLRgbQuad *param_1 )

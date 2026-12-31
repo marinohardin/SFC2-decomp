@@ -46,6 +46,11 @@ unsigned char tView3DExt::vfunction81(int count, void **faces, bool param_3)
 	return result;
 }
 
+// HYPOTHESIS: a global tMatrix at 0x00c7c380, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006ac760
+tMatrix g_00c7c380;
+
 // FUNCTION: STARFLEETOP 0x006ac780
 void tView3DExt::tPrimitive::mInit()
 {
