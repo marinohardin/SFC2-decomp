@@ -2,12 +2,13 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate__tGetAllLoggedOnAICharactersForUpdateResponse.h"
 
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00552c22
+void fn_00552c22() { atexit( fn_004bd431 ); }
 
 
 
