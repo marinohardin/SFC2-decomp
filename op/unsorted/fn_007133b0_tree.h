@@ -25,6 +25,11 @@ template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatab
 template<> fn_007133b0_tree::_Nodeptr fn_007133b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );
 template<> void fn_007133b0_tree::iterator::_Dec();
 template<> fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00706fe0
+template<> fn_007133b0_tree::_Pairib fn_007133b0_tree::insert( const value_type& _V );	// 0x007068d0
+namespace std
+{
+template<> void _Construct( pair<const nDatabase::tID, nDatabase::tDatabaseObject*>* _P, const pair<const nDatabase::tID, nDatabase::tDatabaseObject*>& _V );	// 0x00707310
+}
 template<> std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Pairib std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::insert( const value_type& _X );	// 0x007062f0
 
 // The database's index of objects by allocator, by the SDK library's names for 0x007061d0,

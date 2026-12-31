@@ -399,12 +399,42 @@ template<> void fn_007061d0_tree::_Erase( _Nodeptr _X )
 }
 
 
+// The library's tree insert, for the map from IDs to database objects.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, because the
+// map's insert (0x007062f0) expands it.
+// FUNCTION: STARFLEETOP 0x007068d0
+template<> inline fn_007133b0_tree::_Pairib fn_007133b0_tree::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	else
+		--_P;
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
 
-
-
-
-
-
+// MATCH-ONLY: makes VC6 emit the insert above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_007068d0( fn_007133b0_tree& tree, const fn_007133b0_tree::value_type& value )
+{
+	tree.insert( value );
+}
+#pragma inline_depth()
 
 // The library's single-element tree erase, for the map from IDs to database objects: the node's value is
 // an ID and four bytes (its colour is at +0x20), and the step it calls is that map's (0x007133b0).
@@ -590,4 +620,91 @@ void fn_00706fa0_Tree::fn_00706fa0(fn_00706fa0_Node* node)
         node->value.~pair();
         operator delete(node);
     }
+}
+
+// MATCH-ONLY: the rotations that the original shares between its trees (0x00613b70, 0x006d3d60), by the
+// names their addresses have; they are protected, hence the class.
+typedef std::map<char, long>::_Imp fn_00613b70_tree;
+class fn_00706fe0_shared : public fn_00613b70_tree
+{
+public:
+	typedef _Nodeptr	nodeptr;
+	using fn_00613b70_tree::_Lrotate;
+	using fn_00613b70_tree::_Rrotate;
+};
+
+// The library's node insertion for the map from IDs to database objects.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, because the
+// tree's insert (0x007068d0) expands it once.
+// FUNCTION: STARFLEETOP 0x00706fe0
+template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	std::_Construct( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					( (fn_00706fe0_shared *)this )->_Lrotate( (fn_00706fe0_shared::nodeptr)_X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				( (fn_00706fe0_shared *)this )->_Rrotate( (fn_00706fe0_shared::nodeptr)_Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					( (fn_00706fe0_shared *)this )->_Rrotate( (fn_00706fe0_shared::nodeptr)_X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				( (fn_00706fe0_shared *)this )->_Lrotate( (fn_00706fe0_shared::nodeptr)_Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
 }
