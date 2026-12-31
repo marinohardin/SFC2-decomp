@@ -14,6 +14,12 @@ void nStoredProcedureArguments::tStoreBattleResultRequest::StreamOut( nDataStore
 	output << field_10;
 }
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0055ff61 _$E29
+fn_004bd431_Object g_0055ff61_object;
+
 // FUNCTION: STARFLEETOP 0x0055ff6d
 nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest()
 {
