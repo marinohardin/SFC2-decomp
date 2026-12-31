@@ -34,6 +34,18 @@ template<> inline std::vector< fn_0054340c_owner >::vector( const std::vector< f
 	( (fn_0054fb4d_vector*)this )->fn_0054fb4d_vector::vector( (const fn_0054fb4d_vector&)_X );
 }
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// nothing names the object or its class.
+// FUNCTION: STARFLEETOP 0x0054f7d1
+void fn_0054f7d1()
+{
+	atexit( fn_004bd431 );
+}
+
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x0054f7dd
