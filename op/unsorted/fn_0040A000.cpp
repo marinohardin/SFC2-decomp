@@ -22,6 +22,7 @@ extern char* g_0083d370[];
 extern char* g_0083d3c4[];
 extern char* g_0083e2ec[];
 extern char* g_00841ddc[];
+extern char* g_00842038[];
 
 // HYPOTHESIS: the owner is unknown; it holds an array of strings at +0x66c.
 class fn_0040a941_owner
@@ -186,11 +187,40 @@ bool fn_00406c05_Source::fn_0040a84b(int target, const char* s, int value, int u
 	return true;
 }
 
+// Writes the number, weapon and arc held on the parsing object to that weapon's entry; weapons
+// are counted from 1.
+// FUNCTION: STARFLEETOP 0x0040a870
+bool fn_00406c05_Source::fn_0040a870(int target, const char* s)
+{
+	m_28 = fn_00408320((char *)s, g_00842038, 48, -1);
+	((tShipSpecs *)target)->m_3c8[m_20 - 1].m00 = m_1c;
+	((tShipSpecs *)target)->m_3c8[m_20 - 1].m04 = m_24;
+	((tShipSpecs *)target)->m_3c8[m_20 - 1].m08 = m_28;
+	return true;
+}
+
+// HYPOTHESIS: the last argument is not used.
+// FUNCTION: STARFLEETOP 0x0040a8c1
+bool fn_00406c05_Source::fn_0040a8c1(int target, const char* s, int bay, int unused)
+{
+	((tShipSpecs *)target)->m_5a4[bay] = fn_00408365(s, 0);
+	return true;
+}
+
 // HYPOTHESIS: the last argument is not used; 0x00406add is given this function's address.
 // FUNCTION: STARFLEETOP 0x0040a8e0
 bool __stdcall fn_0040a8e0(fn_0040a941_owner *owner, const char *name, short index, int unused)
 {
 	owner->fn_0040a941(index, name);
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0040a921
+bool fn_00406c05_Source::fn_0040a921(int target, const char* s)
+{
+	int value = fn_00408365(s, 0);
+	((tShipSpecs *)target)->m_5d0 = value;
+	((tShipSpecs *)target)->m_5d4 = value;
 	return true;
 }
 

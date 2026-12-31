@@ -70,6 +70,47 @@ void fn_0090db88_owner::fn_00469979(int param_1)
 	}
 }
 
+#include "unsorted/fn_00469c0a_owner.h"
+
+// HYPOTHESIS: the constructor of the message queue; only its 32 messages are constructed, by
+// their inline constructor.
+// FUNCTION: STARFLEETOP 0x00469a13
+fn_00469c0a_owner::fn_00469c0a_owner()
+	: m_queue()
+{
+}
+
+// HYPOTHESIS: the class is not known; only what its constructor sets is declared.
+class fn_00469a44_object
+{
+public:
+	fn_00469a44_object();
+
+	int m_00;
+	int m_04;
+	int m_08;
+	int m_0c;
+	int m_10;
+	char m_14;
+	int m_18;
+	char m_1c;
+	int m_20;
+};
+
+// FUNCTION: STARFLEETOP 0x00469a44
+fn_00469a44_object::fn_00469a44_object()
+{
+	m_00 = 0;
+	m_04 = 0;
+	m_08 = 0;
+	m_0c = 0;
+	m_10 = 0;
+	m_14 = 0;
+	m_18 = -1;
+	m_1c = 0;
+	m_20 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00469a84
 // FUNCTION: STARFLEETOP 0x00469a78
 // FUNCTION: STARFLEETOP 0x00469a6e
