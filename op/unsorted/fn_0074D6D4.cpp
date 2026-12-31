@@ -11,6 +11,8 @@
 #include <stdio.h>
 
 // The library's members, defined here and in unsorted/fn_0074E000.cpp.
+template<> std::wstreambuf::int_type std::wstreambuf::overflow( int_type );
+template<> std::wstreambuf::int_type std::wstreambuf::underflow();
 template<> std::wfilebuf::~wfilebuf();
 template<> std::wfilebuf* std::wfilebuf::close();
 template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
@@ -18,6 +20,10 @@ template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl 
 extern std::wfilebuf g_00c80650;
 extern std::wfilebuf g_00c805f8;
 extern std::wfilebuf g_00c806e0;
+
+// FUNCTION: STARFLEETOP 0x0074d7f6 ??_D?$basic_istream@GU?$char_traits@G@std@@@std@@QAEXXZ
+
+// FUNCTION: STARFLEETOP 0x0074d83a ??_D?$basic_ostream@GU?$char_traits@G@std@@@std@@QAEXXZ
 
 // FUNCTION: STARFLEETOP 0x0074d8ad
 std::_Winit::_Winit()
@@ -122,6 +128,18 @@ std::wistream::wistream( std::_Uninitialized )
 void fn_emit_0074dbf7( void* storage, std::_Uninitialized selector )
 {
 	new ( storage ) std::wistream( selector );
+}
+
+// FUNCTION: STARFLEETOP 0x0074dcc4
+template<> std::wstreambuf::int_type std::wstreambuf::overflow( int_type )
+{
+	return traits_type::eof();
+}
+
+// FUNCTION: STARFLEETOP 0x0074dccb
+template<> std::wstreambuf::int_type std::wstreambuf::underflow()
+{
+	return traits_type::eof();
 }
 
 // FUNCTION: STARFLEETOP 0x0074de53

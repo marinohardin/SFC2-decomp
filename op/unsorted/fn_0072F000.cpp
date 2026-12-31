@@ -31,10 +31,29 @@ static inline int poolTakeToken(void **word)
 // HYPOTHESIS: the low two bits of the returned value are flags.
 unsigned long __stdcall fn_00731300(void *memory);
 
+extern char *g_00c7fe34;
+unsigned long __stdcall fn_0072f1c0(char *pool);
+
+// FUNCTION: STARFLEETOP 0x0072f0f0
+int fn_0072f0f0()
+{
+	if (g_00c7fe34)
+		fn_0072f1c0(g_00c7fe34);
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0072f110
 unsigned long fn_0072f110(void *memory)
 {
 	return fn_00731300(memory) & ~3UL;
+}
+
+void fn_0072f120();
+
+// FUNCTION: STARFLEETOP 0x0072f140
+void fn_0072f140()
+{
+	fn_0072f120();
 }
 
 extern unsigned long g_0088e2b8;
@@ -715,6 +734,12 @@ char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size
 }
 
 void __fastcall fn_0072fe80(char *, unsigned short, unsigned long);
+
+// FUNCTION: STARFLEETOP 0x0072fe30
+void __fastcall fn_0072fe30(unsigned long address, int *result)
+{
+	*result = fn_0072fb10((char *)(address & 0xffff0000) + 0x10, 0);
+}
 
 // FUNCTION: STARFLEETOP 0x0072fe50
 unsigned short __fastcall fn_0072fe50(char *pool, char *page, unsigned long size)
