@@ -150,7 +150,146 @@ const char* type_info::name() const
 	return (const char*)_m_data;
 }
 
-void fn_0073a18d();
+// The compiler's runtime library, floating-point mathematics. Its shared helpers are in
+// unsorted/fn_0073E000.cpp and unsorted/fn_00740000.cpp.
+extern "C" void _checkTOS_withFB();
+extern "C" void _fload_withFB();		// 0x0073e0b5
+extern "C" void _convertTOStoQNaN();
+extern "C" void _fast_exit();
+extern "C" void _math_exit();			// 0x0073e11b
+extern "C" void _startOneArgErrorHandling();	// 0x0073e217
+extern "C" int __fastflag;			// 0x00c7fea4, not 0: skip the checks of results
+extern "C" unsigned short _DEFAULT_CW_in_mem;	// 0x007bbec8, the usual x87 settings
+extern "C" char _pi_by_2_to_61[10];		// 0x007bbeca, a large multiple of pi, 10-byte float
+extern "C" char _indefinite[10];		// 0x0088f170, "not a number", 10-byte float
+extern "C" char _minfinity[10];			// 0x0088f51a, minus infinity, 10-byte float
+extern "C" double __cdecl log10(double x);
+extern char g_0088ebb0[];			// "log10"
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the logarithm to base 10 of a number the caller already holds in a
+//   floating-point register: x.
+// In: st(0), the top of the x87 floating-point stack, is x. Not the normal convention:
+//   nothing is on the machine stack.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx, the flags, and the x87 stack slot of x.
+// Uses: x86, x87.
+// Replace with: nothing. Only the compiler calls it, for log10() under some optimisation
+//   settings, and nothing in this game does. A port's compiler has its own.
+// Layout: calls 9 bytes into log10, past its first two instructions.
+// Evidence: the compiler library's own symbol, __CIlog10: the code of log10.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a170
+void __cdecl _CIlog10()
+{
+	__asm
+	{
+		// Copy x to the stack as an 8-byte double, where the shared body looks for it.
+		sub esp, 8
+		fst qword ptr [esp]
+		// Is x an infinity or not a number? The answer is left in eax and the flags.
+		call _checkTOS_withFB
+		// Enter log10 after its own two instructions, which load x: here it is loaded.
+		call log10 + 9
+		add esp, 8
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the logarithm to base 10 of x.
+// In: x, a double, on the stack (the normal C convention).
+// Out: st(0) is the result, as C returns a double.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86, x87.
+// Replace with: log10 from the standard C library (<math.h>).
+// Evidence: the compiler library's own symbol, _log10: the code of log10.obj in LIBCMT.LIB is
+//   the code here.
+// Unclaimed (STARFLEETOP 0x0073a184): the function list cuts this function in pieces
+// (0x0073a184 and 0x0073a18d), so the harness cannot compare it whole. The bytes are the
+// original's 184.
+extern "C" __declspec(naked)
+double __cdecl log10(double x)
+{
+	__asm
+	{
+		// Load x. The flags say whether it is an infinity or not a number.
+		lea edx, [esp + 4]
+		call _fload_withFB
+		// Keep the floating-point settings on the stack.
+		push edx
+		fstcw word ptr [esp]
+		je special
+		// eax = the upper half of x: sign, exponent and the first bits of the fraction.
+		mov eax, dword ptr [esp + 0xc]
+		// If the floating-point settings are not the usual ones, load the usual ones (round to
+		// nearest, no traps) for this function. The old ones stay on the stack.
+		cmp word ptr [esp], 0x27f
+		je masked
+		fldcw word ptr [_DEFAULT_CW_in_mem]
+	masked:
+		// Zero (or nearly so) and negative numbers go their own way.
+		test eax, 0x7ff00000
+		je tiny
+		test eax, 0x80000000
+		jne invalid
+	compute:
+		// log10(2) * log2(x).
+		fldlg2
+		fxch st(1)
+		fyl2x
+	leaving:
+		// Done. If the program asked for fast mathematics, leave without checking the result;
+		// otherwise go through the check for lost precision (edx is the number of this
+		// function, ecx its name, for an error report).
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		lea ecx, [g_0088ebb0]
+		mov edx, 0x1b
+		jmp _math_exit
+	special:
+		// x is an infinity or not a number: which of the two?
+		test eax, 0xfffff
+		jne notANumber
+		cmp dword ptr [esp + 8], 0
+		jne notANumber
+		// The logarithm of plus infinity is itself.
+		and eax, 0x80000000
+		je leaving
+	invalid:
+		// Negative: no logarithm. The result is "not a number", error 1.
+		fstp st(0)
+		fld tbyte ptr [_indefinite]
+		mov eax, 1
+		jmp failed
+	notANumber:
+		// Not a number: the result is x again, and eax says which kind.
+		call _convertTOStoQNaN
+		jmp failed
+	tiny:
+		// The exponent is zero. If x is only nearly zero, the ordinary way still works.
+		test eax, 0xfffff
+		jne compute
+		cmp dword ptr [esp + 8], 0
+		jne compute
+		// The logarithm of zero is minus infinity, error 2.
+		fstp st(0)
+		fld tbyte ptr [_minfinity]
+		mov eax, 2
+	failed:
+		// Report the error in eax (1 = argument outside the domain) unless fast mathematics is
+		// on.
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		lea ecx, [g_0088ebb0]
+		mov edx, 0x1b
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 
 
 // FUNCTION: STARFLEETOP 0x0073a261

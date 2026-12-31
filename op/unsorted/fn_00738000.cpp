@@ -13,6 +13,138 @@ int fn_0073e253(FILE* stream);
 void fn_0073e2e0(int temporary, FILE* stream);
 int fn_0073d60c(FILE* stream, const char* format, va_list args);
 
+// The compiler's runtime library, floating-point mathematics. Its shared helpers are in
+// unsorted/fn_0073E000.cpp and unsorted/fn_00740000.cpp.
+extern "C" void _checkTOS_withFB();
+extern "C" void _fload_withFB();		// 0x0073e0b5
+extern "C" void _convertTOStoQNaN();
+extern "C" void _fast_exit();
+extern "C" void _math_exit();			// 0x0073e11b
+extern "C" void _startOneArgErrorHandling();	// 0x0073e217
+extern "C" int __fastflag;			// 0x00c7fea4, not 0: skip the checks of results
+extern "C" void _load_CW();
+extern "C" unsigned short _DEFAULT_CW_in_mem;	// 0x007bbec8, the usual x87 settings
+extern "C" char _pi_by_2_to_61[10];		// 0x007bbeca, a large multiple of pi, 10-byte float
+extern "C" char _indefinite[10];		// 0x0088f170, "not a number", 10-byte float
+extern "C" double __cdecl sqrt(double x);
+extern char g_0088eb40[];			// "sqrt"
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the square root of a number the caller already holds in a floating-point
+//   register: x.
+// In: st(0), the top of the x87 floating-point stack, is x. Not the normal convention:
+//   nothing is on the machine stack.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx, the flags, and the x87 stack slot of x.
+// Uses: x86, x87.
+// Replace with: nothing. Only the compiler calls it, for sqrt() under some optimisation
+//   settings, and nothing in this game does. A port's compiler has its own.
+// Layout: calls 9 bytes into sqrt, past its first two instructions.
+// Evidence: the compiler library's own symbol, __CIsqrt: the code of sqrt.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00738070
+void __cdecl _CIsqrt()
+{
+	__asm
+	{
+		// Copy x to the stack as an 8-byte double, where the shared body looks for it.
+		sub esp, 8
+		fst qword ptr [esp]
+		// Is x an infinity or not a number? The answer is left in eax and the flags.
+		call _checkTOS_withFB
+		// Enter sqrt after its own two instructions, which load x: here it is loaded.
+		call sqrt + 9
+		add esp, 8
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the square root of x.
+// In: x, a double, on the stack (the normal C convention).
+// Out: st(0) is the result, as C returns a double.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86, x87.
+// Replace with: sqrt from the standard C library (<math.h>).
+// Evidence: the compiler library's own symbol, _sqrt: the code of sqrt.obj in LIBCMT.LIB is
+//   the code here.
+// Unclaimed (STARFLEETOP 0x00738084): the function list cuts this function in pieces
+// (0x00738084 and 0x0073808d), so the harness cannot compare it whole. The bytes are the
+// original's 166.
+extern "C" __declspec(naked)
+double __cdecl sqrt(double x)
+{
+	__asm
+	{
+		// Load x. The flags say whether it is an infinity or not a number.
+		lea edx, [esp + 4]
+		call _fload_withFB
+		// Keep the floating-point settings on the stack.
+		push edx
+		fstcw word ptr [esp]
+		// eax = the upper half of x: sign, exponent and the first bits of the fraction.
+		mov eax, dword ptr [esp + 0xc]
+		je special
+		// If the floating-point settings are not the usual ones, load the usual ones (round to
+		// nearest, no traps) for this function. The old ones stay on the stack.
+		cmp word ptr [esp], 0x27f
+		je masked
+		call _load_CW
+	masked:
+		// Negative numbers have no root.
+		test eax, 0x80000000
+		jne negative
+		fsqrt
+	leaving:
+		// Done. If the program asked for fast mathematics, leave without checking the result;
+		// otherwise go through the check for lost precision (edx is the number of this
+		// function, ecx its name, for an error report).
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		mov edx, 5
+		lea ecx, [g_0088eb40]
+		jmp _math_exit
+	negative:
+		// The sign is set: only minus zero is allowed, and it is its own root.
+		test eax, 0x7ff00000
+		jne invalid
+		test eax, 0xfffff
+		jne invalid
+		cmp dword ptr [esp + 8], 0
+		jne invalid
+		jmp leaving
+	notANumber:
+		// Not a number: the result is x again, and eax says which kind.
+		call _convertTOStoQNaN
+		jmp failed
+	special:
+		// x is an infinity or not a number: which of the two?
+		test eax, 0xfffff
+		jne notANumber
+		cmp dword ptr [esp + 8], 0
+		jne notANumber
+		// The root of plus infinity is itself.
+		and eax, 0x80000000
+		je leaving
+	invalid:
+		// No root: the result is "not a number", error 1.
+		fstp st(0)
+		fld tbyte ptr [_indefinite]
+		mov eax, 1
+	failed:
+		// Report the error in eax (1 = argument outside the domain) unless fast mathematics is
+		// on.
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		mov edx, 5
+		lea ecx, [g_0088eb40]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0073812a
 extern "C" int __cdecl fprintf(FILE* stream, const char* format, ...)
 {
@@ -46,6 +178,125 @@ FILE* fn_00738166(const char* path, const char* mode, int sharing)
 extern "C" FILE* __cdecl fopen(const char* path, const char* mode)
 {
 	return fn_00738166(path, mode, 0x40);
+}
+
+extern "C" double __cdecl cos(double x);
+extern char g_0088eb50[];			// "cos"
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the cosine of a number the caller already holds in a floating-point
+//   register: x in radians.
+// In: st(0), the top of the x87 floating-point stack, is x. Not the normal convention:
+//   nothing is on the machine stack.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx, the flags, and the x87 stack slot of x.
+// Uses: x86, x87.
+// Replace with: nothing. Only the compiler calls it, for cos() under some optimisation
+//   settings, and nothing in this game does. A port's compiler has its own.
+// Layout: calls 9 bytes into cos, past its first two instructions.
+// Evidence: the compiler library's own symbol, __CIcos: the code of cos.obj in LIBCMT.LIB is
+//   the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007381b0
+void __cdecl _CIcos()
+{
+	__asm
+	{
+		// Copy x to the stack as an 8-byte double, where the shared body looks for it.
+		sub esp, 8
+		fst qword ptr [esp]
+		// Is x an infinity or not a number? The answer is left in eax and the flags.
+		call _checkTOS_withFB
+		// Enter cos after its own two instructions, which load x: here it is loaded.
+		call cos + 9
+		add esp, 8
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the cosine of x, x in radians.
+// In: x, a double, on the stack (the normal C convention).
+// Out: st(0) is the result, as C returns a double.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86, x87.
+// Replace with: cos from the standard C library (<math.h>).
+// Evidence: the compiler library's own symbol, _cos: the code of cos.obj in LIBCMT.LIB is the
+//   code here.
+// Unclaimed (STARFLEETOP 0x007381c4): the function list cuts this function in pieces
+// (0x007381c4 and 0x007381cd), so the harness cannot compare it whole. The bytes are the
+// original's 154.
+extern "C" __declspec(naked)
+double __cdecl cos(double x)
+{
+	__asm
+	{
+		// Load x. The flags say whether it is an infinity or not a number.
+		lea edx, [esp + 4]
+		call _fload_withFB
+		// Keep the floating-point settings on the stack.
+		push edx
+		fstcw word ptr [esp]
+		je special
+		// If the floating-point settings are not the usual ones, load the usual ones (round to
+		// nearest, no traps) for this function. The old ones stay on the stack.
+		cmp word ptr [esp], 0x27f
+		je masked
+		fldcw word ptr [_DEFAULT_CW_in_mem]
+	masked:
+		// The cosine. The processor refuses numbers of 2 to the 63rd and more: then reduce
+		// first.
+		fcos
+		fstsw ax
+		sahf
+		jp reduce
+	leaving:
+		// Done. If the program asked for fast mathematics, leave without checking the result;
+		// otherwise go through the check for lost precision (edx is the number of this
+		// function, ecx its name, for an error report).
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		mov edx, 0x12
+		lea ecx, [g_0088eb50]
+		jmp _math_exit
+	reduce:
+		// Too large: take away multiples of a full turn until the number is in range, then try
+		// again.
+		fld tbyte ptr [_pi_by_2_to_61]
+		fxch st(1)
+	again:
+		fprem1
+		fstsw ax
+		sahf
+		jp again
+		fstp st(1)
+		fcos
+		jmp leaving
+	notANumber:
+		// Not a number: the result is x again, and eax says which kind.
+		call _convertTOStoQNaN
+		jmp failed
+	special:
+		// x is an infinity or not a number: which of the two?
+		test eax, 0xfffff
+		jne notANumber
+		cmp dword ptr [esp + 8], 0
+		jne notANumber
+		// An infinity has no cosine: the result is "not a number", error 1.
+		fstp st(0)
+		fld tbyte ptr [_indefinite]
+		mov eax, 1
+	failed:
+		// Report the error in eax (1 = argument outside the domain) unless fast mathematics is
+		// on.
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		mov edx, 0x12
+		lea ecx, [g_0088eb50]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
 }
 
 #include <windows.h>
@@ -121,6 +372,206 @@ int fn_007382cd(int value)
 		return value;
 	else
 		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
+}
+
+extern unsigned long g_00c7ffd4[];		// the current locale; entry 2 is 0 for the plain "C" locale
+void fn_0073b130(int lock);
+void fn_0073b191(int lock);
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Compares two strings without regard to upper and lower case, for any length.
+// In: a and b, two strings ended by a zero byte, on the stack (the normal C convention).
+// Out: eax is 0 if they are the same, below 0 if a comes first, above 0 if b does.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: a comparison that turns both characters to lower case before comparing:
+//   _stricmp or strcasecmp in most C libraries. It must give 0 for strings that differ in
+//   case alone.
+// Evidence: the compiler library's own symbol, __stricmp: the code of stricmp.obj in
+//   LIBCMT.LIB is the code here.
+// Note: the older name stricmp, which the game's code writes, is another name for this
+//   function.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007383a0
+int __cdecl _stricmp(const char* a, const char* b)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		push esi
+		push ebx
+		// esi = b, edi = a.
+		mov esi, dword ptr [ebp + 0xc]
+		mov edi, dword ptr [ebp + 8]
+		// Does the program use another locale than the plain "C" one?
+		lea eax, [g_00c7ffd4]
+		cmp dword ptr [eax + 8], 0
+		jne withLocale
+		// No. Walk both strings while they agree. al starts as anything but 0; it is then the
+		// character of b.
+		mov al, 0xff
+		mov edi, edi
+	next:
+		or al, al
+		je done
+		mov al, byte ptr [esi]
+		inc esi
+		mov ah, byte ptr [edi]
+		inc edi
+		_emit 0x38		// cmp ah, al
+		_emit 0xc4
+		je next
+		// They differ: make both lower case (add 32 to A to Z) and compare again.
+		sub al, 0x41
+		cmp al, 0x1a
+		sbb cl, cl
+		and cl, 0x20
+		add al, cl
+		add al, 0x41
+		xchg ah, al
+		sub al, 0x41
+		cmp al, 0x1a
+		sbb cl, cl
+		and cl, 0x20
+		add al, cl
+		add al, 0x41
+		_emit 0x38		// cmp al, ah
+		_emit 0xe0
+		je next
+		// Still different: -1 or 1.
+		sbb al, al
+		sbb al, 0xff
+	done:
+		movsx eax, al
+		jmp leaving
+	withLocale:
+		// Another locale: its tables must not change meanwhile. Say that a reader is at work
+		// or, if the locale is being changed, take lock 19 (0x13) instead. What was done, 0 or
+		// 1, stays on the stack.
+		lock inc dword ptr [g_00c81d4c]
+		cmp dword ptr [g_00c81d48], 0
+		jg useLock
+		push 0
+		jmp start
+	useLock:
+		lock dec dword ptr [g_00c81d4c]
+		push 0x13
+		call fn_0073b130
+		mov dword ptr [esp], 1
+	start:
+		// The same walk, with the locale's own rule for lower case.
+		mov eax, 0xff
+		xor ebx, ebx
+		nop
+	localeNext:
+		or al, al
+		je localeDone
+		mov al, byte ptr [esi]
+		inc esi
+		mov bl, byte ptr [edi]
+		inc edi
+		_emit 0x38		// cmp al, bl
+		_emit 0xd8
+		je localeNext
+		push eax
+		push ebx
+		call fn_007382cd
+		mov ebx, eax
+		add esp, 4
+		call fn_007382cd
+		add esp, 4
+		_emit 0x38		// cmp bl, al
+		_emit 0xc3
+		je localeNext
+		sbb eax, eax
+		sbb eax, -1
+	localeDone:
+		// Undo what was done above: count the reader out, or release the lock.
+		mov ebx, eax
+		pop eax
+		or eax, eax
+		jne releaseLock
+		lock dec dword ptr [g_00c81d4c]
+		jmp haveResult
+	releaseLock:
+		push 0x13
+		call fn_0073b191
+		add esp, 4
+	haveResult:
+		mov eax, ebx
+	leaving:
+		pop ebx
+		pop esi
+		pop edi
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Counts the characters at the start of a string that are not in a given set: the
+//   distance to the first one that is.
+// In: string and set, two strings ended by a zero byte, on the stack (the normal C
+//   convention).
+// Out: eax is the count; the length of the string if none is in the set.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strcspn from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _strcspn: the code of strcspn.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007384e0
+size_t __cdecl strcspn(const char* string, const char* set)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push esi
+		// A table of 256 bits on the stack, one for each character, all 0.
+		xor eax, eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		push eax
+		// Set the bit of every character of the set.
+		mov edx, dword ptr [ebp + 0xc]
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	mark:
+		mov al, byte ptr [edx]
+		or al, al
+		je search
+		inc edx
+		bts dword ptr [esp], eax
+		jmp mark
+	search:
+		// Count the characters of the string until one has its bit set, or the string ends.
+		mov esi, dword ptr [ebp + 8]
+		or ecx, 0xffffffff
+		nop
+	next:
+		inc ecx
+		mov al, byte ptr [esi]
+		or al, al
+		je done
+		inc esi
+		bt dword ptr [esp], eax
+		jae next
+	done:
+		mov eax, ecx
+		add esp, 0x20
+		pop esi
+		leave
+		ret
+	}
 }
 
 #include <math.h>
@@ -293,6 +744,254 @@ extern "C" char* __cdecl fgets(char* dest, int count, FILE* stream)
 unlock:
 	fn_0073aa41(stream);
 	return result;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Compares two strings, byte by byte.
+// In: a and b, two strings ended by a zero byte, on the stack (the normal C convention).
+// Out: eax is 0 if they are the same, -1 if a comes first, 1 if b does. The bytes count as
+//   numbers from 0 to 255.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strcmp from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _strcmp: the code of strcmp.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007387e0
+int __cdecl strcmp(const char* a, const char* b)
+{
+	__asm
+	{
+		// edx = a, ecx = b. Compare single characters until a is at an address divisible by 4.
+		mov edx, dword ptr [esp + 4]
+		mov ecx, dword ptr [esp + 8]
+		test edx, 3
+		jne toBoundary
+	four:
+		// Read four characters of a at once and compare them one by one; stop at a zero byte.
+		mov eax, dword ptr [edx]
+		cmp al, byte ptr [ecx]
+		jne different
+		or al, al
+		je same
+		cmp ah, byte ptr [ecx + 1]
+		jne different
+		or ah, ah
+		je same
+		shr eax, 0x10
+		cmp al, byte ptr [ecx + 2]
+		jne different
+		or al, al
+		je same
+		cmp ah, byte ptr [ecx + 3]
+		jne different
+		add ecx, 4
+		add edx, 4
+		or ah, ah
+		jne four
+		mov edi, edi
+	same:
+		// The same: 0.
+		xor eax, eax
+		ret
+		nop
+	different:
+		// Different: -1 if the byte of a is lower, 1 if it is higher.
+		sbb eax, eax
+		shl eax, 1
+		inc eax
+		ret
+		mov edi, edi
+	toBoundary:
+		// The start: one character if the address of a is odd, then two if it is still not
+		// divisible by 4.
+		test edx, 1
+		je two
+		mov al, byte ptr [edx]
+		inc edx
+		cmp al, byte ptr [ecx]
+		jne different
+		inc ecx
+		or al, al
+		je same
+		test edx, 2
+		je four
+	two:
+		mov ax, word ptr [edx]
+		add edx, 2
+		cmp al, byte ptr [ecx]
+		jne different
+		or al, al
+		je same
+		cmp ah, byte ptr [ecx + 1]
+		jne different
+		or ah, ah
+		je same
+		add ecx, 2
+		jmp four
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Compares at most count characters of two strings without regard to upper and lower
+//   case.
+// In: a and b, two strings ended by a zero byte, and count, on the stack (the normal C
+//   convention).
+// Out: eax is 0 if they are the same, below 0 if a comes first, above 0 if b does.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: a comparison that turns both characters to lower case before comparing, and
+//   stops after count of them: _strnicmp or strncasecmp in most C libraries.
+// Evidence: the compiler library's own symbol, __strnicmp: the code of strnicmp.obj in
+//   LIBCMT.LIB is the code here.
+// Note: the older name strnicmp, which the game's code writes, is another name for this
+//   function.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007388f0
+int __cdecl _strnicmp(const char* a, const char* b, size_t count)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		push esi
+		push ebx
+		// ecx = count. Nothing to compare: the result is 0.
+		mov ecx, dword ptr [ebp + 0x10]
+		or ecx, ecx
+		je leaving
+		// esi = a, edi = b.
+		mov esi, dword ptr [ebp + 8]
+		mov edi, dword ptr [ebp + 0xc]
+		// Does the program use another locale than the plain "C" one?
+		lea eax, [g_00c7ffd4]
+		cmp dword ptr [eax + 8], 0
+		jne withLocale
+		// No. bh = "A", bl = "Z", dh = 32, the distance from an upper case letter to its lower
+		// case one.
+		mov bh, 0x41
+		mov bl, 0x5a
+		mov dh, 0x20
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	next:
+		// Take one character of each string; stop at the end of either.
+		mov ah, byte ptr [esi]
+		or ah, ah
+		mov al, byte ptr [edi]
+		je ended
+		or al, al
+		je ended
+		inc esi
+		inc edi
+		// Make both lower case and compare.
+		_emit 0x38		// cmp ah, bh
+		_emit 0xfc
+		jb lowerB
+		_emit 0x38		// cmp ah, bl
+		_emit 0xdc
+		ja lowerB
+		add ah, dh
+	lowerB:
+		_emit 0x38		// cmp al, bh
+		_emit 0xf8
+		jb compare
+		_emit 0x38		// cmp al, bl
+		_emit 0xd8
+		ja compare
+		add al, dh
+	compare:
+		_emit 0x38		// cmp ah, al
+		_emit 0xc4
+		jne different
+		dec ecx
+		jne next
+	ended:
+		// One string ended, or the count is used up. The same: 0.
+		xor ecx, ecx
+		_emit 0x38		// cmp ah, al
+		_emit 0xc4
+		je leaving
+	different:
+		// Different: -1 or 1.
+		mov ecx, 0xffffffff
+		jb leaving
+		neg ecx
+		jmp leaving
+	withLocale:
+		// Another locale: its tables must not change meanwhile. Say that a reader is at work
+		// or, if the locale is being changed, take lock 19 (0x13) instead. What was done, 0 or
+		// 1, stays on the stack.
+		lock inc dword ptr [g_00c81d4c]
+		cmp dword ptr [g_00c81d48], 0
+		jg useLock
+		push 0
+		jmp start
+	useLock:
+		lock dec dword ptr [g_00c81d4c]
+		mov ebx, ecx
+		push 0x13
+		call fn_0073b130
+		mov dword ptr [esp], 1
+		mov ecx, ebx
+	start:
+		// The same walk, with the locale's own rule for lower case.
+		xor eax, eax
+		xor ebx, ebx
+		mov edi, edi
+	localeNext:
+		mov al, byte ptr [esi]
+		or eax, eax
+		mov bl, byte ptr [edi]
+		je localeEnded
+		or ebx, ebx
+		je localeEnded
+		inc esi
+		inc edi
+		push ecx
+		push eax
+		push ebx
+		call fn_007382cd
+		mov ebx, eax
+		add esp, 4
+		call fn_007382cd
+		add esp, 4
+		pop ecx
+		cmp eax, ebx
+		jne localeDifferent
+		dec ecx
+		jne localeNext
+	localeEnded:
+		xor ecx, ecx
+		cmp eax, ebx
+		je localeDone
+	localeDifferent:
+		mov ecx, 0xffffffff
+		jb localeDone
+		neg ecx
+	localeDone:
+		// Undo what was done above: count the reader out, or release the lock.
+		pop eax
+		or eax, eax
+		jne releaseLock
+		lock dec dword ptr [g_00c81d4c]
+		jmp leaving
+	releaseLock:
+		mov ebx, ecx
+		push 0x13
+		call fn_0073b191
+		add esp, 4
+		mov ecx, ebx
+	leaving:
+		mov eax, ecx
+		pop ebx
+		pop esi
+		pop edi
+		leave
+		ret
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x007389f1

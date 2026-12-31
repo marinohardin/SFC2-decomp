@@ -161,4 +161,135 @@ extern "C" int __cdecl _purecall()
 	_amsg_exit(0x19);
 }
 
+// The compiler's runtime library, floating-point mathematics. Its shared helpers are in
+// unsorted/fn_0073E000.cpp and unsorted/fn_00740000.cpp.
+extern "C" void _checkTOS_withFB();
+extern "C" void _fload_withFB();		// 0x0073e0b5
+extern "C" void _convertTOStoQNaN();
+extern "C" void _fast_exit();
+extern "C" void _math_exit();			// 0x0073e11b
+extern "C" void _startOneArgErrorHandling();	// 0x0073e217
+extern "C" int __fastflag;			// 0x00c7fea4, not 0: skip the checks of results
+extern "C" unsigned short _DEFAULT_CW_in_mem;	// 0x007bbec8, the usual x87 settings
+extern "C" char _pi_by_2_to_61[10];		// 0x007bbeca, a large multiple of pi, 10-byte float
+extern "C" char _indefinite[10];		// 0x0088f170, "not a number", 10-byte float
+extern "C" double __cdecl sin(double x);
+extern char g_0088eb30[];			// "sin"
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the sine of a number the caller already holds in a floating-point register:
+//   x in radians.
+// In: st(0), the top of the x87 floating-point stack, is x. Not the normal convention:
+//   nothing is on the machine stack.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx, the flags, and the x87 stack slot of x.
+// Uses: x86, x87.
+// Replace with: nothing. Only the compiler calls it, for sin() under some optimisation
+//   settings, and nothing in this game does. A port's compiler has its own.
+// Layout: calls 9 bytes into sin, past its first two instructions.
+// Evidence: the compiler library's own symbol, __CIsin: the code of sin.obj in LIBCMT.LIB is
+//   the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00737f90
+void __cdecl _CIsin()
+{
+	__asm
+	{
+		// Copy x to the stack as an 8-byte double, where the shared body looks for it.
+		sub esp, 8
+		fst qword ptr [esp]
+		// Is x an infinity or not a number? The answer is left in eax and the flags.
+		call _checkTOS_withFB
+		// Enter sin after its own two instructions, which load x: here it is loaded.
+		call sin + 9
+		add esp, 8
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes the sine of x, x in radians.
+// In: x, a double, on the stack (the normal C convention).
+// Out: st(0) is the result, as C returns a double.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86, x87.
+// Replace with: sin from the standard C library (<math.h>).
+// Evidence: the compiler library's own symbol, _sin: the code of sin.obj in LIBCMT.LIB is the
+//   code here.
+// Unclaimed (STARFLEETOP 0x00737fa4): the function list cuts this function in pieces
+// (0x00737fa4 and 0x00737fad), so the harness cannot compare it whole. The bytes are the
+// original's 154.
+extern "C" __declspec(naked)
+double __cdecl sin(double x)
+{
+	__asm
+	{
+		// Load x. The flags say whether it is an infinity or not a number.
+		lea edx, [esp + 4]
+		call _fload_withFB
+		// Keep the floating-point settings on the stack.
+		push edx
+		fstcw word ptr [esp]
+		je special
+		// If the floating-point settings are not the usual ones, load the usual ones (round to
+		// nearest, no traps) for this function. The old ones stay on the stack.
+		cmp word ptr [esp], 0x27f
+		je masked
+		fldcw word ptr [_DEFAULT_CW_in_mem]
+	masked:
+		// The sine. The processor refuses numbers of 2 to the 63rd and more: then reduce
+		// first.
+		fsin
+		fstsw ax
+		sahf
+		jp reduce
+	leaving:
+		// Done. If the program asked for fast mathematics, leave without checking the result;
+		// otherwise go through the check for lost precision (edx is the number of this
+		// function, ecx its name, for an error report).
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		mov edx, 0x1e
+		lea ecx, [g_0088eb30]
+		jmp _math_exit
+	reduce:
+		// Too large: take away multiples of a full turn until the number is in range, then try
+		// again.
+		fld tbyte ptr [_pi_by_2_to_61]
+		fxch st(1)
+	again:
+		fprem1
+		fstsw ax
+		sahf
+		jp again
+		fstp st(1)
+		fsin
+		jmp leaving
+	notANumber:
+		// Not a number: the result is x again, and eax says which kind.
+		call _convertTOStoQNaN
+		jmp failed
+	special:
+		// x is an infinity or not a number: which of the two?
+		test eax, 0xfffff
+		jne notANumber
+		cmp dword ptr [esp + 8], 0
+		jne notANumber
+		// An infinity has no sine: the result is "not a number", error 1.
+		fstp st(0)
+		fld tbyte ptr [_indefinite]
+		mov eax, 1
+	failed:
+		// Report the error in eax (1 = argument outside the domain) unless fast mathematics is
+		// on.
+		cmp dword ptr [__fastflag], 0
+		jne _fast_exit
+		mov edx, 0x1e
+		lea ecx, [g_0088eb30]
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	}
+}
+
 
