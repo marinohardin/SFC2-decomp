@@ -5,9 +5,10 @@
 #define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( const char*, n ) of basic_string is called, never emitted here
 #define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: LogToFile expands flush
 #define FN_0041A2F0_OSTREAM_INLINE_DESTRUCTOR	// MATCH-ONLY: LogToFile expands the file stream's destructor
-#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: sputc (0x00404ece) and the destructor (0x00402e5d) are called, never emitted here
 #include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's other members are called, never emitted here
 #include "unsorted/fn_004041d0_filebuf.h"	// MATCH-ONLY: the file buffer's members are called, never emitted here
+#include "unsorted/fn_0042d292_stringstream.h"	// MATCH-ONLY: the string stream's members are called, never emitted here
 #include <stdio.h>
 #include <time.h>
 #include "Common/Log/Log.h"
@@ -260,6 +261,21 @@ inline std::ostream& operator<<( std::ostream& stream, const std::string& text )
 	return stream;
 }
 
+// MATCH-ONLY: the same inserter for LogToConsole, where the original expands sputc as well.
+// fn_00402e5d_streambuf.h keeps the library's body of sputc under this second name.
+inline std::ostream& fn_emit_00404e8a( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->fn_sputc_unused( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
+
+// The library's std::cout, by the name unsorted/fn_0074D000.cpp uses.
+extern std::ostream g_00c803e0;
+
 namespace nLog
 {
 
@@ -353,6 +369,30 @@ void tLog::LogToEventLog( tEventType eventType,
 		const char* message = description.c_str();
 		::ReportEvent( fLogHandle, type, category, eventID, NULL, 1, 0, &message, NULL );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00710870
+void tLog::LogToConsole( tEventType eventType,
+						const std::string& description,
+						int16u category,
+						int32u eventID,
+						nDataStore::tBuffer* rawData )
+{
+	fn_emit_00404e8a( fn_emit_00404e8a( g_00c803e0, GetEventTypeString( eventType ) ) << ": ", description ) << std::endl;
+}
+
+// FUNCTION: STARFLEETOP 0x00710a60
+void tLog::LogToDebugOut( tEventType eventType,
+						const std::string& description,
+						int16u category,
+						int32u eventID,
+						nDataStore::tBuffer* rawData )
+{
+	std::stringstream stream;
+
+	// MATCH-ONLY: the cast selects the inserter above; without it VC6 takes the template of its own <string>.
+	static_cast<std::ostream&>( stream ) << GetEventTypeString( eventType ) << ": " << description << std::endl;
+	::OutputDebugString( stream.str().c_str() );
 }
 
 }
