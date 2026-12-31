@@ -6,6 +6,13 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Database/DatabaseObject.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest__tResponse.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0054d963
+void fn_0054d963() { atexit( fn_004bd431 ); }
 
 // HYPOTHESIS: the stream operators of the list at +0x140, not yet recovered.
 nDataStore::tOutput& fn_0054db6f( nDataStore::tOutput& output, const void* list );
