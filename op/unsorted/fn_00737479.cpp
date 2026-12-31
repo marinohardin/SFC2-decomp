@@ -358,6 +358,26 @@ char* __cdecl strchr(const char* string, int character)
 	}
 }
 
+int fn_0073d60c(FILE* stream, const char* format, va_list args);
+int fn_0073c1e1(int ch, FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x0073787c
+extern "C" int __cdecl sprintf(char* text, const char* format, ...)
+{
+	FILE stream;
+	va_list args;
+	va_start(args, format);
+	stream._flag = 0x42;
+	stream._ptr = stream._base = text;
+	stream._cnt = 0x7fffffff;
+	int result = fn_0073d60c(&stream, format, args);
+	if (--stream._cnt >= 0)
+		*stream._ptr = 0;
+	else
+		fn_0073c1e1(0, &stream);
+	return result;
+}
+
 // X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Copies at most count characters of a string, and fills up with zero bytes to exactly
 //   count. If the string is as long as count or longer, the copy has no zero byte at its end.
