@@ -496,6 +496,20 @@ public:
 	// Named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and 0x00636770
 	// (the comparison, which returns a byte).
 	twDir( const twDir &other );
+#ifdef TWDIR_COPY_TWIN
+	// MATCH-ONLY: the inline twin of that copy constructor (0x00622870), for
+	// unsorted/fn_00622000.cpp alone: the directory map pair's constructor (STARFLEETOP
+	// 0x00622f20) has it expanded.
+	twDir( const twDir &other, fn_eInlineTwin )
+	{
+		f_04 = other.f_04;
+		f_14 = other.f_14;
+		f_24 = other.f_24;
+		f_54 = other.f_54;
+		f_8c = other.f_8c;
+		f_64 = other.f_64;
+	}
+#endif
 	iTruth	operator==( const twDir &other );
 
 
