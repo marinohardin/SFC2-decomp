@@ -12,6 +12,12 @@
 long __fastcall fn_0054deec(char* param_1);
 // 0x00547a1c is claimed on tNotify.
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0058a0f4 _$E26
+fn_004bd431_Object g_0058a0f4_object;
+
 // HYPOTHESIS: the callees below are claimed on five different classes; the argument's real class,
 // which has them all, is not identified, hence the casts.
 // FUNCTION: STARFLEETOP 0x0058a100
