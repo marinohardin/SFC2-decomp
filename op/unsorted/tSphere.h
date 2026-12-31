@@ -15,8 +15,9 @@ class tSphere {
 public:
     // Inlined into tPrimitiveSphere's constructor (0x004ec275).
     tSphere() { vfunction11(); }
-    // Vtable 0x00798488 slot 0; the body at 0x004ec26a sets the vtable and calls vfunction3.
-    virtual ~tSphere();
+    // Vtable 0x00798488 slot 0. Inline: the deleting destructor (0x0042f1dd) and tPrimitiveSphere's
+    // destructor (0x004ec26a) expand it.
+    virtual ~tSphere() { vfunction3(); }
     // HYPOTHESIS: vtable 0x00798488 slot 1 (slot 0 is the deleting destructor). It returns in
     // al (mov al,1 / xor al,al) and its shared epilogue at 0x0040f86c pops seven stack words
     // (ret 0x1c). The call in t3DVisual_Sun's constructor (0x0042f230, at 0x0042f29e) pushes

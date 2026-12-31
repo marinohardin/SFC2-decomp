@@ -188,13 +188,13 @@ template<> CryptoPP::ProjectivePoint* std::vector<CryptoPP::ProjectivePoint>::er
 }
 
 #include "unsorted/fn_0067c740_vector.h"
-#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
-#include "Common/Database/Database.h"
+
+
 #include "unsorted/fn_0067aef0_vector.h"
 
-// The library's size() of the 20-byte blocks (<vector>), read through fn_0067aef0_vector's layout.
+// The library's size() of 0x14-byte elements (<vector>), read through fn_0067aef0_vector's layout.
 // FUNCTION: STARFLEETOP 0x0067c710
-unsigned int std::vector<nDatabase::tStreamDatabaseStorage::tBlock>::size() const
+unsigned int std::vector<CryptoPP::EC2NPoint>::size() const
 {
 	const fn_0067aef0_vector* v = (const fn_0067aef0_vector*)this;
 	return v->m_first == 0 ? 0 : v->m_last - v->m_first;

@@ -171,43 +171,43 @@ template<> void fn_006fa190_tree::iterator::_Dec()
 	}
 }
 
-// HYPOTHESIS: the 20-byte element of the two library functions below; the symbol table names them
-// for tStreamDatabaseStorage::tBlock, which is 0x28 bytes.
-struct fn_006e0220_elem
-{
-	long m_00[5];
-};
+// The 20-byte element of the two library functions below is the address: 0x006de3a0 adds one to its
+// list with the second, and 0x006de4b0 copies that list into a vector whose insert calls both.
+#include "unsorted/fn_006cf290_object.h"
 
-typedef nDatabase::tStreamDatabaseStorage::tBlock fn_006e0250_block;
 
-// The library's vector::_Ufill (<vector>) and _Construct (<memory>), under the symbol table's names.
-// MATCH-ONLY: written as specializations that work on the 20-byte element.
+
+
+
+
+// The library's vector::_Ufill (<vector>) and _Construct (<memory>).
+// MATCH-ONLY: written as specializations so the bodies sit in this unit.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x006e0220
-template<> void vector<fn_006e0250_block>::_Ufill( iterator _F, size_type _N, const fn_006e0250_block& _X )
+template<> void vector<fn_006cf290_object>::_Ufill( iterator _F, size_type _N, const fn_006cf290_object& _X )
 {
-	for (; 0 < _N; --_N, _F = (iterator)((fn_006e0220_elem*)_F + 1))
-		_Construct((fn_006e0220_elem*)_F, *(const fn_006e0220_elem*)&_X);
+	for (; 0 < _N; --_N, ++_F)
+		new ((void*)_F) fn_006cf290_object(_X);	// MATCH-ONLY: _Construct, expanded
 }
 
 // FUNCTION: STARFLEETOP 0x006e0250
-template<> void _Construct( fn_006e0250_block* _P, const fn_006e0250_block& _V )
+template<> void _Construct( fn_006cf290_object* _P, const fn_006cf290_object& _V )
 {
-	new ((void*)_P) fn_006e0220_elem(*(const fn_006e0220_elem*)&_V);
+	new ((void*)_P) fn_006cf290_object(_V);
 }
 };
 
 // MATCH-ONLY: never called; makes VC6 emit the _Ufill above.
 #pragma inline_depth(0)
-struct fn_006e0220_open : public std::vector<fn_006e0250_block>
+struct fn_006e0220_open : public std::vector<fn_006cf290_object>
 {
-	void fn_emit_006e0220(const fn_006e0250_block& value) { _Ufill(begin(), 1, value); }
+	void fn_emit_006e0220(const fn_006cf290_object& value) { _Ufill(begin(), 1, value); }
 };
 
-void fn_emit_006e0220_use(fn_006e0220_open& blocks, const fn_006e0250_block& value)
+void fn_emit_006e0220_use(fn_006e0220_open& addresses, const fn_006cf290_object& value)
 {
-	blocks.fn_emit_006e0220(value);
+	addresses.fn_emit_006e0220(value);
 }
 #pragma inline_depth()
 

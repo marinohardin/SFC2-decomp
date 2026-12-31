@@ -121,7 +121,7 @@ struct fn_006dc150_shared : public fn_006d6b60_tree
 	void eraseNode( void* node ) { fn_006dcfd0( iterator( (_Nodeptr)node ) ); }
 };
 
-// The library's range erase (<xtree>) of a map of longs, with the subtree erase (0x006dd3e0)
+// The library's range erase (<xtree>) of a map of words, with the subtree erase (0x006dd3e0)
 // expanded once.
 // FUNCTION: STARFLEETOP 0x006dc150
 template<> fn_006dc150_tree::iterator fn_006dc150_tree::erase( iterator _F, iterator _L )
