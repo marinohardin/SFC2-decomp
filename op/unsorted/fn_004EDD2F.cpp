@@ -11,6 +11,9 @@ extern const float g_007961cc;
 extern const float g_007961b4;
 extern const float g_007a0924;
 extern const float g_007a0ab8;
+extern const float g_007961b0;
+extern const float g_00799ed0;
+extern const float g_007a08f8;
 
 void fn_004bd431();
 float fn_004edd2f(float value);
@@ -59,6 +62,20 @@ float fn_004edd2f(float value)
 // HYPOTHESIS: the disruptor burst's texture coordinates (u, v, u, v); one initializer stores them all.
 // FUNCTION: STARFLEETOP 0x004edd3f
 float g_0092f840[4] = g_0092f840_VALUE;
+
+#define g_0092f850_VALUE { \
+	{ fn_004edd2f(0.0f), fn_004edd2f(g_007a08f8), fn_004edd2f(g_00799ed0), fn_004edd2f(g_007961b0) }, \
+	{ fn_004edd2f(g_007961b0), fn_004edd2f(g_007a08f8), fn_004edd2f(g_007a08f8), fn_004edd2f(g_007961b0) }, \
+	{ fn_004edd2f(g_007961b4), fn_004edd2f(g_007a08f8), fn_004edd2f(g_007a0924), fn_004edd2f(g_007961b0) }, \
+	{ fn_004edd2f(g_007a0ab8), fn_004edd2f(g_007a08f8), fn_004edd2f(g_007961cc), fn_004edd2f(g_007961b0) }, \
+	{ fn_004edd2f(0.0f), fn_004edd2f(g_00799ed0), fn_004edd2f(g_00799ed0), fn_004edd2f(0.0f) }, \
+	{ fn_004edd2f(g_007961b0), fn_004edd2f(g_00799ed0), fn_004edd2f(g_007a08f8), fn_004edd2f(0.0f) }, \
+	{ fn_004edd2f(g_007961b4), fn_004edd2f(g_00799ed0), fn_004edd2f(g_007a0924), fn_004edd2f(0.0f) }, \
+	{ fn_004edd2f(g_007a0ab8), fn_004edd2f(g_00799ed0), fn_004edd2f(g_007961cc), fn_004edd2f(0.0f) } }
+// HYPOTHESIS: the disruptor muzzle flash's texture coordinates (u, v, u, v), one set for each of its
+// eight frames; one initializer stores them all.
+// FUNCTION: STARFLEETOP 0x004edd93
+float g_0092f850[8][4] = g_0092f850_VALUE;
 
 // HYPOTHESIS: half the length of the disruptor bolt.
 // FUNCTION: STARFLEETOP 0x004ee003
