@@ -152,6 +152,19 @@ bool WONAPI::RegKey::fn_006e2330( const std::string& name )
 	return false;
 }
 
+// Deletes the subkey named by the other key's path, closing that key first.
+// FUNCTION: STARFLEETOP 0x006e2370
+bool WONAPI::RegKey::fn_006e2370( RegKey& key )
+{
+	if ( m08 )
+	{
+		if ( key.m08 )
+			reinterpret_cast<fn_006e1db0_object&>( key ).fn_006e1e90();
+		return ::RegDeleteKeyA( m04, key.m0c.c_str() ) == ERROR_SUCCESS;
+	}
+	return false;
+}
+
 // HYPOTHESIS: only registers differ. In the destructor of result, expanded at the end, the original
 // holds the buffer in eax and its count in cl; this holds them in ecx and al.
 // FUNCTION: STARFLEETOP 0x006e23c0

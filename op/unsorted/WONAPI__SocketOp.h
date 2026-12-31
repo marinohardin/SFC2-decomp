@@ -118,18 +118,31 @@ namespace WONAPI { class AsyncOp
 	};
 }
 
-// HYPOTHESIS: the buffer at +0x54 of a receive operation; only its destructor's name is known.
+// HYPOTHESIS: the buffer at +0x54 of a receive operation. Its members are those of tObject_006e3240
+// (tObject_006e3240.h), the name under which the other members of this class are claimed.
 namespace WONAPI { class WriteBuffer
 	{
 	public:
 		// HYPOTHESIS: the parameter's type; its callers pass 4, the size of the length in front.
 		WriteBuffer( unsigned char param_1 );	// 0x006e3280
-		~WriteBuffer();	// 0x006e32d0
+#ifdef THREAD_NO_STEPS_OR_STACK_WORK	// MATCH-ONLY: set by fn_005D6000.cpp; virtual swaps two reloads in 0x005d6617
+		~WriteBuffer();
+#else
+		virtual ~WriteBuffer();	// 0x006e32d0
+#endif
 
+#ifdef WONAPI_WRITEBUFFER_MEMBERS	// MATCH-ONLY: set by fn_006E3000.cpp, which defines the two above
+		unsigned char m04;
+		unsigned long m08;
+		unsigned long m0c;
+		char* m10;
+#else
 	private:
-		char field_00[ 0x14 ];
+		char field_04[ 0x10 ];
+#endif
 	};
 }
+
 
 // HYPOTHESIS: the 12 bytes at +0x54 of a send operation, built over the data by 0x006e16c0.
 namespace WONAPI { class fn_006e16c0_object
