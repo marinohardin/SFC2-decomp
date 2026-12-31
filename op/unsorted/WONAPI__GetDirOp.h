@@ -8,7 +8,9 @@
 #include <string>
 #ifdef WONAPI_GETDIROP_MEMBERS	// MATCH-ONLY: for the unit of the constructor, which needs the direct base and every member
 #include <set>
+#define WONAPI_SERVERREQUESTOP_MEMBERS
 #include "unsorted/fn_006d4b60_owner.h"
+#include "unsorted/fn_006e9590_tree.h"
 #define WONAPI_GETDIROP_BASE WONAPI::ServerRequestOp
 #else
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
@@ -17,15 +19,6 @@
 
 class fn_0046de63_object;
 class fn_006e87b0_object;
-
-#ifdef WONAPI_GETDIROP_MEMBERS
-// HYPOTHESIS: a value of the operation's second tree; only its size is known.
-class fn_006e8e20_value
-{
-public:
-	char m_00[0x1c];
-};
-#endif
 
 // Name from the exe's RTTI; 0x005d5d88 allocates 0x128 bytes. The bases between it and
 // AsyncOpWithTracker (ServerRequestOp, ServerOp) are kept in the unnamed bytes.
@@ -36,6 +29,7 @@ namespace WONAPI { class GetDirOp : public WONAPI_GETDIROP_BASE
 		GetDirOp( fn_0046de63_object* servers );	// 0x006e8e20
 		// HYPOTHESIS: virtual, from its slot in the vftable; reads the reply's entries.
 		virtual int fn_006e94f0();
+		virtual void fn_006e9190();	// slot 6; empties the two members the reply fills
 
 #ifndef WONAPI_GETDIROP_MEMBERS
 	private:
@@ -58,7 +52,7 @@ namespace WONAPI { class GetDirOp : public WONAPI_GETDIROP_BASE
 
 	private:
 #ifdef WONAPI_GETDIROP_MEMBERS
-		std::set< fn_006e8e20_value > field_110;
+		std::set< fn_006e96a0_elem > field_110;
 		char field_124[ 0x128 - 0x124 ];
 #else
 		char field_110[ 0x128 - 0x110 ];

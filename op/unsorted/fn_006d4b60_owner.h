@@ -94,16 +94,51 @@ public:
 // Name from the exe's RTTI, which gives it the bases WONAPI::ServerOp, AsyncOpWithTracker and
 // AsyncOp. HYPOTHESIS: fn_006e0520_owner stands for the last of them, whose members are claimed
 // there; and the constructor takes the counted object as a plain pointer.
-namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
+#ifdef WONAPI_SERVERREQUESTOP_MEMBERS	// MATCH-ONLY: for the unit of 0x006e8fb0, which expands the destructor
+#define WONAPI_SERVEROP_DTOR_DECLARED
+#include "unsorted/WONAPI__ServerOp.h"
+#include "unsorted/fn_005d6a66_value.h"
+#include "unsorted/tElement_006dbc40.h"
+#include <list>
+
+// HYPOTHESIS: a counted pointer that is released through 0x005d6a66.
+class fn_006e8fb0_ref
+{
+public:
+	~fn_006e8fb0_ref() { m_00.fn_005d6a66(); }
+
+	fn_005d6a66_value m_00;
+};
+#define WONAPI_SERVERREQUESTOP_BASE WONAPI::ServerOp
+#else
+#define WONAPI_SERVERREQUESTOP_BASE fn_006e0520_owner
+#endif
+
+namespace WONAPI { class ServerRequestOp : public WONAPI_SERVERREQUESTOP_BASE
 	{
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
+#ifdef WONAPI_SERVERREQUESTOP_MEMBERS
+		virtual ~ServerRequestOp() {}	// 0x005d8ff5
+
+	protected:
+		// HYPOTHESIS: the types of the members, from the calls that destroy them.
+		char field_88[ 0x9c - 0x88 ];
+		std::list< unsigned long > field_9c;	// HYPOTHESIS: the element is one word without a destructor
+		char field_a8[ 0xac - 0xa8 ];
+		tElement_006dbc40 field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		fn_006e8fb0_ref field_d0;
+		SmartPtr< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
+		SmartPtr< fn_0046de63_Object > field_d8;	// HYPOTHESIS: the reply, a byte block
+#else
 		virtual ~ServerRequestOp();
 
 	protected:
 		char field_3c[ 0xd4 - 0x3c ];
 		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
 		char field_d8[ 0xdc - 0xd8 ];
+#endif
 	};
 }
 
@@ -119,7 +154,9 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		int fn_006d89e0();
 		int fn_006d9740( fn_006e19b0_object& reader );
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
+#ifndef WONAPI_SERVERREQUESTOP_MEMBERS
 		int result() const { return m30; }
+#endif
 
 	private:
 		fn_006d4b60_ref< fn_0046de63_Object > field_dc;	// the owner

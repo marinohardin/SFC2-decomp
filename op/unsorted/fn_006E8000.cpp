@@ -452,11 +452,11 @@ void fn_006e8e00_object::fn_006e8e00()
 #define WONAPI_GETDIROP_MEMBERS	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__GetDirOp.h"
 
-// MATCH-ONLY: the library's _Init and destructor of the first tree, over its _Buynode (0x006e8500) and
-// destructor (0x006e4ef0) by the names they are claimed with; one more inline level around _Buynode
-// moves the registers. The second tree's destructor is only declared, so that the unit emits none.
+// MATCH-ONLY: the library's _Init of the first tree, over its _Buynode (0x006e8500), and the destructors
+// of both trees, over their range erases (0x006e7e90, 0x006e9590), by the names they are claimed with;
+// one more inline level around _Buynode moves the registers.
 typedef std::set< std::string >::_Imp fn_006e8e20_names;
-typedef std::set< fn_006e8e20_value >::_Imp fn_006e8e20_values;
+typedef std::set< fn_006e96a0_elem >::_Imp fn_006e8e20_values;
 template<> inline void fn_006e8e20_names::_Init()
 {
 	_Nil = (_Nodeptr)( (fn_006e4ef0_tree *)this )->fn_006e8500( 0, _Black );
@@ -468,9 +468,48 @@ template<> inline void fn_006e8e20_names::_Init()
 }
 template<> inline fn_006e8e20_names::~_Tree()
 {
-	( (fn_006e4ef0_tree *)this )->fn_006e4ef0();
+	fn_006e4ef0_tree* tree = (fn_006e4ef0_tree *)this;
+	tree->fn_006e7e90( tree->begin(), tree->end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
 }
-template<> fn_006e8e20_values::~_Tree();
+template<> inline fn_006e8e20_values::~_Tree()
+{
+	( (fn_006e9590_Tree *)this )->fn_006e9590( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// MATCH-ONLY: the library's destructor of the list of entries, over its erase (0x006e9640) and the
+// step the original shares (0x006e3ce0), and of the request's list, over the begin() (0x006dc5c0) and
+// the range erase (0x00450bff) it shares, each by the name it is claimed with. The shared ones are
+// called through pointers to the members, or VC6 expands them.
+typedef std::list< fn_006e87b0_object* > fn_006e8fb0_entries;
+template<> inline fn_006e8fb0_entries::~list()
+{
+	fn_006e3ce0_list::iterator (fn_006e3ce0_list::iterator::*step)( int ) = &fn_006e3ce0_list::iterator::operator++;
+	iterator _F = begin(), _L = end();
+	while( _F != _L )
+		( (fn_006e9640_list *)this )->fn_006e9640(
+			*(fn_006e9640_list::iterator *)&( ( *(fn_006e3ce0_list::iterator *)&_F ).*step )( 0 ) );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+typedef std::list< int > fn_00450bff_list;
+template<> fn_00450bff_list::iterator fn_00450bff_list::erase( iterator _F, iterator _L );
+template<> inline std::list< unsigned long >::~list()
+{
+	fn_006dc5c0_tree::iterator (fn_006dc5c0_tree::*first)() = &fn_006dc5c0_tree::begin;
+	fn_00450bff_list::iterator (fn_00450bff_list::*eraseRange)( fn_00450bff_list::iterator, fn_00450bff_list::iterator ) = &fn_00450bff_list::erase;
+	fn_00450bff_list* shared = (fn_00450bff_list *)this;
+	( shared->*eraseRange )( *(fn_00450bff_list::iterator *)&( ( (fn_006dc5c0_tree *)this )->*first )(), shared->end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
 
 // HYPOTHESIS: the parameter is the list of servers to ask for the directory.
 // FUNCTION: STARFLEETOP 0x006e8e20
@@ -479,3 +518,8 @@ WONAPI::GetDirOp::GetDirOp( fn_0046de63_object* servers ) :
 {
 	reinterpret_cast< fn_006e8e00_object* >( this )->fn_006e8e00();
 }
+
+// The implicit destructor, and the deleting one that calls it.
+// FUNCTION: STARFLEETOP 0x006e8f90 ??_GGetDirOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006e8fb0 ??1GetDirOp@WONAPI@@UAE@XZ
