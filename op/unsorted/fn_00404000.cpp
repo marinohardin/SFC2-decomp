@@ -15,7 +15,7 @@ template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined 
 
 // The library's use_facet for codecvt<char, char, int> (0x00406355), defined in unsorted/fn_00406000.cpp.
 namespace std { template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool ); }
-
+namespace std { template<> locale _Addfac( locale, codecvt<char, char, int>* ); }	// 0x00406419, in the same unit
 
 // The library streambuf's _Gndec: gives one back to the count of the get area (+0x2c) and steps the
 // get pointer (+0x1c) back.

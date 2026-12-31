@@ -140,32 +140,32 @@ template<> const std::codecvt<char, char, int>& use_facet(const std::locale& _L,
     return *(const std::codecvt<char, char, int>*)_Pf;
 } }
 
-// HYPOTHESIS: a locale-valued helper of the library; the types below only name what the
-// instructions call (0x00404c82 id lookup, 0x0074c78e facet lookup on the locale argument).
-class fn_00406419_Id
+// The library's _Addfac: a copy of the locale with the file stream's codecvt facet in it.
+namespace std
 {
-public:
-    size_t fn_00404c82(int);
-};
-
-extern fn_00406419_Id g_00c80338;
-
-class fn_00406419_Loc
-{
-public:
-    fn_00406419_Loc(const fn_00406419_Loc&);
-    ~fn_00406419_Loc();
-    const std::locale* fn_0074c78e(int, size_t);
-    std::locale m0;
-};
-
 // FUNCTION: STARFLEETOP 0x00406419
-std::locale fn_00406419(std::locale _L, int _X)
+template<> locale _Addfac( locale _X, codecvt<char, char, int>* _Fac )
 {
-    std::_Lockit _T;
-    size_t _Id = g_00c80338.fn_00404c82(2);
-    return *((fn_00406419_Loc*)&_L)->fn_0074c78e(_X, _Id);
+    _Lockit Lk;
+    return (_X._Addfac(_Fac, codecvt<char, char, int>::id, codecvt<char, char, int>::_Getcat()));
 }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const std::ctype<char>& fn_00404b5e(const std::locale&, const std::ctype<char>*, bool);
 
