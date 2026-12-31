@@ -6,7 +6,7 @@
 #include <new>
 #include <vector>
 
-// Defined below, in address order; declared here because operator= and reserve use them first.
+// Defined below, in address order; declared here because operator=, reserve and insert use them first.
 template<> inline std::vector<unsigned short>::size_type std::vector<unsigned short>::capacity() const;
 template<> inline std::vector<unsigned short>::size_type std::vector<unsigned short>::size() const;
 template<> inline std::vector<unsigned short>::iterator std::vector<unsigned short>::_Ucopy( const_iterator first, const_iterator last, iterator place );
@@ -73,6 +73,40 @@ template<> inline std::vector<unsigned short>::size_type std::vector<unsigned sh
 	return ( _First == 0 ? 0 : _Last - _First );
 }
 
+// FUNCTION: STARFLEETOP 0x006264e0
+template<> inline void std::vector<unsigned short>::insert( iterator position, const_iterator first, const_iterator last )
+{
+	size_type count = 0;
+	_Distance( first, last, count );
+	if ( _End - _Last < count )
+	{
+		size_type length = size() + ( count < size() ? size() : count );
+		iterator start = allocator.allocate( length, (void *)0 );
+		iterator next = _Ucopy( _First, position, start );
+		next = _Ucopy( first, last, next );
+		_Ucopy( position, _Last, next );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = start + length;
+		_Last = start + size() + count;
+		_First = start;
+	}
+	else if ( _Last - position < count )
+	{
+		_Ucopy( position, _Last, position + count );
+		_Ucopy( first + ( _Last - position ), last, _Last );
+		std::copy( first, first + ( _Last - position ), position );
+		_Last += count;
+	}
+	else if ( 0 < count )
+	{
+		_Ucopy( _Last - count, _Last, _Last );
+		std::copy_backward( position, _Last - count, _Last );
+		std::copy( first, last, position );
+		_Last += count;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006266f0
 template<> inline std::vector<unsigned short>::iterator std::vector<unsigned short>::_Ucopy( const_iterator first, const_iterator last, iterator place )
 {
@@ -98,7 +132,7 @@ template<> inline void _Construct( unsigned short *place, const unsigned short &
 }
 }
 
-// MATCH-ONLY: makes this unit emit the seven instances above. Not a function of the original.
+// MATCH-ONLY: makes this unit emit the eight instances above. Not a function of the original.
 #pragma inline_depth( 0 )
 class fn_emit_006266f0 : public std::vector<unsigned short>
 {
@@ -121,6 +155,7 @@ void fn_emit_00626280( std::vector<unsigned short> *values, unsigned short *plac
 	values->reserve( 0 );
 	values->capacity();
 	values->size();
+	values->insert( place, place, place );
 	std::_Construct( place, value );
 }
 #pragma inline_depth()
