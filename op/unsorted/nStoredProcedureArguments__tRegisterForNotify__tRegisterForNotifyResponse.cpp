@@ -6,13 +6,13 @@
 #include "unsorted/nStoredProcedureArguments__tRegisterForNotify__tRegisterForNotifyResponse.h"
 
 // The class is in the header above; empty lines keep the line numbers.
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055f286
+void fn_0055f286() { atexit( fn_004bd431 ); }
 
 
 // FUNCTION: STARFLEETOP 0x0055f292
