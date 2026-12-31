@@ -7,6 +7,19 @@
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
 #ifdef WONAPI_GETMOTDOP_DTOR_EXPANDED
 #include "unsorted/fn_006e4ff0_text.h"
+#include "unsorted/fn_006e51b0_tracker.h"
+
+// HYPOTHESIS: WONAPI::AsyncOpWithTracker.
+// MATCH-ONLY: with the tracker whose destructor 0x006e51b0 expands; 0x006e5a30, in the same unit, calls it.
+class fn_006e51b0_base : public WONAPI::AsyncOp
+{
+protected:
+	fn_006e51b0_tracker field_3c;
+	void* field_7c;
+};
+#define WONAPI_GETMOTDOP_BASE fn_006e51b0_base
+#else
+#define WONAPI_GETMOTDOP_BASE WONAPI::AsyncOpWithTracker
 #endif
 
 class fn_006e5350_object;
@@ -14,7 +27,7 @@ class fn_006e5350_object;
 // Names from the exe's RTTI, which derives this class from AsyncOpWithTracker; 0x005d5b53 allocates
 // 0xc4 bytes.
 // HYPOTHESIS: the constructor's parameter; only that it is the address of an object is known.
-namespace WONAPI { class GetMOTDOp : public WONAPI::AsyncOpWithTracker
+namespace WONAPI { class GetMOTDOp : public WONAPI_GETMOTDOP_BASE
 	{
 	public:
 		GetMOTDOp( const void* param_1 );	// 0x006e4ff0

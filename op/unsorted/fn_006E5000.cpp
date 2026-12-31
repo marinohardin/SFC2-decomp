@@ -4,19 +4,26 @@
 // Profile:   network-release (harness/units.json)
 
 #define WONAPI_GETMOTDOP_DTOR_EXPANDED	// MATCH-ONLY: 0x006e51b0 is made from the members
+#define WONAPI_HTTPGETOP_MEMBERS	// MATCH-ONLY: 0x006e58a0 and 0x006e5a30 are made from the members
 #define SIMULATOR_AS_DOWNLOAD	// MATCH-ONLY: 0x006e5440 has the class as an empty smart pointer
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <xstring>
+#define _XSTRING_	// MATCH-ONLY: these two keep out the headers that declare basic_string again
+#define _STRING_
+#include <xmemory>
+class fn_006e5a30_text;
 
 // MATCH-ONLY: the library's string for char, written out as in unsorted/fn_006E6000.cpp: the original
 // both calls and expands assign, _Grow and _Eos in this unit. The members it calls are declared only,
 // so that no copy of them is emitted here; an expanded body has a name or a parameter type of its own.
+// _Tidy has its body: 0x006e58a0 and 0x006e5a30 both call and expand it. A template, not a specialization:
+// VC6 then compiles it after the functions below and keeps the unwind states around its calls.
 namespace std
 {
-template<> class basic_string< char, char_traits< char >, allocator< char > >
+void __cdecl _Xlen();
+template< class C, class Tr, class A > class basic_string
 {
 public:
 	typedef unsigned int size_type;
@@ -32,7 +39,14 @@ public:
 	{
 		_Tidy( false ), _Assign( _S, char_traits< char >::length( _S ) );
 	}
-	basic_string( const basic_string& _X );
+	explicit basic_string( const allocator< char >& _A = allocator< char >() ) : _Al( _A )
+	{
+		_Tidy( false );
+	}
+	basic_string( const basic_string& _X ) : _Al( _X._Al )
+	{
+		_Tidy( false ), assign( _X, 0, npos );
+	}
 	~basic_string()
 	{
 		_Tidy( true );
@@ -62,12 +76,12 @@ public:
 		}
 		else if ( _N == 0 )
 		{
-			_Tidy( true );
+			_TidyCalled( true );
 			return ( *this );
 		}
 		else if ( _MIN_SIZE < _Res || _Res < _N )
 		{
-			_Tidy( true );
+			_TidyCalled( true );
 			_Copy( _N );
 		}
 		char_traits< char >::copy( _Ptr, _S, _N );
@@ -99,6 +113,7 @@ public:
 	}
 
 private:
+	friend class ::fn_006e5a30_text;	// WONAPI__HTTPGetOp.h: a string whose destructor calls _Tidy
 	enum { _MIN_SIZE = 31 };
 
 	__forceinline void _Assign( const char* _S, size_type _N )
@@ -155,7 +170,23 @@ private:
 			return ( true );
 		}
 	}
-	void _Tidy( bool _Built );	// 0x005da20a
+	void _Tidy( bool _Built )	// 0x005da20a
+	{
+		if ( !_Built || _Ptr == 0 )
+			;
+		else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+			_Al.deallocate( _Ptr - 1, _Res + 2 );
+		else
+			--_Refcnt( _Ptr );
+		_Ptr = 0, _Len = 0, _Res = 0;
+	}
+	// _Tidy through a pointer to the member, or VC6 expands it.
+	void _TidyCalled( bool _Built )
+	{
+		typedef void (basic_string::*iTidy)( bool );
+		iTidy tidy = &basic_string::_Tidy;
+		( this->*tidy )( _Built );
+	}
 	unsigned char& _Refcnt( const char* _U ) { return ( ( (unsigned char*)_U )[-1] ); }
 	static const char* __cdecl _Nullstr()
 	{
@@ -169,13 +200,13 @@ private:
 };
 }
 
-#include <string>
-
 // Declared as defined elsewhere, so this unit only calls them (0x0057aa2e, 0x00450d17).
 namespace std
 {
+typedef basic_string< char, char_traits< char >, allocator< char > > string;
+typedef basic_string< wchar_t, char_traits< wchar_t >, allocator< wchar_t > > wstring;
 string operator+( const char* _L, const string& _R );
-template<> string __cdecl operator+(const string& _L, const char* _R);
+template< class C, class Tr, class A > basic_string< C, Tr, A > __cdecl operator+( const basic_string< C, Tr, A >& _L, const C* _R );
 }
 
 #include "unsorted/fn_006e0520_owner.h"
@@ -366,6 +397,21 @@ fn_006e5790_result fn_005d6967_object::fn_006e5790( int flag )
 	fclose( file );
 	return fn_006e5790_result( reinterpret_cast< tObject_006e3240& >( buffer ) );
 }
+
+// Prepares the download of a path from a host.
+// FUNCTION: STARFLEETOP 0x006e58a0
+WONAPI::HTTPGetOp::HTTPGetOp( const std::string& host, std::string path ) :
+	m_84( host ),
+	m_94( path ),
+	m_c8( 0 ),
+	m_120( 0 )
+{
+}
+
+// The compiler's own destructors; the constructor above makes this unit emit them with the vftable.
+// FUNCTION: STARFLEETOP 0x006e5a10 ??_GHTTPGetOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006e5a30 ??1HTTPGetOp@WONAPI@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x006e5be0
 void fn_006e5cf0_object::fn_006e5be0( fn_006e0520_owner* object, int value )

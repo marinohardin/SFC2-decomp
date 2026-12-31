@@ -11,8 +11,8 @@
 #ifdef WONAPI_SERVERREQUESTOP_EXPANDED
 #include "unsorted/fn_006e4af0_object.h"
 #endif
-#ifdef WONAPI_GETMOTDOP_DTOR_EXPANDED
-#include "unsorted/fn_006e51b0_tracker.h"
+#ifdef WONAPI_HTTPGETOP_MEMBERS
+#include "unsorted/fn_006e58a0_tracker.h"
 #endif
 
 
@@ -37,13 +37,15 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 	protected:
 #ifdef WONAPI_SERVERREQUESTOP_EXPANDED	// MATCH-ONLY: unsorted/fn_006E4000.cpp alone: the library's copy of the member's destructor
 		fn_006e4af0_object field_3c;
-#elif defined( WONAPI_GETMOTDOP_DTOR_EXPANDED )	// MATCH-ONLY: unsorted/fn_006E5000.cpp alone: 0x006e51b0 expands the member's destructor
-		fn_006e51b0_tracker field_3c;
+#elif defined( WONAPI_HTTPGETOP_MEMBERS )	// MATCH-ONLY: unsorted/fn_006E5000.cpp alone: 0x006e58a0 makes the member
+		fn_006e58a0_tracker field_3c;
 #else
 		fn_005d90f6_tracker field_3c;
 #endif
+#ifndef WONAPI_HTTPGETOP_MEMBERS	// the member above ends with it there
 		// HYPOTHESIS: a member without a destructor; WONAPI::ServerOp's own members start at +0x80.
 		void* field_7c;
+#endif
 	};
 }
 
