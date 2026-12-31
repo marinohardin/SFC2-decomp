@@ -138,6 +138,13 @@ void tStreamDatabaseStorage::CompactDatabaseFile()
 	SaveObjectsToFile();
 }
 
+// FUNCTION: STARFLEETOP 0x0070b600
+std::streampos tStreamDatabaseStorage::tBlock::SetStreamPos( std::streampos pos )
+{
+	field_08 = pos;
+	return pos;
+}
+
 // FUNCTION: STARFLEETOP 0x0070b630
 void tStreamDatabaseStorage::ReleaseObjectsFromMemory()
 {

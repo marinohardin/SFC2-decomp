@@ -173,4 +173,15 @@ void tFileDatabaseMgr::CloseCurDB()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x00709a30
+const std::vector<tFileDatabaseMgr::tDatabaseInfo>& tFileDatabaseMgr::GetListOfDatabases(bool flag)
+{
+    if (flag)
+    {
+        SetPath(fField14);
+    }
+
+    return fField54;
+}
+
 } // namespace nDatabase
