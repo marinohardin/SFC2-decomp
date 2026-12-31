@@ -3,6 +3,13 @@
 
 void __stdcall fn_005248bf(float, float);
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e460; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051861c
+// FUNCTION: STARFLEETOP 0x0051862d
+g_0096d858_Owner g_0096e460;
+
 // HYPOTHESIS: the original is a constructor of a class not yet declared; written as a struct.
 struct fn_0051863f_Holder
 {

@@ -3,6 +3,13 @@
 
 #include "unsorted/tAIOfficer.h"
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e4a8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051a042
+// FUNCTION: STARFLEETOP 0x0051a053
+g_0096d858_Owner g_0096e4a8;
+
 // FUNCTION: STARFLEETOP 0x0051a065
 tAIOfficer::tAIOfficer(int aParam)
 	: fShipID(aParam), fField08(true), fField0c(1.0f), fField10(0)

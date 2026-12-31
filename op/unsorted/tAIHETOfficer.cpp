@@ -14,6 +14,20 @@ extern tEntityMgr g_008e1060;
 
 int fn_00454339(short);
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e388; its name is not known.
+// FUNCTION: STARFLEETOP 0x00517f08
+// FUNCTION: STARFLEETOP 0x00517f19
+g_0096d858_Owner g_0096e388;
+
+extern const float g_00795d30;
+extern const float g_007afda8;
+
+// HYPOTHESIS: a global at 0x0096e380; its name is not known.
+// FUNCTION: STARFLEETOP 0x00517f30
+float g_0096e380 = g_00795d30 - g_007afda8;
+
 // MATCH-ONLY: the members are stored by offset, as in the function below.
 // FUNCTION: STARFLEETOP 0x00517f43
 tAIHETOfficer::tAIHETOfficer(int aShipID) : tAIOfficer(aShipID)
