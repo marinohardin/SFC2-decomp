@@ -333,3 +333,9 @@ void fn_006ece90()
 {
 	atexit(fn_006ecea0);
 }
+
+// FUNCTION: STARFLEETOP 0x006ecec0
+WONAPI::BigInteger::BigInteger()
+{
+	((fn_006eaa00_object*)this)->fn_006eac90();
+}

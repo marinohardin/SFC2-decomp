@@ -26,6 +26,25 @@ void tDateAndTime::StreamIn( nDataStore::tInput& input )
 	input >> fTime;
 }
 
+// The library's _Construct for bytes.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as the
+// library's template is.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006f89e0
+template<> inline void _Construct( unsigned char* _P, const unsigned char& _V )
+{
+	new( (void*)_P ) unsigned char( _V );
+}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_006f89e0_use( unsigned char* p, const unsigned char& value )
+{
+	void (*construct)( unsigned char*, const unsigned char& ) = &std::_Construct;
+	construct( p, value );
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

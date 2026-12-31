@@ -7,6 +7,20 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/Thread/ThreadPool.h"
 
+// The library's pop_back; the destroy leaves no code, since a queued item has no destructor.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f51a0
+template<> void std::deque<tThreadPool::tWork>::pop_back()
+{
+	if( !empty() )
+	{
+		if( --_Size == 0 )
+		{
+			_Offset = 0;
+		}
+	}
+}
+
 // The deleting destructor of tCleanupGlobalPointer<tThreadPool>.
 // ~tCleanupGlobalPointer is expanded in it, so no source line leads to it.
 // FUNCTION: STARFLEETOP 0x006f5280 ??_G?$tCleanupGlobalPointer@VtThreadPool@@@@UAEPAXI@Z
