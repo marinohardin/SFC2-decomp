@@ -120,22 +120,18 @@ unsigned char tDDSurfMgr::mEnumDispModes( unsigned char (*callback)( int, int, i
     return hr == DD_OK;
 }
 
-// HYPOTHESIS: only the callee's symbol differs: the exe knows 0x006b4090 as tDDSurfMgr::mInit, and
-// the tree claims it as fn_006b4090. The same holds for the two functions below.
 // FUNCTION: STARFLEETOP 0x006b36d0
 unsigned char tDDSurfMgr::mInitFullScreenFlipping( unsigned int bitDepth, unsigned int width, unsigned int height, void *pWnd, void *arg5, unsigned int arg6 )
 {
-    return fn_006b4090( bitDepth, width, height, width, height, true, true, arg6, (HWND)pWnd, (int)arg5 );
+    return mInit( bitDepth, width, height, width, height, true, true, arg6, pWnd, arg5 );
 }
 
-// HYPOTHESIS: as above, the callee's symbol.
 // FUNCTION: STARFLEETOP 0x006b3700
 unsigned char tDDSurfMgr::mInitFullScreenBitBlt( unsigned int bitDepth, unsigned int width, unsigned int height, unsigned int backWidth, unsigned int backHeight, void *pWnd, void *arg7 )
 {
-    return fn_006b4090( bitDepth, backWidth, backHeight, width, height, true, false, 1, (HWND)pWnd, (int)arg7 );
+    return mInit( bitDepth, backWidth, backHeight, width, height, true, false, 1, pWnd, arg7 );
 }
 
-// HYPOTHESIS: as above, the callee's symbol.
 // FUNCTION: STARFLEETOP 0x006b3740
 unsigned char tDDSurfMgr::mInitWindowed( unsigned int bitDepth, unsigned int width, unsigned int height, void *pWnd, void *arg5 )
 {
@@ -145,7 +141,7 @@ unsigned char tDDSurfMgr::mInitWindowed( unsigned int bitDepth, unsigned int wid
     int screenHeight = GetDeviceCaps( hdc, VERTRES );
     ReleaseDC( desktop, hdc );
 
-    return fn_006b4090( bitDepth, width, height, screenWidth, screenHeight, false, false, 1, (HWND)pWnd, (int)arg5 );
+    return mInit( bitDepth, width, height, screenWidth, screenHeight, false, false, 1, pWnd, arg5 );
 }
 
 // FUNCTION: STARFLEETOP 0x006b38c0
