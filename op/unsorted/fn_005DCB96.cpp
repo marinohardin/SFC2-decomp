@@ -5,6 +5,10 @@
 #include <string>
 
 #include "Tiger/tvectormath.h"
+#include "unsorted/g_00c389b0_Owner.h"
+#include "unsorted/g_00c389a0_Owner.h"
+#include "unsorted/g_00c38990_Owner.h"
+#include "unsorted/g_00c38980_Owner.h"
 
 extern "C" int atexit(void (*func)(void));
 void fn_004bd431();
@@ -176,3 +180,23 @@ public:
 // FUNCTION: STARFLEETOP 0x005dd091
 // FUNCTION: STARFLEETOP 0x005dd05e
 std::string g_00c389c0_Owner::g_00c389c0 = " -- Ein";
+
+// FUNCTION: STARFLEETOP 0x005dd103
+// FUNCTION: STARFLEETOP 0x005dd0f7
+// FUNCTION: STARFLEETOP 0x005dd0c4
+std::string g_00c389b0_Owner::g_00c389b0 = " -- Aus";
+
+// FUNCTION: STARFLEETOP 0x005dd169
+// FUNCTION: STARFLEETOP 0x005dd15d
+// FUNCTION: STARFLEETOP 0x005dd12a
+std::string g_00c389a0_Owner::g_00c389a0 = "Universal";
+
+// FUNCTION: STARFLEETOP 0x005dd1cf
+// FUNCTION: STARFLEETOP 0x005dd1c3
+// FUNCTION: STARFLEETOP 0x005dd190
+std::string g_00c38990_Owner::g_00c38990 = "Pers\xf6nlich";
+
+// FUNCTION: STARFLEETOP 0x005dd235
+// FUNCTION: STARFLEETOP 0x005dd229
+// FUNCTION: STARFLEETOP 0x005dd1f6
+std::string g_00c38980_Owner::g_00c38980 = "Imperium";
