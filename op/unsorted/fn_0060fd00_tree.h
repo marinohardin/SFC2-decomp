@@ -11,6 +11,8 @@
 // the key and value types are not recovered, and the four are written on that one map's tree.
 // tMap is the class derived from this one that names the map's own _Erase, as eraseRight.
 typedef std::map<char, eMapObjectType>::_Imp fn_0060fd00_imp;
+// MATCH-ONLY: declared as a specialization; the copy is 0x00678710 (unsorted/fn_00678270.cpp).
+template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::iterator::operator++( int );
 template<class tMap>
 class fn_0060fd00_tree : public fn_0060fd00_imp
 {

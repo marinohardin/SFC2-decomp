@@ -117,6 +117,21 @@ fn_00680270_value::~fn_00680270_value()
 {
 }
 
+// The library's map constructor (<map>).
+// FUNCTION: STARFLEETOP 0x00682b80
+template<> std::map<char, long>::map( const std::less<char>& _Pred, const std::allocator<long>& _Al )
+	: _Tr( _Pred, false, _Al )
+{
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+#pragma inline_depth( 0 )
+void fn_emit_00682b80( void* place )
+{
+	new ( place ) std::map<char, long>( std::less<char>(), std::allocator<long>() );
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00682bf0
 void* tInterpreter::scalar_deleting_destructor(unsigned char flags)
 {
