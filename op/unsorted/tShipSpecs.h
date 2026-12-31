@@ -22,6 +22,22 @@ class tShipSpecs : public tListMember
 		long fn_00407e2a( fn_004021d1_Checksum *checksum );
 		// HYPOTHESIS: 0x0045c2be passes a message's stream and 2; the return type is unknown.
 		void fn_00408ff5(tSFCStream *aStream, int a2);
+		// The setters of single fields that the ship list columns at 0x00406c9b are given.
+		// MATCH-ONLY: only their unit sees them; more declarations change the code of other units.
+#ifdef TSHIPSPECS_COLUMN_SETTERS
+		void fn_004075bf( long value );
+		void fn_004075cc( float value );
+		void fn_004075d9( long value );
+		void fn_004075e6( long value );
+		void fn_004075f3( long value );
+		void fn_00407600( long value );
+		void fn_0040760d( long value );
+		void fn_0040761a( long value );
+		void fn_00407627( long value );
+		void fn_00407634( long value );
+		void fn_00407641( long value );
+		void fn_0040764e( long value );
+#endif
 		long m_0c;
 		long m_10;
 		char m_14[0x20];
