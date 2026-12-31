@@ -16,6 +16,32 @@ void fn_004f1783()
 // FUNCTION: STARFLEETOP 0x004f1794
 tMatrix gMatrix_00933f00;
 
+float fn_004baeb1(float x);
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_00933f48_VALUE { \
+	{ fn_004baeb1( 0.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 192.0f ) }, \
+	{ fn_004baeb1( 64.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 192.0f ) }, \
+	{ fn_004baeb1( 128.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 192.0f ) }, \
+	{ fn_004baeb1( 192.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 192.0f ) }, \
+	{ fn_004baeb1( 0.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 128.0f ) }, \
+	{ fn_004baeb1( 64.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 128.0f ) }, \
+	{ fn_004baeb1( 128.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 128.0f ) }, \
+	{ fn_004baeb1( 192.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 128.0f ) }, \
+	{ fn_004baeb1( 0.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 63.0f ) }, \
+	{ fn_004baeb1( 64.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 63.0f ) }, \
+	{ fn_004baeb1( 128.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 63.0f ) }, \
+	{ fn_004baeb1( 192.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 63.0f ) }, \
+	{ fn_004baeb1( 0.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 0.0f ) }, \
+	{ fn_004baeb1( 64.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 127.0f ), fn_004baeb1( 0.0f ) }, \
+	{ fn_004baeb1( 128.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 191.0f ), fn_004baeb1( 0.0f ) }, \
+	{ fn_004baeb1( 192.0f ), fn_004baeb1( 63.0f ), fn_004baeb1( 255.0f ), fn_004baeb1( 0.0f ) } }
+// HYPOTHESIS: the ESG impact's texture corners (u, v, u, v), one set for each of its sixteen
+// frames; one initializer stores them all.
+// FUNCTION: STARFLEETOP 0x004f17ab
+float g_00933f48[16][4] = g_00933f48_VALUE;
+
 extern char g_00934048;
 extern long g_00857914;
 extern long g_00857918;
