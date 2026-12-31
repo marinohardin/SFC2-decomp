@@ -293,3 +293,13 @@ tLogStream::tLogStream( tLog::tEventType eventType )
 }
 
 };
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fef40
+void fn_006fef40()
+{
+	atexit( fn_004bd431 );
+}

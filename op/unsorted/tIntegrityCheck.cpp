@@ -11,3 +11,20 @@ tIntegrityCheck::~tIntegrityCheck()
 {
 	fObject->Integrity();
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006ffc00
+void fn_006ffc00()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the same empty destructor for another global not identified.
+// FUNCTION: STARFLEETOP 0x006ffc30
+void fn_006ffc30()
+{
+	atexit( fn_004bd431 );
+}

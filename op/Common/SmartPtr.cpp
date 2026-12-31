@@ -12,3 +12,13 @@ void tRefCount::Release()
 	if ( InterlockedDecrement( &fRefCount ) <= 0 )
 		delete this;
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00702de0
+void fn_00702de0()
+{
+	atexit( fn_004bd431 );
+}
