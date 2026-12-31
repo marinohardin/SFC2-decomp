@@ -109,6 +109,7 @@ namespace WONAPI { class ServerRequestOp : public WONAPI_SERVERREQUESTOP_BASE
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
 #ifdef WONAPI_GETCERTOP_MEMBERS
 		virtual ~ServerRequestOp() {}
+		void fn_006df6d0();	// a slot of the vftable, called directly
 
 	protected:
 		char field_88[ 0x9c - 0x88 ];
@@ -139,6 +140,8 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 #ifndef WONAPI_GETCERTOP_MEMBERS
 		virtual ~GetCertOp();	// 0x006d8230, the compiler's own
 #endif
+		void fn_006d8410();
+		void fn_006d84e0();
 		int fn_006d85d0();
 		int fn_006d86d0();
 		int fn_006d89e0();

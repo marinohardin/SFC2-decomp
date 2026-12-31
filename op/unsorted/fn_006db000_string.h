@@ -28,7 +28,11 @@ public:
 		_Ptr = 0, _Len = 0, _Res = 0;
 		fn_006dbde0( _X, 0, (size_type)-1 );
 	}
+#ifdef FN_006DB000_STRING_ERASE_EXPANDED	// MATCH-ONLY: 0x006d8230 expands the destructor down to _Tidy
+	~basic_string() { _Tidy( true ); }
+#else
 	~basic_string();
+#endif
 	basic_string& operator=( const char* _S );
 	basic_string& fn_006db9e0( size_type _P0, size_type _M );
 	basic_string& fn_006dbde0( const basic_string& _X, size_type _P, size_type _M );
@@ -36,14 +40,68 @@ public:
 	void fn_006dbff0( size_type _N );
 	void fn_006dc010();
 	size_type max_size() const;
+#ifdef FN_006DB000_STRING_ERASE_EXPANDED	// MATCH-ONLY: erase as 0x006d84e0 expands it, for unsorted/fn_006D8000.cpp alone
+	basic_string( const char* _S, const allocator< char >& _Alloc = allocator< char >() );	// declared for <vector>, not used
+	__forceinline basic_string& erase( size_type _P0 = 0, size_type _M = (size_type)-1 )
+	{
+		if ( _Len < _P0 )
+			_Xran();
+		if ( _Len - _P0 < _M )
+			_M = _Len - _P0;
+		if ( 0 < _M )
+		{
+			_Freeze();
+			_Move( _Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M );
+			size_type _N = _Len - _M;
+			if ( _GrowErase( _N ) )
+				_Eos( _N );
+		}
+		return ( *this );
+	}
+	// _Grow( _N, false ), whose _Tidy( true ) is called and whose _Eos( 0 ) is expanded
+	__forceinline bool _GrowErase( size_type _N )
+	{
+		if ( (size_type)-3 < _N )
+			_Xlen();
+		if ( _N < _Len )
+			_Len = _N;
+		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+			if ( _N == 0 )
+			{
+				_Tidy( true );
+				return ( false );
+			}
+			else
+			{
+				fn_005da242( _N );
+				return ( true );
+			}
+		if ( _N == 0 )
+		{
+			if ( _Ptr != 0 )
+				_Eos( 0 );
+			return ( false );
+		}
+		else
+		{
+			if ( _Res < _N )
+				fn_005da242( _N );
+			return ( true );
+		}
+	}
+#endif
 	size_type size() const { return ( _Len ); }
 	size_type capacity() const { return ( _Res ); }
 	const char* c_str() const { return ( _Ptr == 0 ? &g_007b4be4 : _Ptr ); }
 
 private:
 	enum { _MIN_SIZE = 31 };
+#ifdef FN_006DB000_STRING_ERASE_EXPANDED	// public, as in <xstring>
+public:
+#endif
 	enum _Mref { _FROZEN = 0 };
 
+private:
 	void _Tidy( bool _Built );
 	void fn_005da242( size_type _N );
 	unsigned char& _Refcnt( const char* _U ) { return ( ( (unsigned char*)_U )[-1] ); }
