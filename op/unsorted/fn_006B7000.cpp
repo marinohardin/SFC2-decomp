@@ -1,6 +1,8 @@
 #include "dmp3d/dx6/d3denum.h"
 #include <ddraw.h>
 #include <d3d.h>
+#include <stdio.h>
+#include "dmp3d/dx6/ddraw6.h"
 #include "unsorted/tGLRectI.h"
 #include "unsorted/fn_006B7000.h"
 
@@ -15,9 +17,11 @@ extern LPDIRECTDRAW2 g_pDD;    // 0x00c7c618
 EXTERN_C const GUID IID_IDirectDraw4;    // the toolchain's ddraw.h predates it
 EXTERN_C const GUID IID_IDirect3D3;    // likewise d3d.h
 EXTERN_C const GUID IID_IDirect3DRefDevice;    // likewise
+EXTERN_C const GUID IID_IDirect3DNullDevice;    // likewise
 extern int g_bDevicesEnumerated;    // 0x00c7c620
 
 HRESULT WINAPI Enum3DDevicesCallback(GUID *guid, char *description, char *name, _D3DDeviceDesc *halDesc, _D3DDeviceDesc *helDesc, void *context);    // 0x006b7b80
+HRESULT WINAPI EnumDisplayModesCallback(DDSURFACEDESC2 *desc, void *context);    // 0x006b7dd0, named in the SDK's d3denum.obj
 
 BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, void *context, HMONITOR__ *monitor);    // 0x006b79f0
 BOOL WINAPI DirectDrawEnumCallback(GUID *guid, char *description, char *name, void *context);    // 0x006b7f00
@@ -521,6 +525,129 @@ BOOL WINAPI DirectDrawEnumCallbackEx(GUID *guid, char *description, char *name, 
 
 	pD3D->Release();
 	g_pDD->Release();
+	return 1;
+}
+
+// Adds a device to the driver passed as the context, unless it has no display mode it can use. The
+// null device is passed over, and so is a software device of any driver but the primary one.
+// A device is 0x150 bytes: +0x14 its name, +0x3c its description, 0xfc bytes in DirectX 6.
+// FUNCTION: STARFLEETOP 0x006b7b80
+HRESULT WINAPI Enum3DDevicesCallback(GUID *guid, char *description, char *name, _D3DDeviceDesc *halDesc, _D3DDeviceDesc *helDesc, void *context)
+{
+	D3DEnum_DriverInfo *driver = (D3DEnum_DriverInfo *)context;
+
+	if (guid == 0 || halDesc == 0 || helDesc == 0 || driver == 0)
+		return 0;
+
+	if (*guid == IID_IDirect3DNullDevice)
+		return 1;
+
+	g_bDevicesEnumerated = 1;
+
+	BOOL hardware = halDesc->dwFlags != 0;
+	_D3DDeviceDesc *desc = hardware ? halDesc : helDesc;
+
+	if (driver->field_0x010 != 0 && !hardware)
+		return 1;
+
+	if (g_fnAppConfirmFn != 0 && FAILED(g_fnAppConfirmFn((_DDCAPS_DX7 *)driver->field_0x064, desc)))
+		return 1;
+
+	char *device = new char[0x150];
+	if (device == 0)
+		return 0;
+
+	ZeroMemory(device, 0x150);
+	*(GUID *)device = *guid;
+	*(GUID **)(device + 0x10) = (GUID *)device;
+	strncpy(device + 0x14, name, 39);
+	memcpy(device + 0x3c, desc, 0xfc);
+	*(BOOL *)(device + 0x138) = hardware;
+
+	if (hardware)
+		driver->field_0x360 = device;
+	else if (driver->field_0x360 == 0 && (helDesc->dcmColorModel & D3DCOLOR_RGB))
+		driver->field_0x360 = device;
+
+	g_pDD->EnumDisplayModes(0, 0, device, (LPDDENUMMODESCALLBACK)EnumDisplayModesCallback);
+
+	DDSURFACEDESC2 desktop;
+	desktop.dwSize = sizeof(desktop);
+	g_pDD->GetDisplayMode((LPDDSURFACEDESC)&desktop);
+	DWORD desktopDepth = desktop.ddpfPixelFormat.dwRGBBitCount;
+
+	if (driver->field_0x064[2] & 0x80000)
+	{
+		for (char *mode = *(char **)(device + 0x148); mode != 0; mode = *(char **)(mode + 0xa4))
+		{
+			if (((DDSURFACEDESC2 *)mode)->ddpfPixelFormat.dwRGBBitCount == desktopDepth)
+			{
+				*(BOOL *)(device + 0x13c) = TRUE;
+				if (driver->field_0x010 == 0)
+					*(BOOL *)(device + 0x140) = TRUE;
+			}
+		}
+	}
+
+	if (*(char **)(device + 0x148) != 0)
+	{
+		char **link = &driver->field_0x364;
+		while (*link != 0)
+			link = (char **)(*link + 0x14c);
+		*link = device;
+	}
+	else
+	{
+		delete device;
+	}
+
+	if (*guid == IID_IDirect3DRefDevice)
+		g_bRefRastEnumerated = 1;
+
+	return 1;
+}
+
+// Adds a display mode to the device passed as the context, when the device can render at the
+// mode's depth. A mode is 0xa8 bytes: the surface description, +0x7c its text, +0xa4 the next.
+// The device's mode at +0x144 is 640 x 480 x 16, or else the first one.
+// FUNCTION: STARFLEETOP 0x006b7dd0
+HRESULT WINAPI EnumDisplayModesCallback(DDSURFACEDESC2 *desc, void *context)
+{
+	char *device = (char *)context;
+
+	if (desc == 0 || device == 0)
+		return 0;
+
+	DWORD depths = *(DWORD *)(device + 0xd8);    // the description's dwDeviceRenderBitDepth
+	DWORD bitCount = desc->ddpfPixelFormat.dwRGBBitCount;
+
+	if (bitCount == 32 && !(depths & DDBD_32))
+		return 1;
+	if (bitCount == 24 && !(depths & DDBD_24))
+		return 1;
+	if (bitCount == 16 && !(depths & DDBD_16))
+		return 1;
+	if (bitCount == 8)
+		return 1;
+
+	char *mode = new char[0xa8];
+	if (mode == 0)
+		return 0;
+
+	ZeroMemory(mode, 0xa8);
+	memcpy(mode, desc, sizeof(DDSURFACEDESC2));
+	sprintf(mode + 0x7c, "%ld x %ld x %ld", desc->dwWidth, desc->dwHeight, bitCount);
+
+	char **link = (char **)(device + 0x148);
+	while (*link != 0)
+		link = (char **)(*link + 0xa4);
+	*link = mode;
+
+	if (desc->dwWidth == 640 && desc->dwHeight == 480 && desc->ddpfPixelFormat.dwRGBBitCount == 16)
+		*(char **)(device + 0x144) = mode;
+	if (*(char **)(device + 0x144) == 0)
+		*(char **)(device + 0x144) = mode;
+
 	return 1;
 }
 
