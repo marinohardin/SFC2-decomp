@@ -634,30 +634,30 @@ string operator+( const char* _L, const string& _R );
 template<> string __cdecl operator+(const string& _L, const char* _R);
 }
 
-// MATCH-ONLY: a temporary std::string whose destructor is expanded; with the library's own class this
-// unit would emit a copy of the claimed one (0x005f762d). It is the library's _Tidy( true ) written out.
-class fn_006e4ff0_text
-{
-public:
-	~fn_006e4ff0_text()
-	{
-		if ( m_ptr == 0 )
-			;
-		else if ( refcnt( m_ptr ) == 0 || refcnt( m_ptr ) == std::string::_FROZEN )
-			m_allocator.deallocate( m_ptr - 1, m_res + 2 );
-		else
-			--refcnt( m_ptr );
-		m_ptr = 0, m_len = 0, m_res = 0;
-	}
-	const std::string& get() const { return *reinterpret_cast< const std::string* >( this ); }
+#include "unsorted/fn_006e4ff0_text.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-private:
-	static unsigned char& refcnt( const char* p ) { return ( (unsigned char*)p )[ -1 ]; }
 
-	std::allocator< char > m_allocator;
-	char* m_ptr;
-	unsigned int m_len, m_res;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The two operators, with that class as the result.
 typedef std::string ( __cdecl *fn_006e4ff0_prefix )( const char*, const std::string& );

@@ -4,6 +4,8 @@
 // Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: 0x006e51b0 passes the claimed destructor (0x005f762d) on
+#define WONAPI_GETMOTDOP_DTOR_EXPANDED	// MATCH-ONLY: 0x006e51b0 is made from the members
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include <ctype.h>
 #include <stdio.h>
@@ -55,6 +57,19 @@ template<> inline std::string& std::string::operator=( const char* _S )
 #include "unsorted/fn_006e5cf0_object.h"
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/WONAPI__GetMOTDOp.h"
+
+// The compiler's own destructor, with those of the members and of the tracker expanded.
+// HYPOTHESIS: not exact: the calls, the unwind states and the frame are the original's, but VC6 keeps
+// the tracker's address in ebp and the first tree's head in memory, the original the reverse (lea esi,
+// add esi, 24). With the tracker as a member of a class directly on AsyncOp the registers are right and
+// the unwind states wrong; with the tree object as a second base of the tracker VC6 adds a null test.
+// FUNCTION: STARFLEETOP 0x006e51b0 ??1GetMOTDOp@WONAPI@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the original.
+void fn_emit_006e51b0( WONAPI::GetMOTDOp* op )
+{
+	op->GetMOTDOp::~GetMOTDOp();
+}
 
 // HYPOTHESIS: a reference-counted owner with two further fields that pick the state it ends in;
 // the class is not known.
