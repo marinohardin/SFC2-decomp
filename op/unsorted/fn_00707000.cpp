@@ -25,6 +25,7 @@ namespace std
 
 // The tree's specializations; its header names the pair specialized above.
 #include "unsorted/fn_007133b0_tree.h"
+#include <algorithm>
 
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x00707230
@@ -67,6 +68,17 @@ template<> void fn_007133b0_tree::iterator::_Dec()
 	}
 }
 
+// MATCH-ONLY: the library's templates at 0x00707310 and 0x007073c0 are written as
+// specializations so the copies' bodies sit in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00707310
+template<> inline void _Construct( pair<const nDatabase::tID, nDatabase::tDatabaseObject*>* _P, const pair<const nDatabase::tID, nDatabase::tDatabaseObject*>& _V )
+{
+	new ((void *)_P) pair<const nDatabase::tID, nDatabase::tDatabaseObject*>( _V );
+}
+}
+
 template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}
@@ -102,6 +114,28 @@ void* std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>
 		::operator delete(this);
 	return this;
 }
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x007073c0
+template<> inline nDatabase::tDatabaseObject** remove_copy( nDatabase::tDatabaseObject** _F, nDatabase::tDatabaseObject** _L, nDatabase::tDatabaseObject** _X, nDatabase::tDatabaseObject* const& _V )
+{
+	for ( ; _F != _L; ++_F )
+		if ( !( *_F == _V ) )
+			*_X++ = *_F;
+	return ( _X );
+}
+}
+
+// MATCH-ONLY: makes VC6 emit the two copies above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00707310( std::pair<const nDatabase::tID, nDatabase::tDatabaseObject*>* value,
+	nDatabase::tDatabaseObject** objects, nDatabase::tDatabaseObject* const& object )
+{
+	std::_Construct( value, *value );
+	std::remove_copy( objects, objects, objects, object );
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x007074c0
