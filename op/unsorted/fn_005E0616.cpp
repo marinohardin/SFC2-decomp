@@ -35,6 +35,50 @@ void fn_005e0600()
 // FUNCTION: STARFLEETOP 0x005e0616
 std::string g_00c38c28 = "MetaViewPortHandlerNameC";
 
+unsigned int __fastcall fn_006078f5( const unsigned char* p );
+
+// HYPOTHESIS: 29 three-byte entries at 0x007b4e8c and the values read from them, at 0x00c38c38;
+// their names are not known.
+extern const unsigned char g_007b4e8c[29][3];
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00c38c38_VALUE { \
+	fn_006078f5( g_007b4e8c[0] ), \
+	fn_006078f5( g_007b4e8c[1] ), \
+	fn_006078f5( g_007b4e8c[2] ), \
+	fn_006078f5( g_007b4e8c[3] ), \
+	fn_006078f5( g_007b4e8c[4] ), \
+	fn_006078f5( g_007b4e8c[5] ), \
+	fn_006078f5( g_007b4e8c[6] ), \
+	fn_006078f5( g_007b4e8c[7] ), \
+	fn_006078f5( g_007b4e8c[8] ), \
+	fn_006078f5( g_007b4e8c[9] ), \
+	fn_006078f5( g_007b4e8c[10] ), \
+	fn_006078f5( g_007b4e8c[11] ), \
+	fn_006078f5( g_007b4e8c[12] ), \
+	fn_006078f5( g_007b4e8c[13] ), \
+	fn_006078f5( g_007b4e8c[14] ), \
+	fn_006078f5( g_007b4e8c[15] ), \
+	fn_006078f5( g_007b4e8c[16] ), \
+	fn_006078f5( g_007b4e8c[17] ), \
+	fn_006078f5( g_007b4e8c[18] ), \
+	fn_006078f5( g_007b4e8c[19] ), \
+	fn_006078f5( g_007b4e8c[20] ), \
+	fn_006078f5( g_007b4e8c[21] ), \
+	fn_006078f5( g_007b4e8c[22] ), \
+	fn_006078f5( g_007b4e8c[23] ), \
+	fn_006078f5( g_007b4e8c[24] ), \
+	fn_006078f5( g_007b4e8c[25] ), \
+	fn_006078f5( g_007b4e8c[26] ), \
+	fn_006078f5( g_007b4e8c[27] ), \
+	fn_006078f5( g_007b4e8c[28] ) }
+
+typedef unsigned int UINT;	// as <windows.h> has it; the manifest reads a one-word type only
+
+// FUNCTION: STARFLEETOP 0x005e0667
+UINT g_00c38c38[29] = g_00c38c38_VALUE;
+
 // FUNCTION: STARFLEETOP 0x005e081b
 nAsyncClientMapProcedures::tReceiveMapData::tReceiveMapData( void* param_1 ) :
 	field_44( param_1 )
