@@ -1,6 +1,9 @@
 #include <ios>
 #include <string>
 #include <string.h>
+#include <streambuf>
+// Declared ahead of the first use of streambuf's vtable; defined below in address order.
+template<> inline std::basic_streambuf<char, std::char_traits<char> >::~basic_streambuf();
 #include "unsorted/fn_00404230_open.h"
 
 // The library's `vbase destructor' of std::ifstream (it matches the SDK libraries' copy).
@@ -770,6 +773,14 @@ inline std::basic_stringstream<char, std::char_traits<char>, std::allocator<char
 {
 }
 
+// The library's stream buffer destructor, written as the header writes it.
+// FUNCTION: STARFLEETOP 0x004039b6
+// FUNCTION: STARFLEETOP 0x00402e5d
+template<>
+inline std::basic_streambuf<char, std::char_traits<char> >::~basic_streambuf()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00402e75
 template<>
 inline int std::basic_streambuf<char, std::char_traits<char> >::uflow()
@@ -819,6 +830,7 @@ inline int std::basic_streambuf<char, std::char_traits<char> >::xsputn(const cha
     return (_Size);
 }
 
+// FUNCTION: STARFLEETOP 0x004039fd
 // FUNCTION: STARFLEETOP 0x00402fa8
 template<>
 inline std::basic_iostream<char, std::char_traits<char> >::~basic_iostream()

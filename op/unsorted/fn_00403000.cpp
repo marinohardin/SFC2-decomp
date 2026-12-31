@@ -3,6 +3,10 @@
 #include <sstream>
 
 #include "unsorted/fn_00404230_open.h"
+#include "unsorted/fn_004041b2_Obj.h"
+
+// Declared ahead of the first use of stringbuf's vtable; defined below in address order.
+template<> inline std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::~basic_stringbuf();
 
 // MATCH-ONLY: the library's stream buffer members that this unit holds, each written out as the
 // library header writes it, so that its claim has a line of its own.
@@ -115,6 +119,16 @@ template<>
 inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N)
 {
     return (_File == 0 || fn_00736c14(_File, _S, _IOFBF, _N * sizeof(char)) != 0 ? 0 : this);
+}
+
+// The library's string buffer destructor, written as the header writes it; 0x004041b2 is the
+// buffer's _Tidy.
+// FUNCTION: STARFLEETOP 0x00403a28
+// FUNCTION: STARFLEETOP 0x00403a44
+template<>
+inline std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::~basic_stringbuf()
+{
+    ((fn_004041b2_Obj*)this)->fn_004041b2();
 }
 
 // The library's `vbase destructors' of std::ostream and std::istream, compiler-emitted here.
