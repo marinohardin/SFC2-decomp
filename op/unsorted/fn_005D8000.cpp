@@ -81,6 +81,9 @@ template<> inline WONAPI::SmartPtr< WONAPI::AsyncOp >::~SmartPtr()
 	reinterpret_cast< fn_005d6a66_value* >( this )->fn_005d6a66();
 }
 
+// The deleting destructor, emitted with the vftable that the constructor below stores.
+// FUNCTION: STARFLEETOP 0x005d8326 ??_GSendMsgOp@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x005d8845
 WONAPI::SendMsgOp::SendMsgOp( fn_0046de63_object* data, long param_2 ) :
 	SendBytesOp( 0, param_2 ),

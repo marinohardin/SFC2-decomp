@@ -4,8 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 // The class is in unsorted/fn_005e907e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005E9000_stdexcept.h"
 #include "unsorted/fn_005e907e_owner.h"
-
 
 
 
@@ -388,6 +388,27 @@ void fn_005e95d1_use( std::vector< tMetaMapNormalHex >& v )
 {
 	tMetaMapNormalHex* (std::vector< tMetaMapNormalHex >::*range_erase)( tMetaMapNormalHex*, tMetaMapNormalHex* ) = &std::vector< tMetaMapNormalHex >::erase;
 	(v.*range_erase)( v.begin(), v.end() );
+}
+
+// HYPOTHESIS: the element type of the vector whose range check this is; the table names it after
+// the exception it throws.
+// FUNCTION: STARFLEETOP 0x005e9627
+template<> void std::vector< fn_005eaa12_elem >::_Xran() const
+{
+	_THROW( out_of_range, "invalid vector<T> subscript" );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_emit_005e9627( std::vector< fn_005eaa12_elem >& v )
+{
+	v.at( 0 );
+}
+
+// The exception's members, which the throw above makes this unit use.
+// FUNCTION: STARFLEETOP 0x005e969d
+void std::out_of_range::_Doraise() const
+{
+	_RAISE( *this );
 }
 
 // MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.

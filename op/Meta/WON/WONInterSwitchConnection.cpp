@@ -295,6 +295,8 @@ void WONAPI::SocketOp::fn_005d800e()
 	reinterpret_cast< fn_005d800e_view* >( this )->vfunction5();
 }
 
+// FUNCTION: STARFLEETOP 0x005d8013 ??_GSocketOp@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x005d802f ??_GConnectOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x005d804b
