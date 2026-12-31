@@ -35,7 +35,7 @@ nAsyncShipProcedures::tGetSupplyDockInfo::tGetSupplyDockInfo( void* relay ) : fi
 	fn_00718f10( 7, new tMemberCallback<tGetSupplyDockInfo,const nDataStore::tBuffer*>( this, fn_00587eac ) );
 	fn_00719050();
 }
-
+// FUNCTION: STARFLEETOP 0x00587bdf
 // FUNCTION: STARFLEETOP 0x00587bfb
 nAsyncShipProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo()
 {

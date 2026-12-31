@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nAsyncCharacterProcedures__tAwardMedal.h"
-
+// FUNCTION: STARFLEETOP 0x00591848
 // FUNCTION: STARFLEETOP 0x00591864
 nAsyncCharacterProcedures::tAwardMedal::~tAwardMedal()
 {
