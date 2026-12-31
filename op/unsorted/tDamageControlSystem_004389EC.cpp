@@ -1,6 +1,22 @@
 // tDamageControlSystem's constructor; original file unknown.
 
 #include "unsorted/tDamageControlSystem.h"
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431); it
+// stands before the next object's initializer, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004389c9
+void fn_004389c9()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x0090b030; its name is not known.
+// FUNCTION: STARFLEETOP 0x004389da
+tMatrix g_0090b030;
 
 // FUNCTION: STARFLEETOP 0x004389ec
 // HYPOTHESIS: param_3 points at two ints (+4, +8) the system's levels are counted from, as in

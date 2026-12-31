@@ -2,6 +2,22 @@
 // Original file unknown; class layout reconstructed from the constructor only.
 
 #include "unsorted/tCloakSystem.h"
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431); it
+// stands before the next object's initializer, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004381c1
+void fn_004381c1()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x0090afe8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004381d2
+tMatrix g_0090afe8;
 
 // FUNCTION: STARFLEETOP 0x004381e4
 // HYPOTHESIS: four parameters (ret 0x10); only the first two are used here.

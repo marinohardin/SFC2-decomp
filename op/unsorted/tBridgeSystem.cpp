@@ -2,11 +2,27 @@
 // Original file unknown; class layout reconstructed from the constructor only.
 
 #include "unsorted/tBridgeSystem.h"
+#include "Tiger/tvectormath.h"
 
 class tSFCStream;
 
 // 0x0040eafc (unsorted/fn_0040D63F.cpp): saves or loads one flag under a name.
 void fn_0040eafc(unsigned char* value, tSFCStream& buf, unsigned char flags, char* name);
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431); it
+// stands before the next object's initializer, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x00436acb
+void fn_00436acb()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x0090af98; its name is not known.
+// FUNCTION: STARFLEETOP 0x00436adc
+tMatrix g_0090af98;
 
 // FUNCTION: STARFLEETOP 0x00436aee
 // HYPOTHESIS: param_3 points at two ints (+4, +8) the system's levels are counted from.
