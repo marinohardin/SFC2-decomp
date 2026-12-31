@@ -136,6 +136,7 @@ void fn_emit_00403131()
 #pragma inline_depth()
 
 int fn_00736b21(FILE* file, __int64* position);
+int fn_00736bfc(FILE* file, const __int64* position);
 int fn_00736c14(FILE* file, char* buffer, int mode, unsigned int size);
 int fn_00736a1e(int ch, FILE* stream);
 int fn_00736a59(int ch, FILE* stream);
@@ -148,6 +149,8 @@ template<> inline int std::filebuf::underflow();
 template<> inline int std::filebuf::uflow();
 template<> inline std::filebuf::pos_type std::filebuf::seekoff(std::filebuf::off_type _O,
     std::ios_base::seekdir _Way, std::ios_base::openmode);
+template<> inline std::filebuf::pos_type std::filebuf::seekpos(std::filebuf::pos_type _P,
+    std::ios_base::openmode);
 template<> inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N);
 
 // The library's std::ifstream constructor taking (name, mode); the exe names its vtable
@@ -309,6 +312,25 @@ inline std::filebuf::pos_type std::filebuf::seekoff(std::filebuf::off_type _O,
     if (_File == 0 || fseek(_File, _O, _Way) != 0
         || fn_00736b21(_File, &_Fp) != 0)
         return (pos_type(_BADOFF));
+    return (pos_type(_State, _Fp));
+}
+
+// FUNCTION: STARFLEETOP 0x0040388f
+template<>
+inline std::filebuf::pos_type std::filebuf::seekpos(std::filebuf::pos_type _P,
+    std::ios_base::openmode)
+{
+    fpos_t _Fp = _P.get_fpos_t();
+    std::filebuf::off_type _Off = (std::filebuf::off_type)_P - _FPOSOFF(_Fp);
+    if (_File == 0 || fn_00736bfc(_File, &_Fp) != 0
+        || _Off != 0 && fseek(_File, _Off, SEEK_CUR) != 0
+        || fn_00736b21(_File, &_Fp) != 0)
+        return (pos_type(_BADOFF));
+    if (_Str != 0)
+    {
+        _State = _P.state();
+        _Str->erase();
+    }
     return (pos_type(_State, _Fp));
 }
 

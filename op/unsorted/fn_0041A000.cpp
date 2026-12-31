@@ -46,7 +46,8 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 // Defined below (0x0041aa4e), likewise.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long _V) const;
 
-// Defined below (0x0041aa99, 0x0041aae4, 0x0041ab55), likewise.
+// Defined below (0x0041abc6, 0x0041aa99, 0x0041aae4, 0x0041ab55), likewise.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const void* _V) const;
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, unsigned long _V) const;
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, double _V) const;
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long double _V) const;
@@ -371,6 +372,22 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	int _Psig = _MAX_SIG_DIG < _Prec ? _MAX_SIG_DIG : _Prec;
 	_Prec -= _Psig;
 	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, fn_00750edb_Access::ffmt(_Fmt, 'L', _X.flags()), _Psig, _V)));
+}
+
+// std::num_put<char>::do_put(const void*), a pointer's text with its padding. HYPOTHESIS: the
+// buffer's size; the frame allows 65 to 68 bytes.
+// FUNCTION: STARFLEETOP 0x0041abc6
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const void* _V) const
+{
+	char _Buf[2 * 32 + 1];
+	int _N = sprintf(_Buf, "%p", _V);
+	size_t _M = _X.width() <= 0 || _X.width() <= _N ? 0 : _X.width() - _N;
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	_F = _Putc(_F, _Buf, _N);
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
 }
 
 // std::num_put<char>::_Fput: writes a floating-point number's text with its decimal point, trailing
