@@ -137,6 +137,39 @@ void fn_emit_00707310( std::pair<const nDatabase::tID, nDatabase::tDatabaseObjec
 }
 #pragma inline_depth()
 
+namespace std
+{
+template<> inline void _Distance( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, int& _N );	// 0x00707940
+
+// The library's binary search over the database's locks.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00707400
+template<> inline deque<nDatabase::tDatabase::tLockInfo>::iterator _Lower_bound( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, const unsigned long& _V, int* )
+{
+	int _N = 0;
+	_Distance( _F, _L, _N );
+	for ( ; 0 < _N; )
+	{
+		int _N2 = _N / 2;
+		deque<nDatabase::tDatabase::tLockInfo>::iterator _M = _F;
+		advance( _M, _N2 );
+		if ( *_M < _V )
+			_F = ++_M, _N -= _N2 + 1;
+		else
+			_N = _N2;
+	}
+	return ( _F );
+}
+}
+
+// MATCH-ONLY: makes VC6 emit the search above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00707400( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it, const unsigned long& id )
+{
+	std::_Lower_bound( it, it, id, (int*)0 );
+}
+#pragma inline_depth()
+
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x007074c0
 template<> inline std::deque<nDatabase::tDatabase::tLockInfo>::iterator std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator+( ptrdiff_t _N ) const
