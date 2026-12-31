@@ -8,6 +8,17 @@ void fn_004d319b( long arg1, float arg2 );
 
 #include "unsorted/tShip.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a static whose class, name and
+// address are not known; a guard test stands in front of it.
+// FUNCTION: STARFLEETOP 0x0045d224
+void fn_0045d224()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0045d230
 tShip& tShip::operator=( const tShip& source )
 {
