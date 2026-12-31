@@ -145,6 +145,18 @@ void tScrollBar::fn_004c8c6a( int x, int y )
 	}
 }
 
+// HYPOTHESIS: an object at 0x009254a8 with a constructor (0x004c8da8, not written yet) and no
+// destructor; its class is not known. The constructor registers the two factories below by name,
+// once, and stores nothing in the object.
+class g_009254a8_Class
+{
+public:
+	g_009254a8_Class();
+};
+
+// FUNCTION: STARFLEETOP 0x004c8d9e
+g_009254a8_Class g_009254a8;
+
 // HYPOTHESIS: the factory of tScrollBar (the object is 0xdc bytes).
 // FUNCTION: STARFLEETOP 0x004c8de0
 tScrollBar* fn_004c8de0()
