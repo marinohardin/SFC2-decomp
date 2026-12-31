@@ -371,6 +371,13 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 #define WONAPI_PARAMCOMPLETION_BY_VALUE
 #include "unsorted/WONAPI__ParamCompletion.h"
 
+// Runs when an operation of the socket ends: hands it to the socket.
+// FUNCTION: STARFLEETOP 0x006cfc00
+void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket )
+{
+	reinterpret_cast< WONAPI::QueueSocket* >( socket.get() )->fn_006cfc90( op.get() );
+}
+
 // Name and vftable (0x007b4bcc) from the exe's RTTI; 0x006cfc90 allocates 0x54 bytes.
 // HYPOTHESIS: the base; the constructor calls SocketOp's.
 namespace WONAPI { class CloseOp : public WONAPI::SocketOp
@@ -474,9 +481,6 @@ void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
 	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
 	fn_006cff90();
 }
-
-// HYPOTHESIS: what runs when a receive operation ends; the parameter is the socket.
-void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
 
 // HYPOTHESIS: the operation's pointer to its socket, as fn_006cee90_ref but for an object that is
 // there: the original takes the new reference with no test for null.

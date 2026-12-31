@@ -26,6 +26,13 @@ namespace WONAPI { template<> class SmartPtr< RefCount >
 #ifdef WONAPI_PARAMCOMPLETION_POINTER	// MATCH-ONLY: that unit calls the release's copy at 0x006dbc40
 		~SmartPtr() { reinterpret_cast< tElement_006dbc40* >( this )->tElement_006dbc40::~tElement_006dbc40(); }
 		RefCount* get() const { return m_value; }
+#elif defined( WONAPI_PARAMCOMPLETION_BY_VALUE )	// MATCH-ONLY: 0x006cfc00 expands the release
+		~SmartPtr()
+		{
+			if( m_value )
+				SmartPtr< fn_0046de63_Object >::fn_release( reinterpret_cast< fn_0046de63_Object* >( m_value ) );
+		}
+		RefCount* get() const { return m_value; }
 #else
 		~SmartPtr()
 		{
@@ -88,6 +95,27 @@ public:
 };
 #endif
 
+#ifdef WONAPI_PARAMCOMPLETION_BY_VALUE
+// MATCH-ONLY: the constructor's parameter, a SmartPtr< RefCount > by value: 0x006cff90 calls the
+// release that 0x006cfc00 expands.
+class fn_006cff90_argument
+{
+public:
+	fn_006cff90_argument( WONAPI::RefCount* object )
+	{
+		::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 );
+		m_value = object;
+	}
+	~fn_006cff90_argument()
+	{
+		if( m_value )
+			reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+	}
+
+	WONAPI::RefCount* m_value;
+};
+#endif
+
 // Names from the exe's RTTI. HYPOTHESIS: the members' names; the second slot's name and arguments.
 namespace WONAPI { template< class tnResult > class CompletionBase : public WONAPI::RefCount
 	{
@@ -118,7 +146,7 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 		{
 		}
 #elif defined( WONAPI_PARAMCOMPLETION_BY_VALUE )	// MATCH-ONLY: the same for unsorted/fn_006CF000.cpp, which calls the copy's constructor
-		ParamCompletion( iHandler handler, tnParam param ) :
+		ParamCompletion( iHandler handler, fn_006cff90_argument param ) :
 			m_handler( handler ),
 			m_param( reinterpret_cast< const SmartPtr< fn_006dbaf0_Value >& >( param ) )
 		{

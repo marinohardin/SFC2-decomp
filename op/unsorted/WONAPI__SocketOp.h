@@ -37,11 +37,24 @@ namespace WONAPI { template< class T > class SmartPtr
 		}
 #endif
 		T* get() const { return m_value; }
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: the body of 0x0046de63, expanded in 0x006cfc00
+		~SmartPtr()
+		{
+			if( m_value )
+				fn_release( reinterpret_cast< fn_0046de63_Object* >( m_value ) );
+		}
+		static void fn_release( fn_0046de63_Object* object )
+		{
+			if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )
+				delete object;
+		}
+#else
 		~SmartPtr()
 		{
 			if( m_value )
 				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
 		}
+#endif
 
 	private:
 		T* m_value;
@@ -349,6 +362,7 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 #endif
 #ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
 		int fn_006d1120();	// HYPOTHESIS: a slot of the vftable
+		int fn_006d1140();	// a slot of the vftable
 #endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SendBytesOp( fn_0046de63_object* data, fn_0046de63_Object* socket ) :
@@ -370,7 +384,7 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 		}
 #endif
 
-	private:
+	protected:	// 0x006d11e0, a member of SendMsgOp, uses both
 		fn_006e16c0_object field_54;
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )
 		SmartPtr< SendMsgOp > field_60;
@@ -409,6 +423,9 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 #endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendMsgOp();	// 0x005d8342
+#endif
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		int fn_006d11e0();	// a slot of the vftable
 #endif
 
 	private:

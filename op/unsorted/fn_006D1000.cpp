@@ -34,8 +34,8 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 #include "unsorted/fn_006e19b0_object.h"
 
 #include "unsorted/WONAPI__AsyncSocket.h"
-
-
+#include "unsorted/fn_006cdd40_owner.h"
+#include "unsorted/fn_006cdf80_owner.h"
 
 
 
@@ -86,6 +86,48 @@ int WONAPI::RecvMsgOp::fn_006d10f0()
 int WONAPI::SendBytesOp::fn_006d1120()
 {
 	reinterpret_cast< fn_006e19b0_object& >( field_54 ).fn_006e1d10();
+	return reinterpret_cast< fn_006d1500_operation* >( this )->fn_vfunction4();
+}
+
+// Sends the bytes that are left. Ends with an error, or with 100001 (the socket would block) when the
+// operation has no time left.
+// FUNCTION: STARFLEETOP 0x006d1140
+int WONAPI::SendBytesOp::fn_006d1140()
+{
+	// MATCH-ONLY: the member as the reader it is, without a reference: the original reads the data and
+	// the size through this.
+#define reader reinterpret_cast< fn_006e19b0_object& >( field_54 )
+	while( reader.m00 < reader.m08 )
+	{
+		reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce5f0(
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0920() );
+		int sent = 0;
+		unsigned long size = reader.m08;
+		const char* data = reader.m04;
+		int result = reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce750(
+			data + reader.m00, size - reader.m00, &sent );
+		if( sent > 0 )
+			reader.fn_006e1700( sent );
+		if( result != 100001 )
+			return result;
+		if( reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0920() == 0 )
+			return 100001;
+	}
+	return 0;
+#undef reader
+}
+
+// Starts from the message as it was given, lets the socket's entries work on it and sends what they leave.
+// FUNCTION: STARFLEETOP 0x006d11e0
+int WONAPI::SendMsgOp::fn_006d11e0()
+{
+	tRef_006e15b0& message = reinterpret_cast< tRef_006e15b0& >( field_60 );
+	message = reinterpret_cast< tRef_006e15b0& >( field_64 );
+	int result = reinterpret_cast< fn_006cdd40_owner* >( field_4c.get() )->fn_006cdeb0( reinterpret_cast< int >( &message ) );
+	if( result != 0 )
+		return result;
+	reinterpret_cast< fn_006e19b0_object& >( field_54 ).fn_006e16e0(
+		message.get() ? message.get()->m08 : 0, message.get() ? message.get()->m0c : 0 );
 	return reinterpret_cast< fn_006d1500_operation* >( this )->fn_vfunction4();
 }
 
