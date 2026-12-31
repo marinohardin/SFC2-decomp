@@ -6,7 +6,7 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/nSwitch__tAddress.h"
 
-// No destructor is declared: slot 0 (0x00714550) is a body the linker shares with other classes.
+// No destructor is declared: slot 0 (0x00714550) calls the implicit one (0x00714500).
 // The table's row for 0x00714380 is not a constructor: it is a message handler that reads one.
 namespace nSwitch { class tAssignCentralDirectoryID : public nDataStore::tStreamable
 	{

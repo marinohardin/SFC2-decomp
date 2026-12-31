@@ -72,6 +72,9 @@ void nSwitch::tSwitch::fn_00714380( void* message )
 // The destructor of the request with the central directory's ID; the compiler generates it.
 // FUNCTION: STARFLEETOP 0x00714500 ??1tAssignCentralDirectoryID@nSwitch@@UAE@XZ
 
+// Its deleting destructor, which the vftable holds.
+// FUNCTION: STARFLEETOP 0x00714550 ??_GtAssignCentralDirectoryID@nSwitch@@UAEPAXI@Z
+
 // MATCH-ONLY: the pointer 0x00714190 returns and the string 0x0059a17e returns, under names of their
 // own whose destructors 0x00714570 expands; under their own names the unit would emit copies of the
 // two destructors (0x005d8703, 0x005f762d) unlike the original's. The two view classes declare the

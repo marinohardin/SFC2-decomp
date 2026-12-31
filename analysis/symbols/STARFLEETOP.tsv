@@ -22995,14 +22995,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00714190	function	fn_00714190	nSwitch::tSwitch	?fn_00714190@tSwitch@nSwitch@@QAE?AVfn_005d8703_ptr@@K@Z	claim		none
 0x007141c0	function	nSwitch::tAssignSwitchID::tAssignSwitchID	nSwitch::tAssignSwitchID	?fn_007141c0@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
 0x00714380	function	nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID	nSwitch::tAssignCentralDirectoryID	?fn_00714380@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
-0x00714500	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
-0x00714550	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00714500	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tAssignCentralDirectoryID@nSwitch@@UAE@XZ	claim		mangled
+0x00714550	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtAssignCentralDirectoryID@nSwitch@@UAEPAXI@Z	claim		mangled
 0x00714570	function	fn_00714570	nSwitch::tSwitch	?fn_00714570@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
-0x00714750	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00714750	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tGetConnectionIP@nSwitch@@UAE@XZ	claim		mangled
 0x007147a0	function	nSwitch::tGetConnectionIP::tResponse::~tResponse	nSwitch::tGetConnectionIP::tResponse	??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ	claim		claim
 0x007147f0	function	fn_007147f0	nSwitch::tSwitch	?fn_007147f0@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
 0x00714900	function	fn_00714900	nSwitch::tSwitch	?fn_00714900@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
-0x00714a40	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00714a40	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tPing@nSwitch@@UAE@XZ	claim		mangled
 0x00714a90	thunk	fn_00714a90		?fn_00714a90@tPong@nSwitch@@QAEXXZ	callers		none
 0x00714aa0	function	nSwitch::tPong::scalar_deleting_destructor	nSwitch::tPong	?scalar_deleting_destructor@tPong@nSwitch@@QAEPAXE@Z	claim		claim
 0x00714ac0	function	nSwitch::tPong::tPong	nSwitch::tPong	?fn_00714ac0@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
@@ -23211,8 +23211,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d560	function	fn_0071d560					none
 0x0071d570	function	fn_0071d570					none
 0x0071d580	function	nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader	nSwitch::tInterSwitchConnection::tInterSwitchHeader	??0tInterSwitchHeader@tInterSwitchConnection@nSwitch@@QAE@XZ	claim		claim
-0x0071d5e0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
-0x0071d600	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x0071d5e0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAEPAXI@Z	claim		mangled
+0x0071d600	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAE@XZ	claim		mangled
 0x0071d650	function	nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader	nSwitch::tInterSwitchConnection::tInterSwitchHeader	??0tInterSwitchHeader@tInterSwitchConnection@nSwitch@@QAE@ABVtAddress@2@J@Z	claim		claim
 0x0071d6b0	function	nDatabase::tDatabaseObject::StreamOut	nDatabase::tDatabaseObject	?StreamOut@fn_0071d8b0_object@@UBEXAAVtOutput@nDataStore@@@Z	claim		mangled
 0x0071d8b0	function	nDatabase::tDatabaseObject::StreamIn	nDatabase::tDatabaseObject	?StreamIn@fn_0071d8b0_object@@UAEXAAVtInput@nDataStore@@@Z	claim		mangled
@@ -23332,13 +23332,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00722c10	function	fn_00722c10		?fn_00722c10@fn_0072d210_type@@QAEXXZ	claim		none
 0x00722c20	function	nSwitch::tCentralObjectDirectory::fn_slot28	nSwitch::tCentralObjectDirectory	?fn_slot28@tCentralObjectDirectory@nSwitch@@UAEXABVtAddress@2@PAVfn_00727a40_owner@@@Z	claim		claim
 0x00722fe0	function	nSwitch::tUniqueNameReplaced::~tUniqueNameReplaced	nSwitch::tUniqueNameReplaced	??1tUniqueNameReplaced@nSwitch@@UAE@XZ	claim		claim
-0x00723040	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00723040	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tUniqueNameClosed@nSwitch@@UAE@XZ	claim		mangled
 0x00723090	function	nSwitch::tUniqueNameReplaced::scalar_deleting_destructor	nSwitch::tUniqueNameReplaced	?scalar_deleting_destructor@tUniqueNameReplaced@nSwitch@@QAEPAV12@E@Z	claim		claim
 0x007230b0	function	nSwitch::tPublishUniqueName::tPublishUniqueName	nSwitch::tPublishUniqueName	?fn_007230b0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		rtti
 0x00723270	function	nSwitch::tPublishUniqueName::~tPublishUniqueName	nSwitch::tPublishUniqueName	??1tPublishUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x007232d0	function	nSwitch::tPublishUniqueName::scalar_deleting_destructor	nSwitch::tPublishUniqueName	?scalar_deleting_destructor@tPublishUniqueName@nSwitch@@QAEPAV12@E@Z	claim		claim
 0x007232f0	function	fn_007232f0	nSwitch::tCentralObjectDirectory	?fn_007232f0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x00723630	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00723630	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>	??1tFindUniqueName@nSwitch@@UAE@XZ	claim		mangled
 0x00723680	function	nSwitch::tFindUniqueName::tResponse::~tResponse	nSwitch::tFindUniqueName::tResponse	??1tResponse@tFindUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x007236e0	function	nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor	nSwitch::tFindUniqueName::tResponse	?scalar_deleting_destructor@tResponse@tFindUniqueName@nSwitch@@QAEPAV123@E@Z	claim		claim
 0x00723700	function	fn_00723700	nSwitch::tCentralObjectDirectory	?fn_00723700@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
@@ -23412,7 +23412,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00726330	function	nSwitch::tGetConnectionIP::tResponse::StreamOut	nSwitch::tGetConnectionIP::tResponse	?StreamOut@tResponse@tGetConnectionIP@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00726570	function	nSwitch::tGetConnectionIP::tResponse::StreamIn	nSwitch::tGetConnectionIP::tResponse	?StreamIn@tResponse@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00726760	function	nSwitch::tGetConnectionIP::tGetConnectionIP	nSwitch::tGetConnectionIP	??0tGetConnectionIP@nSwitch@@QAE@ABVtAddress@1@JJ@Z	claim		claim
-0x007267d0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x007267d0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtGetConnectionIP@nSwitch@@UAEPAXI@Z	claim		mangled
 0x007267f0	function	nSwitch::tGetConnectionIP::tGetConnectionIP	nSwitch::tGetConnectionIP	??0tGetConnectionIP@nSwitch@@QAE@XZ	claim		claim
 0x00726840	function	nSwitch::tGetConnectionIP::StreamOut	nSwitch::tGetConnectionIP	?StreamOut@tGetConnectionIP@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00726a50	function	nSwitch::tGetConnectionIP::StreamIn	nSwitch::tGetConnectionIP	?StreamIn@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
@@ -23431,7 +23431,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00726c90	function	fn_00726c90					none
 0x00726ca0	function	fn_00726ca0	tBrowser	?vfunction43@tBrowser@@UAEXAAVtString@@@Z	claim		none
 0x00726cd0	function	fn_00726cd0					none
-0x00726ce0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x00726ce0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtPing@nSwitch@@UAEPAXI@Z	claim		mangled
 0x00726d00	function	nSwitch::tPing::tPing	nSwitch::tPing	??0tPing@nSwitch@@QAE@XZ	claim		claim
 0x00726d50	function	nSwitch::tPing::StreamOut	nSwitch::tPing	?StreamOut@tPing@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x00726d70	function	nSwitch::tPing::StreamIn	nSwitch::tPing	?StreamIn@tPing@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
@@ -23586,7 +23586,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072e790	function	fn_0072e790					none
 0x0072e7a0	function	fn_0072e7a0					none
 0x0072e7b0	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed	??0tUniqueNameClosed@nSwitch@@QAE@XZ	claim		claim
-0x0072e800	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x0072e800	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtUniqueNameClosed@nSwitch@@UAEPAXI@Z	claim		mangled
 0x0072e820	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed	??0tUniqueNameClosed@nSwitch@@QAE@ABVtUniqueName@1@@Z	claim		claim
 0x0072e880	function	nDatabase::tDatabaseObjectUpdate::GetUpdateID	nDatabase::tDatabaseObjectUpdate	?GetUpdateID@tDatabaseObjectUpdate@nDatabase@@QBEABVtID@2@XZ	claim		claim
 0x0072e8b0	function	fn_0072e8b0					none
@@ -23612,7 +23612,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072ea70	function	nSwitch::tUniqueNameReplaced::StreamOut	nSwitch::tUniqueNameReplaced	?StreamOut@tUniqueNameReplaced@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0072eaa0	function	nSwitch::tUniqueNameReplaced::StreamIn	nSwitch::tUniqueNameReplaced	?StreamIn@tUniqueNameReplaced@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x0072ead0	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName	??0tFindUniqueName@nSwitch@@QAE@XZ	claim		claim
-0x0072eb20	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
+0x0072eb20	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>	??_GtFindUniqueName@nSwitch@@UAEPAXI@Z	claim		mangled
 0x0072eb40	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName	??0tFindUniqueName@nSwitch@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	claim		claim
 0x0072ebd0	function	nSwitch::tFindUniqueName::StreamOut	nSwitch::tFindUniqueName	?StreamOut@tFindUniqueName@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0072ebf0	function	nSwitch::tFindUniqueName::StreamIn	nSwitch::tFindUniqueName	?StreamIn@tFindUniqueName@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim

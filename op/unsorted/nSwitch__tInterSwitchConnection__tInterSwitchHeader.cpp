@@ -8,9 +8,9 @@ nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader() :
 {
 }
 
-// The implicit destructor and its deleting destructor, which the vftable holds. The symbol table
-// names the two for a std::pair.
-// HYPOTHESIS: the bytes agree; the call of the destructor is known to the harness by the pair's name.
+// The implicit destructor and its deleting destructor, which the vftable holds.
+
+
 // FUNCTION: STARFLEETOP 0x0071d5e0 ??_GtInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x0071d600 ??1tInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAE@XZ

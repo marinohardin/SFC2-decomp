@@ -554,7 +554,7 @@ start,end,functions,bytes,named_before,named_after
 005008f4,00500c2f,3,828,005008e9 tFx_Photon::~tFx_Photon,00500c30 tFx_Photon::vfunction2
 006123b0,0061274f,8,828,006123a0 tGLDC::vfunction23,"00612750 std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>::~vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>"
 0067c740,0067ca80,2,825,"0067c710 std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::size",0067ca90 tGroupCell::tGroupCell
-007232f0,00723626,1,823,007232d0 nSwitch::tPublishUniqueName::scalar_deleting_destructor,"00723630 std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>"
+007232f0,00723626,1,823,007232d0 nSwitch::tPublishUniqueName::scalar_deleting_destructor,00723630 nSwitch::tFindUniqueName::~tFindUniqueName
 004bcf87,004bd2ef,19,822,004bcf52 tValue<tListData>::vfunction2,004bd2f0 tListBox_News_Session::vfunction66
 00563a6f,00563db7,3,820,00563a34 nAsyncDatabaseProcedure::tKillCharacters::~tKillCharacters,00563db8 nAsyncDatabaseProcedure::tKillOldCharacters::scalar_deleting_destructor
 004a851c,004a884b,1,816,004a84ef tShadowPlayer::vfunction14,004a884c tShadowPlayer::vfunction28
@@ -700,7 +700,7 @@ start,end,functions,bytes,named_before,named_after
 0053e07f,0053e2b8,3,570,0053e063 tTeamSlot::scalar_deleting_destructor,0053e2b9 nDataStore::tStreamable::operator=
 0057e7a1,0057e9da,2,570,0057e74e nAsyncMissionProcedures::tTurnBreak::~tTurnBreak,0057e9db nAsyncMissionProcedures::tTurnBreak::vfunction5
 005c814d,005c839b,3,570,005c8142 nAsyncChatProcedures::tCharacterLoggedOff::~tCharacterLoggedOff,"005c839c tMemberCallback<nAsyncChatProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncChatProcedures::tInitialize,nDataStore::tBuffer_const*>"
-007147f0,00714a30,2,570,007147a0 nSwitch::tGetConnectionIP::tResponse::~tResponse,"00714a40 std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>"
+007147f0,00714a30,2,570,007147a0 nSwitch::tGetConnectionIP::tResponse::~tResponse,00714a40 nSwitch::tPing::~tPing
 0055a62f,0055a87c,4,569,0055a5dd nDatabase::tID::tID,0055a87d nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::tStoreShipsResponse
 0067b9f0,0067bc25,1,566,0067b8c0 tRadioGroupAsset::~tRadioGroupAsset,0067bc30 tStaticTextAsset::vfunction5
 0054c311,0054c543,5,563,0054c2d1 nStoredProcedureArguments::tMetaMapDataRequest::tResponse::vfunction3,0054c544 nStoredProcedureArguments::tMetaMapDataRequest::tMetaMapDataRequest
@@ -768,7 +768,7 @@ start,end,functions,bytes,named_before,named_after
 0057300b,005731f8,3,473,00573000 nAsyncDatabaseProcedure::tAddNews::~tAddNews,005731f9 nAsyncDatabaseProcedure::tGetNews::scalar_deleting_destructor
 005d7a18,005d7bef,2,472,005d77d2 tWONInterSwitchConnection::tWONInterSwitchConnection,005d7bf0 WONAPI::RecvMsgOp::vfunction6
 00609cfc,00609ed3,5,472,00609ca5 tPanelMgr::vfunction21,0060a7ce tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene
-00714570,00714747,1,472,"00714550 std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",00714750 nSwitch::tGetConnectionIP::~tGetConnectionIP
+00714570,00714747,1,472,00714550 nSwitch::tAssignCentralDirectoryID::`scalar_deleting_destructor',00714750 nSwitch::tGetConnectionIP::~tGetConnectionIP
 004c2488,004c265e,3,471,004c2478 tDropList::vfunction2_for_tVisNotifiee,004c265f tFleetEntry::tFleetEntry
 0067c520,0067c70a,4,471,0067c4d0 std::_Construct,"0067c710 std::vector<nDatabase::tStreamDatabaseStorage::tBlock,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::size"
 00520cba,00520e8f,6,470,00520bea tAIUnitData::tAIUnitData,00520e90 tAIUnitData::vfunction2
@@ -2165,7 +2165,7 @@ start,end,functions,bytes,named_before,named_after
 007126c0,007126cb,1,12,00712670 nDatabase::tAccessViolationOnNonLockedObject::tAccessViolationOnNonLockedObject,007126d0 nDatabase::tDatabaseStorage::~tDatabaseStorage
 00712700,0071270b,1,12,007126d0 nDatabase::tDatabaseStorage::~tDatabaseStorage,00712710 tStats::tStat::tStat
 00725e00,00725e0b,1,12,00725bf0 tDateAndTime::StreamOut,00725e10 nSwitch::tAssignCentralDirectoryID::vfunction2
-00726cd0,00726cdb,1,12,00726ca0 tBrowser::vfunction43,"00726ce0 std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+00726cd0,00726cdb,1,12,00726ca0 tBrowser::vfunction43,00726ce0 nSwitch::tPing::`scalar_deleting_destructor'
 0072ec30,0072ec3b,1,12,0072ebf0 nSwitch::tFindUniqueName::vfunction3,0072ec40 nSwitch::tUnPublishUniqueName::tUnPublishUniqueName
 0040cf07,0040cf11,1,11,0040ceee tINIMgr::tINIMgr_Constructor_or_Destructor,0040cf12 tINIMgr::vfunction2
 0040ee68,0040ee72,1,11,0040ee47 tSFCTexMgrEx::scalar_deleting_destructor,0040ee73 tSFCTexMgrEx::~tSFCTexMgrEx

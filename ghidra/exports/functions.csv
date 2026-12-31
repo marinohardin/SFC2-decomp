@@ -23141,14 +23141,14 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00714190,38,FUN_00714190,,,default,,,,0,,function,
 007141c0,444,nSwitch::tAssignSwitchID::tAssignSwitchID,,"void __thiscall tAssignSwitchID(tAssignSwitchID * this, tStreamable_vftable * param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 00714380,375,nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID,,"void __thiscall tAssignCentralDirectoryID(tAssignCentralDirectoryID * this, int param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
-00714500,76,"std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>",??1?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAE@XZ,"void __thiscall ~pair<tString_const_,tPreferenceItem>(pair<tString_const_,tPreferenceItem> * this)",sdk-fid,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid
-00714550,30,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",??_G?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAEPAXI@Z,"tAssignCentralDirectoryID * __thiscall `scalar_deleting_destructor'(pair<tString_const_,tPreferenceItem> * this, byte param_1)",sdk-fid,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid
+00714500,76,nSwitch::tAssignCentralDirectoryID::~tAssignCentralDirectoryID,,,rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid;corrected
+00714550,30,nSwitch::tAssignCentralDirectoryID::`scalar_deleting_destructor',,,rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid;corrected
 00714570,472,FUN_00714570,,,default,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 00714750,76,nSwitch::tGetConnectionIP::~tGetConnectionIP,,,rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid;corrected
 007147a0,65,nSwitch::tGetConnectionIP::tResponse::~tResponse,,void __thiscall ~tResponse(tResponse * this),rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,0,,function,
 007147f0,265,FUN_007147f0,,,default,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 00714900,305,FUN_00714900,,,default,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
-00714a40,76,"std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>",??1?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAE@XZ,"void __thiscall ~pair<tString_const_,tPreferenceItem>(pair<tString_const_,tPreferenceItem> * this)",sdk-fid,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid
+00714a40,76,nSwitch::tPing::~tPing,,,rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,1,stl,function,sdk-fid;corrected
 00714a90,5,nDataStore::tStreamable::~tStreamable,,,default,..\Common\DataStore\DataStoreInput.cpp,neighbour,,0,,thunk,
 00714aa0,30,nSwitch::tPong::scalar_deleting_destructor,,"tAssignSwitchID * __thiscall scalar_deleting_destructor(tPong * this, byte param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,neighbour,,0,,function,
 00714ac0,204,nSwitch::tPong::tPong,,"void __thiscall tPong(tPong * this, undefined4 * param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
@@ -23359,8 +23359,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0071d560,12,FUN_0071d560,,,default,,,,0,,function,
 0071d570,10,FUN_0071d570,,,default,,,,0,,function,corrected
 0071d580,83,nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader,,tInterSwitchHeader * __thiscall tInterSwitchHeader(tInterSwitchHeader * this),rtti-class-recovery,,,,0,,function,
-0071d5e0,30,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",??_G?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAEPAXI@Z,"tInterSwitchHeader * __thiscall `scalar_deleting_destructor'(pair<tString_const_,tPreferenceItem> * this, byte param_1)",sdk-fid,,,,1,stl,function,sdk-fid
-0071d600,76,"std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>",??1?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAE@XZ,"void __thiscall ~pair<tString_const_,tPreferenceItem>(pair<tString_const_,tPreferenceItem> * this)",sdk-fid,,,,1,stl,function,sdk-fid
+0071d5e0,30,nSwitch::tInterSwitchConnection::tInterSwitchHeader::`scalar_deleting_destructor',,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
+0071d600,76,nSwitch::tInterSwitchConnection::tInterSwitchHeader::~tInterSwitchHeader,,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
 0071d650,90,nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader,,"tInterSwitchHeader * __thiscall tInterSwitchHeader(tInterSwitchHeader * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
 0071d6b0,505,nDatabase::tDatabaseObject::StreamOut,?StreamOut@tDatabaseObject@nDatabase@@UBEXAAVtOutput@nDataStore@@@Z,"void __thiscall StreamOut(tDatabaseObject * this, undefined4 param_1)",sdk-fid,,,,0,,function,sdk-fid
 0071d8b0,162,nDatabase::tDatabaseObject::StreamIn,?StreamIn@tDatabaseObject@nDatabase@@UAEXAAVtInput@nDataStore@@@Z,"void __thiscall StreamIn(tDatabaseObject * this, undefined4 param_1)",sdk-fid,..\Common\DataStore\DataStoreBuffer.cpp,assert-path,,0,,function,sdk-fid
@@ -23482,13 +23482,13 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00722c10,15,FUN_00722c10,,,default,,,,0,,function,
 00722c20,952,nSwitch::tCentralObjectDirectory::vfunction29_for_tDataHandler,,"void __thiscall vfunction29_for_tDataHandler(tCentralObjectDirectory * this, int param_1)",rtti-class-recovery,,,,0,,function,
 00722fe0,89,nSwitch::tUniqueNameReplaced::~tUniqueNameReplaced,,void __thiscall ~tUniqueNameReplaced(tUniqueNameReplaced * this),rtti-class-recovery,,,,0,,function,
-00723040,76,"std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>",??1?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAE@XZ,"void __thiscall ~pair<tString_const_,tPreferenceItem>(pair<tString_const_,tPreferenceItem> * this)",sdk-fid,,,,1,stl,function,sdk-fid
+00723040,76,nSwitch::tUniqueNameClosed::~tUniqueNameClosed,,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
 00723090,30,nSwitch::tUniqueNameReplaced::scalar_deleting_destructor,,"tUniqueNameReplaced * __thiscall scalar_deleting_destructor(tUniqueNameReplaced * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 007230b0,434,nSwitch::tPublishUniqueName::tPublishUniqueName,,"void __thiscall tPublishUniqueName(tPublishUniqueName * this, int param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 00723270,89,nSwitch::tPublishUniqueName::~tPublishUniqueName,,void __thiscall ~tPublishUniqueName(tPublishUniqueName * this),rtti-class-recovery,,,,0,,function,
 007232d0,30,nSwitch::tPublishUniqueName::scalar_deleting_destructor,,"tPublishUniqueName * __thiscall scalar_deleting_destructor(tPublishUniqueName * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 007232f0,823,FUN_007232f0,,,default,..\Common\DataStore\DataStoreInput.cpp;..\Common\DataStore\DataStoreOutput.cpp,assert-path,,0,,function,
-00723630,76,"std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>",??1?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAE@XZ,"void __thiscall ~pair<tString_const_,tPreferenceItem>(pair<tString_const_,tPreferenceItem> * this)",sdk-fid,,,,1,stl,function,sdk-fid
+00723630,76,nSwitch::tFindUniqueName::~tFindUniqueName,,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
 00723680,89,nSwitch::tFindUniqueName::tResponse::~tResponse,,void __thiscall ~tResponse(tResponse * this),rtti-class-recovery,,,,0,,function,
 007236e0,30,nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor,,"tResponse * __thiscall scalar_deleting_destructor(tResponse * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 00723700,846,FUN_00723700,,,default,..\Common\DataStore\DataStoreInput.cpp;F:\Projects\Taldren\Projects\Switch\CentralObjectDirectory.cpp,assert-path,,0,,function,
@@ -23581,7 +23581,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00726c90,10,FUN_00726c90,,,default,,,,0,,function,corrected
 00726ca0,3,tBrowser::vfunction43,,void __thiscall vfunction43(tBrowser * this),rtti-class-recovery,,,,0,,function,
 00726cd0,12,FUN_00726cd0,,,default,,,,0,,function,corrected
-00726ce0,30,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",??_G?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAEPAXI@Z,"tPing * __thiscall `scalar_deleting_destructor'(pair<tString_const_,tPreferenceItem> * this, byte param_1)",sdk-fid,,,,1,stl,function,sdk-fid
+00726ce0,30,nSwitch::tPing::`scalar_deleting_destructor',,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
 00726d00,76,nSwitch::tPing::tPing,,tPing * __thiscall tPing(tPing * this),rtti-class-recovery,,,,0,,function,
 00726d50,20,nSwitch::tPing::vfunction2,,"void __thiscall vfunction2(tPing * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 00726d70,20,nSwitch::tPing::vfunction3,,"void __thiscall vfunction3(tPing * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
@@ -23736,7 +23736,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0072e790,12,FUN_0072e790,,,default,,,,0,,function,
 0072e7a0,10,FUN_0072e7a0,,,default,,,,0,,function,corrected
 0072e7b0,76,nSwitch::tUniqueNameClosed::tUniqueNameClosed,,tUniqueNameClosed * __thiscall tUniqueNameClosed(tUniqueNameClosed * this),rtti-class-recovery,,,,0,,function,
-0072e800,30,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",??_G?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAEPAXI@Z,"tUniqueNameClosed * __thiscall `scalar_deleting_destructor'(pair<tString_const_,tPreferenceItem> * this, byte param_1)",sdk-fid,,,,1,stl,function,sdk-fid
+0072e800,30,nSwitch::tUniqueNameClosed::`scalar_deleting_destructor',,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
 0072e820,83,nSwitch::tUniqueNameClosed::tUniqueNameClosed,,"tUniqueNameClosed * __thiscall tUniqueNameClosed(tUniqueNameClosed * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0072e880,4,nDatabase::tDatabaseObjectUpdate::GetUpdateID,?GetUpdateID@tDatabaseObjectUpdate@nDatabase@@QBEABVtID@2@XZ,tID * __thiscall GetUpdateID(tDatabaseObjectUpdate * this),sdklib-exact,,,,0,,function,sdklib-exact
 0072e8b0,12,FUN_0072e8b0,,,default,,,,0,,function,corrected
@@ -23762,7 +23762,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0072ea70,33,nSwitch::tUniqueNameReplaced::vfunction2,,"void __thiscall vfunction2(tUniqueNameReplaced * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0072eaa0,33,nSwitch::tUniqueNameReplaced::vfunction3,,"void __thiscall vfunction3(tUniqueNameReplaced * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0072ead0,74,nSwitch::tFindUniqueName::tFindUniqueName,,tFindUniqueName * __thiscall tFindUniqueName(tFindUniqueName * this),rtti-class-recovery,,,,0,,function,
-0072eb20,30,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'",??_G?$pair@$$CBVtString@@VtPreferenceItem@@@std@@QAEPAXI@Z,"tFindUniqueName * __thiscall `scalar_deleting_destructor'(pair<tString_const_,tPreferenceItem> * this, byte param_1)",sdk-fid,,,,1,stl,function,sdk-fid
+0072eb20,30,nSwitch::tFindUniqueName::`scalar_deleting_destructor',,,rtti-class-recovery,,,,1,stl,function,sdk-fid;corrected
 0072eb40,129,nSwitch::tFindUniqueName::tFindUniqueName,,"tFindUniqueName * __thiscall tFindUniqueName(tFindUniqueName * this, int param_1, undefined4 * param_2)",rtti-class-recovery,,,,0,,function,
 0072ebd0,32,nSwitch::tFindUniqueName::vfunction2,,"void __thiscall vfunction2(tFindUniqueName * this, int param_1)",rtti-class-recovery,,,,0,,function,
 0072ebf0,32,nSwitch::tFindUniqueName::vfunction3,,"void __thiscall vfunction3(tFindUniqueName * this, int param_1)",rtti-class-recovery,,,,0,,function,

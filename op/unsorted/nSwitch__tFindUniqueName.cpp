@@ -12,6 +12,9 @@ nSwitch::tFindUniqueName::tFindUniqueName()
 {
 }
 
+// The deleting destructor, which the vftable holds; the compiler generates it.
+// FUNCTION: STARFLEETOP 0x0072eb20 ??_GtFindUniqueName@nSwitch@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0072eb40
 nSwitch::tFindUniqueName::tFindUniqueName( tSmartPtr<tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )
