@@ -56,13 +56,13 @@ void tMetaClientNewsPanel::fn_005df2b3( const tNewsStory& story )
 #include "unsorted/fn_004D3143.h"
 
 // The panel's name, defined in unsorted/fn_005DE000.cpp.
-extern std::string g_s00c38af0;
+#include "unsorted/g_00c38af0_Owner.h"
 
 // FUNCTION: STARFLEETOP 0x005df2d0
 void tMetaClientNewsPanel::fn_slot18( void )
 {
 	tOptex::tGuard guard( &field_b8 );
-	fn_004d31ed( g_s00c38af0.c_str(), 1, 0, fn_slot17(), fn_slot16() );
+	fn_004d31ed( g_00c38af0_Owner::g_s00c38af0.c_str(), 1, 0, fn_slot17(), fn_slot16() );
 	field_d8->fn_005dd61e();
 	if( !field_d8->fn_005dd4bb() )
 		field_d8->fn_005dd538();
@@ -76,7 +76,7 @@ void tMetaClientNewsPanel::fn_slot19( void )
 {
 	tOptex::tGuard guard( &field_b8 );
 	field_d8->fn_005dd92c();
-	fn_004d3306( (long) g_s00c38af0.c_str() );
+	fn_004d3306( (long) g_00c38af0_Owner::g_s00c38af0.c_str() );
 	guard.Leave();
 }
 

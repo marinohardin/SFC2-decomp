@@ -8,19 +8,7 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c3a698;
-extern int g_00c3a69c;
-
-class fn_0060b3be_owner
-{
-public:
-	void fn_0060b3be();
-};
-
-// HYPOTHESIS: the atexit registrations of two globals; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
-void fn_0060b3d9();
 
 // HYPOTHESIS: an atexit registration; what it registers is written by the unit of 0x004bd431.
 // FUNCTION: STARFLEETOP 0x0060b38c
@@ -57,21 +45,6 @@ void fn_0060b3b0_element::fn_0060b3b0()
 	((fn_0060b3b0_slots*)this)->vfunction1();
 }
 
-// FUNCTION: STARFLEETOP 0x0060b3be
-void fn_0060b3be_owner::fn_0060b3be()
-{
-	g_00c3a698 = 0;
-	g_00c3a69c = 0;
-}
-
-// HYPOTHESIS: the atexit registration of the global at 0x00c3a698; its destructor wrapper at
-// 0x0060b3d9 is not defined in a unit yet.
-// FUNCTION: STARFLEETOP 0x0060b3cd
-void fn_0060b3cd()
-{
-	atexit(fn_0060b3d9);
-}
-
 // HYPOTHESIS: an unnamed class that owns the object its destructor (0x0060b464) ends and frees.
 class fn_0060b464_object
 {
@@ -85,7 +58,7 @@ public:
 class fn_0060b529_holder
 {
 public:
-	fn_0060b529_holder(fn_0060b464_object* p) : m_owns(p != 0), m_ptr(p) {}
+	fn_0060b529_holder(fn_0060b464_object* p = 0) : m_owns(p != 0), m_ptr(p) {}
 	~fn_0060b529_holder() { fn_0060b529(); }
 	fn_0060b529_holder& fn_0060b4df(const fn_0060b529_holder& other) throw();
 	void fn_0060b529();
@@ -101,14 +74,27 @@ public:
 	fn_0060b464_object* m_ptr;
 };
 
+// HYPOTHESIS: a static member, for its destructor tests a guard byte (0x00c3a690); the class that declares
+// it is not known.
+class g_00c3a698_Owner
+{
+public:
+	static fn_0060b529_holder g_00c3a698;	// 0x00c3a698
+};
+
+// FUNCTION: STARFLEETOP 0x0060b3d9
+// FUNCTION: STARFLEETOP 0x0060b3cd
+// FUNCTION: STARFLEETOP 0x0060b3be
+fn_0060b529_holder g_00c3a698_Owner::g_00c3a698;
+
 // HYPOTHESIS: the factory of the object owned by the auto_ptr at 0x00c3a698, as 0x004bdc4d.
 // FUNCTION: STARFLEETOP 0x0060b3f4
 fn_0060b3f4_Object* fn_0060b3f4()
 {
-	if (g_00c3a69c == 0)
-		((fn_0060b529_holder*)&g_00c3a698)->fn_0060b4df(
+	if (g_00c3a698_Owner::g_00c3a698.m_ptr == 0)
+		g_00c3a698_Owner::g_00c3a698.fn_0060b4df(
 			fn_0060b529_holder((fn_0060b464_object*)new fn_0060b3f4_Object));
-	return (fn_0060b3f4_Object*)g_00c3a69c;
+	return (fn_0060b3f4_Object*)g_00c3a698_Owner::g_00c3a698.m_ptr;
 }
 
 // FUNCTION: STARFLEETOP 0x0060b45e

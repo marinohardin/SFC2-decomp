@@ -778,8 +778,9 @@ std::string g_00c39a70_Owner::g_s00c39a48 = "BigAssChat";
 // FUNCTION: STARFLEETOP 0x005fbf7c
 std::string g_00c39a70_Owner::g_s00c39a38 = "MaxChat";
 
-// HYPOTHESIS: a static byte string; its dynamic initializer. Its registration is 0x005fc015 and
-// its destructor 0x005fc021, in unsorted/fn_005FC000.cpp.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fc021
+// FUNCTION: STARFLEETOP 0x005fc015
 // FUNCTION: STARFLEETOP 0x005fbfe2
 std::string g_00c39a70_Owner::g_s00c39a28 = "MinChat";
 

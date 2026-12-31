@@ -71,48 +71,29 @@ void fn_00713440()
 	atexit( fn_004bd431 );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c7fd70;
-extern int g_00c7fd74;
-
-class fn_00713460_owner
-{
-public:
-	void fn_00713460();
-};
-
-// FUNCTION: STARFLEETOP 0x00713460
-void fn_00713460_owner::fn_00713460()
-{
-	g_00c7fd70 = 0;
-	g_00c7fd74 = 0;
-}
-
 #include "Common/AutoPtr.h"
 #include "unsorted/tSwitchThreadState.h"
 
 class fn_007134c0_Object;
 
-// HYPOTHESIS: a static auto_ptr at 0x00c7fd70 holds the one tSwitchThreadState, as
-// tWinClockGlobal's does; 0x00713460 clears its two members.
-extern std::auto_ptr<tSwitchThreadState> g_p00c7fd70;
-
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00713480 is not defined in a unit yet.
-void fn_00713480();
-
-// FUNCTION: STARFLEETOP 0x00713470
-void fn_00713470()
+// HYPOTHESIS: holds the one tSwitchThreadState, as tWinClockGlobal's does; a static member, for its
+// destructor tests a guard byte (0x00c7fd78). The class that declares it is not known.
+class g_00c7fd70_Owner
 {
-	atexit(fn_00713480);
-}
+public:
+	static std::auto_ptr<tSwitchThreadState> g_p00c7fd70;	// 0x00c7fd70
+};
+
+// FUNCTION: STARFLEETOP 0x00713480
+// FUNCTION: STARFLEETOP 0x00713470
+// FUNCTION: STARFLEETOP 0x00713460
+std::auto_ptr<tSwitchThreadState> g_00c7fd70_Owner::g_p00c7fd70;
 
 // FUNCTION: STARFLEETOP 0x007134c0
 fn_007134c0_Object* dc_GetSwitchThreadState()
 {
-	if( g_p00c7fd70.get() == 0 )
-		g_p00c7fd70 = std::auto_ptr<tSwitchThreadState>( new tSwitchThreadState );
+	if( g_00c7fd70_Owner::g_p00c7fd70.get() == 0 )
+		g_00c7fd70_Owner::g_p00c7fd70 = std::auto_ptr<tSwitchThreadState>( new tSwitchThreadState );
 	// MATCH-ONLY: the caller's view of the object is declared as fn_007134c0_Object.
-	return (fn_007134c0_Object*)g_p00c7fd70.get();
+	return (fn_007134c0_Object*)g_00c7fd70_Owner::g_p00c7fd70.get();
 }

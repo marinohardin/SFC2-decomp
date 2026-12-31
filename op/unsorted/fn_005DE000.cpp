@@ -575,6 +575,9 @@ tNewsStory** _Unguarded_partition( tNewsStory** _F, tNewsStory** _L, tNewsStory*
 // FUNCTION: STARFLEETOP 0x005defd6
 tMatrix g_00c38b00;
 
-// HYPOTHESIS: a global byte string; this is its dynamic initializer.
+#include "unsorted/g_00c38af0_Owner.h"
+
+// FUNCTION: STARFLEETOP 0x005df031
+// FUNCTION: STARFLEETOP 0x005df025
 // FUNCTION: STARFLEETOP 0x005deff2
-std::string g_s00c38af0 = "NewsPanel";
+std::string g_00c38af0_Owner::g_s00c38af0 = "NewsPanel";
