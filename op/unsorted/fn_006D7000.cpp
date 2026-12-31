@@ -5,6 +5,8 @@
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: the string members this unit expands
+#include "unsorted/fn_006db000_string.h"
 #include <list>
 #include <time.h>
 
@@ -19,45 +21,43 @@
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_0046de28_object.h"
 
-// MATCH-ONLY: the value of npos, known to the compiler here: the exe has the literal -1 where VC6 reads
-// the header's npos from memory. selectany, as the header's own definition is.
-template<> __declspec( selectany ) const std::string::size_type std::string::npos = (std::string::size_type)-1;
+#include "unsorted/fn_006d7360_owner.h"
 
-// MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte, as in
-// fn_006D5000.cpp: 0x006d7fd0 keeps that pointer in the register it read the buffer into, which the
-// header's form does not.
-template<> inline void std::string::_Tidy( bool _Built )
-{
-	unsigned char* p = (unsigned char*)_Ptr;
-	if( _Built && p != 0 )
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: the base sets the count before it stores its vftable
+#define WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: no copy of the base's destructor from here
+#include "unsorted/tWONMemberCallback.h"
+#define FN_006DDEE0_VALUE_TIDY_CALLED	// MATCH-ONLY: see the header
+#include "unsorted/fn_006ddee0_Value.h"
+
+namespace WONAPI { class AuthPubKeyBlock; }
+
+// HYPOTHESIS: fn_006d7360_owner is this class. The names of the parameters and members, and what the
+// pointers at +0x08 to +0x10 point at, go by how that class uses them. The value is the object of
+// fn_006eed00_Object.h, whose copy 0x006ddee0 has too.
+namespace WONAPI { class AuthPeerData : public WONAPI::RefCount
 	{
-		--p;
-		if( *p == 0 || *p == _FROZEN )
-			allocator.deallocate( (char*)p, _Res + 2 );
-		else
-			--*p;
-	}
-	_Ptr = 0, _Len = 0, _Res = 0;
+	public:
+		AuthPeerData( AuthCertificateBase* certificate, AuthPubKeyBlock* keys, const fn_006ddee0_Value& key, int margin, AuthCertificateBase* other );
+		virtual ~AuthPeerData();	// 0x006d6fc0
+
+	private:
+		SmartPtr< AuthCertificateBase > field_08;
+		SmartPtr< AuthCertificateBase > field_0c;
+		SmartPtr< AuthPubKeyBlock > field_10;
+		fn_006ddee0_Value field_18;
+		int field_1c0;	// what fn_006d7360 adds to its margin
+	};
 }
 
-#include "unsorted/fn_006d7360_owner.h"
-// The class is in that header; empty lines keep the line numbers.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006d7100
+WONAPI::AuthPeerData::AuthPeerData( AuthCertificateBase* certificate, AuthPubKeyBlock* keys, const fn_006ddee0_Value& key, int margin, AuthCertificateBase* other ) :
+	field_08( certificate ),
+	field_0c( other ),
+	field_10( keys ),
+	field_18( key ),
+	field_1c0( margin )
+{
+}
 
 // HYPOTHESIS: a list of items that a block is offered to; both sides have a flag at +0x18.
 class fn_006d7690_owner
