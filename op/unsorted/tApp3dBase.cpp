@@ -6,6 +6,17 @@
 #include "unsorted/tApp3dBase.h"
 #include "Tiger/tvectormath.h"
 
+// HYPOTHESIS: the slots the two view callbacks call on their context. The application's vtable
+// (0x007955cc) holds the empty one-argument method in each of its first four slots, which the
+// header's layout does not show, so the calls are made through this view of it.
+class fn_00401336_Slots {
+public:
+	virtual void vfunction1(tGLSurface *);
+	virtual void vfunction2(tGLSurface *);
+	virtual void vfunction3(tGLSurface *);
+	virtual void vfunction4(tGLSurface *);
+};
+
 tView3D *dmpGetD3DView3D();
 tView3D *dmpGetSWView3D();
 void fn_0040165f(tView3D *);
@@ -164,6 +175,22 @@ bool tApp3dBase::vfunction20()
 		}
 	}
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00401336
+void fn_00401336(tGLSurface *surface, void *context)
+{
+	if (context) {
+		((fn_00401336_Slots *)context)->vfunction2(surface);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00401348
+void fn_00401348(tGLSurface *surface, void *context)
+{
+	if (context) {
+		((fn_00401336_Slots *)context)->vfunction4(surface);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0040135a

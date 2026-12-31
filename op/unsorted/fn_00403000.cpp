@@ -235,7 +235,8 @@ std::istream::istream(std::streambuf* _Strbuf, bool _Isstd)
 }
 
 #include "unsorted/fn_00403ff1_Streambuf.h"
-
+// The specialization unsorted/fn_00404000.cpp defines (0x00404024).
+template<> char* std::streambuf::_Gninc();
 
 
 

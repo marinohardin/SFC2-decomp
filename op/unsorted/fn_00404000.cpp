@@ -28,6 +28,16 @@ template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined 
 namespace std { template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool ); }
 
 
+// The library streambuf's _Gninc: takes one from the count of the get area (+0x2c) and steps the
+// get pointer (+0x1c).
+template<> char* std::streambuf::_Gninc();
+// FUNCTION: STARFLEETOP 0x00404024
+template<> char* std::streambuf::_Gninc()
+{
+    --*_IGcnt;
+    return ((*_IGnext)++);
+}
+
 template<> char* std::streambuf::_Pninc();
 // FUNCTION: STARFLEETOP 0x00404034
 template<> char* std::streambuf::_Pninc()
@@ -656,7 +666,7 @@ const std::ctype<char>& __cdecl fn_00404b5e(const std::locale& _L,
     return (*(const std::ctype<char> *)_Pf);
 }
 
-// HYPOTHESIS: the atexit handler that frees the shared "C" table; defined elsewhere in the exe.
+// The atexit handler that frees the shared "C" table; defined below (0x00404dc3).
 extern void __cdecl fn_00404dc3();
 
 // FUNCTION: STARFLEETOP 0x00404d6e
@@ -691,6 +701,12 @@ fn_00404cb2_Ctype::fn_00404cb2_Ctype(const short *_Tab, bool _Df, size_t _Refs)
 
 // HYPOTHESIS: callee 0x0074cdc8 is a library helper taking a flag and the facet's _Ctypevec at +8.
 extern char __cdecl fn_0074cdc8(int, void *);
+
+// FUNCTION: STARFLEETOP 0x00404dc3
+void __cdecl fn_00404dc3()
+{
+    operator delete((void *)g_00c80334);
+}
 
 // FUNCTION: STARFLEETOP 0x00404dd0
 void fn_00404cb2_Ctype::fn_00404dd0(unsigned char flag)
