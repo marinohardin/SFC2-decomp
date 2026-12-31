@@ -1,6 +1,13 @@
+#define tvectormath_destructor
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00925808; its name is not known.
+// FUNCTION: STARFLEETOP 0x004cce98
+// FUNCTION: STARFLEETOP 0x004cceb9
+tMatrix g_00925808;
 
 // FUNCTION: STARFLEETOP 0x004cceeb
 // FUNCTION: STARFLEETOP 0x004ccedf

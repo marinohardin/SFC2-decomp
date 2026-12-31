@@ -1,3 +1,4 @@
+#define tvectormath_destructor
 #include "unsorted/tShipUI.h"
 
 
@@ -17,6 +18,18 @@ int tShipUI::fn_004ce194(int index)
 #include <stdlib.h>
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004ce28c_Text.h"
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004ce1c4
+void fn_004ce1c4()
+{
+	atexit( fn_004bd431 );
+}
 
 extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // HYPOTHESIS: makes a 16-bit character lower case.
@@ -224,6 +237,11 @@ int fn_004c229e_owner::fn_004ce4ea(int a1)
 #include "unsorted/t2DMapControl.h"
 
 // HYPOTHESIS: a factory for t2DMapControl; the symbol table gives it no name.
+// HYPOTHESIS: a global matrix at 0x00925850; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ce56b
+// FUNCTION: STARFLEETOP 0x004ce57c
+tMatrix g_00925850;
+
 // FUNCTION: STARFLEETOP 0x004ce58e
 t2DMapControl *fn_004ce58e()
 {

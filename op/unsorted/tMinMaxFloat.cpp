@@ -2,6 +2,18 @@
 // Evidence:  class (RTTI; original file unknown)
 
 #include "unsorted/tValueBase.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004cf0b7
+void fn_004cf0b7()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x004cf0c3
 void tMinMaxFloat::vfunction5( float param_1 )
