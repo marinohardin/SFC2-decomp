@@ -20,6 +20,8 @@ namespace WONAPI { class BlockingSocket : public WONAPI_BLOCKINGSOCKET_BASE
 	{
 	public:
 		BlockingSocket( long param_1 );	// 0x006ce990
+		// HYPOTHESIS: makes another socket with the same setting.
+		BlockingSocket* fn_006ce9b0();
 		int fn_006cedb0( fn_0046de63_object* message, unsigned int timeout );	// 0 when it succeeds
 		int fn_006cee90( fn_0046de63_object** message, unsigned int timeout );	// 0 when it succeeds
 

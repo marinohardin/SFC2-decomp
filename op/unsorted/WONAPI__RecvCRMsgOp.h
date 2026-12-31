@@ -16,6 +16,8 @@ namespace WONAPI { class RecvCRMsgOp : public WONAPI::SocketOp
 		{
 			field_50[ 0 ] = true;
 		}
+		// HYPOTHESIS: empties the received data and calls slot 4.
+		void fn_006d0cf0();
 
 	private:
 		WriteBuffer field_54;

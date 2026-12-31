@@ -10,6 +10,7 @@
 #include <sys/utime.h>
 
 #define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_RECVBYTESOP_DTOR_IMPLICIT	// MATCH-ONLY: 0x006d0760 is claimed by symbol
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
 #define WONAPI_SMALL_MEMBERS
@@ -27,7 +28,7 @@
 #include "unsorted/tWONMemberCallback.h"
 
 #include "unsorted/WONAPI__ParamCompletion.h"
-
+#include "unsorted/WONAPI__RecvCRMsgOp.h"
 
 
 
@@ -271,6 +272,14 @@ WONAPI::RecvBytesOp::RecvBytesOp( long param_1, fn_0046de63_Object* param_2 ) :
 	reinterpret_cast< long& >( field_88[ 4 ] ) = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006d06f0
+WONAPI::RecvBytesOp* WONAPI::RecvBytesOp::fn_006d06f0()
+{
+	return new WONAPI::RecvBytesOp( field_6c[ 0 ], field_4c.get() );
+}
+
+// FUNCTION: STARFLEETOP 0x006d0760 ??_GRecvBytesOp@WONAPI@@UAEPAXI@Z
+
 #include "unsorted/fn_006d0780_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
 
@@ -292,12 +301,35 @@ void fn_006d0780_owner::fn_006d0780( fn_0046de63_object* object, long value )
 
 int fn_0075a656( const char* name, struct _utimbuf* times );
 
-// HYPOTHESIS: only the slot the bytes show; its bases are not declared.
-namespace WONAPI { class RecvChunkOp
+// HYPOTHESIS: the counted pointer the operation holds.
+class fn_006d0b00_ref
+{
+public:
+	fn_006d0b00_ref() : m_00( 0 ) {}
+	~fn_006d0b00_ref()
+	{
+		if( m_00 )
+			fn_006d0110_ref::release( m_00 );
+	}
+
+	fn_0046de63_object* m_00;
+};
+
+// HYPOTHESIS: only the slot and the member the bytes show. It declares no destructor: the
+// original's stores no vftable.
+namespace WONAPI { class RecvChunkOp : public WONAPI::AsyncOp
 	{
 	public:
 		void fn_006d0ad0();
+
+		fn_006d0b00_ref field_3c;
 	};
+}
+
+// MATCH-ONLY: makes the unit emit the vftable, and with it the two destructors.
+void fn_emit_006d0ae0()
+{
+	new WONAPI::RecvChunkOp;
 }
 
 // FUNCTION: STARFLEETOP 0x006d0ad0
@@ -305,6 +337,10 @@ void WONAPI::RecvChunkOp::fn_006d0ad0()
 {
 	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x006d0ae0 ??_GRecvChunkOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d0b00 ??1RecvChunkOp@WONAPI@@UAE@XZ
 
 // HYPOTHESIS: the owner is unknown: a file being written, its name and the time to give it.
 class fn_006d0b70_owner
@@ -361,6 +397,25 @@ long WONAPI::RecvBytesOp::fn_006d0cd0()
 {
 	fn_006d12c0();
 	return reinterpret_cast< fn_006d0b70_owner* >( this )->fn_006d0b70( field_30 );
+}
+
+// MATCH-ONLY: reaches slot 4 of an operation's vftable.
+class fn_006d0cf0_slots
+{
+public:
+	virtual void fn_vfunction0();
+	virtual void fn_vfunction1();
+	virtual void fn_vfunction2();
+	virtual void fn_vfunction3();
+	virtual void fn_vfunction4();
+};
+
+// FUNCTION: STARFLEETOP 0x006d0cf0
+void WONAPI::RecvCRMsgOp::fn_006d0cf0()
+{
+	reinterpret_cast< tObject_006e3240& >( field_54 ).FUN_006e3240();
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_68 ), 0 );
+	reinterpret_cast< fn_006d0cf0_slots* >( this )->fn_vfunction4();
 }
 
 // MATCH-ONLY: the counted pointer 0x006ced70 returns, with its release expanded as in the original.

@@ -49,6 +49,12 @@ WONAPI::BlockingSocket::BlockingSocket( long param_1 ) : WONAPI::QueueSocket( pa
 {
 }
 
+// FUNCTION: STARFLEETOP 0x006ce9b0
+WONAPI::BlockingSocket* WONAPI::BlockingSocket::fn_006ce9b0()
+{
+	return new WONAPI::BlockingSocket( field_24 );
+}
+
 // MATCH-ONLY: an operation seen through slot 0 of its vftable, the deleting destructor. The
 // original calls it with 1 and no test for null, which this compiler adds to a delete here.
 class fn_006ceb80_slot

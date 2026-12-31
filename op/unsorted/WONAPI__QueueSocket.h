@@ -52,7 +52,12 @@ namespace WONAPI { class QueueSocket : public WONAPI_QUEUESOCKET_BASE
 		unsigned int field_20;	// the socket handle: 0x005d837b passes it to getpeername
 
 	private:
-		char field_24[ 0x54 - 0x24 ];
+	public:
+		// HYPOTHESIS: 0x006ce9b0 passes it to the new socket's constructor.
+		long field_24;
+
+	private:
+		char field_28[ 0x54 - 0x28 ];
 
 	public:
 		// HYPOTHESIS: counted pointers to the completion objects that 0x006cfaa0 and 0x006cfb50
