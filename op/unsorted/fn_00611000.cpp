@@ -251,6 +251,16 @@ long fn_0060f950_Object::fn_00611610( long number )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00611640
+long fn_0060f950_Object::fn_00611640( long number, fn_0060f640_str* name )
+{
+	long player = ( (fn_00617da0_owner*)this )->fn_00618480( number );
+	if ( player == 0 )
+		return 0x83e;
+	fn_00615d00( player, name );
+	return 0;
+}
+
 // HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used, as in
 // 0x006104d0.
 inline bool fn_00611670_equal( const fn_0060f640_str& a, const char* b )
@@ -274,6 +284,13 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 			return player->m1c;
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00611750
+long fn_0060f950_Object::fn_00611750( int unused )
+{
+	field_d8.m24 = true;
+	return ( (fn_00616000_DirectPlayHolder*)this )->fn_00616e30( field_d8.m00, (fn_00616d30_Data*)&field_d8.m20 );
 }
 
 extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
@@ -348,9 +365,25 @@ int fn_0060f950_Object::fn_006118a0( int time )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00611960
+long fn_0060f950_Object::fn_00611960()
+{
+	g_00c3b62c->fn_006143c0( field_d8.m00, 0, 10 );
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00611980
 int tActionBase::vfunction2( void *sender, long code )
 {
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00611990
+long fn_0060f950_Object::fn_00611990( fn_0060f640_str* a, fn_0060f640_str* b )
+{
+	// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+	*(CryptoPP::Integer*)&field_c0 = *(const CryptoPP::Integer*)a;
+	*(CryptoPP::Integer*)&field_cc = *(const CryptoPP::Integer*)b;
 	return 0;
 }
 

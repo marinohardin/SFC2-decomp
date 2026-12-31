@@ -219,6 +219,14 @@ public:
 	int fn_006115f0( fn_0060f640_str* name, fn_0060f640_str* b );
 	// HYPOTHESIS: destroys the player with the given number.
 	long fn_00611610( long number );
+	// HYPOTHESIS: sets the short name of the player with the given number.
+	long fn_00611640( long number, fn_0060f640_str* name );
+	// HYPOTHESIS: marks this machine's record and sends its data; it does not read the argument.
+	long fn_00611750( int unused );
+	// HYPOTHESIS: its callee's arguments are this machine's player, 0 and 10.
+	long fn_00611960();
+	// HYPOTHESIS: keeps the two strings at +0xc0 and +0xcc.
+	long fn_00611990( fn_0060f640_str* a, fn_0060f640_str* b );
 
 	bool				field_04;
 	fn_00432c88_Object	field_08;
