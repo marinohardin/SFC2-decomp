@@ -141,6 +141,21 @@ const char *tD3DViewMgr::mGetView3DName()
 	return "Direct3D";
 }
 
+// FUNCTION: STARFLEETOP 0x0069d3b0
+unsigned long tD3DViewMgr::mGetCaps()
+{
+	unsigned long caps = 0xe;
+	if (((D3DDEVICEDESC *)field_3d54)->dwFlags)
+		caps = 0x2e;
+	if (field_3c42)
+	{
+		caps |= 1;
+		if (((D3DDEVICEDESC *)field_3c58)->dpcTriCaps.dwMiscCaps & 0x2)    // z writes can be masked
+			caps |= 0x10;
+	}
+	return caps;
+}
+
 // FUNCTION: STARFLEETOP 0x0069d3e0
 tDDraw *tD3DViewMgr::fn_0069d3e0( void )
 {
@@ -161,10 +176,11 @@ inline int RectHeight(const tGLRectI &rect)
 	return height < 0 ? 0 : height;
 }
 
-// The original's object keeps these three as file statics.
+// The original's object keeps these three as file statics. MATCH-ONLY: the last two have external
+// linkage, because unsorted/tD3DViewMgr.cpp holds functions of the same object that use them.
 static unsigned long fCurrZCmpFunc = D3DCMP_LESSEQUAL;    // 0x00884134; HYPOTHESIS: the initial value
-static unsigned long fZEnabled;    // 0x00884138
-static unsigned long fZWriteEnabled;    // 0x0088413c
+unsigned long fZEnabled;    // 0x00884138
+unsigned long fZWriteEnabled;    // 0x0088413c
 
 // Both are expanded twice in mInitD3D. HYPOTHESIS: the names; the original has no copy of either.
 inline int ReadRegistryValue(HKEY key, const char *name, unsigned long &value)

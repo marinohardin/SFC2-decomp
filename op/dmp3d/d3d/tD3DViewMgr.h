@@ -121,6 +121,9 @@ public:
 
 	virtual unsigned long mGetSrcBlendCaps();    // +0xa8 0x0069e940
 
+	// MATCH-ONLY: the original's is probably virtual (a void * return, as tSWView3D's mDispose);
+	// declared non-virtual to add no slot.
+	void		*mDispose();    // 0x0069e2b0
 	tDDraw		*fn_0069d3e0( void );
 	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
 

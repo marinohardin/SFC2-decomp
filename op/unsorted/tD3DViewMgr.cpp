@@ -4,6 +4,9 @@
 #include "unsorted/tD3DViewSurfMgr.h"
 #include "unsorted/tGLSurface.h"
 
+extern unsigned long fZEnabled;    // 0x00884138, defined in unsorted/fn_0069D000.cpp
+extern unsigned long fZWriteEnabled;    // 0x0088413c, likewise
+
 // FUNCTION: STARFLEETOP 0x0069e150
 unsigned char tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback, void *)
 {
@@ -59,6 +62,23 @@ extern long g_00c7c0b0;
 void fn_0069e2a0()
 {
 	g_00c7c0b0++;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e2b0
+void *tD3DViewMgr::mDispose()
+{
+	if (--g_00c7c0b0 < 0)
+	{
+		g_00c7c0b0 = 0;
+		return 0;
+	}
+	if (g_00c7c0b0 == 0 && fTheMgr)
+	{
+		fTheMgr->mDone();
+		delete fTheMgr;
+		fTheMgr = 0;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0069e300
@@ -160,10 +180,41 @@ unsigned int tD3DViewMgr::mGetPolygonMode()
 	return field_3c34;
 }
 
+// FUNCTION: STARFLEETOP 0x0069e520
+unsigned char tD3DViewMgr::mSetClearColor(unsigned char red, unsigned char green, unsigned char blue)
+{
+	if (!field_3c28)
+		return 0;
+	if (field_3c2c)
+		return 0;
+	if (field_3c30 > 0)
+		return 0;
+	field_3c38 = RGBA_MAKE(red, green, blue, 0xff);
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x0069e670
 unsigned char tD3DViewMgr::mIsBlendEnabled()
 {
 	return field_0x1ed8;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e680
+unsigned char tD3DViewMgr::mBlendEnable(unsigned char enable)
+{
+	unsigned char old = field_0x1ed8;
+	if (!field_3c28 || field_3c2c || field_3c30 <= 0)
+		return old;
+	bool value = enable != 0;
+	if (field_0x1ed8 != value)
+	{
+		tD3DBatch *sub = &field_1f4c;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		field_0x1ed8 = value;
+		field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHABLENDENABLE, value);
+	}
+	return old;
 }
 
 unsigned long fn_0069e950(unsigned long flags);
@@ -222,6 +273,38 @@ unsigned char tD3DViewMgr::mFlip()
 		return 0;
 	bool shown = field_3c54->ShowFrame() == 0;
 	return shown;
+}
+
+// FUNCTION: STARFLEETOP 0x0069ebf0
+unsigned char tD3DViewMgr::mEnableZWriteAndTest(unsigned char enable)
+{
+	enable = enable != 0;
+	if (enable != fZEnabled)
+	{
+		fZEnabled = enable;
+		tD3DBatch *sub = &field_1f4c;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ZENABLE, enable);
+		fZWriteEnabled = enable;
+		field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ZWRITEENABLE, enable);
+	}
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x0069ec60
+unsigned char tD3DViewMgr::mEnableZWrite(unsigned char enable)
+{
+	enable = enable != 0;
+	if (enable != fZWriteEnabled)
+	{
+		fZWriteEnabled = enable;
+		tD3DBatch *sub = &field_1f4c;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ZWRITEENABLE, fZWriteEnabled);
+	}
+	return 1;
 }
 
 // The messages mWndProc (0x0069ed60) handles itself; field_3c2c counts the open menu loops.
