@@ -33,6 +33,9 @@ void fn_0074e55c()
 	throw g_00c80740;
 }
 
+// The library's bad_alloc; the compiler emits these from <new> for the object above.
+// FUNCTION: STARFLEETOP 0x0074e604 ??0bad_alloc@std@@QAE@ABV01@@Z
+
 #include <errno.h>
 #include <locale>
 #include <wchar.h>

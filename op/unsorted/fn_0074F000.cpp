@@ -20,6 +20,7 @@ int fn_0074d2ae(unsigned short value);
 template<> void std::wstring::_Tidy( bool );
 template<> std::wstring& std::wstring::assign( const std::wstring&, size_type, size_type );
 template<> std::wstring& std::wstring::append( size_type, wchar_t );
+template<> std::wstring& std::wstring::assign( const wchar_t*, size_type );
 template<> void std::wstring::resize( size_type );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
 template<> fn_0074f786_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t );
@@ -231,6 +232,56 @@ fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_It
 	return _Rep( out, fill, padding );
 }
 
+// MATCH-ONLY: the linker folded the wide num_put's _Ifmt with the narrow one (0x0041af43), so it is
+// called by that name.
+template<> char* std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_Ifmt( char*, char, std::ios_base::fmtflags );
+struct fn_0074f939_Format : std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >
+{
+	static char* make( char* format, char type, std::ios_base::fmtflags flags )
+	{
+		return _Ifmt( format, type, flags );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x0074f939
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, long value ) const
+{
+	char text[64];
+	char format[6];
+	// MATCH-ONLY: the conversion keeps the result in a temporary first, as the original does.
+	return fn_0074f786_Iter( _Iput( out, stream, fill, text, sprintf( text, fn_0074f939_Format::make( format, 'd', stream.flags() ), value ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074f991
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, unsigned long value ) const
+{
+	char text[64];
+	char format[6];
+	return fn_0074f786_Iter( _Iput( out, stream, fill, text, sprintf( text, fn_0074f939_Format::make( format, 'u', stream.flags() ), value ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074f9e9
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, double value ) const
+{
+	char text[76];
+	char format[8];
+	std::streamsize precision = stream.precision() <= 0 && !( stream.flags() & std::ios_base::fixed ) ? 6 : stream.precision();
+	int shown = 36 < precision ? 36 : precision;
+	return fn_0074f786_Iter( _Fput( out, stream, fill, text, precision - shown,
+		sprintf( text, _Ffmt( format, 0, stream.flags() ), shown, value ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074fa67
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, long double value ) const
+{
+	char text[76];
+	char format[8];
+	std::streamsize precision = stream.precision() <= 0 && !( stream.flags() & std::ios_base::fixed ) ? 6 : stream.precision();
+	int shown = 36 < precision ? 36 : precision;
+	return fn_0074f786_Iter( _Fput( out, stream, fill, text, precision - shown,
+		sprintf( text, _Ffmt( format, 'L', stream.flags() ), shown, value ) ) );
+}
+
 // HYPOTHESIS: the separator at +0x0e of the wide numpunct.
 // FUNCTION: STARFLEETOP 0x0074fbb7
 template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const
@@ -244,6 +295,7 @@ class fn_emit_0074fbb7 : public std::numpunct<wchar_t>
 public:
 	typedef std::numpunct<wchar_t> Facet;
 	wchar_t emit() const;
+	std::wstring emitName() const;
 };
 
 #pragma inline_depth(0)
@@ -251,7 +303,19 @@ wchar_t fn_emit_0074fbb7::emit() const
 {
 	return this->Facet::do_thousands_sep();
 }
+
+std::wstring fn_emit_0074fbb7::emitName() const
+{
+	return this->Facet::do_falsename();
+}
 #pragma inline_depth()
+
+// The library's numpunct<wchar_t>::do_falsename.
+// FUNCTION: STARFLEETOP 0x0074fbbc
+template<> std::wstring std::numpunct<wchar_t>::do_falsename() const
+{
+	return std::wstring( _Nf );
+}
 
 // FUNCTION: STARFLEETOP 0x0074fc6b
 template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* first, const wchar_t* last ) const
