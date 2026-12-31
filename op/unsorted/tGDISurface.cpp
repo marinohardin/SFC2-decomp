@@ -78,3 +78,50 @@ unsigned char tGDISurfMgr::mEnumDispModes( unsigned char (*callback)( int, int, 
 
 	return gOSDisplayMgr.mEnumDispModes( callback, data );
 }
+
+// FUNCTION: STARFLEETOP 0x006b2890
+unsigned char tGDISurfMgr::mInitFullScreenBitBlt( unsigned int kBitDepth, unsigned int kWidth, unsigned int kHeight, unsigned int kBackWidth, unsigned int kBackHeight, void *pWnd, void * )
+{
+	mDone();
+
+	if ( !IsWindow( (HWND)pWnd ) )
+	{
+		field_0004 = 12;
+		return 0;
+	}
+
+	HWND desktop = GetDesktopWindow();
+	HDC hDC = GetDC( desktop );
+	unsigned int screenWidth = GetDeviceCaps( hDC, HORZRES );
+	unsigned int screenHeight = GetDeviceCaps( hDC, VERTRES );
+	unsigned int screenBitDepth = GetDeviceCaps( hDC, BITSPIXEL );
+	ReleaseDC( desktop, hDC );
+
+	if ( screenWidth != kWidth || screenHeight != kHeight )
+	{
+		if ( !gOSDisplayMgr.mInit() )
+		{
+			field_0004 = 6;
+			return 0;
+		}
+
+		unsigned char modeSet = gOSDisplayMgr.mSetDispMode( kWidth, kHeight, kBitDepth );
+		if ( !modeSet )
+			modeSet = gOSDisplayMgr.mSetDispMode( kWidth, kHeight, screenBitDepth );
+		if ( !modeSet )
+		{
+			field_0004 = 6;
+			return modeSet;
+		}
+	}
+
+	if ( mInitBackBuffer( kBitDepth, kBackWidth, kBackHeight ) )
+	{
+		field_0004 = 0;
+		field_0010 = (HWND)pWnd;
+		return 1;
+	}
+
+	mDone();
+	return 0;
+}
