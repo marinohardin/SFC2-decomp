@@ -5,8 +5,13 @@
 
 #include <errno.h>
 #include <limits.h>
-#include <locale>
 #include <stdio.h>
+#include <stdlib.h>
+// MATCH-ONLY: the original's _Timevec releases its block with operator delete (0x00754edd), where
+// this compiler's header writes free.
+#define free(pointer) operator delete(pointer)
+#include <locale>
+#undef free
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/tFx_Base.h"
@@ -285,6 +290,39 @@ bool tFx_Base::vfunction6()
 	return *(bool*)&field_0d;
 }
 
+// FUNCTION: STARFLEETOP 0x007549f9
+template<> inline std::string std::numpunct<char>::do_falsename() const
+{
+	return (std::string(_Nf));
+}
+
+// FUNCTION: STARFLEETOP 0x00754a2f
+template<> inline std::string std::numpunct<char>::do_truename() const
+{
+	return (std::string(_Nt));
+}
+
+// MATCH-ONLY: VC6 emits the two specializations above only where they are called.
+struct fn_emit_007549f9 : std::numpunct<char>
+{
+	std::string emit_false() const;
+	std::string emit_true() const;
+};
+
+#pragma inline_depth( 0 )
+std::string fn_emit_007549f9::emit_false() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_falsename();
+}
+
+std::string fn_emit_007549f9::emit_true() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_truename();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00754a65
 template<> inline std::string std::_Mpunct<char>::do_negative_sign() const
 {
@@ -361,6 +399,19 @@ template<> inline std::time_get<char, std::istreambuf_iterator<char, std::char_t
 
 // MATCH-ONLY: emit the ordinary time_get destructor at 0x00754e9e in this unit.
 template class std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >;
+
+// HYPOTHESIS: the table at 0x007bd88c identifies the narrow time_put facet.
+// FUNCTION: STARFLEETOP 0x00754edd
+template<> inline std::time_put<char, fn_007547af_Iter>::~time_put()
+{
+}
+
+// MATCH-ONLY: emit only the time_put destructor at 0x00754edd.
+void fn_emit_00754edd(std::time_put<char, fn_007547af_Iter>* facet)
+{
+	typedef std::time_put<char, fn_007547af_Iter> tFacet;
+	facet->tFacet::~tFacet();
+}
 
 // HYPOTHESIS: both moneypunct variants share the base table at 0x007bd958.
 // FUNCTION: STARFLEETOP 0x00754efc
