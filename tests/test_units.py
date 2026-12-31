@@ -284,7 +284,9 @@ def test_every_readable_name_is_a_class_that_holds_half_of_its_unit():
             return [r.rstrip('\r\n').split('\t') for r in f if not r.startswith('#')]
     symbols = {r[0]: r for r in table('analysis', 'symbols', 'STARFLEETOP.tsv')}
     column = symbols['address'].index('symbol')
-    ranges = {r[0]: (int(r[1], 16), int(r[2], 16)) for r in table('op', 'UNITS.tsv')[1:]}
+    ranges = {r['unit']: (int(r['first'], 16), int(r['last'], 16))
+              for r in _laid_out(*_committed())}
+    added = units.read_added()
     with open(units.FUNCTIONS_CSV, encoding='latin1', newline='') as f:
         functions = [(int(r['address'], 16), int(r['size'])) for r in csv.DictReader(f)
                      if r['kind'] != 'eh-funclet']
@@ -296,7 +298,7 @@ def test_every_readable_name_is_a_class_that_holds_half_of_its_unit():
         scope = re.escape('@'.join(reversed(cls.split('::'))))
         member = re.compile(r'\?(?:\?(?:_[A-Z]|[0-9A-Z])|[A-Za-z_]\w*@)' + scope + '@@[A-XZ]')
         first, last = ranges[unit]
-        held = [(a, size) for a, size in functions if first <= a <= last]
+        held = [(a, size) for a, size in functions if first <= a <= last and a not in added]
         own = [(a, size) for a, size in held
                if member.match(symbols.get(f'0x{a:08x}', [''] * (column + 1))[column])]
         if (unit not in (name + '.cpp', f'{name}_{first:08X}.cpp') or 2 * len(own) < len(held)
@@ -390,6 +392,31 @@ BOUNDARY = HEADER + '\n'.join([
     '0060f600,16,FUN_0060f600,,,default,,,,0,,function,',
     '0060f700,16,FUN_0060f700,,,default,,,,0,,function,',
 ]) + '\n'
+
+
+def test_an_added_function_joins_the_unit_beside_it_and_renames_nothing():
+    def row(unit, first, last, n, profile):
+        return dict(unit=unit, first=first, last=last, functions=n, evidence='page', profile=profile,
+                    header='')
+    rows = [row('unsorted/fn_00401000.cpp', '0x00401010', '0x00401100', 3, 'game-release'),
+            row('unsorted/fn_00401200.cpp', '0x00401200', '0x00401300', 2, 'game-release'),
+            row('unsorted/fn_00733100.cpp', '0x00736100', '0x00736200', 1, 'game-release')]
+    # inside a unit; after one; behind the marker (0x00401150) of the object that starts the next
+    out = units.join_added(rows, {0x00401050, 0x00401110, 0x00401160}, {0x00401200: 0x00401150})
+    assert [(r['unit'], r['first'], r['last'], r['functions']) for r in out] == [
+        ('unsorted/fn_00401000.cpp', '0x00401010', '0x00401110', 5),
+        ('unsorted/fn_00401200.cpp', '0x00401160', '0x00401300', 3),
+        ('unsorted/fn_00733100.cpp', '0x00736100', '0x00736200', 1)]
+
+
+def test_the_added_functions_are_listed_once(tmp_path):
+    table = tmp_path / 'added.tsv'
+    table.write_text('# why\naddress\n0x00401050\n0x00401110\n')
+    assert units.read_added(str(table)) == {0x00401050, 0x00401110}
+    assert units.read_added(str(tmp_path / 'none.tsv')) == set()
+    table.write_text('address\n0x00401050\n0x00401050\n')
+    with pytest.raises(ValueError, match='0x00401050 is listed twice'):
+        units.read_added(str(table))
 
 
 def test_a_page_splits_where_the_game_code_ends_and_each_side_has_its_profile(tmp_path):
@@ -705,6 +732,17 @@ def _committed():
     return rows, addresses
 
 
+def _laid_out(rows, addresses):
+    """The rows with the ranges their evidence gave them: without the functions that joined later."""
+    core = sorted(set(addresses) - units.read_added())
+    out = []
+    for r in rows:
+        held = core[bisect.bisect_left(core, int(r['first'], 16)):
+                    bisect.bisect_right(core, int(r['last'], 16))]
+        out.append(dict(r, first=f'0x{held[0]:08x}', last=f'0x{held[-1]:08x}'))
+    return out
+
+
 def test_every_function_maps_to_exactly_one_unit():
     rows, addresses = _committed()
     firsts = [int(r['first'], 16) for r in rows]
@@ -732,7 +770,7 @@ def test_no_two_units_overlap_and_no_unit_repeats():
 
 
 def test_no_assert_path_or_sdk_member_unit_runs_across_an_object_start():
-    rows, _ = _committed()
+    rows = _laid_out(*_committed())
     starts = units.read_starts()
     assert starts                                                     # the table is committed
     assert units.crossings(rows, starts) == []

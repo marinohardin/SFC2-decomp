@@ -29,8 +29,7 @@ public:
 	long field_c;
 };
 
-// The range the analysis gives 0x0048402c is two functions: this global's 10-byte dynamic
-// initializer, then the 21-byte constructor at 0x00484036.
+// The dynamic initializer; the constructor it jumps to follows it, at 0x00484036.
 // FUNCTION: STARFLEETOP 0x0048402c
 tSndMgr_None g_00915608;
 

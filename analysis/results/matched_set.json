@@ -2143,51 +2143,6 @@
    "exact": true,
    "recorded": "2026-11-11"
   },
-  "0x0040ac19": {
-   "name": "FUN_0040ac19",
-   "symbol": "?fn_0040ac19@@YAXXZ",
-   "unit": "unsorted/tSfcApp3d.cpp",
-   "size": 37,
-   "score": 26.364,
-   "exact": false,
-   "recorded": "2026-11-09"
-  },
-  "0x0040ac4a": {
-   "name": "FUN_0040ac4a",
-   "symbol": "?fn_0040ac4a@@YAXXZ",
-   "unit": "unsorted/tSfcApp3d.cpp",
-   "size": 46,
-   "score": 22.609,
-   "exact": false,
-   "recorded": "2026-11-09"
-  },
-  "0x0040ac84": {
-   "name": "FUN_0040ac84",
-   "symbol": "?fn_0040ac84@@YAXXZ",
-   "unit": "unsorted/tSfcApp3d.cpp",
-   "size": 38,
-   "score": 36.154,
-   "exact": false,
-   "recorded": "2026-11-09"
-  },
-  "0x0040acb6": {
-   "name": "FUN_0040acb6",
-   "symbol": "?fn_0040acb6@tSfcApp3d@@QAEXXZ",
-   "unit": "unsorted/tSfcApp3d.cpp",
-   "size": 32,
-   "score": 11.429,
-   "exact": false,
-   "recorded": "2026-11-09"
-  },
-  "0x0040ad0b": {
-   "name": "FUN_0040ad0b",
-   "symbol": "?fn_0040ad0b@@YAXXZ",
-   "unit": "unsorted/tSfcApp3d.cpp",
-   "size": 36,
-   "score": 38.182,
-   "exact": false,
-   "recorded": "2026-11-09"
-  },
   "0x0040ad35": {
    "name": "tSfcApp3d::vfunction21",
    "symbol": "?vfunction21@tSfcApp3d@@UAE_NPAVtApplication@@@Z",

@@ -53,6 +53,9 @@ overlap, because the linker kept each unit's functions together.
   its own first function, `fn_<first address>.cpp`, not by the page. A run that begins at an
   object start is labelled `marker`, any other `page`.
 
+`analysis/results/unit_added_functions.tsv` lists the functions found after the tree was laid out.
+They start no unit: each belongs to the unit beside it, so finding one renames no file.
+
 `analysis/results/unit_names.tsv` gives such a `marker` or `page` unit a readable name: the class
 of the game that alone has members in it and holds at least half of its functions and of their
 bytes. A namespace is not a class, and a unit under an open claim keeps its address.
