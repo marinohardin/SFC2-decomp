@@ -44,3 +44,13 @@ void* tCreateHandler::vfunction2()
 }
 
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0071d4f0
+void fn_0071d4f0()
+{
+	atexit( fn_004bd431 );
+}
