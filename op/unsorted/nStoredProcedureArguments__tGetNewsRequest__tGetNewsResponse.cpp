@@ -24,3 +24,5 @@ nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::tGetNewsResponse()
 
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00573490 ??1tGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x005734c5 ??_GtGetNewsResponse@tGetNewsRequest@nStoredProcedureArguments@@UAEPAXI@Z

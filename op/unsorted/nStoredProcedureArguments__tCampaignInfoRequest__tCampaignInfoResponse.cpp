@@ -48,4 +48,6 @@ void tGetCampaignInfo::fn_00573cc3( const nDataStore::tBuffer* pBuffer )
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00573e1c ??1tCampaignInfoResponse@tCampaignInfoRequest@nStoredProcedureArguments@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x00573e51 ??_GtCampaignInfoResponse@tCampaignInfoRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 }
