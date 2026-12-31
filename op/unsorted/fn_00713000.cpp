@@ -6,10 +6,16 @@
 #include <string>
 #include <utility>
 #include "unsorted/tStats.h"
+// MATCH-ONLY: the game's auto_ptr, which 0x007134c0 uses, has to be declared before <map> brings in
+// the compiler's.
+#include "Common/AutoPtr.h"
+#include <map>
+#include "Common/Database/DatabaseID.h"
 
-
-
-
+// MATCH-ONLY: the two lines of unsorted/fn_007133b0_tree.h that the step below needs; with the whole
+// header 0x007134c0 compiles differently.
+namespace nDatabase { class tDatabaseObject; }
+typedef std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Imp fn_007133b0_tree;
 
 
 
@@ -40,6 +46,22 @@ void fn_00713370_Tree::dc_EraseSubtree(fn_00713370_Node* node)
         node->value.~pair();
         operator delete(node);
     }
+}
+
+// The step of the database's map of objects by ID, from the library's header.
+// FUNCTION: STARFLEETOP 0x007133b0
+template<> void fn_007133b0_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
 }
 
 // HYPOTHESIS: a class with a virtual destructor, itself folded with the pair's above; only its

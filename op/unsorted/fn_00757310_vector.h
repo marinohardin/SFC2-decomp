@@ -26,6 +26,25 @@ public:
 	void insert( iterator _P, unsigned int _M, const tDir& _X );
 	iterator erase( iterator _P );
 	void push_back( const tDir& _X ) { insert( end(), 1, _X ); }
+#ifdef FN_00757310_VECTOR_ASSIGN
+	// MATCH-ONLY: the library's inline members, for the unit that defines the assignment alone.
+	const_iterator begin() const { return _First; }
+	const_iterator end() const { return _Last; }
+	size_t size() const { return _First == 0 ? 0 : _Last - _First; }
+	size_t capacity() const { return _First == 0 ? 0 : _End - _First; }
+protected:
+	void _Destroy( iterator _F, iterator _L )
+	{
+		for( ; _F != _L; ++_F )
+			_Alloc.destroy( _F );
+	}
+	iterator _Ucopy( const_iterator _F, const_iterator _L, iterator _P )
+	{
+		for( ; _F != _L; ++_P, ++_F )
+			_Alloc.construct( _P, *_F );
+		return _P;
+	}
+#endif
 protected:
 	_A _Alloc;
 	iterator _First, _Last, _End;

@@ -157,6 +157,59 @@ void fn_0072a3d0_tree::fn_0072a3d0()
 	m_nil = 0;
 }
 
+#include "unsorted/fn_0072bbe0_tree.h"
+#include "unsorted/fn_0072be90_Iterator.h"
+
+// MATCH-ONLY: the library tree's insert( value ) for the directory's map of names, with _Insert
+// (0x0072bbe0), _Dec (0x0072be90) and the ordering (0x00715c00) by the names they are claimed under.
+class fn_0072a490_tree : public fn_0072bbe0_tree
+{
+public:
+	typedef std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::iterator iShared;
+	typedef std::pair< iShared, bool > _Pairib;
+
+	_Pairib insert( const value_type& _V )
+	{
+		node* _X = _Root();
+		node* _Y = _Head;
+		bool _Ans = true;
+		while( _X != _Nil )
+		{
+			_Y = _X;
+			_Ans = _Key( _V ).fn_00715c00( _Key( _X ) );
+			_X = _Ans ? _Left( _X ) : _Right( _X );
+		}
+		if( _Multi )
+			return _Pairib( (const iShared&)fn_0072bbe0( _X, _Y, _V ), true );
+		iterator _P = iterator( _Y );
+		if( !_Ans )
+			;
+		else if( _P._Ptr == _Lmost() )
+			return _Pairib( (const iShared&)fn_0072bbe0( _X, _Y, _V ), true );
+		else
+			( (fn_0072be90_Iterator&)_P ).fn_0072be90();
+		if( _Key( _P._Ptr ).fn_00715c00( _Key( _V ) ) )
+			return _Pairib( (const iShared&)fn_0072bbe0( _X, _Y, _V ), true );
+		return _Pairib( (const iShared&)_P, false );
+	}
+};
+
+// The library's insert( value ) of the directory's map of names.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x0072a490
+template<> std::pair< std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::iterator, bool > std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::insert( const value_type& _X )
+{
+	fn_0072a490_tree::_Pairib _Ans = ( (fn_0072a490_tree*)this )->insert( _X );
+	return fn_0072a490_tree::_Pairib( _Ans.first, _Ans.second );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+typedef fn_0072a490_tree::_Pairib (std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::*fn_0072a490_member)( const fn_0072a490_tree::value_type& );
+void fn_emit_0072a490( fn_0072a490_member* member )
+{
+	*member = &std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::insert;
+}
+
 #include "unsorted/fn_0072b7c0_tree.h"
 
 #include "unsorted/fn_0072a580_tree.h"
@@ -222,6 +275,62 @@ inline std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >::pair( const 
 }
 
 template struct std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >;
+
+#include <vector>
+
+class tCoopThread;
+
+// MATCH-ONLY: the library's insert( position, count, value ), which the original expands in 0x0072a640,
+// under a name of its own: the copy other units call is 0x0071b780. The element type is the one the
+// symbol table knows the folded _Construct (0x006727e0), _Ucopy (0x0068eda0), _Destroy (0x006dfe40),
+// size (0x00677940) and _Ufill (0x00675000) under.
+class fn_0072a640_vector : public std::vector< tCoopThread* >
+{
+public:
+	void insertCount( iterator _P, size_type _M, tCoopThread* const& _X )
+	{
+		if( _End - _Last < _M )
+		{
+			size_type _N = size() + ( _M < size() ? size() : _M );
+			iterator _S = allocator.allocate( _N, (void*)0 );
+			iterator _Q = _Ucopy( _First, _P, _S );
+			_Ufill( _Q, _M, _X );
+			_Ucopy( _P, _Last, _Q + _M );
+			_Destroy( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_End = _S + _N;
+			_Last = _S + size() + _M;
+			_First = _S;
+		}
+		else if( _Last - _P < _M )
+		{
+			_Ucopy( _P, _Last, _P + _M );
+			_Ufill( _Last, _M - ( _Last - _P ), _X );
+			std::fill( _P, _Last, _X );
+			_Last += _M;
+		}
+		else if( 0 < _M )
+		{
+			_Ucopy( _Last - _M, _Last, _Last );
+			std::copy_backward( _P, _Last - _M, _Last );
+			std::fill( _P, _P + _M, _X );
+			_Last += _M;
+		}
+	}
+};
+
+// The library's insert( position, value ).
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x0072a640
+template<> inline std::vector< unsigned long >::iterator std::vector< unsigned long >::insert( iterator _P, const unsigned long& _X )
+{
+	size_type _O = _P - begin();
+	( (fn_0072a640_vector*)this )->insertCount( (tCoopThread**)_P, 1, (tCoopThread* const&)_X );
+	return begin() + _O;
+}
+
+// MATCH-ONLY: its address is taken so that the specialization above is emitted.
+std::vector< unsigned long >::iterator ( std::vector< unsigned long >::*g_fn_emit_0072a640 )( std::vector< unsigned long >::iterator, const unsigned long& ) = &std::vector< unsigned long >::insert;
 
 // The library's name for this address, _Destroy of the vector of tSmartPtr<tLanguageTag>, is that of
 // 0x007212e0, whose elements have another destructor (0x005d8703 against 0x00729470).

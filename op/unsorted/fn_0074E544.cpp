@@ -33,6 +33,9 @@ void fn_0074e55c()
 	throw g_00c80740;
 }
 
+// The library's bad_alloc; the compiler emits these from <new> for the object above.
+// FUNCTION: STARFLEETOP 0x0074e604 ??0bad_alloc@std@@QAE@ABV01@@Z
+
 #include <errno.h>
 #include <locale>
 #include <wchar.h>
@@ -46,6 +49,7 @@ template<> void std::wstring::_Tidy( bool );
 template<> std::wstring& std::wstring::append( const std::wstring&, size_type, size_type );
 template<> std::wstring& std::wstring::append( size_type, wchar_t );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
+template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const;	// 0x0074fbb7
 
 int fn_0074d2ae(unsigned short value);
 

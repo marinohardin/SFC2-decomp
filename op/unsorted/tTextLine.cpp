@@ -19,7 +19,7 @@
 #define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
 #include "Tiger/tUniFont.h"
 #include "unsorted/tDrawHTML.h"
-
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 
 unsigned long fn_0068baa0( tUniFont *font );

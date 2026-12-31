@@ -246,7 +246,7 @@ typedef std::vector< int32u > tLockIDVector;
 typedef std::vector< tThreadEvent* > tLockEventVector;
 template<> tCoopThreadVector::iterator tCoopThreadVector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
 template<> tObjectVector::vector( const tObjectVector& _X );
-
+template<> std::vector< unsigned long >::iterator std::vector< unsigned long >::insert( iterator _P, const unsigned long& _X );	// 0x0072a640
 class fn_00704b70_vector : public tCoopThreadVector
 {
 public:

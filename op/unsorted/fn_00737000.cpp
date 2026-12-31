@@ -7,6 +7,9 @@
 
 void fn_0073a9ef( FILE* stream );
 void fn_0073aa41( FILE* stream );
+int fn_00736d20( FILE* stream );
+void fn_0073c959( FILE* stream );
+int fn_0073ca17( int handle );
 extern "C" int __cdecl _fclose_lk( FILE* stream );
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
@@ -260,5 +263,25 @@ int __cdecl fclose( FILE* stream )
 		result = _fclose_lk( stream );
 		fn_0073aa41( stream );
 	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x00737356
+extern "C" int __cdecl _fclose_lk( FILE* stream )
+{
+	int result = EOF;
+	if ( stream->_flag & ( _IOREAD | _IOWRT | _IORW ) )
+	{
+		result = fn_00736d20( stream );
+		fn_0073c959( stream );
+		if ( fn_0073ca17( stream->_file ) < 0 )
+			result = EOF;
+		else if ( stream->_tmpfname )
+		{
+			operator delete( stream->_tmpfname );
+			stream->_tmpfname = 0;
+		}
+	}
+	stream->_flag = 0;
 	return result;
 }

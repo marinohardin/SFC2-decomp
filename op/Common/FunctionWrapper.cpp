@@ -3,6 +3,18 @@
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string>
+
+namespace nFunctionWrapper
+{
+
+// FUNCTION: STARFLEETOP 0x0070fb90
+std::string GetExceptionCallstack()
+{
+	return "";
+}
+}
+
 extern "C" int atexit( void ( __cdecl * )() );
 void fn_004bd431();
 

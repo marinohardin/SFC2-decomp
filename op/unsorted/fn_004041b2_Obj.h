@@ -1,11 +1,9 @@
-//	fn_004041b2_Obj.h: the owner of the release step 0x004041b2.
-// Evidence:  calls (declared here because two units use it)
+//	fn_004041b2_Obj.h
+//
+//	HYPOTHESIS: the library's basic_stringbuf<char> under a stand-in name; 0x004041b2 is its _Tidy.
+#if !defined( fn_004041b2_Obj_h )
+#define fn_004041b2_Obj_h
 
-#ifndef fn_004041b2_Obj_h
-#define fn_004041b2_Obj_h 1
-
-// HYPOTHESIS: a locked-state owner; m0c points to a pointer to the lock object released by the
-// call at 0x0072eec0, m3c is cleared and bit 0 of m44 marks "held". The real class is unknown.
 class fn_004041b2_Obj
 {
 public:
@@ -18,4 +16,4 @@ public:
     unsigned long m44;
 };
 
-#endif	// fn_004041b2_Obj_h
+#endif

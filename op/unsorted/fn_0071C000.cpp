@@ -46,6 +46,53 @@ inline void tOptex::Leave()
 	}
 }
 
+namespace OSSPECIFIC
+{
+	extern LONG (*OS_InterlockedCompareExchange)( LPLONG Destination, LONG Exchange, LONG Comperand );
+}
+
+// The SDK's inline TryEnter: Delete (0x0071c190) expands it, the wrapper destructor (0x0071c040)
+// calls it.
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
 // MATCH-ONLY: the wrapper destructor below expands the SDK's inline tOptex::Enter, while the owners'
 // destructors after it (0x0071c2f0 and on) call its out-of-line copy. With the body on tOptex itself
 // the compiler expands it in both, so it stands here on a class that adds nothing to tOptex.
@@ -96,6 +143,7 @@ inline void fn_0071c040_optex::Enter()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0071c190
 template< typename tPtrType >
 inline void tSingleAccessWrapper<tPtrType>::Delete()
 {
@@ -126,6 +174,9 @@ void fn_emit_0071c040( fn_0071c040_wrapper* wrapper )
 {
 	wrapper->~fn_0071c040_wrapper();
 }
+
+// MATCH-ONLY: its address is taken so that the unit emits the wrapper's Delete.
+void ( fn_0071c040_wrapper::*g_fn_emit_0071c190 )() = &fn_0071c040_wrapper::Delete;
 
 #include "unsorted/fn_0071c2f0_owner.h"
 

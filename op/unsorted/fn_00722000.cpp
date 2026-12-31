@@ -17,6 +17,8 @@
 // MATCH-ONLY: declares operator delete as not throwing, which the destructors below rely on.
 #include <new>
 
+// FUNCTION: STARFLEETOP 0x00720d40 ??1?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@QAE@XZ
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the SDK defines tOptex's destructor and Leave inline; the unit expands both.
@@ -218,7 +220,25 @@ template<> tSmartPtr<tRefCount>* copy_backward( tSmartPtr<tRefCount>* _F, tSmart
 }
 }
 
+#include "unsorted/fn_00720b30_ptr.h"
 
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00722420
+template<> void _Construct( fn_00720b30_ptr* _P, const fn_00720b30_ptr& _V )
+{
+	new( (void*)_P ) fn_00720b30_ptr( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x00722470
+template<> void _Construct( pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >* _P, const pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >& _V )
+{
+	// MATCH-ONLY: copied as a pair of the base pointer, whose copy the original expands; the
+	// derived pointer's own (0x00722050) would stay a call.
+	typedef pair<const tLanguageTag::eType, tConstSmartPtr<tLanguageTag> > tBasePair;
+	new( (void*)_P ) tBasePair( *(const tBasePair*)&_V );
+}
+}
 
 #include "unsorted/tDelayedResult.h"
 
@@ -341,6 +361,36 @@ void fn_007225c0_tree::fn_007225c0()
 {
 	destroy();
 }
+
+#include <vector>
+#include "unsorted/fn_005d8703_ptr.h"
+
+// MATCH-ONLY: the elements are destroyed by the pointer's destructor that the linker shares
+// (0x005d8703).
+template<> inline void std::vector< tSmartPtr<tLanguageTag> >::_Destroy( iterator _F, iterator _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_005d8703_ptr*)_F )->fn_005d8703_ptr::~fn_005d8703_ptr();
+}
+
+// MATCH-ONLY: the library's destructor written as an inline specialization, so that the claim has
+// a definition in this unit.
+// FUNCTION: STARFLEETOP 0x00722690
+template<> inline std::vector< tSmartPtr<tLanguageTag> >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above.
+#pragma inline_depth(0)
+void fn_emit_00722690( std::vector< tSmartPtr<tLanguageTag> >* pointer )
+{
+	typedef std::vector< tSmartPtr<tLanguageTag> > tVector;
+	pointer->tVector::~tVector();
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: the tInterlockedType constructors are written as explicit specializations, so that
 // each claim has a definition of its own in this unit. They are inline, as the template's own is,

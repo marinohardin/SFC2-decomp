@@ -175,7 +175,7 @@ template class fn_00404184_LocaleT<char>;
 
 
 #include "unsorted/fn_004041b2_Obj.h"
-
+// The class is in the header; empty lines keep the line numbers.
 
 
 

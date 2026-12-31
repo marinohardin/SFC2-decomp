@@ -27,6 +27,7 @@ template<> std::streamsize std::wstreambuf::xsputn( const wchar_t* text, std::st
 template<> std::wfilebuf::int_type std::wfilebuf::overflow( int_type value );
 template<> std::wfilebuf::~wfilebuf();
 template<> std::wfilebuf* std::wfilebuf::close();
+template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::_Gninc();	// 0x0074e469
 template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
 
 unsigned short fn_0075a86e( unsigned short ch, FILE* stream );
@@ -181,6 +182,14 @@ template<> std::ostream& std::ostream::flush()
 	return *this;
 }
 
+// The library's destructors of the wide stream classes, written out here: its headers define them
+// in the class. MATCH-ONLY: inline, so that the copies other units compile do not clash.
+// FUNCTION: STARFLEETOP 0x0074e387
+// FUNCTION: STARFLEETOP 0x0074db84
+template<> inline std::basic_ios<unsigned short, std::char_traits<unsigned short> >::~basic_ios()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0074db8f
 std::wistream::wistream( std::wstreambuf* buffer, bool standard )
 	: _Chcount( 0 )
@@ -225,6 +234,12 @@ template<> std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::basic_filebu
 	: _Loc( fn_0074dc56_build( &_Loc ) )
 {
 	_Init( file, _Newfl );
+}
+
+// FUNCTION: STARFLEETOP 0x0074e3c2
+// FUNCTION: STARFLEETOP 0x0074dcb6
+template<> inline std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::~basic_streambuf()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0074dcc4
@@ -304,6 +319,7 @@ template<> inline std::wstreambuf::pos_type std::wstreambuf::seekpos( pos_type, 
 	return fn_emit_0074de00( pos_type( _BADOFF ) );
 }
 
+// FUNCTION: STARFLEETOP 0x0074e3de
 // FUNCTION: STARFLEETOP 0x0074de53
 template<> std::wfilebuf::~wfilebuf()
 {

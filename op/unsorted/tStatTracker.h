@@ -16,11 +16,13 @@ template<class T>
 struct fn_0059a1cf_pointer
 {
 	T* get() const { return fPtr; }
+#if !defined( SFCOP_STATCOUNTER_EXPANDED )
 	~fn_0059a1cf_pointer()
 	{
 		if( fOwns )
 			delete fPtr;
 	}
+#endif
 
 	bool	fOwns;
 	T*	fPtr;
@@ -30,6 +32,23 @@ template<class T>
 class tStatCounter
 {
 public:
+#if defined( SFCOP_STATCOUNTER_EXPANDED )
+	// MATCH-ONLY: the constructor (0x0059a1cf) and the assignment (0x0059a1f8) with their bodies, for
+	// the one unit that expands both. The flag is a bool here: 0x0070f4a0 stores a constant 1 for it.
+	// The destructor is the counter's own: 0x0070f4a0 has no unwind state for a member while the
+	// constructor allocates.
+	tStatCounter( bool owns )
+	{
+		field_0.fOwns = owns;
+		if( owns )
+			field_0.fPtr = new T( 0 );
+	}
+	~tStatCounter()
+	{
+		if( field_0.fOwns )
+			delete field_0.fPtr;
+	}
+#else
 	tStatCounter( T* p = 0 );
 #if defined( SFCOP_STATCOUNTER_FROM_VALUE )
 	// HYPOTHESIS: the counter of a value it does not own, as tStats::GetCounter32 (0x00712e70)
@@ -41,6 +60,7 @@ public:
 		field_0.fOwns = false;
 	}
 #endif
+#endif
 	// HYPOTHESIS: the copy 0x005d4a81 expands: an empty counter, then the assignment.
 	tStatCounter( const tStatCounter& other )
 	{
@@ -50,7 +70,28 @@ public:
 	}
 	// MATCH-ONLY: throw() in the one unit that asks for it: 0x005d4a81 sets no unwind frame around
 	// the call, and 0x005d49ad no longer matches when its unit sees it.
-#if defined( SFCOP_STATCOUNTER_ASSIGN_NOTHROW )
+#if defined( SFCOP_STATCOUNTER_EXPANDED )
+	tStatCounter& operator=( const tStatCounter& other )
+	{
+		if( this != &other ) {
+			if( field_0.fOwns ) {
+				if( field_0.fPtr ) {
+					delete field_0.fPtr;
+					field_0.fPtr = 0;
+				}
+				field_0.fOwns = false;
+			}
+			if( other.field_0.fOwns ) {
+				field_0.fOwns = true;
+				field_0.fPtr = new T( *other.field_0.fPtr );
+			} else {
+				field_0.fOwns = false;
+				field_0.fPtr = other.field_0.fPtr;
+			}
+		}
+		return *this;
+	}
+#elif defined( SFCOP_STATCOUNTER_ASSIGN_NOTHROW )
 	tStatCounter& operator=( const tStatCounter& other ) throw();
 #else
 	tStatCounter& operator=( const tStatCounter& other );
@@ -64,12 +105,7 @@ public:
 	fn_0059a1cf_pointer<T> field_0;
 };
 
-// HYPOTHESIS: the object the tracker owns, by its virtual destructor alone.
-class fn_0070f480_Object
-{
-public:
-	virtual ~fn_0070f480_Object();
-};
+class tStats;
 
 class tStatTracker
 {
@@ -87,9 +123,10 @@ private:
 	static std::auto_ptr<tStatTracker> fStatTracker;
 
 	// HYPOTHESIS: the constructor clears a flag and a pointer; the destructor deletes the object the
-	// pointer names through its first virtual slot. Their names and its class are not recovered.
+	// pointer names through its first virtual slot, and GetCounter32 calls it as a tStats when the
+	// flag is set. Their names are not recovered.
 	bool field_04;
-	fn_0070f480_Object* field_08;
+	tStats* field_08;
 };
 
 typedef char tStatTracker_size_is_0xc[ sizeof( tStatTracker ) == 0xc ? 1 : -1 ];
