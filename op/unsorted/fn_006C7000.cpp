@@ -18,12 +18,12 @@ struct fn_006c7260_node
 	fn_006c7260_node *field_24;
 };
 
-struct fn_006c7260_key
-{
-	int field_00;
-	char *field_04;
-	char *field_08;
-};
+#include "unsorted/fn_006c7260_key.h"
+
+
+
+
+
 
 struct fn_006c7260_list
 {
