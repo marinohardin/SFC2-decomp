@@ -34,6 +34,23 @@ public:
 
 
 
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060ce55
+void fn_0060ce55()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060ce66
+tMatrix g_00c3a8a8;
+
 // HYPOTHESIS: the one-argument constructor; the parameter's type is unknown, it is only passed on.
 // FUNCTION: STARFLEETOP 0x0060ce78
 fn_0060ceba_Object::fn_0060ceba_Object(int param_1)

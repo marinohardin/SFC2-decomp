@@ -502,3 +502,11 @@ void fn_0060c101()
 {
 	atexit( fn_004bd431 );
 }
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c122
+void fn_0060c122()
+{
+	atexit( fn_004bd431 );
+}

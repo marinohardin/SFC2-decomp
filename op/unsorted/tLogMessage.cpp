@@ -20,6 +20,23 @@
 
 
 
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060cd08
+void fn_0060cd08()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060cd19
+tMatrix g_00c3a860;
+
 // The symbol table lists this address as a destructor; the code constructs the object (it sets the
 // vftable, constructs field_14 and returns this).
 // FUNCTION: STARFLEETOP 0x0060cd2b
