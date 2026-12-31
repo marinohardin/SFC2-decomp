@@ -358,6 +358,61 @@ int tGFSection::GetSectionCount()
 	return count;
 }
 
+// FUNCTION: STARFLEETOP 0x00700e60
+tGFItem* tGFSection::FindItem( std::string name, eGFItemType type )
+{
+	std::string rest;
+	std::string first;
+
+	if( name.length() == 0 )
+	{
+		if( GetType() == type )
+		{
+			return this;
+		}
+	}
+	else
+	{
+		rest = name;
+		first = utilSplitSectionName( &rest );
+
+		bool hasRest = rest.length() > 0;
+		if( !hasRest )
+		{
+			if( GetType() == type && GetName() == first )
+			{
+				return this;
+			}
+
+			for( tGFItem* item = field_001c; item != 0; item = item->GetNext() )
+			{
+				if( item->GetType() == type && item->GetName() == first )
+				{
+					return item;
+				}
+			}
+		}
+		else
+		{
+			// The first part names a section (GetType answers 1); the rest is looked up in it.
+			for( tGFItem* item = field_001c; item != 0; item = item->GetNext() )
+			{
+				if( item->GetType() == 1 && item->GetName() == first )
+				{
+					return item->FindItem( rest, type );
+				}
+			}
+		}
+	}
+
+	// MATCH-ONLY: leave no code. With them the string's compare stays a call for this section's own name
+	// and _Tidy stays one for rest where the found section answers, as in the original; without them
+	// VC6 expands both (see fn_00701360_budget).
+	fn_00701360_budget( (const int*)this );
+	fn_00701360_budget( (const int*)this );
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00701360
 tGFItem* tGFSection::AddItem( tGFItem* item )
 {
