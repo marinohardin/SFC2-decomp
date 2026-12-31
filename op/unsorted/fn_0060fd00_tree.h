@@ -48,6 +48,24 @@ public:
 			return ( (fn_006dc5c0_tree *)this )->begin();
 		}
 	}
+	// MATCH-ONLY: the library's range erase with its own begin(), as 0x006128a0 and 0x00612950
+	// expand it.
+	iterator	eraseSpan( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				erase( first++ );
+			return first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return begin();
+		}
+	}
 	// MATCH-ONLY: the library's ~_Tree, inline as in the original's ~map: one level of nesting
 	// less and VC6 expands the last begin().
 	void	destroy()

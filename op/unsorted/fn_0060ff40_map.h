@@ -10,6 +10,7 @@ class fn_0060ff40_map : public fn_0060fd00_tree<fn_0060ff40_map>
 {
 public:
 	void	fn_0060ff40();
+	void	fn_00612950();
 	void	fn_006138b0( _Nodeptr root );
 	void	eraseRight( _Nodeptr root ) { fn_006138b0( root ); }
 };
