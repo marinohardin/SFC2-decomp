@@ -5,6 +5,16 @@
 
 #include "Tiger/tZipInfoMgr.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x0040aa0d
+void fn_0040aa0d()
+{
+    atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0040aa39
 // FUNCTION: STARFLEETOP 0x0040aa2d
 // FUNCTION: STARFLEETOP 0x0040aa23
