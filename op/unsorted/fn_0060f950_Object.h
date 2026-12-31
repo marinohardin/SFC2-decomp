@@ -213,6 +213,12 @@ public:
 	int fn_006115d0();
 	bool fn_006115e0();
 	long fn_00611c20( int value );
+	// HYPOTHESIS: lists sessions with flags chosen by the last argument; the first is not read.
+	long fn_00610820( int unused, std::vector< void* >* list, bool flag );
+	// HYPOTHESIS: creates a player with the flags 0x200.
+	int fn_006115f0( fn_0060f640_str* name, fn_0060f640_str* b );
+	// HYPOTHESIS: destroys the player with the given number.
+	long fn_00611610( long number );
 
 	bool				field_04;
 	fn_00432c88_Object	field_08;

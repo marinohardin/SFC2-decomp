@@ -25,6 +25,7 @@
 #include "unsorted/fn_00610860_Object.h"
 #include "unsorted/fn_006182b0_owner.h"
 #include "unsorted/tActionBase.h"
+#include "unsorted/fn_00617da0_owner.h"
 
 char* fn_004307c5();
 void fn_006123b0( const char* pText );
@@ -232,6 +233,22 @@ int fn_0060f950_Object::fn_006115d0()
 bool fn_0060f950_Object::fn_006115e0()
 {
 	return field_d8.m24;
+}
+
+// FUNCTION: STARFLEETOP 0x006115f0
+int fn_0060f950_Object::fn_006115f0( fn_0060f640_str* name, fn_0060f640_str* b )
+{
+	return fn_00615520( name, b, false, 0x200 );
+}
+
+// FUNCTION: STARFLEETOP 0x00611610
+long fn_0060f950_Object::fn_00611610( long number )
+{
+	long player = ( (fn_00617da0_owner*)this )->fn_00618480( number );
+	if ( player == 0 )
+		return 0x83e;
+	fn_00615a00( player );
+	return 0;
 }
 
 // HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used, as in

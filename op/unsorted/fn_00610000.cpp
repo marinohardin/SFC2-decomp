@@ -161,6 +161,15 @@ long fn_0060f950_Object::fn_00610810()
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00610820
+long fn_0060f950_Object::fn_00610820( int unused, std::vector< void* >* list, bool flag )
+{
+	unsigned long flags = 0x41;
+	if ( !flag )
+		flags = 0x51;
+	return fn_00617960( fn_006149b0( list, flags, fn_004307c5(), "", 0 ) );
+}
+
 // MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790), which the
 // casts name.
 // FUNCTION: STARFLEETOP 0x00610860

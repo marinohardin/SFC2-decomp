@@ -429,6 +429,9 @@ template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value
 // once the class is instantiated, as in unsorted/fn_005BB000.cpp.
 template class std::map<int, long>;
 
+// The exception's copy constructor, compiler-made; the throw above uses it.
+// FUNCTION: STARFLEETOP 0x005e96d6 ??0out_of_range@std@@QAE@ABV01@@Z
+
 // HYPOTHESIS: the library's vector insert of one element, for the vector of 100-byte elements whose
 // push_back is 0x005e907e; returns the iterator at the position inserted at.
 // FUNCTION: STARFLEETOP 0x005e96ee
