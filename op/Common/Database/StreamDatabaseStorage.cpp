@@ -3,10 +3,32 @@
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in unsorted/fn_0042A000.cpp (0x0042a31c)
+#define DATASTORE_OUT_OF_LINE_READ	// MATCH-ONLY: operator>> calls the out-of-line tInput::Read (0x0042a377)
+#define VECTOR_BYTE_FOLDED_CONSTRUCTOR	// MATCH-ONLY: operator>> builds its buffer's vector through 0x006dbb20
+#define VECTOR_BYTE_FOLDED_DESTRUCTOR	// MATCH-ONLY: and destroys it through 0x00571a7a
+#define ISTREAM_SEEK	// MATCH-ONLY: operator>> expands the library's tellg and seekg
 #include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read and flush are called, never emitted here
+#include <vector>
+// MATCH-ONLY: only the constructor, declared: the name the symbol table has for the folded 0x006dbb20.
+namespace std
+{
+template<> class vector< unsigned short, allocator< unsigned short > >
+{
+public:
+	explicit vector( const allocator< unsigned short >& _Al );
+
+private:
+	allocator< unsigned short > allocator;
+	unsigned short* _First;
+	unsigned short* _Last;
+	unsigned short* _End;
+};
+}
 #include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: the block's operator<< calls the game's range insert (0x00428430)
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00404230_open.h"
@@ -71,22 +93,117 @@ extern const char g_007bb554[4];
 // The index's iterator increment (0x0070d680), in a header for the unit that claims it.
 #include "unsorted/fn_0070d680_tree.h"
 
+// HYPOTHESIS: the global's name is not known; 0x0070c770 sets it.
+extern bool g_00c7fc9e;
 
+// The SDK's inline functions of the buffer and its reader, expanded into operator>> below as in the
+// original.
+inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+{
+	fBuffer.reserve( initSize );
+}
 
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
 
+inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
+	fInputFlags( fDefaultInputFlags ),
+	fCleanUpBuffer( false ),
+	fGetPos( 0 ),
+	fBuffer( buffer )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", ".\\DataStore\\DataStoreInput.cpp", 43 );
+		failed.ReportException();
+	}
+}
 
-
-
-
-
-
-
-
-
-
+inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewFlags )
+{
+	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
+}
 
 namespace nDatabase
 {
+
+// Reads a block: its size, whose top bit marks a free one, then the buffer that holds the object's type
+// name and the object. The rest of the block is skipped.
+// FUNCTION: STARFLEETOP 0x0070ac90
+std::istream& operator>>( std::istream& input, tStreamDatabaseStorage::tBlock& block )
+{
+	block.field_00 = false;
+	block.field_08 = input.tellg();
+	input.read( (char*)&block.field_04, sizeof( block.field_04 ) );
+
+	if( block.field_04 & 0x80000000 )
+	{
+		block.field_20 = NULL;
+		block.field_04 &= 0x7fffffff;
+
+		nDataStore::tBuffer buffer;
+		input >> buffer;
+
+		int32 unused = block.field_04 - buffer.Size();
+		if( unused > 0 )
+			input.seekg( unused, std::ios::cur );
+	}
+	else
+	{
+		nDataStore::tBuffer buffer;
+		input >> buffer;
+
+		int32 unused = block.field_04 - buffer.Size();
+		if( unused > 0 )
+			input.seekg( unused, std::ios::cur );
+
+		nDataStore::tInput data( &buffer );
+		data.AddFlags( nDataStore::tInput::kReadCRC | nDataStore::tInput::kReadVersion, true );
+
+		std::string name;
+		data >> name;
+
+		iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( name.c_str() );
+		// MATCH-ONLY: validate() written out with the original's file and line.
+		if( !(allocID != kInvalidAllocatorID) )
+		{
+			nException::tValidationFailed failed( "allocID != kInvalidAllocatorID", "F:\\Projects\\Taldren\\Projects\\Common\\Database\\StreamDatabaseStorage.cpp", 150 );
+			failed.ReportException();
+		}
+
+		block.field_20 = dynamic_cast< tDatabaseObject* >( tDynamicAllocator::Instance()->mAllocateClass( allocID ) );
+
+		if( g_00c7fc9e )
+		{
+			block.field_20->fObjectVersion = 0;
+			block.field_20->StreamIn( data );
+		}
+		else
+			data >> *block.field_20;
+	}
+
+	return input;
+}
+
+// HYPOTHESIS: an inline accessor, whose name and class are not known: with the typeid written in
+// operator<< itself VC6 loads the object into another register.
+inline const type_info& fn_0070b080_type( const tStreamDatabaseStorage::tBlock& block )
+{
+	return typeid( *block.field_20 );
+}
+
+// Writes the object's type name, then the object.
+// FUNCTION: STARFLEETOP 0x0070b080
+nDataStore::tOutput& operator<<( nDataStore::tOutput& output, tStreamDatabaseStorage::tBlock& block )
+{
+	std::string name = fn_0070b080_type( block ).raw_name();
+
+	output << name << *block.field_20;
+
+	return output;
+}
 
 // FUNCTION: STARFLEETOP 0x0070b2e0
 // FUNCTION: STARFLEETOP 0x0070b3f0
@@ -98,27 +215,6 @@ tStreamDatabaseStorage::~tStreamDatabaseStorage()
 		SaveObjectsToFile();
 
 	ReleaseObjectsFromMemory();
-}
-
-// HYPOTHESIS: an inline accessor, whose name and class are not known: with the typeid written in
-// operator<< itself VC6 loads the object into another register.
-inline const type_info& fn_0070b080_type( const tStreamDatabaseStorage::tBlock& block )
-{
-	return typeid( *block.field_20 );
-}
-
-// Writes the object's type name, then the object.
-// MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
-// epilogue out twice. The original's file has operator>> (0x0070ac90) before it; once that is
-// written here, this moves back above the destructor.
-// FUNCTION: STARFLEETOP 0x0070b080
-nDataStore::tOutput& operator<<( nDataStore::tOutput& output, tStreamDatabaseStorage::tBlock& block )
-{
-	std::string name = fn_0070b080_type( block ).raw_name();
-
-	output << name << *block.field_20;
-
-	return output;
 }
 
 // FUNCTION: STARFLEETOP 0x0070b560
