@@ -8,20 +8,39 @@
 
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
+#include <ios>
 
 extern "C" int atexit(void (*func)(void));
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00716980
+void fn_00716980()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fd99; its name is not known.
 // FUNCTION: STARFLEETOP 0x007169a0
 fn_0074d41f_Object g_00c7fd99;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007169c0 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global; its destructor wrapper is at 0x007169c0.
 void fn_007169c0();
 
 // FUNCTION: STARFLEETOP 0x007169b0
 void fn_007169b0()
 {
 	atexit(fn_007169c0);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the ios_base::Init object
+// at 0x00c7fd99; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x007169c0
+void fn_007169c0()
+{
+	((std::ios_base::Init*)&g_00c7fd99)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fd98; its name is not known.
