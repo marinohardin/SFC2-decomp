@@ -744,6 +744,38 @@ void fn_006c93e0( fn_006c7260_list *list, fn_006c9540_message *message )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006c9480
+void fn_006c9480( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 >= 3 )
+	{
+		char *name = message->field_20[1];
+		char *text = message->field_20[2];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 8;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			int *data = node->field_1c;
+			char **grown = (char **)realloc( (void *)data[1], ( data[0] + 1 ) * sizeof( char * ) );
+			if ( grown )
+			{
+				data[1] = (int)grown;
+				int size = strlen( text ) + 1;
+				char *copy = (char *)malloc( size );
+				if ( copy )
+				{
+					memcpy( copy, text, size );
+					( (char **)data[1] )[data[0]] = copy;
+					data[0]++;
+				}
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006c9540
 void fn_006c9540( fn_006c7260_list *list, fn_006c9540_message *message )
 {
@@ -780,6 +812,41 @@ void fn_006c95c0( fn_006c7260_list *list, fn_006c9540_message *message )
 		list->field_00 = 1;
 		if ( list->field_10 )
 			list->field_10( list, 1, list->field_14 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c9630
+void fn_006c9630( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key keys[2];
+		// The original clears only the first of the two keys.
+		memset( keys, 0, sizeof( keys[0] ) );
+		keys[0].field_00 = 1;
+		keys[0].field_04 = name;
+		keys[1].field_00 = 5;
+		keys[1].field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 2, keys );
+		if ( node )
+		{
+			if ( node->field_00 == 1 )
+			{
+				int args[2];
+				args[0] = 0;
+				args[1] = (int)name;
+				fn_006c63b0( (int)list, (int *)node, args );
+			}
+			else if ( node->field_00 == 5 )
+			{
+				int args[3];
+				args[0] = 0;
+				args[1] = (int)name;
+				args[2] = 0;
+				fn_006c63b0( (int)list, (int *)node, args );
+			}
+		}
 	}
 }
 

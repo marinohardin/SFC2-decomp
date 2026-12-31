@@ -29,8 +29,7 @@ struct fn_006c9bf0_callback
 
 class fn_005da4a8_Object;
 void fn_006c9c60( int a1, int a2, int a3, int a4 );
-// HYPOTHESIS: the code at 0x006c9a40, passed on as a callback; its arguments are not known.
-void fn_006c9a40();
+int fn_006c9a40( int request, int result, char* text, int length, void* param );
 
 void fn_006c6da0( int chat, int result );
 
@@ -43,7 +42,7 @@ void fn_006c9990( int* chat )
 }
 
 // HYPOTHESIS: formats an address with a1 to a3 and requests it; callback and its object go along in
-// a block that the code at 0x006c9a40 receives.
+// a block that 0x006c9a40 receives.
 // FUNCTION: STARFLEETOP 0x006c99b0
 int fn_006c99b0( int a1, const char* a2, int a3, void (*callback)( int, int, int, int, int, fn_005da4a8_Object* ), int a5, fn_005da4a8_Object* object )
 {
@@ -65,6 +64,50 @@ int fn_006c99b0( int a1, const char* a2, int a3, void (*callback)( int, int, int
 	result = ( (int (*)( int, int, int, int )) fn_006c9c60 )( (int) g_00c7e0fc, a5, (int) fn_006c9a40, (int) data );
 	if ( result == -1 && !a5 )
 		return 0;
+	return 1;
+}
+
+char* fn_006c9b80( char* text, const char* key );
+void fn_006c9bf0( fn_006c9bf0_callback* callback, int a2, int a3, const char* a4, int a5, const char* a6 );
+int fn_006c9c30( fn_006c9bf0_callback* callback );
+
+// HYPOTHESIS: the request's end: reads the values from the text it received and passes them to the
+// callback in param.
+// FUNCTION: STARFLEETOP 0x006c9a40
+int fn_006c9a40( int request, int result, char* text, int length, void* param )
+{
+	char* value;
+	int lockout;
+	int fileId;
+	char versionName[256];
+	char url[101];
+
+	if ( result != 0 )
+		return fn_006c9c30( (fn_006c9bf0_callback*) param );
+	value = fn_006c9b80( text, "\\newver\\" );
+	if ( !value || !atoi( value ) )
+		return fn_006c9c30( (fn_006c9bf0_callback*) param );
+	value = fn_006c9b80( text, "\\lockout\\" );
+	lockout = value && atoi( value );
+	value = fn_006c9b80( text, "\\fpfileid\\" );
+	fileId = value ? atoi( value ) : 0;
+	value = fn_006c9b80( text, "\\newvername\\" );
+	if ( value )
+	{
+		strncpy( versionName, value, sizeof( versionName ) );
+		versionName[sizeof( versionName ) - 1] = 0;
+	}
+	else
+		versionName[0] = 0;
+	value = fn_006c9b80( text, "\\dlurl\\" );
+	if ( value )
+	{
+		strncpy( url, value, sizeof( url ) );
+		url[sizeof( url ) - 1] = 0;
+	}
+	else
+		url[0] = 0;
+	fn_006c9bf0( (fn_006c9bf0_callback*) param, 1, lockout, versionName, fileId, url );
 	return 1;
 }
 
