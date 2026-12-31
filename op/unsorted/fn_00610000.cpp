@@ -9,6 +9,11 @@
 #include "unsorted/fn_00619af0_owner.h"
 #include "unsorted/fn_00614330_Owner.h"
 
+#include "unsorted/fn_0060fd00_tree.h"
+// MATCH-ONLY: the shared _Erase (0x00613280) and erase (0x00612e70) 0x00610b80 calls, declared as
+// specializations, so that VC6 calls them and emits no copy of them.
+template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X );
+template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator _P );
 #define c_tNetControl_8D00_DESTRUCTOR	// MATCH-ONLY: for 0x00610000
 #define fn_0060f950_Object_DESTRUCTOR	// MATCH-ONLY: for 0x00610000
 #include "unsorted/fn_0060f950_Object.h"
@@ -352,6 +357,111 @@ long fn_0060f950_Object::fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_
 		( (fn_00610860_Object *)field_bc )->v3( 0x1450 );
 	fn_00618560();
 	return fn_00617960( hr );
+}
+
+#include "unsorted/fn_006181d0_owner.h"
+#include "unsorted/fn_00617da0_owner.h"
+#include "unsorted/fn_00617e60_owner.h"
+
+// MATCH-ONLY: the log function takes printf's arguments, but is claimed with its first one only.
+typedef void (*fn_00610a00_Print)( const char* pText, ... );
+
+// HYPOTHESIS: joins the session with the given id, unless the list at +0x13c holds that id, then
+// creates this machine's player. It does not read the second argument.
+// FUNCTION: STARFLEETOP 0x00610a00
+long fn_0060f950_Object::fn_00610a00( const GUID* guid, int b, fn_0060f640_str* password )
+{
+	std::vector<GUID>* refused = (std::vector<GUID> *)&field_13c;
+	for ( std::vector<GUID>::iterator it = refused->begin(); it != refused->end(); ++it )
+	{
+		GUID id = *it;
+		if ( id == *guid )
+			return 0x4df;
+	}
+	long hr = fn_00615060( guid, (char *)password->fn_0060f6d0() );
+	if ( hr == 0 && field_c0.fn_0060f6e0() )
+	{
+		field_d8.m00 = 0;
+		field_d8.m04.fn_0060f810( "" );
+		field_d8.m10.fn_0060f810( "" );
+		field_d8.m24 = false;
+		field_d8.m20 = 0;
+		int found = fn_00615520( &field_c0, &field_cc, 0, 0 );
+		if ( found == 0 )
+			hr = 0x8877003c;
+		if ( field_138 )
+		{
+			long group = ( (fn_006181d0_owner *)this )->fn_006181d0( "InternalSessionGroup" );
+			( (fn_00610a00_Print)fn_006123b0 )( "group ID: %d", group );
+			field_18.field_00 = group;
+			field_18.field_04.fn_0060f810( "InternalSessionGroup" );
+			fn_00615ff0( group, field_d8.m00 );
+		}
+		( (fn_00617e60_owner *)this )->fn_00618560();
+	}
+	return fn_00617960( hr );
+}
+
+// MATCH-ONLY: the library's range erase of the players' map, on the tree whose _Erase and erase the
+// original shares, with the increment by the shared _Inc it calls (0x00613c70).
+template<> inline void fn_0060fd00_imp::iterator::_Inc()
+{
+	( (fn_00613c70_tree::iterator *)this )->_Inc();
+}
+class fn_00610b80_map : public fn_0060fdc0_map
+{
+public:
+	iterator	eraseAll( iterator _F, iterator _L )
+	{
+		if ( size() == 0 || _F != begin() || _L != end() )
+		{
+			while ( _F != _L )
+				erase( _F++ );
+			return _F;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return begin();
+		}
+	}
+};
+
+typedef std::map<long, fn_006141b0_class*>	fn_00610b80_records;
+
+// HYPOTHESIS: leaves the session: forgets the times and the records of all players, takes the
+// player with the given number out of the group and closes the session.
+// HYPOTHESIS: two things differ. The original keeps the loop's iterator in the argument's stack slot
+// and the erases' iterators in a local one, the rebuilt code the other way round; and the callee
+// 0x006141b0 is claimed as ~fn_006141b0_class, where a library match names it ~twVolume.
+// FUNCTION: STARFLEETOP 0x00610b80
+long fn_0060f950_Object::fn_00610b80( long number )
+{
+	( (fn_00617e60_owner *)this )->fn_00618560();
+	long player = ( (fn_00617da0_owner *)this )->fn_00618480( number );
+	if ( player == 0 )
+	{
+		if ( field_d8.m20 == number )
+			field_d8.m24 = false;
+		fn_00615390( 10000 );
+		return 0x83e;
+	}
+	EnterCriticalSection( &field_198 );
+	( (fn_006104d0_map *)&field_11c )->erase( ( (fn_006104d0_map *)&field_11c )->begin(), ( (fn_006104d0_map *)&field_11c )->end() );
+	LeaveCriticalSection( &field_198 );
+	EnterCriticalSection( &field_180 );
+	// MATCH-ONLY: the increment is the shared _Inc the original calls (0x00613c70).
+	for ( fn_00610b80_records::iterator it = ( (fn_00610b80_records *)&field_80 )->begin(); it != ( (fn_00610b80_records *)&field_80 )->end();
+			( (fn_00613c70_tree::iterator *)&it )->_Inc() )
+		delete ( *it ).second;
+	( (fn_00610b80_map *)&field_80 )->eraseAll( field_80.begin(), field_80.end() );
+	LeaveCriticalSection( &field_180 );
+	if ( field_138 )
+		( (fn_00616000_DirectPlayHolder *)this )->fn_006160a0( field_18.field_00, player );
+	fn_00615390( player );
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00610f20

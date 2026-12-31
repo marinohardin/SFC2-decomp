@@ -19,14 +19,14 @@
 #include "unsorted/fn_00614330_Owner.h"
 #include "Tiger/tstring.h"
 
-// HYPOTHESIS: the value kept in 0x006181d0's map: a number and a name.
-struct fn_006181d0_Entry
-{
-	long f0;
-	fn_0060f640_str f4;
-};
+#include "unsorted/fn_006181d0_owner.h"
 
-typedef std::map< long, fn_006181d0_Entry* > fn_006181d0_map;
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
 // 0x006181d0 has it expanded.
@@ -44,15 +44,15 @@ template<> inline void fn_006181d0_map::_Imp::iterator::_Inc()
 	}
 }
 
-// HYPOTHESIS: the owner is not known; 0x00615e00 is a member of it that fills the map.
-class fn_006181d0_owner
-{
-public:
-	long fn_006181d0( const fn_0060f640_str& name );
-	void fn_00615e00( GUID id, int a );
-	char fPad[0x94];
-	fn_006181d0_map f94;
-};
+
+
+
+
+
+
+
+
+
 
 // The number of the entry with this name, or 0.
 // FUNCTION: STARFLEETOP 0x006181d0

@@ -137,6 +137,11 @@ public:
 	// HYPOTHESIS: slot 5 of the vtable, which opens a session: its name, a value this does not
 	// read, the password, a count, the settings and their size. Returns 0 on success.
 	long fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_str* password, int d, void* e, int f );
+	// HYPOTHESIS: slot 6 of the vtable, which joins the session with the given id; it does not read
+	// the second argument. Returns 0 on success.
+	long fn_00610a00( const GUID* guid, int b, fn_0060f640_str* password );
+	// HYPOTHESIS: slot 7 of the vtable, which leaves the session as the player with the given number.
+	long fn_00610b80( long number );
 	// HYPOTHESIS: slot 11 of the vtable, which changes the session's flags and player limit.
 	long fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e );
 	// HYPOTHESIS: slot 14 of the vtable (fn_vtbl_38), which lists the players of the session with the
