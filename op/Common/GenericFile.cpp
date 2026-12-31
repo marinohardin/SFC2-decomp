@@ -660,3 +660,49 @@ int tGFSection::GetSerialTextLength( std::string prefix )
 
 	return length;
 }
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that _Tidy stays a
+// call for the headings' temporaries and the answer's copy and is expanded in the text's destructor, as
+// in the original; what used that budget is not recovered.
+inline int fn_emit_00702380( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6] + p[7] * p[0] + p[1] * p[3] + p[2] * p[4]
+		+ p[3] * p[5] + p[4] * p[6] + p[5] * p[7] + p[6] * p[0] + p[7] * p[1] + p[0] * p[2];
+}
+
+// FUNCTION: STARFLEETOP 0x00702380
+std::string tGFSection::GetSerialText( std::string* prefix )
+{
+	std::string text;
+
+	fn_emit_00702380( (const int*)this );
+	fn_emit_00702380( (const int*)this );
+	fn_emit_00702380( (const int*)this );
+	fn_emit_00702380( (const int*)this );
+	if( prefix != 0 )
+	{
+		// The root section has no parent and no heading. A heading is left out when the section's
+		// first item is not an entry (GetType answers 0 for one).
+		if( prefix->length() == 0 )
+		{
+			if( field_0014 != 0 )
+			{
+				*prefix = field_0004;
+				if( field_001c == 0 || field_001c->GetType() == 0 )
+				{
+					text = "[" + *prefix + "]" + "\r\n";
+				}
+			}
+		}
+		else
+		{
+			*prefix = *prefix + "/" + field_0004;
+			if( field_001c == 0 || field_001c->GetType() == 0 )
+			{
+				text = "[" + *prefix + "]" + "\r\n";
+			}
+		}
+	}
+
+	return text;
+}
