@@ -82,6 +82,40 @@ extern const float g_007a0a8c;
 // FUNCTION: STARFLEETOP 0x00499316
 float g_00917680[8] = g_00917680_VALUE;
 
+extern const float g_007961b4;
+extern const float g_007a0a90;
+extern const float g_007a0a94;
+extern const float g_007a0a98;
+extern const float g_007a0a9c;
+extern const float g_007a0aa0;
+extern const float g_007a0aa4;
+extern const float g_007a0aa8;
+extern const float g_007a0aac;
+extern const float g_007a0ab0;
+extern const float g_007a0ab4;
+extern const float g_007a0ab8;
+extern const float g_007a0abc;
+
+// MATCH-ONLY: a literal passed through an inline function is loaded from the literal pool, as the
+// original does at 0x004993be.
+inline float fn_emit_004993be( float value ) { return fn_004baeb1( value ); }
+
+// MATCH-ONLY: macros for the same reason as OUTLINE_COLOUR.
+#define g_009176a0_VALUE { \
+	{ fn_004baeb1( g_007a0aa0 ), fn_emit_004993be( 255.0f ), fn_004baeb1( g_007a0a9c ), fn_004baeb1( g_007a0a98 ) }, \
+	{ fn_004baeb1( g_007a0a94 ), fn_emit_004993be( 255.0f ), fn_004baeb1( g_007a0a90 ), fn_004baeb1( g_007a0a98 ) } }
+#define g_009176c0_VALUE { \
+	{ fn_004baeb1( g_007a0abc ), fn_004baeb1( g_007a0ab8 ), fn_004baeb1( g_007a0ab4 ), fn_004baeb1( g_007961b4 ) }, \
+	{ fn_004baeb1( g_007a0ab0 ), fn_004baeb1( g_007a0aac ), fn_004baeb1( g_007a0aa8 ), fn_004baeb1( g_007a0aa4 ) } }
+
+// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of the large and the small mark.
+// FUNCTION: STARFLEETOP 0x004993be
+float g_009176a0[2][4] = g_009176a0_VALUE;
+
+// HYPOTHESIS: the texture coordinates of a second pair of marks, laid out as the first pair's.
+// FUNCTION: STARFLEETOP 0x00499466
+float g_009176c0[2][4] = g_009176c0_VALUE;
+
 // FUNCTION: STARFLEETOP 0x0049950e
 float g_00917624 = g_007a0a60;
 
@@ -171,9 +205,6 @@ void tHydranRedicle::fn_00499661( tView3D *view )
 	view->mEndPrimitive();
 }
 
-// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of the large and the small mark.
-extern float g_009176a0[2][4];
-
 // FUNCTION: STARFLEETOP 0x00499887
 void tHydranRedicle::fn_00499887( tView3D *view, bool large, int sign, float x, float y )
 {
@@ -190,9 +221,6 @@ void tHydranRedicle::fn_00499887( tView3D *view, bool large, int sign, float x, 
 	view->mVtxTexCoord( g_009176a0[i][0], g_009176a0[i][3] );
 	view->mVtxCoord( x * sign, ( y + size ) * sign, 0.0f );
 }
-
-// HYPOTHESIS: the texture coordinates of a second pair of marks, laid out as the first pair's.
-extern float g_009176c0[2][4];
 
 // FUNCTION: STARFLEETOP 0x004999da
 void tHydranRedicle::fn_004999da( tView3D *view, bool large, int sign, float x, float y )
