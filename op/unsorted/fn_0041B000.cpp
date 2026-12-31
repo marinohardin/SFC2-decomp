@@ -79,6 +79,10 @@ int fn_0040fe6c(const char *name);
 // HYPOTHESIS: the callback the spark trait takes its matrix from; it is given the piece.
 tMatrix *fn_0041b51e(void *aPiece);
 
+// HYPOTHESIS: a global matrix at 0x008e0dc8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0041b374
+tMatrix g_008e0dc8;
+
 // HYPOTHESIS: a 0x1c-byte corner of a mesh; the first member is the number of its point.
 struct tCorner_0041b386
 {

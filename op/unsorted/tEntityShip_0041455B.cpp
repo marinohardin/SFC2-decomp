@@ -14,6 +14,22 @@ extern double g_00c7c148;
 // HYPOTHESIS: a flag the first ship sets; no other use of it is known.
 extern bool g_008e0db4;
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004145aa
+void fn_004145aa()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0d70; its name is not known.
+// FUNCTION: STARFLEETOP 0x004145bb
+tMatrix g_008e0d70;
+
 // FUNCTION: STARFLEETOP 0x004146a7
 tEntityShip::tEntityShip()
 {
