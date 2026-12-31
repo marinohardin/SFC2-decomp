@@ -247,6 +247,40 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 	return 0;
 }
 
+extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
+extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+
+// Starts COM and reads the network settings; on a failure it closes DirectPlay and returns 30.
+// HYPOTHESIS: the caught type is a guess from the call through slot 1.
+
+// FUNCTION: STARFLEETOP 0x00611770
+int fn_0060f950_Object::fn_00611770()
+{
+	try
+	{
+		if ( CoInitialize( 0 ) < 0 )
+			throw fn_00619b50_Error( "CoInitialize failed", fn_00619a20_Context() );
+		field_138 = fn_006183a0( "Network", "MulticastServer" );
+		if ( fn_006183a0( "Network", "NetDbgFile" ) )
+			g_00c3b468.fn_0060f810( "dpnetdbg.txt" );
+		else
+			g_00c3b468.fn_0060f810( "" );
+		return 0;
+	}
+	catch ( exception& e )
+	{
+		fn_006123b0( e.what() );
+		( (fn_00616000_DirectPlayHolder*)this )->fn_006169a0();
+		return 30;
+	}
+	catch ( ... )
+	{
+		fn_006123b0( "Unhandled Exception!!!" );
+		( (fn_00616000_DirectPlayHolder*)this )->fn_006169a0();
+		throw;
+	}
+}
+
 // HYPOTHESIS: its class is not known; this is passed on to both callees.
 class fn_00611880_owner
 {
@@ -493,16 +527,16 @@ private:
 
 // HYPOTHESIS: the kinds of connection are 0x006104d0's: 1 IP, 2 IPX, 3 modem, 4 serial, 6 DPSim. The
 // type of the handler is a guess from the call through slot 1; 0x006104d0 has the same handler.
-// HYPOTHESIS: the same instructions, but in the map's lookup this build uses eax, ecx and edx where
-// the original uses ecx, edx and eax, and stores the key after the two pushes instead of before. The
-// analysis also records the padding before the jump table as a function (0x0061236d), so the table
-// is not compared.
+//
+//
+//
+// MATCH-ONLY: the kind is the map's key through fn_006111e0_key's conversion, as in 0x006111e0.
 // FUNCTION: STARFLEETOP 0x00611f90
 long fn_0060f950_Object::fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* address, int port )
 {
 	if ( g_00c3b630 && field_40 == 3 && fn_00611f90_differs( *address, "HOST" ) )
 		return fn_00617960( fn_00611eb0() );
-	fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611f90_map *)&field_5c )[ field_40 ];
+	fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611f90_map *)&field_5c )[ (const fn_006111e0_key &)field_40 ];
 	try
 	{
 		switch ( field_40 )

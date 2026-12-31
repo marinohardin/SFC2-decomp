@@ -19,7 +19,7 @@
 #include "Common/Thread/WaitForObject.h"
 #include "Common/Timer/HeartbeatTimer.h"
 #include "unsorted/fn_00571a58_owner.h"
-
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
 #include "unsorted/nDatabase__tAccessViolationOnNonLockedObject.h"

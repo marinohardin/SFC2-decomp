@@ -42,7 +42,6 @@ copy	-	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEA
 copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 copy	-	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
-path	Common/Database/FileDatabaseMgr.cpp	?StreamIn@tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEXAAVtInput@nDataStore@@@Z
 unclaimed	Common/Log/LogStream.cpp	??1tLogStream@nLog@@UAE@XZ
 copy	-	??_GtSoundTimerResponse@@UAEPAXI@Z
 copy	-	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
@@ -69,7 +68,6 @@ copy	-	??_GtObject@@UAEPAXI@Z
 copy	-	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
 copy	-	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 copy	-	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
-copy	-	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
 # Accepted 2026-12-25: built for speed in some units and for size in others. The speed-built copies equal
 # the SDK's static libraries', except tActionUser's two, which no library holds.
 copy	-	??1tOutOfBounds@nException@@UAE@XZ
@@ -147,8 +145,6 @@ copy	-	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
 copy	-	??_GConnectOp@WONAPI@@UAEPAXI@Z
 copy	-	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
 copy	-	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
-copy	-	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
-copy	-	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 # Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in some units and for size in the claiming
 # ones. The attempt for each symbol: exe_copy_baseline.tsv, same symbol.
 copy	-	??1?$tInterlockedScalar@_N@@UAE@XZ

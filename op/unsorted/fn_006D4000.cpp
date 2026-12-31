@@ -154,8 +154,8 @@ bool fn_006d43f0_object::fn_006d4340()
 }
 
 // Passes the block, split at the position, to the target.
-// HYPOTHESIS: not exact: the same instructions in other registers (the last argument is in edx there, in
-// edi here), and for the third argument the original loads the block's data before the position.
+// HYPOTHESIS: not exact: for the third argument the original loads the block's data before the position,
+// here it is the other way round. With used() in current() the order is right and the registers are not.
 // FUNCTION: STARFLEETOP 0x006d43f0
 bool fn_006d43f0_object::fn_006d43f0( fn_006efb00_object* target )
 {

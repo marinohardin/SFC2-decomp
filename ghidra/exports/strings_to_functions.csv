@@ -6486,7 +6486,7 @@ Will default to being horizontal.
 008782f4,005f2356,tMetaClientShipPanel::vfunction19,direct,BidButton0
 00878300,005f294e,FUN_005f294e,direct,fEconomyRelayID
 00878300,005f2c39,FUN_005f2c39,direct,fEconomyRelayID
-00878344,005f4444,tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator,direct,MetaClientShipPanel
+00878344,005f4429,FUN_005f4429,direct,MetaClientShipPanel
 00878414,005f452a,"tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterChanged,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tCharacterChanged,nDataStore::tBuffer_const*>",direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\AsyncClientSDProcedures\AsyncClientSDProcedures_CharacterChanged.cpp
 008784a4,005f45e5,FUN_005f45e5,direct,MetaClient: kCharacterChanged (SupplyDock)
 0087858c,005f464b,"tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>",direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\AsyncClientSDProcedures\AsyncClientSDProcedures_RepairShipsResponse.cpp

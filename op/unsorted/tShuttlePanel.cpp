@@ -87,8 +87,8 @@ tShuttlePanel::tShuttlePanel( tShuttleBaySystem *system )
 // the same kind of shuttle.
 // HYPOTHESIS: not exact: the original adds n and num4 first in the sum compared with 8, this build
 // adds n last; num0 and num2 swap stack slots, num2 and the loop counters after it ecx and edx.
-// The compiler adds in reverse order of first assignment. Assigning n after num4 gives the
-// original's order, but num2 then loses its register (86%).
+// The compiler adds in reverse order of first mention, however the sum is written. Naming n after
+// num4 gives the original's order, but a zero then takes num2's register (86%), chained or not.
 // FUNCTION: STARFLEETOP 0x00492858
 void tShuttlePanel::fn_00492858()
 {

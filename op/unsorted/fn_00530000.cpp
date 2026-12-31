@@ -29,24 +29,24 @@ void fn_00530a98(int a1);
 void fn_00530ae0(int a1);
 void fn_00530b28(int a1);
 
-// HYPOTHESIS: the class of this constructor is unknown: four IDs or indexes set to -1, a number
-// set to 1000, a script name and four fields set to zero.
-class C_005306c2
-{
-public:
-	C_005306c2();
+#include "unsorted/C_005306c2.h"
+// The class that stood here is in that header; the blank lines keep the line numbers.
 
-	int m_000;
-	int m_004;
-	int m_008;
-	int m_00c;
-	int m_010;
-	std::string m_014;
-	int m_024;
-	int m_028;
-	char m_02c;
-	char m_02d;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005306c2
 C_005306c2::C_005306c2()

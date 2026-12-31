@@ -8,6 +8,7 @@
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/fn_006e1280_owner.h"
 
+class fn_006e0cd0_ref;
 class fn_006e1160_ref;
 
 // HYPOTHESIS: the operations by their time, and the place of each by its object. The inline
@@ -15,6 +16,7 @@ class fn_006e1160_ref;
 class fn_006e1280_table
 {
 public:
+	void fn_insert(const unsigned long& time, const fn_006e0cd0_ref& object);	// fn_006E0000.cpp
 	bool fn_remove(const fn_006e1160_ref& object);	// fn_006E1000.cpp
 	fn_0060ac82_tree::iterator fn_erase(fn_0060ac82_tree::iterator where);	// fn_006E1000.cpp
 

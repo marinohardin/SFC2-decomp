@@ -62,6 +62,11 @@ namespace nSwitch
 		// 0x00719580 is the next argument of the request constructor.
 		int32 fn_00719580( int32 param_1 );
 		tAddress* fn_00719490();
+#ifdef ASYNC_PROCEDURE_START	// MATCH-ONLY: seen only by the unit that calls it (0x0071aaa0)
+		// HYPOTHESIS: 0x00718db0, which tAsyncDataHandler's slot 2 calls on a new procedure with
+		// the handler's address and the procedure's identifier.
+		void fn_00718db0( tSmartPtr<tAddress> address, int16 id );
+#endif
 
 	protected:
 #ifdef ASYNC_PROCEDURE_MEMBERS

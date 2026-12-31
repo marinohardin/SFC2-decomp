@@ -10,6 +10,7 @@ int fn_00746a39(int fd);
 extern int g_00c7fee0;
 extern char* g_00c7ffc0[2];
 
+
 // HYPOTHESIS: temporarily buffer terminal output on stdout and stderr.
 // 0x0073e2e0 removes the temporary buffer after the formatted write.
 // FUNCTION: STARFLEETOP 0x0073e253
@@ -477,6 +478,13 @@ char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int
 
 void fn_007364d0(char* dest, const char* source);
 
+// The initializer of the first locale category in the table at 0x0088f2b0: nothing to do.
+// FUNCTION: STARFLEETOP 0x0073ea74
+int fn_0073ea74()
+{
+	return 0;
+}
+
 // HYPOTHESIS: 0x0073e8a3 passes the number of source pointers to append.
 // FUNCTION: STARFLEETOP 0x0073ea77
 void fn_0073ea77(char* dest, int count, ...)
@@ -546,6 +554,101 @@ void fn_0073eb68(char* dest, const char* fields)
 		fn_0073ea77(dest, 2, "_", fields + 64);
 	if (fields[128])
 		fn_0073ea77(dest, 2, ".", fields + 128);
+}
+
+#include <malloc.h>
+
+extern int g_00c7fff4;
+extern char g_0090e434[];
+unsigned int fn_0073eddf(const char* text, unsigned int limit);
+
+// Maps a string for a locale through the wide API, or through the ANSI one where the system has no
+// wide version. g_00c7fff4 remembers which: 1 wide, 2 ANSI.
+// HYPOTHESIS: every byte agrees; only the name of the stack probe 0x007363f0 differs: _alloca calls
+// it as __alloca_probe, the symbol table has the runtime's other name for the address, __chkstk.
+// FUNCTION: STARFLEETOP 0x0073ebbb
+int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
+	int count, char* dest, int size, int page, int checked)
+{
+	if (g_00c7fff4 == 0)
+	{
+		if (LCMapStringW(0, LCMAP_LOWERCASE, L"", 1, 0, 0) != 0)
+			g_00c7fff4 = 1;
+		else if (LCMapStringA(0, LCMAP_LOWERCASE, g_0090e434, 1, 0, 0) != 0)
+			g_00c7fff4 = 2;
+		else
+			return 0;
+	}
+	if (count > 0)
+		count = fn_0073eddf(src, count);
+	if (g_00c7fff4 == 2)
+		return LCMapStringA(locale, flags, src, count, dest, size);
+	if (g_00c7fff4 == 1)
+	{
+		// MATCH-ONLY: the original's frame has one word that nothing reads or writes; the unused
+		// local gives it. The names and the order of the locals decide the order of their slots.
+		int mapped = 0;
+		wchar_t* wideInput;
+		wchar_t* result;
+		int inputSize;
+		int outputSize;
+		if (page == 0)
+			page = g_00c7ffec;
+		inputSize = MultiByteToWideChar(page, checked ? MB_PRECOMPOSED | MB_ERR_INVALID_CHARS : MB_PRECOMPOSED,
+			src, count, 0, 0);
+		if (inputSize == 0)
+			return 0;
+		__try
+		{
+			wideInput = (wchar_t*)_alloca(inputSize * sizeof(wchar_t));
+		}
+		__except (EXCEPTION_EXECUTE_HANDLER)
+		{
+			wideInput = 0;
+		}
+		if (wideInput == 0)
+			return 0;
+		if (MultiByteToWideChar(page, MB_PRECOMPOSED, src, count, wideInput, inputSize) == 0)
+			return 0;
+		outputSize = LCMapStringW(locale, flags, wideInput, inputSize, 0, 0);
+		if (outputSize == 0)
+			return 0;
+		if (flags & LCMAP_SORTKEY)
+		{
+			if (size != 0)
+			{
+				if (outputSize > size)
+					return 0;
+				if (LCMapStringW(locale, flags, wideInput, inputSize, (wchar_t*)dest, size) == 0)
+					return 0;
+			}
+		}
+		else
+		{
+			__try
+			{
+				result = (wchar_t*)_alloca(outputSize * sizeof(wchar_t));
+			}
+			__except (EXCEPTION_EXECUTE_HANDLER)
+			{
+				result = 0;
+			}
+			if (result == 0)
+				return 0;
+			if (LCMapStringW(locale, flags, wideInput, inputSize, result, outputSize) == 0)
+				return 0;
+			if (size == 0)
+				outputSize = WideCharToMultiByte(page, WC_COMPOSITECHECK | WC_SEPCHARS,
+					result, outputSize, 0, 0, 0, 0);
+			else
+				outputSize = WideCharToMultiByte(page, WC_COMPOSITECHECK | WC_SEPCHARS,
+					result, outputSize, dest, size, 0, 0);
+			if (outputSize == 0)
+				return 0;
+		}
+		return outputSize;
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the bound is the field width at 0x0073ebbb.

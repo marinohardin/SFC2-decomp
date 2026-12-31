@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include "unsorted/fn_00406003_append.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"

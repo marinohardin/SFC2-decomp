@@ -119,7 +119,9 @@ void __stdcall fn_00735eb6(void *object, void *function)
 extern "C" void __stdcall RtlUnwind(void *frame, void *target, void *record, void *value);
 
 // HYPOTHESIS: unwind to the supplied frame, clear the unwinding flag and relink the saved record.
-// MATCH-ONLY: the unwind target is a label inside this frame. The chain is at fs:[0], like 0x00735e7b.
+// MATCH-ONLY: written out in assembly. The original reads like C++ compiled without global
+// optimisation: from C++ this unit's settings keep record in a register and save only the registers
+// used (62%). The unwind target is a label inside this frame.
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00735ebd
 void __stdcall fn_00735ebd(void *frame, void *record)

@@ -61,10 +61,10 @@ char *fn_0057a481_object::fn_0057a4a4()
 
 #include <iostream>
 template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
-// HYPOTHESIS: std::ostream::operator<<(unsigned long) as the library writes it (the call goes
-// through num_put's vtable +0x10, do_put for unsigned long; an unsigned int would compile to the
-// same bytes), around opfx (0x0041a652); the class stands in for basic_ostream<char>. The analysis
-// splits off the tail after the catch funclet (0x0057a577), so the rebuilt tail scores as extra.
+template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();	// 0x0041a630
+// HYPOTHESIS: the library's operator<<(unsigned int): its caller passes a size(), and 0x0053f34e holds
+// the unsigned long one, which compiles to the same bytes; the class stands in for basic_ostream<char>.
+// MATCH-ONLY: getloc and use_facet are called by the names they are claimed under.
 #include "unsorted/fn_0057a4ab_Ostream.h"
 // MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
 // unsorted/fn_00461000.cpp: the original keeps no unwind state for the temporary's destruction in
@@ -89,9 +89,9 @@ template<> inline void std::string::_Tidy( bool _Built ) throw()
 fn_0057a4ab_Ostream& fn_0057a4ab_Ostream::fn_0057a4ab(unsigned long _X)
 {
     iostate _St = goodbit;
-    const sentry _Ok(*this);
+    const sentry _Ok((std::ostream&)*this);
     if (_Ok)
-        {const _Nput& _Fac = std::use_facet(getloc(), (_Nput *)0, true);
+        {const _Nput& _Fac = fn_0041a7d6(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
         _TRY_IO_BEGIN
         if (_Fac.put(_Iter(rdbuf()), *this, fill(), _X).failed())
             _St |= badbit;

@@ -119,6 +119,7 @@ class tUIStage : public tMainStage
 {
 public:
 	tUIStage();
+	virtual void vfunction30();	// 0x004d3e1f
 	bool fn_004d482a( long arg1, long arg2, long arg3, long arg4 );
 	fn_004d3ef7_object* fn_004d3ef7( long arg1 );
 	fn_004d3ef7_object* fn_004d4a02( long arg1, long arg2, long arg3, long arg4 );

@@ -2,18 +2,22 @@
 // Functions: 0x007530a4 to 0x00753ff8, 39 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 // MATCH-ONLY: keep the existing wide erase at 0x0055d0ee when the
 // messages vtable reaches string assignment through do_get.
 #define XSTRING_OUT_OF_LINE_ERASE
 #include <locale>
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b90_Obj.h"
+#include "unsorted/fn_00402b22_Inner.h"
 
 fn_00402b90_Obj* fn_00753b5f(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753bad(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753bfb(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753c49(fn_00402b90_Obj* facet);
+
+// Defined in fn_0074ef14_time_put.h, included below.
+template<> inline std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::do_put(std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> >, std::ios_base&, const tm*, char, char) const;
 
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.
 // The registration at 0x00753b5f supplies the fallback for the classic locale.
@@ -421,7 +425,10 @@ template<> std::_Mpunct<unsigned short>::_Mpunct(size_t refs, bool international
 {
 	_Init(std::_Locinfo());
 }
-
+#include "unsorted/fn_0074eedb_narrow.h"	// MATCH-ONLY: the facets below emit these three units' members
+#include "unsorted/fn_0074ef14_time_put.h"
+#include "unsorted/fn_00750292_time_get.h"
+template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> const unsigned short* std::ctype<unsigned short>::do_is(const unsigned short*, const unsigned short*, mask*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_is(mask, const unsigned short*, const unsigned short*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_not(mask, const unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_tolower(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_tolower(unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_toupper(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_toupper(unsigned short*, const unsigned short*) const; template<> const char* std::ctype<unsigned short>::do_widen(const char*, const char*, unsigned short*) const;
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
@@ -432,10 +439,109 @@ template class std::istreambuf_iterator<unsigned short, std::char_traits<unsigne
 template class std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
 
 // MATCH-ONLY: emit the constructor in this unit.
-template class std::_Mpunct<unsigned short>;
-
+template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const; template class std::_Mpunct<unsigned short>;
+template<> int std::messages<unsigned short>::do_open(const std::string&, const std::locale&) const; template<> std::basic_string<unsigned short> std::messages<unsigned short>::do_get(catalog, int, int, const std::basic_string<unsigned short>&) const;
 // MATCH-ONLY: instantiate the wide constructor at 0x007537d6.
 template class std::messages<unsigned short>;
 
 // MATCH-ONLY: emit the time_put constructor for 0x0075367d.
 template class std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x007538a1.
+// FUNCTION: STARFLEETOP 0x00753cf6
+void fn_00753cf6()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807b4)->fn_00402b3a();
+	g_00c807b4 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x007538ef.
+// FUNCTION: STARFLEETOP 0x00753d43
+void fn_00753d43()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807b8)->fn_00402b3a();
+	g_00c807b8 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x0075393d.
+// FUNCTION: STARFLEETOP 0x00753d90
+void fn_00753d90()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807bc)->fn_00402b3a();
+	g_00c807bc = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x0075398b.
+// FUNCTION: STARFLEETOP 0x00753ddd
+void fn_00753ddd()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807c0)->fn_00402b3a();
+	g_00c807c0 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x007539d9.
+// FUNCTION: STARFLEETOP 0x00753e2a
+void fn_00753e2a()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807c4)->fn_00402b3a();
+	g_00c807c4 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753a27.
+// FUNCTION: STARFLEETOP 0x00753e77
+void fn_00753e77()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807c8)->fn_00402b3a();
+	g_00c807c8 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753a75.
+// FUNCTION: STARFLEETOP 0x00753ec4
+void fn_00753ec4()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807cc)->fn_00402b3a();
+	g_00c807cc = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753ac3.
+// FUNCTION: STARFLEETOP 0x00753f11
+void fn_00753f11()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807d0)->fn_00402b3a();
+	g_00c807d0 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753b11.
+// FUNCTION: STARFLEETOP 0x00753f5e
+void fn_00753f5e()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807d4)->fn_00402b3a();
+	g_00c807d4 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753b5f.
+// FUNCTION: STARFLEETOP 0x00753fab
+void fn_00753fab()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807d8)->fn_00402b3a();
+	g_00c807d8 = 0;
+}
+
+// HYPOTHESIS: the exit-time release of the facet registered at 0x00753bad.
+// FUNCTION: STARFLEETOP 0x00753ff8
+void fn_00753ff8()
+{
+	std::_Lockit lock;
+	delete ((fn_00402b22_Inner*)g_00c807dc)->fn_00402b3a();
+	g_00c807dc = 0;
+}

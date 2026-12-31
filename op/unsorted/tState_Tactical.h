@@ -231,6 +231,9 @@ public:
 	void fn_004b69d7(tGLSurface *surface);
 	void fn_004b723e(tGLSurface *surface);
 	void fn_004b7430(tGLSurface *surface);
+#ifdef TSTATE_TACTICAL_FN_004B7509	// MATCH-ONLY: set by unsorted/fn_004B7000.cpp alone, as this header is widely included
+	fn_004b7509_Entry *fn_004b7509(tGLSurface *surface, tEntity *entity, fn_004b7509_Entry *entry, tPoint3 point, tEntity *own, int detail);
+#endif
 	void fn_004b8115(tGLSurface *surface, int param_2);
 	void fn_004b85f1(tGLSurface *surface);
 	void fn_004b94e3(tGLSurface *surface, int param_2);

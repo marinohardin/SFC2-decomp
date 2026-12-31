@@ -43,6 +43,8 @@ public:
     // 0x004e770a: counts the charges (field_3c, fSecondCharge, fThirdCharge, fFourthCharge) at or
     // above field_38, limited to the bank count vfunction106 gives.
     int fn_004e770a();
+    // 0x004e7be1: a jump to tBaseWeapon's slot 80.
+    void fn_004e7be1();
 
     // HYPOTHESIS: slot 149 calls it on this with the float returned by fn_004d786e and its own
     // second argument.

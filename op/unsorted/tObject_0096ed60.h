@@ -147,6 +147,18 @@ public:
 	tString *fn_0052ce67(tString *aText);
 	// HYPOTHESIS: the text that stands for a tag of a mission text (0x0052ce67).
 	tString fn_0052d40e(const tString &aTag);
+#ifdef tObject_0096ed60_fn_0052d40e
+	// MATCH-ONLY: only the units of these texts see them; with them 0x00458b0c loads two globals in the
+	// other order.
+	// The texts 0x0052d40e takes from itself: three for a race, a rank's and a ship class's, and the
+	// entry of a text group that the rank's is read from. None of them reads this.
+	tString fn_0052cf9c(int aRace);
+	tString fn_0052d0f5(int aRace);
+	tString fn_0052d1c2(int aRank, int aRace);
+	tString fn_0052d203(int index);
+	tString fn_0052d224(int aRace);
+	tString fn_0052d3a3(char* aGroup, long aIndex);
+#endif
 	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
 	int fn_0052dab9(int param_1, int param_2);
 	// HYPOTHESIS: reports an event of a kind (one bit, 0x8000 for the speed bar, 0x004c010b); six

@@ -3,10 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define c_00678500_shared_entry 1	// MATCH-ONLY: see the header
 #include "unsorted/tButtonAsset_dtor.h"
 
-// HYPOTHESIS: differs in one relocation: the entry destroyed at 0x006848e0 is a type folded with
-// a std::pair of a tString and a pointer, not c_00678500_members::entry.
 // FUNCTION: STARFLEETOP 0x00679cd0
 // FUNCTION: STARFLEETOP 0x00679cf0
 tPushRectAsset::~tPushRectAsset()

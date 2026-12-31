@@ -39,9 +39,9 @@ public:
 };
 
 // t3DListenerProfile, which tgSoundPart holds at 0x68, is declared in its own header.
-
-
-
+#ifdef TGSOUND_INLINE_CHANNEL_LIST_DESTRUCTOR // MATCH-ONLY: ~tgSoundPart (0x00435318) expands it
+inline tSoundChannelList::~tSoundChannelList() {}
+#endif
 // The vftable (0x00798f9c) holds tTimerResponse's three slots, then the destructor.
 // HYPOTHESIS: tSoundTimerResponse derives from tTimerResponse and its size is a guess.
 class tSoundTimerResponse
@@ -575,6 +575,9 @@ class tSoundPart : public tPart
 {
 public:
     tSoundPart() {}
+#ifdef TGSOUND_PART_DESTRUCTORS // MATCH-ONLY: only unsorted/fn_00435318.cpp declares it
+    virtual ~tSoundPart() {}
+#endif
     void* scalar_deleting_destructor(unsigned char flags);
     // GenAbstractBinding(tSoundPart) written out: Test_tSoundPart has its own address in the exe.
     static tSoundPart *Search_tSoundPart( void )
@@ -768,6 +771,8 @@ class tgSoundPart : public tSoundPart
 {
 public:
     tgSoundPart();
+    // Defined in unsorted/fn_00435318.cpp (0x00435318).
+    virtual ~tgSoundPart();
     void* scalar_deleting_destructor(unsigned char flags);
 #ifdef TGSOUNDPART_FN_0043571B
     void fn_0043571b();    // MATCH-ONLY: only unsorted/tgSoundPart.cpp declares it.

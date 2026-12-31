@@ -19,6 +19,8 @@ public:
 	tFx_Phaser( tBmpSurf *bmp );
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
+	void fn_004ffe39(tView3D *view);	// 0x00500306 passes its own ecx and argument on
+	void fn_00500306(tView3D *view);	// 0x00500312 calls it on itself with its view
 	tPoint3	field_20;	tPoint3	field_2c;	float	field_38;	float	field_3c;	tPoint3	field_40;
 };
 typedef char tFx_Phaser_size_is_0x4c[sizeof(tFx_Phaser) == 0x4c ? 1 : -1];

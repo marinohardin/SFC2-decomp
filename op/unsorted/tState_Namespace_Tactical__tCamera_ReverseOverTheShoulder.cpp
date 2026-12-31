@@ -130,12 +130,11 @@ void tCamera_ReverseOverTheShoulder::vfunction3( int arg1 )
 		forward.x = 1.0f;
 	}
 	// HYPOTHESIS: the argument is the view matrix to build.
-	// The last call pushes its second argument's slot one instruction early. Tried, no change: the
-	// value or its negation in a float local, the value in a double local or cast to float, the product
-	// in a float local (also with -=), 0.0f minus the value. Worse: field_10 - distance * g_00918a80,
-	// and * -1.0f.
 	fn_004af706( eye, target, forward, *(tMatrix *) arg1 );
-	( (tMatrix *) arg1 )->mPostTranslate( 0.0f, -( distance * g_00918a80 - field_10 ), 0.0f );
+	// MATCH-ONLY: the product in a double local; written in the argument, the argument's slot is
+	// pushed before field_10 is subtracted instead of after it.
+	double back = distance * g_00918a80;
+	( (tMatrix *) arg1 )->mPostTranslate( 0.0f, -( back - field_10 ), 0.0f );
 }
 
 // FUNCTION: STARFLEETOP 0x004aef09

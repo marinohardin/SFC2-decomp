@@ -8,14 +8,23 @@
 #include "unsorted/tValueI.h"
 #include "Tiger/tstring.h"
 
-// HYPOTHESIS: the record held at +0x1c0 of tEntityConnector; flag byte at +0x19, six values at
-// +0x1bc. Its class is not known.
+// HYPOTHESIS: the record held at +0x1c0 of tEntityConnector; a word of flags at +0x18, six values
+// at +0x1bc. Its class is not known. 0x00496253 matches only with the test on the whole word;
+// m19 is the word's second byte, which 0x0049629b's source tests.
 class fn_00496253_record
 {
 public:
-	char m00[0x19];
-	unsigned char m19;
-	char m1a[0x1bc - 0x1a];
+	char m00[0x18];
+	union
+	{
+		long m18;
+		struct
+		{
+			char m18_byte;
+			unsigned char m19;
+		};
+	};
+	char m1c[0x1bc - 0x1c];
 	long m1bc[6];
 };
 
@@ -42,7 +51,7 @@ public:
 
 	tValueI<tString> field_28[6];
 	long field_1a8[6];
-	// HYPOTHESIS: the record 0x00496253 reads (a flag byte at +0x19, six values at +0x1bc).
+	// HYPOTHESIS: the record 0x00496253 reads (flags at +0x18, six values at +0x1bc).
 	fn_00496253_record *field_1c0;
 };
 

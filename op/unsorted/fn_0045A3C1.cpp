@@ -370,10 +370,6 @@ struct fn_0045ad95_access : public tEntityMgr
 
 // Handles a kNetMsg_CreatePhysicalEntity: creates the entity of the message's kind, with its ID
 // and at its place.
-// HYPOTHESIS: no difference is known, but only the first 0x415 bytes are compared: the function
-// list has a row for the switch's case 0 (0x0045ae3e) inside this function and ends it at
-// 0x0045b1ae, while this body ends where 0x0045b267 starts. The jump table is past that end, so
-// the kinds are read from the senders (0x0060e9fa to 0x0060f17f) and, for 1 to 5, from the models.
 // FUNCTION: STARFLEETOP 0x0045ad95
 void fn_004587a5_Object::fn_0045ad95( const unsigned char *aBuffer )
 {
@@ -602,6 +598,8 @@ void fn_004587a5_Object::fn_0045ad95( const unsigned char *aBuffer )
 			}
 			break;
 		case 11:
+		case 12:
+		case 13:
 			fn_0041267e(&msg.field_0xc, msg.field_0x4);
 			break;
 		case 19:

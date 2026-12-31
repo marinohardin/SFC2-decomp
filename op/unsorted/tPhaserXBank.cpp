@@ -267,14 +267,11 @@ float tPhaserXBank::vfunction135(unsigned char param_1)
         return field_470[param_1];
     if (((fn_004e20f4_field2c_type*)field_2c)->vfunction112() == 0.0f)
         return g_0079d508;
-    // HYPOTHESIS: the original also stores this pointer to the stack slot that t uses later,
-    // as in tPhaserBank's 0x004e24b0, which suggests an inline helper not yet identified.
-    // Tried, all with the same bytes as this: a forced inline function taking the pointer, one
-    // nested in another, the same two as members of the object, one taking the pointer by const
-    // reference, and a second local read from field_2c for the second call.
-    fn_004e20f4_field2c_type* p = (fn_004e20f4_field2c_type*)field_2c;
-    float t = 1.0f / p->vfunction112();
-    t *= p->vfunction119();
+    // One expression that reads field_2c twice, as in tPhaserBank's 0x004e24b0: the compiler
+    // loads it once for both calls and also stores it to the stack slot that then holds the
+    // quotient.
+    float t = 1.0f / ((fn_004e20f4_field2c_type*)field_2c)->vfunction112()
+        * ((fn_004e20f4_field2c_type*)field_2c)->vfunction119();
     if (t > field_470[param_1])
         return t;
     return field_470[param_1];

@@ -45,6 +45,9 @@ unsigned long tGLSurface::mRGBToNative(const tGLRgbQuad& rgba)
     return 0;
 }
 
+// HYPOTHESIS: after the dword fill of the 8-bit case the original reloads the count into ecx, not
+// eax. Same code: a count of its own, or a counted copy with dest += count * 4 after it. Worse: a
+// second pointer for the fill (97.27%), do/while (95.42%), dest advanced before the store (95.03%).
 // FUNCTION: STARFLEETOP 0x006a13c0
 unsigned char tGLSurface::mFillRect(unsigned int color, const tGLRectI* rect)
 {
@@ -257,7 +260,9 @@ static inline unsigned char InlineIsSameFormat(const tGLPixFmt& a, const tGLPixF
     return 0;
 }
 
-// HYPOTHESIS: eax and ecx are swapped where the clipped width and height are taken.
+// HYPOTHESIS: eax and ecx are swapped where the clipped width and height are taken. Same code: the
+// emptiness test negated, height set to 0 at the top. Worse: the height clamped in place on a local
+// (99.63%), or with r.bottom - r.top written twice (98.79%, but the right edge is then in eax).
 // FUNCTION: STARFLEETOP 0x006a1770
 unsigned char tGLSurface::mCopyBits(const tGLRectI& rect, tGLSurface* source, int x, int y)
 {

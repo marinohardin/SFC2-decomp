@@ -113,9 +113,9 @@ void tCharacterCtlrS::fn_00598f0a( const std::vector<tServCharacter>& characters
 		{
 			tSingleAccessWrapper< std::vector< int > >::iPtr addresses = ( (tSingleAccessWrapper< std::vector< int > >&)field_304 ).Lock();
 
-			fn_00599c87_tree::iterator it;
 			tObject_004cf9b3& tree = (tObject_004cf9b3&)*(tAccessPointer< int, int >&)addresses;
-			tree.fn_00599af1( (tListIterator_004cf9b3*)&it, (char* const&)address );
+			tListIterator_004cf9b3 found = tree.fn_00599af1( (char* const&)address );
+			fn_00599c87_tree::iterator& it = (fn_00599c87_tree::iterator&)found;
 			if( it != ( (fn_00599c87_tree&)*(tAccessPointer< int, int >&)addresses ).end() )
 				address.Get()->fn_00717d90( it._Ptr->_Value.m04.m00 );
 

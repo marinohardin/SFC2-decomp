@@ -137,7 +137,7 @@ extern char g_0087e2a4[];	// HYPOTHESIS: the file's name after the current direc
 
 // A number from the settings file in the current directory, or 0.
 // FUNCTION: STARFLEETOP 0x006183a0
-UINT __stdcall fn_006183a0( const char* pSection, const char* pKey )
+int fn_0060f950_Object::fn_006183a0( const char* pSection, const char* pKey )
 {
 	char path[MAX_PATH];
 	if ( GetCurrentDirectoryA( MAX_PATH, path ) )

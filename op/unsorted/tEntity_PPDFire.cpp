@@ -129,6 +129,9 @@ tFx_PPDPulse* fn_00503dac();
 // HYPOTHESIS: one place differs: the original reads the float at +0x1c8 twice, this once. Read twice
 // (a const float &), its address takes ebx from the shooter, unless the shooter weighs a little more:
 // one more use of it, or both effects at the end called through tFx_Base *& (then the if differs).
+// Also tried with two reads, and the address still takes ebx: a real float member, a volatile second
+// read, damage set first and reduced by -=, a scoped copy of the shooter or a reference to its ID in
+// the last sound block, a variable for each seed, early returns.
 // FUNCTION: STARFLEETOP 0x0041d6bf
 void tEntity_PPDFire::vfunction3()
 {

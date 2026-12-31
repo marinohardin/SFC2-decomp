@@ -585,24 +585,29 @@ void fn_006c2e00(SOCKET socket, int *readable, int *writable, int *error)
 }
 
 // HYPOTHESIS: reads what the socket has into the buffer at +0x108; a failed read ends the
-// connection. Differs: the original jumps back to one copy of the poll at the top of the loop,
-// this build repeats the poll at the bottom (160 bytes against 127).
+// connection.
+// MATCH-ONLY: the loop is left by an else with a break; with an early return the compiler
+// repeats the poll at the bottom of the loop.
 // FUNCTION: STARFLEETOP 0x006c2f60
 void fn_006c2f60(int *object)
 {
-	for (;;) {
+	while (1) {
 		int readable;
 		fn_006c2e00(object[0], &readable, NULL, NULL);
-		if (!readable || !fn_006c2fe0(object + 0x108 / 4, 4096))
-			return;
-		int count = recv(object[0], (char *)object[0x108 / 4] + object[0x10c / 4], 4096, 0);
-		if (count <= 0) {
-			WSAGetLastError();
-			object[1] = 2;
-			return;
+		if (readable && fn_006c2fe0(object + 0x108 / 4, 4096)) {
+			int count = recv(object[0], (char *)object[0x108 / 4] + object[0x10c / 4], 4096, 0);
+			if (count > 0) {
+				object[0x10c / 4] += count;
+				((char *)object[0x108 / 4])[object[0x10c / 4]] = 0;
+			}
+			else {
+				WSAGetLastError();
+				object[1] = 2;
+				break;
+			}
 		}
-		object[0x10c / 4] += count;
-		((char *)object[0x108 / 4])[object[0x10c / 4]] = 0;
+		else
+			break;
 	}
 }
 

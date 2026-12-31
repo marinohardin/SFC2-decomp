@@ -40,18 +40,17 @@ void fn_005d80e0( void * );
 typedef void (*fn_005d80e0_NoArg)();
 
 #include "unsorted/tState_SupplyDock.h"
+#include "unsorted/fn_004023bb_Object.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00452a47_owner.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/tObject_0090b730.h"
 
-
-
-
-
-
-
-
-
-
-
-
+struct fn_0060810e_entry;
+fn_0060810e_entry *fn_00607dce();
+long __fastcall fn_005c7fb3(char *param_1);
+extern fn_004023bb_Object g_008930f8;
+extern fn_0040a621_List g_008949a0;
 
 
 
@@ -265,6 +264,61 @@ void tState_SupplyDock::fn_00485137()
 			}
 		}
 		((fn_0048575c_WithThis)fn_0048575c)(this);
+	}
+}
+
+// Builds the pages of the player's ships again, at most three, and shows the page shown before.
+// HYPOTHESIS: 0x004023bb returns a vector of ship type names for a race and a year.
+// MATCH-ONLY: the casts name the folded accessors and the fighters' push_back as claimed.
+// FUNCTION: STARFLEETOP 0x00485285
+void tState_SupplyDock::fn_00485285()
+{
+	((fn_0048575c_WithThis)fn_0048575c)(this);
+	gObject_0092deb4->vfunction9();
+
+	for (m_7c = 0; m_7c < tSupplyDockShipInfo::kMaxDisplayableOwnedShips; m_7c++)
+	{
+		tShipSystemMask *mask = gObject_0092deb4->vfunction85(m_7c);
+		tDamageState damage;
+		tStoresState stores;
+		tOfficerList officers;
+		tStoresState::tItemRates rates;
+
+		int race = mask->field_0x88;
+		std::vector<std::string> *names = (std::vector<std::string> *)g_008930f8.fn_004023bb(race, fn_005c7fb3((char *)&gObject_0090b730));
+		if (names->size() != 0)
+		{
+			for (std::vector<std::string>::iterator it = names->begin(); it != names->end(); it++)
+			{
+				tShipSpecs specs;
+				bool found = g_008949a0.dc_FindShipSpecs(it->c_str(), &specs);
+				if (found)
+					((fn_00452a47_owner *)&rates.m48)->fn_00452a47((int)&tStoresState::tFighterInfo(std::string(specs.m_14), specs.m_5dc));
+			}
+		}
+
+		if (mask && (unsigned long)m_7c < (unsigned long)gObject_0092deb4->vfunction9())
+		{
+			damage.fn_00450e41(*(tDamageState *)mask->fn_00447cf2());
+			stores.fn_004457b7(*(tStoresState *)mask->fn_00447ce4());
+			officers = *(tOfficerList *)mask->fn_00447ceb();
+			((tStoresState::tMissileInfo *)((c_00427db2 *)&stores)->fn_0055e60f())->fn_00451818();
+
+			m_10[m_7c] = new tSupplyDockShipInfo((long)"MPSpacedock", (long)fn_00607dce(), (long)g_00878974, m_7c,
+				(long)&damage, (long)&stores, (long)&officers,
+				gObject_0092deb4->vfunction21(m_7c)->mCharStr(0), gObject_0092deb4->vfunction19(m_7c), 0, rates,
+				gObject_0092deb4->vfunction39(), 0);
+		}
+		else
+			break;
+	}
+
+	if (m_7c > 0)
+	{
+		if (m_b4 > -1 && m_b4 < m_7c)
+			fn_004855da(m_b4);
+		else
+			fn_004855da(0);
 	}
 }
 

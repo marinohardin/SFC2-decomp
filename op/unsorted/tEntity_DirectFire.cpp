@@ -203,6 +203,10 @@ void tEntity_DirectFire::fn_0041cd78()
 // fdivp or fdiv from memory: a separate quotient; the quotient written twice; an inline function
 // for it, or for the duration; `elapsed` reused for the time since +0x260; an empty test of it. With
 // `elapsed / duration` written twice, both locals stay on the FPU stack and are dropped after it.
+// Also fdivp, two bytes short: `elapsed /= duration` in a do-while(0) or under a constant local's
+// test, with `elapsed` a float, set through a float cast or cast in a statement of its own, copied
+// first to `fraction`, or divided by `duration * 1.0f`. A float cast of the divisor, local or member,
+// gives fxch, fld st(1), fdivp: the duration stays on the stack in place of the elapsed time.
 // FUNCTION: STARFLEETOP 0x0041cf1d
 void tEntity_DirectFire::vfunction3()
 {

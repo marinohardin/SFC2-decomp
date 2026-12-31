@@ -10,10 +10,11 @@
 
 void fn_00500b46( tMatrix *, tPoint3, float );
 extern float g_0092f61c;
-extern float g_00934690;
-extern float g_00934694;
-extern float g_00934698;
-extern float g_0093469c;
+extern float g_00934690[4];	// one array, defined in unsorted/fn_004F6000.cpp
+#define g_00934690 g_00934690[0]
+#define g_00934694 (&g_00934690)[1]
+#define g_00934698 (&g_00934690)[2]
+#define g_0093469c (&g_00934690)[3]
 
 float frand();
 extern double g_007aa438;

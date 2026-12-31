@@ -86,6 +86,7 @@ class tBufFile: public tFile
 public:
 	tBufFile( unsigned long size );
 	virtual ~tBufFile();
+	virtual tPath	mPath( void );
 	virtual unsigned char	mGetFile( unsigned char flag, const char* name1, const char* name2 );
 	virtual unsigned char	mGetFile( unsigned char flag, tString& name1, tString& name2 );
 	virtual tPath	mSearchOpen( tString& name, unsigned char flag );

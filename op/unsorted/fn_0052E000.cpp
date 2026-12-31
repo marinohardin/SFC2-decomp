@@ -5,7 +5,8 @@
 #include <windows.h>
 #include <string>
 #include "Tiger/tstring.h"
-
+#define fn_0052E000_cpp 1	// see tObject_0092deb4.h
+#include "Source/network/NetMsgClass.h"	// MATCH-ONLY: before tEntity.h's "class tNetMsg", for mQueueMsg's symbol
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_00529e49_owner.h"
 #include "unsorted/fn_0052db22_elem.h"
@@ -15,7 +16,6 @@
 #include "unsorted/fn_00531079_target.h"
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tMapObject.h"
-
 
 
 
@@ -172,7 +172,7 @@ extern const float g_007b04f0;
 
 // HYPOTHESIS: the callbacks 0x0052e41e hands to the script; their arguments are not known.
 void __stdcall fn_0052ea12(fn_0052ea12_arg *a1);
-void fn_0052ecf4();
+void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo);
 void fn_005309cd();
 void fn_00531022();
 void __stdcall fn_0053080e(int aPlayer, const char *aText, int a3, int a4);
@@ -679,5 +679,830 @@ void fn_0052e3a5_owner::fn_0052ecdf()
 	{
 		m_18c = 1;
 		((fn_00531079_target*)m_00)->v2();
+	}
+}
+
+#include "Source/network/tNetMsg_Header.h"
+#include "unsorted/C_005306c2.h"
+#include "unsorted/C_00530b76.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_0043249c_owner.h"
+#include "unsorted/fn_0052da1d_owner.h"
+#include "unsorted/fn_0052dadd_owner.h"
+#include "unsorted/fn_005315bd_owner.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tCommandDestination.h"
+#include "unsorted/tCommandHelmDefendEntity.h"
+#include "unsorted/tCommandHelmFireProbe.h"
+#include "unsorted/tCommandHelmFollowEntity.h"
+#include "unsorted/tCommandHelmMoveObject.h"
+#include "unsorted/tCommandHelmPatrol.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tMissionMap.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kAddItemToStores.h"
+#include "unsorted/tNetMsg_kBriefingText.h"
+#include "unsorted/tNetMsg_kClearPreviousStoresTrigger.h"
+#include "unsorted/tNetMsg_kClearPreviousTrigger.h"
+#include "unsorted/tNetMsg_kDamageORHealSystem.h"
+#include "unsorted/tNetMsg_kGetHealthOfSystem.h"
+#include "unsorted/tNetMsg_kGetItemAmountFromStores.h"
+#include "unsorted/tNetMsg_kGetItemAmountFromStoresAtMark.h"
+#include "unsorted/tNetMsg_kGetPercentAtMark_Trigger.h"
+#include "unsorted/tNetMsg_kPlayerStatusChange.h"
+#include "unsorted/tNetMsg_kRemoveItemFromStores.h"
+#include "unsorted/tNetMsg_kSetFinalDestination.h"
+#include "unsorted/tNetMsg_kSetGoalIndicator.h"
+#include "unsorted/tNetMsg_kSetItemInStores.h"
+#include "unsorted/tNetMsg_kSetPercentage.h"
+#include "unsorted/tNetMsg_kSetShipPlayerControlled.h"
+#include "unsorted/tNetMsg_kSetTeamRelation.h"
+#include "unsorted/tNetMsg_kShipCanTarget.h"
+#include "unsorted/tNetMsg_kShipTargetable.h"
+#include "unsorted/tNetMsg_kTrackDistanceFromTarget.h"
+#include "unsorted/tObject_00522c00.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tOfficerSystem.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShipSystemsInfo.h"
+#include "unsorted/tShuttleBaySystem.h"
+
+int fn_00533b80(char a1, int* a2);
+float fn_00530736(const tPoint3 *aPoint);
+float fn_005307a0(const tPoint3 &aFirst, float aFirstRadius, const tPoint3 &aSecond, float aSecondRadius);
+void fn_005307d9(tEntity *aEntity, float aSpeed);
+void fn_0060def5(char* record);
+long fn_004d338b( long arg1 );
+void fn_004d39aa( long arg1 );
+void fn_004d39d6( long arg1 );
+
+// MATCH-ONLY: the arguments these four are handed here; their claimed declarations say int where a
+// byte or a float is passed, and the cast of the member keeps those symbols.
+typedef void (tAICaptain::*fn_0052ecf4_officer)(int, char);
+typedef void (tAICaptain::*fn_0052ecf4_cloak)(char);
+typedef void (tNetMsg_kGetPercentAtMark_Trigger::*fn_0052ecf4_percentMark)(int, float, unsigned char);
+typedef void (tNetMsg_kGetItemAmountFromStoresAtMark::*fn_0052ecf4_itemMark)(int, int, float, unsigned char);
+
+// HYPOTHESIS: the callback a script library makes its requests through: fAction says what is asked,
+// fInt32[0] often which kind, and the answer goes back in the same structure. The actions of the
+// first switch need no ship; those of the second act on the ship fShipEntityID names.
+// FUNCTION: STARFLEETOP 0x0052ecf4
+void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo)
+{
+	tEntityShip *ship = 0;
+	tMapPoint square;
+
+	switch ((int)aInfo->fAction)
+	{
+	case 0x40000000:
+		{
+			for (tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev)
+			{
+				((vfunction33_result *)entity)->fn_004102a0(0);
+				tEntityShip *found = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+				if (found)
+					found->fn_0041a164();
+			}
+			if (gNetControl.fn_004317c3())
+				gNetControl.mQueueMsg(0, 0x50, -1, -1.0);
+		}
+		return;
+	case 0x20000000:
+		{
+			c_0043127f_node *player = gNetControl.fn_00431523(aInfo->fTeam);
+			switch (aInfo->fInt32[0])
+			{
+			case 0:
+				if (player)
+				{
+					int id = player->field_68;
+					gNetControl.mQueueMsg(0, 0x47, id, -1, -1.0);
+				}
+				else
+					gNetControl.mQueueMsg(0, 0x47, gNetControl.fn_004324ab(), -1, -1.0);
+				break;
+			case 1:
+				{
+					char *buffer = new char[aInfo->fText.mStrLen() + 1];
+					std::string text(aInfo->fText.mCharStr(buffer));
+					delete[] buffer;
+					C_00530b76 lines;
+					lines.fn_00530c03(text);
+					for (int i = 0; i < lines.m_000; i++)
+					{
+						tNetMsg_kBriefingText msg;
+						msg.fField4 = lines.m_0fc[i];
+						if (player)
+						{
+							int id = player->field_68;
+							gNetControl.mQueueMsg(&msg, 0x48, id, -1, -1.0);
+						}
+						else
+							gNetControl.mQueueMsg(&msg, 0x48, gNetControl.fn_004324ab(), -1, -1.0);
+					}
+				}
+				break;
+			case 2:
+				if (gNetControl.fn_004317c3())
+				{
+					tNetMsg_kPlayerStatusChange msg;
+					msg.fField4 = aInfo->fInt32[1];
+					msg.fField8 = aInfo->fInt32[2];
+					msg.fFieldC = aInfo->fInt32[3];
+					msg.fField10 = aInfo->fInt32[4];
+					if (player)
+					{
+						int id = player->field_68;
+						gNetControl.mQueueMsg(&msg, 0x49, id, -1, -1.0);
+					}
+					else
+						gNetControl.mQueueMsg(&msg, 0x49, gNetControl.fn_004324ab(), -1, -1.0);
+				}
+				break;
+			}
+		}
+		break;
+	case 0x80:
+		if (g_0090b734)
+		{
+			square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[0], aInfo->fInt32[1], aInfo->fInt32[0], ""));
+			aInfo->fGridX = square.x;
+			aInfo->fGridY = square.y;
+		}
+		return;
+	case 0x40:
+		{
+			int number = 0;
+			int type = fn_00533b80((char)aInfo->fInt32[0], &number);
+			fn_005298b0_Object object(type, number, 0, "");
+			g_0090b734->dc_PlaceObject(object, aInfo->fGridX, aInfo->fGridY);
+		}
+		return;
+	case 0x10:
+		aInfo->fInt32[0] = gObject_0092deb4->vfunction90();
+		aInfo->fInt32[1] = gObject_0092deb4->vfunction92();
+		aInfo->fInt32[2] = gObject_0092deb4->vfunction27();
+		return;
+	case 8:
+		if (aInfo->fInt32[1] == 0)
+		{
+			g_0084b47c->vfunction7(aInfo->fInt32[0], 0);
+		}
+		else if (aInfo->fInt32[1] == 1)
+		{
+			if (aInfo->fInt32[2])
+				g_0084b47c->vfunction8(g_00c2f2e0);
+			g_00c2f2e0 = g_0084b47c->vfunction7(aInfo->fInt32[0], -1);
+		}
+		else if (aInfo->fInt32[1] == 2)
+		{
+			aInfo->fInt32[0] = g_0084b47c->vfunction5(g_00c2f2e0);
+		}
+		return;
+	case 4:
+		if (aInfo->fInt32[1] == -1 && aInfo->fInt32[2] == -1)
+		{
+			gNetControl.mQueueMsg(aInfo, 0x46, -1, -1.0);
+		}
+		else
+		{
+			c_0043127f_node *player = gNetControl.fn_00431523(aInfo->fInt32[4]);
+			if (player)
+				gNetControl.mQueueMsg(aInfo, 0x46, player->field_68, -1, -1.0);
+			else
+				gNetControl.mQueueMsg(aInfo, 0x46, gNetControl.fn_004324ab(), -1, -1.0);
+		}
+		return;
+	case 2:
+		gObject_0092deb4->vfunction73(aInfo->fInt32[1], aInfo->fInt32[2], aInfo->fInt32[0]);
+		return;
+	case 0x800:
+		{
+			aInfo->fText.mStrLen();
+			int position = aInfo->fText.find("^", 0);
+			tString section = aInfo->fText.substr(0, position);
+			tString key = aInfo->fText.substr(position + 1);
+			aInfo->fInt32[0] = g_p008cc580->vfunction5(section.mCharStr(), key.mCharStr(), 0);
+		}
+		return;
+	case 0x200:
+		{
+			float time = aInfo->fFloat[0];
+			fn_0052dadd_owner key;
+			key.m_0 = aInfo->fInt32[1];
+			key.m_4 = aInfo->fInt32[2];
+			key.m_8 = aInfo->fInt32[3];
+			int kind = aInfo->fInt32[0];
+			if (kind == 4)
+				gObject_0096ed60.fn_0052c2d2(key, 0, time);
+			else if (kind == 3)
+				gObject_0096ed60.fn_0052c2d2(key, 1, time);
+			else if (kind == 0)
+				gObject_0096ed60.fn_0052ccf9()->m_14f4 = (int)time;
+			else if (kind == 5)
+				gObject_0096ed60.fn_0052c36b(key);
+			else
+			{
+				c_0046aa10_message msg;
+				msg.m_04 = (int)time;
+				msg.m_08 = key.m_0;
+				msg.m_0C = key.m_4;
+				msg.m_10 = key.m_8;
+				if (kind == 2)
+					msg.id = 0x10034;
+				else if (kind == 1)
+					msg.id = 0x10033;
+				else
+					return;
+				fn_0046aa2b(&msg);
+			}
+		}
+		return;
+	case 0x20:
+		{
+			c_0046aa10_message msg;
+			switch (aInfo->fInt32[0])
+			{
+			case 0:
+				msg.id = 0x10011;
+				break;
+			case 1:
+				msg.id = 0x1000f;
+				break;
+			case 2:
+				msg.id = 0x10010;
+				break;
+			default:
+				aInfo->fInt32[0] = fn_004d338b(0x1009b);
+				return;
+			}
+			fn_0046aa2b(&msg);
+		}
+		return;
+	case 0x40000:
+		{
+			tNetMsg_kSetTeamRelation msg;
+			msg.fField4 = aInfo->fInt32[1];
+			msg.fField8 = aInfo->fInt32[2];
+			msg.fFieldC = aInfo->fInt32[0];
+			msg.fField10 = aInfo->fInt32[3];
+			msg.fField14 = aInfo->fFloat[0];
+			gNetControl.mQueueMsg(&msg, 0x4a, -1, -1.0);
+		}
+		return;
+	case 0x20000:
+		return;
+	case 0x800000:
+		fn_0060def5((char *)&aInfo->fText);
+		return;
+	case 0x1000000:
+		if (aInfo->fTextPtr)
+		{
+			if (aInfo->fInt32[0])
+				fn_004d39aa((long)aInfo->fTextPtr);
+			else
+				fn_004d39d6((long)aInfo->fTextPtr);
+		}
+		else
+		{
+			tNetMsg_kSetGoalIndicator msg;
+			msg.fField4 = aInfo->fInt32[0];
+			msg.fField8 = aInfo->fShipEntityID;
+			msg.fFieldC = aInfo->fGridX;
+			msg.fField10 = aInfo->fGridY;
+			msg.fField14 = aInfo->fInt32[2];
+			int player;
+			if (msg.fField14 != -1)
+				player = g_008e1060.fn_0042370f(msg.fField14);
+			else
+				player = gNetControl.fn_004324ab();
+			gNetControl.mQueueMsg(&msg, 0x4e, player, -1, -1.0);
+		}
+		return;
+	case 1:
+		if (aInfo->fInt32[0] == 0x80 && aInfo->fShipEntityID == 0)
+		{
+			square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[1], aInfo->fInt32[2], aInfo->fInt32[1], ""));
+			tPoint3 first = g_0090b734->dc_ConvertSquareToLocation(square);
+			float firstRadius = fn_00530736(&first);
+			square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[3], aInfo->fInt32[4], aInfo->fInt32[3], ""));
+			tPoint3 second = g_0090b734->dc_ConvertSquareToLocation(square);
+			aInfo->fFloat[0] = fn_005307a0(first, firstRadius, second, fn_00530736(&second));
+			return;
+		}
+		ship = (tEntityShip *)g_008e1060.fn_0042496f(aInfo->fShipEntityID);
+		break;
+	case 0x80000000:
+		switch (aInfo->fInt32[0])
+		{
+		case 1:
+		case 0x20:
+			break;
+		case 2:
+			aInfo->fTextPtr = ((fn_0052da1d_owner *)&gObject_0096ed60)->fn_0052da1d();
+			break;
+		case 4:
+			{
+				C_005306c2 record;
+				record.m_000 = aInfo->fTeam;
+				record.m_004 = aInfo->fInt32[1];
+				record.m_008 = aInfo->fInt32[2];
+				record.m_00c = aInfo->fInt32[3];
+				record.m_010 = aInfo->fInt32[4];
+				record.m_024 = (int)aInfo->fFloat[0];
+				record.m_028 = (int)aInfo->fFloat[1];
+				if (aInfo->fFloat[2] != 0.0f)
+					record.m_02c = 1;
+				else
+					record.m_02c = 0;
+				if (aInfo->fFloat[3] != 0.0f)
+					record.m_02d = 1;
+				else
+					record.m_02d = 0;
+				if (aInfo->fTextPtr)
+					record.m_014 = aInfo->fTextPtr;
+				else
+					record.m_014 = "";
+				((fn_005315bd_owner *)&gObject_0096ed60)->fn_005315bd((int)&record);
+			}
+			break;
+		case 8:
+			gNetControl.mQueueMsg(0, 0x4f, -1, -1.0);
+			break;
+		case 0x10:
+			{
+				tMatchedMission *current = fn_005edc3b();
+				if (current)
+				{
+					// MATCH-ONLY: 0x00427145 returns a copy of the mission by value, and the original's
+					// local is that result. Its claimed declaration spells the hidden result pointer
+					// out as a parameter, so this holds the storage the call fills. (Called through a
+					// by-value member pointer, VC6 copies the result again.)
+					char mission[sizeof(tMatchedMission)];
+					reinterpret_cast<fn_00427145_Owner *>(current)->fn_00427145((fn_00427145_Owner *)mission);
+					aInfo->fGridX = ((tMatchedMission *)mission)->field_84.fLocationWhoHexFlags;
+					aInfo->fGridY = ((tMatchedMission *)mission)->field_84.fLocationObjectFlags;
+					((tMatchedMission *)mission)->tMatchedMission::~tMatchedMission();
+				}
+			}
+			break;
+		case 0x40:
+			aInfo->fInt32[1] = gObject_0090b730.fn_0060ca9e();
+			break;
+		case 0x80:
+		case 0x100:
+		case 0x200:
+		case 0x400:
+			g_008e1060.fn_0042496f(aInfo->fShipEntityID);
+			break;
+		default:
+			return;
+		}
+		// The ship is looked up here too.
+	default:
+		ship = (tEntityShip *)g_008e1060.fn_0042496f(aInfo->fShipEntityID);
+		break;
+	}
+
+	if (ship)
+	{
+		tPoint3 point;
+		switch ((int)aInfo->fAction)
+		{
+		case 0x10000:
+			((vfunction33_result *)ship)->fn_004102a0(aInfo->fInt32[0]);
+			break;
+		case 0x400:
+			{
+				square.x = (short)aInfo->fGridX;
+				square.y = (short)aInfo->fGridY;
+				point = g_0090b734->dc_ConvertSquareToLocation(square);
+				float range = abs((int)aInfo->fFloat[0]) * 10.0f;
+				range += fn_00530736(&point);
+				range -= ship->vfunction14();
+				if (aInfo->fFloat[0] < 0.0)
+				{
+					if (fn_005307a0(ship->fCurrPos, ship->vfunction14(), point, range) == 0.0)
+						range = -range;
+				}
+				// MATCH-ONLY: the local decides which of the two globals the compiler keeps in a register.
+				fn_0043249c_owner *net = (fn_0043249c_owner *)&gNetControl;
+				if (net->fn_0043249c(g_008e1060.fn_0042370f(ship->fID)))
+				{
+					ship->field_918 = point;
+					ship->field_924 = range;
+					((vfunction33_result *)ship)->fn_004102a0(aInfo->fInt32[0]);
+				}
+				else
+				{
+					tNetMsg_kTrackDistanceFromTarget msg;
+					msg.fField4 = aInfo->fInt32[0];
+					msg.fField8 = range;
+					msg.fFieldC = ship->fID;
+					msg.fField10 = point;
+					gNetControl.mQueueMsg(&msg, 0x4c, g_008e1060.fn_0042370f(msg.fFieldC), -1, -1.0);
+				}
+			}
+			break;
+		case 0x100:
+			{
+				square = g_0090b734->dc_ConvertLocationToSquare(((tObject_0042496f *)ship)->fn_00422cba());
+				aInfo->fGridX = square.x;
+				aInfo->fGridY = square.y;
+			}
+			break;
+		case 0x2000:
+			{
+				bool found = false;
+				if (aInfo->fGridX < 0 && aInfo->fGridY < 0)
+				{
+					point = g_0090b734->dc_GetShipEnd(aInfo->fInt32[0], &found);
+				}
+				else if (aInfo->fGridY < 0)
+				{
+					aInfo->fGridX++;
+					fn_005298b0_Object object(0x12, aInfo->fGridX, 0x12, "");
+					square = g_0090b734->dc_FindObject(object);
+					point = g_0090b734->dc_ConvertSquareToLocation(square);
+					found = true;
+				}
+				else
+				{
+					square.x = (short)aInfo->fGridX;
+					square.y = (short)aInfo->fGridY;
+					point = g_0090b734->dc_ConvertSquareToLocation(square);
+					found = true;
+				}
+				if (found)
+				{
+					tCommandDestination command(point, false, 10);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, &command);
+					// MATCH-ONLY: the local decides which of the two globals the compiler keeps in a register.
+					fn_0043249c_owner *net = (fn_0043249c_owner *)&gNetControl;
+					if (net->fn_0043249c(g_008e1060.fn_0042370f(ship->fID)))
+					{
+						ship->field_90c = point;
+						((vfunction33_result *)ship)->fn_004102a0(aInfo->fInt32[1]);
+					}
+					else
+					{
+						tNetMsg_kSetFinalDestination msg;
+						msg.fField4 = aInfo->fInt32[1];
+						msg.fField8 = ship->fID;
+						msg.fFieldC = point;
+						gNetControl.mQueueMsg(&msg, 0x4d, g_008e1060.fn_0042370f(msg.fField8), -1, -1.0);
+					}
+				}
+			}
+			break;
+		case 0x1000:
+			switch (aInfo->fInt32[0])
+			{
+			case 0:
+				g_p0090bed4->fn_0052310b(aInfo->fShipEntityID, aInfo->fInt32[2], aInfo->fInt32[1]);
+				// falls through
+			case 1:
+				{
+					tCommandClearCurrentOrders command(0);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+				}
+				break;
+			case 2:
+				{
+					tCommandDisengage command(aInfo->fInt32[2], aInfo->fInt32[1]);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+				}
+				break;
+			case 3:
+				{
+					tPoint3 points[10];
+					const tMapPoint *squares = (const tMapPoint *)aInfo->fTextPtr;
+					for (int i = 0; i < aInfo->fInt32[2]; i++)
+					{
+						tMapPoint from = squares[i];
+						square.x = from.x - 1;
+						square.y = from.y - 1;
+						points[i] = g_0090b734->dc_ConvertSquareToLocation(square);
+					}
+					aInfo->fFloat[0] *= 10.0f;
+					tCommandHelmPatrol command(aInfo->fInt32[1], aInfo->fFloat[0],(unsigned char)aInfo->fInt32[2], points);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+				}
+				break;
+			case 4:
+				{
+					aInfo->fFloat[0] *= 10.0f;
+					aInfo->fFloat[1] *= 10.0f;
+					tCommandHelmDefendEntity command(aInfo->fInt32[1], aInfo->fInt32[2], aInfo->fFloat[0], aInfo->fFloat[1]);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+				}
+				break;
+			case 5:
+				{
+					square.x = (short)aInfo->fGridX;
+					square.y = (short)aInfo->fGridY;
+					point = g_0090b734->dc_ConvertSquareToLocation(square);
+					tCommandHelmMoveObject command(aInfo->fInt32[1], aInfo->fInt32[2], point);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+					((vfunction33_result *)ship)->fn_004102a0(aInfo->fInt32[3]);
+				}
+				break;
+			case 6:
+				{
+					tCommandHelmFollowEntity command(aInfo->fInt32[2], aInfo->fInt32[1]);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+				}
+				break;
+			case 7:
+				{
+					tCommandHelmFireProbe command(aInfo->fInt32[1], aInfo->fInt32[2]);
+					((tObject_00522c00 *)g_p0090bed4)->fn_00522c00(ship, (tCommandDestination *)&command);
+				}
+				break;
+			case 8:
+				{
+					tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235a7(aInfo->fShipEntityID);
+					if (captain)
+						(captain->*(fn_0052ecf4_officer)&tAICaptain::fn_0051f153)(aInfo->fInt32[1], (char)aInfo->fInt32[2]);
+				}
+				break;
+			case 9:
+				{
+					tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235a7(aInfo->fShipEntityID);
+					if (captain)
+						(captain->*(fn_0052ecf4_cloak)&tAICaptain::fn_0051f16e)((char)aInfo->fInt32[1]);
+				}
+				break;
+			}
+			break;
+		case 0x4000:
+			if (gNetControl.fn_004317c3())
+			{
+				if (aInfo->fInt32[0] == -1)
+				{
+					tNetMsg_kSetShipPlayerControlled msg;
+					msg.fField4 = aInfo->fShipEntityID;
+					int player = g_008e1060.fn_0042370f(msg.fField4);
+					gNetControl.mQueueMsg(&msg, 0x52, player, -1, 0.0);
+				}
+				else if (aInfo->fInt32[0] == 0)
+					ship->vfunction17();
+				else
+					ship->vfunction16();
+			}
+			break;
+		case 0x8000:
+			if (aInfo->fInt32[0] == -1)
+				ship->field_8b8 = aInfo->fFloat[0] * 10.0;
+			else
+				fn_005307d9(ship, aInfo->fFloat[0]);
+			break;
+		case 1:
+			{
+				tPoint3 target;
+				float radius = 0.0f;
+				if (aInfo->fInt32[0] == 0x100)
+				{
+					tEntity *other = (tEntity *)g_008e1060.fn_0042496f(aInfo->fInt32[1]);
+					if (other)
+					{
+						target = other->fCurrPos;
+						radius = other->vfunction14();
+					}
+				}
+				else if (aInfo->fInt32[0] == 0x80)
+				{
+					if (aInfo->fGridX == -1)
+					{
+						square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[1], aInfo->fInt32[2], aInfo->fInt32[1], ""));
+						target = g_0090b734->dc_ConvertSquareToLocation(square);
+					}
+					else
+					{
+						square.x = (short)aInfo->fGridX;
+						square.y = (short)aInfo->fGridY;
+						target = g_0090b734->dc_ConvertSquareToLocation(square);
+					}
+					radius = fn_00530736(&target);
+				}
+				aInfo->fFloat[0] = fn_005307a0(ship->fCurrPos, ship->vfunction14(), target, radius);
+			}
+			break;
+		case 0x200000:
+			{
+				gObject_0096ed60.fn_0052ccf9()->m_14f0 = ship->fID;
+				tString text(aInfo->fTextPtr);
+				ship->vfunction43(gObject_0096ed60.fn_0052ce67(&text)->mCharStr());
+			}
+			break;
+		case 0x8000000:
+			if (aInfo->fInt32[0] == 0)
+			{
+				if (aInfo->fInt32[1])
+					ship->fProperties |= 2;
+				else
+					ship->fProperties &= ~2;
+				tNetMsg_kShipTargetable msg;
+				msg.field_4 = (char)aInfo->fInt32[1];
+				gNetControl.mQueueMsg(&msg, 0x3e, ship->fID, -1.0);
+			}
+			else
+			{
+				if (aInfo->fInt32[1])
+					ship->fProperties |= 0x10;
+				else
+					ship->fProperties &= ~0x10;
+				tNetMsg_kShipCanTarget msg;
+				msg.field_4 = (char)aInfo->fInt32[1];
+				gNetControl.mQueueMsg(&msg, 0x3f, ship->fID, -1.0);
+			}
+			break;
+		case 0x4000000:
+			if (aInfo->fInt32[0] != 3 && aInfo->fInt32[0] != 4)
+			{
+				if (aInfo->fInt32[0] == 0)
+				{
+					tShipSystemManager *systems = ((tShipSystems *)ship->field_ad4)->vfunction53();
+					if (systems)
+					{
+						int system = aInfo->fInt32[2];
+						switch (aInfo->fInt32[1])
+						{
+						case 0:
+							((tNetMsg_kDamageORHealSystem *)systems)->fn_00442eb5(system, aInfo->fInt32[3]);
+							break;
+						case 1:
+							((tNetMsg_kDamageORHealSystem *)systems)->fn_00442f28(system, aInfo->fInt32[3]);
+							break;
+						case 2:
+							((tNetMsg_kSetPercentage *)systems)->fn_00442f95(system, aInfo->fFloat[0], (unsigned char)aInfo->fInt32[3]);
+							break;
+						case 3:
+							((tNetMsg_kSetPercentage *)systems)->fn_0044300f(system, aInfo->fFloat[0], (unsigned char)aInfo->fInt32[3]);
+							break;
+						case 4:
+							((tNetMsg_kGetHealthOfSystem *)systems)->fn_00443089(system);
+							break;
+						case 5:
+							((tNetMsg_kGetHealthOfSystem *)systems)->fn_004430f9(system);
+							break;
+						case 6:
+							(((tNetMsg_kGetPercentAtMark_Trigger *)systems)->*(fn_0052ecf4_percentMark)&tNetMsg_kGetPercentAtMark_Trigger::fn_00443169)(system, aInfo->fFloat[0], (unsigned char)aInfo->fInt32[3]);
+							break;
+						case 7:
+							((tNetMsg_kClearPreviousTrigger *)systems)->fn_004431d9(system);
+							break;
+						}
+					}
+				}
+				else if (aInfo->fInt32[0] == 1 || aInfo->fInt32[0] == 2)
+				{
+					tTacticalStoresManager *stores = ((tShipSystems *)ship->field_ad4)->vfunction54();
+					bool missiles = aInfo->fInt32[0] == 2;
+					if (stores)
+					{
+						int item;
+						int missile;
+						if (!missiles)
+							item = aInfo->fInt32[2];
+						else
+							missile = aInfo->fInt32[2];
+						switch (aInfo->fInt32[1])
+						{
+						case 0:
+							if (!missiles)
+								((tNetMsg_kRemoveItemFromStores *)stores)->fn_00441f67(item, 0, aInfo->fInt32[3]);
+							else
+								((tNetMsg_kRemoveItemFromStores *)stores)->fn_00441f67(6, missile, aInfo->fInt32[3]);
+							break;
+						case 1:
+							if (!missiles)
+								((tNetMsg_kAddItemToStores *)stores)->fn_00441ff0(item, aInfo->fInt32[3], aInfo->fInt32[4]);
+							else
+								((tNetMsg_kAddItemToStores *)stores)->fn_00441ff0(6, missile, aInfo->fInt32[3]);
+							break;
+						case 2:
+							if (!missiles)
+								((tNetMsg_kSetItemInStores *)stores)->fn_00442079(item, aInfo->fInt32[3], aInfo->fInt32[4]);
+							else
+								((tNetMsg_kSetItemInStores *)stores)->fn_00442079(6, missile, aInfo->fInt32[3]);
+							break;
+						case 3:
+							if (!missiles)
+								((tNetMsg_kGetItemAmountFromStores *)stores)->fn_00442102(item, 0, 0);
+							else
+								((tNetMsg_kGetItemAmountFromStores *)stores)->fn_00442102(6, missile, 1);
+							break;
+						case 4:
+							if (!missiles)
+								((tNetMsg_kGetItemAmountFromStores *)stores)->fn_00442185(item, 0, 0);
+							else
+								((tNetMsg_kGetItemAmountFromStores *)stores)->fn_00442185(6, missile, 1);
+							break;
+						case 5:
+							if (!missiles)
+							{
+								(((tNetMsg_kGetItemAmountFromStoresAtMark *)stores)->*(fn_0052ecf4_itemMark)&tNetMsg_kGetItemAmountFromStoresAtMark::fn_00442208)(item, 0, aInfo->fFloat[0], (unsigned char)aInfo->fInt32[3]);
+							}
+							else
+							{
+								// MATCH-ONLY: the local keeps the compiler from joining the loads of the two branches.
+								float mark = aInfo->fFloat[0];
+								(((tNetMsg_kGetItemAmountFromStoresAtMark *)stores)->*(fn_0052ecf4_itemMark)&tNetMsg_kGetItemAmountFromStoresAtMark::fn_00442208)(6, missile, mark, (unsigned char)aInfo->fInt32[3]);
+							}
+							break;
+						case 6:
+							if (!missiles)
+								((tNetMsg_kClearPreviousStoresTrigger *)stores)->fn_004422a5(item, 0);
+							else
+								((tNetMsg_kClearPreviousStoresTrigger *)stores)->fn_004422a5(6, missile);
+							break;
+						}
+					}
+				}
+			}
+			else
+			{
+				if (((tShipSystems *)ship->field_ad4)->vfunction54())
+				{
+					tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+					if (bay)
+					{
+						if (aInfo->fInt32[0] == 3)
+							bay->vfunction123(aInfo->fInt32[1]);
+						else if (aInfo->fInt32[0] == 4)
+						{
+							for (int i = 0; i < aInfo->fInt32[1]; i++)
+							{
+								bay->vfunction131(i, aInfo->fInt32[2]);
+								bay->vfunction132(i, aInfo->fInt32[2]);
+								bay->vfunction111(i, 0);
+								bay->vfunction113(i, aInfo->fTextPtr);
+							}
+						}
+					}
+				}
+			}
+			break;
+		case 0x2000000:
+			aInfo->fInt32[2] = 0;
+			if (((tObject_0042496f *)ship)->field_0xad4)
+			{
+				tOfficerSystem *officer = 0;
+				if (aInfo->fInt32[0] == 1)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction77();
+				if (aInfo->fInt32[0] == 0)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction79();
+				if (aInfo->fInt32[0] == 5)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction78();
+				if (aInfo->fInt32[0] == 4)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction80();
+				if (aInfo->fInt32[0] == 3)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction81();
+				if (aInfo->fInt32[0] == 2)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction83();
+				if (aInfo->fInt32[0] == 6)
+					officer = (tOfficerSystem *)((tObject_0042496f *)ship)->field_0xad4->vfunction82();
+				if (officer)
+				{
+					if (aInfo->fInt32[1] == 0)
+						aInfo->fInt32[2] = officer->vfunction101();
+					else if (aInfo->fInt32[1] == 6)
+						officer->vfunction105(aInfo->fText);
+					else
+						officer->vfunction100(aInfo->fInt32[1]);
+				}
+			}
+			break;
+		case 0x400000:
+			aInfo->fFloat[0] = 100.0 - ship->vfunction24() * 100.0;
+			break;
+		case 0x100000:
+			aInfo->fInt32[0] = ship->vfunction12();
+			break;
+		case 0x80000:
+			aInfo->fTextPtr = ship->field_87d;
+			break;
+		case 0x80000000:
+			switch (aInfo->fInt32[0])
+			{
+			case 1:
+				gNetControl.mQueueMsg(0, 0x40, ship->fID, -1.0);
+				break;
+			case 0x80:
+				aInfo->fInt32[1] = (int)(ship->vfunction63() * 0.1f);
+				break;
+			case 0x100:
+				if (aInfo->fFloat[0] > ship->fn_inline_8b8())
+					ship->field_8b8 = aInfo->fFloat[0] * 10.0;
+				fn_005307d9(ship, aInfo->fFloat[0]);
+				ship->field_8a4 = aInfo->fFloat[0] * 10.0;
+				break;
+			}
+			break;
+		}
 	}
 }

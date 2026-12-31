@@ -25,6 +25,7 @@ const std::ctype<char>& fn_00404b5e(const std::locale& _L, const std::ctype<char
 
 template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();
 template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
+template<> std::streambuf::int_type std::streambuf::sputc( char _C );	// defined in fn_00404000.cpp (0x00404ece)
 
 typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter;
 
@@ -176,10 +177,26 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 template<class _Ty> void fn_0041a2f0_use( std::ostream &stream, _Ty value ) { stream << value; }
 template void fn_0041a2f0_use( std::ostream &stream, long value );
 
-// 0x0041a403 is the library's basic_ostream<char>::put, unclaimed: written as the library header has
-// it, with sputc (0x00404ece) called, all the instructions the analysis
-// gives it match, but the analysis splits off the tail after the catch block, and the rebuilt tail
-// scored as extra holds it at 37%.
+// The library's basic_ostream<char>::put. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041a403
+template<> inline std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::put( char _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( !_Ok )
+		_St |= badbit;
+	else
+		{_TRY_IO_BEGIN
+		if ( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), rdbuf()->sputc( _X ) ) )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit put.
+#pragma inline_depth( 0 )
+void fn_emit_0041a403( std::ostream &stream ) { stream.put( ' ' ); }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0041a4ca
 std::ofstream::ofstream(const char* _S, std::ios_base::openmode _M)

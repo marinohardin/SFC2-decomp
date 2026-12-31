@@ -57,8 +57,8 @@ extern unsigned char g_00856303[];
 // 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.
 static const float kFloatToInt = 12582912.0f;	// 0x007a6d90
 
-// HYPOTHESIS: the locals differ from the original's in one way: it converts the table's byte to
-// float through the stack slot of result ([ebp-4]), this through the slot of power ([ebp+8]).
+// HYPOTHESIS: the rounded sum is a union. A float read through a short pointer moves the
+// table byte's conversion from the stack slot of result ([ebp-4]) to that of power ([ebp+8]).
 // FUNCTION: STARFLEETOP 0x004dc8d0
 float tESG2::vfunction114(unsigned char param_1, int param_2, int param_3)
 {
@@ -82,8 +82,9 @@ float tESG2::vfunction114(unsigned char param_1, int param_2, int param_3)
 				}
 				else
 				{
-					float round = kFloatToInt + power;
-					n = *(short *)&round;
+					union { float f; short s; } round;
+					round.f = kFloatToInt + power;
+					n = round.s;
 					power = 0.0f;
 				}
 				if (n > 1)

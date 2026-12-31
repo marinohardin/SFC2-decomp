@@ -73,7 +73,9 @@ int __fastcall fn_004b94dc(void *self);
 // ecx), this in eax; the original's spelling of that sum is not found. All else is the same.
 // Tried: `prestige += maximum`, with and without the variable for the maximum (adds in memory); the
 // sum through a third variable (the same as now); one expression, as a - (b - c) and as
-// a - (int32u)b + c (the character moves to esi early, one byte longer).
+// a - (int32u)b + c (the character moves to esi early, one byte longer); a - b + c in one expression
+// (the same fault); `prestige = prestige + maximum` (adds in memory); `maximum + prestige`, and the
+// maximum as an int (both the same as now); a second variable for prestige - bid (three bytes longer).
 // FUNCTION: STARFLEETOP 0x0056a9d5
 void nAsyncDatabaseProcedure::tCloseBids::fn_0056a9d5( const nDataStore::tBuffer* pBuffer )
 {

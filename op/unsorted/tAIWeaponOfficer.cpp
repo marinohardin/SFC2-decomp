@@ -576,16 +576,17 @@ bool tAIWeaponOfficer::vfunction16(int param_1, float param_2, int8u param_3,
 	float *value = &param_4->fRows[0].field_0x4[entry];
 	if (*value > 0.0f && !field_0x3fc && param_4->fRows[0].field_0x7c == true)
 		return true;
-	// HYPOTHESIS: the original's exit follows the false result and its true results share
-	// one block; a chain of returns builds the same instructions with the exit after the
-	// first true result, so the rest is written as one expression, which leaves 5 bytes
-	// of difference in how the result is made. Tried, all with the exit after the first true
-	// result: a bool set in an else-if chain, the last test inverted to return false first, this
-	// expression with `? true : false`, and this expression in a bool local. A goto to the first
-	// true result moves that result to the end instead.
-	return distance < 4.0 || sum < 2.0f ||
-		(*value > 0.0f && (param_2 - 1.0f <= *value || sum < 30.0f) &&
-		(!field_0x3fc || !param_4->fRows[0].field_0x7c));
+	// The two tests stay apart and the last one has its else: joined, or without the else, the
+	// compiler places the shared true result or the exit elsewhere.
+	if (distance < 4.0)
+		return true;
+	if (sum < 2.0f)
+		return true;
+	if (*value > 0.0f && (param_2 - 1.0f <= *value || sum < 30.0f) &&
+		(!field_0x3fc || !param_4->fRows[0].field_0x7c))
+		return true;
+	else
+		return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005146f0

@@ -205,6 +205,14 @@ inline bool HasZBufferLessHSR(const D3DDEVICEDESC &desc)
 // the whole body what differs is registers, the stack slots of front, back and the two new
 // surfaces, and the order that follows from them. The original clears edi before its first store,
 // as with a local set to 0 at the top that has no stack slot; which local that is, is not known.
+// Built and compared by instruction, each scoring lower here because the shifted code no longer
+// lines up with the cut original:
+// - `value` in WantTopmost starts at 0: the original does not load it when the query fails.
+// - A helper that returns the value read, or 0, with WantTopmost testing it against 0, gives the
+//   first expansion's registers, its `xor esi, esi` after the failed query, and `or al, 4`.
+// - With that, an int set to 0 at the top, set to 1 on success and tested before mDoneD3D gives
+//   the original's start up to GetWindowRect but for one store of it (and 4 bytes of frame).
+// - Still open: the original reloads hWnd into eax and pushes immediate zeros for SetWindowPos.
 // FUNCTION: STARFLEETOP 0x0069d3f0
 unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, _DDSURFACEDESC2 *mode, unsigned char windowed, unsigned char zBuffer)
 {

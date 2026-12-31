@@ -2,7 +2,7 @@
 // Functions: 0x005d5a6d to 0x005d6258, 16 in op/UNITS.tsv
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
-
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"

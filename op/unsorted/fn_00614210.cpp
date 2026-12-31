@@ -145,10 +145,10 @@ void fn_00614510_owner::fn_00614510(char a1)
 	m_4 = a1;
 }
 
-// HYPOTHESIS: the analysis ends this function at 0x0061460b, after its catch blocks. The bytes up
-// to there match this body; the return path after it, and so the result, is not compared.
+// HYPOTHESIS: the third argument is never read (ret 0xc), so its type is a guess. After a caught
+// error the function returns hr, which is not set when the first throw is taken.
 // FUNCTION: STARFLEETOP 0x00614520
-long fn_00616000_DirectPlayHolder::fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders )
+long fn_00616000_DirectPlayHolder::fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders, int unused )
 {
 	long hr;
 	if ( fDirectPlayObject == 0 )
@@ -242,9 +242,9 @@ private:
 
 // HYPOTHESIS: opens the connection of the given kind: with the connection data as it is, or with a
 // compound address made from its elements.
-// HYPOTHESIS: the analysis ends this function at 0x00614969, after its catch blocks. The bytes up
-// to there match this body, with the stack probe known there as __chkstk; the return path after it,
-// and so the result, is not compared.
+// HYPOTHESIS: every byte agrees, the return path included; only the name of the callee at 0x007363f0
+// differs. _alloca calls it as __alloca_probe, the symbol table has the runtime's other name for the
+// address, __chkstk.
 // FUNCTION: STARFLEETOP 0x00614630
 long fn_0060f950_Object::fn_00614630( int kind )
 {

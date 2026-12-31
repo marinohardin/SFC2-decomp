@@ -132,6 +132,19 @@ int fn_00736a82(int ch, FILE* stream)
 	return ch & 0xff;
 }
 
+int fn_0073c52d(FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00736af0
+extern "C" int __cdecl fgetc(FILE* stream)
+{
+	fn_0073a9ef(stream);
+	int result = --stream->_cnt >= 0
+		? (unsigned char)*stream->_ptr++
+		: fn_0073c52d(stream);
+	fn_0073aa41(stream);
+	return result;
+}
+
 __int64 fn_0073c609(FILE* stream);
 
 // HYPOTHESIS: a 64-bit file position, with all bits set on failure.

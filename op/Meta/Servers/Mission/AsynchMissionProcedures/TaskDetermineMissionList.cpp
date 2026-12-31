@@ -316,7 +316,10 @@ void tTaskDetermineMissionList::fn_00580266( int index )
 // the original has eax as the base and ecx as the index, and here the two are the other way round.
 // Tried for that load: begin() + j (turns the load at 0x005803f1 round too); with field_10[i] there,
 // begin() + j, j + begin() and [j] on a vector of tMissionProfile (all the same as now), and a
-// reference to the other profile (adds first, one byte longer).
+// reference to the other profile (adds first, one byte longer). Also begin()[j], and begin() + index
+// for the profile at the top with [j] or begin() + j here (each turns only the load at 0x005803f1
+// round); a local reference to the vector (the same as now); a reference to the other profile's
+// field_0c (adds first, three bytes longer).
 // FUNCTION: STARFLEETOP 0x005802a7
 bool tTaskDetermineMissionList::fn_005802a7( int index, int preferred )
 {

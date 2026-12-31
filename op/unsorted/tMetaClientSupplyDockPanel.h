@@ -24,6 +24,36 @@
 class fn_00558656_map;
 class tSupplyDockShipInfo;
 
+#ifdef tMetaClientSupplyDockPanel_constructor	// MATCH-ONLY: set by unsorted/tMetaClientSupplyDockPanel.cpp alone
+#include "unsorted/tObject_00583828.h"
+
+// MATCH-ONLY: the panel's wrappers. The exe folds their constructors from a pointer with the one
+// claimed as tObject_00583828's, which builds the optex too, so each member is built through that
+// name, as unsorted/tMetaClientShipPanelCreator.h does.
+template< typename tPtrType >
+class fn_005f4e14_wrapper
+{
+public:
+	class tLock
+	{
+	public:
+		tLock( void* pointer ) { ( (tObject_00583828*)( (void**)this - 1 ) )->tObject_00583828::tObject_00583828( pointer ); }
+		__forceinline ~tLock() { ( (tOptex*)this )->~tOptex(); }
+
+		char	field_00[sizeof(tOptex)];
+	};
+
+	fn_005f4e14_wrapper( tPtrType* pointer ) : field_04( pointer ) {}
+	__forceinline ~fn_005f4e14_wrapper() { ( (tSingleAccessWrapper< tPtrType >*)this )->Delete(); }
+
+	tPtrType*	field_00;
+	tLock	field_04;
+};
+#define tMetaClientSupplyDockPanel_wrapper fn_005f4e14_wrapper
+#else
+#define tMetaClientSupplyDockPanel_wrapper tSingleAccessWrapper
+#endif
+
 class tMetaClientSupplyDockPanel :public tMetaClientPanel
 {
 public:
@@ -66,18 +96,18 @@ protected:
 	// HYPOTHESIS: the number of ships, which 0x005f59f7 checks an index against.
 	int32	field_14c;
 	// HYPOTHESIS: the pointee, the ships' map that 0x005f6799 fills; its Delete is 0x005f6c0c.
-	tSingleAccessWrapper< fn_00558656_map >	field_150;
+	tMetaClientSupplyDockPanel_wrapper< fn_00558656_map >	field_150;
 	// +0x168: not recovered.
 	int32	field_168;
 	// +0x16c, +0x184 and +0x19c: their Delete bodies 0x004858f3 (twice) and 0x00485924 end the
 	// pointee with the _Tree destructor of std::map< std::string, double > (0x004859bc) and of
 	// std::map< std::string, float > (0x00485d47), then each destroys the tOptex at its +4.
-	tSingleAccessWrapper< std::map< std::string, double > >	field_16c;
-	tSingleAccessWrapper< std::map< std::string, double > >	field_184;
-	tSingleAccessWrapper< std::map< std::string, float > >	field_19c;
+	tMetaClientSupplyDockPanel_wrapper< std::map< std::string, double > >	field_16c;
+	tMetaClientSupplyDockPanel_wrapper< std::map< std::string, double > >	field_184;
+	tMetaClientSupplyDockPanel_wrapper< std::map< std::string, float > >	field_19c;
 	// HYPOTHESIS: the pointee, the flag 0x005f6799 sets; its Delete (0x005f6c3d) frees it without
 	// a destructor.
-	tSingleAccessWrapper< bool >	field_1b4;
+	tMetaClientSupplyDockPanel_wrapper< bool >	field_1b4;
 };
 
 typedef char tMetaClientSupplyDockPanel_size_is_0x1cc[sizeof(tMetaClientSupplyDockPanel) == 0x1cc ? 1 : -1];

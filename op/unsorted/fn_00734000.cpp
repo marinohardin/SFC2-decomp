@@ -35,6 +35,10 @@ static inline unsigned long RegionPageSize()
 	return g_00c7fe98;
 }
 
+// MATCH-ONLY: 0x00734160 needs the page size as an expression, 0x00734fa0 as
+// the inline above; each form changes the other function's registers.
+#define REGION_PAGE_SIZE (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()))
+
 static inline char *FreeRegionEntry(char *base)
 {
 	char *entry = *(char **)base;
@@ -99,8 +103,7 @@ int __fastcall fn_00734160(char *pool, void *memory)
 				committed += *(unsigned long *)(next + 8);
 				if (node)
 				{
-					unsigned long extra = *(unsigned long *)(FreeRegionEntry(next) + 0xc);
-					*(unsigned long *)(node + 0xc) += extra;
+					*(unsigned long *)(node + 0xc) += *(unsigned long *)(((*(unsigned long *)next & 1) ? 0 : *(char **)next) + 0xc);
 					fn_00734940(pool, FreeRegionEntry(next));
 				}
 				else
@@ -127,13 +130,13 @@ int __fastcall fn_00734160(char *pool, void *memory)
 		if (trim)
 		{
 			*(unsigned long *)(*(char **)node + 8) = trim;
-			if (fn_00734d70(pool, *(char **)node, RegionPageSize(), 0))
+			if (fn_00734d70(pool, *(char **)node, REGION_PAGE_SIZE, 0))
 			{
-				g_00c7fe90 += RegionPageSize() - committed;
+				g_00c7fe90 += REGION_PAGE_SIZE - committed;
 				if (trim != committed)
 				{
-					g_00c7fe8c += trim - RegionPageSize();
-					g_00c7fe8c += RegionPageSize() - committed;
+					g_00c7fe8c += trim - REGION_PAGE_SIZE;
+					g_00c7fe8c += REGION_PAGE_SIZE - committed;
 				}
 			}
 		}
@@ -178,9 +181,10 @@ int fn_00734ee0(char *pool, char *start, unsigned long size, unsigned long *requ
 
 // HYPOTHESIS: resize a segment in place: shrink it and free the tail, commit more of its own
 // reservation, or join it with the free region that follows. Flag 0x100 clears the added bytes.
-// HYPOTHESIS: not exact: from 0x007346ee this source keeps a zero in edx for the test of the link,
-// the empty node and the test of 0x0088e7e4; the original loads each value and tests it. That makes
-// the rest two bytes shorter; everything before it agrees.
+// HYPOTHESIS: not exact: only the order of blocks from 0x00734706 differs. The original puts the
+// empty node, the trim and the return before the store of a found node and the test of 0x0088e7e4;
+// this source puts them after. With two stores of the empty node (if and else) the order is right,
+// but the compiler then keeps a zero in edx for them and for the tests of the link and 0x0088e7e4.
 // FUNCTION: STARFLEETOP 0x007344b0
 int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags)
 {
@@ -248,14 +252,23 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 		{
 			char *base = region;
 			char **link = (char **)(base + 4);
-			region = *(char **)(region + 4) ? 0 : region + span;
 			char *node;
-			if (region)
-				node = (*(unsigned long *)region & 1) ? 0 : *(char **)region;
-			else if (g_0088e7e4)
-				node = fn_00734a20(pool, base + span, *link, newSpan - span, 0);
+			if (!*(char **)(region + 4) && (region += span) != 0)
+			{
+				if (*(unsigned long *)region & 1)
+				{
+				none: // MATCH-ONLY: one shared store keeps the zero out of a register.
+					node = 0;
+					goto trim;
+				}
+				node = *(char **)region;
+			}
 			else
-				node = 0;
+			{
+				if (!g_0088e7e4)
+					goto none;
+				node = fn_00734a20(pool, base + span, *link, newSpan - span, 0);
+			}
 			char *extra;
 			if (node && *(unsigned long *)(node + 0xc) >= newSpan - span &&
 			    (extra = fn_00733ea0(pool, &node, size - span - 16, flags, 1)) != 0)
@@ -273,8 +286,12 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 					memset(extra, 0, 16);
 				result = 1;
 			}
-			else if (committed < *(unsigned long *)(base + 8))
-				fn_00734d70(pool, base, committed, 0);
+			else
+			{
+			trim:
+				if (committed < *(unsigned long *)(base + 8))
+					fn_00734d70(pool, base, committed, 0);
+			}
 		}
 	}
 	LeaveCriticalSection(&g_00c81980);
@@ -416,9 +433,6 @@ static inline unsigned long RegionSpan(char *base)
 
 // HYPOTHESIS: a set low bit stores the size directly instead of a
 // descriptor. Extend the last reservation or link a new one at the end.
-// HYPOTHESIS: not exact: only the head of the loop differs, 0x00734ac2 to 0x00734ade and the size
-// after it. The original tests the start once and keeps the branches for a given start and for no
-// previous entry behind the loop's last jump; this source tests it twice, with those branches in line.
 // FUNCTION: STARFLEETOP 0x00734a20
 char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, unsigned long flags)
 {
@@ -448,12 +462,9 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 	char *region;
 	for (;;)
 	{
-		char *address = start;
-		if (!address)
-			address = previous ? *(char **)previous + RegionSpan(*(char **)previous) : 0;
-		size = need;
-		if (!start && need <= g_0088e7d4)
-			size = g_0088e7d4;
+		char *address = start ? start
+			: previous ? *(char **)previous + RegionSpan(*(char **)previous) : 0;
+		size = start ? need : need > g_0088e7d4 ? need : g_0088e7d4;
 		region = fn_007323b0(pool, address, need, &size, flags);
 		if (region)
 			break;

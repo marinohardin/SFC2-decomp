@@ -130,7 +130,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00404230	function	fn_00404230		?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z	claim		none
 0x00404267	function	fn_00404267		?fn_00404267@fn_00404230_Obj@@QAEPAV1@XZ	claim		none
 0x0040428e	function	fn_0040428e		?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z	claim		none
-0x004042c3	function	fn_004042c3		?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	callers		none
+0x004042c3	function	fn_004042c3		?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	claim		none
 0x00404374	function	fn_00404374		??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N1@Z	claim		none
 0x004043de	function	fn_004043de		?fn_004043de@fn_004043de_Ios@@QAEXPAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@_N@Z	claim		none
 0x0040441e	function	fn_0040441e		?fn_0040441e@fn_0040441e_Vector@@QAEXPAVfn_0040441e_Elem@@IABV2@@Z	claim		none
@@ -182,14 +182,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040608b	function	fn_0040608b		?fn_0040608b@@YA_NPBEPAXI@Z	claim		none
 0x004060d8	function	fn_004060d8		?fn_004060d8@@YAABV?$numpunct@D@std@@ABVlocale@2@PBV12@_N@Z	claim		none
 0x0040619c	function	fn_0040619c		?fn_0040619c@@YAHAAV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@0IPBD@Z	claim		none
-0x00406355	function	fn_00406355		?fn_00406355@@YAABV?$collate@D@std@@ABVlocale@2@PBV12@_N@Z	claim		none
+0x00406355	function	std::use_facet		?use_facet@std@@YAABV?$codecvt@DDH@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x00406419	function	fn_00406419		?fn_00406419@@YA?AVlocale@std@@V12@H@Z	claim		none
 0x00406487	function	fn_00406487		?fn_00406487@@YA_NDABVlocale@std@@@Z	claim		none
 0x004064a8	function	fn_004064a8		?fn_004064a8@@YAXPAVtFighterSpec@@ABV1@@Z	claim		none
 0x004064d5	function	fn_004064d5		?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z	claim		none
 0x0040651e	function	fn_0040651e		?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z	claim		none
 0x00406540	function	fn_00406540		?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z	claim		none
-0x0040657f	function	fn_0040657f		??0fn_0040657f_Collate@@QAE@I@Z	claim		none
+0x0040657f	function	fn_0040657f		??0?$codecvt@DDH@std@@QAE@I@Z	claim		none
 0x004065d3	function	fn_004065d3	std::codecvt<char,char,int>	?fn_004065d3@fn_004065d3_Codecvt@@QBEHAAHPBD1AAPBDPAD3AAPAD@Z	claim		vtable
 0x004065ed	function	fn_004065ed	std::codecvt<char,char,int>	?fn_004065ed@fn_004065d3_Codecvt@@QBEHAAHPBD1I@Z	claim		vtable
 0x00406602	function	std::numpunct<char>::numpunct<char>	std::numpunct<char>	??0?$numpunct@D@std@@QAE@I@Z	callers		rtti
@@ -200,7 +200,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040673f	function	fn_0040673f		?fn_0040673f@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x0040678d	function	fn_0040678d		?fn_0040678d@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x004067db	function	fn_004067db		?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z	claim		none
-0x0040683e	function	fn_0040683e		?fn_0040683e@fn_0040683e_Numpunct@@QAEXABV_Locinfo@std@@@Z	claim		none
+0x0040683e	function	fn_0040683e		?_Init@?$numpunct@D@std@@IAEXABV_Locinfo@2@@Z	claim		none
 0x00406887	function	fn_00406887		?fn_00406887@@YAXXZ	claim		none
 0x004068d4	function	fn_004068d4		?fn_004068d4@@YAXXZ	claim		none
 0x00406921	function	fn_00406921		?fn_00406921@@YAXXZ	claim		none
@@ -546,8 +546,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040f102	function	fn_0040f102					none
 0x0040f10c	function	fn_0040f10c					none
 0x0040f15a	function	fn_0040f15a	tSphere	?vfunction2@tSphere@@UAE_NMHHUtPoint3@@M@Z	claim		none
-0x0040f868	thunk	fn_0040f868					none
-0x0040f86c	function	fn_0040f86c	tSphere	?FUN_0040f86c@tSphere@@QAE_NHHHHHHH@Z	claim		none
 0x0040f87f	function	fn_0040f87f	tSphere	?vfunction4@tSphere@@UAEXPAVfn_0040f87f_Target@@@Z	claim		none
 0x0040f8c6	function	fn_0040f8c6	tSphere	?vfunction3@tSphere@@UAEXXZ	claim		none
 0x0040f917	function	fn_0040f917	tSphere	?vfunction11@tSphere@@UAEXXZ	claim		none
@@ -765,7 +763,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004145d7	function	fn_004145d7					none
 0x004145e7	function	fn_004145e7					none
 0x004145fd	thunk	fn_004145fd					none
-0x00414602	function	fn_00414602		?fn_00414602@@YAXXZ	claim		none
+0x00414602	function	fn_00414602					none
 0x004146a7	function	tEntityShip::tEntityShip	tEntityShip	??0tEntityShip@@QAE@XZ	claim		claim
 0x00414b2a	function	fn_00414b2a	tEntityShip	?vfunction70@tEntityShip@@UAEHXZ	claim		none
 0x00414b31	function	fn_00414b31	tEntityShip	?vfunction64@tEntityShip@@UAEMXZ	claim		none
@@ -832,12 +830,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00416bea	function	fn_00416bea	tEntityShip	?fn_00416bea@tEntityShip@@QAEXM@Z	claim		none
 0x00416c02	function	fn_00416c02	tEntityShip	?vfunction23@tEntityShip@@UAEHXZ	claim		none
 0x00416c17	function	fn_00416c17	tEntityShip	?vfunction24@tEntityShip@@UAEMXZ	claim		none
-0x00416c58	function	fn_00416c58		?fn_00416c58@@YGXAAUtPoint3@@M@Z	claim		none
+0x00416c58	function	fn_00416c58	tEntityShip	?fn_00416c58@tEntityShip@@QAEXAAUtPoint3@@M@Z	claim		none
 0x00416d41	function	fn_00416d41	tEntityShip	?vfunction31@tEntityShip@@UAE_NXZ	claim		none
 0x00416d75	function	fn_00416d75	tEntityShip	?vfunction32@tEntityShip@@UAE_NXZ	claim		none
 0x00416da2	function	fn_00416da2	tEntityShip	?vfunction33@tEntityShip@@UAEPAXXZ	claim		none
 0x00416db7	function	fn_00416db7	tEntityShip	?vfunction74@tEntityShip@@UAEMXZ	claim		none
-0x00416e4f	function	fn_00416e4f	tEntityShip				vtable
+0x00416e4f	function	fn_00416e4f	tEntityShip	?vfunction73@tEntityShip@@UAEXPAUtPoint3@@M@Z	claim		none
 0x00417582	function	fn_00417582	tEntityShip	?fn_00417582@tEntityShip@@QAEXPAF00M@Z	claim		none
 0x004177c8	function	fn_004177c8	tEntityControlShip	?fn_004177c8@tEntityControlShip@@UAEXHHHH@Z	claim		none
 0x004177cb	function	fn_004177cb	tEntityShip	?fn_004177cb@tEntityShip@@QAEXMMMM@Z	claim		none
@@ -897,7 +895,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041a164	function	fn_0041a164	tEntityShip	?fn_0041a164@tEntityShip@@QAEXXZ	claim		none
 0x0041a1c9	function	fn_0041a1c9		??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@H@Z	claim		none
 0x0041a2f0	function	fn_0041a2f0		??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@J@Z	claim		none
-0x0041a403	function	fn_0041a403		?put@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@D@Z	callers		none
+0x0041a403	function	fn_0041a403		?put@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@D@Z	claim		none
 0x0041a4ca	function	fn_0041a4ca		??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@PBDH@Z	claim		none
 0x0041a572	function	std::basic_ostream<char,std::char_traits<char>_>::~basic_ostream<char,std::char_traits<char>_>	std::basic_ostream<char,std::char_traits<char>_>				sdk
 0x0041a581	function	fn_0041a581		??1?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAE@XZ	claim		none
@@ -1170,7 +1168,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00424a37	function	fn_00424a37	tEntityMgr	?fn_00424a37@tEntityMgr@@QAEPAVtEntity@@J@Z	claim		none
 0x00424a8f	function	tEntityMgr::mArchive	tEntityMgr	?mArchive@tEntityMgr@@UAEXAAVtSFCStream@@K@Z	claim		claim
 0x00424b5a	function	fn_00424b5a					none
-0x00424b64	function	tEntityNameManager::tEntityNameManager	tEntityNameManager				rtti
+0x00424b64	function	tEntityNameManager::tEntityNameManager	tEntityNameManager	??0tEntityNameManager@@QAE@XZ	claim		claim
 0x00424b90	function	tStrMgrCore::tStrMgrCore	tStrMgrCore	??0tStrMgrCore@@QAE@E@Z	claim		claim
 0x00424c07	function	tStrMgrCore::scalar_deleting_destructor	tStrMgrCore	??_GtStrMgrCore@@UAEPAXI@Z	claim		rtti
 0x00424c23	function	tStrMgrCore::~tStrMgrCore	tStrMgrCore	??1tStrMgrCore@@UAE@XZ	claim		claim
@@ -1802,7 +1800,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004352ed	function	fn_004352ed					none
 0x004352f7	function	fn_004352f7		?fn_004352f7@@YAXXZ	claim		none
 0x0043530d	function	twSoundPart::~twSoundPart	twSoundPart	??1twSoundPart@@UAE@XZ	callers		rtti
-0x00435318	function	tgSoundPart::~tgSoundPart	tgSoundPart	??1tgSoundPart@@UAE@XZ	callers		rtti
+0x00435318	function	tgSoundPart::~tgSoundPart	tgSoundPart	??1tgSoundPart@@UAE@XZ	claim		claim
 0x00435391	function	tDynamicMemoryFreeListViaHandles::mInitDynamicMemoryFreeListViaHandles	tDynamicMemoryFreeListViaHandles	?vfunction2@tDynamicMemoryFreeListViaHandles@@UAEXXZ	claim		sdk
 0x0043539e	function	tDynamicMemoryFreeListViaHandles::mGetFirstListMember	tDynamicMemoryFreeListViaHandles	?vfunction5@tDynamicMemoryFreeListViaHandles@@UAEPAVtListMemberWithHandle@@XZ	claim		sdk
 0x004353a7	function	tDynamicMemoryFreeListViaHandles::mGetLastListMember	tDynamicMemoryFreeListViaHandles	?vfunction6@tDynamicMemoryFreeListViaHandles@@UAEPAVtListMemberWithHandle@@XZ	claim		sdk
@@ -2679,7 +2677,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0044b5fe	function	fn_0044b5fe	tShipSystemsExt	?vfunction175@tShipSystemsExt@@UAEXH@Z	claim		none
 0x0044b637	function	fn_0044b637	tShipSystemsExt	?vfunction157@tShipSystemsExt@@UAEPAHF@Z	claim		none
 0x0044b6bf	function	fn_0044b6bf	tShipSystemsExt	?vfunction46@tShipSystemsExt@@UAEXH@Z	claim		none
-0x0044b6cc	function	fn_0044b6cc	tShipSystemsExt				vtable
+0x0044b6cc	function	fn_0044b6cc	tShipSystemsExt	?vfunction145@tShipSystemsExt@@UAE_NHIHHH@Z	claim		none
 0x0044c185	function	fn_0044c185		?FUN_0044c185@@YAXPAVfn_0044c185_object@@@Z	claim		none
 0x0044c276	function	fn_0044c276		?FUN_0044c276@@YADPAUtPoint3@@PAVfn_0044c185_object@@PBD@Z	claim		none
 0x0044c308	function	fn_0044c308		?FUN_0044c308@@YAXPAVfn_0044c185_object@@@Z	claim		none
@@ -3090,7 +3088,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00459a74	function	fn_00459a74		?fn_00459a74@@YAXH@Z	claim		none
 0x00459c26	function	fn_00459c26		?fn_00459c26@@YAXPAV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@PAU_iobuf@@@Z	claim		none
 0x0045a0f1	function	fn_0045a0f1		?fn_0045a0f1@fn_0045a0f1_owner@@QAEXXZ	claim		none
-0x0045a112	function	fn_0045a112					none
+0x0045a112	function	fn_0045a112		?fn_0045a112@fn_004587a5_Object@@QAEXH@Z	claim		none
 0x0045a37b	function	tNetMsg_kSelectMap::tNetMsg_kSelectMap	tNetMsg_kSelectMap	??0tNetMsg_kSelectMap@@QAE@XZ	claim		claim
 0x0045a3bb	function	tNetMsg_kSelectMap::mGetMap	tNetMsg_kSelectMap	?mGetMap@tNetMsg_kSelectMap@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
 0x0045a3c1	function	fn_0045a3c1		??1fn_0045a3c1_owner@@QAE@XZ	claim		none
@@ -3108,8 +3106,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045acf2	function	fn_0045acf2		?fn_0045acf2@fn_004587a5_Object@@QAEXXZ	claim		none
 0x0045ad95	function	fn_0045ad95		?fn_0045ad95@fn_004587a5_Object@@QAEXPBE@Z	claim		none
 0x0045b267	function	kNetMsg_CreatePhysicalEntity::mGetMap	kNetMsg_CreatePhysicalEntity	?mGetMap@kNetMsg_CreatePhysicalEntity@@UBEPBUtMapItem@tNetMsg@@XZ	claim		claim
-0x0045b26e	function	fn_0045b26e					none
-0x0045b6ec	function	fn_0045b6ec		?fn_0045b6ec@@YGXHPAVtString@@PADHHH@Z	claim		none
+0x0045b26e	function	fn_0045b26e		?fn_0045b26e@fn_004587a5_Object@@QAEXPAUtNetMsg_kCreateShipFromSpec@@@Z	claim		none
+0x0045b6ec	function	fn_0045b6ec		?fn_0045b6ec@fn_004587a5_Object@@QAEXHPAVtString@@PADHHH@Z	claim		none
 0x0045b76b	function	tNetMsg_kSetPlayerReady::~tNetMsg_kSetPlayerReady	tNetMsg_kSetPlayerReady	?fn_0045b76b@fn_004587a5_Object@@QAEXE@Z	claim		rtti
 0x0045b7ad	function	fn_0045b7ad		?fn_0045b7ad@fn_004587a5_Object@@QAEXPBD@Z	claim		none
 0x0045b82f	function	fn_0045b82f		?fn_0045b82f@fn_004587a5_Object@@QAEXPBD@Z	claim		none
@@ -3259,7 +3257,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00460e76	function	fn_00460e76		?fn_00460e76@fn_00460b03_class@@QAEXPAUfn_00460acb_node@@@Z	claim		none
 0x00460ea6	function	fn_00460ea6		?fn_00460ea6@fn_00460b3b_class@@QAEXPAUfn_00460acb_node@@@Z	claim		none
 0x00460ede	function	fn_00460ede		?insert@fn_00460b73_class@@QAEXPAVfn_0045e63a_record@@IABV2@@Z	claim		none
-0x00461164	function	std::operator<<		??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@Z	callers		sdk
+0x00461164	function	std::operator<<		??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@Z	claim		claim
 0x004612c8	function	tAccessPointer_004612c8::~tAccessPointer_004612c8	tAccessPointer_004612c8	??1tAccessPointer_004612c8@@QAE@XZ	claim		claim
 0x004612f3	function	CreateCallback		?CreateCallback@@YA?AV?$tMemberCallback@VtState_CampaignSelector@tState_Namespace_CampaignSelector@@ABVtServerInfo@tServerListAquisition@@@@PAVtState_CampaignSelector@tState_Namespace_CampaignSelector@@P823@AEXABVtServerInfo@tServerListAquisition@@@Z@Z	claim		claim
 0x00461312	function	tCallback<tServerListAquisition::tServerInfo_const&>::~tCallback<tServerListAquisition::tServerInfo_const&>	tCallback<tServerListAquisition::tServerInfo_const&>	??1?$tMemberCallback@VtState_CampaignSelector@tState_Namespace_CampaignSelector@@ABVtServerInfo@tServerListAquisition@@@@UAE@XZ	claim		rtti
@@ -3600,7 +3598,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046eb1e	function	fn_0046eb1e		?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z	claim		none
 0x0046eb57	function	fn_0046eb57		?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@PBGI@Z	claim		none
 0x0046eb99	function	fn_0046eb99		?_Grow@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAE_NI_N@Z	claim		none
-0x0046ec27	function	fn_0046ec27		?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z	callers		none
+0x0046ec27	function	fn_0046ec27		?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z	claim		none
 0x0046ed29	function	fn_0046ed29		?fn_0046ed29@@YAXXZ	claim		none
 0x0046ed35	function	fn_0046ed35		?fn_0046ed35@@YAXXZ	claim		none
 0x0046ed41	function	fn_0046ed41		?fn_0046ed41@@YAXXZ	claim		none
@@ -3609,7 +3607,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0046f160	function	fn_0046f160		?fn_0046f160@@YAXXZ	claim		none
 0x0046f197	function	fn_0046f197	tState_Namespace_Multiplayer::tState_Multiplayer	?vfunction4@tState_Multiplayer@tState_Namespace_Multiplayer@@UAE_NXZ	claim		none
 0x0046f24b	function	fn_0046f24b	tState_Namespace_Multiplayer::tState_Multiplayer	?fn_0046f24b@tState_Multiplayer@tState_Namespace_Multiplayer@@QAEHH@Z	claim		none
-0x0046f292	function	fn_0046f292	tState_Namespace_Multiplayer::tState_Multiplayer				vtable
+0x0046f292	function	fn_0046f292	tState_Namespace_Multiplayer::tState_Multiplayer	?vfunction3@tState_Multiplayer@tState_Namespace_Multiplayer@@UAEXXZ	claim		none
 0x00470b59	function	fn_00470b59	tState_Namespace_Multiplayer::tState_Multiplayer	?fn_00470b59@tState_Multiplayer@tState_Namespace_Multiplayer@@QAEXE@Z	claim		none
 0x00470c38	function	fn_00470c38	tState_Namespace_Multiplayer::tState_Multiplayer	?fn_00470c38@tState_Multiplayer@tState_Namespace_Multiplayer@@QAEXE@Z	claim		none
 0x00470d1b	function	fn_00470d1b		?fn_00470d1b@@YGIPAVtState_Multiplayer@tState_Namespace_Multiplayer@@I@Z	claim		none
@@ -3966,7 +3964,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004826c4	function	fn_004826c4	tState_Skirmish	?fn_004826c4@tState_Skirmish@@QAEXXZ	claim		none
 0x0048270f	function	fn_0048270f		?fn_0048270f@fn_0048270f_object@@QAEXE@Z	claim		none
 0x004827dc	function	fn_004827dc		?fn_004827dc@fn_0048270f_object@@QAEXE@Z	claim		none
-0x004828ad	function	fn_004828ad		?fn_004828ad@@YGXPAVtObject_0042496f@@@Z	claim		none
+0x004828ad	function	fn_004828ad	tState_Skirmish	?fn_004828ad@tState_Skirmish@@QAEXPAVtObject_0042496f@@@Z	claim		none
 0x00482963	function	fn_00482963	tState_Skirmish	?fn_00482963@tState_Skirmish@@QAEPAVc_00546027@@PAVtObject_0042496f@@@Z	claim		none
 0x00482a0e	function	fn_00482a0e					none
 0x00482a18	function	fn_00482a18					none
@@ -4049,7 +4047,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00484e77	function	fn_00484e77	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction3@tState_SupplyDock@tState_Namespace_SupplyDock@@UAEXXZ	claim		none
 0x004850c6	function	fn_004850c6	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction15@tState_SupplyDock@tState_Namespace_SupplyDock@@UAEXPAUc_0046aa10_message@@@Z	claim		none
 0x00485137	function	fn_00485137	tState_Namespace_SupplyDock::tState_SupplyDock	?fn_00485137@tState_SupplyDock@tState_Namespace_SupplyDock@@QAEXXZ	claim		none
-0x00485285	function	fn_00485285		?fn_00485285@tState_SupplyDock@tState_Namespace_SupplyDock@@QAEXXZ	callers		none
+0x00485285	function	fn_00485285	tState_Namespace_SupplyDock::tState_SupplyDock	?fn_00485285@tState_SupplyDock@tState_Namespace_SupplyDock@@QAEXXZ	claim		none
 0x004855da	function	fn_004855da	tState_Namespace_SupplyDock::tState_SupplyDock	?fn_004855da@tState_SupplyDock@tState_Namespace_SupplyDock@@QAEXJ@Z	claim		none
 0x00485658	function	fn_00485658	tState_Namespace_SupplyDock::tState_SupplyDock	?vfunction13@tState_SupplyDock@tState_Namespace_SupplyDock@@UAEPADXZ	claim		none
 0x0048565e	function	fn_0048565e	tState_Namespace_SupplyDock::tState_SupplyDock	?fn_0048565e@tState_SupplyDock@tState_Namespace_SupplyDock@@QAEXXZ	claim		none
@@ -4517,7 +4515,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049661a	function	fn_0049661a					none
 0x0049667d	thunk	fn_0049667d					none
 0x00496682	function	fn_00496682					none
-0x0049668c	function	fn_0049668c					none
+0x0049668c	function	tFederationRedicle::tFederationRedicle	tFederationRedicle	??0tFederationRedicle@@QAE@XZ	claim		claim
 0x004966e7	function	fn_004966e7		??0fn_004966e7_object@@QAE@XZ	claim		none
 0x0049670b	function	fn_0049670b		?fn_0049670b@fn_004966e7_object@@QAEXXZ	claim		none
 0x0049674e	function	fn_0049674e		??0fn_0049674e_object@@QAE@XZ	claim		none
@@ -4600,7 +4598,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0049d73c	thunk	fn_0049d73c					none
 0x0049d741	function	tMirakRedicle::tMirakRedicle_Constructor_or_Destructor	tMirakRedicle				rtti
 0x0049d76d	function	fn_0049d76d		?fn_0049d76d@@YAXXZ	claim		none
-0x0049d798	function	fn_0049d798	tMirakRedicle				vtable
+0x0049d798	function	fn_0049d798	tMirakRedicle	?fn_00498ebf@tMirakRedicle@@UAEXPAVtEntity@@PAVtView3D@@H@Z	claim		none
 0x0049e0a4	function	fn_0049e0a4		?fn_0049e0a4@@YAXPAUtPoint2@@MMM@Z	claim		none
 0x0049e131	thunk	fn_0049e131					none
 0x0049e136	function	tMirakOutlinedRedicle::tMirakOutlinedRedicle_Constructor_or_Destructor	tMirakOutlinedRedicle				rtti
@@ -4822,7 +4820,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004aba3c	function	fn_004aba3c		?fn_004aba3c@@YAXD@Z	claim		none
 0x004aba46	function	fn_004aba46		?fn_004aba46@@YAXXZ	claim		none
 0x004aba4f	function	fn_004aba4f	tState_Namespace_Tactical::tState_Tactical	?fn_004aba4f@tState_Tactical@tState_Namespace_Tactical@@QAEXXZ	claim		none
-0x004abadd	function	fn_004abadd	tState_Namespace_Tactical::tState_Tactical				vtable
+0x004abadd	function	fn_004abadd	tState_Namespace_Tactical::tState_Tactical	?vfunction3@tState_Tactical@tState_Namespace_Tactical@@UAEXXZ	claim		none
 0x004ad78d	function	fn_004ad78d		?fn_004ad78d@@YAXXZ	claim		none
 0x004ad814	function	fn_004ad814	tState_Namespace_Tactical::tState_Tactical	?fn_004ad814@tState_Tactical@tState_Namespace_Tactical@@QAEXH@Z	claim		none
 0x004ad878	function	fn_004ad878	tState_Namespace_Tactical::tState_Tactical	?fn_004ad878@tState_Tactical@tState_Namespace_Tactical@@QAEPAHXZ	claim		none
@@ -4998,11 +4996,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004b720d	function	fn_004b720d	tState_Namespace_Tactical::tState_Tactical	?fn_004b720d@tState_Tactical@tState_Namespace_Tactical@@QAEPAVtEntity@@XZ	claim		none
 0x004b723e	function	fn_004b723e	tState_Namespace_Tactical::tState_Tactical	?fn_004b723e@tState_Tactical@tState_Namespace_Tactical@@QAEXPAVfn_004b70ac_Surface@@@Z	claim		none
 0x004b7430	function	fn_004b7430		?fn_004b7430@tState_Tactical@tState_Namespace_Tactical@@QAEXPAVtGLSurface@@@Z	callers		none
-0x004b7509	function	fn_004b7509					none
+0x004b7509	function	fn_004b7509	tState_Namespace_Tactical::tState_Tactical	?fn_004b7509@tState_Tactical@tState_Namespace_Tactical@@QAEPAUfn_004b7509_Entry@@PAVtGLSurface@@PAVtEntity@@PAU3@UtPoint3@@1H@Z	claim		none
 0x004b7f9e	function	fn_004b7f9e		?fn_004b7f9e@fn_004b7f9e_Rect@@QAEXPBU1@@Z	claim		none
 0x004b7fce	function	fn_004b7fce		?fn_004b7fce@@YAXPAM0HM@Z	claim		none
 0x004b802d	function	fn_004b802d		?fn_004b802d@@YAXPAVtGLSurface@@PAVtEntity@@PBUtagRECT@@PBUtGLRgbQuad@@@Z	claim		none
-0x004b8115	function	fn_004b8115		?fn_004b8115@tState_Tactical@tState_Namespace_Tactical@@QAEXPAVtGLSurface@@H@Z	callers		none
+0x004b8115	function	fn_004b8115	tState_Namespace_Tactical::tState_Tactical	?fn_004b8115@tState_Tactical@tState_Namespace_Tactical@@QAEXPAVtGLSurface@@H@Z	claim		none
 0x004b85f1	function	fn_004b85f1		?fn_004b85f1@tState_Tactical@tState_Namespace_Tactical@@QAEXPAVtGLSurface@@@Z	callers		none
 0x004b900a	function	fn_004b900a		?fn_004b900a@@YAXPAVtGLSurface@@HPBUtagRECT@@@Z	claim		none
 0x004b915b	function	fn_004b915b		?fn_004b915b@@YAXPAVtGLSurface@@HPBUtagRECT@@H@Z	claim		none
@@ -6171,7 +6169,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d3dd3	function	fn_004d3dd3		?fn_004d3dd3@@YAXPAD@Z	claim		none
 0x004d3de4	function	fn_004d3de4		?fn_004d3de4@@YAPAXXZ	claim		none
 0x004d3dea	function	fn_004d3dea	tUIStage	?fn_004d3dea@tUIStage@@QAE_NXZ	claim		none
-0x004d3e1f	function	fn_004d3e1f	tUIStage				vtable
+0x004d3e1f	function	fn_004d3e1f	tUIStage	?vfunction30@tUIStage@@UAEXXZ	claim		none
 0x004d3e2f	function	fn_004d3e2f	tUIStage	?fn_004d3e2f@tUIStage@@QAEXXZ	claim		none
 0x004d3e75	function	fn_004d3e75	tUIStage	?fn_004d3e75@tUIStage@@QAEXXZ	claim		none
 0x004d3e88	function	fn_004d3e88		?fn_004d3e88@@YAXXZ	claim		none
@@ -6272,7 +6270,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004d6c5f	function	fn_004d6c5f	tShuttleButton	?vfunction48@tShuttleButton@@UAEXH@Z	claim		none
 0x004d6c76	function	tFlashShuttle::scalar_deleting_destructor	tFlashShuttle	??_GtFlashShuttle@@UAEPAXI@Z	claim		rtti
 0x004d6c92	function	tFlashShuttle::~tFlashShuttle	tFlashShuttle	??1tFlashShuttle@@UAE@XZ	claim		claim
-0x004d6cbb	function	fn_004d6cbb	tShuttleButton				vtable
+0x004d6cbb	function	fn_004d6cbb	tShuttleButton	?vfunction43@tShuttleButton@@UAEXUtPoint@@@Z	claim		none
 0x004d6da8	function	fn_004d6da8		?fn_004d6da8@@YAPAVtTransporterButton@@XZ	claim		none
 0x004d6dfd	function	tVarImageBtn::~tVarImageBtn	tVarImageBtn	??1tVarImageBtn@@UAE@XZ	claim		claim
 0x004d6e12	function	fn_004d6e12	tTransporterButton	?vfunction43@tTransporterButton@@UAEXUtPoint@@@Z	claim		none
@@ -6785,7 +6783,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e4459	function	fn_004e4459	tPhG2_Creator	?vfunction3@tPhG2_Creator@@UAEPADXZ	claim		none
 0x004e445f	function	fn_004e445f	tPhG2_Creator	?vfunction2@tPhG2_Creator@@UAEPAVtBaseWeapon@@HH@Z	claim		none
 0x004e44ec	function	fn_004e44ec		?fn_004e44ec@@YAHXZ	claim		none
-0x004e4552	function	tPhaserA::tPhaserA	tPhaserA	??0tPhaserA@@QAE@HPAUfn_004e1e99_arg@@@Z	callers		rtti
+0x004e4552	function	tPhaserA::tPhaserA	tPhaserA	??0tPhaserA@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
 0x004e4616	function	tPhaserA::mStreamOutSystemSpecificData	tPhaserA	?mStreamOutSystemSpecificData@tPhaserA@@UAEIAAVtSFCStream@@II@Z	claim		claim
 0x004e465b	function	fn_004e465b	tPhaserA	?vfunction148@tPhaserA@@UAEXXZ	claim		none
 0x004e4680	function	fn_004e4680	tPhaserA	?vfunction65@tPhaserA@@UAEXD@Z	claim		none
@@ -6893,7 +6891,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004e7869	function	fn_004e7869	tPlasmaLauncher	?vfunction143@tPlasmaLauncher@@UAEMDE@Z	claim		none
 0x004e7949	function	tPlasmaLauncher::tPlasmaLauncher	tPlasmaLauncher	??0tPlasmaLauncher@@QAE@HPAUfn_004e1e99_arg@@@Z	claim		claim
 0x004e7bb8	function	fn_004e7bb8	tPlasmaLauncher	?vfunction80@tPlasmaLauncher@@UAEXXZ	claim		none
-0x004e7be1	thunk	fn_004e7be1	tBaseWeapon				vtable
+0x004e7be1	thunk	fn_004e7be1	tPlasmaLauncher	?fn_004e7be1@tPlasmaLauncher@@QAEXXZ	claim		none
 0x004e7be6	function	fn_004e7be6	tPlasmaLauncher	?vfunction105@tPlasmaLauncher@@UAEXH@Z	claim		none
 0x004e7bf2	thunk	fn_004e7bf2	tPlasmaLauncher				vtable
 0x004e7bf7	function	fn_004e7bf7	tPlasmaLauncher	?vfunction74@tPlasmaLauncher@@UAEMMM@Z	claim		none
@@ -7226,7 +7224,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004fc649	function	fn_004fc649		?fn_004fc649@fn_004fc649_Object@@QAEXXZ	claim		none
 0x004fc73c	function	tFx_IonStorm::tFx_IonStorm	tFx_IonStorm	??0tFx_IonStorm@@QAE@XZ	claim		claim
 0x004fc7ff	function	fn_004fc7ff	tFx_IonStorm	?vfunction14@tFx_IonStorm@@UAEMXZ	claim		none
-0x004fc806	function	fn_004fc806	tFx_IonStorm				vtable
+0x004fc806	function	fn_004fc806	tFx_IonStorm	?vfunction2@tFx_IonStorm@@UAEXPAX@Z	claim		none
 0x004fcbc6	function	fn_004fcbc6		?fn_004fcbc6@@YAPAVfn_004fc73c_class@@XZ	claim		none
 0x004fcc33	function	tFx_Mauler::tFx_Mauler	tFx_Mauler	??0tFx_Mauler@@QAE@XZ	claim		claim
 0x004fcc90	function	fn_004fcc90	tFx_Mauler	?fn_004fcc90@tFx_Mauler@@QAEXPAVtView3D@@@Z	claim		none
@@ -7263,8 +7261,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004ffb42	function	fn_004ffb42	tFx_Organian	?vfunction2@tFx_Organian@@UAEXPAX@Z	claim		none
 0x004ffd9c	function	fn_004ffd9c		?fn_004ffd9c@@YAPAVtFx_Organian@@XZ	claim		none
 0x004ffe06	function	tFx_Phaser::tFx_Phaser	tFx_Phaser	??0tFx_Phaser@@QAE@PAVtBmpSurf@@@Z	claim		claim
-0x004ffe39	function	fn_004ffe39		?fn_004ffe39@@YGXPAX@Z	add		none
-0x00500306	function	fn_00500306		?fn_00500306@@YGXPAX@Z	claim		none
+0x004ffe39	function	fn_004ffe39	tFx_Phaser	?fn_004ffe39@tFx_Phaser@@QAEXPAVtView3D@@@Z	claim		none
+0x00500306	function	fn_00500306	tFx_Phaser	?fn_00500306@tFx_Phaser@@QAEXPAVtView3D@@@Z	claim		none
 0x00500312	function	fn_00500312	tFx_Phaser	?vfunction2@tFx_Phaser@@UAEXPAX@Z	claim		none
 0x0050037b	function	fn_0050037b		?fn_0050037b@@YAPAVtFx_Phaser@@PAVtBmpSurf@@@Z	claim		none
 0x00500448	function	fn_00500448					none
@@ -7408,9 +7406,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00509dff	function	fn_00509dff		?fn_00509dff@@YAXXZ	claim		none
 0x00509e09	function	fn_00509e09		?fn_00509e09@@YAXPAHUtPoint3@@@Z	claim		none
 0x00509ed1	function	fn_00509ed1		?fn_00509ed1@fn_0050a25d_objg00967c68@@QAEXPAVtView3D@@@Z	claim		none
-0x00509f99	function	fn_00509f99		?fn_00509f99@fn_0050a25d_objg00967c68@@QAEXH@Z	claim		none
+0x00509f99	function	fn_00509f99		?fn_00509f99@fn_0050a25d_objg00967c68@@QAEXPAVtView3D@@@Z	claim		none
 0x0050a233	function	fn_0050a233					none
-0x0050a23d	function	fn_0050a23d					none
+0x0050a23d	function	fn_0050a23d		??0fn_0050a25d_objg00967c68@@QAE@XZ	claim		none
 0x0050a247	function	fn_0050a247		?fn_0050a247@@YAXXZ	claim		none
 0x0050a25d	function	fn_0050a25d		?fn_0050a25d@@YAXPAH@Z	claim		none
 0x0050a297	function	fn_0050a297					none
@@ -8083,7 +8081,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00522da1	function	fn_00522da1		?fn_00522da1@@YIXPADHHH@Z	claim		none
 0x00522dc6	function	fn_00522dc6		?fn_00522dc6@@YIDPAVfn_0090bed4_Object@@HHHHM@Z	claim		none
 0x00522e1b	function	fn_00522e1b		?fn_00522e1b@tObject_00522e1b@@QAEHH@Z	claim		none
-0x00522e6d	function	fn_00522e6d		?fn_00522e6d@@YIXPAVfn_0090bed4_Object@@HDH@Z	claim		none
+0x00522e6d	function	fn_00522e6d		?fn_00522e6d@fn_0090bed4_Object@@QAEXHH@Z	claim		none
 0x00522e86	function	fn_00522e86		?fn_00522e86@@YIXPAD@Z	claim		none
 0x00522f1e	function	fn_00522f1e		?fn_00522f1e@fn_0090bed4_Object@@QAEXXZ	claim		none
 0x00522f7c	function	fn_00522f7c		?fn_00522f7c@fn_0090bed4_Object@@QAE_NHHH@Z	claim		none
@@ -8431,13 +8429,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052ce40	function	fn_0052ce40		?fn_0052ce40@tObject_0096ed60@@QAEHXZ	claim		none
 0x0052ce47	function	fn_0052ce47		?fn_0052ce47@fn_0052cd0f_owner@@QAE_NH@Z	claim		none
 0x0052ce67	function	fn_0052ce67		?fn_0052ce67@tObject_0096ed60@@QAEPAVtString@@PAV2@@Z	claim		none
-0x0052cf9c	function	fn_0052cf9c		?fn_0052cf9c@@YG?AVtString@@H@Z	claim		none
-0x0052d0f5	function	fn_0052d0f5		?fn_0052d0f5@@YG?AVtString@@H@Z	claim		none
-0x0052d1c2	function	fn_0052d1c2		?fn_0052d1c2@fn_0052d3a3_owner@@QAE?AVtString@@HH@Z	claim		none
-0x0052d203	function	fn_0052d203		?fn_0052d203@@YG?AVtString@@H@Z	claim		none
-0x0052d224	function	fn_0052d224		?fn_0052d224@@YG?AVtString@@H@Z	claim		none
-0x0052d3a3	function	fn_0052d3a3		?fn_0052d3a3@fn_0052d3a3_owner@@QAE?AVtString@@PADJ@Z	claim		none
-0x0052d40e	function	fn_0052d40e					none
+0x0052cf9c	function	fn_0052cf9c		?fn_0052cf9c@tObject_0096ed60@@QAE?AVtString@@H@Z	claim		none
+0x0052d0f5	function	fn_0052d0f5		?fn_0052d0f5@tObject_0096ed60@@QAE?AVtString@@H@Z	claim		none
+0x0052d1c2	function	fn_0052d1c2		?fn_0052d1c2@tObject_0096ed60@@QAE?AVtString@@HH@Z	claim		none
+0x0052d203	function	fn_0052d203		?fn_0052d203@tObject_0096ed60@@QAE?AVtString@@H@Z	claim		none
+0x0052d224	function	fn_0052d224		?fn_0052d224@tObject_0096ed60@@QAE?AVtString@@H@Z	claim		none
+0x0052d3a3	function	fn_0052d3a3		?fn_0052d3a3@tObject_0096ed60@@QAE?AVtString@@PADJ@Z	claim		none
+0x0052d40e	function	fn_0052d40e		?fn_0052d40e@tObject_0096ed60@@QAE?AVtString@@ABV2@@Z	claim		none
 0x0052da17	function	fn_0052da17		?fn_0052da17@fn_0052da17_owner@@QAEHXZ	claim		none
 0x0052da1d	function	fn_0052da1d		?fn_0052da1d@fn_0052da1d_owner@@QAEPBDXZ	claim		none
 0x0052da2a	function	fn_0052da2a		?fn_0052da2a@fn_0052da2a_owner@@QAEX_N@Z	claim		none
@@ -8483,7 +8481,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0052ea12	function	fn_0052ea12		?fn_0052ea12@@YGXPAUfn_0052ea12_arg@@@Z	claim		none
 0x0052ec40	function	fn_0052ec40		?fn_0052ec40@@YGXPAVC_0052ccf9@@@Z	claim		none
 0x0052ecdf	function	fn_0052ecdf		?fn_0052ecdf@fn_0052e3a5_owner@@QAEXXZ	claim		none
-0x0052ecf4	function	fn_0052ecf4		?fn_0052ecf4@@YAXXZ	callers		none
+0x0052ecf4	function	fn_0052ecf4		?fn_0052ecf4@@YGXPAUtShipSystemsInfo@@@Z	claim		none
 0x005306c2	function	fn_005306c2		??0C_005306c2@@QAE@XZ	claim		none
 0x00530736	function	fn_00530736		?fn_00530736@@YAMPBUtPoint3@@@Z	claim		none
 0x005307a0	function	fn_005307a0		?fn_005307a0@@YAMABUtPoint3@@M0M@Z	claim		none
@@ -10299,7 +10297,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055d00d	function	fn_0055d00d		?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@ABV12@II@Z	claim		none
 0x0055d0ee	function	fn_0055d0ee		?erase@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@II@Z	claim		none
 0x0055d15f	function	fn_0055d15f		_wmemmove	claim		none
-0x0055d1a4	function	fn_0055d1a4		?fn_0055d1a4@fn_0055d1a4_string@@QAEXXZ	claim		none
+0x0055d1a4	function	fn_0055d1a4		?_Freeze@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ	claim		none
 0x0055d1cb	function	fn_0055d1cb		?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	claim		none
 0x0055d253	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::StreamOut	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	?StreamOut@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0055d270	function	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse::StreamIn	nStoredProcedureArguments::tGetChatChannelsRequest::tResponse	?StreamIn@tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
@@ -11431,14 +11429,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005867c5	function	tMissionMatcherWatchdog::scalar_deleting_destructor	tMissionMatcherWatchdog	??_GtMissionMatcherWatchdog@@UAEPAXI@Z	claim		rtti
 0x005867e1	function	tMissionMatcherWatchdog::~tMissionMatcherWatchdog	tMissionMatcherWatchdog	??1tMissionMatcherWatchdog@@UAE@XZ	claim		claim
 0x005867ec	function	fn_005867ec	tMissionMatcherWatchdog	?fn_005867ec@tMissionMatcherWatchdog@@QAEPAXXZ	claim		none
-0x00586842	function	fn_00586842		??0tMemberCallback_fn_00586842@@QAE@PAX@Z	callers		none
+0x00586842	function	nAsyncShipProcedures::tAssignShip::tAssignShip	nAsyncShipProcedures::tAssignShip	??0tAssignShip@nAsyncShipProcedures@@QAE@PAX@Z	claim		claim
 0x00586953	function	nAsyncShipProcedures::tAssignShip::scalar_deleting_destructor	nAsyncShipProcedures::tAssignShip				fid
 0x0058696f	function	nAsyncShipProcedures::tAssignShip::~tAssignShip	nAsyncShipProcedures::tAssignShip	??1tAssignShip@nAsyncShipProcedures@@UAE@XZ	claim		claim
 0x005869aa	function	fn_005869aa	nAsyncShipProcedures::tAssignShip	?fn_005869aa@tAssignShip@nAsyncShipProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00586ab4	function	fn_00586ab4	nAsyncShipProcedures::tAssignShip	?fn_00586ab4@tAssignShip@nAsyncShipProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x00586b66	function	fn_00586b66					none
-0x00586d0d	function	fn_00586d0d					none
-0x00586eae	function	fn_00586eae					none
+0x00586b66	function	fn_00586b66		?fn_00586b66@tAssignShip@nAsyncShipProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
+0x00586d0d	function	fn_00586d0d		?fn_00586d0d@tAssignShip@nAsyncShipProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
+0x00586eae	function	fn_00586eae		?fn_00586eae@tAssignShip@nAsyncShipProcedures@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
 0x00587100	function	fn_00587100	nAsyncShipProcedures::tAssignShip	?fn_00587100@tAssignShip@nAsyncShipProcedures@@QAEXXZ	claim		none
 0x005872f4	function	fn_005872f4		?fn_005872f4@@YAXXZ	claim		none
 0x00587300	function	fn_00587300		?fn_00587300@@YAXXZ	claim		none
@@ -11595,7 +11593,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0058df9d	function	fn_0058df9d		?dc_CreateGetSupplyDockInfoProcedure@fn_0058dda5_owner@@QAEXPAPAVtGetSupplyDockInfo@nAsyncShipProcedures@@@Z	claim		none
 0x0058e001	function	fn_0058e001		?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtRepairShips@nAsyncShipProcedures@@@Z	claim		none
 0x0058e068	function	fn_0058e068		?fn_0058e068@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_tUpdateStores@@@Z	claim		none
-0x0058e0cf	function	fn_0058e0cf		?fn_0058e0cf@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_fn_00586842@@@Z	claim		none
+0x0058e0cf	function	fn_0058e0cf		?fn_0058e0cf@fn_0058e001_owner@@QAEXPAPAVtAssignShip@nAsyncShipProcedures@@@Z	claim		none
 0x0058e136	function	fn_0058e136		?fn_0058e136@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_tScrapShips@@@Z	claim		none
 0x0058e19a	function	fn_0058e19a		?fn_0058e19a@fn_0058d7fa_owner@@QAE_NJAAVtShip@@VtCreateShipParams@tMetaSpecLoader@@@Z	claim		none
 0x0058e2b1	function	fn_0058e2b1		?fn_0058e2b1@fn_0058eab0_owner@@QAEXAAV?$vector@VtShip@@V?$allocator@VtShip@@@std@@@std@@AAV?$map@VtID@nDatabase@@NU?$less@VtID@nDatabase@@@std@@V?$allocator@N@4@@3@@Z	claim		none
@@ -11851,7 +11849,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00599a04	function	fn_00599a04		?fn_00599a04@fn_00599c87_tree@@QAEAAVfn_0059918c_entry@@ABV?$tSmartPtr@VtAddress@nSwitch@@@@@Z	claim		none
 0x00599aa1	function	fn_00599aa1		??1fn_00599aa1_entry@@QAE@XZ	claim		none
 0x00599add	function	fn_00599add		?fn_00599add@fn_00599c87_tree@@QAEXXZ	claim		none
-0x00599af1	function	fn_00599af1		?fn_00599af1@tObject_004cf9b3@@QAEXPAVtListIterator_004cf9b3@@ABQAD@Z	claim		none
+0x00599af1	function	fn_00599af1		?fn_00599af1@tObject_004cf9b3@@QAE?AVtListIterator_004cf9b3@@ABQAD@Z	claim		none
 0x00599b2b	function	fn_00599b2b		?fn_00599b2b@iterator@fn_00599c87_tree@@QAEXXZ	claim		none
 0x00599b5d	function	fn_00599b5d		??0fn_0059918c_entry@@QAE@ABV0@@Z	claim		none
 0x00599bec	function	fn_00599bec		?fn_00599bec@fn_00599c87_tree@@QAE?AU?$pair@Viterator@fn_00599c87_tree@@_N@std@@ABK@Z	claim		none
@@ -12533,8 +12531,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b5a9e	function	fn_005b5a9e		?fn_005b5a9e@fn_005b56d5_owner@@QAE_NPAXPAVtGFSection@@0@Z	claim		none
 0x005b5ae0	function	fn_005b5ae0					none
 0x005b6050	function	tGFItem::GetName	tGFItem	?GetName@tGFItem@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		claim
-0x005b6086	function	fn_005b6086		?read@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@PADH@Z	callers		none
-0x005b613a	function	fn_005b613a					none
+0x005b6086	function	fn_005b6086		?read@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@PADH@Z	claim		none
+0x005b613a	function	fn_005b613a		?peek@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ	claim		none
 0x005b61ed	function	fn_005b61ed		?seekg@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@V?$fpos@H@2@@Z	claim		none
 0x005b6229	function	fn_005b6229		?tellg@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE?AV?$fpos@H@2@XZ	claim		none
 0x005b627d	function	tDistanceToEmpireBase::tDistanceToEmpireBase	tDistanceToEmpireBase	??0tDistanceToEmpireBase@@QAE@XZ	claim		claim
@@ -12627,11 +12625,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005b9428	function	fn_005b9428	tMapCtlrS	?fn_005b9428@tMapCtlrS@@QAE?AVtHexPoint@@AAV?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@ABV2@PAI@Z	claim		none
 0x005b9549	function	fn_005b9549	tMapCtlrS	?fn_005b9549@tMapCtlrS@@QAEXVtMetaMapHex@@@Z	claim		none
 0x005b9610	function	fn_005b9610	tMapCtlrS	?fn_005b9610@tMapCtlrS@@QAEXXZ	claim		none
-0x005b9727	function	fn_005b9727		?fn_005b9727@tMapCtlrS@@QAE?AUfn_005aae14_vector@@XZ	callers		none
+0x005b9727	function	fn_005b9727	tMapCtlrS	?fn_005b9727@tMapCtlrS@@QAE?AUfn_005aae14_vector@@XZ	claim		none
 0x005b9779	function	fn_005b9779	tMapCtlrS	?fn_005b9779@tMapCtlrS@@QAE?AVfn_0054dc44_list@@VtHexPoint@@@Z	claim		none
 0x005b9980	function	fn_005b9980	tMapCtlrS	?fn_005b9980@tMapCtlrS@@QAEXK@Z	claim		none
 0x005b99ca	function	fn_005b99ca	tMapCtlrS	?fn_005b99ca@tMapCtlrS@@QAEXAAVtPoliticalTensionVector@tPoliticalTensionMatrix@@@Z	claim		none
-0x005b9c7a	function	fn_005b9c7a		?fn_005b9c7a@tMapCtlrS@@QAEXXZ	callers		none
+0x005b9c7a	function	fn_005b9c7a	tMapCtlrS	?fn_005b9c7a@tMapCtlrS@@QAEXXZ	claim		none
 0x005b9ec0	function	fn_005b9ec0	tMapCtlrS	?fn_005b9ec0@tMapCtlrS@@QAE?AVtPoliticalTensionMatrix@@XZ	claim		none
 0x005b9f12	function	fn_005b9f12	tMapCtlrS	?fn_005b9f12@tMapCtlrS@@QAEXK@Z	claim		none
 0x005b9f5c	function	fn_005b9f5c	tMapCtlrS	?fn_005b9f5c@tMapCtlrS@@QAE?AV?$tAccessPointer@V?$vector@HV?$allocator@H@std@@@std@@V?$tSingleAccessWrapper@V?$vector@HV?$allocator@H@std@@@std@@@@@@XZ	claim		none
@@ -13635,7 +13633,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005da143	function	fn_005da143		?fn_005da143@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z	claim		none
 0x005da180	function	fn_005da180		?fn_005da180@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE_NI_N@Z	claim		none
 0x005da20a	function	fn_005da20a		?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z	claim		none
-0x005da242	function	fn_005da242		?fn_005da242@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	callers		none
+0x005da242	function	fn_005da242		?fn_005da242@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	claim		none
 0x005da317	function	tPatch::tPatch	tPatch	??0tPatch@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		claim
 0x005da3d9	function	fn_005da3d9		??1fn_005da4a8_Object@@QAE@XZ	claim		none
 0x005da44a	function	fn_005da44a		?fn_005da44a@fn_005da4a8_Object@@QAEXXZ	claim		none
@@ -14547,7 +14545,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f43fa	function	fn_005f43fa		?fn_005f43fa@@YAXXZ	claim		none
 0x005f4406	function	fn_005f4406		?fn_005f4406@@YAXXZ	claim		none
 0x005f4429	function	fn_005f4429		??0tMetaClientShipPanelCreator@@QAE@XZ	callers		none
-0x005f4444	function	tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator	tMetaClientShipPanelCreator				rtti
 0x005f4496	function	tMetaClientShipPanelCreator::scalar_deleting_destructor	tMetaClientShipPanelCreator	??_GtMetaClientShipPanelCreator@@UAEPAXI@Z	claim		rtti
 0x005f44b2	function	tMetaClientShipPanelCreator::~tMetaClientShipPanelCreator	tMetaClientShipPanelCreator	??1tMetaClientShipPanelCreator@@UAE@XZ	claim		claim
 0x005f44bd	function	fn_005f44bd	tMetaClientShipPanelCreator	?vfunction3@tMetaClientShipPanelCreator@@UAEXXZ	claim		none
@@ -14575,9 +14572,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f49f5	function	fn_005f49f5					none
 0x005f4a1c	thunk	fn_005f4a1c					none
 0x005f4a21	function	fn_005f4a21					none
-0x005f4e14	function	tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel				rtti
+0x005f4e14	function	tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel	??0tMetaClientSupplyDockPanel@@QAE@XZ	claim		claim
 0x005f4ff2	function	tMetaClientSupplyDockPanel::scalar_deleting_destructor	tMetaClientSupplyDockPanel	??_GtMetaClientSupplyDockPanel@@UAEPAXI@Z	claim		rtti
-0x005f500e	function	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel	??1tMetaClientSupplyDockPanel@@UAE@XZ	claim		rtti
+0x005f500e	function	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel	??1tMetaClientSupplyDockPanel@@UAE@XZ	claim		claim
 0x005f5155	function	tMetaClientSupplyDockPanel::fn_slot3	tMetaClientSupplyDockPanel	?fn_slot3@tMetaClientSupplyDockPanel@@UAE_NXZ	claim		claim
 0x005f5222	function	tMetaClientSupplyDockPanel::fn_slot4	tMetaClientSupplyDockPanel	?fn_slot4@tMetaClientSupplyDockPanel@@UAEXXZ	claim		claim
 0x005f52fb	function	fn_005f52fb		?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ	claim		none
@@ -15487,7 +15484,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006115a0	thunk	fn_006115a0					none
 0x006115b0	function	fn_006115b0					none
 0x00611670	function	fn_00611670		?fn_00611670@fn_0060f950_Object@@QAEHPAU_GUID@@PAVfn_0060f640_str@@@Z	claim		none
-0x00611770	function	fn_00611770					none
+0x00611770	function	fn_00611770		?fn_00611770@fn_0060f950_Object@@QAEHXZ	claim		none
 0x00611880	function	fn_00611880		?fn_00611880@fn_00611880_owner@@QAEJXZ	claim		none
 0x006118a0	function	fn_006118a0		?fn_006118a0@fn_0060f950_Object@@QAEHH@Z	claim		none
 0x00611980	function	fn_00611980	tActionBase	?vfunction2@tActionBase@@UAEHPAXJ@Z	claim		none
@@ -15495,7 +15492,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00611ea0	function	fn_00611ea0					none
 0x00611eb0	function	fn_00611eb0		?fn_00611eb0@fn_0060f950_Object@@QAEJXZ	claim		none
 0x00611f90	function	fn_00611f90		?fn_00611f90@fn_0060f950_Object@@QAEJPAVfn_0060f640_str@@0H@Z	claim		none
-0x0061236d	function	fn_0061236d					none
 0x006123a0	function	tGLDC::mDrawText	tGLDC	?mDrawText@tGLDC@@UAEHPBGAAUtGLRectI@@KH@Z	claim		claim
 0x006123b0	function	fn_006123b0		?fn_006123b0@@YAXPBD@Z	claim		none
 0x00612420	function	fn_00612420		?fn_00612420@fn_00612420_owner@@QAEXPAK0@Z	claim		none
@@ -15560,7 +15556,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006143c0	function	fn_006143c0		?fn_006143c0@fn_00614330_Owner@@QAEXHHH@Z	claim		none
 0x00614460	function	fn_00614460		??0fn_00614460_Error@@QAE@JPBDABVfn_00619a20_Context@@@Z	claim		none
 0x00614510	function	fn_00614510		?fn_00614510@fn_00614510_owner@@QAEXD@Z	claim		none
-0x00614520	function	fn_00614520		?fn_00614520@fn_00616000_DirectPlayHolder@@QAEJPBU_GUID@@PAPAV?$map@JJU?$less@J@std@@V?$allocator@J@2@@std@@@Z	claim		none
+0x00614520	function	fn_00614520		?fn_00614520@fn_00616000_DirectPlayHolder@@QAEJPBU_GUID@@PAPAV?$map@JJU?$less@J@std@@V?$allocator@J@2@@std@@H@Z	claim		none
 0x00614630	function	fn_00614630		?fn_00614630@fn_0060f950_Object@@QAEJH@Z	claim		none
 0x00614990	function	fn_00614990		?fn_00614990@fn_00616000_DirectPlayHolder@@QAEXXZ	claim		none
 0x006149b0	function	fn_006149b0					none
@@ -15605,7 +15601,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00617210	function	fn_00617210		?fn_00617210@fn_006172c0_owner@@QAEXPAV?$map@JPAVfn_006141b0_class@@U?$less@J@std@@V?$allocator@PAVfn_006141b0_class@@@3@@std@@@Z	claim		none
 0x006172c0	function	fn_006172c0		?fn_006172c0@fn_006172c0_owner@@QAEXPAV?$map@JJU?$less@J@std@@V?$allocator@J@2@@std@@@Z	claim		none
 0x006173a0	function	fn_006173a0		?fn_006173a0@@YA?AVfn_0060f640_str@@J@Z	claim		none
-0x00617960	function	fn_00617960		?fn_00617960@fn_00617cd0_owner@@QAEJJ@Z	claim		none
+0x00617960	function	fn_00617960		?fn_00617960@fn_0060f950_Object@@QAEJJ@Z	claim		none
 0x00617bc0	function	fn_00617bc0		?fn_00617bc0@fn_00617cd0_owner@@QAEXPBUfn_00617cd0_Record@@PAPAVtNetSessionBase@@@Z	claim		none
 0x00617cd0	function	fn_00617cd0		?fn_00617cd0@fn_00617cd0_owner@@QAEJPAUfn_00617cd0_Record@@PBDH@Z	claim		none
 0x00617d50	function	fn_00617d50		?fn_00617d50@fn_00617cd0_owner@@QAEXPAJPAHPBX@Z	claim		none
@@ -15617,7 +15613,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00618290	function	fn_00618290		?fn_00618290@fn_0060f950_Object@@QAEXXZ	claim		none
 0x006182b0	function	fn_006182b0		?fn_006182b0@fn_006182b0_owner@@QAEXXZ	claim		none
 0x00618320	function	fn_00618320		?fn_00618320@fn_006182b0_owner@@QAEXXZ	claim		none
-0x006183a0	function	fn_006183a0		?fn_006183a0@@YGIPBD0@Z	claim		none
+0x006183a0	function	fn_006183a0		?fn_006183a0@fn_0060f950_Object@@QAEHPBD0@Z	claim		none
 0x00618420	function	fn_00618420		?fn_00618420@fn_0060f950_Object@@QAE_NPAK@Z	claim		none
 0x00618480	function	fn_00618480		?fn_00618480@fn_00617da0_owner@@QBEJJ@Z	claim		none
 0x006184f0	function	fn_006184f0		?fn_006184f0@fn_00617e60_owner@@QAEXPAUfn_00617e60_Block@@@Z	claim		none
@@ -17126,7 +17122,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0066ebd0	function	tAsynchSoundQueue::tAsynchSoundQueue	tAsynchSoundQueue	??0tAsynchSoundQueue@@QAE@XZ	claim		claim
 0x0066ec50	function	tAsynchSoundQueue::mReadNext	tAsynchSoundQueue	?mReadNext@tAsynchSoundQueue@@QAEEXZ	claim		claim
 0x0066ee80	function	tAsynchSoundQueue::mReadNextInterrupt	tAsynchSoundQueue	?mReadNextInterrupt@tAsynchSoundQueue@@QAEXXZ	claim		claim
-0x0066f040	function	AsynchSoundIOMain		?AsynchSoundIOMain@@YAKPAX@Z	claim		mangled
+0x0066f040	function	AsynchSoundIOMain		?AsynchSoundIOMain@@YAKPAX@Z	claim		claim
 0x0066f110	function	tAsynchSoundQueue::~tAsynchSoundQueue	tAsynchSoundQueue	??1tAsynchSoundQueue@@QAE@XZ	claim		claim
 0x0066f170	function	tSoundFileIO::`scalar_deleting_destructor'	tSoundFileIO	??_GtSoundFileIO@@UAEPAXI@Z	claim		mangled
 0x0066f190	function	tSoundFileIO::~tSoundFileIO	tSoundFileIO	??1tSoundFileIO@@UAE@XZ	claim		claim
@@ -17190,7 +17186,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00671ee0	function	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Insert	std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>				mangled
 0x00672130	function	fn_00672130		?fn_00672130@fn_00672130_set@@QAEXXZ	claim		none
 0x006721f0	function	fn_006721f0		?fn_006721f0@fn_006721f0_tree@@QAEXXZ	claim		none
-0x006722c0	function	fn_006722c0					none
+0x006722c0	function	fn_006722c0		?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@PAVtConnector@@@std@@U_Kfn@?$map@VtString@@PAVtConnector@@Vless_ss@@V?$allocator@PAVtConnector@@@std@@@3@Vless_ss@@V?$allocator@PAVtConnector@@@3@@std@@_N@2@ABU?$pair@$$CBVtString@@PAVtConnector@@@2@@Z	callers		none
 0x006724f0	function	std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>	std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>	??0?$pair@Viterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@std@@_N@std@@QAE@ABViterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@1@AB_N@Z	mangled		mangled
 0x00672510	function	fn_00672510		?fn_00672510@@YAPAPADPAPAD@Z	claim		none
 0x00672530	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Insert	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>				mangled
@@ -17492,7 +17488,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0067e940	function	fn_0067e940		?fn_0067e940@@YAPAVtVisGroup@@PAVtVisObject@@PAH@Z	claim		none
 0x0067e9b0	function	fn_0067e9b0	tRadioGroup	?fn_0067e9b0@tRadioGroup@@QAEXH@Z	claim		none
 0x0067ea20	function	fn_0067ea20		?fn_0067ea20@@YAPAVtVisObject@@H@Z	claim		none
-0x0067eaa0	function	fn_0067eaa0		?fn_0067eaa0@fn_0067eaa0_map@@QAEXABU?$less@VtString@@@std@@ABV?$allocator@H@3@@Z	claim		none
+0x0067eaa0	function	fn_0067eaa0		?fn_0067eaa0@fn_0067eaa0_map@@QAEPAU1@ABU?$less@VtString@@@std@@ABV?$allocator@H@3@@Z	claim		none
 0x0067eb10	function	tListMemberWithHandle::vfunc_10	tListMemberWithHandle	?vfunc_10@tListMemberWithHandle@@UAEJXZ	claim		claim
 0x0067eb20	function	tBufferStream::fn_slot2	tBufferStream	?fn_slot2@tBufferStream@@UAEAAVtStream@@PAXJ@Z	claim		claim
 0x0067eb50	function	tBufferStream::fn_slot3	tBufferStream	?fn_slot3@tBufferStream@@UAEAAVtStream@@PAXJ@Z	claim		claim
@@ -17557,7 +17553,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00683ef0	function	fn_00683ef0		?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@P6APAVtVisObject@@XZ@std@@U_Kfn@?$map@VtString@@P6APAVtVisObject@@XZVless_ss@@V?$allocator@P6APAVtVisObject@@XZ@std@@@3@Vless_ss@@V?$allocator@P6APAVtVisObject@@XZ@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@P6APAVtVisObject@@XZ@std@@U_Kfn@?$map@VtString@@P6APAVtVisObject@@XZVless_ss@@V?$allocator@P6APAVtVisObject@@XZ@std@@@3@Vless_ss@@V?$allocator@P6APAVtVisObject@@XZ@3@@std@@_N@2@ABU?$pair@$$CBVtString@@P6APAVtVisObject@@XZ@2@@Z	claim		none
 0x00684120	function	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::erase	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>	?erase@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@QAE?AViterator@12@V312@@Z	mangled		mangled
 0x00684500	function	fn_00684500		?fn_00684500@fn_00684500_Tree@@QAEXPAUfn_00684500_Node@@@Z	claim		none
-0x00684540	function	fn_00684540					none
+0x00684540	function	fn_00684540		?_Insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@P6APAVtVisObject@@XZ@std@@U_Kfn@?$map@VtString@@P6APAVtVisObject@@XZVless_ss@@V?$allocator@P6APAVtVisObject@@XZ@std@@@3@Vless_ss@@V?$allocator@P6APAVtVisObject@@XZ@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBVtString@@P6APAVtVisObject@@XZ@2@@Z	callers		none
 0x00684790	function	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>::_Lbound	std::_Tree<tString,std::pair<tString_const_,int>,std::map<tString,int,less_ss,std::allocator<int>_>::_Kfn,less_ss,std::allocator<int>_>	?_Lbound@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@IBEPAU_Node@12@ABVtString@@@Z	mangled		mangled
 0x006847e0	function	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::iterator::_Dec	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::iterator	?_Dec@iterator@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@QAEXXZ	mangled		mangled
 0x00684840	function	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::iterator::_Inc	std::_Tree<twQueueName,std::pair<twQueueName_const_,twIORequestQueue*>,std::map<twQueueName,twIORequestQueue*,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::_Kfn,std::less<twQueueName>,std::allocator<twIORequestQueue*>_>::iterator	?_Inc@iterator@?$_Tree@VtwQueueName@@U?$pair@$$CBVtwQueueName@@PAVtwIORequestQueue@@@std@@U_Kfn@?$map@VtwQueueName@@PAVtwIORequestQueue@@U?$less@VtwQueueName@@@std@@V?$allocator@PAVtwIORequestQueue@@@4@@3@U?$less@VtwQueueName@@@3@V?$allocator@PAVtwIORequestQueue@@@3@@std@@QAEXXZ	mangled		mangled
@@ -17763,7 +17759,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0068b920	function	fn_0068b920	tBrowser	?vfunction42@tBrowser@@UAEXVtPath@@@Z	claim		none
 0x0068b9c0	function	fn_0068b9c0	tBrowser	?fn_0068b9c0@tBrowser@@QAEXAAVtString@@@Z	claim		none
 0x0068ba20	function	fn_0068ba20		?fn_0068ba20@@YA_NK@Z	claim		none
-0x0068baa0	function	fn_0068baa0		?fn_0068baa0@@YAFPAVtUniFont@@@Z	claim		none
+0x0068baa0	function	fn_0068baa0		?fn_0068baa0@@YAKPAVtUniFont@@@Z	claim		none
 0x0068bac0	function	fn_0068bac0	tRulerBreak	?fn_0068bac0@tRulerBreak@@QAEXPAVtSurface@@PAUtPoint@@PBUtRect@@_N@Z	claim		none
 0x0068bb00	function	fn_0068bb00		?fn_0068bb00@fn_0068bb00_Value@@QAEXH@Z	claim		none
 0x0068bb10	function	fn_0068bb10	tTextLine	?vfunction8@tTextLine@@UAEXH@Z	claim		none
@@ -18219,7 +18215,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a0110	function	tGLDC::mGetSurface	tGLDC	?mGetSurface@tGLDC@@UAEPAVtGLSurface@@XZ	claim		claim
 0x006a0120	function	tGLDC::mGetSurfaceWidth	tGLDC				sdk
 0x006a0150	function	tGLDC::mGetSurfaceHeight	tGLDC				sdk
-0x006a0180	function	tGLDC::mSetClipRect	tGLDC				sdk
+0x006a0180	function	tGLDC::mSetClipRect	tGLDC	?mSetClipRect@tGLDC@@UAEXABUtGLRectI@@@Z	callers		sdk
 0x006a0220	function	tGLDC::mGetClipRect	tGLDC	?mGetClipRect@tGLDC@@UAEABUtGLRectI@@XZ	claim		claim
 0x006a0230	function	tGLDC::mFont	tGLDC	?mFont@tGLDC@@UAEAAVtUniFont@@XZ	claim		claim
 0x006a0240	function	tGLDC::mSetFgColor	tGLDC	?mSetFgColor@tGLDC@@UAE?AUtGLRgbQuad@@ABU2@@Z	callers		sdk
@@ -18381,7 +18377,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006a87a0	function	tD3DViewMgr::mDoneTextures	tD3DViewMgr	?mDoneTextures@tD3DViewMgr@@IAEXXZ	claim		claim
 0x006a8860	function	tD3DViewMgr::mSetCurrentTexture	tD3DViewMgr	?mSetCurrentTexture@tD3DViewMgr@@IAEEHH@Z	claim		claim
 0x006a8930	function	tD3DViewMgr::mCreateTexture	tD3DViewMgr	?fn_006a8930@tD3DViewMgr@@QAEPAVtTexFace@@HPAUtTexFormat@@HHPAE@Z	claim		sdk
-0x006a8e50	function	tD3DViewMgr::mLoadTexture	tD3DViewMgr				sdk
+0x006a8e50	function	tD3DViewMgr::mLoadTexture	tD3DViewMgr	?mLoadTexture@tD3DViewMgr@@UAEEHAAVtGLSurface@@EK@Z	claim		claim
 0x006a93a0	function	tD3DViewMgr::mRestoreTextures	tD3DViewMgr	?mRestoreTextures@tD3DViewMgr@@IAEEXZ	claim		claim
 0x006a9410	function	tD3DTexInfo::~tD3DTexInfo	tD3DTexInfo	??1tD3DTexInfo@@QAE@XZ	claim		claim
 0x006a94a0	function	D3DUtil_InitSurfaceDesc		?D3DUtil_InitSurfaceDesc@@YAXAAU_DDSURFACEDESC2@@KK@Z	claim		claim
@@ -18449,13 +18445,13 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006abeb0	function	tView3DExt::mGetPolyNormalZ	tView3DExt	?mGetPolyNormalZ@tView3DExt@@IAEMXZ	claim		claim
 0x006abf80	function	tView3DExt::mSubmitVertices	tView3DExt	?mSubmitVertices@tView3DExt@@UAEXHPBUtPoint3@@@Z	claim		claim
 0x006abfb0	function	fn_006abfb0	tView3DExt	?vfunction80@tView3DExt@@UAEXPAX@Z	claim		none
-0x006abfc0	function	tView3DExt::mDrawPolygonListSelectTexture	tView3DExt				sdk
+0x006abfc0	function	tView3DExt::mDrawPolygonListSelectTexture	tView3DExt	?mDrawPolygonListSelectTexture@tView3DExt@@UAEEW4eTextureSelect@1@HPAPAUtPolyFaceEx@@E@Z	claim		claim
 0x006ac5a0	function	fn_006ac5a0	tView3DExt	?vfunction81@tView3DExt@@UAEEHPAPAX_N@Z	claim		none
 0x006ac780	function	tView3DExt::tPrimitive::mInit	tView3DExt::tPrimitive	?mInit@tPrimitive@tView3DExt@@QAEXXZ	claim		claim
 0x006ac7c0	function	tView3DExt::mBeginPrimitive	tView3DExt	?mBeginPrimitive@tView3DExt@@UAEEW4ePrimitiveType@@@Z	claim		claim
 0x006ac810	function	tView3DExt::mEndPrimitive	tView3DExt	?mEndPrimitive@tView3DExt@@UAEEXZ	claim		claim
 0x006ac830	function	tView3DExt::mFlushPolygon	tView3DExt	?mFlushPolygon@tView3DExt@@IAEXKHH@Z	claim		claim
-0x006ac900	function	tView3DExt::mFlushPrimitiveVtxs	tView3DExt	?fn_006ac900@tView3DExt@@QAEXH@Z	add		sdk
+0x006ac900	function	tView3DExt::mFlushPrimitiveVtxs	tView3DExt	?mFlushPrimitiveVtxs@tView3DExt@@IAEEE@Z	claim		claim
 0x006ad130	function	tView3DExt::mVtxCoord	tView3DExt	?mVtxCoord@tView3DExt@@UAEXABUtPoint3@@@Z	claim		claim
 0x006ad230	function	tView3DExt::mVtxCoord	tView3DExt	?mVtxCoord@tView3DExt@@UAEXMMM@Z	claim		claim
 0x006ad260	function	tView3DExt::mVtxNormal	tView3DExt	?mVtxNormal@tView3DExt@@UAEXABUtPoint3@@@Z	claim		claim
@@ -19383,7 +19379,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e28c0	function	WONAPI::TimerThread::scalar_deleting_destructor	WONAPI::TimerThread				rtti
 0x006e28e0	function	fn_006e28e0		??1fn_006e28e0_object@@QAE@XZ	claim		none
 0x006e2a10	function	WONAPI::TimerThread::~TimerThread	WONAPI::TimerThread				rtti
-0x006e2bd0	function	fn_006e2bd0		?fn_006e2bd0@TimerThread@WONAPI@@QAEXPAVfn_006e0520_owner@@K@Z	callers		none
+0x006e2bd0	function	fn_006e2bd0	WONAPI::TimerThread	?fn_006e2bd0@TimerThread@WONAPI@@QAEXPAVfn_006e0520_owner@@K@Z	claim		none
 0x006e2e90	function	fn_006e2e90	WONAPI::TimerThread	?fn_006e2e90@TimerThread@WONAPI@@QAEXPAVfn_006e0520_owner@@@Z	claim		none
 0x006e3000	function	fn_006e3000		?FUN_006e3000@tObject_006e3000@@QAEXXZ	claim		none
 0x006e31b0	function	fn_006e31b0		?FUN_006e31b0@tObject_006e3000@@QAEKXZ	claim		none
@@ -19668,7 +19664,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006f2840	thunk	fn_006f2840		_DirectDrawCreateClipper@12	callers		none
 0x006f2846	thunk	fn_006f2846		_DirectDrawEnumerateA@8	add		none
 0x006f284c	thunk	fn_006f284c		_DirectSoundCreate@12	callers		none
-0x006f2860	function	fn_006f2860					none
 0x006f3860	thunk	fn_006f3860		_DirectInputCreateA@16	callers		none
 0x006f3870	function	fn_006f3870		?fn_006f3870@@YAHXZ	claim		none
 0x006f38b0	function	fn_006f38b0					none
@@ -20555,7 +20550,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071a5d0	function	nSwitch::tAsyncDataHandler::tImpl::scalar_deleting_destructor	nSwitch::tAsyncDataHandler::tImpl	??_GtImpl@tAsyncDataHandler@nSwitch@@UAEPAXI@Z	claim		rtti
 0x0071a5f0	function	nSwitch::tAsyncDataHandler::tImpl::~tImpl	nSwitch::tAsyncDataHandler::tImpl	??1tImpl@tAsyncDataHandler@nSwitch@@UAE@XZ	claim		claim
 0x0071a8c0	function	nSwitch::tAsyncDataHandler::tImpl::fn_slot1	nSwitch::tAsyncDataHandler::tImpl	?fn_slot1@tImpl@tAsyncDataHandler@nSwitch@@UAEXKPAV?$tCallback@PAPAVtAsyncProcedure@nSwitch@@@@@Z	claim		claim
-0x0071aaa0	function	fn_0071aaa0	nSwitch::tAsyncDataHandler::tImpl				vtable
+0x0071aaa0	function	nSwitch::tAsyncDataHandler::tImpl::fn_slot2	nSwitch::tAsyncDataHandler::tImpl	?fn_slot2@tImpl@tAsyncDataHandler@nSwitch@@UAEXKK@Z	claim		claim
 0x0071af70	function	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion::tAsyncDataHandlerExcpetion	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion	??0tAsyncDataHandlerExcpetion@tImpl@tAsyncDataHandler@nSwitch@@QAE@ABV0123@@Z	claim		claim
 0x0071afa0	function	fn_0071afa0	nSwitch::tAsyncDataHandler::tImpl	?fn_0071afa0@tImpl@tAsyncDataHandler@nSwitch@@QAEXPAVtObject_007197c0@3@@Z	claim		none
 0x0071b150	function	fn_0071b150	nSwitch::tAsyncDataHandler::tImpl	?fn_0071b150@tImpl@tAsyncDataHandler@nSwitch@@QAEFKV?$tConstSmartPtr@VtRefCount@@@@@Z	claim		none
@@ -20606,7 +20601,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071d310	function	fn_0071d310					none
 0x0071d320	function	fn_0071d320					none
 0x0071d340	function	tInterlockedType<long>::~tInterlockedType<long>	tInterlockedType<long>	??1?$tInterlockedType@J@@UAE@XZ	claim		rtti
-0x0071d350	function	tInterlockedType<long>::scalar_deleting_destructor	tInterlockedType<long>	??_G?$tInterlockedType@J@@UAEPAXI@Z	claim		rtti
+0x0071d350	function	tInterlockedScalar<long>::scalar_deleting_destructor	tInterlockedScalar<long>	??_G?$tInterlockedType@J@@UAEPAXI@Z	claim		rtti
 0x0071d3c0	function	fn_0071d3c0		?fn_0071d3c0@@YAXXZ	claim		none
 0x0071d3d0	function	fn_0071d3d0		?fn_0071d3d0@@YAXXZ	claim		none
 0x0071d3e0	function	fn_0071d3e0		?fn_0071d3e0@@YAXXZ	claim		none
@@ -20678,7 +20673,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00720d30	function	fn_00720d30	nSwitch::tSwitchDirectory	?fn_00720d30@tSwitchDirectory@nSwitch@@QAEKXZ	claim		none
 0x00720d40	function	std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>::~pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>	std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>	??1?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@QAE@XZ	mangled		mangled
 0x00720d50	function	fn_00720d50		?fn_00720d50@fn_00720d50_vector@@QAEPAV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@PAV2@ABV2@@Z	claim		none
-0x00720ee0	function	fn_00720ee0					none
+0x00720ee0	function	fn_00720ee0		?insert@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@JU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@Z	callers		none
 0x00720fd0	function	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	??0?$_Tree@DU?$pair@$$CBDW4eMapObjectType@@@std@@U_Kfn@?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@2@U?$less@D@2@V?$allocator@W4eMapObjectType@@@2@@std@@QAE@ABU?$less@D@1@_NABV?$allocator@W4eMapObjectType@@@1@@Z	mangled		mangled
 0x00721040	function	fn_00721040		?fn_00721040@fn_00721040_tree@@QAEXXZ	claim		none
 0x00721100	function	fn_00721100		?fn_00721100@fn_00721100_pair@@QAEPAV1@ABJABQAVtRefCount@@@Z	claim		none
@@ -20709,10 +20704,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00722310	function	std::_Distance		?_Distance@std@@YAXViterator@?$_Tree@Vfn_00722310_elem@@V1@U_Kfn@?$set@Vfn_00722310_elem@@U?$less@Vfn_00722310_elem@@@std@@V?$allocator@Vfn_00722310_elem@@@3@@std@@U?$less@Vfn_00722310_elem@@@4@V?$allocator@Vfn_00722310_elem@@@4@@1@0AAI@Z	claim		claim
 0x00722370	function	std::fill		?fill@std@@YAXPAV?$tSmartPtr@VtRefCount@@@@0ABV2@@Z	claim		claim
 0x007223c0	function	std::copy_backward		?copy_backward@std@@YAPAV?$tSmartPtr@VtRefCount@@@@PAV2@00@Z	claim		claim
-0x00722420	function	fn_00722420					none
+0x00722420	function	fn_00722420		?_Construct@std@@YAXPAVfn_00720b30_ptr@@ABV2@@Z	callers		none
 0x00722470	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@1@ABU21@@Z	mangled		mangled
-0x007224c0	function	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>::scalar_deleting_destructor	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	?scalar_deleting_destructor@?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@QAEPAV1@E@Z	claim		rtti
-0x007224e0	function	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>::~tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	??1?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@QAE@XZ	callers		rtti
+0x007224c0	function	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>::scalar_deleting_destructor	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	??_G?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEPAXI@Z	claim		rtti
+0x007224e0	function	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>::~tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	??1?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAE@XZ	claim		rtti
 0x00722560	function	tInterlockedScalar<unsigned_long>::scalar_deleting_destructor	tInterlockedScalar<unsigned_long>	??_G?$tInterlockedScalar@K@@UAEPAXI@Z	claim		rtti
 0x00722580	function	tInterlockedScalar<nSwitch::tSwitchDirectory::eShutdownMode>::scalar_deleting_destructor	tInterlockedScalar<nSwitch::tSwitchDirectory::eShutdownMode>	??_G?$tInterlockedScalar@W4eShutdownMode@tSwitchDirectory@nSwitch@@@@UAEPAXI@Z	claim		rtti
 0x007225a0	function	fn_007225a0		?fn_007225a0@fn_007225a0_object@@QAEPAV1@E@Z	claim		none
@@ -20860,7 +20855,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007284f0	function	nSwitch::tObjectDirectory::fn_slot13	nSwitch::tObjectDirectory	?fn_slot13@tObjectDirectory@nSwitch@@UAEXXZ	claim		claim
 0x00728520	function	nSwitch::tObjectDirectory::fn_slot25	nSwitch::tObjectDirectory	?fn_slot25@tObjectDirectory@nSwitch@@UAEKK@Z	claim		claim
 0x00728730	function	nSwitch::tObjectDirectory::fn_slot15	nSwitch::tObjectDirectory	?fn_slot15@tObjectDirectory@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@K_NPBVtAddress@2@@Z	claim		claim
-0x007288b0	function	fn_007288b0	nSwitch::tObjectDirectory	?fn_slot14@tObjectDirectory@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@PAVtDataHandler@2@@Z	callers		vtable
+0x007288b0	function	nSwitch::tObjectDirectory::fn_slot14	nSwitch::tObjectDirectory	?fn_slot14@tObjectDirectory@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@PAVtDataHandler@2@@Z	claim		claim
 0x00728a90	function	nSwitch::tObjectDirectory::fn_slot16	nSwitch::tObjectDirectory	?fn_slot16@tObjectDirectory@nSwitch@@UAEXABVtUniqueName@2@PAVtDataHandler@2@@Z	claim		claim
 0x00728b90	function	nSwitch::tObjectDirectory::fn_slot26	nSwitch::tObjectDirectory	?fn_slot26@tObjectDirectory@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@ABVtAddress@2@@Z	claim		claim
 0x00728f60	function	nSwitch::tObjectDirectory::fn_slot28	nSwitch::tObjectDirectory	?fn_slot28@tObjectDirectory@nSwitch@@UAEXABVtAddress@2@PAVfn_00727a40_owner@@@Z	claim		claim
@@ -20884,7 +20879,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072a3a0	function	fn_0072a3a0					none
 0x0072a3b0	function	fn_0072a3b0					none
 0x0072a3d0	function	fn_0072a3d0		?fn_0072a3d0@fn_0072a3d0_tree@@QAEXXZ	claim		none
-0x0072a490	function	fn_0072a490					none
+0x0072a490	function	fn_0072a490		?insert@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@std@@QAE?AU?$pair@Viterator@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@_N@2@ABU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@2@@Z	callers		none
 0x0072a580	function	fn_0072a580		?fn_0072a580@fn_0072a580_tree@@QAEXXZ	claim		none
 0x0072a620	function	fn_0072a620		??0?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@QAE@ABVtUniqueName@nSwitch@@ABQAVfn_00727a40_owner@@@Z	claim		none
 0x0072a640	function	std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert	std::vector<unsigned_long,std::allocator<unsigned_long>_>	?insert@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAKABK@Z	mangled		mangled
@@ -21162,10 +21157,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736231	function	__NLG_Notify1					fid
 0x0073623a	function	fn_0073623a					none
 0x00736254	function	fn_00736254		__EH_prolog	callers		none
-0x00736273	function	fn_00736273		??_M@YGXPAXIHP6EX0@Z@Z	callers		none
-0x007362f3	function	fn_007362f3					none
-0x00736351	function	fn_00736351					none
-0x00736367	function	fn_00736367		??_L@YGXPAXIHP6EX0@Z1@Z	callers		none
+0x00736273	function	fn_00736273		??_M@YGXPAXIHP6AX0@Z@Z	claim		none
+0x007362f3	function	fn_007362f3		?fn_007362f3@@YGXPAXIHP8tElement_007362f3@@AEXXZ@Z	claim		none
+0x00736351	function	fn_00736351		?fn_00736351@@YAHPAU_EXCEPTION_POINTERS@@@Z	claim		none
+0x00736367	function	fn_00736367		??_L@YGXPAXIHP6AX0@Z1@Z	claim		none
 0x007363f0	function	fn_007363f0		__chkstk	callers		none
 0x0073641f	function	fn_0073641f		?fn_0073641f@@YAJPBD@Z	claim		none
 0x007364aa	function	fn_007364aa		_atoi	claim		none
@@ -21185,7 +21180,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736a1e	function	fn_00736a1e		?fn_00736a1e@@YAHHPAU_iobuf@@@Z	claim		none
 0x00736a59	function	fn_00736a59		?fn_00736a59@@YAHHPAU_iobuf@@@Z	claim		none
 0x00736a82	function	fn_00736a82		?fn_00736a82@@YAHHPAU_iobuf@@@Z	claim		none
-0x00736af0	function	fn_00736af0		?fn_00736af0@@YAXPAX@Z	callers		none
+0x00736af0	function	fn_00736af0		_fgetc	claim		none
 0x00736b21	function	fn_00736b21		?fn_00736b21@@YAHPAU_iobuf@@PA_J@Z	claim		none
 0x00736b43	function	fn_00736b43		_fseek	claim		none
 0x00736b6f	function	fn_00736b6f		?fn_00736b6f@@YAHPAU_iobuf@@JH@Z	claim		none
@@ -21210,12 +21205,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737280	function	_memchr		_memchr	callers		fid
 0x00737325	function	fn_00737325		_fclose	claim		none
 0x00737356	function	__fclose_lk		__fclose_lk	callers		fid
-0x007373a2	function	exception::exception	exception	??0exception@@QAE@XZ	callers		rtti
-0x007373b3	function	exception::scalar_deleting_destructor	exception				rtti
-0x007373cf	function	exception::exception	exception	??0exception@@QAE@ABQBD@Z	callers		sdk
-0x0073740c	function	exception::exception	exception	??0exception@@QAE@ABV0@@Z	callers		sdk
-0x00737456	function	exception::~exception	exception	??1exception@@UAE@XZ	mangled		mangled
-0x0073746c	function	exception::what	exception				sdk
+0x007373a2	function	exception::exception	exception	??0exception@@QAE@XZ	claim		claim
+0x007373b3	function	exception::scalar_deleting_destructor	exception	??_Gexception@@UAEPAXI@Z	claim		rtti
+0x007373cf	function	exception::exception	exception	??0exception@@QAE@ABQBD@Z	claim		claim
+0x0073740c	function	exception::exception	exception	??0exception@@QAE@ABV0@@Z	claim		claim
+0x00737456	function	exception::~exception	exception	??1exception@@UAE@XZ	claim		claim
+0x0073746c	function	exception::what	exception	?what@exception@@UBEPBDXZ	claim		claim
 0x00737479	function	__CxxThrowException@8		__CxxThrowException@8	callers		fid
 0x007374b3	function	fn_007374b3		_strtol	claim		none
 0x007374ca	function	fn_007374ca		?fn_007374ca@@YAKPBDPAPADHH@Z	claim		none
@@ -21229,22 +21224,22 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073787c	function	fn_0073787c		_sprintf	callers		none
 0x007378d0	function	_strncpy		_strncpy	callers		fid
 0x007379ce	function	fn_007379ce		_atof	claim		none
-0x00737a25	function	__non_rtti_object::__non_rtti_object	__non_rtti_object				rtti
-0x00737a47	function	__non_rtti_object::__non_rtti_object	__non_rtti_object				rtti
-0x00737a5f	function	bad_typeid::bad_typeid	bad_typeid				rtti
-0x00737a77	function	__non_rtti_object::scalar_deleting_destructor	__non_rtti_object				rtti
-0x00737a93	function	fn_00737a93		___RTtypeid	callers		none
-0x00737b59	function	bad_typeid::bad_typeid	bad_typeid				rtti
-0x00737b72	function	fn_00737b72		___RTDynamicCast	callers		none
-0x00737c89	function	bad_cast::bad_cast	bad_cast				rtti
-0x00737ca1	thunk	fn_00737ca1					none
-0x00737ca6	function	bad_cast::bad_cast	bad_cast				rtti
+0x00737a25	function	__non_rtti_object::__non_rtti_object	__non_rtti_object	??0__non_rtti_object@@QAE@PBD@Z	claim		claim
+0x00737a47	function	__non_rtti_object::__non_rtti_object	__non_rtti_object	??0__non_rtti_object@@QAE@ABV0@@Z	claim		claim
+0x00737a5f	function	bad_typeid::bad_typeid	bad_typeid	??0bad_typeid@@QAE@ABV0@@Z	claim		claim
+0x00737a77	function	__non_rtti_object::scalar_deleting_destructor	__non_rtti_object	??_G__non_rtti_object@@UAEPAXI@Z	claim		rtti
+0x00737a93	function	fn_00737a93		___RTtypeid	claim		none
+0x00737b59	function	bad_typeid::bad_typeid	bad_typeid	??0bad_typeid@@QAE@PBD@Z	claim		claim
+0x00737b72	function	fn_00737b72		___RTDynamicCast	claim		none
+0x00737c89	function	bad_cast::bad_cast	bad_cast	??0bad_cast@@QAE@ABQBD@Z	claim		claim
+0x00737ca1	thunk	__non_rtti_object::~__non_rtti_object	__non_rtti_object	??1__non_rtti_object@@UAE@XZ	claim		claim
+0x00737ca6	function	bad_cast::bad_cast	bad_cast	??0bad_cast@@QAE@ABV0@@Z	claim		claim
 0x00737cbe	function	fn_00737cbe		?fn_00737cbe@@YAPADPAD@Z	claim		none
 0x00737cd8	function	fn_00737cd8		?fn_00737cd8@@YAPBHPADPBHPBDH2@Z	claim		none
 0x00737d32	function	fn_00737d32		?fn_00737d32@@YAPBHPADPBHPBDH2@Z	claim		none
 0x00737e2b	function	fn_00737e2b		?fn_00737e2b@@YAPBHPADPBHPBDH2@Z	claim		none
 0x00737f63	function	fn_00737f63		?fn_00737f63@@YAHPADPBH@Z	claim		none
-0x00737f86	function	fn_00737f86	tSfcMouseMgr				vtable
+0x00737f86	function	fn_00737f86	tSfcMouseMgr	__purecall	claim		vtable
 0x00737f90	function	fn_00737f90					none
 0x00737fa4	function	fn_00737fa4		_fn_00737fa4	add		none
 0x00737fad	function	fn_00737fad					none
@@ -21325,7 +21320,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739f2a	function	fn_00739f2a					none
 0x00739f34	function	fn_00739f34		_ctime	claim		none
 0x00739f4d	function	fn_00739f4d		__ftime	claim		none
-0x0073a032	function	type_info::name	type_info	?name@type_info@@QBEPBDXZ	callers		sdk
+0x0073a032	function	type_info::name	type_info	?name@type_info@@QBEPBDXZ	claim		claim
 0x0073a0b0	function	__allrem		__allrem	callers		fid
 0x0073a170	function	fn_0073a170					none
 0x0073a184	function	fn_0073a184		_log10	callers		none
@@ -21420,8 +21415,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073bfbc	function	fn_0073bfbc					none
 0x0073c010	function	fn_0073c010		?fn_0073c010@@YAXPAUfn_0073c023_Data@@@Z	callers		none
 0x0073c023	function	fn_0073c023		?fn_0073c023@@YAPAEXZ	callers		none
-0x0073c08a	function	fn_0073c08a					none
-0x0073c12a	function	fn_0073c12a					none
+0x0073c08a	function	fn_0073c08a		?fn_0073c08a@@YAXPAUfn_0073c023_Data@@@Z	callers		none
+0x0073c12a	function	fn_0073c12a		?fn_0073c12a@@YAHXZ	callers		none
 0x0073c176	function	fn_0073c176					none
 0x0073c18b	function	fn_0073c18b		?fn_0073c18b@@YAXXZ	callers		none
 0x0073c1c8	function	fn_0073c1c8					none
@@ -21486,11 +21481,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073e788	function	fn_0073e788		?fn_0073e788@@YAPADHPBD@Z	claim		none
 0x0073e8a3	function	fn_0073e8a3		?fn_0073e8a3@@YAPADXZ	claim		none
 0x0073e95c	function	fn_0073e95c		?fn_0073e95c@@YAPADPBDPADPAGPAIH@Z	claim		none
-0x0073ea74	function	fn_0073ea74	tSupplyDockItem				vtable
+0x0073ea74	function	fn_0073ea74	tSupplyDockItem	?fn_0073ea74@@YAHXZ	claim		vtable
 0x0073ea77	function	fn_0073ea77		?fn_0073ea77@@YAXPADHZZ	claim		none
 0x0073ea9c	function	fn_0073ea9c		?fn_0073ea9c@@YAHPADPBD@Z	claim		none
 0x0073eb68	function	fn_0073eb68		?fn_0073eb68@@YAXPADPBD@Z	claim		none
-0x0073ebbb	function	fn_0073ebbb		?fn_0073ebbb@@YAHKKPBDHPADHHH@Z	callers		none
+0x0073ebbb	function	fn_0073ebbb		?fn_0073ebbb@@YAHKKPBDHPADHHH@Z	claim		none
 0x0073eddf	function	fn_0073eddf		?fn_0073eddf@@YAIPBDI@Z	claim		none
 0x0073ee0a	function	fn_0073ee0a		?fn_0073ee0a@@YANHNI@Z	claim		none
 0x0073ee5e	function	fn_0073ee5e		?fn_0073ee5e@@YANHHNNI@Z	claim		none
@@ -21542,7 +21537,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007401f5	function	fn_007401f5					none
 0x00740227	function	fn_00740227		?fn_00740227@@YAHNNPAN@Z	claim		none
 0x00740357	function	fn_00740357		?fn_00740357@@YAHN@Z	claim		none
-0x007403bc	function	fn_007403bc		?fn_007403bc@@YAHKKPBGHPAGHH@Z	callers		none
+0x007403bc	function	fn_007403bc		?fn_007403bc@@YAHKKPBGHPAGHH@Z	claim		none
 0x007405c5	function	fn_007405c5		?fn_007405c5@@YAIPBGI@Z	claim		none
 0x007405f5	function	fn_007405f5		?fn_007405f5@@YAHGG@Z	claim		none
 0x00740650	function	fn_00740650					none
@@ -21568,7 +21563,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007411e6	function	fn_007411e6					none
 0x00741326	function	fn_00741326		?fn_00741326@@YAPADPBUtm@@@Z	callers		none
 0x007413f0	function	fn_007413f0					none
-0x00741418	function	fn_00741418					none
+0x00741418	function	fn_00741418		?fn_00741418@@YAPADPADPBDHP6APAXI@ZP6AXPAX@ZG@Z	callers		none
 0x007414b3	function	fn_007414b3					none
 0x007414d6	function	fn_007414d6					none
 0x007415e1	function	fn_007415e1					none
@@ -21786,18 +21781,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074a8fa	function	fn_0074a8fa					none
 0x0074a98f	function	fn_0074a98f					none
 0x0074abc1	function	fn_0074abc1					none
-0x0074acbb	function	fn_0074acbb					none
+0x0074acbb	function	fn_0074acbb		?fn_0074acbb@@YAXDPBUtm@@PAPADPAIPAUfn_0074b189_Strings@@@Z	callers		none
 0x0074b0aa	function	fn_0074b0aa		?fn_0074b0aa@@YAXPBDPAPADPAI@Z	claim		none
 0x0074b0d1	function	fn_0074b0d1		?fn_0074b0d1@@YAXHIPAPADPAI@Z	claim		none
 0x0074b140	function	fn_0074b140		?fn_0074b140@@YAXHPAPADPAI@Z	claim		none
-0x0074b189	function	fn_0074b189					none
+0x0074b189	function	fn_0074b189		?fn_0074b189@@YAXPBDPBUtm@@PAPADPAIPAUfn_0074b189_Strings@@@Z	claim		none
 0x0074b458	function	fn_0074b458		?fn_0074b458@@YAHHKKPAX@Z	claim		none
 0x0074b590	function	__mbsnbicoll		?fn_0074b590@@YAHPBD0I@Z	callers		fid
 0x0074b5cf	function	fn_0074b5cf		?fn_0074b5cf@@YAHXZ	claim		none
 0x0074b63d	function	fn_0074b63d		?fn_0074b63d@@YAHHH@Z	claim		none
-0x0074b69e	function	fn_0074b69e					none
-0x0074b7b1	function	fn_0074b7b1					none
-0x0074b8cf	function	fn_0074b8cf					none
+0x0074b69e	function	fn_0074b69e		?fn_0074b69e@@YAHKKPAGHH@Z	claim		none
+0x0074b7b1	function	fn_0074b7b1		?fn_0074b7b1@@YAHKKPADHH@Z	claim		none
+0x0074b8cf	function	fn_0074b8cf		?fn_0074b8cf@@YAHKKPBDH0HH@Z	claim		none
 0x0074bb4c	function	fn_0074bb4c		?fn_0074bb4c@@YAHPADH@Z	claim		none
 0x0074bcd3	function	fn_0074bcd3		?fn_0074bcd3@@YAHPBDI@Z	claim		none
 0x0074bd2b	function	fn_0074bd2b		?fn_0074bd2b@@YAPAPADPAPAD@Z	claim		none
@@ -21823,29 +21818,29 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074c289	function	std::length_error::~length_error	std::length_error	?_Xlen@std@@YAXXZ	callers		sdk
 0x0074c2e3	function	std::out_of_range::~out_of_range	std::out_of_range	?_Xran@std@@YAXXZ	callers		sdk
 0x0074c33c	function	fn_0074c33c					none
-0x0074c367	function	fn_0074c367					none
-0x0074c373	function	fn_0074c373					none
+0x0074c367	function	fn_0074c367		?fn_0074c367@@YAXXZ	claim		none
+0x0074c373	function	fn_0074c373		?fn_0074c373@@YAXXZ	claim		none
 0x0074c389	function	fn_0074c389					none
 0x0074c38a	function	fn_0074c38a					none
 0x0074c3a0	function	std::locale::_Getfacet	std::locale	?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z	claim		claim
 0x0074c3f6	function	std::locale::_Iscloc	std::locale	?_Iscloc@locale@std@@QBE_NXZ	claim		claim
-0x0074c431	function	std::locale::_Init	std::locale	?_Init@locale@std@@CAPAV_Locimp@12@XZ	callers		sdk
-0x0074c4fb	function	fn_0074c4fb					none
-0x0074c545	function	std::locale::_Locimp::_Locimp	std::locale::_Locimp				rtti
-0x0074c5b7	function	std::locale::_Locimp::scalar_deleting_destructor	std::locale::_Locimp				rtti
-0x0074c5d3	function	std::locale::_Locimp::~_Locimp	std::locale::_Locimp				rtti
-0x0074c685	function	fn_0074c685					none
-0x0074c691	function	fn_0074c691					none
+0x0074c431	function	std::locale::_Init	std::locale	?_Init@locale@std@@CAPAV_Locimp@12@XZ	claim		claim
+0x0074c4fb	function	std::locale::_Tidy	std::locale	?_Tidy@locale@std@@CAXXZ	claim		claim
+0x0074c545	function	std::locale::_Locimp::_Locimp	std::locale::_Locimp	??0_Locimp@locale@std@@AAE@_N@Z	callers		rtti
+0x0074c5b7	function	std::locale::_Locimp::scalar_deleting_destructor	std::locale::_Locimp	??_G_Locimp@locale@std@@UAEPAXI@Z	claim		rtti
+0x0074c5d3	function	std::locale::_Locimp::~_Locimp	std::locale::_Locimp	??1_Locimp@locale@std@@UAE@XZ	claim		claim
+0x0074c685	function	fn_0074c685		?fn_0074c685@@YAXXZ	claim		none
+0x0074c691	function	fn_0074c691		?fn_0074c691@@YAXXZ	claim		none
 0x0074c69d	function	fn_0074c69d		?fn_0074c69d@@YAPAVfn_00404230_Item@@KK@Z	claim		none
-0x0074c740	function	fn_0074c740					none
-0x0074c74c	function	fn_0074c74c					none
-0x0074c758	function	fn_0074c758					none
-0x0074c78e	function	fn_0074c78e					none
-0x0074c811	function	fn_0074c811					none
-0x0074ca85	function	fn_0074ca85					none
-0x0074cba5	function	fn_0074cba5					none
+0x0074c740	function	fn_0074c740		?fn_0074c740@@YAXXZ	claim		none
+0x0074c74c	function	fn_0074c74c		?fn_0074c74c@@YAXXZ	claim		none
+0x0074c758	function	fn_0074c758		?fn_0074c758@fn_0074c758_Owner@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		none
+0x0074c78e	function	std::locale::_Addfac	std::locale	?_Addfac@locale@std@@QAEAAV12@PAVfacet@12@II@Z	claim		claim
+0x0074c811	function	std::locale::_Locimp::_Makeloc	std::locale::_Locimp	?_Makeloc@_Locimp@locale@std@@CAPAV123@ABV_Locinfo@3@HPAV123@PBV23@@Z	claim		claim
+0x0074ca85	function	std::locale::_Locimp::_Locimp	std::locale::_Locimp	??0_Locimp@locale@std@@AAE@ABV012@@Z	claim		claim
+0x0074cba5	function	std::locale::_Locimp::_Addfac	std::locale::_Locimp	?_Addfac@_Locimp@locale@std@@AAEXPAVfacet@23@I@Z	claim		claim
 0x0074cc58	function	std::_Locinfo::_Locinfo	std::_Locinfo	??0_Locinfo@std@@QAE@PBD@Z	claim		claim
-0x0074cd11	function	std::_Locinfo::~_Locinfo	std::_Locinfo	??1_Locinfo@std@@QAE@XZ	callers		sdk
+0x0074cd11	function	std::_Locinfo::~_Locinfo	std::_Locinfo	??1_Locinfo@std@@QAE@XZ	claim		claim
 0x0074cdb0	function	fn_0074cdb0					none
 0x0074cdbc	function	fn_0074cdbc					none
 0x0074cdc8	function	fn_0074cdc8		__Tolower	claim		none
@@ -21857,7 +21852,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074d173	function	fn_0074d173		__Stof	claim		none
 0x0074d188	function	fn_0074d188		?fn_0074d188@@YAHPADGPAHPBU_Cvtvec@@@Z	claim		none
 0x0074d1e7	function	fn_0074d1e7		?fn_0074d1e7@@YAHPADGPAHPBU_Cvtvec@@@Z	claim		none
-0x0074d25a	function	fn_0074d25a		__Getcoll	claim		none
+0x0074d25a	function	fn_0074d25a		__Getcvt	claim		none
 0x0074d2ae	function	fn_0074d2ae		?fn_0074d2ae@@YAHG@Z	claim		none
 0x0074d2e6	function	fn_0074d2e6					none
 0x0074d2f3	function	fn_0074d2f3					none
@@ -21904,7 +21899,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074da2e	function	std::_Winit::~_Winit	std::_Winit	??1_Winit@std@@QAE@XZ	claim		claim
 0x0074da71	function	fn_0074da71		??0?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@PAV?$basic_streambuf@GU?$char_traits@G@std@@@1@_N1@Z	claim		none
 0x0074dadb	function	fn_0074dadb		??0?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@W4_Uninitialized@1@@Z	claim		none
-0x0074db3a	function	fn_0074db3a		?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ	add		none
+0x0074db3a	function	fn_0074db3a		?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ	claim		none
 0x0074db84	function	std::basic_ios<unsigned_short,std::char_traits<unsigned_short>_>::~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>	std::basic_ios<unsigned_short,std::char_traits<unsigned_short>_>				rtti
 0x0074db8f	function	fn_0074db8f		??0?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@PAV?$basic_streambuf@GU?$char_traits@G@std@@@1@_N@Z	claim		none
 0x0074dbf7	function	fn_0074dbf7		??0?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@W4_Uninitialized@1@@Z	claim		none
@@ -21918,7 +21913,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074de00	function	fn_0074de00	std::basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>				vtable
 0x0074de24	function	fn_0074de24	std::basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>				vtable
 0x0074de48	function	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>::~basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>				rtti
-0x0074de53	function	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>::~basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>				rtti
+0x0074de53	function	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>::~basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>	??1?$basic_filebuf@GU?$char_traits@G@std@@@std@@UAE@XZ	claim		rtti
 0x0074deb8	function	fn_0074deb8	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>				vtable
 0x0074e000	function	fn_0074e000	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>				vtable
 0x0074e0b7	function	fn_0074e0b7	std::basic_filebuf<unsigned_short,std::char_traits<unsigned_short>_>				vtable
@@ -21938,8 +21933,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074e469	function	Gninc					fid
 0x0074e479	function	fn_0074e479		?pbump@?$basic_streambuf@GU?$char_traits@G@std@@@std@@IAEXH@Z	claim		none
 0x0074e48d	function	fn_0074e48d		?_Pninc@?$basic_streambuf@GU?$char_traits@G@std@@@std@@IAEPAGXZ	claim		none
-0x0074e49d	function	fn_0074e49d					none
-0x0074e4c4	function	fn_0074e4c4					none
+0x0074e49d	function	fn_0074e49d		?close@?$basic_filebuf@GU?$char_traits@G@std@@@std@@QAEPAV12@XZ	claim		none
+0x0074e4c4	function	fn_0074e4c4		?_Init@?$basic_filebuf@GU?$char_traits@G@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@12@@Z	claim		none
 0x0074e544	function	fn_0074e544		?fn_0074e544@@YAXXZ	claim		none
 0x0074e550	function	fn_0074e550		?fn_0074e550@@YAXXZ	claim		none
 0x0074e55c	function	fn_0074e55c		?fn_0074e55c@@YAXXZ	claim		none
@@ -21948,34 +21943,34 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074e5cb	function	fn_0074e5cb	std::bad_alloc				vtable
 0x0074e5e8	function	std::bad_alloc::scalar_deleting_destructor	std::bad_alloc				rtti
 0x0074e604	function	std::bad_alloc::bad_alloc	std::bad_alloc	??0bad_alloc@std@@QAE@ABV01@@Z	callers		rtti
-0x0074e626	function	fn_0074e626					none
-0x0074eb78	function	fn_0074eb78					none
-0x0074eb81	function	fn_0074eb81	std::codecvt<unsigned_short,char,int>				vtable
-0x0074ec03	function	fn_0074ec03	std::codecvt<unsigned_short,char,int>				vtable
-0x0074ecd6	function	fn_0074ecd6	std::codecvt<unsigned_short,char,int>				vtable
-0x0074ed25	function	fn_0074ed25	std::ctype<unsigned_short>				vtable
-0x0074ed4c	function	fn_0074ed4c	std::ctype<unsigned_short>				vtable
-0x0074ed8b	function	fn_0074ed8b	std::ctype<unsigned_short>				vtable
-0x0074edb7	function	fn_0074edb7	std::ctype<unsigned_short>				vtable
-0x0074ede3	function	fn_0074ede3	std::ctype<unsigned_short>				vtable
-0x0074ee14	function	fn_0074ee14	std::ctype<unsigned_short>				vtable
-0x0074ee41	function	fn_0074ee41	std::ctype<unsigned_short>				vtable
-0x0074ee72	function	fn_0074ee72	std::ctype<unsigned_short>				vtable
-0x0074ee9f	function	fn_0074ee9f	std::ctype<unsigned_short>				vtable
-0x0074eeae	function	fn_0074eeae	std::ctype<unsigned_short>				vtable
-0x0074eedb	function	fn_0074eedb	std::ctype<unsigned_short>				vtable
-0x0074eee8	function	fn_0074eee8	std::ctype<unsigned_short>				vtable
-0x0074ef14	function	fn_0074ef14	std::time_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074eff0	function	fn_0074eff0	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f19a	function	fn_0074f19a	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f266	function	fn_0074f266	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f32e	function	fn_0074f32e	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f3dc	function	fn_0074f3dc	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f48a	function	fn_0074f48a	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f534	function	fn_0074f534	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f5de	function	fn_0074f5de	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f688	function	fn_0074f688	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074f786	function	fn_0074f786	std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
+0x0074e626	function	std::locale::_Locimp::_Makewloc	std::locale::_Locimp	?_Makewloc@_Locimp@locale@std@@CAXABV_Locinfo@3@HPAV123@PBV23@@Z	claim		claim
+0x0074eb78	function	fn_0074eb78		?fn_0074eb78@fn_0074eb78_Holder@@QAEXXZ	claim		none
+0x0074eb81	function	fn_0074eb81	std::codecvt<unsigned_short,char,int>	?fn_0074eb81@fn_0074ecd6_Codecvt@@QBEHAAHPBD1AAPBDPAG3AAPAG@Z	claim		vtable
+0x0074ec03	function	fn_0074ec03	std::codecvt<unsigned_short,char,int>	?fn_0074ec03@fn_0074ecd6_Codecvt@@QBEHAAHPBG1AAPBGPAD3AAPAD@Z	claim		vtable
+0x0074ecd6	function	fn_0074ecd6	std::codecvt<unsigned_short,char,int>	?fn_0074ecd6@fn_0074ecd6_Codecvt@@QBEHAAHPBG1I@Z	claim		vtable
+0x0074ed25	function	fn_0074ed25	std::ctype<unsigned_short>	?do_is@?$ctype@G@std@@MBE_NFG@Z	claim		vtable
+0x0074ed4c	function	fn_0074ed4c	std::ctype<unsigned_short>	?do_is@?$ctype@G@std@@MBEPBGPBG0PAF@Z	claim		vtable
+0x0074ed8b	function	fn_0074ed8b	std::ctype<unsigned_short>	?do_scan_is@?$ctype@G@std@@MBEPBGFPBG0@Z	claim		vtable
+0x0074edb7	function	fn_0074edb7	std::ctype<unsigned_short>	?do_scan_not@?$ctype@G@std@@MBEPBGFPBG0@Z	claim		vtable
+0x0074ede3	function	fn_0074ede3	std::ctype<unsigned_short>	?do_tolower@?$ctype@G@std@@MBEGG@Z	claim		vtable
+0x0074ee14	function	fn_0074ee14	std::ctype<unsigned_short>	?do_tolower@?$ctype@G@std@@MBEPBGPAGPBG@Z	claim		vtable
+0x0074ee41	function	fn_0074ee41	std::ctype<unsigned_short>	?do_toupper@?$ctype@G@std@@MBEGG@Z	claim		vtable
+0x0074ee72	function	fn_0074ee72	std::ctype<unsigned_short>	?do_toupper@?$ctype@G@std@@MBEPBGPAGPBG@Z	claim		vtable
+0x0074ee9f	function	fn_0074ee9f	std::ctype<unsigned_short>	?do_widen@?$ctype@G@std@@MBEGD@Z	claim		vtable
+0x0074eeae	function	fn_0074eeae	std::ctype<unsigned_short>	?do_widen@?$ctype@G@std@@MBEPBDPBD0PAG@Z	claim		vtable
+0x0074eedb	function	fn_0074eedb	std::ctype<unsigned_short>	?do_narrow@?$ctype@G@std@@MBEDGD@Z	claim		vtable
+0x0074eee8	function	fn_0074eee8	std::ctype<unsigned_short>	?do_narrow@?$ctype@G@std@@MBEPBGPBG0DPAD@Z	claim		vtable
+0x0074ef14	function	fn_0074ef14	std::time_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_put@?$time_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@AAVios_base@2@PBUtm@@DD@Z	claim		vtable
+0x0074eff0	function	fn_0074eff0	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAA_N@Z	claim		vtable
+0x0074f19a	function	fn_0074f19a	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAG@Z	claim		vtable
+0x0074f266	function	fn_0074f266	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAI@Z	claim		vtable
+0x0074f32e	function	fn_0074f32e	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAJ@Z	claim		vtable
+0x0074f3dc	function	fn_0074f3dc	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAK@Z	claim		vtable
+0x0074f48a	function	fn_0074f48a	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAM@Z	claim		vtable
+0x0074f534	function	fn_0074f534	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAN@Z	claim		vtable
+0x0074f5de	function	fn_0074f5de	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAO@Z	claim		vtable
+0x0074f688	function	fn_0074f688	std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHAAPAX@Z	claim		vtable
+0x0074f786	function	fn_0074f786	std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@AAVios_base@2@G_N@Z	claim		vtable
 0x0074f939	function	fn_0074f939	std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
 0x0074f991	function	fn_0074f991	std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
 0x0074f9e9	function	fn_0074f9e9	std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
@@ -21985,24 +21980,24 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074fbbc	function	fn_0074fbbc	std::numpunct<unsigned_short>				vtable
 0x0074fbf2	function	fn_0074fbf2	std::numpunct<unsigned_short>				vtable
 0x0074fc28	function	fn_0074fc28	std::collate<unsigned_short>				vtable
-0x0074fc6b	function	fn_0074fc6b	std::collate<unsigned_short>				vtable
+0x0074fc6b	function	fn_0074fc6b	std::collate<unsigned_short>	?do_transform@?$collate@G@std@@MBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@PBG0@Z	claim		vtable
 0x0074fd42	function	fn_0074fd42	std::collate<unsigned_short>				vtable
-0x0074fd64	function	fn_0074fd64					none
-0x0074fd69	function	fn_0074fd69	std::messages<unsigned_short>				vtable
-0x0074fdda	function	fn_0074fdda	std::money_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074ff0f	function	fn_0074ff0f	std::money_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x0074ff99	function	fn_0074ff99	std::money_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x007500cd	function	fn_007500cd	std::money_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
+0x0074fd64	function	fn_0074fd64		?do_open@?$messages@G@std@@MBEHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@ABVlocale@2@@Z	claim		none
+0x0074fd69	function	fn_0074fd69	std::messages<unsigned_short>	?do_get@?$messages@G@std@@MBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@HHHABV32@@Z	claim		vtable
+0x0074fdda	function	fn_0074fdda	std::money_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0_NAAVios_base@2@AAHAAO@Z	claim		vtable
+0x0074ff0f	function	fn_0074ff0f	std::money_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@@Z	claim		vtable
+0x0074ff99	function	fn_0074ff99	std::money_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@_NAAVios_base@2@GO@Z	claim		vtable
+0x007500cd	function	fn_007500cd	std::money_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_put@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@_NAAVios_base@2@GABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@@Z	claim		vtable
 0x00750209	function	fn_00750209	std::numpunct<unsigned_short>				vtable
 0x0075020e	function	fn_0075020e	std::numpunct<char>				vtable
-0x00750244	function	fn_00750244	std::_Mpunct<unsigned_short>				vtable
-0x0075027a	function	fn_0075027a					none
-0x00750286	function	fn_00750286					none
-0x00750292	function	fn_00750292	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x00750356	function	fn_00750356	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x00750487	function	fn_00750487	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x007504c5	function	fn_007504c5	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
-0x00750503	function	fn_00750503	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
+0x00750244	function	fn_00750244	std::_Mpunct<unsigned_short>	?do_negative_sign@?$_Mpunct@G@std@@MBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ	claim		vtable
+0x0075027a	function	fn_0075027a		?do_pos_format@?$_Mpunct@G@std@@MBE?AUpattern@money_base@2@XZ	claim		none
+0x00750286	function	fn_00750286		?do_neg_format@?$_Mpunct@G@std@@MBE?AUpattern@money_base@2@XZ	claim		none
+0x00750292	function	fn_00750292	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get_time@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00750356	function	fn_00750356	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get_date@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00750487	function	fn_00750487	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get_weekday@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x007504c5	function	fn_007504c5	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get_monthname@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00750503	function	fn_00750503	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>	?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
 0x00750569	function	fn_00750569	std::ctype<unsigned_short>				vtable
 0x00750585	function	~ctype<>					fid
 0x007505a5	function	fn_007505a5	std::time_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
@@ -22012,10 +22007,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00750613	function	std::numpunct<unsigned_short>::~numpunct<unsigned_short>	std::numpunct<unsigned_short>				rtti
 0x0075063f	function	fn_0075063f	std::messages<unsigned_short>				vtable
 0x0075065b	function	fn_0075065b		??1?$messages@G@std@@UAE@XZ	claim		none
-0x0075067e	function	fn_0075067e					none
+0x0075067e	function	fn_0075067e		??_G?$moneypunct@G$00@std@@UAEPAXI@Z	claim		none
 0x0075069a	function	fn_0075069a	std::time_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>				vtable
 0x007506b6	function	fn_007506b6		??1?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@UAE@XZ	claim		none
-0x007506d9	thunk	fn_007506d9					none
+0x007506d9	thunk	fn_007506d9		??1?$moneypunct@G$00@std@@UAE@XZ	claim		none
 0x007506de	function	fn_007506de		??1?$_Mpunct@G@std@@UAE@XZ	claim		none
 0x00750712	function	fn_00750712	std::_Mpunct<unsigned_short>				vtable
 0x0075072e	function	fn_0075072e		?_Init@?$time_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IAEXABV_Locinfo@2@@Z	claim		none
@@ -22026,37 +22021,37 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00750b90	function	fn_00750b90		?_Getffld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@CAHPADAAV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@1ABVlocale@2@@Z	claim		none
 0x00750edb	function	fn_00750edb		?_Ffmt@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@KAPADPADDH@Z	claim		none
 0x00750f39	function	fn_00750f39		?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@AAVios_base@2@GPBDII@Z	claim		none
-0x0075121e	function	fn_0075121e					none
+0x0075121e	function	fn_0075121e		?_Iput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@AAVios_base@2@GPADI@Z	claim		none
 0x007514cc	function	fn_007514cc		?truename@?$numpunct@G@std@@QBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ	claim		none
-0x007514e3	function	fn_007514e3					none
+0x007514e3	function	fn_007514e3		?_Init@?$numpunct@G@std@@IAEXABV_Locinfo@2@@Z	claim		none
 0x00751540	function	fn_00751540		?_Init@?$messages@G@std@@IAEXABV_Locinfo@2@@Z	claim		none
 0x00751568	function	fn_00751568		?_Getmfld@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@ABE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@AAV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@0_NAAVios_base@2@@Z	claim		none
 0x00751e16	function	fn_00751e16		?_Putmfld@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@ABE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@_NAAVios_base@2@G1V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@@Z	claim		none
-0x007523e4	function	fn_007523e4					none
-0x0075240a	function	fn_0075240a					none
+0x007523e4	function	fn_007523e4		?resize@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z	callers		none
+0x0075240a	function	fn_0075240a		??0?$_Mpunct@G@std@@QAE@ABV_Locinfo@1@I_N@Z	callers		none
 0x0075244a	function	fn_0075244a		?_Init@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IAEXABV_Locinfo@2@@Z	callers		none
-0x0075247d	function	fn_0075247d					none
-0x007524c3	function	fn_007524c3					none
-0x0075250a	function	fn_0075250a					none
+0x0075247d	function	fn_0075247d		?_Getdays@_Locinfo@std@@QBEPBDXZ	callers		none
+0x007524c3	function	fn_007524c3		?_Getmonths@_Locinfo@std@@QBEPBDXZ	callers		none
+0x0075250a	function	fn_0075250a		?fn_0075250a@@YAHAAV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@0HHAAH@Z	callers		none
 0x00752661	function	fn_00752661		?_Inc@?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@AAEXXZ	callers		none
 0x00752684	function	fn_00752684					none
 0x007526a8	function	Peek		?_Peek@?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@AAEGXZ	callers		fid
 0x007526cf	function	fn_007526cf					none
-0x007526ee	function	fn_007526ee					none
-0x00752705	function	fn_00752705					none
-0x0075275d	function	fn_0075275d					none
-0x007527f2	function	fn_007527f2					none
+0x007526ee	function	fn_007526ee		?grouping@?$numpunct@G@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	callers		none
+0x00752705	function	fn_00752705		?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z	callers		none
+0x0075275d	function	fn_0075275d		?insert@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IIG@Z	callers		none
+0x007527f2	function	fn_007527f2		?negative_sign@?$_Mpunct@G@std@@QBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ	callers		none
 0x00752809	function	fn_00752809		?_Init@?$_Mpunct@G@std@@IAEXABV_Locinfo@2@@Z	callers		none
 0x007528f4	function	fn_007528f4					none
-0x00752955	function	fn_00752955					none
-0x00752a19	function	fn_00752a19					none
-0x00752af5	function	fn_00752af5					none
+0x00752955	function	fn_00752955		?use_facet@std@@YAABV?$ctype@G@1@ABVlocale@1@PBV21@_N@Z	callers		none
+0x00752a19	function	fn_00752a19		?use_facet@std@@YAABV?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	callers		none
+0x00752af5	function	fn_00752af5		?use_facet@std@@YAABV?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	callers		none
 0x00752bd1	function	fn_00752bd1		?use_facet@std@@YAABV?$numpunct@G@1@ABVlocale@1@PBV21@_N@Z	callers		none
-0x00752c95	function	fn_00752c95					none
-0x00752d59	function	fn_00752d59					none
-0x00752e1d	function	fn_00752e1d					none
-0x00752ef9	function	fn_00752ef9					none
-0x00752fd5	function	fn_00752fd5					none
+0x00752c95	function	fn_00752c95		?use_facet@std@@YAABV?$collate@G@1@ABVlocale@1@PBV21@_N@Z	callers		none
+0x00752d59	function	fn_00752d59		?use_facet@std@@YAABV?$messages@G@1@ABVlocale@1@PBV21@_N@Z	callers		none
+0x00752e1d	function	fn_00752e1d		?use_facet@std@@YAABV?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	callers		none
+0x00752ef9	function	fn_00752ef9		?use_facet@std@@YAABV?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	callers		none
+0x00752fd5	function	fn_00752fd5		?use_facet@std@@YAABV?$moneypunct@G$0A@@1@ABVlocale@1@PBV21@_N@Z	callers		none
 0x007530a4	function	std::use_facet		?use_facet@std@@YAABV?$moneypunct@G$00@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x00753173	function	std::use_facet		?use_facet@std@@YAABV?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x00753237	function	std::use_facet		?use_facet@std@@YAABV?$time_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	claim		claim
@@ -22085,63 +22080,63 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00753bfb	function	fn_00753bfb		?fn_00753bfb@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x00753c49	function	fn_00753c49		?fn_00753c49@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x00753c97	function	fn_00753c97		??0?$_Mpunct@G@std@@QAE@I_N@Z	claim		none
-0x00753cf6	function	fn_00753cf6		?fn_00753cf6@@YAXXZ	callers		none
-0x00753d43	function	fn_00753d43		?fn_00753d43@@YAXXZ	callers		none
-0x00753d90	function	fn_00753d90		?fn_00753d90@@YAXXZ	callers		none
-0x00753ddd	function	fn_00753ddd		?fn_00753ddd@@YAXXZ	callers		none
-0x00753e2a	function	fn_00753e2a		?fn_00753e2a@@YAXXZ	callers		none
-0x00753e77	function	fn_00753e77		?fn_00753e77@@YAXXZ	callers		none
-0x00753ec4	function	fn_00753ec4		?fn_00753ec4@@YAXXZ	callers		none
-0x00753f11	function	fn_00753f11		?fn_00753f11@@YAXXZ	callers		none
-0x00753f5e	function	fn_00753f5e		?fn_00753f5e@@YAXXZ	callers		none
-0x00753fab	function	fn_00753fab		?fn_00753fab@@YAXXZ	callers		none
-0x00753ff8	function	fn_00753ff8		?fn_00753ff8@@YAXXZ	callers		none
-0x00754045	function	fn_00754045		?fn_00754045@@YAXXZ	callers		none
-0x00754092	function	fn_00754092		?fn_00754092@@YAXXZ	callers		none
-0x00754100	function	fn_00754100					none
+0x00753cf6	function	fn_00753cf6		?fn_00753cf6@@YAXXZ	claim		none
+0x00753d43	function	fn_00753d43		?fn_00753d43@@YAXXZ	claim		none
+0x00753d90	function	fn_00753d90		?fn_00753d90@@YAXXZ	claim		none
+0x00753ddd	function	fn_00753ddd		?fn_00753ddd@@YAXXZ	claim		none
+0x00753e2a	function	fn_00753e2a		?fn_00753e2a@@YAXXZ	claim		none
+0x00753e77	function	fn_00753e77		?fn_00753e77@@YAXXZ	claim		none
+0x00753ec4	function	fn_00753ec4		?fn_00753ec4@@YAXXZ	claim		none
+0x00753f11	function	fn_00753f11		?fn_00753f11@@YAXXZ	claim		none
+0x00753f5e	function	fn_00753f5e		?fn_00753f5e@@YAXXZ	claim		none
+0x00753fab	function	fn_00753fab		?fn_00753fab@@YAXXZ	claim		none
+0x00753ff8	function	fn_00753ff8		?fn_00753ff8@@YAXXZ	claim		none
+0x00754045	function	fn_00754045		?fn_00754045@@YAXXZ	claim		none
+0x00754092	function	fn_00754092		?fn_00754092@@YAXXZ	claim		none
+0x00754100	function	fn_00754100		?_Makexloc@_Locimp@locale@std@@CAXABV_Locinfo@3@HPAV123@PBV23@@Z	callers		none
 0x00754458	function	fn_00754458	std::collate<char>				vtable
-0x00754496	function	fn_00754496	std::collate<char>				vtable
+0x00754496	function	fn_00754496	std::collate<char>	?do_transform@?$collate@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PBD0@Z	claim		vtable
 0x00754565	function	fn_00754565	std::collate<char>				vtable
-0x00754586	function	fn_00754586	std::messages<char>				vtable
-0x007545f7	function	fn_007545f7	std::money_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x00754725	function	fn_00754725	std::money_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x007547af	function	fn_007547af	std::money_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x007548d9	function	fn_007548d9	std::money_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>				vtable
+0x00754586	function	fn_00754586	std::messages<char>	?do_get@?$messages@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@HHHABV32@@Z	claim		vtable
+0x007545f7	function	fn_007545f7	std::money_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get@?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0_NAAVios_base@2@AAHAAO@Z	claim		vtable
+0x00754725	function	fn_00754725	std::money_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get@?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0_NAAVios_base@2@AAHAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		vtable
+0x007547af	function	fn_007547af	std::money_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>	?do_put@?$money_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@_NAAVios_base@2@DO@Z	claim		vtable
+0x007548d9	function	fn_007548d9	std::money_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>	?do_put@?$money_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@_NAAVios_base@2@DABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		vtable
 0x007549f1	function	fn_007549f1	std::numpunct<char>				vtable
-0x007549f5	function	fn_007549f5	tFx_Base				vtable
+0x007549f5	function	fn_007549f5	tFx_Base	?vfunction6@tFx_Base@@UAE_NXZ	claim		none
 0x007549f9	function	fn_007549f9	std::numpunct<char>				vtable
 0x00754a2f	function	fn_00754a2f	std::numpunct<char>				vtable
-0x00754a65	function	fn_00754a65	std::_Mpunct<char>				vtable
-0x00754a9b	function	fn_00754a9b	tIndividualShipSystem	?fn_00754a9b@tEntityShip@@QAEJXZ	callers		vtable
-0x00754a9f	function	fn_00754a9f	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x00754b50	function	fn_00754b50	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x00754c65	function	fn_00754c65	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x00754ca3	function	fn_00754ca3	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x00754ce1	function	fn_00754ce1	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
-0x00754d47	function	fn_00754d47	std::time_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>				vtable
+0x00754a65	function	fn_00754a65	std::_Mpunct<char>	?do_negative_sign@?$_Mpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	claim		vtable
+0x00754a9b	function	fn_00754a9b	tEntityShip	?fn_00754a9b@tEntityShip@@QAEJXZ	claim		none
+0x00754a9f	function	fn_00754a9f	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get_time@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00754b50	function	fn_00754b50	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get_date@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00754c65	function	fn_00754c65	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get_weekday@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00754ca3	function	fn_00754ca3	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get_monthname@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00754ce1	function	fn_00754ce1	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>	?do_get_year@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHPAUtm@@@Z	claim		vtable
+0x00754d47	function	fn_00754d47	std::time_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>	?do_put@?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@PBUtm@@DD@Z	claim		vtable
 0x00754e20	function	std::locale::facet::~facet	std::locale::facet				sdk
 0x00754e27	function	fn_00754e27	std::messages<char>				vtable
 0x00754e43	function	fn_00754e43		??1?$messages@D@std@@UAE@XZ	claim		none
-0x00754e66	function	fn_00754e66					none
+0x00754e66	function	fn_00754e66		??_G?$moneypunct@D$0A@@std@@UAEPAXI@Z	claim		none
 0x00754e82	function	fn_00754e82	std::time_get<char,std::istreambuf_iterator<char,std::char_traits<char>_>_>				vtable
 0x00754e9e	function	fn_00754e9e		??1?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ	claim		none
 0x00754ec1	function	fn_00754ec1	std::time_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>				vtable
 0x00754edd	function	~time_put<>					fid
-0x00754ef7	thunk	fn_00754ef7					none
+0x00754ef7	thunk	fn_00754ef7		??1?$moneypunct@D$0A@@std@@UAE@XZ	claim		none
 0x00754efc	function	fn_00754efc		??1?$_Mpunct@D@std@@UAE@XZ	claim		none
 0x00754f30	function	fn_00754f30	std::_Mpunct<char>				vtable
 0x00754f4c	function	fn_00754f4c		?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z	claim		none
-0x00754f72	function	fn_00754f72					none
-0x00754f9a	function	fn_00754f9a					none
+0x00754f72	function	fn_00754f72		?_Init@?$messages@D@std@@IAEXABV_Locinfo@2@@Z	claim		none
+0x00754f9a	function	fn_00754f9a		?_Getmfld@?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@0_NAAVios_base@2@@Z	claim		none
 0x0075580f	function	fn_0075580f		?_Putmfld@?$money_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@_NAAVios_base@2@D1V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		none
-0x00755dba	function	fn_00755dba					none
-0x00755dfa	function	fn_00755dfa		?_Init@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@IAEXABV_Locinfo@2@@Z	callers		none
+0x00755dba	function	fn_00755dba		??0?$_Mpunct@D@std@@QAE@ABV_Locinfo@1@I_N@Z	claim		none
+0x00755dfa	function	fn_00755dfa		?_Init@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@IAEXABV_Locinfo@2@@Z	claim		none
 0x00755e2d	function	fn_00755e2d		?_Getint@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@CAHAAV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@0HHAAH@Z	claim		none
-0x00755f64	function	fn_00755f64		?grouping@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	callers		none
+0x00755f64	function	fn_00755f64		?grouping@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	claim		none
 0x00755f7b	function	fn_00755f7b		?negative_sign@?$_Mpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	claim		none
-0x00755f92	function	fn_00755f92		?_Init@?$_Mpunct@D@std@@IAEXABV_Locinfo@2@@Z	callers		none
+0x00755f92	function	fn_00755f92		?_Init@?$_Mpunct@D@std@@IAEXABV_Locinfo@2@@Z	claim		none
 0x0075606c	function	fn_0075606c		?_Makpat@?$_Mpunct@D@std@@AAEXAAUpattern@money_base@2@DDD@Z	claim		none
-0x007560cd	function	fn_007560cd					none
+0x007560cd	function	std::use_facet		?use_facet@std@@YAABV?$collate@D@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x00756191	function	std::use_facet		?use_facet@std@@YAABV?$messages@D@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x00756255	function	std::use_facet		?use_facet@std@@YAABV?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x00756331	function	std::use_facet		?use_facet@std@@YAABV?$money_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	claim		claim
@@ -22149,8 +22144,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007564dc	function	std::use_facet		?use_facet@std@@YAABV?$moneypunct@D$00@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x007565ab	function	std::use_facet		?use_facet@std@@YAABV?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	claim		claim
 0x0075666f	function	std::use_facet		?use_facet@std@@YAABV?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@1@ABVlocale@1@PBV21@_N@Z	claim		claim
-0x00756733	function	std::collate<char>::collate<char>	std::collate<char>				rtti
-0x00756787	function	fn_00756787		??0?$messages@D@std@@QAE@I@Z	callers		none
+0x00756733	function	std::collate<char>::collate<char>	std::collate<char>	??0?$collate@D@std@@QAE@I@Z	callers		rtti
+0x00756787	function	fn_00756787		??0?$messages@D@std@@QAE@I@Z	claim		none
 0x007567f9	function	fn_007567f9		??0?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@QAE@I@Z	claim		none
 0x00756852	function	fn_00756852		??0?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@QAE@I@Z	claim		none
 0x007568bf	function	fn_007568bf		?fn_007568bf@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
@@ -22162,18 +22157,18 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00756a93	function	fn_00756a93		?fn_00756a93@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x00756ae1	function	fn_00756ae1		?fn_00756ae1@@YAPAVfn_00402b90_Obj@@PAV1@@Z	claim		none
 0x00756b2f	function	fn_00756b2f		??0?$_Mpunct@D@std@@QAE@I_N@Z	claim		none
-0x00756b8e	function	fn_00756b8e		?fn_00756b8e@@YAXXZ	callers		none
-0x00756bdb	function	fn_00756bdb		?fn_00756bdb@@YAXXZ	callers		none
-0x00756c28	function	fn_00756c28		?fn_00756c28@@YAXXZ	callers		none
-0x00756c75	function	fn_00756c75		?fn_00756c75@@YAXXZ	callers		none
-0x00756cc2	function	fn_00756cc2		?fn_00756cc2@@YAXXZ	callers		none
-0x00756d0f	function	fn_00756d0f		?fn_00756d0f@@YAXXZ	callers		none
-0x00756d5c	function	fn_00756d5c		?fn_00756d5c@@YAXXZ	callers		none
-0x00756da9	function	fn_00756da9		?fn_00756da9@@YAXXZ	callers		none
+0x00756b8e	function	fn_00756b8e		?fn_00756b8e@@YAXXZ	claim		none
+0x00756bdb	function	fn_00756bdb		?fn_00756bdb@@YAXXZ	claim		none
+0x00756c28	function	fn_00756c28		?fn_00756c28@@YAXXZ	claim		none
+0x00756c75	function	fn_00756c75		?fn_00756c75@@YAXXZ	claim		none
+0x00756cc2	function	fn_00756cc2		?fn_00756cc2@@YAXXZ	claim		none
+0x00756d0f	function	fn_00756d0f		?fn_00756d0f@@YAXXZ	claim		none
+0x00756d5c	function	fn_00756d5c		?fn_00756d5c@@YAXXZ	claim		none
+0x00756da9	function	fn_00756da9		?fn_00756da9@@YAXXZ	claim		none
 0x00756e17	function	fn_00756e17		__Mbrtowc	claim		none
 0x00756e7a	function	fn_00756e7a		?fn_00756e7a@@YAHPAGPBDIPAHPBU_Cvtvec@@@Z	claim		none
 0x00756f8d	function	fn_00756f8d		_btowc	claim		none
-0x00756fce	function	fn_00756fce		?fn_00756fce@@YA?AU_Collvec@@XZ	claim		none
+0x00756fce	function	fn_00756fce		__Getcoll	claim		none
 0x00757030	function	fn_00757030					none
 0x00757060	function	fn_00757060					none
 0x007570a0	function	fn_007570a0					none
@@ -22250,9 +22245,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00758e70	function	tFileStream::mPut	tFileStream	?mPut@tFileStream@@UAEAAVtStream@@PAXK@Z	claim		claim
 0x00758eb0	function	tParsePath::mGetPathOrDir	tParsePath	?mGetPathOrDir@tParsePath@@IAEXPAVtPath@@PAVtDir@@VtString@@V3@@Z	claim		claim
 0x007594c0	function	tParsePath::mGetPath	tParsePath	?mGetPath@tParsePath@@QAE?AVtPath@@VtString@@VtDir@@@Z	claim		claim
-0x007595c0	function	tFile::mPath	tFile				sdk
-0x00759600	function	tFile::mWrite8u	tFile	?mWrite8u@tFile@@UAEEPAE@Z	mangled		mangled
-0x00759610	function	tBufFile::mPath	tBufFile	?mPath@tBufFile@@UAE?AVtPath@@XZ	mangled		mangled
+0x007595c0	function	tFile::mPath	tFile	?mPath@tFile@@UAE?AVtPath@@XZ	claim		claim
+0x00759600	function	tFile::mWrite8u	tFile	?mWrite8u@tFile@@UAEEPAE@Z	claim		claim
+0x00759610	function	tBufFile::mPath	tBufFile	?mPath@tBufFile@@UAE?AVtPath@@XZ	claim		claim
 0x00759630	function	tFile::mRead32s	tFile	?mRead32s@tFile@@UAEEPAJ@Z	claim		claim
 0x00759640	function	tFile::mRead32u	tFile	?mRead32u@tFile@@UAEEPAK@Z	claim		claim
 0x00759650	function	tFile::mRead16s	tFile	?mRead16s@tFile@@UAEEPAF@Z	claim		claim
@@ -22266,7 +22261,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00759840	function	tFile::mWrite16u	tFile	?mWrite16u@tFile@@UAEEPAG@Z	claim		claim
 0x00759850	function	tFile::mWrite8s	tFile	?mWrite8s@tFile@@UAEEPAC@Z	claim		claim
 0x00759860	function	std::vector<tDir,std::allocator<tDir>_>::erase	std::vector<tDir,std::allocator<tDir>_>	?erase@?$vector@VtDir@@V?$allocator@VtDir@@@std@@@std@@QAEPAVtDir@@PAV3@@Z	mangled		mangled
-0x007598a0	function	tParsePath::tParsePath	tParsePath	??0tParsePath@@QAE@XZ	mangled		mangled
+0x007598a0	function	tParsePath::tParsePath	tParsePath	??0tParsePath@@QAE@XZ	claim		claim
 0x00759910	function	std::vector<tDir,std::allocator<tDir>_>::size	std::vector<tDir,std::allocator<tDir>_>	?size@?$vector@VtDir@@V?$allocator@VtDir@@@std@@@std@@QBEIXZ	mangled		mangled
 0x00759930	function	std::vector<tDir,std::allocator<tDir>_>::insert	std::vector<tDir,std::allocator<tDir>_>	?insert@?$vector@VtDir@@V?$allocator@VtDir@@@std@@@std@@QAEPAVtDir@@PAV3@ABV3@@Z	mangled		mangled
 0x00759ac0	function	std::vector<tDir,std::allocator<tDir>_>::_Ucopy	std::vector<tDir,std::allocator<tDir>_>	?_Ucopy@?$vector@VtDir@@V?$allocator@VtDir@@@std@@@std@@IAEPAVtDir@@PBV3@0PAV3@@Z	mangled		mangled
@@ -22280,14 +22275,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0075a080	function	tFontDraw::mDrawString	tFontDraw	?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@PAU2@EH@Z	claim		claim
 0x0075a240	function	tFontDraw::mDrawString	tFontDraw	?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@HW4eFontDrawFmt@1@PAU2@EH@Z	claim		claim
 0x0075a5e0	function	tString::mOSString	tString	?mOSString@tString@@QAEPADXZ	claim		claim
-0x0075a650	thunk	fn_0075a650					none
+0x0075a650	thunk	fn_0075a650		_RtlUnwind@16	callers		none
 0x0075a656	function	fn_0075a656		?fn_0075a656@@YAHPBDPAU_utimbuf@@@Z	claim		none
 0x0075a68d	function	fn_0075a68d		?fn_0075a68d@@YAHHPAU_utimbuf@@@Z	claim		none
 0x0075a7c4	function	fn_0075a7c4		?fn_0075a7c4@@YANPBDPAPAD@Z	claim		none
 0x0075a86e	function	fn_0075a86e		?fn_0075a86e@@YAGGPAU_iobuf@@@Z	claim		none
 0x0075a898	function	fn_0075a898		?fn_0075a898@@YAGGPAU_iobuf@@@Z	claim		none
 0x0075a991	function	fn_0075a991		?fn_0075a991@@YAGGPAU_iobuf@@@Z	claim		none
-0x0075a9bb	function	fn_0075a9bb		?fn_0075a9bb@@YAGGPAU_iobuf@@@Z	callers		none
+0x0075a9bb	function	fn_0075a9bb		?fn_0075a9bb@@YAGGPAU_iobuf@@@Z	claim		none
 0x0075aaa8	function	fn_0075aaa8		?fn_0075aaa8@@YAGPAU_iobuf@@@Z	claim		none
 0x0075aacb	function	fn_0075aacb		?fn_0075aacb@@YAGPAU_iobuf@@@Z	claim		none
 0x0075abbc	function	fn_0075abbc		?fn_0075abbc@@YAXXZ	claim		none
