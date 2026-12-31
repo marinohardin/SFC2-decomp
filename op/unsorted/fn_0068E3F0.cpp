@@ -6,6 +6,7 @@
 #define THTMLLINE_SHORT_LINK	// MATCH-ONLY: see unsorted/tHTMLLine.h
 #include <new>
 #include <vector>
+#include "unsorted/fn_0068ed80_vector.h"
 #include "unsorted/tHtmlParser.h"
 #include "unsorted/tImageSegment.h"
 #include "unsorted/tTextLine.h"
@@ -277,6 +278,15 @@ void fn_0068ed40_Vec::fn_0068ed40()
 		p->~fn_0068e4e0();
 	operator delete(m4);
 	mc = m8 = m4 = 0;
+}
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0068ed80
+unsigned int vector< tSmartPtr< tLanguageTag > >::capacity() const
+{
+	return _First == 0 ? 0 : _End - _First;
+}
 }
 
 #include "unsorted/fn_0068edd0_owner.h"

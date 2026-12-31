@@ -264,6 +264,19 @@ fn_004021d1_Checksum::fn_004021d1_Checksum()
 	m04 = -1;
 }
 
+// HYPOTHESIS: only this virtual function of the class is known here.
+namespace CryptoPP { class CRC32
+{
+public:
+	virtual unsigned int DigestSize() const;
+}; }
+
+// FUNCTION: STARFLEETOP 0x006b9b10
+unsigned int CryptoPP::CRC32::DigestSize() const
+{
+	return 4;
+}
+
 // HYPOTHESIS: only the destructor (0x006b9b40) and its deleting form are known.
 class fn_006b9b20_object
 {

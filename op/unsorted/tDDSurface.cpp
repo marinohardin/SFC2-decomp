@@ -373,6 +373,24 @@ int tDDSurface::mAddRef()
     return ++field_40;
 }
 
+namespace CryptoPP { class ECP; struct ECPPoint; template<class T> class ECPublicKey; }
+
+// HYPOTHESIS: only the offset of the base point is known.
+namespace CryptoPP { template<> class ECPublicKey<ECP>
+{
+public:
+	const ECPPoint &BasePoint() const;
+
+	char	field_00[0x48];
+	char	field_48[1];
+}; }
+
+// FUNCTION: STARFLEETOP 0x006a7900
+const CryptoPP::ECPPoint &CryptoPP::ECPublicKey<CryptoPP::ECP>::BasePoint() const
+{
+	return *(const ECPPoint *)field_48;
+}
+
 // FUNCTION: STARFLEETOP 0x006a7910
 unsigned char tDDSurface::mIsVideoMemory()
 {

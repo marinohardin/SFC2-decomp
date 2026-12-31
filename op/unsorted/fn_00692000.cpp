@@ -177,6 +177,7 @@ void fn_0068ff60_Root::fn_006926e0( tDir dir )
 #include <memory>
 
 #include "unsorted/fn_00692720_vector.h"
+#include "unsorted/fn_00692700_vector.h"
 
 
 
@@ -189,6 +190,15 @@ void fn_0068ff60_Root::fn_006926e0( tDir dir )
 
 
 
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00692700
+unsigned int vector< CryptoPP::PolynomialMod2 >::size() const
+{
+	return _First == 0 ? 0 : _Last - _First;
+}
+}
 
 // FUNCTION: STARFLEETOP 0x00692720
 fn_00692720_vector::entry *fn_00692720_vector::fn_00692720( const entry *first, const entry *last, entry *dest )
@@ -235,6 +245,15 @@ inline void fn_006927e0_Clip( tGLRectI &to, int left, int top, int right, int bo
 }
 
 // Draws a text at a position, clipped to the surface and to the area.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00692790
+template<> void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V )
+{
+	new ((void *)_P) pair<const long, long>( _V );
+}
+}
+
 // FUNCTION: STARFLEETOP 0x006927e0
 bool tSurface::fn_006927e0( int x, int y, int color, int font, const unsigned short *text, const tRect *area )
 {

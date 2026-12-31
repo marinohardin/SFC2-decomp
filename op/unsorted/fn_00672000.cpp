@@ -179,6 +179,16 @@ void fn_006721f0_tree::fn_006721f0()
 
 // HYPOTHESIS: the _Min of a tree: a node starts with its left pointer and has its nil flag at
 // +0x11; the node's value type is not known.
+#include "unsorted/fn_006724f0_pair.h"
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006724f0
+pair<fn_006dc5c0_tree::iterator, bool>::pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2 ) : first( _V1 ), second( _V2 )
+{
+}
+}
+
 // FUNCTION: STARFLEETOP 0x00672510
 char **fn_00672510(char **node)
 {
@@ -242,6 +252,17 @@ fn_00672780_node* fn_00672780_tree::fn_006727b0(const unsigned long& key)
 
 // HYPOTHESIS: the scalar deleting destructor of the value in the tree of fn_006721f0_tree, a
 // tString first (its implicit destructor is 0x004bd853); written as a member, as its caller uses it.
+class tCoopThread;
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006727e0
+void _Construct( tCoopThread **_P, tCoopThread *const& _V )
+{
+	new ((void *)_P) tCoopThread*( _V );
+}
+}
+
 // FUNCTION: STARFLEETOP 0x00672850
 void* fn_00672850_type::fn_00672850( unsigned int flags )
 {

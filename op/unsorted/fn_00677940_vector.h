@@ -6,6 +6,7 @@
 
 #include <vector>
 #include "Common/SmartPtr.h"
+#include "unsorted/fn_0068ed80_vector.h"
 
 class tCoopThread;
 class tLanguageTag;
@@ -22,16 +23,6 @@ public:
 protected:
 	allocator< void* > _Alloc;
 	void **_First, **_Last, **_End;
-};
-template<> class vector< tSmartPtr< tLanguageTag > >
-{
-public:
-	unsigned int capacity() const;
-protected:
-	// The helpers 0x00720d50 calls (0x007212e0, 0x00721310, 0x00721350).
-	void _Destroy( tSmartPtr< tLanguageTag >* _F, tSmartPtr< tLanguageTag >* _L );
-	tSmartPtr< tLanguageTag >* _Ucopy( const tSmartPtr< tLanguageTag >* _F, const tSmartPtr< tLanguageTag >* _L, tSmartPtr< tLanguageTag >* _P );
-	void _Ufill( tSmartPtr< tLanguageTag >* _F, unsigned int _N, const tSmartPtr< tLanguageTag >& _X );
 };
 template<> class vector< tCoopThread* >
 {
