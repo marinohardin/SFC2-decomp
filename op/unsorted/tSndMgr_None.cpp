@@ -10,12 +10,7 @@
 class tSndMgr_None : public tSndMgr_Base
 {
 public:
-	tSndMgr_None()
-	{
-		field_4 = 100;
-		field_8 = 100;
-		field_c = 100;
-	}
+	tSndMgr_None();
 	virtual ~tSndMgr_None();
 
 	// HYPOTHESIS: slot 7 of the sound manager vtable (tSndMgr_Miles::vfunction7); the slots before
@@ -32,6 +27,14 @@ public:
 // The dynamic initializer; the constructor it jumps to follows it, at 0x00484036.
 // FUNCTION: STARFLEETOP 0x0048402c
 tSndMgr_None g_00915608;
+
+// FUNCTION: STARFLEETOP 0x00484036
+tSndMgr_None::tSndMgr_None()
+{
+	field_4 = 100;
+	field_8 = 100;
+	field_c = 100;
+}
 
 // FUNCTION: STARFLEETOP 0x0048404b
 long tSndMgr_None::vfunction7( long param_1, long param_2 )

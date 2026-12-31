@@ -160,3 +160,6 @@ void fn_00459c26(std::map<int, int>* counts, FILE* file)
 	}
 	fprintf(file, "\n\n");
 }
+
+// The library's map destructor, which the two static maps of 0x00459a74 use.
+// FUNCTION: STARFLEETOP 0x0045a0d7 ??1?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAE@XZ

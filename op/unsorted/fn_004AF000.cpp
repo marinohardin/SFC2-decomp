@@ -290,11 +290,7 @@ void __fastcall fn_004afc87(void *self, int, int first, int second)
 	array[1]++;
 }
 
-// HYPOTHESIS: orders two elements of the 8-byte growable array for the sort below.
-static int __cdecl fn_004afd06(const void *a, const void *b)
-{
-	return *(const int *)a - *(const int *)b;
-}
+static int __cdecl fn_004afd06(const void *a, const void *b);
 
 // HYPOTHESIS: sorts the 8-byte growable array of 0x004afc63.
 // FUNCTION: STARFLEETOP 0x004afcf1
@@ -302,6 +298,14 @@ void __fastcall fn_004afcf1(void *self)
 {
 	int *array = (int *)self;
 	qsort( (void *)array[0], array[1], 8, fn_004afd06 );
+}
+
+// HYPOTHESIS: orders two elements of the 8-byte growable array for the sort above, by their second
+// dword, larger first.
+// FUNCTION: STARFLEETOP 0x004afd06
+static int __cdecl fn_004afd06(const void *a, const void *b)
+{
+	return ((const int *)b)[1] - ((const int *)a)[1];
 }
 
 // HYPOTHESIS: clears eight floats and four dwords at +0x10 and three blocks after them,
