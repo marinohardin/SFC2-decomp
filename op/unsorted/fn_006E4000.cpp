@@ -3,8 +3,22 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: these members of basic_string are called, never emitted here
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR
+#define XSTRING_OUT_OF_LINE_GROW
+#define XSTRING_OUT_OF_LINE_TIDY
+#define TREF_006E15B0_EXPANDED	// MATCH-ONLY: 0x006e4d30 expands the release of the request
 #include <map>
+#include <string>
 #include "unsorted/fn_0060ac82_tree.h"
+
+// MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
+// where the header's _Tidy() is expanded.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
 
 // MATCH-ONLY: the original calls the library's _Construct of this pair out of line; the
 // specialization is declared so that VC6 does not expand the template here.
@@ -401,76 +415,105 @@ void fn_006e48d0_object::fn_006e48d0()
 	field_98 = -1;
 }
 
-#include "unsorted/fn_0046de63_Object.h"
-#include "unsorted/fn_0052e000_tree.h"
-#include "unsorted/fn_005d90f6_section.h"
-#include "unsorted/fn_005d9200_object.h"
+#define DETECTFIREWALLOP_MEMBERS
+#define WONAPI_SERVERREQUESTOP_EXPANDED	// MATCH-ONLY: 0x006e4950 is made from the members
+#include "unsorted/DetectFirewallOp.h"
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006e19b0_object.h"
+#include "unsorted/tObject_006e3240.h"
+#include "unsorted/WONAPI__BlockingSocket.h"
+#include "unsorted/fn_006cdf80_owner.h"
 
-// HYPOTHESIS: the value a node of the first tree points to, as 0x005d9200 deletes it: a counted
-// pointer.
-class fn_006e4af0_value
+// FUNCTION: STARFLEETOP 0x006e4900
+WONAPI::DetectFirewallOp::DetectFirewallOp( fn_0046de63_object* servers ) :
+	WONAPI::ServerRequestOp( (fn_0046de63_Object*)servers )
 {
-public:
-	~fn_006e4af0_value()
-	{
-		if ( field_00 )
-			field_00->fn_0046de63();
-	}
+	( (fn_006e48d0_object*)this )->fn_006e48d0();
+}
 
-	fn_0046de63_Object *field_00;
-};
+// The compiler's deleting destructor, of the implicit destructor.
+// FUNCTION: STARFLEETOP 0x006e4930 ??_GDetectFirewallOp@WONAPI@@UAEPAXI@Z
 
-// HYPOTHESIS: the first tree of fn_005d9200_object.
-// MATCH-ONLY: with its destructor (0x005d9281) inline, which the original expanded here.
-struct fn_006e4af0_tree
-{
-	~fn_006e4af0_tree()
-	{
-		( (fn_005d9281_tree *)this )->fn_005d9329( ( (fn_005d9281_tree *)this )->begin(), ( (fn_005d9281_tree *)this )->end() );
-		operator delete( head );
-		head = 0, size = 0;
-		operator delete( nil );
-		nil = 0;
-	}
-	fn_0052e144_Iterator begin() { return fn_0052e144_Iterator( head->left ); }
-	fn_0052e144_Iterator end() { return fn_0052e144_Iterator( head ); }
+// The compiler's own destructor, with those of the members and bases expanded.
+// FUNCTION: STARFLEETOP 0x006e4950 ??1DetectFirewallOp@WONAPI@@UAE@XZ
 
-	char field_00[ 0x04 ];
-	fn_0052e144_Node *head;
-	fn_0052e144_Node *nil;
-	char field_0c[ 0x04 ];
-	long size;
-};
-
-// HYPOTHESIS: fn_005d9200_object.
-// MATCH-ONLY: with its destructor (0x005d9200) inline, which the original expanded here.
-class fn_006e4af0_trees
-{
-public:
-	~fn_006e4af0_trees()
-	{
-		for ( fn_0052e144_Iterator it = field_00.begin(); it.ptr != field_00.end().ptr; it.fn_0052e144() )
-			delete (fn_006e4af0_value *)it.ptr->value.m_04;
-	}
-
-	fn_006e4af0_tree field_00;
-	fn_005d92b9_object field_14;
-};
-
-// HYPOTHESIS: a critical section and the trees it guards, as WONAPI::AsyncOpWithTracker holds them;
-// the original name is not known.
-class fn_006e4af0_object
-{
-public:
-	~fn_006e4af0_object();
-
-	fn_005d90f6_section field_00;
-	fn_006e4af0_trees field_18;
-};
+#include "unsorted/fn_006e4af0_object.h"
 
 // FUNCTION: STARFLEETOP 0x006e4af0
 fn_006e4af0_object::~fn_006e4af0_object()
 {
+}
+
+// Opens a socket on the port to test and listens there, then goes on with the base's function. Ends
+// with the error when either fails.
+// MATCH-ONLY: the casts reach the callees on the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x006e4bc0
+void WONAPI::DetectFirewallOp::fn_006e4bc0()
+{
+	if ( field_e8 )
+	{
+		( (fn_006d4b60_ref< fn_006e0520_owner >*)&field_e4 )->set( (fn_006e0520_owner*)new WONAPI::BlockingSocket( 0 ) );
+		int error = ( (fn_006d4b60_ref< fn_006cdf80_owner >*)&field_e4 )->get()->fn_006ce1e0( field_dc, false );
+		if ( error )
+		{
+			( (fn_006e0520_owner*)this )->fn_006e0530( error );
+			return;
+		}
+		error = ( (fn_006d4b60_ref< fn_006cdf80_owner >*)&field_e4 )->get()->fn_006ce420( 5 );
+		if ( error )
+		{
+			( (fn_006e0520_owner*)this )->fn_006e0530( error );
+			return;
+		}
+		field_dc = ( (fn_006d4b60_ref< fn_006cdf80_owner >*)&field_e4 )->get()->fn_006cdf90();
+	}
+	fn_006df6d0();
+}
+
+// FUNCTION: STARFLEETOP 0x006e4ce0
+void WONAPI::DetectFirewallOp::fn_006e4ce0()
+{
+	if ( field_e4.m_00 )
+	{
+		field_e4.m_00->fn_vfunction1();
+		( (fn_006d4b60_ref< fn_006e0520_owner >*)&field_e4 )->clear();
+	}
+}
+
+// Makes the request: the port to test and the number at +0x90, among fixed numbers.
+// HYPOTHESIS: the members at +0x8c and +0x90 are the base's; what they are is not known.
+// HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006e4d30
+int WONAPI::DetectFirewallOp::fn_006e4d30()
+{
+	WONAPI::WriteBuffer buffer( field_8c );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 5 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( 3 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( 1 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( field_dc );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3400( true );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3430( field_90 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3400( false );
+	field_d4.set( reinterpret_cast< fn_0046de63_Object* >(
+		reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().mPtr ) );
+	return 0x186d6;
+}
+
+// HYPOTHESIS: the reply is the counted byte block at +0xd8; what the three numbers read from it
+// are is not known.
+// FUNCTION: STARFLEETOP 0x006e4e70
+int WONAPI::DetectFirewallOp::fn_006e4e70()
+{
+	tRef_006e15b0& reply = *(tRef_006e15b0*)field_d8;
+	WONAPI::fn_006e16c0_object buffer( reply.mPtr ? reply.mPtr->m08 : 0, reply.mPtr ? reply.mPtr->m0c : 0 );
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	unsigned char kind = reader.fn_006e19b0();
+	short first = reader.fn_006e19c0();
+	short second = reader.fn_006e19c0();
+	if ( kind == 5 && first == 3 && second == 2 )
+		return reader.fn_006e19c0();
+	return 0x186d4;
 }
 
 #include <string>
@@ -565,9 +608,73 @@ void fn_006e4ef0_tree::fn_006e4ef0()
 	destroy();
 }
 
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
+
+// The compiler's deleting destructor; 0x005d90f6 is the implicit destructor it calls.
+// FUNCTION: STARFLEETOP 0x006e4fc0 ??_GAsyncOpWithTracker@WONAPI@@UAEPAXI@Z
+
+// MATCH-ONLY: exists only to make this unit emit the class's vftable and with it the deleting
+// destructor above; not a function of the original.
+void fn_emit_006e4fc0()
+{
+	new WONAPI::AsyncOpWithTracker;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 // FUNCTION: STARFLEETOP 0x006e4fe0
 int fn_006e4fe0(int a1)
 {
 	return a1;
+}
+
+// Declared as defined elsewhere, so this unit only calls them (0x0057aa2e, 0x00450d17).
+namespace std
+{
+string operator+( const char* _L, const string& _R );
+template<> string __cdecl operator+(const string& _L, const char* _R);
+}
+
+#include "unsorted/fn_006e4ff0_text.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The two operators, with that class as the result.
+typedef std::string ( __cdecl *fn_006e4ff0_prefix )( const char*, const std::string& );
+typedef std::string ( __cdecl *fn_006e4ff0_suffix )( const std::string&, const char* );
+#define fn_006e4ff0_PREFIX( _S, _T ) \
+	( ( fn_006e4ff0_text ( __cdecl * )( const char*, const std::string& ) )(fn_006e4ff0_prefix)std::operator+ )( _S, _T )
+#define fn_006e4ff0_SUFFIX( _T, _S ) \
+	( ( fn_006e4ff0_text ( __cdecl * )( const std::string&, const char* ) )(fn_006e4ff0_suffix)std::operator+ )( _T, _S )
+
+#define WONAPI_GETMOTDOP_MEMBERS
+#include "unsorted/WONAPI__GetMOTDOp.h"
+
+// Keeps the text it is given and makes the names of the two files the downloads are stored in.
+// FUNCTION: STARFLEETOP 0x006e4ff0
+WONAPI::GetMOTDOp::GetMOTDOp( const void* param_1 )
+{
+	field_80 = *(const std::string*)param_1;
+	field_a4[ 0 ] = "_wonsysmotd.txt";
+	field_a4[ 1 ] = fn_006e4ff0_SUFFIX( fn_006e4ff0_PREFIX( "_won", *(const std::string*)param_1 ).get(), "motd.txt" ).get();
 }

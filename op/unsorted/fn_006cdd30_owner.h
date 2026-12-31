@@ -1,5 +1,6 @@
-//	fn_006cdd30_owner.h
-//
+//	fn_006cdd30_owner.h: shared by fn_006CDB50.cpp and fn_006DB000.cpp.
+// Evidence:  calls (original name and file unknown)
+
 #ifndef fn_006cdd30_owner_h
 #define fn_006cdd30_owner_h 1
 
@@ -13,4 +14,4 @@ public:
 	char	m_3c;
 };
 
-#endif
+#endif	// fn_006cdd30_owner_h

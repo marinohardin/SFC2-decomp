@@ -8,12 +8,12 @@
 #include "unsorted/fn_005d9200_object.h"
 
 #include "unsorted/fn_005d90f6_section.h"
-
-
-
-
-
-
+#ifdef WONAPI_SERVERREQUESTOP_EXPANDED
+#include "unsorted/fn_006e4af0_object.h"
+#endif
+#ifdef WONAPI_HTTPGETOP_MEMBERS
+#include "unsorted/fn_006e58a0_tracker.h"
+#endif
 
 
 // HYPOTHESIS: the member at +0x3c: the section and the trees it guards.
@@ -37,10 +37,16 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 #endif
 	public:
 		class TrackerCompletion;	// defined in fn_006E1000.cpp
-		void fn_006e1580();
-	private:
+		void fn_006e1580();	// HYPOTHESIS: slot 3 of the vtable, declared as a plain member
+	protected:
+#ifdef WONAPI_SERVERREQUESTOP_EXPANDED	// MATCH-ONLY: unsorted/fn_006E4000.cpp alone: the library's copy of the member's destructor
+		fn_006e4af0_object field_3c;
+#elif defined( WONAPI_HTTPGETOP_MEMBERS )	// MATCH-ONLY: unsorted/fn_006E5000.cpp alone: 0x006e58a0 makes the member
+		fn_006e58a0_tracker field_3c;
+#else
 		fn_005d90f6_tracker field_3c;
-#ifndef FN_005D9200_OBJECT_CONSTRUCTOR	// with it, field_3c has the flag that is here
+#endif
+#if !defined( WONAPI_HTTPGETOP_MEMBERS ) && !defined( FN_005D9200_OBJECT_CONSTRUCTOR )	// with either, the member above ends with it
 		// HYPOTHESIS: a member without a destructor; WONAPI::ServerOp's own members start at +0x80.
 		void* field_7c;
 #endif

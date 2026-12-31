@@ -18,6 +18,32 @@ typedef WONAPI::ServerOp fn_006dea40_base;
 #define SERVERREQUESTOP_RESULT field_30
 // The copy of the list's destructor that 0x005d8ff5 calls (0x005d6a72).
 template<> std::list<int>::~list();
+#elif defined( WONAPI_GETCERTOP_MEMBERS )	// MATCH-ONLY: for unsorted/fn_006D8000.cpp, where the compiler makes GetCertOp's destructor from the members
+#include "unsorted/fn_006d8230_members.h"
+typedef WONAPI::ServerOp fn_006dea40_base;
+#define SERVERREQUESTOP_RESULT field_30
+#elif defined( WONAPI_SERVERREQUESTOP_EXPANDED )	// MATCH-ONLY: for unsorted/fn_006E4000.cpp: DetectFirewallOp's destructor expands those of the pointers and the list, where GetCertOp's calls them
+#include <list>
+#include "unsorted/WONAPI__ServerOp.h"
+typedef WONAPI::ServerOp fn_006dea40_base;
+#define SERVERREQUESTOP_RESULT field_30
+class tThread;
+// The list's step (0x006e3ce0) and its erase of one element (0x006dd880), which the original shares
+// between its lists.
+typedef std::list< tThread* > fn_006e3ce0_list;
+template<> fn_006e3ce0_list::iterator fn_006e3ce0_list::iterator::operator++( int );
+template<> std::list< tThread* >::iterator std::list< tThread* >::erase( iterator _P );
+// MATCH-ONLY: the library's range erase, its step _F++ through a pointer to the member, or VC6
+// expands it.
+template<> inline std::list< tThread* >::iterator std::list< tThread* >::erase( iterator _F, iterator _L )
+{
+	typedef fn_006e3ce0_list::iterator tIterator;
+	typedef tIterator (tIterator::*iStep)( int );
+	iStep step = &tIterator::operator++;
+	while ( _F != _L )
+		erase( ( _F.*step )( 0 ) );
+	return ( _F );
+}
 #else
 #include "unsorted/fn_006e0520_owner.h"
 typedef fn_006e0520_owner fn_006dea40_base;
@@ -31,7 +57,11 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 	{
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
+#if defined( WONAPI_GETCERTOP_MEMBERS ) || defined( WONAPI_SERVERREQUESTOP_EXPANDED )
+		virtual ~ServerRequestOp() {}
+#else
 		virtual ~ServerRequestOp();
+#endif
 		// HYPOTHESIS: virtual, as the table knows it from a vftable; the slots before it are not declared.
 		virtual long fn_005d9082();
 		void fn_006df6d0();
@@ -66,6 +96,25 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 		WONAPI::SmartPtr< fn_0046de63_Object > field_d0;
 		WONAPI::SmartPtr< fn_0046de63_Object > field_d4;
 		WONAPI::SmartPtr< fn_0046de63_Object > field_d8;
+#elif defined( WONAPI_GETCERTOP_MEMBERS )
+		fn_006d8230_list field_9c;
+		char field_a8[ 0xac - 0xa8 ];
+		tElement_006dbc40 field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		fn_006d8230_value field_d0;
+		fn_006d8230_ref field_d4;	// HYPOTHESIS: the request, a byte block
+		fn_006d8230_ref field_d8;	// HYPOTHESIS: the reply, a byte block
+#elif defined( WONAPI_SERVERREQUESTOP_EXPANDED )
+		std::list< tThread* > field_9c;	// HYPOTHESIS: a list; its element is not known
+		char field_a8[ 0xac - 0xa8 ];
+		fn_006d4b60_ref< fn_0046de63_Object > field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		fn_006d4b60_ref< fn_0046de63_Object > field_d0;
+		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
+		// MATCH-ONLY: the reply read as bytes, the name the other units' layout has for it.
+		__declspec( property( get = fn_reply ) ) char* field_d8;
+		char* fn_reply() { return reinterpret_cast< char* >( &m_reply ); }
+		fn_006d4b60_ref< fn_0046de63_Object > m_reply;	// HYPOTHESIS: the reply, a byte block
 #else
 		char field_3c[ 0x80 - 0x3c ];
 		void* field_80;	// HYPOTHESIS: a counted pointer to the socket

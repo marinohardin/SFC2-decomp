@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define FN_0046DE63_EXPANDED_5	// MATCH-ONLY: 0x006d68c0 and 0x006d6a10 expand the release, 0x006d6cf0 calls it
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_006d6200_Value.h"
@@ -196,21 +197,21 @@ void fn_006d5c50_owner::fn_006d6630( long now, long delay )
 
 #include "unsorted/fn_006dcc50_Tree.h"
 
-// HYPOTHESIS: a counted pointer at +0x5c, read and set under the lock at +8, and a tree with a place
-// in it, as fn_006d5300_owner of fn_006D5000.cpp has them; whether it is that class is not known.
-class fn_006d6780_owner
-{
-public:
-	fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780();
-	void fn_006d67d0( fn_0046de63_Object* object );
+#include "unsorted/fn_006d6780_owner.h"
+// The class that stood here is in the header above; the blank lines keep this unit's line numbers.
 
-	char m_00[ 0x8 ];
-	CRITICAL_SECTION field_08;
-	char m_20[ 0x44 - 0x20 ];
-	fn_006dcc50_Tree field_44;
-	fn_006dcc50_Tree::iterator field_58;
-	fn_006d4b60_ref< fn_0046de63_Object > field_5c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006d6780
 fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780_owner::fn_006d6780()
@@ -232,6 +233,73 @@ void fn_006d6780_owner::fn_006d67d0( fn_0046de63_Object* object )
 #include "unsorted/fn_006d6b60_tree.h"
 
 
+
+#define WONAPI_AUTH_CERTIFICATE_MEMBERS
+#include "unsorted/WONAPI__AuthCertificate.h"
+#include "unsorted/tElement_006d56b0.h"
+
+// FUNCTION: STARFLEETOP 0x006d6890
+bool WONAPI::AuthCertificateBase::fn_006d6890( long first, long second, long third )
+{
+	return false;
+}
+
+#include "unsorted/WONAPI__AuthPubKeyBlock.h"
+// The class that stood here is in the header above; the blank lines keep this unit's line numbers.
+
+
+
+
+
+
+
+
+// Name from the exe's RTTI. HYPOTHESIS: the members' types; its destructor is the compiler's own.
+namespace WONAPI { class AuthPeerData : public WONAPI::RefCount
+	{
+	public:
+		long field_4;	// HYPOTHESIS: the reference count
+		fn_006d4b60_ref< fn_0046de63_Object > field_8;
+		fn_006d4b60_ref< fn_0046de63_Object > field_c;
+		fn_006d4b60_ref< fn_0046de63_Object > field_10;
+		long field_14;
+		fn_006d6a10_key field_18;
+	};
+}
+
+// MATCH-ONLY: each of these makes this unit emit a class's vftable, and with it the class's two
+// destructors.
+// FUNCTION: STARFLEETOP 0x006d68a0 ??_GAuthCertificateBase@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d68c0 ??1AuthCertificateBase@WONAPI@@UAE@XZ
+
+// MATCH-ONLY: the first destructor of a unit that expands the key's counts two unwind states more
+// than the later ones; with this one in front, 0x006d68c0 counts them as the original does.
+void fn_emit_006d68c0( fn_006d6a10_key* key )
+{
+	delete key;
+}
+
+WONAPI::AuthCertificateBase* fn_emit_006d68a0()
+{
+	return new WONAPI::AuthCertificateBase;
+}
+
+// FUNCTION: STARFLEETOP 0x006d69f0 ??_GAuthCertificate@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d6a10 ??1AuthCertificate@WONAPI@@UAE@XZ
+
+WONAPI::AuthCertificate* fn_emit_006d69f0()
+{
+	return new WONAPI::AuthCertificate( 0, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x006d6b40 ??_GAuth2Certificate@WONAPI@@UAEPAXI@Z
+
+WONAPI::Auth2Certificate* fn_emit_006d6b40()
+{
+	return new WONAPI::Auth2Certificate;
+}
 
 // The map's destructor.
 // FUNCTION: STARFLEETOP 0x006d6b60
@@ -300,4 +368,34 @@ public:
 void fn_006d6c20_tree::fn_006d6c20()
 {
 	destroy();
+}
+
+// The destructor of the class whose vftable fn_emit_006d6b40 above brings.
+// FUNCTION: STARFLEETOP 0x006d6cf0 ??1Auth2Certificate@WONAPI@@UAE@XZ
+
+// MATCH-ONLY: as above, for the public key block and the peer data.
+// FUNCTION: STARFLEETOP 0x006d6ed0 ??_GAuthPubKeyBlock@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d6ef0 ??1AuthPubKeyBlock@WONAPI@@UAE@XZ
+
+WONAPI::AuthPubKeyBlock* fn_emit_006d6ed0()
+{
+	return new WONAPI::AuthPubKeyBlock;
+}
+
+// FUNCTION: STARFLEETOP 0x006d6fa0 ??_GAuthPeerData@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d6fc0 ??1AuthPeerData@WONAPI@@UAE@XZ
+
+WONAPI::AuthPeerData* fn_emit_006d6fa0()
+{
+	return new WONAPI::AuthPeerData;
+}
+
+// The library's begin() (<xtree>), the one copy the original's trees share. It is here, in the unit
+// after its own, because the strings of fn_006DC000.cpp do not take the headers it needs.
+// FUNCTION: STARFLEETOP 0x006dc5c0
+template<> fn_006dc5c0_tree::iterator fn_006dc5c0_tree::begin()
+{
+	return ( iterator( _Lmost() ) );
 }

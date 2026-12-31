@@ -5,6 +5,9 @@
 #define WONAPI__ServerOp_h 1
 
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
+#ifdef WONAPI_SERVERREQUESTOP_EXPANDED
+#include "unsorted/tElement_006dbc40.h"
+#endif
 
 // HYPOTHESIS: the bases and members, from the destructor's calls and the constructor's stores; what
 // the members mean is not known.
@@ -16,11 +19,17 @@ namespace WONAPI { class ServerOp : public WONAPI::AsyncOpWithTracker
 		virtual ~ServerOp();
 #endif
 
-	private:
+	protected:
+#ifdef WONAPI_SERVERREQUESTOP_EXPANDED	// MATCH-ONLY: the same pointers, by the destructor the library's code calls (0x006dbc40)
+		tElement_006dbc40 field_80;
+		tElement_006dbc40 field_84;
+#else
 		SmartPtr< fn_0046de63_Object > field_80;
 		SmartPtr< fn_0046de63_Object > field_84;
+#endif
 		long field_88;
-		long field_8c;
+		char field_8c;	// a byte, by 0x006db340 and 0x006e4d30
+		char field_8d[ 0x90 - 0x8d ];
 		unsigned long field_90;
 		unsigned long field_94;
 		unsigned long field_98;

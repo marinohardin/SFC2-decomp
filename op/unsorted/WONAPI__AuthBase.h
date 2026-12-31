@@ -13,7 +13,10 @@
 namespace WONAPI { class AuthBase : public WONAPI::RefCount
 	{
 	public:
-		AuthBase( const void* data, unsigned long size );
+		AuthBase( const void* data, unsigned long size );	// 0x006d41f0
+#ifdef WONAPI_AUTHBASE_DTOR_DECLARED	// MATCH-ONLY: for the unit that calls the compiler's destructor
+		virtual ~AuthBase();
+#endif
 		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );	// slot 1
 
 		fn_006d4b60_ref< fn_0046de63_Object > field_08;

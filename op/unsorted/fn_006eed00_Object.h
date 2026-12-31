@@ -35,7 +35,7 @@ public:
 	int		m_0x19c;	// the whole bytes in m_0xd8
 	bool	m_0x1a0;	// set by 0x006eee10 only
 	bool	m_0x1a1;	// set once the integers are read
-	char	pad1a2[0x6];	// the size is that of the local in 0x006d73f0
+	char	pad1a2[0x6];	// the certificate that holds one at +0x20 ends at +0x1c8
 };
 
 #endif	// fn_006eed00_Object_h

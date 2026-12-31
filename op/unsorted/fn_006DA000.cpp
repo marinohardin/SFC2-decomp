@@ -260,10 +260,118 @@ inline fn_006d9a90_ref::~fn_006d9a90_ref()
 		static_cast< fn_0046de63_Object* >( m00 )->fn_0046de63();
 }
 
+#define WONAPI_PEERAUTHOP_MEMBERS
+#include "unsorted/WONAPI__PeerAuthOp.h"
+
+// HYPOTHESIS: the assignment of a counted object to one of the base's pointers, as
+// fn_006da560_assign above.
+inline void fn_006da830_assign( WONAPI::SmartPtr< fn_0046de63_Object >& pointer, void* object )
+{
+	fn_006d9a90_ref& ref = reinterpret_cast< fn_006d9a90_ref& >( pointer );
+	if( ref.m00 != object )
+	{
+		if( ref.m00 )
+			static_cast< fn_0046de63_Object* >( ref.m00 )->fn_0046de63();
+		ref.m00 = object ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 ), object ) : 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006da830
+WONAPI::PeerAuthOp::PeerAuthOp( const fn_006cf290_object& address, fn_006d5300_store* store, int param_3,
+	fn_006d0110_owner* socket, bool param_5 ) :
+	field_9c( address )
+{
+	fn_006da830_assign( field_84, store );
+	field_88 = param_3;
+	fn_006da830_assign( field_80, socket );
+	field_b8.field_2171 = param_5;
+}
+
+// The compiler's own destructors; the constructor above brings the vftable they come with.
+// FUNCTION: STARFLEETOP 0x006da960 ??_GPeerAuthOp@WONAPI@@UAEPAXI@Z
+
 // The members' destructors only: both references, both keyed objects and the owner.
 // FUNCTION: STARFLEETOP 0x006da980
 fn_006d9a90_object::~fn_006d9a90_object()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x006daac0 ??1PeerAuthOp@WONAPI@@UAE@XZ
+
+#include "unsorted/fn_006db040_owner.h"
+#include "unsorted/fn_006db870_owner.h"
+#include "unsorted/WONAPI__LightGetCertOp.h"
+
+// Takes the end of an operation it started: 1 a message has come, 2 the certificates have. Goes on
+// with the session, or ends with the operation's result.
+// HYPOTHESIS: fn_006e0520_owner, fn_006db040_owner and fn_006db870_owner are this class or its base
+// under other names; the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006dac40
+bool WONAPI::PeerAuthOp::fn_006dac40( WONAPI::AsyncOp* op, int kind )
+{
+	switch( kind )
+	{
+	case 1:
+	{
+		if( op->field_30 != 0 )
+		{
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( op->field_30 );
+			return true;
+		}
+		if( field_88 == 0 )
+		{
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
+			return true;
+		}
+		WONAPI::RecvMsgOp* receive = dynamic_cast< WONAPI::RecvMsgOp* >( op );
+		if( !receive )
+			return true;
+		tRef_006e15b0 message;
+		WONAPI::SmartPtr< fn_0046de63_Object > received( receive->fn_005d86d8() );
+		tObject_006e15b0* data = reinterpret_cast< tObject_006e15b0* >( received.get() );
+		int result = field_b8.fn_006da6f0( data ? data->m08 : 0, data ? data->m0c : 0, message );
+		if( result == -4 || result == -19 )
+		{
+			field_b8.fn_006d9b10();
+			switch( field_b0 )
+			{
+			case 0:
+				reinterpret_cast< fn_006db040_owner* >( this )->fn_006dae70();
+				break;
+			case 100000:
+				break;
+			case 100004:
+				reinterpret_cast< fn_006db040_owner* >( this )->fn_006db110();
+				break;
+			default:
+				reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 100048 );
+				break;
+			}
+			return true;
+		}
+		if( reinterpret_cast< fn_006e0520_owner* >( this )->fn_006dae50( result ) )
+			return true;
+		if( message.get() == 0 )
+			reinterpret_cast< fn_006db870_owner* >( this )->fn_006db870();
+		else
+			reinterpret_cast< fn_006db040_owner* >( this )->fn_006daf10(
+				reinterpret_cast< fn_0046de63_Object* >( message.get() ) );
+		return true;
+	}
+	case 2:
+		field_b0 = op->field_30;
+		fn_006da560_assign( field_b4, reinterpret_cast< fn_006d7360_owner* >(
+			static_cast< WONAPI::LightGetCertOp* >( op )->object() ) );
+		if( field_b8.field_217c == 0 )
+		{
+			if( field_b0 != 0 )
+				reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 100048 );
+			else
+				reinterpret_cast< fn_006db040_owner* >( this )->fn_006dae70();
+		}
+		return true;
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x006dae50

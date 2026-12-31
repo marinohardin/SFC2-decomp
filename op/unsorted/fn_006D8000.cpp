@@ -4,6 +4,9 @@
 // Profile:   network-release (harness/units.json)
 
 #define FN_006EE3D0_RESULT_EXPANDED
+#define WONAPI_GETCERTOP_MEMBERS	// MATCH-ONLY: 0x006d8230 is made from the members
+#define FN_006DB000_STRING_ERASE_EXPANDED
+#include "unsorted/fn_006db000_string.h"	// MATCH-ONLY: 0x006d84e0 calls that copy's members
 #include "unsorted/fn_006d4b60_owner.h"
 
 // HYPOTHESIS: the owner is the class of 0x006d58c0, which hands out its object at +0xd8.
@@ -15,9 +18,60 @@ WONAPI::GetCertOp::GetCertOp( fn_006d4b60_owner* owner ) :
 	field_11c0 = false;
 }
 
+// The compiler's own destructors; the constructor above brings the vftable they come with.
+// FUNCTION: STARFLEETOP 0x006d8210 ??_GGetCertOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d8230 ??1GetCertOp@WONAPI@@UAE@XZ
+
 #define TREF_006E15B0_EXPANDED
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/tObject_006e3240.h"
+#include "unsorted/fn_006d5c50_owner.h"
+#include "unsorted/fn_006d6780_owner.h"
+#include "unsorted/fn_006eee00_owner.h"
+
+class fn_006eed00_Object;
+extern fn_006eed00_Object g_00c7ed90;
+
+// HYPOTHESIS: the object 0x006d6780 hands out; only what 0x006d8410 reads is known.
+class fn_006d8410_object
+{
+public:
+	char m_00[ 0x10 ];
+	fn_0046de63_Object* field_10;	// the list of keys the operation keeps at +0x1194
+	char m_14[ 0x1c0 - 0x14 ];
+	long field_1c0;
+};
+
+// Takes the list of keys from the owner's object, has the owner read its list of blocks and goes on
+// with the base's function. Ends at once when the global key has not been read.
+// HYPOTHESIS: fn_006eee00_owner is the class of the global, and fn_006d6780_owner and
+// fn_006d5c50_owner are both the owner's; the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006d8410
+void WONAPI::GetCertOp::fn_006d8410()
+{
+	if( !reinterpret_cast< fn_006eee00_owner& >( g_00c7ed90 ).fn_006eee00() )
+	{
+		reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 100062 );
+		return;
+	}
+	fn_006d8410_object* object = reinterpret_cast< fn_006d8410_object* >(
+		reinterpret_cast< fn_006d6780_owner* >( field_dc.get() )->fn_006d6780().get() );
+	field_1194.set( object->field_10 );
+	field_1198 = object->field_1c0;
+	reinterpret_cast< fn_006d5c50_owner* >( field_dc.get() )->fn_006d5fe0();
+	fn_006df6d0();
+}
+
+// Goes back to the first step and empties the seed.
+// HYPOTHESIS: the cast is to the copy of the library's string whose members the original shares
+// between the two kinds of string.
+// FUNCTION: STARFLEETOP 0x006d84e0
+void WONAPI::GetCertOp::fn_006d84e0()
+{
+	field_11c4 = 1;
+	reinterpret_cast< std::string& >( field_11a0 ).erase();
+}
 
 // Makes the request of the first step, a message of three numbers.
 // HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
@@ -36,8 +90,6 @@ int WONAPI::GetCertOp::fn_006d85d0()
 		reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().mPtr ) );
 	return 100054;
 }
-
-#include "unsorted/fn_006d5c50_owner.h"
 
 #include "unsorted/fn_006ef120_object.h"
 // The class that stood here is in the header above; the blank lines keep this unit's line numbers.
@@ -69,7 +121,9 @@ public:
 		return ( *( reinterpret_cast< fn_006dc5c0_tree* >( m_1c )->*begin )( &first ) )->value;
 	}
 
-	char m_00[ 0x1c ];
+	char m_00[ 0x18 ];
+	bool field_18;	// HYPOTHESIS: whether the keys have arrived
+	char m_19[ 0x1c - 0x19 ];
 	char m_1c[ 0x28 - 0x1c ];	// the list
 	unsigned short field_28;
 };
@@ -150,4 +204,15 @@ int WONAPI::GetCertOp::fn_006d89e0()
 	field_d4.set( reinterpret_cast< fn_0046de63_Object* >(
 		reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().mPtr ) );
 	return 100054;
+}
+
+// Goes on with whichever of the three steps is due.
+// FUNCTION: STARFLEETOP 0x006d8b90
+int WONAPI::GetCertOp::fn_006d8b90()
+{
+	if( !reinterpret_cast< fn_006d86d0_keys* >( field_1194.get() )->field_18 )
+		return fn_006d85d0();
+	if( field_11c4 == 2 )
+		return fn_006d89e0();
+	return fn_006d86d0();
 }

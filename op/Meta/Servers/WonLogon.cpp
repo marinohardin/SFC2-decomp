@@ -17,18 +17,18 @@
 #include "unsorted/fn_006e87b0_object.h"
 #include "unsorted/tObject_006e3000_shared.h"
 
-// Names from the exe's RTTI, which derives this class from AsyncOpWithTracker; 0x005d5b53 allocates
-// 0xc4 bytes.
-// HYPOTHESIS: the constructor's parameter; only that it is the address of an object is known.
-namespace WONAPI { class GetMOTDOp : public WONAPI::AsyncOpWithTracker
-	{
-	public:
-		GetMOTDOp( const void* param_1 );	// 0x006e4ff0
+#include "unsorted/WONAPI__GetMOTDOp.h"
 
-	private:
-		char field_80[ 0xc4 - 0x80 ];
-	};
-}
+
+
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI; 0x005d5d88 allocates 0x128 bytes. The bases between it and
 // AsyncOpWithTracker (ServerRequestOp, ServerOp) are kept in the unnamed bytes.
@@ -56,28 +56,28 @@ namespace WONAPI { class GetDirOp : public WONAPI::AsyncOpWithTracker
 	};
 }
 
-// Name from the exe's RTTI; 0x005d6258 allocates 0xec bytes. As with GetDirOp, the bases in between
-// are kept in the unnamed bytes.
-// HYPOTHESIS: the parameter's type, and the meaning of the members.
-namespace WONAPI { class DetectFirewallOp : public WONAPI::AsyncOpWithTracker
-	{
-	public:
-		DetectFirewallOp( fn_0046de63_object* servers );	// 0x006e4900
+#include "unsorted/DetectFirewallOp.h"
 
-	private:
-		char field_80[ 0xdc - 0x80 ];
 
-	public:
-		unsigned short field_dc;	// the port to test
-		long field_e0;	// HYPOTHESIS: a time in seconds
 
-	private:
-		char field_e4[ 0xe8 - 0xe4 ];
 
-	public:
-		bool field_e8;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 typedef char GetMOTDOp_size_is_0xc4[ sizeof( WONAPI::GetMOTDOp ) == 0xc4 ? 1 : -1 ];
 typedef char GetDirOp_size_is_0x128[ sizeof( WONAPI::GetDirOp ) == 0x128 ? 1 : -1 ];

@@ -33,7 +33,7 @@ public:
 	WONAPI::BigInteger field_138;
 	WONAPI::BigInteger field_158;
 	WONAPI::BigInteger field_178;
-	char m_198[ 0x1a8 - 0x198 ];	// 0x006d73f0 allocates 0x1b0 bytes for a node of the list
+	char m_198[ 0x1a8 - 0x198 ];	// the size by the list nodes of 0x1b0 bytes that 0x006d9870 allocates
 };
 
 #endif	// tElement_006d56b0_h

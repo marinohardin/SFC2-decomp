@@ -9,7 +9,8 @@
 #define FN_006EE3D0_RESULT_EXPANDED
 #define FN_0046DE63_EXPANDED_2	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
 #include <string>
-
+#define WONAPI_AUTH_CERTIFICATE_CONSTRUCTOR
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see unsorted/tWONMemberCallback.h
 // MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
 // where the header's _Tidy() is expanded.
 inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::allocator<wchar_t>& _Al )
@@ -34,6 +35,12 @@ template<> __forceinline bool std::basic_string<unsigned char>::_Grow( size_type
 #include "unsorted/fn_006e7f40_object.h"
 #include "unsorted/fn_006ef570_block.h"
 
+// FUNCTION: STARFLEETOP 0x006d96e0
+WONAPI::AuthCertificateBase::AuthCertificateBase( const void* data, unsigned long size ) :
+	WONAPI::AuthBase( data, size )
+{
+}
+
 // Takes the answer to the second step apart: the seed for the third, of sixteen bytes, which also
 // goes to the front of the owner's list of blocks.
 // HYPOTHESIS: WONAPI::fn_006e16c0_object and fn_006e19b0_object are one class, the reader, as in
@@ -51,6 +58,50 @@ int WONAPI::GetCertOp::fn_006d9740( fn_006e19b0_object& reader )
 	seed.assign( data, 16 );
 	reinterpret_cast< fn_006d5c50_owner* >( field_dc.get() )->fn_006d6410( seed.c_str() );
 	return 100053;
+}
+
+#include "unsorted/WONAPI__AuthPubKeyBlock.h"
+
+extern fn_006eed00_Object g_00c7ed90;
+
+// Takes the reply apart: a block of public keys, which is offered the global key, after the first
+// step, and otherwise the answer to the second or the third.
+// HYPOTHESIS: fn_006e19b0_object is the reader, as in 0x006d9740; fn_006d43f0_object is the block's
+// class and fn_006efb00_object the global's; the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006d9870
+int WONAPI::GetCertOp::fn_006d9870()
+{
+	fn_006d4b60_ref< fn_006d43f0_block >& reply = reinterpret_cast< fn_006d4b60_ref< fn_006d43f0_block >& >( field_d8 );
+	WONAPI::fn_006e16c0_object buffer( reply.get() ? reply.get()->data() : 0, reply.get() ? reply.get()->size() : 0 );
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	unsigned char service = reader.fn_006e19b0();
+	short type = reader.fn_006e19c0();
+	short message = reader.fn_006e19c0();
+	if( service != 5 || type != 12 )
+		return 100052;
+	if( field_11c4 == 1 )
+	{
+		if( message != 2 )
+			return 100052;
+		int status = reader.fn_006e19c0();
+		if( status < 0 )
+			return 100052;
+		unsigned short size = reader.fn_006e19c0();
+		field_1194.set( reinterpret_cast< fn_0046de63_Object* >(
+			new WONAPI::AuthPubKeyBlock( reader.fn_006e1700( size ), size ) ) );
+		// HYPOTHESIS: 0x006d76e0 returns a bool: the original tests al. Its claim says int.
+		return (unsigned char)reinterpret_cast< fn_006d43f0_object* >( field_1194.get() )->fn_006d76e0(
+			reinterpret_cast< fn_006efb00_object* >( &g_00c7ed90 ) ) ? 100053 : 100052;
+	}
+	if( message == 6 )
+		return fn_006d8bc0( reader );
+	if( message == 4 )
+	{
+		if( field_11c4 != 2 )
+			return 100061;
+		return fn_006d9740( reader );
+	}
+	return 100052;
 }
 
 #include "unsorted/fn_006d9a90_object.h"
