@@ -1380,6 +1380,12 @@ iTruth tSoundChannel::mAddImmediateNonInterruptCommandCommand(long handle)
     return 1;
 }
 
+#line 1384 "tgSound.cpp"
+// HYPOTHESIS: a global tMatrix at 0x00c668a0, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x0064a1b0
+tMatrix g_00c668a0;
+
 // MATCH-ONLY: the original reports its error on line 1577 through __LINE__; the code that sat
 // before it in the original is not recovered yet, so the line number is set here.
 // HYPOTHESIS: the format at 0x10 and the attributes at 0x30 are reset through their mInit; the
