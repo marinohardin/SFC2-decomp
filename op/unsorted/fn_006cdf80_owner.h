@@ -28,7 +28,11 @@ public:
 	void fn_006ce5f0(unsigned int timeout);
 	void fn_006ce6a0(unsigned int timeout);
 	int fn_006ce750(const char* data, int length, int* sent);
+#ifdef FN_006CE800_NOTHROW	// MATCH-ONLY: for unsorted/fn_006D2000.cpp, where the lock's count is not stored before the call
+	int fn_006ce800(char* data, int length, int* received) throw();
+#else
 	int fn_006ce800(char* data, int length, int* received);
+#endif
 	void fn_006ce8c0();
 
 	char	pad04[4];

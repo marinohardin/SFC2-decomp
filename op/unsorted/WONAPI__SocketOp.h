@@ -40,7 +40,11 @@ namespace WONAPI { template< class T > class SmartPtr
 		~SmartPtr()
 		{
 			if( m_value )
+#ifdef FN_0046DE63_CALLED	// MATCH-ONLY: for unsorted/fn_006D2000.cpp: the const one is expanded, the other called
+				reinterpret_cast< const fn_0046de63_Object* >( m_value )->fn_0046de63();
+#else
 				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+#endif
 		}
 
 	private:

@@ -6,10 +6,11 @@
 #define WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: 0x006d2ad0 is the compiler's own destructor
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: and it expands the release
 #define FN_0046DE63_CALLED	// MATCH-ONLY: which 0x006d2110 calls
+#define FN_006CE800_NOTHROW	// MATCH-ONLY: for 0x006d24f0
 #include <list>
 #include <set>
+#include <winsock2.h>
 #include <windows.h>
-
 #include "Common/Callback.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_0060ac82_tree.h"
@@ -22,8 +23,14 @@
 #include "unsorted/fn_006cdf80_owner.h"
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/tElement_006dbc40.h"
+#include "unsorted/fn_006d2e00_tree.h"
 
 extern const char g_00888904[];
+extern char g_00c7ed82[];
+
+class fn_006d1500_operation;	// in unsorted/fn_006D1000.cpp
+bool fn_006d1500( fn_006d1500_operation* op );
+char **fn_006d4050( char **node );
 
 // HYPOTHESIS: a scoped critical-section lock that counts how often it holds the section, as
 // 0x006e3000 has it.
@@ -43,6 +50,16 @@ public:
 			::LeaveCriticalSection( field_0 );
 			--field_4;
 		}
+	}
+	void lock()
+	{
+		::EnterCriticalSection( field_0 );
+		field_4 = 1;
+	}
+	void unlock()
+	{
+		::LeaveCriticalSection( field_0 );
+		field_4 = 0;
 	}
 
 	CRITICAL_SECTION *field_0;
@@ -328,6 +345,119 @@ void WONAPI::SocketThreadEx::fn_006d24d0()
 	reinterpret_cast< fn_006cdf80_owner* >( field_b4.get() )->fn_006ce750( g_00888904, 1, 0 );
 }
 
+// The library's iterator::_Inc (<xtree>) for the map of handles.
+// MATCH-ONLY: twice, as the original calls the shared _Min (0x006d4050) in the postfix ++ and
+// expands it in the prefix one.
+inline void fn_006d24f0_climb( fn_006d3290_tree::node *&where )
+{
+	fn_006d3290_tree::node *parent;
+	while ( where == ( parent = where->_Parent )->_Right )
+		where = parent;
+	if ( where->_Right != parent )
+		where = parent;
+}
+
+inline fn_006d3290_tree::iterator fn_006d24f0_postfix( fn_006d3290_tree::iterator &where )
+{
+	fn_006d3290_tree::iterator old = where;
+	if ( !where._Ptr->_Right->_Isnil )
+		where._Ptr = reinterpret_cast< fn_006d3290_tree::node * >( fn_006d4050( reinterpret_cast< char ** >( where._Ptr->_Right ) ) );
+	else
+		fn_006d24f0_climb( where._Ptr );
+	return old;
+}
+
+inline void fn_006d24f0_prefix( fn_006d3290_tree::iterator &where )
+{
+	if ( !where._Ptr->_Right->_Isnil )
+	{
+		where._Ptr = where._Ptr->_Right;
+		while ( !where._Ptr->_Left->_Isnil )
+			where._Ptr = where._Ptr->_Left;
+	}
+	else
+		fn_006d24f0_climb( where._Ptr );
+}
+
+inline bool fn_006d24f0_done( const fn_006d3290_tree::iterator &where )
+{
+	return fn_006d1500( reinterpret_cast< fn_006d1500_operation * >( fn_006d2110_ref( where ).get() ) );
+}
+
+// The map's find (<map>), which returns the tree's.
+inline fn_006d3290_tree::iterator fn_006d24f0_find( fn_006d3290_tree &map, const unsigned int &handle )
+{
+	return map.fn_006d3a60( reinterpret_cast< const unsigned long & >( handle ) );
+}
+
+// The map's erase of one element (0x006d34a0).
+inline void fn_006d24f0_erase( fn_006d3290_tree &map, fn_006d3290_tree::iterator where )
+{
+	reinterpret_cast< fn_006d34a0_Tree & >( map ).fn_006d34a0(
+		fn_006d34a0_Tree::iterator( reinterpret_cast< fn_006d34a0_Tree::_Nodeptr >( where._Ptr ) ) );
+}
+
+// Waits at most timeout milliseconds for one of the sockets, and takes out the operations that have
+// ended; when the wait fails every operation is asked.
+// FUNCTION: STARFLEETOP 0x006d24f0
+void WONAPI::SocketThreadEx::fn_006d24f0( unsigned long timeout )
+{
+	fn_006d2360_lock lock( &field_18.m_section );
+	int i;
+	for ( i = 0; i < 3; i++ )
+		field_b8[ i ].assign( field_6c[ i ] );
+	lock.unlock();
+
+	timeval wait;
+	wait.tv_sec = timeout / 1000;
+	wait.tv_usec = ( timeout % 1000 ) * 1000;
+	int ready = ::select( 0, field_b8[ 0 ].m_set, field_b8[ 1 ].m_set, field_b8[ 2 ].m_set, &wait );
+	if ( ready > 0 )
+	{
+		lock.lock();
+		for ( i = 0; i < 3; i++ )
+		{
+			fd_set *set = field_b8[ i ].m_set;
+			fn_006d3290_tree &map = reinterpret_cast< fn_006d3290_tree & >( field_30[ i ] );
+			for ( unsigned int j = 0; j < set->fd_count; j++ )
+			{
+				fn_006d3290_tree::iterator where;
+				where = fn_006d24f0_find( map, set->fd_array[ j ] );
+				if ( !( where == map.end() ) && fn_006d24f0_done( where ) )
+				{
+					reinterpret_cast< fn_006d2360_thread * >( this )->fn_006d2360( fn_006d2110_ref( where ).get(), i );
+					fn_006d24f0_erase( map, where );
+				}
+			}
+		}
+		lock.unlock();
+
+		// Empties the socket that 0x006d24d0 wakes the thread with.
+		while ( reinterpret_cast< fn_006cdf80_owner * >( field_b4.get() )->fn_006ce800( g_00c7ed82, 1, 0 ) == 0 )
+			;
+	}
+	else if ( ready < 0 )
+	{
+		lock.lock();
+		for ( i = 0; i < 3; i++ )
+		{
+			fn_006d3290_tree &map = reinterpret_cast< fn_006d3290_tree & >( field_30[ i ] );
+			fn_006d3290_tree::iterator where = map.begin();
+			while ( !( where == map.end() ) )
+			{
+				if ( fn_006d24f0_done( where ) )
+				{
+					reinterpret_cast< fn_006d2360_thread * >( this )->fn_006d2360( fn_006d2110_ref( where ).get(), i );
+					fn_006d24f0_erase( map, fn_006d24f0_postfix( where ) );
+				}
+				else
+					fn_006d24f0_prefix( where );
+			}
+		}
+		lock.unlock();
+	}
+}
+
 // Waits in slices until the thread is told to stop.
 // FUNCTION: STARFLEETOP 0x006d27e0
 void WONAPI::SocketThreadEx::fn_006d27e0()
@@ -393,6 +523,17 @@ void fn_emit_006d2860( WONAPI::RefCount* value )
 	value->RefCount::~RefCount();
 }
 #pragma inline_depth()
+
+// Passes the result and the parameter on to the handler.
+// MATCH-ONLY: each pointer under the type whose copy the original uses: the parameter's is expanded,
+// the result's is the call of 0x006dbaf0.
+// FUNCTION: STARFLEETOP 0x006d2870
+template< class tnResult, class tnParam > void WONAPI::ParamCompletion< tnResult, tnParam >::vfunction2( tnResult result )
+{
+	typedef void (*fn_handler)( WONAPI::SmartPtr< fn_006dbaf0_Value >, WONAPI::SmartPtr< WONAPI::AsyncOp > );
+	reinterpret_cast< fn_handler >( m_handler )( reinterpret_cast< const WONAPI::SmartPtr< fn_006dbaf0_Value >& >( result ),
+		reinterpret_cast< WONAPI::AsyncOp*& >( m_param ) );
+}
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
 // FUNCTION: STARFLEETOP 0x006d2920
