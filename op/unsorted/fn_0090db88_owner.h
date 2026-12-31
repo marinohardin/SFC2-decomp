@@ -7,6 +7,7 @@
 class fn_0090db88_owner
 {
 public:
+	fn_0090db88_owner();	// 0x00469a44
 	bool fn_0046995a();	// HYPOTHESIS: 0x005e08aa tests the byte it returns.
 	void fn_0046995e();
 	// Pauses the game when the argument is set, else resumes it; the calls nest.
