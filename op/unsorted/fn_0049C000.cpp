@@ -21,6 +21,7 @@ extern const float g_007961b0;
 extern const float g_007961b4;
 extern const float g_007961b8;
 extern const float g_007961cc;
+extern const float g_00796d60;
 extern const float g_00799ed0;
 extern const float g_007a08f8;
 extern const float g_007a0920;
@@ -29,6 +30,7 @@ extern const float g_007a097c;
 extern const float g_007a098c;
 extern const float g_007a0a98;
 extern const float g_007a0ab8;
+extern const float g_007a0b54;
 extern const float g_007a0bb8;
 extern const float g_007a0bbc;
 
@@ -72,6 +74,19 @@ tMatrix gMatrix_00917948;
 	{ { fn_emit_0049ca15( 0.0f ), fn_004baeb1( g_00799ed0 ) }, { fn_004baeb1( g_007961cc ), fn_emit_0049ca15( 0.0f ) } } }
 // FUNCTION: STARFLEETOP 0x0049c52d
 tPoint2 g_00917990[8][2] = g_00917990_VALUE;
+
+// MATCH-ONLY: a macro for the same reason as g_00917990_VALUE.
+#define g_00917a10_VALUE { \
+	{ { fn_004baeb1( g_00796d60 ), fn_emit_0049ca15( 255.0f ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007a0bbc ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_007a0a98 ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007a098c ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_007a097c ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007a0bb8 ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_007a0920 ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007961b8 ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_007961cc ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007a0ab8 ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_007a0924 ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007961b4 ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_007a08f8 ) }, { fn_004baeb1( g_007a0b54 ), fn_004baeb1( g_007961b0 ) } }, \
+	{ { fn_004baeb1( g_00796d60 ), fn_004baeb1( g_00799ed0 ) }, { fn_004baeb1( g_007a0b54 ), fn_emit_0049ca15( 0.0f ) } } }
+// FUNCTION: STARFLEETOP 0x0049c791
+tPoint2 g_00917a10[8][2] = g_00917a10_VALUE;
 
 // MATCH-ONLY: a macro for the same reason as g_00917990_VALUE.
 #define g_00917a90_VALUE { \
