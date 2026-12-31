@@ -41,12 +41,12 @@ namespace std
 template<> void _Construct( std::pair< const tString, fn_00683b30_factory >* _P, const std::pair< const tString, fn_00683b30_factory >& _V );	// 0x00684890
 }
 
+
+
 // Files a control factory under a name; false when the name is taken.
 // MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
 // epilogue out twice, as in the original, and further down it shares one. The tree is made without
 // the map around it, so that its _Init is expanded.
-// HYPOTHESIS: 99.96%; every byte agrees and only the name of the insert at 0x00683ef0 differs. The
-// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
 // FUNCTION: STARFLEETOP 0x00683b30
 bool fn_00683b30( const char *name, fn_00683b30_factory factory )
 {

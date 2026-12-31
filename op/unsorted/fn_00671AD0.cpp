@@ -71,8 +71,8 @@ template<> fn_00671d80_map::_Imp::_Pairib fn_00671d80_map::_Imp::insert( const v
 
 // HYPOTHESIS: enters a connector in the map under its name, making the map first; the arguments are
 // the connector and its name, passed as longs by 0x004d3592.
-// HYPOTHESIS: 99.94%; every byte agrees and only the name of the insert at 0x006722c0 differs. The
-// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
+
+
 // FUNCTION: STARFLEETOP 0x00671d80
 void fn_00671d80( long arg1, long arg2 )
 {
