@@ -197,6 +197,13 @@ tGFSection::tGFSection()
 	field_001c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x007008f0
+tGFSection::tGFSection( std::string name )
+{
+	field_0004 = name;
+	field_001c = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x007008d0
 // FUNCTION: STARFLEETOP 0x00700a40
 tGFSection::~tGFSection()
@@ -207,6 +214,75 @@ tGFSection::~tGFSection()
 		delete field_001c;
 		field_001c = next;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00700ae0
+tGFSection* tGFSection::CreateSubSection( std::string name )
+{
+	tGFSection* section = 0;
+
+	if( name.length() != 0 )
+	{
+		section = new tGFSection( name );
+		section->field_0014 = this;
+
+		tGFItem* item = field_001c;
+		if( item == 0 )
+		{
+			field_001c = section;
+		}
+		else
+		{
+			// A new section goes to the end of the list.
+			for( ; item != 0; item = item->GetNext() )
+			{
+				if( item->GetNext() == 0 )
+				{
+					item->field_0018 = section;
+					break;
+				}
+			}
+		}
+	}
+
+	// MATCH-ONLY: leave no code. With them the string's assign stays a call for the constructor's
+	// argument, as in the original; without them VC6 expands it (see fn_00701360_budget).
+	fn_00701360_budget( (const int*)this );
+	fn_00701360_budget( (const int*)this );
+	return section;
+}
+
+// FUNCTION: STARFLEETOP 0x00700bd0
+tGFEntry* tGFSection::CreateEntry( std::string name, std::string value, tGFEntry::eGFEntryType type )
+{
+	tGFEntry* entry = 0;
+
+	if( name.length() != 0 )
+	{
+		entry = new tGFEntry( name, value, type );
+		entry->field_0014 = this;
+
+		tGFItem* item = field_001c;
+		if( item == 0 )
+		{
+			field_001c = entry;
+		}
+		else
+		{
+			// A new entry goes before the first section (GetType answers 1) that follows an item.
+			for( ; item != 0; item = item->GetNext() )
+			{
+				if( item->GetNext() == 0 || item->GetNext()->GetType() == 1 )
+				{
+					entry->field_0018 = item->GetNext();
+					item->field_0018 = entry;
+					break;
+				}
+			}
+		}
+	}
+
+	return entry;
 }
 
 // FUNCTION: STARFLEETOP 0x00700d10
