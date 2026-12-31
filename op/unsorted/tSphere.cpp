@@ -88,6 +88,22 @@ public:
 
 
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040f137
+void fn_0040f137()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0788; its name is not known.
+// FUNCTION: STARFLEETOP 0x0040f148
+tMatrix g_008e0788;
+
 // HYPOTHESIS: one corner of a face; the first member indexes the vertices, the point is the
 // averaged normal, the two floats the texture coordinates. Nothing here reads field_0x18.
 struct fn_0040f15a_Corner
