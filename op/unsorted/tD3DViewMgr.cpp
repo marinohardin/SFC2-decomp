@@ -325,6 +325,10 @@ tView3D *dmpGetD3DView3D()
 	return tD3DViewMgr::fTheMgr;
 }
 
+// HYPOTHESIS: a global matrix; its name is not known.
+// FUNCTION: STARFLEETOP 0x0069f140
+tMatrix g_00c7c068;
+
 // FUNCTION: STARFLEETOP 0x0069f160
 void tGLSurfMgr::mTrueRelease()
 {

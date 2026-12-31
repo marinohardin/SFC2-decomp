@@ -500,6 +500,16 @@ char fn_0069ac50(unsigned int param_1)
 	return GetKeyState( key ) < 0;
 }
 
+// HYPOTHESIS: only the constructor (0x0069ae90) is declared; the object's name is not known.
+class t3DTableInitializer
+{
+public:
+	t3DTableInitializer();
+};
+
+// FUNCTION: STARFLEETOP 0x0069ae80
+t3DTableInitializer g_00c69ff8;
+
 // The tangent of every angle, 0x2000 to the full circle.
 extern float gTangentTable[];
 
