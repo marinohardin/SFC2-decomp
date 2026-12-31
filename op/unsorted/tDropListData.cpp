@@ -2,6 +2,8 @@
 // Functions: 0x004bcb55 to 0x004bcb55, 1 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_004bcf06_owner.h"
 #include "unsorted/fn_004c2264_owner.h"
 #include "unsorted/fn_004c2275_owner.h"
@@ -11,6 +13,20 @@ template<> void std::vector< tString >::insert( iterator _P, size_type _M, const
 // HYPOTHESIS: tables of names; the constructor reads 25 entries of the first and 24 of the second.
 extern char* g_0083e2ec[];
 extern char* g_0083d2a0[];
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for the matrix below, which has no destructor
+// here (it pushes the lone `ret` at 0x004bd431).
+// FUNCTION: STARFLEETOP 0x004bcb32
+void fn_004bcb32()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x0091a238; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bcb43
+tMatrix g_0091a238;
 
 // MATCH-ONLY: the value object's constructors (out-of-line copies 0x0060a82b and 0x00607f98) are
 // expanded for the three members here.

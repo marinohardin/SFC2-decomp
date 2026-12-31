@@ -6,6 +6,15 @@
 #include "unsorted/c_004bdd0d_Object.h"
 #include <memory>
 #include <string>
+#include <stdlib.h>
+
+void fn_004bd431();
+
+tListBox_News *fn_004bd778( void );
+tListBox_News_Session *fn_004bd7c4( void );
+
+typedef tVisObject *(*fn_00683b30_factory)();
+bool fn_00683b30( const char *name, fn_00683b30_factory factory );
 
 // HYPOTHESIS: returns where to break a text for the list box: the space at or before the first
 // character that no longer fits; -1 when the text is narrower than the width given.
@@ -101,11 +110,26 @@ int fn_004bd6d1( tString *text, int width )
 	return -1;
 }
 
+// HYPOTHESIS: a static initializer that registers the factory below under its name; it stores
+// nothing, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bd766
+void fn_004bd766()
+{
+	fn_00683b30( "Newsmsgbox",(fn_00683b30_factory)fn_004bd778 );
+}
+
 // HYPOTHESIS: makes a news list box.
 // FUNCTION: STARFLEETOP 0x004bd778
 tListBox_News *fn_004bd778( void )
 {
 	return new tListBox_News;
+}
+
+// HYPOTHESIS: the same registration for the session list box.
+// FUNCTION: STARFLEETOP 0x004bd7b2
+void fn_004bd7b2()
+{
+	fn_00683b30( "sessionNewsmsgbox",(fn_00683b30_factory)fn_004bd7c4 );
 }
 
 // HYPOTHESIS: makes a news session list box.
@@ -249,60 +273,101 @@ c_004bd805_Object g_004bd805_Object;
 
 
 
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bda69
+void fn_004bda69()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the five objects below are static members (their atexit destructors test bits of
+// one guard byte); the classes they belong to are not known.
+class g_0091f928_Owner
+{
+public:
+	static c_auto_ptr<c_005cf073_Object> g_0091f928;
+};
+class g_0091f910_Owner
+{
+public:
+	static std::string g_0091f910;
+};
+class g_0091f900_Owner
+{
+public:
+	static std::string g_0091f900;
+};
+class g_0091f8f0_Owner
+{
+public:
+	static std::string g_0091f8f0;
+};
+class g_0091f8e0_Owner
+{
+public:
+	static std::string g_0091f8e0;
+};
+
+// FUNCTION: STARFLEETOP 0x004bda9a
 // FUNCTION: STARFLEETOP 0x004bda8e
 // FUNCTION: STARFLEETOP 0x004bda7f
-c_auto_ptr<c_005cf073_Object> g_0091f928;
+c_auto_ptr<c_005cf073_Object> g_0091f928_Owner::g_0091f928;
 
 // HYPOTHESIS: a std::string global at 0x0091f910 holding the text "Unknown_Failure".
+// FUNCTION: STARFLEETOP 0x004bdafe
 // FUNCTION: STARFLEETOP 0x004bdaf2
 // FUNCTION: STARFLEETOP 0x004bdabf
-std::string g_0091f910 = "Unknown_Failure";
+std::string g_0091f910_Owner::g_0091f910 ="Unknown_Failure";
 
 // HYPOTHESIS: a std::string global at 0x0091f900 holding the text "Log_on_name_not_found".
+// FUNCTION: STARFLEETOP 0x004bdb64
 // FUNCTION: STARFLEETOP 0x004bdb58
 // FUNCTION: STARFLEETOP 0x004bdb25
-std::string g_0091f900 = "Log_on_name_not_found";
+std::string g_0091f900_Owner::g_0091f900 ="Log_on_name_not_found";
 
 // HYPOTHESIS: a std::string global at 0x0091f8f0 holding the text "Already_Logged_on".
+// FUNCTION: STARFLEETOP 0x004bdbca
 // FUNCTION: STARFLEETOP 0x004bdbbe
 // FUNCTION: STARFLEETOP 0x004bdb8b
-std::string g_0091f8f0 = "Already_Logged_on";
+std::string g_0091f8f0_Owner::g_0091f8f0 ="Already_Logged_on";
 
 // HYPOTHESIS: a std::string global at 0x0091f8e0 holding the text "Character_name_invalid".
+// FUNCTION: STARFLEETOP 0x004bdc30
 // FUNCTION: STARFLEETOP 0x004bdc24
 // FUNCTION: STARFLEETOP 0x004bdbf1
-std::string g_0091f8e0 = "Character_name_invalid";
+std::string g_0091f8e0_Owner::g_0091f8e0 ="Character_name_invalid";
 
 // FUNCTION: STARFLEETOP 0x004bdc4d
 c_005cf073_Object *fn_004bdc4d()
 {
-	if ( g_0091f928.get() == 0 )
-		g_0091f928 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
-	return g_0091f928.get();
+	if ( g_0091f928_Owner::g_0091f928.get() == 0 )
+		g_0091f928_Owner::g_0091f928 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
+	return g_0091f928_Owner::g_0091f928.get();
 }
 
 // FUNCTION: STARFLEETOP 0x004bdcb7
 const std::string &fn_004bdcb7()
 {
-	return g_0091f910;
+	return g_0091f910_Owner::g_0091f910;
 }
 
 // FUNCTION: STARFLEETOP 0x004bdcbd
 const std::string &fn_004bdcbd()
 {
-	return g_0091f900;
+	return g_0091f900_Owner::g_0091f900;
 }
 
 // FUNCTION: STARFLEETOP 0x004bdcc3
 const std::string &fn_004bdcc3()
 {
-	return g_0091f8f0;
+	return g_0091f8f0_Owner::g_0091f8f0;
 }
 
 // FUNCTION: STARFLEETOP 0x004bdcc9
 const std::string &fn_004bdcc9()
 {
-	return g_0091f8e0;
+	return g_0091f8e0_Owner::g_0091f8e0;
 }
 
 // FUNCTION: STARFLEETOP 0x004bdccf
@@ -331,6 +396,14 @@ c_auto_ptr<_Ty>::~c_auto_ptr()
 
 
 
+
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bdd01
+void fn_004bdd01()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x004bdd0d
 c_004bdd0d_Object::c_004bdd0d_Object()
