@@ -33,6 +33,11 @@
 
 
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0058618c _$E22
+fn_004bd431_Object g_0058618c_object;
+
 // FUNCTION: STARFLEETOP 0x00586198
 fn_00586198_owner::fn_00586198_owner() : m_d0( new fn_00586198_part )
 {
