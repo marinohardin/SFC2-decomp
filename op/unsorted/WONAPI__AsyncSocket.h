@@ -7,6 +7,7 @@
 #include <list>
 #include "unsorted/tWONMemberCallback.h"
 #include "unsorted/fn_005d90f6_section.h"
+#include "unsorted/fn_006cf290_object.h"
 
 // HYPOTHESIS: an entry of the socket's list, deleted with it.
 class fn_006cdc60_entry
@@ -16,7 +17,6 @@ public:
 };
 
 class tRef_006e15b0;
-class fn_006cf290_object;
 // HYPOTHESIS: the list's erase is the one of a list of tThread pointers (bodies folded).
 class tThread;
 
@@ -35,11 +35,14 @@ namespace WONAPI { class AsyncSocket : public WONAPI::RefCount
 		int fn_006ce330( const fn_006cf290_object& address );
 		AsyncSocket* fn_006cdbe0();	// HYPOTHESIS: a new socket of the same kind
 
+#ifndef WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see tWONMemberCallback.h
 		long field_04;	// HYPOTHESIS: a reference count
+#endif
 		fn_005d90f6_section field_08;
 		unsigned int field_20;
 		int field_24;	// the kind: 0 a stream, 1 datagrams
-		char field_28[ 0x3d - 0x28 ];
+		fn_006cf290_object field_28;	// HYPOTHESIS: the address it is connected to
+		char field_3c;
 		bool field_3d;
 		char field_3e[ 0x40 - 0x3e ];
 		std::list<tThread*> field_40;	// entries, seen as fn_006cdc60_entry

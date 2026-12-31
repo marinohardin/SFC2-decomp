@@ -7,8 +7,17 @@
 namespace WONAPI { class RefCount
 	{
 	public:
+#ifdef WONAPI_REFCOUNT_COUNT
+		// MATCH-ONLY: 0x006cdb50 clears the count before it stores this class's vftable, so the count is a
+		// member here. The classes of the units without the switch still declare it themselves.
+		RefCount() : field_04( 0 ) {}
+		virtual ~RefCount();
+
+		long field_04;	// HYPOTHESIS: the reference count
+#else
 		RefCount() {}
 		virtual ~RefCount();
+#endif
 	};
 }
 

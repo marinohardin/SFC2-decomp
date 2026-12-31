@@ -9,7 +9,22 @@
 #include <list>
 
 #include "unsorted/fn_006cdd20_owner.h"
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see unsorted/tWONMemberCallback.h
 #include "unsorted/WONAPI__AsyncSocket.h"
+
+// FUNCTION: STARFLEETOP 0x006cdb50
+WONAPI::AsyncSocket::AsyncSocket( int type )
+{
+	field_24 = type;
+	field_20 = INVALID_SOCKET;
+	field_3c = 4;
+	field_3d = false;
+}
+
+// MATCH-ONLY: not a function of the original. The constructor makes VC6 emit two destructors of the
+// headers here; a function of this file after them puts the file's name back in the compiler's
+// listing, by which the harness finds 0x006cdbe0.
+void fn_emit_006cdbe0() {}
 
 // FUNCTION: STARFLEETOP 0x006cdbe0
 WONAPI::AsyncSocket* WONAPI::AsyncSocket::fn_006cdbe0()

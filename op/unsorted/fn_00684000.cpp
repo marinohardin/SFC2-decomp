@@ -157,6 +157,100 @@ void fn_00684500_Tree::fn_00684500(fn_00684500_Node* node)
     }
 }
 
+class tVisObject;
+typedef tVisObject *(*fn_00683b30_factory)();
+
+// HYPOTHESIS: the map of the control factories by name (0x00c69304), which 0x00683b30 fills.
+typedef std::map< tString, fn_00683b30_factory, less_ss > fn_00683b30_map;
+
+// MATCH-ONLY: declared as a specialization before its use below, so that VC6 calls it.
+namespace std
+{
+template<> void _Construct( std::pair< const tString, fn_00683b30_factory >* _P, const std::pair< const tString, fn_00683b30_factory >& _V );	// 0x00684890
+}
+
+// The library's _Insert (<xtree>) of that map, which its insert (0x00683ef0) calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00684540
+template<> fn_00683b30_map::_Imp::iterator fn_00683b30_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	_Consval( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the _Insert above. Not a function of
+// the original.
+struct fn_emit_00684540 : public fn_00683b30_map::_Imp { void use( _Nodeptr node, const value_type& value ); };
+#pragma inline_depth( 0 )
+void fn_emit_00684540::use( _Nodeptr node, const value_type& value ) { _Insert( node, node, value ); }
+#pragma inline_depth()
+
 // The library tree's members of the map the symbol table names, keyed by tString with an int.
 typedef std::map< tString, int, less_ss >::_Imp fn_006373b0_tree;
 // FUNCTION: STARFLEETOP 0x00684790
@@ -210,9 +304,6 @@ template<> void fn_00684120_tree::iterator::_Inc()
 			_Ptr = _P;
 	}
 }
-
-class tVisObject;
-typedef tVisObject *(*fn_00683b30_factory)();
 
 // The library's std::_Construct for the value of the map of control factories.
 namespace std
