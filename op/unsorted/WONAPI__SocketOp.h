@@ -419,6 +419,7 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
 #ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
 		long fn_006d0cd0();
+		int fn_006d0880();
 		// HYPOTHESIS: makes another operation with the same length and socket.
 		RecvBytesOp* fn_006d06f0();
 #endif
