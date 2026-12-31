@@ -52,14 +52,14 @@ void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_
 		_Refcnt( _Ptr ) = _FROZEN;
 }
 
-// HYPOTHESIS: the timer table's tree with the insert of the map around it; its _Insert is
-// 0x006e4360.
-class fn_006dc090_Tree : public fn_0060ac82_tree
-{
-public:
-	_Pairib insert( const node::value& _V );
-	_Pairib fn_006dc090( const node::value& _V );
-};
+#include "unsorted/fn_006dc090_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 inline fn_0060ac82_tree::_Pairib fn_006dc090_Tree::insert( const node::value& _V )
 {

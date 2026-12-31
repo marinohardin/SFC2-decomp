@@ -10,13 +10,17 @@
 #undef wmemcpy
 extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t );
 
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006d4560 calls it (0x0055d00d)
 #include <map>
 #include <set>
 #include <new>
 #include <time.h>
 #include <windows.h>
 #define WONAPI_COMPLETIONBASE_EXPANDED
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see tWONMemberCallback.h
 #define WONAPI_PARAMCOMPLETION_POINTER
+#define TREF_006E15B0_EXPANDED	// MATCH-ONLY: 0x006d4560 expands the release
+#define fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/tWONMemberCallback.h"
@@ -133,26 +137,34 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 namespace WONAPI { class AuthBase : public WONAPI::RefCount
 	{
 	public:
-		AuthBase() {}
+		AuthBase( const void* data, unsigned long size );
 		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );	// slot 1
 
-		long field_04;	// the count of RefCount
 		fn_006d4b60_ref< fn_0046de63_Object > field_08;
 		unsigned short field_0c;
 		unsigned short field_0e;
 		unsigned long field_10;
 		unsigned long field_14;
+		bool field_18;	// whether the block could be taken apart
 	};
 }
 
-// MATCH-ONLY: emits the vftable of AuthBase, and with it the deleting destructor.
+#include "unsorted/tObject_006e3240.h"
+
+// Keeps a copy of the block of bytes, when there is one.
+// HYPOTHESIS: tObject_006e15b0 is the exe's WONAPI::ByteBuffer, by the RTTI of its constructor.
+// FUNCTION: STARFLEETOP 0x006d41f0
+WONAPI::AuthBase::AuthBase( const void* data, unsigned long size )
+{
+	field_18 = false;
+	if( data && size )
+		field_08.set( reinterpret_cast< fn_0046de63_Object* >( new tObject_006e15b0( data, size, false ) ) );
+}
+
+// The constructor above makes this unit emit the vftable, and with it the two below.
 // FUNCTION: STARFLEETOP 0x006d42c0 ??_GAuthBase@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x006d42e0 ??1AuthBase@WONAPI@@UAE@XZ
-WONAPI::RefCount* fn_emit_006d42c0()
-{
-	return new WONAPI::AuthBase;
-}
 
 
 
@@ -235,6 +247,7 @@ bool fn_006d4450_object::fn_006d4450( int margin )
 	return field_14 <= time( 0 ) + margin;
 }
 
+#define WONAPI_AUTH2CERTIFICATE_SECTIONS
 #include "unsorted/WONAPI__AuthCertificate.h"
 #include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/fn_006eed00_Object.h"
@@ -278,6 +291,178 @@ bool WONAPI::AuthCertificate::fn_006d4520( unsigned long first, unsigned long se
 	if( second && field_1c8 != second )
 		return false;
 	return field_1cc >= value;
+}
+
+#include "unsorted/WONAPI__ParamCompletion.h"
+#include "unsorted/fn_005d91cc_object.h"
+#include "unsorted/fn_006d3290_tree.h"
+#include "unsorted/fn_006dbcb0_Value.h"
+#include "unsorted/fn_006dc090_Tree.h"
+
+namespace std
+{
+// MATCH-ONLY: the library's pair of two wide strings, declared only: its constructor (0x006dc3a0) and
+// its destructor (0x006dbcb0) are called by the names they are claimed with.
+template<> struct pair< const wstring, wstring >
+{
+	pair( const wstring& _V1, const wstring& _V2 );
+	~pair() { reinterpret_cast< fn_006dbcb0_Value* >( this )->fn_006dbcb0(); }
+
+	char first[ sizeof( wstring ) ];
+	char second[ sizeof( wstring ) ];
+};
+}
+
+// MATCH-ONLY: the insert (0x006dc200) is called by the name the symbol table gives it, the one of
+// the map of narrow strings; a specialization that only declares it, so that it is not expanded.
+namespace std
+{
+template<> class map< string, string, less< string >, allocator< string > >
+{
+public:
+	typedef pair< const string, string > value_type;
+	// On two lines: tools/manifest.py takes the library's nested _Kfn of two maps for one class.
+	struct
+	_Kfn : public unary_function< value_type, string >
+	{
+		const string& operator()( const value_type& _X ) const { return ( _X.first ); }
+	};
+	typedef _Tree< string, value_type, _Kfn, less< string >, allocator< string > > _Imp;
+	typedef _Imp::iterator iterator;
+	typedef pair< iterator, bool > _Pairib;
+
+	_Pairib insert( const value_type& _X );
+};
+}
+typedef std::map< std::string, std::string > fn_006dc200_map;
+
+// HYPOTHESIS: the three maps of a certificate, with the library's operator[] over the inserts the
+// original calls: a word by number, a text by name and a block of bytes by number.
+class fn_006d4560_words
+{
+public:
+	struct value_type
+	{
+		value_type( const unsigned long& _V1, const unsigned short& _V2 ) : first( _V1 ), second( _V2 ) {}
+
+		unsigned long first;
+		unsigned short second;
+	};
+	unsigned short& operator[]( const unsigned long& key )
+	{
+		fn_0060ac82_tree::iterator where = reinterpret_cast< fn_006dc090_Tree* >( this )->fn_006dc090(
+			reinterpret_cast< const fn_0060ac82_tree::node::value& >( value_type( key, unsigned short() ) ) ).first;
+		return reinterpret_cast< value_type& >( *where ).second;
+	}
+};
+
+class fn_006d4560_texts
+{
+public:
+	std::wstring& operator[]( const std::wstring& key )
+	{
+		fn_006dc200_map::iterator where = reinterpret_cast< fn_006dc200_map* >( this )->insert(
+			reinterpret_cast< const fn_006dc200_map::value_type& >( std::pair< const std::wstring, std::wstring >( key, std::wstring() ) ) ).first;
+		return reinterpret_cast< std::wstring& >( ( *where ).second );
+	}
+};
+
+class fn_006d4560_blocks
+{
+public:
+	typedef WONAPI::SmartPtr< fn_006dbaf0_Value > iPointer;
+
+	struct value_type
+	{
+		value_type( const unsigned long& _V1, const iPointer& _V2 ) : first( _V1 ), second( _V2 ) {}
+
+		unsigned long first;
+		iPointer second;
+	};
+	// The pointer's assignment, over the one the original calls (0x005d91cc).
+	struct mapped_type
+	{
+		void operator=( const tRef_006e15b0& other )
+		{
+			reinterpret_cast< fn_005d91cc_object& >( *this ) = reinterpret_cast< fn_0046de63_object* >( other.get() );
+		}
+
+		void* m_00;
+	};
+	mapped_type& operator[]( const unsigned long& key )
+	{
+		fn_006d3290_tree::iterator where = reinterpret_cast< fn_006d3290_tree* >( this )->fn_006d2920(
+			reinterpret_cast< const fn_006d3290_tree::value_type& >( value_type( key, iPointer() ) ) ).first;
+		return reinterpret_cast< mapped_type& >( where._Mynode()->_Value.second );
+	}
+};
+
+// The certificate's own numbers and key, the first kind of section.
+inline bool WONAPI::Auth2Certificate::fn_readNumbers( fn_006e19b0_object& reader )
+{
+	field_1c = reader.fn_006e19d0();
+	unsigned short length = reader.fn_006e19c0();
+	if( !reinterpret_cast< fn_006eed00_Object* >( field_20 )->fn_006eefc0( (const unsigned char*)reader.fn_006e1700( length ), length ) )
+		return false;
+	reader.fn_006e1c40( field_1c8, 2 );
+	unsigned char count = reader.fn_006e19b0();
+	for( int i = 0; i < count; i++ )
+	{
+		unsigned long number = reader.fn_006e19d0();
+		reinterpret_cast< fn_006d4560_words& >( field_1d8 )[ number ] = reader.fn_006e19c0();
+	}
+	return true;
+}
+
+// MATCH-ONLY: nothing, as in 0x006dc3a0. VC6 shares its limit on inlining among the calls still to
+// come; with this one it calls the release of the second text below, as the original does.
+inline void fn_006d4560_nothing()
+{
+}
+
+// Goes on with the sections of the block, each behind its kind and its length: the certificate's own
+// numbers and key, a block of bytes, or a text and its name. What a section has left is passed over.
+// HYPOTHESIS: not exact: the original has this in ebx and the section's size in ebp, here they are the
+// other way round, and the frame is 4 bytes larger. With the body of fn_readNumbers written in the
+// switch the frame and every instruction agree, but for those two registers.
+// FUNCTION: STARFLEETOP 0x006d4560
+bool WONAPI::Auth2Certificate::fn_vfunction1( WONAPI::fn_006e16c0_object& buffer )
+{
+	if( !reinterpret_cast< WONAPI::AuthBase* >( this )->AuthBase::fn_vfunction1( buffer ) )
+		return false;
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	int sections = (unsigned short)reader.fn_006e19c0();
+	for( int i = 0; i < sections; i++ )
+	{
+		unsigned short kind = reader.fn_006e19c0();
+		unsigned short size = reader.fn_006e19c0();
+		unsigned long start = reader.m00;
+		switch( kind )
+		{
+		case 0:
+			if( !fn_readNumbers( reader ) )
+				return false;
+			break;
+		case 1:
+			{
+				unsigned long number = reader.fn_006e19d0();
+				reinterpret_cast< fn_006d4560_blocks& >( field_200 )[ number ] = reader.fn_006e1c60( 2 );
+				break;
+			}
+		case 2:
+			{
+				std::wstring name;
+				std::wstring text;
+				reader.fn_006e1c40( name, 2 );
+				reader.fn_006e1c40( text, 2 );
+				reinterpret_cast< fn_006d4560_texts& >( field_1ec )[ name ] = text;
+				break;
+			}
+		}
+		reader.fn_006e1700( size - ( reader.m00 - start ) );
+	}
+	fn_006d4560_nothing();
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x006d49d0

@@ -7,7 +7,13 @@
 namespace WONAPI { class RefCount
 	{
 	public:
+#ifdef WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: for the unit whose 0x006d41f0 shows that the base sets the count
+		RefCount() : m_count( 0 ) {}
+
+		long m_count;
+#else
 		RefCount() {}
+#endif
 #ifdef WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: for the unit whose original calls it (0x006d42c0)
 		virtual ~RefCount();
 #else
@@ -23,7 +29,9 @@ class tWONMemberCallback : public WONAPI::RefCount
 public:
 	tWONMemberCallback() {}
 	tWONMemberCallback( tnObject* object, void (tnObject::*method)( tnArgument ) ) :
+#ifndef WONAPI_REFCOUNT_COUNT
 		m_count( 0 ),
+#endif
 		m_object( object ),
 		m_method( method )
 	{
@@ -33,7 +41,9 @@ public:
 	void fn_005d8e72( tnArgument argument );
 
 	// HYPOTHESIS: the reference count of RefCount, the object, and the member called on it.
+#ifndef WONAPI_REFCOUNT_COUNT
 	long m_count;
+#endif
 	tnObject* m_object;
 	void (tnObject::*m_method)( tnArgument );
 };

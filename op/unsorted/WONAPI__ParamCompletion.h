@@ -9,6 +9,7 @@
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/tWONMemberCallback.h"
 #ifdef WONAPI_PARAMCOMPLETION_POINTER
+#include "unsorted/fn_005d6a66_value.h"
 #include "unsorted/tElement_006dbc40.h"
 #endif
 
@@ -53,11 +54,16 @@ namespace WONAPI { template<> class SmartPtr< fn_006dbaf0_Value >
 	{
 	public:
 		SmartPtr( const SmartPtr& other );	// 0x006dbaf0
+#ifdef WONAPI_PARAMCOMPLETION_POINTER	// MATCH-ONLY: 0x006d4560 calls the release's copy at 0x005d6a66
+		SmartPtr() : m_value( 0 ) {}
+		~SmartPtr() { reinterpret_cast< fn_005d6a66_value* >( this )->fn_005d6a66(); }
+#else
 		~SmartPtr()
 		{
 			if( m_value )
 				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
 		}
+#endif
 
 	private:
 		fn_006dbaf0_Value* m_value;
@@ -120,7 +126,9 @@ public:
 namespace WONAPI { template< class tnResult > class CompletionBase : public WONAPI::RefCount
 	{
 	public:
-#ifdef WONAPI_COMPLETIONBASE_EXPANDED	// MATCH-ONLY: for a unit where the original expands it
+#if defined( WONAPI_REFCOUNT_COUNT )	// as below, with the count in RefCount
+		CompletionBase() {}
+#elif defined( WONAPI_COMPLETIONBASE_EXPANDED )	// MATCH-ONLY: for a unit where the original expands it
 		CompletionBase() : m_count( 0 ) {}
 #else
 		CompletionBase();	// 0x006d2ac0
@@ -128,8 +136,10 @@ namespace WONAPI { template< class tnResult > class CompletionBase : public WONA
 		virtual ~CompletionBase();
 		virtual void vfunction2( tnResult result ) = 0;
 
+#ifndef WONAPI_REFCOUNT_COUNT
 	private:
 		long m_count;
+#endif
 	};
 }
 
