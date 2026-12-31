@@ -11,10 +11,16 @@
 
 
 
+extern "C" int atexit( void (*func)(void) );
+void fn_004bd431();
 
-
-
-
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431; the object it belongs to is not
+// known.
+// FUNCTION: STARFLEETOP 0x0049913a
+void fn_0049913a()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x00499146
 char *tHETTacticalSubState::vfunction4()

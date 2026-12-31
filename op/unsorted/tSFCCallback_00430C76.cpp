@@ -61,13 +61,23 @@ void tSFCCallback::fn_00430d0d()
 	g_008fe8d8.Leave();
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00430d5b is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of the global g_008f5ac0 (defined in unsorted/fn_00430981.cpp).
 void fn_00430d5b();
 
 // FUNCTION: STARFLEETOP 0x00430d4f
 void fn_00430d4f()
 {
 	atexit(fn_00430d5b);
+}
+
+extern tSFCCallback g_008f5ac0;
+
+// HYPOTHESIS: the atexit destructor of g_008f5ac0; VC6 makes it from the definition, which is in
+// another unit, so it is written out here as the explicit destructor call.
+// FUNCTION: STARFLEETOP 0x00430d5b
+void fn_00430d5b()
+{
+	g_008f5ac0.~tSFCCallback();
 }
 
 extern bool g_008f5b89;	// HYPOTHESIS: set when a player's node changes; fn_00432470 clears it

@@ -16,6 +16,22 @@ void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, cha
 void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
 void fn_0040e691(tSFCStream &s);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0041bb42
+void fn_0041bb42()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0e10; its name is not known.
+// FUNCTION: STARFLEETOP 0x0041bb53
+tMatrix g_008e0e10;
+
 // FUNCTION: STARFLEETOP 0x0041bb65
 // The effect is created in the initializer list: the vtable store follows it.
 tEntity_Tractor::tEntity_Tractor(tID aEntity, tID aTarget)

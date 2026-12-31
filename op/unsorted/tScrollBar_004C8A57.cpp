@@ -153,7 +153,7 @@ tScrollBar* fn_004c8de0();
 tScrollBarButton* fn_004c8e15();
 
 // HYPOTHESIS: an object whose construction registers the scroll bar's two control factories once;
-// its class's real name is not known.
+// its class's real name is not known. It has no destructor and stores nothing.
 class fn_004c8da8_owner
 {
 public:
@@ -161,6 +161,9 @@ public:
 };
 
 extern unsigned char g_00c81928;	// set once the two factories are registered
+
+// FUNCTION: STARFLEETOP 0x004c8d9e
+fn_004c8da8_owner g_009254a8;
 
 // FUNCTION: STARFLEETOP 0x004c8da8
 fn_004c8da8_owner::fn_004c8da8_owner()

@@ -7,6 +7,22 @@
 // declared only in unsorted/t3DVisual_Model.cpp, so it is read here through a cast.
 struct tChunk_0042dd9b;
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x0042dd78
+void fn_0042dd78()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008f57b0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0042dd89
+tMatrix g_008f57b0;
+
 // HYPOTHESIS: returns the stream it was given, as the original leaves it in eax. The caller's
 // declaration in unsorted/t3DVisual_Model.cpp still says void.
 // FUNCTION: STARFLEETOP 0x0042dd9b

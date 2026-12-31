@@ -56,6 +56,20 @@ void fn_004bf8d6();
 extern const char *g_00850fe8[188][2];
 void fn_004bf887();
 
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for the matrix below, whose destructor is empty
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x004af7e4
+void fn_004af7e4()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00918ad8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004af7f5
+tMatrix g_00918ad8;
+
 namespace tState_Namespace_Tactical
 {
 
@@ -101,6 +115,18 @@ void fn_004af94b()
 	}
 	fn_004bf8d6();
 }
+
+// HYPOTHESIS: the exit registration VC6 writes for the matrix below, whose destructor is empty
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x004af9f9
+void fn_004af9f9()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00918b20; its name is not known.
+// FUNCTION: STARFLEETOP 0x004afa0a
+tMatrix g_00918b20;
 
 // HYPOTHESIS: constructor of one of tState_Tactical's growable arrays {data, count, capacity}
 // with 0x1c-byte elements (the arrays at +0x410 and +0x41c); the capacity is at least 10.
@@ -307,6 +333,18 @@ static int __cdecl fn_004afd06(const void *a, const void *b)
 {
 	return ((const int *)b)[1] - ((const int *)a)[1];
 }
+
+// HYPOTHESIS: the exit registration VC6 writes for the matrix below, whose destructor is empty
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x004afd2a
+void fn_004afd2a()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00918b68; its name is not known.
+// FUNCTION: STARFLEETOP 0x004afd3b
+tMatrix g_00918b68;
 
 // HYPOTHESIS: clears eight floats and four dwords at +0x10 and three blocks after them,
 // returning the object as a constructor does.

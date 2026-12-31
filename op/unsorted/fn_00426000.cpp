@@ -33,6 +33,10 @@ void fn_004260a4(unsigned int* first, unsigned int* last)
 	}
 }
 
+// HYPOTHESIS: a global matrix at 0x008f51e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00426104
+tMatrix g_008f51e8;
+
 // HYPOTHESIS: the object held by the global at 0x008cc620 (also declared inside fn_00496000.cpp);
 // its third virtual loads a texture by file name and returns a handle.
 class fn_00426116_Loader
@@ -497,6 +501,21 @@ extern tEntityMgr g_008e1060;
 
 
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00426965
+void fn_00426965()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008f5238; its name is not known.
+// FUNCTION: STARFLEETOP 0x00426976
+tMatrix g_008f5238;
 
 // FUNCTION: STARFLEETOP 0x00426988
 fn_00426988_Class::fn_00426988_Class(int aID)

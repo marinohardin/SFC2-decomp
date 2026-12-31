@@ -100,17 +100,17 @@ void fn_004d3306( long arg1 );
 void fn_004d35a2();
 void fn_0048efa9();
 
-// HYPOTHESIS: a 0x14-byte entry: a control, the template it is made from (null ends the list) and
-// up to three controls made under it from the same template.
-struct g_00852da8_Entry
-{
-	const char	*name;
-	const char	*form;
-	const char	*child1;
-	const char	*child2;
-	const char	*child3;
-};
-extern g_00852da8_Entry g_00852da8[45];
+#include "unsorted/g_00852da8_Entry.h"
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the analysis named this for the value destructors it inlines; it is the destructor
 // of the class above: the same three values, unbound from the same names, and the same members.

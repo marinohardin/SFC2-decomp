@@ -4,6 +4,7 @@
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_004b2b56_target.h"
 #include "unsorted/tOrionRedicle.h"
 #include "unsorted/tWinClockGlobal.h"
 
@@ -32,6 +33,11 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the object is unnamed; its class is read from the vftable it stores.
 // FUNCTION: STARFLEETOP 0x0049ea08
 tOrionRedicle g_00917be8;
+
+// HYPOTHESIS: the pointer tMyHud3D.cpp reaches the reticle through.
+#define gObject_00917be0_VALUE fn_emit_004b2b56( &g_00917be8 )
+// FUNCTION: STARFLEETOP 0x0049ea29
+tObject_004b2b56_target *gObject_00917be0 = gObject_00917be0_VALUE;
 
 // FUNCTION: STARFLEETOP 0x0049ea34
 void fn_0049ea34()

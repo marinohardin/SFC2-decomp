@@ -73,6 +73,23 @@ void fn_005090c7(fn_0040ca18_viewer *param_1, tMatrix *param_2, tPoint3 *param_3
 
 #include "unsorted/tElectricSpark.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040c940
+void fn_0040c940()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00898c58; its use is not known.
+// FUNCTION: STARFLEETOP 0x0040c951
+tMatrix g_00898c58;
+
 
 
 
@@ -185,3 +202,16 @@ void tElectricSpark::vfunction3(tPoint3 param_1, tPoint3 param_2)
 		m04 = m28.mLength();
 	}
 }
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040ccbb
+void fn_0040ccbb()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008ac530; its use is not known.
+// FUNCTION: STARFLEETOP 0x0040cccc
+tMatrix g_008ac530;

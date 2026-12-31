@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/s_00844ed0_entry.h"
@@ -15,6 +17,11 @@ int fn_0046a5cd();
 extern s_00844ed0_entry g_0084c3b0[19];
 // HYPOTHESIS: the name the string value is bound to.
 extern const char g_0079fec8[];
+
+// HYPOTHESIS: a global matrix at 0x00916e40; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048962b
+// FUNCTION: STARFLEETOP 0x0048963c
+tMatrix g_00916e40;
 
 // FUNCTION: STARFLEETOP 0x0048964e
 void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048964e()

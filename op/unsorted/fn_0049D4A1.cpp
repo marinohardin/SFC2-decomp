@@ -3,6 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
 #include "Tiger/tvectormath.h"
 
 float fn_005050e2( float value );
@@ -34,6 +35,12 @@ extern const float g_007a0c14;
 extern const float g_007a0c18;
 extern const float g_007a0c1c;
 extern const float g_007a0c20;
+extern const float g_007a0be0;
+
+// HYPOTHESIS: a global matrix at 0x00917af0.
+// FUNCTION: STARFLEETOP 0x0049d479
+// FUNCTION: STARFLEETOP 0x0049d48a
+tMatrix gMatrix_00917af0;
 
 // HYPOTHESIS: four pairs of opposite corners in each table, since one initializer fills all sixteen
 // values. tMirakOutlinedRedicle.cpp reads the second pair of each, as g_00917b48 and g_00917b88.
@@ -54,3 +61,7 @@ tPoint2 g_00917b38[4][2] = g_00917b38_VALUE;
 	{ { fn_005050e2( g_007a0bbc ), fn_005050e2( g_007a0b50 ) }, { fn_005050e2( g_007a0c0c ), fn_005050e2( g_007a0c08 ) } } }
 // FUNCTION: STARFLEETOP 0x0049d5e9
 tPoint2 g_00917b78[4][2] = g_00917b78_VALUE;
+
+// HYPOTHESIS: the size of the reticle starts at its largest.
+// FUNCTION: STARFLEETOP 0x0049d731
+float g_00917ae8 = g_007a0be0;

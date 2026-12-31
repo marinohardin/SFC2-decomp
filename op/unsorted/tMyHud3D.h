@@ -16,7 +16,6 @@ class tMyHud3D: public tHud3D
 {
 public:
 	tMyHud3D();
-	virtual ~tMyHud3D();
 	virtual void vfunction2(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg *aView);
 	virtual void vfunction3(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg *aView);
 	virtual void vfunction4(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg *aView);

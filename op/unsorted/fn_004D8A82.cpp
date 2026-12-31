@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_004d8a82_element.h"
 
 
@@ -22,6 +24,11 @@
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0092eae0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d8a76
+// FUNCTION: STARFLEETOP 0x004d8c66
+tMatrix g_0092eae0;
 
 // HYPOTHESIS: the library's helpers of std::sort (<algorithm>), instantiated for this record.
 // MATCH-ONLY: written as specializations so their bodies sit in this unit.

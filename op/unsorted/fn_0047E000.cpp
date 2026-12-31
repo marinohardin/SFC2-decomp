@@ -106,3 +106,9 @@ void fn_0047e227()
 {
 	atexit(fn_004bd431);
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00914248, built as the identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047e238
+tMatrix g_00914248;

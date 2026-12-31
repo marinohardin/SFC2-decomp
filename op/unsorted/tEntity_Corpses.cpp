@@ -54,6 +54,24 @@ void fn_0040e689(tSFCStream &s);
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char flags, char *name);
 void fn_0040e691(tSFCStream &s);
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00411f2c
+void fn_00411f2c()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix (identity, 3x4); its name is not known.
+// FUNCTION: STARFLEETOP 0x00411f3d
+tMatrix g_008e0968;
+
 // FUNCTION: STARFLEETOP 0x00411f4f
 tEntity_Corpses::tEntity_Corpses()
 	: field_0x1bc(fn_004edc1e())

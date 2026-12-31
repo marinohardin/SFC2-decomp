@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/fn_0040ce21_type.h"
@@ -14,6 +16,11 @@ void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040ea18(unsigned long* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040eb35(float* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
+
+// HYPOTHESIS: a global tMatrix at 0x0090b1f0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0043d390
+// FUNCTION: STARFLEETOP 0x0043d3a1
+tMatrix g_0090b1f0;
 
 // FUNCTION: STARFLEETOP 0x0043d3b3
 int tRepairableShipSystem::vfunction86(int param_1)

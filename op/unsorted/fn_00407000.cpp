@@ -31,15 +31,17 @@ void fn_004078c6()
 	atexit(fn_004078d2);
 }
 
-// HYPOTHESIS: a global std::string at 0x008931b0; its name is not known.
+#include "unsorted/g_008931b0_Owner.h"
+// FUNCTION: STARFLEETOP 0x0040793f
 // FUNCTION: STARFLEETOP 0x00407933
 // FUNCTION: STARFLEETOP 0x00407900
-std::string g_008931b0 = "Race";
+std::string g_008931b0_Owner::g_008931b0 = "Race";
 
-// HYPOTHESIS: a global std::string at 0x00893198; its name is not known.
+#include "unsorted/g_00893198_Owner.h"
+// FUNCTION: STARFLEETOP 0x004079a5
 // FUNCTION: STARFLEETOP 0x00407999
 // FUNCTION: STARFLEETOP 0x00407966
-std::string g_00893198 = "End";
+std::string g_00893198_Owner::g_00893198 = "End";
 
 #include "unsorted/fn_004079c2_Obj.h"
 

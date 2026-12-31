@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <string.h>
 
 #include "unsorted/fn_004635ea_Object.h"
@@ -12,6 +14,11 @@
 
 fn_004635ea_Object fn_004634f7(fn_004635ea_Object a, fn_004635ea_Object b, fn_004635ea_Object c);
 fn_004635ea_Object* fn_00463575(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object pivot);
+
+// HYPOTHESIS: a global tMatrix at 0x0090d5b8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046342c
+// FUNCTION: STARFLEETOP 0x004635d8
+tMatrix g_0090d5b8;
 
 // HYPOTHESIS: the standard library's sort loop, instantiated for this record; the third argument
 // only carries the value type.
@@ -62,3 +69,9 @@ bool fn_004635ea_Object::operator<(const fn_004635ea_Object& other) const
 {
     return stricmp(m00, other.m00) < 0;
 }
+
+extern char *g_00844998;
+
+// HYPOTHESIS: the pointer at 0x0090d5fc to a control name; its name is not known.
+// FUNCTION: STARFLEETOP 0x00463607
+char *g_0090d5fc = g_00844998;

@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Common/MemberCallback.h"
 #include "unsorted/tState_SingleCampaignScreen.h"
 
@@ -17,6 +19,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+
+// HYPOTHESIS: a global matrix at 0x00914148; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047c1b2
+// FUNCTION: STARFLEETOP 0x0047c1c3
+tMatrix g_00914148;
 
 namespace tState_Namespace_SingleCampaignScreen
 {

@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <math.h>
+#include <stdlib.h>
 
 extern "C" int CPU_Identify(char* vendor, int* a, int* b, int* c, char* name);
 
@@ -11,6 +12,17 @@ void fn_0040ccff();
 void fn_0040cd8d(float value, float *result);
 void fn_0040cda1(float value, float *result);
 extern "C" void M3DK6_LpSqrt(float value, float *result);
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040ccf3
+void fn_0040ccf3()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: a pointer to one of two routines, chosen by a feature bit.
 extern void (*g_008ac574)(float, float *);

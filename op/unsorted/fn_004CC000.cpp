@@ -1,6 +1,16 @@
 #include "unsorted/tVisStateObject.h"
 #include "unsorted/tSFCStatic.h"
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x004cc099
+void fn_004cc099()
+{
+	atexit( fn_004bd431 );
+}
+
 // The original leaves field_b8 unset here.
 // FUNCTION: STARFLEETOP 0x004cc0a5
 tSFCStatic::tSFCStatic()

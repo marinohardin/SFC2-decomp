@@ -3,6 +3,9 @@
 #define TOBJECT_0096ED60_FN_0052C69F
 #define CREATE_SHIP_INLINE_DTOR
 #define SET_PLAYER_READY_PLAIN_CONSTRUCTOR
+#define FN_0045D3AD_OBJECT_DESTRUCTOR
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tcrandsequence.h"
 
 // HYPOTHESIS: six pairs of a key and a value.
@@ -29,6 +32,11 @@ extern int g_00842c40[6][2];
 
 
 
+// HYPOTHESIS: a global tMatrix at 0x0090bf30; its name is not known.
+// FUNCTION: STARFLEETOP 0x00458709
+// FUNCTION: STARFLEETOP 0x0045871a
+tMatrix g_0090bf30;
+
 // FUNCTION: STARFLEETOP 0x0045874c
 // FUNCTION: STARFLEETOP 0x00458740
 // FUNCTION: STARFLEETOP 0x00458736
@@ -36,6 +44,8 @@ fn_004587a5_Object g_0090bf18;
 
 extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
 
+// FUNCTION: STARFLEETOP 0x00458776
+// FUNCTION: STARFLEETOP 0x0045876a
 // FUNCTION: STARFLEETOP 0x00458760
 fn_0045d3ad_Object g_0090bed8;
 
@@ -77,19 +87,11 @@ tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
 // FUNCTION: STARFLEETOP 0x004587fd
 tCRandomSequence g_0090be68;
 
+// FUNCTION: STARFLEETOP 0x00458842
+// FUNCTION: STARFLEETOP 0x00458836
 // FUNCTION: STARFLEETOP 0x0045882c
 tObject_0090b730 gObject_0090b730;
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00458842 is not defined in a unit yet.
-void fn_00458842();
-
-// FUNCTION: STARFLEETOP 0x00458836
-void fn_00458836()
-{
-	atexit(fn_00458842);
-}
 
 extern tEntityMgr g_008e1060;
 extern tObject_00455897 *g_0090be5c;	// the tractor clumps

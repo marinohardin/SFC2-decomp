@@ -13,3 +13,15 @@ tEntity *fn_0041bab6(t3DVisual *model, int index, tMatrix *matrix, int kind)
 		return new tEntity_ShipPiece((tObject_00413a8d_arg *)model, index, *matrix, kind);
 	return 0;
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0041bb21
+void fn_0041bb21()
+{
+	atexit(fn_004bd431);
+}

@@ -1,6 +1,8 @@
 //	tOfficerSystem.cpp: tOfficerSystem's members.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tOfficerSystem.h"
 #include "Tiger/tgStrMgr.h"
 
@@ -12,6 +14,11 @@ extern char* g_0083e2ec[];
 // group an officer's name is drawn from.
 extern char* g_00840030[];
 extern tStrMgrCore g_008f5118;
+
+// HYPOTHESIS: a global tMatrix at 0x0090b1a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0043a290
+// FUNCTION: STARFLEETOP 0x0043a2a1
+tMatrix g_0090b1a0;
 
 // HYPOTHESIS: the local names.
 // FUNCTION: STARFLEETOP 0x0043a2b3

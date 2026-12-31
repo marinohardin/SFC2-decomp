@@ -1230,4 +1230,19 @@ bool tFleetEntry::fn_004c3a36()
 // Not claimed: 0x004c3da7 (sub ecx, 0xd4; jmp 0x004c26ff) is the compiler's adjustor thunk for the
 // deleting destructor in the tVisNotifiee vtable; it has no source line of its own.
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431), at the
+// start of the next object; written as a function.
+// FUNCTION: STARFLEETOP 0x004c3d9b
+void fn_004c3d9b()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00925160; its name is not known.
+// FUNCTION: STARFLEETOP 0x004c3db7
+tMatrix g_00925160;
+
 

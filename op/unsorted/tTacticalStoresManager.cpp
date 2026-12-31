@@ -2,7 +2,14 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tTacticalStoresManager.h"
+
+// HYPOTHESIS: a global tMatrix at 0x0090b2c8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00441d49
+// FUNCTION: STARFLEETOP 0x00441d5a
+tMatrix g_0090b2c8;
 
 // MATCH-ONLY: the library vector of pointers that m0c stands for (its destructor is the folded
 // 0x00571a7a); its begin and end are used.

@@ -74,6 +74,20 @@ struct fn_004bc256_fields
     void *field_08;
 };
 
+// MATCH-ONLY: the original registers an empty destructor at exit for these global matrices, while
+// fn_004bc3e1 below has local matrices with none; the tvectormath_destructor switch would give the
+// locals one too, so the destructor is on a class of the globals only.
+class fn_004bc233_Matrix : public tMatrix
+{
+public:
+	~fn_004bc233_Matrix() {}
+};
+
+// HYPOTHESIS: a global tMatrix at 0x0091a088; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bc233
+// FUNCTION: STARFLEETOP 0x004bc244
+fn_004bc233_Matrix gMatrix_0091a088;
+
 // FUNCTION: STARFLEETOP 0x004bc256
 void __fastcall fn_004bc256(void *self)
 {
@@ -130,7 +144,7 @@ void fn_004bc256_List::fn_004bc282( float range, int count )
 }
 
 extern float g_008535d8;	// HYPOTHESIS: scales the camera's translation while the points are drawn
-extern tMatrix gMatrix_0091a088;
+extern fn_004bc233_Matrix gMatrix_0091a088;
 
 // FUNCTION: STARFLEETOP 0x004bc3e1
 void fn_004bc3e1_owner::fn_004bc3e1( int *param_1 )
@@ -173,17 +187,16 @@ void fn_004bc3e1_owner::fn_004bc3e1( int *param_1 )
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bc550 is not defined in a unit yet.
-void fn_004bc550();
+// HYPOTHESIS: a global tMatrix at 0x0091a188; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bc50d
+// FUNCTION: STARFLEETOP 0x004bc51e
+fn_004bc233_Matrix g_0091a188;
 
 // HYPOTHESIS: a global at 0x0091a0d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bc550
+// FUNCTION: STARFLEETOP 0x004bc544
 // FUNCTION: STARFLEETOP 0x004bc53a
 fn_004bcf06_owner g_0091a0d0;
-// FUNCTION: STARFLEETOP 0x004bc544
-void fn_004bc544()
-{
-	atexit(fn_004bc550);
-}
 
 namespace tState_Namespace_Tactical
 {

@@ -22,6 +22,37 @@
 
 
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+#include "unsorted/tEntity_Astral_Edge_O_Space.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00410b9e
+void fn_00410b9e()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix (identity, 3x4); its name is not known.
+// FUNCTION: STARFLEETOP 0x00410baf
+tMatrix gMatrix_008e08c8;
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define ZERO_CORNER tPoint3( 0.0f, 0.0f, 0.0f )
+
+// HYPOTHESIS: a corner's position (see tEntity_Astral_Edge_O_Space.h), zero at startup.
+// FUNCTION: STARFLEETOP 0x00410bc6
+tPoint3 g_008e08b8 = ZERO_CORNER;
+
+// HYPOTHESIS: the other corner's position, zero at startup.
+// FUNCTION: STARFLEETOP 0x00410be4
+tPoint3 g_008e08a8 = ZERO_CORNER;
+
 // FUNCTION: STARFLEETOP 0x00410bfd
 tEntity_Astral_Sun::tEntity_Astral_Sun()
 {

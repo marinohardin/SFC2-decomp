@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tHeavyDisruptorTube.h"
 #include "unsorted/fn_0040ce21_type.h"
 
@@ -5,6 +7,11 @@ int __cdecl fn_00453c60(const char* name, int a2, int a3);
 
 // The original loads the separate 20.0f constant at 0x007a7560.
 extern const float g_007a7560;
+
+// HYPOTHESIS: a global matrix at 0x0092ed60; its name is not known.
+// FUNCTION: STARFLEETOP 0x004df61c
+// FUNCTION: STARFLEETOP 0x004df62d
+tMatrix g_0092ed60;
 
 // FUNCTION: STARFLEETOP 0x004df63f
 tHeavyDisruptorTube::tHeavyDisruptorTube(int param_1, fn_004e1e99_arg* param_2)

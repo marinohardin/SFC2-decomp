@@ -7,6 +7,17 @@
 
 fn_00464ae0_record fn_00464ae0(fn_00464ae0_record a, fn_00464ae0_record b, fn_00464ae0_record c);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431); the object is not known and it has no initializer of its own.
+// FUNCTION: STARFLEETOP 0x00464905
+void fn_00464905()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the library's _Sort and _Insertion_sort_1 (<algorithm>), instantiated for this record.
 // MATCH-ONLY: written as specializations so their bodies sit in this unit.
 namespace std

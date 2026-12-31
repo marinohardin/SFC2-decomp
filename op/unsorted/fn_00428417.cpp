@@ -20,6 +20,16 @@ float __fastcall fn_00528a88(const float* value);
 
 extern const float g_00797068;
 extern const float g_00798360;
+extern float g_007962f4;
+extern float g_007962f8;	// 10.0f
+extern const float g_00798364;	// 270.0f
+extern const float g_00798368;
+extern const float g_0079836c;
+extern const float g_00798370;
+extern const float g_00798374;
+extern const float g_00798378;	// 90.0f
+extern const float g_0079837c;
+extern const float g_00798380;
 
 // FUNCTION: STARFLEETOP 0x00428417
 void tTransporterHoldItem::fn_00428417( nDataStore::tOutput& output )
@@ -79,8 +89,9 @@ void fn_00428430_use( std::vector< unsigned char >* bytes, const unsigned char* 
 
 
 
-
-
+// HYPOTHESIS: a global matrix, built with the default mode; its name is not known.
+// FUNCTION: STARFLEETOP 0x004285cb
+tMatrix g_008f52d0;
 
 // FUNCTION: STARFLEETOP 0x004285dd
 fn_004285dd_Holder::fn_004285dd_Holder()
@@ -96,13 +107,31 @@ fn_004285dd_Holder::fn_004285dd_Holder()
 	}
 }
 
-// HYPOTHESIS: a constructor of a class that nothing names.
+// HYPOTHESIS: a class that nothing names: a range of directions (its two limits, which 0x005248bf
+// stores) and its number.
 struct fn_0042874c_Holder
 {
-	int m_00;
+	short m_00[2];
 	int m_04;
 	fn_0042874c_Holder( int a, float b, float c );
 };
+
+// HYPOTHESIS: ten ranges of directions; the array has no name.
+// MATCH-ONLY: the initial values are a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_008f5280_VALUE { \
+	fn_0042874c_Holder( 0, g_00798380, g_007962f8 ), \
+	fn_0042874c_Holder( 1, g_007962f8, g_0079837c ), \
+	fn_0042874c_Holder( 2, g_0079837c, g_00798378 ), \
+	fn_0042874c_Holder( 3, g_00798378, g_00798374 ), \
+	fn_0042874c_Holder( 4, g_00798374, g_00798370 ), \
+	fn_0042874c_Holder( 5, g_00798370, g_0079836c ), \
+	fn_0042874c_Holder( 6, g_0079836c, g_00798368 ), \
+	fn_0042874c_Holder( 7, g_00798368, g_00798364 ), \
+	fn_0042874c_Holder( 8, g_00798364, g_007962f4 ), \
+	fn_0042874c_Holder( 9, g_007962f4, g_00798380 ) }
+// FUNCTION: STARFLEETOP 0x0042860b
+fn_0042874c_Holder g_008f5280[10] = g_008f5280_VALUE;
 
 // FUNCTION: STARFLEETOP 0x0042874c
 fn_0042874c_Holder::fn_0042874c_Holder( int a, float b, float c )
@@ -177,9 +206,6 @@ fn_004287c3_Holder::fn_004287c3_Holder()
 
 #include "unsorted/fn_00524933.h"
 
-// HYPOTHESIS: 8-byte entries; the element type is unknown.
-extern short g_008f5280[][4];
-
 // MATCH-ONLY: the original has a member array of fn_004e2895_field148_type at +0x174; the shared
 // header keeps its bytes, so the elements are constructed here in place.
 // FUNCTION: STARFLEETOP 0x004287d9
@@ -194,7 +220,7 @@ fn_004288d1_Object::fn_004288d1_Object( tEntityShip *pShip )
 	fn_00524933_Entry *entries[10];
 	for( i = 0; i < 10; i++ )
 	{
-		entries[i] = (fn_00524933_Entry *)g_008f5280[i];
+		entries[i] = (fn_00524933_Entry *)&g_008f5280[i];
 	}
 	field_20dc = (fn_004afa40_Array *)new fn_00524933( entries, 10 );
 	for( i = 0; i < 25; i++ )
@@ -291,8 +317,8 @@ void fn_004288d1_Object::fn_004288d1()
 				}
 				for( int j = 0; j < 10; j++ )
 				{
-					if( weapons[i]->vfunction131( fn_004290da( g_008f5280[j][0] ) - 2 )
-						|| weapons[i]->vfunction131( fn_004290da( g_008f5280[j][1] ) + 2 ) )
+					if( weapons[i]->vfunction131( fn_004290da( g_008f5280[j].m_00[0] ) - 2 )
+						|| weapons[i]->vfunction131( fn_004290da( g_008f5280[j].m_00[1] ) + 2 ) )
 					{
 						field_08[i]->field_18[j] = 1;
 						((fn_004e2895_field148_type *)field_174[j])->fn_004d6fef( *ranges );
@@ -331,21 +357,20 @@ void fn_004288d1_Object::fn_00428b63()
 // FUNCTION: STARFLEETOP 0x00428bcc
 short* __stdcall fn_00428bcc( int index )
 {
-	return g_008f5280[index];
+	return g_008f5280[index].m_00;
 }
 
-// HYPOTHESIS: field_20dc is the fn_005249c5_List 0x004287d9 builds, and the second half of each
-// g_008f5280 entry is an int.
+// HYPOTHESIS: field_20dc is the fn_005249c5_List 0x004287d9 builds.
 // FUNCTION: STARFLEETOP 0x00428bda
 int fn_004288d1_Object::fn_00428bda( int aID, int aTargetID )
 {
-	return *(int *)&g_008f5280[((fn_005249c5_List *)field_20dc)->fn_005249c5( aID, aTargetID )][2];
+	return g_008f5280[((fn_005249c5_List *)field_20dc)->fn_005249c5( aID, aTargetID )].m_04;
 }
 
 // FUNCTION: STARFLEETOP 0x00428bf7
 int fn_004288d1_Object::fn_00428bf7( tAngle aDirection )
 {
-	return *(int *)&g_008f5280[((fn_00524986_RangeList *)field_20dc)->fn_00524986( aDirection )][2];
+	return g_008f5280[((fn_00524986_RangeList *)field_20dc)->fn_00524986( aDirection )].m_04;
 }
 
 #include "unsorted/fn_00428cb5_owner.h"
@@ -357,7 +382,7 @@ void fn_00428cb5_owner::fn_00428c10(int param_1, int param_2)
 	((fn_00514f8b_owner *)&m_13c)->fn_00514f8b( (const fn_00514f8b_owner *)param_2 );
 	m_160 = 0.0f;
 	m_138 = m_13c.field_0x0 == m_134 ? m_13c.field_0x10 : m_13c.field_0x0;
-	m_164 = *(int *)&g_008f5280[m_20dc->fn_005249e6( m_134, (int *)&m_13c, &m_16c )][2];
+	m_164 = g_008f5280[m_20dc->fn_005249e6( m_134, (int *)&m_13c, &m_16c )].m_04;
 	m_168 = ((fn_004d703f_Array *)m_174[m_164])->fn_004d7099( gObject_0096eca8.fn_0052944d( 0.0f, (int *)&m_13c ) );
 	m_170 = fn_00428d19();
 }
@@ -458,7 +483,7 @@ bool fn_00428cb5_owner::fn_00428e53(fn_004285dd_Holder *param_1)
 	{
 		param_1->m_00 = 3;
 		param_1->m_04 = m_16c;
-		param_1->m_08 = *(int *)&g_008f5280[m_20dc->fn_00524a9c( &step )][2];
+		param_1->m_08 = g_008f5280[m_20dc->fn_00524a9c( &step )].m_04;
 		m_164 = param_1->m_08;
 		float range = gObject_0096eca8.fn_0052944d( param_1->m_04, (int *)&m_13c );
 		if( range != -1.0f )

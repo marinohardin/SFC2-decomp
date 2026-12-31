@@ -1,5 +1,7 @@
 // Unit:      unsorted/tShipSystemsFighter.cpp
 // Functions of tShipSystemsFighter (0x00444004 to 0x00444723); original file unknown.
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
@@ -15,6 +17,11 @@ extern double g_00c7c148;
 #include "unsorted/tShipSystemsFighter.h"
 
 // The class is in unsorted/tShipSystemsFighter.h; empty lines keep the line numbers.
+
+// HYPOTHESIS: a global tMatrix at 0x0090b368; its name is not known.
+// FUNCTION: STARFLEETOP 0x00443fe1
+// FUNCTION: STARFLEETOP 0x00443ff2
+tMatrix g_0090b368;
 
 // MATCH-ONLY: the constructor (0x00444046) has the constructors of tValueBase and tNotifier
 // expanded inline, which unsorted/tValueBase.h declares out of line, and calls the set's

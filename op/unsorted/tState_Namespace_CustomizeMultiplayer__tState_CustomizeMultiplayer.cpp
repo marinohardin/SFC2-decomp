@@ -1,6 +1,8 @@
 //	tState_Namespace_CustomizeMultiplayer__tState_CustomizeMultiplayer.cpp: tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer.
 // Evidence:  class (RTTI; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <string>
 
 #include "unsorted/tGameState.h"
@@ -148,6 +150,11 @@ inline tNetControlFlag NetControlFlag( bool (*function)() )
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090d510; its name is not known.
+// FUNCTION: STARFLEETOP 0x00461c3e
+// FUNCTION: STARFLEETOP 0x00461c4f
+tMatrix g_0090d510;
 
 namespace tState_Namespace_CustomizeMultiplayer
 {

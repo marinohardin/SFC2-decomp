@@ -13,6 +13,22 @@ extern double g_00c7c150;
 // HYPOTHESIS: the types; the last argument is a kind, 0 to 2.
 tEntity *fn_0041bab6(t3DVisual *model, int index, tMatrix *matrix, int kind);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00414227
+void fn_00414227()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0b60; its name is not known.
+// FUNCTION: STARFLEETOP 0x00414238
+tMatrix g_008e0b60;
+
 // Takes the place of a ship that explodes: leaves an entity for each piece of its model and a
 // shockwave, and plays the explosion's sound by the ship's type.
 // HYPOTHESIS: 0x005915ee returns the ship's fScriptNotify; the table names that shared body

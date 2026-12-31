@@ -1,7 +1,10 @@
 // Unit:      unsorted/tActualPlayer_0049F46C.cpp
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 
+// MATCH-ONLY: gives tMatrix the empty destructor whose exit registration 0x0049f449 is.
+#define tvectormath_destructor
 #include "unsorted/tActualPlayer.h"
+#include "Tiger/tvectormath.h"
 
 // MATCH-ONLY: the constructors of the value classes are inline in the original
 // (unsorted/tValueBase.h). tActualPlayer's constructor calls them out of line, but their bodies
@@ -31,6 +34,11 @@ inline void tNotifiee::fn_004a0384()
 }
 
 extern tActualPlayer *g_00917cdc;
+
+// HYPOTHESIS: a global matrix at 0x00917c98; its name is not known.
+// FUNCTION: STARFLEETOP 0x0049f449
+// FUNCTION: STARFLEETOP 0x0049f45a
+tMatrix g_00917c98;
 
 // FUNCTION: STARFLEETOP 0x0049f46c
 tActualPlayer *fn_0049f46c()

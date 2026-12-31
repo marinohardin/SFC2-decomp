@@ -42,6 +42,18 @@ extern char g_00c38458;    // "ASCIICharacterSet"
 // HYPOTHESIS: the return and parameter types of these two.
 int fn_004c5f98(int);
 int fn_004c6021(int);
+
+extern "C" int atexit( void ( *func )( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004c5b79
+void fn_004c5b79()
+{
+    atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x004c5b85
 Object_004c5b85::Object_004c5b85()
 {

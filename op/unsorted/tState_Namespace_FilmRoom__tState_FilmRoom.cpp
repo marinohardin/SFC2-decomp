@@ -36,7 +36,7 @@ extern char *g_0090d5fc;
 void fn_004cbd87( const char *spec, int index, tString &result );
 void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
 void fn_004cbe85( const char *spec, int index, const char *name, long value, tString &result );
-extern const char *g_00844998;
+extern char *g_00844998;
 
 // HYPOTHESIS: fifteen pairs of control names. The second column starts at g_008449ac.
 extern const char *g_008449a8[];

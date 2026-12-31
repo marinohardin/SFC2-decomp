@@ -1,6 +1,8 @@
 //	tState_Namespace_CampaignSelector__tState_CampaignSelector.cpp: tState_Namespace_CampaignSelector::tState_CampaignSelector.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tState_CampaignSelector.h"
 #include "unsorted/c_00468677_source.h"
 #include "unsorted/fn_0042a480_object.h"
@@ -156,6 +158,11 @@ inline fn_00460b3b_part::fn_00460b3b_part(const fn_004d2636_less& pred, const fn
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090d268; its name is not known.
+// FUNCTION: STARFLEETOP 0x0045e3e7
+// FUNCTION: STARFLEETOP 0x0045e3f8
+tMatrix g_0090d268;
 
 namespace tState_Namespace_CampaignSelector
 {

@@ -3,11 +3,18 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tShuttleBaySystem.h"
 
 extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: a global tMatrix at 0x00917ec8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a9efa
+// FUNCTION: STARFLEETOP 0x004a9f0b
+tMatrix g_00917ec8;
 
 // HYPOTHESIS: what each selector value counts is not known; the five slots read the shuttle bay.
 // FUNCTION: STARFLEETOP 0x004a9f1d

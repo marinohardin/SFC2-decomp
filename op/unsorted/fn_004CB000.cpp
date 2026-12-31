@@ -595,3 +595,13 @@ fn_004cb62a_iterator fn_004cb62a_map::fn_004cbba3( fn_004cb62a_node* x, fn_004cb
 	mHead->parent->color = 1;
 	return fn_004cb62a_iterator( z );
 }
+
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x004cbd5a
+void fn_004cbd5a()
+{
+	atexit( fn_004bd431 );
+}

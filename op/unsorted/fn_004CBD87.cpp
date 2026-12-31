@@ -3,6 +3,16 @@
 #include "Tiger/tstringtag.h"
 #include "Tiger/tFormatStr.h"
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x004cbd7b
+void fn_004cbd7b()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x004cbd87
 void fn_004cbd87(const char* spec, int index, tString& result)
 {

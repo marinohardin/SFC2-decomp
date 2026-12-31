@@ -26,11 +26,12 @@
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tTexMgrBmp.h"
 #define TEXBMPZIP_OUT_OF_LINE_CTOR
+#define TEXBMP_OUT_OF_LINE_DTOR
 #include "unsorted/tTexBmpZip.h"
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004b669e is not defined in a unit yet.
+// The destructor wrapper of the global bitmap below, registered at exit by 0x004b6692.
 void fn_004b669e();
 
 // Frees the sprite's image (slot 2).
@@ -58,6 +59,13 @@ tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr )
 void fn_004b6692()
 {
 	atexit(fn_004b669e);
+}
+
+// HYPOTHESIS: written as a function, as the registration above is; it destroys the bitmap's base.
+// FUNCTION: STARFLEETOP 0x004b669e
+void fn_004b669e()
+{
+	g_00919db8.tTexBmp::~tTexBmp();
 }
 
 class fn_0040163a_Object;

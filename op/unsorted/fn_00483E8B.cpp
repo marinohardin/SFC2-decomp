@@ -8,6 +8,17 @@
 fn_004635ea_Object fn_004634f7(fn_004635ea_Object a, fn_004635ea_Object b, fn_004635ea_Object c);
 fn_004635ea_Object* fn_00463575(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object pivot);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431); which object is not known.
+// FUNCTION: STARFLEETOP 0x00483e7f
+void fn_00483e7f()
+{
+    atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: a second copy of the sort loop of 0x00463438, for the same record.
 // FUNCTION: STARFLEETOP 0x00483e8b
 void fn_00483e8b(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*)
@@ -43,3 +54,9 @@ void fn_00483f4a( fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635
             }
         }
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00915618, built as the identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00484010
+tMatrix g_00915618;

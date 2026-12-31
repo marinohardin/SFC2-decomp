@@ -1,6 +1,8 @@
 //	tTractorSystem.cpp
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntityAsteroid.h"
 #include "unsorted/tNetControl.h"
@@ -17,6 +19,11 @@ extern double g_00799728;
 extern double g_0090bef0;
 // HYPOTHESIS: a signed byte for each power setting, indexed by field_c4's value.
 extern char g_008428f4[];
+
+// HYPOTHESIS: a global tMatrix at 0x0090b568; its name is not known.
+// FUNCTION: STARFLEETOP 0x004543c6
+// FUNCTION: STARFLEETOP 0x004543d7
+tMatrix g_0090b568;
 
 // FUNCTION: STARFLEETOP 0x004543e9
 float tTractorSystem::vfunction95()

@@ -1,6 +1,8 @@
 //	tState_Namespace_GameBrowser__tState_GameBrowser.cpp: tState_Namespace_GameBrowser::tState_GameBrowser.
 // Evidence:  class (RTTI; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <stdlib.h>
 #include <string>
 #include <vector>
@@ -169,6 +171,11 @@ public:
 	int					field_0x13c;
 	fn_004309ad_Object	field_0x140;
 };
+
+// HYPOTHESIS: a global tMatrix at 0x0090d758; its name is not known.
+// FUNCTION: STARFLEETOP 0x00464d26
+// FUNCTION: STARFLEETOP 0x00464d37
+tMatrix g_0090d758;
 
 // FUNCTION: STARFLEETOP 0x00464d49
 char *tState_GameBrowser::vfunction13()

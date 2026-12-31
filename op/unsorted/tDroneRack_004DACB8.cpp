@@ -3,10 +3,17 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tDroneRack.h"
 #include "unsorted/tObject_0040ce21.h"
 
 int fn_00453c60(const char* param_1, int param_2, int param_3);
+
+// HYPOTHESIS: a global tMatrix at 0x0092ebf8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004dac95
+// FUNCTION: STARFLEETOP 0x004daca6
+tMatrix g_0092ebf8;
 
 // FUNCTION: STARFLEETOP 0x004dacb8
 tDroneRack::tDroneRack(int param_1, fn_004e1e99_arg* param_2)

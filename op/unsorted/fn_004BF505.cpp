@@ -37,14 +37,17 @@
 
 
 
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (0x004bd431); the object has no other claimed piece, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bf4f9
+void fn_004bf4f9()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x004bf53c
 void fn_004bf53c_owner::fn_004bf53c(long param_1, const char *param_2, long param_3)

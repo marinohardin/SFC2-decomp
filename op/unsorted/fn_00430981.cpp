@@ -4,6 +4,25 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
 
+#include <stdlib.h>
+
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00430954
+void fn_00430954()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008fe8f0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00430965
+tMatrix g_008fe8f0;
+
 // HYPOTHESIS: a global at 0x008fe8d8; its name is not known.
 // FUNCTION: STARFLEETOP 0x004309a3
 // FUNCTION: STARFLEETOP 0x00430997
@@ -84,10 +103,13 @@ fn_00430ae7_Object::~fn_00430ae7_Object()
 {
 }
 
-// HYPOTHESIS: a global std::vector; the element type is unknown.
+#include "unsorted/c_tNetControl_8CC4_entry.h"
+// HYPOTHESIS: a global std::vector. Its atexit destructor jumps to 0x0043458a, so its element is
+// the one of tNetControl's vector at +0x8cc4.
+// FUNCTION: STARFLEETOP 0x00430add
 // FUNCTION: STARFLEETOP 0x00430ad1
 // FUNCTION: STARFLEETOP 0x00430ab4
-std::vector<void*> g_008f5af8;
+std::vector< c_tNetControl_8CC4_entry > g_008f5af8;
 
 // FUNCTION: STARFLEETOP 0x00430ae7
 fn_00430ae7_Object::fn_00430ae7_Object()

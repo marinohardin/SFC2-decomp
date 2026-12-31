@@ -1,5 +1,7 @@
 //	tShadowTarget.cpp: tShadowTarget (RTTI); original file unknown.
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tShadowBase.h"
 #include <string.h>
 #include "unsorted/tEntity.h"
@@ -17,6 +19,11 @@ extern const char *g_008501e8[];
 extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // HYPOTHESIS: an unclaimed function of the unit at 0x004a6cd1; takes the player's ship.
 long fn_004a6cd1( void *aShip );
+
+// HYPOTHESIS: a global tMatrix at 0x00917e80; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a9418
+// FUNCTION: STARFLEETOP 0x004a9429
+tMatrix g_00917e80;
 
 // FUNCTION: STARFLEETOP 0x004a9695
 void tShadowTarget::vfunction8()

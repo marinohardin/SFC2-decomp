@@ -140,6 +140,15 @@ inline tOptex::~tOptex() throw()
 
 tThreadState *fn_005d4c97();
 
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x0042929f
+void fn_0042929f()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x004292ab
 tClientCharacter::tClientCharacter()
 	: m_2c( 0 ),

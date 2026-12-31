@@ -2,6 +2,7 @@
 // Functions: 0x004ecd72 to 0x004ed256, 11 in op/UNITS.tsv
 // Profile:   game-release (harness/units.json)
 
+#define tState_Tactical_0092f478_constructor
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tFx_Base.h"
 #include "unsorted/fn_008cc620_object.h"
@@ -42,6 +43,31 @@ long fn_004ece80(const char *, char, long);
 void fn_00509970();
 void fn_00509df5();
 float frand();
+
+// HYPOTHESIS: a matrix with an empty destructor: the original registers one at exit for this
+// global and none for the three after it. The names are not known.
+struct g_0092f620_Matrix : public tMatrix
+{
+	~g_0092f620_Matrix()	{}
+};
+// FUNCTION: STARFLEETOP 0x004eccfb
+// FUNCTION: STARFLEETOP 0x004ecd0c
+g_0092f620_Matrix g_0092f620;
+
+// HYPOTHESIS: the camera matrix.
+// FUNCTION: STARFLEETOP 0x004ecd23
+tMatrix gMatrix_0092f5b8;
+
+// HYPOTHESIS: a global tMatrix at 0x0092f570; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ecd3a
+tMatrix g_0092f570;
+
+// HYPOTHESIS: a global tMatrix at 0x0092f528; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ecd51
+tMatrix gMatrix_0092f528;
+
+// FUNCTION: STARFLEETOP 0x004ecd68
+fn_0092f478_object g_0092f478;
 
 // FUNCTION: STARFLEETOP 0x004ecd72
 tFx_Base::tFx_Base()

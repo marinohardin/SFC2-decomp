@@ -3,13 +3,24 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tHETTacticalSubState.h"
+
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0049927b is not defined in a unit yet.
+extern tHETTacticalSubState g_009174d8;
+
+// HYPOTHESIS: the atexit registration and the destructor wrapper of g_009174d8, written as
+// functions.
 void fn_0049927b();
 
 // FUNCTION: STARFLEETOP 0x0049926f
 void fn_0049926f()
 {
 	atexit(fn_0049927b);
+}
+
+// FUNCTION: STARFLEETOP 0x0049927b
+void fn_0049927b()
+{
+	g_009174d8.~tHETTacticalSubState();
 }

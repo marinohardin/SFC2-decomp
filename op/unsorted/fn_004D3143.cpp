@@ -6,18 +6,12 @@ class fn_004d3ef7_object;
 class tVisObject;
 
 #include "unsorted/tUIStage.h"
+#include "Tiger/tvectormath.h"
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the atexit registration of a global; its destructor wrapper at 0x004d3154 is not
-// defined in a unit yet.
-void fn_004d3154();
+void fn_004bd431();
 
-// FUNCTION: STARFLEETOP 0x004d3148
-void fn_004d3148()
-{
-	atexit(fn_004d3154);
-}
 // FUNCTION: STARFLEETOP 0x004d3d61
 // FUNCTION: STARFLEETOP 0x004d3d55
 // FUNCTION: STARFLEETOP 0x004d3b6a
@@ -775,6 +769,15 @@ void fn_004d38a5_list::fn_004d38a5()
 
 tFlasher* fn_004d3a02( long arg1 );
 
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004d399e
+void fn_004d399e()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x004d39aa
 void fn_004d39aa( long arg1 )
 {
@@ -879,6 +882,19 @@ tFlasher* fn_004d3a02( long arg1 )
 	}
 	return result;
 }
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004d3b3d
+void fn_004d3b3d()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x0092e9e0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d3b4e
+tMatrix g_0092e9e0;
 
 #include "unsorted/tStageBase.h"
 // The classes are in unsorted/tStageBase.h; empty lines keep the line numbers.

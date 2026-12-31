@@ -1,8 +1,15 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tFusionCannon.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/fn_0090bed8_type.h"
 #include "unsorted/tAICaptain.h"
+
+// HYPOTHESIS: a global matrix at 0x0092ed08; its name is not known.
+// FUNCTION: STARFLEETOP 0x004de2e0
+// FUNCTION: STARFLEETOP 0x004de2f1
+tMatrix g_0092ed08;
 
 // FUNCTION: STARFLEETOP 0x004de303
 unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)

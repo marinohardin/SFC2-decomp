@@ -2,6 +2,19 @@
 // Functions: 0x0040b633 to 0x0040b6bc, 4 in op/UNITS.tsv
 // Original source file unknown (marker unit).
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040b627
+void fn_0040b627()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: an object owning three heap blocks at +0x10, +0x18 and +0x1c; the class
 // name is unknown.
 class fn_0040b659_Object {

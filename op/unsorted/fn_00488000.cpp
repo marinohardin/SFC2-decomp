@@ -1,7 +1,23 @@
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004881a9_Object.h"
+#include "Tiger/tvectormath.h"
 
 extern "C" int atexit(void (*func)(void));
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0048803e
+void fn_0048803e()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00915c00; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048804f
+tMatrix g_00915c00;
 
 // MATCH-ONLY: the initializer list is a macro because tools/manifest.py reads a global's
 // definition only as one line without braces.
@@ -42,7 +58,7 @@ void fn_00488189()
 
 // MATCH-ONLY: the atexit destructor of g_00915908, which VC6 generates with no source line;
 // fn_00488189 passes its address as fn_00488195.
-// FUNCTION: STARFLEETOP 0x00488195 _$E3
+// FUNCTION: STARFLEETOP 0x00488195 _$E6
 
 
 

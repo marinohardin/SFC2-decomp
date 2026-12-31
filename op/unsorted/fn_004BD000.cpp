@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include <string>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005d6a72_list.h"
@@ -109,6 +110,16 @@ void fn_emit_004bd1ee(fn_004bd1ee_object* p)
 void fn_emit_004bd187(c_auto_ptr<fn_004bd1ee_object>* p, const c_auto_ptr<fn_004bd1ee_object>* q)
 {
 	*p = *q;
+}
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bd238
+void fn_004bd238()
+{
+	atexit( fn_004bd431 );
 }
 
 // FUNCTION: STARFLEETOP 0x004bd28d

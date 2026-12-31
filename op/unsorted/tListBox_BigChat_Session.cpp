@@ -7,18 +7,17 @@
 #include "unsorted/c_004bdd0d_Object.h"
 
 #include "unsorted/tListBox_BigChat_Session.h"
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (0x004bd431); the object has no other claimed piece, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bdfc2
+void fn_004bdfc2()
+{
+	atexit( fn_004bd431 );
+}
 
 
 // MATCH-ONLY: the four sides are read bottom first, as in tListBox_Base::vfunction44: the shape of

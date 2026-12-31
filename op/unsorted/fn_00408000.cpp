@@ -168,8 +168,8 @@ char *tShipSpecManager::fn_0040849b(char *path, int *size)
 }
 
 // The names of the first and of the last column (unsorted/fn_00407000.cpp).
-extern std::string g_008931b0;
-extern std::string g_00893198;
+#include "unsorted/g_008931b0_Owner.h"
+#include "unsorted/g_00893198_Owner.h"
 
 // HYPOTHESIS: the ship list columns, 0x38 bytes each, and their number.
 extern fn_00406c05_Obj g_008931c8[];
@@ -207,10 +207,10 @@ long tShipSpecManager::fn_004085c2(char *path)
 		if (strlen(field) == 0)
 			continue;
 		// The casts make the string's inline compare name 0x004067db as its claim does.
-		if (!started && ((fn_004067db_String *)&g_008931b0)->compare(field) != 0)
+		if (!started && ((fn_004067db_String *)&g_008931b0_Owner::g_008931b0)->compare(field) != 0)
 			continue;
 		started = true;
-		if (((fn_004067db_String *)&g_00893198)->compare(field) == 0)
+		if (((fn_004067db_String *)&g_00893198_Owner::g_00893198)->compare(field) == 0)
 		{
 			ended = true;
 			text = fn_004083c7(field, text, sizeof(field), &remaining, '\n');

@@ -44,6 +44,20 @@ extern int g_0091a234;
 // FUNCTION: STARFLEETOP 0x0049a1d4
 tHydranOutlinedRedicle g_009174e8;
 
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_0049a1f5()
+{
+	return &g_009174e8;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_0049a1f5_value fn_emit_0049a1f5()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x0049a1f5
+tTargetRedicle* g_009174e0 = fn_emit_0049a1f5_value;
+
 // FUNCTION: STARFLEETOP 0x0049a200
 void tHydranOutlinedRedicle::vfunction2( tView3D *aView )
 {

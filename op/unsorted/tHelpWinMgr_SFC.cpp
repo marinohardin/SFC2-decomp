@@ -10,18 +10,34 @@ extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
 // line numbers.
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431), at the
+// start of the object; written as a function.
+// FUNCTION: STARFLEETOP 0x004c5247
+void fn_004c5247()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the global manager at 0x00925378; its name is not known.
 // FUNCTION: STARFLEETOP 0x004c5273
 // FUNCTION: STARFLEETOP 0x004c5267
 // FUNCTION: STARFLEETOP 0x004c525d
 tHelpWinMgr_SFC g_00925378;
 
-
-
-
-
-
-
+// HYPOTHESIS: the manager as tHelpMgr_SFC.cpp calls it, under the class that unit declares.
+class fn_00925370_Object;
+// MATCH-ONLY: the original stores the address at run time, as for 0x009252b4.
+inline fn_00925370_Object *fn_emit_004c5282()
+{
+	return (fn_00925370_Object *)&g_00925378;
+}
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_004c5282_value fn_emit_004c5282()
+// FUNCTION: STARFLEETOP 0x004c5282
+fn_00925370_Object *g_p00925370 = fn_emit_004c5282_value;
 
 
 

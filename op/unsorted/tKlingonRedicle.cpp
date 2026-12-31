@@ -45,32 +45,32 @@ extern float g_007a0b38;
 extern float g_007a0b3c;
 extern float g_007a0b40;
 
-// HYPOTHESIS: the pulse of fn_0049674e_object (unsorted/fn_00496000.cpp) with its level at
-// +0x14; the class is not identified and the members between are not recovered.
-class fn_0049b67d_object
-{
-public:
-	fn_0049b67d_object();
-	void fn_0049b67d();
+#include "unsorted/tKlingonRedicle.h"	// the classes; empty lines keep the line numbers
 
-	unsigned char m00;
-	float m04;
-	float m08;
-	// HYPOTHESIS: two values the reticle's constructor sets (0x0049b5c9).
-	float m0c;
-	float m10;
-	float m14;
-};
 
-// The class name and its base come from RTTI (vtable 0x007a0b84).
-class tKlingonRedicle : public tTargetRedicle
-{
-public:
-	tKlingonRedicle();
-	virtual void fn_00498ebf( tEntity *entity, tView3D *view, int value );
 
-	fn_0049b67d_object field_18[3];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0049b5c9
 tKlingonRedicle::tKlingonRedicle()

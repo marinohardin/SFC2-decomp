@@ -733,14 +733,18 @@ void tMyHud3D::vfunction3(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg
 
 // HYPOTHESIS: a time in seconds, a float.
 extern float gObject_0092f61c;
-// HYPOTHESIS: an angle step as a fraction of a turn, applied per segment.
-extern float gObject_009199b0;
-
 // HYPOTHESIS: a row of texture coordinates (u0, v0, u1, v1); elements 2 and 3 are the texture
 // centre.
 #define gObject_00919aa8_VALUE { fn_005050e2( g_007a0a84 ), fn_005050e2( g_007a1630 ), fn_005050e2( g_007a1628 ), fn_005050e2( 1.0f ) }
 // FUNCTION: STARFLEETOP 0x004b1e3e
 float gObject_00919aa8[4] = gObject_00919aa8_VALUE;
+
+// MATCH-ONLY: an inline call, so that the folded constant is stored at startup.
+inline float fn_emit_004b1e92( float aSegments ) { return 1.0f / aSegments; }
+#define gObject_009199b0_VALUE fn_emit_004b1e92( 32.0f )
+// HYPOTHESIS: an angle step as a fraction of a turn, applied per segment.
+// FUNCTION: STARFLEETOP 0x004b1e92
+float gObject_009199b0 = gObject_009199b0_VALUE;
 
 // HYPOTHESIS: two texture radii.
 #define gObject_009199ac_VALUE fn_005050e2( g_0079837c )
@@ -951,11 +955,11 @@ inline tMatrix::tMatrix(
 
 // HYPOTHESIS: the objects tMyHud3D::vfunction11 picks from; only slot 0 is called, with three
 // 4-byte arguments.
-class tObject_004b2b56_target
-{
-public:
-	virtual void vfunction0(int aA, int aB, int aC);
-};
+#include "unsorted/tObject_004b2b56_target.h"
+
+
+
+
 
 // HYPOTHESIS: two objects per kind, the first used when the flag is set.
 extern tObject_004b2b56_target *gObject_00917148;

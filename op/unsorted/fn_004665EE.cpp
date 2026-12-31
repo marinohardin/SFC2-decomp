@@ -2,6 +2,12 @@
 // HYPOTHESIS: global tString objects of an unidentified original file.
 
 #include "Tiger/tstring.h"
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
+// HYPOTHESIS: a global tMatrix at 0x0090da60; its name is not known.
+// FUNCTION: STARFLEETOP 0x004665c1
+// FUNCTION: STARFLEETOP 0x004665d2
+tMatrix g_0090da60;
 // FUNCTION: STARFLEETOP 0x0046660a
 // FUNCTION: STARFLEETOP 0x004665fe
 // FUNCTION: STARFLEETOP 0x004665ee

@@ -19,7 +19,7 @@ public:
 	virtual void fn_00498ebf( tEntity *entity, tView3D *view, int value );
 };
 
-const float g_007a0f00 = 64.0f;
+extern const float g_007a0f00 = 64.0f;
 const float g_007a0f04 = 10.0f;
 const float g_007a0f08 = 320.0f;
 const float g_007a0f0c = 4.0f;
@@ -42,6 +42,20 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the empire's reticle, a global object; its name is not known.
 // FUNCTION: STARFLEETOP 0x004a47fe
 tRomulanRedicle g_00917d08;
+
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_004a481f()
+{
+	return &g_00917d08;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_004a481f_value fn_emit_004a481f()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x004a481f
+tTargetRedicle* g_00917d00 = fn_emit_004a481f_value;
 
 // FUNCTION: STARFLEETOP 0x004a482a
 void fn_004a482a()

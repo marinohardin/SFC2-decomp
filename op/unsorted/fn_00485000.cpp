@@ -48,14 +48,17 @@ void tState_SupplyDock::fn_0048573d()
 
 }
 
-// HYPOTHESIS: the type of this global is unknown.
-extern char g_00915668;
+// HYPOTHESIS: the supply dock's state as a global; its name is not known.
+// FUNCTION: STARFLEETOP 0x004857b8
+// FUNCTION: STARFLEETOP 0x004857ac
+// FUNCTION: STARFLEETOP 0x004857a2
+tState_Namespace_SupplyDock::tState_SupplyDock g_00915668;
 
 // HYPOTHESIS: the owner is unknown; the function answers the address of the global g_00915668.
 // FUNCTION: STARFLEETOP 0x004857c2
 char *fn_004857c2()
 {
-	return &g_00915668;
+	return (char *)&g_00915668;
 }
 
 #include <map>

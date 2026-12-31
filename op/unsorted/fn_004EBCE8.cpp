@@ -3,7 +3,15 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
+
 float fn_005050e2( float value );
+
+// HYPOTHESIS: a global tMatrix at 0x0092f308; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ebcc0
+// FUNCTION: STARFLEETOP 0x004ebcd1
+tMatrix g_0092f308;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.

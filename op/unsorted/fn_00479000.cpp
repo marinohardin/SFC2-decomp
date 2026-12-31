@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tstring.h"
 #include <map>
 #include "unsorted/tObject_00479331.h"
@@ -80,17 +82,10 @@ void fn_004792fa()
 }
 
 // HYPOTHESIS: a global of this state at 0x00910b48; its name is not known.
+// FUNCTION: STARFLEETOP 0x00479327
+// FUNCTION: STARFLEETOP 0x0047931b
 // FUNCTION: STARFLEETOP 0x00479311
 tState_Namespace_Race::tState_PersonalCampaignSetup g_00910b48;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.
-void fn_00479327();
-
-// FUNCTION: STARFLEETOP 0x0047931b
-void fn_0047931b()
-{
-	atexit(fn_00479327);
-}
 
 // HYPOTHESIS: a map<long,long>::operator[]; the key is read as a long.
 // FUNCTION: STARFLEETOP 0x00479331
@@ -209,11 +204,7 @@ void fn_00479457()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
-void fn_004bd431();
-
+// HYPOTHESIS: a global tMatrix at 0x00910d58; its name is not known.
 // FUNCTION: STARFLEETOP 0x00479463
-void fn_00479463()
-{
-	atexit(fn_004bd431);
-}
+// FUNCTION: STARFLEETOP 0x00479474
+tMatrix g_00910d58;

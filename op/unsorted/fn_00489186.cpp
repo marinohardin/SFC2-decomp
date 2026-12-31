@@ -3,7 +3,14 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tState_TutorialSelector.h"
+
+// HYPOTHESIS: a global matrix at 0x00915c90; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048917a
+// FUNCTION: STARFLEETOP 0x00489383
+tMatrix g_00915c90;
 
 // The library's _Sort for the tutorial list's entries, which _Sort_0 at 0x004890d1 calls.
 // MATCH-ONLY: written as a specialization so the body sits in this unit; it is the template's.

@@ -29,6 +29,18 @@
 
 
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040ce98
+void fn_0040ce98()
+{
+	atexit(fn_004bd431);
+}
+
 // The global manager. The compiler generates three functions from this definition, with no
 // source line of their own: the dynamic initializer (_$E1, the inline constructor expanded),
 // the atexit registration (_$E3) and the atexit destructor (_$E2).
@@ -48,6 +60,22 @@ tINIMgr* tINIMgr::fn_0040cec0(unsigned int flags)
 		operator delete(this);
 	return this;
 }
+
+class fn_008cc580_Settings;
+
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline fn_008cc580_Settings* fn_emit_0040cf07()
+{
+	return (fn_008cc580_Settings*)&g_tINIMgr;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_0040cf07_value fn_emit_0040cf07()
+
+// HYPOTHESIS: the pointer the game reads its settings through is aimed at the global manager.
+// FUNCTION: STARFLEETOP 0x0040cf07
+fn_008cc580_Settings* g_p008cc580 = fn_emit_0040cf07_value;
 
 // FUNCTION: STARFLEETOP 0x0040cf12
 // HYPOTHESIS: releases the current INI file, then opens fileName with the default

@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
@@ -11,6 +13,10 @@
 #include "unsorted/tScrollText_Base.h"
 #include "Tiger/tcrandsequence.h"
 
+void fn_004bd431();
+
+extern float g_007962f8;	// 10.0f
+extern float g_00796ab0;
 extern double g_0090bef0;
 extern tEntityMgr g_008e1060;
 extern float g_008e0abc;
@@ -71,6 +77,23 @@ void fn_0040ed22(tSFCStream &s, unsigned char mode);
 
 
 
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004128a5
+void fn_004128a5()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0ac0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004128b6
+tMatrix g_008e0ac0;
+
+// HYPOTHESIS: the name is not known.
+// FUNCTION: STARFLEETOP 0x004128cd
+float g_008e0abc = g_00796ab0 + g_007962f8;
 
 // FUNCTION: STARFLEETOP 0x004128e0
 tEntity_Mine::tEntity_Mine()
