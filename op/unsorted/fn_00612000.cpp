@@ -24,6 +24,7 @@ template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V )
 #include "unsorted/fn_00612b50_vector.h"
 // The classes are in the headers above; empty lines keep the line numbers.
 
+#define fn_0060f950_Object_TREE_DESTRUCTOR_BODY	// MATCH-ONLY: this unit defines 0x006127d0
 #include "unsorted/fn_0060f950_Object.h"
 
 
@@ -233,6 +234,74 @@ long fn_0060f950_Object::fn_00612560( long* value )
 	return 0;
 }
 
+#include <dplay.h>
+#include <dplobby.h>
+#include "unsorted/fn_006142c0_owner.h"
+
+// Reads the settings the lobby started the game with, and sets the session's flags and size.
+// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790), which the
+// casts name.
+// FUNCTION: STARFLEETOP 0x00612580
+long fn_0060f950_Object::fn_00612580( fn_0060f640_str* sessionName, fn_0060f640_str* password, fn_0060f640_str* playerName, bool* isHost, int maxPlayers )
+{
+	DPLCONNECTION* settings = 0;
+	long hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616b90( 0, (void**)&settings );
+	if ( hr != 0 )
+	{
+		if ( settings )
+			( (fn_006142c0_owner *)settings )->fn_006142c0();
+		return fn_00617960( hr );
+	}
+	// 0x2000 is DPSESSION_DIRECTPLAYPROTOCOL, which the compiler's own dplay.h is too old to have.
+	settings->lpSessionDesc->dwFlags = DPSESSION_KEEPALIVE | DPSESSION_MIGRATEHOST | 0x2000;
+	settings->lpSessionDesc->dwMaxPlayers = maxPlayers;
+	hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616c20( 0, settings );
+	if ( hr != 0 )
+	{
+		if ( settings )
+			( (fn_006142c0_owner *)settings )->fn_006142c0();
+		return fn_00617960( hr );
+	}
+	sessionName->fn_0060f810( settings->lpSessionDesc->lpszSessionNameA );
+	password->fn_0060f810( settings->lpSessionDesc->lpszPasswordA );
+	playerName->fn_0060f810( settings->lpPlayerName->lpszShortNameA );
+	*(CryptoPP::Integer*)&field_c0 = *(const CryptoPP::Integer*)playerName;
+	if ( settings->dwFlags & DPLCONNECTION_CREATESESSION )
+		*isHost = true;
+	else
+		*isHost = false;
+	if ( settings )
+		( (fn_006142c0_owner *)settings )->fn_006142c0();
+	return fn_00617960( 0 );
+}
+
+// Connects to the lobby's session and creates this machine's player.
+// FUNCTION: STARFLEETOP 0x00612680
+long fn_0060f950_Object::fn_00612680( bool isHost )
+{
+	// 0x80 is DPCONNECT_RETURNSTATUS, which the compiler's own dplay.h is too old to have.
+	long hr;
+	if ( isHost )
+		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616c80( 0 );
+	else
+		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616c80( 0x80 );
+	if ( hr == 0 )
+	{
+		fn_00618290();
+		if ( isHost )
+		{
+			if ( fn_00615520( &field_c0, &field_cc, true, 0 ) == 0 )
+				hr = 0x8877003c;
+		}
+		else
+		{
+			if ( fn_00615520( &field_c0, &field_cc, false, 0 ) == 0 )
+				hr = 0x8877003c;
+		}
+	}
+	return fn_00617960( hr );
+}
+
 // Waits until the lobby has sent the connection's settings.
 // FUNCTION: STARFLEETOP 0x00612710
 long fn_0060f950_Object::fn_00612710( int a )
@@ -256,6 +325,17 @@ template<> std::vector< CryptoPP::Integer >::~vector()
 	_Destroy( _First, _Last );
 	allocator.deallocate( _First, _End - _First );
 	_First = 0, _Last = 0, _End = 0;
+}
+
+// The library's ~_Tree.
+// FUNCTION: STARFLEETOP 0x006127d0
+template<> fn_0060fd00_imp::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
 }
 
 #include "unsorted/tMapTerrain.h"
@@ -365,6 +445,10 @@ typedef std::vector< CryptoPP::Integer > fn_00612750_vector;
 void fn_emit_00612750( fn_00612750_vector* object )
 {
 	object->~fn_00612750_vector();
+}
+void fn_emit_006127d0( fn_0060fd00_imp* object )
+{
+	object->~fn_0060fd00_imp();
 }
 unsigned int fn_emit_00612880( const std::vector< tMapTerrain >* object )
 {
