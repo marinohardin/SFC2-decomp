@@ -363,6 +363,10 @@ inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 
 }
 #endif
 
+#if defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
+class tObject_006e15b0;
+#endif
+
 namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 	{
 	public:
@@ -375,12 +379,21 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 		{
 		}
 #endif
+#if defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
+		// MATCH-ONLY: the body of 0x005d8845 as an overload: 0x005d80e1 expands it and 0x005d870f, in
+		// the same unit, calls the other.
+		SendMsgOp( tObject_006e15b0* data, long param_2 ) :
+			SendBytesOp( 0, param_2 ),
+			field_64( reinterpret_cast< SendMsgOp* >( data ) )
+		{
+		}
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendMsgOp();	// 0x005d8342
 #endif
 
 	private:
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
 		SmartPtr< SendMsgOp > field_64;
 #else
 		SmartPtr< fn_0046de63_Object > field_64;

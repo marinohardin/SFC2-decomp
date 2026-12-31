@@ -68,6 +68,150 @@ void fn_006123b0( const char* pText );
 
 typedef std::map<long, long> fn_006104d0_map;
 
+#include "unsorted/fn_00612be0_vector.h"
+#include "unsorted/fn_00612bb0_vector.h"
+
+char* fn_004307c5();
+char **fn_006d4050( char **node );
+
+class tMapTerrain;
+
+// MATCH-ONLY: the library's functions for 0xc-byte elements that 0x00610250 calls, by the names the
+// symbol table has for the folded copies. They are declared only, so that this unit emits none.
+namespace std
+{
+template<> void fill( CryptoPP::Integer* _F, CryptoPP::Integer* _L, const CryptoPP::Integer& _X );
+template<> CryptoPP::Integer* copy_backward( CryptoPP::Integer* _F, CryptoPP::Integer* _L, CryptoPP::Integer* _X );
+
+template<> class vector< tMapTerrain, allocator< tMapTerrain > >
+{
+public:
+	unsigned int	size() const;
+
+protected:
+	void	_Ufill( tMapTerrain* _F, unsigned int _N, const tMapTerrain& _X );
+};
+}
+
+// MATCH-ONLY: the library's vector of the names, with the members that 0x00610250 expands; the
+// casts name the shared functions it calls.
+class fn_00610250_vector : public std::vector< tMapTerrain >
+{
+public:
+	typedef fn_0060f640_str	*iterator;
+	typedef fn_00612be0_vector::entry	entry;
+
+	iterator	begin() { return _First; }
+	iterator	end() { return _Last; }
+	bool	empty() const { return ( _First == 0 ? 0 : _Last - _First ) == 0; }
+	void	clear() { erase( begin(), end() ); }
+	void	push_back( const fn_0060f640_str& _X ) { insert( end(), 1, _X ); }
+
+	__forceinline iterator	erase( iterator _F, iterator _L )
+	{
+		iterator _S = copy( _L, end(), _F );
+		destroy( _S, end() );
+		_Last = _S;
+		return _F;
+	}
+	void	insert( iterator _P, unsigned int _M, const fn_0060f640_str& _X )
+	{
+		if ( _End - _Last < _M )
+		{
+			unsigned int _N = size() + ( _M < size() ? size() : _M );
+			iterator _S = allocator.allocate( _N, (void *)0 );
+			iterator _Q = (iterator)( (fn_00612be0_vector *)this )->fn_00612be0( (entry *)_First, (entry *)_P, (entry *)_S );
+			_Ufill( (tMapTerrain *)_Q, _M, *(const tMapTerrain *)&_X );
+			( (fn_00612be0_vector *)this )->fn_00612be0( (entry *)_P, (entry *)_Last, (entry *)( _Q + _M ) );
+			( (fn_00612bb0_vector *)this )->fn_00612bb0( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_End = _S + _N;
+			_Last = _S + size() + _M;
+			_First = _S;
+		}
+		else if ( _Last - _P < _M )
+		{
+			( (fn_00612be0_vector *)this )->fn_00612be0( (entry *)_P, (entry *)_Last, (entry *)( _P + _M ) );
+			_Ufill( (tMapTerrain *)_Last, _M - ( _Last - _P ), *(const tMapTerrain *)&_X );
+			std::fill( (CryptoPP::Integer *)_P, (CryptoPP::Integer *)_Last, *(const CryptoPP::Integer *)&_X );
+			_Last += _M;
+		}
+		else if ( 0 < _M )
+		{
+			( (fn_00612be0_vector *)this )->fn_00612be0( (entry *)( _Last - _M ), (entry *)_Last, (entry *)_Last );
+			std::copy_backward( (CryptoPP::Integer *)_P, (CryptoPP::Integer *)( _Last - _M ), (CryptoPP::Integer *)_Last );
+			std::fill( (CryptoPP::Integer *)_P, (CryptoPP::Integer *)( _P + _M ), *(const CryptoPP::Integer *)&_X );
+			_Last += _M;
+		}
+	}
+
+private:
+	static __forceinline iterator	copy( iterator _F, iterator _L, iterator _X )
+	{
+		for ( ; _F != _L; ++_X, ++_F )
+			*(CryptoPP::Integer *)_X = *(const CryptoPP::Integer *)_F;
+		return _X;
+	}
+	static __forceinline void	destroy( iterator _F, iterator _L )
+	{
+		for ( ; _F != _L; ++_F )
+			_F->~fn_0060f640_str();
+	}
+
+	std::allocator<fn_0060f640_str>	allocator;
+	iterator	_First, _Last, _End;
+};
+
+typedef char fn_00610250_vector_size_is_0x10[ sizeof( fn_00610250_vector ) == 0x10 ? 1 : -1 ];
+
+// MATCH-ONLY: the library's _Inc (<xtree>), which 0x00610250 expands, with the shared _Min by its
+// claimed name, as unsorted/fn_00611000.cpp has it for another map.
+class fn_00610250_tree : public fn_006104d0_map::_Imp
+{
+public:
+	class walker : public fn_006104d0_map::_Imp::iterator
+	{
+	public:
+		walker( const fn_006104d0_map::_Imp::iterator& other ) : fn_006104d0_map::_Imp::iterator( other ) {}
+		__forceinline void	next()
+		{
+			if ( !_Isnil( _Right( _Ptr ) ) )
+				_Ptr = (_Nodeptr)fn_006d4050( (char **)_Right( _Ptr ) );
+			else
+			{
+				_Nodeptr _P;
+				while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+					_Ptr = _P;
+				if ( _Right( _Ptr ) != _P )
+					_Ptr = _P;
+			}
+		}
+	};
+	friend class walker;
+};
+
+// HYPOTHESIS: a connection description starts with its name, a string of the class at 0x0060f640.
+// FUNCTION: STARFLEETOP 0x00610250
+long fn_0060f950_Object::fn_00610250( std::vector< c_004329af_entry >* list )
+{
+	fn_00610250_vector* names = (fn_00610250_vector *)list;
+	if ( !names->empty() )
+		names->clear();
+	std::map< long, long >* providers;
+	long hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00614520( (const GUID *)fn_004307c5(), &providers, 1 );
+	if ( hr == 0 )
+	{
+		for ( fn_00610250_tree::walker it = ( (fn_00610250_tree *)providers )->begin();
+			it != ( (fn_00610250_tree *)providers )->end(); it.next() )
+		{
+			fn_00618830_owner* connectionDescription = (fn_00618830_owner *)( *it ).second;
+			if ( connectionDescription->fn_00618830() )
+				names->push_back( *(const fn_0060f640_str *)connectionDescription );
+		}
+	}
+	return fn_00617960( hr );
+}
+
 // MATCH-ONLY: for 0x006104d0, which calls the library's insert (0x006135a0) and expands the rest.
 template<> fn_006104d0_map::_Imp::_Pairib fn_006104d0_map::_Imp::insert( const value_type& _V );
 

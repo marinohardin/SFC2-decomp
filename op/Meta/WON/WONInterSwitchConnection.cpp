@@ -318,6 +318,41 @@ bool tWONInterSwitchConnection::vfunction5()
 	return field_170 ? false : true;
 }
 
+// Sends the bytes to the other switch, in messages of at most 0x7fff bytes behind a byte 0.
+// MATCH-ONLY: the casts call the members where they are claimed, as in 0x005d870f.
+// FUNCTION: STARFLEETOP 0x005d80e1
+void tWONInterSwitchConnection::vfunction14( int32u size, const byte* data )
+{
+	if( field_170 )
+	{
+		while( static_cast< int32 >( size ) > 0 )
+		{
+			int32u count = size;
+			if( count > 0x7fff )
+			{
+				count = 0x7fff;
+			}
+			WONAPI::WriteBuffer buffer( 4 );
+			reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 0 );
+			reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( data, count );
+			tOptex::tGuard guard( &field_108 );
+			if( field_11c.m00 )
+			{
+				// HYPOTHESIS: the socket's own member; its class is known only by this address.
+				reinterpret_cast< fn_006d0110_owner* >( field_11c.m00 )->fn_006d0110( reinterpret_cast< int >(
+					new WONAPI::SendMsgOp( reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().get(), 0 ) ), -1 );
+			}
+			guard.Leave();
+			size -= count;
+			data += count;
+		}
+	}
+	else
+	{
+		nLog::warning << "Tried to send a packet to Switch " << field_0c << " but the socket is closed" << nLog::report;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005d825f
 WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
 	SocketOp( param_2 ),
