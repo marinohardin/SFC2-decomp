@@ -93,3 +93,13 @@ void tTimer::SignalTimerEvent()
 		throw;
 	}
 }
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070fe10
+void fn_0070fe10()
+{
+	atexit( fn_004bd431 );
+}
