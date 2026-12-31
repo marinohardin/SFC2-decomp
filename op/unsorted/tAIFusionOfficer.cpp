@@ -8,12 +8,28 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0096eca8.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
 extern tEntityMgr g_008e1060;
+
+void fn_004bd431();
 
 // HYPOTHESIS: a named constant, not a literal, as in tAIDisruptorOfficer.cpp: 0x00512404 reads
 // it only after the byte store before it. The name is its address.
 const float g_007af7e4 = 80.0f;
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0051225c
+void fn_0051225c()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a matrix at 0x0096d780 that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x0051226d
+tMatrix g_0096d780;
 
 // FUNCTION: STARFLEETOP 0x0051227f
 tAIFusionOfficer::tAIFusionOfficer(int aPowerParam, int aOfficerParam)
