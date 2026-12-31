@@ -5,6 +5,8 @@
 
 #include <excpt.h>
 
+#include "unsorted/TranslatorGuardRN.h"
+
 void fn_00735d07();
 int fn_0073b1f6();
 void fn_0073b1a6();
@@ -71,6 +73,84 @@ done:
 extern "C" int __cdecl atexit(void (__cdecl *func)(void))
 {
 	return fn_00735d3f((tExitFunc_00735dbd)func) == 0 ? -1 : 0;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Counts the characters of a string, up to the zero byte that ends it.
+// In: string, ended by a zero byte, on the stack (the normal C convention).
+// Out: eax is the count.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strlen from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _strlen: the code of strlen.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00735e00
+size_t __cdecl strlen(const char* string)
+{
+	__asm
+	{
+		// ecx = string. One character at a time until the address is divisible by 4.
+		mov ecx, dword ptr [esp + 4]
+		test ecx, 3
+		je four
+	single:
+		mov al, byte ptr [ecx]
+		inc ecx
+		test al, al
+		je endsAt3
+		test ecx, 3
+		jne single
+		// Does nothing: it only fills space.
+		_emit 0x05		// add eax, 0
+		_emit 0x00
+		_emit 0x00
+		_emit 0x00
+		_emit 0x00
+	four:
+		// Four characters at once: adding 0x7efefeff and comparing the carries tells whether
+		// one of the four bytes may be 0.
+		mov eax, dword ptr [ecx]
+		mov edx, 0x7efefeff
+		add edx, eax
+		xor eax, 0xffffffff
+		xor eax, edx
+		add ecx, 4
+		test eax, 0x81010100
+		je four
+		// One may be: look at each byte in turn. If none is 0 after all, go on.
+		mov eax, dword ptr [ecx - 4]
+		test al, al
+		je endsAt0
+		test ah, ah
+		je endsAt1
+		test eax, 0xff0000
+		je endsAt2
+		test eax, 0xff000000
+		je endsAt3
+		jmp four
+	endsAt3:
+		// The length is the address of the zero byte less the start.
+		lea eax, [ecx - 1]
+		mov ecx, dword ptr [esp + 4]
+		sub eax, ecx
+		ret
+	endsAt2:
+		lea eax, [ecx - 2]
+		mov ecx, dword ptr [esp + 4]
+		sub eax, ecx
+		ret
+	endsAt1:
+		lea eax, [ecx - 3]
+		mov ecx, dword ptr [esp + 4]
+		sub eax, ecx
+		ret
+	endsAt0:
+		lea eax, [ecx - 4]
+		mov ecx, dword ptr [esp + 4]
+		sub eax, ecx
+		ret
+	}
 }
 
 // The library's own types for C++ exceptions. HYPOTHESIS: only their names are known, from the
@@ -373,4 +453,81 @@ enum _EXCEPTION_DISPOSITION CatchGuardHandler(EHExceptionRecord *except, CatchGu
 	__asm cld
 	return (enum _EXCEPTION_DISPOSITION)fn_0073b765(except, guard->registration, context, 0, (void *)guard->funcInfo,
 		guard->catchDepth, guard, 0);
+}
+
+enum _EXCEPTION_DISPOSITION TranslatorGuardHandler(EHExceptionRecord *except, TranslatorGuardRN *guard, void *context, void *dispatcher);
+
+// The data of the current thread.
+unsigned char *fn_0073c023();
+typedef void (__cdecl *tTranslator_00735fbb)(unsigned long code, void **pointers);
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Calls the function the program has set to turn an operating system exception into a
+//   C++ one, with a record of its own on the chain of exception handlers meanwhile, so that a
+//   C++ exception thrown by that function is noticed.
+// In: except, the exception; registration, the record of the function being looked at;
+//   context, the processor state; dispatcher, not used; funcInfo, its table; catchDepth, how
+//   deep blocks are nested; marker, where the search started: on the stack (the normal C
+//   convention).
+// Out: eax is 1 if the program goes on after an exception inside the translator, 0 if the
+//   translator returned.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: nothing by hand. It is a part of exceptions as this compiler and Windows
+//   build them; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol,
+//   ?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z:
+//   the code of trnsctrl.obj in LIBCMT.LIB is the code here.
+// HYPOTHESIS: short of exact because the library compiled this one function without global
+//   optimization (it is entered again at goOn with the registers lost). With the compiler's
+//   optimize pragma, which this repository does not use, the text below gives the original's bytes.
+// FUNCTION: STARFLEETOP 0x00735fbb
+int _CallSETranslator(EHExceptionRecord *except, EHRegistrationNode *registration, void *context, void *dispatcher,
+	const _s_FuncInfo *funcInfo, int catchDepth, EHRegistrationNode *marker)
+{
+	TranslatorGuardRN guard = { 0, (void *)TranslatorGuardHandler, (void *)funcInfo, registration, catchDepth, marker, 0, 0, 0, 0 };
+	int didTranslate;
+	void *pointers[2];
+
+	__asm
+	{
+		// Where to go on, and with which stack and frame, if the translator throws.
+		mov guard.continuation, offset goOn
+		mov guard.stackPointer, esp
+		mov guard.framePointer, ebp
+		// Put the record first on the chain of handlers.
+		mov eax, fs:[0]
+		mov guard.next, eax
+		lea eax, guard
+		mov fs:[0], eax
+	}
+	didTranslate = 1;
+	pointers[0] = except;
+	pointers[1] = context;
+	(*(tTranslator_00735fbb *)(fn_0073c023() + 0x68))(*(unsigned long *)except, pointers);
+	didTranslate = 0;
+goOn:
+	if (guard.didUnwind)
+	{
+		__asm
+		{
+			// The first record of the chain is another one now: put this one's place in order
+			// and make it the first.
+			mov ebx, fs:[0]
+			mov eax, [ebx]
+			mov ebx, guard.next
+			mov [ebx], eax
+			mov fs:[0], ebx
+		}
+	}
+	else
+	{
+		__asm
+		{
+			// Take the record off again.
+			mov eax, guard.next
+			mov fs:[0], eax
+		}
+	}
+	return didTranslate;
 }
