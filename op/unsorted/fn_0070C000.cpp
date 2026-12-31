@@ -8,6 +8,7 @@
 
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_0070cf60_insert.h"	// the tree's insert, which the map's insert below expands
 #include "unsorted/fn_0070d680_tree.h"	// the iterator's increment, which operator++ below expands
 
 // HYPOTHESIS: the global's name is not known.
@@ -262,3 +263,12 @@ fn_0070ceb0_streambuf::fn_0070ceb0_streambuf()
 {
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: taking the address makes this unit emit the tree's insert (0x0070cf60), which stands
+// in unsorted/fn_0070cf60_insert.h.
+typedef fn_0070ca00_tree::_Pairib ( fn_0070ca00_tree::*fn_0070cf60_member )( const fn_0070ca00_tree::value_type& );
+
+fn_0070cf60_member fn_emit_0070cf60()
+{
+	return &fn_0070ca00_tree::insert;
+}

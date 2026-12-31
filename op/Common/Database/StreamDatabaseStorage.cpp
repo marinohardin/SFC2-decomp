@@ -105,7 +105,9 @@ namespace nDatabase
 extern const char* DEFAULT_FILENAME;
 }
 
-// The index's iterator increment (0x0070d680), in a header for the unit that claims it.
+// The index's insert (0x0070cf60) and its iterator increment (0x0070d680), in headers for the units
+// that claim them; with the first, this unit's copy of the insert is the same.
+#include "unsorted/fn_0070cf60_insert.h"
 #include "unsorted/fn_0070d680_tree.h"
 
 // HYPOTHESIS: the global's name is not known; 0x0070c770 sets it.
