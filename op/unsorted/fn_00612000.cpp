@@ -507,6 +507,68 @@ fn_00612c20_map::_Pairib fn_00612c20_map::fn_00612c20( const value_type& _X )
 	return _Pairib( _Ans.first, _Ans.second );
 }
 
+// The library tree's range erase, with its _Erase expanded once, of the maps at +0x5c and +0x11c of
+// fn_0060f950_Object.
+// HYPOTHESIS: the SDK library match gives the two one name. Each calls an _Erase of its own, so they
+// are different maps' members; the first has the name, and the second keeps its address as its name.
+// MATCH-ONLY: the callees by their claimed names: each map's _Erase, and the _Inc (0x00613c70) and
+// the single-element erase (0x00612e70) that the original shares between its trees.
+// FUNCTION: STARFLEETOP 0x00612d10
+template<> std::map<long, long>::_Imp::iterator std::map<long, long>::_Imp::erase( iterator first, iterator last )
+{
+	if ( size() == 0 || first != begin() || last != end() )
+	{
+		while ( first != last )
+		{
+			iterator next = first;
+			( (fn_00613c70_tree::iterator *)&first )->_Inc();
+			( (fn_0060fd00_imp *)this )->erase( *(fn_0060fd00_imp::iterator *)&next );
+		}
+		return first;
+	}
+	else
+	{
+		_Nodeptr root = _Root();
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			( (fn_006137d0_Tree *)this )->fn_006137d0( (fn_006137d0_Node *)_Right( next ) );
+			next = _Left( next );
+			_Freenode( root );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return begin();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00612dc0
+fn_0060ff40_map::iterator fn_0060ff40_map::fn_00612dc0( iterator first, iterator last )
+{
+	if ( size() == 0 || first != begin() || last != end() )
+	{
+		while ( first != last )
+		{
+			iterator next = first;
+			( (fn_00613c70_tree::iterator *)&first )->_Inc();
+			erase( next );
+		}
+		return first;
+	}
+	else
+	{
+		_Nodeptr root = _Root();
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			fn_006138b0( _Right( next ) );
+			next = _Left( next );
+			_Freenode( root );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return begin();
+	}
+}
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the inline destructor 0x00612a20.
 #pragma inline_depth( 0 )
 void fn_00612a20_use( fn_00612a20_class* object )
@@ -528,6 +590,10 @@ unsigned int fn_emit_00612880( const std::vector< tMapTerrain >* object )
 	return object->size();
 }
 void fn_emit_00612ac0( fn_00612ac0_list* object )
+{
+	object->erase( object->begin(), object->end() );
+}
+void fn_emit_00612d10( std::map<long, long>::_Imp* object )
 {
 	object->erase( object->begin(), object->end() );
 }
