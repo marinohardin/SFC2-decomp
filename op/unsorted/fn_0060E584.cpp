@@ -5,6 +5,22 @@
 
 #define tMapPoint_constructor
 #include "unsorted/tMapInfo.h"
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060e561
+void fn_0060e561()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c3ac48; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060e572
+tMatrix g_00c3ac48;
 
 // An empty map of 256 by 256 squares.
 // FUNCTION: STARFLEETOP 0x0060e584
@@ -31,3 +47,10 @@ tMapInfo::tMapInfo()
 		}
 	}
 }
+
+// MATCH-ONLY: a macro, because tools/manifest.py reads a definition with parentheses as a function's.
+#define MAP_SIZE_00C3AC8C tMapPoint(256, 256)
+
+// HYPOTHESIS: a global map square at 0x00c3ac8c, 256 by 256; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060e667
+tMapPoint g_00c3ac8c = MAP_SIZE_00C3AC8C;
