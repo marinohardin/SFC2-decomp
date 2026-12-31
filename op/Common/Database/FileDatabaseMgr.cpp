@@ -33,14 +33,14 @@ nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::t
 #include "unsorted/fn_00576edb_vector.h"
 #include <fstream>
 #include "unsorted/fn_00709d90_stream.h"
-// MATCH-ONLY: the stream members that GetVersionInfo calls, declared only: the game's copies are the
-// ones built for size (0x00403e72, 0x004041d0, 0x00404230, 0x004034a5).
+// MATCH-ONLY: the stream members that the functions below call, declared only: the game's copies are the
+// ones built for size (0x00403e72, 0x00404374, 0x004041d0, 0x00404230, 0x004034a5).
 template<> std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf(FILE* _F);
 template<> std::filebuf::~filebuf();
 template<> std::filebuf* std::filebuf::open(const char* _S, std::ios_base::openmode _M);
 template<> std::basic_istream<char, std::char_traits<char> >::basic_istream(std::streambuf* _S, bool _Isstd);
-// The library's operator>>(istream&, string&), by the name it is claimed under.
-std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);
+template<> std::basic_ostream<char, std::char_traits<char> >::basic_ostream(std::streambuf* _S, bool _Isstd, bool _Doinit);
+std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);	// the library's operator>>, by its claimed name
 
 namespace nDatabase
 {
@@ -415,5 +415,84 @@ bool tFileDatabaseMgr::ReadDatabaseInfo(const std::string& path, tDatabaseInfo* 
 
     return true;
 }
+
+} // namespace nDatabase
+
+// The SDK's inline functions of the writer, expanded into the function below as in the original.
+inline nDataStore::tOutput::tOutput( int32u initSize ) :
+	fOutputFlags( fDefaultOutputFlags ),
+	fCleanUpBuffer( true ),
+	fBuffer( new tBuffer( initSize ) )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", ".\\DataStore\\DataStoreOutput.cpp", 33 );
+		failed.ReportException();
+	}
+}
+
+// HYPOTHESIS: the early return, as in tInput::Close of unsorted/fn_00714380.cpp. The compiler merges the
+// two clears of fBuffer, but counts both; with one fewer 0x0070a480 does not keep zero in ebx.
+inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
+{
+	tBuffer* buffer = fBuffer;
+	if( fBuffer != NULL )
+	{
+		if( cleanUpBuffer )
+		{
+			delete buffer;
+			fBuffer = NULL;
+			return NULL;
+		}
+		fBuffer = NULL;
+	}
+	return buffer;
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline void nDataStore::tOutput::AddFlags( iOutputFlags newFlags, bool replaceNewFlags )
+{
+	fOutputFlags = replaceNewFlags ? newFlags : ( fOutputFlags | newFlags );
+}
+
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
+{
+	return fBuffer;
+}
+
+namespace nDatabase
+{
+
+// MATCH-ONLY: leaves no code. Its call in 0x0070a480 takes the share of VC6's inline budget that keeps
+// _Tidy (0x005da20a) a call at the end while the stream's ~basic_ios is expanded, as in the original;
+// what used that budget there is not recovered.
+inline int fn_0070a480_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6];
+}
+
+// Writes the information file of a save directory.
+// FUNCTION: STARFLEETOP 0x0070a480
+void tFileDatabaseMgr::WriteDatabaseInfo(const tDatabaseInfo& info, const std::string& path)
+{
+    std::string filename = path + "\\" + kDatabaseInfoFileName;
+
+    std::ofstream dbInfoFile(filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    // MATCH-ONLY: the original's assertion carries line 451 of this unit; its text gives the stream's name.
+#line 451
+    validate(!dbInfoFile.fail());
+
+    nDataStore::tOutput output;
+    output.AddFlags(nDataStore::tOutput::kOutputVersion | nDataStore::tOutput::kOutputCRC, true);
+    output << info;
+    dbInfoFile << *output.GetBuffer();
+    fn_0070a480_budget((const int*)this);
+}
+#line 497
 
 } // namespace nDatabase
