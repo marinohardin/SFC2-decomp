@@ -161,3 +161,26 @@ public:
 // FUNCTION: STARFLEETOP 0x005e23d0
 // FUNCTION: STARFLEETOP 0x005e239d
 std::string g_00c38d60_Owner::g_00c38d60 = "mapcenter";
+
+// HYPOTHESIS: a table of seven map control messages, each with the name of its button, at
+// 0x00876088; the names of the table and its class are not known. The initializer does not store
+// the first message, so 0x11800 is taken from tCompassRose::fn_005e254f, which handles the seven.
+struct g_00876088_Entry
+{
+	long message;
+	const char* name;
+};
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00876088_VALUE { \
+	{ 0x11800, g_00c38dc0_Owner::g_00c38dc0.c_str() }, \
+	{ 0x11801, g_00c38db0_Owner::g_00c38db0.c_str() }, \
+	{ 0x11802, g_00c38da0_Owner::g_00c38da0.c_str() }, \
+	{ 0x11803, g_00c38d90_Owner::g_00c38d90.c_str() }, \
+	{ 0x11804, g_00c38d80_Owner::g_00c38d80.c_str() }, \
+	{ 0x11805, g_00c38d70_Owner::g_00c38d70.c_str() }, \
+	{ 0x11806, g_00c38d60_Owner::g_00c38d60.c_str() } }
+
+// FUNCTION: STARFLEETOP 0x005e23fe
+g_00876088_Entry g_00876088[7] = g_00876088_VALUE;
