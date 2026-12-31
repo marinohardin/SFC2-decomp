@@ -32,11 +32,24 @@ private:
 namespace std { class length_error : public logic_error
 {
 public:
+#ifdef LENGTH_ERROR_CONSTRUCTOR_DECLARED	// MATCH-ONLY: for unsorted/fn_006F4000.cpp, which defines the constructor (0x006f5040) after its caller
+	explicit length_error( const string& _S );
+	virtual ~length_error() {}
+
+protected:
+	virtual void _Doraise() const { throw *this; }
+
+private:
+	// MATCH-ONLY: the library's class ends before this member. 0x006f4e40 keeps four bytes more in its
+	// frame than it uses; no other source tried gives them, and what they are is not known.
+	long _Unused;
+#else
 	explicit length_error( const string& message ) : logic_error( message ) {}
 	virtual ~length_error();
 
 protected:
 	virtual void _Doraise() const;
+#endif
 }; }
 
 namespace std { class out_of_range : public logic_error

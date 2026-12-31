@@ -6,28 +6,9 @@
 #define XSTRING_OUT_OF_LINE_CONSTRUCTOR_CHARS	// MATCH-ONLY: 0x0040a9ca is called, never emitted here
 
 // MATCH-ONLY: the library's length_error, with its constructor (0x006f5040) defined at the end of the
-// file: the original calls it, and VC6 expands it here when the class holds the body. The header's own
-// class is seen under another name.
-#define length_error fn_emit_006f4e40_library_error
-#include <stdexcept>
-#undef length_error
-namespace std
-{
-class length_error : public logic_error
-{
-public:
-	explicit length_error( const string& _S );
-	virtual ~length_error() {}
-
-protected:
-	virtual void _Doraise() const { _RAISE( *this ); }
-
-private:
-	// MATCH-ONLY: the library's class ends before this member. 0x006f4e40 keeps four bytes more in its
-	// frame than it uses; no other source tried gives them, and what they are is not known.
-	long _Unused;
-};
-}
+// file: the original calls it, and VC6 expands it here when the class holds the body.
+#define LENGTH_ERROR_CONSTRUCTOR_DECLARED
+#include "unsorted/logic_error.h"
 
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Database/Database.h"

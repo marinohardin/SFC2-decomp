@@ -327,7 +327,7 @@ namespace WONAPI { template<> class SmartPtr< DirEntity >
 	{
 	public:
 		SmartPtr( DirEntity* value ) :
-			m_value( value ? ( ::InterlockedIncrement( &value->mRefCount ), value ) : 0 )
+			m_value( value ? ( ::InterlockedIncrement( &value->m_count ), value ) : 0 )
 		{
 		}
 		~SmartPtr()
@@ -340,7 +340,7 @@ namespace WONAPI { template<> class SmartPtr< DirEntity >
 	private:
 		static void fn_release( DirEntity* object )
 		{
-			if( ::InterlockedDecrement( &object->mRefCount ) <= 0 )
+			if( ::InterlockedDecrement( &object->m_count ) <= 0 )
 				delete object;
 		}
 
