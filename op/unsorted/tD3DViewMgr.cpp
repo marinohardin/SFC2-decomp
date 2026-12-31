@@ -4,6 +4,7 @@
 #include "unsorted/tD3DViewSurfMgr.h"
 #include "unsorted/tGLSurface.h"
 
+extern unsigned long fCurrZCmpFunc;    // 0x00884134, defined in unsorted/fn_0069D000.cpp
 extern unsigned long fZEnabled;    // 0x00884138, defined in unsorted/fn_0069D000.cpp
 extern unsigned long fZWriteEnabled;    // 0x0088413c, likewise
 
@@ -305,6 +306,29 @@ unsigned char tD3DViewMgr::mEnableZWrite(unsigned char enable)
 		field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ZWRITEENABLE, fZWriteEnabled);
 	}
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x0069ecc0
+unsigned char tD3DViewMgr::mEnableZTest(unsigned char enable)
+{
+	unsigned long func = enable ? D3DCMP_LESSEQUAL : D3DCMP_ALWAYS;
+	if (fCurrZCmpFunc != func)
+	{
+		tD3DBatch *sub = &field_1f4c;
+		fCurrZCmpFunc = func;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ZFUNC, func);
+	}
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x0069ed10
+long __stdcall tD3DViewMgr::mWndProcStub(HWND__ *hwnd, unsigned int msg, unsigned int wParam, long lParam)
+{
+	if (!fTheMgr)
+		return DefWindowProc(hwnd, msg, wParam, lParam);
+	return fTheMgr->mWndProc(hwnd, msg, wParam, lParam);
 }
 
 // The messages mWndProc (0x0069ed60) handles itself; field_3c2c counts the open menu loops.

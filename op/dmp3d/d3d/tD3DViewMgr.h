@@ -104,6 +104,7 @@ public:
 	virtual unsigned char mEnableZTest(unsigned char);    // 0x0069ecc0
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // 0x006a8e50
 	virtual tGLSurfMgr *mGetSurfMgr();    // 0x0069f250
+	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);    // 0x006a8900
 
 	// tView3DExt declares the slots up to +0x184, the last one pure.
 	virtual bool vfunction98(int, int, int, unsigned char);    // +0x184

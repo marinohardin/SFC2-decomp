@@ -87,6 +87,20 @@ unsigned char twView3DMgrDLL::mEnumerate( unsigned char (*param_1)( tView3DInfo 
 	return gDLLMgr.mEnumerate( g_00884b34, EnumCallback, param_2, g_00884b30, tView3D_GetVersion() );
 }
 
+// FUNCTION: STARFLEETOP 0x006a66d0
+unsigned char EnumCallback( twDLLMgrBase::tDLLInfo *info, void *data )
+{
+	tView3DInfo *view = (tView3DInfo *)info->field_114;
+	if( view != 0 )
+	{
+		int id = info->field_108;
+		view->field_010c = info;
+		view->field_0104 = id;
+		return g_00c7c1e4( view, data );
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x006a6710
 tView3D *twView3DMgrDLL::mCreateView3D( tView3DInfo *pInfo )
 {

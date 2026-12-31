@@ -178,7 +178,7 @@ inline int RectHeight(const tGLRectI &rect)
 
 // The original's object keeps these three as file statics. MATCH-ONLY: the last two have external
 // linkage, because unsorted/tD3DViewMgr.cpp holds functions of the same object that use them.
-static unsigned long fCurrZCmpFunc = D3DCMP_LESSEQUAL;    // 0x00884134; HYPOTHESIS: the initial value
+unsigned long fCurrZCmpFunc = D3DCMP_LESSEQUAL;    // 0x00884134; HYPOTHESIS: the initial value
 unsigned long fZEnabled;    // 0x00884138
 unsigned long fZWriteEnabled;    // 0x0088413c
 
