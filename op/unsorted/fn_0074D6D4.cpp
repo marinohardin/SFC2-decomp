@@ -9,8 +9,14 @@
 #include <new>
 #include <ostream>
 #include <stdio.h>
+#include "unsorted/fn_00404184_Locale.h"
+#include "unsorted/fn_00404b1c_Streambuf.h"
 
 // The library's members, defined here and in unsorted/fn_0074E000.cpp.
+template<> std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::basic_filebuf( FILE* file );
+template<> std::wstreambuf::int_type std::wstreambuf::uflow();
+template<> inline std::wstreambuf::pos_type std::wstreambuf::seekoff( off_type, std::ios_base::seekdir, std::ios_base::openmode );
+template<> inline std::wstreambuf::pos_type std::wstreambuf::seekpos( pos_type, std::ios_base::openmode );
 template<> std::wstreambuf::int_type std::wstreambuf::overflow( int_type );
 template<> std::wstreambuf::int_type std::wstreambuf::underflow();
 template<> std::wfilebuf::~wfilebuf();
@@ -130,6 +136,32 @@ void fn_emit_0074dbf7( void* storage, std::_Uninitialized selector )
 	new ( storage ) std::wistream( selector );
 }
 
+// MATCH-ONLY: the library's constructor of the stream buffer, expanded in the filebuf's, with its
+// locale and _Init by the names 0x00404184 and 0x00404b1c are claimed under.
+__forceinline std::_Uninitialized fn_0074dc56_build( std::locale* locale )
+{
+	( (fn_00404184_LocaleT<char>*)locale )->fn_00404184_LocaleT<char>::fn_00404184_LocaleT();
+	return std::_Noinit;
+}
+
+template<> inline void std::wstreambuf::_Init()
+{
+	( (fn_00404b1c_Streambuf*)this )->fn_00404b1c();
+}
+
+template<> inline std::basic_streambuf<wchar_t, std::char_traits<wchar_t> >::basic_streambuf()
+	: _Loc( fn_0074dc56_build( &_Loc ) )
+{
+	_Init();
+}
+
+// FUNCTION: STARFLEETOP 0x0074dc56
+template<> std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::basic_filebuf( FILE* file )
+	: _Loc( fn_0074dc56_build( &_Loc ) )
+{
+	_Init( file, _Newfl );
+}
+
 // FUNCTION: STARFLEETOP 0x0074dcc4
 template<> std::wstreambuf::int_type std::wstreambuf::overflow( int_type )
 {
@@ -140,6 +172,32 @@ template<> std::wstreambuf::int_type std::wstreambuf::overflow( int_type )
 template<> std::wstreambuf::int_type std::wstreambuf::underflow()
 {
 	return traits_type::eof();
+}
+
+// FUNCTION: STARFLEETOP 0x0074dcd0
+template<> std::wstreambuf::int_type std::wstreambuf::uflow()
+{
+	return traits_type::eq_int_type( traits_type::eof(), underflow() )
+		? traits_type::eof() : traits_type::to_int_type( *_Gninc() );
+}
+
+// MATCH-ONLY: passed through a reference, so that VC6 copies the position into the result, as the
+// original does.
+__forceinline const std::streampos& fn_emit_0074de00( const std::streampos& position )
+{
+	return position;
+}
+
+// FUNCTION: STARFLEETOP 0x0074de00
+template<> inline std::wstreambuf::pos_type std::wstreambuf::seekoff( off_type, std::ios_base::seekdir, std::ios_base::openmode )
+{
+	return fn_emit_0074de00( pos_type( _BADOFF ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074de24
+template<> inline std::wstreambuf::pos_type std::wstreambuf::seekpos( pos_type, std::ios_base::openmode )
+{
+	return fn_emit_0074de00( pos_type( _BADOFF ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0074de53

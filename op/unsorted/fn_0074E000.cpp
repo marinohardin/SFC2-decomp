@@ -87,6 +87,7 @@ void fn_0074e3fa_use::apply(std::wstreambuf* buffer, bool standard)
 template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
 template<> std::wstreambuf::int_type std::wstreambuf::overflow( int_type );	// claimed in fn_0074D6D4.cpp
 template<> std::wstreambuf::int_type std::wstreambuf::underflow();
+template<> std::wstreambuf::int_type std::wstreambuf::uflow();
 // MATCH-ONLY: 0x0074e49d calls _Init, which the header defines in the class, out of line.
 #pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x0074e49d

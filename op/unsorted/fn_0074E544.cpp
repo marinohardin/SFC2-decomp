@@ -39,7 +39,7 @@ void fn_0074e55c()
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_0074eff0_num_get.h"
-
+template<> std::ctype<unsigned short>::~ctype();	// claimed in unsorted/fn_00750000.cpp
 // The wide string's members at 0x0046eb1e, 0x006e7fa0 and 0x0055d1cb, and truename at 0x007514cc,
 // all defined in other units.
 template<> void std::wstring::_Tidy( bool );
