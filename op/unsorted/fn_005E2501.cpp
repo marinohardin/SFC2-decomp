@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "Tiger/tvectormath.h"
 #include "unsorted/tCompassRose.h"
 
 // 0x0079564c is std::string's _Nullstr, so this global is a std::string whose
@@ -58,6 +59,17 @@ void tCompassRose::fn_005e254f( long *msg )
 		field_04->fn_005e42a6();
 		break;
 	}
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005e25ca
+void fn_005e25ca()
+{
+	atexit( fn_004bd431 );
 }
 
 // FUNCTION: STARFLEETOP 0x005e27d8
@@ -174,6 +186,10 @@ std::string g_00c38ef8 = "GreyTinyHexP";
 // FUNCTION: STARFLEETOP 0x005e2f30
 // FUNCTION: STARFLEETOP 0x005e2efd
 std::string g_00c38ee8 = "GreyTinyHexSB";
+
+// HYPOTHESIS: a global tMatrix at 0x00c38ea0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e2f4e
+tMatrix g_00c38ea0;
 
 #include "unsorted/tMetaMapControl.h"
 

@@ -9,6 +9,22 @@
 #include "unsorted/tMetaMapControl.h"
 
 #include <string>
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005e4a91
+void fn_005e4a91()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c39128; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e4c5b
+tMatrix g_00c39128;
 
 // HYPOTHESIS: a global std::string at 0x00c39118; its name is not known.
 // FUNCTION: STARFLEETOP 0x005e4cb6

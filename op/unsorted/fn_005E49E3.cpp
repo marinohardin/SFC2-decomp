@@ -24,6 +24,23 @@ void __fastcall fn_005c7fc6(char* param_1, int, float param_2);
 
 
 
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005e49c0
+void fn_005e49c0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c390d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e49d1
+tMatrix g_00c390d0;
+
 // FUNCTION: STARFLEETOP 0x005e49e3
 fn_005e49e3_Object::fn_005e49e3_Object()
 	: m_00(0), m_04(0), m_08(0), m_0c(0), m_10(0, 0)
