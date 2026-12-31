@@ -1,3 +1,4 @@
+#define tvectormath_destructor	// MATCH-ONLY: for the exit registration of gMatrix_00917250
 #include <stdlib.h>
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
@@ -160,6 +161,10 @@ void fn_00496330_object::fn_0049647e()
 
 float fn_005050e2( float value );
 
+// FUNCTION: STARFLEETOP 0x0049649a
+// FUNCTION: STARFLEETOP 0x004964ab
+tMatrix gMatrix_00917250;
+
 // HYPOTHESIS: the Federation reticle's texture coordinates, from pixel positions held in
 // constants (also the tables tFederationRedicle.cpp and tFederationOutlinedRedicle.cpp read).
 extern const float g_00796d60;
@@ -200,6 +205,12 @@ float g_009172b8[2][2] = g_009172b8_VALUE;
 // FUNCTION: STARFLEETOP 0x0049661a
 float g_009172c8[2][2] = g_009172c8_VALUE;
 
+extern const float g_007a08d0;
+
+// HYPOTHESIS: the size of the Federation reticle's brackets, at first the largest.
+// FUNCTION: STARFLEETOP 0x00496672
+float g_00917238 = g_007a08d0;
+
 // HYPOTHESIS: a free function at 0x0069b0e0 returning a float on the FPU stack (a random value).
 float frand();
 
@@ -225,6 +236,20 @@ tFederationRedicle g_00917170;
 tFederationRedicle::tFederationRedicle()
 {
 }
+
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_004966dc()
+{
+	return &g_00917170;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_004966dc_value fn_emit_004966dc()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x004966dc
+tTargetRedicle* g_00917168 = fn_emit_004966dc_value;
 
 // FUNCTION: STARFLEETOP 0x004966e7
 fn_004966e7_object::fn_004966e7_object()

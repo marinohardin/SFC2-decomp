@@ -1,7 +1,16 @@
 //	tEntityConnector.cpp: tEntityConnector, a connector (RTTI: base tConnector).
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+// MATCH-ONLY: the original registers the empty destructor of the global matrix below at exit.
+#define tvectormath_destructor
+
 #include "unsorted/tEntityConnector.h"
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00917100; its name is not known.
+// FUNCTION: STARFLEETOP 0x00496097
+// FUNCTION: STARFLEETOP 0x004960a8
+tMatrix g_00917100;
 
 // FUNCTION: STARFLEETOP 0x004960ba
 tEntityConnector::tEntityConnector()

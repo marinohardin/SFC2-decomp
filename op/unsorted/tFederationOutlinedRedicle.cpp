@@ -43,6 +43,20 @@ extern tEntityMgr g_008e1060;
 // FUNCTION: STARFLEETOP 0x004978d4
 tFederationOutlinedRedicle g_00917150;
 
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_004978f5()
+{
+	return &g_00917150;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_004978f5_value fn_emit_004978f5()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x004978f5
+tTargetRedicle* g_00917148 = fn_emit_004978f5_value;
+
 // FUNCTION: STARFLEETOP 0x00497900
 void fn_00497900()
 {
