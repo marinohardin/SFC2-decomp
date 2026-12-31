@@ -7,6 +7,7 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/MemberCallback.h"
 #include "Common/FunctionCallback.h"
+#include <ios>
 
 namespace nSwitch { class tSwitchDirectory; }
 
@@ -35,6 +36,16 @@ void tFunctionCallback<long>::Callback( long result )
 
 extern "C" int atexit(void (*func)(void));
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006f6790
+void fn_006f6790()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f855; its name is not known.
 // FUNCTION: STARFLEETOP 0x006f67b0
 fn_0074d41f_Object g_00c7f855;
@@ -46,6 +57,14 @@ void fn_006f67d0();
 void fn_006f67c0()
 {
 	atexit(fn_006f67d0);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the ios_base::Init object
+// at 0x00c7f855; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x006f67d0
+void fn_006f67d0()
+{
+	((std::ios_base::Init*)&g_00c7f855)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f854; its name is not known.

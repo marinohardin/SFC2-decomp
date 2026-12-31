@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_0074d41f_Object.h"
+#include <ios>
 
 extern "C" int atexit(void (*func)(void));
 
@@ -19,6 +20,14 @@ void fn_006f8780();
 void fn_006f8770()
 {
 	atexit(fn_006f8780);
+}
+
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the ios_base::Init object
+// at 0x00c7f859; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x006f8780
+void fn_006f8780()
+{
+	((std::ios_base::Init*)&g_00c7f859)->~Init();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f858; its name is not known.
