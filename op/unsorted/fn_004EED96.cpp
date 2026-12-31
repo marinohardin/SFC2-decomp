@@ -34,6 +34,13 @@ float g_009339ac = g_00796418 * g_007a99b8;
 // FUNCTION: STARFLEETOP 0x004eed66
 float g_009339a8 = g_007959c8 * g_007a99b8;
 
+extern float g_007961b0;	// 32.0f
+extern const float g_007a99bc;
+
+// HYPOTHESIS: the time the drone's trail takes to fade, which tFx_Drone's 0x004f0760 reads.
+// FUNCTION: STARFLEETOP 0x004eed7e
+float g_009339a4 = g_007961b0 * g_007a99bc;
+
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
 #define g_009339f8_VALUE { \

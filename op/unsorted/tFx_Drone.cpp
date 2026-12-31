@@ -52,6 +52,50 @@ tFx_Drone::~tFx_Drone()
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tModel0.h"
 
+extern const float g_007aa090;
+extern const float g_007aa094;
+
+// MATCH-ONLY: the initial values are macros because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define gMatrix_00933960_VALUE tMatrix( \
+	g_007aa090, 0.0f, 0.0f, 0.0f, \
+	0.0f, 0.0f, g_007aa090, 0.0f, \
+	0.0f, g_007aa094, 0.0f, 0.0f, \
+	0.0f, 0.0f, 0.0f, 1.0f )
+// HYPOTHESIS: the transform 0x004ef881 applies to the points of its mesh.
+// FUNCTION: STARFLEETOP 0x004ef1c3
+tMatrix gMatrix_00933960 = gMatrix_00933960_VALUE;
+
+extern const unsigned long g_007aa02c;
+extern const tPoint2 g_007aa030;
+
+// HYPOTHESIS: the type's name and its members; nothing claimed reads the object.
+struct g_0092f8e0_Type
+{
+	int field_00;
+	unsigned long field_04;
+	float field_08;
+	float field_0c;
+	float field_10;
+	tPoint2 field_14;
+
+	g_0092f8e0_Type(int a, unsigned long b, float c, float d, float e, const tPoint2 *f)
+	{
+		field_00 = a;
+		field_04 = b;
+		field_08 = c;
+		field_0c = d;
+		field_10 = e;
+		if (f)
+			field_14 = *f;
+	}
+};
+
+#define g_0092f8e0_VALUE g_0092f8e0_Type( 2, g_007aa02c, 0.0f, 1.0f, 0.0f, &g_007aa030 )
+// HYPOTHESIS: a global at 0x0092f8e0; its use is not known.
+// FUNCTION: STARFLEETOP 0x004ef837
+g_0092f8e0_Type g_0092f8e0 = g_0092f8e0_VALUE;
+
 // The mesh of 48 points and 137 triangles that 0x004ef881 builds once.
 extern bool g_00933a98;
 extern tMatrix gMatrix_00933960;

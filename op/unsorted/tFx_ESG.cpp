@@ -62,6 +62,35 @@ extern float g_00933aa8;
 extern float g_00933b00[16][4];
 extern const float g_007aa120;
 
+float fn_004f0944(float value);
+extern const float g_0079837c;
+extern const float g_007a1634;
+
+// MATCH-ONLY: the original stores the number from a dynamic initializer, which a constant
+// expression does not give; an inline call does.
+static inline float fn_emit_00933aa8(float count)
+{
+	return 1.0f / count;
+}
+
+// MATCH-ONLY: the initial values are macros because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_00933aa8_VALUE fn_emit_00933aa8( 32.0f )
+#define g_00933aa4_VALUE fn_004f0944( g_0079837c )
+#define g_00933aa0_VALUE fn_004f0944( g_007a1634 )
+
+// HYPOTHESIS: the angle between two of the ring's corners, in half revolutions.
+// FUNCTION: STARFLEETOP 0x004f0efa
+float g_00933aa8 = g_00933aa8_VALUE;
+
+// HYPOTHESIS: the texture radius of the ring's outer edge.
+// FUNCTION: STARFLEETOP 0x004f0f0a
+float g_00933aa4 = g_00933aa4_VALUE;
+
+// HYPOTHESIS: the texture radius of the ring's inner edge.
+// FUNCTION: STARFLEETOP 0x004f0f26
+float g_00933aa0 = g_00933aa0_VALUE;
+
 // HYPOTHESIS: one revolution is twice the segment angle in radians.
 static inline double SectorAngle(int index)
 {
