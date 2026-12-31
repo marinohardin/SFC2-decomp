@@ -3,11 +3,24 @@
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: put (0x0041a403) is called, never emitted here
 // MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
 // one in the later ones, as the original's 0x006ffcc0 does. The stream initializer that this header
 // defines is compiled before it.
 #include <iostream>
 #include "Common/GenericFile.h"
+#include "unsorted/fn_00403d05_String.h"
+
+// Declared as defined elsewhere, so this unit only calls them (0x00403af0, 0x0057aa2e, 0x00450d17,
+// 0x00461358).
+// MATCH-ONLY: append is not left out with XSTRING_OUT_OF_LINE_APPEND: VC6 then expands _Eos in 0x006ffcc0.
+namespace std
+{
+template<> string& string::append( size_t _M, char _C );
+template<> string __cdecl operator+(const char* _L, const string& _R);
+template<> string __cdecl operator+(const string& _L, const char* _R);
+template<> string __cdecl operator+(const string& _L, const string& _R);
+}
 
 // FUNCTION: STARFLEETOP 0x006ffcc0
 std::string utilSplitSectionName( std::string* name )
@@ -108,6 +121,75 @@ int tGFEntry::GetSerialTextLength( std::string prefix )
 	return GetSerialText( &prefix ).length();
 }
 
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget. In AddItem
+// (0x00701360) the string's _Tidy then stays a call for the value's constructor and for
+// GetEntryValue's unused answer and is expanded in the value's destructor; in GetSerialText
+// (0x00700460) it stays a call for two of the last sum's three temporaries. Both are as in the
+// original; what used that budget is not recovered.
+inline int fn_00701360_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// FUNCTION: STARFLEETOP 0x00700460
+std::string tGFEntry::GetSerialText( std::string* prefix )
+{
+	std::string text;
+
+	// The values are those of eGFEntryType (Common/GenericFile.h).
+	switch( (int)field_001c )
+	{
+	default:
+		text = field_0020;
+		break;
+
+	case 2:
+		text = "\"" + field_0020 + "\"";
+		break;
+
+	case 1:
+		{
+			text = field_0020;
+			char point = '.';
+			if( ( (const fn_00403d05_String*)&text )->fn_00403d05( &point, 0, 1 ) == -1 )
+			{
+				text += '.';
+			}
+		}
+		break;
+
+	case 0:
+		text = field_0020;
+		break;
+	}
+
+	text = field_0004 + "=" + text + "\r\n";
+	fn_00701360_budget( (const int*)this );
+	fn_00701360_budget( (const int*)this );
+	fn_00701360_budget( (const int*)this );
+	return text;
+}
+
+// FUNCTION: STARFLEETOP 0x00700670
+void tGFEntry::WriteStream( std::ostream* stream, std::string prefix )
+{
+	// MATCH-ONLY: the text ends in a scope of its own, before the prefix does: without it VC6 keeps the
+	// stores that clear the destroyed text.
+	{
+		std::string text;
+		text = GetSerialText( &prefix );
+		int length = text.length();
+
+		if( stream != 0 && length > 0 )
+		{
+			for( int i = 0; i < length; i++ )
+			{
+				stream->put( text[i] );
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x007007d0
 tGFSection::tGFSection()
 {
@@ -198,14 +280,6 @@ int tGFSection::GetSectionCount()
 	}
 
 	return count;
-}
-
-// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
-// string's _Tidy stays a call for the value's constructor and for GetEntryValue's unused answer
-// and is expanded in the value's destructor, as in the original; what used that budget is not recovered.
-inline int fn_00701360_budget( const int* p )
-{
-	return p[0] + p[1] * p[2] + p[3] * p[4];
 }
 
 // FUNCTION: STARFLEETOP 0x00701360
