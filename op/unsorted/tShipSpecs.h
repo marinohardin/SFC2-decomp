@@ -61,6 +61,18 @@ class tShipSpecs : public tListMember
 		void fn_0040776c( long value );
 		void fn_00407779( long value );
 		void fn_00407786( long value );
+		void fn_00407793( long value );
+		void fn_004077a0( int value );
+		void fn_004077ad( long value );
+		void fn_004077ba( long value );
+		void fn_004077c7( long value );
+		void fn_004077d4( long value );
+		void fn_004077e1( long value );
+		void fn_004077ee( long value );
+		void fn_004077fb( long value );
+		void fn_00407808( long value );
+		void fn_00407815( long value );
+		void fn_00407822( long value );
 #endif
 		long m_0c;
 		long m_10;
