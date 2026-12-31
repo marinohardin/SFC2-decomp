@@ -234,6 +234,17 @@ inline void fn_006927e0_Clip( tGLRectI &to, int left, int top, int right, int bo
 		to.bottom = bottom;
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006927d0
+void fn_006927d0()
+{
+	atexit( fn_004bd431 );
+}
+
 // Draws a text at a position, clipped to the surface and to the area.
 // FUNCTION: STARFLEETOP 0x006927e0
 bool tSurface::fn_006927e0( int x, int y, int color, int font, const unsigned short *text, const tRect *area )
@@ -371,6 +382,14 @@ tFontDraw::eFontDrawFmt fn_00692e50( int font )
 
 #include "Tiger/tsay.h"
 
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00692eb0
+void fn_00692eb0()
+{
+	atexit( fn_004bd431 );
+}
+
 // The say that other units' warnings go through, built with the default target.
 // FUNCTION: STARFLEETOP 0x00692ef0
 // FUNCTION: STARFLEETOP 0x00692ee0
@@ -395,6 +414,14 @@ c_00692f60_Error::c_00692f60_Error( const tString &text, short a )
 
 // HYPOTHESIS: the parameter types follow what is passed to it here (body: fn_00693000.cpp).
 int fn_00693020( char *a, char *b, int c );
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00692fe0
+void fn_00692fe0()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x00692ff0
 void fn_00692ff0( tString &a, tString &b, int c )

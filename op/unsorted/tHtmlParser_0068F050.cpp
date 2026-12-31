@@ -85,6 +85,17 @@ template<> void std::_Construct( fn_0068ef40_Element* _P, const fn_0068ef40_Elem
 	new ((void *)_P) fn_0068ef40_Element( _V );
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0068f430
+void fn_0068f430()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0068f440
 void tHtmlParser::fn_0068f440()
 {

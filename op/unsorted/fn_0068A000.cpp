@@ -77,6 +77,17 @@ void fn_0068a340( fn_0068a340_Value *p, const fn_0068a340_Value &v )
 	new ( p ) fn_0068a340_Value( v );
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0068a3c0
+void fn_0068a3c0()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0068a3d0
 void fn_0068a440_Object::fn_0068a3d0( int a )
 {
