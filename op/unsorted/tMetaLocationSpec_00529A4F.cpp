@@ -7,6 +7,17 @@
 
 // tMetaLocationSpec is declared in unsorted/tMetaLocationSpec.h.
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x00529a43
+void fn_00529a43()
+{
+	atexit( fn_004bd431 );
+}
 
 
 
