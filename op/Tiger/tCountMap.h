@@ -41,6 +41,9 @@ public:
 	{
 	public:
 		iterator( tMapPair *node ) { fNode = node; }
+#ifdef TVALUECOUNTMAP_ITERATOR_AT	// MATCH-ONLY: begin (0x00637010) builds the argument in place, as a class with a copy constructor.
+		iterator( const iterator &other ) { fNode = other.fNode; }
+#endif
 
 		tMapPair	&operator*();
 		iterator	operator++( int );
@@ -211,6 +214,11 @@ public:
 	{
 	public:
 		iterator(): f_00( 0 ), f_04( 0 ), f_08( 0 ) {}
+#ifdef TVALUECOUNTMAP_ITERATOR_AT	// MATCH-ONLY: seen by the unit of begin (0x00637010) alone; the SDK's symbols name it.
+		iterator( tCountMap<tKeyType,tValueType,tCompare> *maps, int32u index, tCountMap<tKeyType,tValueType,tCompare>::iterator position );
+		// MATCH-ONLY: begin copies the position member by member into its result.
+		iterator( const iterator &other ) { f_00 = other.f_00; f_04 = other.f_04; f_08 = other.f_08; }
+#endif
 
 		iTruth	operator==( const iterator &other );
 		// HYPOTHESIS: inline, as the exe holds operator== only.

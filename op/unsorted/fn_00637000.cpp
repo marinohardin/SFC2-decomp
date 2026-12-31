@@ -13,9 +13,26 @@ class twDir;
 
 #include "Tiger/tFSSession.h"
 #include "Tiger/tgfsys.h"
+#define TVALUECOUNTMAP_ITERATOR_AT	// MATCH-ONLY: 0x00637010 calls it
 #include "Tiger/tCountMap.h"
 #include "Tiger/tstring.h"
 #include <map>
+
+// The first pair of the first map that holds one, or the end.
+// FUNCTION: STARFLEETOP 0x00637010
+template<> tValueCountMap<tVolume,twVolume,std::less<tVolume> >::iterator tValueCountMap<tVolume,twVolume,std::less<tVolume> >::begin( void )
+{
+	for ( int32u index = 0; index < 0x100; index++ )
+		if ( fMaps[index].fHead != 0 )
+		{
+			iterator	first( fMaps, index, tMap::iterator( fMaps[index].fHead ) );
+			return first;
+		}
+	{
+		iterator	last( fMaps, 0x100, tMap::iterator( 0 ) );
+		return last;
+	}
+}
 
 // The library's _Buynode of a map keyed by tString, which the original holds out of line.
 // FUNCTION: STARFLEETOP 0x006373b0

@@ -978,11 +978,11 @@ twIORequestQueue::twIORequestQueue(twQueueName name)
 // The original inlines tQueue's destructor here (it stores tQueue<twIORequest>'s vtable and deletes
 // the remaining nodes); unsorted/tQueue.h defines it.
 
-
-
-
-
-
+// MATCH-ONLY: declared as specializations, so that VC6 calls the map's members that
+// unsorted/fn_00636000.cpp defines and emits no copy of them.
+typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;
+template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _F, iterator _L );	// 0x006361a0
+template<> fn_00684120_tree::_Pairib fn_00684120_tree::insert( const value_type& _V );	// 0x00636c40
 
 // The exe rethrows (_CxxThrowException with no object) when the semaphore calls fail.
 // FUNCTION: STARFLEETOP 0x00634770
