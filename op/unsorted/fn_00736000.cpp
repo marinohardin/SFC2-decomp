@@ -13,10 +13,13 @@ int fn_00736351(EXCEPTION_POINTERS *pointers);
 // The frame handler's worker, and the unwind of the frames above a registration record.
 int fn_0073b765(void *except, void *registration, void *context, void *dispatcher,
 	void *funcInfo, int catchDepth, void *marker, int recursive);
-void __stdcall fn_00735ebd(void *frame, void *record);
+struct EHRegistrationNode;
+struct EHExceptionRecord;
+void __stdcall _UnwindNestedFrames(EHRegistrationNode *frame, EHExceptionRecord *record);
 
-// HYPOTHESIS: the record put on the exception chain around a call of the exception translator.
-struct tTranslatorGuard_00736071
+// HYPOTHESIS: the record put on the exception chain around a call of the exception translator. The
+// name is from the library's symbols, the members are not.
+struct TranslatorGuardRN
 {
 	void *next;
 	void *handler;
@@ -29,6 +32,49 @@ struct tTranslatorGuard_00736071
 	void *framePointer;
 	int didUnwind;
 };
+
+// The handler of that record. It is C++ but for its last step, which leaves the function for good.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Receives an exception that happens while the program's exception translator runs. If
+//   the stack is only being unwound it notes so in the record and lets the search go on;
+//   otherwise it looks for a C++ handler, unwinds the stack, and goes on where the record
+//   says.
+// In: except, the exception; guard, the record above; context, the processor state; dispatcher, not used: on the
+//   stack (the normal C convention).
+// Out: eax is 1, "keep searching", if it returns at all.
+// Changes: eax, ecx, edx and the flags; when it does not return, the stack pointer, the frame
+//   pointer and the place of execution.
+// Uses: x86.
+// Replace with: nothing by hand. It is a part of C++ exceptions as this compiler builds them
+//   on Windows; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol,
+//   ?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z:
+//   the code of trnsctrl.obj in LIBCMT.LIB is the code here.
+// FUNCTION: STARFLEETOP 0x00736071
+enum _EXCEPTION_DISPOSITION TranslatorGuardHandler(EHExceptionRecord* except, TranslatorGuardRN* guard,
+	void* context, void* dispatcher)
+{
+	// Text is copied forward from here on (the usual state of the processor).
+	__asm cld
+	if (((unsigned long*)except)[1] & 0x66)
+	{
+		guard->didUnwind = 1;
+		return ExceptionContinueSearch;
+	}
+	fn_0073b765(except, guard->registration, context, 0, guard->funcInfo, guard->catchDepth,
+		guard->marker, 1);
+	if (!guard->didUnwind)
+		_UnwindNestedFrames((EHRegistrationNode*)guard, except);
+	__asm
+	{
+		// Take the stack and the frame the record saved, and go on at the place it names.
+		mov ebx, guard
+		mov esp, [ebx + 0x1c]
+		mov ebp, [ebx + 0x20]
+		jmp dword ptr [ebx + 0x18]
+	}
+	return ExceptionContinueSearch;
+}
 
 // HYPOTHESIS: 0x0073b800 asks for a range of handlers at a nesting depth.
 // The table entries are five integers wide. Only offsets 4 and 8 are compared.
@@ -56,6 +102,79 @@ const int* fn_007360e6(const int* info, int depth, int state, unsigned int* firs
 	if ((unsigned int)limit > (unsigned int)info[3] || (unsigned int)i > (unsigned int)limit)
 		fn_0073c18b();
 	return map + 5 * i;
+}
+
+extern "C" unsigned long _NLG_Destination[];	// 0x0088e910
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Notes in a fixed record, for a debugger, that the program is about to jump out of a
+//   function (an exception handler or a longjmp) and where to.
+// In: eax = the address the jump goes to; ebp = the frame of the caller; a number at 8 bytes
+//   above ebp (HYPOTHESIS: the kind of jump). The argument itself is not read; the function
+//   takes it off the stack itself, unlike a normal C function.
+// Out: nothing.
+// Changes: nothing.
+// Uses: x86.
+// Replace with: nothing. Only a debugger reads the record. The library's own exception code
+//   calls it.
+// Evidence: the compiler library's own symbol, __NLG_Notify: the code of exsup.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073623a
+void __cdecl _NLG_Notify(unsigned long number)
+{
+	__asm
+	{
+		push ebx
+		push ecx
+		// ebx = the record a debugger reads.
+		mov ebx, offset _NLG_Destination
+		// Store that number, the place the jump goes to, and the frame it goes to.
+		mov ecx, dword ptr [ebp + 8]
+		mov dword ptr [ebx + 8], ecx
+		mov dword ptr [ebx + 4], eax
+		mov dword ptr [ebx + 0xc], ebp
+		pop ecx
+		pop ebx
+		ret 4
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Starts a function that has C++ objects to destroy if an exception passes through:
+//   sets up its frame and puts its record on the thread's chain of exception handlers.
+// In: eax = the exception handler of the calling function.
+// Out: ebp is the caller's frame pointer; its exception record is on the stack and first in
+//   the chain at fs:[0].
+// Changes: eax, ebp and the stack pointer, which it leaves 16 bytes lower on purpose.
+// Uses: x86.
+// Replace with: nothing by hand. The compiler puts the call at the start of such functions by
+//   itself (4,430 calls in the game); a port's compiler does the same work in its own way.
+// Evidence: the compiler library's own symbol, __EH_prolog: the code of ehprolog.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00736254
+void __cdecl _EH_prolog()
+{
+	__asm
+	{
+		// Build the exception record on the stack: state -1 (no object to destroy yet), the
+		// handler, and the link to the record before it.
+		push -1
+		push eax
+		mov eax, dword ptr fs:[0]
+		push eax
+		// Keep the return address, then make the new record the first of the chain.
+		mov eax, dword ptr [esp + 0xc]
+		mov dword ptr fs:[0], esp
+		// Put the caller's old frame pointer where the return address was, and set the new
+		// one.
+		mov dword ptr [esp + 0xc], ebp
+		lea ebp, [esp + 0xc]
+		// Return to the caller, with the record left on the stack.
+		push eax
+		ret
+	}
 }
 
 
@@ -144,6 +263,52 @@ void __stdcall __ehvec_ctor(void *ptr, unsigned int size, int count, void (__thi
 	{
 		if (!success)
 			fn_007362f3(ptr, size, i, *(void (tElement_007362f3::**)())&destructor);
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Makes room on the stack for a function with more than 4,096 bytes of local variables,
+//   and touches every page of it in order, because Windows grows a stack one page at a time.
+// In: eax = the number of bytes.
+// Out: the stack pointer is lower by that number.
+// Changes: eax, the flags and the stack pointer.
+// Uses: x86.
+// Replace with: nothing by hand. The compiler calls it at the start of such functions by
+//   itself (45 calls in the game); a port's compiler does what its system needs.
+// Evidence: the compiler library's own symbol, __chkstk: the code of chkstk.obj in LIBCMT.LIB
+//   is the code here.
+// Note: the library gives the same code a second name, _alloca_probe.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007363f0
+void __cdecl _chkstk()
+{
+	__asm
+	{
+		push ecx
+		// ecx = the stack pointer as the caller had it.
+		cmp eax, 0x1000
+		lea ecx, [esp + 8]
+		jb last
+	probe:
+		// One page (4,096 bytes) lower at a time: touch it, so that Windows adds it to the
+		// stack.
+		sub ecx, 0x1000
+		sub eax, 0x1000
+		test dword ptr [ecx], eax
+		cmp eax, 0x1000
+		jae probe
+	last:
+		// The rest, less than a page.
+		sub ecx, eax
+		// Move the stack pointer there, restore ecx, and return to the caller by the address
+		// kept above.
+		mov eax, esp
+		test dword ptr [ecx], eax
+		mov esp, ecx
+		mov ecx, dword ptr [eax]
+		mov eax, dword ptr [eax + 4]
+		push eax
+		ret
 	}
 }
 #pragma warning( default : 4234 )

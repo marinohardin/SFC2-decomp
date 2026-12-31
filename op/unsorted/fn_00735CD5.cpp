@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <excpt.h>
+
 void fn_00735d07();
 int fn_0073b1f6();
 void fn_0073b1a6();
@@ -10,13 +12,26 @@ extern int g_00c7fea8;
 typedef int (__cdecl *tExitFunc_00735dbd)(void);
 tExitFunc_00735dbd fn_00735d3f(tExitFunc_00735dbd func);
 
-// HYPOTHESIS: the C library's floating point initialisation.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Prepares the floating-point part of the C library when the program starts: sets up
+//   number conversions, tests for a Pentium that divides wrongly, sets the usual settings,
+//   and clears any errors the floating-point unit has noted. Only that last step is assembly.
+// In: nothing.
+// Out: nothing.
+// Changes: g_00c7fea8 (1 on a faulty Pentium), the floating-point settings and errors, and
+//   what any C function may.
+// Uses: x86, x87
+// Replace with: nothing. The C library of a port's compiler prepares its own floating-point
+//   part; the game does not call this itself.
+// Evidence: the compiler library's own symbol, __fpmath: the code of fpinit.obj in LIBCMT.LIB
+//   is the code here.
 // FUNCTION: STARFLEETOP 0x00735cf0
-void fn_00735cf0()
+extern "C" void _fpmath()
 {
 	fn_00735d07();
 	g_00c7fea8 = fn_0073b1f6();
 	fn_0073b1a6();
+	// Forget the errors the floating-point unit has noted so far.
 	__asm fnclex
 }
 
@@ -58,13 +73,33 @@ extern "C" int __cdecl atexit(void (__cdecl *func)(void))
 	return fn_00735d3f((tExitFunc_00735dbd)func) == 0 ? -1 : 0;
 }
 
+// The library's own types for C++ exceptions. HYPOTHESIS: only their names are known, from the
+// library's symbols.
+struct EHRegistrationNode;		// a function's record on the chain of exception handlers
+struct EHExceptionRecord;		// the exception
+struct _s_FuncInfo;				// what the compiler wrote down about a function
+
 // MATCH-ONLY: the original has no epilogue after the final jump, and VC6 SP4 writes one for a
-// function that is not naked, so the prologue is written out. [ebp+8] is the target, [ebp+0xc]
-// the registration record and [ebp-4] the frame pointer to restore. __declspec stands above the
+// function that is not naked, so the prologue is written out. __declspec stands above the
 // annotation because the manifest tool cannot read it on the definition's line.
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Leaves the exception code for good and goes on in the function that caught the
+//   exception, right after its catch block.
+// In: target, the address to go on at, and registration, the record of the function that
+//   caught the exception, on the stack.
+// Out: never returns.
+// Changes: the stack pointer and the frame pointer (set to those of that function), eax, ebx,
+//   and the thread's chain of exception handlers, which loses its first record.
+// Uses: x86
+// Replace with: nothing by hand. It is a part of C++ exceptions as this compiler builds them
+//   on Windows; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol,
+//   ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z: the code of trnsctrl.obj in
+//   LIBCMT.LIB is the code here.
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00735e7b
-void __stdcall fn_00735e7b(void *target, void *registration)
+void __stdcall _JumpToContinuation(void *target, EHRegistrationNode *registration)
 {
 	__asm
 	{
@@ -74,12 +109,15 @@ void __stdcall fn_00735e7b(void *target, void *registration)
 		push ebx
 		push esi
 		push edi
+		// The frame of the function that caught it begins 12 bytes above its record.
 		mov eax, [ebp + 0xc]
 		add eax, 0xc
 		mov [ebp - 4], eax
+		// Take the first record off the chain of handlers.
 		mov ebx, fs:[0]
 		mov eax, [ebx]
 		mov fs:[0], eax
+		// Take the stack pointer that function kept just below its record, and jump.
 		mov eax, [ebp + 8]
 		mov ebx, [ebp + 0xc]
 		mov esp, [ebx - 4]
@@ -88,14 +126,30 @@ void __stdcall fn_00735e7b(void *target, void *registration)
 	}
 }
 
-// MATCH-ONLY: the two calls of a member function through eax, written in assembly: each takes
-// its return address and the object off the stack and jumps to the function.
+// The next two are the same seven bytes: the member function finds its own arguments where the
+// caller put them, so the number of arguments makes no difference to the code. The library has a
+// third, _CallMemberFunction1; its caller (0x0073beb1) uses the first copy here.
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Calls a member function of an object through its address, with no
+//   arguments (a destructor) or with one (a copy constructor).
+// In: object, function on the stack.
+// Out: what the member function gives back.
+// Changes: what the member function changes; the stack is left clean.
+// Uses: x86
+// Replace with: an ordinary call through a member function pointer, if a port writes its own
+//   exception code; otherwise nothing, as a port's compiler brings its own.
+// Evidence: the compiler library's own symbol, ?_CallMemberFunction0@@YGXPAX0@Z: the code of
+//   trnsctrl.obj in LIBCMT.LIB is the code here, and its caller there is the caller here
+//   (0x0073bf1a). The callers at 0x0073beb1 and 0x0073be97 settle the other two the same way.
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00735eaf
-void __stdcall fn_00735eaf(void *object, void *function)
+void __stdcall _CallMemberFunction0(void *object, void *function)
 {
 	__asm
 	{
+		// Put the return address where the function was; ecx = object, as a member function wants
+		// it; go to the function, which returns to the caller.
 		pop eax
 		pop ecx
 		xchg dword ptr [esp], eax
@@ -103,12 +157,24 @@ void __stdcall fn_00735eaf(void *object, void *function)
 	}
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Calls a member function of an object through its address, with two
+//   arguments: the copy constructor of a class with virtual bases.
+// In: object, function and the arguments of the member function, on the stack.
+// Out: what the member function gives back.
+// Changes: what the member function changes; the stack is left clean.
+// Uses: x86
+// Replace with: an ordinary call through a member function pointer, if a port writes its own
+//   exception code; otherwise nothing, as a port's compiler brings its own.
+// Evidence: the compiler library's own symbol, ?_CallMemberFunction2@@YGXPAX00H@Z: the code of
+//   trnsctrl.obj in LIBCMT.LIB is the code here.
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00735eb6
-void __stdcall fn_00735eb6(void *object, void *function)
+void __stdcall _CallMemberFunction2(void *object, void *function, void *argument, int flag)
 {
 	__asm
 	{
+		// As above.
 		pop eax
 		pop ecx
 		xchg dword ptr [esp], eax
@@ -118,13 +184,27 @@ void __stdcall fn_00735eb6(void *object, void *function)
 
 extern "C" void __stdcall RtlUnwind(void *frame, void *target, void *record, void *value);
 
-// HYPOTHESIS: unwind to the supplied frame, clear the unwinding flag and relink the saved record.
 // MATCH-ONLY: written out in assembly. The original reads like C++ compiled without global
 // optimisation: from C++ this unit's settings keep record in a register and save only the registers
-// used (62%). The unwind target is a label inside this frame.
+// used (62%).
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Lets Windows unwind the stack down to a given frame, so that every function above it
+//   destroys its objects, and then returns to its caller as if nothing had happened.
+// In: frame, the record of the function to unwind to, and record, the exception, on the
+//   stack.
+// Out: nothing; the "unwinding" mark is cleared in the exception.
+// Changes: eax, ecx, edx and the flags; the thread's chain of exception handlers ends as the
+//   functions above left it, with the present record put back first.
+// Uses: x86
+// Replace with: nothing by hand. It is a part of C++ exceptions as this compiler builds them
+//   on Windows; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol,
+//   ?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z: the code of
+//   trnsctrl.obj in LIBCMT.LIB is the code here.
 __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00735ebd
-void __stdcall fn_00735ebd(void *frame, void *record)
+void __stdcall _UnwindNestedFrames(EHRegistrationNode *frame, EHExceptionRecord *record)
 {
 	__asm
 	{
@@ -135,6 +215,7 @@ void __stdcall fn_00735ebd(void *frame, void *record)
 		push ebx
 		push esi
 		push edi
+		// Keep the first record of the chain of handlers; Windows takes it off.
 		mov eax, fs:[0]
 		mov [ebp - 8], eax
 		mov dword ptr [ebp - 4], offset resume
@@ -144,11 +225,13 @@ void __stdcall fn_00735ebd(void *frame, void *record)
 		push frame
 		call RtlUnwind
 	resume:
+		// Windows comes back here. Clear bit 2 of the flags of the exception ("unwinding").
 		mov eax, record
 		mov eax, [eax + 4]
 		and al, 0fdh
 		mov ecx, record
 		mov [ecx + 4], eax
+		// Put the kept record back, in front of the chain as it is now.
 		mov eax, fs:[0]
 		mov ebx, [ebp - 8]
 		mov [ebx], eax
@@ -167,22 +250,39 @@ int fn_0073b765(void *except, void *registration, void *context, void *dispatche
 
 extern "C" void *__stdcall _CallSettingFrame(void *handler, void *registration, unsigned long code);
 
-// HYPOTHESIS: the record fn_00735f42 puts on the exception chain around a catch block.
-struct tCatchGuard_00735f42
+// HYPOTHESIS: the record _CallCatchBlock2 puts on the exception chain around a catch block. The
+// name is from the library's symbols, the members are not.
+struct CatchGuardRN
 {
 	void *next;
 	void *handler;
-	void *funcInfo;
-	void *registration;
+	const _s_FuncInfo *funcInfo;
+	EHRegistrationNode *registration;
 	int catchDepth;
 };
 
-int fn_00735f96(void *except, tCatchGuard_00735f42 *guard, void *context, void *dispatcher);
+enum _EXCEPTION_DISPOSITION CatchGuardHandler(EHExceptionRecord *except, CatchGuardRN *guard, void *context, void *dispatcher);
 
 // MATCH-ONLY: the function table arrives in eax, so the prologue and epilogue are written out.
-__declspec(naked)
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: The exception handler of every function that has catch blocks or objects to destroy.
+//   Windows calls a few bytes of code of that function, which put the address of its table in
+//   eax and jump here; the work is done at 0x0073b765.
+// In: eax = the table of the function (which states it has, what to destroy, what it
+//   catches). On the stack, as Windows hands them to any handler: the exception, the record
+//   of the function, the processor state, and a place for Windows itself.
+// Out: eax is the answer for Windows: 1, keep searching. If the exception is caught here it
+//   does not return.
+// Changes: ecx, edx and the flags, as any C function may
+// Uses: x86
+// Replace with: nothing by hand. It is a part of C++ exceptions as this compiler builds them
+//   on Windows; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol, ___CxxFrameHandler: the code of trnsctrl.obj
+//   in LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
 // FUNCTION: STARFLEETOP 0x00735f0c
-int fn_00735f0c(void *except, void *registration, void *context, void *dispatcher)
+int __cdecl __CxxFrameHandler(void *except, void *registration, void *context, void *dispatcher)
 {
 	void *funcInfo;
 
@@ -194,6 +294,7 @@ int fn_00735f0c(void *except, void *registration, void *context, void *dispatche
 		push ebx
 		push esi
 		push edi
+		// Text is copied forward from here on. Keep the table, which no C argument carries.
 		cld
 		mov funcInfo, eax
 	}
@@ -213,14 +314,29 @@ int fn_00735f0c(void *except, void *registration, void *context, void *dispatche
 	}
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Runs a catch block, with a record of its own on the chain of exception handlers
+//   meanwhile, so that an exception thrown inside the block is noticed.
+// In: registration, the record of the function that catches; funcInfo, its table; handler,
+//   the address of the catch block; catchDepth, how deep blocks are nested; code, a number
+//   passed on.
+// Out: eax is the address at which the program goes on after the block.
+// Changes: ecx, edx and the flags, as any C function may
+// Uses: x86
+// Replace with: nothing by hand. It is a part of C++ exceptions as this compiler builds them
+//   on Windows; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol,
+//   ?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z: the code of
+//   trnsctrl.obj in LIBCMT.LIB is the code here.
 // FUNCTION: STARFLEETOP 0x00735f42
-void *fn_00735f42(void *registration, void *funcInfo, void *handler, int catchDepth, unsigned long code)
+void *_CallCatchBlock2(EHRegistrationNode *registration, const _s_FuncInfo *funcInfo, void *handler, int catchDepth, unsigned long code)
 {
-	tCatchGuard_00735f42 guard = { 0, (void *)fn_00735f96, funcInfo, registration, catchDepth + 1 };
+	CatchGuardRN guard = { 0, (void *)CatchGuardHandler, funcInfo, registration, catchDepth + 1 };
 	void *continuation;
 
 	__asm
 	{
+		// Put the record first on the chain of handlers.
 		mov eax, fs:[0]
 		mov guard.next, eax
 		lea eax, guard
@@ -229,16 +345,32 @@ void *fn_00735f42(void *registration, void *funcInfo, void *handler, int catchDe
 	continuation = _CallSettingFrame(handler, registration, code);
 	__asm
 	{
+		// And take it off again.
 		mov eax, guard.next
 		mov fs:[0], eax
 	}
 	return continuation;
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Receives an exception that happens while a catch block runs, and looks for a handler
+//   in the function the block belongs to, one level deeper.
+// In: except, the exception; guard, the record above; context, the processor state;
+//   dispatcher, not used: on the stack (the normal C convention).
+// Out: eax is the answer for Windows: 1, keep searching. If the exception is caught it does
+//   not return.
+// Changes: ecx, edx and the flags, as any C function may
+// Uses: x86
+// Replace with: nothing by hand. It is a part of C++ exceptions as this compiler builds them
+//   on Windows; a port's compiler brings its own.
+// Evidence: the compiler library's own symbol,
+//   ?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z:
+//   the code of trnsctrl.obj in LIBCMT.LIB is the code here.
 // FUNCTION: STARFLEETOP 0x00735f96
-int fn_00735f96(void *except, tCatchGuard_00735f42 *guard, void *context, void *dispatcher)
+enum _EXCEPTION_DISPOSITION CatchGuardHandler(EHExceptionRecord *except, CatchGuardRN *guard, void *context, void *dispatcher)
 {
+	// Text is copied forward from here on (the usual state of the processor).
 	__asm cld
-	return fn_0073b765(except, guard->registration, context, 0, guard->funcInfo, guard->catchDepth,
-		guard, 0);
+	return (enum _EXCEPTION_DISPOSITION)fn_0073b765(except, guard->registration, context, 0, (void *)guard->funcInfo,
+		guard->catchDepth, guard, 0);
 }

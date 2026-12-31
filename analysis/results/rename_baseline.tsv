@@ -740,3 +740,13 @@ address	base symbol	new symbol
 0x00617960	?fn_00617960@fn_00617cd0_owner@@QAEJJ@Z	?fn_00617960@fn_0060f950_Object@@QAEJJ@Z
 # The compiler's deleting destructor: 0x007224c0 is slot 0 of vftable 0x007bb8c4, which the executable's type information names tDelayedResult<std::string>; it calls 0x007224e0, which stores that vftable and ends in ~tRefCount (0x00702d80), so the destructor is virtual.
 0x007224c0	?scalar_deleting_destructor@?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@QAEPAV1@E@Z	??_G?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEPAXI@Z
+# The compiler library's exception code took the names of the library's own symbols
+# (LIBCMT.LIB, trnsctrl.obj and fpinit.obj, the same bytes).
+0x00735cf0	?fn_00735cf0@@YAXXZ	__fpmath
+0x00735e7b	?fn_00735e7b@@YGXPAX0@Z	?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z
+0x00735eaf	?fn_00735eaf@@YGXPAX0@Z	?_CallMemberFunction0@@YGXPAX0@Z
+0x00735eb6	?fn_00735eb6@@YGXPAX0@Z	?_CallMemberFunction2@@YGXPAX00H@Z
+0x00735ebd	?fn_00735ebd@@YGXPAX0@Z	?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z
+0x00735f0c	?fn_00735f0c@@YAHPAX000@Z	___CxxFrameHandler
+0x00735f42	?fn_00735f42@@YAPAXPAX00HK@Z	?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
+0x00735f96	?fn_00735f96@@YAHPAXPAUtCatchGuard_00735f42@@00@Z	?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z
