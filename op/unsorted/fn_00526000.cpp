@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tRealitiveFlightPath.h"
 #include "unsorted/fn_00527b07_Holder.h"
@@ -5,11 +7,26 @@
 // HYPOTHESIS: the shared cleanup registered at exit, as at 0x005fbc4c.
 void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x005260ba
+void fn_005260ba()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x005260cb
+tMatrix g_0096ebd0;
+
 // FUNCTION: STARFLEETOP 0x00526101
 void fn_00526101()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00526116
+tMatrix g_0096ec18;
 
 // FUNCTION: STARFLEETOP 0x00526128
 fn_00526128_Type* fn_00526128_Type::fn_00526128()

@@ -2,8 +2,21 @@
 // Functions: 0x005248bf to 0x00524c17, 8 in op/UNITS.tsv
 
 #include "unsorted/fn_005248f5_Range.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x0052489c
+void fn_0052489c()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x005248ad
+tMatrix g_0096eaf8;
 
 
 
