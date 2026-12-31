@@ -323,6 +323,26 @@ void WONAPI::AsyncOpWithTracker::fn_006e1580()
 	reinterpret_cast<fn_006e1280_owner*>(&field_3c)->fn_006e1280();
 }
 
+// The exe's type information names the class and its base.
+// HYPOTHESIS: the members' names. The constructor (0x006e15b0) is claimed nowhere; the units that
+// make one see the class as tObject_006e15b0.
+namespace WONAPI { class ByteBuffer : public WONAPI::RefCount
+{
+public:
+	virtual ~ByteBuffer();
+
+	long mRefCount;
+	char* mData;
+	unsigned long mLength;
+}; }
+
+// FUNCTION: STARFLEETOP 0x006e1590
+// FUNCTION: STARFLEETOP 0x006e1640
+WONAPI::ByteBuffer::~ByteBuffer()
+{
+	delete[] mData;
+}
+
 // HYPOTHESIS: the constructor writes three 16-bit values; the class's two dwords hold them.
 // FUNCTION: STARFLEETOP 0x006e1660
 fn_006e1660_object::fn_006e1660_object(unsigned short param_1, unsigned short param_2)
@@ -516,6 +536,36 @@ HKEY __stdcall fn_006e1d20(int root)
 		return HKEY_DYN_DATA;
 	}
 	return 0;
+}
+
+#include "unsorted/WONAPI__RegKey.h"
+
+// MATCH-ONLY: the library's destructor, which 0x006e1e30 expands; the switch above only declares it,
+// for the functions that call it.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+{
+	_Tidy( true );
+}
+
+// MATCH-ONLY: the open by the name it is claimed with.
+// FUNCTION: STARFLEETOP 0x006e1db0
+WONAPI::RegKey::RegKey( int root, const std::string& path, bool create, bool keep ) :
+	m08( false ),
+	m1c( 0 ),
+	m20( 0 ),
+	m24( 0 ),
+	m28( 0 )
+{
+	reinterpret_cast<fn_006e1db0_object*>(this)->fn_006e1f60(root, path, create, keep);
+}
+
+// FUNCTION: STARFLEETOP 0x006e1d90
+// FUNCTION: STARFLEETOP 0x006e1e30
+WONAPI::RegKey::~RegKey()
+{
+	if (m08)
+		::RegCloseKey(m04);
+	delete[] m1c;
 }
 
 // FUNCTION: STARFLEETOP 0x006e1e90

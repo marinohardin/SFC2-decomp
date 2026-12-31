@@ -43,6 +43,9 @@ void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 // HYPOTHESIS: the last parameter's type; its callers here pass 1.
 void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool sign );
 
+// The compiler's implicit destructor, which the throws below name.
+// FUNCTION: STARFLEETOP 0x006e1800 ??1ArithmeticException@WONAPI@@UAE@XZ
+
 // Sets the number to zero.
 // FUNCTION: STARFLEETOP 0x006eb040
 void fn_006eb040( fn_006eaa00_object* number )

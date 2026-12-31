@@ -141,6 +141,17 @@ bool fn_006e1db0_object::fn_006e22f0(const std::string &name, long data, long si
     return true;
 }
 
+#include "unsorted/WONAPI__RegKey.h"
+
+// Deletes the named value; false when the key is closed or the name is empty.
+// FUNCTION: STARFLEETOP 0x006e2330
+bool WONAPI::RegKey::fn_006e2330( const std::string& name )
+{
+	if ( name.length() > 0 && m08 )
+		return ::RegDeleteValueA( m04, name.c_str() ) == ERROR_SUCCESS;
+	return false;
+}
+
 // HYPOTHESIS: only registers differ. In the destructor of result, expanded at the end, the original
 // holds the buffer in eax and its count in cl; this holds them in ecx and al.
 // FUNCTION: STARFLEETOP 0x006e23c0
