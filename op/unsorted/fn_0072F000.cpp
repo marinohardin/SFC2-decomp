@@ -36,6 +36,41 @@ unsigned long __stdcall fn_0072f1c0(char *pool);
 
 unsigned long __stdcall fn_007313f0(char *pool);
 
+#include <malloc.h>
+
+int __stdcall fn_00732150(char *expected, char *block);
+int __stdcall fn_00731450(char *pool, char **state);
+
+// HYPOTHESIS: the state of the heap walk below. [0] is the current entry, [3] is not 0 when
+// it is in use and [4] is its size.
+extern char *g_00c7fe00[9];
+
+// HYPOTHESIS: the argument and the results are those of the C library's _heapwalk.
+// FUNCTION: STARFLEETOP 0x0072f030
+int fn_0072f030(_HEAPINFO *info)
+{
+	if (!g_00c7fe34)
+		return _HEAPEMPTY;
+	if (info && (!info->_pentry || fn_00732150(g_00c7fe34, (char *)info->_pentry)))
+	{
+		if (!info->_pentry)
+			g_00c7fe00[0] = 0;
+		switch (fn_00731450(g_00c7fe34, g_00c7fe00))
+		{
+		case 0:
+			return _HEAPEND;
+		case 1:
+			info->_pentry = (int *)g_00c7fe00[0];
+			info->_size = (size_t)g_00c7fe00[4];
+			info->_useflag = g_00c7fe00[3] != 0;
+			return _HEAPOK;
+		default:
+			return _HEAPBADNODE;
+		}
+	}
+	return _HEAPBADPTR;
+}
+
 // FUNCTION: STARFLEETOP 0x0072f0c0
 unsigned long fn_0072f0c0(unsigned long *first, unsigned long *second)
 {
