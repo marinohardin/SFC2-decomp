@@ -4,6 +4,9 @@
 
 #include "unsorted/fn_00404230_open.h"
 #include "unsorted/fn_004041b2_Obj.h"
+#include "unsorted/fn_00404014_Counters.h"
+
+template<> char* std::streambuf::_Pninc();	// MATCH-ONLY: defined in unsorted/fn_00404000.cpp (0x00404034)
 
 // Declared ahead of the first use of stringbuf's vtable; defined below in address order.
 template<> inline std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::~basic_stringbuf();
@@ -134,9 +137,15 @@ void fn_emit_00403131()
 
 int fn_00736b21(FILE* file, __int64* position);
 int fn_00736c14(FILE* file, char* buffer, int mode, unsigned int size);
+int fn_00736a1e(int ch, FILE* stream);
+int fn_00736a59(int ch, FILE* stream);
+bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count);
 
 // Declared ahead of the first use of filebuf's vtable; defined below in address order.
+template<> inline int std::filebuf::overflow(int _C);
+template<> inline int std::filebuf::pbackfail(int _C);
 template<> inline int std::filebuf::underflow();
+template<> inline int std::filebuf::uflow();
 template<> inline std::filebuf::pos_type std::filebuf::seekoff(std::filebuf::off_type _O,
     std::ios_base::seekdir _Way, std::ios_base::openmode);
 template<> inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N);
@@ -168,6 +177,80 @@ std::filebuf::~filebuf()
     delete _Str;
 }
 
+// The library's filebuf members, each written as the library header writes it, with the character
+// functions of the runtime called by the names they are claimed under.
+// FUNCTION: STARFLEETOP 0x0040350a
+template<>
+inline int std::filebuf::overflow(int _C)
+{
+    if (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C))
+        return (std::char_traits<char>::not_eof(_C));
+    else if (pptr() != 0 && pptr() < epptr())
+    {
+        *_Pninc() = std::char_traits<char>::to_char_type(_C);
+        return (_C);
+    }
+    else if (_File == 0)
+        return (std::char_traits<char>::eof());
+    else if (_Pcvt == 0)
+        return (fn_00736a1e(std::char_traits<char>::to_char_type(_C), _File) != EOF
+            ? _C : std::char_traits<char>::eof());
+    else
+    {
+        const int _NC = 8;
+        const char _X = std::char_traits<char>::to_char_type(_C);
+        const char* _S;
+        char* _D;
+        _Str->erase();
+        for (size_t _I = _NC; ; _I += _NC)
+        {
+            _Str->append(_NC, '\0');
+            switch (_Pcvt->out(_State, &_X, &_X + 1, _S, _Str->begin(), _Str->end(), _D))
+            {
+            case std::codecvt_base::partial:
+                if (_S == &_X)
+                    return (std::char_traits<char>::eof());
+            case std::codecvt_base::ok:	// can fall through
+            {
+                size_t _N = _D - _Str->begin();
+                return (fwrite(_Str->begin(), _N, 1, _File) == _N ? _C : std::char_traits<char>::eof());
+            }
+            case std::codecvt_base::noconv:
+                return (fn_00736a1e(_X, _File) != EOF ? _C : std::char_traits<char>::eof());
+            default:
+                return (std::char_traits<char>::eof());
+            }
+        }
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00403640
+template<>
+inline int std::filebuf::pbackfail(int _C)
+{
+    if (gptr() != 0 && eback() < gptr()
+        && (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C)
+            || std::char_traits<char>::eq_int_type(std::char_traits<char>::to_int_type(gptr()[-1]), _C)))
+    {
+        ((fn_00404014_Counters*)this)->fn_00404014();
+        return (std::char_traits<char>::not_eof(_C));
+    }
+    else if (_File == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C))
+        return (std::char_traits<char>::eof());
+    else if (_Pcvt == 0)
+        return (fn_00736a59((unsigned char)std::char_traits<char>::to_char_type(_C), _File) != EOF
+            ? _C : std::char_traits<char>::eof());
+    else if (0 < _Str->size()
+        && fn_0040608b((const unsigned char*)_Str->begin(), _File, _Str->size()))
+    {
+        _Str->erase();
+        _State = _State0;
+        return (_C);
+    }
+    else
+        return (std::char_traits<char>::eof());
+}
+
 // FUNCTION: STARFLEETOP 0x004036ed
 template<>
 inline int std::filebuf::underflow()
@@ -176,6 +259,45 @@ inline int std::filebuf::underflow()
         return (std::char_traits<char>::to_int_type(*gptr()));
     else
         return (pbackfail(uflow()));
+}
+
+// FUNCTION: STARFLEETOP 0x0040371a
+template<>
+inline int std::filebuf::uflow()
+{
+    if (gptr() != 0 && gptr() < egptr())
+        return (std::char_traits<char>::to_int_type(*_Gninc()));
+    else if (_File == 0)
+        return (std::char_traits<char>::eof());
+    else if (_Pcvt == 0)
+    {
+        char _C;
+        return (_Fgetc(_C, _File) ? std::char_traits<char>::to_int_type(_C) : std::char_traits<char>::eof());
+    }
+    else
+        for (_State0 = _State, _Str->erase(); ; )
+        {
+            char _X, *_D;
+            const char* _S;
+            int _C = fgetc(_File);
+            if (_C == EOF)
+                return (std::char_traits<char>::eof());	// partial char?
+            _Str->append(1, (char)_C);
+            _State = _State0;
+            switch (_Pcvt->in(_State, _Str->begin(), _Str->end(), _S, &_X, &_X + 1, _D))
+            {
+            case std::codecvt_base::partial:
+                break;
+            case std::codecvt_base::noconv:
+                if (_Str->size() < sizeof(char))
+                    break;
+                memcpy(&_X, _Str->begin(), sizeof(char));
+            case std::codecvt_base::ok:	// can fall through
+                return (std::char_traits<char>::to_int_type(_X));
+            default:
+                return (std::char_traits<char>::eof());
+            }
+        }
 }
 
 // FUNCTION: STARFLEETOP 0x0040382f
