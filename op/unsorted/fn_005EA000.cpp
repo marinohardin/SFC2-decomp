@@ -352,6 +352,16 @@ tTree_005ea4a1::iterator tTree_005ea4a1::fn_005ea4a1(tNode *x, tNode *y, const t
 	return iterator(z);
 }
 
+#include <stdexcept>
+#include "unsorted/tMetaClientMapPanel.h"
+
+// The deque's report of a length over its limit, as 0x0045e12d.
+// FUNCTION: STARFLEETOP 0x005ea5e5
+void tMetaClientMapSub::fn_005ea5e5()
+{
+	throw std::length_error( "deque<T> too long" );
+}
+
 // HYPOTHESIS: a 0x10-byte member whose copy constructor (0x005e9013) is out of line; its type
 // is not identified.
 class fn_005e9013_member {

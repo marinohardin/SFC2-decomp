@@ -308,6 +308,8 @@ void tMetaClientShipPanel::fn_005f3afb( const tAuctionItem* item, int result )
 	}
 }
 
+template<> void std::vector<nDatabase::tID>::_Xran() const;
+
 // HYPOTHESIS: the library's at() of a vector of 16-byte elements, taken to be the panel's
 // vector of database IDs.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -360,6 +362,13 @@ void fn_005f3c4f_tree::fn_005f3c4f()
 // HYPOTHESIS: the library's erase of a key: the equal range, its length, then the range erase.
 // MATCH-ONLY: the casts name the tree's lower bound and range erase by the classes they are
 // claimed with.
+// The library's report of that at()'s subscript out of range.
+// FUNCTION: STARFLEETOP 0x005f3c87
+template<> void std::vector<nDatabase::tID>::_Xran() const
+{
+	throw std::out_of_range( "invalid vector<T> subscript" );
+}
+
 // FUNCTION: STARFLEETOP 0x005f3ce1
 unsigned int fn_00557334_map::fn_005f3ce1( const nDatabase::tID& key )
 {

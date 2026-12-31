@@ -7,7 +7,7 @@
 
 // The destructor and the range erase of the member map's tree, as their claims write them.
 #include "unsorted/fn_0055dca2_tree.h"
-
+// FUNCTION: STARFLEETOP 0x005f6ea0
 // FUNCTION: STARFLEETOP 0x005f6ebc
 nAsyncChatPanelProcedures::tInitialize::~tInitialize()
 {
