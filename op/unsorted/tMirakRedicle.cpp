@@ -68,6 +68,8 @@ void fn_0049d76d()
 // Tried: both orders in the source, twelve separate points, the signs as floats or declared before the
 // points, x and y in locals for the vertices or for the turned points. More expressions before a
 // product make the change of order come earlier; the first five products then change too.
+// Three arrays of four points move the change two products earlier (99.67%); an inline function around
+// &points[n] or the sum written product first changes nothing; SIZE as an inline function loses the fchs.
 // FUNCTION: STARFLEETOP 0x0049d798
 void tMirakRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 {
