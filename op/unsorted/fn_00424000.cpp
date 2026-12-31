@@ -18,6 +18,8 @@ void fn_00424b44()
 
 // HYPOTHESIS: the global name manager; its own name is not known. The atexit pieces of the same
 // definition (0x00424ce4, 0x00424cf0) lie in unsorted/tEntityNameManager.cpp's range.
+// FUNCTION: STARFLEETOP 0x00424cf0
+// FUNCTION: STARFLEETOP 0x00424ce4
 // FUNCTION: STARFLEETOP 0x00424b5a
 tEntityNameManager g_008f5118;
 
