@@ -3,6 +3,18 @@
 #include "unsorted/tMissionCompleteResults.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include <stdlib.h>
+
+// The destructor wrapper registered below, claimed in tListBox_News.cpp.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0053cc79
+void fn_0053cc79()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x0053cc85
 tMissionCompleteResults::tMissionCompleteResults()
