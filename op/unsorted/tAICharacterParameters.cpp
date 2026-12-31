@@ -8,6 +8,12 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005988eb _$E19
+fn_004bd431_Object g_005988eb_object;
+
 // FUNCTION: STARFLEETOP 0x005988f7
 tAICharacterParameters::tAICharacterParameters()
 	: tStreamable( false ), field_0xc( 0 ), field_0x10( 0, 0 ), field_0x24( -1 ), field_0x28( 0 ), field_0x50( 0 ), field_0x54( 0 ), field_0x58( false ), field_0x59( false )
