@@ -30,7 +30,7 @@ tMatrix g_00967b30;
 
 // HYPOTHESIS: half of an angle given in degrees, in radians; its name is not known.
 // FUNCTION: STARFLEETOP 0x00508890
-double g_00967b28 = g_007aad48 * g_007aad40 * gObject_007a13a8 * gObject_007977c8;
+double g_00967b28 = g_007aad48 * gObject_007977c8 * gObject_007a13a8 * g_007aad40;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no parenthesis.

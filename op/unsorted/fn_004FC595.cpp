@@ -28,7 +28,7 @@ tMatrix g_009461e0;
 
 // HYPOTHESIS: the name of this global is not known.
 // FUNCTION: STARFLEETOP 0x004fc56e
-float g_009461dc = g_007aa638 * g_0079686c;
+float g_009461dc = g_0079686c * g_007aa638;
 
 // HYPOTHESIS: the type; tFx_IonStorm scales a point's time left with it.
 // FUNCTION: STARFLEETOP 0x004fc586

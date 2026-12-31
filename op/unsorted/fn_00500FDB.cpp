@@ -25,7 +25,7 @@ tMatrix gMatrix_00966af0;
 
 // HYPOTHESIS: the part of a point's life in which tFx_Plasma brightens it.
 // FUNCTION: STARFLEETOP 0x00500fc3
-float g_00966ae8 = g_007aa930 * g_007959c8;
+float g_00966ae8 = g_007959c8 * g_007aa930;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.

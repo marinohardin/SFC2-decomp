@@ -39,7 +39,7 @@ extern float g_0079e29c;
 extern float g_007962f8;
 
 // FUNCTION: STARFLEETOP 0x0051b68f
-float g_0096e6e8 = g_0079e29c * g_007962f8;
+float g_0096e6e8 = g_007962f8 * g_0079e29c;
 
 // FUNCTION: STARFLEETOP 0x0051b6a2
 tAITractorOfficer::tAITractorOfficer(int aShipID)
