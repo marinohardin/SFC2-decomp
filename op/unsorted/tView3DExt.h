@@ -181,12 +181,12 @@ public:
 	virtual int vfunction96();    // slot 95, not this class's (0x0069f470)
 	// slot 96, 0x006abfc0 (name and signature from the SDK's symbol)
 	virtual unsigned char mDrawPolygonListSelectTexture( eTextureSelect select, int count, tPolyFaceEx **faces, unsigned char useFaceNormals );
-	virtual bool vfunction98(int, int, int, unsigned char) = 0;    // slot 97, pure here (+0x184); both implementations return a bool
-#ifdef tView3DExt_primitive_slots	// MATCH-ONLY: seen by the unit that defines it (unsorted/fn_006AC000.cpp)
-	// HYPOTHESIS: the return types are tSWView3D's; mFlushPrimitiveVtxs (0x006ac900) ignores them
-	virtual bool vfunction99( int ) = 0;    // slot 98 (+0x188), draws the line of the first two indices
-	virtual bool vfunction100( int, int ) = 0;    // slot 99 (+0x18c), draws the cached points
-#endif
+protected:
+	// Names and signatures from the SDK's symbols for the two classes that implement them; pure here.
+	virtual unsigned char mDrawPolygon( int count, int texture, int texture2, unsigned char reversed ) = 0;    // slot 97 (+0x184)
+	virtual unsigned char mDrawLine( int texture ) = 0;    // slot 98 (+0x188), draws the line of the first two indices
+	virtual unsigned char mDrawPoints( int texture, int count ) = 0;    // slot 99 (+0x18c), draws the cached points
+public:
 #ifdef TVIEW3DEXT_LUMINANCE	// MATCH-ONLY: seen by the unit that defines it (unsorted/tBltPart.cpp)
 	virtual unsigned char mEnableLuminanceTexturing( unsigned char enable );    // HYPOTHESIS: slot not known
 #endif
@@ -200,7 +200,7 @@ protected:
 	void	mInitExt();    // 0x006a9540, resets the view's state
 	float	mGetPolyNormalZ();    // 0x006abeb0, the screen-space cross product of the first three indexed vertices
 	unsigned char	mFlushPrimitiveVtxs( unsigned char );    // 0x006ac900 (mEndPrimitive calls it with 1)
-	void	mFlushPolygon( unsigned long, int, int );    // 0x006ac830, counts a primitive by type and draws it through vfunction98
+	void	mFlushPolygon( unsigned long, int, int );    // 0x006ac830, counts a primitive by type and draws it through mDrawPolygon
 	// The clippers (signatures from the SDK's symbols). `flags`: bit 0 interpolates the texture
 	// coordinates, bit 1 the colour. `bit` is the plane's outcode, `axis` the coordinate (0 x,
 	// 1 y, 2 z), `plane` its limit as a multiple of w.

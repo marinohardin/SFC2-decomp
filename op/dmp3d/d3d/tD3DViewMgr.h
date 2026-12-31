@@ -107,10 +107,12 @@ public:
 	virtual tGLSurfMgr *mGetSurfMgr();    // 0x0069f250
 	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);    // 0x006a8900
 
-	// tView3DExt declares the slots up to +0x184, the last one pure.
-	virtual bool vfunction98(int, int, int, unsigned char);    // +0x184
-	virtual void vfunction99();    // +0x188
-	virtual void vfunction100();    // +0x18c
+protected:
+	// Names and signatures from the SDK's symbols.
+	virtual unsigned char mDrawPolygon( int count, int texture, int texture2, unsigned char reversed );    // +0x184 0x006ab410
+	virtual unsigned char mDrawLine( int texture );    // +0x188 0x006ab830
+	virtual unsigned char mDrawPoints( int texture, int count );    // +0x18c 0x006aba70
+public:
 	virtual void vfunction101();    // +0x190, called at the end of mInitD3D
 
 	// HYPOTHESIS: the slots of these five are not known (tView3D declares them, if at all, with
@@ -143,16 +145,6 @@ public:
 	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
 
 protected:
-#ifdef tD3DViewMgr_draw_slots	// MATCH-ONLY: seen by the unit that defines it (unsorted/fn_006AB000.cpp)
-	// Name and signature from the SDK's symbol. HYPOTHESIS: it is the slot +0x184 that tView3DExt
-	// declares as vfunction98; declared here so that no known slot moves.
-	virtual unsigned char mDrawPolygon( int count, int texture, int texture2, unsigned char reversed );    // 0x006ab410
-	// Likewise, the slot +0x188 (vfunction99).
-	virtual unsigned char mDrawLine( int texture );    // 0x006ab830
-	// Likewise, the slot +0x18c (vfunction100).
-	virtual unsigned char mDrawPoints( int texture, int count );    // 0x006aba70
-#endif
-
 	// Members the virtuals call (SDK symbols, protected and not virtual).
 	// MATCH-ONLY: throw() keeps the unwind state that 0x0069f020, which expands the constructor,
 	// does not store.

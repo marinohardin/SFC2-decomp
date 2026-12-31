@@ -772,3 +772,5 @@ address	base symbol	new symbol
 0x0072d3b0	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAI@Z	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAIUbidirectional_iterator_tag@1@@Z
 # The SDK library's mInit of this class has the same code; the three public initializers call it.
 0x006b4090	?fn_006b4090@tDDSurfMgr@@QAE_NHHHHH_N0HPAUHWND__@@H@Z	?mInit@tDDSurfMgr@@IAEEIIIIIEEIPAX0@Z
+# The SDK library names this slot of the class (+0x184) mDrawPolygon and gives its signature; the sibling view (0x006ab410) has the same code as the library under that name.
+0x006b1050	?vfunction98@tSWView3D@@UAE_NHHHE@Z	?mDrawPolygon@tSWView3D@@MAEEHHHE@Z
