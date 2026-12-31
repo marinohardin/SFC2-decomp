@@ -15,6 +15,21 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncClientPlayerProcedures;
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x005fe0d0
+void fn_005fe0d0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c39ce8, from mIdentity and the flag stored at +0x41; name unknown.
+// FUNCTION: STARFLEETOP 0x005fe0e1
+tMatrix g_00c39ce8;
 
 // FUNCTION: STARFLEETOP 0x005fe0f3
 nAsyncClientPlayerProcedures::tPlayerTeleported::tPlayerTeleported()

@@ -13,15 +13,15 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
-
+#include <stdlib.h>
 // Empty lines keep the validate on the original's line, 29.
-
-
-
-
-
-
-
+void fn_004bd431();
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x005fe538
+void fn_005fe538()
+{
+	atexit( fn_004bd431 );
+}
 // FUNCTION: STARFLEETOP 0x005fe544
 nAsyncClientPlayerProcedures::tTurnBreak::tTurnBreak( void* relay ) :
 	field_44( relay )
