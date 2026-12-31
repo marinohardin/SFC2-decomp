@@ -128,4 +128,4 @@ void tPushBtnBase::fn_00686780( int a )
 extern const unsigned int g_008833d4[ 4 ][ 3 ];
 
 // FUNCTION: STARFLEETOP 0x006867c0
-c_00684c00 g_00c69308( &g_008833d4[ 0 ][ 0 ] );
+c_00684c00 g_00c69308 = &g_008833d4[ 0 ][ 0 ];

@@ -244,6 +244,16 @@ inline void fn_006927e0_Clip( tGLRectI &to, int left, int top, int right, int bo
 		to.bottom = bottom;
 }
 
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00692790
+template<> void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V )
+{
+	new ((void *)_P) pair<const long, long>( _V );
+}
+}
+
 extern "C" int atexit(void (*func)(void));
 void fn_004bd431();
 
@@ -256,15 +266,6 @@ void fn_006927d0()
 }
 
 // Draws a text at a position, clipped to the surface and to the area.
-namespace std
-{
-// FUNCTION: STARFLEETOP 0x00692790
-template<> void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V )
-{
-	new ((void *)_P) pair<const long, long>( _V );
-}
-}
-
 // FUNCTION: STARFLEETOP 0x006927e0
 bool tSurface::fn_006927e0( int x, int y, int color, int font, const unsigned short *text, const tRect *area )
 {

@@ -7,6 +7,8 @@
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: 0x006d5920 calls the game's std::wstring::erase (0x0055d0ee)
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: and its std::wstring::_Grow (0x0046eb99)
 #define WONAPI_COMPLETIONBASE_EXPANDED
+#define FN_006EED00_DESTRUCTOR_INLINE
+#include "unsorted/tElement_006d56b0.h"
 #include "unsorted/WONAPI__ParamCompletion.h"
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/fn_006d4b60_owner.h"
@@ -284,8 +286,6 @@ WONAPI::SmartPtr< fn_006d5300_item > fn_006d5300_owner::fn_006d54d0( const fn_00
 
 // HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1a8-byte class, built by 0x006eed00 from
 // the 0x331-byte block of DER-encoded data at 0x00888b10 and a zero, and destroyed by 0x006d56b0.
-#define FN_006EED00_DESTRUCTOR_INLINE
-#include "unsorted/tElement_006d56b0.h"
 #include "unsorted/fn_006eed00_Object.h"
 
 extern const unsigned char g_00888b10[];

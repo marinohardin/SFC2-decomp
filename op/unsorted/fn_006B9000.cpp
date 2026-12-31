@@ -309,16 +309,6 @@ void fn_006b9b20_object::fn_006b9b40()
 	*(void**) this = g_007b9cb4;
 }
 
-// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
-// only its exit registration, so neither its class nor its name is known.
-struct g_006b9be0_Type
-{
-	~g_006b9be0_Type() {}
-};
-
-// FUNCTION: STARFLEETOP 0x006b9be0 _$E3
-g_006b9be0_Type g_006b9be0;
-
 // HYPOTHESIS: a callback and its context, one of five at +0x190 (0x006b9cb0).
 struct fn_006b9cb0_entry
 {
@@ -383,6 +373,16 @@ public:
 	virtual void Final( unsigned char* digest );
 	virtual void CalculateDigest( unsigned char* digest, const unsigned char* input, int length );
 }; }
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006b9be0_Type
+{
+	~g_006b9be0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006b9be0 _$E3
+g_006b9be0_Type g_006b9be0;
 
 // FUNCTION: STARFLEETOP 0x006b9bf0
 void CryptoPP::HashModule::CalculateDigest( unsigned char* digest, const unsigned char* input, int length )

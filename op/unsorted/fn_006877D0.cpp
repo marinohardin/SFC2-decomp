@@ -32,12 +32,6 @@ void fn_emit_006877d0( tGenericBitmap *p )
 #include "unsorted/tDragObject.h"
 // MATCH-ONLY: the shared empty body of one argument, which is claimed on tApp3dBase.
 class fn_00401038_Object { public: void fn_00401038( tPoint pt ); };
-extern "C" int atexit( void (*func)( void ) );
-void fn_004bd431();
-// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
-// destructor are empty, both folded into 0x004bd431.
-// FUNCTION: STARFLEETOP 0x006878b0
-void fn_006878b0() { atexit( fn_004bd431 ); }
 
 
 
@@ -56,6 +50,12 @@ nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
 }
 }
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
+// destructor are empty, both folded into 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006878b0
+void fn_006878b0() { atexit( fn_004bd431 ); }
 // FUNCTION: STARFLEETOP 0x006878c0
 void tSliderThumb::fn_006878c0( int *x, int *y )
 {

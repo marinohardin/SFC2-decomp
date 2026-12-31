@@ -170,4 +170,4 @@ extern unsigned int dc_g_bucketCapacity;	// 0x00884024
 
 // HYPOTHESIS: a global of no known name; it starts as a copy of the bucket capacity.
 // FUNCTION: STARFLEETOP 0x00698e60
-unsigned int g_00c69cfc = dc_g_bucketCapacity;
+unsigned g_00c69cfc = dc_g_bucketCapacity;
