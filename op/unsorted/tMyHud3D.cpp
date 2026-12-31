@@ -951,11 +951,11 @@ inline tMatrix::tMatrix(
 
 // HYPOTHESIS: the objects tMyHud3D::vfunction11 picks from; only slot 0 is called, with three
 // 4-byte arguments.
-class tObject_004b2b56_target
-{
-public:
-	virtual void vfunction0(int aA, int aB, int aC);
-};
+#include "unsorted/tObject_004b2b56_target.h"
+
+
+
+
 
 // HYPOTHESIS: two objects per kind, the first used when the flag is set.
 extern tObject_004b2b56_target *gObject_00917148;

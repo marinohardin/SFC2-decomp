@@ -8,6 +8,7 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_004b2b56_target.h"
 #include "unsorted/tTargetRedicle.h"
 
 #include "unsorted/tLyranBaseRedicle.h"	// the class; empty lines keep the line numbers
@@ -40,6 +41,11 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: a global redicle at 0x00917908; its name is not known.
 // FUNCTION: STARFLEETOP 0x0049d093
 tLyranOutlinedRedicle g_00917908;
+
+// HYPOTHESIS: the pointer tMyHud3D.cpp reaches the reticle through.
+#define gObject_00917900_VALUE fn_emit_004b2b56( &g_00917908 )
+// FUNCTION: STARFLEETOP 0x0049d0b4
+tObject_004b2b56_target *gObject_00917900 = gObject_00917900_VALUE;
 
 // FUNCTION: STARFLEETOP 0x0049d0bf
 void tLyranOutlinedRedicle::fn_00498ebf(tEntity *entity, tView3D *view, int value)
