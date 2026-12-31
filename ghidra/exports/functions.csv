@@ -17806,7 +17806,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00613f80,352,FUN_00613f80,,,default,,,,0,,function,
 006140e0,62,FUN_006140e0,,,default,,,,0,,function,
 00614120,140,FUN_00614120,,,default,,,,0,,function,
-006141b0,90,FUN_006141b0,,,default,,,,0,,function,sdk-fid;corrected
+006141b0,90,fn_006141b0_class::~fn_006141b0_class,,,rtti-class-recovery,,,,0,,function,sdk-fid;corrected
 00614210,91,FUN_00614210,,,default,,,,0,,function,
 00614270,77,FUN_00614270,,,default,,,,0,,function,
 006142c0,12,FUN_006142c0,,,default,,,,0,,function,

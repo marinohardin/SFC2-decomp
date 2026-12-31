@@ -15177,7 +15177,7 @@ address	size	symbol	source	modes	decorated
 0x00613f80	352	fn_00613f80_Target::fn_00613f80(void*)	unsorted/fn_00613000.cpp	vc6 guest	?fn_00613f80@fn_00613f80_Target@@QAEAAV1@PAX@Z
 0x006140e0	62	fn_00613f80_Target::~fn_00613f80_Target()	unsorted/fn_00614000.cpp	vc6	??1fn_00613f80_Target@@QAE@XZ
 0x00614120	140	fn_006141b0_class::fn_006141b0_class()	unsorted/fn_00614000.cpp	vc6	??0fn_006141b0_class@@QAE@XZ
-0x006141b0	90	fn_006141b0_class::~fn_006141b0_class()	unsorted/fn_00614000.cpp	vc6	??1fn_006141b0_class@@QAE@XZ
+0x006141b0	90	fn_006141b0_class::~fn_006141b0_class()	unsorted/fn_006141b0_class.cpp	vc6	??1fn_006141b0_class@@QAE@XZ
 0x00614210	91	fn_00614270_owner::fn_00614270_owner()	unsorted/fn_00614210.cpp	vc6	??0fn_00614270_owner@@QAE@XZ
 0x00614270	77	fn_00614270_owner::~fn_00614270_owner()	unsorted/fn_00614210.cpp	vc6	??1fn_00614270_owner@@QAE@XZ
 0x006142c0	12	fn_006142c0_owner::fn_006142c0()	unsorted/fn_00614210.cpp	vc6 guest	?fn_006142c0@fn_006142c0_owner@@QAEXXZ

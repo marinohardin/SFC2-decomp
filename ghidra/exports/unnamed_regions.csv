@@ -4,9 +4,9 @@ start,end,functions,bytes,named_before,named_after
 006ed020,006f2661,74,21415,006ecf80 WONAPI::BigInteger::BigInteger,006f2670 WONAPI::WONAPIPumpThread::scalar_deleting_destructor
 0074096a,0074531e,81,18644,0074092e __fload,0074531f Replicator::operator+=
 0072f030,00733533,97,16769,0072f020 CryptoPP::DSABase::MaxDigestLength,00735c90 type_info::~type_info
-00613e50,00618923,97,16536,00613e10 std::copy_backward,00618930 tSoundSelection::mGetSoundPartHasNoMoreUseForThis
 0052c8c8,005307d8,74,15900,0052c7cc tNetMsg::~tNetMsg,005307d9 tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed
 006c9990,006cdb42,109,15795,006c9980 tDynamicMemoryFreeList::vfunction21,006cdb50 WONAPI::AsyncSocket::AsyncSocket
+00614210,00618923,87,15667,006141b0 fn_006141b0_class::~fn_006141b0_class,00618930 tSoundSelection::mGetSoundPartHasNoMoreUseForThis
 0056edfe,0057291d,104,15136,0056edb9 nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction66,0057291e tTurn::tTurn
 006ad7b0,006b104b,28,14330,006ad410 GetDXVersion,006b1050 tSWView3D::vfunction98
 00530b70,0053430e,45,14192,00530b28 tNetMsg_kScriptPrimitive::FUN_00530b28,0053430f tShipInGame::tShipInGame
@@ -571,6 +571,7 @@ start,end,functions,bytes,named_before,named_after
 0048565e,004859b6,17,785,00485658 tState_Namespace_SupplyDock::tState_SupplyDock::vfunction13,0048612c tSupplyDockItem::~tSupplyDockItem
 00541a1a,00541d32,5,783,005419ed nDatabase::tID::FUN_005419ed,00541d33 tServCharacter::scalar_deleting_destructor
 0074d859,0074db83,9,781,"0074d83a std::basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>::~basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>","0074db84 std::basic_ios<unsigned_short,std::char_traits<unsigned_short>_>::~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>"
+00613e50,006141ab,9,779,00613e10 std::copy_backward,006141b0 fn_006141b0_class::~fn_006141b0_class
 0068ded0,0068e1f0,7,779,0068dd20 tParagraphBreak::vfunction10,0068e200 tRulerBreak::vfunction10
 006b1c30,006b1f50,3,778,006b1c10 tGLPixFmt::tGLPixFmt_Constructor_or_Destructor,006b1f60 tTexInfo::scalar_deleting_destructor
 00693640,00693948,1,777,006935b0 tStageBase::~tStageBase,00693950 tStageBase::vfunction43

@@ -2822,7 +2822,9 @@ unsorted/fn_00610000.cpp	0x00610000	0x00611000	15	page	sdk-release
 unsorted/fn_00611000.cpp	0x006111e0	0x00611f90	30	page	sdk-release	
 unsorted/fn_00612000.cpp	0x0061233e	0x00612e70	34	page	sdk-release	
 unsorted/fn_00613000.cpp	0x00613240	0x00613f80	28	page	sdk-release	
-unsorted/fn_00614000.cpp	0x006140e0	0x00614f10	31	page	sdk-release	
+unsorted/fn_00614000.cpp	0x006140e0	0x00614120	2	page	sdk-release	
+unsorted/fn_006141b0_class.cpp	0x006141b0	0x006141b0	1	class	sdk-release	
+unsorted/fn_00614210.cpp	0x00614210	0x00614f10	28	page	sdk-release	
 unsorted/fn_00615000.cpp	0x00615023	0x00615ff0	26	page	sdk-release	
 unsorted/fn_00616000.cpp	0x00616064	0x00616fd0	38	page	sdk-release	
 unsorted/fn_00617000.cpp	0x00617055	0x00617fb0	19	page	sdk-release	
