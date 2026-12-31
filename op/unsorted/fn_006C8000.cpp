@@ -20,6 +20,7 @@ void fn_006c6d00( int *flags, fn_006c6ad0_mode *modes );
 int fn_006c5910( int chat, const char *channel, int *mode );
 void fn_006c5950( int chat, const char *channel, const int *mode );
 void fn_006c2320( int chat );
+int fn_006c30f0( int *object, const char *format, ... );
 
 // Unit-local stand-in; the name is not known.
 struct fn_006c9540_message
@@ -610,6 +611,137 @@ void fn_006c9020( fn_006c7260_list *list, fn_006c9540_message *message )
 	}
 
 	free( modes );
+}
+
+// Unit-local stand-in; the name is not known.
+struct fn_006c9140_data
+{
+	char *field_00;
+	char *field_04;
+	char *field_08;
+	int field_0c;
+	char **field_10;
+};
+
+// FUNCTION: STARFLEETOP 0x006c9140
+void fn_006c9140( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 != 6 )
+		return;
+
+	char *name = message->field_20[1];
+	fn_006c7260_key keys[2];
+	memset( keys, 0, sizeof( keys ) );
+	keys[0].field_00 = 4;
+	keys[0].field_04 = name;
+	keys[1].field_00 = 7;
+	keys[1].field_04 = name;
+	fn_006c7260_node *node = fn_006c7260( list, 2, keys );
+	if ( !node )
+		return;
+
+	if ( node->field_00 == 4 )
+	{
+		fn_006c9140_data *data = (fn_006c9140_data *)node->field_1c;
+		char *first = message->field_20[2];
+		char *second = message->field_20[5];
+		char *third = message->field_20[3];
+
+		data->field_00 = (char *)malloc( strlen( first ) + 1 );
+		if ( !data->field_00 )
+			return;
+		strcpy( data->field_00, first );
+
+		data->field_04 = (char *)malloc( strlen( second ) + 1 );
+		if ( !data->field_04 )
+			return;
+		strcpy( data->field_04, second );
+
+		data->field_08 = (char *)malloc( strlen( third ) + 1 );
+		if ( !data->field_08 )
+			return;
+		strcpy( data->field_08, third );
+	}
+	else if ( node->field_00 == 7 )
+	{
+		char *host = message->field_20[3];
+		char **data = (char **)node->field_1c;
+		// HYPOTHESIS: the text (0x0088848c) is a guess; the string relocation is unverified.
+		fn_006c30f0( (int *)list + 6, "MODE %s +b *!*@%s", data[0], host );
+		fn_006c63b0( (int)list, (int *)node, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c92c0
+void fn_006c92c0( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 != 3 )
+		return;
+
+	char *name = message->field_20[1];
+	fn_006c7260_key key;
+	memset( &key, 0, sizeof( key ) );
+	key.field_00 = 4;
+	key.field_04 = name;
+	fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+	if ( !node )
+		return;
+
+	fn_006c9140_data *data = (fn_006c9140_data *)node->field_1c;
+	char *text = message->field_20[2];
+	// HYPOTHESIS: the delimiter (0x0083bc54) is a guess; the string relocation is unverified.
+	char *token = strtok( text, " " );
+	while ( token )
+	{
+		if ( *token == '-' )
+			token++;
+		if ( *token == '@' || *token == '+' )
+			token++;
+
+		char *copy = (char *)malloc( strlen( token ) + 1 );
+		if ( !copy )
+			return;
+		strcpy( copy, token );
+
+		char **grown = (char **)realloc( data->field_10, ( data->field_0c + 1 ) * sizeof( char * ) );
+		if ( !grown )
+		{
+			free( copy );
+			return;
+		}
+		data->field_10 = grown;
+		data->field_10[data->field_0c] = copy;
+		data->field_0c++;
+
+		token = strtok( NULL, " " );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c93e0
+void fn_006c93e0( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 4;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			fn_006c9140_data *data = (fn_006c9140_data *)node->field_1c;
+			int args[7];
+			args[0] = data->field_00 != 0;
+			args[1] = (int)name;
+			args[2] = (int)data->field_00;
+			args[3] = (int)data->field_04;
+			args[4] = (int)data->field_08;
+			args[5] = data->field_0c;
+			args[6] = (int)data->field_10;
+			fn_006c63b0( (int)list, (int *)node, args );
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006c9540
