@@ -17,6 +17,7 @@ template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
 template<> fn_006f9ef0_tree::_Nodeptr fn_006f9ef0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006fa190
 template<> fn_006f9ef0_tree::iterator fn_006f9ef0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x006f9f40
 template<> void fn_006f9ef0_tree::iterator::_Dec();	// 0x006e01c0
+template<> void fn_006f9ef0_tree::iterator::_Inc();	// 0x006f9ef0
 namespace std
 {
 template<> void _Construct( pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* _P, const pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>& _V );	// 0x006fa1b0
@@ -144,6 +145,137 @@ void fn_emit_006f98a0( fn_006f9ef0_tree* tree, const fn_006f9ef0_tree::value_typ
 	tree->insert( value );
 }
 #pragma inline_depth()
+
+// The library's single-element erase (<xtree>), written as a specialization so its body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f9ad0
+template<> fn_006f9ef0_tree::iterator fn_006f9ef0_tree::erase( iterator _P )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		while ( _X != _Root() && _Color( _X ) == _Black )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
+				}
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
+				}
+			}
+		_Color( _X ) = _Black;
+	}
+	_Destval( &_Value( _Y ) );
+	_Freenode( _Y );
+	--_Size;
+	return ( _P );
+}
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
 struct fn_006f9eb0_Node

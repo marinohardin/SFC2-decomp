@@ -1,12 +1,12 @@
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the lookup's single-element erase is the copy in unsorted/fn_006F98A0.cpp (0x006f9ad0)
 #include "Common/DataStore/Streamable.h"
 #include "Common/Crypto/CRC32.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include <typeinfo.h>
-// MATCH-ONLY: the lookup's insert (0x006f98a0) is a specialization in unsorted/fn_006F98A0.cpp,
-// declared here before its first use. VC6 still emits the library's copy of it in this unit.
+// MATCH-ONLY: the lookup's insert (0x006f98a0) is there too; VC6 still emits the library's copy of it here.
 typedef nDataStore::tStreamable::iObjectIDInfoLookup::_Imp fn_006f98a0_tree;
 template<> fn_006f98a0_tree::_Pairib fn_006f98a0_tree::insert( const value_type& _V );
 namespace nDataStore
