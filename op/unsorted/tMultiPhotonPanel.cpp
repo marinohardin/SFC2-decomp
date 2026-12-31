@@ -55,13 +55,14 @@ void tMultiPhotonPanel::vfunction8()
 // FUNCTION: STARFLEETOP 0x004955fc
 tBaseWeapon *tMultiPhotonPanel::vfunction9( int n )
 {
-	tBaseWeapon *pWeapon;
-	while ( ( pWeapon = tMultiplePanel::vfunction9( n ) ) != 0 )
+	tBaseWeapon *pWeapon = 0;
+	while ( pWeapon == 0 )
 	{
-		if ( pWeapon->vfunction13() )
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 0 )
 			pWeapon = 0;
-		if ( pWeapon )
-			break;
 	}
 	return pWeapon;
 }
