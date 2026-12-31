@@ -5,6 +5,7 @@
 
 #include <new>
 
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_0055fe12_value.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -53,3 +54,7 @@ void fn_004d30b8()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a global tMatrix at 0x0092dec0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d30c9
+tMatrix g_0092dec0;

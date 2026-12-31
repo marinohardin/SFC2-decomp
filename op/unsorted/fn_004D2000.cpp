@@ -119,6 +119,18 @@ void fn_004d2206(unsigned long* dst, unsigned long* src)
 		*dst = *src;
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004d222c
+void fn_004d222c()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a string-like constructor taking the empty literal; callees unnamed.
 extern "C" unsigned int strlen(const char*);
 
