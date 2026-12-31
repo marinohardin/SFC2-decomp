@@ -10,14 +10,18 @@
 #undef wmemcpy
 extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t );
 
+#include <map>
 #include <set>
 #include <new>
 #include <time.h>
 #include <windows.h>
 #define WONAPI_COMPLETIONBASE_EXPANDED
 #define WONAPI_PARAMCOMPLETION_POINTER
+#define WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: 0x006d42c0 calls it
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e19b0_object.h"
+#include "unsorted/tWONMemberCallback.h"
+#include "unsorted/fn_006d2e00_tree.h"
 
 // HYPOTHESIS: the _Min of a tree, as 0x00672510: a node starts with its left pointer and has its
 // nil flag at +0x15; the node's value type is not known.
@@ -27,6 +31,42 @@ char **fn_006d4050(char **node)
 	while (!(*node)[0x15])
 		node = (char **)*node;
 	return node;
+}
+
+// The library's iterator decrement (<xtree>) for the set of language tags.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006d4070
+template<> void std::_Tree< tSmartPtr<tLanguageTag>, tSmartPtr<tLanguageTag>, std::set< tSmartPtr<tLanguageTag> >::_Kfn, std::less< tSmartPtr<tLanguageTag> >, std::allocator< tSmartPtr<tLanguageTag> > >::iterator::_Dec()
+{
+	if( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
+// The library's iterator decrement (<xtree>) for std::map<char, long>.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006d40d0
+template<> void std::_Tree< char, std::pair<const char, long>, std::map< char, long >::_Kfn, std::less<char>, std::allocator<long> >::iterator::_Dec()
+{
+	if( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
 }
 
 // HYPOTHESIS: the value 0x006d4130 copies is a counted pointer, its count at +4 of the object.
@@ -88,18 +128,20 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 
 #include "unsorted/fn_006d43f0_object.h"
 
+// Name from the exe's RTTI; its destructor is the compiler's own.
+namespace WONAPI { class AuthBase : public WONAPI::RefCount
+	{
+	public:
+		AuthBase() {}
+	};
+}
 
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: emits the vftable of AuthBase, and with it the deleting destructor.
+// FUNCTION: STARFLEETOP 0x006d42c0 ??_GAuthBase@WONAPI@@UAEPAXI@Z
+WONAPI::RefCount* fn_emit_006d42c0()
+{
+	return new WONAPI::AuthBase;
+}
 
 
 

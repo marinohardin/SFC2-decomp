@@ -8,7 +8,11 @@ namespace WONAPI { class RefCount
 	{
 	public:
 		RefCount() {}
+#ifdef WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: for the unit whose original calls it (0x006d42c0)
+		virtual ~RefCount();
+#else
 		virtual ~RefCount() {}
+#endif
 	};
 }
 

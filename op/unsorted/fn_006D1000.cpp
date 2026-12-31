@@ -370,9 +370,16 @@ void fn_006d1700_tree::fn_006d1700()
 
 // The socket threads are in unsorted/WONAPI__SocketThreadEx.h; empty lines keep the line numbers.
 #include "unsorted/WONAPI__SocketThreadEx.h"
+#include "unsorted/WONAPI__SocketThreadSimple.h"
 
-
-
+// Waits in steps of 20 ms until the thread is told to stop.
+// HYPOTHESIS: the slot called is the sixth, as 0x006d14a0 calls it on the current object.
+// FUNCTION: STARFLEETOP 0x006d1ab0
+void WONAPI::SocketThreadSimple::fn_006d1ab0()
+{
+	while( !m_stopped )
+		reinterpret_cast< fn_006d1450_object* >( this )->fn_vfunction5( 20 );
+}
 
 
 

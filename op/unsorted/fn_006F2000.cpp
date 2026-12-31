@@ -42,17 +42,17 @@ template<> fn_006dc680_tree::_Nodeptr fn_006dc680_tree::_Buynode( _Nodeptr _Parg
 // MATCH-ONLY: 0x006f23c0 expands the constructor (0x006d1e00).
 inline WONAPI::Thread::Thread() { m_stopped = true; }
 
-// Name from the exe's RTTI; 0x006f23c0 stores its vftable. HYPOTHESIS: the member: a set of 4-byte
-// elements, by the name the symbol table has for its _Buynode.
-namespace WONAPI { class SocketThreadSimple : public WONAPI::SocketThread
-	{
-	public:
-		SocketThreadSimple() {}
-		virtual ~SocketThreadSimple();	// 0x006d1540
+#include "unsorted/WONAPI__SocketThreadSimple.h"
 
-		std::set< tSmartPtr<tLanguageTag> > field_30;
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an event of an unnamed class (vftable 0x007b9d7c).
 class fn_006f2630_event
