@@ -15,6 +15,13 @@ class tMetaClientMapQueue;
 extern tMetaClientMapQueue g_008930f8;	// HYPOTHESIS: 0x0040a621 calls 0x0040233b on it
 extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
 int fn_0040f9ea(char *a, char *b);
+int __stdcall fn_00408320(char *name, char **names, int count, int defaultIndex);
+extern char* g_0083d2a0[];
+extern char* g_0083d350[];
+extern char* g_0083d370[];
+extern char* g_0083d3c4[];
+extern char* g_0083e2ec[];
+extern char* g_00841ddc[];
 
 // HYPOTHESIS: the owner is unknown; it holds an array of strings at +0x66c.
 class fn_0040a941_owner
@@ -99,11 +106,83 @@ int fn_0040a621_List::dc_GetNamesOfMatchingSpecs(int a, int b, char *buffer, int
 	return count;
 }
 
+// FUNCTION: STARFLEETOP 0x0040a741
+bool fn_00406c05_Source::fn_0040a741(int target, const char* s)
+{
+	bool result = false;
+	int index = fn_00408320((char *)s, g_0083e2ec, 26, -1);
+	if (index != -1)
+	{
+		((tShipSpecs *)target)->m_0c = index;
+		result = true;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0040a76a
+bool fn_00406c05_Source::fn_0040a76a(int target, const char* s)
+{
+	((tShipSpecs *)target)->m_10 = fn_00408320((char *)s, g_0083d2a0, 44, -1);
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0040a788
+bool fn_00406c05_Source::fn_0040a788(int target, const char* s)
+{
+	bool result = false;
+	int index = fn_00408320((char *)s, g_0083d370, 20, -1);
+	if (index != -1)
+	{
+		((tShipSpecs *)target)->m_34 = index;
+		result = true;
+	}
+	else
+	{
+		((tShipSpecs *)target)->m_34 = -1;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0040a7bb
+bool fn_00406c05_Source::fn_0040a7bb(int target, const char* s)
+{
+	((tShipSpecs *)target)->m_378 = fn_00408320((char *)s, g_0083d350, 8, -1);
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0040a7dc
+bool fn_00406c05_Source::fn_0040a7dc(int target, const char* s)
+{
+	((tShipSpecs *)target)->m_380 = fn_00408320((char *)s, g_0083d3c4, 9, -1);
+	return true;
+}
+
+// Half of the number goes to each of the two shields named; shields are counted from 1.
+// FUNCTION: STARFLEETOP 0x0040a7fd
+bool fn_00406c05_Source::fn_0040a7fd(int target, const char* s, int first, int second)
+{
+	int value = fn_00408365(s, 0) / 2;
+	if (first > 0)
+		((tShipSpecs *)target)->m_3ac[first - 1] = value;
+	if (second > 0)
+		((tShipSpecs *)target)->m_3ac[second - 1] = value;
+	return true;
+}
+
 // HYPOTHESIS: the target is not used; the number is kept on the parsing object itself.
 // FUNCTION: STARFLEETOP 0x0040a834
 bool fn_00406c05_Source::fn_0040a834(int target, const char* s)
 {
 	m_1c = fn_00408365(s, 0);
+	return true;
+}
+
+// HYPOTHESIS: the target and the last argument are not used; both numbers stay on the parsing object.
+// FUNCTION: STARFLEETOP 0x0040a84b
+bool fn_00406c05_Source::fn_0040a84b(int target, const char* s, int value, int unused)
+{
+	m_24 = fn_00408320((char *)s, g_00841ddc, 54, -1);
+	m_20 = value;
 	return true;
 }
 

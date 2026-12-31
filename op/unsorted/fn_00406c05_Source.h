@@ -12,9 +12,19 @@ public:
     int fn_00408365(const char* s, int def);
     // The "Num" column's parser; 0x00406c9b is given its address.
     bool fn_0040a834(int target, const char* s);
+    // The other parsers 0x00406c9b is given the addresses of; target is the tShipSpecs read into.
+    bool fn_0040a741(int target, const char* s);
+    bool fn_0040a76a(int target, const char* s);
+    bool fn_0040a788(int target, const char* s);
+    bool fn_0040a7bb(int target, const char* s);
+    bool fn_0040a7dc(int target, const char* s);
+    bool fn_0040a7fd(int target, const char* s, int first, int second);
+    bool fn_0040a84b(int target, const char* s, int value, int unused);
     int m0;
     char pad04[0x18];
     int m_1c;	// HYPOTHESIS: the number the "Num" column holds
+    int m_20;	// HYPOTHESIS: 0x0040a84b stores its number argument here
+    int m_24;	// HYPOTHESIS: and here the index of the weapon name it looked up
 };
 
 #endif // fn_00406c05_Source_h
