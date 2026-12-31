@@ -409,6 +409,18 @@ def test_an_added_function_joins_the_unit_beside_it_and_renames_nothing():
         ('unsorted/fn_00733100.cpp', '0x00736100', '0x00736200', 1)]
 
 
+def test_an_object_start_that_was_added_later_counts_as_the_next_laid_out_function(tmp_path):
+    markers, holds = tmp_path / 'markers.tsv', tmp_path / 'holds.tsv'
+    markers.write_text('marker\tfirst_function\n0x00401100\t0x00401115\n'
+                       '0x00401200\t0x00401215\n0x00401300\t0x00401315\n')
+    holds.write_text('first_function\treason\n0x00401230\theld for the test\n')
+    core = [0x00401000, 0x00401120, 0x00401230, 0x00401315]
+    starts = units.read_starts(str(markers), str(holds), core)
+    assert starts == {0x00401120, 0x00401315}
+    assert units.read_markers(str(markers), starts, core) == {0x00401120: 0x00401100,
+                                                              0x00401315: 0x00401300}
+
+
 def test_the_added_functions_are_listed_once(tmp_path):
     table = tmp_path / 'added.tsv'
     table.write_text('# why\naddress\n0x00401050\n0x00401110\n')
@@ -770,8 +782,9 @@ def test_no_two_units_overlap_and_no_unit_repeats():
 
 
 def test_no_assert_path_or_sdk_member_unit_runs_across_an_object_start():
-    rows = _laid_out(*_committed())
-    starts = units.read_starts()
+    rows, addresses = _committed()
+    rows = _laid_out(rows, addresses)
+    starts = units.read_starts(core=sorted(set(addresses) - units.read_added()))
     assert starts                                                     # the table is committed
     assert units.crossings(rows, starts) == []
     # and every page run that starts at one is labelled so

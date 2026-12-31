@@ -43,7 +43,7 @@ Being close in address is not proof.
 
 The headers of the joined files are still in `op/unsorted/` or beside the units. Moving them changes the include lines of many files, so it is a change of its own.
 
-**The functions added late.** `analysis/results/unit_added_functions.tsv` lists 2,660 functions that were found after the tree was laid out and joined the unit beside them. With the list emptied, `tools/units.py` places them by evidence like the rest: on 2026-12-30 that would have moved 1,117 written functions of 325 files. Do it in this pass, before joining.
+**The functions added late.** `analysis/results/unit_added_functions.tsv` lists 2,660 functions that were found after the tree was laid out and joined the unit beside them. With the list emptied, `tools/units.py` places them by evidence like the rest: on 2026-12-30 that would have moved 1,117 written functions of 325 files. The addresses in `object_marker_holds.tsv` then have to name the first function after each marker as `object_markers.tsv` does. Do it in this pass, before joining.
 
 ## 2. Folders
 
