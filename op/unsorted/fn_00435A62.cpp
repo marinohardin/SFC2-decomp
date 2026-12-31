@@ -7,26 +7,42 @@
 #include "unsorted/twView3DMgrDLL.h"
 #include "Tiger/tgStrMgr.h"
 #include "Tiger/tsndmgr.h"
+#include "unsorted/tApplication.h"
 
+class tAudioPriorityManagerPart;
+extern tAudioPriorityManagerPart g_00901700;
 
-
-
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit call for a global; neither the global nor its class is identified.
-void fn_00435a6e();
-
-// FUNCTION: STARFLEETOP 0x00435a62
-void fn_00435a62()
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_009016f8_Answer
 {
-	atexit(fn_00435a6e);
-}
+public:
+	g_009016f8_Answer() { value = ((tApplication *)&g_00901700)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435a7d
+g_009016f8_Answer g_009016f8;
 
 // HYPOTHESIS: the global's name is unknown; its class is the one whose constructor it calls.
 // FUNCTION: STARFLEETOP 0x00435aad
 // FUNCTION: STARFLEETOP 0x00435aa1
 // FUNCTION: STARFLEETOP 0x00435a97
 tBasicSoundFileManager g_008ff178;
+
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_008ff174_Answer
+{
+public:
+	g_008ff174_Answer() { value = ((tApplication *)&g_008ff178)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435abc
+g_008ff174_Answer g_008ff174;
 
 // FUNCTION: STARFLEETOP 0x00435aec
 // FUNCTION: STARFLEETOP 0x00435ae0
@@ -40,15 +56,21 @@ twView3DMgrDLL::twView3DMgrDLL()
 {
 }
 
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with a constant
+// initializer is stored in the image and has no startup code.
+class g_008ff160_Flag
+{
+public:
+	g_008ff160_Flag() { value = true; }
+	bool value;
+};
+
+// HYPOTHESIS: a flag set at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435b0d
+g_008ff160_Flag g_008ff160;
+
 // HYPOTHESIS: the global's name is unknown; its class is the one whose constructor it calls.
+// FUNCTION: STARFLEETOP 0x00435b35
+// FUNCTION: STARFLEETOP 0x00435b29
 // FUNCTION: STARFLEETOP 0x00435b1f
 tgStrManager g_008ff110;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435b35 is not defined in a unit yet.
-void fn_00435b35();
-
-// FUNCTION: STARFLEETOP 0x00435b29
-void fn_00435b29()
-{
-	atexit(fn_00435b35);
-}

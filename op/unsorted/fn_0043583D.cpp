@@ -9,6 +9,9 @@
 #include "Tiger/tAudioFile.h"
 #include "Tiger/taudiopriority.h"
 #include "unsorted/tSafeArray_tClassTrackingInfo.h"
+#include "unsorted/tApplication.h"
+
+extern twSoundPart g_00903ba8;
 
 extern "C" int atexit(void (*func)(void));
 
@@ -23,18 +26,37 @@ void* twSoundPart::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_00903ba0_Answer
+{
+public:
+	g_00903ba0_Answer() { value = ((tApplication *)&g_00903ba8)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435869
+g_00903ba0_Answer g_00903ba0;
+
 // HYPOTHESIS: the global tAudioFileInfoPart at 0x00903b70; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435899
+// FUNCTION: STARFLEETOP 0x0043588d
 // FUNCTION: STARFLEETOP 0x00435883
 tAudioFileInfoPart g_00903b70;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435899 is not defined in a unit yet.
-void fn_00435899();
-
-// FUNCTION: STARFLEETOP 0x0043588d
-void fn_0043588d()
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_00903b6c_Answer
 {
-	atexit(fn_00435899);
-}
+public:
+	g_00903b6c_Answer() { value = ((tApplication *)&g_00903b70)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x004358a8
+g_00903b6c_Answer g_00903b6c;
 
 // HYPOTHESIS: the global tChannelGroupManagerPart at 0x00903b40; its name is not known.
 // FUNCTION: STARFLEETOP 0x004358d8
@@ -42,7 +64,22 @@ void fn_0043588d()
 // FUNCTION: STARFLEETOP 0x004358c2
 tChannelGroupManagerPart g_00903b40;
 
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_00903b3c_Answer
+{
+public:
+	g_00903b3c_Answer() { value = ((tApplication *)&g_00903b40)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x004358e7
+g_00903b3c_Answer g_00903b3c;
+
 // HYPOTHESIS: the global tAudioPriorityManagerPart at 0x00901700; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435a6e
+// FUNCTION: STARFLEETOP 0x00435a62
 // FUNCTION: STARFLEETOP 0x00435901
 tAudioPriorityManagerPart g_00901700;
 
