@@ -21,6 +21,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 // tAddPreparedMissionRequest's implicit destructor, which the compiler emits in this unit: a claim by symbol, with no body (harness/SRC_LAYOUT.md, "Claiming a function").
 // FUNCTION: STARFLEETOP 0x0054f8c8 ??1tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005671aa _$E25
+fn_004bd431_Object g_005671aa_object;
+
 // FUNCTION: STARFLEETOP 0x005671b6
 tAddPreparedMission::tAddPreparedMission( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
 {
