@@ -400,6 +400,8 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 #include "unsorted/fn_0045cabb_map.h"
 #include "unsorted/fn_005fb1e5_erase.h"
 
+typedef std::map<int, int>::_Imp fn_0045cb07_tree;
+template<> fn_0045cb07_tree::~_Tree();	// 0x0045cb07, below
 // The constructor of std::map<int, int> from its predicate and allocator.
 // FUNCTION: STARFLEETOP 0x0045cabb
 template<> std::map<int, int>::map(const std::less<int>& pred, const std::allocator<int>& al)
@@ -471,17 +473,18 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 
 
 
-// Erases every element, then frees the head and nil nodes.
+// The library's ~_Tree of the map 0x0045a0d7 destroys. MATCH-ONLY: its range erase by the claimed name.
 // FUNCTION: STARFLEETOP 0x0045cb07
-void fn_0045cbfa_list::fn_0045cb07()
+template<> fn_0045cb07_tree::~_Tree()
 {
-	fn_0045cb86(iterator(m_4->next), iterator(m_4));
-	operator delete(m_4);
-	m_4 = 0;
-	m_10 = 0;
-	operator delete(m_8);
-	m_8 = 0;
+	typedef iterator (fn_0045cb07_tree::*iErase)( iterator, iterator );
+	( this->*(iErase)&fn_0045cbfa_list::fn_0045cb86 )( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
 }
+
 
 #pragma inline_depth( 0 )
 // FUNCTION: STARFLEETOP 0x0045cb3f
