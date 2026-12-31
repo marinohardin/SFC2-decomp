@@ -491,6 +491,15 @@ int fn_006cc9e0(fn_006cc0f0_server *server, char *key, int fallback)
 	return atoi(pair[1]);
 }
 
+unsigned int fn_006cca80(char *s, unsigned int size);
+
+// The hash callback of a table whose elements start with their key.
+// FUNCTION: STARFLEETOP 0x006cca60
+int fn_006cca60(const void *element, int buckets)
+{
+	return fn_006cca80(*(char **)element, buckets);
+}
+
 // HYPOTHESIS: a case-insensitive string hash reduced to a table of the given size.
 // FUNCTION: STARFLEETOP 0x006cca80
 unsigned int fn_006cca80(char *s, unsigned int size)
@@ -499,6 +508,31 @@ unsigned int fn_006cca80(char *s, unsigned int size)
 	for (; *s; s++)
 		hash = hash * 0x9ccf9319 + tolower(*s);
 	return hash % size;
+}
+
+// The hash callback of a server entry's table of pairs.
+// FUNCTION: STARFLEETOP 0x006ccac0
+int fn_006ccac0(const void *element, int buckets)
+{
+	return fn_006cca80(*(char **)element, buckets);
+}
+
+// FUNCTION: STARFLEETOP 0x006ccae0
+int fn_006ccae0(const void *a, const void *b)
+{
+	return stricmp(*(char **)a, *(char **)b);
+}
+
+// FUNCTION: STARFLEETOP 0x006ccb00
+int fn_006ccb00(const void *a, const void *b)
+{
+	return *(const int *)a - *(const int *)b;
+}
+
+// FUNCTION: STARFLEETOP 0x006ccb10
+void fn_006ccb10(void *element)
+{
+	operator delete(*(void **)element);
 }
 
 #include "unsorted/fn_006ccb20_record.h"

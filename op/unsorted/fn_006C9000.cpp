@@ -32,6 +32,16 @@ void fn_006c9c60( int a1, int a2, int a3, int a4 );
 // HYPOTHESIS: the code at 0x006c9a40, passed on as a callback; its arguments are not known.
 void fn_006c9a40();
 
+void fn_006c6da0( int chat, int result );
+
+// HYPOTHESIS: reports result 1 to the chat when its second word is set.
+// FUNCTION: STARFLEETOP 0x006c9990
+void fn_006c9990( int* chat )
+{
+	if ( chat[1] )
+		fn_006c6da0( (int) chat, 1 );
+}
+
 // HYPOTHESIS: formats an address with a1 to a3 and requests it; callback and its object go along in
 // a block that the code at 0x006c9a40 receives.
 // FUNCTION: STARFLEETOP 0x006c99b0

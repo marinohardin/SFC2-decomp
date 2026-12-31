@@ -31,6 +31,7 @@ namespace WONAPI { class Thread
 
 		void fn_start();
 		void fn_stop();
+		void fn_006d16a0();	// HYPOTHESIS: a slot of the vftable
 
 		Event m_event;
 		unsigned long m_thread;

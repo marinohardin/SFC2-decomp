@@ -8,6 +8,8 @@
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
+#define WONAPI_SOCKETOP_SMALL_MEMBERS
+#define fn_006e19b0_object_ALL_MEMBERS
 #include "unsorted/fn_0041a2f0_ostream.h"
 #include <string>
 
@@ -29,6 +31,7 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 #include "unsorted/fn_006e7f40_object.h"
 #include "unsorted/fn_006cf2d0_object.h"
 #include "unsorted/tAsset.h"
+#include "unsorted/fn_006e19b0_object.h"
 
 // Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
 // functions and is called on an operation's socket), and so are the three that 0x006d1ad0 calls;
@@ -54,6 +57,32 @@ int WONAPI::RecvMsgOp::fn_006d1030()
 {
 	field_9c = fn_006ced70();
 	return reinterpret_cast< WONAPI::AsyncSocket* >( field_4c.get() )->fn_006cde10( field_9c );
+}
+
+// HYPOTHESIS: an operation derived from the class of 0x006e0520, with two more slots and a flag.
+class fn_006d1500_operation : public fn_006e0520_owner
+{
+public:
+	virtual void fn_vfunction3();
+	virtual int fn_vfunction4();
+
+	bool field_3c;
+};
+
+// FUNCTION: STARFLEETOP 0x006d1120
+int WONAPI::SendBytesOp::fn_006d1120()
+{
+	reinterpret_cast< fn_006e19b0_object& >( field_54 ).fn_006e1d10();
+	return reinterpret_cast< fn_006d1500_operation* >( this )->fn_vfunction4();
+}
+
+void fn_006d14e0( fn_006e0520_owner* op );
+
+// FUNCTION: STARFLEETOP 0x006d12c0
+void WONAPI::SocketOp::fn_006d12c0()
+{
+	if( field_3c )
+		fn_006d14e0( reinterpret_cast< fn_006e0520_owner* >( this ) );
 }
 
 // HYPOTHESIS: an object that runs a thread of its own; the slots' meaning follows from their
@@ -203,16 +232,6 @@ void fn_006d14e0( fn_006e0520_owner* op )
 		g_00c7ed84->fn_vfunction4( op );
 }
 
-// HYPOTHESIS: an operation derived from the class of 0x006e0520, with two more slots and a flag.
-class fn_006d1500_operation : public fn_006e0520_owner
-{
-public:
-	virtual void fn_vfunction3();
-	virtual int fn_vfunction4();
-
-	bool field_3c;
-};
-
 // Ends the operation's wait; false while it is still pending.
 // FUNCTION: STARFLEETOP 0x006d1500
 bool fn_006d1500( fn_006d1500_operation* op )
@@ -237,6 +256,13 @@ bool fn_006d1500( fn_006d1500_operation* op )
 // HYPOTHESIS: WONAPI::Thread is the object 0x006d12d0 starts and 0x006d1450 stops.
 #define WONAPI_THREAD_DESTRUCTOR_BODIES
 #include "unsorted/WONAPI__Thread.h"
+
+// Sets the thread's event.
+// FUNCTION: STARFLEETOP 0x006d16a0
+void WONAPI::Thread::fn_006d16a0()
+{
+	::SetEvent( m_event.m_handle );
+}
 
 // HYPOTHESIS: a thread class with a lock of its own.
 // MATCH-ONLY: novtable, as the original stores no vftable of this class in its destructor. The

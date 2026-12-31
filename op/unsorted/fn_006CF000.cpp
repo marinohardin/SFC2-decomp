@@ -83,14 +83,29 @@ template<> __declspec(selectany) const std::string::size_type std::string::npos 
 
 
 #include "unsorted/fn_006cf770_owner.h"
+#define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
+#define WONAPI_SOCKETOP_SMALL_MEMBERS
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006cdf80_owner.h"
+#include "unsorted/fn_006e0520_owner.h"
 
 
 
 
+// Connects the operation's socket to its address.
+// FUNCTION: STARFLEETOP 0x006cf260
+int WONAPI::ConnectOp::fn_006cf260()
+{
+	fn_006cdf80_owner* socket = reinterpret_cast<fn_006cdf80_owner*&>(field_4c);
+	return socket->fn_006ce330(reinterpret_cast<const fn_006ce330_address&>(field_54));
+}
 
-
-
-
+// FUNCTION: STARFLEETOP 0x006cf270
+int WONAPI::ConnectOp::fn_006cf270()
+{
+	fn_006cdf80_owner* socket = reinterpret_cast<fn_006cdf80_owner*&>(field_4c);
+	return socket->fn_006ce4c0(reinterpret_cast<fn_006e0520_owner*>(this)->fn_006e0920());
+}
 
 // FUNCTION: STARFLEETOP 0x006cf290
 fn_006cf290_object::fn_006cf290_object()

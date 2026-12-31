@@ -238,6 +238,10 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 		virtual ~SocketOp();	// 0x005d7d05
 #endif
 
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: set by the units that claim them
+		void fn_006d12c0();	// HYPOTHESIS: a slot of the vftable
+#endif
+
 	protected:
 		// HYPOTHESIS: the types and meaning of the members; only the constructor's stores are known.
 		bool field_3c;
@@ -293,6 +297,11 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 #ifdef WONAPI_SOCKETOP_DTOR_DECLARED	// MATCH-ONLY: as in SocketOp
 		virtual ~ConnectOp();
 #endif
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		// HYPOTHESIS: slots of the vftable; which ones is not known.
+		int fn_006cf260();
+		int fn_006cf270();
+#endif
 
 	private:
 		fn_006cf290_object field_54;
@@ -314,6 +323,9 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 		SendBytesOp( fn_0046de63_object* data, long param_2 );	// 0x005d825f
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendBytesOp();	// 0x005d82ed
+#endif
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		int fn_006d1120();	// HYPOTHESIS: a slot of the vftable
 #endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SendBytesOp( fn_0046de63_object* data, fn_0046de63_Object* socket ) :
