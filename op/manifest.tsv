@@ -2607,6 +2607,8 @@ address	size	symbol	source	modes	decorated
 0x0044d343	73	tShipSystemsExt::vfunction172(short,std::string)	unsorted/fn_0044D000.cpp	vc6 guest	?vfunction172@tShipSystemsExt@@UAEXFV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x0044d38c	383	tShipSystemsExt::fn_0044d38c(int)	unsorted/fn_0044D000.cpp	vc6 guest	?fn_0044d38c@tShipSystemsExt@@QAEXH@Z
 0x0044d50b	1011	tShipSystemsExt::fn_0044d50b(short,char)	unsorted/fn_0044D000.cpp	vc6 guest	?fn_0044d50b@tShipSystemsExt@@QAEDFD@Z
+0x0044d8fe	1160	tShipSystemsExt::fn_0044d8fe(char)	unsorted/fn_0044D000.cpp	partial	
+0x0044dd86	1144	tShipSystemsExt::fn_0044dd86(char)	unsorted/fn_0044D000.cpp	partial	
 0x0044e236	785	tShuttleBaySystem::tShuttleBaySystem(int,int,fn_004364b6_param3*,int)	unsorted/tShuttleBaySystem.cpp	vc6	??0tShuttleBaySystem@@QAE@HHPAUfn_004364b6_param3@@H@Z
 0x0044e547	13	tOfficerSystem::vfunction100(long)	unsorted/fn_0044E000.cpp	vc6 guest	?vfunction100@tOfficerSystem@@UAEXJ@Z
 0x0044e554	7	tShuttleBaySystem::vfunction102()	unsorted/tShuttleBaySystem.cpp	vc6 guest	?vfunction102@tShuttleBaySystem@@UAEPAV?$tValue@J@@XZ
@@ -6902,6 +6904,7 @@ address	size	symbol	source	modes	decorated
 0x004f6ef6	28	tFx_Hellbore::`scalar deleting destructor'	unsorted/tFx_Hellbore.cpp	vc6	??_GtFx_Hellbore@@UAEPAXI@Z
 0x004f6f12	11	tFx_Hellbore::~tFx_Hellbore()	unsorted/tFx_Hellbore.cpp	vc6	??1tFx_Hellbore@@UAE@XZ
 0x004f6f1d	204	tFx_Hellbore::vfunction2(void *)	unsorted/tFx_Hellbore.cpp	vc6 guest	?vfunction2@tFx_Hellbore@@UAEXPAX@Z
+0x004f6fe9	1968	fn_004f6fe9(const tMatrix &,tView3D *,tPoint3,tPoint3)	unsorted/fn_004F6FE9.cpp	partial	
 0x004f7799	92	fn_004f7799()	unsorted/fn_004F7000.cpp	vc6 guest	?fn_004f7799@@YAPAVtFx_Hellbore@@XZ
 0x004f77f6	8	fn_004f77f6()	unsorted/fn_004F7000.cpp	vc6 guest	?fn_004f77f6@@YAXXZ
 0x004f77fe	189	tFx_HellboreBlast::tFx_HellboreBlast(float,long,tPoint3,float)	unsorted/tFx_HellboreBlast.cpp	vc6	??0tFx_HellboreBlast@@QAE@MJUtPoint3@@M@Z
@@ -11612,6 +11615,7 @@ address	size	symbol	source	modes	decorated
 0x005a29f8	299	tDataValidatorS::fn_slot4()	unsorted/tDataValidatorS.cpp	vc6 guest	?fn_slot4@tDataValidatorS@@UAEXXZ
 0x005a2b23	39	tEconomyRelayS::fn_005a2b23(int32)	unsorted/fn_005A2B23.cpp	vc6 guest	?fn_005a2b23@tEconomyRelayS@@QAEXJ@Z
 0x005a2b4a	35	fn_005a2b4a_owner::fn_005a2b4a()	unsorted/fn_005A2B23.cpp	vc6 guest	?fn_005a2b4a@fn_005a2b4a_owner@@QAEPAHXZ
+0x005a2b6d	1078	fn_005a2b4a_owner::fn_005a2b6d(int)	unsorted/fn_005A2B23.cpp	partial	
 0x005a3003	100	fn_005a3003_owner::fn_005a3003(fn_005a3003_object **)	unsorted/fn_005A3000.cpp	vc6 guest	?fn_005a3003@fn_005a3003_owner@@QAEXPAPAVfn_005a3003_object@@@Z
 0x005a3067	103	fn_005a3003_owner::fn_005a3067(nAsyncScoreProcedures::tTurnBreak **)	unsorted/fn_005A3000.cpp	vc6 guest	?fn_005a3067@fn_005a3003_owner@@QAEXPAPAVtTurnBreak@nAsyncScoreProcedures@@@Z
 0x005a30ce	103	fn_005a3003_owner::fn_005a30ce(nAsyncScoreProcedures::tMissionComplete **)	unsorted/fn_005A3000.cpp	vc6 guest	?fn_005a30ce@fn_005a3003_owner@@QAEXPAPAVtMissionComplete@nAsyncScoreProcedures@@@Z
@@ -17731,7 +17735,9 @@ address	size	symbol	source	modes	decorated
 0x006b01c0	352	Flat_Tex_ColorKey(int,unsigned short *,long,long,long)	unsorted/fn_006B0000.cpp	vc6 guest	?Flat_Tex_ColorKey@@YAXHPAGJJJ@Z
 0x006b0320	587	Gouraud(int,unsigned short *,long,long,long)	unsorted/fn_006B0000.cpp	vc6 guest	?Gouraud@@YAXHPAGJJJ@Z
 0x006b0570	127	Flat(int,unsigned short *,unsigned long)	unsorted/fn_006B0000.cpp	vc6 guest	?Flat@@YAXHPAGK@Z
+0x006b05f0	1296	fn_006b05f0()	unsorted/fn_006B0000.cpp	partial	
 0x006b0b00	92	tGLPixFmt::operator()(unsigned long,unsigned long,unsigned long,unsigned long) const	unsorted/fn_006B0000.cpp	vc6 guest	??RtGLPixFmt@@QBEKKKKK@Z
+0x006b0b60	1260	fn_006b0b60()	unsorted/fn_006B0000.cpp	partial	
 0x006b1050	327	tSWView3D::vfunction98(int,int,int,unsigned char)	unsorted/fn_006B1000.cpp	vc6 guest	?vfunction98@tSWView3D@@UAE_NHHHE@Z
 0x006b11a0	133	tSWView3D::mSetPixelFormat(const tGLPixFmt &)	unsorted/fn_006B1000.cpp	vc6 guest	?mSetPixelFormat@tSWView3D@@AAEXABVtGLPixFmt@@@Z
 0x006b1230	1068	tSWView3D::vfunction100(int,int)	unsorted/fn_006B1000.cpp	partial	?vfunction100@tSWView3D@@UAE_NHH@Z
