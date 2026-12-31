@@ -2,6 +2,7 @@
 //
 //	Functions at 0x006d2110 to 0x006d2e00 whose original unit is not known yet.
 //
+#define WONAPI_COMPLETIONBASE_EXPANDED
 #include <list>
 #include <set>
 #include <windows.h>
@@ -13,6 +14,11 @@
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tLanguageTag.h"
+#include "unsorted/WONAPI__SocketThreadEx.h"
+#include "unsorted/WONAPI__ParamCompletion.h"
+#include "unsorted/fn_006cdf80_owner.h"
+
+extern const char g_00888904[];
 
 // HYPOTHESIS: a scoped critical-section lock that counts how often it holds the section, as
 // 0x006e3000 has it.
@@ -119,6 +125,12 @@ public:
 	fn_006d2360_objects field_90[ 3 ];
 };
 
+// FUNCTION: STARFLEETOP 0x006d2350
+void WONAPI::SocketThreadEx::fn_006d2350( fn_006d2360_object* object )
+{
+	reinterpret_cast< fn_006d2360_thread* >( this )->fn_006d2360( object, -1 );
+}
+
 // HYPOTHESIS: takes the object out of the arrays, moving the last entry of each to its place.
 // FUNCTION: STARFLEETOP 0x006d2360
 void fn_006d2360_thread::fn_006d2360( fn_006d2360_object *object, int which )
@@ -151,6 +163,13 @@ void fn_006d2360_thread::fn_006d2360( fn_006d2360_object *object, int which )
 	vfunction3();
 }
 
+// HYPOTHESIS: the member at +0xb4 is the socket 0x006ce750 sends on; one byte is sent.
+// FUNCTION: STARFLEETOP 0x006d24d0
+void WONAPI::SocketThreadEx::fn_006d24d0()
+{
+	reinterpret_cast< fn_006cdf80_owner* >( field_b4.get() )->fn_006ce750( g_00888904, 1, 0 );
+}
+
 // FUNCTION: STARFLEETOP 0x006d2800
 int tSFCStream::mGetVersionNumber()
 {
@@ -181,6 +200,14 @@ inline fn_006d3290_tree::_Pairib fn_006d3290_tree::insert(const value_type& _V)
 		return (_Pairib(fn_006d3e00(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the library's ~RefCount (unsorted/tWONMemberCallback.h).
+#pragma inline_depth( 0 )
+void fn_emit_006d2860( WONAPI::RefCount* value )
+{
+	value->RefCount::~RefCount();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
 // FUNCTION: STARFLEETOP 0x006d2920
@@ -247,6 +274,19 @@ void fn_006d2a30_object::fn_006d2a30( int capacity )
 		field_8 = capacity;
 	}
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the template's constructor (unsorted/WONAPI__ParamCompletion.h).
+struct fn_emit_006d2ac0_use : public WONAPI::CompletionBase< WONAPI::SmartPtr< WONAPI::AsyncOp > >
+{
+	virtual void vfunction2( WONAPI::SmartPtr< WONAPI::AsyncOp > result );
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_006d2ac0()
+{
+	fn_emit_006d2ac0_use value;
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
 // next, as 0x006e3750 does. Only the element's destructor (0x006dbc40) is known.

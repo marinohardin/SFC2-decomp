@@ -12,6 +12,7 @@
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
+#define WONAPI_SMALL_MEMBERS
 #include "unsorted/WONAPI__SocketOp.h"
 #define FN_006D0110_OWNER_MEMBERS
 #include "unsorted/fn_006d0110_owner.h"
@@ -291,6 +292,20 @@ void fn_006d0780_owner::fn_006d0780( fn_0046de63_object* object, long value )
 
 int fn_0075a656( const char* name, struct _utimbuf* times );
 
+// HYPOTHESIS: only the slot the bytes show; its bases are not declared.
+namespace WONAPI { class RecvChunkOp
+	{
+	public:
+		void fn_006d0ad0();
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x006d0ad0
+void WONAPI::RecvChunkOp::fn_006d0ad0()
+{
+	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
+}
+
 // HYPOTHESIS: the owner is unknown: a file being written, its name and the time to give it.
 class fn_006d0b70_owner
 {
@@ -339,6 +354,13 @@ long fn_006d0b70_owner::fn_006d0bf0( long result )
 		return result;
 	}
 	return fn_006d0b70( result );
+}
+
+// FUNCTION: STARFLEETOP 0x006d0cd0
+long WONAPI::RecvBytesOp::fn_006d0cd0()
+{
+	fn_006d12c0();
+	return reinterpret_cast< fn_006d0b70_owner* >( this )->fn_006d0b70( field_30 );
 }
 
 // MATCH-ONLY: the counted pointer 0x006ced70 returns, with its release expanded as in the original.

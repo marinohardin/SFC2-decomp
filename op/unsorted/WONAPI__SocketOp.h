@@ -203,6 +203,9 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	{
 	public:
 		SocketOp( long param_1 );	// 0x005d7fc3
+#ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: set by unsorted/fn_006D0000.cpp alone
+		void fn_006d12c0();
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SocketOp( fn_0046de63_Object* socket ) :
 			field_3c( false ),
@@ -414,6 +417,9 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
+#ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		long fn_006d0cd0();
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )	// MATCH-ONLY: as in SocketOp
 		virtual ~RecvBytesOp();	// 0x005d7c9c
 #endif

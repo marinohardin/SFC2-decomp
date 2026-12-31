@@ -10,6 +10,7 @@
 #include "unsorted/WONAPI__Thread.h"
 
 namespace WONAPI { class AsyncSocket; }	// in unsorted/fn_006D1000.cpp
+class fn_006d2360_object;	// in unsorted/fn_006D2000.cpp
 
 // HYPOTHESIS: a member that makes and deletes its critical section.
 class fn_006d1ad0_section
@@ -92,6 +93,8 @@ namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
 	public:
 		SocketThreadEx();
 		virtual ~SocketThreadEx();	// 0x006d1fa0
+		void fn_006d2350( fn_006d2360_object* object );
+		void fn_006d24d0();
 
 		fn_006d1e90_object field_30[ 3 ];
 		fn_006d1e50_array< unsigned int > field_6c[ 3 ];

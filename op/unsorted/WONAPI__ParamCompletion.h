@@ -93,7 +93,7 @@ namespace WONAPI { template< class tnResult > class CompletionBase : public WONA
 	{
 	public:
 #ifdef WONAPI_COMPLETIONBASE_EXPANDED	// MATCH-ONLY: for a unit where the original expands it
-		CompletionBase() : m_count( 0 ) {}
+		CompletionBase();	// defined below
 #else
 		CompletionBase();	// 0x006d2ac0
 #endif
@@ -104,6 +104,11 @@ namespace WONAPI { template< class tnResult > class CompletionBase : public WONA
 		long m_count;
 	};
 }
+
+#ifdef WONAPI_COMPLETIONBASE_EXPANDED
+// FUNCTION: STARFLEETOP 0x006d2ac0
+template< class tnResult > inline WONAPI::CompletionBase< tnResult >::CompletionBase() : m_count( 0 ) {}
+#endif
 
 namespace WONAPI { template< class tnResult, class tnParam > class ParamCompletion : public WONAPI::CompletionBase< tnResult >
 	{

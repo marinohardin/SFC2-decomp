@@ -8,9 +8,12 @@ namespace WONAPI { class RefCount
 	{
 	public:
 		RefCount() {}
-		virtual ~RefCount() {}
+		virtual ~RefCount();
 	};
 }
+
+// FUNCTION: STARFLEETOP 0x006d2860
+inline WONAPI::RefCount::~RefCount() {}
 
 // HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
 template< class tnObject, class tnArgument >
