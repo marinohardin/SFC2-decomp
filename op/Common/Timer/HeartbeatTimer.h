@@ -58,7 +58,7 @@ public:
 		tHeartbeatTimerData();
 		~tHeartbeatTimerData();
 
-		static iPtr fHeartbeatTimerData;
+		static iPtr fHeartbeatTimerData;	// 0x00c7f848
 	};
 
 public:

@@ -473,7 +473,7 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 
 
 
-// The library's ~_Tree of the map 0x0045a0d7 destroys. MATCH-ONLY: its range erase by the claimed name.
+// The library's ~_Tree of the map 0x0045a0d7 destroys. MATCH-ONLY: its range erase by the claimed name. HYPOTHESIS: int, not long; the code fits both.
 // FUNCTION: STARFLEETOP 0x0045cb07
 template<> fn_0045cb07_tree::~_Tree()
 {

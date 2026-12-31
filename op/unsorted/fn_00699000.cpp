@@ -258,8 +258,8 @@ int fn_0069a230( unsigned int key );
 int fn_0069a440( unsigned int key );
 
 // The window procedure: hands the mouse, the keys and the window's state to the application.
-// HYPOTHESIS: 0x00699770 and 0x0069a1f0 are claimed with fewer parameters than this function
-// gives them, so the calls cast them.
+// 0x00699770 does not read the window it is given; 0x0069a1f0 takes the message and its two
+// parameters, as the calls below show.
 // FUNCTION: STARFLEETOP 0x00699ba0
 LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM lParam )
 {
