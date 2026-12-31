@@ -43,6 +43,18 @@ void fn_emit_tCookie()
 // The destructor is the compiler's own.
 // FUNCTION: STARFLEETOP 0x00621670 ??1tgPath@@QAE@XZ
 
+// FUNCTION: STARFLEETOP 0x00621b60
+template <>
+tCountMap<tSession,tFSSession,std::less<tSession> >::iterator tCountMap<tSession,tFSSession,std::less<tSession> >::find( tSession &key )
+{
+	iterator	it( fHead );
+
+	for ( ; it.fNode != 0; it.fNode = it.fNode->fNext )
+		if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
+			break;
+	return it;
+}
+
 // FUNCTION: STARFLEETOP 0x00621cb0
 // FUNCTION: STARFLEETOP 0x00621cd0
 tCountMap<tSession,tFSSession,std::less<tSession> >::tMapPair::~tMapPair()
@@ -57,10 +69,31 @@ tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator> >::tMapPair::~tMap
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00621ec0
+template <>
+tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::iterator tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::find( tPathIterator &key )
+{
+	iterator	it( fHead );
+
+	for ( ; it.fNode != 0; it.fNode = it.fNode->fNext )
+		if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
+			break;
+	return it;
+}
+
 // FUNCTION: STARFLEETOP 0x00622070
 // FUNCTION: STARFLEETOP 0x00622090
 tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::tMapPair::~tMapPair()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x006220c0
+template <>
+tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair &tCountMap<tVolume,twVolume,std::less<tVolume> >::iterator::operator*()
+{
+	if ( fNode == 0 )
+		throw "Access to uninitialized iterator";
+	return *fNode;
 }
 
 // FUNCTION: STARFLEETOP 0x006220e0
@@ -73,6 +106,18 @@ tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::
 // FUNCTION: STARFLEETOP 0x00622260
 // FUNCTION: STARFLEETOP 0x00622280
 tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::tMapPair::~tMapPair()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00622540
+// FUNCTION: STARFLEETOP 0x00622560
+tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair::~tMapPair()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x006227e0
+// FUNCTION: STARFLEETOP 0x00622800
+tCountMap<tDir,twDir,std::less<tDir> >::tMapPair::~tMapPair()
 {
 }
 
