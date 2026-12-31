@@ -3,6 +3,13 @@
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
 #define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( const char*, n ) of basic_string is called, never emitted here
+#define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: LogToFile expands flush
+#define FN_0041A2F0_OSTREAM_INLINE_DESTRUCTOR	// MATCH-ONLY: LogToFile expands the file stream's destructor
+#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream's other members are called, never emitted here
+#include "unsorted/fn_004041d0_filebuf.h"	// MATCH-ONLY: the file buffer's members are called, never emitted here
+#include <stdio.h>
+#include <time.h>
 #include "Common/Log/Log.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
@@ -241,6 +248,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: the string inserter as the original's library writes it (the out-of-line copy is
+// 0x00404e8a), inlined in LogToFile; as in Common/Thread/Thread.cpp.
+inline std::ostream& operator<<( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->sputc( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
+
 namespace nLog
 {
 
@@ -271,6 +290,28 @@ void tLog::LogReport( tEventType eventType,
 	if( fOutputToDebug )
 	{
 		LogToDebugOut( eventType, description, category, eventID, rawData );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00710510
+void tLog::LogToFile( tEventType eventType,
+					const std::string& description,
+					int16u category,
+					int32u eventID,
+					nDataStore::tBuffer* rawData )
+{
+	std::ofstream file( fFileName.c_str(), std::ios::out | std::ios::app );
+
+	if( file.good() )
+	{
+		time_t now = time( NULL );
+		struct tm* localTime = localtime( &now );
+
+		char timeText[32];
+		sprintf( timeText, "%02d:%02d:%02d ", localTime->tm_hour, localTime->tm_min, localTime->tm_sec );
+
+		file << timeText << GetEventTypeString( eventType ) << ": " << description << std::endl;
+		file.flush();
 	}
 }
 

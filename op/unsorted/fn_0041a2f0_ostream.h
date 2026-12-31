@@ -16,7 +16,13 @@ template<> class basic_ostream<char, char_traits<char> > : virtual public basic_
 {
 public:
 	explicit basic_ostream( basic_streambuf<char, char_traits<char> >* _S, bool _Isstd = false, bool _Doinit = true );
+#ifdef FN_0041A2F0_OSTREAM_INLINE_DESTRUCTOR	// MATCH-ONLY: for the unit whose 0x00710510 expands it
+	virtual ~basic_ostream()
+	{
+	}
+#else
 	virtual ~basic_ostream();
+#endif
 
 	basic_ostream& operator<<( basic_ostream& ( __cdecl *_F )( basic_ostream& ) )
 	{
