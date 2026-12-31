@@ -25,11 +25,21 @@ def is_header(path):
     return path.lower().endswith(HEADER_EXTS)
 
 
+_unit_maps = {}     # path -> (the file's stamp when read, its rows)
+
+
 def read_unit_map(path):
-    """op/UNITS.tsv as [(first, last, unit)], address ranges as ints."""
-    with open(path, newline='') as f:
-        return [(int(r['first'], 16), int(r['last'], 16), r['unit'])
-                for r in csv.DictReader(f, delimiter='\t') if r.get('unit')]
+    """op/UNITS.tsv as ((first, last, unit), ...), address ranges as ints. A run asks once per
+    header claim, so the rows are kept and read again only when the file changes."""
+    st = os.stat(path)
+    stamp = (st.st_ino, st.st_mtime_ns, st.st_size)
+    kept = _unit_maps.get(path)
+    if kept is None or kept[0] != stamp:
+        with open(path, newline='') as f:
+            rows = tuple((int(r['first'], 16), int(r['last'], 16), r['unit'])
+                         for r in csv.DictReader(f, delimiter='\t') if r.get('unit'))
+        kept = _unit_maps[path] = (stamp, rows)
+    return kept[1]
 
 
 def default_include_dirs(src_root):
