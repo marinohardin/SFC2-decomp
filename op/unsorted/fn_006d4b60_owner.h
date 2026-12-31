@@ -100,6 +100,7 @@ namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
 		virtual ~ServerRequestOp();
 
+		void fn_006df6d0();
 		void fn_006df7d0();
 
 	protected:
