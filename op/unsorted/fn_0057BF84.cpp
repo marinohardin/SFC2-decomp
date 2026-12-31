@@ -4,6 +4,11 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0057bf6e _$E16
+fn_004bd431_Object g_0057bf6e_object;
 
 // HYPOTHESIS: a global std::string at 0x00c38778; its name is not known.
 // FUNCTION: STARFLEETOP 0x0057bfc3

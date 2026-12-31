@@ -39,7 +39,7 @@ std::string& std::string::append( const char* _S, size_type _M )
 using nDataStore::tOutput;
 
 // The original appends the campaign-info filename from this shared string.
-extern std::string g_00c38758;
+#include "unsorted/g_00c38758_Owner.h"
 
 inline void nDataStore::tOutput::AddFlags( iOutputFlags flags, bool replace )
 {
@@ -59,7 +59,7 @@ inline nDataStore::tOutput::~tOutput()
 // FUNCTION: STARFLEETOP 0x00576c0e
 void tSFCFileDatabaseMgr::fn_00576c0e( tCampaignInfo* campaignInfo, const std::string& path )
 {
-	std::string filename = path + "\\" + g_00c38758;
+	std::string filename = path + "\\" + g_00c38758_Owner::g_00c38758;
 	std::ofstream campaignInfoFile( filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary );
 
 	if( campaignInfoFile.fail() )
