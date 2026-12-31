@@ -76,6 +76,9 @@ int __fastcall fn_004b94dc(void *self);
 // a - (int32u)b + c (the character moves to esi early, one byte longer); a - b + c in one expression
 // (the same fault); `prestige = prestige + maximum` (adds in memory); `maximum + prestige`, and the
 // maximum as an int (both the same as now); a second variable for prestige - bid (three bytes longer).
+// Also: prestige as int32u (the same as now); a - b + (int)c in one expression, which does add in
+// ecx, as a - (int32u)b + c does, but calls 0x004b94dc before 0x0054a8c8; `( prestige -= b ) + c`
+// (adds from memory, two bytes shorter); prestige - (int32u)b + c (five bytes longer).
 // FUNCTION: STARFLEETOP 0x0056a9d5
 void nAsyncDatabaseProcedure::tCloseBids::fn_0056a9d5( const nDataStore::tBuffer* pBuffer )
 {
