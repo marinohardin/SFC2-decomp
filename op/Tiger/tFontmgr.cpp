@@ -429,6 +429,8 @@ enum eTypeface { };
 class tFontMgr {
 public:
     enum eInitStatus { kNotInitialized, kInitialized, kInitFailed };
+    // HYPOTHESIS: inline, as the atexit destructor of gFontMgr (0x006702b0) jumps to mDone.
+    ~tFontMgr() { mDone(); }
     eInitStatus mInit(void);
     const tCharInfo* mGetCharInfo(unsigned short c, unsigned long typeface);
     eTypeface mGetTypefacebyName(const tString& name);
@@ -619,7 +621,10 @@ eTypeface tFontMgr::mGetTypefacebyName(const tString& name)
 }
 
 // The exe's font manager; the SDK library names it gFontMgr.
-extern tFontMgr gFontMgr;
+tFontMgr gFontMgr;
+
+// MATCH-ONLY: the manager's atexit destructor, which the compiler writes, claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x006702b0 _$E3
 
 // FUNCTION: STARFLEETOP 0x00671110
 const tCharInfo* _GetCharInfo(unsigned short c, unsigned long typeface)

@@ -341,6 +341,21 @@ void tMatrix::mInverseTransform3x3(tPoint3 &out, const tPoint3 &in) const
 	}
 }
 
+extern "C" void M3DK6_LpSqrt( float value, float *result );
+
+// HYPOTHESIS: the types of the parameters, from the SDK routine it passes them to.
+// FUNCTION: STARFLEETOP 0x0069ccc0
+void ThreeDSquareRoot( float value, float *result )
+{
+	M3DK6_LpSqrt( value, result );
+}
+
+// FUNCTION: STARFLEETOP 0x0069cce0
+void IntelSquareRoot( float value, float *result )
+{
+	*result = (float)sqrt( value );
+}
+
 // The formatted text is used no further in the exe. The parameter names are descriptive, after
 // the callers.
 // FUNCTION: STARFLEETOP 0x0069cda0

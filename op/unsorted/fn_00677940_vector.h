@@ -15,6 +15,8 @@ class tLanguageTag;
 // size() (0x00677940), _Destroy (0x006dfe40) and _Ucopy (0x0068eda0).
 namespace std
 {
+// MATCH-ONLY: a unit that has instantiated vector<void*> already sets FN_00677940_NO_VOID_VECTOR.
+#ifndef FN_00677940_NO_VOID_VECTOR
 template<> class vector< void* >
 {
 public:
@@ -23,6 +25,7 @@ protected:
 	allocator< void* > _Alloc;
 	void **_First, **_Last, **_End;
 };
+#endif
 template<> class vector< tSmartPtr< tLanguageTag > >
 {
 public:

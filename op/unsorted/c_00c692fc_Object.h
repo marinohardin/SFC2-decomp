@@ -23,7 +23,7 @@ public:
 	virtual void vfunction9();
 	virtual void vfunction10();
 	virtual void vfunction11();
-	virtual void vfunction12( int *data, int id, int thread, void (*done)( int, int ) );
+	virtual void vfunction12( int *data, int id, int thread, void (*done)( int, int, int ) );
 };
 
 #endif	// end c_00c692fc_Object_h block
