@@ -30,6 +30,7 @@ namespace WONAPI { class PeerAuthOp : public WONAPI_PEERAUTHOP_BASE
 
 #ifdef WONAPI_PEERAUTHOP_MEMBERS
 		bool fn_006dac40( WONAPI::AsyncOp* op, int kind );	// HYPOTHESIS: a slot of the vftable, declared as a plain member
+		void fn_006db340();	// HYPOTHESIS: another slot, declared the same way
 
 		int field_88;	// the kind of the session
 		char field_8c[ 0x9c - 0x8c ];

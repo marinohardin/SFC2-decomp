@@ -24,15 +24,15 @@ void fn_006cdd20_owner::fn_006cdd20(char a1)
 	m_3c = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006cdd30_owner
-{
-public:
-	char fn_006cdd30();
+#include "unsorted/fn_006cdd30_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x3c];
-	char	m_3c;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006cdd30
 char fn_006cdd30_owner::fn_006cdd30()

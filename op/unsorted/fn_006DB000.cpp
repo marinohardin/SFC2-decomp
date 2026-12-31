@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
-#define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release
+#define FN_0046DE63_EXPANDED_6	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release, 0x006db340 also calls it
 #include "unsorted/fn_006db000_string.h"
 
 
@@ -257,6 +257,124 @@ void fn_006db040_owner::fn_006db260()
 	{
 		fn_006d7360_owner* session = m_b4;
 		fn_006daf10( m_b8.fn_006da560( session, m_88, m_8c ).get() );
+	}
+}
+
+#define WONAPI_PEERAUTHOP_MEMBERS
+#include "unsorted/WONAPI__PeerAuthOp.h"
+#include "unsorted/fn_006cdd30_owner.h"
+#include "unsorted/fn_006ceb80_owner.h"
+#include "unsorted/fn_006d6780_owner.h"
+#include "unsorted/fn_006db870_owner.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/tObject_006e3240.h"
+
+// MATCH-ONLY: the pointer's destructor over the release that has an address of its own (0x0046de63):
+// 0x006db340 calls it in two places and expands it in the third.
+template<> inline fn_006d4b60_ref< fn_0046de63_Object >::~fn_006d4b60_ref()
+{
+	if( m_00 )
+		m_00->fn_0046de63();
+}
+
+// HYPOTHESIS: a received block's data and length, or nothing where there is no block.
+inline const void* fn_006db340_data( const tRef_006e15b0& block )
+{
+	return block.get() ? block.get()->m08 : 0;
+}
+
+inline unsigned long fn_006db340_size( const tRef_006e15b0& block )
+{
+	return block.get() ? block.get()->m0c : 0;
+}
+
+// MATCH-ONLY: nothing, for 0x006db340, as in 0x006da080. VC6 shares its limit on inlining among the
+// calls still to come; these make it call the release where the first answer's error ends the function,
+// and expand it in the later places, as the original does.
+inline void fn_006db340_nothing()
+{
+}
+
+// Opens the session and waits for each step: connects, sends the first message, takes the answer and
+// sends the last message. When the other side refuses the certificates it gets new ones and starts
+// again, once.
+// HYPOTHESIS: the classes in the casts are this one, its base, its socket and its store under other
+// names; the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006db340
+void WONAPI::PeerAuthOp::fn_006db340()
+{
+	fn_006e0520_owner* self = reinterpret_cast< fn_006e0520_owner* >( this );
+	fn_006de910_owner* times = reinterpret_cast< fn_006de910_owner* >( this );
+
+	field_8c[ 0 ] = reinterpret_cast< fn_006cdd30_owner* >( field_80.get() )->fn_006cdd30();
+	if( field_88 != 0 )
+		reinterpret_cast< fn_006e7f40_ref& >( field_b4 ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >(
+			reinterpret_cast< fn_006d6780_owner* >( field_84.get() )->fn_006d6780().get() ) );
+	if( self->m2c == 1 )
+	{
+		reinterpret_cast< fn_006db040_owner* >( this )->fn_006db260();
+		return;
+	}
+	if( field_88 != 0 && field_b4->fn_006d7360( 30 ) )
+	{
+		field_b0 = reinterpret_cast< fn_006d4b60_owner* >( field_84.get() )->fn_006d5240( self->fn_006e0920() );
+		if( field_b0 != 0 )
+		{
+			self->fn_006e0530( 100048 );
+			return;
+		}
+		reinterpret_cast< fn_006e7f40_ref& >( field_b4 ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >(
+			reinterpret_cast< fn_006d6780_owner* >( field_84.get() )->fn_006d6780().get() ) );
+	}
+	for( int tries = 0; tries < 2; tries++ )
+	{
+		if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006ceb80(
+			field_9c, times->fn_006de940() ) ) )
+			return;
+		if( field_88 == 0 )
+		{
+			self->fn_006e0530( 0 );
+			return;
+		}
+		tRef_006e15b0 message = field_b8.fn_006da560( field_b4.operator->(), field_88, field_8c[ 0 ] );
+		if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cedb0(
+			reinterpret_cast< fn_0046de63_object* >( message.get() ), times->fn_006de970() ) ) )
+			return;
+		tRef_006e15b0 received;
+		if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cee90(
+			reinterpret_cast< fn_006cee90_ref& >( received ), times->fn_006de9a0() ) ) )
+			return;
+		int result = field_b8.fn_006da6f0( fn_006db340_data( received ), fn_006db340_size( received ), message );
+		if( tries != 0 || ( result != -4 && result != -19 ) )
+		{
+			if( self->fn_006dae50( result ) )
+				return;
+			if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cedb0(
+				reinterpret_cast< fn_0046de63_object* >( message.get() ), times->fn_006de970() ) ) )
+				return;
+			if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cee90(
+				reinterpret_cast< fn_006cee90_ref& >( received ), times->fn_006de9a0() ) ) )
+				return;
+			if( self->fn_006dae50( field_b8.fn_006da6f0( fn_006db340_data( received ), fn_006db340_size( received ), message ) ) )
+				return;
+			reinterpret_cast< fn_006db870_owner* >( this )->fn_006db870();
+			return;
+		}
+		field_b8.fn_006d9b10();
+		field_b0 = reinterpret_cast< fn_006d4b60_owner* >( field_84.get() )->fn_006d5240( self->fn_006e0920() );
+		if( field_b0 != 0 )
+		{
+			self->fn_006e0530( 100048 );
+			return;
+		}
+		reinterpret_cast< fn_006e7f40_ref& >( field_b4 ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >(
+			reinterpret_cast< fn_006d6780_owner* >( field_84.get() )->fn_006d6780().get() ) );
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
 	}
 }
 

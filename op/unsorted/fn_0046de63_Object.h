@@ -11,7 +11,9 @@ class fn_0046de63_Object
 {
 public:
 	virtual ~fn_0046de63_Object();
-#if defined( FN_0046DE63_EXPANDED_5 )	// MATCH-ONLY: another result, for a fifth such unit
+#if defined( FN_0046DE63_EXPANDED_6 )	// MATCH-ONLY: a result and const, for a sixth such unit
+	int fn_0046de63() const;
+#elif defined( FN_0046DE63_EXPANDED_5 )	// MATCH-ONLY: another result, for a fifth such unit
 	long fn_0046de63();
 #elif defined( FN_0046DE63_EXPANDED_4 )	// MATCH-ONLY: a result, for a fourth such unit
 	int fn_0046de63();
@@ -32,7 +34,16 @@ private:
 	LONG fRefCount;
 };
 
-#if defined( FN_0046DE63_EXPANDED_5 )	// MATCH-ONLY: the same body for the fifth unit
+#if defined( FN_0046DE63_EXPANDED_6 )	// MATCH-ONLY: the same body for the sixth unit
+inline int fn_0046de63_Object::fn_0046de63() const
+{
+	if( ::InterlockedDecrement( const_cast< LONG* >( &fRefCount ) ) <= 0 )
+	{
+		delete const_cast< fn_0046de63_Object* >( this );
+	}
+	return 0;
+}
+#elif defined( FN_0046DE63_EXPANDED_5 )	// MATCH-ONLY: the same body for the fifth unit
 inline long fn_0046de63_Object::fn_0046de63()
 {
 	if( ::InterlockedDecrement( &fRefCount ) <= 0 )
