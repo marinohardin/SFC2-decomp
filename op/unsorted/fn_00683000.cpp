@@ -492,6 +492,17 @@ public:
 
 extern fn_00683e20_tree* g_00c69304;
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
+// destructor are empty, both folded into 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00683b20
+void fn_00683b20()
+{
+	atexit( fn_004bd431 );
+}
+
 // The control factory filed under a name, or 0.
 // FUNCTION: STARFLEETOP 0x00683d00
 fn_00683b30_factory fn_00683d00( const char *name )

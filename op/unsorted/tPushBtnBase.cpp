@@ -120,3 +120,12 @@ void tPushBtnBase::fn_00686780( int a )
 		break;
 	}
 }
+
+#define c_00684c00_from_words 1	// MATCH-ONLY: see c_00684c00.h
+#include "unsorted/c_00684c00.h"
+
+// HYPOTHESIS: the table of words at 0x008833d4; its name is not known.
+extern const unsigned int g_008833d4[ 4 ][ 3 ];
+
+// FUNCTION: STARFLEETOP 0x006867c0
+c_00684c00 g_00c69308( &g_008833d4[ 0 ][ 0 ] );
