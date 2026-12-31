@@ -285,3 +285,90 @@ unsigned char tDDSurfMgr::mIsSwapComplete()
     field_0004 = 0;
     return 1;
 }
+
+#include "unsorted/tGLPixFmt_accessors.h"
+
+// FUNCTION: STARFLEETOP 0x006b3bc0
+tGLSurface *tDDSurfMgr::mCreateSurface( const tGLPixFmt &pixFmt, unsigned int width, unsigned int height, unsigned char videoMemory )
+{
+    if ( !videoMemory )
+        return ( (tGLSurfMgr *)this )->tGLSurfMgr::mCreateSurface( pixFmt, width, height, 0 );
+
+    if ( width == 0 )
+    {
+        field_0004 = 8;
+        return NULL;
+    }
+    if ( height == 0 )
+    {
+        field_0004 = 9;
+        return NULL;
+    }
+    if ( !PixFmtIsValid( pixFmt ) )
+    {
+        field_0004 = 7;
+        return NULL;
+    }
+
+    // Video memory first, then system memory.
+    for ( int i = 0; i < 2; i++ )
+    {
+        LPDIRECTDRAWSURFACE surface;
+        DDSURFACEDESC2 ddsd;
+        memset( &ddsd, 0, sizeof( ddsd ) );
+        ddsd.dwSize = sizeof( ddsd );
+        ddsd.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
+        ddsd.dwWidth = width;
+        ddsd.dwHeight = height;
+        ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | ( i == 0 ? DDSCAPS_VIDEOMEMORY : DDSCAPS_SYSTEMMEMORY );
+        ddsd.ddpfPixelFormat.dwSize = sizeof( ddsd.ddpfPixelFormat );
+        if ( PixFmtID( pixFmt ) == 1 )
+        {
+            ddsd.ddpfPixelFormat.dwFlags = DDPF_PALETTEINDEXED8;
+        }
+        else
+        {
+            ddsd.ddpfPixelFormat.dwFlags = DDPF_RGB;
+            ddsd.ddpfPixelFormat.dwRBitMask = PixFmtMask( pixFmt, 0 );
+            ddsd.ddpfPixelFormat.dwGBitMask = PixFmtMask( pixFmt, 1 );
+            ddsd.ddpfPixelFormat.dwBBitMask = PixFmtMask( pixFmt, 2 );
+            ddsd.ddpfPixelFormat.dwRGBAlphaBitMask = PixFmtMask( pixFmt, 3 );
+        }
+        ddsd.ddpfPixelFormat.dwRGBBitCount = PixFmtBits( pixFmt );
+
+        HRESULT hr = fDD2->CreateSurface( (LPDDSURFACEDESC)&ddsd, &surface, NULL );
+        if ( hr != DD_OK )
+        {
+#line 627 "tDDSurfMgr.cpp"
+            mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mCreateSurface(): Could not create surface" );
+#line 345 "fn_006B32F0.cpp"
+            continue;
+        }
+
+        memset( &ddsd, 0, sizeof( ddsd ) );
+        ddsd.dwSize = sizeof( ddsd );
+        hr = surface->GetSurfaceDesc( (LPDDSURFACEDESC)&ddsd );
+        if ( hr != DD_OK )
+        {
+#line 638 "tDDSurfMgr.cpp"
+            mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mCreateSurface(): Could not obtain surface description" );
+#line 356 "fn_006B32F0.cpp"
+            surface->Release();
+            field_0004 = 7;
+            break;
+        }
+
+        tDDSurface *result = new tDDSurface;
+        if ( !result )
+        {
+            field_0004 = 4;
+            surface->Release();
+            break;
+        }
+        result->fn_006a7760( surface, &ddsd, 1 );
+        return result;
+    }
+
+    field_0004 = 7;
+    return NULL;
+}
