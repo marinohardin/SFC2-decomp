@@ -7,6 +7,7 @@
 // messages vtable reaches string assignment through do_get.
 #define XSTRING_OUT_OF_LINE_ERASE
 #include <locale>
+#include <new>
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b90_Obj.h"
 #include "unsorted/fn_00402b22_Inner.h"
@@ -220,6 +221,35 @@ template<> bool std::istreambuf_iterator<unsigned short, std::char_traits<unsign
 	return (!_Sbuf && !other._Sbuf) || (_Sbuf && other._Sbuf);
 }
 
+// MATCH-ONLY: defined in fn_007514e3_init.h, fn_00750000.cpp and fn_0074F000.cpp; declared so
+// that the constructors below call them or emit no copy of them.
+template<> inline void std::numpunct<unsigned short>::_Init(const std::_Locinfo&);
+template<> std::numpunct<unsigned short>::~numpunct();
+template<> std::basic_string<unsigned short> std::collate<unsigned short>::do_transform(const unsigned short*, const unsigned short*) const;
+
+// HYPOTHESIS: the virtual table and the initialiser identify the wide numpunct facet.
+// FUNCTION: STARFLEETOP 0x00753729
+template<> std::numpunct<unsigned short>::numpunct(size_t refs)
+	: std::locale::facet(refs)
+{
+	_Init(std::_Locinfo());
+}
+
+// HYPOTHESIS: the virtual table and the collation data identify the wide collate facet.
+// FUNCTION: STARFLEETOP 0x00753782
+template<> std::collate<unsigned short>::collate(size_t refs)
+	: std::locale::facet(refs)
+{
+	_Init(std::_Locinfo());
+}
+
+// MATCH-ONLY: VC6 emits the two constructors above only where they are used.
+void fn_emit_00753729(void* numpunct, void* collate, size_t refs)
+{
+	new (numpunct) std::numpunct<unsigned short>(refs);
+	new (collate) std::collate<unsigned short>(refs);
+}
+
 // HYPOTHESIS: the allocation and table identify the wide messages facet.
 // FUNCTION: STARFLEETOP 0x007537d6
 template<> std::messages<unsigned short>::messages(size_t refs)
@@ -428,7 +458,7 @@ template<> std::_Mpunct<unsigned short>::_Mpunct(size_t refs, bool international
 #include "unsorted/fn_0074eedb_narrow.h"	// MATCH-ONLY: the facets below emit these three units' members
 #include "unsorted/fn_0074ef14_time_put.h"
 #include "unsorted/fn_00750292_time_get.h"
-template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> const unsigned short* std::ctype<unsigned short>::do_is(const unsigned short*, const unsigned short*, mask*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_is(mask, const unsigned short*, const unsigned short*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_not(mask, const unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_tolower(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_tolower(unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_toupper(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_toupper(unsigned short*, const unsigned short*) const; template<> const char* std::ctype<unsigned short>::do_widen(const char*, const char*, unsigned short*) const;
+template<> unsigned short std::ctype<unsigned short>::do_widen(char) const; template<> const unsigned short* std::ctype<unsigned short>::do_is(const unsigned short*, const unsigned short*, mask*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_is(mask, const unsigned short*, const unsigned short*) const; template<> const unsigned short* std::ctype<unsigned short>::do_scan_not(mask, const unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_tolower(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_tolower(unsigned short*, const unsigned short*) const; template<> unsigned short std::ctype<unsigned short>::do_toupper(unsigned short) const; template<> const unsigned short* std::ctype<unsigned short>::do_toupper(unsigned short*, const unsigned short*) const; template<> const char* std::ctype<unsigned short>::do_widen(const char*, const char*, unsigned short*) const; template<> std::ctype<unsigned short>::~ctype();
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 

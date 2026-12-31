@@ -31,6 +31,16 @@ class tStatCounter
 {
 public:
 	tStatCounter( T* p = 0 );
+#if defined( SFCOP_STATCOUNTER_FROM_VALUE )
+	// HYPOTHESIS: the counter of a value it does not own, as tStats::GetCounter32 (0x00712e70)
+	// expands it; the original's parameter is not known.
+	// MATCH-ONLY: only in the unit that asks for it.
+	tStatCounter( T& value )
+	{
+		field_0.fPtr = &value;
+		field_0.fOwns = false;
+	}
+#endif
 	// HYPOTHESIS: the copy 0x005d4a81 expands: an empty counter, then the assignment.
 	tStatCounter( const tStatCounter& other )
 	{

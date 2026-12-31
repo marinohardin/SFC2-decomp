@@ -7,6 +7,7 @@
 #define FN_005DA180_STRING_COPY_CONSTRUCTOR	// MATCH-ONLY: for 0x006f20b0
 #define FN_005DA180_STRING_FN_006F2000	// MATCH-ONLY: _Grow as 0x006f21b0 expands it
 #define FN_005DA180_STRING_LIBRARY_ALLOCATOR	// MATCH-ONLY: for <set>, which 0x006f23c0 needs
+#define WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: this unit emits ~Thread (0x006f2690)
 #include <windows.h>
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
@@ -263,10 +264,39 @@ void fn_006f23c0_object::fn_006f25c0( unsigned long milliseconds )
 	} while( elapsed < milliseconds );
 }
 
+// Name from the exe's RTTI. HYPOTHESIS: a WONAPI::Thread with the object it pumps at +0x18.
+namespace WONAPI { class WONAPIPumpThread : public WONAPI::Thread
+	{
+	public:
+		void fn_006f26b0();
+
+		fn_006f23c0_object* field_18;
+	};
+}
+
 // FUNCTION: STARFLEETOP 0x006f2630
 fn_006f2630_object::fn_006f2630_object( int value )
 	: fn_006f2630_base( value )
 {
+}
+
+// The class has no destructor of its own: its deleting destructor calls Thread's.
+// FUNCTION: STARFLEETOP 0x006f2670 ??_GWONAPIPumpThread@WONAPI@@UAEPAXI@Z
+
+// MATCH-ONLY: exists only to make this unit emit the vftable, and with it the function above; not
+// a function of the original.
+WONAPI::WONAPIPumpThread* fn_emit_006f2670()
+{
+	return new WONAPI::WONAPIPumpThread;
+}
+
+// FUNCTION: STARFLEETOP 0x006f26b0
+void WONAPI::WONAPIPumpThread::fn_006f26b0()
+{
+	do
+	{
+		field_18->fn_006f25c0( 20 );
+	} while( !m_stopped );
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f3b1; its name is not known.

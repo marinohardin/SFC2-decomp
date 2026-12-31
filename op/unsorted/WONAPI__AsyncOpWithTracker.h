@@ -37,6 +37,7 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 #endif
 	public:
 		class TrackerCompletion;	// defined in fn_006E1000.cpp
+		void fn_006e1580();
 	private:
 		fn_005d90f6_tracker field_3c;
 #ifndef FN_005D9200_OBJECT_CONSTRUCTOR	// with it, field_3c has the flag that is here

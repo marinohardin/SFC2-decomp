@@ -596,6 +596,51 @@ double __cdecl atan(double x)
 	}
 }
 
+extern unsigned int g_0088eb88;			// the floating-point settings floor works with
+unsigned int fn_0073f623(unsigned int control, unsigned int mask);
+int fn_0073f4eb(double value);
+double fn_0073ee0a(int operation, double value, unsigned int control);
+double fn_0073ee5e(int flags, int operation, double value, double result, unsigned int control);
+extern "C" double __cdecl _frnd(double value);
+
+// Rounds down, by rounding with the settings in g_0088eb88. The error handler knows floor as
+// operation 11; fabs (0x0073851e) has the same frame.
+// HYPOTHESIS: two things differ. The original stores the rounded number and loads it back (fstp, fld)
+// where this body gives one fst, as at 0x00740357; and it tests control & 0x20 after the first block
+// that restores the settings, jumping back to that block, where this body tests it before.
+// A volatile result, a goto, one joined condition and long double casts do not change either.
+// FUNCTION: STARFLEETOP 0x0073967f
+extern "C" double __cdecl floor(double value)
+{
+	unsigned int control = fn_0073f623(g_0088eb88, 0xffff);
+	if ((((unsigned short*)&value)[3] & 0x7ff0) == 0x7ff0)
+	{
+		switch (fn_0073f4eb(value))
+		{
+		case 1:
+		case 2:
+			fn_0073f623(control, 0xffff);
+			return value;
+		case 3:
+			return fn_0073ee0a(11, value, control);
+		default:
+			return fn_0073ee5e(8, 11, value, value + 1.0, control);
+		}
+	}
+	double result = _frnd(value);
+	if (result == value)
+	{
+		fn_0073f623(control, 0xffff);
+		return result;
+	}
+	if (control & 0x20)
+	{
+		fn_0073f623(control, 0xffff);
+		return result;
+	}
+	return fn_0073ee5e(16, 11, value, result, control);
+}
+
 extern "C" double __cdecl pow(double x, double y);
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.

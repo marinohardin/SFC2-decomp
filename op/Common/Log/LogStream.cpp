@@ -292,4 +292,10 @@ tLogStream::tLogStream( tLog::tEventType eventType )
 	init( &fStreamBuf );
 }
 
+// FUNCTION: STARFLEETOP 0x006fef00
+std::ostream& __cdecl report( std::ostream& stream )
+{
+	return stream << "%%";
+}
+
 };

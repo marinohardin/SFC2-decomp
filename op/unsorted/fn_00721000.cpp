@@ -112,27 +112,25 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 #include "unsorted/tLanguageTag.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// The library's range erase of the language tags' multimap.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x007211b0
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
 
 
 
@@ -153,6 +151,190 @@ inline tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
 	CommonConstructor( use, spinCount, false, NULL );
 }
 
+#include "unsorted/fn_005d8703_ptr.h"
+#include "unsorted/fn_007212e0_vector.h"
+
+class fn_00720b30_ptr;
+namespace std
+{
+template<> void _Construct( fn_00720b30_ptr* _P, const fn_00720b30_ptr& _V );	// 0x00722420
+}
+
+// MATCH-ONLY: the library's _Destroy, the element's destructor (0x005d8703) by the name it is claimed under.
+// FUNCTION: STARFLEETOP 0x007212e0
+template<> void std::vector< tSmartPtr<tLanguageTag> >::_Destroy( iterator _F, iterator _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_005d8703_ptr*)_F )->fn_005d8703_ptr::~fn_005d8703_ptr();
+}
+
+// MATCH-ONLY: the library's _Ucopy, with _Construct by the name the symbol table gives it.
+// FUNCTION: STARFLEETOP 0x00721310
+template<> std::vector< tSmartPtr<tLanguageTag> >::iterator std::vector< tSmartPtr<tLanguageTag> >::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		std::_Construct( (fn_00720b30_ptr*)_P, *(const fn_00720b30_ptr*)_F );
+	return _P;
+}
+
+// MATCH-ONLY: the library's _Ufill, likewise.
+// FUNCTION: STARFLEETOP 0x00721350
+template<> void std::vector< tSmartPtr<tLanguageTag> >::_Ufill( iterator _F, size_type _N, const tSmartPtr<tLanguageTag>& _X )
+{
+	for( ; 0 < _N; --_N, ++_F )
+		std::_Construct( (fn_00720b30_ptr*)_F, *(const fn_00720b30_ptr*)&_X );
+}
+
+// MATCH-ONLY: a user so that the two specializations above are emitted: the members are inline in the
+// library's class.
+class fn_emit_00721310 : public std::vector< tSmartPtr<tLanguageTag> >
+{
+public:
+	static void Use( iterator (fn_emit_00721310::**copy)( const_iterator, const_iterator, iterator ),
+		void (fn_emit_00721310::**fill)( iterator, size_type, const tSmartPtr<tLanguageTag>& ) )
+	{
+		*copy = &fn_emit_00721310::_Ucopy;
+		*fill = &fn_emit_00721310::_Ufill;
+	}
+};
+
+void fn_emit_00721350( void* use )
+{
+	*(void (**)())use = (void (*)())&fn_emit_00721310::Use;
+}
+
+// The library's single-element erase of the language tags' multimap, which the range erase above calls.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x00721380
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _P )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		while ( _X != _Root() && _Color( _X ) == _Black )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
+				}
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
+				}
+			}
+		_Color( _X ) = _Black;
+	}
+	_Destval( &_Value( _Y ) );
+	_Freenode( _Y );
+	--_Size;
+	return ( _P );
+}
+
 // The library's _Erase of the language tags' multimap, which the destructor above calls.
 // FUNCTION: STARFLEETOP 0x00721760
 template<> void fn_00613c70_tree::_Erase( _Nodeptr _X )
@@ -164,6 +346,102 @@ template<> void fn_00613c70_tree::_Erase( _Nodeptr _X )
 		std::_Destroy( &_Value( _X ) );
 		_Freenode( _X );
 	}
+}
+
+namespace std
+{
+template<> void _Construct( fn_00613c70_tree::value_type* _P, const fn_00613c70_tree::value_type& _V );	// 0x00722470
+}
+
+// The library's _Insert of the language tags' multimap.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x007217a0
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	_Consval( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted: the member is protected and inline
+// in the library's class.
+class fn_emit_007217a0 : public fn_00613c70_tree
+{
+public:
+	static void Use( iterator (fn_emit_007217a0::**insert)( _Nodeptr, _Nodeptr, const value_type& ) )
+	{
+		*insert = &fn_emit_007217a0::_Insert;
+	}
+};
+
+void fn_emit_007217a0_use( void* use )
+{
+	*(void (**)())use = (void (*)())&fn_emit_007217a0::Use;
 }
 
 #include <vector>
@@ -443,3 +721,11 @@ void fn_emit_007212c0( tOptex* optex )
 	new( optex ) tOptex( tThreadState::kUseThreadObject, 0 );
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: a user so that the range erase (0x007211b0) is emitted: the member is inline in the
+// library's class.
+typedef fn_00613c70_tree::iterator (fn_00613c70_tree::*fn_emit_007211b0_member)( fn_00613c70_tree::iterator, fn_00613c70_tree::iterator );
+void fn_emit_007211b0( fn_emit_007211b0_member* member )
+{
+	*member = &fn_00613c70_tree::erase;
+}

@@ -237,6 +237,24 @@ unsigned long tObject_006e3000::FUN_006e31b0()
 	}
 	return wait;
 }
+
+#include "unsorted/WONAPI__TimerThread.h"
+
+// The thread's loop: it sleeps until the next timer is due or the event is set.
+// FUNCTION: STARFLEETOP 0x006e3200
+void WONAPI::TimerThread::fn_vfunction0()
+{
+	m88 = ::GetTickCount();
+	while ( true )
+	{
+		::WaitForSingleObject( m_event.m_handle, reinterpret_cast< tObject_006e3000* >( this )->FUN_006e31b0() );
+		if ( !m_stopped )
+			reinterpret_cast< tObject_006e3000* >( this )->FUN_006e3000();
+		else
+			return;
+	}
+}
+
 #define tRef_006e15b0_CONSTRUCTOR	// MATCH-ONLY: see the header
 #include "unsorted/tObject_006e3240.h"
 // The declarations that stood here and the two inline bodies that stood below are in that header,
@@ -292,6 +310,24 @@ void tObject_006e3240::FUN_006e3270()
 {
 	m10 = 0;
 	FUN_006e3240();
+}
+
+#define WONAPI_WRITEBUFFER_MEMBERS	// MATCH-ONLY: see the header
+#include "unsorted/WONAPI__SocketOp.h"
+
+// FUNCTION: STARFLEETOP 0x006e3280
+WONAPI::WriteBuffer::WriteBuffer( unsigned char param_1 )
+{
+	m10 = 0;
+	m04 = param_1;
+	reinterpret_cast< tObject_006e3240* >( this )->FUN_006e3240();
+}
+
+// FUNCTION: STARFLEETOP 0x006e32b0
+// FUNCTION: STARFLEETOP 0x006e32d0
+WONAPI::WriteBuffer::~WriteBuffer()
+{
+	delete m10;
 }
 
 // FUNCTION: STARFLEETOP 0x006e32f0
@@ -1000,6 +1036,22 @@ fn_006e3ca0_pair::fn_006e3ca0_pair(const fn_006e0700_ref& first, const unsigned 
 {
 	m00 = first.mPtr ? fn_006e3ca0_addref(first.mPtr) : 0;
 	m04 = second;
+}
+
+class tThread;
+
+// FUNCTION: STARFLEETOP 0x006e3ce0
+template<> std::list< tThread* >::iterator std::list< tThread* >::iterator::operator++( int )
+{
+	iterator _Tmp = *this;
+	++*this;
+	return _Tmp;
+}
+
+// MATCH-ONLY: the specialization stays inline; taking its address makes this unit emit it.
+void fn_emit_006e3ce0( std::list< tThread* >::iterator ( std::list< tThread* >::iterator::** step )( int ) )
+{
+	*step = &std::list< tThread* >::iterator::operator++;
 }
 
 // HYPOTHESIS: insert(iterator, const value_type&) of the timer table, built

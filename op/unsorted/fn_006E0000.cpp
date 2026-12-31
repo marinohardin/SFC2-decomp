@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <string.h>
 #include <map>
+#define WONAPI_ASYNCOP_MEMBERS	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e0530_lock.h"
 #include <algorithm>
@@ -15,9 +16,8 @@
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/tObject_006e3640.h"
-
-
-
+#include "Common/DataStore/Streamable.h"
+#include "Common/Database/Database.h"
 
 
 
@@ -151,6 +151,66 @@ fn_006e0150_tree::fn_006e0150_tree(const std::less<unsigned long>& pred, bool mu
 {
 }
 
+// The iterator's step back (<xtree>) of the trees with this shape, under the symbol table's name.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+typedef std::map<const type_info*, nDataStore::tStreamable::tObjectIDInfo>::_Imp fn_006fa190_tree;
+
+// FUNCTION: STARFLEETOP 0x006e01c0
+template<> void fn_006fa190_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
+// HYPOTHESIS: the 20-byte element of the two library functions below; the symbol table names them
+// for tStreamDatabaseStorage::tBlock, which is 0x28 bytes.
+struct fn_006e0220_elem
+{
+	long m_00[5];
+};
+
+typedef nDatabase::tStreamDatabaseStorage::tBlock fn_006e0250_block;
+
+// The library's vector::_Ufill (<vector>) and _Construct (<memory>), under the symbol table's names.
+// MATCH-ONLY: written as specializations that work on the 20-byte element.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006e0220
+template<> void vector<fn_006e0250_block>::_Ufill( iterator _F, size_type _N, const fn_006e0250_block& _X )
+{
+	for (; 0 < _N; --_N, _F = (iterator)((fn_006e0220_elem*)_F + 1))
+		_Construct((fn_006e0220_elem*)_F, *(const fn_006e0220_elem*)&_X);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0250
+template<> void _Construct( fn_006e0250_block* _P, const fn_006e0250_block& _V )
+{
+	new ((void*)_P) fn_006e0220_elem(*(const fn_006e0220_elem*)&_V);
+}
+};
+
+// MATCH-ONLY: never called; makes VC6 emit the _Ufill above.
+#pragma inline_depth(0)
+struct fn_006e0220_open : public std::vector<fn_006e0250_block>
+{
+	void fn_emit_006e0220(const fn_006e0250_block& value) { _Ufill(begin(), 1, value); }
+};
+
+void fn_emit_006e0220_use(fn_006e0220_open& blocks, const fn_006e0250_block& value)
+{
+	blocks.fn_emit_006e0220(value);
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: a container's construct step for a 24-byte element (a copy guarded by
 // a null test); the element type is unknown.
 // FUNCTION: STARFLEETOP 0x006e0270
@@ -196,6 +256,65 @@ fn_0074d41f_Object g_00c7ef55;
 // FUNCTION: STARFLEETOP 0x006e03b0
 // FUNCTION: STARFLEETOP 0x006e03a0
 fn_0074d8ad_Object g_00c7ef54;
+
+// MATCH-ONLY: auto_inline off: 0x006e0950 calls the constructor.
+#pragma auto_inline(off)
+// FUNCTION: STARFLEETOP 0x006e03d0
+WONAPI::AsyncOp::AsyncOp()
+{
+	field_24 = 0;
+	field_28 = 0xffffffff;
+	field_2c = 1;
+	field_30 = 0x186a4;
+	field_34 = false;
+}
+#pragma auto_inline()
+
+// The members end themselves: the section and the two counted pointers.
+// MATCH-ONLY: the body is empty and compiles to the original's bytes, which store the class's
+// vftable first; a destructor left to the compiler does not.
+#pragma auto_inline(off)
+// FUNCTION: STARFLEETOP 0x006e0420
+// FUNCTION: STARFLEETOP 0x006e0440
+WONAPI::AsyncOp::~AsyncOp()
+{
+}
+#pragma auto_inline()
+
+// HYPOTHESIS: the counted pointer to an operation, with the constructor and destructor that
+// fn_006e0700_ref does not declare.
+class fn_006e0cd0_ref : public fn_006e0700_ref
+{
+public:
+	fn_006e0cd0_ref(fn_006e0520_owner* object = 0) { mPtr = object ? object->fn_addref() : 0; }
+	fn_006e0cd0_ref(const fn_006e0cd0_ref& other) { mPtr = other.mPtr ? other.mPtr->fn_addref() : 0; }
+	~fn_006e0cd0_ref()
+	{
+		if (mPtr)
+			mPtr->fn_release();
+	}
+	fn_006e0520_owner* get() const { return mPtr; }
+};
+
+// Name from the exe's RTTI. HYPOTHESIS: the 0x40-byte object fn_006e0700_elem stands for above.
+namespace WONAPI { class TimeoutOp : public WONAPI::AsyncOp
+	{
+	public:
+		TimeoutOp() {}
+		virtual void fn_006e0a20();
+		virtual void fn_006e0a60();
+
+	private:
+		fn_006e0cd0_ref field_3c;	// HYPOTHESIS: the owner that fn_006e0700_elem's constructor keeps here
+	};
+}
+
+// MATCH-ONLY: never called; the construction makes VC6 emit the vftable and the deleting destructor.
+void fn_emit_006e0990()
+{
+	new WONAPI::TimeoutOp;
+}
+
 
 // FUNCTION: STARFLEETOP 0x006e04e0
 void fn_006e0520_owner::fn_006e04e0(int a1)
@@ -386,6 +505,27 @@ fn_006e0700_elem::fn_006e0700_elem(fn_006e0520_owner* owner) : fn_006e0700_holde
 	reinterpret_cast<fn_006e0520_owner*>(this)->fn_006e04e0(2);
 }
 
+// FUNCTION: STARFLEETOP 0x006e0990 ??_GTimeoutOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006e09b0 ??1TimeoutOp@WONAPI@@UAE@XZ
+
+// Ends the operation held with the result 0x186a1 and drops it.
+// FUNCTION: STARFLEETOP 0x006e0a20
+void WONAPI::TimeoutOp::fn_006e0a20()
+{
+	field_3c.mPtr->fn_006e0530(0x186a1);
+	field_3c.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0a60
+void WONAPI::TimeoutOp::fn_006e0a60()
+{
+	if (field_3c.mPtr) {
+		field_3c.mPtr->fn_006e0520();
+		field_3c.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+	}
+}
+
 // HYPOTHESIS: the original's scoped lock, as fn_006e0530_lock but with an unsigned count that
 // fn_unlock tests.
 class fn_006e0de0_lock
@@ -416,34 +556,36 @@ public:
 	unsigned int mCount;
 };
 
-// HYPOTHESIS: the critical section as a member that makes and deletes itself.
-class fn_006e0aa0_section
-{
-public:
-	fn_006e0aa0_section() { ::InitializeCriticalSection(&mSection); }
-	~fn_006e0aa0_section() { ::DeleteCriticalSection(&mSection); }
+// fn_006e0aa0_section is in unsorted/fn_006e0aa0_section.h.
 
-	CRITICAL_SECTION mSection;
-};
-
+#define WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: this unit emits ~Event (0x006e0b50)
 #include "unsorted/WONAPI__Thread.h"
 
-// HYPOTHESIS: the counted pointer to an operation, with the constructor and destructor that
-// fn_006e0700_ref does not declare.
-class fn_006e0cd0_ref : public fn_006e0700_ref
-{
-public:
-	fn_006e0cd0_ref(fn_006e0520_owner* object = 0) { mPtr = object ? object->fn_addref() : 0; }
-	fn_006e0cd0_ref(const fn_006e0cd0_ref& other) { mPtr = other.mPtr ? other.mPtr->fn_addref() : 0; }
-	~fn_006e0cd0_ref()
-	{
-		if (mPtr)
-			mPtr->fn_release();
-	}
-	fn_006e0520_owner* get() const { return mPtr; }
-};
-
 typedef std::list<fn_006e0cd0_ref> fn_006e0cd0_list;
+
+// MATCH-ONLY: the list iterator's step the original shares (0x006e3ce0), by list<tThread*>'s name;
+// declared as a specialization, so that VC6 calls it.
+class tThread;
+typedef std::list<tThread*> fn_006e3ce0_list;
+template<> fn_006e3ce0_list::iterator fn_006e3ce0_list::iterator::operator++(int);
+
+// MATCH-ONLY: the library's destructor of the list, with the step and the erase (0x006e3750) by the
+// names their addresses have.
+typedef std::list<tObject_005d6a66>::iterator fn_006e3750_iterator;
+template<> inline fn_006e0cd0_list::~list()
+{
+	// MATCH-ONLY: the step through a pointer, because VC6 expands a plain call; its hidden argument is
+	// written out.
+	typedef fn_006e3750_iterator* (fn_006e3ce0_list::iterator::*tStep)(fn_006e3750_iterator* result, int);
+	tStep step = (tStep)(fn_006e3ce0_list::iterator (fn_006e3ce0_list::iterator::*)(int))&fn_006e3ce0_list::iterator::operator++;
+	iterator _F = begin(), _L = end();
+	while (_F != _L) {
+		fn_006e3750_iterator before;
+		((tObject_006e3640*)this)->FUN_006e3750(*(((fn_006e3ce0_list::iterator&)_F).*step)(&before, 0));
+	}
+	_Freenode(_Head);
+	_Head = 0, _Size = 0;
+}
 
 // MATCH-ONLY: the list's node maker (0x006d2bc0) and element copy (0x006d4130) are folded with
 // those of other lists. 0x006e0cd0 adds its element through the list whose name the symbol table
@@ -535,6 +677,22 @@ extern fn_006e0cd0_owner* g_00c7ef58;
 WONAPI::AsyncOpContainer::AsyncOpContainer()
 {
 	mCurrent.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+}
+
+// Ends the operations that still wait: one that is still running is ended with 0x186a2 first.
+// FUNCTION: STARFLEETOP 0x006e0b70
+// FUNCTION: STARFLEETOP 0x006e0b90
+WONAPI::AsyncOpContainer::~AsyncOpContainer()
+{
+	while (mOps.size() != 0) {
+		((fn_006e7f40_ref&)mCurrent).set(mOps.front().mPtr);
+		// MATCH-ONLY: the library's pop_front, with the erase by the name its address has.
+		tObject_006e3640* ops = (tObject_006e3640*)&mOps;
+		ops->FUN_006e3750(ops->mList.begin());
+		if (mCurrent.mPtr->m30 == 0x186a0)
+			mCurrent.mPtr->fn_006e0520();
+		mCurrent.mPtr->fn_006e05d0();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006e0cd0

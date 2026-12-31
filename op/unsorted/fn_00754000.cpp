@@ -5,8 +5,20 @@
 
 #include <errno.h>
 #include <limits.h>
-#include <locale>
 #include <stdio.h>
+#include <stdlib.h>
+// MATCH-ONLY: the original's _Timevec releases its block with operator delete (0x00754edd), where
+// this compiler's header writes free.
+#define free(pointer) operator delete(pointer)
+#include <xlocale>
+// MATCH-ONLY: <locale> itself uses this instance, so the specialization at 0x007560cd is declared before it.
+namespace std
+{
+template<class _E> class collate;
+template<> const collate<char>& use_facet(const locale&, const collate<char>*, bool);
+}
+#include <locale>
+#undef free
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/tFx_Base.h"
@@ -53,8 +65,88 @@ void fn_00754092()
 	g_00c807e4 = 0;
 }
 
+typedef std::money_get<char, fn_00754586_Iter> fn_00754100_MoneyGet;
+typedef std::money_put<char, fn_007547af_Iter> fn_00754100_MoneyPut;
+typedef std::moneypunct<char, false> fn_00754100_Moneypunct;
+typedef std::moneypunct<char, true> fn_00754100_MoneypunctIntl;
+typedef std::time_get<char, fn_00754586_Iter> fn_00754100_TimeGet;
+typedef std::time_put<char, fn_007547af_Iter> fn_00754100_TimePut;
+typedef std::time_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > fn_00754100_WideTimePut;
+
+// The library's use_facet for each narrow facet, defined in fn_00756000.cpp, and the wide
+// time_put's _Init, defined in fn_00750000.cpp (0x0075072e).
+namespace std
+{
+template<> const messages<char>& use_facet(const locale&, const messages<char>*, bool);
+template<> const fn_00754100_MoneyGet& use_facet(const locale&, const fn_00754100_MoneyGet*, bool);
+template<> const fn_00754100_MoneyPut& use_facet(const locale&, const fn_00754100_MoneyPut*, bool);
+template<> const fn_00754100_TimeGet& use_facet(const locale&, const fn_00754100_TimeGet*, bool);
+template<> const fn_00754100_TimePut& use_facet(const locale&, const fn_00754100_TimePut*, bool);
+template<> void time_put<wchar_t, ostreambuf_iterator<wchar_t, char_traits<wchar_t> > >::_Init(const _Locinfo&);
+}
+
+// Members of these facets that are defined further down, declared before their first use.
+template<> int std::collate<char>::do_compare(const char*, const char*, const char*, const char*) const;
+template<> long std::collate<char>::do_hash(const char*, const char*) const;
+template<> inline std::messages<char>::~messages();
+template<> inline std::_Mpunct<char>::~_Mpunct();
+template<> inline std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::~time_get();
+template<> inline std::time_put<char, fn_007547af_Iter>::~time_put();
+
+// MATCH-ONLY: the linker folded the narrow time_put's _Init with the wide one, whose name the call has.
+struct fn_emit_00754100 : fn_00754100_WideTimePut
+{
+	void emit(const std::_Locinfo& info) { _Init(info); }
+};
+
+template<> inline void std::time_put<char, fn_007547af_Iter>::_Init(const std::_Locinfo& info)
+{
+	((fn_emit_00754100*)this)->emit(info);
+}
+
+// Adds one facet when its own category is asked for: a new one, or the one the source locale holds.
+#define fn_00754100_ADD(Facet) \
+	if ((((1 << Facet::_Getcat()) >> 1) & categories) == 0) \
+		; \
+	else if (source == 0) \
+		result->_Addfac(new Facet(info), Facet::id); \
+	else \
+		result->_Addfac((facet*)&std::use_facet(*source, (const Facet*)0, true), Facet::id)
+
+// FUNCTION: STARFLEETOP 0x00754100
+void __cdecl std::locale::_Locimp::_Makexloc(const _Locinfo& info, category categories, _Locimp* result, const locale* source)
+{
+	std::_Lockit lock;
+	fn_00754100_ADD(std::collate<char>);
+	fn_00754100_ADD(std::messages<char>);
+	fn_00754100_ADD(fn_00754100_MoneyGet);
+	fn_00754100_ADD(fn_00754100_MoneyPut);
+	fn_00754100_ADD(fn_00754100_Moneypunct);
+	fn_00754100_ADD(fn_00754100_MoneypunctIntl);
+	fn_00754100_ADD(fn_00754100_TimeGet);
+	fn_00754100_ADD(fn_00754100_TimePut);
+}
+
 // Defined below; declared before its first use.
 template<> inline void std::string::resize(size_type);
+
+// HYPOTHESIS: the original is the library's collate<char>::do_compare. It does not rotate the loop and
+// reads both ends from the stack; this body rotates the loop and keeps one end in a register.
+// FUNCTION: STARFLEETOP 0x00754458
+template<> int std::collate<char>::do_compare(const char* first1, const char* last1,
+	const char* first2, const char* last2) const
+{
+	for (; first1 != last1 && first2 != last2; ++first1, ++first2)
+	{
+		if (*first2 > *first1)
+			return -1;
+		else if (*first2 < *first1)
+			return 1;
+	}
+	if (first1 == last1 && first2 != last2)
+		return -1;
+	return first1 != last1;
+}
 
 // FUNCTION: STARFLEETOP 0x00754496
 template<> inline std::string std::collate<char>::do_transform(const char* first, const char* last) const
@@ -84,6 +176,36 @@ std::string fn_emit_00754496::emit(const char* first, const char* last) const
 	typedef std::collate<char> tFacet;
 	return this->tFacet::do_transform(first, last);
 }
+
+// FUNCTION: STARFLEETOP 0x00754565
+template<> long std::collate<char>::do_hash(const char* first, const char* last) const
+{
+	unsigned long value = 0;
+	for (; first != last; ++first)
+		value = (value << 8 | value >> 24) + *first;
+	return (long)value;
+}
+
+// MATCH-ONLY: VC6 emits do_compare and do_hash only where they are used.
+struct fn_emit_00754458 : std::collate<char>
+{
+	int compare_emit(const char* first, const char* last) const;
+	long hash_emit(const char* first, const char* last) const;
+};
+
+#pragma inline_depth(0)
+int fn_emit_00754458::compare_emit(const char* first, const char* last) const
+{
+	typedef std::collate<char> tFacet;
+	return this->tFacet::do_compare(first, last, first, last);
+}
+
+long fn_emit_00754458::hash_emit(const char* first, const char* last) const
+{
+	typedef std::collate<char> tFacet;
+	return this->tFacet::do_hash(first, last);
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00754586
 template<> inline std::string std::messages<char>::do_get(catalog, int,
@@ -210,12 +332,65 @@ void fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, const s
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x007549f1
+template<> inline char std::numpunct<char>::do_decimal_point() const
+{
+	return _Dp;
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_007549f1 : std::numpunct<char>
+{
+	char emit() const;
+};
+
+#pragma inline_depth( 0 )
+char fn_emit_007549f1::emit() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_decimal_point();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x007549f5
 bool tFx_Base::vfunction6()
 {
 	// MATCH-ONLY: the byte is returned as it is; a char converted to bool is compared with 0.
 	return *(bool*)&field_0d;
 }
+
+// FUNCTION: STARFLEETOP 0x007549f9
+template<> inline std::string std::numpunct<char>::do_falsename() const
+{
+	return (std::string(_Nf));
+}
+
+// FUNCTION: STARFLEETOP 0x00754a2f
+template<> inline std::string std::numpunct<char>::do_truename() const
+{
+	return (std::string(_Nt));
+}
+
+// MATCH-ONLY: VC6 emits the two specializations above only where they are called.
+struct fn_emit_007549f9 : std::numpunct<char>
+{
+	std::string emit_false() const;
+	std::string emit_true() const;
+};
+
+#pragma inline_depth( 0 )
+std::string fn_emit_007549f9::emit_false() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_falsename();
+}
+
+std::string fn_emit_007549f9::emit_true() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_truename();
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00754a65
 template<> inline std::string std::_Mpunct<char>::do_negative_sign() const
@@ -293,6 +468,19 @@ template<> inline std::time_get<char, std::istreambuf_iterator<char, std::char_t
 
 // MATCH-ONLY: emit the ordinary time_get destructor at 0x00754e9e in this unit.
 template class std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >;
+
+// HYPOTHESIS: the table at 0x007bd88c identifies the narrow time_put facet.
+// FUNCTION: STARFLEETOP 0x00754edd
+template<> inline std::time_put<char, fn_007547af_Iter>::~time_put()
+{
+}
+
+// MATCH-ONLY: emit only the time_put destructor at 0x00754edd.
+void fn_emit_00754edd(std::time_put<char, fn_007547af_Iter>* facet)
+{
+	typedef std::time_put<char, fn_007547af_Iter> tFacet;
+	facet->tFacet::~tFacet();
+}
 
 // HYPOTHESIS: both moneypunct variants share the base table at 0x007bd958.
 // FUNCTION: STARFLEETOP 0x00754efc

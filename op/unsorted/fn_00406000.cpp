@@ -53,7 +53,7 @@ bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count)
 }
 class fn_00402b90_Obj;
 fn_00402b90_Obj* fn_0040673f(fn_00402b90_Obj* p);
-template<> void std::numpunct<char>::_Init(const std::_Locinfo& _Lobj);	// 0x0040683e
+template<> void std::numpunct<char>::_Init(const std::_Locinfo& _Lobj);	template<> std::string std::numpunct<char>::do_grouping() const;	// 0x0040683e, 0x0075020e
 // HYPOTHESIS: the original is the library's use_facet instantiation for numpunct<char>.
 // FUNCTION: STARFLEETOP 0x004060d8
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet)

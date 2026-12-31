@@ -190,6 +190,18 @@ expand:
 	return fn_00730540(pool, flags & ~2UL, size);
 }
 
+int __fastcall fn_0072fb10(char *page, int release);
+
+// FUNCTION: STARFLEETOP 0x00730510
+void __fastcall fn_00730510(char *block, int *result)
+{
+	char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+	*(char **)block = *(char **)(page + 0x0c);
+	*(char **)(page + 0x0c) = block;
+	if (!--*(unsigned short *)(page + 8))
+		*result = fn_0072fb10(page, 0);
+}
+
 char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size);
 char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags);
 
@@ -366,6 +378,55 @@ int __stdcall fn_00730740(char *block)
 			LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
 	}
 	return 1;
+}
+
+// HYPOTHESIS: free a block of a variable-size page. The size word before the block has two flags:
+// 1 for a block in use, 2 for a preceding block in use. The block is joined with its free
+// neighbours, and it enters the free list only when the preceding block did not absorb it.
+// FUNCTION: STARFLEETOP 0x00730900
+void __fastcall fn_00730900(char *block, int *result)
+{
+	char *entry = block - 2;
+	char *page = (char *)((unsigned long)entry & 0xffff0000) + 0x10;
+	int separate = 1;
+	if (!(*(unsigned short *)entry & 2))
+	{
+		char *freed = entry;
+		entry -= *(unsigned short *)(entry - 2);
+		*(unsigned short *)entry += *(unsigned short *)freed & 0xfffc;
+		separate = 0;
+	}
+	else
+		*(unsigned short *)entry &= 0xfffe;
+	char *next = entry + (*(unsigned short *)entry & 0xfffc);
+	if (!(*(unsigned short *)next & 1))
+	{
+		*(unsigned short *)entry += *(unsigned short *)next & 0xfffc;
+		if (next == *(char **)(page + 0x0c))
+			*(char **)(page + 0x0c) = entry;
+		*(char **)(*(char **)(next + 6) + 2) = *(char **)(next + 2);
+		*(char **)(*(char **)(next + 2) + 6) = *(char **)(next + 6);
+		next = entry + (*(unsigned short *)entry & 0xfffc);
+	}
+	unsigned short available = *(unsigned short *)entry & 0xfffc;
+	*(unsigned short *)(next - 2) = available;
+	unsigned short *largest = *(unsigned short **)(page + 4);
+	if (available > *largest)
+		*largest = *(unsigned short *)entry & 0xfffc;
+	*(unsigned short *)next &= 0xfffd;
+	if (separate)
+	{
+		char *last = *(char **)(page + 0x10);
+		if (*(char **)(last + 2) != last)
+			(*(unsigned short **)(page + 4))[1] &= 0x7fff;
+		last = *(char **)(page + 0x10);
+		*(char **)(entry + 6) = last;
+		*(char **)(entry + 2) = *(char **)(last + 2);
+		*(char **)(*(char **)(last + 2) + 6) = entry;
+		*(char **)(last + 2) = entry;
+	}
+	if (!--*(unsigned short *)(page + 8))
+		*result = fn_0072fb10(page, 0);
 }
 
 unsigned long fn_00731270(void *memory);

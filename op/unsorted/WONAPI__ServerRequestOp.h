@@ -34,6 +34,8 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 		virtual ~ServerRequestOp();
 		// HYPOTHESIS: virtual, as the table knows it from a vftable; the slots before it are not declared.
 		virtual long fn_005d9082();
+		void fn_006df6d0();
+		void fn_006df7d0();
 #ifdef WONAPI_SERVERREQUESTOP_MEMBERS
 		// HYPOTHESIS: the slot of the vftable that AsyncOpWithTracker::fn_006de8e0 fills with a refusal;
 		// not declared virtual, because the two placeholder names cannot override each other.
@@ -65,7 +67,11 @@ namespace WONAPI { class ServerRequestOp : public fn_006dea40_base
 		WONAPI::SmartPtr< fn_0046de63_Object > field_d4;
 		WONAPI::SmartPtr< fn_0046de63_Object > field_d8;
 #else
-		char field_3c[ 0xd4 - 0x3c ];
+		char field_3c[ 0x80 - 0x3c ];
+		void* field_80;	// HYPOTHESIS: a counted pointer to the socket
+		char field_84[ 0xac - 0x84 ];
+		void* field_ac;	// HYPOTHESIS: a counted pointer
+		char field_b0[ 0xd4 - 0xb0 ];
 		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
 		char field_d8[ 0xdc - 0xd8 ];
 #endif

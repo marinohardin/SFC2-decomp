@@ -71,7 +71,11 @@ inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wcha
 #include "unsorted/tLock_006e3000.h"
 #include "unsorted/tObject_006e36a0.h"
 #include "unsorted/tObject_006e3000.h"
+#define WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: 0x006e2a10 expands them
 #include "unsorted/WONAPI__Thread.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_005d6a66_value.h"
 
 // 0x006e24f0; the name is the SDK library's.
 wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length );
@@ -141,6 +145,30 @@ bool fn_006e1db0_object::fn_006e22f0(const std::string &name, long data, long si
     return true;
 }
 
+#include "unsorted/WONAPI__RegKey.h"
+
+// Deletes the named value; false when the key is closed or the name is empty.
+// FUNCTION: STARFLEETOP 0x006e2330
+bool WONAPI::RegKey::fn_006e2330( const std::string& name )
+{
+	if ( name.length() > 0 && m08 )
+		return ::RegDeleteValueA( m04, name.c_str() ) == ERROR_SUCCESS;
+	return false;
+}
+
+// Deletes the subkey named by the other key's path, closing that key first.
+// FUNCTION: STARFLEETOP 0x006e2370
+bool WONAPI::RegKey::fn_006e2370( RegKey& key )
+{
+	if ( m08 )
+	{
+		if ( key.m08 )
+			reinterpret_cast<fn_006e1db0_object&>( key ).fn_006e1e90();
+		return ::RegDeleteKeyA( m04, key.m0c.c_str() ) == ERROR_SUCCESS;
+	}
+	return false;
+}
+
 // HYPOTHESIS: only registers differ. In the destructor of result, expanded at the end, the original
 // holds the buffer in eax and its count in cl; this holds them in ecx and al.
 // FUNCTION: STARFLEETOP 0x006e23c0
@@ -185,6 +213,7 @@ std::string fn_006e2520( const std::string& text )
 	return result;
 }
 
+#define WONAPI_TIMERTHREAD_DESTRUCTOR	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__TimerThread.h"
 
 void __cdecl fn_006d1310( void* param );
@@ -298,6 +327,41 @@ fn_006e28e0_object::~fn_006e28e0_object()
 				fn_006e28e0_release( entry->m00 );
 			operator delete( entry );
 		}
+	}
+}
+
+// The timer table's destructor again, as 0x006e2a10 expands it.
+inline fn_006e2a10_table::~fn_006e2a10_table()
+{
+	// MATCH-ONLY: the tree's begin(), by the copy the original calls (0x006dc5c0), through a pointer
+	// because VC6 expands a plain call; the hidden argument is written out, so that the result is
+	// built in place.
+	typedef void (fn_006dc5c0_tree::*tBegin)( fn_0060ac82_tree::iterator* result );
+	tBegin begin = (tBegin)(fn_006dc5c0_tree::iterator (fn_006dc5c0_tree::*)())&fn_006dc5c0_tree::begin;
+	fn_0060ac82_tree::iterator it;
+	for ( ( (fn_006dc5c0_tree*)&m00->*begin )( &it ); it != m00.end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+	{
+		tObject_006dbc40* entry = ( *it ).second;
+		if ( entry )
+		{
+			( (fn_005d6a66_value*)entry )->fn_005d6a66();
+			operator delete( entry );
+		}
+	}
+}
+
+// Ends every operation that still has a timer.
+// FUNCTION: STARFLEETOP 0x006e28c0
+// FUNCTION: STARFLEETOP 0x006e2a10
+WONAPI::TimerThread::~TimerThread()
+{
+	// MATCH-ONLY: a block of its own, so that the iterators of the members' destructors share its slot.
+	{
+		fn_0060ac82_tree::iterator it;
+		for ( it = m30.m00.begin(); it != m30.m00.end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+			( (fn_006e0520_owner*)( *it ).second->m00 )->fn_006e0520();
+		for ( it = m5c.m00.begin(); it != m5c.m00.end(); ++it )
+			( (fn_006e0520_owner*)( *it ).second->m00 )->fn_006e0520();
 	}
 }
 
