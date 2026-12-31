@@ -253,7 +253,10 @@ def join_added(rows, added, markers):
             order = [after, i] if marker is not None and marker <= address else [i, after]
             own = profile_of(address, address)
             order = [k for k in order if k is not None and k >= 0]
-            i = next((k for k in order if rows[k]['profile'] == own), order[0])
+            i = next((k for k in order if rows[k]['profile'] == own), None)
+            if i is None:
+                raise ValueError(f'{os.path.basename(ADDED)}: no unit beside 0x{address:08x} is '
+                                 f'compiled with its profile, {own}')
         rows[i]['functions'] += 1
         rows[i]['first'] = f"0x{min(address, int(rows[i]['first'], 16)):08x}"
         rows[i]['last'] = f"0x{max(address, int(rows[i]['last'], 16)):08x}"
@@ -852,7 +855,10 @@ def main(argv=None):
               file=sys.stderr)
     if crossed:
         return 1
-    rows = join_added(rows, added, read_markers(starts=starts, core=core))
+    try:
+        rows = join_added(rows, added, read_markers(starts=starts, core=core))
+    except ValueError as e:
+        sys.exit(f'units.py: {e}')
     text = format_tsv(rows)
     if args.check:
         with open(UNITS_TSV) as f:

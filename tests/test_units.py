@@ -409,6 +409,15 @@ def test_an_added_function_joins_the_unit_beside_it_and_renames_nothing():
         ('unsorted/fn_00733100.cpp', '0x00736100', '0x00736200', 1)]
 
 
+def test_an_added_function_with_no_unit_of_its_profile_beside_it_is_an_error():
+    row = dict(unit='unsorted/fn_00401000.cpp', first='0x00401010', last='0x00401100', functions=3,
+               evidence='page', profile='game-release', header='')
+    with pytest.raises(ValueError, match='no unit beside 0x00650000 .* sdk-release'):
+        units.join_added([dict(row)], {0x00650000}, {})
+    # before the first unit, of its profile: it joins that one
+    assert units.join_added([dict(row)], {0x00401000}, {})[0]['first'] == '0x00401000'
+
+
 def test_an_object_start_that_was_added_later_counts_as_the_next_laid_out_function(tmp_path):
     markers, holds = tmp_path / 'markers.tsv', tmp_path / 'holds.tsv'
     markers.write_text('marker\tfirst_function\n0x00401100\t0x00401115\n'
