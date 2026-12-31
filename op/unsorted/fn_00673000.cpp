@@ -127,7 +127,20 @@ void fn_006731d0( tGLSurface *surface, const tGLRectI *rect, char *bits, int pit
 }
 
 // MATCH-ONLY: the original's row is hand-written assembly (it saves esi and edi itself), so it is
-// inline assembly here. Adding the red and green bits to a pixel moves them up by one.
+// inline assembly here.
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Copies a rectangle of 16-bit pixels, row by row, and turns each from 5 bits of red,
+//   green and blue (555) to 5, 6 and 5 (565): blue stays, red and green move up by one bit,
+//   and the new lowest bit of green is 0.
+// In: source and dest, the first pixels; sourcePitch and destPitch, the bytes from one row to
+//   the next; width and height, in pixels: on the stack (the normal C convention).
+// Out: nothing; the pixels at dest.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: two loops: each pixel p of the source, 16 bits without a sign, becomes (p AND
+//   0x7fe0) + p, cut to 16 bits. Read and write the pixels as little-endian numbers. The
+//   original does two at a time only for speed.
 // FUNCTION: STARFLEETOP 0x006732d0
 void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int width, int height )
 {
@@ -157,6 +170,7 @@ void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int 
 		{
 			push esi
 			push edi
+			// esi = source, edi = dest. One pixel first, if dest is not at an address divisible by 4.
 			mov esi, source
 			mov edi, dest
 			mov eax, lead
@@ -170,6 +184,7 @@ void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int 
 			mov [edi], ax
 			add edi, 2
 		aligned:
+			// Two pixels at a time: 0x7fe0 has the bits of red and green; adding them again moves them up.
 			mov ecx, pairs
 			test ecx, ecx
 			je last
@@ -184,6 +199,7 @@ void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int 
 			dec ecx
 			jne next
 		last:
+			// One more, if the number of pixels left was odd.
 			mov eax, width
 			test eax, eax
 			je done
