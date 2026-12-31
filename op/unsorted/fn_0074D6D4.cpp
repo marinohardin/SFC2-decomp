@@ -105,6 +105,14 @@ template<> std::ostream& std::ostream::flush()
 	return *this;
 }
 
+// The library's destructors of the wide stream classes, written out here: its headers define them
+// in the class. MATCH-ONLY: inline, so that the copies other units compile do not clash.
+// FUNCTION: STARFLEETOP 0x0074e387
+// FUNCTION: STARFLEETOP 0x0074db84
+template<> inline std::basic_ios<unsigned short, std::char_traits<unsigned short> >::~basic_ios()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0074db8f
 std::wistream::wistream( std::wstreambuf* buffer, bool standard )
 	: _Chcount( 0 )
@@ -125,6 +133,13 @@ void fn_emit_0074dbf7( void* storage, std::_Uninitialized selector )
 	new ( storage ) std::wistream( selector );
 }
 
+// FUNCTION: STARFLEETOP 0x0074e3c2
+// FUNCTION: STARFLEETOP 0x0074dcb6
+template<> inline std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::~basic_streambuf()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0074e3de
 // FUNCTION: STARFLEETOP 0x0074de53
 template<> std::wfilebuf::~wfilebuf()
 {
