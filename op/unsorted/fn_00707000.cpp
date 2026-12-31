@@ -189,6 +189,8 @@ template<> inline bool std::deque<nDatabase::tDatabase::tLockInfo>::iterator::op
 // The library's sort over the database's locks.
 namespace std
 {
+template<> inline nDatabase::tDatabase::tLockInfo _Median( nDatabase::tDatabase::tLockInfo _X, nDatabase::tDatabase::tLockInfo _Y, nDatabase::tDatabase::tLockInfo _Z );	// 0x00707bc0
+
 // FUNCTION: STARFLEETOP 0x007074e0
 template<> inline void _Sort( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo* )
 {
@@ -216,9 +218,35 @@ template<> inline void _Distance( deque<nDatabase::tDatabase::tLockInfo>::iterat
 {
 	_N += _L - _F;
 }
+
+// FUNCTION: STARFLEETOP 0x00707960
+template<> inline void _Insertion_sort_1( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo* )
+{
+	if ( _F != _L )
+		for ( deque<nDatabase::tDatabase::tLockInfo>::iterator _M = _F; ++_M != _L; )
+		{
+			nDatabase::tDatabase::tLockInfo _V = *_M;
+			if ( !( _V < *_F ) )
+				_Unguarded_insert( _M, _V );
+			else
+			{
+				copy_backward( _F, _M, _M + 1 );
+				*_F = _V;
+			}
+		}
 }
 
-// MATCH-ONLY: makes VC6 emit the four copies above out of line.
+// FUNCTION: STARFLEETOP 0x00707bc0
+template<> inline nDatabase::tDatabase::tLockInfo _Median( nDatabase::tDatabase::tLockInfo _X, nDatabase::tDatabase::tLockInfo _Y, nDatabase::tDatabase::tLockInfo _Z )
+{
+	if ( _X < _Y )
+		return ( _Y < _Z ? _Y : _X < _Z ? _Z : _X );
+	else
+		return ( _X < _Z ? _X : _Y < _Z ? _Z : _Y );
+}
+}
+
+// MATCH-ONLY: makes VC6 emit the six copies above out of line.
 #pragma inline_depth( 0 )
 void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it, int& n,
 	const nDatabase::tDatabase::tLockInfo& lock )
@@ -227,6 +255,8 @@ void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it,
 	std::_Sort( it, it, (nDatabase::tDatabase::tLockInfo*)0 );
 	std::_Unguarded_insert( it, lock );
 	std::_Distance( it, it, n );
+	std::_Insertion_sort_1( it, it, (nDatabase::tDatabase::tLockInfo*)0 );
+	std::_Median( lock, lock, lock );
 }
 #pragma inline_depth()
 
