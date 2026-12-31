@@ -5,7 +5,7 @@
 
 // The constructor is inline in unsorted/tVisGroupAsset.h, the destructor in
 // unsorted/tVisGroupAsset_dtor.h.
-#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
+
 #include "unsorted/tVisGroupAsset_dtor.h"
 #include "Tiger/tStream.h"
 #include "unsorted/tGroupCell.h"

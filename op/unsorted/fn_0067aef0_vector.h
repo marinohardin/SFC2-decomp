@@ -12,14 +12,15 @@
 #include "unsorted/fn_0067caf0_Object.h"
 
 class tCoopThread;
+namespace CryptoPP { struct EC2NPoint; }
 void fn_00676a00( unsigned short* p );
 
 // MATCH-ONLY: whole-class specializations that only declare, so that VC6 calls the folded copies
-// the original shares instead of expanding the library's: size() (0x0067c710) and _Destroy
-// (0x006dfe40).
+// the original shares instead of expanding the library's: size() (0x0067c710, the encryption
+// library's copy, whose point is 0x14 bytes as tGroupCell is) and _Destroy (0x006dfe40).
 namespace std
 {
-template<> class vector< nDatabase::tStreamDatabaseStorage::tBlock >
+template<> class vector< CryptoPP::EC2NPoint >
 {
 public:
 	unsigned int size() const;
@@ -30,7 +31,7 @@ protected:
 	void _Destroy( tCoopThread** first, tCoopThread** last );
 };
 }
-typedef std::vector< nDatabase::tStreamDatabaseStorage::tBlock > fn_0067c710_vector;
+typedef std::vector< CryptoPP::EC2NPoint > fn_0067c710_vector;
 
 struct fn_006dfe40_vector : public std::vector< tCoopThread* >
 {

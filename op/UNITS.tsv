@@ -1077,8 +1077,8 @@ unsorted/fn_004EBB8D.cpp	0x004ebb8d	0x004ebb8d	1	page	game-release
 unsorted/fn_004EBBD0.cpp	0x004ebbad	0x004ebbd0	3	marker	game-release	
 unsorted/tWeaponMgr__tWeaponCreator.cpp	0x004ebc4b	0x004ebc7e	3	class	game-release	
 unsorted/fn_004EBCE8.cpp	0x004ebcc0	0x004ebd40	4	marker	game-release	
-unsorted/fn_004EC000.cpp	0x004ec1dc	0x004ec26a	5	page	game-release	
-unsorted/tPrimitiveSphere.cpp	0x004ec275	0x004ec28d	2	class	game-release	
+unsorted/fn_004EC000.cpp	0x004ec1dc	0x004ec24f	4	page	game-release	
+unsorted/tPrimitiveSphere.cpp	0x004ec26a	0x004ec28d	3	class	game-release	
 unsorted/fn_004EC2A9.cpp	0x004ec2a9	0x004ec2a9	1	page	game-release	
 unsorted/tFx_ADDBlast.cpp	0x004ec345	0x004ec5f0	10	class	game-release	
 unsorted/tFx_ADDBlast_004EC752.cpp	0x004ec752	0x004ecce5	4	page	game-release	

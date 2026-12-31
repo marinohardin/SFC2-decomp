@@ -19,7 +19,7 @@
 #define XSTRING_OUT_OF_LINE_ERASE
 #define XSTRING_OUT_OF_LINE_GROW
 #include <list>
-#include "Common/Database/Database.h"
+
 
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/fn_006cf770_owner.h"
@@ -193,10 +193,10 @@ void* fn_006de350_type::fn_006de350(unsigned int flags)
 	return this;
 }
 
-// The library's _Construct at 0x006e0250, by the name the symbol evidence gives it.
-// HYPOTHESIS: the original's element is another type; the list's nodes hold 20 bytes, tBlock 0x28.
-typedef nDatabase::tStreamDatabaseStorage::tBlock fn_006e0250_block;
-namespace std { template<> void _Construct( fn_006e0250_block* _P, const fn_006e0250_block& _V ); }
+// The library's _Construct at 0x006e0250.
+// MATCH-ONLY: declared as a specialization, so that this unit calls it and emits no copy.
+
+namespace std { template<> void _Construct( fn_006cf290_object* _P, const fn_006cf290_object& _V ); }
 
 // The list's insert of one element (<list>).
 // MATCH-ONLY: _Buynode spelled out, as at 0x006dcd00, and _Construct called by that name.
@@ -210,7 +210,7 @@ template<> inline std::list< fn_006cf290_object >::iterator std::list< fn_006cf2
 	_Acc::_Prev( _S ) = _N;
 	_S = _Acc::_Prev( _S );
 	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
-	std::_Construct( (fn_006e0250_block*)&_Acc::_Value( _S ), (const fn_006e0250_block&)_X );
+	std::_Construct( &_Acc::_Value( _S ), _X );
 	++_Size;
 	return ( iterator( _S ) );
 }
@@ -334,12 +334,12 @@ bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 
 // MATCH-ONLY: the library functions 0x006de4b0 calls, by the names the symbol table has for the
 // copies the original shares; declared as specializations, so that this unit emits none of them.
-class tCoopThread;
-typedef std::vector< fn_006e0250_block > fn_006de4b0_blocks;
+class tCoopThread; namespace CryptoPP { struct EC2NPoint; }
+namespace std { template<> class vector< CryptoPP::EC2NPoint > { public: unsigned int size() const; }; }	// 0x0067c710
 typedef std::vector< tCoopThread* > fn_006de4b0_pointers;
 typedef std::vector< fn_006cf290_object > fn_006de4b0_vector;
-template<> fn_006de4b0_blocks::size_type fn_006de4b0_blocks::size() const;	// 0x0067c710
-template<> fn_006de4b0_blocks::iterator fn_006de4b0_blocks::insert( iterator _P, const fn_006e0250_block& _X );	// 0x006dfc40
+typedef std::vector< CryptoPP::EC2NPoint > fn_006de4b0_points;
+template<> fn_006de4b0_vector::iterator fn_006de4b0_vector::insert( iterator _P, const fn_006cf290_object& _X );	// 0x006dfc40
 template<> void fn_006de4b0_pointers::_Destroy( iterator _F, iterator _L );	// 0x006dfe40
 namespace std { template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L, int* ); }	// 0x006e0290
 
@@ -368,7 +368,7 @@ template<> __forceinline void fn_006de4b0_vector::_Destroy( iterator _F, iterato
 }
 template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::size() const
 {
-	return ( (const fn_006de4b0_blocks*)this )->size();
+	return ( (const fn_006de4b0_points*)this )->size();
 }
 template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::capacity() const
 {
@@ -387,10 +387,10 @@ template<> __forceinline void fn_006de4b0_vector::reserve( size_type _N )
 		_First = _S;
 	}
 }
-template<> __forceinline fn_006de4b0_vector::iterator fn_006de4b0_vector::insert( iterator _P, const fn_006cf290_object& _X )
-{
-	return ( (iterator)( (fn_006de4b0_blocks*)this )->insert( (fn_006e0250_block*)_P, (const fn_006e0250_block&)_X ) );
-}
+
+
+
+
 
 int* __stdcall fn_005d6b3c( int* a, int* b );
 
@@ -416,7 +416,7 @@ public:
 		_Acc::_Prev( _S ) = ( this->*buynode.member )( _S, _Acc::_Prev( _S ) );
 		_S = _Acc::_Prev( _S );
 		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
-		std::_Construct( (fn_006e0250_block*)&_Acc::_Value( _S ), (const fn_006e0250_block&)_X );
+		std::_Construct( &_Acc::_Value( _S ), _X );
 		++_Size;
 		return ( iterator( _S ) );
 	}

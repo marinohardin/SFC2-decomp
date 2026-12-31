@@ -27,6 +27,11 @@ public:
 	bool fn_006efff0( const WONAPI::BigInteger& first, const WONAPI::BigInteger& second, WONAPI::BigInteger& result );
 	bool fn_006f00d0( const WONAPI::BigInteger& value, const WONAPI::BigInteger& first, const WONAPI::BigInteger& second );
 
+#ifdef FN_006EED00_DESTRUCTOR_INLINE
+	// MATCH-ONLY: the bytes only: members with destructors of their own would be destroyed a second time
+	// after the call above, and the compiler would not expand it.
+	__int64	m_0x00[ 0x1a8 / 8 ];
+#else
 	fn_006f1ae0_object	m_0x00;
 	WONAPI::BigInteger	m_0xd8;
 	WONAPI::BigInteger	m_0xf8;
@@ -39,6 +44,7 @@ public:
 	bool	m_0x1a0;	// set by 0x006eee10 only
 	bool	m_0x1a1;	// set once the integers are read
 	char	pad1a2[0x6];	// the certificate that holds one at +0x20 ends at +0x1c8
+#endif
 };
 
 #endif	// fn_006eed00_Object_h

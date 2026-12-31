@@ -778,3 +778,5 @@ address	base symbol	new symbol
 0x00404014	?fn_00404014@fn_00404014_Counters@@QAEHXZ	?_Gndec@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
 # The library template _Addfac( locale, facet* ) of <xlocale>: a lock, then the locale's own _Addfac (0x0074c78e) with the id and category of the facet, which 0x00404a0c passes.
 0x00406419	?fn_00406419@@YA?AVlocale@std@@V12@H@Z	?_Addfac@std@@YA?AVlocale@1@V21@PAV?$codecvt@DDH@1@@Z
+# The destructor of tPrimitiveSphere with its base's expanded into it: its deleting destructor (0x004ec28d) and the exit destructors of two of its globals (0x004ec24f, 0x004fe13e) call it.
+0x004ec26a	??1tSphere@@UAE@XZ	??1tPrimitiveSphere@@UAE@XZ

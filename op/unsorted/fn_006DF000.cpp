@@ -569,27 +569,27 @@ int fn_006dfc10_vector::fn_006dfc10()
 	return (m_first == 0 ? 0 : m_end - m_first);
 }
 
-#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: the vector of blocks is declared below
-#include "Common/Database/Database.h"
+
+
 
 // MATCH-ONLY: the library functions the insert below calls, by the names the symbol table has for the
 // copies the original shares; whole-class specializations that only declare, as in
 // unsorted/fn_0067aef0_vector.h, so that VC6 calls them and emits none.
 class tCoopThread;
-typedef nDatabase::tStreamDatabaseStorage::tBlock fn_006e0250_block;
+namespace CryptoPP { struct EC2NPoint; }
 namespace std
 {
-template<> class vector< fn_006e0250_block >
+template<> class vector< CryptoPP::EC2NPoint > { public: unsigned int size() const; };	// 0x0067c710
+template<> class vector< fn_006cf290_object >
 {
 public:
-	typedef fn_006e0250_block* iterator;
+	typedef fn_006cf290_object* iterator;
 	typedef unsigned int size_type;
 
-	size_type size() const;	// 0x0067c710
-	iterator insert( iterator _P, const fn_006e0250_block& _X );	// 0x006dfc40
+	iterator insert( iterator _P, const fn_006cf290_object& _X );	// 0x006dfc40
 
 protected:
-	void _Ufill( iterator _F, size_type _N, const fn_006e0250_block& _X );	// 0x006e0220
+	void _Ufill( iterator _F, size_type _N, const fn_006cf290_object& _X );	// 0x006e0220
 };
 template<> class vector< tCoopThread* >
 {
@@ -599,14 +599,14 @@ public:
 protected:
 	void _Destroy( iterator _F, iterator _L );	// 0x006dfe40
 };
-template<> void _Construct( fn_006e0250_block* _P, const fn_006e0250_block& _V );	// 0x006e0250
+template<> void _Construct( fn_006cf290_object* _P, const fn_006cf290_object& _V );	// 0x006e0250
 }
-typedef std::vector< fn_006e0250_block > fn_006dfc40_blocks;
+typedef std::vector< fn_006cf290_object > fn_006dfc40_addresses;
 typedef std::vector< tCoopThread* > fn_006dfc40_pointers;
 
-struct fn_006dfc40_fill : public fn_006dfc40_blocks
+struct fn_006dfc40_fill : public fn_006dfc40_addresses
 {
-	void fillRange( void* _F, unsigned int _N, const void* _X ) { _Ufill( (iterator)_F, _N, *(const fn_006e0250_block*)_X ); }
+	void fillRange( void* _F, unsigned int _N, const void* _X ) { _Ufill( (iterator)_F, _N, *(const fn_006cf290_object*)_X ); }
 };
 struct fn_006dfc40_destroy : public fn_006dfc40_pointers
 {
@@ -614,8 +614,8 @@ struct fn_006dfc40_destroy : public fn_006dfc40_pointers
 };
 
 // The library's insert of one value and of _M values (<vector>), as 0x006dfc40 expands them.
-// MATCH-ONLY: on the vector of 0x14-byte elements; the symbol table names the function for tBlock, which
-// is 0x28 bytes. The first _Ucopy, the first _Ufill and all but the last size() are expanded.
+// MATCH-ONLY: on the vector of 0x14-byte elements by which the unit knows its copy of a range
+// (0x006dfe50). The first _Ucopy, the first _Ufill and all but the last size() are expanded.
 struct fn_006dfc40_open : public fn_006dfc10_vector
 {
 	typedef fn_006dfc10_elem* iterator;
@@ -624,7 +624,7 @@ struct fn_006dfc40_open : public fn_006dfc10_vector
 	__forceinline size_type fn_size() const { return ( m_first == 0 ? 0 : m_last - m_first ); }
 	__forceinline static void fn_construct( iterator _P, const fn_006dfc10_elem& _X )
 	{
-		std::_Construct( (fn_006e0250_block*)_P, (const fn_006e0250_block&)_X );
+		std::_Construct( (fn_006cf290_object*)_P, (const fn_006cf290_object&)_X );
 	}
 	__forceinline static iterator fn_ucopy( iterator _F, iterator _L, iterator _P )
 	{
@@ -649,7 +649,7 @@ struct fn_006dfc40_open : public fn_006dfc10_vector
 			( (fn_006dfc40_destroy*)this )->destroyRange( m_first, m_last );
 			operator delete( m_first );
 			m_end = _S + _N;
-			m_last = _S + ( (fn_006dfc40_blocks*)this )->size() + _M;
+			m_last = _S + ( (std::vector< CryptoPP::EC2NPoint >*)this )->size() + _M;
 			m_first = _S;
 		}
 		else if ( m_last - _P < _M )
@@ -676,7 +676,7 @@ struct fn_006dfc40_open : public fn_006dfc10_vector
 };
 
 // FUNCTION: STARFLEETOP 0x006dfc40
-template<> std::vector< fn_006e0250_block >::iterator std::vector< fn_006e0250_block >::insert( iterator _P, const fn_006e0250_block& _X )
+template<> std::vector< fn_006cf290_object >::iterator std::vector< fn_006cf290_object >::insert( iterator _P, const fn_006cf290_object& _X )
 {
 	return ( (iterator)( (fn_006dfc40_open*)this )->fn_insert( (fn_006dfc10_elem*)_P, (const fn_006dfc10_elem&)_X ) );
 }

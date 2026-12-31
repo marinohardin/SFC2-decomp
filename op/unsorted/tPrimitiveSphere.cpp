@@ -15,7 +15,7 @@ tPrimitiveSphere::tPrimitiveSphere()
 // it is written out as a member.
 tPrimitiveSphere* tPrimitiveSphere::scalar_deleting_destructor( unsigned char flags )
 {
-	this->tSphere::~tSphere();
+	this->tPrimitiveSphere::~tPrimitiveSphere();
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
