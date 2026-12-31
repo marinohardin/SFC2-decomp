@@ -225,6 +225,7 @@ std::filebuf g_00c80418 = std::_Noinit;
 // FUNCTION: STARFLEETOP 0x0074d3cb
 std::ostream g_00c80508 = std::_Noinit;
 
+// FUNCTION: STARFLEETOP 0x0074d409
 // FUNCTION: STARFLEETOP 0x0074d3fa
 std::ostream g_00c80350 = std::_Noinit;
 

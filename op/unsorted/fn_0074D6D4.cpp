@@ -19,6 +19,51 @@ extern std::wfilebuf g_00c80650;
 extern std::wfilebuf g_00c805f8;
 extern std::wfilebuf g_00c806e0;
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0074d6d4
+void fn_0074d6d4()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0074d6e0
+void fn_0074d6e0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object that sets up the narrow standard streams; its name is not known.
+// FUNCTION: STARFLEETOP 0x0074d700
+// FUNCTION: STARFLEETOP 0x0074d6f6
+std::ios_base::Init g_00c80579;
+
+// HYPOTHESIS: the object that sets up the wide standard streams; its name is not known.
+// FUNCTION: STARFLEETOP 0x0074d72a
+// FUNCTION: STARFLEETOP 0x0074d720
+std::_Winit g_00c80578;
+
+// HYPOTHESIS: the wide standard stream objects, built uninitialized and set up later by _Winit.
+// FUNCTION: STARFLEETOP 0x0074d757
+// FUNCTION: STARFLEETOP 0x0074d74a
+std::wfilebuf g_00c80650 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d784
+// FUNCTION: STARFLEETOP 0x0074d777
+std::wfilebuf g_00c805f8 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d7b1
+// FUNCTION: STARFLEETOP 0x0074d7a4
+std::wfilebuf g_00c806e0 = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d7e0
+// FUNCTION: STARFLEETOP 0x0074d7d1
+std::wistream std::wcin = std::_Noinit;
+
 // FUNCTION: STARFLEETOP 0x0074d8ad
 std::_Winit::_Winit()
 {
