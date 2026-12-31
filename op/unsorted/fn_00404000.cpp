@@ -1,5 +1,3 @@
-#include "unsorted/fn_00404014_Counters.h"
-// The class is in the header; empty lines keep the line numbers.
 
 
 
@@ -7,15 +5,6 @@
 
 
 
-
-
-// FUNCTION: STARFLEETOP 0x00404014
-int fn_00404014_Counters::fn_00404014()
-{
-    *m_pUp += 1;
-    *m_pDown -= 1;
-    return *m_pDown;
-}
 
 #include "unsorted/fn_00404b5e_ctype.h"
 #include <string>
@@ -26,6 +15,17 @@ template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined 
 
 // The library's use_facet for codecvt<char, char, int> (0x00406355), defined in unsorted/fn_00406000.cpp.
 namespace std { template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool ); }
+
+
+// The library streambuf's _Gndec: gives one back to the count of the get area (+0x2c) and steps the
+// get pointer (+0x1c) back.
+template<> char* std::streambuf::_Gndec();
+// FUNCTION: STARFLEETOP 0x00404014
+template<> char* std::streambuf::_Gndec()
+{
+    ++*_IGcnt;
+    return (--*_IGnext);
+}
 
 
 // The library streambuf's _Gninc: takes one from the count of the get area (+0x2c) and steps the

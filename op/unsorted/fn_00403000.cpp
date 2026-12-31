@@ -4,7 +4,7 @@
 
 #include "unsorted/fn_00404230_open.h"
 #include "unsorted/fn_004041b2_Obj.h"
-#include "unsorted/fn_00404014_Counters.h"
+template<> char* std::streambuf::_Gndec();	// MATCH-ONLY: defined in unsorted/fn_00404000.cpp (0x00404014)
 
 template<> char* std::streambuf::_Pninc();	// MATCH-ONLY: defined in unsorted/fn_00404000.cpp (0x00404034)
 
@@ -235,7 +235,7 @@ inline int std::filebuf::pbackfail(int _C)
         && (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C)
             || std::char_traits<char>::eq_int_type(std::char_traits<char>::to_int_type(gptr()[-1]), _C)))
     {
-        ((fn_00404014_Counters*)this)->fn_00404014();
+        _Gndec();
         return (std::char_traits<char>::not_eof(_C));
     }
     else if (_File == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C))

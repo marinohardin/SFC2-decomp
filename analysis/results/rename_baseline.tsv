@@ -774,3 +774,5 @@ address	base symbol	new symbol
 0x006b4090	?fn_006b4090@tDDSurfMgr@@QAE_NHHHHH_N0HPAUHWND__@@H@Z	?mInit@tDDSurfMgr@@IAEEIIIIIEEIPAX0@Z
 # The SDK library names this slot of the class (+0x184) mDrawPolygon and gives its signature; the sibling view (0x006ab410) has the same code as the library under that name.
 0x006b1050	?vfunction98@tSWView3D@@UAE_NHHHE@Z	?mDrawPolygon@tSWView3D@@MAEEHHHE@Z
+# The library streambuf's _Gndec, which its pbackfail (0x00403640) calls: the count of the get area up by one, its pointer down by one.
+0x00404014	?fn_00404014@fn_00404014_Counters@@QAEHXZ	?_Gndec@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
