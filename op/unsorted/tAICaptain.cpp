@@ -244,6 +244,13 @@
 
 // MATCH-ONLY: the shared empty body of two arguments, which is claimed on tBattles.
 class fn_0054814e_Object { public: void fn_0054814e(int param_1, const char *param_2); };
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e8e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051dac4
+// FUNCTION: STARFLEETOP 0x0051dad5
+g_0096d858_Owner g_0096e8e8;
+
 // FUNCTION: STARFLEETOP 0x0051dae7
 tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	: field_0x88(aShipID),
