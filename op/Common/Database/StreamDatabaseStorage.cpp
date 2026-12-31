@@ -78,18 +78,18 @@ inline std::basic_istream< char, std::char_traits< char > >::basic_istream( std:
 // constructor (0x00404184) under the name it is claimed by. CreateFileA expands the filebuf's.
 #include "unsorted/fn_004041d0_filebuf.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the block vector's _Destroy by the name the symbol table knows the folded copy
+// (0x006dfe40) under, as in unsorted/fn_0070C000.cpp.
+class tCoopThread;
+template<> void std::vector< tCoopThread* >::_Destroy( iterator _F, iterator _L );
+struct fn_0070b560_vector : public std::vector< tCoopThread* >
+{
+	void destroyRange( void* _F, void* _L ) { _Destroy( (iterator)_F, (iterator)_L ); }
+};
+template<> __forceinline void std::vector< nDatabase::tStreamDatabaseStorage::tBlock >::_Destroy( iterator _F, iterator _L )
+{
+	( (fn_0070b560_vector*)this )->destroyRange( _F, _L );
+}
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
 
