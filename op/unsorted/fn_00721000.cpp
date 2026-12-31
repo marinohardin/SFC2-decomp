@@ -112,27 +112,25 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 #include "unsorted/tLanguageTag.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// The library's range erase of the language tags' multimap.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x007211b0
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
 
 
 
@@ -495,3 +493,11 @@ void fn_emit_007212c0( tOptex* optex )
 	new( optex ) tOptex( tThreadState::kUseThreadObject, 0 );
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: a user so that the range erase (0x007211b0) is emitted: the member is inline in the
+// library's class.
+typedef fn_00613c70_tree::iterator (fn_00613c70_tree::*fn_emit_007211b0_member)( fn_00613c70_tree::iterator, fn_00613c70_tree::iterator );
+void fn_emit_007211b0( fn_emit_007211b0_member* member )
+{
+	*member = &fn_00613c70_tree::erase;
+}
