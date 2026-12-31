@@ -233,6 +233,14 @@ void fn_006d6780_owner::fn_006d67d0( fn_0046de63_Object* object )
 
 
 
+#include "unsorted/WONAPI__AuthCertificate.h"
+
+// FUNCTION: STARFLEETOP 0x006d6890
+bool WONAPI::AuthCertificateBase::fn_006d6890( long first, long second, long third )
+{
+	return false;
+}
+
 // The map's destructor.
 // FUNCTION: STARFLEETOP 0x006d6b60
 void fn_006d6b60_tree::fn_006d6b60()
@@ -300,4 +308,12 @@ public:
 void fn_006d6c20_tree::fn_006d6c20()
 {
 	destroy();
+}
+
+// The library's begin() (<xtree>), the one copy the original's trees share. It is here, in the unit
+// after its own, because the strings of fn_006DC000.cpp do not take the headers it needs.
+// FUNCTION: STARFLEETOP 0x006dc5c0
+template<> fn_006dc5c0_tree::iterator fn_006dc5c0_tree::begin()
+{
+	return ( iterator( _Lmost() ) );
 }

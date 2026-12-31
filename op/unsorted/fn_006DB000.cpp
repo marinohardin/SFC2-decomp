@@ -261,7 +261,7 @@ void fn_006db040_owner::fn_006db260()
 
 // The two classes are in this header; empty lines keep the line numbers.
 #include "unsorted/WONAPI__CryptTransform.h"
-
+#include "unsorted/fn_006d7a50_owner.h"
 
 
 
@@ -297,6 +297,19 @@ void fn_006db870_owner::fn_006db870()
 	if( m_88 == 1 || m_88 == 2 )
 		m_80->fn_006cdd40( new WONAPI::CryptTransform( m_2230.get() ) );
 	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
+}
+
+// HYPOTHESIS: the object the transform counts is the session of 0x006d7a50; the casts call it there.
+// FUNCTION: STARFLEETOP 0x006db920
+int WONAPI::CryptTransform::fn_006db920( tRef_006e15b0& message )
+{
+	return reinterpret_cast< fn_006d7a50_owner* >( m_crypt.get() )->fn_006d7c70( message );
+}
+
+// FUNCTION: STARFLEETOP 0x006db930
+int WONAPI::CryptTransform::fn_006db930( tRef_006e15b0& message )
+{
+	return reinterpret_cast< fn_006d7a50_owner* >( m_crypt.get() )->fn_006d7a50( message );
 }
 
 // The library's erase, with _Freeze, the traits' move, _Grow and _Tidy expanded.

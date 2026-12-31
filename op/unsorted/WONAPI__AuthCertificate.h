@@ -30,6 +30,8 @@ namespace WONAPI { class AuthCertificateBase
 		AuthCertificateBase( const void* data, unsigned long size );	// 0x006d96e0
 		virtual ~AuthCertificateBase();
 		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );
+		// HYPOTHESIS: the three parameters' types; the body reads none.
+		virtual bool fn_006d6890( long first, long second, long third );
 
 		char field_04[ 0x18 - 0x4 ];
 		bool field_18;	// whether the certificate could be taken apart
