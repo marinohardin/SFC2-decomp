@@ -16,6 +16,7 @@
 #include "unsorted/fn_00531079_target.h"
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tMapObject.h"
+#include "Tiger/tvectormath.h"
 
 
 
@@ -229,10 +230,22 @@ void fn_0052e22e()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: a global array of 0x10000 map objects at 0x0096f2e0; its name is not known.
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x0052e23f
+tMatrix g_00c2f2e8;
+
+// HYPOTHESIS: an array of 0x10000 map objects at 0x0096f2e0, a static member since its destructor
+// is guarded (the byte at 0x0096f2d8); neither the class nor the member has a known name.
+class g_0096f2e0_Owner
+{
+public:
+	static tMapObject	g_0096f2e0[0x10000];
+};
+
+// FUNCTION: STARFLEETOP 0x0052e283
 // FUNCTION: STARFLEETOP 0x0052e277
 // FUNCTION: STARFLEETOP 0x0052e25b
-tMapObject g_0096f2e0[0x10000];
+tMapObject g_0096f2e0_Owner::g_0096f2e0[0x10000];
 
 // FUNCTION: STARFLEETOP 0x0052e2aa
 fn_0052e3a5_owner::fn_0052e3a5_owner(int a1)

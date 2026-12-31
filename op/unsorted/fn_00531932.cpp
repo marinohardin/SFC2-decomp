@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( const char*, n ) of basic_string is called, never emitted here
+#include <stdlib.h>
 #include <map>
 #include <string>
 #include "unsorted/fn_00533ce4_map.h"
@@ -70,6 +71,15 @@ extern const char g_0083b3b0[];
 // that 0x00533b80 returns for the character, the second a name for each digit.
 #define mTypes ( *(std::map<char, int>*)&m_00 )
 #define mNames ( *(std::map<char, std::string>*)&m_14 )
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00531926
+void fn_00531926()
+{
+	atexit(fn_004bd431);
+}
 
 // FUNCTION: STARFLEETOP 0x00531932
 tObject_00529e0f::tObject_00529e0f()

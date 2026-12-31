@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "Tiger/tstring.h"
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_0042511e_tree.h"
 #include "unsorted/fn_00534950_object.h"
 #include "unsorted/fn_005717f7_vector.h"
@@ -31,6 +32,10 @@ fn_0052b011_Object& fn_0052b011_Object::fn_0052b011(const fn_0052b011_Object& ot
 	m_0c = other.m_0c;
 	return *this;
 }
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x0052b047
+tMatrix g_0096f090;
 
 // MATCH-ONLY: the library vector whose destructor is claimed as fn_0052db22_owner's (0x0052db22).
 class fn_0052b083_vector
