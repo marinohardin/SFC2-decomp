@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define FN_0046DE63_EXPANDED_5	// MATCH-ONLY: 0x006d68c0 and 0x006d6a10 expand the release, 0x006d6cf0 calls it
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_006d6200_Value.h"
@@ -270,9 +271,14 @@ namespace WONAPI { class AuthPeerData : public WONAPI::RefCount
 // destructors.
 // FUNCTION: STARFLEETOP 0x006d68a0 ??_GAuthCertificateBase@WONAPI@@UAEPAXI@Z
 
-// HYPOTHESIS: not exact by two of the unwind state numbers: the original counts them as for
-// ??1AuthCertificate, so the members may be a level further down than here.
 // FUNCTION: STARFLEETOP 0x006d68c0 ??1AuthCertificateBase@WONAPI@@UAE@XZ
+
+// MATCH-ONLY: the first destructor of a unit that expands the key's counts two unwind states more
+// than the later ones; with this one in front, 0x006d68c0 counts them as the original does.
+void fn_emit_006d68c0( fn_006d6a10_key* key )
+{
+	delete key;
+}
 
 WONAPI::AuthCertificateBase* fn_emit_006d68a0()
 {
@@ -292,7 +298,7 @@ WONAPI::AuthCertificate* fn_emit_006d69f0()
 
 WONAPI::Auth2Certificate* fn_emit_006d6b40()
 {
-	return new WONAPI::Auth2Certificate( 0, 0 );
+	return new WONAPI::Auth2Certificate;
 }
 
 // The map's destructor.
@@ -363,6 +369,9 @@ void fn_006d6c20_tree::fn_006d6c20()
 {
 	destroy();
 }
+
+// The destructor of the class whose vftable fn_emit_006d6b40 above brings.
+// FUNCTION: STARFLEETOP 0x006d6cf0 ??1Auth2Certificate@WONAPI@@UAE@XZ
 
 // MATCH-ONLY: as above, for the public key block and the peer data.
 // FUNCTION: STARFLEETOP 0x006d6ed0 ??_GAuthPubKeyBlock@WONAPI@@UAEPAXI@Z

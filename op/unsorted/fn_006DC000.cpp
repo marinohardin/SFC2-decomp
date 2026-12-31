@@ -110,11 +110,11 @@ extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set
 // inlined once.
 // MATCH-ONLY: written as a member of a derived class, with that loop spelled out, because VC6
 // emits no unused inline member.
-class fn_006dc2f0_Tree : public fn_006dd420_tree
-{
-public:
-	iterator fn_006dc2f0( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dc2f0_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dc2f0
 fn_006dc2f0_Tree::iterator fn_006dc2f0_Tree::fn_006dc2f0( iterator _F, iterator _L )
@@ -247,11 +247,11 @@ void fn_006dc4c0_owner::fn_006dc4c0()
 
 // HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d34a0 erases one element of; the subtree erase is
 // 0x006dd840. A second copy of 0x006d3880.
-class fn_006dc510_Tree : public fn_006d34a0_tree
-{
-public:
-	iterator fn_006dc510( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dc510_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dc510
 fn_006dc510_Tree::iterator fn_006dc510_Tree::fn_006dc510( iterator _F, iterator _L )

@@ -28,6 +28,77 @@ public:
 #include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006d4b60_owner.h"
 #include "unsorted/tWONMemberCallback.h"
+#include "unsorted/fn_006dc2f0_Tree.h"
+#include "unsorted/fn_006dc510_Tree.h"
+
+// MATCH-ONLY: declared as a specialization, so that VC6 calls the range erase (0x006dc150) and emits
+// no copy of it. HYPOTHESIS: the map's types, from the library name of that function.
+typedef std::map< long, long >::_Imp fn_006dc150_tree;
+template<> fn_006dc150_tree::iterator fn_006dc150_tree::erase( iterator _F, iterator _L );
+
+// MATCH-ONLY: the library's ~_Tree for the three maps of the second certificate, written out on the
+// range erase the original calls for each: two of them are claimed on classes derived from the trees.
+class fn_006d6cf0_map1 : public fn_006dc150_tree
+{
+public:
+	void destroy()
+	{
+		erase( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+class fn_006d6cf0_map2 : public fn_006dc2f0_Tree
+{
+public:
+	void destroy()
+	{
+		fn_006dc2f0( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+class fn_006d6cf0_map3 : public fn_006dc510_Tree
+{
+public:
+	void destroy()
+	{
+		fn_006dc510( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+// MATCH-ONLY: the room of such a map, with that destructor in place of the library's.
+template< class T > class fn_006d6cf0_holder
+{
+public:
+	~fn_006d6cf0_holder() { reinterpret_cast< T* >( this )->destroy(); }
+
+	char m_00[ 0x14 ];
+};
+
+// HYPOTHESIS: the counted pointer of fn_006d4b60_owner.h, whose release is the member 0x0046de63.
+class fn_006d68c0_ref
+{
+public:
+	fn_006d68c0_ref() : m_00( 0 ) {}
+	~fn_006d68c0_ref()
+	{
+		if( m_00 )
+			m_00->fn_0046de63();
+	}
+
+	fn_0046de63_Object* m_00;
+};
 
 // HYPOTHESIS: the three strings of the key below, a member or base of their own, by the unwind
 // states of the destructors.
@@ -97,7 +168,7 @@ class fn_006d68c0_base FN_006D68C0_ROOT
 #ifdef WONAPI_AUTH_CERTIFICATE_MEMBERS
 public:
 	long field_4;	// HYPOTHESIS: the reference count
-	fn_006d4b60_ref< fn_0046de63_Object > field_8;
+	fn_006d68c0_ref field_8;
 #endif
 };
 
@@ -170,16 +241,24 @@ namespace WONAPI { class Auth2Certificate : public WONAPI::AuthCertificateBase
 		{
 			reinterpret_cast< fn_006d43f0_object* >( this )->fn_006d4340();
 		}
-#ifndef WONAPI_AUTH_CERTIFICATE_MEMBERS
+#ifdef WONAPI_AUTH_CERTIFICATE_MEMBERS
+		Auth2Certificate() {}	// MATCH-ONLY: emits the vftable
+#else
 		virtual ~Auth2Certificate();	// 0x006d8bc0
 #endif
 		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );
 
 	private:
 		std::wstring field_1c8;
+#ifdef WONAPI_AUTH_CERTIFICATE_MEMBERS
+		fn_006d6cf0_holder< fn_006d6cf0_map1 > field_1d8;
+		fn_006d6cf0_holder< fn_006d6cf0_map2 > field_1ec;
+		fn_006d6cf0_holder< fn_006d6cf0_map3 > field_200;
+#else
 		fn_006dfe90_map field_1d8;
 		fn_006dbb40_map field_1ec;
 		fn_006dfe90_map field_200;
+#endif
 		long field_214;
 	};
 }
