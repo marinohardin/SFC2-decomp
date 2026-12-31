@@ -6,6 +6,15 @@
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_READ_LINE	// MATCH-ONLY: StreamIn's inlined read throws with the original's line
+#include <xutility>
+
+// MATCH-ONLY: the specialization of std::copy defined below, declared before the headers that
+// use it.
+namespace std
+{
+template<> inline unsigned char* copy( const unsigned char* first, const unsigned char* last, unsigned char* dest );
+}
+
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0074d41f_Object.h"
@@ -24,6 +33,30 @@ inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
 void tDateAndTime::StreamIn( nDataStore::tInput& input )
 {
 	input >> fTime;
+}
+
+// The library's copy of bytes.
+// MATCH-ONLY: written as a specialization so its body sits in this unit. Its symbol is the one
+// the units that declare a plain overload call.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006f89c0
+template<> inline unsigned char* copy( const unsigned char* first, const unsigned char* last, unsigned char* dest )
+{
+	for( ; first != last; ++dest, ++first )
+	{
+		*dest = *first;
+	}
+
+	return dest;
+}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization of std::copy above.
+void fn_emit_006f89c0( const unsigned char* first, const unsigned char* last, unsigned char* dest )
+{
+	unsigned char* (*copyBytes)( const unsigned char*, const unsigned char*, unsigned char* ) = &std::copy;
+	copyBytes( first, last, dest );
 }
 
 // The library's _Construct for bytes.

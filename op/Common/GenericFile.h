@@ -64,9 +64,10 @@ class tGFEntry : public tGFItem
 {
 public:
 	// The enumerator names are the exe's assertion texts (eGFEntryType_String, eGFEntryType_Int,
-	// eGFEntryType_Float); their values are not known.
+	// eGFEntryType_Float). Only String's value is known: tSettings::GetValue (0x006f75d0).
 	enum eGFEntryType
 	{
+		eGFEntryType_String = 2
 	};
 
 	tGFEntry( std::string name, std::string value, eGFEntryType type );
