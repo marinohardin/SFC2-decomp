@@ -12,7 +12,7 @@
 #include "unsorted/fn_00403d05_String.h"
 
 // Declared as defined elsewhere, so this unit only calls them (0x00403af0, 0x0042d2fd, 0x00702cb0,
-// 0x0057aa2e, 0x00450d17, 0x00461358).
+// 0x0057aa2e, 0x00450d17, 0x00461358; the stream's 0x005b613a, 0x00702a10, 0x00702b90).
 // MATCH-ONLY: append is not left out with XSTRING_OUT_OF_LINE_APPEND: VC6 then expands _Eos in 0x006ffcc0.
 namespace std
 {
@@ -22,6 +22,9 @@ template<> string::size_type string::find_last_not_of( const char* _S, size_type
 template<> string __cdecl operator+(const char* _L, const string& _R);
 template<> string __cdecl operator+(const string& _L, const char* _R);
 template<> string __cdecl operator+(const string& _L, const string& _R);
+template<> istream::int_type istream::peek();
+template<> istream& istream::get( char* _S, streamsize _N, char _D );
+template<> istream& istream::ignore( streamsize _N, istream::int_type _D );
 }
 
 // FUNCTION: STARFLEETOP 0x006ffcc0
@@ -705,4 +708,73 @@ std::string tGFSection::GetSerialText( std::string* prefix )
 	}
 
 	return text;
+}
+
+// FUNCTION: STARFLEETOP 0x007025d0
+void tGFSection::ReadStream( std::istream* stream )
+{
+	std::string line;
+	char buffer[0x2000];
+
+	if( stream == 0 )
+	{
+		return;
+	}
+
+	tGFSection* section = this;
+	int next = stream->peek();
+	while( next != -1 && next != 0 )
+	{
+		stream->get( buffer, sizeof( buffer ), "\r\n"[0] );
+
+		if( buffer[0] != 0 )
+		{
+			if( buffer[0] == '[' )
+			{
+				// A heading holds the section's whole path, so it is added from this section.
+				line = &buffer[1];
+				if( line[line.length() - 1] == ']' )
+				{
+					line.erase( line.length() - 1, 1 );
+				}
+				section = AddSection( line );
+			}
+			else
+			{
+				line = buffer;
+				section->AddEntry( line );
+			}
+		}
+
+		next = stream->peek();
+		while( next == '\n' || next == '\r' )
+		{
+			stream->ignore();
+			next = stream->peek();
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00702880
+void tGFSection::WriteStream( std::ostream* stream, std::string prefix )
+{
+	// MATCH-ONLY: a scope of its own for the text, as in tGFEntry::WriteStream (0x00700670).
+	{
+		std::string text;
+		text = GetSerialText( &prefix );
+		int length = text.length();
+
+		if( stream != 0 && length != 0 )
+		{
+			for( int i = 0; i < length; i++ )
+			{
+				stream->put( text[i] );
+			}
+		}
+
+		for( tGFItem* item = field_001c; item != 0; item = item->GetNext() )
+		{
+			item->WriteStream( stream, prefix );
+		}
+	}
 }
