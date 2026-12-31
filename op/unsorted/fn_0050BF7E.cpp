@@ -7,11 +7,40 @@ extern double g_00c7c150;
 void fn_0050bfaa( void );
 
 #include "unsorted/fn_0050bf7e_Self.h"
+#define fn_0050c35e_entry_CTOR	// MATCH-ONLY: see the header
+#include "unsorted/fn_0050c35e_entry.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a guarded static of a common header; its object is not known.
+// FUNCTION: STARFLEETOP 0x0050bf04
+void fn_0050bf04()
+{
+	atexit(fn_004bd431);
+}
 
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x0050bf15
+tMatrix g_009692e8;
 
+// HYPOTHESIS: four timers; the exe gives no names.
+// FUNCTION: STARFLEETOP 0x0050bf2c
+fn_0050bf7e_Self g_009692d8;
 
+// FUNCTION: STARFLEETOP 0x0050bf3b
+fn_0050bf7e_Self g_009692c8;
+
+// FUNCTION: STARFLEETOP 0x0050bf4a
+fn_0050bf7e_Self g_009692b8;
+
+// FUNCTION: STARFLEETOP 0x0050bf59
+fn_0050bf7e_Self g_009692a8;
+
+// HYPOTHESIS: the list of up to 25 pairs that unit fn_0050C000.cpp works on.
+// FUNCTION: STARFLEETOP 0x0050bf68
+fn_0050c35e_entry g_009691e0[25];
 
 // FUNCTION: STARFLEETOP 0x0050bf7e
 void __fastcall fn_0050bf7e( fn_0050bf7e_Self *self, int unused, float v )

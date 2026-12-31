@@ -5,6 +5,21 @@
 #include "Tiger/tFormatStr.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a guarded static of a common header; its object is not known.
+// FUNCTION: STARFLEETOP 0x0050afbe
+void fn_0050afbe()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x0050afcf
+tMatrix g_00969190;
 
 // FUNCTION: STARFLEETOP 0x0050afe1
 void tScrollText_Base::vfunction4( tFormatStr* format, char* tag, long param_3, float delay )
