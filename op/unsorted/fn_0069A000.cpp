@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -510,8 +511,62 @@ public:
 // FUNCTION: STARFLEETOP 0x0069ae80
 t3DTableInitializer g_00c69ff8;
 
+// The sine of every angle, 0x2000 to the full circle, and a quarter more for the cosine.
+extern float gSinCosTable[];
 // The tangent of every angle, 0x2000 to the full circle.
 extern float gTangentTable[];
+
+// The processor's versions of the vector routines; null for the plain code.
+extern void (*BestTransform)(float *, float *, float *);	// STARFLEETOP 0x00c69ff0
+extern void (*BestMult)(float *, float *, float *);	// STARFLEETOP 0x00c69ff4
+extern void (*BestSqrt)(float, float &);	// STARFLEETOP 0x00c74008
+extern void (*BestInverseTransform3x3)(float *, float *, float *);	// STARFLEETOP 0x00c74058
+
+extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepping, char* name);
+extern "C" void M3DK6_Mat4TransformVec4( const float *matrix, const float *v, float *result );
+extern "C" void M3DK6_Mat4InvTransform3x3Vec3( const float *matrix, const float *v, float *result );
+void ThreeDMult(float *, float *, float *);
+void ThreeDSquareRoot(float, float &);
+void IntelSquareRoot(float, float &);
+
+// Fills the tables a quarter turn at a time and chooses the routines for the processor.
+// FUNCTION: STARFLEETOP 0x0069ae90
+t3DTableInitializer::t3DTableInitializer()
+{
+	for ( int i = 0; i < 0x801; i++ )
+	{
+		const double angle = i * ( 1.0f / 0x800 ) * ( 3.14159265358979323846 / 2.0 );
+		const float sine = sin( angle );
+		gSinCosTable[0x1000 - i] = gSinCosTable[0x2000 + i] = gSinCosTable[i] = sine;
+		gSinCosTable[0x1000 + i] = gSinCosTable[0x2000 - i] = -sine;
+		const float tangent = tan( angle );
+		gTangentTable[0x1000 + i] = gTangentTable[i] = tangent;
+		gTangentTable[0x1000 - i] = gTangentTable[0x2000 - i] = -tangent;
+	}
+	// MATCH-ONLY: the cast, without which VC6 moves the call's first arguments in front of the stores.
+	gTangentTable[0x800] = gTangentTable[0x1800] = (float)( gTangentTable[0x7ff] * 1024.0f );
+	gTangentTable[0x2000] = 0.0f;
+
+	char vendor[16];
+	char name[128];
+	int family;
+	int cpuModel;
+	int stepping;
+	if ( CPU_Identify( vendor, &family, &cpuModel, &stepping, name ) & 0x200 )
+	{
+		BestSqrt = ThreeDSquareRoot;
+		BestInverseTransform3x3 = (void (*)(float *, float *, float *))M3DK6_Mat4InvTransform3x3Vec3;
+		BestTransform = (void (*)(float *, float *, float *))M3DK6_Mat4TransformVec4;
+		BestMult = ThreeDMult;
+	}
+	else
+	{
+		BestSqrt = IntelSquareRoot;
+		BestInverseTransform3x3 = 0;
+		BestTransform = 0;
+		BestMult = 0;
+	}
+}
 
 // The angle of the direction (x, y), 0x2000 to the full circle: a binary search of the quadrant's
 // part of the tangent table.

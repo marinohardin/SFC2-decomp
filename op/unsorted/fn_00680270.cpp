@@ -29,7 +29,7 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 
 
 
-extern std::map<char, long> g_00c692d8;
+#include "unsorted/g_00c692d8_Owner.h"
 
 // HYPOTHESIS: a variable's storage: its kind at +0x28, its value at +0x2c, or at +0x30 for
 // kind 7.
@@ -89,7 +89,7 @@ struct fn_00680420_table
 // FUNCTION: STARFLEETOP 0x00680270
 fn_00680420_value *fn_00680270( fn_00680420_entry *entry, int kind )
 {
-	fn_00675ec0_map &variables = (fn_00675ec0_map &)g_00c692d8;
+	fn_00675ec0_map &variables = (fn_00675ec0_map &)g_00c692d8_Owner::g_00c692d8;
 	if ( kind != 7 )
 		kind = 1;
 	fn_00675ec0_map::iterator it = variables.find( (const tString *)entry );
