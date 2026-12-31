@@ -1,13 +1,66 @@
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <fstream>
+#include <sstream>
 
 #include "unsorted/fn_00404230_open.h"
 
+// MATCH-ONLY: the library's stream buffer members that this unit holds, each written out as the
+// library header writes it, so that its claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x00403131
+template<>
+inline int std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::pbackfail(int _C)
+{
+    if (gptr() == 0 || gptr() <= eback()
+        || !std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C)
+            && !std::char_traits<char>::eq(std::char_traits<char>::to_char_type(_C), gptr()[-1])
+            && _Strmode & _Constant)
+        return (std::char_traits<char>::eof());
+    else
+    {
+        gbump(-1);
+        if (!std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C))
+            *gptr() = std::char_traits<char>::to_char_type(_C);
+        return (std::char_traits<char>::not_eof(_C));
+    }
+}
 
+// FUNCTION: STARFLEETOP 0x00403179
+template<>
+inline int std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::underflow()
+{
+    if (gptr() == 0)
+        return (std::char_traits<char>::eof());
+    else if (gptr() < egptr())
+        return (std::char_traits<char>::to_int_type(*gptr()));
+    else if (_Strmode & _Noread || pptr() == 0
+        || pptr() <= gptr() && _Seekhigh <= gptr())
+        return (std::char_traits<char>::eof());
+    else
+    {
+        if (_Seekhigh < pptr())
+            _Seekhigh = pptr();
+        setg(eback(), gptr(), _Seekhigh);
+        return (std::char_traits<char>::to_int_type(*gptr()));
+    }
+}
 
+// MATCH-ONLY: exists only to make this unit emit the two functions above; not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_00403131()
+{
+    std::stringbuf buffer;
+}
+#pragma inline_depth()
 
+int fn_00736b21(FILE* file, __int64* position);
+int fn_00736c14(FILE* file, char* buffer, int mode, unsigned int size);
 
-
+// Declared ahead of the first use of filebuf's vtable; defined below in address order.
+template<> inline int std::filebuf::underflow();
+template<> inline std::filebuf::pos_type std::filebuf::seekoff(std::filebuf::off_type _O,
+    std::ios_base::seekdir _Way, std::ios_base::openmode);
+template<> inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N);
 
 // The library's std::ifstream constructor taking (name, mode); the exe names its vtable
 // 0x00795704 basic_ifstream<char>.
@@ -33,6 +86,35 @@ std::filebuf::~filebuf()
     if (_Closef)
         close();
     delete _Str;
+}
+
+// FUNCTION: STARFLEETOP 0x004036ed
+template<>
+inline int std::filebuf::underflow()
+{
+    if (gptr() != 0 && gptr() < egptr())
+        return (std::char_traits<char>::to_int_type(*gptr()));
+    else
+        return (pbackfail(uflow()));
+}
+
+// FUNCTION: STARFLEETOP 0x0040382f
+template<>
+inline std::filebuf::pos_type std::filebuf::seekoff(std::filebuf::off_type _O,
+    std::ios_base::seekdir _Way, std::ios_base::openmode)
+{
+    fpos_t _Fp;
+    if (_File == 0 || fseek(_File, _O, _Way) != 0
+        || fn_00736b21(_File, &_Fp) != 0)
+        return (pos_type(_BADOFF));
+    return (pos_type(_State, _Fp));
+}
+
+// FUNCTION: STARFLEETOP 0x00403931
+template<>
+inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N)
+{
+    return (_File == 0 || fn_00736c14(_File, _S, _IOFBF, _N * sizeof(char)) != 0 ? 0 : this);
 }
 
 // The library's `vbase destructors' of std::ostream and std::istream, compiler-emitted here.
