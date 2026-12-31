@@ -294,6 +294,8 @@ void tFormatStr::mGenFormattedStr(tString &param_1, tString param_2)
     param_1 = *m08;
 }
 
+// FUNCTION: STARFLEETOP 0x0062cea0 ??1tFormatToken@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0062ceb0 ??_GtTagBag@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x0062ced0 ??1tTagBag@@UAE@XZ

@@ -97,6 +97,15 @@ void fn_0067c460( fn_006791d0_vector::entry* dest, fn_006791d0_vector::entry* sr
 }
 
 namespace std {
+// The library's _Construct of the value of a tree keyed by tString (fn_00678ea0_tree.h).
+// FUNCTION: STARFLEETOP 0x0067c4d0
+template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V )
+{
+	new ( (void*)_P ) std::pair< const tString, int >( _V );
+}
+}
+
+namespace std {
 // The out-of-line element copy construction 0x0067c520 (the library's _Construct).
 // FUNCTION: STARFLEETOP 0x0067c520
 void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src )
@@ -179,6 +188,17 @@ template<> CryptoPP::ProjectivePoint* std::vector<CryptoPP::ProjectivePoint>::er
 }
 
 #include "unsorted/fn_0067c740_vector.h"
+#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
+#include "Common/Database/Database.h"
+#include "unsorted/fn_0067aef0_vector.h"
+
+// The library's size() of the 20-byte blocks (<vector>), read through fn_0067aef0_vector's layout.
+// FUNCTION: STARFLEETOP 0x0067c710
+unsigned int std::vector<nDatabase::tStreamDatabaseStorage::tBlock>::size() const
+{
+	const fn_0067aef0_vector* v = (const fn_0067aef0_vector*)this;
+	return v->m_first == 0 ? 0 : v->m_last - v->m_first;
+}
 
 
 
@@ -201,10 +221,6 @@ fn_0067c740_vector::entry* fn_0067c740_vector::fn_0067c740( entry* first, entry*
 		fn_0067ca90( dest, first );
 	return dest;
 }
-
-#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
-#include "Common/Database/Database.h"
-#include "unsorted/fn_0067aef0_vector.h"
 
 // MATCH-ONLY: the library vector's helpers that insert expands, written out: the element copy is
 // the call to 0x0067ca90, and size() is expanded here where fn_0067aef0_vector's is a call.

@@ -8,37 +8,9 @@
 
 // The device records have no name in the evidence: the offsets are d3denum.h's.
 
-// The body at 0x006aad90, which mChooseWindowed inlines and also passes to ChooseDriver.
-inline unsigned char CanWindowAndHardware( D3DEnum_DriverInfo *driver, tParams &params )
-{
-	for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
-	{
-		if ( *(int *)( device + 0x138 ) && *(int *)( device + 0x140 ) )
-		{
-			params.field_00 = driver;
-			params.field_04 = device;
-			params.field_08 = 0;
-			return 1;
-		}
-	}
-	return 0;
-}
-
-// The body at 0x006aade0, likewise.
-inline unsigned char CanWindow( D3DEnum_DriverInfo *driver, tParams &params )
-{
-	for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
-	{
-		if ( *(int *)( device + 0x140 ) )
-		{
-			params.field_00 = driver;
-			params.field_04 = device;
-			params.field_08 = 0;
-			return 1;
-		}
-	}
-	return 0;
-}
+// Their bodies are below, in address order; mChooseWindowed inlines them.
+inline unsigned char CanWindowAndHardware( D3DEnum_DriverInfo *driver, tParams &params );
+inline unsigned char CanWindow( D3DEnum_DriverInfo *driver, tParams &params );
 
 // FUNCTION: STARFLEETOP 0x006aa7a0
 unsigned char tD3DViewMgr::mChooseWindowed( HWND__ *hWnd, _GUID **hDriverGUID, _GUID **hDeviceGUID )
@@ -223,6 +195,58 @@ D3DEnum_DriverInfo *ChooseDriver( HWND__ *hWnd, D3DEnum_DriverInfo *pFirstDriver
 	if ( !pDriver )
 		pDriver = pFirstDriver;
 	return pDriver;
+}
+
+// FUNCTION: STARFLEETOP 0x006aad20
+int __stdcall fn_006aad20( HWND__ *hDlg, unsigned int msg, unsigned int wParam, long lParam )
+{
+	if ( msg == WM_INITDIALOG )
+	{
+		HMENU menu = GetSystemMenu( hDlg, FALSE );
+		if ( menu )
+			DeleteMenu( menu, SC_CLOSE, MF_BYCOMMAND );
+		return 1;
+	}
+	if ( msg == WM_COMMAND && HIWORD( wParam ) == 0 && LOWORD( wParam ) >= 10000 )
+	{
+		EndDialog( hDlg, LOWORD( wParam ) );
+		return 1;
+	}
+	return 0;
+}
+
+// The body at 0x006aad90, which mChooseWindowed inlines and also passes to ChooseDriver.
+// FUNCTION: STARFLEETOP 0x006aad90
+inline unsigned char CanWindowAndHardware( D3DEnum_DriverInfo *driver, tParams &params )
+{
+	for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
+	{
+		if ( *(int *)( device + 0x138 ) && *(int *)( device + 0x140 ) )
+		{
+			params.field_00 = driver;
+			params.field_04 = device;
+			params.field_08 = 0;
+			return 1;
+		}
+	}
+	return 0;
+}
+
+// The body at 0x006aade0, likewise.
+// FUNCTION: STARFLEETOP 0x006aade0
+inline unsigned char CanWindow( D3DEnum_DriverInfo *driver, tParams &params )
+{
+	for ( char *device = driver->field_0x364; device; device = *(char **)( device + 0x14c ) )
+	{
+		if ( *(int *)( device + 0x140 ) )
+		{
+			params.field_00 = driver;
+			params.field_04 = device;
+			params.field_08 = 0;
+			return 1;
+		}
+	}
+	return 0;
 }
 
 // MATCH-ONLY: the original inlines CanRenderAtModeHW (0x006ab280) and CanRenderAtMode (0x006ab2f0)

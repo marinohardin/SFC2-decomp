@@ -29,12 +29,12 @@ fn_00614270_owner::~fn_00614270_owner()
 {
 }
 
-// HYPOTHESIS: the class is not known; the function frees the object it is called on.
-class fn_006142c0_owner
-{
-public:
-	void fn_006142c0();
-};
+#include "unsorted/fn_006142c0_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006142c0
 void fn_006142c0_owner::fn_006142c0()

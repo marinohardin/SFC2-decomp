@@ -237,15 +237,15 @@ char fn_00618830_owner::fn_00618830()
 	return m_20;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00618840_owner
-{
-public:
-	void fn_00618840(char a1);
+#include "unsorted/fn_00618840_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x20];
-	char	m_20;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00618840
 void fn_00618840_owner::fn_00618840(char a1)

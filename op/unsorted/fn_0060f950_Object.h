@@ -27,7 +27,15 @@ template<> __forceinline fn_0060fd00_imp::_Tree( const std::less<char>& _Parg, b
 {
 	( (fn_00613850_tree *)this )->fn_00613850();
 }
-template<> fn_0060fd00_imp::~_Tree();
+// MATCH-ONLY: its iterator's _Inc, by the shared copy the original calls (0x00613c70); here, so that
+// every copy of the destructor (0x006127d0) names the same one.
+template<> inline void fn_0060fd00_imp::iterator::_Inc()
+{
+	( (fn_00613c70_tree::iterator *)this )->_Inc();
+}
+#ifndef fn_0060f950_Object_TREE_DESTRUCTOR_BODY	// MATCH-ONLY: VC6 emits no body for one declared first
+template<> fn_0060fd00_imp::~_Tree();	// 0x006127d0
+#endif
 
 class fn_0060fd00_map : public fn_0060fd00_tree<fn_0060fd00_map>
 {
@@ -228,6 +236,14 @@ public:
 	long fn_00617960( long hr );
 	// HYPOTHESIS: slot 23 of the vtable; it does not read the argument.
 	long fn_00612710( int a );
+	// HYPOTHESIS: slot 22 of the vtable (fn_vtbl_58): reads the lobby's connection settings, sets the
+	// most players, and gives the names, the password and whether this machine creates the session.
+	long fn_00612580( fn_0060f640_str* sessionName, fn_0060f640_str* password, fn_0060f640_str* playerName, bool* isHost, int maxPlayers );
+	// HYPOTHESIS: slot 24 of the vtable (fn_vtbl_60): connects through the lobby and creates the player.
+	long fn_00612680( bool isHost );
+	// HYPOTHESIS: slots 36 and 40 of the vtable (0x007b6538 and 0x007b6548 hold their addresses).
+	long fn_00612390();
+	long fn_00612560( long* value );
 	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
 	void fn_00618560();
 
@@ -257,7 +273,7 @@ public:
 	int					field_14c;
 	int					field_150;
 	int					field_154;
-	int					field_158;
+	float				field_158;
 	int					field_15c;
 	int					field_160;
 	int					field_164;

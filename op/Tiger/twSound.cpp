@@ -2012,6 +2012,23 @@ long twSoundPart::mDuplicateSoundChannel( long channel )
 	return handle;
 }
 
+// HYPOTHESIS: only the word this sets is known. The body is shared with other one-word setters.
+namespace CryptoPP { class Fork
+{
+public:
+	void SelectOutPort( unsigned int port );
+
+	char			m00[8];
+	unsigned int	m08;
+};
+}
+
+// FUNCTION: STARFLEETOP 0x006454d0
+void CryptoPP::Fork::SelectOutPort( unsigned int port )
+{
+	m08 = port;
+}
+
 // MATCH-ONLY: the #line directives set the original's line numbers (2419, 2436), as for mDuplicateSoundChannel above.
 // FUNCTION: STARFLEETOP 0x00645510
 long twSoundPart::mAddActiveSoundChannel( tSoundChannelFormat* format, tSoundChannel::tFillSelectionFunction& fill, tSoundChannel::tSelectionFunction& next, unsigned long userData )

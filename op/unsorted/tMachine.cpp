@@ -70,6 +70,15 @@ void tMachine::fn_0067ed50( const c_00678500 &desc )
 		field_54 = 0;
 }
 
+void fn_0067efb0( int id, int arg );
+
+// HYPOTHESIS: the callback takes three arguments and uses the last two; the table's symbol has two.
+// FUNCTION: STARFLEETOP 0x0067ef90
+void fn_0067ef90( int unused, int id, int arg )
+{
+	fn_0067efb0( id, arg );
+}
+
 // FUNCTION: STARFLEETOP 0x0067efb0
 void fn_0067efb0( int id, int arg )
 {
@@ -123,7 +132,7 @@ bool tMachine::fn_0067f010( tVisGroup *group, int *data )
 
 
 extern c_00c692fc_Object *g_00c692fc;
-void fn_0067ef90( int id, int arg );
+void fn_0067ef90( int unused, int id, int arg );
 
 // The code starts with a table of big-endian offsets, one for each event.
 inline int fn_0067f090_read( const unsigned char *p )

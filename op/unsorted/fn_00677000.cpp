@@ -8,6 +8,8 @@
 #include "unsorted/tCastMgr.h"
 #include "unsorted/c_00692f60_Error.h"
 #include "unsorted/fn_0067bfc0_vector.h"
+#define FN_00677940_NO_VOID_VECTOR
+#include "unsorted/fn_00677940_vector.h"
 
 // HYPOTHESIS: element type unknown; 0x34 bytes per element, vector at this+0.
 struct fn_00677b60_Element
@@ -246,6 +248,12 @@ void tCastMgr::fn_006777f0( unsigned int id )
             item->field_66 = 0;
         }
     }
+}
+
+// FUNCTION: STARFLEETOP 0x00677940
+unsigned int std::vector<tCoopThread*>::size() const
+{
+    return _First == 0 ? 0 : _Last - _First;
 }
 
 namespace std {

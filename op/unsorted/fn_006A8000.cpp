@@ -34,6 +34,14 @@ long tD3DViewMgr::mEnumTexFmtsCallback( const _DDPIXELFORMAT &format )
 	return DDENUMRET_OK;
 }
 
+// FUNCTION: STARFLEETOP 0x006a8740
+long __stdcall tD3DViewMgr::_mEnumTexFmtsCallback( _DDPIXELFORMAT *format, void *data )
+{
+	if ( format && data )
+		return ((tD3DViewMgr *)data)->mEnumTexFmtsCallback( *format );
+	return DDENUMRET_OK;
+}
+
 // FUNCTION: STARFLEETOP 0x006a8770
 unsigned char tD3DViewMgr::mInitTextures()
 {
@@ -92,4 +100,16 @@ unsigned char tD3DViewMgr::mSetCurrentTexture( int index, int stage )
 		}
 	}
 	return false;
+}
+
+// HYPOTHESIS: the list's nodes are tDDTexFmt (see mEnumTexFmtsCallback).
+// FUNCTION: STARFLEETOP 0x006a8900
+unsigned char tD3DViewMgr::mEnumTextureFormats( unsigned char (*callback)(const tGLPixFmt &, void *), void *context )
+{
+	for ( tDDTexFmt *node = (tDDTexFmt *)formats; node; node = node->field_5c )
+	{
+		if ( !callback( *node, context ) )
+			break;
+	}
+	return true;
 }

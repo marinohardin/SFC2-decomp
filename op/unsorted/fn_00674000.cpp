@@ -518,3 +518,11 @@ template<> fn_00674a30_map::_Imp::iterator fn_00674a30_map::_Imp::_Insert( _Node
 	_Color( _Root() ) = _Black;
 	return iterator( _Z );
 }
+
+// The callback the dissolve above is given.
+// FUNCTION: STARFLEETOP 0x00674fe0
+void fn_00674fe0( int a, int b )
+{
+	if ( g_00c690d0 )
+		( (c_00c690d0_Object *)g_00c690d0 )->fn_006746d0( a, b );
+}

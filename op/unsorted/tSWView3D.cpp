@@ -39,7 +39,7 @@ public:
 	virtual void *v2();
 	virtual void v3();
 	virtual void v4();
-	virtual bool v5(void (__stdcall *)(void *, int), void *);
+	virtual bool v5(unsigned char (*)(int, int, int, void *), void *);
 	virtual void v6();
 	virtual void v7();
 	virtual void v8();
@@ -49,7 +49,7 @@ public:
 };
 
 extern int g_00c7c10c;
-void __stdcall fn_0069f5d0(void *, int);
+unsigned char fn_0069f5d0(int, int, int, void *);
 tGLSurfMgr *dmpCreateGDISurfMgr();
 tGLSurfMgr *dmpCreateDDSurfMgr();
 
@@ -138,6 +138,15 @@ unsigned char tSWView3D::mEnumDispModes(fn_0069f510_Callback a, void *b)
 		device->v2();
 	}
 	return result;
+}
+
+// Passes on only the 16 bit modes, to mEnumDispModes' callback.
+// FUNCTION: STARFLEETOP 0x0069f5d0
+unsigned char fn_0069f5d0(int width, int height, int depth, void *data)
+{
+	if (depth == 16)
+		return ((fn_0069f510_Callback)g_00c7c10c)(width, height, data);
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f600

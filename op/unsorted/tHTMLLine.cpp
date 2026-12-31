@@ -10,10 +10,29 @@
 
 // The inline destructor is in unsorted/tHTMLLine.h.
 
+#include <streambuf>
+
+// MATCH-ONLY: a whole-class specialization that declares the one member, so that VC6 emits it here.
+namespace std
+{
+template<> class basic_streambuf< char, char_traits<char> >
+{
+protected:
+	virtual int overflow( int value );
+};
+}
+
 // FUNCTION: STARFLEETOP 0x0068eec0
 short tHTMLLine::vfunction6( tPoint point )
 {
 	return 0;
+}
+
+// The library's default overflow: returns end of file.
+// FUNCTION: STARFLEETOP 0x0068eed0
+int std::basic_streambuf<char, std::char_traits<char> >::overflow( int )
+{
+	return std::char_traits<char>::eof();
 }
 
 // FUNCTION: STARFLEETOP 0x0068eee0
