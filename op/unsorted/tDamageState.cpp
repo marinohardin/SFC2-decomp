@@ -5,6 +5,17 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a static whose object and
+// initializer are not identified.
+// FUNCTION: STARFLEETOP 0x00450db5
+void fn_00450db5()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00450dc1
 tDamageState::tDamageState()
 {
