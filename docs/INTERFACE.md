@@ -70,15 +70,16 @@ processors, locks, and the parts of Microsoft's runtime library that are linked 
 are kept here as exact assembly. No other processor runs it, so **a port to another processor
 replaces every one of them**. This repository holds no C++ version of them.
 
-Find them in either of two ways; `tests/test_x86_assembly.py` fails when the two or the code disagree:
+Find them in either of two ways. The list is the longer one: it also names the routines that have no
+code here yet. `tests/test_x86_assembly.py` fails when the two or the code disagree:
 
 - **Search for the marker:** `grep -rn "X86-ASSEMBLY" op`. Each function, and each inline helper, has
   above it the line `// X86-ASSEMBLY: a port to any other processor must replace this function.`
   (or `helper.`), then what it does, what goes in and out and by which registers, what it changes,
   the instructions it uses, and what to replace it with, in words for a reader who knows no assembly.
 - **Read the list:** `op/X86_ASSEMBLY.tsv`, one row each: `address` (or `helper`), `name`, `file`
-  (relative to `op/`), `group`, `instruction set`, `does`, `replace with`. Lines starting with `#` are
-  comments; the first other line names the columns.
+  (relative to `op/`, or `not written yet`), `group`, `instruction set`, `does`, `replace with`. Lines
+  starting with `#` are comments; the first other line names the columns.
 
 A port replaces them in its own tree, never here:
 
@@ -90,7 +91,7 @@ A port replaces them in its own tree, never here:
   left out is the function, not the file.
 - **An inline helper** is in the C++ file that uses it: the port gives that file its own version.
 
-Three things to know:
+Four things to know:
 
 - A `Layout:` line marks a function that jumps by a short distance into a neighbour, or into the
   middle of one. It works only with that neighbour where the original has it: a consumer that links
@@ -98,10 +99,26 @@ Three things to know:
   none of them.
 - A function whose `In:` line names registers does not follow the C calling convention. It is not to
   be called from C++ or through the guest table, whatever its mode in the manifest.
+- `memcpy` (0x007365b0) and `memmove` (0x00736e90) hold tables of the original's own addresses, so they
+  run only where the original has them. Both are unclaimed. Even a consumer for x86 must not link
+  them from the compiled objects; it uses the original's bytes or another `memmove` for both.
 - The x87 unit calculates with its own precision. Another mathematics library may give a result that
   differs in the last digit, which matters where two machines must agree.
 
 A row whose function has no `// FUNCTION:` line (`Unclaimed` in its comment) is not in the manifest.
+
+**Is the list complete?** For Microsoft's runtime library, yes. Every object of the compiler's library
+records whether the assembler or the compiler made it. Each one the assembler made was compared with the
+executable, and so was each compiled one that holds assembly; every routine found there has a row.
+Two things are still open:
+
+- **48 rows have `not written yet` for the file.** The original has these routines, but there is no
+  code for them under `op/` so far, so searching for the marker does not find them. The row says what
+  a port must do about each. The word goes away when the function is written.
+- **The game's own code** has rows for all the assembly known in it. A search of the whole executable
+  for instructions the compiler does not write by itself found no more. Functions that are not yet
+  exact in C++ could still hide assembly made only of ordinary instructions; should one turn up, it
+  gets a marker and a row like the others.
 
 ## Symbols and results
 
@@ -123,11 +140,16 @@ A row whose function has no `// FUNCTION:` line (`Unclaimed` in its comment) is 
 ## Version history
 
 - `16`: new: `op/X86_ASSEMBLY.tsv` and the `X86-ASSEMBLY` marker, which list and mark every function
-  and inline helper written in x86 assembly ("x86 assembly" above). 32 functions of Microsoft's runtime
-  library are newly claimed. Nine functions have their original names instead of placeholders:
+  and inline helper written in x86 assembly ("x86 assembly" above). 63 functions of Microsoft's runtime
+  library are newly claimed, under their original names where C++ allows them, among them `strlen`,
+  `strcpy`, `strcat`, `memset`, `memcmp`, `memchr`, `strchr`, `strrchr`, `strstr`, `strncpy`, `strncmp`,
+  `_ftol` and the 64-bit arithmetic (`_alldiv`, `_allrem`, `_allmul`, `_allshr`, `_aulldiv`). The list
+  is complete for that library; 48 of its rows have no code under `op/` yet, and what it cannot promise
+  for the game's own code is said above. Nine functions have their original names instead of placeholders:
   0x0062b2da and 0x00735cf0, 0x00735e7b, 0x00735eaf, 0x00735eb6, 0x00735ebd, 0x00735f0c, 0x00735f42 and
-  0x00735f96; a consumer that calls one by its old symbol follows it. A consumer for x86 needs no other
-  change.
+  0x00735f96; a consumer that calls one by its old symbol follows it. A consumer for x86 that links the
+  compiled objects together with a C library of its own now has names such as `strlen` twice, and
+  leaves one of them out; it needs no other change.
 - `15`: the function list is corrected again (`analysis/results/function_corrections.tsv` gives the
   reasons): 0x0040f868, 0x0040f86c, 0x005f4444, 0x0061236d and 0x006f2860 are not functions and are gone,
   and 0x0040f15a, 0x005f4429, 0x00611f90 and 0x0073a18d have their full or right size. 0x0040f86c was
