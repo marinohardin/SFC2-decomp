@@ -84,6 +84,7 @@ std::ifstream::~ifstream()
 // HYPOTHESIS: a caller in the original constructs a std::ifstream and so uses this instantiation.
 template class std::basic_ifstream<char, std::char_traits<char> >;
 
+// FUNCTION: STARFLEETOP 0x00403aaa
 // FUNCTION: STARFLEETOP 0x004034a5
 std::filebuf::~filebuf()
 {

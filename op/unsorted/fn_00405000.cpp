@@ -4,11 +4,12 @@
 // Profile:   game-release (harness/units.json)
 #include <locale>
 #include <errno.h>
+template<> char std::istreambuf_iterator<char, std::char_traits<char> >::_Peek();	// 0x00405fdf
 
 #include "unsorted/fn_004055d4_do_get.h"
+#include "unsorted/fn_00402bb6_Streambuf.h"
 
 // The do_get overloads (0x004055d4, 0x0040567e, 0x00405728) are in unsorted/fn_004055d4_do_get.h; empty lines keep the line numbers.
-
 
 
 
@@ -137,4 +138,19 @@ template<> void std::istreambuf_iterator<char, std::char_traits<char> >::_Inc()
         _Sbuf = 0, _Got = true;
     else
         _Got = false;
+}
+
+// The library iterator's _Peek, as the library header writes it; sgetc is called by the name it is
+// claimed under.
+// FUNCTION: STARFLEETOP 0x00405fdf
+template<> char std::istreambuf_iterator<char, std::char_traits<char> >::_Peek()
+{
+    int _C;
+    if (_Sbuf == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(),
+        _C = ((fn_00402bb6_Streambuf*)_Sbuf)->fn_00402cc1()))
+        _Sbuf = 0;
+    else
+        _Val = std::char_traits<char>::to_char_type(_C);
+    _Got = true;
+    return (_Val);
 }

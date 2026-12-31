@@ -43,6 +43,8 @@ fn_00402b90_Obj* fn_0041b253(fn_00402b90_Obj* p);
 
 // Defined below (0x0041a8b2), after the operators whose num_put holds it in its vftable.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const;
+// Defined below (0x0041aa4e), likewise.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long _V) const;
 
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
@@ -317,6 +319,14 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	_F = _Putc(_F, _Str.c_str(), _Str.size());
 	_X.width(0);
 	return (_Rep(_F, _Fill, _M));
+}
+
+// std::num_put<char>::do_put(long), as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041aa4e
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long _V) const
+{
+	char _Buf[2 * 32], _Fmt[6];
+	return (_Iput(_F, _X, _Fill, _Buf, sprintf(_Buf, _Ifmt(_Fmt, 'd', _X.flags()), _V)));
 }
 
 // std::num_put<char>::_Fput: writes a floating-point number's text with its decimal point, trailing
