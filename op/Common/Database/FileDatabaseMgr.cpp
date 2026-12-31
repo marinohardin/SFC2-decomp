@@ -3,6 +3,8 @@
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
+#include <windows.h>
+#undef GetCurrentTime	// windows.h defines it as GetTickCount(); tDateAndTime has a member of that name
 #include "Common/BaseTypes.h"
 #include <xutility>
 // MATCH-ONLY: StreamIn calls the library's byte copy (0x006f89c0) instead of expanding it.
@@ -18,6 +20,13 @@ namespace std { byte* copy( const byte* _F, const byte* _L, byte* _X ); }
 #include "Common/DateAndTime.h"
 #include "Common/Database/Database.h"
 #include "Common/Database/FileDatabaseMgr.h"
+// MATCH-ONLY: the library's copy of these elements (0x0070aa60) is called, not expanded.
+namespace std
+{
+nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::tDatabaseInfo* _F,
+    nDatabase::tFileDatabaseMgr::tDatabaseInfo* _L, nDatabase::tFileDatabaseMgr::tDatabaseInfo* _X );
+}
+#include "unsorted/fn_00576edb_vector.h"
 
 #include <string>
 #include <vector>
@@ -70,12 +79,61 @@ const std::string tFileDatabaseMgr::kDatabaseVersionFileName = "version.info";
 // FUNCTION: STARFLEETOP 0x007085f0
 const std::string tFileDatabaseMgr::kDatabaseSaveDirectory = "\\saves";
 
+// FUNCTION: STARFLEETOP 0x00708740
+tFileDatabaseMgr::tFileDatabaseMgr(std::string path)
+    : fField04(path), fField50(NULL)
+{
+}
+
 // The inlined basic_string::_Tidy lacks the toolchain's _FROZEN test (as at 0x00708330).
 // FUNCTION: STARFLEETOP 0x00708800
 // FUNCTION: STARFLEETOP 0x00708820
 tFileDatabaseMgr::~tFileDatabaseMgr()
 {
     delete fField50;
+}
+
+// FUNCTION: STARFLEETOP 0x00708940
+void tFileDatabaseMgr::SetPath(const std::string& path)
+{
+    fField54.clear();
+    fField14 = path;
+
+    std::string saveDirectory = fField14 + kDatabaseSaveDirectory;
+    std::string pattern = saveDirectory + "\\*.*";
+
+    CreateDirectoryA(saveDirectory.c_str(), NULL);
+
+    WIN32_FIND_DATAA findData;
+    HANDLE find = FindFirstFileA(pattern.c_str(), &findData);
+    if (find != INVALID_HANDLE_VALUE)
+    {
+        // HYPOTHESIS: built but not used; the original constructs and destroys it here.
+        tDatabaseInfo info;
+
+        do
+        {
+            if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+                && strcmp(findData.cFileName, ".") != 0
+                && strcmp(findData.cFileName, "..") != 0)
+            {
+                std::string name = saveDirectory + "\\" + findData.cFileName;
+                AddDBInfo(name);
+            }
+        } while (FindNextFileA(find, &findData));
+
+        FindClose(find);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00708be0
+void tFileDatabaseMgr::AddDBInfo(const std::string& name)
+{
+    tDatabaseInfo info;
+    if (ReadDatabaseInfo(name, &info))
+    {
+        fField54.push_back(info);
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00708fc0
@@ -132,7 +190,7 @@ tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 
     return fField50;
 }
-#line 132
+#line 194
 
 // FUNCTION: STARFLEETOP 0x00709580
 tDatabase* tFileDatabaseMgr::Load(int32 index)
