@@ -20,6 +20,8 @@ unsigned int fn_emit_00759910( const std::vector<tDir>& dirs )
 }
 #pragma inline_depth()
 
+namespace std { template<> inline void _Construct( tDir* _P, const tDir& _V ); }
+
 // MATCH-ONLY: the original calls its own copy of _Construct (0x00759e20) in the two loops below.
 #pragma inline_depth( 0 )
 
@@ -72,4 +74,11 @@ template<> tDir* copy_backward( tDir* first, tDir* last, tDir* out )
 	return out;
 }
 
+}
+
+// The library's _Construct for a tDir. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x00759e20
+template<> inline void std::_Construct( tDir* _P, const tDir& _V )
+{
+	new( _P ) tDir( _V );
 }
