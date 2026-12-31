@@ -33,13 +33,13 @@ template<> int& tAccessPointer< int, int >::operator*();
 struct fn_0060810e_entry;
 
 // HYPOTHESIS: a global optex guards the table answered below; the original's names are not known.
-extern tOptex g_00c39d68;
+#include "unsorted/g_00c39d68_Owner.h"
 extern fn_0060810e_entry g_0087a270;
 
 // FUNCTION: STARFLEETOP 0x005feca4
 fn_0060810e_entry* fn_005feca4()
 {
-	tOptex::tGuard guard( &g_00c39d68 );
+	tOptex::tGuard guard( &g_00c39d68_Owner::g_00c39d68 );
 
 	return &g_0087a270;
 }
@@ -50,7 +50,7 @@ extern int g_0087a2c0;
 // FUNCTION: STARFLEETOP 0x005fecbf
 int fn_005fecbf()
 {
-	tOptex::tGuard guard( &g_00c39d68 );
+	tOptex::tGuard guard( &g_00c39d68_Owner::g_00c39d68 );
 
 	return g_0087a2c0;
 }
