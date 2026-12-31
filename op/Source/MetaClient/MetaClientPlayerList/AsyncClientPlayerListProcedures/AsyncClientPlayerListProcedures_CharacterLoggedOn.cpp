@@ -32,12 +32,30 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 // MATCH-ONLY: the cast. The callback for message 3, 0x00601ca9, is claimed on the placeholder
 // class tCharacterInfoProcedure. The validate is on the original's line, 40.
 
+#include "Tiger/tvectormath.h"
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00601a2c
+void fn_00601a2c()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x00601a3d
+tMatrix g_00c3a058;
+
 // FUNCTION: STARFLEETOP 0x00601a4f
 nAsyncClientPlayerListProcedures::tCharacterLoggedOn::tCharacterLoggedOn( tMetaClientPlayerListPanel* relay ) :
 	fRelay( relay )
 {
 
+#line 40
 	validate( relay );
+#line 59
 	fn_00718f10( 2, new tMemberCallback<tCharacterLoggedOn,const nDataStore::tBuffer*>( this, fn_00601b33 ) );
 	fn_00718f10( 3, new tMemberCallback<tCharacterLoggedOn,const nDataStore::tBuffer*>( this,
 		(void (tCharacterLoggedOn::*)( const nDataStore::tBuffer* ))&tCharacterInfoProcedure::fn_00601ca9 ) );
@@ -77,6 +95,8 @@ void nAsyncClientPlayerListProcedures::tCharacterLoggedOn::fn_00601b33( const nD
 
 
 
+#line 80
 	validate( tAddressMgr::Instance()->GetCharacterRelayAddress() );
+#line 101
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress(), 8, &request );
 }

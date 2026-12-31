@@ -5,6 +5,8 @@
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/tAddItem.h"
 #include "Common/Thread/Optex.h"
+#include "unsorted/g_00c3a138_Owner.h"
+#include "Tiger/tvectormath.h"
 
 // HYPOTHESIS: the owning class is unknown; a procedure like tCharacterInfoProcedure.
 class fn_006020f9_object : public nSwitch::tAsyncProcedure
@@ -29,16 +31,31 @@ void fn_006020f9_object::fn_006020f9( const nDataStore::tBuffer* buffer )
 	field_44->fn_00603aac( response.fn_0058c2e1() );
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00602196
+void fn_00602196()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x006021a7
+tMatrix g_00c3a150;
+
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();
 
 // MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
 #define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
 
-// HYPOTHESIS: a global optex at 0x00c3a138; the original's name is not known.
+// FUNCTION: STARFLEETOP 0x006023a9
 // FUNCTION: STARFLEETOP 0x0060239d
 // FUNCTION: STARFLEETOP 0x0060237c
-tOptex g_00c3a138 = DEFAULT_THREAD_USE;
+tOptex g_00c3a138_Owner::g_00c3a138 = DEFAULT_THREAD_USE;
 
 // FUNCTION: STARFLEETOP 0x006023c4
 tMetaClientPlayerListPanel::tMetaClientPlayerListPanel()
