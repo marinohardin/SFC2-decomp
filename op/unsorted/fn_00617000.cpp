@@ -135,6 +135,16 @@ void fn_006172c0_owner::fn_006172c0( std::map< long, long >* pEntries )
 #define DPERR_INVALIDPRIORITY	MAKE_DPHRESULT( 390 )
 #endif
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; its destructor is the shared
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00617390
+void fn_00617390()
+{
+	atexit( fn_004bd431 );
+}
+
 // The text for a DirectPlay result; empty for a result that is not listed.
 // FUNCTION: STARFLEETOP 0x006173a0
 fn_0060f640_str fn_006173a0( long hr )

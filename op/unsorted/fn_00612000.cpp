@@ -69,7 +69,7 @@ void fn_00613e50( fn_00612be0_vector::entry* dest, fn_00612be0_vector::entry* sr
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA( const char* pText );
 
 extern char g_00c3ac98[];	// the message buffer
-extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+#include "unsorted/g_00c3b468_Owner.h"
 
 // FUNCTION: STARFLEETOP 0x006123a0
 int tGLDC::mDrawText( const unsigned short *text, tGLRectI &rect, unsigned long format, int count )
@@ -85,9 +85,9 @@ void fn_006123b0( const char* pText )
 	va_list args;
 	va_start( args, pText );
 	vsprintf( g_00c3ac98, pText, args );
-	if ( g_00c3b468.fn_0060f6e0() )
+	if ( g_00c3b468_Owner::g_00c3b468.fn_0060f6e0() )
 	{
-		FILE* file = fopen( g_00c3b468.fn_0060f6d0(), "a+" );
+		FILE* file = fopen( g_00c3b468_Owner::g_00c3b468.fn_0060f6d0(), "a+" );
 		fprintf( file, g_00c3ac98 );
 		fclose( file );
 	}

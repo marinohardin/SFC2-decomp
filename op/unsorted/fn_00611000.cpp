@@ -248,7 +248,7 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 }
 
 extern "C" __declspec(dllimport) long __stdcall CoInitialize( void* reserved );
-extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+#include "unsorted/g_00c3b468_Owner.h"
 
 // Starts COM and reads the network settings; on a failure it closes DirectPlay and returns 30.
 // HYPOTHESIS: the caught type is a guess from the call through slot 1.
@@ -262,9 +262,9 @@ int fn_0060f950_Object::fn_00611770()
 			throw fn_00619b50_Error( "CoInitialize failed", fn_00619a20_Context() );
 		field_138 = fn_006183a0( "Network", "MulticastServer" );
 		if ( fn_006183a0( "Network", "NetDbgFile" ) )
-			g_00c3b468.fn_0060f810( "dpnetdbg.txt" );
+			g_00c3b468_Owner::g_00c3b468.fn_0060f810( "dpnetdbg.txt" );
 		else
-			g_00c3b468.fn_0060f810( "" );
+			g_00c3b468_Owner::g_00c3b468.fn_0060f810( "" );
 		return 0;
 	}
 	catch ( exception& e )

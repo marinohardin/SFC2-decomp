@@ -10,6 +10,7 @@ extern c_tNetControl_8D00 *g_00c3b628;
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/Integer.h"
 #include <string.h>
+#include <stdlib.h>
 
 // FUNCTION: STARFLEETOP 0x0060f640
 fn_0060f640_str::fn_0060f640_str( const char * s )
@@ -129,6 +130,16 @@ c_tNetControl_8D00 *fn_0060f880( int n )
 	return g_00c3b628;
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; its destructor is the shared
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060f8b0
+void fn_0060f8b0()
+{
+	atexit( fn_004bd431 );
+}
+
 #include <list>
 #include <vector>
 
@@ -147,6 +158,7 @@ c_tNetControl_8D00 *fn_0060f880( int n )
 #include "unsorted/fn_00432c88_Object.h"
 
 #include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/g_00c3b468_Owner.h"
 
 
 
@@ -254,11 +266,11 @@ c_tNetControl_8D00 *fn_0060f880( int n )
 // FUNCTION: STARFLEETOP 0x0060f8d0
 fn_0060f950_Object g_00c3b478;
 
-// HYPOTHESIS: a global at 0x00c3b468 built from the empty string.
-// The function that registers the destructor with _atexit follows, outside this claim.
+// HYPOTHESIS: a static member at 0x00c3b468 built from the empty string.
+// FUNCTION: STARFLEETOP 0x0060f930
 // FUNCTION: STARFLEETOP 0x0060f920
 // FUNCTION: STARFLEETOP 0x0060f910
-fn_0060f640_str g_00c3b468 = "";
+fn_0060f640_str g_00c3b468_Owner::g_00c3b468 = "";
 
 // FUNCTION: STARFLEETOP 0x0060f950
 fn_0060f950_Object::fn_0060f950_Object()
