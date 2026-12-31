@@ -9,6 +9,10 @@
 #include "unsorted/fn_0060b5e6_Object.h"
 #include "unsorted/fn_0052aa9b_value.h"
 #include "unsorted/fn_0052a30b_elem.h"
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0060be49.
 struct fn_0060be49_elem
@@ -449,4 +453,52 @@ void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V)
 fn_0060be49_elem::fn_0060be49_elem(const fn_0060be49_elem& other)
 	: m_00(other.m_00), m_04(other.m_04)
 {
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060be96
+void fn_0060be96()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060beb7
+void fn_0060beb7()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060bed8
+void fn_0060bed8()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060bee9
+tMatrix g_00c3a6b8;
+
+// HYPOTHESIS: the atexit registration of the matrix below; its destructor is the empty one at
+// 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060bf10
+void fn_0060bf10()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x0060bf21
+tMatrix g_00c3a700;
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060c101
+void fn_0060c101()
+{
+	atexit( fn_004bd431 );
 }

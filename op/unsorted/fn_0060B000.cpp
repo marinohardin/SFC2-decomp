@@ -169,3 +169,11 @@ void fn_0060b529_holder::fn_0060b529()
 	if (m_owns)
 		delete m_ptr;
 }
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060b55b
+void fn_0060b55b()
+{
+	atexit( fn_004bd431 );
+}
