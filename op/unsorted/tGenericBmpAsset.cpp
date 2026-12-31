@@ -54,9 +54,19 @@ tStream& tGenericBmpAsset::vfunction6( tStream& s )
 	return s;
 }
 
-// MATCH-ONLY: the destructor is implicit: it destroys the members and the base. Only its scalar
-// deleting destructor is claimed.
-// FUNCTION: STARFLEETOP 0x0067c2f0
-tGenericBmpAsset::~tGenericBmpAsset()
+// MATCH-ONLY: the body of tBmpAsset.cpp (0x00678b10) again, inline: the original expands it in the
+// destructor below.
+inline tBmpAsset::~tBmpAsset()
 {
+}
+
+// The compiler's own destructor and its deleting form.
+// FUNCTION: STARFLEETOP 0x0067c2f0 ??_GtGenericBmpAsset@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0067c310 ??1tGenericBmpAsset@@UAE@XZ
+
+// MATCH-ONLY: never called; the construction makes VC6 emit the vftable and the two functions above.
+void fn_emit_0067c310()
+{
+	new tGenericBmpAsset;
 }

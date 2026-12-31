@@ -184,7 +184,7 @@ class tGenericBmpAsset : public tBmpAsset
 {
 public:
 	tGenericBmpAsset();
-	virtual ~tGenericBmpAsset();
+	// The destructor is the compiler's own (0x0067c310).
 	virtual tStream& vfunction5( tStream& s );	// 0x0067c1a0
 	virtual tStream& vfunction6( tStream& s );	// 0x0067c260
 
