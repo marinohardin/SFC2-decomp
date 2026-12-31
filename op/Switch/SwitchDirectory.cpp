@@ -869,9 +869,9 @@ namespace nSwitch
 
 // Asks for the IP address of a switch's connection. The central switch answers from its own list; any
 // other sends the request to it, once per switch, and returns the result that is waited for.
-// HYPOTHESIS: every byte agrees; the differences are the names of the insert (0x00720ee0), of the
-// smart pointer's destructor (0x005d8703) and of the request's destructor (0x00714750), which the
-// symbol table also gives to 0x007060e0 and 0x00729470 or has under another class's name.
+// HYPOTHESIS: the insert (0x00720ee0) and the smart pointer's destructor (0x005d8703) are called by
+// names of our own: the names the libraries' templates have are used for 0x007060e0 and 0x00729470.
+// The request's destructor is 0x00714750, which slot 0 of its vftable calls.
 // FUNCTION: STARFLEETOP 0x00720540
 fn_005d8703_ptr nSwitch::tSwitchDirectory::fn_00720540( int32u switchID )
 {

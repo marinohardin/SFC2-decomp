@@ -245,8 +245,6 @@ address	size	mangled_name	library	tier	score	notes
 0051d8a5	32	??0tShipClassEval@@QAE@ABVtype_info@@@Z	ScriptInterfaceR.lib	multi	0.5	ambiguous group of 2 identical-structure addresses: 0051d8a5 005e24cc
 0051d8a5	32	??0tShipCustomIDEval@@QAE@J@Z	ScriptInterfaceR.lib	multi	0.5	ambiguous group of 2 identical-structure addresses: 0051d8a5 005e24cc
 00520990	16	?mDispose@tBasicFile@@QAEPAV1@XZ	sfcTiger_MSVCR.lib	exact+ctx	0.75	cands=2 ctx_agree=0 caller_votes=1.0 ntok=7; libmatch=DIFFERENT
-0052132e	32	??_F?$vector@VtCommMessage@tTeamInfo@@V?$allocator@VtCommMessage@tTeamInfo@@@std@@@std@@QAEXXZ	ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=9
-0052132e	32	??_F?$vector@VtShipStrength@@V?$allocator@VtShipStrength@@@std@@@std@@QAEXXZ	ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=9
 005260dd	36	.\Release\DrawCanvas.obj|_$E57	ScriptInterfaceR.lib	fuzzy	0.704	ratio=0.880 runner_up=0.000 ctx_agree=2 calls=1/1 ntok=13/12
 00529af9	32	??4tMetaLocationSpec@@QAEAAV0@ABV0@@Z	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=0 caller_votes=0.0 ntok=11
 00529e0f	53	??1tMapOverrides@@QAE@XZ	SharedR.lib,ScriptInterfaceR.lib	ref	0.844	body differs (ratio 0.14); votes=2 from .\Release\missionspec.obj:.text$x#47,.\Release\missionspec.obj:.text$x#59

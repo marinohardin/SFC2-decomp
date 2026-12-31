@@ -118,7 +118,7 @@ RTTI, globals and string literals, taken from the same relocation evidence.
 ### Rows withheld from the committed 2.5.5.2 evidence
 
 The two files the harness reads as evidence (`StarFleetOP_2552_sdklib_fuzzy.tsv` and `_fuzzy_data.tsv`)
-are the script's output minus the 26 rows (25 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
+are the script's output minus the 28 rows (27 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
 (columns `file` = `fuzzy`, `data` or `matches`, `address`, `name`, `tier`, `score`, `reason`,
 `claimed_functions`). Its three `matches` rows are held out of `StarFleetOP_2552_sdklib_matches.tsv` below.
 - `reason` = `claim` (8 rows): the claimed source in `op/` still refers to that address by a
@@ -134,7 +134,7 @@ are the script's output minus the 26 rows (25 and 1) listed in `StarFleetOP_2552
     constructor and `tDDSurface::mSetDDSurface` (for 0x6a8930), and `tD3DViewMgr::tD3DBatch::mRealFlush`
     (for 0x69e490): those claims reach them through stand-in classes, because `tD3DViewMgr` and
     `tGLPixFmt` are declared only inside their own units; they need a shared header first.
-- `reason` = `wrong-placement` (21 rows), where the executable's own bytes contradict the name:
+- `reason` = `wrong-placement` (23 rows), where the executable's own bytes contradict the name:
   - `twDLLMgrBase::mDone` at 0x6b5c80, a fuzzy placement (score 0.708) that libmatch's exact match
     at 0x6b5ca0 contradicts.
   - `tFile::gSetFileCallback` at 0x67d030, a three-instruction setter that any global fits. It sets
@@ -144,7 +144,15 @@ are the script's output minus the 26 rows (25 and 1) listed in `StarFleetOP_2552
     nodes with the colour at +0x38, so the value is 0x2c bytes; that map's value is 0x14.
   - `std::string`'s default constructor closure at 0x52132e. The body sets three members to zero; the
     closure the executable uses for arrays of strings (0x451ea2, among others) is 0x401fe6, which
-    calls `_Tidy`. The two vector names at 0x52132e stay: that body fits any vector.
+    calls `_Tidy`.
+  - The same closure of the vectors of `tTeamInfo::tCommMessage` and `tShipStrength` at 0x52132e.
+    The body fits any vector, so the match says nothing about the element. A closure is only
+    used to construct an array, and the executable passes this one in five places. None is an
+    array of either vector (a `tShipStrength` has 0x28 bytes, a `tCommMessage` 0x24): the vectors
+    of 0x521149, 0x521c58 and 0x521cfb hold elements of 0x1a0 bytes (inserted by 0x52210d and
+    0x51cc8b), those of 0x5b6f8a elements of 0x14 bytes, `tHexPoint` (read by 0x5b9428), and
+    those of 0x607dd4 strings (0x60a672 empties them with the erase 0x42500f, which copies with
+    `tString::operator=`).
   - `CryptoPP::SecBlock<unsigned char>`'s destructor at 0x429a18, named from its callers' votes though
     the body differs (ratio 0.08). The 14 bytes test the flag at +0 and, when it is set, jump to
     `tOptex::Leave` (0x4297fa) on the pointer at +4: `tOptex::tGuard`'s destructor, the claim there,

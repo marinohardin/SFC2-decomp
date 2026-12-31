@@ -368,7 +368,7 @@ void fn_00442588_Object::fn_004427e4( int *value, bool direct )
 	if( !direct )
 	{
 		if( value[2] > 0 )
-			system->fn_00456d81( value[1], value[2] );
+			system->dc_AddHoldItems( value[1], value[2] );
 		else
 			system->dc_RemoveHoldItems( value[1], -value[2] );
 	}

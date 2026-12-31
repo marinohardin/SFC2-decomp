@@ -66,8 +66,8 @@ public:
 	// The first square holding an object equal to the given one, else (-1, -1).
 	tMapPoint dc_FindObject(const fn_005298b0_Object& aObject);
 	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
-	void fn_0060eaca(int kind, tMapPoint aSquare);
-	void fn_0060eb88(int param_1, tMapPoint aSquare);
+	void dc_SendCreateAsteroidAndDustCloud(int kind, tMapPoint aSquare);
+	void dc_SendCreateBlackHole(int param_1, tMapPoint aSquare);
 	void dc_SendCreateWormHole(int param_1, tMapPoint aSquare);
 	void dc_SendCreateFissure(int param_1, tMapPoint aSquare);
 	void dc_SendCreateOrganian(int param_1, tMapPoint aSquare);
@@ -78,7 +78,7 @@ public:
 	// Sends the message that creates a ship of the named class on the square.
 	void dc_SendCreateShip(std::string aName, tMapPoint aSquare);
 #endif
-	void fn_0060f17f(int param_1, tMapPoint aSquare);
+	void dc_SendCreateSun(int param_1, tMapPoint aSquare);
 	// HYPOTHESIS: 0x0060d234 calls these two on the map: the first with the map's height and width,
 	// the second with each object of the script's map and its place. The return types are unknown.
 	void fn_0060e7a5(long a1, long a2);

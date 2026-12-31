@@ -2953,3 +2953,12 @@ address	size	replaces	name	why
 006f3890	6			no row, one jump: 0x006f3880 jumps to it; the code ends with jmp at 0x006f3890
 0072f140	5			no row, one jump: the data at 0x0088e230 holds its address; the code ends with jmp at 0x0072f140
 0062cea0	8			no row, an adjustor thunk: 0x0062cdeb takes its address; the code ends with jmp at 0x0062cea3
+# More library names that the function's own code contradicts (2026-12-30).
+006141b0	90		fn_006141b0_class::~fn_006141b0_class	it destroys three of the short strings the DirectPlay session object holds (0x0060f6a0, at +0x28, +0x10 and +0x4); one name has one body, and ~twVolume is 0x00620ee0, which tVolume::mGetSortName calls
+00714750	76		nSwitch::tGetConnectionIP::~tGetConnectionIP	no pair with a tString key: it destroys an nSwitch::tAddress at +0xc and the tStreamable at +0; slot 0 of tGetConnectionIP's vftable 0x007bba38 is the deleting destructor 0x007267d0, which calls it
+007267d0	30		nSwitch::tGetConnectionIP::`scalar_deleting_destructor'	slot 0 of tGetConnectionIP's vftable 0x007bba38; it calls the destructor 0x00714750 and frees the object
+006127d0	175		FUN_006127d0	it calls 0x00613280, the _Erase of the map of players at +0x80 of the DirectPlay session object, whose keys are unsigned dwords: no map keyed by char; 0x006128a0 and 0x00612950, which had the same name, call another _Erase
+006128a0	175		FUN_006128a0	it calls 0x00613810, the _Erase of the map of groups at +0x94 of the DirectPlay session object, whose keys are unsigned dwords: no map keyed by char
+00612950	175		FUN_00612950	it calls 0x006138b0, the _Erase of the map at +0x11c of the DirectPlay session object, whose keys are unsigned dwords: no map keyed by char
+00612dc0	166		FUN_00612dc0	0x00610000 empties the map at +0x11c of the DirectPlay session object with it, whose keys are unsigned dwords (0x0061b7f0): no map of longs
+00537c73	75		fn_00537bc2_Object::`vector_deleting_destructor'	~tBitmapFontEx deletes the array of 0x18-byte glyph records with it (0x00537cd0): flag 2 runs the element destructor 0x004afa40 over the count stored before the array, flag 1 frees it

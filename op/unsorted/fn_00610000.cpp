@@ -41,8 +41,8 @@ public:
 
 // HYPOTHESIS: 0x006169a0 is claimed on fn_00616000_DirectPlayHolder, which has this class's layout;
 // the two are to be merged.
-// HYPOTHESIS: every byte agrees; the one difference is the name of the callee 0x006141b0. It is
-// claimed as ~fn_006141b0_class, and a library match names it ~twVolume, which is 0x00620ee0.
+// The object at +0xd8 is destroyed by 0x006141b0, ~fn_006141b0_class; ~twVolume, which has the same
+// form, is 0x00620ee0.
 // FUNCTION: STARFLEETOP 0x00610000
 fn_0060f950_Object::~fn_0060f950_Object()
 {
@@ -56,7 +56,7 @@ fn_0060f950_Object::~fn_0060f950_Object()
 	}
 	if ( field_ac )
 		::operator delete( (void *)field_ac );
-	( (fn_00612d10_erase_tree *)&field_11c )->clear();
+	( (fn_00612dc0_erase_tree *)&field_11c )->clear();
 	( (fn_00610000_vector *)&field_13c )->clearAll();
 	DeleteCriticalSection( &field_168 );
 	DeleteCriticalSection( &field_180 );
