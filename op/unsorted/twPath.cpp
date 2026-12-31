@@ -4,6 +4,7 @@
 // the reasons.
 #define TFSSESSION_COPY_THROWS_NOTHING
 #define TVOLITERPARENT_INLINE
+#define TWVOLUME_COPY_INLINE
 #define TQUEUELIST_CLEAR_IN_BODY
 #include "Tiger/tFSSession.h"
 #define TVALUECOUNTMAP_ITERATOR_COPY
@@ -305,6 +306,47 @@ tPathIterParent &tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator
 // FUNCTION: STARFLEETOP 0x00622280
 tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::tMapPair::~tMapPair()
 {
+}
+
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair::tMapPair( tVolume &key, twVolume &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// As the volume iterator map's.
+// FUNCTION: STARFLEETOP 0x006222b0
+template <>
+twVolume &tCountMap<tVolume,twVolume,std::less<tVolume> >::operator[]( tVolume &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey == key )
+			break;
+
+	if ( pair == 0 )
+	{
+		twVolume	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+			pair->fNext = fHead;
+		else
+			fTail = pair;
+		fHead = pair;
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
 }
 
 // FUNCTION: STARFLEETOP 0x00622540

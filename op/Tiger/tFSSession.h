@@ -366,6 +366,22 @@ public:
 		f_44 = f_04 + f_6c;
 	}
 #endif
+#ifdef TWVOLUME_COPY_INLINE
+	// MATCH-ONLY: tCountMap<tVolume,twVolume>::operator[] (STARFLEETOP 0x006222b0) has both
+	// constructors expanded inline; only unsorted/twPath.cpp sets the switch.
+	// HYPOTHESIS: the copy assigns to a default constructed volume, like twPath's and twDir's.
+	// The cookie is assigned as a tCookie, as the original folded tVolume's assignment into
+	// tCookie's (STARFLEETOP 0x00636080), the one that is claimed.
+	twVolume() {}
+	twVolume( const twVolume &other )
+	{
+		f_04 = other.f_04;
+		f_2c = other.f_2c;
+		(tCookie &)f_34 = other.f_34;
+		f_6c = other.f_6c;
+		f_44 = other.f_44;
+	}
+#endif
 
 	// Not virtual: compares the sort names and the sessions (STARFLEETOP 0x00635790).
 	iTruth	operator==( const twVolume &other ) const;
