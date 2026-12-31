@@ -69,6 +69,9 @@ protected:
 private:
 	string _Str;
 }; }
+// MATCH-ONLY: the library's guard for <stdexcept>, so that <xiosbase> takes the class above.
+#define _STDEXCEPT_
+#include <xiosbase>
 
 extern unsigned long g_00c81d44;
 extern int g_00c81b24;
@@ -752,6 +755,18 @@ unsigned char* fn_0074bd92( const unsigned char* text, unsigned int ch )
 	}
 	fn_0073b191( 25 );
 	return ch == current ? (unsigned char*)text : 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0074be30
+void std::ios_base::clear( iostate state, bool rethrow )
+{
+	_State = (iostate)( state & 7 );
+	if ( ( _State & _Except ) == 0 )
+		return;
+	if ( rethrow )
+		throw;
+	throw failure( _State & _Except & badbit ? "ios::badbit set"
+		: _State & _Except & failbit ? "ios::failbit set" : "ios::eofbit set" );
 }
 
 // FUNCTION: STARFLEETOP 0x0074becc
