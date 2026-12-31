@@ -190,22 +190,7 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 	_Tidy( false ), assign( _X, 0, npos );
 }
 
-// Name from the exe's RTTI.
-// HYPOTHESIS: the base stands for the library's own; the parameters' names.
-namespace WONAPI { class HTTPGetOp : public fn_006e5cf0_object
-	{
-	public:
-		HTTPGetOp( const std::string& host, std::string path );	// 0x006e58a0
-		virtual ~HTTPGetOp();	// 0x006e5a30
-		void fn_006e7d40();
-
-		// HYPOTHESIS: an inline setter: with a plain assignment 0x006e7910 differs in registers.
-		void fn_set_a4( const std::string& text )
-		{
-			m_a4.assign( text, 0, std::string::npos );
-		}
-	};
-}
+#include "unsorted/WONAPI__HTTPGetOp.h"
 
 // MATCH-ONLY: the deleting destructor in slot 0 as a plain virtual function: for a delete VC6 tests
 // the pointer first, which 0x006e7910 does not.

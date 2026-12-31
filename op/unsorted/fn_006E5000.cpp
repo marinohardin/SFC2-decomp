@@ -3,52 +3,179 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
-#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: 0x006e51b0 passes the claimed destructor (0x005f762d) on
 #define WONAPI_GETMOTDOP_DTOR_EXPANDED	// MATCH-ONLY: 0x006e51b0 is made from the members
-#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
+#define SIMULATOR_AS_DOWNLOAD	// MATCH-ONLY: 0x006e5440 has the class as an empty smart pointer
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <string>
-// MATCH-ONLY: the library's assignment of text with its calls written out: 0x006e5e90 expands the first
-// _Tidy( true ) of _Grow and calls the claimed copy (0x005da20a) for the others; 0x006e5cf0 calls all
-// three, through assign.
-template<> inline std::string& std::string::operator=( const char* _S )
+#include <xstring>
+
+// MATCH-ONLY: the library's string for char, written out as in unsorted/fn_006E6000.cpp: the original
+// both calls and expands assign, _Grow and _Eos in this unit. The members it calls are declared only,
+// so that no copy of them is emitted here; an expanded body has a name or a parameter type of its own.
+namespace std
 {
-	size_type _N = _Tr::length( _S );
-	if ( max_size() < _N )
-		_Xlen();
-	_Len = 0;
-	if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+template<> class basic_string< char, char_traits< char >, allocator< char > >
+{
+public:
+	typedef unsigned int size_type;
+	enum _Mref { _FROZEN = 0 };
+	enum _Npos { npos = -1 };
+
+	basic_string( const char* _S, const allocator< char >& _A = allocator< char >() ) : _Al( _A )
 	{
-		if ( _N == 0 )
+		_Tidy( false ), assign( _S, char_traits< char >::length( _S ) );
+	}
+	// The same constructor with its assign expanded, for a text that is not const: 0x006e5440 has both.
+	basic_string( char* _S, const allocator< char >& _A = allocator< char >() ) : _Al( _A )
+	{
+		_Tidy( false ), _Assign( _S, char_traits< char >::length( _S ) );
+	}
+	basic_string( const basic_string& _X );
+	~basic_string()
+	{
+		_Tidy( true );
+	}
+	// 0x006e5e90 expands the first _Tidy( true ) of _Grow and calls the claimed copy (0x005da20a) for
+	// the others; 0x006e5cf0 calls all three, through assign.
+	basic_string& operator=( const char* _S )
+	{
+		size_type _N = char_traits< char >::length( _S );
+		if ( max_size() < _N )
+			_Xlen();
+		_Len = 0;
+		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
 		{
-			if ( _Ptr == 0 )
-				;
-			else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
-				allocator.deallocate( _Ptr - 1, _Res + 2 );
-			else
-				--_Refcnt( _Ptr );
-			_Ptr = 0, _Len = 0, _Res = 0;
+			if ( _N == 0 )
+			{
+				if ( _Ptr == 0 )
+					;
+				else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+					_Al.deallocate( _Ptr - 1, _Res + 2 );
+				else
+					--_Refcnt( _Ptr );
+				_Ptr = 0, _Len = 0, _Res = 0;
+				return ( *this );
+			}
+			_Copy( _N );
+		}
+		else if ( _N == 0 )
+		{
+			_Tidy( true );
 			return ( *this );
 		}
-		_Copy( _N );
-	}
-	else if ( _N == 0 )
-	{
-		_Tidy( true );
+		else if ( _MIN_SIZE < _Res || _Res < _N )
+		{
+			_Tidy( true );
+			_Copy( _N );
+		}
+		char_traits< char >::copy( _Ptr, _S, _N );
+		_EosExpanded( _N );
 		return ( *this );
 	}
-	else if ( _MIN_SIZE < _Res || _Res < _N )
+	basic_string& assign( const basic_string& _X, size_type _P, size_type _M );	// 0x00403b49
+	basic_string& assign( const char* _S, size_type _N );	// 0x0040428e
+	basic_string& assign( const char* _S, int _N )	// the same body, for 0x006e5cf0, which expands it
 	{
-		_Tidy( true );
-		_Copy( _N );
+		if ( _GrowExpanded( _N, true ) )
+		{
+			char_traits< char >::copy( _Ptr, _S, _N );
+			_EosExpanded( _N );
+		}
+		return ( *this );
 	}
-	_Tr::copy( _Ptr, _S, _N );
-	_Eos( _N );
-	return ( *this );
+	basic_string& assign( const char* _S )
+	{
+		return ( assign( _S, (int)char_traits< char >::length( _S ) ) );
+	}
+	const char* c_str() const { return ( _Ptr == 0 ? _Nullstr() : _Ptr ); }
+	size_type length() const { return ( _Len ); }
+	size_type size() const { return ( _Len ); }
+	__forceinline size_type max_size() const	// MATCH-ONLY: the budget of 0x006e5cf0 ends before the last call
+	{
+		size_type _N = _Al.max_size();
+		return ( _N <= 2 ? 1 : _N - 2 );
+	}
+
+private:
+	enum { _MIN_SIZE = 31 };
+
+	__forceinline void _Assign( const char* _S, size_type _N )
+	{
+		if ( _Grow( _N, true ) )
+		{
+			char_traits< char >::copy( _Ptr, _S, _N );
+			_Eos( _N );
+		}
+	}
+	void _Copy( size_type _N );
+	void _Eos( size_type _N );	// 0x00619b70
+	void _EosExpanded( size_type _N )
+	{
+		char_traits< char >::assign( _Ptr[_Len = _N], char( 0 ) );
+	}
+	bool _Grow( size_type _N, bool _Trim );	// 0x00403dae
+	bool _GrowExpanded( size_type _N, bool _Trim )
+	{
+		if ( max_size() < _N )
+			_Xlen();
+		if ( _Trim )
+			_Len = 0;
+		else if ( _N < _Len )
+			_Len = _N;
+		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+			if ( _N == 0 )
+			{
+				_Tidy( true );
+				return ( false );
+			}
+			else
+			{
+				_Copy( _N );
+				return ( true );
+			}
+		if ( _N == 0 )
+		{
+			if ( _Trim )
+				_Tidy( true );
+			else if ( _Ptr != 0 )
+				_EosExpanded( 0 );
+			return ( false );
+		}
+		else
+		{
+			if ( _Trim && ( _MIN_SIZE < _Res || _Res < _N ) )
+			{
+				_Tidy( true );
+				_Copy( _N );
+			}
+			else if ( !_Trim && _Res < _N )
+				_Copy( _N );
+			return ( true );
+		}
+	}
+	void _Tidy( bool _Built );	// 0x005da20a
+	unsigned char& _Refcnt( const char* _U ) { return ( ( (unsigned char*)_U )[-1] ); }
+	static const char* __cdecl _Nullstr()
+	{
+		static const char _C = char( 0 );
+		return ( &_C );
+	}
+
+	allocator< char > _Al;
+	char* _Ptr;
+	size_type _Len, _Res;
+};
+}
+
+#include <string>
+
+// Declared as defined elsewhere, so this unit only calls them (0x0057aa2e, 0x00450d17).
+namespace std
+{
+string operator+( const char* _L, const string& _R );
+template<> string __cdecl operator+(const string& _L, const char* _R);
 }
 
 #include "unsorted/fn_006e0520_owner.h"
@@ -57,6 +184,12 @@ template<> inline std::string& std::string::operator=( const char* _S )
 #include "unsorted/fn_006e5cf0_object.h"
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/WONAPI__GetMOTDOp.h"
+#include "unsorted/WONAPI__HTTPGetOp.h"
+#include "unsorted/fn_006deec0_owner.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/tElement_006dbc40.h"
+#include "unsorted/tObject_006e3000_shared.h"
+#include "unsorted/tSimulator.h"
 
 // The compiler's own destructor, with those of the members and of the tracker expanded.
 // HYPOTHESIS: not exact: the calls, the unwind states and the frame are the original's, but VC6 keeps
@@ -145,6 +278,67 @@ bool WONAPI::GetMOTDOp::fn_006e5410( fn_006e5350_object* download, int index )
 	if( !field_3c.field_18.m00.m_size )
 		reinterpret_cast< fn_006e5310_object* >( this )->fn_006e5310();
 	return true;
+}
+
+// HYPOTHESIS: a counted pointer to a download, built empty and released as 0x006dbc40 does it.
+// MATCH-ONLY: the empty pointer's constructor is folded with nTestSim::tSimulator's (0x006e7e80), the
+// name the symbol table has, as in Switch/SwitchDirectory.cpp.
+typedef nTestSim::tSimulator fn_006e5440_ref;
+__forceinline nTestSim::tSimulator::~tSimulator()
+{
+	( (tElement_006dbc40*)this )->tElement_006dbc40::~tElement_006dbc40();
+}
+
+__forceinline WONAPI::HTTPGetOp* fn_006e5440_get( fn_006e5440_ref& ref )
+{
+	return reinterpret_cast< WONAPI::HTTPGetOp*& >( ref );
+}
+
+std::string fn_006e2520( const std::string& text );
+
+// Downloads the two texts, the system's and the game's, each into its own file, and keeps the results.
+// HYPOTHESIS: with +0x2c at 1 the operation is asynchronous: the downloads are tracked and started, and
+// their results come through 0x006e5410.
+// MATCH-ONLY: the casts call the members where they are claimed; the second host name is cast so that
+// the string's constructor with the expanded assign is taken.
+// FUNCTION: STARFLEETOP 0x006e5440
+void WONAPI::GetMOTDOp::fn_006e5440()
+{
+	int i;
+	for( i = 0; i < 2; i++ )
+	{
+		field_90[i] = false;
+		field_94[i] = 0x186a4;
+		field_9c[i] = 0;
+	}
+
+	fn_006e5440_ref downloads[2];
+	reinterpret_cast< fn_006e7f40_ref& >( downloads[0] ).fn_006e7f40(
+		new WONAPI::HTTPGetOp( (const char*)"216.203.248.212", (const char*)"/motd/sys/motd.txt" ) );
+	fn_006e5440_get( downloads[0] )->fn_set_a4( field_a4[0] );
+	reinterpret_cast< fn_006e7f40_ref& >( downloads[1] ).fn_006e7f40( new WONAPI::HTTPGetOp(
+		(char*)"216.203.248.212",
+		"/motd/" + fn_006e2520( reinterpret_cast< const std::string& >( field_80 ) ) + "/motd.txt" ) );
+	fn_006e5440_get( downloads[1] )->fn_set_a4( field_a4[1] );
+
+	if( reinterpret_cast< fn_006e0520_owner* >( this )->m2c == 1 )
+	{
+		for( i = 0; i < 2; i++ )
+		{
+			reinterpret_cast< fn_006deec0_owner* >( this )->fn_006e13f0(
+				reinterpret_cast< int >( fn_006e5440_get( downloads[i] ) ), i );
+			reinterpret_cast< tObject_006e3000_shared* >( fn_006e5440_get( downloads[i] ) )->fn_006e08f0( -1 );
+		}
+		return;
+	}
+	for( i = 0; i < 2; i++ )
+	{
+		fn_006e5440_get( downloads[i] )->fn_006e07f0( 2,
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0920() );
+		reinterpret_cast< fn_005d6967_object* >( this )->fn_006e5350(
+			reinterpret_cast< fn_006e5350_object* >( fn_006e5440_get( downloads[i] ) ), i );
+	}
+	reinterpret_cast< fn_006e5310_object* >( this )->fn_006e5310();
 }
 
 // Reads a stored file, without its first character, into a counted block.

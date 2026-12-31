@@ -22,6 +22,7 @@ namespace WONAPI { class GetMOTDOp : public WONAPI::AsyncOpWithTracker
 		virtual ~GetMOTDOp();
 #endif
 		bool fn_006e5410( fn_006e5350_object* download, int index );
+		void fn_006e5440();
 
 	private:
 #ifdef WONAPI_GETMOTDOP_MEMBERS	// MATCH-ONLY: for the unit of the constructor; the others keep the bytes
@@ -33,7 +34,9 @@ namespace WONAPI { class GetMOTDOp : public WONAPI::AsyncOpWithTracker
 		std::string field_a4[ 2 ];	// the names of the files
 #elif defined( WONAPI_GETMOTDOP_DTOR_EXPANDED )	// MATCH-ONLY: for the unit of the destructor, which expands the first string's
 		fn_006e4ff0_text field_80;
-		char field_90[ 0xa4 - 0x90 ];
+		bool field_90[ 2 ];
+		long field_94[ 2 ];
+		long field_9c[ 2 ];
 		std::string field_a4[ 2 ];
 #else
 		char field_80[ 0xc4 - 0x80 ];
