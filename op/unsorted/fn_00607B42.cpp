@@ -63,8 +63,8 @@ inline fn_004d290d_object::fn_004d290d_object()
 	((fn_004d2636_object *)this)->fn_004d2636_object::fn_004d2636_object();
 }
 
-// HYPOTHESIS: every byte agrees; what differs is one name: the closure passed for m_0x00c is the
-// folded body 0x0052132e, known under other vectors' names and not under std::vector<tString>'s.
+// The closure passed for m_0x00c is 0x0052132e, one body for every vector's; it is claimed under the
+// name of another (unsorted/fn_00521000.cpp).
 // FUNCTION: STARFLEETOP 0x00607dd4
 tPanelMgr::tPanelMgr()
 	: m_0x0fc(false),

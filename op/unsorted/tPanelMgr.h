@@ -296,7 +296,7 @@ public:
     // HYPOTHESIS: tPanelMgr's, like its neighbours; 0x005ebc34 passes it a campaign event's string.
     void dc_CloseSceneOnNextClick(const std::string &name);
     fn_005ed4ad_object *dc_GetMissionPanel();
-    // HYPOTHESIS: 0x00424ee1 destroys 0x28-byte elements by a virtual destructor: strings.
+    // The strings of the four drop lists: 0x0060a672 empties them with tString's own erase.
     std::vector<tString> m_0x00c[4];
     tDropListData m_0x04c[4];
     // HYPOTHESIS: a flag, cleared by vfunction4.
