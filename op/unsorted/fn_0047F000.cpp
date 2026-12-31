@@ -353,6 +353,12 @@ void fn_0047f77c()
     atexit(fn_004bd431);
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00915548, built as the identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047f78d
+tMatrix g_00915548;
+
 // HYPOTHESIS: the pointer kept at 0x00915540 to the static skirmish state (type unknown here).
 extern void *g_00915540;
 
