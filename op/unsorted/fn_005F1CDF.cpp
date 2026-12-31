@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/ThreadState.h"
+#include "Tiger/tvectormath.h"
+#include "unsorted/g_00c39730_Owner.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -15,18 +17,24 @@ tThreadState* fn_005d4c97();
 // argument is spelled by a macro.
 #define FN_005F1CDF_USE fn_005d4c97()->DefaultThreadObjectUse()
 
-// HYPOTHESIS: a global optex at 0x00c39730; the original's name is not known.
-// FUNCTION: STARFLEETOP 0x005f1cdf
-tOptex g_00c39730 = FN_005F1CDF_USE;
+// HYPOTHESIS: the atexit registration of a global whose destructor is the one folded at
+// 0x004bd431; the global is not identified.
+void fn_004bd431();
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005f1d0c is not defined in a unit yet.
-void fn_005f1d0c();
-
-// FUNCTION: STARFLEETOP 0x005f1d00
-void fn_005f1d00()
+// FUNCTION: STARFLEETOP 0x005f1cb2
+void fn_005f1cb2()
 {
-	atexit(fn_005f1d0c);
+	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a global matrix at 0x00c39748; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f1cc3
+tMatrix g_00c39748;
+
+// FUNCTION: STARFLEETOP 0x005f1d0c
+// FUNCTION: STARFLEETOP 0x005f1d00
+// FUNCTION: STARFLEETOP 0x005f1cdf
+tOptex g_00c39730_Owner::g_00c39730 = FN_005F1CDF_USE;
 
 #define tMetaClientShipPanel_constructor
 #include "Common/MemberCallback.h"

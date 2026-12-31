@@ -44,14 +44,14 @@ struct fn_0060810e_entry;
 
 // HYPOTHESIS: a global optex at 0x00c39730 guarding the globals read below; the original's
 // names are not known.
-extern tOptex g_00c39730;
+#include "unsorted/g_00c39730_Owner.h"
 extern fn_0060810e_entry g_00877f18;
 extern long g_00877f98;
 
 // FUNCTION: STARFLEETOP 0x005f21ef
 fn_0060810e_entry* fn_005f21ef()
 {
-	tOptex::tGuard guard( &g_00c39730 );
+	tOptex::tGuard guard( &g_00c39730_Owner::g_00c39730 );
 
 	return &g_00877f18;
 }
@@ -59,7 +59,7 @@ fn_0060810e_entry* fn_005f21ef()
 // FUNCTION: STARFLEETOP 0x005f220a
 int fn_005f220a()
 {
-	tOptex::tGuard guard( &g_00c39730 );
+	tOptex::tGuard guard( &g_00c39730_Owner::g_00c39730 );
 
 	return g_00877f98;
 }

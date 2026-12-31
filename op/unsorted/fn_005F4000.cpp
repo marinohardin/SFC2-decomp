@@ -10,6 +10,7 @@ extern "C" int atexit(void (*func)(void));
 #include "unsorted/fn_005f3c4f_tree.h"
 #include "unsorted/fn_005f3dfb_tree.h"
 #include "unsorted/fn_00557334_map.h"
+#include "Tiger/tvectormath.h"
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
 // without it the build stores an unwind state the original does not.
@@ -237,3 +238,7 @@ void fn_005f4406()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a global matrix at 0x00c39790; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f4417
+tMatrix g_00c39790;
