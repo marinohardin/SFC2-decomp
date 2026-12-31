@@ -171,17 +171,17 @@
 #include "unsorted/fn_006de910_owner.h"
 #include "unsorted/fn_006deec0_owner.h"
 
-// Name and base from the exe's RTTI. The class declares no destructor.
-// HYPOTHESIS: what the smart pointer points at.
-namespace WONAPI { class LightGetCertOp : public WONAPI::AsyncOp
-	{
-	public:
-		LightGetCertOp() {}
+#include "unsorted/WONAPI__LightGetCertOp.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	private:
-		SmartPtr< fn_0046de63_Object > field_3c;
-	};
-}
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_006db040_owner.h"
 // The classes are in the header above; empty lines keep the line numbers.
@@ -278,19 +278,19 @@ void fn_006db040_owner::fn_006db260()
 
 
 
-// HYPOTHESIS: the class; only the offsets and the calls on this are recovered.
-class fn_006db870_owner
-{
-public:
-	void fn_006db870();
+#include "unsorted/fn_006db870_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x80];
-	fn_006d0110_owner*	m_80;
-	char	pad84[0x88 - 0x84];
-	int	m_88;
-	char	pad8c[0x2230 - 0x8c];
-	WONAPI::SmartPtr< fn_0046de63_Object >	m_2230;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006db870
 void fn_006db870_owner::fn_006db870()

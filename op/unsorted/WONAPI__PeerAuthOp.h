@@ -10,17 +10,18 @@
 // MATCH-ONLY: unsorted/fn_006DA000.cpp sets the switch to see the real base and the members, which
 // the constructor builds; the other unit only calls it.
 #ifdef WONAPI_PEERAUTHOP_MEMBERS
-#define WONAPI_SERVEROP_DTOR_DECLARED
 #define WONAPI_SERVEROP_CONSTRUCTOR_DECLARED
 #include "unsorted/WONAPI__ServerOp.h"
 #include "unsorted/fn_006d9a90_object.h"
+#include "unsorted/fn_006daac0_object.h"
 #define WONAPI_PEERAUTHOP_BASE WONAPI::ServerOp
 #else
 #define WONAPI_PEERAUTHOP_BASE WONAPI::AsyncOp
 #endif
 
 // Name from the exe's RTTI. HYPOTHESIS: the parameters' types and the members, from 0x006ded20,
-// which allocates 0x2238 bytes. No destructor is declared: the original's code for it is not known.
+// which allocates 0x2238 bytes. No destructor is declared: the original's (0x006daac0)
+// stores no vftable.
 namespace WONAPI { class PeerAuthOp : public WONAPI_PEERAUTHOP_BASE
 	{
 	public:
@@ -28,12 +29,16 @@ namespace WONAPI { class PeerAuthOp : public WONAPI_PEERAUTHOP_BASE
 			fn_006d0110_owner* socket, bool param_5 );	// 0x006da830
 
 #ifdef WONAPI_PEERAUTHOP_MEMBERS
+		bool fn_006dac40( WONAPI::AsyncOp* op, int kind );	// HYPOTHESIS: a slot of the vftable, declared as a plain member
+
 		int field_88;	// the kind of the session
 		char field_8c[ 0x9c - 0x8c ];
 		fn_006cf290_object field_9c;
 		int field_b0;
 		fn_006d9a90_ref field_b4;	// HYPOTHESIS: the owner of the certificates
-		fn_006d9a90_object field_b8;
+		__declspec( property( get = fn_object ) ) fn_006d9a90_object& field_b8;
+		fn_006d9a90_object& fn_object() { return reinterpret_cast< fn_006d9a90_object& >( m_object ); }
+		fn_006daac0_object m_object;	// MATCH-ONLY: field_b8, by the class whose destructor is expanded
 #else
 		char field_3c[ 0xb0 - 0x3c ];
 		int field_b0;
