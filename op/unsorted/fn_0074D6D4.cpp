@@ -64,6 +64,18 @@ std::wfilebuf g_00c806e0 = std::_Noinit;
 // FUNCTION: STARFLEETOP 0x0074d7d1
 std::wistream std::wcin = std::_Noinit;
 
+// FUNCTION: STARFLEETOP 0x0074d824
+// FUNCTION: STARFLEETOP 0x0074d815
+std::wostream std::wcout = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d868
+// FUNCTION: STARFLEETOP 0x0074d859
+std::wostream std::wcerr = std::_Noinit;
+
+// FUNCTION: STARFLEETOP 0x0074d897
+// FUNCTION: STARFLEETOP 0x0074d888
+std::wostream std::wclog = std::_Noinit;
+
 // FUNCTION: STARFLEETOP 0x0074d8ad
 std::_Winit::_Winit()
 {
