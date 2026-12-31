@@ -18,7 +18,16 @@ namespace WONAPI { class GetMOTDOp : public WONAPI::AsyncOpWithTracker
 		bool fn_006e5410( fn_006e5350_object* download, int index );
 
 	private:
+#ifdef WONAPI_GETMOTDOP_MEMBERS	// MATCH-ONLY: for the unit of the constructor; the others keep the bytes
+		// HYPOTHESIS: the members are those of fn_005d6967_object, which stands for this class.
+		std::string field_80;
+		bool field_90[ 2 ];
+		long field_94[ 2 ];
+		long field_9c[ 2 ];
+		std::string field_a4[ 2 ];	// the names of the files
+#else
 		char field_80[ 0xc4 - 0x80 ];
+#endif
 	};
 }
 

@@ -145,6 +145,7 @@ namespace WONAPI { class ServerRequestOp : public WONAPI_SERVERREQUESTOP_BASE
 		fn_006d8230_ref field_d8;	// HYPOTHESIS: the reply, a byte block
 #elif defined( WONAPI_SERVERREQUESTOP_EXPANDED )
 		virtual ~ServerRequestOp() {}
+		void fn_006df6d0();	// a slot of the vftable, called directly
 
 	protected:
 		char field_88[ 0x9c - 0x88 ];

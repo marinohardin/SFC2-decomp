@@ -300,17 +300,16 @@ void WONAPI::HTTPGetOp::fn_006e7d40()
 	}
 }
 
-// HYPOTHESIS: a timer table like the one 0x006e28e0 destroys (the same two trees and flag); no
-// caller is written yet, so whether it is the same class, and the trees' types, are not known.
-class fn_006e7d90_object
-{
-public:
-	fn_006e7d90_object();
+#include "unsorted/fn_006e7d90_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	std::multimap< unsigned long, void* > m00;
-	std::map< void*, void* > m14;
-	bool m28;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006e7d90
 fn_006e7d90_object::fn_006e7d90_object()

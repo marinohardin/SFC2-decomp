@@ -37,7 +37,9 @@ namespace WONAPI { class DetectFirewallOp : public DETECTFIREWALLOP_BASE
 	public:
 		DetectFirewallOp( fn_0046de63_object* servers );	// 0x006e4900
 #ifdef DETECTFIREWALLOP_MEMBERS
+		void fn_006e4bc0();
 		void fn_006e4ce0();
+		int fn_006e4d30();
 		int fn_006e4e70();
 #else
 

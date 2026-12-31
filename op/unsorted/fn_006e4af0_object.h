@@ -9,6 +9,7 @@
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_005d90f6_section.h"
 #include "unsorted/fn_005d9200_object.h"
+#include "unsorted/fn_006e7d90_object.h"
 
 // HYPOTHESIS: the value a node of the first tree points to, as 0x005d9200 deletes it: a counted
 // pointer.
@@ -51,6 +52,8 @@ struct fn_006e4af0_tree
 class fn_006e4af0_trees
 {
 public:
+	// MATCH-ONLY: the constructor the original calls (0x006e7d90), claimed on a class of its own.
+	fn_006e4af0_trees() { ( (fn_006e7d90_object*)this )->fn_006e7d90_object::fn_006e7d90_object(); }
 	~fn_006e4af0_trees()
 	{
 		for ( fn_0052e144_Iterator it = field_00.begin(); it.ptr != field_00.end().ptr; it.fn_0052e144() )
