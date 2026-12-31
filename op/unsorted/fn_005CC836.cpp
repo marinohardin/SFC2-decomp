@@ -13,6 +13,17 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005cc82a
+void fn_005cc82a()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005cc836
 fn_005ccab3_entry::fn_005ccab3_entry( tNotify notify_, tSmartPtr<nSwitch::tAddress> address_ ) :
 	notify( notify_ ),
