@@ -80,7 +80,7 @@ public:
 	virtual eGFItemType GetType();															// slot 6
 	virtual eGFEntryType GetEntryType();													// slot 11
 
-	std::string Set( std::string value, std::string type, eGFEntryType entryType );
+	std::string Set( std::string name, std::string value, eGFEntryType type );
 	std::string Set( std::string value, eGFEntryType entryType );
 	std::string GetEntryValue( eGFEntryType* type );
 	// The game's copy 0x00548c4f takes both out-arguments (ret 0xc); the SDK library's symbol

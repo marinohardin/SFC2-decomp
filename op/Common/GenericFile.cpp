@@ -3,8 +3,35 @@
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+// MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
+// one in the later ones, as the original's 0x006ffcc0 does. The stream initializer that this header
+// defines is compiled before it.
+#include <iostream>
 #include "Common/GenericFile.h"
+
+// FUNCTION: STARFLEETOP 0x006ffcc0
+std::string utilSplitSectionName( std::string* name )
+{
+	std::string first;
+
+	if( name != 0 )
+	{
+		int position = name->find_first_of( "\\/" );
+
+		if( position == -1 )
+		{
+			first = *name;
+			name->resize( 0 );
+		}
+		else
+		{
+			first = name->substr( 0, position );
+			name->erase( 0, position + 1 );
+		}
+	}
+
+	return first;
+}
 
 // FUNCTION: STARFLEETOP 0x006ffe60
 tGFItem* tGFItem::GetNext( eGFItemType type )
@@ -22,8 +49,15 @@ tGFItem* tGFItem::GetNext( eGFItemType type )
 
 // HYPOTHESIS: inline, as tGFSection's constructor expands it.
 inline tGFItem::tGFItem()
-	: field_0014( 0 ), field_0018( 0 )
 {
+	field_0014 = 0;
+	field_0018 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006ffea0
+tGFEntry::tGFEntry( std::string name, std::string value, eGFEntryType type )
+{
+	Set( name, value, type );
 }
 
 // HYPOTHESIS: only the members are destroyed. inline, as the derived destructors expand it.
@@ -45,6 +79,13 @@ tGFItem* tGFItem::FindItem( std::string name, eGFItemType type )
 // FUNCTION: STARFLEETOP 0x00700080
 tGFEntry::~tGFEntry()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00700100
+std::string tGFEntry::Set( std::string name, std::string value, eGFEntryType type )
+{
+	Rename( name );
+	return Set( value, type );
 }
 
 // FUNCTION: STARFLEETOP 0x007007d0
