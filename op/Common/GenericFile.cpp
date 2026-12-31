@@ -636,3 +636,27 @@ bool tGFSection::GetEntry( std::string name, std::string* value, tGFEntry::eGFEn
 
 	return false;
 }
+
+// FUNCTION: STARFLEETOP 0x00702160
+std::string tGFEntry::GetEntryValue( eGFEntryType* type )
+{
+	if( type != 0 )
+	{
+		*type = field_001c;
+	}
+
+	return field_0020;
+}
+
+// FUNCTION: STARFLEETOP 0x007022a0
+int tGFSection::GetSerialTextLength( std::string prefix )
+{
+	int length = GetSerialText( &prefix ).length();
+
+	for( tGFItem* item = field_001c; item != 0; item = item->GetNext() )
+	{
+		length += item->GetSerialTextLength( prefix );
+	}
+
+	return length;
+}
