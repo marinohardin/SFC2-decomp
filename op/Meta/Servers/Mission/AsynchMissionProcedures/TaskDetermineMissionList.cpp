@@ -64,7 +64,7 @@ template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // Defined in unsorted/fn_0057FA67.cpp.
-extern std::string g_00c38790;
+#include "unsorted/g_00c38790_Owner.h"
 
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
@@ -254,7 +254,7 @@ int tTaskDetermineMissionList::fn_00580077()
         if( empire != race && cartel != race )
             index = -2;
         else
-            index = fn_00580146( g_00c38790 );
+            index = fn_00580146( g_00c38790_Owner::g_00c38790 );
     }
     return index;
 }

@@ -4,8 +4,11 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tTaskAssignTeams.h"
+#include "unsorted/fn_004bd431_Object.h"
 
-
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0057ea05 _$E17
+fn_004bd431_Object g_0057ea05_object;
 
 
 
