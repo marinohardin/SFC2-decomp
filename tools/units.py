@@ -89,9 +89,16 @@ NETWORK_END = 0x006f3000
 # belong to their parents and are never compiled on their own
 # (toolchain/calibration/runtime_library.md).
 RUNTIME_RANGES = ((0x00735c90, 0x00757000), (0x0075a650, 0x0075b000))
-DERIVED = (PROFILE, GAME_PROFILE, NETWORK_PROFILE)   # the profiles an address range gives
+# One library's 3DNow! vector routines and its processor check were built without optimization and
+# lie one after another without padding (toolchain/calibration/vector_routines.md).
+PLAIN_PROFILE = 'plain-release'
+PLAIN_FIRST = 0x0062aa30
+PLAIN_END = 0x0062b550
+DERIVED = (PROFILE, GAME_PROFILE, NETWORK_PROFILE, PLAIN_PROFILE)   # the profiles an address range gives
 # The addresses where the profile changes: no unit runs across one.
 PROFILE_CHANGES = ((GAME_END, "the end of the game's own code"),
+                   (PLAIN_FIRST, 'the start of the vector routines'),
+                   (PLAIN_END, 'the end of the vector routines'),
                    (NETWORK_FIRST, 'the start of the network library'),
                    (NETWORK_END, 'the end of the network library'),
                    *((a, what) for run in RUNTIME_RANGES
@@ -520,14 +527,16 @@ def _page(address):
 
 def profile_of(first, last, unit=''):
     """The compile profile of a unit from its address range: the game's own for one below
-    GAME_END or in the runtime library, the network library's for one in its range, the SDK's for
-    the others. A unit on both sides of such an address is an error in the map."""
+    GAME_END or in the runtime library, the network library's and the vector routines' for one in
+    their range, the SDK's for the others. A unit on both sides of such an address is an error in the map."""
     for address, what in PROFILE_CHANGES:
         if first < address <= last:
             raise ValueError(f'{unit} (0x{first:08x} to 0x{last:08x}) runs across '
                              f'0x{address:08x}, {what}')
     if last < GAME_END or any(lo <= first < hi for lo, hi in RUNTIME_RANGES):
         return GAME_PROFILE
+    if PLAIN_FIRST <= first < PLAIN_END:
+        return PLAIN_PROFILE
     return NETWORK_PROFILE if NETWORK_FIRST <= first < NETWORK_END else PROFILE
 
 

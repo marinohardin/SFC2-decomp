@@ -9,8 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-void fn_007364c0( char* dest, const char* src );
-void fn_007364d0( char* dest, const char* src );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 void fn_0050af7c( char* path );
 
 // The original stores the next screenshot number and two path buffers at these addresses.
@@ -39,8 +39,8 @@ char* fn_0050ae13()
 		if( *end == '\\' )
 			*end = '\0';
 
-		fn_007364c0( g_00968ea4, directory );
-		fn_007364d0( g_00968ea4, "\\SCR?????.BMP" );
+		strcpy( g_00968ea4, directory );
+		strcat( g_00968ea4, "\\SCR?????.BMP" );
 		HANDLE handle = FindFirstFileA( g_00968ea4, &found );
 		if( handle != INVALID_HANDLE_VALUE )
 		{
@@ -64,8 +64,8 @@ char* fn_0050ae13()
 			FindClose( handle );
 			++g_008586ac;
 		}
-		fn_007364c0( g_00968da0, directory );
-		fn_007364d0( g_00968da0, "//SCR%05d.BMP" );
+		strcpy( g_00968da0, directory );
+		strcat( g_00968da0, "//SCR%05d.BMP" );
 		fn_0050af7c( g_00968da0 );
 	}
 

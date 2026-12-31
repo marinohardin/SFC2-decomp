@@ -33,7 +33,7 @@ tUIStage* tUIStage::scalar_deleting_destructor( unsigned char flags )
 // FUNCTION: STARFLEETOP 0x004d3d75
 tStrMgrCore g_0092e458 = 0;
 
-void __cdecl fn_007364c0(char* aDest, const char* aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // HYPOTHESIS: the data at 0x00855798 is a fixed string; its text is not known.
 extern const char g_00855798[];
@@ -46,13 +46,13 @@ tUIStage g_0092df18;
 // FUNCTION: STARFLEETOP 0x004d3dc2
 void fn_004d3dc2(char* aDest)
 {
-	fn_007364c0(aDest, g_00855798);
+	strcpy(aDest, g_00855798);
 }
 
 // FUNCTION: STARFLEETOP 0x004d3dd3
 void fn_004d3dd3(char* aDest)
 {
-	fn_007364c0(aDest, "./Assets/Sprites/sprites.q3");
+	strcpy(aDest, "./Assets/Sprites/sprites.q3");
 }
 
 // HYPOTHESIS: the object at 0x00c690d0; its class is not known here.

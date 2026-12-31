@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 // HYPOTHESIS: a string copy that cannot throw; the original constructor sets up no unwinding.
-void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include "unsorted/tHelpWinMgr_SFC.h"
 // tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
@@ -31,7 +31,7 @@ tHelpWinMgr_SFC g_00925378;
 tHelpWinMgr_SFC::tHelpWinMgr_SFC()
     : m04(0), m08(0), m0c(0)
 {
-    fn_007364c0(m0d, "assets/help/");
+    strcpy(m0d, "assets/help/");
 }
 
 // FUNCTION: STARFLEETOP 0x004c52b5
@@ -70,7 +70,7 @@ void tHelpWinMgr_SFC::fn_004c533a()
 extern tObjBase *g_00c690d0;
 
 // HYPOTHESIS: a string append that cannot throw, like the copy above.
-void __cdecl fn_007364d0(char* aDest, const char* aSource) throw();
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 // HYPOTHESIS: shows the help file of the name given, from the help folder, at a position.
 // FUNCTION: STARFLEETOP 0x004c5366
@@ -84,11 +84,11 @@ bool tHelpWinMgr_SFC::fn_004c5366( const char *name, int x, int y )
         return false;
     char path[260];
     if ( m0d[0] ) {
-        fn_007364c0( path, m0d );
-        fn_007364d0( path, name );
+        strcpy( path, m0d );
+        strcat( path, name );
     }
     else
-        fn_007364c0( path, name );
+        strcpy( path, name );
     if ( !m04 )
         return false;
     if ( !m04->mOpenForRead( path ) )

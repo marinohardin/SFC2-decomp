@@ -16,7 +16,7 @@ extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the current time
 
 tShadowShip *fn_004a6fd8( long param_1 );
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 void fn_004d3592( long arg1, long arg2 );
 void fn_0048f689( fn_004a7639_Object *aObject );
 void fn_0048f0d6();
@@ -48,7 +48,7 @@ tArea5Schematic::tArea5Schematic( long param_1 )
 	m_118->vfunction8();
 	m_psz14 = g_0084fc28;
 	m_psz18 = g_0084fc2c;
-	fn_007364c0( m_1c, "A5_TEMPLATE" );
+	strcpy( m_1c, "A5_TEMPLATE" );
 	m_psz58 = "A5_EMPTY";
 	m_psz5c = "ArcToggle";
 	m_10 = param_1;

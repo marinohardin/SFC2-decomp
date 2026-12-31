@@ -5,6 +5,17 @@
 
 // MATCH-ONLY: this inline lock primitive returns the prior flag in EAX.
 // VC6's imported API would emit an additional external call.
+
+// X86-ASSEMBLY: a port to any other processor must replace this helper.
+// Does: Takes a lock without waiting, in one step that no other processor can interrupt: if
+//   *slot is 1 (free) it becomes 0 (taken).
+// In: slot, the address of the lock.
+// Out: the value *slot had: 1 if the lock was taken just now, 0 if somebody else has it.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86.
+// Replace with: an atomic compare-and-exchange of 1 for 0 that returns the old value
+//   (InterlockedCompareExchange, or compare_exchange on a std::atomic). It must also keep
+//   other reads and writes from moving across it, as the x86 one does.
 static inline int poolTakeToken(void **slot)
 {
 	__asm

@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`15`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`16`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -63,6 +63,63 @@ reads it and stops with an error on a version it does not know.
   consumer's C++ table of guest entry points from the same annotations. This repository commits no
   copy.
 
+## x86 assembly
+
+A few functions of the original are x86 assembly, not C++: vector routines for one maker's
+processors, locks, and the parts of Microsoft's runtime library that are linked into the game. They
+are kept here as exact assembly. No other processor runs it, so **a port to another processor
+replaces every one of them**. This repository holds no C++ version of them.
+
+Find them in either of two ways. The list is the longer one: it also names the routines that have no
+code here yet. `tests/test_x86_assembly.py` fails when the two or the code disagree:
+
+- **Search for the marker:** `grep -rn "X86-ASSEMBLY" op`. Each function, and each inline helper, has
+  above it the line `// X86-ASSEMBLY: a port to any other processor must replace this function.`
+  (or `helper.`), then what it does, what goes in and out and by which registers, what it changes,
+  the instructions it uses, and what to replace it with, in words for a reader who knows no assembly.
+- **Read the list:** `op/X86_ASSEMBLY.tsv`, one row each: `address` (or `helper`), `name`, `file`
+  (relative to `op/`, or `not written yet`), `group`, `instruction set`, `does`, `replace with`. Lines
+  starting with `#` are comments; the first other line names the columns.
+
+A port replaces them in its own tree, never here:
+
+- **A function the row says to replace with "nothing":** the port's build leaves it out. Many of the
+  library's functions are only helpers of others and go away with them, and the C++ exception routines
+  come with the port's own compiler.
+- **Any other function:** the port's build leaves the original out and supplies its own function with
+  the same name and parameters. The file it stands in usually holds C++ functions as well, so what is
+  left out is the function, not the file.
+- **An inline helper** is in the C++ file that uses it: the port gives that file its own version.
+
+Four things to know:
+
+- A `Layout:` line marks a function that jumps by a short distance into a neighbour, or into the
+  middle of one. It works only with that neighbour where the original has it: a consumer that links
+  the compiled objects on x86 takes all the functions the line names, in the original's order, or
+  none of them.
+- A function whose `In:` line names registers does not follow the C calling convention. It is not to
+  be called from C++ or through the guest table, whatever its mode in the manifest.
+- `memcpy` (0x007365b0) and `memmove` (0x00736e90) hold tables of the original's own addresses, so they
+  run only where the original has them. Both are unclaimed. Even a consumer for x86 must not link
+  them from the compiled objects; it uses the original's bytes or another `memmove` for both.
+- The x87 unit calculates with its own precision. Another mathematics library may give a result that
+  differs in the last digit, which matters where two machines must agree.
+
+A row whose function has no `// FUNCTION:` line (`Unclaimed` in its comment) is not in the manifest.
+
+**Is the list complete?** For Microsoft's runtime library, yes. Every object of the compiler's library
+records whether the assembler or the compiler made it. Each one the assembler made was compared with the
+executable, and so was each compiled one that holds assembly; every routine found there has a row.
+Two things are still open:
+
+- **48 rows have `not written yet` for the file.** The original has these routines, but there is no
+  code for them under `op/` so far, so searching for the marker does not find them. The row says what
+  a port must do about each. The word goes away when the function is written.
+- **The game's own code** has rows for all the assembly known in it. A search of the whole executable
+  for instructions the compiler does not write by itself found no more. Functions that are not yet
+  exact in C++ could still hide assembly made only of ordinary instructions; should one turn up, it
+  gets a marker and a row like the others.
+
 ## Symbols and results
 
 - `ghidra/exports/functions.csv`: every function of the executable, with address, size and name.
@@ -82,6 +139,33 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `16`: new: `op/X86_ASSEMBLY.tsv` and the `X86-ASSEMBLY` marker, which list and mark every function
+  and inline helper written in x86 assembly ("x86 assembly" above). 84 functions of Microsoft's runtime
+  library are newly claimed, under their original names where C++ allows them, among them `strlen`,
+  `strcpy`, `strcat`, `memset`, `memcmp`, `memchr`, `strchr`, `strrchr`, `strstr`, `strncpy`, `strncmp`,
+  `_ftol` the 64-bit arithmetic (`_alldiv`, `_allrem`, `_allmul`, `_allshr`, `_aulldiv`), and `sin`, `cos`,
+  `tan`, `asin`, `atan`, `sqrt`, `pow` and `log10`. The list is complete for that library; 48 of its rows have no code under `op/` yet, and what it cannot promise
+  for the game's own code is said above. Nine functions have their original names instead of placeholders:
+  0x0062b2da and 0x00735cf0, 0x00735e7b, 0x00735eaf, 0x00735eb6, 0x00735ebd, 0x00735f0c, 0x00735f42 and
+  0x00735f96; a consumer that calls one by its old symbol follows it. A consumer for x86 that links the
+  compiled objects together with a C library of its own now has names such as `strlen` twice, and
+  leaves one of them out; it needs no other change for these.
+  A fourth compile profile, `plain-release`, holds for the two units from `0x0062aa30` to `0x0062b550`, the
+  vector routines and the processor check: the flags of `sdk-release` with `/Od /Gy` for `/O2`
+  (`toolchain/calibration/vector_routines.md`). A consumer that takes each unit's profile from
+  `harness/units.json` needs no change for it. 18 functions of these units are newly claimed.
+  The function list has 44 rows less and six more, all in the runtime library: the pieces of routines it cut
+  are joined, wrong sizes are right, and six missing starts are added
+  (`analysis/results/function_corrections.tsv` gives the reasons). None of the rows that went was claimed.
+  Seven units under `unsorted/` go with them: `switchD_007365e5.cpp`, `fn_0073672D.cpp`, `switchD_00736767.cpp`,
+  `switchD_00736ec5.cpp` and `switchD_00737047.cpp` held nothing else, and the functions of
+  `fn_007368B5.cpp` and `fn_00737195.cpp` are in `fn_00736000.cpp` and `fn_00737000.cpp`.
+  In the source, the calls of `sin` and `cos` were the wrong way round, and are corrected: 0x00737fa4 is `sin`
+  and 0x007381c4 is `cos`. A consumer that supplied its own functions under the old names, `_fn_00737fa4` for
+  sine and `_sin` for cosine, swaps them. `asin`, `atan`, `pow` and `exp` have their own names too, in
+  place of `fn_007392a4`, `fn_007395f4`, `fn_00739769` and `fn_00739f20`.
+  `strcpy` (0x007364c0) and `strcat` (0x007364d0) replace `fn_007364c0` and `fn_007364d0` in the 54 files that
+  call them; they are C functions now (`_strcpy`, `_strcat`) and return their first argument.
 - `15`: the function list is corrected again (`analysis/results/function_corrections.tsv` gives the
   reasons): 0x0040f868, 0x0040f86c, 0x005f4444, 0x0061236d and 0x006f2860 are not functions and are gone,
   and 0x0040f15a, 0x005f4429, 0x00611f90 and 0x0073a18d have their full or right size. 0x0040f86c was

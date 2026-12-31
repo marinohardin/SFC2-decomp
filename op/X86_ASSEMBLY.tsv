@@ -1,0 +1,188 @@
+# Every piece of x86 assembly in this source tree. A port to any other processor must replace each of
+# them, because no other processor runs x86 assembly; everything else in op/ is C++ a compiler for
+# another processor can read. The last column says with what, in short; the comment above each routine
+# says it in full, under a line that starts "// X86-ASSEMBLY". To find those: grep -rn "X86-ASSEMBLY" op
+# How a port leaves a routine out or puts its own in: docs/INTERFACE.md, "x86 assembly".
+#
+# address: in the original executable; "helper" for an inline helper, which has no address of its own.
+# file: under op/. "not written yet": the original has the routine there, but op/ has no code for it so
+#   far. A port must do without it all the same; searching for the marker does not find it.
+# group: game (the game and its SDK), compiler library (Microsoft's runtime library, linked into the
+#   game), or inline helper. instruction set: the kinds of instruction it uses.
+# In address order, then the helpers by file. tests/test_x86_assembly.py keeps this list, the comments
+# and the code in step.
+address	name	file	group	instruction set	does	replace with
+0x0062aa30	M3DK6_LpSqrt	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Square root of a float, in low precision	the square root of a float (sqrtf)
+0x0062aa4b	fn_0062aa4b	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	1 divided by the square root of a float	1 divided by the square root of a float (1.0f / sqrtf)
+0x0062aa71	fn_0062aa71	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Adds two vectors of three floats	three additions of floats
+0x0062aaa1	fn_0062aaa1	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Dot product of two vectors of three floats	three multiplications and two additions of floats
+0x0062aad5	fn_0062aad5	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Scales a vector of three floats to length 1	a division of the three floats by the square root of the sum of their squares
+0x0062ab16	fn_0062ab16	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Length of a vector of three floats	the square root of the sum of the squares of the three floats
+0x0062ab4f	fn_0062ab4f	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies a vector of three floats by a number	three multiplications of floats
+0x0062ab7d	fn_0062ab7d	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Divides a vector of three floats by a number	three divisions of floats, or one and three multiplications
+0x0062abb7	fn_0062abb7	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies two 3x3 matrices	a loop: element (row, column) of the result is the sum over k of a(row, k) * b(k, column)
+0x0062accc	M3DK6_Mat4Mul4x4_4x4	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies two 4x4 matrices	a loop: element (row, column) of the result is the sum over k of a(row, k) * b(k, column)
+0x0062adc5	fn_0062adc5	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies the 3x3 parts of two 4x4 matrices	a loop: element (row, column) of the result is the sum over k from 0 to 2 of a(row, k) * b(k, column)
+0x0062aeda	fn_0062aeda	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies two 3x4 matrices	a loop: element (row, column) of the result is the sum over k from 0 to 2 of a(row, k) * b(k, column), plus a(row, 3) in the last column
+0x0062af5c	fn_0062af5c	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies a 3x4 matrix by a 4x4 matrix	a loop, as for two 4x4 matrices, for the first three rows; the last row of the result is the last row of b
+0x0062affd	fn_0062affd	unsorted/fn_0062A000.cpp	game	x86, MMX, 3DNow!	Multiplies a 4x4 matrix by a 3x4 matrix	a loop: element (row, column) of the result is the sum over k from 0 to 2 of a(row, k) * b(k, column), plus a(row, 3) in the last column
+0x0062b07f	fn_0062b07f	unsorted/fn_0062B000.cpp	game	x86, MMX, 3DNow!	Moves the origin of a 3x4 matrix by (x, y, z)	for each of the three rows m: m[3] = m[0] * x + m[1] * y + m[2] * z + m[3]
+0x0062b0f6	fn_0062b0f6	unsorted/fn_0062B000.cpp	game	x86, MMX, 3DNow!	Moves the origin of a 4x4 matrix by (x, y, z)	for each of the four rows m: m[3] = m[0] * x + m[1] * y + m[2] * z + m[3]
+0x0062b189	fn_0062b189	unsorted/fn_0062B000.cpp	game	x86, MMX, 3DNow!	Transforms a point by a 3x4 matrix	for each of the three rows m: result = m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3]
+0x0062b1f7	M3DK6_Mat4TransformVec4	unsorted/fn_0062B000.cpp	game	x86, MMX, 3DNow!	Transforms a point by a 4x4 matrix	for each of the four rows m: result = m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3]
+0x0062b279	fn_0062b279	unsorted/fn_0062B000.cpp	game	x86, MMX, 3DNow!	Transforms a direction by the 3x3 part of a matrix	for each of the three rows m: result = m[0] * v.x + m[1] * v.y + m[2] * v.z
+0x0062b2da	M3DK6_Mat4InvTransform3x3Vec3	unsorted/fn_0062B000.cpp	game	x86, MMX, 3DNow!	Transforms a direction by a matrix with rows and columns exchanged	for each of the three columns c: result = v.x * m(0, c) + v.y * m(1, c) + v.z * m(2, c)
+0x0062b350	CPU_CmpStrings	unsorted/fn_0062B000.cpp	game	x86	Says whether two strings are the same	strcmp(a, b) == 0
+0x0062b390	CPU_Identify	unsorted/fn_0062B000.cpp	game	x86	Finds out the maker, the model and the extra instructions of the processor	a function that returns 0 ("nothing special"), with zeros and an empty name; the 3DNow! functions are then never called
+0x006732d0	fn_006732d0	unsorted/fn_00673000.cpp	game	x86	Copies a rectangle of 16-bit pixels, turning 555 color into 565	two loops over the pixels: (p AND 0x7fe0) + p
+0x00735cf0	_fpmath	unsorted/fn_00735CD5.cpp	compiler library	x86, x87	Prepares the floating-point part of the C library at the start of the program	nothing: the C library of a port's compiler prepares itself
+0x00735e00	strlen	unsorted/fn_00735CD5.cpp	compiler library	x86	Counts the characters of a string	strlen from the standard C library (<string.h>)
+0x00735e7b	_JumpToContinuation	unsorted/fn_00735CD5.cpp	compiler library	x86	Leaves the exception code and goes on after the catch block	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735eaf	_CallMemberFunction0	unsorted/fn_00735CD5.cpp	compiler library	x86	Calls a member function with no arguments, or one, through its address	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735eb6	_CallMemberFunction2	unsorted/fn_00735CD5.cpp	compiler library	x86	Calls a member function with two arguments through its address	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735ebd	_UnwindNestedFrames	unsorted/fn_00735CD5.cpp	compiler library	x86	Lets Windows unwind the stack to a frame, then goes on	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735f0c	__CxxFrameHandler	unsorted/fn_00735CD5.cpp	compiler library	x86	The exception handler of every C++ function that needs one	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735f42	_CallCatchBlock2	unsorted/fn_00735CD5.cpp	compiler library	x86	Runs a catch block with an exception record of its own	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735f96	CatchGuardHandler	unsorted/fn_00735CD5.cpp	compiler library	x86	Handles an exception raised inside a catch block	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00735fbb	_CallSETranslator	unsorted/fn_00735CD5.cpp	compiler library	x86	Calls the program's translator of operating system exceptions	nothing by hand: part of this compiler's exceptions; a port's compiler brings its own
+0x00736071	TranslatorGuardHandler	unsorted/fn_00736000.cpp	compiler library	x86	Handles an exception raised while the exception translator runs	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x00736164	_global_unwind2	unsorted/fn_00736000.cpp	compiler library	x86	Has Windows unwind the stack down to a function that handles an exception	nothing by hand: part of this compiler's exceptions; a port's compiler brings its own
+0x00736184	_unwind_handler	unsorted/fn_00736000.cpp	compiler library	x86	Handles an exception raised inside a clean-up block	nothing by hand: part of this compiler's exceptions; a port's compiler brings its own
+0x007361a6	_local_unwind2	unsorted/fn_00736000.cpp	compiler library	x86	Runs the __finally blocks of one function	nothing by hand: part of this compiler's exceptions; a port's compiler brings its own
+0x0073620e	fn_0073620e	unsorted/fn_00736000.cpp	compiler library	x86	Says whether a __finally block runs because of an exception	nothing by hand: part of this compiler's exceptions; a port's compiler brings its own
+0x00736231	_NLG_Notify1	unsorted/fn_00736000.cpp	compiler library	x86	Tells a debugger where a jump out of a function goes	nothing. Only a debugger reads the record. The library's own exception code calls it
+0x0073623a	_NLG_Notify	unsorted/fn_00736000.cpp	compiler library	x86	Tells a debugger where a jump out of a function goes	nothing. Only a debugger reads the record. The library's own exception code calls it
+0x00736254	_EH_prolog	unsorted/fn_00736000.cpp	compiler library	x86	Starts a function that takes part in C++ exceptions	nothing by hand: the compiler calls it; a port's compiler has its own way
+0x007363f0	_chkstk	unsorted/fn_00736000.cpp	compiler library	x86	Makes room on the stack for large local variables, touching each page	nothing by hand: the compiler calls it; a port's compiler has its own way
+0x007364c0	strcpy	unsorted/fn_00736000.cpp	compiler library	x86	Copies a string	strcpy from the standard C library (<string.h>)
+0x007364d0	strcat	unsorted/fn_00736000.cpp	compiler library	x86	Appends a string to another one	strcat from the standard C library (<string.h>)
+0x007365b0	memcpy	unsorted/fn_00736000.cpp	compiler library	x86	Copies a block of bytes, also onto an overlapping place	memmove (not memcpy: the original also copies overlapping blocks rightly)
+0x00736e30	memset	unsorted/fn_00736000.cpp	compiler library	x86	Fills a block of memory with one byte value	memset from the standard C library (<string.h>)
+0x00736e90	memmove	unsorted/fn_00736000.cpp	compiler library	x86	Copies a block of bytes, also onto an overlapping place	memmove from the standard C library (<string.h>)
+0x007371d0	memcmp	unsorted/fn_00737000.cpp	compiler library	x86	Compares two blocks of memory	memcmp from the standard C library (<string.h>)
+0x00737280	memchr	unsorted/fn_00737000.cpp	compiler library	x86	Finds a byte in a block of memory	memchr from the standard C library (<string.h>)
+0x007377b0	strchr_foundAligning	unsorted/fn_00737479.cpp	compiler library	x86	A piece of strchr that stands in front of it	nothing of its own: goes away with strchr (0x007377c0)
+0x007377c0	strchr	unsorted/fn_00737479.cpp	compiler library	x86	Finds a character in a string	strchr from the standard C library (<string.h>)
+0x007378d0	strncpy	unsorted/fn_00737479.cpp	compiler library	x86	Copies at most a given number of characters of a string	strncpy from the standard C library (<string.h>)
+0x00737f90	_CIsin	unsorted/fn_00737CBE.cpp	compiler library	x86, x87	The sine of the number in st(0), a form of sin() for the compiler's use	nothing. Only the compiler calls it, for sin() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x00737fa4	sin	unsorted/fn_00737CBE.cpp	compiler library	x86, x87	The sine of x	sin from the standard C library (<math.h>)
+0x00738040	_ftol	unsorted/fn_00738000.cpp	compiler library	x86, x87	Turns a floating-point number into a whole number	nothing by hand: the compiler calls it for (int)x; mind numbers too large for the type
+0x00738070	_CIsqrt	unsorted/fn_00738000.cpp	compiler library	x86, x87	The square root of the number in st(0), a form of sqrt() for the compiler's use	nothing. Only the compiler calls it, for sqrt() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x00738084	sqrt	unsorted/fn_00738000.cpp	compiler library	x86, x87	The square root of x	sqrt from the standard C library (<math.h>)
+0x007381b0	_CIcos	unsorted/fn_00738000.cpp	compiler library	x86, x87	The cosine of the number in st(0), a form of cos() for the compiler's use	nothing. Only the compiler calls it, for cos() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x007381c4	cos	unsorted/fn_00738000.cpp	compiler library	x86, x87	The cosine of x	cos from the standard C library (<math.h>)
+0x007383a0	_stricmp	unsorted/fn_00738000.cpp	compiler library	x86	Compares two strings, ignoring upper and lower case	a comparison of strings that ignores case (strcasecmp, _stricmp)
+0x00738470	strrchr	unsorted/fn_00738000.cpp	compiler library	x86	Finds the last place of a character in a string	strrchr from the standard C library (<string.h>)
+0x007384a0	strncmp	unsorted/fn_00738000.cpp	compiler library	x86	Compares the first characters of two strings	strncmp from the standard C library (<string.h>)
+0x007384e0	strcspn	unsorted/fn_00738000.cpp	compiler library	x86	Counts the characters before the first one that is in a given set	strcspn from the standard C library (<string.h>)
+0x007387e0	strcmp	unsorted/fn_00738000.cpp	compiler library	x86	Compares two strings	strcmp from the standard C library (<string.h>)
+0x00738870	strstr	unsorted/fn_00738000.cpp	compiler library	x86	Finds a string inside another one	strstr from the standard C library (<string.h>)
+0x007388f0	_strnicmp	unsorted/fn_00738000.cpp	compiler library	x86	Compares the first characters of two strings, ignoring upper and lower case	a comparison of strings that ignores case and has a limit (strncasecmp, _strnicmp)
+0x00739290	_CIasin	unsorted/fn_00739000.cpp	compiler library	x86, x87	The arc sine of the number in st(0), a form of asin() for the compiler's use	nothing. Only the compiler calls it, for asin() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x007392a4	asin	unsorted/fn_00739000.cpp	compiler library	x86, x87	The arc sine of x	asin from the standard C library (<math.h>)
+0x00739360	_CItan	unsorted/fn_00739000.cpp	compiler library	x86, x87	The tangent of the number in st(0), a form of tan() for the compiler's use	nothing. Only the compiler calls it, for tan() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x00739374	tan	unsorted/fn_00739000.cpp	compiler library	x86, x87	The tangent of x	tan from the standard C library (<math.h>)
+0x007395e0	_CIatan	unsorted/fn_00739000.cpp	compiler library	x86, x87	The arc tangent of the number in st(0), a form of atan() for the compiler's use	nothing. Only the compiler calls it, for atan() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x007395f4	atan	unsorted/fn_00739000.cpp	compiler library	x86, x87	The arc tangent of x	atan from the standard C library (<math.h>)
+0x00739750	_CIpow	unsorted/fn_00739000.cpp	compiler library	x86, x87	x to the power y, both already in floating-point registers: pow() as the compiler calls it	pow() from the standard C library, which the compiler calls
+0x00739769	pow	unsorted/fn_00739000.cpp	compiler library	x86, x87	x to the power y	pow from the standard C library (<math.h>)
+0x00739a60	atan2	unsorted/fn_00739000.cpp	compiler library	x86	The angle, in radians, of the point (x, y) seen from the origin	atan2 from the standard C library (<math.h>)
+0x00739a6a	_CIatan2	unsorted/fn_00739000.cpp	compiler library	x86	The angle, in radians, of the point (x, y) seen from the origin, of numbers already in floating-point registers: a form of atan2() for the compiler's use	nothing. Only the compiler calls it, for atan2() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x00739d10	_alldiv	unsorted/fn_00739000.cpp	compiler library	x86	Divides two 64-bit whole numbers	nothing by hand: the compiler calls it for a / b on 64-bit numbers
+0x00739f20	exp	unsorted/fn_00739000.cpp	compiler library	x86	The number e to the power x	exp from the standard C library (<math.h>)
+0x00739f2a	_CIexp	unsorted/fn_00739000.cpp	compiler library	x86	The number e to the power x, of numbers already in floating-point registers: a form of exp() for the compiler's use	nothing. Only the compiler calls it, for exp() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x0073a0b0	_allrem	unsorted/fn_0073A000.cpp	compiler library	x86	Gives the remainder of two 64-bit whole numbers	nothing by hand: the compiler calls it for a % b on 64-bit numbers
+0x0073a170	_CIlog10	unsorted/fn_0073A000.cpp	compiler library	x86, x87	The logarithm to base 10 of the number in st(0), a form of log10() for the compiler's use	nothing. Only the compiler calls it, for log10() under some optimisation settings, and nothing in this game does. A port's compiler has its own
+0x0073a184	log10	unsorted/fn_0073A000.cpp	compiler library	x86, x87	The logarithm to base 10 of x	log10 from the standard C library (<math.h>)
+0x0073a240	_allshr	unsorted/fn_0073A000.cpp	compiler library	x86	Shifts a 64-bit whole number to the right	nothing by hand: the compiler calls it for a >> n on 64-bit numbers
+0x0073a450	_allmul	unsorted/fn_0073A000.cpp	compiler library	x86	Multiplies two 64-bit whole numbers	nothing by hand: the compiler calls it for a * b on 64-bit numbers
+0x0073ace0	_aulldiv	unsorted/fn_0073A000.cpp	compiler library	x86	Divides two 64-bit whole numbers without a sign	nothing by hand: the compiler calls it for a / b (unsigned) on 64-bit numbers
+0x0073b018	_except_handler3	not written yet	compiler library	x86	The exception handler of every function with a __try block	nothing by hand: part of this compiler's exceptions; a port's compiler brings its own
+0x0073b0d5	_seh_longjmp_unwind	not written yet	compiler library	x86	Runs the __finally blocks a longjmp jumps out of	nothing: never reached in this game
+0x0073bf70	_CallSettingFrame	not written yet	compiler library	x86	Calls a catch block or a destructor inside the frame of its function	nothing by hand: part of this compiler's C++ exceptions; a port's compiler brings its own
+0x0073dea0	_trandisp1	not written yet	compiler library	x86, x87	Finds out the kind of a number (ordinary, zero, infinite, not a number) and jumps to the routine for it	nothing of its own: goes away with exp
+0x0073df07	_trandisp2	not written yet	compiler library	x86, x87	Finds out the kinds of two numbers and jumps to the routine for them	nothing of its own: goes away with atan2
+0x0073df93	_rttospopde	not written yet	compiler library	x86, x87	Gives the upper of two numbers as the result, marked "outside the domain"	nothing of its own: goes away with exp, atan2
+0x0073df98	_rttospop	not written yet	compiler library	x86, x87	Gives the upper of two numbers as the result	nothing of its own: goes away with exp, atan2
+0x0073df9a	_rtnospop	not written yet	compiler library	x86, x87	Gives the lower of two numbers as the result	nothing of its own: goes away with exp, atan2
+0x0073df9c	_rttosnpop	not written yet	compiler library	x86, x87	Gives a number as the result, unchanged	nothing of its own: goes away with exp, atan2
+0x0073df9d	_rtnospopde	not written yet	compiler library	x86, x87	Gives the lower of two numbers as the result, marked "outside the domain"	nothing of its own: goes away with exp, atan2
+0x0073dfa4	_rtzeropop	not written yet	compiler library	x86, x87	Gives 0 as the result, in place of two numbers	nothing of its own: goes away with exp, atan2
+0x0073dfa6	_rtzeronpop	not written yet	compiler library	x86, x87	Gives 0 as the result, in place of one number	nothing of its own: goes away with exp, atan2
+0x0073dfab	_rtonepop	not written yet	compiler library	x86, x87	Gives 1 as the result, in place of two numbers	nothing of its own: goes away with exp, atan2
+0x0073dfad	_rtonenpop	not written yet	compiler library	x86, x87	Gives 1 as the result, in place of one number	nothing of its own: goes away with exp, atan2
+0x0073dfb2	_tosnan1	not written yet	compiler library	x86, x87	Gives "not a number" as the result, when the argument is that	nothing of its own: goes away with exp, atan2
+0x0073dfdd	_nosnan2	not written yet	compiler library	x86, x87	Gives "not a number" as the result, when the first of two arguments is that	nothing of its own: goes away with exp, atan2
+0x0073dfdf	_tosnan2	not written yet	compiler library	x86, x87	Gives "not a number" as the result, when the second of two arguments is that	nothing of its own: goes away with exp, atan2
+0x0073e007	_nan2	not written yet	compiler library	x86, x87	Gives "not a number" as the result, when both arguments are that	nothing of its own: goes away with exp, atan2
+0x0073e046	_rtindfpop	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Gives "not a number" as a mathematical result	nothing of its own: goes away with exp, atan2
+0x0073e059	_rttosnpopde	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Marks a mathematical result as "outside the domain"	nothing of its own: goes away with exp, atan2
+0x0073e063	_rtchsifneg	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Changes the sign of a mathematical result if asked	nothing of its own: goes away with atan2
+0x0073e070	_twoToTOS	unsorted/fn_0073E000.cpp	compiler library	x86, x87	2 to the power x	nothing of its own: goes away with pow
+0x0073e085	_load_CW	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Loads the usual floating-point settings, keeping the precision	nothing of its own: goes away with asin, sqrt, pow
+0x0073e09c	_convertTOStoQNaN	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Makes "not a number" safe to calculate with	nothing of its own: goes away with sin, cos, tan, asin, atan, sqrt, log10
+0x0073e0b5	_fload_withFB	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Loads a number and says whether it is an infinity or not a number	nothing of its own: goes away with sin, cos, tan, asin, atan, sqrt, log10, pow
+0x0073e0f8	_checkTOS_withFB	unsorted/fn_0073E000.cpp	compiler library	x86	Says whether a number is an infinity or not a number	nothing: never reached in this game
+0x0073e10e	_fast_exit	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Ends a mathematical function without checking its result	nothing of its own: goes away with sin, cos, tan, asin, atan, sqrt, log10, pow
+0x0073e11b	_math_exit	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Ends a mathematical function, checking for lost precision	nothing of its own: goes away with sin, cos, tan, asin, atan, sqrt, log10
+0x0073e145	_check_overflow_exit	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Ends a mathematical function, checking that the result is not too large	nothing: never reached in this game
+0x0073e159	_check_range_exit	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Ends a mathematical function, checking that the result fits a double	nothing of its own: goes away with pow
+0x0073e200	_startTwoArgErrorHandling	unsorted/fn_0073E000.cpp	compiler library	x86	Reports an error of a mathematical function with two arguments	nothing of its own: goes away with pow
+0x0073e217	_startOneArgErrorHandling	unsorted/fn_0073E000.cpp	compiler library	x86, x87	Reports an error of a mathematical function with one argument	nothing of its own: goes away with sin, cos, tan, asin, atan, sqrt, log10, pow
+0x0073f606	_statfp	not written yet	compiler library	x86, x87	Reads the errors the floating-point unit has noted	nothing by hand: belongs to _controlfp and its relatives; a port's C library brings its own way to change the floating-point settings
+0x0073f614	_clrfp	not written yet	compiler library	x86, x87	Reads those errors and clears them	nothing by hand: belongs to _controlfp and its relatives; a port's C library brings its own way to change the floating-point settings
+0x0073f623	_ctrlfp	not written yet	compiler library	x86, x87	Reads and changes the settings of the floating-point unit	nothing by hand: belongs to _controlfp and its relatives; a port's C library brings its own way to change the floating-point settings
+0x0073f646	_set_statfp	not written yet	compiler library	x86, x87	Makes the floating-point unit note given errors, by calculations that cause them	nothing by hand: belongs to _controlfp and its relatives; a port's C library brings its own way to change the floating-point settings
+0x0073ff90	_aullrem	not written yet	compiler library	x86	Gives the remainder of two 64-bit whole numbers without a sign	nothing by hand: the compiler calls it for a % b (unsigned) on 64-bit numbers
+0x00740005	_frnd	unsorted/fn_00740000.cpp	compiler library	x86, x87	Rounds a number to a whole number, as the settings say	nothing of its own: goes away with floor and pow (rint in <math.h> is the same)
+0x00740020	fn_00740020	unsorted/fn_00740000.cpp	compiler library	x86, x87	x to the power y, inside the shared frame	nothing: never reached in this game
+0x00740031	_fFEXP	unsorted/fn_00740000.cpp	compiler library	x86, x87	e to the power x, inside the shared frame	nothing of its own: goes away with exp
+0x00740098	_rtinfpopse	unsorted/fn_00740000.cpp	compiler library	x86, x87	Gives infinity as a mathematical result, as "division by zero"	nothing: never reached in this game
+0x007400aa	_fFLN	unsorted/fn_00740000.cpp	compiler library	x86, x87	Natural logarithm, inside the shared frame, and endings for special cases	nothing of its own: goes away with exp
+0x0074015f	_rtinfpop	unsorted/fn_00740000.cpp	compiler library	x86, x87	Gives infinity as a mathematical result, as "too large"	nothing: never reached in this game
+0x00740171	_rtforexpinf	unsorted/fn_00740000.cpp	compiler library	x86, x87	e to the power of an infinity	nothing of its own: goes away with exp
+0x0074017e	_ffexpm1	unsorted/fn_00740000.cpp	compiler library	x86, x87	2 to the power of a fraction, less 1, for the exponential	nothing of its own: goes away with exp
+0x00740650	fn_00740650	unsorted/fn_00740000.cpp	compiler library	x86, x87	Beginnings of arc sine, arc cosine and arc tangent, inside the shared frame	nothing: never reached in this game
+0x0074066c	_fFATN2	unsorted/fn_00740000.cpp	compiler library	x86, x87	The angle of the point (x, y), inside the shared frame	nothing of its own: goes away with atan2
+0x007406bc	_rtpiby2	unsorted/fn_00740000.cpp	compiler library	x86, x87	Gives half of pi as a mathematical result	nothing of its own: goes away with atan2
+0x007406c5	_rtforatn20	unsorted/fn_00740000.cpp	compiler library	x86, x87	The angle of (x, y) when y is zero	nothing of its own: goes away with atan2
+0x007406e2	_rtforatnby0	unsorted/fn_00740000.cpp	compiler library	x86, x87	The angle of (x, y) when x is zero	nothing of its own: goes away with atan2
+0x00740700	_cintrindisp2	unsorted/fn_00740000.cpp	compiler library	x86, x87	Runs a mathematical function of two numbers that are in the registers	nothing of its own: goes away with _CIatan2
+0x0074073e	_cintrindisp1	unsorted/fn_00740000.cpp	compiler library	x86, x87	Runs a mathematical function of one number that is in a register	nothing of its own: goes away with _CIexp
+0x0074077b	_ctrandisp2	unsorted/fn_00740000.cpp	compiler library	x86, x87	Runs a mathematical function of two arguments from its table	nothing of its own: goes away with atan2
+0x007408fb	_ctrandisp1	unsorted/fn_00740000.cpp	compiler library	x86, x87	Runs a mathematical function of one argument from its table	nothing of its own: goes away with exp
+0x0074092e	_fload	unsorted/fn_00740000.cpp	compiler library	x86, x87	Loads a number without raising an error	nothing of its own: goes away with exp, atan2
+0x00746305	_control87	not written yet	compiler library	x86, x87	Reads and changes the floating-point settings: rounding, precision, errors to report	the port's own way to set rounding and precision (fesetround in <fenv.h>); most processors have no setting for precision
+0x00746f60	_allshl	not written yet	compiler library	x86	Shifts a 64-bit whole number to the left	nothing by hand: the compiler calls it for a << n on 64-bit numbers
+0x007484d0	strpbrk	not written yet	compiler library	x86	Finds the first character of a string that is in a given set	strpbrk from the standard C library (<string.h>)
+0x00748dc0	fdiv_main_routine	not written yet	compiler library	x86, x87	Divides two numbers, avoiding the fault of the first Pentiums	nothing of its own: goes away with exp; a plain division: the function exists for the first Pentiums, which divided some numbers wrongly
+0x00748ed7	_adj_fdiv_r	not written yet	compiler library	x86, x87	Divides two x87 registers, avoiding the same fault	nothing: never reached in this game
+0x00749376	_fdivp_sti_st	not written yet	compiler library	x86, x87	Divides the second x87 register by the first, avoiding the same fault	nothing: never reached in this game
+0x00749389	_fdivrp_sti_st	not written yet	compiler library	x86, x87	Divides the first x87 register by the second, avoiding the same fault	nothing: never reached in this game
+0x0074939c	_adj_fdiv_m32	not written yet	compiler library	x86, x87	Divides by a float in memory, avoiding the same fault	nothing: never reached in this game
+0x007493e8	_adj_fdiv_m64	not written yet	compiler library	x86, x87	Divides by a double in memory, avoiding the same fault	nothing: never reached in this game
+0x00749434	_adj_fdiv_m16i	not written yet	compiler library	x86, x87	Divides by a 16-bit whole number in memory, avoiding the same fault	nothing: never reached in this game
+0x00749468	_adj_fdiv_m32i	not written yet	compiler library	x86, x87	Divides by a 32-bit whole number in memory, avoiding the same fault	nothing: never reached in this game
+0x0074949c	_adj_fdivr_m32	not written yet	compiler library	x86, x87	Divides a float in memory by a number, avoiding the same fault	nothing: never reached in this game
+0x007494e8	_adj_fdivr_m64	not written yet	compiler library	x86, x87	Divides a double in memory by a number, avoiding the same fault	nothing: never reached in this game
+0x00749534	_adj_fdivr_m16i	not written yet	compiler library	x86, x87	Divides a 16-bit whole number in memory by a number, avoiding the same fault	nothing: never reached in this game
+0x00749568	_adj_fdivr_m32i	not written yet	compiler library	x86, x87	Divides a 32-bit whole number in memory by a number, avoiding the same fault	nothing: never reached in this game
+0x0074959c	_safe_fdiv	not written yet	compiler library	x86, x87	Divides the second x87 register by the first and keeps eax, avoiding the same fault	nothing: never reached in this game
+0x007495b1	_safe_fdivr	not written yet	compiler library	x86, x87	Divides the first x87 register by the second and keeps eax, avoiding the same fault	nothing of its own: goes away with exp; a plain division: the function exists for the first Pentiums, which divided some numbers wrongly
+0x007495c6	_fprem_common	not written yet	compiler library	x86, x87	The shared part of _adj_fprem	nothing: never reached in this game
+0x007497cc	_adj_fprem	not written yet	compiler library	x86, x87	Gives a remainder, avoiding the same fault	nothing: never reached in this game
+0x0074987e	_fprem1_common	not written yet	compiler library	x86, x87	The shared part of _adj_fprem1	nothing: never reached in this game
+0x00749a84	_adj_fprem1	not written yet	compiler library	x86, x87	Gives a remainder of the rounded division, avoiding the same fault	nothing: never reached in this game
+0x00749b39	_safe_fprem	not written yet	compiler library	x86, x87	Calls _adj_fprem	nothing: never reached in this game
+0x00749b3f	_safe_fprem1	not written yet	compiler library	x86, x87	Calls _adj_fprem1	nothing: never reached in this game
+0x00749b45	_adj_fpatan	not written yet	compiler library	x86, x87	The arc tangent instruction, as a function	nothing: never reached in this game
+0x00749b48	_adj_fptan	not written yet	compiler library	x86, x87	The tangent instruction, as a function	nothing: never reached in this game
+helper	atomicTestAndSet	Tiger/tatomic.cpp	inline helper	x86	Sets bit 0 of a number and says what it was, in one uninterruptible step	an atomic "or" with 1 that returns the old value
+helper	PF_REG	unsorted/fn_0062A000_3dnow.h	inline helper	3DNow!	Macros that write the 3DNow! instructions as bytes	nothing: only the assembly of fn_0062A000.cpp and fn_0062B000.cpp uses them
+helper	poolTakeToken	unsorted/fn_0072F000.cpp	inline helper	x86	Takes a lock of the memory pools if it is free, in one uninterruptible step	an atomic compare-and-exchange of 1 for 0 that returns the old value
+helper	poolTakeToken	unsorted/fn_00730000.cpp	inline helper	x86	Takes a lock of the memory pools if it is free, in one uninterruptible step	an atomic compare-and-exchange of 1 for 0 that returns the old value
+helper	poolTakeToken	unsorted/fn_00731000.cpp	inline helper	x86	Takes a lock of the memory pools if it is free, in one uninterruptible step	an atomic compare-and-exchange of 1 for 0 that returns the old value
+helper	poolTakeToken	unsorted/fn_00732000.cpp	inline helper	x86	Takes a lock of the memory pools if it is free, in one uninterruptible step	an atomic compare-and-exchange of 1 for 0 that returns the old value
+helper	poolCompareExchange	unsorted/fn_00733000.cpp	inline helper	x86	Changes a pointer if it still has an expected value, in one uninterruptible step	an atomic compare-and-exchange of a pointer that returns the old value
+helper	poolTakeToken	unsorted/fn_00733000.cpp	inline helper	x86	Takes a lock of the memory pools if it is free, in one uninterruptible step	an atomic compare-and-exchange of 1 for 0 that returns the old value
+helper	poolTakeToken	unsorted/fn_00735000.cpp	inline helper	x86	Takes a lock of the memory pools if it is free, in one uninterruptible step	an atomic compare-and-exchange of 1 for 0 that returns the old value

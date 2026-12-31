@@ -460,20 +460,20 @@ public:
 	char m138[1];
 };
 
-void fn_007364c0( long arg1, long arg2 );
-void fn_007364d0( long arg1, char* arg2 );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 void fn_004d3652( long arg1, long arg2, long arg3, long arg4 );
 
 // FUNCTION: STARFLEETOP 0x004d3609
 void fn_004d3609( fn_004d3609_record* arg1, long arg2, long arg3 )
 {
-	fn_007364c0( arg3, arg2 );
+	strcpy( (char*) arg3, (const char*) arg2 );
 	if ( arg1 != 0 )
 	{
 		char* name = arg1->m138;
 		if ( name != 0 && *name != 0 )
 		{
-			fn_007364d0( arg3, name );
+			strcat( (char*) arg3, name );
 			return;
 		}
 		fn_004d3652( arg1->m0c, arg1->m10, arg2, arg3 );
@@ -502,66 +502,66 @@ extern char* g_0083d2a0[];
 // FUNCTION: STARFLEETOP 0x004d3652
 void fn_004d3652( long arg1, long arg2, long arg3, long arg4 )
 {
-	fn_007364c0( arg4, arg3 );
+	strcpy( (char*) arg4, (const char*) arg3 );
 	// HYPOTHESIS: the range guard reproduces the original's extra bound test before the switch table.
 	if ( arg1 < 25 )
 	switch ( arg1 )
 	{
 	case 0:
-		fn_007364d0( arg4, g_0083d5b8 );
+		strcat( (char*) arg4, g_0083d5b8 );
 		break;
 	case 1:
-		fn_007364d0( arg4, g_0083d508 );
+		strcat( (char*) arg4, g_0083d508 );
 		break;
 	case 2:
-		fn_007364d0( arg4, g_0083d4f8 );
+		strcat( (char*) arg4, g_0083d4f8 );
 		break;
 	case 3:
-		fn_007364d0( arg4, g_00855730 );
+		strcat( (char*) arg4, g_00855730 );
 		break;
 	case 4:
-		fn_007364d0( arg4, g_0083d3e8 );
+		strcat( (char*) arg4, g_0083d3e8 );
 		break;
 	case 5:
-		fn_007364d0( arg4, g_0083d3ec );
+		strcat( (char*) arg4, g_0083d3ec );
 		break;
 	case 6:
-		fn_007364d0( arg4, g_0085572c );
+		strcat( (char*) arg4, g_0085572c );
 		break;
 	case 7:
-		fn_007364d0( arg4, g_00855728 );
+		strcat( (char*) arg4, g_00855728 );
 		break;
 	case 8:
-		fn_007364d0( arg4, g_00855724 );
+		strcat( (char*) arg4, g_00855724 );
 		break;
 	case 9:
-		fn_007364d0( arg4, g_00855720 );
+		strcat( (char*) arg4, g_00855720 );
 		break;
 	case 10:
-		fn_007364d0( arg4, g_0085571c );
+		strcat( (char*) arg4, g_0085571c );
 		break;
 	case 11:
-		fn_007364d0( arg4, g_00855718 );
+		strcat( (char*) arg4, g_00855718 );
 		break;
 	case 12:
-		fn_007364d0( arg4, g_0083d3f0 );
+		strcat( (char*) arg4, g_0083d3f0 );
 		break;
 	case 13:
-		fn_007364d0( arg4, g_0083d4fc );
+		strcat( (char*) arg4, g_0083d4fc );
 		break;
 	case 14:
-		fn_007364d0( arg4, g_00855714 );
+		strcat( (char*) arg4, g_00855714 );
 		break;
 	case 15:
-		fn_007364d0( arg4, g_0083a70c );
+		strcat( (char*) arg4, g_0083a70c );
 		break;
 	case 16:
-		fn_007364d0( arg4, g_00855710 );
+		strcat( (char*) arg4, g_00855710 );
 		break;
 	}
 	if ( arg2 < 0x2c )
 	{
-		fn_007364d0( arg4, g_0083d2a0[arg2] );
+		strcat( (char*) arg4, g_0083d2a0[arg2] );
 	}
 }
 
@@ -638,7 +638,7 @@ char fn_004d37e6( char* arg1, unsigned int arg2 )
 				{
 					return 0;
 				}
-				fn_007364c0( (long) arg1, (long) text );
+				strcpy( arg1, text );
 				GlobalUnlock( hMem );
 				result = 1;
 			}
@@ -660,7 +660,7 @@ void fn_004d3843( char* arg1 )
 			char* text = (char*) GlobalLock( hMem );
 			if ( text )
 			{
-				fn_007364c0( (long) text, (long) arg1 );
+				strcpy( text, arg1 );
 				GlobalUnlock( hMem );
 				if ( OpenClipboard( 0 ) )
 				{

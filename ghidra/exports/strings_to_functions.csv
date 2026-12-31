@@ -9376,7 +9376,7 @@ Memory errors in too many threads concurrently.
 0088e774,00733d30,FUN_00733d30,direct,"
 SmartHeap error handler recursively re-entered.
 "
-0088ebb0,0073a18d,FUN_0073a18d,direct,log10
+0088ebb0,0073a184,_log10,direct,log10
 0088f158,0073cb5b,FUN_0073cb5b,direct," 	-]"
 00892c70,00757310,tFile::mInit,direct,Movies
 00892c7c,00757310,tFile::mInit,direct,Sounds

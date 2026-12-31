@@ -14,8 +14,8 @@
 
 class tSFCStream;
 
-void fn_007364c0(char *aDest, const char *aSource) throw();
-void fn_007364d0(char *aDest, const char *aSource) throw();
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
@@ -85,8 +85,8 @@ void tShipSpecManager::fn_00407a31( char *dirName, char *fileName )
 	{
 		tString name(dirName);
 		dir = appDir.mGetNamedDir(name);
-		fn_007364d0(prefix, dirName);
-		fn_007364d0(prefix, "/");
+		strcat(prefix, dirName);
+		strcat(prefix, "/");
 	}
 	else
 		dir = appDir;
@@ -101,8 +101,8 @@ void tShipSpecManager::fn_00407a31( char *dirName, char *fileName )
 		if (order == 0)
 		{
 			char fullName[256];
-			fn_007364c0(fullName, prefix);
-			fn_007364d0(fullName, name);
+			strcpy(fullName, prefix);
+			strcat(fullName, name);
 			field_0x14 = fn_004085c2(fullName);
 			g_p0096edb0->fn_00534ad0();
 			g_p0096edb0->fn_00534b64();

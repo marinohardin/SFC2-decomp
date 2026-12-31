@@ -1,11 +1,22 @@
 #include "unsorted/fn_0062A000_3dnow.h"
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies the point (x, y, z, 1) by the 3x4 matrix and stores the result in its last column.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b07f): the instructions are the original's 119 bytes, but /O2 pads
-// the function to 128, and in the original the next function follows the ret at once.
-__declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Moves the origin of a 3x4 matrix of floats: multiplies it by the point (x, y, z, 1)
+//   and stores the three results in its own last column. A matrix is stored row after row.
+// In: matrix, the address of 12 floats, and x, y and z, three floats, on the stack (the
+//   normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: for each of the three rows m: m[3] = m[0] * x + m[1] * y + m[2] * z + m[3].
+//   Nothing in this game reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b07f
+void fn_0062b07f( float *matrix, float x, float y, float z )
 {
 	__asm
 	{
@@ -14,6 +25,7 @@ __declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
 		push	edi
 		push	eax
 		push	edx
+		// 0x3f800000 is the float 1.0: mm0 = x and y, mm1 = z and 1.
 		mov		edx, 0x3f800000
 		movd	mm0, x
 		movd	mm2, y
@@ -22,6 +34,7 @@ __declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
 		mov		eax, matrix
 		punpckldq	mm0, mm2
 		punpckldq	mm1, mm3
+		// Each row times (x, y, z, 1); then the sums.
 		movq	mm2, mm0
 		PFMUL_EAX0( 0 )
 		movq	mm3, mm1
@@ -51,11 +64,23 @@ __declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies the point (x, y, z, 1) by the 4x4 matrix and stores the result in its last column.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b0f6): 147 bytes in the original, padded to 160 here.
-__declspec( naked ) void fn_0062b0f6( float *matrix, float x, float y, float z )
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Moves the origin of a 4x4 matrix of floats: multiplies it by the point (x, y, z, 1)
+//   and stores the four results in its own last column. A matrix is stored row after row.
+// In: matrix, the address of 16 floats, and x, y and z, three floats, on the stack (the
+//   normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: for each of the four rows m: m[3] = m[0] * x + m[1] * y + m[2] * z + m[3].
+//   Nothing in this game reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b0f6
+void fn_0062b0f6( float *matrix, float x, float y, float z )
 {
 	__asm
 	{
@@ -64,6 +89,7 @@ __declspec( naked ) void fn_0062b0f6( float *matrix, float x, float y, float z )
 		push	edi
 		push	eax
 		push	edx
+		// 0x3f800000 is the float 1.0: mm0 = x and y, mm1 = z and 1.
 		mov		edx, 0x3f800000
 		movd	mm0, x
 		movd	mm2, y
@@ -72,6 +98,7 @@ __declspec( naked ) void fn_0062b0f6( float *matrix, float x, float y, float z )
 		mov		eax, matrix
 		punpckldq	mm0, mm2
 		punpckldq	mm1, mm3
+		// Each row times (x, y, z, 1); then the sums.
 		movq	mm2, mm0
 		PFMUL_EAX0( 0 )
 		movq	mm3, mm1
@@ -108,11 +135,24 @@ __declspec( naked ) void fn_0062b0f6( float *matrix, float x, float y, float z )
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Transforms the point v by the 3x4 matrix.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b189): 110 bytes in the original, padded to 112 here.
-__declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float *result )
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Transforms a point by a 3x4 matrix of floats: result = matrix * (v, 1). A matrix is
+//   stored row after row.
+// In: matrix, the address of 12 floats, v and result, the addresses of three floats each, on
+//   the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: for each of the three rows m: result = m[0] * v.x + m[1] * v.y + m[2] * v.z +
+//   m[3]. Read v whole before writing. Nothing in this game reaches it, so a port can also
+//   leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b189
+void fn_0062b189( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -122,6 +162,7 @@ __declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float
 		push	eax
 		push	ebx
 		push	edx
+		// 0x3f800000 is the float 1.0, the fourth element of v.
 		mov		edx, 0x3f800000
 		mov		eax, matrix
 		mov		ebx, v
@@ -130,6 +171,7 @@ __declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float
 		movq	mm0, [ebx]
 		movd	mm1, [ebx + 8]
 		punpckldq	mm1, mm3
+		// Each row times (x, y, z, 1); then the sums.
 		movq	mm2, mm0
 		PFMUL_EAX0( 0 )
 		movq	mm3, mm1
@@ -158,11 +200,25 @@ __declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Transforms the point v of three floats by the 4x4 matrix; the result has four.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b1f7): 130 bytes in the original, padded to 144 here.
-__declspec( naked ) void fn_0062b1f7( const float *matrix, const float *v, float *result )
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Transforms a point by a 4x4 matrix of floats; the result has four floats: result =
+//   matrix * (v, 1). Only three floats of v are read; the fourth is taken as 1. A matrix is
+//   stored row after row.
+// In: matrix, the address of 16 floats, v, of three, and result, of four, on the stack (the
+//   normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: for each of the four rows m: result = m[0] * v.x + m[1] * v.y + m[2] * v.z +
+//   m[3]. Read v whole before writing.
+// Evidence: the SDK's own symbol, _M3DK6_Mat4TransformVec4: the SDK's constructor of its
+//   table of 3D functions, the same bytes as 0x0069ae90, stores that name where the
+//   executable stores this address (0x0069af6b).
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+extern "C" __declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b1f7
+void M3DK6_Mat4TransformVec4( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -172,6 +228,7 @@ __declspec( naked ) void fn_0062b1f7( const float *matrix, const float *v, float
 		push	eax
 		push	ebx
 		push	edx
+		// 0x3f800000 is the float 1.0, the fourth element of v.
 		mov		edx, 0x3f800000
 		mov		eax, matrix
 		mov		ebx, v
@@ -180,6 +237,7 @@ __declspec( naked ) void fn_0062b1f7( const float *matrix, const float *v, float
 		movq	mm0, [ebx]
 		movd	mm1, [ebx + 8]
 		punpckldq	mm1, mm3
+		// Each row times (x, y, z, 1); then the sums.
 		movq	mm2, mm0
 		PFMUL_EAX0( 0 )
 		movq	mm3, mm1
@@ -213,11 +271,25 @@ __declspec( naked ) void fn_0062b1f7( const float *matrix, const float *v, float
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies the vector v of three floats by the 3x4 matrix; the fourth element is zero.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b279): 97 bytes in the original, padded to 112 here.
-__declspec( naked ) void fn_0062b279( const float *matrix, const float *v, float *result )
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Transforms a direction by the 3x3 part of a matrix of floats whose rows are four
+//   floats apart: result = matrix * v. The fourth column takes no part. A matrix is stored
+//   row after row.
+// In: matrix, the address of the matrix, v and result, the addresses of three floats each, on
+//   the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: for each of the three rows m: result = m[0] * v.x + m[1] * v.y + m[2] * v.z.
+//   Read v whole before writing. Nothing in this game reaches it, so a port can also leave it
+//   out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b279
+void fn_0062b279( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -231,6 +303,7 @@ __declspec( naked ) void fn_0062b279( const float *matrix, const float *v, float
 		mov		edi, result
 		movq	mm0, [ebx]
 		movd	mm1, [ebx + 8]
+		// Each row times (x, y, z, 0); then the sums.
 		movq	mm2, mm0
 		PFMUL_EAX0( 0 )
 		movq	mm3, mm1
@@ -258,15 +331,27 @@ __declspec( naked ) void fn_0062b279( const float *matrix, const float *v, float
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies the vector v of three floats by the matrix whose rows are four floats apart.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
-// MATCH-ONLY: the specifier stands above the annotation so that the manifest reads the definition.
-__declspec( naked )
-// HYPOTHESIS: differs only after the ret, where the original has 0xCC filler up to the next
-// function and the rebuilt copy does not; the 104 bytes of instructions are the original's.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Transforms a direction by the 3x3 part of a matrix of floats with rows and columns
+//   exchanged, which for a pure rotation is the reverse of it: result = v * matrix. A matrix
+//   is stored row after row.
+// In: matrix, the address of a matrix whose rows are four floats apart, v and result, the
+//   addresses of three floats each, on the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: for each of the three columns c: result = v.x * m(0, c) + v.y * m(1, c) + v.z
+//   * m(2, c). Read v whole before writing.
+// Evidence: the SDK's own symbol, _M3DK6_Mat4InvTransform3x3Vec3: the SDK's constructor of
+//   its table of 3D functions, the same bytes as 0x0069ae90, stores that name where the
+//   executable stores this address (0x0069af61).
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+// Short of exact only after the ret: the harness counts the original's filler up to the next
+// function, which the rebuilt copy does not have. The 104 bytes of instructions are the original's.
+extern "C" __declspec( naked )
 // FUNCTION: STARFLEETOP 0x0062b2da
-void fn_0062b2da( const float *matrix, const float *v, float *result )
+void M3DK6_Mat4InvTransform3x3Vec3( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -283,12 +368,14 @@ void fn_0062b2da( const float *matrix, const float *v, float *result )
 		movq	mm2, mm0
 		movq	mm3, mm0
 		movq	mm4, mm1
+		// The first two columns: x * row 0 + y * row 1 + z * row 2.
 		punpckldq	mm2, mm0
 		PFMUL_EAX0( 2 )
 		punpckhdq	mm3, mm0
 		PFMUL_EAX( 3, 16 )
 		punpckldq	mm4, mm4
 		PFMUL_EAX( 4, 32 )
+		// The third column.
 		movd	mm6, [eax + 8]
 		movd	mm7, [eax + 40]
 		PFADD( 2, 3 )
@@ -310,8 +397,15 @@ void fn_0062b2da( const float *matrix, const float *v, float *result )
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written assembly, so it is inline assembly here. It
-// compares two characters a turn and leaves 1 for equal strings.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Compares two strings, two characters a turn.
+// In: string1 and string2, two strings ended by a zero byte, on the stack (the normal C
+//   convention).
+// Out: eax is 1 if they are the same, 0 if not.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strcmp(string1, string2) == 0. Only CPU_Identify calls it.
+// Evidence: the SDK's own symbol, _CPU_CmpStrings.
 // FUNCTION: STARFLEETOP 0x0062b350
 extern "C" int CPU_CmpStrings(const char* string1, const char* string2)
 {
@@ -346,19 +440,32 @@ extern "C" int CPU_CmpStrings(const char* string1, const char* string2)
 
 #include <stdlib.h>
 
-// MATCH-ONLY: CPU_Identify uses inline assembly for the original flags and CPUID probes.
-// HYPOTHESIS: the temporary vendor buffer comes from calloc at 0x0072ef40.
+// The original asks calloc at 0x0072ef40 for the buffer when the caller gives none.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Asks the processor what it is: its maker, family, model and stepping, and which extra
+//   instructions it has. The game asks twice, at 0x0040cdd8 and 0x0069af42, and uses only the
+//   answer about 3DNow!, to choose between two versions of a few 3D functions.
+// In: vendor, room for 13 characters, or 0; family, cpuModel and stepping, the addresses of
+//   three numbers, each of which may be 0; name, not used: on the stack (the normal C
+//   convention).
+// Out: eax is a sum of flags: 1 the processor can identify itself (the CPUID instruction), 2
+//   it is by Intel, 4 by AMD, 0x100 it has MMX, 0x200 3DNow!, 0x400 SSE. vendor gets the name
+//   of the maker; the three numbers are written only for Intel and AMD.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: a function that asks no questions: write zeros to the numbers that have an
+//   address and an empty string to vendor, and return 0, "nothing special". The game then
+//   never calls any of the 3DNow! functions in unsorted/fn_0062A000.cpp and
+//   unsorted/fn_0062B000.cpp.
+// Evidence: the SDK's own symbol, _CPU_Identify.
 // FUNCTION: STARFLEETOP 0x0062b390
 extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepping, char* name)
 {
-    // MATCH-ONLY: CPU_Identify reloads the flags and vendor state from its frame.
-    // VC6 otherwise retains the buffer in esi and tests the vendor mask in eax.
-    volatile int features = 0;
+    int features = 0;
     unsigned int maxLeaf;
-    char* volatile idString;
-    volatile int vendorKind;
-
+    char* idString;
     // The original saves the flags in ebx but compares against ecx.
+    // Change bit 21 of the flags and see whether it stays changed: only then is there CPUID.
     __asm
     {
         pushfd
@@ -377,10 +484,16 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
     if (!features)
         return features;
 
-    idString = vendor ? vendor : (char*)calloc(13, 1);
-    if (!idString)
-        return features;
+    if (vendor)
+        idString = vendor;
+    else
+    {
+        idString = (char*)calloc(13, 1);
+        if (!idString)
+            return features;
+    }
 
+    // CPUID, question 0: the highest question it answers, and 12 letters naming the maker.
     __asm
     {
         mov edi, idString
@@ -400,11 +513,13 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
     if (!vendor)
         free(idString);
 
-    vendorKind = features & 6;
-    if (vendorKind == 2)
+    switch (features & 6)
     {
+    case 2:
         __asm
         {
+            // CPUID, question 1: stepping, model and family, four bits each, from the lowest bit up;
+            // and the extra instructions, a bit each.
             mov eax, 1
             cpuid
             mov edi, family
@@ -430,20 +545,23 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
             and ebx, 15
             mov [edi], ebx
         intelMMX:
+            // Bit 23: MMX.
             test edx, 00800000h
             je intelExtended
             or features, 100h
         intelExtended:
+            // Bit 25: SSE.
             test edx, 02000000h
             je intelDone
             or features, 400h
         intelDone:
         }
-    }
-    else if (vendorKind == 4)
-    {
+        break;
+    case 4:
         __asm
         {
+            // CPUID, question 1: stepping, model and family, four bits each, from the lowest bit up;
+            // and the extra instructions, a bit each.
             mov eax, 1
             cpuid
             mov edi, family
@@ -469,10 +587,12 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
             and ebx, 15
             mov [edi], ebx
         amdMMX:
+            // Bit 23: MMX.
             test edx, 00800000h
             je amdExtended
             or features, 100h
         amdExtended:
+            // CPUID, AMD's own questions: is there a second one? Its bit 31: 3DNow!.
             mov eax, 80000000h
             cpuid
             mov maxLeaf, eax

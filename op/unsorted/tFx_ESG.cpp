@@ -54,7 +54,6 @@ void tFx_ESG::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
 #include <math.h>
 #include "unsorted/tApp3dBase.h"
 
-extern "C" double fn_00737fa4(double);    // HYPOTHESIS: cos
 extern int g_0092f604;
 extern tMatrix gMatrix_00933ab0;
 extern float g_00933aa0;
@@ -103,46 +102,46 @@ void tFx_ESG::vfunction2(void *a)
 	view->mBeginPrimitive((ePrimitiveType)7);
 	for (int i = 0; i < 8; ++i)
 	{
+		float c0 = cos(SectorAngle(i));
 		float s0 = sin(SectorAngle(i));
-		float c0 = fn_00737fa4(SectorAngle(i));
+		float c1 = cos(SectorAngle(i + 1));
 		float s1 = sin(SectorAngle(i + 1));
-		float c1 = fn_00737fa4(SectorAngle(i + 1));
 
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(s0 * radius, c0 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(s1 * radius, c1 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord((radius - g_007aa120) * s1, (radius - g_007aa120) * c1, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord((radius - g_007aa120) * s0, (radius - g_007aa120) * c0, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c0, g_00933b00[frame][1] + g_00933aa4 * s0);
+		view->mVtxCoord(c0 * radius, s0 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c1, g_00933b00[frame][1] + g_00933aa4 * s1);
+		view->mVtxCoord(c1 * radius, s1 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c1, g_00933b00[frame][1] + g_00933aa0 * s1);
+		view->mVtxCoord((radius - g_007aa120) * c1, (radius - g_007aa120) * s1, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c0, g_00933b00[frame][1] + g_00933aa0 * s0);
+		view->mVtxCoord((radius - g_007aa120) * c0, (radius - g_007aa120) * s0, 0.0f);
 
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(-s0 * radius, c0 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(-s1 * radius, c1 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord(-s1 * (radius - g_007aa120), (radius - g_007aa120) * c1, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord(-s0 * (radius - g_007aa120), (radius - g_007aa120) * c0, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c0, g_00933b00[frame][1] + g_00933aa4 * s0);
+		view->mVtxCoord(-c0 * radius, s0 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c1, g_00933b00[frame][1] + g_00933aa4 * s1);
+		view->mVtxCoord(-c1 * radius, s1 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c1, g_00933b00[frame][1] + g_00933aa0 * s1);
+		view->mVtxCoord(-c1 * (radius - g_007aa120), (radius - g_007aa120) * s1, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c0, g_00933b00[frame][1] + g_00933aa0 * s0);
+		view->mVtxCoord(-c0 * (radius - g_007aa120), (radius - g_007aa120) * s0, 0.0f);
 
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(-s0 * radius, -c0 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(-s1 * radius, -c1 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord(-s1 * (radius - g_007aa120), -c1 * (radius - g_007aa120), 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord(-s0 * (radius - g_007aa120), -c0 * (radius - g_007aa120), 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c0, g_00933b00[frame][1] + g_00933aa4 * s0);
+		view->mVtxCoord(-c0 * radius, -s0 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c1, g_00933b00[frame][1] + g_00933aa4 * s1);
+		view->mVtxCoord(-c1 * radius, -s1 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c1, g_00933b00[frame][1] + g_00933aa0 * s1);
+		view->mVtxCoord(-c1 * (radius - g_007aa120), -s1 * (radius - g_007aa120), 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c0, g_00933b00[frame][1] + g_00933aa0 * s0);
+		view->mVtxCoord(-c0 * (radius - g_007aa120), -s0 * (radius - g_007aa120), 0.0f);
 
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s0, g_00933b00[frame][1] + g_00933aa4 * c0);
-		view->mVtxCoord(s0 * radius, -c0 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * s1, g_00933b00[frame][1] + g_00933aa4 * c1);
-		view->mVtxCoord(s1 * radius, -c1 * radius, 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s1, g_00933b00[frame][1] + g_00933aa0 * c1);
-		view->mVtxCoord((radius - g_007aa120) * s1, -c1 * (radius - g_007aa120), 0.0f);
-		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * s0, g_00933b00[frame][1] + g_00933aa0 * c0);
-		view->mVtxCoord((radius - g_007aa120) * s0, -c0 * (radius - g_007aa120), 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c0, g_00933b00[frame][1] + g_00933aa4 * s0);
+		view->mVtxCoord(c0 * radius, -s0 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa4 * c1, g_00933b00[frame][1] + g_00933aa4 * s1);
+		view->mVtxCoord(c1 * radius, -s1 * radius, 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c1, g_00933b00[frame][1] + g_00933aa0 * s1);
+		view->mVtxCoord((radius - g_007aa120) * c1, -s1 * (radius - g_007aa120), 0.0f);
+		view->mVtxTexCoord(g_00933b00[frame][0] - g_00933aa0 * c0, g_00933b00[frame][1] + g_00933aa0 * s0);
+		view->mVtxCoord((radius - g_007aa120) * c0, -s0 * (radius - g_007aa120), 0.0f);
 	}
 	view->mEndPrimitive();
 	view->mEnableGlobalBlend(blend);

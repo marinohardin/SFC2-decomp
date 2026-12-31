@@ -29,7 +29,7 @@ int fn_00675ec0( const tString& name );
 #include "unsorted/c_0092e4a0_Object.h"
 
 void fn_0046abd1( int *param_1, int *param_2 );
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
@@ -515,7 +515,7 @@ void tUIStage::fn_004d4aac( const char* name, char* buffer )
 		break;
 	}
 	text += name;
-	fn_007364c0( buffer, text.mCharStr( 0 ) );
+	strcpy( buffer, text.mCharStr( 0 ) );
 }
 
 // Writes the name with the other prefix of the player's race before it.
@@ -577,7 +577,7 @@ void tUIStage::fn_004d4bbe( long arg1, char* buffer )
 		break;
 	}
 	text += (const char*)arg1;
-	fn_007364c0( buffer, text.mCharStr( 0 ) );
+	strcpy( buffer, text.mCharStr( 0 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x004d4cd0

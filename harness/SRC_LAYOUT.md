@@ -141,6 +141,9 @@ same line with `/O1` for `/O2` (`toolchain/calibration/game_flags.md`). The netw
 `network-release` is the `sdk-release` line with that compiler (`toolchain/calibration/network_library.md`).
 The compiler's own runtime library, `0x00735c90` to `0x00757000` and `0x0075a650` to `0x0075b000`,
 was built for size too and has the `game-release` profile (`toolchain/calibration/runtime_library.md`).
+The 3DNow! vector routines and the processor check, `0x0062aa30` to `0x0062b550`, were built
+without optimization: `plain-release` is the `sdk-release` line with `/Od /Gy` for `/O2`
+(`toolchain/calibration/vector_routines.md`).
 `tools/units.py` gives
 each unit its profile from its address range. A unit that cannot match under its profile is
 evidence of different flags, recorded per unit, never changed by an agent. Include directories

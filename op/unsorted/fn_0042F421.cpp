@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 
-void fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 void fn_0073a510(char *aString);
 extern char g_008f5910[];
 extern t3DVisual_Model *g_008f5974;
@@ -87,12 +87,12 @@ t3DVisual_Model *fn_0042f51a(int param_1)
 	}
 
 	char format[260];
-	fn_007364c0(format, (const char *)param_1);
+	strcpy(format, (const char *)param_1);
 	char *slash = strrchr(format, '/');
 	if (slash != 0)
-		fn_007364c0(slash, "/%s.%s");
+		strcpy(slash, "/%s.%s");
 	else
-		fn_007364c0(format, "%s.%s");
+		strcpy(format, "%s.%s");
 
 	model = new t3DVisual_Model;
 	if (model == 0)
@@ -182,7 +182,7 @@ long fn_0042f756(const char *name, const char *format)
 // FUNCTION: STARFLEETOP 0x0042f806
 bool fn_0042f806(const char *name)
 {
-	fn_007364c0(g_008f5910, name);
+	strcpy(g_008f5910, name);
 	fn_0073a510(g_008f5910);
 	if (strstr(g_008f5910, "hardpoint") || strstr(g_008f5910, "pivot") || strstr(g_008f5910, "sfclod"))
 		return true;

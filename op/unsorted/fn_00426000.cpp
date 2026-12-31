@@ -250,7 +250,7 @@ void fn_00426141_Class::fn_0042630b()
 }
 
 extern "C" double sin(double);
-extern "C" double fn_00737fa4(double);
+extern "C" double cos(double);
 
 // FUNCTION: STARFLEETOP 0x0042636b
 fn_00426141_Cell* fn_00426141_Class::fn_0042636b(fn_00426141_Cell* out, int i, int j)
@@ -260,19 +260,19 @@ fn_00426141_Cell* fn_00426141_Class::fn_0042636b(fn_00426141_Cell* out, int i, i
 	a = a + a;
 	float g = (float)i * 0.0625f;
 	float b = g * 3.14159265358979323846;
+	float ca = (float)cos(a);
 	float sa = (float)sin(a);
-	float ca = (float)fn_00737fa4(a);
+	float cb = (float)cos(b);
 	float sb = (float)sin(b);
-	float cb = (float)fn_00737fa4(b);
 	fn_00426141_Cell c;
-	c.m00[0] = sb * ma0;
-	c.m00[1] = cb * ma0 * ca;
-	c.m00[2] = cb * ma0 * sa;
+	c.m00[0] = cb * ma0;
+	c.m00[1] = sb * ma0 * sa;
+	c.m00[2] = sb * ma0 * ca;
 	c.m00[6] = f;
 	c.m00[7] = g;
-	c.m00[3] = sb;
-	c.m00[4] = cb * ca;
-	c.m00[5] = cb * sa;
+	c.m00[3] = cb;
+	c.m00[4] = sb * sa;
+	c.m00[5] = sb * ca;
 	out->fn_0042642c(c);
 	return out;
 }

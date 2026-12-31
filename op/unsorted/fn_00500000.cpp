@@ -185,15 +185,15 @@ void fn_005008f4_element::fn_00500976( tObject_00413ac3_arg *renderer, tPoint3 p
 	renderer->vfunction68();
 }
 
-extern "C" double fn_007381c4( double );
-extern "C" double fn_00737fa4( double );
+extern "C" double cos( double );
+extern "C" double sin( double );
 
 // HYPOTHESIS: builds the rotation matrix of an angle (radians) about an axis, in tMatrix's layout.
 // FUNCTION: STARFLEETOP 0x00500b46
 void fn_00500b46( tMatrix *m, tPoint3 axis, float angle )
 {
-	float c = (float)fn_007381c4( angle );
-	float s = (float)fn_00737fa4( angle );
+	float c = (float)cos( angle );
+	float s = (float)sin( angle );
 	axis.mNormalize();
 	float t = 1.0f - c;
 	float *f = (float *)m;

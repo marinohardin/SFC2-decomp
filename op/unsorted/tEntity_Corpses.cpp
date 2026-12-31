@@ -47,7 +47,7 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: returns the effect object the entity keeps; 0x004edc1e takes no argument.
 tFx_Corpses *fn_004edc1e();
 
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 void fn_0040ed22(tSFCStream &s, unsigned char flags);
 void fn_0040ecfd(char *text, tSFCStream &s, unsigned char flags);
 void fn_0040e689(tSFCStream &s);
@@ -60,7 +60,7 @@ tEntity_Corpses::tEntity_Corpses()
 {
 	fProperties |= 3;
 	fClassification |= 1;
-	fn_007364c0((char *)&field_0x11c, "KDEAD");
+	strcpy((char *)&field_0x11c, "KDEAD");
 	tPoint3 pos(0.0f, 0.0f, 0.0f);
 	fn_0041089e(&pos);
 }

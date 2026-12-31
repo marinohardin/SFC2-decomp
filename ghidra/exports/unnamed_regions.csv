@@ -64,7 +64,6 @@ start,end,functions,bytes,named_before,named_after
 00598e8d,0059a28b,33,5119,00598e77 tMissionMatcherCtlrS::vfunction2,"0059a28c tMemberCallback<tCharacterCtlrS,nSwitch::tAddress::tStatusChangeInfo>::vfunction2"
 00482bc2,0048400a,41,5096,00482b17 tSkirmConnector::~tSkirmConnector,0048402c tSndMgr_None::tSndMgr_None_Constructor_or_Destructor
 005f58f4,005f6cc6,27,5010,005f5848 tMetaClientSupplyDockPanel::vfunction16,005f6cde tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator
-007388f0,00739d0d,45,4975,00738870 _strstr,00739d10 __alldiv
 00529e49,0052b1ec,44,4962,00529c13 tTeamSpec::~tTeamSpec,0052b327 tNetMsg_kTeamReady::~tNetMsg_kTeamReady
 004764bd,004777e8,25,4898,00476453 tState_Namespace_NetSetup::tState_NetSetup::vfunction15,004777f3 tState_Namespace_NetSetup::tState_NetSetup::~tState_NetSetup
 004cd1db,004ce5c2,14,4888,004cd115 tShipUI::~tShipUI,004ce5c3 t2DMapControl::~t2DMapControl
@@ -179,6 +178,7 @@ start,end,functions,bytes,named_before,named_after
 004342eb,00434cfe,21,2514,004342ad tNetControl::vfunction7,00434cff tNetMsg::vfunction2
 0074e626,0074efef,18,2506,0074e604 std::bad_alloc::bad_alloc,"0074eff0 std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>::vfunction10"
 005e63bd,005e6d7b,11,2495,005e58f6 tMetaClientMapPanel::vfunction20,005e6d7c tMetaMapNormalHex::tMetaMapNormalHex
+007388f0,007392a3,18,2481,00738870 _strstr,007392a4 _asin
 0073bfbc,0073c958,21,2457,0073bf70 __CallSettingFrame@12,0073c959 __freebuf
 004d3148,004d3b73,58,2427,004d3116 tConnectManager::~tConnectManager,004d3b74 tUIStage::tUIStage
 005eadcd,005eb76c,23,2421,005ead53 tMovementArrow::~tMovementArrow,005eb77a tMetaClientMapPanelCreator::tMetaClientMapPanelCreator
@@ -312,7 +312,6 @@ start,end,functions,bytes,named_before,named_after
 005e100b,005e15e4,4,1498,005e0fc6 nAsyncClientMapProcedures::tRequestLogonInformation::~tRequestLogonInformation,"005e1606 tMemberCallback<nAsyncClientMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tTurnBreak,nDataStore::tBuffer_const*>"
 005d426f,005d4888,13,1492,005d41e4 tServerManager::~tServerManager,005d4889 tServerSettings::tServerSettings
 0040b6e7,0040bcd3,5,1488,0040b6bc tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex,0040bcd4 tSfcMouseMgr_Ex::tSfcMouseMgr_Ex
-007400ed,007406e1,18,1477,00740005 __frnd,00740700 __cintrindisp2
 0042748f,00427a52,21,1476,00427473 tPoliticalTensionMatrix::tPoliticalTensionVector::scalar_deleting_destructor,00427a53 tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension::tPoliticalTension
 005c764f,005c7c07,12,1465,"005c75dc tMemberCallback<tMetaClientChatCtlrC,unsigned_long>::scalar_deleting_destructor",005c7c29 tClockWatchdog::tClockWatchdog
 0045849e,00458b09,25,1457,00457fb4 tNetMsg_kAdjustSpeed::~tNetMsg_kAdjustSpeed,00458b0c tNetMsg_Header::~tNetMsg_Header
@@ -339,13 +338,13 @@ start,end,functions,bytes,named_before,named_after
 0057df90,0057e516,11,1383,0057df68 nAsyncMissionProcedures::tMatchCharacter::vfunction5,"0057e517 tMemberCallback<nAsyncMissionProcedures::tMatchCharacter,nSwitch::tAddress::tStatusChangeInfo>::vfunction2"
 0043051b,00430b90,21,1376,00430505 t3DVisual_Model::vfunction27,00430b91 tSFCCallback::tSFCCallback
 00698f60,00699557,18,1373,00698f40 tBucket::scalar_deleting_destructor,00699560 nDatabase::tDatabaseObject::vfunction20
-007368b5,00736e28,17,1370,007368a0 switchD_00736767::caseD_0,00736e30 _memset
 006dd8c0,006dde1d,5,1368,"006dd880 std::list<tThread*,std::allocator<tThread*>_>::erase","006dde20 std::_Tree<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const_,std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>_>,std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::_Kfn,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::iterator::_Dec"
 004ebce8,004ec24e,5,1363,004ebc7e tWeaponMgr::tWeaponCreator::~tWeaponCreator,004ec26a tSphere::~tSphere
 00437804,00437d55,5,1362,004376c5 tBridgeGroupSystem::vfunction39,00437d56 tNetMsg_kCaptureShip::~tNetMsg_kCaptureShip
 004b1654,004b1ba8,3,1360,004b14db tMyHud3D::vfunction4,004b1ba9 tMyHud3D::vfunction3
 0068d7a0,0068dd0e,7,1352,0068d680 tDrawHTML::~tDrawHTML,0068dd10 tParagraphBreak::vfunction5
 0042fef9,00430475,5,1351,0042febe t3DVisual_Model::vfunction25,00430476 t3DVisual_Model::vfunction28
+007368e5,00736e28,16,1348,007365b0 _memcpy,00736e30 _memset
 005a8f5b,005a949b,3,1345,005a8f20 nAsyncMapProcedures::tAssignCombatDamagePrestige::~tAssignCombatDamagePrestige,"005a94bd tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tBaseTransitionVictoryPointAdjustment,nDataStore::tBuffer_const*>"
 0054ad3e,0054b278,8,1339,0054acea nStoredProcedureArguments::tAllMetaMapHexesRequest::tAllMetaMapHexesRequest,0054b29a nStoredProcedureArguments::tAllMetaMapHexesStore::tAllMetaMapHexesStore
 004e3598,004e3acc,2,1333,004e3572 tPhaserBank::vfunction65,004e3acd tPhaserBank::vfunction133
@@ -399,7 +398,6 @@ start,end,functions,bytes,named_before,named_after
 00557c15,005580d7,7,1186,00557be0 nStoredProcedureArguments::tCreateShipsRequest::vfunction3,005585ce nDatabase::tID::FUN_005585ce
 005d9281,005d976a,13,1186,005d91bc WONAPI::CloseOp::vfunction5,005da6d2 tPresence::scalar_deleting_destructor
 006de330,006de810,5,1182,006de310 tSmartPtr<tLanguageTag>::`scalar_deleting_destructor',006de820 WONAPI::ServerOp::ServerOp
-0073623a,007366d4,13,1174,00736231 __NLG_Notify1,00736708 switchD_007365e5::caseD_0
 0068a340,0068a83b,8,1169,0068a330 tSlider::vfunction2_for_tVisNotifiee,0068a840 tStaticText::tStaticText
 00688240,00688728,12,1168,006881c0 tSlider::vfunction1_for_tVisNotifiee,00688730 tScrollBox::vfunction37
 0055c1a4,0055c62e,6,1163,0055c152 nDatabase::tID::FUN_0055c152,0055c650 nStoredProcedureArguments::tUpdateShipsRequest::tUpdateShipsResponse::tUpdateShipsResponse
@@ -429,6 +427,7 @@ start,end,functions,bytes,named_before,named_after
 00680270,0068070a,12,1097,00680210 tInterpreter::tInterpreter,00680710 tNotifiee::~tNotifiee
 00480677,00480abe,2,1096,004801a5 tState_Skirmish::vfunction21,00480abf nDataStore::tStreamable::~tStreamable
 006b9290,006b9b0f,2,1092,006b9270 tOSDisplayMgr::scalar_deleting_destructor,006b9b10 CryptoPP::CRC32::DigestSize
+00740227,0074066b,6,1084,0074017e __ffexpm1,0074066c __fFATN2
 005dcb96,005dd234,34,1071,005dcb27 nAsyncClientNewsProcedures::tInitialize::vfunction5,005dd252 tMetaClientNewsCtlrC::~tMetaClientNewsCtlrC
 00568b2e,00568f61,2,1070,00568b23 nAsyncDatabaseProcedure::tRepairShips::~tRepairShips,"00568f83 tMemberCallback<nAsyncDatabaseProcedure::tStoreShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncDatabaseProcedure::tStoreShips,nDataStore::tBuffer_const*>"
 00694910,00694d58,5,1067,006948c0 tFader::vfunction30,00694d60 tFader::vfunction8
@@ -447,7 +446,6 @@ start,end,functions,bytes,named_before,named_after
 004de9a3,004ded9d,1,1019,004de946 tFusionCannon::vfunction143,004ded9e tFusionCannon::vfunction74
 004509ac,00450d9f,10,1012,0045097a tShuttleBaySystem::vfunction139,00450dc1 tDamageState::tDamageState
 005f4a21,005f4e13,1,1011,005f4959 nAsyncClientSupplyDockProcedures::tUpdateStoresResponse::~tUpdateStoresResponse,005f4e14 tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel
-00738070,0073846f,12,1010,00738040 __ftol,00738470 _strrchr
 005b2e77,005b3264,1,1006,005b2e6c nAsyncMapProcedures::tRequestMapData::~tRequestMapData,"005b3286 tMemberCallback<nAsyncMapProcedures::tRequestMapSize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tRequestMapSize,nDataStore::tBuffer_const*>"
 00717d90,00718190,3,1006,"00717bf0 tMemberCallback<nSwitch::tAddress,long>::~tMemberCallback<nSwitch::tAddress,long>",007181a0 nSwitch::tAddress::vfunction3
 004eaca8,004eb094,2,1005,004eac4d tPPD::vfunction143,004eb095 tNetMsg_kCreatePPDFire::~tNetMsg_kCreatePPDFire
@@ -484,6 +482,7 @@ start,end,functions,bytes,named_before,named_after
 00672130,006724e4,3,932,"00671ee0 std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Insert","006724f0 std::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>::pair<std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator,bool>"
 00410dc1,00411165,3,928,00410d7e tEntity_Astral_Sun::vfunction67,00411166 tEntity_Astral_Sun::vfunction4
 004cc7fa,004ccb96,7,925,004cc7d1 tSFCPushBtn::vfunction8,004ccb97 tHKButton::vfunction43
+0073996d,00739d0d,8,925,00739769 _pow,00739d10 __alldiv
 00541f81,00542319,1,921,00541e73 tServCharacter::tServCharacter,0054231a tServCharacter::vfunction2_for_tStreamable
 005ae07c,005ae412,2,919,005ae02f nAsyncMapProcedures::tMoveAccepted::~tMoveAccepted,"005ae434 tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tMoveAIs,nDataStore::tBuffer_const*>"
 0067e430,0067e7cf,2,919,0067e3f0 tSeqScene::vfunction37,0067e7d0 tRadioGroup::vfunction31_for_tVisGroup
@@ -513,6 +512,7 @@ start,end,functions,bytes,named_before,named_after
 00429bb2,00429f0c,2,859,00429a26 tClientCharacter::tClientCharacter,00429f0d tClientCharacter::vfunction2
 004c3a2c,004c3d85,1,858,004c38cc tFleetEntry::vfunction51_for_tVisGroup,004c3da7 tFleetEntry::vfunction2_for_tVisNotifiee
 006d1ad0,006d1e28,2,857,006d1ab0 WONAPI::SocketThreadSimple::vfunction1,006d1e30 WONAPI::BigInteger::vfunction1
+0073623a,007365af,11,857,00736231 __NLG_Notify1,007365b0 _memcpy
 0068fbf0,0068ff5a,7,856,0068fb30 tHtmlParserBase::~tHtmlParserBase,0068ff60 tSession::~tSession
 006dfe50,006e01bd,4,856,006dfe40 tTagInfo::vfunction5,"006e01c0 std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::iterator::_Dec"
 005a5fb0,005a6325,8,853,005a5ed4 tNewsRelayS::vfunction5,005a6347 tNewsWatchdog::tNewsWatchdog
@@ -555,10 +555,10 @@ start,end,functions,bytes,named_before,named_after
 0042cb45,0042cead,7,762,0042cb29 tServCharacter::tShipCache::scalar_deleting_destructor,0042ceae tCampaignInfo::~tCampaignInfo
 005f802e,005f8349,2,761,005f7fd4 std::length_error::~length_error,005f834a tMetaClientChatCtlrC::scalar_deleting_destructor
 006893c0,006896c6,3,761,00689380 tNavigatorBox::vfunction8,006896d0 tTableAsset::tTableAsset
+007374b3,007377b4,9,759,00737479 __CxxThrowException@8,007377c0 _strchr
 00541a1a,00541d32,4,756,005419ed nDatabase::tID::FUN_005419ed,00541d33 tServCharacter::scalar_deleting_destructor
 0059769f,00597991,3,755,0059763d nAsyncCharacterProcedures::tLogOnCharacter::~tLogOnCharacter,"005979b3 tMemberCallback<nAsyncCharacterProcedures::tMoveToNearestBase,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tMoveToNearestBase,nDataStore::tBuffer_const*>"
 0055d344,0055d635,4,754,0055d339 nStoredProcedureArguments::tGetChatChannelsRequest::~tGetChatChannelsRequest,0055d636 tChatChannel::~tChatChannel
-007374b3,007377a4,8,754,00737479 __CxxThrowException@8,007377c0 _strchr
 00601343,0060165b,6,750,00601338 nAsyncClientMessengerProcedures::tAcceptMessage::~tAcceptMessage,00601669 tMessengerRelayC::tMessengerRelayC
 00630240,0063052b,1,748,0062ffc0 WinResetCWD,00630530 twFileSystemPart::mFileSaveDialog
 00630a00,00630ceb,1,748,00630530 twFileSystemPart::mFileSaveDialog,00630cf0 twFileSystemPart::mPathFromWinString
@@ -705,6 +705,7 @@ start,end,functions,bytes,named_before,named_after
 005734e1,0057370f,4,526,005734c5 nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::scalar_deleting_destructor,00573710 nAsyncDatabaseProcedure::tKillNews::scalar_deleting_destructor
 006d0ed0,006d10e8,2,524,006d0e80 WONAPI::RecvMsgOp::vfunction4,006d10f0 WONAPI::RecvMsgOp::vfunction5
 00576c0e,00576e18,5,523,00576ad6 nDataStore::tBuffer::~tBuffer,00576e19 tSFCFileDatabaseMgr::vfunction11
+0073825e,0073846f,3,522,007381c4 _cos,00738470 _strrchr
 0046eae8,0046ed4c,9,518,0046e178 tState_MetaLogon::vfunction3_for_tGameState,0046ed64 tState_Namespace_Multiplayer::tState_Multiplayer::vfunction13
 004f2a4a,004f2c4f,1,518,004f2a10 tFx_Explosion::vfunction12,004f2c50 tFx_Explosion::vfunction2
 0068c8e0,0068caee,3,518,0068c890 tTextLine::vfunction7,0068caf0 tTextSegment::vfunction5
@@ -733,6 +734,7 @@ start,end,functions,bytes,named_before,named_after
 004fed98,004fef7f,1,488,004fed50 tFx_NatExplosion::tFx_NatExplosion,004fef80 tFx_NatExplosion::vfunction2
 00672b60,00672f2d,2,488,00672b40 tTigerQ3Glue::~tTigerQ3Glue,00672f30 tGLPixFmt::tGLPixFmt_Constructor_or_Destructor
 005df816,005dfa23,4,483,005df80b nAsyncClientMapProcedures::tGetEmpireInfo::~tGetEmpireInfo,"005dfa31 tMemberCallback<nAsyncClientMapProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientMapProcedures::tInitialize,nDataStore::tBuffer_const*>"
+00739412,007395f3,4,482,00739374 _tan,007395f4 _atan
 0051e275,0051e453,7,479,0051e1f7 tAICaptain::vfunction7,0051e454 tAICaptain::vfunction3
 005676f4,005678d2,2,479,005676e9 nAsyncDatabaseProcedure::tGetPreparedMission::~tGetPreparedMission,005678f4 nAsyncDatabaseProcedure::tKillPreparedMission::~tKillPreparedMission
 00487f9d,004881bc,6,478,00487f84 tSupplyDockShipInfo::vfunction1,004881bd tState_Namespace_TutorialSelector::tState_TutorialSelector::tState_TutorialSelector
@@ -927,7 +929,6 @@ start,end,functions,bytes,named_before,named_after
 0060eaca,0060ec09,2,320,0060ea62 kNetMsg_CreatePhysicalEntity::FUN_0060ea62,0060ec0a kNetMsg_CreatePhysicalEntity::FUN_0060ec0a
 0050e6b2,0050e7f0,1,319,0050e6a6 ParseSFCSoundTable::vfunction1,0050e7f1 ParseSFCSoundTable::vfunction2
 005ce3bc,005ce4fa,3,319,005ce306 tNotifyRelayS::vfunction5,005ce51c tNotifyWatchdog::tNotifyWatchdog
-00736e90,00736fb4,2,317,00736e30 _memset,00736fe8 switchD_00736ec5::caseD_0
 005e4541,005e467c,5,316,005e4531 tMetaMapControl::vfunction43_for_tButton,005e469e tMetaMapControl::vfunction2_for_tVisNotifiee
 005c5c6f,005c5da9,1,315,005c5c64 nAsyncTimeProcedures::tRegisterForTurnBreak::~tRegisterForTurnBreak,"005c5dcb tMemberCallback<nAsyncTimeProcedures::tRSVP,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tRSVP,nDataStore::tBuffer_const*>"
 00688dd0,00688f21,3,315,00688cf0 tScrollBox::vfunction2,00688f30 tNavigatorBox::vfunction1
@@ -938,7 +939,6 @@ start,end,functions,bytes,named_before,named_after
 004aa0ed,004aa224,2,312,004aa0d1 tShuttleConversionBase::vfunction5,004aa225 tShuttleConversionBase::vfunction6
 004bb44b,004bb582,4,312,004bb3b3 tNetMsg_kSetTurningAndFiringSpeed::~tNetMsg_kSetTurningAndFiringSpeed,004bb583 tNetMsg_kHoldPosition::tNetMsg_kHoldPosition_Constructor_or_Destructor
 00640580,006406db,2,312,006402e0 tCoopThreadPart::mDelThread,00640700 DumpEventLog
-007407c3,007408fa,2,312,0074077b __ctrandisp2,007408fb __ctrandisp1
 0048719b,004872d1,2,311,00487091 tSupplyDockFighters::vfunction7,004872d2 tSupplyDockMisc::tSupplyDockMisc
 005abc68,005abd9e,1,311,005abc5d nAsyncMapProcedures::tGetHex::~tGetHex,"005abdc0 tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetHexForUpdate,nDataStore::tBuffer_const*>"
 0052b1f2,0052b326,3,309,00529c13 tTeamSpec::~tTeamSpec,0052b327 tNetMsg_kTeamReady::~tNetMsg_kTeamReady
@@ -1027,8 +1027,6 @@ start,end,functions,bytes,named_before,named_after
 005cb723,005cb821,1,255,005cb6d2 nAsyncNotifyProcedures::tRegisterForNotify::~tRegisterForNotify,"005cb843 tMemberCallback<nAsyncNotifyProcedures::tSparkNotifyEvent,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncNotifyProcedures::tSparkNotifyEvent,nDataStore::tBuffer_const*>"
 00693e90,00693f9b,2,255,00693a00 tStageBase::vfunction44,00693fa0 tObjBase::~tObjBase
 0045e574,0045e639,3,254,0045e558 tState_Namespace_CampaignSelector::tState_CampaignSelector::scalar_deleting_destructor,0045e681 tState_Namespace_CampaignSelector::tState_CampaignSelector::~tState_CampaignSelector
-0073672d,0073685e,4,254,00736708 switchD_007365e5::caseD_0,007368a0 switchD_00736767::caseD_0
-0073700d,0073713e,4,254,00736fe8 switchD_00736ec5::caseD_0,00737180 switchD_00737047::caseD_0
 0067e1d0,0067e2cc,1,253,0067e1a0 tSeqScene::vfunction44,0067e2d0 tSeqScene::vfunction30
 00422939,00422a34,1,252,0042291d tTestEntity::scalar_deleting_destructor,00422a36 tEntityControlShip::vfunction9
 00438cea,00438de5,1,252,00438cd0 tDamageControlGroupSystem::vfunction39,00438de6 tDamageControlSystem::vfunction39
@@ -1065,6 +1063,7 @@ start,end,functions,bytes,named_before,named_after
 0047c021,0047c115,4,233,0047bdde tState_Namespace_Setup::tState_Setup::vfunction3,0047c120 tState_Namespace_Setup::tState_Setup::~tState_Setup
 0047948c,00479573,2,232,00479486 tState_Namespace_Race::tState_Race::vfunction13,00479574 tState_Namespace_Race::tState_Race::vfunction2
 005ac17b,005ac262,1,232,005ac128 nAsyncMapProcedures::tGetNearestBase::~tGetNearestBase,005ac284 nAsyncMapProcedures::tGetPoliticalTension::tGetPoliticalTension
+0073967f,00739768,2,232,007395f4 _atan,00739769 _pow
 00430c76,00430d5a,4,229,00430c59 tNetCallback::scalar_deleting_destructor,00430d65 tSFCCallback::vfunction2
 005abad3,005abbb7,1,229,005abac8 nAsyncMapProcedures::tGetEmpireStatus::~tGetEmpireStatus,"005abbd9 tMemberCallback<nAsyncMapProcedures::tGetHex,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetHex,nDataStore::tBuffer_const*>"
 00606f0a,00606fed,3,228,00606efd tBaseWeapon::vfunction145,0060700f tSecurityRelayCreator::tSecurityRelayCreator
@@ -1110,7 +1109,6 @@ start,end,functions,bytes,named_before,named_after
 00558621,005586ec,3,204,005585ce nDatabase::tID::FUN_005585ce,005586ed nDatabase::tID::tID
 005fba36,005fbb01,4,204,"005fba2f tCallback<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const&>::~tCallback<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const&>",005fbb02 tCallback<tChatChannel_const&>::scalar_deleting_destructor
 006e4af0,006e4bbb,1,204,006e4950 WONAPI::ServerRequestOp::~ServerRequestOp,006e4bc0 WONAPI::DetectFirewallOp::vfunction2
-0073a170,0073e11a,3,204,0073a0b0 __allrem,0073e11b __math_exit
 005309cd,00530a97,2,203,0053080e tNetMsg::~tNetMsg,00530a98 tNetMsg_kScriptPrimitive::FUN_00530a98
 005cfe9d,005cff97,2,202,005cfe81 nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::scalar_deleting_destructor,005cff98 tSecurityCtlrS::scalar_deleting_destructor
 004af706,004af7ce,1,201,004af6f4 tState_Namespace_Tactical::tCameraMgrEx::vfunction14,004af807 tState_Namespace_Tactical::tState_Tactical::vfunction19
@@ -1184,7 +1182,6 @@ start,end,functions,bytes,named_before,named_after
 00678ea0,00678f4d,1,174,00678db0 tControlAsset::~tControlAsset,00678f50 tControlAsset::vfunction3
 006dc5d0,006dc67d,1,174,"006dc5c0 std::_Tree<nDatabase::tID,std::pair<nDatabase::tID_const_,nDatabase::tStreamDatabaseStorage::tBlock>,std::map<nDatabase::tID,nDatabase::tStreamDatabaseStorage::tBlock,std::less<nDatabase::tID>,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::_Kfn,std::less<nDatabase::tID>,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::begin","006dc680 std::_Tree<tSmartPtr<tLanguageTag>,tSmartPtr<class_tLanguageTag>,std::set<tSmartPtr<tLanguageTag>,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::iterator::_Inc"
 007061d0,0070627d,1,174,"007060e0 std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>::insert","00706280 std::pair<long_const_,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>::pair<long_const_,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>"
-00737f90,0073803d,3,174,00737f86 tSfcMouseMgr::vfunction2,00738040 __ftol
 004c560c,004c56b8,2,173,004c55d9 tHelpWinMgr_SFC::vfunction7,004c56b9 tHelpWinMgr_SFC::tMyBrowser::vfunction9
 005dc753,005dc7ff,1,173,005dc748 nAsyncClientNewsProcedure::tGetNewsResponse::~tGetNewsResponse,"005dc821 tMemberCallback<nAsyncClientNewsProcedure::tNewsFlash,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientNewsProcedure::tNewsFlash,nDataStore::tBuffer_const*>"
 00601e24,00601ecf,1,172,00601e19 nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived,"00601f08 tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tInitialize,nDataStore::tBuffer_const*>"
@@ -1237,6 +1234,7 @@ start,end,functions,bytes,named_before,named_after
 00484102,00484196,2,149,004840fc tState_Namespace_Startup::tState_Startup::vfunction13,00484197 tState_Namespace_Startup::tState_Startup::vfunction2
 005e46ee,005e4782,2,149,005e46a9 tMetaMapSprite::tMetaMapSprite,005e4783 tMetaMapSprite::vfunction1
 00601983,00601a16,1,148,00601978 nAsyncClientPlayerListProcedures::tCharacterLoggedOff::~tCharacterLoggedOff,"00601a4f tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterLoggedOn,nDataStore::tBuffer_const*>"
+0073812a,007381c3,4,148,00738084 _sqrt,007381c4 _cos
 004894ad,0048953f,1,147,00489408 tState_Namespace_Upsell::tState_Upsell::vfunction3,00489540 tState_Namespace_Upsell::tState_Upsell::vfunction15
 00574398,0057442a,1,147,0057438d nAsyncDatabaseProcedure::tStoreBattleResult::~tStoreBattleResult,0057444c nAsyncDatabaseProcedure::tAsyncDatabase::tAsyncDatabase
 00415ad9,00415b6a,2,146,004158c1 tEntityShip::~tEntityShip,00415b6b tEntityShip::vfunction63
@@ -1335,7 +1333,6 @@ start,end,functions,bytes,named_before,named_after
 0069fd20,0069fd92,1,115,0069fcf0 tSWView3D::vfunction8,0069fda0 tView3DExt::vfunction47
 006db870,006db8e2,1,115,006db340 WONAPI::PeerAuthOp::vfunction2,006db8f0 tAsset::vfunction2
 0071e510,0071e582,1,115,0071e2d0 nSwitch::tInterSwitchConnection::vfunction15,0071e590 nSwitch::tInterSwitchConnection::vfunction16
-00740020,00740075,2,115,00740005 __frnd,00740700 __cintrindisp2
 005087f6,005088ec,3,114,0050878d tFx_TRBeam::vfunction2,005088f7 tNebula_Global::scalar_deleting_destructor
 005d825f,005d82d0,1,114,005d80e1 tWONInterSwitchConnection::vfunction14,005d82d1 WONAPI::SendBytesOp::scalar_deleting_destructor
 00613cc0,00613d3f,2,114,"00613c70 std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::iterator::_Inc",00613d40 std::_Construct
@@ -1472,7 +1469,6 @@ start,end,functions,bytes,named_before,named_after
 006f8a50,006f8aeb,7,80,006f89e0 std::_Construct,006f8b00 nDataStore::tStreamable::tCRCFailed::tCRCFailed
 0070eef0,0070ef8b,7,80,0070ee80 tOptex::SetSpinCount,0070efa0 tResourceGuard::tGuard::tGuard
 00726fd0,007270bb,7,80,00726fb0 nSwitch::tInvalidSwitchID::vfunction6,007270c0 nSwitch::tPacket::scalar_deleting_destructor
-00740098,007400e7,6,80,00740005 __frnd,00740700 __cintrindisp2
 004113d5,00411423,1,79,00411166 tEntity_Astral_Sun::vfunction4,00411424 tEntity_Astral_Hypermass::vfunction18
 004296c8,00429a25,1,79,004295d0 tMetaClientPlayerListPanel::tRemoveItem::~tRemoveItem,00429a26 tClientCharacter::tClientCharacter
 0053df72,0053dfc0,1,79,0053dec1 tTeamInfo::tTeamInfo,0053dfc1 tTeamInfo::scalar_deleting_destructor
@@ -1594,6 +1590,7 @@ start,end,functions,bytes,named_before,named_after
 0055f939,0055f96e,1,54,0055f911 nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::vfunction3,0055f96f nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequest
 0057eca4,0057ecd9,1,54,0057eb36 nDatabase::tID::~tID,0057ecda nDatabase::tID::~tID
 0071b740,0071b775,1,54,"0071b700 std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>::erase","0071b780 std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert"
+007406bc,007406f1,3,54,0074066c __fFATN2,00740700 __cintrindisp2
 00754a65,00754a9a,1,54,00754a2f std::numpunct<char>::vfunction6,00754a9b tIndividualShipSystem::vfunction60
 00436449,0043647d,1,53,004363d5 tClassTrackingInfo::~tClassTrackingInfo,004364b6 tBatterySystem::tBatterySystem
 00452637,0045266b,1,53,004525e8 tOfficer::tOfficer,0045266c tOfficer::vfunction2
@@ -1761,6 +1758,7 @@ start,end,functions,bytes,named_before,named_after
 00424ce4,00424d0c,2,31,00424c9d tEntityNameManager::~tEntityNameManager,00424d0d tEntityNameManager::vfunction2
 004382cb,004382e9,2,31,004382be tCloakSystem::vfunction100,004382ea tCloakSystem::vfunction103
 005e1e97,005e1eb5,1,31,005e1e8c tOscillatingAnimationIterator::~tOscillatingAnimationIterator,005e1eb6 tOscillatingAnimationIterator::vfunction2
+0074015f,0074017d,2,31,007400aa __fFLN,0074017e __ffexpm1
 0043acb4,0043acd1,1,30,0043ac79 tValueI<tString>::~tValueI<tString>,0043ace5 tCommunicationsOfficerSystem::~tCommunicationsOfficerSystem
 0043d046,0043d063,1,30,0043d007 tWeaponsOfficerSystem::vfunction39,0043d064 tWeaponsOfficerSystem::vfunction76
 005862e3,00586300,1,30,0058629d tMissionMatcherRelayS::vfunction4,00586301 tMissionMatcherRelayS::vfunction5
@@ -1885,8 +1883,7 @@ start,end,functions,bytes,named_before,named_after
 005ab63a,005ab64f,1,22,005ab62f nAsyncMapProcedures::tEconomicReport::~tEconomicReport,"005ab671 tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tEconomicStatusRequest,nDataStore::tBuffer_const*>"
 005e48be,005e48d3,1,22,005e4892 tMetaMapNormalHex::vfunction1,005e48d4 tMetaMapNormalIcon::tMetaMapNormalIcon
 0067cc50,0067cc65,1,22,0067cc10 tObjBase::vfunction33,0067cc70 tObjBase::vfunction9
-00737195,007371aa,1,22,00737180 switchD_00737047::caseD_0,007371d0 _memcmp
-0073e0f8,0073e10d,1,22,0073e0b5 __fload_withFB,0073e11b __math_exit
+0073e0f8,0073e10d,1,22,0073e0b5 __fload_withFB,0073e10e __fast_exit
 00524136,0052414f,1,21,00524112 tPriorityPowerRequest::tPriorityPowerRequest,0052416e tShipCommand::tShipCommand
 005289e7,005289fb,1,21,005289c4 tRealitiveFlightPath::~tRealitiveFlightPath,005289fc tRealitiveFlightPath::~tRealitiveFlightPath
 00553928,0055393c,1,21,005538bb nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersRequest,0055393d nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::tUpdateCharactersResponse
@@ -1896,6 +1893,10 @@ start,end,functions,bytes,named_before,named_after
 004bcd69,004bcd7c,1,20,004bcb55 tDropListData::tDropListData,004bcd7d tValueBase::~tValueBase
 0055c13e,0055c151,1,20,0055c0d0 nDatabase::tID::tID,0055c152 nDatabase::tID::FUN_0055c152
 005c5e5a,005c5e6d,1,20,005c5e4f nAsyncTimeProcedures::tRSVP::~tRSVP,"005c5e8f tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tToggleTime,nDataStore::tBuffer_const*>"
+00737f90,00737fa3,1,20,00737f86 tSfcMouseMgr::vfunction2,00737fa4 _sin
+00738070,00738083,1,20,00738040 __ftol,00738084 _sqrt
+00739360,00739373,1,20,007392a4 _asin,00739374 _tan
+0073a170,0073a183,1,20,0073a0b0 __allrem,0073a184 _log10
 004cf9b3,004cf9c5,1,19,004cf997 tSFCPlayer::scalar_deleting_destructor,004cf9cb tSFCPlayer::~tSFCPlayer
 005ed03e,005ed050,1,19,005ed022 tMetaClientMissionPanel::scalar_deleting_destructor,005ed051 tMetaClientMissionPanel::~tMetaClientMissionPanel
 00607364,00607376,1,19,00607359 tClientSettings::~tClientSettings,006073af tMetaClientCreator::tMetaClientCreator
@@ -1907,7 +1908,9 @@ start,end,functions,bytes,named_before,named_after
 0053ec2d,0053ec3e,1,18,0053ebd1 tPreparedMissions::~tPreparedMissions,0053ec3f tPreparedMissions::vfunction2_for_tStreamable
 005f4639,005f464a,1,18,005f45da nAsyncClientSupplyDockProcedures::tCharacterChanged::~tCharacterChanged,"005f464b tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientSupplyDockProcedures::tRepairShipsResponse,nDataStore::tBuffer_const*>"
 00713870,00713881,1,18,00713850 nSwitch::tSwitch::scalar_deleting_destructor,00713890 nSwitch::tSwitch::tSwitch
+00740098,007400a9,1,18,00740031 __fFEXP,007400aa __fFLN
 00689930,00689940,1,17,006897e0 tTableAsset::vfunction5,00689950 tTableAsset::vfunction6
+00740020,00740030,1,17,00740005 __frnd,00740031 __fFEXP
 00479a91,00479ae2,2,16,00479a75 tState_Namespace_Race::tState_Race::scalar_deleting_destructor,00479ae3 tState_RunCampaign::tState_RunCampaign
 004b665e,004b666d,1,16,004b6647 tState_Namespace_Tactical::tState_Tactical::vfunction10,004b666e tTexBmpZip::tTexBmpZip
 005e4882,005e4891,2,16,005e47d0 tMetaMapNormalHex::tMetaMapNormalHex,005e4892 tMetaMapNormalHex::vfunction1

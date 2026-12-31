@@ -3,8 +3,10 @@
 One file per original translation unit, at the original's path with the drive and project root
 dropped (`docs/CONVENTIONS.md` §2 and §3). `UNITS.tsv` maps every function in
 `ghidra/exports/functions.csv` to exactly one unit; `harness/units.json` gives each unit its
-compile profile. Until a unit's first function is decompiled its file is a placeholder: a comment
-block with the unit's address range and evidence, and no code.
+compile profile. `X86_ASSEMBLY.tsv` lists everything here that is x86 assembly and must be replaced
+in a port to another processor (`docs/INTERFACE.md`, "x86 assembly"). Until a unit's first function
+is decompiled its file is a placeholder: a comment block with the unit's address range and evidence,
+and no code.
 
 ## Layout
 

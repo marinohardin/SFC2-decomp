@@ -87,9 +87,6 @@ extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
 
-extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
-extern "C" double fn_007392a4(double);	// HYPOTHESIS: the C library's acos or asin
-
 float fn_004baeb1( float value );
 
 // HYPOTHESIS: a colour of the Gorn reticle, the three floats declared above as one object.
@@ -115,8 +112,8 @@ void fn_00498502()
 		g_0084ed78[2] = g_008cc620->vfunction2("assets/textures/TargetingRedicles-noise2.bmp", 1, 0, 0);
 		for (int i = 0; i < 32; i++)
 		{
-			g_00917320[i].x = sin(i * g_007a0970 * kPi * 2.0);
-			g_00917320[i].y = fn_00737fa4(i * g_007a0970 * kPi * 2.0);
+			g_00917320[i].x = cos(i * g_007a0970 * kPi * 2.0);
+			g_00917320[i].y = sin(i * g_007a0970 * kPi * 2.0);
 		}
 	}
 	g_009174d0 = 1;
@@ -146,7 +143,7 @@ void tGornBaseRedicle::fn_004985c1(tView3D *view, bool flip, int index)
 	if (g_0084ed70 <= g_00917424 * 1.125f && g_0084ed74 < 1.0f)
 	{
 		matrix.mTranslate(0.0f, -(g_00917424 * 1.125f) - g_00917424 * 0.15f, 0.0f);
-		matrix.mRotZRadians(fn_007392a4(g_0084ed70 / (g_00917424 * 1.125f)));
+		matrix.mRotZRadians(asin(g_0084ed70 / (g_00917424 * 1.125f)));
 	}
 	else
 	{

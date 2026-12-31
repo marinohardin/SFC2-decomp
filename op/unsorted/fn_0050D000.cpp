@@ -21,8 +21,8 @@ template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const i
 // Defined below.
 template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X );
 void dc_SkipEmptyRows( ParseTabData *param_1, unsigned long *param_2 );
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
-void __cdecl fn_007364d0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x0050d0fa
 char fn_0050cc11_type::fn_0050d0fa( unsigned short param_1, const char *param_2, const char *param_3, long param_4, fn_0050cc11_type *param_5, fn_0050cc11_type *param_6, fn_0050cc11_type *param_7 )
@@ -429,9 +429,9 @@ char fn_0050cb59_object::fn_0050d9b9( const char *param_1, unsigned short param_
 	char message[512];
 
 	assert( param_2 < 2 );
-	fn_007364c0( path, param_1 );
+	strcpy( path, param_1 );
 	if ( !strstr( path, "." ) )
-		fn_007364d0( path, ".wav" );
+		strcat( path, ".wav" );
 
 	const tSndZipInfoMgr::tSndZipEntry *entry = field_60.dc_FindEntry( path );
 	if ( !entry )
@@ -556,7 +556,7 @@ const char *fn_0050cb59_object::dc_GetNextMusicName( long index )
 				field_10[index].field_8 = 0;
 				field_10[index].field_c = 0;
 			}
-			fn_007364c0( field_2b8, name );
+			strcpy( field_2b8, name );
 			( (fn_0050dd55_type*)field_8 )->dc_SetCurrentName( name );
 			field_10[index].field_4 = field_8;
 			return name;
@@ -567,14 +567,14 @@ const char *fn_0050cb59_object::dc_GetNextMusicName( long index )
 			name = field_10[index].field_4->fn_0050ddad( field_2b8, 1 );
 			if ( name )
 			{
-				fn_007364c0( field_2b8, name );
+				strcpy( field_2b8, name );
 				return field_2b8;
 			}
 		}
 		name = field_10[index].field_4->dc_StepToNextName();
 		if ( name )
 		{
-			fn_007364c0( field_2b8, name );
+			strcpy( field_2b8, name );
 			return field_2b8;
 		}
 		if ( !field_c )

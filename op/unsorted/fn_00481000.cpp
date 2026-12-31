@@ -212,7 +212,7 @@ char fn_0048270f_object::fn_00481c1d( void *entry )
 void fn_0060d7c6();
 void *fn_0060e061( int param_1, int param_2, void *param_3 );
 const char *fn_0060e219( const tString &name );
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 void fn_00483dd4( fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object* );
 
 // HYPOTHESIS: a member of this class, by the offsets it uses: fills the screen's list with the
@@ -269,7 +269,7 @@ void tState_Skirmish::fn_00481e33( c_00468677_source *control )
 			control->vfunction69( count );
 			tString text( *control->vfunction68() );
 			fn_004635ea_Object name;
-			fn_007364c0( name.m00, text.mCharStr( 0 ) );
+			strcpy( name.m00, text.mCharStr( 0 ) );
 			((fn_00483398_owner *)&names)->fn_00483398( (int)&name );
 			fn_00483dd4( (fn_004635ea_Object *)names.m_first, (fn_004635ea_Object *)names.m_last, 0 );
 		}

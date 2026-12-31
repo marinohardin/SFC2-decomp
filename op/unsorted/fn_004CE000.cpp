@@ -18,7 +18,7 @@ int tShipUI::fn_004ce194(int index)
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004ce28c_Text.h"
 
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // HYPOTHESIS: makes a 16-bit character lower case.
 unsigned short fn_0073996d( unsigned short c );
 
@@ -112,7 +112,7 @@ fn_004ce28c_Text *fn_004ce28c_Text::fn_004ce28c( const tString &s )
 				break;
 			case 'f':
 				if( fn_004ce1d0( text, sizeof( text ) ) )
-					fn_007364c0( field_08, text );
+					strcpy( field_08, text );
 				break;
 			case '~':
 				more = false;

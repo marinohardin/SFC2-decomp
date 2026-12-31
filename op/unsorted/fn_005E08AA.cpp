@@ -109,7 +109,7 @@ fn_005e0d95_class::~fn_005e0d95_class()
 }
 
 // The value as a percentage of the largest one, on a logarithmic scale from 0 to 1.
-// HYPOTHESIS: 0x0073a184 is the library's log10: half of it is 1 at 100 percent, the upper bound.
+// Half of the logarithm is 1 at 100 percent, the upper bound.
 // FUNCTION: STARFLEETOP 0x005e0dcb
 float nAsyncClientMapProcedures::tReceiveMapData::fn_005e0dcb( float value, float largest )
 {

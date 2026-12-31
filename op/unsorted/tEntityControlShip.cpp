@@ -230,7 +230,6 @@ extern tObject_008e0f54 g_008e0f54;
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kAdjustSpeed.h"
 extern tEntityMgr gEntityMgr_008e1060;
-extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 
 
 
@@ -499,10 +498,9 @@ void tEntityControlShip::fn_00421ea9(tObject_0042310b_entry *entry)
         offset.mNormalize();
         float range = target->vfunction14() * 2.5f + 5.0;
         offset = offset * range;
-        // HYPOTHESIS: the cosine and the sine of -45 degrees, each kept under the name of the
-        // library function the original calls for it.
-        static float s_a = (float)fn_00737fa4(kPi * -0.25);
-        static float s_b = (float)sin(kPi * -0.25);
+        // The sine and the cosine of -45 degrees.
+        static float s_a = (float)sin(kPi * -0.25);
+        static float s_b = (float)cos(kPi * -0.25);
         point.x = s_b * offset.x - s_a * offset.y;
         point.y = s_b * offset.y + s_a * offset.x;
         point = point + target->fCurrPos;

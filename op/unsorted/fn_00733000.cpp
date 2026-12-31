@@ -5,6 +5,17 @@
 
 // MATCH-ONLY: this inline lock primitive returns the prior flag in EAX.
 // VC6's imported API would emit an additional external call.
+
+// X86-ASSEMBLY: a port to any other processor must replace this helper.
+// Does: Takes a lock without waiting, in one step that no other processor can interrupt: if
+//   *word is 1 (free) it becomes 0 (taken).
+// In: word, the address of the lock.
+// Out: the value *word had: 1 if the lock was taken just now, 0 if somebody else has it.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86.
+// Replace with: an atomic compare-and-exchange of 1 for 0 that returns the old value
+//   (InterlockedCompareExchange, or compare_exchange on a std::atomic). It must also keep
+//   other reads and writes from moving across it, as the x86 one does.
 static inline int poolTakeToken(void **word)
 {
 	void **volatile slot = word;
@@ -285,6 +296,17 @@ extern int g_00c7fe7c;
 
 // MATCH-ONLY: VC6 has no inline compare-exchange intrinsic for this
 // target. Use the original locked operation, returning the old value.
+
+// X86-ASSEMBLY: a port to any other processor must replace this helper.
+// Does: Changes *slot from expected to value, in one step that no other processor can
+//   interrupt; if *slot is not expected it stays as it is.
+// In: slot, the address; value, the new content; expected, the content it must have.
+// Out: the content *slot had: equal to expected if the change was made.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86.
+// Replace with: an atomic compare-and-exchange of a pointer that returns the old value
+//   (InterlockedCompareExchangePointer, or compare_exchange on a std::atomic). It must also
+//   keep other reads and writes from moving across it, as the x86 one does.
 static inline void *poolCompareExchange(void **slot, void *value, void *expected)
 {
 	__asm

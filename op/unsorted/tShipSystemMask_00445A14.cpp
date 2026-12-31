@@ -10,7 +10,7 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tIndividualShipSystem.h"
 
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x00445a14
 tShipSystemMask &tShipSystemMask::operator=(const tShipSystemMask &other)
@@ -24,7 +24,7 @@ tShipSystemMask &tShipSystemMask::operator=(const tShipSystemMask &other)
 	((tStoresState *) field_0xe8)->fn_004457b7(*stores);
 	*(tOfficerList *) field_0xec = *officers;
 	field_0x4 = other.field_0x4;
-	fn_007364c0(field_0x5, other.field_0x5);
+	strcpy(field_0x5, other.field_0x5);
 	field_0x88 = other.field_0x88;
 	return *this;
 }

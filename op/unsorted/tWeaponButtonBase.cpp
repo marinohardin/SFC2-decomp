@@ -8,7 +8,7 @@
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include <string.h>
 
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 extern tUIStage g_0092e4a0;
 extern const char *g_008558c8[];
@@ -73,7 +73,7 @@ void tWeaponButtonBase::vfunction61()
 
 		// The asset's name, without its last two characters in the higher states.
 		char name[0x20];
-		fn_007364c0( name, field_1d4 );
+		strcpy( name, field_1d4 );
 		if (cut)
 			name[strlen( field_1d4 ) - 2] = 0;
 

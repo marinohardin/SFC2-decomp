@@ -7,7 +7,7 @@
 
 #include "exception.h"
 
-void fn_007364c0(char* dst, const char* src);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x007373a2
 exception::exception()
@@ -21,7 +21,7 @@ exception::exception(const char* const& what)
 {
 	_m_what = (char*)operator new(strlen(what) + 1);
 	if (_m_what)
-		fn_007364c0((char*)_m_what, what);
+		strcpy((char*)_m_what, what);
 	_m_doFree = 1;
 }
 
@@ -33,7 +33,7 @@ exception::exception(const exception& that)
 	{
 		_m_what = (char*)operator new(strlen(that._m_what) + 1);
 		if (_m_what)
-			fn_007364c0((char*)_m_what, that._m_what);
+			strcpy((char*)_m_what, that._m_what);
 	}
 	else
 		_m_what = that._m_what;

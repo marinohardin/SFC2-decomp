@@ -174,7 +174,7 @@ int fn_0046abb9();
 void fn_004b3f79( int width );
 char *fn_0046abf2();
 fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 tActualPlayer *fn_0049f46c();
 void fn_0048d6f8( long arg1, long arg2 );
 long fn_004d33a8( long arg1, long arg2 );
@@ -219,7 +219,7 @@ bool fn_004b550b_owner::fn_004b4482()
 			m_68 = (int) fn_004d3232( (long) m_18, 0, 0, 0, 0 );
 			if ( !m_68 )
 			{
-				fn_007364c0( m_18, "tactical800x600" );
+				strcpy( m_18, "tactical800x600" );
 				m_68 = (int) fn_004d3232( (long) m_18, 0, 0, 0, 0 );
 			}
 		}

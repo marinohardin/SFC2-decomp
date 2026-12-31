@@ -163,7 +163,7 @@ HYPOTHESIS = re.compile(r'//\s*HYPOTHESIS:\s*\S')
 DTOR_MIN_SCORE = 50.0
 SOURCE_EXTS = ('.cpp', '.c')
 HEADER_EXTS = ('.h', '.inl')
-ROOT_TABLES = ('UNITS.tsv', 'manifest.tsv')
+ROOT_TABLES = ('UNITS.tsv', 'manifest.tsv', 'X86_ASSEMBLY.tsv')
 # The original's copies of standard-library headers, kept at op/'s root under the library's own
 # extensionless name so that the library's `#include <name>` reaches them first. Named one by one.
 ROOT_LIBRARY_HEADERS = ('xstring', 'xtree')

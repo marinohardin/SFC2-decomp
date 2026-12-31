@@ -24,7 +24,6 @@ extern double g_00797420;
 // HYPOTHESIS: creates the blast effect, a tFx_HellboreBlast by name; the arguments are the
 // duration, the target's ID, the offset from the target and the strength.
 tFx_Base *fn_004f8057(float aTime, tID aTarget, tPoint3 aOffset, float aStrength);
-extern "C" double fn_00737fa4(double);
 
 // FUNCTION: STARFLEETOP 0x0042135f
 tEntity_HellboreBlast::tEntity_HellboreBlast( tID aTarget, int aValue )
@@ -46,8 +45,8 @@ tEntity_HellboreBlast::tEntity_HellboreBlast( tID aTarget, int aValue )
 				lowest = strength;
 			}
 		}
-		offset = tPoint3(sin(2.0 * g_00797420 * ((double)weakest * 0.16666667f)) * ship->vfunction14(), 0.0f,
-			fn_00737fa4(2.0 * g_00797420 * ((double)weakest * 0.16666667f)) * ship->vfunction14());
+		offset = tPoint3(cos(2.0 * g_00797420 * ((double)weakest * 0.16666667f)) * ship->vfunction14(), 0.0f,
+			sin(2.0 * g_00797420 * ((double)weakest * 0.16666667f)) * ship->vfunction14());
 	}
 	fClassification |= 0x80;
 	field_0x90 = fn_004f8057(g_00797428 * g_00797408, aTarget, offset, field_0x98 * 10);

@@ -11,6 +11,576 @@ extern int g_00c7fee0;
 extern char* g_00c7ffc0[2];
 
 
+extern "C" unsigned char _indefinite[];	// 0x0088f170
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives "not a number" as the result of the mathematical function at work, in place of
+//   its two arguments, and marks it as an error.
+// In: two numbers in st(0) and st(1); the frame of the shared routine (_ctrandisp1,
+//   _ctrandisp2 or one of the _cintrindisp routines) through ebp.
+// Out: st(0) is "not a number", in place of both; the kind of the result, at 0x90 below ebp,
+//   is 1 if it was 0 or less; the flags say whether cl is zero.
+// Changes: the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp, atan2).
+// Layout: has no return of its own: it runs on into _rttosnpopde (0x0073e059), or jumps into
+//   it by a short distance. It works only with that function directly after it.
+// Evidence: the compiler library's own symbol, __rtindfpop: the code of 87disp.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e046
+void __cdecl _rtindfpop()
+{
+	__asm
+	{
+		// Drop two numbers. An entry of its own, _rtindfnpop (0x0073e048), drops only one.
+		fstp st(0)
+		fstp st(0)
+		// The result is "not a number".
+		fld tbyte ptr [_indefinite]
+		// Unless the kind of the result already says something, go on into _rttosnpopde, which
+		// sets it to 1, outside the domain; else to its last two instructions.
+		cmp byte ptr [ebp - 0x90], 0
+		_emit 0x7f		// jg to 0x0073e060
+		_emit 0x07
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Marks the result of the mathematical function at work as an error, "argument outside
+//   the domain", and leaves the number itself alone.
+// In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
+//   routines) through ebp.
+// Out: the kind of the result at 0x90 below ebp is 1; the flags say whether cl is zero.
+// Changes: the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp, atan2).
+// Evidence: the compiler library's own symbol, __rttosnpopde: the code of 87disp.obj in
+//   LIBCMT.LIB is the code here.
+// Note: _rtindfpop (0x0073e046) runs on into its last two instructions, and the code at
+//   0x007401f5 would jump to its start; both only for mathematics that a port replaces.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e059
+void __cdecl _rttosnpopde()
+{
+	__asm
+	{
+		// The kind of the result: 1, outside the domain.
+		mov byte ptr [ebp - 0x90], 1
+		or cl, cl
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Changes the sign of the number on top of the floating-point stack, if cl says so.
+// In: cl is 0 to keep the sign; st(0) is the number.
+// Out: st(0) is the number, its sign changed if cl was not 0.
+// Changes: the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (atan2).
+// Evidence: the compiler library's own symbol, __rtchsifneg: the code of 87disp.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e063
+void __cdecl _rtchsifneg()
+{
+	__asm
+	{
+		or cl, cl
+		je done
+		fchs
+	done:
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Computes 2 to the power x.
+// In: st(0) is x.
+// Out: st(0) is the result.
+// Changes: the flags of the floating-point unit.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (pow).
+// Evidence: the compiler library's own symbol, __twoToTOS: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e070
+void __cdecl _twoToTOS()
+{
+	__asm
+	{
+		// Split x into the nearest whole number and what is left.
+		fld st(0)
+		frndint
+		fsubr st(1), st(0)
+		fxch st(1)
+		// 2 to the power of what is left; the instruction gives it less 1, so add the 1.
+		fchs
+		f2xm1
+		fld1
+		faddp st(1), st(0)
+		// Multiply by 2 to the power of the whole number, and drop that number.
+		fscale
+		fstp st(1)
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Loads the usual floating-point settings (no traps, round to nearest), but keeps the
+//   precision the program chose.
+// In: the old settings, two bytes, 4 bytes above the stack pointer (the top of the caller's
+//   stack).
+// Out: the new settings are in the floating-point unit. The old ones stay where they were.
+// Changes: edx and the flags, and the two bytes above the old settings.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (asin, sqrt, pow).
+// Evidence: the compiler library's own symbol, __load_CW: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e085
+void __cdecl _load_CW()
+{
+	__asm
+	{
+		// Take the precision bits of the old settings; everything else as usual: no traps,
+		// round to nearest.
+		mov edx, dword ptr [esp + 4]
+		and edx, 0x300
+		or edx, 0x7f
+		// Load them, through the upper half of the same place on the stack.
+		mov word ptr [esp + 6], dx
+		fldcw word ptr [esp + 6]
+		ret
+	}
+}
+
+extern double g_007bbec0;				// 1.0
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Turns "not a number" into the kind that raises no further errors, and says which kind
+//   it was.
+// In: st(0) is the "not a number"; eax is the upper half of it as a double.
+// Out: st(0) is the quiet "not a number"; eax is 7 if it already was that, 1 if not.
+// Changes: eax and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (sin, cos, tan, asin, atan, sqrt, log10).
+// Evidence: the compiler library's own symbol, __convertTOStoQNaN: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e09c
+void __cdecl _convertTOStoQNaN()
+{
+	__asm
+	{
+		// Is it the "quiet" kind, which passes through calculations without an error?
+		test eax, 0x80000
+		je signalling
+		mov eax, 7
+		ret
+	signalling:
+		// No: add 1, which gives the quiet kind.
+		fadd qword ptr [g_007bbec0]
+		mov eax, 1
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Loads a double, and says whether it is an infinity or not a number.
+// In: edx is the address of the double.
+// Out: st(0) is the number. The zero flag is set if it is an infinity or not a number, and
+//   eax is then the upper half of the double.
+// Changes: eax, ecx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (sin, cos, tan, asin, atan, sqrt, log10, pow).
+// Evidence: the compiler library's own symbol, __fload_withFB: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e0b5
+void __cdecl _fload_withFB()
+{
+	__asm
+	{
+		// The exponent bits of the double, from its upper half. All set means an infinity or
+		// not a number.
+		mov eax, dword ptr [edx + 4]
+		and eax, 0x7ff00000
+		cmp eax, 0x7ff00000
+		je special
+		// An ordinary number: load it.
+		fld qword ptr [edx]
+		ret
+	special:
+		// Build the same value in the 10-byte form, without raising an error, and load that.
+		mov eax, dword ptr [edx + 4]
+		sub esp, 0xa
+		or eax, 0x7fff0000
+		mov dword ptr [esp + 6], eax
+		mov eax, dword ptr [edx + 4]
+		mov ecx, dword ptr [edx]
+		shld eax, ecx, 0xb
+		shl ecx, 0xb
+		mov dword ptr [esp + 4], eax
+		mov dword ptr [esp], ecx
+		fld tbyte ptr [esp]
+		add esp, 0xa
+		// The zero flag is set, and eax is the upper half of the double.
+		test eax, 0
+		mov eax, dword ptr [edx + 4]
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Says whether a double is an infinity or not a number.
+// In: the double, 4 bytes above the stack pointer.
+// Out: the zero flag is set if it is an infinity or not a number, and eax is then the upper
+//   half of the double; otherwise eax is its exponent bits.
+// Changes: eax and the flags.
+// Uses: x86.
+// Replace with: nothing. Nothing in this game reaches it: the library's code came with it.
+// Evidence: the compiler library's own symbol, __checkTOS_withFB: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e0f8
+void __cdecl _checkTOS_withFB()
+{
+	__asm
+	{
+		// The upper half of the double; its exponent bits alone.
+		mov eax, dword ptr [esp + 8]
+		and eax, 0x7ff00000
+		cmp eax, 0x7ff00000
+		je special
+		ret
+	special:
+		// All set: an infinity or not a number. Give back the whole upper half.
+		mov eax, dword ptr [esp + 8]
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Ends a mathematical function without checking its result: restores the floating-point
+//   settings and returns to the function's own caller.
+// In: the old settings on top of the stack, the return address above them.
+// Out: st(0), the result, unchanged.
+// Changes: edx and the flags; the settings are taken off the stack.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (sin, cos, tan, asin, atan, sqrt, log10, pow).
+// Evidence: the compiler library's own symbol, __fast_exit: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e10e
+void __cdecl _fast_exit()
+{
+	__asm
+	{
+		// Put back the floating-point settings the function found, if they were not the usual
+		// ones.
+		cmp word ptr [esp], 0x27f
+		je done
+		fldcw word ptr [esp]
+	done:
+		pop edx
+		ret
+	}
+}
+
+extern "C" void _startOneArgErrorHandling();	// 0x0073e217
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Ends a mathematical function: reports lost precision if the program asks for it,
+//   restores the floating-point settings and returns to the function's own caller.
+// In: st(0) is the result; edx is the number of the function and ecx its name; the old
+//   settings are on top of the stack, the return address and the function's argument above
+//   them.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx and the flags; the settings are taken off the stack.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (sin, cos, tan, asin, atan, sqrt, log10).
+// Evidence: the compiler library's own symbol, __math_exit: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e11b
+void __cdecl _math_exit()
+{
+	__asm
+	{
+		// The settings the function found. The usual ones (0x27f)? Then nothing is left to do.
+		mov ax, word ptr [esp]
+		cmp ax, 0x27f
+		je done
+		// Does the program ignore lost precision, or was none lost?
+		_emit 0x66		// and ax, 0x20
+		_emit 0x83
+		_emit 0xe0
+		_emit 0x20
+		je restore
+		fstsw ax
+		_emit 0x66		// and ax, 0x20
+		_emit 0x83
+		_emit 0xe0
+		_emit 0x20
+		je restore
+		// Error 8, lost precision.
+		mov eax, 8
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	restore:
+		// Put the settings back, take them off the stack and return.
+		fldcw word ptr [esp]
+	done:
+		pop edx
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Ends a mathematical function whose result may be too large but not too small.
+// In: as _check_range_exit.
+// Out: as _check_range_exit.
+// Changes: as _check_range_exit.
+// Uses: x86, x87.
+// Replace with: nothing. Nothing in this game reaches it: the library's code came with it.
+// Layout: jumps by a short distance into _check_range_exit (0x0073e159). The two bytes fit
+//   only with that function 20 bytes after the start of this one.
+// Evidence: the compiler library's own symbol, __check_overflow_exit: the code of common.obj
+//   in LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e145
+void __cdecl _check_overflow_exit()
+{
+	__asm
+	{
+		// Store the result as a double and take its exponent bits.
+		sub esp, 8
+		fst qword ptr [esp]
+		mov eax, dword ptr [esp + 4]
+		add esp, 8
+		and eax, 0x7ff00000
+		// Go on inside _check_range_exit, past its own copy of these steps and its test for a
+		// result too small.
+		_emit 0xeb		// jmp to 0x0073e16d
+		_emit 0x14
+	}
+}
+
+extern "C" void _startOneArgErrorHandling();	// 0x0073e217
+extern "C" void _startTwoArgErrorHandling();
+extern double g_007bbed4;				// the largest double
+extern double g_007bbedc;				// the smallest double with full precision
+extern double g_007bbee4;				// -1536.0
+extern double g_007bbeec;				// 1536.0
+extern double g_007bbef4;				// infinity
+extern double g_007bbefc;				// 0.0
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Ends a mathematical function: checks whether the result fits a double, reports it if
+//   it does not, restores the floating-point settings and returns to the function's own
+//   caller.
+// In: st(0) is the result; edx is the number of the function and ecx its name; the old
+//   settings are on top of the stack, the return address and the function's arguments above
+//   them.
+// Out: st(0) is the result, as the error report left it.
+// Changes: eax, ecx, edx and the flags; the settings are taken off the stack.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (pow).
+// Evidence: the compiler library's own symbol, __check_range_exit: the code of common.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e159
+void __cdecl _check_range_exit()
+{
+	__asm
+	{
+		// Store the result as a double and take its exponent bits: all clear means too small,
+		// all set too large.
+		sub esp, 8
+		fst qword ptr [esp]
+		mov eax, dword ptr [esp + 4]
+		add esp, 8
+		and eax, 0x7ff00000
+		je tooSmall
+	notSmall:
+		cmp eax, 0x7ff00000
+		je tooLarge
+		// In range. Unless the usual settings are in force, or the program ignores lost
+		// precision, see whether precision was lost.
+		mov ax, word ptr [esp]
+		cmp ax, 0x27f
+		je done
+		_emit 0x66		// and ax, 0x20
+		_emit 0x83
+		_emit 0xe0
+		_emit 0x20
+		jne restore
+		fstsw ax
+		_emit 0x66		// and ax, 0x20
+		_emit 0x83
+		_emit 0xe0
+		_emit 0x20
+		je restore
+		// Error 8, lost precision.
+		mov eax, 8
+	report:
+		// Report the error in eax. Function 29 (0x1d) is pow, the only one here with two
+		// arguments.
+		cmp edx, 0x1d
+		je twoArguments
+		call _startOneArgErrorHandling
+		pop edx
+		ret
+	twoArguments:
+		call _startTwoArgErrorHandling
+		pop edx
+		ret
+	restore:
+		// Restore the program's floating-point settings and return.
+		fldcw word ptr [esp]
+	done:
+		pop edx
+		ret
+	tooSmall:
+		// Too small: error 4. Give the result with its exponent raised by 1,536; if it is too
+		// small even then, zero.
+		fld qword ptr [g_007bbeec]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bbedc]
+		fstsw ax
+		sahf
+		mov eax, 4
+		jae report
+		fmul qword ptr [g_007bbefc]
+		jmp report
+	tooLarge:
+		// Too large: error 3. Give the result with its exponent lowered by 1,536; if it is too
+		// large even then, infinity.
+		fld qword ptr [g_007bbee4]
+		fxch st(1)
+		fscale
+		fstp st(1)
+		fld st(0)
+		fabs
+		fcomp qword ptr [g_007bbed4]
+		fstsw ax
+		sahf
+		mov eax, 3
+		jbe report
+		fmul qword ptr [g_007bbef4]
+		jmp report
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Reports an error of a mathematical function that has two arguments. It fills in the
+//   second one and leaves the rest to _startOneArgErrorHandling.
+// In: eax is the kind of error; edx the number of the function and ecx its name; the
+//   function's return address and arguments are on the stack.
+// Out: st(0) is the result to give.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (pow).
+// Layout: jumps by a short distance into _startOneArgErrorHandling (0x0073e217). The two
+//   bytes fit only with that function straight after this one.
+// Evidence: the compiler library's own symbol, __startTwoArgErrorHandling: the code of
+//   genexcep.obj in LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e200
+void __cdecl _startTwoArgErrorHandling()
+{
+	__asm
+	{
+		// Room for the error record: the kind of error first, the second argument of the
+		// function further on.
+		push ebp
+		mov ebp, esp
+		add esp, -0x20
+		mov dword ptr [ebp - 0x20], eax
+		mov eax, dword ptr [ebp + 0x18]
+		mov dword ptr [ebp - 0x10], eax
+		mov eax, dword ptr [ebp + 0x1c]
+		mov dword ptr [ebp - 0xc], eax
+		// The rest is the same as for one argument.
+		_emit 0xeb		// jmp to 0x0073e220
+		_emit 0x09
+	}
+}
+
+extern "C" void _87except();	// 0x00747512
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Reports an error of a mathematical function with one argument: fills in a record and
+//   hands it to _87except (0x00747512), which may call the program's own error handler.
+// In: eax is the error; edx the number of the function, ecx its name; st(0) is the result;
+//   the settings, the return address and the argument are above the stack pointer.
+// Out: st(0) is the result, as the report left it.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (sin, cos, tan, asin, atan, sqrt, log10, pow).
+// Layout: _startTwoArgErrorHandling jumps into it by a short distance, so it must stay 23
+//   bytes after the start of that function.
+// Evidence: the compiler library's own symbol, __startOneArgErrorHandling: the code of
+//   genexcep.obj in LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073e217
+void __cdecl _startOneArgErrorHandling()
+{
+	__asm
+	{
+		// A record of 32 bytes: the error, the name of the function, its argument, the result.
+		push ebp
+		mov ebp, esp
+		add esp, -0x20
+		mov dword ptr [ebp - 0x20], eax
+		// _startTwoArgErrorHandling (0x0073e200) joins here, with its second argument already
+		// in the record.
+		fstp qword ptr [ebp - 8]
+		mov dword ptr [ebp - 0x1c], ecx
+		mov eax, dword ptr [ebp + 0x10]
+		mov ecx, dword ptr [ebp + 0x14]
+		mov dword ptr [ebp - 0x18], eax
+		mov dword ptr [ebp - 0x14], ecx
+		// Call the C routine that reports it, with the number of the function, the record and
+		// the settings.
+		lea eax, [ebp + 8]
+		lea ecx, [ebp - 0x20]
+		push eax
+		push ecx
+		push edx
+		call _87except
+		add esp, 0xc
+		// It may have changed the result: load it. Put back the floating-point settings,
+		// unless they are the usual ones.
+		fld qword ptr [ebp - 8]
+		cmp word ptr [ebp + 8], 0x27f
+		_emit 0x74		// je to 0x0073e251
+		_emit 0x03
+		fldcw word ptr [ebp + 8]
+		leave
+		ret
+	}
+}
+
 // HYPOTHESIS: temporarily buffer terminal output on stdout and stderr.
 // 0x0073e2e0 removes the temporary buffer after the formatted write.
 // FUNCTION: STARFLEETOP 0x0073e253
@@ -476,7 +1046,7 @@ char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int
 
 #include <stdarg.h>
 
-void fn_007364d0(char* dest, const char* source);
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 // The initializer of the first locale category in the table at 0x0088f2b0: nothing to do.
 // FUNCTION: STARFLEETOP 0x0073ea74
@@ -492,7 +1062,7 @@ void fn_0073ea77(char* dest, int count, ...)
 	va_list sources;
 	va_start(sources, count);
 	for (int i = count; i > 0; --i)
-		fn_007364d0(dest, va_arg(sources, const char*));
+		strcat(dest, va_arg(sources, const char*));
 	va_end(sources);
 }
 
@@ -543,13 +1113,13 @@ finished:
 	}
 }
 
-void fn_007364c0(char* dest, const char* source);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // HYPOTHESIS: language, country and code page start at offsets 0, 64 and 128.
 // FUNCTION: STARFLEETOP 0x0073eb68
 void fn_0073eb68(char* dest, const char* fields)
 {
-	fn_007364c0(dest, fields);
+	strcpy(dest, fields);
 	if (fields[64])
 		fn_0073ea77(dest, 2, "_", fields + 64);
 	if (fields[128])

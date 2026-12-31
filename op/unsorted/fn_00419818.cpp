@@ -261,7 +261,7 @@ void tEntityShip::vfunction25(tID aID)
 
 #include <string.h>
 
-void fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 extern char g_0083d19c[];
 
 // HYPOTHESIS: the class of the object at 0x14 declares only its destructor; the byte at 0x5c is
@@ -278,7 +278,7 @@ void tEntityShip::fn_00419d71(char aFlag)
 // FUNCTION: STARFLEETOP 0x00419d82
 void tEntityShip::fn_00419d82(const char *aName)
 {
-	fn_007364c0(field_87d, aName);
+	strcpy(field_87d, aName);
 	if (strncmp(field_87d, g_0083d19c, 2) == 0)
 	{
 		int last = strlen(field_87d) - 1;

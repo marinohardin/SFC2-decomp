@@ -1,6 +1,6 @@
 extern char *data_00853910[];
 extern char data_00924f58[];
-void __cdecl fn_007364c0(char *, const char *);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include <stdio.h>
 #include "unsorted/tBitmapFontEx.h"
@@ -44,7 +44,7 @@ tBitmapFontEx *fn_004be773( const char *name, int size )
 void __cdecl fn_004be81f(int value)
 {
     if (value > -2 && value < 18)
-        fn_007364c0(data_00924f58, data_00853910[value]);
+        strcpy(data_00924f58, data_00853910[value]);
     else
         data_00924f58[0] = 0;
 }

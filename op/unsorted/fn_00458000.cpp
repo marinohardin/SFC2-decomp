@@ -1,7 +1,7 @@
 #include "Tiger/tbasicfile.h"
 #include "unsorted/tObject_0092deb4.h"
 
-void __cdecl fn_007364c0(char* aDest, const char* aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 extern char g_00917e74;
 extern long g_00842c20;
@@ -71,8 +71,8 @@ int fn_0045849e_Object::fn_004584d9(const char* a1, const char* a2, const char* 
             fn_004584d9_Header header;
             header.m04[0] = 0;
             header.m00 = g_00842c20;
-            fn_007364c0(header.m04, a2);
-            fn_007364c0(header.m54, a3);
+            strcpy(header.m04, a2);
+            strcpy(header.m54, a3);
             header.m74 = a4;
             header.m78 = gObject_0092deb4->vfunction39();
             m08->mWrite(&header, sizeof(header));

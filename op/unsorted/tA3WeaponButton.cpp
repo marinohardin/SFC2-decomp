@@ -12,8 +12,8 @@
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include <string.h>
 
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
-void __cdecl fn_007364d0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 extern float g_007a166c;
 extern tUIStage g_0092e4a0;
@@ -205,8 +205,8 @@ void tA3WeaponButton::vfunction51( tIndividualShipSystem *system )
 	{
 		if (field_230)
 		{
-			fn_007364c0(name, "Arc");
-			fn_007364d0(name, field_22c);
+			strcpy(name, "Arc");
+			strcat(name, field_22c);
 			field_1fc = dynamic_cast<tArcButton *>(field_230->fn_004bec6b(name));
 		}
 	}
@@ -220,8 +220,8 @@ void tA3WeaponButton::vfunction51( tIndividualShipSystem *system )
 	{
 		if (field_230)
 		{
-			fn_007364c0(name, "Defense");
-			fn_007364d0(name, field_22c);
+			strcpy(name, "Defense");
+			strcat(name, field_22c);
 			field_200 = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
 		}
 		if (field_200)
@@ -229,8 +229,8 @@ void tA3WeaponButton::vfunction51( tIndividualShipSystem *system )
 	}
 	if (!field_204[1])
 	{
-		fn_007364c0(name, "Group1Wp");
-		fn_007364d0(name, field_22c);
+		strcpy(name, "Group1Wp");
+		strcat(name, field_22c);
 		field_204[1] = dynamic_cast<tA3WpPnlBtn *>(field_230->fn_004bec6b(name));
 		if (field_204[1])
 			field_204[1]->vfunction52(1, this);

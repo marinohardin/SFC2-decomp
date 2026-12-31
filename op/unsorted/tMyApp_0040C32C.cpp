@@ -17,18 +17,18 @@ int tMyApp::vfunction8()
 extern char g_0083b878[];
 // HYPOTHESIS: a character buffer; only its address is known.
 extern char g_0083b87c[];
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x0040c338
 void tMyApp::vfunction5(char *aDest)
 {
-	fn_007364c0(aDest, g_0083b878);
+	strcpy(aDest, g_0083b878);
 }
 
 // FUNCTION: STARFLEETOP 0x0040c34b
 void tMyApp::vfunction6(char *aDest)
 {
-	fn_007364c0(aDest, g_0083b87c);
+	strcpy(aDest, g_0083b87c);
 }
 
 // FUNCTION: STARFLEETOP 0x0040c35e

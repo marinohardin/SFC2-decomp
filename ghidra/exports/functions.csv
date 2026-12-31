@@ -21302,6 +21302,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00736071,117,FUN_00736071,,,default,,,,0,,function,corrected
 007360e6,123,FUN_007360e6,,,default,,,,0,,function,
 00736164,32,__global_unwind2,,undefined __global_unwind2(void),ghidra-fid-vs,,,,1,crt,function,
+00736184,34,__unwind_handler,,,rtti-class-recovery,,,,0,,function,corrected
 007361a6,104,__local_unwind2,,undefined __local_unwind2(void),ghidra-fid-vs,,,,1,crt,function,
 0073620e,35,__abnormal_termination,,int __cdecl __abnormal_termination(void),ghidra-fid-vs,,,,1,crt,function,
 00736231,9,__NLG_Notify1,,undefined __NLG_Notify1(void),ghidra-fid-vs,,,,1,crt,function,
@@ -21316,15 +21317,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 007364aa,11,FUN_007364aa,,,default,,,,0,,function,
 007364c0,7,FUN_007364c0,,,default,,,,0,,function,
 007364d0,224,FUN_007364d0,,,default,,,,0,,function,corrected
-007365b0,177,FUN_007365b0,,,default,,,,0,,function,
-00736649,140,FUN_00736649,,,default,,,,0,,function,
-00736708,7,switchD_007365e5::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-0073672d,26,FUN_0073672d,,,default,,,,0,,function,
-0073676e,11,FUN_0073676e,,,default,,,,0,,function,
-00736779,63,FUN_00736779,,,default,,,,0,,function,
-007367c5,154,FUN_007367c5,,,default,,,,0,,function,
-007368a0,7,switchD_00736767::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-007368b5,22,FUN_007368b5,,,default,,,,0,,function,
+007365b0,821,_memcpy,,,rtti-class-recovery,,,,0,,function,corrected
 007368e5,47,FUN_007368e5,,,default,,,,0,,function,
 00736914,266,FUN_00736914,,,default,,,,0,,function,
 00736a1e,59,FUN_00736a1e,,,default,,,,0,,function,
@@ -21342,15 +21335,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00736d7c,9,FUN_00736d7c,,,default,,,,0,,function,
 00736d85,164,FUN_00736d85,,,default,,,,0,,function,
 00736e30,88,_memset,,"void * __cdecl _memset(void * _Dst, int _Val, size_t _Size)",ghidra-fid-vs,,,,1,crt,function,
-00736e90,177,FUN_00736e90,,,default,,,,0,,function,
-00736f29,140,FUN_00736f29,,,default,,,,0,,function,
-00736fe8,7,switchD_00736ec5::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-0073700d,26,FUN_0073700d,,,default,,,,0,,function,
-0073704e,11,FUN_0073704e,,,default,,,,0,,function,
-00737059,63,FUN_00737059,,,default,,,,0,,function,
-007370a5,154,FUN_007370a5,,,default,,,,0,,function,
-00737180,7,switchD_00737047::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-00737195,22,FUN_00737195,,,default,,,,0,,function,
+00736e90,821,_memmove,,,rtti-class-recovery,,,,0,,function,corrected
 007371d0,172,_memcmp,,"int __cdecl _memcmp(void * _Buf1, void * _Buf2, size_t _Size)",ghidra-fid-vs,,,,1,crt,function,
 00737280,165,_memchr,,"void * __cdecl _memchr(void * _Buf, int _Val, size_t _MaxCount)",ghidra-fid-vs,,,,1,crt,function,
 00737325,49,FUN_00737325,,,default,,,,0,,function,
@@ -21370,6 +21355,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00737762,9,FUN_00737762,,,default,,,,0,,function,
 0073776b,6,FUN_0073776b,,,default,,,,0,,function,
 00737771,52,FUN_00737771,,,default,,,,0,,function,
+007377b0,5,FUN_007377b0,,,default,,,,0,,function,corrected
 007377c0,188,_strchr,,"char * __cdecl _strchr(char * _Str, int _Val)",ghidra-fid-vs,,,,1,crt,function,corrected
 0073787c,82,FUN_0073787c,,,default,,,,0,,function,
 007378d0,254,_strncpy,,"char * __cdecl _strncpy(char * _Dest, char * _Source, size_t _Count)",ghidra-fid-vs,,,,1,crt,function,
@@ -21391,18 +21377,15 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00737f63,35,FUN_00737f63,,,default,,,,0,,function,
 00737f86,9,tSfcMouseMgr::vfunction2,,void __thiscall vfunction2(tSfcMouseMgr * this),rtti-class-recovery,,,,0,,function,
 00737f90,20,FUN_00737f90,,,default,,,,0,,function,
-00737fa4,9,FUN_00737fa4,,,default,,,,0,,function,
-00737fad,145,FUN_00737fad,,,default,,,,0,,function,
+00737fa4,154,_sin,,,rtti-class-recovery,,,,0,,function,corrected
 00738040,39,__ftol,,undefined __ftol(void),ghidra-fid-vs,,,,1,crt,function,
 00738070,20,FUN_00738070,,,default,,,,0,,function,
-00738084,9,FUN_00738084,,,default,,,,0,,function,
-0073808d,157,FUN_0073808d,,,default,,,,0,,function,
+00738084,166,_sqrt,,,rtti-class-recovery,,,,0,,function,corrected
 0073812a,60,FUN_0073812a,,,default,,,,0,,function,
 00738166,49,FUN_00738166,,,default,,,,0,,function,
 00738197,19,FUN_00738197,,,default,,,,0,,function,
 007381b0,20,FUN_007381b0,,,default,,,,0,,function,
-007381c4,9,FUN_007381c4,,,default,,,,0,,function,
-007381cd,145,FUN_007381cd,,,default,,,,0,,function,
+007381c4,154,_cos,,,rtti-class-recovery,,,,0,,function,corrected
 0073825e,111,FUN_0073825e,,,default,,,,0,,function,
 007382cd,203,FUN_007382cd,,,default,,,,0,,function,
 007383a0,208,FUN_007383a0,,,default,,,,0,,function,
@@ -21437,25 +21420,17 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00739204,45,FUN_00739204,,,default,,,,0,,function,
 00739231,92,FUN_00739231,,,default,,,,0,,function,
 00739290,20,FUN_00739290,,,default,,,,0,,function,
-007392a4,9,FUN_007392a4,,,default,,,,0,,function,
-007392ad,174,FUN_007392ad,,,default,,,,0,,function,
+007392a4,183,_asin,,,rtti-class-recovery,,,,0,,function,corrected
 00739360,20,FUN_00739360,,,default,,,,0,,function,
-00739374,9,FUN_00739374,,,default,,,,0,,function,
-0073937d,149,FUN_0073937d,,,default,,,,0,,function,
+00739374,158,_tan,,,rtti-class-recovery,,,,0,,function,corrected
 00739412,340,FUN_00739412,,,default,,,,0,,function,
 00739566,78,FUN_00739566,,,default,,,,0,,function,
 007395b4,44,FUN_007395b4,,,default,,,,0,,function,
 007395e0,20,FUN_007395e0,,,default,,,,0,,function,
-007395f4,9,FUN_007395f4,,,default,,,,0,,function,
-007395fd,94,FUN_007395fd,,,default,,,,0,,function,
-0073965b,36,FUN_0073965b,,,default,,,,0,,function,
+007395f4,139,_atan,,,rtti-class-recovery,,,,0,,function,corrected
 0073967f,207,FUN_0073967f,,,default,,,,0,,function,
 00739750,25,FUN_00739750,,,default,,,,0,,function,
-00739769,9,FUN_00739769,,,default,,,,0,,function,
-00739772,78,FUN_00739772,,,default,,,,0,,function,
-007397a1,104,FUN_007397a1,,,default,,,,0,,function,
-00739812,124,FUN_00739812,,,default,,,,0,,function,
-00739945,40,FUN_00739945,,,default,,,,0,,function,
+00739769,516,_pow,,,rtti-class-recovery,,,,0,,function,corrected
 0073996d,122,FUN_0073996d,,,default,,,,0,,function,
 007399e7,117,FUN_007399e7,,,default,,,,0,,function,
 00739a60,10,FUN_00739a60,,,default,,,,0,,function,
@@ -21473,8 +21448,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0073a032,115,FUN_0073a032,,,default,,,,0,,function,
 0073a0b0,178,__allrem,,undefined __allrem(void),ghidra-fid-vs,,,,1,crt,function,
 0073a170,20,FUN_0073a170,,,default,,,,0,,function,
-0073a184,9,FUN_0073a184,,,default,,,,0,,function,
-0073a18d,175,FUN_0073a18d,,,default,,,,0,,function,corrected
+0073a184,184,_log10,,,rtti-class-recovery,,,,0,,function,corrected
 0073a240,33,__allshr,,undefined __allshr(void),ghidra-fid-vs,,,,1,crt,function,
 0073a261,63,FUN_0073a261,,,default,,,,0,,function,
 0073a2a0,253,entry,,undefined entry(void),imported,,,,0,,function,
@@ -21618,6 +21592,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0073e09c,25,FUN_0073e09c,,,default,,,,0,,function,
 0073e0b5,67,__fload_withFB,,noreturn undefined __fload_withFB(void),ghidra-fid-vs,,,,1,crt,function,
 0073e0f8,22,FUN_0073e0f8,,,default,,,,0,,function,
+0073e10e,13,__fast_exit,,,rtti-class-recovery,,,,0,,function,corrected
 0073e11b,42,__math_exit,,undefined __math_exit(void),ghidra-fid-vs,,,,1,crt,function,
 0073e145,20,FUN_0073e145,,,default,,,,0,,function,
 0073e159,163,FUN_0073e159,,,default,,,,0,,function,
@@ -21668,39 +21643,26 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0073fef4,149,FUN_0073fef4,,,default,,,,0,,function,
 0073ff90,117,__aullrem,,undefined __aullrem(void),ghidra-fid-vs,,,,1,crt,function,
 00740005,18,__frnd,,undefined __frnd(void),ghidra-fid-vs,,,,1,crt,function,
-00740020,46,FUN_00740020,,,default,,,,0,,function,
-00740031,69,FUN_00740031,,,default,,,,0,,function,
-0074008e,5,thunk_FUN_0073dfab,,,default,,,,0,,thunk,
+00740020,17,FUN_00740020,,,default,,,,0,,function,corrected
+00740031,103,__fFEXP,,,rtti-class-recovery,,,,0,,function,corrected
 00740098,18,FUN_00740098,,,default,,,,0,,function,
-007400aa,26,FUN_007400aa,,,default,,,,0,,function,
-007400c4,16,FUN_007400c4,,,default,,,,0,,function,
-007400d4,5,FUN_007400d4,,,default,,,,0,,function,
-007400d9,4,FUN_007400d9,,,default,,,,0,,function,
-007400dd,11,FUN_007400dd,,,default,,,,0,,function,
-007400e8,5,thunk_FUN_0073dfab,,,default,,,,0,,thunk,
-007400ed,53,FUN_007400ed,,,default,,,,0,,function,
-00740129,7,FUN_00740129,,,default,,,,0,,function,
+007400aa,181,__fFLN,,,rtti-class-recovery,,,,0,,function,corrected
 0074015f,18,FUN_0074015f,,,default,,,,0,,function,
-00740171,18,FUN_00740171,,,default,,,,0,,function,
-0074017e,114,FUN_0074017e,,,default,,,,0,,function,
-007401c1,52,FUN_007401c1,,,default,,,,0,,function,
-007401f5,50,FUN_007401f5,,,default,,,,0,,function,
+00740171,13,FUN_00740171,,,default,,,,0,,function,corrected
+0074017e,169,__ffexpm1,,,rtti-class-recovery,,,,0,,function,corrected
 00740227,304,FUN_00740227,,,default,,,,0,,function,
 00740357,101,FUN_00740357,,,default,,,,0,,function,
 007403bc,521,FUN_007403bc,,,default,,,,0,,function,corrected
 007405c5,48,FUN_007405c5,,,default,,,,0,,function,
 007405f5,82,FUN_007405f5,,,default,,,,0,,function,
-00740650,9,FUN_00740650,,,default,,,,0,,function,
-00740659,9,FUN_00740659,,,default,,,,0,,function,
-00740662,27,FUN_00740662,,,default,,,,0,,function,
-0074068c,48,FUN_0074068c,,,default,,,,0,,function,
+00740650,28,FUN_00740650,,,default,,,,0,,function,corrected
+0074066c,80,__fFATN2,,,rtti-class-recovery,,,,0,,function,corrected
 007406bc,9,FUN_007406bc,,,default,,,,0,,function,
-007406db,7,FUN_007406db,,,default,,,,0,,function,
+007406c5,29,FUN_007406c5,,,default,,,,0,,function,corrected
+007406e2,16,FUN_007406e2,,,default,,,,0,,function,corrected
 00740700,62,__cintrindisp2,,undefined __cintrindisp2(void),ghidra-fid-vs,,,,1,crt,function,
 0074073e,61,__cintrindisp1,,undefined __cintrindisp1(void),ghidra-fid-vs,,,,1,crt,function,
-0074077b,72,__ctrandisp2,,undefined __ctrandisp2(void),ghidra-fid-vs,,,,1,crt,function,
-007407c3,7,FUN_007407c3,,,default,,,,0,,function,
-007407ca,305,FUN_007407ca,,,default,,,,0,,function,
+0074077b,384,__ctrandisp2,,undefined __ctrandisp2(void),ghidra-fid-vs,,,,1,crt,function,corrected
 007408fb,51,__ctrandisp1,,undefined __ctrandisp1(void),ghidra-fid-vs,,,,1,crt,function,
 0074092e,60,__fload,,undefined __fload(void),ghidra-fid-vs,,,,1,crt,function,
 0074096a,101,FUN_0074096a,,,default,,,,0,,function,

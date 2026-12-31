@@ -176,6 +176,322 @@ extern "C" int __cdecl sscanf(const char* text, const char* format, ...)
 	return result;
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: The last three steps of strchr when the character is found before the address is
+//   divisible by 4: returns its address. It is a piece of that function which the library
+//   keeps in front of it, not a function of its own.
+// In: edx is one past the character found; the ebx of strchr's caller is on top of the stack.
+// Out: eax is the address of the character.
+// Changes: ebx, which gets its old value back.
+// Uses: x86.
+// Replace with: nothing of its own: goes away with strchr (0x007377c0).
+// Layout: strchr jumps back to here by a short distance. That fits only with this piece 16
+//   bytes before the start of strchr; the original has 11 bytes of filling between them.
+// Evidence: the first bytes of strchr.obj in LIBCMT.LIB are the code here. The library gives
+//   the place no symbol; the name is this repository's.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007377b0
+void __cdecl strchr_foundAligning()
+{
+	__asm
+	{
+		lea eax, [edx - 1]
+		pop ebx
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Finds the first place of a character in a string.
+// In: string, ended by a zero byte, and character, whose lowest byte is used, on the stack
+//   (the normal C convention).
+// Out: eax is the address of the character, or 0 if the string does not have it.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strchr from the standard C library (<string.h>).
+// Layout: jumps back by a short distance to the piece at 0x007377b0, 16 bytes before its
+//   start; strstr (0x00738870) jumps to its seventh byte.
+// Evidence: the compiler library's own symbol, _strchr: the code of strchr.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007377c0
+char* __cdecl strchr(const char* string, int character)
+{
+	__asm
+	{
+		// al = character.
+		xor eax, eax
+		mov al, byte ptr [esp + 8]
+		// strstr joins here (the library calls the place ___from_strstr_to_strchr). edx =
+		// string; one character at a time until the address is divisible by 4.
+		push ebx
+		mov ebx, eax
+		shl eax, 8
+		mov edx, dword ptr [esp + 8]
+		test edx, 3
+		je aligned
+	lead:
+		mov cl, byte ptr [edx]
+		inc edx
+		_emit 0x38		// cmp cl, bl
+		_emit 0xd9
+		// Found: to the piece in front of this function.
+		_emit 0x74		// je to 0x007377b0
+		_emit 0xd1
+		test cl, cl
+		je none
+		test edx, 3
+		jne lead
+	aligned:
+		// Repeat the character in all four bytes of ebx.
+		or ebx, eax
+		push edi
+		mov eax, ebx
+		shl ebx, 0x10
+		push esi
+		or ebx, eax
+	four:
+		// Four characters at once, with two tests: is one of them the wanted one, and is one
+		// of them 0?
+		mov ecx, dword ptr [edx]
+		mov edi, 0x7efefeff
+		mov eax, ecx
+		mov esi, edi
+		xor ecx, ebx
+		add esi, eax
+		add edi, ecx
+		xor ecx, 0xffffffff
+		xor eax, 0xffffffff
+		xor ecx, edi
+		xor eax, esi
+		add edx, 4
+		and ecx, 0x81010100
+		jne which
+		and eax, 0x81010100
+		je four
+		and eax, 0x1010100
+		jne nonePop
+		and esi, 0x80000000
+		jne four
+	nonePop:
+		pop esi
+		pop edi
+	none:
+		pop ebx
+		xor eax, eax
+		ret
+	which:
+		// Which came first, the character or the end? If neither, go on.
+		mov eax, dword ptr [edx - 4]
+		_emit 0x38		// cmp al, bl
+		_emit 0xd8
+		je at0
+		test al, al
+		je nonePop
+		_emit 0x38		// cmp ah, bl
+		_emit 0xdc
+		je at1
+		test ah, ah
+		je nonePop
+		shr eax, 0x10
+		_emit 0x38		// cmp al, bl
+		_emit 0xd8
+		je at2
+		test al, al
+		je nonePop
+		_emit 0x38		// cmp ah, bl
+		_emit 0xdc
+		je at3
+		test ah, ah
+		je nonePop
+		jmp four
+	at3:
+		pop esi
+		pop edi
+		lea eax, [edx - 1]
+		pop ebx
+		ret
+	at2:
+		lea eax, [edx - 2]
+		pop esi
+		pop edi
+		pop ebx
+		ret
+	at1:
+		lea eax, [edx - 3]
+		pop esi
+		pop edi
+		pop ebx
+		ret
+	at0:
+		lea eax, [edx - 4]
+		pop esi
+		pop edi
+		pop ebx
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Copies at most count characters of a string, and fills up with zero bytes to exactly
+//   count. If the string is as long as count or longer, the copy has no zero byte at its end.
+// In: to, from, a string ended by a zero byte, and count, on the stack (the normal C
+//   convention).
+// Out: eax is to.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strncpy from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _strncpy: the code of strncpy.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007378d0
+char* __cdecl strncpy(char* to, const char* from, size_t count)
+{
+	__asm
+	{
+		// ecx = count; none: return at once.
+		mov ecx, dword ptr [esp + 0xc]
+		push edi
+		test ecx, ecx
+		je nothing
+		push esi
+		push ebx
+		mov ebx, ecx
+		// esi = from, edi = to. ebx keeps the count.
+		mov esi, dword ptr [esp + 0x14]
+		test esi, 3
+		mov edi, dword ptr [esp + 0x10]
+		jne lead
+		shr ecx, 2
+		jne four
+		jmp single
+	lead:
+		// One character at a time until the address of from is divisible by 4.
+		mov al, byte ptr [esi]
+		inc esi
+		mov byte ptr [edi], al
+		inc edi
+		dec ecx
+		je done
+		test al, al
+		je padLead
+		test esi, 3
+		jne lead
+		mov ebx, ecx
+		shr ecx, 2
+		jne four
+	few:
+		// The 0 to 3 characters left.
+		and ebx, 3
+		je done
+	single:
+		mov al, byte ptr [esi]
+		inc esi
+		mov byte ptr [edi], al
+		inc edi
+		test al, al
+		je padNext
+		dec ebx
+		jne single
+	done:
+		// count is used up. Return to; there may be no zero byte.
+		mov eax, dword ptr [esp + 0x10]
+		pop ebx
+		pop esi
+		pop edi
+		ret
+	padLead:
+		// The string ended: fill what is left of count with zero bytes, single ones first.
+		test edi, 3
+		je padWords
+	padByte:
+		mov byte ptr [edi], al
+		inc edi
+		dec ecx
+		je finish
+		test edi, 3
+		jne padByte
+	padWords:
+		mov ebx, ecx
+		shr ecx, 2
+		jne padFour
+	padLast:
+		mov byte ptr [edi], al
+		inc edi
+	padNext:
+		dec ebx
+		jne padLast
+		pop ebx
+		pop esi
+	nothing:
+		mov eax, dword ptr [esp + 8]
+		pop edi
+		ret
+	storeFour:
+		// None of the four is 0: store them.
+		mov dword ptr [edi], edx
+		add edi, 4
+		dec ecx
+		je few
+	four:
+		// Read four characters at once: adding 0x7efefeff and comparing the carries tells
+		// whether one of them may be 0.
+		mov edx, 0x7efefeff
+		mov eax, dword ptr [esi]
+		add edx, eax
+		xor eax, 0xffffffff
+		xor eax, edx
+		mov edx, dword ptr [esi]
+		add esi, 4
+		test eax, 0x81010100
+		je storeFour
+		// One may be: clear everything after it and store the word.
+		test dl, dl
+		je lastOne
+		test dh, dh
+		je lastTwo
+		test edx, 0xff0000
+		je lastThree
+		test edx, 0xff000000
+		jne storeFour
+		mov dword ptr [edi], edx
+		jmp padAfter
+	lastThree:
+		and edx, 0xffff
+		mov dword ptr [edi], edx
+		jmp padAfter
+	lastTwo:
+		and edx, 0xff
+		mov dword ptr [edi], edx
+		jmp padAfter
+	lastOne:
+		xor edx, edx
+		mov dword ptr [edi], edx
+	padAfter:
+		add edi, 4
+		xor eax, eax
+		dec ecx
+		je padRest
+	padFour:
+		// Fill with whole words of zeros.
+		xor eax, eax
+	padStore:
+		mov dword ptr [edi], eax
+		add edi, 4
+		dec ecx
+		jne padStore
+	padRest:
+		and ebx, 3
+		jne padLast
+	finish:
+		mov eax, dword ptr [esp + 0x10]
+		pop ebx
+		pop esi
+		pop edi
+		ret
+	}
+}
+
 // HYPOTHESIS: the caller supplies 24 bytes and consumes only the double at +16.
 struct fn_0073de16_result
 {

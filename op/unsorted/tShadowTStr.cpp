@@ -3,7 +3,7 @@
 #include "unsorted/tShadowValues.h"
 #include "unsorted/fn_004D3143.h"
 
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // MATCH-ONLY: never called; makes this unit emit the inline constructor claimed at 0x004a03cd in
 // unsorted/tShadowValues.h; not a function of the original.
@@ -17,7 +17,7 @@ tShadowTStr *fn_emit_004a03cd()
 // FUNCTION: STARFLEETOP 0x004a03de
 void tShadowTStr::vfunction3( const char *param_1 )
 {
-	fn_007364c0( m08, param_1 );
+	strcpy( m08, param_1 );
 }
 
 // FUNCTION: STARFLEETOP 0x004a6907

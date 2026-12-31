@@ -16,7 +16,7 @@
 extern char g_00917e74;
 tShadowShip *fn_004a6fd8( long param_1 );
 void fn_004d3592( long arg1, long arg2 );
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: two 0x48-byte panel name buffers, holding "A7_WEAPONS" and "A7_EMPTY" in the image.
@@ -47,7 +47,7 @@ tArea7Schematic::tArea7Schematic( long param_1 ) : m_160( 0.0 )
 	m_psz14 = g_0084fc74;
 	m_15c = 0;
 	m_psz18 = g_0084fc78;
-	fn_007364c0( m_1c, g_0084fdb8 );
+	strcpy( m_1c, g_0084fdb8 );
 	m_psz58 = g_0084fcc0;
 	m_psz5c = 0;
 	m_10 = param_1;

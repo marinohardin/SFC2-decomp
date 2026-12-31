@@ -6,7 +6,7 @@
 #include "unsorted/ParseSFCSoundTable.h"
 
 // MATCH-ONLY: throw() keeps the constructor free of an exception frame.
-void fn_007364c0( char *aDest, const char *aSource ) throw();
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x0050e166
 ParseTabData::StringNode::StringNode( unsigned long param_1, unsigned long param_2, const char *param_3 )
@@ -14,7 +14,7 @@ ParseTabData::StringNode::StringNode( unsigned long param_1, unsigned long param
 {
 	field_0014 = (char *)malloc( strlen( param_3 ) + 1 );
 	if ( field_0014 )
-		fn_007364c0( field_0014, param_3 );
+		strcpy( field_0014, param_3 );
 }
 
 // FUNCTION: STARFLEETOP 0x0050e1d7

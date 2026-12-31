@@ -57,8 +57,8 @@ tBitmapFontEx *fn_00538098( const char *name )
 }
 
 void __fastcall fn_00537bd8( int* self );
-void fn_007364c0( char *to, const char *from );
-void fn_007364d0( char *to, const char *from );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 extern int g_00c3244c;	// the head of the list of fonts
 
@@ -78,9 +78,9 @@ tBitmapFontEx *fn_005380e3( const char *name )
 		font = new tBitmapFontEx;
 		if ( font != 0 ) {
 			char path[0x104];
-			fn_007364c0( path, "assets\\aafonts\\" );
-			fn_007364d0( path, name );
-			fn_007364d0( path, ".bft" );
+			strcpy( path, "assets\\aafonts\\" );
+			strcat( path, name );
+			strcat( path, ".bft" );
 			if ( !font->vfunction7( path ) ) {
 				delete font;
 				font = 0;

@@ -20,6 +20,15 @@
    "flags": "/nologo /MT /W3 /GR /GX /O2 /D WIN32 /D NDEBUG /D _WINDOWS /c",
    "note": "The network library the game links, 0x006cdb50 to 0x006f3000: the sdk-release line with the VC6 Processor Pack back end (toolchain/calibration/network_library.md)."
   },
+  "plain-release": {
+   "compiler": "6.4",
+   "include_first": [
+    ".",
+    "port"
+   ],
+   "flags": "/nologo /MT /W3 /GR /GX /Od /Gy /D WIN32 /D NDEBUG /D _WINDOWS /c",
+   "note": "The 3DNow! vector routines and the processor check, 0x0062aa30 to 0x0062b550: the sdk-release line with /Od /Gy for /O2 (toolchain/calibration/vector_routines.md)."
+  },
   "game-release": {
    "compiler": "6.4",
    "include_first": [
@@ -1622,8 +1631,8 @@
   "unsorted/fn_00627A80.cpp": {"profile": "sdk-release"},
   "unsorted/fn_00628000.cpp": {"profile": "sdk-release"},
   "unsorted/fn_00628540.cpp": {"profile": "sdk-release"},
-  "unsorted/fn_0062A000.cpp": {"profile": "sdk-release"},
-  "unsorted/fn_0062B000.cpp": {"profile": "sdk-release"},
+  "unsorted/fn_0062A000.cpp": {"profile": "plain-release"},
+  "unsorted/fn_0062B000.cpp": {"profile": "plain-release"},
   "unsorted/fn_00634000.cpp": {"profile": "sdk-release"},
   "unsorted/fn_00635000.cpp": {"profile": "sdk-release"},
   "unsorted/fn_00635360.cpp": {"profile": "sdk-release"},
@@ -1889,10 +1898,7 @@
   "unsorted/fn_00735000.cpp": {"profile": "sdk-release"},
   "unsorted/fn_00735CD5.cpp": {"profile": "game-release"},
   "unsorted/fn_00736000.cpp": {"profile": "game-release"},
-  "unsorted/fn_0073672D.cpp": {"profile": "game-release"},
-  "unsorted/fn_007368B5.cpp": {"profile": "game-release"},
   "unsorted/fn_00737000.cpp": {"profile": "game-release"},
-  "unsorted/fn_00737195.cpp": {"profile": "game-release"},
   "unsorted/fn_00737479.cpp": {"profile": "game-release"},
   "unsorted/fn_00737B72.cpp": {"profile": "game-release"},
   "unsorted/fn_00737CBE.cpp": {"profile": "game-release"},
@@ -2394,10 +2400,6 @@
   "unsorted/nSwitch__tUniqueName.cpp": {"profile": "sdk-release"},
   "unsorted/nSwitch__tUniqueNameClosed.cpp": {"profile": "sdk-release"},
   "unsorted/nSwitch__tUniqueNameReplaced.cpp": {"profile": "sdk-release"},
-  "unsorted/switchD_007365e5.cpp": {"profile": "game-release"},
-  "unsorted/switchD_00736767.cpp": {"profile": "game-release"},
-  "unsorted/switchD_00736ec5.cpp": {"profile": "game-release"},
-  "unsorted/switchD_00737047.cpp": {"profile": "game-release"},
   "unsorted/t2DMapControl.cpp": {"profile": "game-release"},
   "unsorted/t2DMapControl_004CEA3A.cpp": {"profile": "game-release"},
   "unsorted/t2DMapPanel.cpp": {"profile": "game-release"},

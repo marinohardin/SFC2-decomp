@@ -9,16 +9,16 @@
 
 
 
-
-
-
-
-
-
-
-
-
-// Returns the previous value of bit 0 of *lockPtr after setting it, in eax.
+// X86-ASSEMBLY: a port to any other processor must replace this helper.
+// Does: Sets bit 0 of *lockPtr, in one step that no other processor can interrupt.
+// In: lockPtr, the address of the lock.
+// Out: eax is the bit as it was: 0 if the lock was free and is now taken, 1 if somebody else
+//   has it.
+// Changes: eax and the flags.
+// Uses: x86.
+// Replace with: an atomic "or" with 1 that returns the old value (InterlockedOr, or fetch_or
+//   on a std::atomic), then its bit 0. It must also keep other reads and writes from moving
+//   across it, as the x86 one does.
 static inline int	atomicTestAndSet( int32u *lockPtr )
 {
 	__asm
