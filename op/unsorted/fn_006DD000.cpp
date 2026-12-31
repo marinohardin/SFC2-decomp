@@ -6,6 +6,7 @@
 #include "unsorted/fn_006db000_string.h"
 
 #include <list>
+#include <map>
 #include <set>
 
 #include "unsorted/tElement_006d56b0.h"
@@ -249,6 +250,29 @@ void fn_006dd840_Tree::fn_006dd840(fn_006dd840_Node* node)
 		operator delete(node);
 	}
 }
+
+// The library's erase of one element (<list>), for a list of thread pointers.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+class tThread;
+// FUNCTION: STARFLEETOP 0x006dd880
+template<> inline std::list<tThread*>::iterator std::list<tThread*>::erase( iterator _P )
+{
+	_Nodeptr _S = ( _P++ )._Mynode();
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+	_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+	allocator.destroy( &_Acc::_Value( _S ) );
+	_Freenode( _S );
+	--_Size;
+	return ( _P );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth( 0 )
+void fn_006dd880_emit( std::list<tThread*>& list )
+{
+	list.erase( list.begin() );
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
 // next, as 0x006e3750 does.
@@ -537,6 +561,25 @@ void fn_006ddbd0_open::fn_006ddbd0_use( const fn_006dbd80_Value& value )
 
 
 
+
+// The library's tree iterator decrement (<xtree>) for a map of strings to strings.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+typedef std::map<std::string, std::string>::_Imp fn_006dde20_tree;
+// FUNCTION: STARFLEETOP 0x006dde20
+template<> void fn_006dde20_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006dde80
 void fn_006dde80_Iterator::fn_006dde80()

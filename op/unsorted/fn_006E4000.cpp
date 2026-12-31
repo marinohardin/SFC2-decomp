@@ -401,6 +401,22 @@ void fn_006e48d0_object::fn_006e48d0()
 	field_98 = -1;
 }
 
+#define DETECTFIREWALLOP_MEMBERS
+#include "unsorted/DetectFirewallOp.h"
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006e19b0_object.h"
+#include "unsorted/tObject_006e3240.h"
+
+// FUNCTION: STARFLEETOP 0x006e4900
+WONAPI::DetectFirewallOp::DetectFirewallOp( fn_0046de63_object* servers ) :
+	WONAPI::ServerRequestOp( (fn_0046de63_Object*)servers )
+{
+	( (fn_006e48d0_object*)this )->fn_006e48d0();
+}
+
+// The compiler's deleting destructor, of the implicit destructor.
+// FUNCTION: STARFLEETOP 0x006e4930 ??_GDetectFirewallOp@WONAPI@@UAEPAXI@Z
+
 #include "unsorted/fn_0046de63_Object.h"
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_005d90f6_section.h"
@@ -471,6 +487,32 @@ public:
 // FUNCTION: STARFLEETOP 0x006e4af0
 fn_006e4af0_object::~fn_006e4af0_object()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x006e4ce0
+void WONAPI::DetectFirewallOp::fn_006e4ce0()
+{
+	if ( field_e4.m_00 )
+	{
+		field_e4.m_00->fn_vfunction1();
+		( (fn_006d4b60_ref< fn_006e0520_owner >*)&field_e4 )->clear();
+	}
+}
+
+// HYPOTHESIS: the reply is the counted byte block at +0xd8; what the three numbers read from it
+// are is not known.
+// FUNCTION: STARFLEETOP 0x006e4e70
+int WONAPI::DetectFirewallOp::fn_006e4e70()
+{
+	tRef_006e15b0& reply = *(tRef_006e15b0*)field_d8;
+	WONAPI::fn_006e16c0_object buffer( reply.mPtr ? reply.mPtr->m08 : 0, reply.mPtr ? reply.mPtr->m0c : 0 );
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	unsigned char kind = reader.fn_006e19b0();
+	short first = reader.fn_006e19c0();
+	short second = reader.fn_006e19c0();
+	if ( kind == 5 && first == 3 && second == 2 )
+		return reader.fn_006e19c0();
+	return 0x186d4;
 }
 
 #include <string>

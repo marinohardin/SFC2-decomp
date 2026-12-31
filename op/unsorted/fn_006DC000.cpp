@@ -311,6 +311,22 @@ fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator 
 	}
 }
 
+// The library's tree iterator increment (<xtree>), the copy the trees with 4-byte values share.
+// FUNCTION: STARFLEETOP 0x006dc680
+template<> void fn_006dc680_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
 // HYPOTHESIS: the element of a list whose nodes are 0xc bytes; its class is not known.
 struct fn_006dc6d0_Value
 {
