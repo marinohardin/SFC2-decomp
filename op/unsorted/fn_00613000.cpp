@@ -69,6 +69,8 @@ template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X )
 #include <string.h>
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/fn_00613f80_Target.h"
+#include "unsorted/tMapTerrain.h"
+#include "unsorted/fn_006d2e00_tree.h"
 
 void fn_00613e50( fn_0060f640_str* _P, const fn_0060f640_str& _V );
 
@@ -196,6 +198,46 @@ void fn_0060ff40_map::fn_006138b0( _Nodeptr root )
 	}
 }
 
+// The library vector's _Ufill for tMapTerrain, which copies it as the string class.
+// FUNCTION: STARFLEETOP 0x006138f0
+template<> void std::vector< tMapTerrain >::_Ufill( iterator _F, size_type _N, const tMapTerrain& _X )
+{
+	for ( ; 0 < _N; --_N, ++_F )
+		fn_00613e50( (fn_0060f640_str*)_F, *(const fn_0060f640_str*)&_X );
+}
+
+// MATCH-ONLY: the library tree's members that the original shares between its maps, written out
+// under the names their addresses have.
+typedef std::map< char, long >::_Imp fn_00613b70_tree;
+
+// FUNCTION: STARFLEETOP 0x00613b70
+template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X )
+{
+	_Nodeptr _Y = _Right( _X );
+	_Right( _X ) = _Left( _Y );
+	if ( _Left( _Y ) != _Nil )
+		_Parent( _Left( _Y ) ) = _X;
+	_Parent( _Y ) = _Parent( _X );
+	if ( _X == _Root() )
+		_Root() = _Y;
+	else if ( _X == _Left( _Parent( _X ) ) )
+		_Left( _Parent( _X ) ) = _Y;
+	else
+		_Right( _Parent( _X ) ) = _Y;
+	_Left( _Y ) = _X;
+	_Parent( _X ) = _Y;
+}
+
+// FUNCTION: STARFLEETOP 0x00613bc0
+template<> fn_00613b70_tree::_Nodeptr fn_00613b70_tree::_Buynode( _Nodeptr _Parg, char _Carg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof ( _Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_Isnil( _S ) = false;
+	return ( _S );
+}
+
 // FUNCTION: STARFLEETOP 0x00613be0
 fn_00613be0_entry* fn_00613be0_vector::fn_00613be0( const fn_00613be0_entry* first, const fn_00613be0_entry* last, fn_00613be0_entry* dest )
 {
@@ -209,6 +251,23 @@ void fn_00613be0_vector::fn_00613c30( fn_00613be0_entry* first, unsigned int n, 
 {
 	for ( ; 0 < n; --n, ++first )
 		new ( (void*)first ) fn_00613be0_entry( value );
+}
+
+// MATCH-ONLY: the library tree's iterator increment, written out so that this unit holds the copy
+// the original shares between its trees.
+// FUNCTION: STARFLEETOP 0x00613c70
+template<> void fn_00613c70_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
 }
 
 // HYPOTHESIS: the library's std::copy for CryptoPP::Integer.
@@ -230,6 +289,14 @@ unsigned short* fn_00613d00( unsigned short* first, unsigned short* last, unsign
 	return dest;
 }
 
+// The library's construct() for CryptoPP::Integer, which copies it as the string class.
+namespace std { template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V ); }
+// FUNCTION: STARFLEETOP 0x00613d40
+template<> void std::_Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V )
+{
+	new ( (void*)_P ) fn_0060f640_str( *(const fn_0060f640_str*)&_V );
+}
+
 // HYPOTHESIS: the 0x10-byte element of 0x00612b50's vector: a string and a byte.
 struct fn_00613d90_value
 {
@@ -242,6 +309,27 @@ struct fn_00613d90_value
 void fn_00613d90( fn_00612b50_vector::entry* _P, fn_00612b50_vector::entry* _V )
 {
 	new ( (void*)_P ) fn_00613d90_value( *(const fn_00613d90_value*)_V );
+}
+
+// The library's fill and copy_backward for CryptoPP::Integer.
+namespace std
+{
+template<> void fill( CryptoPP::Integer* _F, CryptoPP::Integer* _L, const CryptoPP::Integer& _X );
+template<> CryptoPP::Integer* copy_backward( CryptoPP::Integer* _F, CryptoPP::Integer* _L, CryptoPP::Integer* _X );
+}
+// FUNCTION: STARFLEETOP 0x00613de0
+template<> void std::fill( CryptoPP::Integer* _F, CryptoPP::Integer* _L, const CryptoPP::Integer& _X )
+{
+	for ( ; _F != _L; ++_F )
+		*_F = _X;
+}
+
+// FUNCTION: STARFLEETOP 0x00613e10
+template<> CryptoPP::Integer* std::copy_backward( CryptoPP::Integer* _F, CryptoPP::Integer* _L, CryptoPP::Integer* _X )
+{
+	while ( _F != _L )
+		*--_X = *--_L;
+	return _X;
 }
 
 // HYPOTHESIS: the library allocator construct() instantiation for the string class at 0x0060f640.
@@ -326,3 +414,23 @@ fn_00613f80_Target& fn_00613f80_Target::fn_00613f80( void* pDesc )
 	}
 	return *this;
 }
+
+// MATCH-ONLY: never called; with inlining off, uses make VC6 emit the library members above, which
+// are protected, hence the classes.
+struct fn_emit_006138f0_vector : public std::vector< tMapTerrain >
+{
+	void	fill( const tMapTerrain& value );
+};
+struct fn_emit_00613b70_tree : public fn_00613b70_tree
+{
+	void	use();
+};
+#pragma inline_depth( 0 )
+void fn_emit_006138f0_vector::fill( const tMapTerrain& value ) { _Ufill( 0, 1, value ); }
+void fn_emit_00613b70_tree::use() { _Lrotate( _Buynode( 0, 0 ) ); }
+void fn_emit_006138f0( fn_emit_006138f0_vector* object, fn_emit_00613b70_tree* tree )
+{
+	object->fill( tMapTerrain() );
+	tree->use();
+}
+#pragma inline_depth()

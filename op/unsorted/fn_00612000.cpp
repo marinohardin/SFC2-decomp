@@ -258,12 +258,12 @@ template<> std::vector< CryptoPP::Integer >::~vector()
 	_First = 0, _Last = 0, _End = 0;
 }
 
-// HYPOTHESIS: a 0xc-byte element; only the vector's size and _Ufill are named for it.
-class tMapTerrain
-{
-public:
-	long	pad00[3];
-};
+#include "unsorted/tMapTerrain.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00612880
 template<> std::vector< tMapTerrain >::size_type std::vector< tMapTerrain >::size() const
