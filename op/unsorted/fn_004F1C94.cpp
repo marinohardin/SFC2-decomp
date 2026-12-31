@@ -1,5 +1,20 @@
 #include <math.h>
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_008cc620_object.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004f1783
+void fn_004f1783()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: an identity matrix (the name other units use).
+// FUNCTION: STARFLEETOP 0x004f1794
+tMatrix gMatrix_00933f00;
 
 extern char g_00934048;
 extern long g_00857914;

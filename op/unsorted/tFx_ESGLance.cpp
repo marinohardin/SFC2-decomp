@@ -12,6 +12,22 @@ extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
 
 float fn_004baeb1(float x);
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004f2363
+void fn_004f2363()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004f2374
+tMatrix g_00934070;
+
 // FUNCTION: STARFLEETOP 0x004f242a
 tFx_ESGLance::tFx_ESGLance()
 {
