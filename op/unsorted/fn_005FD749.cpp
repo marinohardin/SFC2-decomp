@@ -13,6 +13,23 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005fd726
+void fn_005fd726()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005fd737
+tMatrix g_00c39c58;
+
 namespace nAsyncClientPlayerProcedures
 {
 
