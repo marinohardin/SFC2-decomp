@@ -31,3 +31,15 @@ void fn_005c8026()
 {
 	atexit(fn_004bd431);
 }
+
+// FUNCTION: STARFLEETOP 0x005c8047
+void fn_005c8047()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005c8068
+void fn_005c8068()
+{
+	atexit(fn_004bd431);
+}
