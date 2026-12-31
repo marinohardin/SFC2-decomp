@@ -29,7 +29,7 @@
 #include "unsorted/tObject_0092deb4.h"
 
 // Defined in unsorted/fn_00606382.cpp.
-extern std::string g_00c3a370;
+#include "unsorted/g_00c3a370_Owner.h"
 // HYPOTHESIS: a string like the one above; 0x0060668e builds the registry entry from it.
 extern std::string g_00c3a398;
 
@@ -90,7 +90,7 @@ void nAsyncClientSecurityProcedures::tInitialize::fn_0060668e( const nDataStore:
 	std::string key = entry.fn_005d9be5();
 	if( tCommandLineArgs::Instance()->ParameterPresent( "testauth" ) )
 	{
-		key = g_00c3a370;
+		key = g_00c3a370_Owner::g_00c3a370;
 	}
 	key = fn_005d11f8( key );
 

@@ -12,17 +12,18 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
+#include "Tiger/tvectormath.h"
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified.
+// FUNCTION: STARFLEETOP 0x00606cbb
+void fn_00606cbb()
+{
+	atexit( fn_004bd431 );
+}
+// HYPOTHESIS: a global tMatrix at 0x00c3a3f0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00606ccc
+tMatrix g_00c3a3f0;
 
 // The SDK's inline destructor, which the original expands in the destructor below.
 inline tOptex::tGuard::~tGuard()

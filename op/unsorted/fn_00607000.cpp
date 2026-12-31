@@ -4,12 +4,36 @@ class fn_0060a54d_class;
 fn_0060a54d_class* fn_00607d61();
 
 #include "unsorted/c_005cf073_Object.h"
+#include "Tiger/tvectormath.h"
 
-// HYPOTHESIS: the global at 0x00c3a440 is an auto_ptr; its atexit destructor runs 0x004bdccf,
-// where this instance's body is folded.
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006070ed
+void fn_006070ed()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c3a448; its name is not known.
+// FUNCTION: STARFLEETOP 0x006070fe
+tMatrix g_00c3a448;
+
+// HYPOTHESIS: a stand-in; the guarded destructor shows a static member, of a class not known.
+class g_00c3a440_Owner
+{
+public:
+	static c_auto_ptr<c_005cf073_Object> g_00c3a440;
+};
+
+// HYPOTHESIS: the static member at 0x00c3a440 is an auto_ptr; its atexit destructor runs
+// 0x004bdccf, where this instance's body is folded.
+// FUNCTION: STARFLEETOP 0x00607135
 // FUNCTION: STARFLEETOP 0x00607129
 // FUNCTION: STARFLEETOP 0x0060711a
-c_auto_ptr<c_005cf073_Object> g_00c3a440;
+c_auto_ptr<c_005cf073_Object> g_00c3a440_Owner::g_00c3a440;
 
 // HYPOTHESIS: a small object that keeps the pointer 0x00607d61 returns; its class is unnamed
 class fn_006071ba_Object
@@ -27,7 +51,7 @@ public:
 // FUNCTION: STARFLEETOP 0x00607150
 fn_006071ba_Object *fn_00607150()
 {
-	c_auto_ptr<fn_006071ba_Object> &owner = reinterpret_cast<c_auto_ptr<fn_006071ba_Object> &>( g_00c3a440 );
+	c_auto_ptr<fn_006071ba_Object> &owner = reinterpret_cast<c_auto_ptr<fn_006071ba_Object> &>( g_00c3a440_Owner::g_00c3a440 );
 	if ( owner.get() == 0 )
 		owner = c_auto_ptr<fn_006071ba_Object>( new fn_006071ba_Object );
 	return owner.get();
