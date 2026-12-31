@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <new>
+#include <stdexcept>
 
 #include "unsorted/fn_0045e01d_object.h"
 #include "unsorted/tCampaignState.h"
@@ -73,6 +74,14 @@ void fn_0045e01d_object::fn_0045e01d( unsigned int count )
 	operator delete( field_04 );
 	field_04 = newmap;
 	field_08 += count;
+}
+
+// The deque's report of a length over its limit. MATCH-ONLY: the class the analysis files it under
+// is the exception it throws.
+// FUNCTION: STARFLEETOP 0x0045e12d
+void fn_0045e01d_object::fn_0045e12d()
+{
+	throw std::length_error( "deque<T> too long" );
 }
 
 // The library's copy_backward and copy over the queue of names at tCampaignState+0x1114.
