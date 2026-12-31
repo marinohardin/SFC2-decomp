@@ -4,6 +4,7 @@
 
 #include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tD3DTexInfo.h"
+#include "Tiger/tvectormath.h"
 
 // Restores the surfaces that were lost; false when one cannot be restored.
 // FUNCTION: STARFLEETOP 0x006a93a0
@@ -18,6 +19,10 @@ unsigned char tD3DViewMgr::mRestoreTextures()
 	}
 	return ok;
 }
+
+// HYPOTHESIS: a global matrix at 0x00c7c1e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x006a93f0
+tMatrix g_00c7c1e8;
 
 // FUNCTION: STARFLEETOP 0x006a9410
 tD3DTexInfo::~tD3DTexInfo()

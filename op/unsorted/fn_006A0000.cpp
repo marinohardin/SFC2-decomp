@@ -1,6 +1,7 @@
 #include <ctype.h>
 #include <string.h>
 
+#define tFrameTimer_CONSTRUCTOR
 #include "Tiger/tZipInfoMgr.h"
 #include "Tiger/tclock.h"
 #include "unsorted/fn_00c7c120_Object.h"
@@ -242,6 +243,9 @@ tTexBmp* tTexMgr::mIDToTexBmp(int handle)
     }
     return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006a0950
+tFrameTimer g_00c7c120;
 
 // HYPOTHESIS: an inlined helper with no address of its own; the name is descriptive. mPause's
 // second part lookup keeps its exception temporary in a stack slot of its own, which the same

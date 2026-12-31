@@ -5,6 +5,7 @@
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/twDLLMgrBase.h"
 #include "dmp3d/common/texBmp.h"
+#include "Tiger/tvectormath.h"
 
 // HYPOTHESIS: the name of the global at 0x00c7c190.
 extern twDLLMgrBase gDLLMgr;
@@ -52,6 +53,10 @@ unsigned char tTexBmp::mUnlock( void )
 	}
 	return true;
 }
+
+// HYPOTHESIS: a global matrix at 0x00c7c1a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x006a6570
+tMatrix g_00c7c1a0;
 
 // Looks for the view DLLs in the default folders, then in a dmp3d folder beside the current one,
 // then in \work\dmp3d.

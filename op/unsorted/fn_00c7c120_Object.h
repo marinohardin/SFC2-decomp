@@ -7,6 +7,25 @@
 // aClockPart->mGetMicroseconds().
 class tFrameTimer {
 public:
+// MATCH-ONLY: the constructor is seen only by the unit that defines the global, unsorted/fn_006A0000.cpp.
+#ifdef tFrameTimer_CONSTRUCTOR
+	// HYPOTHESIS: inline; the original's code is only the global's initializer, 0x006a0950.
+	tFrameTimer()
+	{
+		field_00 = 0;
+		field_08 = 0.0;
+		field_10 = 0.0;
+		field_18 = 0.0;
+		field_20 = 0;
+		field_28 = 0.0;
+		field_30 = 0.0;
+		field_38 = 20.0f;
+		field_3c = 0.05f;
+		for ( int i = 0; i < 10; i++ )
+			field_40[i] = 0.005f;
+		field_68 = 0;
+	}
+#endif
 	// Pauses when the argument is set, else resumes; the calls nest.
 	void mPause(unsigned char param_1);    // 0x006a09d0
 	void mNewFrame();
