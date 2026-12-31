@@ -4,6 +4,7 @@
 // Profile:   network-release (harness/units.json)
 
 #define FN_006EE3D0_RESULT_EXPANDED
+#define WONAPI_GETCERTOP_MEMBERS	// MATCH-ONLY: 0x006d8230 is made from the members
 #include "unsorted/fn_006d4b60_owner.h"
 
 // HYPOTHESIS: the owner is the class of 0x006d58c0, which hands out its object at +0xd8.
@@ -14,6 +15,11 @@ WONAPI::GetCertOp::GetCertOp( fn_006d4b60_owner* owner ) :
 {
 	field_11c0 = false;
 }
+
+// The compiler's own destructors; the constructor above brings the vftable they come with.
+// FUNCTION: STARFLEETOP 0x006d8210 ??_GGetCertOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d8230 ??1GetCertOp@WONAPI@@UAE@XZ
 
 #define TREF_006E15B0_EXPANDED
 #include "unsorted/WONAPI__SocketOp.h"

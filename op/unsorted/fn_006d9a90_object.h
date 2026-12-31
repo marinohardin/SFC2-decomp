@@ -34,35 +34,7 @@ public:
 class tRef_006e15b0;
 
 #ifdef FN_006D9A90_OBJECT_EXPANDED_KEYS
-// MATCH-ONLY: a fn_006ed560_object by a name of its own, for the unit that expands its destructor
-// (claimed at 0x005d9e48 in another unit): no copy of that symbol is emitted, and the strings are
-// released by hand, because the original calls _Tidy for the second and expands it for the first, and
-// sets no unwind state of the first's own.
-class fn_006d9a90_keyed
-{
-public:
-	~fn_006d9a90_keyed()
-	{
-		typedef std::string tText;
-		reinterpret_cast< tText* >( m1058 )->tText::~tText();
-		if( m104c == 0 )
-			;
-		else if( refcnt( m104c ) == 0 || refcnt( m104c ) == tText::_FROZEN )
-			std::allocator< unsigned char >().deallocate( m104c - 1, m1054 + 2 );
-		else
-			--refcnt( m104c );
-		m104c = 0, m1050 = 0, m1054 = 0;
-	}
-	static unsigned char& refcnt( const unsigned char* buffer ) { return ( (unsigned char*)buffer )[ -1 ]; }
-
-	unsigned long m0000[ 0x1048 / 4 ];
-	char m1048[ 0x4 ];	// the first string: its allocator, its buffer, its length and its room
-	unsigned char* m104c;
-	unsigned int m1050;
-	unsigned int m1054;
-	char m1058[ 0x10 ];	// the second string
-	unsigned long m1068[ 0x4c / 4 ];
-};
+#include "unsorted/fn_006d9a90_keyed.h"
 #endif
 
 // HYPOTHESIS: an object with two of the keyed objects; its name and the members' are unknown.

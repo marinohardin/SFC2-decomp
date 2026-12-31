@@ -91,19 +91,42 @@ public:
 	fn_006d4b60_ref< fn_0046de63_Object > field_d8;
 };
 
+// MATCH-ONLY: unsorted/fn_006D8000.cpp sets the switch to see the real base and the members, from
+// which the compiler makes GetCertOp's destructor; the other units only call it.
+#ifdef WONAPI_GETCERTOP_MEMBERS
+#include "unsorted/fn_006d8230_members.h"
+#define WONAPI_SERVERREQUESTOP_BASE WONAPI::ServerOp
+#else
+#define WONAPI_SERVERREQUESTOP_BASE fn_006e0520_owner
+#endif
+
 // Name from the exe's RTTI, which gives it the bases WONAPI::ServerOp, AsyncOpWithTracker and
 // AsyncOp. HYPOTHESIS: fn_006e0520_owner stands for the last of them, whose members are claimed
 // there; and the constructor takes the counted object as a plain pointer.
-namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
+namespace WONAPI { class ServerRequestOp : public WONAPI_SERVERREQUESTOP_BASE
 	{
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
+#ifdef WONAPI_GETCERTOP_MEMBERS
+		virtual ~ServerRequestOp() {}
+
+	protected:
+		char field_88[ 0x9c - 0x88 ];
+		fn_006d8230_list field_9c;
+		char field_a8[ 0xac - 0xa8 ];
+		tElement_006dbc40 field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		fn_006d8230_value field_d0;
+		fn_006d8230_ref field_d4;	// HYPOTHESIS: the request, a byte block
+		fn_006d8230_ref field_d8;	// HYPOTHESIS: the reply, a byte block
+#else
 		virtual ~ServerRequestOp();
 
 	protected:
 		char field_3c[ 0xd4 - 0x3c ];
 		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
 		char field_d8[ 0xdc - 0xd8 ];
+#endif
 	};
 }
 
@@ -113,22 +136,36 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 	{
 	public:
 		GetCertOp( fn_006d4b60_owner* owner );
-		virtual ~GetCertOp();	// 0x006d8230
+#ifndef WONAPI_GETCERTOP_MEMBERS
+		virtual ~GetCertOp();	// 0x006d8230, the compiler's own
+#endif
 		int fn_006d85d0();
 		int fn_006d86d0();
 		int fn_006d89e0();
 		int fn_006d9740( fn_006e19b0_object& reader );
 		int fn_006d8b90();
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
+#ifndef WONAPI_GETCERTOP_MEMBERS
 		int result() const { return m30; }
+#endif
 
 	private:
 		fn_006d4b60_ref< fn_0046de63_Object > field_dc;	// the owner
+#ifdef WONAPI_GETCERTOP_MEMBERS
+		__declspec( property( get = fn_keyed ) ) fn_006ed560_object& field_e0;
+		fn_006ed560_object& fn_keyed() { return reinterpret_cast< fn_006ed560_object& >( m_keyed ); }
+		fn_006d9a90_keyed m_keyed;
+#else
 		fn_006ed560_object field_e0;
+#endif
 		fn_006d4b60_ref< fn_0046de63_Object > field_1194;
 		long field_1198;
 		fn_006d4b60_ref< fn_0046de63_Object > field_119c;
+#ifdef WONAPI_GETCERTOP_MEMBERS
+		std::basic_string<unsigned char> field_11a0;
+#else
 		std::string field_11a0;
+#endif
 		std::wstring field_11b0;
 		bool field_11c0;
 		int field_11c4;	// the step the operation is at
