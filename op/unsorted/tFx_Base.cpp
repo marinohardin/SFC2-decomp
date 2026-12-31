@@ -227,7 +227,6 @@ void tProbeHeadBase::vfunction0(void *a)
 	}
 }
 
-extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 extern tMatrix gMatrix_0092f620;
 
 // FUNCTION: STARFLEETOP 0x004ed256
@@ -245,9 +244,9 @@ void tFx_Base::vfunction3(void *a)
 	for (int i = 0; i < 32; i++)
 	{
 		float angle = i * (1.0f / 32) * 6.2831854;	// the exe's double: two pi to seven places
+		float c = cos(angle);
 		float s = sin(angle);
-		float c = fn_00737fa4(angle);
-		view->mVtxCoord(s * field_10 + centre.x, c * field_10 + centre.y, centre.z);
+		view->mVtxCoord(c * field_10 + centre.x, s * field_10 + centre.y, centre.z);
 	}
 	view->mEndPrimitive();
 	view->mSetCameraMtx(gMatrix_0092f5b8);

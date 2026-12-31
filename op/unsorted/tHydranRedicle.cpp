@@ -40,8 +40,6 @@ const float g_007a0a64 = 10.0f;
 const float g_007a0a68 = 1.0f / 32.0f;
 const float g_007a0a70 = 2.0f;
 
-extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
-
 float fn_004baeb1( float x );
 
 // MATCH-ONLY: the initial value in a macro; the manifest tool reads a global's definition only when
@@ -65,8 +63,8 @@ void fn_00499529()
 		g_0084ee74[2] = g_008cc620->vfunction2( "assets/textures/HydranRedicleCircle-noise2.bmp", 1, 0, 0 );
 		for( int i = 0; i < 32; i++ )
 		{
-			g_00917520[i][0] = sin( i * g_007a0a68 * kPi * 2.0 );
-			g_00917520[i][1] = fn_00737fa4( i * g_007a0a68 * kPi * 2.0 );
+			g_00917520[i][0] = cos( i * g_007a0a68 * kPi * 2.0 );
+			g_00917520[i][1] = sin( i * g_007a0a68 * kPi * 2.0 );
 		}
 	}
 	g_009176e0 = 1;

@@ -7,9 +7,6 @@
 
 #include "Tiger/tvectormath.h"
 
-// HYPOTHESIS: the cosine; the symbol table has no name for it.
-extern "C" double fn_00737fa4( double x );
-
 // The original loads this one and multiplies it by the size; VC6 does so when the size is written first.
 const float g_007a0be8 = 0.5f;
 
@@ -22,8 +19,8 @@ void fn_0049e0a4( tPoint2 *out, float x, float y, float angle )
 {
 	y += g_00917ae8 * g_007a0be8 * 2.65;
 	tPoint2 result;
-	result.x = sin( angle ) * x - fn_00737fa4( angle ) * y;
-	result.y = fn_00737fa4( angle ) * x + sin( angle ) * y - g_00917ae8 * g_007a0be8 * 2.65;
+	result.x = cos( angle ) * x - sin( angle ) * y;
+	result.y = sin( angle ) * x + cos( angle ) * y - g_00917ae8 * g_007a0be8 * 2.65;
 	out->x = result.x;
 	out->y = result.y;
 }

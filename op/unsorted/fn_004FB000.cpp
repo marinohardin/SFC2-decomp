@@ -16,9 +16,6 @@ extern const float g_007aa55c;
 extern const float g_007aa560;
 extern tPoint3 g_00946158;
 
-// The C runtime's pow by its use here, still unnamed in the symbol table.
-extern "C" double fn_00739769(double, double);
-extern "C" double fn_00737fa4(double);
 // Set once the N = 20 grid is built.
 extern unsigned char g_009461b8;
 
@@ -37,7 +34,7 @@ void tHypermass<20>::fn_004fa6ec()
 				float half = field_04 * 0.5f;
 				int dx = (int) (col - half);
 				int dy = (int) (row - half);
-				field_1c[row * 20 + col][3] = field_14 / fn_00739769(2.71828182845904, (dy * dy + dx * dx) / field_0c);
+				field_1c[row * 20 + col][3] = field_14 / pow(2.71828182845904, (dy * dy + dx * dx) / field_0c);
 			}
 		}
 		for (int i = 0; i < field_04; i++)
@@ -99,26 +96,26 @@ tPoint3 tHypermass<24>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 24 instance of 0x004fa58f (row stride 24 cells).
-// HYPOTHESIS: s first holds half the grid, then the sine, as in 0x004fc104.
+// HYPOTHESIS: c first holds half the grid, then the cosine, as in 0x004fc104.
 // FUNCTION: STARFLEETOP 0x004fb34c
 template<>
 tPoint2 tHypermass<24>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float s = n * 0.5f;
-	float x = ((int) param_3 - s) * field_10;
+	float c = n * 0.5f;
+	float x = ((int) param_3 - c) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - s) * field_10;
+	float y = ((int) param_2 - c) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	s = (float) sin(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
-	double c = fn_00737fa4(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	c = (float) cos(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	double s = sin(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
-	p.x = x * s - y * c;
-	p.y = x * c + y * s;
+	p.x = x * c - y * s;
+	p.y = x * s + y * c;
 	return p;
 }
 
@@ -160,7 +157,7 @@ void tHypermass<24>::fn_004fa6ec()
 				float half = field_04 * 0.5f;
 				int dx = (int) (col - half);
 				int dy = (int) (row - half);
-				field_1c[row * 24 + col][3] = field_14 / fn_00739769(2.71828182845904, (dy * dy + dx * dx) / field_0c);
+				field_1c[row * 24 + col][3] = field_14 / pow(2.71828182845904, (dy * dy + dx * dx) / field_0c);
 			}
 		}
 		for (int i = 0; i < field_04; i++)
@@ -222,26 +219,26 @@ tPoint3 tHypermass<28>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 28 instance of 0x004fa58f (row stride 28 cells).
-// HYPOTHESIS: s first holds half the grid, then the sine, as in 0x004fb34c.
+// HYPOTHESIS: c first holds half the grid, then the cosine, as in 0x004fb34c.
 // FUNCTION: STARFLEETOP 0x004fb7df
 template<>
 tPoint2 tHypermass<28>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float s = n * 0.5f;
-	float x = ((int) param_3 - s) * field_10;
+	float c = n * 0.5f;
+	float x = ((int) param_3 - c) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - s) * field_10;
+	float y = ((int) param_2 - c) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	s = (float) sin(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
-	double c = fn_00737fa4(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	c = (float) cos(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	double s = sin(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
-	p.x = x * s - y * c;
-	p.y = x * c + y * s;
+	p.x = x * c - y * s;
+	p.y = x * s + y * c;
 	return p;
 }
 
@@ -283,7 +280,7 @@ void tHypermass<28>::fn_004fa6ec()
 				float half = field_04 * 0.5f;
 				int dx = (int) (col - half);
 				int dy = (int) (row - half);
-				field_1c[row * 28 + col][3] = field_14 / fn_00739769(2.71828182845904, (dy * dy + dx * dx) / field_0c);
+				field_1c[row * 28 + col][3] = field_14 / pow(2.71828182845904, (dy * dy + dx * dx) / field_0c);
 			}
 		}
 		for (int i = 0; i < field_04; i++)
@@ -345,26 +342,26 @@ tPoint3 tHypermass<32>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 32 instance of 0x004fa58f (row stride 32 cells).
-// HYPOTHESIS: s first holds half the grid, then the sine, as in 0x004fb34c.
+// HYPOTHESIS: c first holds half the grid, then the cosine, as in 0x004fb34c.
 // FUNCTION: STARFLEETOP 0x004fbc70
 template<>
 tPoint2 tHypermass<32>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float s = n * 0.5f;
-	float x = ((int) param_3 - s) * field_10;
+	float c = n * 0.5f;
+	float x = ((int) param_3 - c) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - s) * field_10;
+	float y = ((int) param_2 - c) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	s = (float) sin(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
-	double c = fn_00737fa4(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	c = (float) cos(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	double s = sin(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
-	p.x = x * s - y * c;
-	p.y = x * c + y * s;
+	p.x = x * c - y * s;
+	p.y = x * s + y * c;
 	return p;
 }
 
@@ -406,7 +403,7 @@ void tHypermass<32>::fn_004fa6ec()
 				float half = field_04 * 0.5f;
 				int dx = (int) (col - half);
 				int dy = (int) (row - half);
-				field_1c[row * 32 + col][3] = field_14 / fn_00739769(2.71828182845904, (dy * dy + dx * dx) / field_0c);
+				field_1c[row * 32 + col][3] = field_14 / pow(2.71828182845904, (dy * dy + dx * dx) / field_0c);
 			}
 		}
 		for (int i = 0; i < field_04; i++)

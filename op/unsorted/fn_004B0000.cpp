@@ -24,9 +24,6 @@ extern tMatrix g_00919960;
 // through its second.
 extern void (*g_p008ac574)(float, float *);
 
-// The C runtime's pow by its use here, still unnamed in the symbol table.
-extern "C" double fn_00739769(double, double);
-
 // HYPOTHESIS: two coordinates passed and stored together; the type is not named.
 struct fn_004b00bb_point
 {
@@ -125,7 +122,7 @@ void fn_004b00bb_owner::fn_004b01ce( tView3D *view )
 			float dy = y - m_00.y;
 			points[row][col].x = x;
 			points[row][col].y = y;
-			points[row][col].z = -20.0 / fn_00739769( 2.71828182845904, ( dy * dy + dx * dx ) / size );
+			points[row][col].z = -20.0 / pow( 2.71828182845904, ( dy * dy + dx * dx ) / size );
 			x += stepX;
 		}
 		y += stepY;

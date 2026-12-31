@@ -87,7 +87,7 @@ void tEntityShip::fn_00417582(short *param_1, short *param_2, short *param_3, fl
 	}
 }
 
-extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
+extern "C" double sin(double);
 
 // HYPOTHESIS: an inline conversion of degrees to the 65536 units of a turn; the statics below are
 // filled at run time with folded constants, as an inline call's result is.
@@ -177,9 +177,9 @@ void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float
 	y = field_948[10] * 0.01745328f;
 	z = field_948[11] * 0.01745328f;
 	x = field_948[9] * 0.01745328f;
-	field_92a = (short)(fn_00737fa4(x) * maxX * field_a34[0]);
-	field_92c = (short)(maxY * (field_a34[1] * fn_00737fa4(y)));
-	field_92e = (short)(field_a34[2] * (maxZ * fn_00737fa4(z)));
+	field_92a = (short)(sin(x) * maxX * field_a34[0]);
+	field_92c = (short)(maxY * (field_a34[1] * sin(y)));
+	field_92e = (short)(field_a34[2] * (maxZ * sin(z)));
 }
 
 // FUNCTION: STARFLEETOP 0x00417b2a
