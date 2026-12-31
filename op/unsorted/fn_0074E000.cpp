@@ -8,10 +8,36 @@
 
 int fn_00736b21( FILE* stream, __int64* position );
 int fn_00736c14( FILE* stream, char* buffer, int mode, unsigned int size );
+unsigned short fn_0075a991( unsigned short ch, FILE* stream );
+bool fn_0040608b( const unsigned char* buf, void* stream, unsigned int count );
 
 // The library's virtual members of the file buffers, written out here: its header defines them in
 // the class.
 // MATCH-ONLY: inline, so that the copies other units compile from the header do not clash.
+// FUNCTION: STARFLEETOP 0x0074e000
+template<> inline std::wfilebuf::int_type std::wfilebuf::pbackfail( int_type _C )
+{
+	if( gptr() != 0 && eback() < gptr()
+		&& ( std::char_traits<unsigned short>::eq_int_type( std::char_traits<unsigned short>::eof(), _C )
+			|| std::char_traits<unsigned short>::eq_int_type( std::char_traits<unsigned short>::to_int_type( gptr()[-1] ), _C ) ) )
+	{
+		_Gndec();
+		return std::char_traits<unsigned short>::not_eof( _C );
+	}
+	else if( _File == 0 || std::char_traits<unsigned short>::eq_int_type( std::char_traits<unsigned short>::eof(), _C ) )
+		return std::char_traits<unsigned short>::eof();
+	else if( _Pcvt == 0 )
+		return fn_0075a991( std::char_traits<unsigned short>::to_char_type( _C ), _File ) != WEOF ? _C : std::char_traits<unsigned short>::eof();
+	else if( 0 < _Str->size() && fn_0040608b( (const unsigned char*)_Str->begin(), _File, _Str->size() ) )
+	{
+		_Str->erase();
+		_State = _State0;
+		return _C;
+	}
+	else
+		return std::char_traits<unsigned short>::eof();
+}
+
 // FUNCTION: STARFLEETOP 0x0074e0b7
 template<> inline std::wfilebuf::int_type std::wfilebuf::underflow()
 {
@@ -47,7 +73,7 @@ template<> inline int std::filebuf::sync()
 	return _File == 0 || 0 <= fflush( _File ) ? 0 : -1;
 }
 
-// MATCH-ONLY: never called; makes VC6 emit the four inline members above in this unit.
+// MATCH-ONLY: never called; makes VC6 emit the five inline members above in this unit.
 struct fn_emit_0074e0b7_wide : std::wfilebuf
 {
 	void apply( unsigned short* buffer, std::streamsize count );
@@ -61,6 +87,7 @@ struct fn_emit_0074e34f_narrow : std::filebuf
 #pragma inline_depth(0)
 void fn_emit_0074e0b7_wide::apply( unsigned short* buffer, std::streamsize count )
 {
+	_Myt::pbackfail( 0 );
 	_Myt::underflow();
 	_Myt::seekoff( 0, std::ios_base::beg );
 	_Myt::setbuf( buffer, count );

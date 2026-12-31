@@ -324,6 +324,34 @@ fn_0072c990_owner::~fn_0072c990_owner()
 	fOptex.Leave();
 }
 
+#include "unsorted/tJobManager.h"
+#include <list>
+
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Done() const
+{
+	fPointerOptex.Leave();
+}
+
+typedef tSingleAccessWrapper< std::list< tJobManager::tJob > >::iPtr fn_0072cae0_pointer;
+
+// The SDK's inline Done of an access pointer, in the one copy the linker kept for all of them.
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x0072cae0
+template<> inline void tAccessPointer< std::list< tJobManager::tJob >, tSingleAccessWrapper< std::list< tJobManager::tJob > > >::Done()
+{
+	static_cast< fn_0072c2d0_optex& >( fAccess ).Enter();
+	if( fPointer != NULL )
+	{
+		fPointerGuard->Done();
+		fPointer = NULL;
+	}
+	fAccess.Leave();
+}
+
+// MATCH-ONLY: its address is taken so that the specialization above is emitted.
+void ( fn_0072cae0_pointer::*g_fn_emit_0072cae0 )() = &fn_0072cae0_pointer::Done;
+
 class fn_0072cc20_owner
 {
 public:
