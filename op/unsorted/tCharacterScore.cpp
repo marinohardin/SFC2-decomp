@@ -27,5 +27,8 @@ tCharacterScore::tCharacterScore( const tCharacterScore& other )
 {
 }
 
+// The deleting destructor is emitted with the vftable.
+// FUNCTION: STARFLEETOP 0x0053e583 ??_GtCharacterScore@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0053e59f ??1tCharacterScore@@UAE@XZ
