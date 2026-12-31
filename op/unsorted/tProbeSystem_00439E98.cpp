@@ -1,6 +1,8 @@
 // Unit:      unsorted/tProbeSystem_00439E98.cpp
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tProbeSystem.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntityMgr.h"
@@ -16,6 +18,11 @@ extern tEntityMgr g_008e1060;
 extern tScrollText_Base* g_0096908c;
 // HYPOTHESIS: a colour (0xffff0000) the scrolling text takes by address.
 extern const char g_0079b088[];
+
+// HYPOTHESIS: a global tMatrix at 0x0090b150; its name is not known.
+// FUNCTION: STARFLEETOP 0x00439e75
+// FUNCTION: STARFLEETOP 0x00439e86
+tMatrix g_0090b150;
 
 // FUNCTION: STARFLEETOP 0x00439e98
 bool tProbeSystem::fn_00439e98()
