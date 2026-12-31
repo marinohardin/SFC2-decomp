@@ -20,7 +20,7 @@ public:
 	void SelectProfile( const std::string& name );	// 0x006f6c60
 	bool CheckSectionName( const std::string& name );
 	void GetValue( const std::string& name, long* value );
-	void GetList( const std::string& name, std::vector<std::string>* list, std::vector<std::string>* defaultList );
+	void GetList( const std::string& name, std::vector<std::string>* list, std::vector<std::string>* names );
 	void GetList( const std::string& name, std::vector< long >* values, std::vector< std::string >* strings );
 	void GetList( const std::string& name, std::vector< float >* values, std::vector< std::string >* strings );
 	void GetValue( const std::string& name, std::string* value );

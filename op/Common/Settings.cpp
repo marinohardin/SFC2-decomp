@@ -195,3 +195,65 @@ void tSettings::GetValue( const std::string& name, float* value )
 #line 196 "Settings.cpp"
 	*value = atof( string.c_str() );
 }
+
+// The values of the section's entries, and their names when a list for them is given.
+// FUNCTION: STARFLEETOP 0x006f7830
+void tSettings::GetList( const std::string& name, std::vector<std::string>* list, std::vector<std::string>* names )
+{
+	tGFSection* section = fSection->FindSection( name );
+#line 219 "..\\Common\\Settings.cpp"
+	validate( section );
+#line 207 "Settings.cpp"
+
+	tGFEntry* entry = section->GetFirstEntry();
+	while( entry )
+	{
+#line 225 "..\\Common\\Settings.cpp"
+		validate( entry->GetEntryType() == tGFEntry::eGFEntryType_String );
+#line 214 "Settings.cpp"
+
+		std::string value;
+		entry->GetEntryValue( &value, NULL );
+		list->insert( list->end(), value );
+
+		if( names )
+		{
+			names->push_back( entry->GetName() );
+		}
+
+		entry = entry->GetNextEntry();
+	}
+}
+
+// MATCH-ONLY: the game keeps one insert for every vector of four-byte values, claimed at 0x00427883
+// under this element type (unsorted/fn_00427382.cpp); it is called, never emitted here.
+struct fn_00427883_entry;
+template<> void std::vector< fn_00427883_entry* >::insert( iterator _P, size_type _M, fn_00427883_entry* const& _X );
+
+// FUNCTION: STARFLEETOP 0x006f7a00
+void tSettings::GetList( const std::string& name, std::vector< long >* values, std::vector< std::string >* strings )
+{
+	tGFSection* section = fSection->FindSection( name );
+#line 245 "..\\Common\\Settings.cpp"
+	validate( section );
+#line 240 "Settings.cpp"
+
+	tGFEntry* entry = section->GetFirstEntry();
+	while( entry )
+	{
+#line 251 "..\\Common\\Settings.cpp"
+		validate( entry->GetEntryType() == tGFEntry::eGFEntryType_Int );
+#line 247 "Settings.cpp"
+
+		std::string value;
+		entry->GetEntryValue( &value, NULL );
+		( (std::vector< fn_00427883_entry* >*)values )->push_back( (fn_00427883_entry*)atoi( value.c_str() ) );
+
+		if( strings )
+		{
+			strings->push_back( entry->GetName() );
+		}
+
+		entry = entry->GetNextEntry();
+	}
+}
