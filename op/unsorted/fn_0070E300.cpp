@@ -41,3 +41,13 @@ tWaitForObject::tResult fn_0070e300( std::vector< tThreadEvent* > events, bool w
 		return waited;
 	}
 }
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070e440
+void fn_0070e440()
+{
+	atexit(fn_004bd431);
+}
