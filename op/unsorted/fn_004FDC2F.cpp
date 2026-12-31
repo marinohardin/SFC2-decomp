@@ -3,7 +3,22 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
 float fn_005050e2( float value );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004fdc07
+void fn_004fdc07()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004fdc18
+tMatrix g_009463e0;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.

@@ -25,6 +25,10 @@ void fn_004fcc10()
 	atexit(fn_004bd431);
 }
 
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004fcc21
+tMatrix g_00946250;
+
 // FUNCTION: STARFLEETOP 0x004fcc33
 tFx_Mauler::tFx_Mauler()
 {
