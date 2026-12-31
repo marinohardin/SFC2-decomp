@@ -233,12 +233,66 @@ void fn_006d6780_owner::fn_006d67d0( fn_0046de63_Object* object )
 
 
 
+#define WONAPI_AUTH_CERTIFICATE_MEMBERS
 #include "unsorted/WONAPI__AuthCertificate.h"
+#include "unsorted/tElement_006d56b0.h"
 
 // FUNCTION: STARFLEETOP 0x006d6890
 bool WONAPI::AuthCertificateBase::fn_006d6890( long first, long second, long third )
 {
 	return false;
+}
+
+// Name from the exe's RTTI. HYPOTHESIS: the members between the counted pointer and the list are
+// not known; its destructor is the compiler's own.
+namespace WONAPI { class AuthPubKeyBlock : public fn_006d68c0_base
+	{
+	public:
+		char field_c[ 0x1c - 0xc ];
+		std::list< tElement_006d56b0 > field_1c;
+	};
+}
+
+// Name from the exe's RTTI. HYPOTHESIS: the members' types; its destructor is the compiler's own.
+namespace WONAPI { class AuthPeerData : public WONAPI::RefCount
+	{
+	public:
+		long field_4;	// HYPOTHESIS: the reference count
+		fn_006d4b60_ref< fn_0046de63_Object > field_8;
+		fn_006d4b60_ref< fn_0046de63_Object > field_c;
+		fn_006d4b60_ref< fn_0046de63_Object > field_10;
+		long field_14;
+		fn_006d6a10_key field_18;
+	};
+}
+
+// MATCH-ONLY: each of these makes this unit emit a class's vftable, and with it the class's two
+// destructors.
+// FUNCTION: STARFLEETOP 0x006d68a0 ??_GAuthCertificateBase@WONAPI@@UAEPAXI@Z
+
+// HYPOTHESIS: not exact by two of the unwind state numbers: the original counts them as for
+// ??1AuthCertificate, so the members may be a level further down than here.
+// FUNCTION: STARFLEETOP 0x006d68c0 ??1AuthCertificateBase@WONAPI@@UAE@XZ
+
+WONAPI::AuthCertificateBase* fn_emit_006d68a0()
+{
+	return new WONAPI::AuthCertificateBase;
+}
+
+// FUNCTION: STARFLEETOP 0x006d69f0 ??_GAuthCertificate@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d6a10 ??1AuthCertificate@WONAPI@@UAE@XZ
+
+WONAPI::AuthCertificate* fn_emit_006d69f0()
+{
+	return new WONAPI::AuthCertificate( 0, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x006d6b40 ??_GAuth2Certificate@WONAPI@@UAEPAXI@Z
+
+WONAPI::Auth2Certificate* fn_emit_006d6b40()
+{
+	return new WONAPI::Auth2Certificate( 0, 0 );
 }
 
 // The map's destructor.
@@ -308,6 +362,25 @@ public:
 void fn_006d6c20_tree::fn_006d6c20()
 {
 	destroy();
+}
+
+// MATCH-ONLY: as above, for the public key block and the peer data.
+// FUNCTION: STARFLEETOP 0x006d6ed0 ??_GAuthPubKeyBlock@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d6ef0 ??1AuthPubKeyBlock@WONAPI@@UAE@XZ
+
+WONAPI::AuthPubKeyBlock* fn_emit_006d6ed0()
+{
+	return new WONAPI::AuthPubKeyBlock;
+}
+
+// FUNCTION: STARFLEETOP 0x006d6fa0 ??_GAuthPeerData@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d6fc0 ??1AuthPeerData@WONAPI@@UAE@XZ
+
+WONAPI::AuthPeerData* fn_emit_006d6fa0()
+{
+	return new WONAPI::AuthPeerData;
 }
 
 // The library's begin() (<xtree>), the one copy the original's trees share. It is here, in the unit

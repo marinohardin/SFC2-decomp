@@ -684,6 +684,26 @@ fn_006d3b10_tree::iterator fn_006d3b10_tree::fn_006d3b10(node *_X, node *_Y, con
 	return (iterator(_Z));
 }
 
+// The library's _Rrotate (<xtree>), the one copy the original's trees with 8-byte values share, by
+// map<char, long>'s name, which the other units call it by.
+// FUNCTION: STARFLEETOP 0x006d3d60
+template<> void tTree_00613bc0::_Rrotate(_Nodeptr _X)
+{
+	_Nodeptr _Y = _Left(_X);
+	_Left(_X) = _Right(_Y);
+	if (_Right(_Y) != _Nil)
+		_Parent(_Right(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Right(_Parent(_X)))
+		_Right(_Parent(_X)) = _Y;
+	else
+		_Left(_Parent(_X)) = _Y;
+	_Right(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
 // FUNCTION: STARFLEETOP 0x006d3dc0
 void fn_006d3dc0_Tree::fn_006d3dc0(fn_006d3dc0_Node* node)
 {
