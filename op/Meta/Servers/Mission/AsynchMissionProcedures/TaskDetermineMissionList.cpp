@@ -319,7 +319,9 @@ void tTaskDetermineMissionList::fn_00580266( int index )
 // reference to the other profile (adds first, one byte longer). Also begin()[j], and begin() + index
 // for the profile at the top with [j] or begin() + j here (each turns only the load at 0x005803f1
 // round); a local reference to the vector (the same as now); a reference to the other profile's
-// field_0c (adds first, three bytes longer).
+// field_0c (adds first, three bytes longer). Also continue for j == index, j declared before
+// numProfiles, and an inline getter for both missions' field_0c (all the same as now); a local pointer
+// to the first profile, and no local for the roll (each turns only the load at 0x005803f1 round).
 // FUNCTION: STARFLEETOP 0x005802a7
 bool tTaskDetermineMissionList::fn_005802a7( int index, int preferred )
 {

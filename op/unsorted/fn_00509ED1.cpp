@@ -82,6 +82,8 @@ void fn_0050a25d_objg00967c68::fn_00509ed1(tView3D *view)
 // Draws the specks as points that fade with depth; one that left the view is placed again.
 // HYPOTHESIS: two instructions differ: the original loads the aspect and multiplies it by the
 // widened depth, this build loads the widened depth and multiplies it by the aspect.
+// Tried: the widened depth in a local set inside the condition (36%), the two limits in locals as
+// well (28%), the widened depth from an inline function (29%; with (double)aspect, the same 99.49%).
 // FUNCTION: STARFLEETOP 0x00509f99
 void fn_0050a25d_objg00967c68::fn_00509f99(tView3D *view)
 {

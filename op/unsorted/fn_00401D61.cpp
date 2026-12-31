@@ -24,7 +24,9 @@ std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);
 // HYPOTHESIS: every instruction is the original's except that ebx and edi are swapped throughout:
 // the original keeps the string destructor's address in ebx and the loop variables in edi.
 // Tried, same score: a counter of its own for the second loop, the counter declared first, one more
-// library header. A reference to m68[i] in the second loop scores lower.
+// library header, the sum in the reverse order, locals for the two results in the second loop.
+// Lower: a reference to m68[i] or a pointer to m68 in the second loop, a local for the sum, inline
+// functions for the two extractions.
 // FUNCTION: STARFLEETOP 0x00401d61
 bool tFighterSpec::fn_00401d61(const std::string& text)
 {

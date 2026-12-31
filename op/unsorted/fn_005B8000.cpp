@@ -298,7 +298,9 @@ void fn_005b76c9_class::fn_005b8a41( fn_005430ad_owner& character, bool param_2 
 // MATCH-ONLY: the iterator's increment is claimed on fn_0052e144_Iterator (0x0052e144).
 // HYPOTHESIS: every instruction is the original's; only stack slots differ. The original's frame has
 // one more, unused word (at -0x1c), and the random loop's counter, not its best value, takes the
-// parameter's slot. The local that explains the word is not known.
+// parameter's slot. The local that explains the word is not known. Tried: a reference to the hex in
+// each block, with one counter or one for each loop (both the same as now); the best hex used without
+// a local (the best index leaves edi, three bytes longer); a return after each stage (ten longer).
 // FUNCTION: STARFLEETOP 0x005b8bb0
 tHexPoint fn_005b76c9_class::fn_005b8bb0( int param_1 )
 {

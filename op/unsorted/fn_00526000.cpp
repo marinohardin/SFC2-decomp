@@ -290,6 +290,9 @@ extern "C" double asin(double);
 
 // HYPOTHESIS: the original keeps heading in the stack slot of the last argument and first in a
 // slot of its own; here the two are the other way round, which moves three more locals.
+// Tried: first declared after heading, first set to result at the top, and the index copied to an
+// int (all the same as now); a first of its own in each branch (32.70%: the returns no longer merge);
+// a reference to m898[index] (36.43%: the address then includes the 0x898).
 // FUNCTION: STARFLEETOP 0x0052687f
 float tRealitiveFlightPath::fn_0052687f(float a, float b, unsigned char index)
 {

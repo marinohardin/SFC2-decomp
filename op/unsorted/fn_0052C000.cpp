@@ -591,6 +591,8 @@ struct fn_0052ca57_request
 // could also be a member of a class that is not known.
 // HYPOTHESIS: not exact: the original keeps the constant 1 in esi and the value from +0x4c in edi,
 // this build the other way round; every other instruction agrees.
+// Tried, all the same as now: value4c as a long declared at the top, with and without a first value
+// of 0; as a const long in a block of its own; `flags = 1` for the first flag; true for the last 1.
 // FUNCTION: STARFLEETOP 0x0052ca57
 void __stdcall fn_0052ca57(fn_0052ca57_request *aRequest, std::string &aResult)
 {
@@ -657,7 +659,7 @@ void __stdcall fn_0052ca57(fn_0052ca57_request *aRequest, std::string &aResult)
 		}
 	}
 	params.fn_0058b394(0, value54, value48, value08, 0, flags);
-	((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058be95(ship, value4c, params, 1);
+	g_0096f0d4->fn_0058be95(ship, value4c, params, true);
 	((fn_0058b4b8_owner *)g_0096f0d4)->fn_0058b484(saved);
 	aResult = ship.fn_00546296();
 }
