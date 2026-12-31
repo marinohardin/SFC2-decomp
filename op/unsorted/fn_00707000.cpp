@@ -59,6 +59,32 @@ void* std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>
 	return this;
 }
 
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+// FUNCTION: STARFLEETOP 0x007074c0
+template<> inline std::deque<nDatabase::tDatabase::tLockInfo>::iterator std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator+( ptrdiff_t _N ) const
+{
+	iterator _Tmp = *this;
+	return ( _Tmp += _N );
+}
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00707940
+template<> inline void _Distance( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, int& _N )
+{
+	_N += _L - _F;
+}
+}
+
+// MATCH-ONLY: makes VC6 emit the two copies above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it, int& n )
+{
+	it + 1;
+	std::_Distance( it, it, n );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fc99; its name is not known.
 // FUNCTION: STARFLEETOP 0x00707e10
 fn_0074d41f_Object g_00c7fc99;

@@ -81,6 +81,22 @@ template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iter
 template class std::_Tree<long, std::pair<const long, std::vector<nDatabase::tDatabaseObject*> >, std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Kfn, std::less<long>, std::allocator<std::vector<nDatabase::tDatabaseObject*> > >;
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00706490
+template<> inline std::deque<nDatabase::tDatabase::tLockInfo>::iterator std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator-( ptrdiff_t _N ) const
+{
+	iterator _Tmp = *this;
+	return ( _Tmp -= _N );
+}
+
+// MATCH-ONLY: makes VC6 emit the operator above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00706490( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it )
+{
+	it - 1;
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x007064b0
 template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _P )
 {
