@@ -59,10 +59,10 @@ public:
 	// cannot. HYPOTHESIS: the names of the parameters.
 	bool fn_00456aa5( int id, tEntityShip *source, tEntityShip *target );
 	bool fn_00456c50( int id, tEntityShip *source, tEntityShip *target );
-	// HYPOTHESIS: the parameters, as fn_00456d81's: 0x0045604d passes 2 (the engineers, as in
+	// HYPOTHESIS: the parameters, as dc_AddHoldItems's: 0x0045604d passes 2 (the engineers, as in
 	// 0x00456aa5) and the engineering officer's count at +0xb0.
 	void fn_00456d49(int aID, int aCount);
-	void fn_00456d81(int aID, int aCount);
+	void dc_AddHoldItems(int aID, int aCount);
 	bool dc_RemoveHoldItems( int id, int count );
 	bool dc_AreUncloakedAndInTransportRange( tEntityShip *ship1, tEntityShip *ship2 );
 	// HYPOTHESIS: a member of this class: 0x0051842c calls it on the ship's
