@@ -475,6 +475,15 @@ bool WONAPI::AsyncOpWithTracker::fn_006de8e0( long a1, long a2 )
 	return false;
 }
 
+#include "unsorted/WONAPI__ServerOp.h"
+
+// MATCH-ONLY: emits the vftable of ServerOp, and with it the deleting destructor.
+// FUNCTION: STARFLEETOP 0x006de8f0 ??_GServerOp@WONAPI@@UAEPAXI@Z
+WONAPI::ServerOp* fn_emit_006de8f0()
+{
+	return new WONAPI::ServerOp;
+}
+
 // FUNCTION: STARFLEETOP 0x006de910
 void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
 {

@@ -17,7 +17,6 @@ extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t 
 #include <windows.h>
 #define WONAPI_COMPLETIONBASE_EXPANDED
 #define WONAPI_PARAMCOMPLETION_POINTER
-#define WONAPI_REFCOUNT_DTOR_DECLARED	// MATCH-ONLY: 0x006d42c0 calls it
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/tWONMemberCallback.h"
@@ -128,16 +127,28 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 
 #include "unsorted/fn_006d43f0_object.h"
 
+#include "unsorted/fn_006d4b60_owner.h"
 // Name from the exe's RTTI; its destructor is the compiler's own.
+// HYPOTHESIS: the block of bytes at +8 is held by a counted pointer; the members' types.
 namespace WONAPI { class AuthBase : public WONAPI::RefCount
 	{
 	public:
 		AuthBase() {}
+		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );	// slot 1
+
+		long field_04;	// the count of RefCount
+		fn_006d4b60_ref< fn_0046de63_Object > field_08;
+		unsigned short field_0c;
+		unsigned short field_0e;
+		unsigned long field_10;
+		unsigned long field_14;
 	};
 }
 
 // MATCH-ONLY: emits the vftable of AuthBase, and with it the deleting destructor.
 // FUNCTION: STARFLEETOP 0x006d42c0 ??_GAuthBase@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d42e0 ??1AuthBase@WONAPI@@UAE@XZ
 WONAPI::RefCount* fn_emit_006d42c0()
 {
 	return new WONAPI::AuthBase;
@@ -224,6 +235,51 @@ bool fn_006d4450_object::fn_006d4450( int margin )
 	return field_14 <= time( 0 ) + margin;
 }
 
+#include "unsorted/WONAPI__AuthCertificate.h"
+#include "unsorted/fn_006e19b0_object.h"
+#include "unsorted/fn_006eed00_Object.h"
+
+// Reads the word and the two dwords every certificate and key block starts with.
+// FUNCTION: STARFLEETOP 0x006d4480
+bool WONAPI::AuthBase::fn_vfunction1( WONAPI::fn_006e16c0_object& buffer )
+{
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	field_0e = reader.fn_006e19c0();
+	field_10 = reader.fn_006e19d0();
+	field_14 = reader.fn_006e19d0();
+	return true;
+}
+
+// Goes on with two numbers and the key, whose length is in front of it.
+// HYPOTHESIS: AuthCertificateBase derives from AuthBase, by this call; the header does not say so,
+// and the cast stands for it.
+// FUNCTION: STARFLEETOP 0x006d44b0
+bool WONAPI::AuthCertificate::fn_vfunction1( WONAPI::fn_006e16c0_object& buffer )
+{
+	if( !reinterpret_cast< WONAPI::AuthBase* >( this )->AuthBase::fn_vfunction1( buffer ) )
+		return false;
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	field_1c = reader.fn_006e19d0();
+	field_1c8 = reader.fn_006e19d0();
+	field_1cc = reader.fn_006e19c0();
+	unsigned short length = reader.fn_006e19c0();
+	if( !reinterpret_cast< fn_006eed00_Object* >( field_20 )->fn_006eefc0( (const unsigned char*)reader.fn_006e1700( length ), length ) )
+		return false;
+	return true;
+}
+
+// Whether the two numbers are the ones asked for, where one is asked for, and the word is at least
+// the one given.
+// FUNCTION: STARFLEETOP 0x006d4520
+bool WONAPI::AuthCertificate::fn_006d4520( unsigned long first, unsigned long second, unsigned short value )
+{
+	if( first && field_1c != first )
+		return false;
+	if( second && field_1c8 != second )
+		return false;
+	return field_1cc >= value;
+}
+
 // FUNCTION: STARFLEETOP 0x006d49d0
 extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *dest, const wchar_t *src, size_t count )
 {
@@ -300,7 +356,6 @@ void fn_006d4a00_tree::fn_006d4a00()
 	destroy();
 }
 
-#include "unsorted/fn_006d4b60_owner.h"
 
 // Ends the first operation: hands its object and result to every waiting one.
 // FUNCTION: STARFLEETOP 0x006d4b60

@@ -33,7 +33,8 @@ namespace WONAPI { class AuthCertificateBase
 
 		char field_04[ 0x18 - 0x4 ];
 		bool field_18;	// whether the certificate could be taken apart
-		char field_19[ 0x20 - 0x19 ];
+		char field_19[ 0x1c - 0x19 ];
+			unsigned long field_1c;	// HYPOTHESIS: the type
 		char field_20[ 0x1c8 - 0x20 ];	// HYPOTHESIS: starts with the key 0x006ef120 runs
 	};
 }
@@ -48,9 +49,10 @@ namespace WONAPI { class AuthCertificate : public WONAPI::AuthCertificateBase
 		}
 		virtual ~AuthCertificate();
 		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );
+		virtual bool fn_006d4520( unsigned long first, unsigned long second, unsigned short value );
 
 	private:
-		long field_1c8;
+		unsigned long field_1c8;
 		unsigned short field_1cc;
 	};
 }

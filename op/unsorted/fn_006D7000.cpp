@@ -9,6 +9,7 @@
 #include <time.h>
 
 #define TREF_006E15B0_EXPANDED
+#define FN_0046DE63_OBJECT_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006d79d0 expands it
 #define FN_006EE3D0_RESULT_EXPANDED
 #include "unsorted/fn_006d43f0_object.h"
 #include "unsorted/fn_006d4450_object.h"
@@ -146,6 +147,32 @@ public:
 	fn_006ed560_object	field_14;
 	int	field_10c8;	// when it was last used
 };
+
+#define WONAPI_AUTHSESSION_EMIT
+#include "unsorted/WONAPI__AuthSession.h"
+
+// MATCH-ONLY: the library's _Tidy of a string of bytes as 0x006d79d0 expands it: one test of the
+// count, as where _FROZEN is 0.
+template<> inline void std::basic_string<unsigned char>::_Tidy( bool _Built )
+{
+	if( _Built && _Ptr != 0 )
+	{
+		if( _Refcnt( _Ptr ) != 0 )
+			--_Refcnt( _Ptr );
+		else
+			allocator.deallocate( _Ptr - 1, _Res + 2 );
+	}
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: emits the vftable of AuthSession, and with it the two destructors.
+// FUNCTION: STARFLEETOP 0x006d79b0 ??_GAuthSession@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d79d0 ??1AuthSession@WONAPI@@UAE@XZ
+WONAPI::AuthSession* fn_emit_006d79b0()
+{
+	return new WONAPI::AuthSession;
+}
 
 // Replaces a message by its keyed form: the length, the byte 12, for kind 1 the word at +0x0e, and
 // what the keyed object makes of the rest, which kind 1 numbers first.
