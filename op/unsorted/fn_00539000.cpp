@@ -18,14 +18,17 @@ tClassAllocator< tMetaMapHex > g_00c38498;
 
 
 // HYPOTHESIS: the values read once from the HexValues settings by tMetaMapHex::tMetaMapHex; their names are not known.
+// FUNCTION: STARFLEETOP 0x005390f9
 // FUNCTION: STARFLEETOP 0x005390ed
 // FUNCTION: STARFLEETOP 0x005390d0
-std::vector< long > g_00c38488;
+std::vector< long > tMetaMapHex::g_00c38488;
 
+// FUNCTION: STARFLEETOP 0x00539147
 // FUNCTION: STARFLEETOP 0x0053913b
 // FUNCTION: STARFLEETOP 0x0053911e
-std::vector< long > g_00c38470;
+std::vector< long > tMetaMapHex::g_00c38470;
 
+// FUNCTION: STARFLEETOP 0x00539195
 // FUNCTION: STARFLEETOP 0x00539189
 // FUNCTION: STARFLEETOP 0x0053916c
-std::vector< float > g_00c38460;
+std::vector< float > tMetaMapHex::g_00c38460;

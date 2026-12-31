@@ -4,6 +4,17 @@
 #include "unsorted/tCompressedPosition.h"
 #include "unsorted/fn_004232aa_List.h"
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// the global itself is not identified.
+// FUNCTION: STARFLEETOP 0x00538b59
+void fn_00538b59()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00538b65
 tCompressedPosition::tCompressedPosition( int x, int y )
 	: m_0c( x ), m_10( y )

@@ -314,6 +314,12 @@ public:
 	double m_a0;
 	tHexPoint m_a8;
 	mutable tOptex m_bc;
+
+	// HYPOTHESIS: static members, as their destructors at exit are guarded; only this class's
+	// constructor uses them. Their names are not known.
+	static std::vector< long > g_00c38488;
+	static std::vector< long > g_00c38470;
+	static std::vector< float > g_00c38460;
 };
 
 #endif
