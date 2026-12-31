@@ -150,6 +150,113 @@ const char* type_info::name() const
 	return (const char*)_m_data;
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Gives the remainder of a division of two 64-bit whole numbers, both with a sign.
+// In: a, then b, each a 64-bit number in two halves on the stack, the lower half first. The
+//   function takes them off the stack itself, unlike a normal C function.
+// Out: edx:eax is the remainder, with the sign of a (eax the lower half).
+// Changes: ecx and the flags.
+// Uses: x86.
+// Replace with: nothing by hand: the C++ code says a % b. The compiler calls this function
+//   because this processor's registers hold 32 bits; a port's compiler does it in its own
+//   way.
+// Evidence: the compiler library's own symbol, __allrem: the code of llrem.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a0b0
+void _allrem()
+{
+	__asm
+	{
+		push ebx
+		push edi
+		// edi is 1 if a is negative. Make a positive. Its halves are at 0x0c and 0x10 above
+		// the stack pointer, those of b at 0x14 and 0x18.
+		xor edi, edi
+		mov eax, dword ptr [esp + 0x10]
+		or eax, eax
+		jge aDone
+		inc edi
+		mov edx, dword ptr [esp + 0xc]
+		neg eax
+		neg edx
+		sbb eax, 0
+		mov dword ptr [esp + 0x10], eax
+		mov dword ptr [esp + 0xc], edx
+	aDone:
+		// Make b positive; its sign does not matter.
+		mov eax, dword ptr [esp + 0x18]
+		or eax, eax
+		jge bDone
+		mov edx, dword ptr [esp + 0x14]
+		neg eax
+		neg edx
+		sbb eax, 0
+		mov dword ptr [esp + 0x18], eax
+		mov dword ptr [esp + 0x14], edx
+	bDone:
+		// Does b fit 32 bits? Then divide in two steps, and keep what is left.
+		or eax, eax
+		jne large
+		mov ecx, dword ptr [esp + 0x14]
+		mov eax, dword ptr [esp + 0x10]
+		xor edx, edx
+		div ecx
+		mov eax, dword ptr [esp + 0xc]
+		div ecx
+		mov eax, edx
+		xor edx, edx
+		dec edi
+		jns negate
+		jmp done
+	large:
+		// b has more than 32 bits. Halve both numbers until it has not, and divide: that gives
+		// the answer or one too many.
+		mov ebx, eax
+		mov ecx, dword ptr [esp + 0x14]
+		mov edx, dword ptr [esp + 0x10]
+		mov eax, dword ptr [esp + 0xc]
+	halve:
+		shr ebx, 1
+		rcr ecx, 1
+		shr edx, 1
+		rcr eax, 1
+		or ebx, ebx
+		jne halve
+		div ecx
+		// Multiply back and compare with a; if it is larger, take b off once.
+		mov ecx, eax
+		mul dword ptr [esp + 0x18]
+		xchg ecx, eax
+		mul dword ptr [esp + 0x14]
+		add edx, ecx
+		jb oneLess
+		cmp edx, dword ptr [esp + 0x10]
+		ja oneLess
+		jb remainder
+		cmp eax, dword ptr [esp + 0xc]
+		jbe remainder
+	oneLess:
+		sub eax, dword ptr [esp + 0x14]
+		sbb edx, dword ptr [esp + 0x18]
+	remainder:
+		// The remainder, with its sign changed: a less the product.
+		sub eax, dword ptr [esp + 0xc]
+		sbb edx, dword ptr [esp + 0x10]
+		dec edi
+		jns done
+	negate:
+		// The remainder has the sign of a.
+		neg edx
+		neg eax
+		sbb edx, 0
+	done:
+		pop edi
+		pop ebx
+		ret 0x10
+	}
+}
+
 // The compiler's runtime library, floating-point mathematics. Its shared helpers are in
 // unsorted/fn_0073E000.cpp and unsorted/fn_00740000.cpp.
 extern "C" void _checkTOS_withFB();
@@ -290,6 +397,46 @@ double __cdecl log10(double x)
 	}
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Shifts a 64-bit whole number with a sign to the right.
+// In: edx:eax is the number (eax the lower half); cl is the number of places.
+// Out: edx:eax is the result. The places that become free get the sign.
+// Changes: cl and the flags.
+// Uses: x86.
+// Replace with: nothing by hand: the C++ code says a >> n. The compiler calls this function
+//   because this processor's registers hold 32 bits; a port's compiler does it in its own
+//   way.
+// Evidence: the compiler library's own symbol, __allshr: the code of llshr.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a240
+void _allshr()
+{
+	__asm
+	{
+		// 64 or more: only the sign is left.
+		cmp cl, 0x40
+		jae all
+		cmp cl, 0x20
+		jae by32
+		// Fewer than 32.
+		shrd eax, edx, cl
+		sar edx, cl
+		ret
+	by32:
+		// 32 to 63: the lower half comes from the upper one.
+		mov eax, edx
+		sar edx, 0x1f
+		and cl, 0x1f
+		sar eax, cl
+		ret
+	all:
+		sar edx, 0x1f
+		mov eax, edx
+		ret
+	}
+}
+
 
 
 // FUNCTION: STARFLEETOP 0x0073a261
@@ -371,6 +518,50 @@ int __cdecl vsprintf( char* buffer, const char* format, va_list args )
 	else
 		fn_0073c1e1( 0, &stream );
 	return result;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies two 64-bit whole numbers, with or without a sign, and keeps the lower 64
+//   bits.
+// In: a, then b, each a 64-bit number in two halves on the stack, the lower half first. The
+//   function takes them off the stack itself, unlike a normal C function.
+// Out: edx:eax is the product (eax the lower half).
+// Changes: ecx and the flags.
+// Uses: x86.
+// Replace with: nothing by hand: the C++ code says a * b. The compiler calls this function
+//   because this processor's registers hold 32 bits; a port's compiler does it in its own
+//   way.
+// Evidence: the compiler library's own symbol, __allmul: the code of llmul.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073a450
+void _allmul()
+{
+	__asm
+	{
+		// Are both upper halves 0? Then one multiplication is enough.
+		mov eax, dword ptr [esp + 8]
+		mov ecx, dword ptr [esp + 0x10]
+		or ecx, eax
+		mov ecx, dword ptr [esp + 0xc]
+		jne large
+		mov eax, dword ptr [esp + 4]
+		mul ecx
+		ret 0x10
+	large:
+		// No: the two cross products count only for the upper half.
+		push ebx
+		mul ecx
+		mov ebx, eax
+		mov eax, dword ptr [esp + 8]
+		mul dword ptr [esp + 0x14]
+		add ebx, eax
+		mov eax, dword ptr [esp + 8]
+		mul ecx
+		add edx, ebx
+		pop ebx
+		ret 0x10
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0073a484
@@ -756,6 +947,80 @@ int fn_0073ac85( char* buffer, unsigned int count, const char* format, ... )
 		fn_0073c1e1( 0, &stream );
 	va_end( args );
 	return result;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Divides one 64-bit whole number by another, both without a sign.
+// In: a, then b, each a 64-bit number in two halves on the stack, the lower half first. The
+//   function takes them off the stack itself, unlike a normal C function.
+// Out: edx:eax is the quotient (eax the lower half).
+// Changes: ecx and the flags.
+// Uses: x86.
+// Replace with: nothing by hand: the C++ code says a / b (unsigned). The compiler calls this
+//   function because this processor's registers hold 32 bits; a port's compiler does it in
+//   its own way.
+// Evidence: the compiler library's own symbol, __aulldiv: the code of ulldiv.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0073ace0
+void _aulldiv()
+{
+	__asm
+	{
+		push ebx
+		push esi
+		// Does b fit 32 bits? Then divide in two steps, the upper half first. The halves of a
+		// are at 0x0c and 0x10 above the stack pointer, those of b at 0x14 and 0x18.
+		mov eax, dword ptr [esp + 0x18]
+		or eax, eax
+		jne large
+		mov ecx, dword ptr [esp + 0x14]
+		mov eax, dword ptr [esp + 0x10]
+		xor edx, edx
+		div ecx
+		mov ebx, eax
+		mov eax, dword ptr [esp + 0xc]
+		div ecx
+		mov edx, ebx
+		jmp done
+	large:
+		// b has more than 32 bits. Halve both numbers until it has not, and divide: that gives
+		// the answer or one too many.
+		mov ecx, eax
+		mov ebx, dword ptr [esp + 0x14]
+		mov edx, dword ptr [esp + 0x10]
+		mov eax, dword ptr [esp + 0xc]
+	halve:
+		shr ecx, 1
+		rcr ebx, 1
+		shr edx, 1
+		rcr eax, 1
+		or ecx, ecx
+		jne halve
+		div ebx
+		mov esi, eax
+		// Multiply back and compare with a; if it is larger, take one less.
+		mul dword ptr [esp + 0x18]
+		mov ecx, eax
+		mov eax, dword ptr [esp + 0x14]
+		mul esi
+		add edx, ecx
+		jb oneLess
+		cmp edx, dword ptr [esp + 0x10]
+		ja oneLess
+		jb quotient
+		cmp eax, dword ptr [esp + 0xc]
+		jbe quotient
+	oneLess:
+		dec esi
+	quotient:
+		xor edx, edx
+		mov eax, esi
+	done:
+		pop esi
+		pop ebx
+		ret 0x10
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0073ad48

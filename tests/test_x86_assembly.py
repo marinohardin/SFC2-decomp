@@ -2,6 +2,7 @@
 
 A port to another processor has to replace all of it, and finds it by the marker comment or by the
 list. These tests fail when the code, the markers and the list disagree. They only read text.
+The list also names the routines that op/ has no code for yet, with `not written yet` for the file.
 """
 import pathlib
 import re
@@ -17,6 +18,7 @@ LABELS = ('Does', 'In', 'Out', 'Changes', 'Uses', 'Replace with')
 COLUMNS = ['address', 'name', 'file', 'group', 'instruction set', 'does', 'replace with']
 GROUPS = ('game', 'compiler library', 'inline helper')
 SETS = ('x86', 'x87', 'MMX', '3DNow!')
+NOT_WRITTEN = 'not written yet'
 SUFFIXES = ('.cpp', '.h', '.c', '.inl', '.hpp')
 
 
@@ -85,8 +87,13 @@ def scan(text):
 
 def check(files, rows):
     """The problems of source files ({path under op/: text}) against the list's rows."""
-    problems, unused = [], list(rows)
+    problems, unused = [], [r for r in rows if r['file'] != NOT_WRITTEN]
+    waiting = {r['address'] for r in rows if r['file'] == NOT_WRITTEN}
     for path, text in sorted(files.items()):
+        for number, line in enumerate(text.split('\n'), 1):
+            match = ADDRESS.match(line)
+            if match and '0x' + match.group(1) in waiting:
+                problems.append(f'{path}: line {number}: the list says 0x{match.group(1)} is not written yet')
         routines, found = scan(text)
         problems += [f'{path}: {p}' for p in found]
         for routine in routines:
@@ -200,6 +207,12 @@ def test_changed_marker_fails():
 def test_missing_row_and_stray_row_fail():
     assert any('no row of the list' in p for p in check({'a.cpp': GOOD}, []))
     assert check({'a.cpp': 'int plain();\n'}, [ROW]) == ['list: 0x00000010 addOne: no such assembly in a.cpp']
+
+
+def test_row_without_code_yet():
+    row = dict(ROW, file=NOT_WRITTEN)
+    assert check({'a.cpp': 'int plain();\n'}, [row]) == []
+    assert 'a.cpp: line 12: the list says 0x00000010 is not written yet' in check({'a.cpp': GOOD}, [row])
 
 
 def test_wrong_name_file_address_or_instruction_set_fails():

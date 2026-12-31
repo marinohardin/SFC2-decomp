@@ -345,3 +345,562 @@ int fn_00736d85(int all)
 	fn_0073b191(2);
 	return all == 1 ? count : error;
 }
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Fills a block of memory with one byte value.
+// In: to, the block; value, whose lowest byte is used; count, the number of bytes: on the
+//   stack (the normal C convention).
+// Out: eax is to.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: memset from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _memset: the code of memset.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00736e30
+void* __cdecl memset(void* to, int value, size_t count)
+{
+	__asm
+	{
+		// edx = count, ecx = to.
+		mov edx, dword ptr [esp + 0xc]
+		mov ecx, dword ptr [esp + 4]
+		test edx, edx
+		je nothing
+		// al = value. Fewer than 4 bytes: one at a time.
+		xor eax, eax
+		mov al, byte ptr [esp + 8]
+		push edi
+		mov edi, ecx
+		cmp edx, 4
+		jb last
+		// The bytes up to the next address divisible by 4.
+		neg ecx
+		and ecx, 3
+		je words
+		sub edx, ecx
+	single:
+		mov byte ptr [edi], al
+		inc edi
+		dec ecx
+		jne single
+	words:
+		// Repeat the byte in all four bytes of eax, and store whole words.
+		mov ecx, eax
+		shl eax, 8
+		add eax, ecx
+		mov ecx, eax
+		shl eax, 0x10
+		add eax, ecx
+		mov ecx, edx
+		and edx, 3
+		shr ecx, 2
+		je last
+		rep stosd
+		test edx, edx
+		je done
+	last:
+		// The 1 to 3 bytes left.
+		mov byte ptr [edi], al
+		inc edi
+		dec edx
+		jne last
+	done:
+		// Return to.
+		mov eax, dword ptr [esp + 8]
+		pop edi
+		ret
+	nothing:
+		mov eax, dword ptr [esp + 4]
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Copies a block of bytes. The two blocks may overlap.
+// In: to, where the copy goes; from, the bytes to copy; count, how many: on the stack (the
+//   normal C convention).
+// Out: eax is to.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: memmove from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _memmove: the code of memmove.obj in
+//   LIBCMT.LIB is the code here.
+// Unclaimed (STARFLEETOP 0x00736e90): the function list cuts this function in pieces
+// (0x00736e90 to 0x00737195), so the harness cannot compare it whole. The bytes are the
+// original's 821. The six tables hold the original's addresses as plain numbers, because this
+// compiler's assembler cannot write the address of a label there: the code runs only where
+// the original has it, so it must not be linked at another address.
+extern "C" __declspec(naked)
+void* __cdecl memmove(void* to, const void* from, size_t count)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		push esi
+		// esi = from, ecx = count, edi = to.
+		mov esi, dword ptr [ebp + 0xc]
+		mov ecx, dword ptr [ebp + 0x10]
+		mov edi, dword ptr [ebp + 8]
+		// If to lies inside the source, the bytes must be copied from the last to the first,
+		// or the copy would overwrite what it has yet to read.
+		mov eax, ecx
+		mov edx, ecx
+		add eax, esi
+		cmp edi, esi
+		jbe up
+		cmp edi, eax
+		jb down
+	up:
+		// Upwards. Is to divisible by 4? Then copy whole words of 4 bytes, and at the end the
+		// 0 to 3 bytes left.
+		test edi, 3
+		jne upAlign
+		shr ecx, 2
+		and edx, 3
+		cmp ecx, 8
+		jb upWords
+		rep movsd
+		jmp dword ptr [TrailUpVec + edx*4]
+	upAlign:
+		// No: copy 1 to 3 bytes first. Fewer than 4 bytes in all go straight to the last step.
+		mov eax, edi
+		mov edx, 3
+		sub ecx, 4
+		jb upFew
+		and eax, 3
+		add ecx, eax
+		jmp dword ptr [LeadUpVec - 4 + eax*4]
+	upFew:
+		jmp dword ptr [TrailUpVec + 16 + ecx*4]
+		nop
+	upWords:
+		// Fewer than 8 words: into the row of single moves at UnwindUp7.
+		jmp dword ptr [UnwindUpVec + ecx*4]
+		nop
+	LeadUpVec:
+		// Where to go on, by the address of the target divided by 4: remainder 1, 2 or 3. A
+		// table of addresses, not code.
+		_emit 0x00		// 0x00736f00, LeadUp1
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0x2c		// 0x00736f2c, LeadUp2
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0x50		// 0x00736f50, LeadUp3
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+	LeadUp1:
+		// Remainder 1: three bytes to the next word.
+		and edx, ecx
+		mov al, byte ptr [esi]
+		mov byte ptr [edi], al
+		mov al, byte ptr [esi + 1]
+		mov byte ptr [edi + 1], al
+		mov al, byte ptr [esi + 2]
+		shr ecx, 2
+		mov byte ptr [edi + 2], al
+		add esi, 3
+		add edi, 3
+		cmp ecx, 8
+		jb upWords
+		rep movsd
+		jmp dword ptr [TrailUpVec + edx*4]
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	LeadUp2:
+		// Remainder 2: two bytes.
+		and edx, ecx
+		mov al, byte ptr [esi]
+		mov byte ptr [edi], al
+		mov al, byte ptr [esi + 1]
+		shr ecx, 2
+		mov byte ptr [edi + 1], al
+		add esi, 2
+		add edi, 2
+		cmp ecx, 8
+		jb upWords
+		rep movsd
+		jmp dword ptr [TrailUpVec + edx*4]
+		nop
+	LeadUp3:
+		// Remainder 3: one byte.
+		and edx, ecx
+		mov al, byte ptr [esi]
+		mov byte ptr [edi], al
+		inc esi
+		shr ecx, 2
+		inc edi
+		cmp ecx, 8
+		jb upWords
+		rep movsd
+		jmp dword ptr [TrailUpVec + edx*4]
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	UnwindUpVec:
+		// By the number of words left, 0 to 7. A table of addresses, not code.
+		_emit 0xcf		// 0x00736fcf, UnwindUp0
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0xbc		// 0x00736fbc, UnwindUp1
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0xb4		// 0x00736fb4, UnwindUp2
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0xac		// 0x00736fac, UnwindUp3
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0xa4		// 0x00736fa4, UnwindUp4
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0x9c		// 0x00736f9c, UnwindUp5
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0x94		// 0x00736f94, UnwindUp6
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0x8c		// 0x00736f8c, UnwindUp7
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+	UnwindUp7:
+		// One move for each word left, the highest first.
+		mov eax, dword ptr [esi + ecx*4 - 0x1c]
+		mov dword ptr [edi + ecx*4 - 0x1c], eax
+	UnwindUp6:
+		mov eax, dword ptr [esi + ecx*4 - 0x18]
+		mov dword ptr [edi + ecx*4 - 0x18], eax
+	UnwindUp5:
+		mov eax, dword ptr [esi + ecx*4 - 0x14]
+		mov dword ptr [edi + ecx*4 - 0x14], eax
+	UnwindUp4:
+		mov eax, dword ptr [esi + ecx*4 - 0x10]
+		mov dword ptr [edi + ecx*4 - 0x10], eax
+	UnwindUp3:
+		mov eax, dword ptr [esi + ecx*4 - 0xc]
+		mov dword ptr [edi + ecx*4 - 0xc], eax
+	UnwindUp2:
+		mov eax, dword ptr [esi + ecx*4 - 8]
+		mov dword ptr [edi + ecx*4 - 8], eax
+	UnwindUp1:
+		mov eax, dword ptr [esi + ecx*4 - 4]
+		mov dword ptr [edi + ecx*4 - 4], eax
+		lea eax, [ecx*4]
+		add esi, eax
+		add edi, eax
+	UnwindUp0:
+		// Now the bytes left.
+		jmp dword ptr [TrailUpVec + edx*4]
+		_emit 0x8b		// mov edi, edi
+		_emit 0xff
+	TrailUpVec:
+		// By the number of bytes left, 0 to 3. A table of addresses, not code.
+		_emit 0xe8		// 0x00736fe8, TrailUp0
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0xf0		// 0x00736ff0, TrailUp1
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0xfc		// 0x00736ffc, TrailUp2
+		_emit 0x6f
+		_emit 0x73
+		_emit 0x00
+		_emit 0x10		// 0x00737010, TrailUp3
+		_emit 0x70
+		_emit 0x73
+		_emit 0x00
+	TrailUp0:
+		// None left. Return to.
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		nop
+	TrailUp1:
+		// One byte left.
+		mov al, byte ptr [esi]
+		mov byte ptr [edi], al
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		nop
+	TrailUp2:
+		// Two.
+		mov al, byte ptr [esi]
+		mov byte ptr [edi], al
+		mov al, byte ptr [esi + 1]
+		mov byte ptr [edi + 1], al
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	TrailUp3:
+		// Three.
+		mov al, byte ptr [esi]
+		mov byte ptr [edi], al
+		mov al, byte ptr [esi + 1]
+		mov byte ptr [edi + 1], al
+		mov al, byte ptr [esi + 2]
+		mov byte ptr [edi + 2], al
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		nop
+	down:
+		// Downwards: the same from the end. The flag that makes string instructions run
+		// downwards is set for the copy alone.
+		lea esi, [ecx + esi - 4]
+		lea edi, [ecx + edi - 4]
+		test edi, 3
+		jne downAlign
+		shr ecx, 2
+		and edx, 3
+		cmp ecx, 8
+		jb downWords
+		std
+		rep movsd
+		cld
+		jmp dword ptr [TrailDownVec + edx*4]
+		_emit 0x8b		// mov edi, edi
+		_emit 0xff
+	downWords:
+		// Fewer than 8 words.
+		neg ecx
+		jmp dword ptr [UnwindDownVec + 28 + ecx*4]
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	downAlign:
+		// The end of the target is not divisible by 4.
+		mov eax, edi
+		mov edx, 3
+		cmp ecx, 4
+		jb downFew
+		and eax, 3
+		sub ecx, eax
+		jmp dword ptr [LeadDownVec - 4 + eax*4]
+	downFew:
+		jmp dword ptr [TrailDownVec + ecx*4]
+		nop
+	LeadDownVec:
+		// As LeadUpVec, for copying downwards. A table of addresses, not code.
+		_emit 0x88		// 0x00737088, LeadDown1
+		_emit 0x70
+		_emit 0x73
+		_emit 0x00
+		_emit 0xa8		// 0x007370a8, LeadDown2
+		_emit 0x70
+		_emit 0x73
+		_emit 0x00
+		_emit 0xd0		// 0x007370d0, LeadDown3
+		_emit 0x70
+		_emit 0x73
+		_emit 0x00
+	LeadDown1:
+		// Remainder 1: one byte.
+		mov al, byte ptr [esi + 3]
+		and edx, ecx
+		mov byte ptr [edi + 3], al
+		dec esi
+		shr ecx, 2
+		dec edi
+		cmp ecx, 8
+		jb downWords
+		std
+		rep movsd
+		cld
+		jmp dword ptr [TrailDownVec + edx*4]
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	LeadDown2:
+		// Remainder 2: two bytes.
+		mov al, byte ptr [esi + 3]
+		and edx, ecx
+		mov byte ptr [edi + 3], al
+		mov al, byte ptr [esi + 2]
+		shr ecx, 2
+		mov byte ptr [edi + 2], al
+		sub esi, 2
+		sub edi, 2
+		cmp ecx, 8
+		jb downWords
+		std
+		rep movsd
+		cld
+		jmp dword ptr [TrailDownVec + edx*4]
+		nop
+	LeadDown3:
+		// Remainder 3: three bytes.
+		mov al, byte ptr [esi + 3]
+		and edx, ecx
+		mov byte ptr [edi + 3], al
+		mov al, byte ptr [esi + 2]
+		mov byte ptr [edi + 2], al
+		mov al, byte ptr [esi + 1]
+		shr ecx, 2
+		mov byte ptr [edi + 1], al
+		sub esi, 3
+		sub edi, 3
+		cmp ecx, 8
+		jb downWords
+		std
+		rep movsd
+		cld
+		jmp dword ptr [TrailDownVec + edx*4]
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	UnwindDownVec:
+		// By the number of words left, from 7 to 0. A table of addresses, not code.
+		_emit 0x24		// 0x00737124, UnwindDown7
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x2c		// 0x0073712c, UnwindDown6
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x34		// 0x00737134, UnwindDown5
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x3c		// 0x0073713c, UnwindDown4
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x44		// 0x00737144, UnwindDown3
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x4c		// 0x0073714c, UnwindDown2
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x54		// 0x00737154, UnwindDown1
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x67		// 0x00737167, UnwindDown0
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+	UnwindDown7:
+		// One move for each word left, the lowest last.
+		mov eax, dword ptr [esi + ecx*4 + 0x1c]
+		mov dword ptr [edi + ecx*4 + 0x1c], eax
+	UnwindDown6:
+		mov eax, dword ptr [esi + ecx*4 + 0x18]
+		mov dword ptr [edi + ecx*4 + 0x18], eax
+	UnwindDown5:
+		mov eax, dword ptr [esi + ecx*4 + 0x14]
+		mov dword ptr [edi + ecx*4 + 0x14], eax
+	UnwindDown4:
+		mov eax, dword ptr [esi + ecx*4 + 0x10]
+		mov dword ptr [edi + ecx*4 + 0x10], eax
+	UnwindDown3:
+		mov eax, dword ptr [esi + ecx*4 + 0xc]
+		mov dword ptr [edi + ecx*4 + 0xc], eax
+	UnwindDown2:
+		mov eax, dword ptr [esi + ecx*4 + 8]
+		mov dword ptr [edi + ecx*4 + 8], eax
+	UnwindDown1:
+		mov eax, dword ptr [esi + ecx*4 + 4]
+		mov dword ptr [edi + ecx*4 + 4], eax
+		lea eax, [ecx*4]
+		add esi, eax
+		add edi, eax
+	UnwindDown0:
+		jmp dword ptr [TrailDownVec + edx*4]
+		mov edi, edi
+	TrailDownVec:
+		// By the number of bytes left, 0 to 3. A table of addresses, not code.
+		_emit 0x80		// 0x00737180, TrailDown0
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x88		// 0x00737188, TrailDown1
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0x98		// 0x00737198, TrailDown2
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+		_emit 0xac		// 0x007371ac, TrailDown3
+		_emit 0x71
+		_emit 0x73
+		_emit 0x00
+	TrailDown0:
+		// None left. Return to.
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		nop
+	TrailDown1:
+		// One byte left.
+		mov al, byte ptr [esi + 3]
+		mov byte ptr [edi + 3], al
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		_emit 0x8d		// lea ecx, [ecx]
+		_emit 0x49
+		_emit 0x00
+	TrailDown2:
+		// Two.
+		mov al, byte ptr [esi + 3]
+		mov byte ptr [edi + 3], al
+		mov al, byte ptr [esi + 2]
+		mov byte ptr [edi + 2], al
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+		nop
+	TrailDown3:
+		// Three.
+		mov al, byte ptr [esi + 3]
+		mov byte ptr [edi + 3], al
+		mov al, byte ptr [esi + 2]
+		mov byte ptr [edi + 2], al
+		mov al, byte ptr [esi + 1]
+		mov byte ptr [edi + 1], al
+		mov eax, dword ptr [ebp + 8]
+		pop esi
+		pop edi
+		leave
+		ret
+	}
+}

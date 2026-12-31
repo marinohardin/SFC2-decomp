@@ -201,6 +201,33 @@ void __cdecl _fFEXP()
 }
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Rounds a number to a whole number, as the floating-point settings say: to the nearest
+//   one, or up or down. floor and the check of pow use it, after they set the rounding they
+//   want.
+// In: x, on the stack (the normal C convention).
+// Out: st(0) is the result.
+// Changes: nothing.
+// Uses: x86, x87.
+// Replace with: nothing of its own: only the library's floor (0x0073967f) and a helper of pow
+//   (0x00740357) reach it, and it goes away when they are replaced. Standard C has the same
+//   as rint (<math.h>).
+// Evidence: the compiler library's own symbol, __frnd: the code of frnd.obj in LIBCMT.LIB is
+//   the code here.
+// FUNCTION: STARFLEETOP 0x00740005
+extern "C" double __cdecl _frnd(double x)
+{
+	double result;
+	__asm
+	{
+		fld x
+		// Round it.
+		frndint
+		fstp result
+	}
+	return result;
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Gives infinity as the result of the mathematical function at work, and reports it as
 //   a division by zero.
 // In: the frame of the shared routine (_ctrandisp1, _ctrandisp2 or one of the _cintrindisp
@@ -900,6 +927,107 @@ void __cdecl _rtforatnby0()
 	}
 }
 
+extern "C" int _matherr_flag;			// 0x0088ffc8
+extern "C" void _trandisp1();			// 0x0073dea0
+extern "C" void _trandisp2();			// 0x0073df07
+extern "C" void _ctrandisp2();
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Runs a mathematical function of two numbers from its table, when the numbers are
+//   already in the x87 registers.
+// In: edx is the table of the function; st(1) and st(0) are the two numbers.
+// Out: st(0) is the result, in place of both.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (_CIatan2).
+// Layout: calls the 80th byte of _ctrandisp2 (0x0074077b), so it needs that function as the
+//   original has it.
+// Evidence: the compiler library's own symbol, __cintrindisp2: the code of 87cdisp.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00740700
+void __cdecl _cintrindisp2()
+{
+	__asm
+	{
+		// A frame of 720 bytes, as that of _ctrandisp2, which has the notes on its places.
+		push ebp
+		mov ebp, esp
+		add esp, 0xfffffd30
+		push ebx
+		// Keep the program's floating-point settings.
+		fstcw word ptr [ebp - 0xa4]
+		wait
+		// If _matherr_flag is 0, keep copies of the two numbers for an error report.
+		cmp dword ptr [_matherr_flag], 0
+		je keep
+	run:
+		// Look up the kinds of the two numbers in the table and run the routine it names; the
+		// result is left in st(0).
+		call _trandisp2
+		// Say that there are two numbers and that they came in the registers, and check the
+		// result with the second half of _ctrandisp2.
+		or byte ptr [ebp - 0x2c8], 3
+		call _ctrandisp2 + 79
+		pop ebx
+		leave
+		ret
+	keep:
+		fxch st(1)
+		fst qword ptr [ebp - 0x86]
+		fxch st(1)
+		fst qword ptr [ebp - 0x7e]
+		jmp run
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Runs a mathematical function of one number from its table, when the number is already
+//   in an x87 register.
+// In: edx is the table of the function; st(0) is the number.
+// Out: st(0) is the result, in its place.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (_CIexp).
+// Layout: calls the 80th byte of _ctrandisp2 (0x0074077b), so it needs that function as the
+//   original has it.
+// Evidence: the compiler library's own symbol, __cintrindisp1: the code of 87cdisp.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074073e
+void __cdecl _cintrindisp1()
+{
+	__asm
+	{
+		// A frame of 720 bytes, as that of _ctrandisp2.
+		push ebp
+		mov ebp, esp
+		add esp, 0xfffffd30
+		push ebx
+		// Keep the program's floating-point settings.
+		fstcw word ptr [ebp - 0xa4]
+		// If _matherr_flag is 0, keep a copy of the number for an error report.
+		cmp dword ptr [_matherr_flag], 0
+		je keep
+	run:
+		// Look up the kind of the number in the table and run the routine it names.
+		call _trandisp1
+		// Say that there is one number and that it came in a register, and check the result
+		// with the second half of _ctrandisp2.
+		or byte ptr [ebp - 0x2c8], 1
+		and byte ptr [ebp - 0x2c8], 0xfd
+		call _ctrandisp2 + 79
+		pop ebx
+		leave
+		ret
+	keep:
+		fst qword ptr [ebp - 0x86]
+		jmp run
+	}
+}
+
 extern "C" void _fload();				// 0x0074092e, loads a double on the x87 stack
 extern "C" void _trandisp2();			// 0x0073df07, the search in the table
 extern "C" int __fastflag;			// 0x00c7fea4, not 0: skip the checks of results
@@ -1085,6 +1213,97 @@ void __cdecl _ctrandisp2()
 		pop esi
 		fld qword ptr [ebp - 0x76]
 		jmp done
+	}
+}
+
+extern "C" void _fload();			// 0x0074092e
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Runs a mathematical function of one argument from its table: loads the argument,
+//   calls the routine for its kind, checks the result and reports an error.
+// In: edx is the table of the function; the return address and the function's double are on
+//   the stack, as the function got them.
+// Out: st(0) is the result.
+// Changes: eax, ecx, edx and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp).
+// Layout: calls the 73rd byte of _ctrandisp2 (0x0074077b), so it needs that function as the
+//   original has it.
+// Evidence: the compiler library's own symbol, __ctrandisp1: the code of 87cdisp.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007408fb
+void __cdecl _ctrandisp1()
+{
+	__asm
+	{
+		// A frame of 720 bytes, as that of _ctrandisp2.
+		push ebp
+		mov ebp, esp
+		add esp, 0xfffffd30
+		push ebx
+		// Load the number on the x87 stack.
+		push dword ptr [ebp + 0xc]
+		push dword ptr [ebp + 8]
+		call _fload
+		add esp, 8
+		// Keep the program's floating-point settings, and say that there is one number.
+		fstcw word ptr [ebp - 0xa4]
+		and byte ptr [ebp - 0x2c8], 0xfd
+		// Look up its kind in the table and run the routine it names.
+		call _trandisp1
+		// Check the result with the second half of _ctrandisp2, and return.
+		call _ctrandisp2 + 72
+		pop ebx
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Loads a double, also an infinity or not a number, without raising an error.
+// In: the double, on the stack (the normal C convention).
+// Out: st(0) is the number.
+// Changes: eax and the flags.
+// Uses: x86, x87.
+// Replace with: nothing of its own. Only the library's mathematical functions reach it, and
+//   it goes away when they are replaced (exp, atan2).
+// Evidence: the compiler library's own symbol, __fload: the code of 87cdisp.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x0074092e
+void __cdecl _fload()
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		add esp, -0xc
+		push ebx
+		// The exponent bits of the double. All set means an infinity or not a number.
+		mov ax, word ptr [ebp + 0xe]
+		mov bx, ax
+		and ax, 0x7ff0
+		cmp ax, 0x7ff0
+		jne ordinary
+		// Build the same value in the 10-byte form, without raising an error, and load that.
+		or bx, 0x7fff
+		mov word ptr [ebp - 2], bx
+		mov eax, dword ptr [ebp + 0xc]
+		mov ebx, dword ptr [ebp + 8]
+		shld eax, ebx, 0xb
+		mov dword ptr [ebp - 6], eax
+		mov dword ptr [ebp - 0xa], ebx
+		fld tbyte ptr [ebp - 0xa]
+		jmp done
+	ordinary:
+		// An ordinary number: load it.
+		fld qword ptr [ebp + 8]
+	done:
+		pop ebx
+		leave
+		ret
 	}
 }
 
