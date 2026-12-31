@@ -14,6 +14,31 @@ void fn_004350e5()
 	atexit(fn_004350f1);
 }
 
+#define PART_GLOBAL_OBJECT
+#include "Tiger/tpart.h"
+#include "Tiger/tFSSession.h"
+extern twFileSystemPart g_00905a20;
+
+// HYPOTHESIS: the atexit destructor of the global, written out as the object is defined elsewhere.
+// FUNCTION: STARFLEETOP 0x004350f1
+void fn_004350f1()
+{
+	g_00905a20.twFileSystemPart::~twFileSystemPart();
+}
+
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_00905a18_Flag
+{
+public:
+	g_00905a18_Flag() { value = true; }
+	bool value;
+};
+
+// HYPOTHESIS: a flag set at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00435100
+g_00905a18_Flag g_00905a18;
+
 #include "Tiger/twCoopThreadPart.h"
 
 // HYPOTHESIS: the game's cooperative thread part, a global at 0x00903d90; its name is not known.
