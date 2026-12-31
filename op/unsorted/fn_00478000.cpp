@@ -1,6 +1,7 @@
 //	fn_00478000.cpp: functions by 4 KB page, 0x0047835f to 0x00478f66.
 // Evidence:  page (original file unknown)
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <map>
 #include <string>
 #include "unsorted/fn_00406003_append.h"

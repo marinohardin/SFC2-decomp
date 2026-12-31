@@ -5,6 +5,7 @@
 //	still the exe's lifted code.
 //
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include "Common/DynamicAllocator.h"
 
 #include <string.h>

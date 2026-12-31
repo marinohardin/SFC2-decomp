@@ -25,7 +25,7 @@ class	tStandardMemoryArray
 		// The original addresses the slot it marks used as block + index, this build as
 		// index + block. Tried, no change: a copy of the index, the block or the slot's address
 		// in a local, the sum written out, the store in an inline member, an unsigned index, the
-		// index handed back by reference. Worse: the count raised before the store.
+		// index handed back by reference, i declared before index, the search as a while loop, the call nested in fn_Get's argument. Worse: the count raised before the store, the search in an inline member of its own (11.96%).
 		long			fn_New					( void );
 		// HYPOTHESIS: grows both blocks to a size (allocating them when empty) and marks the
 		// new slots free; the allocation lines match the constructor's. Name not recovered.

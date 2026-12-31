@@ -38,8 +38,8 @@
 
 
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. The out-of-line copy is claimed in
-// unsorted/tClientCharacter.cpp. With the body seen, the compiler knows Leave cannot throw.
-inline void tOptex::Leave()
+// unsorted/tClientCharacter.cpp. The throw() tells the first function below that it cannot throw.
+inline void tOptex::Leave() throw()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{

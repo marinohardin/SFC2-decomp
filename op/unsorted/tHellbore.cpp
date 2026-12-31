@@ -244,38 +244,34 @@ extern const float g_007a7ce4;
 extern const float g_0085689c;
 
 #include "unsorted/fn_0090be9c_type.h"
+#include "Tiger/tcrandsequence.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/fn_004e20f4_field2c_type.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
 
-extern double g_00799f68;
-extern double g_0079a148;
 // HYPOTHESIS: a flag under which each shot is reported through 0x004d8916.
 extern bool g_0092eabd;
 void fn_004d8916(int param_1, int param_2, float param_3, int param_4, int param_5);
 
 // HYPOTHESIS: returns the damage of a shot, as tDisruptorTube's 0x004da331 does, from the
-// difference of two rolls. The step adjustment comes from slot 111 with the ship's own ID when the
+// sum of two rolls of one to six. The step adjustment comes from slot 111 with the ship's own ID when the
 // ship passes the 0x00419c87 test.
-// HYPOTHESIS: not exact: the original subtracts the second roll in ebx and adds one twice, then
-// keeps zero in ebx for the two zero arguments and the ship's test; this adds a second register.
-// Tried: tCRandomSequence::mGetRandomInteger( 6 ) + 1 and 1 - mGetRandomInteger( -6 ) for the rolls,
-// with slot 111 called on field_2c directly instead of through a local, give every instruction but
-// the zero in ebx (push 0 and test edi, edi instead), at the same size; the harness scores it 0%.
+// HYPOTHESIS: slot 110 is called in two branches. The compiler merges them into one, but counts
+// both, and with a single call it does not keep zero in ebx as the original does.
 // FUNCTION: STARFLEETOP 0x004e0ea5
 int tHellbore::fn_004e0ea5()
 {
-	fn_0090be9c_type *source = g_0090be9c;
-	int step = (int)(source->vfunction7() * g_00799f68 / source->field_20) + 1;
-	source = g_0090be9c;
-	step += 1 - (int)(source->vfunction7() * g_0079a148 / source->field_20);
+	int step = ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(6) + 1;
+	step += 1 - ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(-6);
 	float range = ((fn_004e20f4_field2c_type *)field_2c)->vfunction108(field_f4, 0);
 	tEntityShip *ship = (tEntityShip *)vfunction33();
 	int shift;
-	if (ship && ship->fn_00419c87())
+	if (ship != 0)
 	{
-		fn_004e20f4_field2c_type *systems = (fn_004e20f4_field2c_type *)field_2c;
-		shift = systems->vfunction111(systems, ship->vfunction12());
+		if (ship->fn_00419c87())
+			shift = ((fn_004e20f4_field2c_type *)field_2c)->vfunction111((fn_004e20f4_field2c_type *)field_2c, ship->vfunction12());
+		else
+			shift = ((fn_004e20f4_field2c_type *)field_2c)->vfunction110(0);
 	}
 	else
 		shift = ((fn_004e20f4_field2c_type *)field_2c)->vfunction110(0);

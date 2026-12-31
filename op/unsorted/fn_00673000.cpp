@@ -94,7 +94,9 @@ void fn_00673020( void *arg1, int arg2 )
 }
 
 // HYPOTHESIS: not exact: the original keeps the source in ebx and the destination in ebp; here VC6
-// gives them the other way round. All else is equal.
+// gives them the other way round. All else is equal. Tried: a variable of its own for the source,
+// set before or after the destination (45%, 90%); pointers of the loop's own, which give the right
+// two registers but load the width in another order (83%); the loop as an inline function (80%).
 // FUNCTION: STARFLEETOP 0x006731d0
 void fn_006731d0( tGLSurface *surface, const tGLRectI *rect, char *bits, int pitch )
 {

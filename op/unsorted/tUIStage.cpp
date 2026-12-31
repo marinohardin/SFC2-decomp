@@ -29,6 +29,7 @@ tUIStage* tUIStage::scalar_deleting_destructor( unsigned char flags )
 }
 
 // HYPOTHESIS: a string manager global that does not throw on a failed lookup.
+// FUNCTION: STARFLEETOP 0x004d3d82
 // FUNCTION: STARFLEETOP 0x004d3d75
 tStrMgrCore g_0092e458 = 0;
 
@@ -36,6 +37,11 @@ void __cdecl fn_007364c0(char* aDest, const char* aSource);
 
 // HYPOTHESIS: the data at 0x00855798 is a fixed string; its text is not known.
 extern const char g_00855798[];
+
+// HYPOTHESIS: the stage object that 0x004d3e88 uses; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d3dac
+// FUNCTION: STARFLEETOP 0x004d3da2
+tUIStage g_0092df18;
 
 // FUNCTION: STARFLEETOP 0x004d3dc2
 void fn_004d3dc2(char* aDest)
@@ -66,6 +72,13 @@ bool tUIStage::fn_004d3dea()
 	fn_004d3ef7( (long)"Dummy" );
 	g_0092e458.mLoadStringFile( "assets/strings/aastrings.txt", false );
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004d3e1f
+void tUIStage::vfunction30()
+{
+	tObjBase::vfunction30();
+	g_009252b4->fn_004c4de4();
 }
 
 // FUNCTION: STARFLEETOP 0x004d3e2f

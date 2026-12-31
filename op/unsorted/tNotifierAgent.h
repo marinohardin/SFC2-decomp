@@ -37,8 +37,8 @@ public:
 
 	// 0x005cc674 and 0x005cc6db copy the relay name and pop two arguments.
 	void fn_005cc674( const nSwitch::tUniqueName& name, int32 param_2 );
-	// HYPOTHESIS: the parameter type of 0x005cc09f is not recovered.
-	void fn_005cc09f( int32 param_1 );
+	// It copies the name and pops two arguments too.
+	void fn_005cc09f( const nSwitch::tUniqueName& name, int32 param_2 );
 	// The shape of 0x005cbf61, in the unit before.
 	void fn_005cc050( const nDatabase::tID& id );
 	void fn_005cc6db( const nSwitch::tUniqueName& name, int32 param_2 );

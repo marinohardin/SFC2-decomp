@@ -6,6 +6,7 @@
 // Profile:   game-release (harness/units.json)
 #define tvectormath_all_members
 #define tEntityShip_fn_00414bab_member
+#include "unsorted/fn_00404b5e_ctype.h"
 #include "unsorted/tNetMsg_kKillEntity.h"
 #include <string.h>
 #include <stdlib.h>
@@ -41,6 +42,8 @@
 #include "unsorted/tIndividualShipSystemList.h"
 #include "Tiger/tcrandsequence.h"
 #include "unsorted/fn_0041a7d6_use_facet.h"
+#include "unsorted/tHelmOfficerSystem.h"
+#include "unsorted/fn_0043bb8a_owner.h"
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
@@ -742,8 +745,6 @@ void tEntityShip::fn_00415b96()
 short ArcTangent(float x, float y);
 long fn_004a6cd1(void *aShip);
 
-// HYPOTHESIS: one difference: an extra lea of the member at 0x930 into ecx. A (float) cast around the whole
-// value stored at 0xb0c removes it (401 bytes), but then mov eax, [esi] follows the second fld of the clock.
 // FUNCTION: STARFLEETOP 0x00415e63
 void tEntityShip::vfunction3()
 {
@@ -759,7 +760,8 @@ void tEntityShip::vfunction3()
 	fn_00415b96();
 	double time = g_0090bef0;
 	field_b0c = field_b0c - (time - field_930);
-	field_930 = g_0090bef0;
+	time = g_0090bef0;
+	field_930 = time;
 	vfunction48();
 	fn_0041687b();
 	tObject_00416d41_ad4 *&systems = field_ad4;
@@ -1259,7 +1261,7 @@ float tEntityShip::vfunction24()
 }
 
 // FUNCTION: STARFLEETOP 0x00416c58
-void __stdcall fn_00416c58(tPoint3 &aVelocity, float aScale)
+void tEntityShip::fn_00416c58(tPoint3 &aVelocity, float aScale)
 {
 	tPoint3 delta(0.0f, 0.0f, 0.0f);
 	tPoint3 direction(aVelocity);
@@ -1340,6 +1342,204 @@ float tEntityShip::vfunction74()
 	default:
 		return 0.2f;
 	}
+}
+
+#include "unsorted/tEntityControlShip.h"
+
+// Empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: a free ship's movement in the time given: the speed moves towards the one asked for, the
+// three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
+// with the pushes at 0x8d8 and 0x8e8 added.
+// MATCH-ONLY: the double casts keep VC6 from folding or reordering the products.
+// HYPOTHESIS: not exact: the original passes four floats to 0x004177c8, which is claimed with four
+// ints; it keeps heading at -4 and step at -8 of the frame, this build the other way round; it takes
+// the turn off the FPU before it masks the pitch, and loads the time earlier for the second product.
+// FUNCTION: STARFLEETOP 0x00416e4f
+void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
+{
+	short heading;
+	short *facing = &heading;	// MATCH-ONLY: naming heading first sets the order of the stack slots
+	tPoint3 move(0.0f, 0.0f, 0.0f);
+	float turnRate = vfunction65();
+	float pitchRate = (float)(double)fn_inline_8b0();
+	float rollRate = (float)(double)fn_inline_8ac();
+	float factor = vfunction55();
+	if (factor == 0.0f)
+		factor = 1.0f;
+	float maxSpeed = (double)fn_inline_8a0() * (field_a8c * 100 + 1);
+	float speed = field_8a4;
+	tHelmOfficerSystem *helm = field_ad4->vfunction79();
+	float step;
+	if (helm)
+	{
+		float rate = ((fn_0043bb8a_owner *)helm)->fn_0043bb8a();
+		float scale = field_a8c * 100 + 1;
+		step = scale * (double)(rate * param_2) * 10.0;
+	}
+	else
+		step = (double)((float)(double)fn_inline_8b4() * param_2) * (field_a8c * 100 + 1) * 10.0;
+
+	bool stopping = false;
+	if (helm && !field_a8c)
+	{
+		helm->fn_0043c108(param_2);
+		if (helm->field_f8 && !field_ad4->vfunction43())
+			stopping = false;
+		else
+			stopping = true;
+	}
+	if (stopping)
+	{
+		if (field_a88 < 0.0f)
+			field_a88 = fn_inline_8b8();
+	}
+	else if (field_a88 > 0.0f)
+	{
+		fn_inline_8b8(field_a88);
+		field_a88 = -1.0f;
+	}
+
+	float wanted = (double)fn_inline_8b8() * (field_a8c * 100 + 1) * factor;
+	if (speed < maxSpeed && wanted > 0.0f && !stopping)
+	{
+		if (speed + 50.0f < maxSpeed)
+		{
+			if (factor > 1.0f)
+			{
+				step = (float)(double)((float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f) * step;
+				if (speed + 100.0f < maxSpeed)
+					step = (float)(double)((float)(double)((maxSpeed - speed + 100.0f) / 10.0f) / 13.0f) * step;
+			}
+			else
+				step = (float)(double)((float)(double)((maxSpeed - speed + 50.0f) / 10.0f) / 13.0f) * step;
+		}
+		speed += step;
+		if (speed > maxSpeed)
+			speed = maxSpeed;
+	}
+	else if (speed != maxSpeed || stopping)
+	{
+		speed -= step * field_940;
+		if (speed <= 0.0f)
+			field_940 = 4.0f;
+		if (speed < maxSpeed && !stopping)
+			speed = maxSpeed;
+		if (stopping)
+			field_8b8 = speed;
+	}
+	if (speed >= wanted)
+		speed = wanted;
+	if (speed < 0.0f)
+		speed = 0.0f;
+
+	short oldPitch = field_0x92;
+	short oldHeading = (field_0x90 - field_92c) & kAngleMask;
+	tPoint3 push = field_8d8;
+	tPoint3 spin = field_8cc;
+	push.x *= param_2;
+	push.y *= param_2;
+	push.z *= param_2;
+
+	float turn = turnRate * param_2 + field_a80;
+	field_a80 = turn - (short)turn;
+	short newHeading = oldHeading + (short)turn;
+
+	turn = (float)(double)(spin.z * param_2) + (float)(double)(rollRate * param_2) + field_a84;
+	field_a84 = turn - (short)turn;
+	short target = (short)(field_0x94 + turn);	// the roll here, the helm's heading below
+
+	turn = (float)(double)(spin.x * param_2) + (float)(double)(pitchRate * param_2) + field_a7c;
+	field_a7c = turn - (short)turn;
+	short newPitch = (short)(oldPitch + turn);
+
+	short pitch = newPitch & kAngleMask;
+	heading = newHeading & kAngleMask;
+	short roll = target & kAngleMask;
+
+	target = vfunction66(0);
+	if (heading != target)
+	{
+		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, target) : fn_00415450(heading, oldHeading, target)))
+		{
+			heading = target;
+			field_a80 = 0.0f;
+		}
+	}
+	if (fField14)
+	{
+		short targetPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
+		if (pitch != targetPitch)
+		{
+			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, targetPitch) : fn_00415450(pitch, oldPitch, targetPitch)))
+			{
+				pitch = targetPitch;
+				field_a7c = 0.0f;
+			}
+		}
+	}
+
+	float realSpeed = speed / factor;
+	field_ad4->vfunction25(realSpeed * 0.1);
+	fn_004177cb(440.0f, 610.0f, 360.0f, param_2);
+	((tEntityControlShip *)this)->tEntityControlShip::fn_004177c8(0, 0, 0, *(int *)&param_2);
+
+	heading = (heading + field_92c) & kAngleMask;
+	fn_00417582(&pitch, facing, &roll, param_2);
+	heading &= kAngleMask;
+	field_0x92 = pitch;
+	field_0x90 = heading;
+	field_0x94 = roll;
+	move.x = Cosine(heading);
+	move.y = Sine(heading);
+	move = move * realSpeed;
+	move = move * param_2;
+	move = move + push;
+
+	if (field_8e8 != field_8f4)
+	{
+		tPoint3 delta = field_900 * param_2;
+		float reach = field_8e8.mLength();
+		reach += delta.mLength();
+		if (field_8f4.mLength() > reach)
+		{
+			move = move + delta;
+			field_8e8 = field_8e8 + delta;
+			tPoint3 rest = field_8f4 - field_8e8;
+			if (rest.mLength() <= 0.01f)
+			{
+				field_8e8.x = field_8f4.x;
+				field_8e8.y = field_8f4.y;
+				field_8e8.z = field_8f4.z;
+			}
+		}
+		else
+		{
+			move = move + (field_8f4 - field_8e8);
+			field_8e8.x = field_8f4.x;
+			field_8e8.y = field_8f4.y;
+			field_8e8.z = field_8f4.z;
+		}
+	}
+
+	field_8a4 = speed;
+	push = field_8d8;
+	fn_00416c58(push, param_2);
+	field_8d8 = push;
+	field_8cc.mSet(0.0f, 0.0f, 0.0f);
+	*param_1 = move;
 }
 
 // FUNCTION: STARFLEETOP 0x00417b57

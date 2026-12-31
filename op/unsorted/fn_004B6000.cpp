@@ -34,15 +34,15 @@ void fn_004b550b_owner::fn_004b6298()
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004b62e8_owner
-{
-public:
-	void fn_004b62e8(char a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_004b62e8_owner.h"
 
-	char	pad00[0x1f7];
-	char	m_1f7;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004b62e8
 void fn_004b62e8_owner::fn_004b62e8(char a1)
@@ -50,15 +50,15 @@ void fn_004b62e8_owner::fn_004b62e8(char a1)
 	m_1f7 = a1;
 }
 
-// HYPOTHESIS: the owner is unknown; the notifying string at +0x1a8 is the only evidence.
-class fn_004b62f5_owner
-{
-public:
-	void fn_004b62f5(const char * a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_004b62f5_owner.h"
 
-	char	pad00[0x1a8];
-	tValueI< tString >	m_1a8;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004b62f5
 void fn_004b62f5_owner::fn_004b62f5(const char * a1)
@@ -66,15 +66,15 @@ void fn_004b62f5_owner::fn_004b62f5(const char * a1)
 	m_1a8 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004b634c_owner
-{
-public:
-	void fn_004b634c(char a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_004b634c_owner.h"
 
-	char	pad00[0x208];
-	char	m_208;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004b634c
 void fn_004b634c_owner::fn_004b634c(char a1)
@@ -82,15 +82,15 @@ void fn_004b634c_owner::fn_004b634c(char a1)
 	m_208 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004b6359_owner
-{
-public:
-	char fn_004b6359();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_004b6359_owner.h"
 
-	char	pad00[0x208];
-	char	m_208;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004b6359
 char fn_004b6359_owner::fn_004b6359()

@@ -13,8 +13,7 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 	fpMemberFunction( pMemberFunction )
 {}
 
-// Unclaimed: the original starts at 0x00586842, but the function list cuts it in two there and at
-// 0x00586851 (after the exception prolog), so neither row can be compared with the whole body.
+// FUNCTION: STARFLEETOP 0x00586842
 nAsyncShipProcedures::tAssignShip::tAssignShip( void* relay ) :
 	field_84( (int32)relay )
 {

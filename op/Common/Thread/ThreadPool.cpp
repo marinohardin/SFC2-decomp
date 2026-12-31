@@ -5,7 +5,7 @@
 #include <vector>
 #include <list>
 #include <ostream>
-
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 #include "Common/Thread/Thread.h"	// int32, int32u, tCallback (forward), tThread; the lines below stay blank
 
 
@@ -591,7 +591,7 @@ int32u tThreadPool::GetMaxThreads() const
 }
 
 // HYPOTHESIS: *begin() for front() gives the original's size, order and loop body, but a lower score:
-// startTime then takes edi, where the original keeps the optex and leaves startTime on the stack.
+// startTime then takes edi, where the original keeps the optex and leaves startTime on the stack. No other form of the lock, the timer read, the loop or the early return moved both; an endTime local frees edi but stores fUnknown18 late.
 // FUNCTION: STARFLEETOP 0x006f41e0
 void tThreadPool::Heartbeat()
 {

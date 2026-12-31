@@ -149,3 +149,16 @@ int fn_00737f63(char* object, const int* offsets)
 	}
 	return offsets[0] + delta;
 }
+
+extern "C" void __cdecl _amsg_exit(int code);
+
+// The pure virtual call handler that unfilled vftable slots hold.
+// MATCH-ONLY: the library declares an int result, but the body returns none.
+#pragma warning(disable : 4716)
+// FUNCTION: STARFLEETOP 0x00737f86
+extern "C" int __cdecl _purecall()
+{
+	_amsg_exit(0x19);
+}
+
+

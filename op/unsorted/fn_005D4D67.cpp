@@ -1,4 +1,5 @@
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: this unit emits no copy of std::wstring::erase
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 #include <string>
 #include <vector>
 #define INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR	// MATCH-ONLY: the constructor below calls the game's copy (0x005d70a1)
@@ -12,7 +13,6 @@
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "unsorted/tWonLogon.h"
-
 // The class is in unsorted/fn_005d4ecf_Object.h; empty lines keep the line numbers.
 #include "unsorted/fn_005d4ecf_Object.h"
 #include <memory>

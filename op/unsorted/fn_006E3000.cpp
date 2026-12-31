@@ -924,14 +924,14 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const nod
 	return ((const iterator&)((fn_006e39e0_tree*)this)->insertValue(_V).first);
 }
 
-// HYPOTHESIS: the map around the second tree: its insert calls the same _Insert, FUN_006e45b0,
-// whose _Construct (0x006e4860) is that tree's. The insert is expanded here.
-struct fn_006e45b0_tree : public fn_005d9441_tree
-{
-	_Pairib insert(const node::value& _V);
-	// HYPOTHESIS: the insert(const value_type&) of the map around this tree.
-	_Pairib FUN_006e3bc0(const node::value& _V);
-};
+#include "unsorted/fn_006e45b0_tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
 {

@@ -157,6 +157,32 @@ protected:
 };
 }
 
+// MATCH-ONLY: the addresses' vector the same way, for its insert (0x0072ab50).
+namespace std
+{
+template<> class vector< tSmartPtr<nSwitch::tAddress>, allocator< tSmartPtr<nSwitch::tAddress> > >
+{
+public:
+	typedef tSmartPtr<nSwitch::tAddress>* iterator;
+	typedef unsigned int size_type;
+
+	void insert( iterator _P, size_type _M, const tSmartPtr<nSwitch::tAddress>& _X );
+	iterator insert( iterator _P, const tSmartPtr<nSwitch::tAddress>& _X )
+	{
+		size_type _O = _P - begin();
+		insert( _P, 1, _X );
+		return ( begin() + _O );
+	}
+	iterator begin() { return ( _First ); }
+	iterator end() { return ( _Last ); }
+	void push_back( const tSmartPtr<nSwitch::tAddress>& _X ) { insert( end(), _X ); }
+
+protected:
+	char allocator;
+	iterator _First, _Last, _End;
+};
+}
+
 // MATCH-ONLY: declared only, so that it is called (0x0072d060), not emitted here.
 namespace std { template<> void _Construct( pair< const nSwitch::tUniqueName, fn_00727a40_owner* >* _P, const pair< const nSwitch::tUniqueName, fn_00727a40_owner* >& _V ); }
 
@@ -381,11 +407,48 @@ private:
 	const tWrapper*	fPointerGuard;
 };
 
+// MATCH-ONLY: as fn_007296c0_pointer, but the guard in its destructor is the one whose constructor
+// is always a call (0x0042a0e4), so that it needs no share of the inline budget.
+template< typename tnPtrType >
+class fn_00728120_pointer
+{
+public:
+	fn_00728120_pointer( fn_00728120_pointer* )
+	{
+	}
+	__forceinline ~fn_00728120_pointer()
+	{
+		fn_0042a0e4_guard lock( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		tnPtrType*		fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	tAccess			fAccess;
+	tnPtrType*		fPointer;
+	const tWrapper*	fPointerGuard;
+};
+
 // MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) and Done (0x0072cae0) the original shares,
 // folded, with the directory's own wrappers; the evidence names only this one.
 typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > iJobs;
-// MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
-typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > iSharedMap;
 
 // MATCH-ONLY: the map's iterator step, by the copy the original calls.
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
@@ -418,6 +481,35 @@ public:
 	{
 		( (iJobs::iPtr*)this )->Done();
 		fn_00729cc0_budget();
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+
+	tAccess		fAccess;
+	void*		fPointer;
+	const void*	fPointerGuard;
+};
+
+// MATCH-ONLY: the names' access pointer as 0x00728120 has it: its destructor calls the shared Done
+// (0x0072cae0), through a pointer to the member because VC6 expands a plain call there.
+class fn_00728120_names
+{
+public:
+	fn_00728120_names( fn_00728120_names* )
+	{
+	}
+	~fn_00728120_names()
+	{
+		void (iJobs::iPtr::*done)() = &iJobs::iPtr::Done;
+		( (iJobs::iPtr*)this->*done )();
 	}
 
 private:
@@ -510,23 +602,32 @@ std::ostream& __cdecl fn_00718510( std::ostream& stream, const nSwitch::tAddress
 namespace nSwitch
 {
 // The casts name the callees by the classes that claim them.
-// HYPOTHESIS: what differs is what VC6 expands: the original calls the conversion of f_c0 to long
-// (0x007226f0) and the Done of names, and expands the Done of addresses; this build does the
-// reverse of each. That f_fc holds smart pointers is a guess from the inlining it brings.
+// HYPOTHESIS: that f_fc holds smart pointers to addresses.
 // FUNCTION: STARFLEETOP 0x00728120
 void tObjectDirectory::fn_slot11( int32u arg )
 {
 	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
 	typedef std::vector< tSmartPtr<tAddress> > iAddresses;
-	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
-	typedef tSingleAccessWrapper< iAddresses >::iPtr iAddressesPtr;
+	typedef fn_00729cc0_pointer< iNames > iNamesPtr;
+	typedef fn_007299b0_pointer< iAddresses > iAddressesPtr;
 
 	f_c0 = arg;
 
-	iJobs::iPtr names = ( (iJobs&)f_e4 ).Lock();
-	for( iSharedMap::iterator it = ( (iSharedMap*)( (iNamesPtr&)names ).operator->() )->begin(); (iNames::iterator&)it != ( (iNamesPtr&)names )->end(); ( (iNames::iterator&)it )++ )
+	// MATCH-ONLY: Lock returns its pointer through a hidden argument; written out here, it can build
+	// the pointer classes above in place.
+	typedef fn_00728120_names* (iJobs::*iNamesLock)( fn_00728120_names* );
+	typedef fn_00728120_pointer< iAddresses >* (iJobs::*iAddressesLock)( fn_00728120_pointer< iAddresses >* );
+	iJobs::iPtr (iJobs::*lock)() = &iJobs::Lock;
+	fn_00728120_names names = ( ( (iJobs&)f_e4 ).*(iNamesLock)lock )( &names );
+	// MATCH-ONLY: the map's begin(), by the copy the original calls (0x006dc5c0), through a pointer
+	// because VC6 expands a plain call; the hidden argument is written out, so that the result is
+	// built in place.
+	typedef void (fn_006dc5c0_tree::*tBegin)( iNames::iterator* result );
+	tBegin begin = (tBegin)(fn_006dc5c0_tree::iterator (fn_006dc5c0_tree::*)())&fn_006dc5c0_tree::begin;
+	iNames::iterator it;
+	for( ( (fn_006dc5c0_tree*)( (iNamesPtr&)names ).operator->()->*begin )( &it ); it != ( (iNamesPtr&)names )->end(); it++ )
 	{
-		fn_00727a40_owner* pNameInfo = ( (iNames::iterator&)it )->second;
+		fn_00727a40_owner* pNameInfo = it->second;
 		if( !pNameInfo )
 		{
 			nException::tValidationFailed failed( "pNameInfo", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 169 );
@@ -534,16 +635,17 @@ void tObjectDirectory::fn_slot11( int32u arg )
 		}
 
 		tSmartPtr<tAddress> address = pNameInfo->fn_00727a40();
-		if( ( (const fn_00717300_owner*)address.operator->() )->fn_00717300() == f_c0 )
+		int32u switchID = ( (const fn_007226f0_owner&)f_c0 ).fn_007226f0();
+		if( ( (const fn_00717300_owner*)address.operator->() )->fn_00717300() == switchID )
 			address->fn_00717ec0( arg );
 	}
 
-	iJobs::iPtr addresses = ( (iJobs&)f_fc ).Lock();
+	fn_00728120_pointer< iAddresses > addresses = ( ( (iJobs&)f_fc ).*(iAddressesLock)lock )( &addresses );
 	for( iAddresses::iterator i = ( (iAddressesPtr&)addresses )->begin(); i != ( (iAddressesPtr&)addresses )->end(); i++ )
 	{
 		(*i)->fn_00717ec0( arg );
 	}
-	addresses.Done();
+	( (fn_00729480_pointer< iAddresses >&)addresses ).Done();
 }
 
 // FUNCTION: STARFLEETOP 0x00728430
@@ -608,6 +710,26 @@ tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot15( const tUniqueName& nam
 	else
 		fn_00718510( fn_00716040( nLog::info, (int32u*)&name ) << " is temporarily under ", result.Get() ) << nLog::report;
 	return result;
+}
+
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: that f_fc holds smart pointers to addresses.
+// FUNCTION: STARFLEETOP 0x007288b0
+tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot14( tDataHandler *handler )
+{
+	typedef std::vector< tSmartPtr<tAddress> > iAddresses;
+	typedef fn_00729480_pointer< iAddresses > iAddressesPtr;
+
+	tSmartPtr<tAddress> address( new tAddress( f_c0, fn_slot25( (int32u)handler ), false ) );
+	handler->fn_0071d0a0( address );
+
+	// MATCH-ONLY: Lock returns its pointer through a hidden argument, as in 0x00728120.
+	typedef fn_00728120_pointer< iAddresses >* (iJobs::*iAddressesLock)( fn_00728120_pointer< iAddresses >* );
+	iJobs::iPtr (iJobs::*lock)() = &iJobs::Lock;
+	fn_00728120_pointer< iAddresses > addresses = ( ( (iJobs&)f_fc ).*(iAddressesLock)lock )( &addresses );
+	( (iAddressesPtr&)addresses )->push_back( address );
+	( (iAddressesPtr&)addresses ).Done();
+	return address;
 }
 
 // FUNCTION: STARFLEETOP 0x00728a90

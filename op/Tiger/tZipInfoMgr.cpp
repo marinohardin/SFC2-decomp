@@ -31,6 +31,11 @@ void tZipInfoMgr::mDone()
 // HYPOTHESIS: the zip records, packed as they are on disk (the end record is copied as 22
 // bytes and the directory fields are read at odd offsets).
 #pragma pack( push, 1 )
+struct tZipSignature
+{
+	char			fChars[4];
+};
+
 struct tZipEndHdr
 {
 	char			fSignature[4];
@@ -45,7 +50,7 @@ struct tZipEndHdr
 
 struct tZipDirHdr
 {
-	char			fSignature[4];
+	tZipSignature	fSignature;
 	unsigned short	fVersionMade;
 	unsigned short	fVersionNeeded;
 	unsigned short	fFlags;
@@ -133,11 +138,9 @@ inline unsigned char GetDirectoryEndHdr( tBasicFile *pFile, tZipEndHdr *pHdr )
 	return 0;
 }
 
-// HYPOTHESIS: 95.94%; the only code that differs is the directory signature test. The original
-// loads the first two bytes together (mov eax, [ebp-0x80]; cmp al, 'P'; cmp ah, 'K'), ours loads
-// one and compares the other in memory. Tried without effect: a test with && and else, four
-// single unsigned char members, packing by 2, char casts of the address of an unsigned long; worse:
-// an inlined helper, shifts of an unsigned long (masks or casts), an unsigned short.
+// HYPOTHESIS: the directory signature is a structure that is copied before the test: the original
+// loads its first two characters together (mov eax; cmp al, 'P'; cmp ah, 'K'), which the compiler
+// does for such a copy and not for a test of the record's own characters.
 // The handler has to write mDone's body out: a call to mDone is not inlined there.
 // FUNCTION: STARFLEETOP 0x00627fa0
 unsigned char tZipInfoMgr::mInit( const char *pName )
@@ -189,8 +192,8 @@ unsigned char tZipInfoMgr::mInit( const char *pName )
 				throw (unsigned char)0;
 			long nextPos = pFile->mFilePos() + dirHdr.fNameLength + dirHdr.fExtraLength + dirHdr.fCommentLength;
 
-			if ( dirHdr.fSignature[0] != 'P' || dirHdr.fSignature[1] != 'K' ||
-				 dirHdr.fSignature[2] != 1 || dirHdr.fSignature[3] != 2 )
+			tZipSignature sig = dirHdr.fSignature;
+			if ( sig.fChars[0] != 'P' || sig.fChars[1] != 'K' || sig.fChars[2] != 1 || sig.fChars[3] != 2 )
 				throw (unsigned char)0;
 
 			if ( !pFile->mSeekSet( dirHdr.fLocalOffset ) )

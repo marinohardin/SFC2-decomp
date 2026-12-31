@@ -160,6 +160,8 @@ void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 // each term, and the old pixel is then worked out first. With dst++ after the store (or *dst++ = ) the
 // store comes first as in the original, but left is reloaded at the end of the runs' loop, not at its
 // start (98.5%); src declared before dst, i + count > right and the memcpy's forms do not change that.
+// Also no better: src++ inside the last term, in the for's step or before dst++; dst++ after rest; the
+// old position in a local of its own (90.5%).
 // FUNCTION: STARFLEETOP 0x00695510
 void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
@@ -319,6 +321,10 @@ void fn_00695860( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 // works out the palette colour's share before the old pixel's, and this does the reverse, so eax and
 // ecx, and esi and edi, change places there. The rest of the function is the same.
 // Tried, no better: src++ before dst++, the sums' operands swapped, the colour in a local in either branch.
+// In the last loop, rest as an int that holds an unsigned short gives the original's order there, but
+// moves dst from edx to esi in the whole function (96.7%, with either order of src++ and dst++); that with
+// dst++ first and the opacity and the colour in locals gives 92.7%; rest written out in each term, 85.9%;
+// the opacity in a short local with rest an unsigned short changes nothing.
 // FUNCTION: STARFLEETOP 0x00695970
 void fn_00695970( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )

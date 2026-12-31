@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`14`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`15`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -82,6 +82,19 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `15`: the function list is corrected again (`analysis/results/function_corrections.tsv` gives the
+  reasons): 0x0040f868, 0x0040f86c, 0x005f4444, 0x0061236d and 0x006f2860 are not functions and are gone,
+  and 0x0040f15a, 0x005f4429, 0x00611f90 and 0x0073a18d have their full or right size. 0x0040f86c was
+  the only claimed one of the five, a stub, so it leaves `op/manifest.tsv` too. Four rows of `op/UNITS.tsv`
+  get another range or count; no unit is added, renamed or removed. 27 claimed functions have another
+  `decorated` symbol, because their name, class or signature was wrong; compare the column to find them.
+  Among them, ten that were free functions are now members, and their mode goes from `vc6` to
+  `vc6 guest`: 0x00416c58, 0x0045b6ec, 0x004828ad, 0x00500306, 0x00522e6d, 0x0052cf9c, 0x0052d0f5,
+  0x0052d203, 0x0052d224 and 0x006183a0. Three are now members or specializations of a library template and
+  go from `vc6 guest` to `vc6`: 0x00406355, 0x0040683e and 0x0055d1a4. `__Getcoll` is now 0x00756fce, and
+  0x0074d25a, which had that name, is `__Getcvt`. A consumer that reads all of this from the files needs
+  no change beyond the version; one that keeps symbols of its own, or calls one of the last three
+  through the guest table, follows them.
 - `14`: the function list is corrected (`analysis/results/function_corrections.tsv` gives each row and
   its reason): functions it cut in two are joined, wrong starts and sizes are right, and 502
   ten-byte exception handlers count as `eh-funclet`, not as functions. In `op/manifest.tsv` the

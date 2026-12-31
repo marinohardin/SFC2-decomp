@@ -138,6 +138,9 @@ public:
 	{
 		return ( append( _X, 0, npos ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_APPEND
+	_Myt& append( const _Myt& _X, size_type _P, size_type _M );
+#else
 	_Myt& append( const _Myt& _X, size_type _P, size_type _M )
 	{
 		if ( _X.size() < _P )
@@ -154,6 +157,7 @@ public:
 		}
 		return ( *this );
 	}
+#endif
 	_Myt& append( const _E* _S, size_type _M )
 	{
 		if ( npos - _Len <= _M )
@@ -170,6 +174,9 @@ public:
 	{
 		return ( append( _S, _Tr::length( _S ) ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_APPEND
+	_Myt& append( size_type _M, _E _C );
+#else
 	_Myt& append( size_type _M, _E _C )
 	{
 		if ( npos - _Len <= _M )
@@ -182,6 +189,7 @@ public:
 		}
 		return ( *this );
 	}
+#endif
 	_Myt& append( _It _F, _It _L )
 	{
 		return ( replace( end(), end(), _F, _L ) );
@@ -801,6 +809,9 @@ private:
 	// --- the buffer ----------------------------------------------------------------------------
 	// A new buffer of at least _N characters (rounded up to _MIN_SIZE); the old contents, all of
 	// _Len, move into it.
+#ifdef XSTRING_OUT_OF_LINE_COPY_BUFFER
+	void _Copy( size_type _N );
+#else
 	void _Copy( size_type _N )
 	{
 		size_type _Ns = _N | _MIN_SIZE;
@@ -822,6 +833,7 @@ private:
 		_Res = _Ns;
 		_Eos( _Olen );
 	}
+#endif
 	void _Eos( size_type _N )
 	{
 		_Tr::assign( _Ptr[_Len = _N], _E( 0 ) );

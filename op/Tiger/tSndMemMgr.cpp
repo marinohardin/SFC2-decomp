@@ -445,10 +445,9 @@ void tSoundMemoryBlockManager::mTestBlockIntegrity()
 {
     long handle = 0;
     long previous = -1;
-    long i;
 
     // Walk the chain of blocks from the first one.
-    do {
+    while (handle != -1) {
         if (field_04[handle].mGetPreviousBlock() != previous) {
             if (atgSoundPart->mAreWeInInterruptMode() == 1) {
                 AddSoundErrorDuringInterrupt("Integrity Problem\n");
@@ -471,7 +470,7 @@ void tSoundMemoryBlockManager::mTestBlockIntegrity()
                 gSoundSay.mJustSayIt("Integrity Problem\n");
             }
         }
-        for (i = previous + 1; i < end; i++) {
+        for (long i = previous + 1; i < end; i++) {
             if (field_04[i].mGetNumberOfBlocks() > 0 ||
                 field_04[i].mGetPreviousBlock() != -1 ||
                 field_04[i].mAreWeInUse() == 1 ||
@@ -493,10 +492,10 @@ void tSoundMemoryBlockManager::mTestBlockIntegrity()
                 gSoundSay.mJustSayIt("Integrity Problem\n");
             }
         }
-    } while (handle != -1);
+    }
 
     // Every block in use must be in the in-use list, and no other.
-    for (i = 0; i < field_08; i++) {
+    for (long i = 0; i < field_08; i++) {
         if (field_24.vfunction34(i) != field_04[i].mAreWeInUse()) {
             if (atgSoundPart->mAreWeInInterruptMode() == 1) {
                 AddSoundErrorDuringInterrupt("Integrity Problem\n");

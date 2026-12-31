@@ -33,6 +33,15 @@ class tAIIdList {
 public:
 	int m_ids[50];
 	int m_count;
+
+	// MATCH-ONLY: inlined append helper; the original's name is unknown.
+	void Append(int id)
+	{
+		if (m_count < 50) {
+			m_ids[m_count] = id;
+			m_count++;
+		}
+	}
 };
 
 class tAIEntryTable {
@@ -124,11 +133,7 @@ union fn_00521965_call {
 	bool (tAIEntryOwner::*member)(const float*);
 };
 
-// HYPOTHESIS: same instructions as the original, other registers: it keeps t in edi, the first loop's
-// entry pointer and the id in esi, and the list in ebx; here they are esi, edi, ebx and edx.
-// Tried with the same registers: an inline append on the list (count++ apart or in the index), an entry
-// pointer in both loops, one or two counters, the list chosen by an assignment. Inline accessors on
-// the table: 35.80%.
+// The two appends are written out, one per side: choosing the list first gives other registers.
 // FUNCTION: STARFLEETOP 0x00521450
 int tAIEntryOwner::fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b)
 {
@@ -146,24 +151,18 @@ int tAIEntryOwner::fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b)
 	int counts[2];
 	counts[0] = 0;
 	counts[1] = 0;
-	tAIEntry* e = t->m_entries;
-	for (i = 0; i < t->m_count; i++, e++) {
-		int id = e->m_id;
-		if (id == -1) {
-			continue;
-		}
-		if (e->m_28 != 0 && e->m_24 == 0.0f) {
-			continue;
-		}
-		if (e->m_28 == 0) {
-			counts[e->m_38]++;
-		}
-		if (t->m_entries[e->m_3c].m_28 != 0) {
-			tAIIdList* l = (e->m_38 == 0) ? a : b;
-			int& n = l->m_count;
-			if (n < 50) {
-				l->m_ids[n] = id;
-				n++;
+	for (i = 0; i < t->m_count; i++) {
+		tAIEntry* e = &t->m_entries[i];
+		if (e->m_id != -1 && (e->m_28 == 0 || e->m_24 != 0.0f)) {
+			if (e->m_28 == 0) {
+				counts[e->m_38]++;
+			}
+			if (t->m_entries[e->m_3c].m_28 != 0) {
+				if (e->m_38 == 0) {
+					a->Append(e->m_id);
+				} else {
+					b->Append(e->m_id);
+				}
 			}
 		}
 	}

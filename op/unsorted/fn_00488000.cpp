@@ -31,7 +31,7 @@ extern "C" int atexit(void (*func)(void));
 // FUNCTION: STARFLEETOP 0x0048806b
 tString g_00915908[19] = RACE_NAMES_00915908;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00488195 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global; fn_00488195 is the destructor VC6 generates for it, claimed below.
 void fn_00488195();
 
 // FUNCTION: STARFLEETOP 0x00488189
@@ -40,9 +40,9 @@ void fn_00488189()
 	atexit(fn_00488195);
 }
 
-
-
-
+// MATCH-ONLY: the atexit destructor of g_00915908, which VC6 generates with no source line;
+// fn_00488189 passes its address as fn_00488195.
+// FUNCTION: STARFLEETOP 0x00488195 _$E3
 
 
 

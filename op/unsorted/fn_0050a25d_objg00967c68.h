@@ -13,8 +13,9 @@ class tView3D;
 class fn_0050a25d_objg00967c68
 {
 public:
+	fn_0050a25d_objg00967c68();
 	void fn_00509ed1(tView3D *view);
-	void fn_00509f99(int);
+	void fn_00509f99(tView3D *view);
 
 	tPoint3 field_0[350];	// the dust specks, in world coordinates
 	bool field_1068;	// set once the specks are placed

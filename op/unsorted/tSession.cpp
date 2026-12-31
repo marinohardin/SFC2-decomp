@@ -515,6 +515,8 @@ void tHtmlParser::fn_00690a60()
 
 // FUNCTION: STARFLEETOP 0x00690de0
 // HYPOTHESIS: the closing anchor tag: a link (entry 0 in f_b4) ends here; the entry is dropped.
+// Not exact (99.6%): the original has &f_80 in ecx and the color in eax, this has edx and ecx. No change
+// from the color or &f_80 in a local, an inline getter for f_a4, or operator= taking a const int &.
 void tHtmlParser::fn_00690de0()
 {
 	if ( !f_b4.empty() )

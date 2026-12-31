@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include "unsorted/nAsyncMapProcedures__tInitialize.h"
 #include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
 #include "unsorted/fn_005b776b_owner.h"

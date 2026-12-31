@@ -46,10 +46,10 @@ struct fn_004e72fd_elem
 // MATCH-ONLY: the search the launcher's step expands: whether the IDs hold this one.
 inline bool fn_004e72fd_contains(std::vector<void*> &ids, tID id)
 {
-    tID *first = (tID *)ids.begin();
-    tID *last = (tID *)ids.end();
-    for (; first != last; ++first)
-        if (*first == id)
+    // The end is read in the loop's test: a local for it swaps two registers in
+    // 0x004e72fd.
+    for (tID *entry = (tID *)ids.begin(); entry != (tID *)ids.end(); ++entry)
+        if (*entry == id)
             return true;
     return false;
 }
@@ -78,7 +78,7 @@ void tPlasmaLauncher::vfunction39(float param_1)
         field_488 -= param_1;
         if (field_488 <= 0.0f)
         {
-            tBaseWeapon::vfunction80();
+            fn_004e7be1();
             field_488 = 0.0f;
         }
     }
@@ -388,6 +388,14 @@ void tPlasmaLauncher::vfunction80()
         tBaseWeapon::vfunction80();
 }
 
+// HYPOTHESIS: a member that only passes on to the base class; 0x004e72fd calls it when the timer
+// at field_488 runs out.
+// FUNCTION: STARFLEETOP 0x004e7be1
+void tPlasmaLauncher::fn_004e7be1()
+{
+    tBaseWeapon::vfunction80();
+}
+
 // FUNCTION: STARFLEETOP 0x004e7be6
 void tPlasmaLauncher::vfunction105(int param_1)
 {
@@ -649,9 +657,6 @@ bool tPlasmaLauncher::vfunction134()
     return field_38 <= field_3c && vfunction106() > 0 && vfunction64();
 }
 
-// HYPOTHESIS: case 3 goes to case 4's two calls, as slot 142 does with its values. The original loads
-// the vftable before the jump the two cases share, this build after it; everything else is the same.
-// With the calls written out in both cases the load is right, but the shared code follows case 4.
 // FUNCTION: STARFLEETOP 0x004e82f0
 void tPlasmaLauncher::vfunction124(int param_1)
 {
@@ -676,21 +681,21 @@ void tPlasmaLauncher::vfunction124(int param_1)
             vfunction71(param_1 * 4.0f);
         break;
     case 2:
-        if (field_fc)
-            vfunction71(param_1 * 2.5f);
-        else
+        if (!field_fc)
             vfunction71(param_1);
+        else
+            vfunction71(param_1 * 2.5f);
         break;
     case 3:
         if (fWeaponType == 3)
-            goto L_zero;
-        goto L_one;
-    case 4:
-        if (fWeaponType == 4)
-        L_zero:
             vfunction71(0.0f);
         else
-        L_one:
+            vfunction71(param_1);
+        break;
+    case 4:
+        if (fWeaponType == 4)
+            vfunction71(0.0f);
+        else
             vfunction71(param_1);
         break;
     case 7:

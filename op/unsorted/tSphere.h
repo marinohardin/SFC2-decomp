@@ -18,7 +18,7 @@ public:
     // Vtable 0x00798488 slot 0; the body at 0x004ec26a sets the vtable and calls vfunction3.
     virtual ~tSphere();
     // HYPOTHESIS: vtable 0x00798488 slot 1 (slot 0 is the deleting destructor). It returns in
-    // al (mov al,1 / xor al,al) and its shared epilogue 0x0040f86c pops seven stack words
+    // al (mov al,1 / xor al,al) and its shared epilogue at 0x0040f86c pops seven stack words
     // (ret 0x1c). The call in t3DVisual_Sun's constructor (0x0042f230, at 0x0042f29e) pushes
     // float, int, int, a 12-byte value built in place by the three-float constructor at
     // 0x0041c983, then a float: so the fourth argument is a tPoint3 by value.
@@ -39,9 +39,6 @@ public:
     virtual void vfunction9(float param_1);
     // HYPOTHESIS: a later vtable slot; its position is not yet placed.
     virtual void vfunction10(tMatrix param_1);
-    // HYPOTHESIS: not a member of its own but the shared epilogue of a member that takes seven
-    // stack arguments (0x0040f86c, see its definition); declared here so that it is a member.
-    bool FUN_0040f86c(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 
     // HYPOTHESIS: field types are unknown beyond what vfunction3 shows: field_4 is a heap
     // buffer with field_8 its length, field_10 a heap array of field_c heap buffers.

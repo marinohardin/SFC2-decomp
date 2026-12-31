@@ -100,13 +100,14 @@ bool tObject_004c2669_slot::fn_004be86a( const char *name, float time, int dx, i
 	return true;
 }
 
-// HYPOTHESIS: moves the control towards its target by its velocity and the time passed. The
-// original pushes ebx and edi after the first fmul; here they come before it.
+const float g_007a1e20 = 0.000001f;	// seconds in a microsecond
+
+// HYPOTHESIS: moves the control towards its target by its velocity and the time passed.
 // FUNCTION: STARFLEETOP 0x004be8f0
 bool tObject_004c2669_slot::fn_004be8f0()
 {
     if (!m_b1c && m_n18) {
-        float elapsed = (float)(data_00c7c148 - m_d20) * 0.00001f;
+        float elapsed = (float)((data_00c7c148 - m_d20) * g_007a1e20);
         m_f00 += (int)(elapsed * m_f08);
         m_f04 += (int)(elapsed * m_f0c);
         fn_004be969();

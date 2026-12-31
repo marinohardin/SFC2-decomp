@@ -55,22 +55,22 @@ public:
 	tOptex fAccess;
 };
 
-// MATCH-ONLY: slot 8 of the panel, seen two ways. 0x005cc106 takes a relay name and a number, so
-// the 3 below is its second argument and slot 8 takes none; 0x005cc09f is declared with one
-// argument, so there the 2 goes to slot 8.
-class fn_006025f4_number
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual int32 vfunction8( int32 param_1 );
-};
+// MATCH-ONLY: slot 8 of the panel, the relay name that 0x005cc09f and 0x005cc106 take with a number.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class fn_006025f4_name
 {
@@ -193,7 +193,7 @@ bool tMetaClientPlayerListPanel::fn_006025f4()
 	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
 	{
 		tNotifierAgent agent;
-		agent.fn_005cc09f( ( (fn_006025f4_number*)this )->vfunction8( 2 ) );
+		agent.fn_005cc09f( ( (fn_006025f4_name*)this )->vfunction8(), 2 );
 		agent.fn_005cc106( ( (fn_006025f4_name*)this )->vfunction8(), 3 );
 	}
 	return false;

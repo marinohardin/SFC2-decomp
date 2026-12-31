@@ -1,5 +1,5 @@
 // Unit:      unsorted/tSphere.cpp
-// Functions: 0x0040f15a to 0x0040f99d, 13 in op/UNITS.tsv
+// Functions: 0x0040f15a to 0x0040f99d, 10 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
@@ -113,14 +113,12 @@ struct fn_0040f15a_Face
 };
 
 // The catch block (0x0040f84b) and the shared epilogue (0x0040f86c) follow the body.
-// HYPOTHESIS: not exact, and the score understates it: the rebuild is eight bytes short from the
-// second face loop on, so the rest compares shifted. Four places differ: at 0x0040f3a1 the
-// original stores ring before the two pops that follow the cosine call; at 0x0040f40c it adds the
-// address of normals and the offset in the other order; from 0x0040f5b5 to 0x0040f64a it keeps
-// param_3 in edi and spills corners, where the rebuild puts index in edi; and at 0x0040f736 the
-// loops that sum the normals have their two counters in each other's stack slots. Tried without
-// effect: the cosine through a float inline, the order of the loop's initializers, corners shared
-// by both face loops, others' index stored before or after its floats, index += 2 in three places.
+// HYPOTHESIS: not exact by one instruction: at 0x0040f40c the original adds the address of normals
+// and the offset in the other order (lea eax, [edi+ecx]).
+// Tried without effect on the
+// one instruction: normals[vertex] through a reference, a pointer, normals + vertex, vertex +
+// normals, a byte offset and a pointer stepped by vertex; mSet or three stores; vertex++ inside
+// the index or before the step of columnAngle.
 // FUNCTION: STARFLEETOP 0x0040f15a
 bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4, float param_5)
 {
@@ -181,16 +179,16 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
         float rowAngle = rowStep;
         int vertex = 1;
         for (int row = 0; row <= param_2; row++) {
-            float y = (float)sin((double)rowAngle) * radius;
-            float ring = (float)fn_00737fa4((double)rowAngle) * radius;
+            float y = radius * sin(rowAngle);
+            float ring = (float)(fn_00737fa4(rowAngle) * radius);
             float columnAngle = 0.0f;
             for (int column = 0; column < param_3; column++) {
                 float x = (float)fn_00737fa4((double)columnAngle) * ring;
                 float z = (float)sin((double)columnAngle) * ring;
-                tPoint3 &point = field_0x04[vertex];
-                point.mSet(x * param_4.x, y * param_4.y, z * param_4.z);
-                tPoint3 &normal = normals[vertex];
-                normal.mSet(x * scale, y * scale, z * scale);
+                tPoint3 *point = &field_0x04[vertex];
+                point->mSet(x * param_4.x, y * param_4.y, z * param_4.z);
+                point = &normals[vertex];
+                point->mSet(x * scale, y * scale, z * scale);
                 columnAngle += columnStep;
                 vertex++;
             }
@@ -237,17 +235,18 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
                 corners[2].field_0x10 = (float)j / (float)param_3 * param_5;
                 corners[2].field_0x14 = (float)(band + 1) / (float)rows * param_5;
 
-                fn_0040f15a_Corner *others = field_0x10_faces[index + 1]->field_0x18;
+                fn_0040f15a_Corner *previous = corners;
+                corners = field_0x10_faces[index + 1]->field_0x18;
+                corners[0].field_0x00 = previous[0].field_0x00;
+                corners[0].field_0x10 = (float)(j + 1) / (float)param_3 * param_5;
+                corners[0].field_0x14 = (float)(band + 2) / (float)rows * param_5;
+                corners[1].field_0x00 = previous[2].field_0x00;
+                corners[1].field_0x10 = (float)j / (float)param_3 * param_5;
+                corners[1].field_0x14 = (float)(band + 1) / (float)rows * param_5;
+                corners[2].field_0x00 = (j + 1) % param_3 + base;
+                corners[2].field_0x10 = (float)(j + 1) / (float)param_3 * param_5;
+                corners[2].field_0x14 = (float)(band + 1) / (float)rows * param_5;
                 index += 2;
-                others[0].field_0x10 = (float)(j + 1) / (float)param_3 * param_5;
-                others[0].field_0x00 = corners[0].field_0x00;
-                others[0].field_0x14 = (float)(band + 2) / (float)rows * param_5;
-                others[1].field_0x00 = corners[2].field_0x00;
-                others[1].field_0x10 = (float)j / (float)param_3 * param_5;
-                others[1].field_0x14 = (float)(band + 1) / (float)rows * param_5;
-                others[2].field_0x00 = (j + 1) % param_3 + base;
-                others[2].field_0x10 = (float)(j + 1) / (float)param_3 * param_5;
-                others[2].field_0x14 = (float)(band + 1) / (float)rows * param_5;
             }
             base += param_3;
         }
@@ -266,8 +265,8 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
             counts[m] = 0;
             normals[m].mSet(0.0f, 0.0f, 0.0f);
         }
-        for (int n = 0; n < field_c; n++) {
-            fn_0040f15a_Face *face = field_0x10_faces[n];
+        for (k = 0; k < field_c; k++) {
+            fn_0040f15a_Face *face = field_0x10_faces[k];
             fn_0040f15a_Corner *corners = face->field_0x18;
             for (int j = 0; j < 3; j++) {
                 int corner = corners[j].field_0x00;
@@ -275,9 +274,9 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
                 counts[corner]++;
             }
         }
-        for (int p = 0; p < vertices; p++) {
-            if (counts[p] > 1) {
-                normals[p] /= (float)counts[p];
+        for (k = 0; k < vertices; k++) {
+            if (counts[k] > 1) {
+                normals[k] /= (float)counts[k];
             }
         }
         delete[] counts;
@@ -293,19 +292,19 @@ bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4
     return false;
 }
 
-// HYPOTHESIS: this is the shared epilogue of tSphere::vfunction2 (xor al,al; restore fs:[0];
-// pop edi/esi/ebx; leave; ret 0x1c), where the catch funclet resumes, not a function of its
-// own. The original bytes pop 0x1c: the enclosing function takes seven stack words, as its
-// declaration (float, int, int, tPoint3 by value, float) gives it.
-// MATCH-ONLY: a standalone function cannot rebuild a mid-function epilogue; this stub keeps
-// what the fragment does (return false, pop seven arguments) without the frame teardown. It is
-// a tSphere member because the epilogue belongs to one: __thiscall pops its seven stack
-// arguments like the original ret 0x1c, with this in ecx.
-// FUNCTION: STARFLEETOP 0x0040f86c
-bool tSphere::FUN_0040f86c(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
-{
-    return false;
-}
+// 0x0040f86c is the end of tSphere::vfunction2 above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: tSphere::vfunction4 sets its sphere up on the object it is given through that
 // object's vtable slots 78, 79 and 80 (offsets 0x138, 0x13c, 0x140), whose names are not known.

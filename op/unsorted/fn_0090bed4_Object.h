@@ -83,6 +83,7 @@ public:
 	void fn_005233cb();
 	void fn_00523445(unsigned char param_1, char param_2);
 	void fn_00522f1e();
+	void fn_00522e6d(int param_1, int param_2);	// sets the entry for the first number in the table at +0x1b90
 	// HYPOTHESIS: gives the admiral of the team the value for the entity with the ID; with -1 for
 	// the team, every admiral at war with the entity's team.
 	bool fn_00522f7c(int aID, int aValue, int aTeam);

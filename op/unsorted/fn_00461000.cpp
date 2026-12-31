@@ -41,45 +41,45 @@ inline tOptex::~tOptex() throw()
 template<> inline std::basic_ostream<char, std::char_traits<char> >::sentry::~sentry();
 template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
 
-// 0x00461164 is the library's operator<<(ostream&, const char*) and is left without a claim: its
-// callers name it as the library does, and the copies units built for speed emit under that name
-// are larger, so no one definition can carry the claim. Empty lines keep the line numbers.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Defined in unsorted/fn_00404000.cpp (0x00404ece).
+template<> std::streambuf::int_type std::streambuf::sputc( char _C );
+namespace std
+{
+// The library's text writer, as its header writes it.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x00461164
+template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( basic_ostream<char, char_traits<char> >& _O, const char* _X )
+{
+	ios_base::iostate _St = ios_base::goodbit;
+	size_t _N = char_traits<char>::length( _X );
+	size_t _M = _O.width() <= 0 || (size_t)_O.width() <= _N ? 0 : _O.width() - _N;
+	const basic_ostream<char, char_traits<char> >::sentry _Ok( _O );
+	if ( !_Ok )
+		_St |= ios_base::badbit;
+	else
+		{_TRY_IO_BEGIN
+		if ( ( _O.flags() & ios_base::adjustfield ) != ios_base::left )
+			for ( ; 0 < _M; --_M )
+				if ( _O.rdbuf()->sputc( _O.fill() ) == EOF )
+					{_St |= ios_base::badbit;
+					break;}
+		if ( _St == ios_base::goodbit && _O.rdbuf()->sputn( _X, _N ) != (streamsize)_N )
+			_St |= ios_base::badbit;
+		if ( _St == ios_base::goodbit )
+			for ( ; 0 < _M; --_M )
+				if ( _O.rdbuf()->sputc( _O.fill() ) == EOF )
+					{_St |= ios_base::badbit;
+					break;}
+		_O.width( 0 );
+		_CATCH_IO_( _O )}
+	_O.setstate( _St );
+	return _O;
+}
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_emit_00461164( std::ostream& stream, const char* text ) { stream << text; }
+#pragma inline_depth()
 
 // HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
 // 0x005f4352, then the tOptex at +0); the instantiation is not identified.

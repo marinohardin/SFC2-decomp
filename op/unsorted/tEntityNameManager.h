@@ -12,6 +12,11 @@
 class tEntityNameManager : public tStrMgrCore
 {
 public:
+// MATCH-ONLY: only the unit that defines the constructor declares it; seeing it changes the code
+// of 0x00458b0c.
+#ifdef tEntityNameManager_CONSTRUCTOR
+	tEntityNameManager();
+#endif
 	virtual ~tEntityNameManager();
 	// HYPOTHESIS: listed in this class's vtable; the slot (perhaps an override of mDone) is not confirmed.
 	virtual void fn_00424d0d();

@@ -133,8 +133,8 @@ inline int fn_0067f090_read( const unsigned char *p )
 
 // Runs the code of an event: param_2 is the event, or -1 to go on with the thread numbered
 // param_3, or -2 to start at the offset param_3.
-// HYPOTHESIS: how the table's count is read is not known: the original has its high byte in edx and
-// its low byte in eax, this the other way round (five instructions); the rest is the original's.
+// The table's count is read with its low byte first in the sum, the offsets with their high byte
+// first: the original adds the two halves the other way round.
 // FUNCTION: STARFLEETOP 0x0067f090
 void tMachine::fn_0067f090( tVisGroup *group, int param_2, int param_3 )
 {
@@ -165,7 +165,7 @@ void tMachine::fn_0067f090( tVisGroup *group, int param_2, int param_3 )
 		}
 		else
 		{
-			int count = fn_0067f090_read( (unsigned char *)field_54 );
+			int count = ( (unsigned char *)field_54 )[ 1 ] + ( ( (unsigned char *)field_54 )[ 0 ] << 8 );
 			if ( param_2 > count )
 				return;
 			param_2 += 2;

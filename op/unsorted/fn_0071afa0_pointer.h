@@ -134,6 +134,8 @@ public:
 		return pointer;
 	}
 
+	void Done();	// 0x0072cae0
+
 protected:
 	fn_0071afa0_optex	fAccess;
 	fn_0071afa0_list*	fPointer;

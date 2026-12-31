@@ -12,18 +12,7 @@ class fn_0057a4ab_Ostream : public virtual std::ios
 public:
     typedef std::ostreambuf_iterator<char, std::char_traits<char> > _Iter;
     typedef std::num_put<char, _Iter> _Nput;
-    class sentry
-    {
-    public:
-        explicit sentry(fn_0057a4ab_Ostream& _O) : _State(_O.fn_0041a652()), _Ostr(_O) {}
-        ~sentry() { _Ostr.osfx(); }
-        operator bool() const { return _State; }
-    private:
-        bool _State;
-        fn_0057a4ab_Ostream& _Ostr;
-    };
-    bool fn_0041a652();
-    void osfx();
+    typedef std::basic_ostream<char, std::char_traits<char> >::sentry sentry;
     fn_0057a4ab_Ostream& fn_0057a4ab(unsigned long _X);
 };
 

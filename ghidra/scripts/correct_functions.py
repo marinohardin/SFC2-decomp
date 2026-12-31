@@ -29,6 +29,7 @@ follow the changes.
 Usage: correct_functions.py <exports dir> <function_corrections.tsv>. Rewrites the CSVs in place
 and prints what it changed; running it again changes nothing.
 """
+import bisect
 import csv
 import os
 import sys
@@ -122,7 +123,7 @@ def correct(rows, corrections):
     for a, size, replaces, _, _ in corrections:
         if not size:
             continue
-        end = end_of(a, size, by, [s for s in starts if a <= s < a + size + 0x1000])
+        end = end_of(a, size, by, starts[bisect.bisect_left(starts, a):])
         for r in replaces:
             if r in old and (r + int(old[r]['size'] or 0) <= a or r >= end):
                 raise ValueError(f'{r:08x} is no part of {a:08x}..{end:08x}')

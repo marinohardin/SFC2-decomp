@@ -738,7 +738,7 @@ public:
 
 // Fills the list with the icons the viewport shows, moved by kind and zoom level (+0x1a0) and stacked
 // up to three on a hex; param_1 is the area's address. HYPOTHESIS: not exact: the original calls the
-// viewport's getter before the icon's in the first and third test, and in the second top before height.
+// viewport's getter (0x0055f269) before the icon's (0x005e8f21) in the first test on the viewport.
 // FUNCTION: STARFLEETOP 0x005e6dea
 void tMetaClientMapPanel::fn_005e6dea( int param_1, std::vector<tMetaMapNormalIcon>& list )
 {
@@ -789,11 +789,12 @@ void tMetaClientMapPanel::fn_005e6dea( int param_1, std::vector<tMetaMapNormalIc
 
 	for( it = icons.begin(); it != icons.end(); ++it )
 	{
-		tMetaClientMapQueue& viewport = field_fc;
-		if( !( it->field_18.fn_005e8f21() < ( (const tHexPoint&) viewport ).fn_0055f269() )
-			&& it->field_18.fn_005e8f21() <= ( (const tHexPoint&) viewport ).fn_0055f269() + viewport.fn_005e8efa()
-			&& !( it->field_18.fn_0055f269() < viewport.fn_005e8efe() )
-			&& it->field_18.fn_0055f269() <= viewport.fn_005e8efe() + viewport.fn_00423402() )
+		// MATCH-ONLY: the casts call the hex point's first coordinate by the queue's name for the folded
+		// getter (0x0055f269); by tHexPoint's the compiler calls it before the viewport's in the third test.
+		if( it->field_18.fn_005e8f21() >= field_fc.fn_0055f269()
+			&& it->field_18.fn_005e8f21() <= field_fc.fn_0055f269() + field_fc.fn_005e8efa()
+			&& ( (tMetaClientMapQueue&) it->field_18 ).fn_0055f269() >= field_fc.fn_005e8efe()
+			&& ( (tMetaClientMapQueue&) it->field_18 ).fn_0055f269() <= field_fc.fn_005e8efe() + field_fc.fn_00423402() )
 		{
 			tMetaMapNormalIcon icon( *it );
 			int dy = 0;

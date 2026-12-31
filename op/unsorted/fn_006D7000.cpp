@@ -116,8 +116,8 @@ bool fn_006d7690_owner::fn_006d7690( fn_006d43f0_object* object )
 }
 
 // Offers the block, split at the position, to the target.
-// HYPOTHESIS: not exact: only registers differ: the original keeps the bytes left in edx and the
-// current position in edi, this build in edi and esi. Locals or other accessor forms change nothing.
+// HYPOTHESIS: not exact: for the third argument the original loads the block's data before the
+// position, here it is the other way round (as in 0x006d43f0).
 // FUNCTION: STARFLEETOP 0x006d76e0
 int fn_006d43f0_object::fn_006d76e0( fn_006efb00_object* target )
 {

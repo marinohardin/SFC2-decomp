@@ -10,6 +10,15 @@ extern char g_009346a0;
 extern long g_00857b64;
 extern const float g_007aa440;
 
+float fn_005050e2( float value );
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_00934690_VALUE { fn_005050e2( 64.0f ), fn_005050e2( 255.0f ), fn_005050e2( 127.0f ), fn_005050e2( 192.0f ) }
+// HYPOTHESIS: one array of texture coordinates (u, v, u, v); one initializer stores all four.
+// FUNCTION: STARFLEETOP 0x004f6091
+float g_00934690[4] = g_00934690_VALUE;
+
 // FUNCTION: STARFLEETOP 0x004f60e4
 void fn_004f60e4()
 {

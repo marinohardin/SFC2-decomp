@@ -30,8 +30,8 @@ void fn_00479149()
 
 // Shows an error text on the named panel, or on the general one when no name is given.
 // HYPOTHESIS: one operand differs: the original reads the length through `this` (+0x14). Testing m_0c swaps
-// esi and edi (95.88%), also with no reference, length() == 0, an early return, or the reference first or inner.
-// The registers stay right with m_0c tested only when m_d4 is reached through a call that is not inlined.
+// esi and edi (95.88%), also with no reference, length() == 0, an early return, the reference first or inner, m_d4
+// as a true fn_004d27fa_owner or a base's member. Only a call that is not inlined to reach m_d4 keeps them right.
 // FUNCTION: STARFLEETOP 0x00479156
 void fn_00478db4_owner::fn_00479156(const std::string &text, const std::string &name)
 {

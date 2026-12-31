@@ -4,7 +4,7 @@
 #include <wchar.h>
 #undef wmemmove
 extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, size_t _N );
-
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 #define DATASTORE_OUT_OF_LINE_WRITE// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"
@@ -102,14 +102,14 @@ extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, s
 	return (_S1);
 }
 
-// FUNCTION: STARFLEETOP 0x0055d1a4
-void fn_0055d1a4_string::fn_0055d1a4()
-{
-	if ( f_04 != 0 && f_04[-1] != 0 )
-		fn_0046eb99( f_08, false );
-	if ( f_04 != 0 )
-		f_04[-1] = 0;
-}
+// The wide string's _Freeze (0x0055d1a4) is in unsorted/fn_0055d1a4_string.h; empty lines keep the
+// line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055d1cb
 template<> std::wstring& std::wstring::append( size_type _M, wchar_t _C )

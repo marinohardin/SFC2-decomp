@@ -17,14 +17,15 @@ int fn_00404014_Counters::fn_00404014()
     return *m_pDown;
 }
 
+#include "unsorted/fn_00404b5e_ctype.h"
 #include <string>
 #include <iostream>
 // The library streambuf's _Pninc: takes one from the room left in the put area (+0x30) and steps
 // the put pointer (+0x20).
+template<> inline void std::string::_Copy(size_type _N);	// MATCH-ONLY: defined below (0x004042c3)
 
-
-
-
+// The library's use_facet for codecvt<char, char, int> (0x00406355), defined in unsorted/fn_00406000.cpp.
+namespace std { template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool ); }
 
 
 template<> char* std::streambuf::_Pninc();
@@ -203,6 +204,44 @@ std::string& std::string::assign(const char* _S, size_type _N)
 // MATCH-ONLY: never called; it makes VC6 emit 0x0040428e, which nothing else in this unit
 // calls out of line. HYPOTHESIS: a caller in the original used it so.
 std::string& (std::string::*g_fn_0040428e)(const char*, std::string::size_type) = &std::string::assign;
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
+// unsorted/fn_00461000.cpp: _Copy keeps no unwind state after its try block.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// The library's basic_string<char>::_Copy. MATCH-ONLY: written as a specialization with the header's
+// body, since the copy the header instantiates carries no line of this unit.
+// FUNCTION: STARFLEETOP 0x004042c3
+template<> inline void std::string::_Copy(size_type _N)
+{
+    size_type _Ns = _N | _MIN_SIZE;
+    if (max_size() < _Ns)
+        _Ns = _N;
+    char* _S;
+    _TRY_BEGIN
+        _S = allocator.allocate(_Ns + 2, (void *)0);
+    _CATCH_ALL
+        _Ns = _N;
+        _S = allocator.allocate(_Ns + 2, (void *)0);
+    _CATCH_END
+    if (0 < _Len)
+        std::char_traits<char>::copy(_S + 1, _Ptr, _Len);
+    size_type _Olen = _Len;
+    _Tidy(true);
+    _Ptr = _S + 1;
+    _Refcnt(_Ptr) = 0;
+    _Res = _Ns;
+    _Eos(_Olen);
+}
 
 // HYPOTHESIS: the out-of-line copy of the library's std::ostream constructor, which the
 // header defines in the class. MATCH-ONLY: written as a specialization with the header's
@@ -530,26 +569,26 @@ fn_00404aff_Locale fn_00404aff_Ios::fn_00404aff() const
 }
 
 // HYPOTHESIS: std::streambuf initialiser: each area pointer pair points at its own slots, then is cleared.
-class fn_00404b1c_Streambuf
-{
-public:
-    void fn_00404b1c();
-    void fn_setp(char* f, char* l);
-    void fn_setg(char* b, char* n, char* l);
-    int m0;
-    char* m4;
-    char* m8;
-    char** mc;
-    char** m10;
-    char* m14;
-    char* m18;
-    char** m1c;
-    char** m20;
-    int m24;
-    int m28;
-    int* m2c;
-    int* m30;
-};
+#include "unsorted/fn_00404b1c_Streambuf.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's setp and setg, inlined into the initialiser.
 inline void fn_00404b1c_Streambuf::fn_setp(char* f, char* l)
@@ -573,27 +612,6 @@ void fn_00404b1c_Streambuf::fn_00404b1c()
     fn_setp(0, 0), fn_setg(0, 0, 0);
 }
 
-// HYPOTHESIS: the library's use_facet for ctype<char>, the out-of-line instantiation of the
-// header template; written here as a plain function with the header's body.
-// FUNCTION: STARFLEETOP 0x00404b5e
-const std::ctype<char>& __cdecl fn_00404b5e(const std::locale& _L,
-    const std::ctype<char> *, bool _Cfacet)
-{
-    static const std::locale::facet *_Psave = 0;
-    std::_Lockit _Lk;
-    size_t _Id = std::ctype<char>::id;
-    const std::locale::facet *_Pf = _L._Getfacet(_Id, true);
-    if (_Pf != 0)
-        ;
-    else if (!_Cfacet || !_L._Iscloc())
-        throw std::bad_cast("missing locale facet");
-    else if (_Psave == 0)
-        _Pf = _Psave = std::_Tidyfac<std::ctype<char> >::_Save(new std::ctype<char>);
-    else
-        _Pf = _Psave;
-    return (*(const std::ctype<char> *)_Pf);
-}
-
 // HYPOTHESIS: the out-of-line copy of the library's ctype<char> constructor, written as a stand-in
 // class because the header defines it in the class; +0x10 is the table, +0x14 the delete flag, and
 // 0x00404d6e is the private _Init taking a _Locinfo.
@@ -614,6 +632,29 @@ public:
     const short *m10;
     size_t m14;
 };
+
+// HYPOTHESIS: the library's use_facet for ctype<char>, the out-of-line instantiation of the
+// header template; written here as a plain function with the header's body.
+// MATCH-ONLY: the constructor (0x00404cb2) is called by its claimed name, so that this unit emits no
+// copy of the library's, whose _Init 0x0074c811 would then be bound to.
+// FUNCTION: STARFLEETOP 0x00404b5e
+const std::ctype<char>& __cdecl fn_00404b5e(const std::locale& _L,
+    const std::ctype<char> *, bool _Cfacet)
+{
+    static const std::locale::facet *_Psave = 0;
+    std::_Lockit _Lk;
+    size_t _Id = std::ctype<char>::id;
+    const std::locale::facet *_Pf = _L._Getfacet(_Id, true);
+    if (_Pf != 0)
+        ;
+    else if (!_Cfacet || !_L._Iscloc())
+        throw std::bad_cast("missing locale facet");
+    else if (_Psave == 0)
+        _Pf = _Psave = std::_Tidyfac<std::ctype<char> >::_Save((std::ctype<char>*)new fn_00404cb2_Ctype(0, false, 0));
+    else
+        _Pf = _Psave;
+    return (*(const std::ctype<char> *)_Pf);
+}
 
 // HYPOTHESIS: the atexit handler that frees the shared "C" table; defined elsewhere in the exe.
 extern void __cdecl fn_00404dc3();

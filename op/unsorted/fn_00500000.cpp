@@ -20,27 +20,27 @@ tFx_Phaser *fn_0050037b( tBmpSurf *arg )
 	return new tFx_Phaser( arg );
 }
 
+float fn_005050e2( float value );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the initial values here and below are macros because the manifest tool reads a global's
+// definition only when its line holds no brace or parenthesis.
+#define g_009669f0_VALUE { \
+	{ fn_005050e2( 0.0f ), fn_005050e2( 191.0f ), fn_005050e2( 63.0f ), fn_005050e2( 128.0f ) }, \
+	{ fn_005050e2( 64.0f ), fn_005050e2( 191.0f ), fn_005050e2( 127.0f ), fn_005050e2( 128.0f ) }, \
+	{ fn_005050e2( 128.0f ), fn_005050e2( 191.0f ), fn_005050e2( 191.0f ), fn_005050e2( 128.0f ) }, \
+	{ fn_005050e2( 192.0f ), fn_005050e2( 191.0f ), fn_005050e2( 255.0f ), fn_005050e2( 128.0f ) }, \
+	{ fn_005050e2( 0.0f ), fn_005050e2( 127.0f ), fn_005050e2( 63.0f ), fn_005050e2( 64.0f ) }, \
+	{ fn_005050e2( 64.0f ), fn_005050e2( 127.0f ), fn_005050e2( 127.0f ), fn_005050e2( 64.0f ) }, \
+	{ fn_005050e2( 128.0f ), fn_005050e2( 127.0f ), fn_005050e2( 191.0f ), fn_005050e2( 64.0f ) }, \
+	{ fn_005050e2( 192.0f ), fn_005050e2( 127.0f ), fn_005050e2( 255.0f ), fn_005050e2( 64.0f ) }, \
+	{ fn_005050e2( 0.0f ), fn_005050e2( 63.0f ), fn_005050e2( 63.0f ), fn_005050e2( 0.0f ) }, \
+	{ fn_005050e2( 64.0f ), fn_005050e2( 63.0f ), fn_005050e2( 127.0f ), fn_005050e2( 0.0f ) }, \
+	{ fn_005050e2( 128.0f ), fn_005050e2( 63.0f ), fn_005050e2( 191.0f ), fn_005050e2( 0.0f ) }, \
+	{ fn_005050e2( 192.0f ), fn_005050e2( 63.0f ), fn_005050e2( 255.0f ), fn_005050e2( 0.0f ) } }
+// HYPOTHESIS: texture coordinates (left, top, right, bottom), one set for each of the 12 frames
+// tFx_Photon draws; one initializer stores them all.
+// FUNCTION: STARFLEETOP 0x00500448
+float g_009669f0[12][4] = g_009669f0_VALUE;
 
 
 
@@ -70,6 +70,15 @@ tFx_Phaser *fn_0050037b( tBmpSurf *arg )
 
 extern char g_00966ac0;
 extern long g_00857fc4;
+
+
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_00966ab0_VALUE { fn_005050e2( 64.0f ), fn_005050e2( 255.0f ), fn_005050e2( 127.0f ), fn_005050e2( 192.0f ) }
+// HYPOTHESIS: one array of four values; one initializer stores all four.
+// FUNCTION: STARFLEETOP 0x005007f4
+float g_00966ab0[4] = g_00966ab0_VALUE;
 
 // FUNCTION: STARFLEETOP 0x00500847
 void fn_00500847()
@@ -144,10 +153,11 @@ fn_005008f4_element::fn_005008f4_element()
 
 void fn_00500b46( tMatrix *, tPoint3, float );
 extern float g_0092f61c;
-extern float g_00966ab0;
-extern float g_00966ab4;
-extern float g_00966ab8;
-extern float g_00966abc;
+// MATCH-ONLY: the function below names each element of the array above by its own address.
+#define g_00966ab0 g_00966ab0[0]
+#define g_00966ab4 (&g_00966ab0)[1]
+#define g_00966ab8 (&g_00966ab0)[2]
+#define g_00966abc (&g_00966ab0)[3]
 
 // HYPOTHESIS: the element draws itself as a quad; its point is at 0 and the floats at 0xc, 0x10, 0x14.
 // FUNCTION: STARFLEETOP 0x00500976

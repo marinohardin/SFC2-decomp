@@ -109,7 +109,14 @@ public:
 	// 0x004199f4 passes a tPoint3 to fill and the name.
 	virtual bool vfunction10(tPoint3 *aPoint, const char *aName);
 	virtual void vfunction11(); virtual void vfunction12();
-	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
+	virtual void vfunction13();
+// MATCH-ONLY: only the unit that calls the two slots, the tactical state's, sets the switch.
+#ifdef tObject_00413a8d_arg_vfunction14_scale
+	// HYPOTHESIS: slot 14 sets the visual's scale and slot 15 returns it (0x004abadd).
+	virtual void vfunction14(float aScale); virtual float vfunction15();
+#else
+	virtual void vfunction14(); virtual void vfunction15();
+#endif
 	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
 	virtual void vfunction19(); virtual void vfunction20();
 	// HYPOTHESIS: (point to fill, piece number); 0x0041b657 passes a zeroed tPoint3 and an int.

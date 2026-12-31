@@ -40,8 +40,8 @@ void fn_0049ae8f()
 	g_009177bd = 1;
 }
 
-// HYPOTHESIS: one instruction differs in order: for the sixth vertex the original loads z before
-// the push for it, this code after it. A local for z moves the spot, but not to the original's order.
+// MATCH-ONLY: the bar's inner corners start from x in a local, as in tISCRedicle; passed directly,
+// the sixth vertex loads z after the push for it instead of before it.
 // FUNCTION: STARFLEETOP 0x0049aeba
 void tISCOutlinedRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 {
@@ -84,17 +84,21 @@ void tISCOutlinedRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value
 	view->mVtxTexCoord( g_00917778[2][0], g_00917778[2][1] );
 	view->mVtxCoord( field_0c.x - g_0084ef7c, field_0c.y - g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][2], g_00917778[2][1] );
-	view->mVtxCoord( field_0c.x - g_0084ef7c + g_0084ef7c * 0.4f, field_0c.y - g_0084ef7c, field_0c.z );
+	float x = field_0c.x - g_0084ef7c;
+	view->mVtxCoord( x + g_0084ef7c * 0.4f, field_0c.y - g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][2], g_00917778[2][3] );
-	view->mVtxCoord( field_0c.x - g_0084ef7c + g_0084ef7c * 0.4f, field_0c.y + g_0084ef7c, field_0c.z );
+	x = field_0c.x - g_0084ef7c;
+	view->mVtxCoord( x + g_0084ef7c * 0.4f, field_0c.y + g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][0], g_00917778[2][3] );
 	view->mVtxCoord( field_0c.x - g_0084ef7c, field_0c.y + g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][0], g_00917778[2][1] );
 	view->mVtxCoord( field_0c.x + g_0084ef7c, field_0c.y - g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][2], g_00917778[2][1] );
-	view->mVtxCoord( field_0c.x + g_0084ef7c - g_0084ef7c * 0.4f, field_0c.y - g_0084ef7c, field_0c.z );
+	x = field_0c.x + g_0084ef7c;
+	view->mVtxCoord( x - g_0084ef7c * 0.4f, field_0c.y - g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][2], g_00917778[2][3] );
-	view->mVtxCoord( field_0c.x + g_0084ef7c - g_0084ef7c * 0.4f, field_0c.y + g_0084ef7c, field_0c.z );
+	x = field_0c.x + g_0084ef7c;
+	view->mVtxCoord( x - g_0084ef7c * 0.4f, field_0c.y + g_0084ef7c, field_0c.z );
 	view->mVtxTexCoord( g_00917778[2][0], g_00917778[2][3] );
 	view->mVtxCoord( field_0c.x + g_0084ef7c, field_0c.y + g_0084ef7c, field_0c.z );
 	view->mEndPrimitive();

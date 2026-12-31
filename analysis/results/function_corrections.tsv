@@ -193,3 +193,10 @@ address	size	replaces	name	why
 00722420	74		FUN_00722420	it copies the elements of the vector 0x00720d50 inserts into, whose destructor is 0x005d8703; the executable has no type information for tLanguageTag, a class with virtual functions
 0072a490	234		FUN_0072a490	its key is an nSwitch::tUniqueName: 0x0072a620 copies one and puts the value at +0x30, and 0x00715750 destroys it; an nDatabase::tID has 16 bytes
 0072c420	33		FUN_0072c420	its elements release a tRefCount at +0xc of what they point to (0x00722c10); tLanguageTag has it at +0, and no type information in the executable
+# Tails after a catch handler, padding, and a table of data in the code section (2026-12-30).
+0040f15a	1800	0040f868 0040f86c		the catch handler at 0x0040f84b returns to 0x0040f86c, the shared epilogue that 0x0040f838 jumps to; the code ends with ret 0x1c at 0x0040f87c
+005f4429	109	005f4444		one body: the prolog at 0x005f4429 runs on through 0x005f4444, which reads the frame it set up; the code ends with ret at 0x005f4495
+0061236d	0			alignment padding: 3 bytes of instructions that do nothing before the jump table at 0x00612370
+00611f90	993			the catch handler at 0x0061233e returns to 0x00612355; the code ends with ret 0xc at 0x0061236a, and its jump table of six entries runs from 0x00612370 to 0x00612387
+006f2860	0			data, not code: 256 records of 16 bytes, each the GUID at 0x007bb148, its own number, 0x8000000c with that number in bits 8 to 23, and 0; only the keyboard's data format structure names it, at 0x007bb1fc, and nothing calls it
+0073a18d	175			the code ends with ret at 0x0073a23b; four int3 follow, and 0x0073a240 is __allshr

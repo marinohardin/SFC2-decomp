@@ -600,6 +600,7 @@ void fn_006e0fb0(fn_006e0520_owner* object)
 #include "unsorted/fn_006e1280_table.h"
 #include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/fn_005d6a66_value.h"
+#define FN_006E3CA0_PAIR_DESTRUCTOR	// MATCH-ONLY: 0x006e2bd0 builds one as a temporary
 #include "unsorted/fn_006e3ca0_pair.h"
 
 // The counted pointer whose copy constructor (0x006dbaf0) is defined in unsorted/fn_006DB000.cpp.
@@ -637,30 +638,138 @@ inline fn_006724f0_pair fn_006e0fd0_insert(fn_005d9441_tree& tree, const fn_006e
 	return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)_Ans.first, _Ans.second));
 }
 
+// Notes in an object's node where its timer is.
+// MATCH-ONLY: a function with the place by value: VC6 then reads the node after the timer's insert,
+// as the original does, and still keeps the constant 1 of 0x006e0fd0 in a register.
+inline void fn_006e0fd0_link(const fn_005d9441_tree::iterator& object, fn_0060ac82_tree::iterator timer)
+{
+	object._Ptr->_Value.second = timer;
+}
+
 // Puts an operation into the table under its time, as 0x006e38a0 does.
 // MATCH-ONLY: the first tree's find by the name it is claimed with.
-// HYPOTHESIS: not exact in two places: the original reads result.first after the first tree's
-// insert, VC6 here before it; and it takes the table's address after the reference, here before.
-// With table declared after ref and link._Ptr->_Value.second for (*link).second both are the
-// original's, but the constants 1 and 0 are then written out each time, where the original keeps
-// the 1 in ebx.
+inline void fn_006e1280_table::fn_insert(const unsigned long& time, const fn_006e0cd0_ref& object)
+{
+	fn_006d3290_tree& timers = (fn_006d3290_tree&)mTimers;
+	fn_006d3290_tree::iterator where = timers.fn_006d3a60(time);
+	if (m28 || where == timers.end()) {
+		fn_006724f0_pair result = fn_006e0fd0_insert(m14, fn_006e0fd0_value(object, mTimers.end()));
+		if (result.second) {
+			fn_005d9441_tree::iterator& link = (fn_005d9441_tree::iterator&)result.first;
+			fn_006e3ca0_pair* entry = new fn_006e3ca0_pair(object, (const unsigned long&)link);
+			fn_006e0fd0_link(link, mTimers.FUN_006e39e0((fn_0060ac82_tree::iterator&)where, fn_0060ac82_tree::node::value(time, (tObject_006dbc40*)entry)));
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006e0fd0
 fn_006e0520_owner* fn_006e1280_owner::fn_006e0fd0(fn_006e0520_owner* object, unsigned long time)
 {
 	fn_006e0530_lock lock(&mSection);
-	fn_006e1280_table& table = (fn_006e1280_table&)m18;
+	((fn_006e1280_table&)m18).fn_insert(time, fn_006e0cd0_ref(object));
+	return object;
+}
+
+// 0x006e2bd0 stands in this unit, not in fn_006E2000.cpp: the original keeps a value in edx across
+// its call of 0x006e04e0, which VC6 does only when it has compiled that function's body before.
+#define FN_006CDDE0_NOTHROW	// MATCH-ONLY: the original keeps no unwind state for the lock's last call
+#include "unsorted/fn_006cdde0_owner.h"
+#include "unsorted/fn_006e45b0_tree.h"
+#include "unsorted/WONAPI__TimerThread.h"
+
+// HYPOTHESIS: the lock of the functions above, with its destructor (0x006cdde0) out of line.
+class fn_006e2bd0_lock
+{
+public:
+	fn_006e2bd0_lock(CRITICAL_SECTION* section)
 	{
-		fn_006e0cd0_ref ref(object);
-		fn_006d3290_tree& timers = (fn_006d3290_tree&)table.mTimers;
-		fn_006d3290_tree::iterator where = timers.fn_006d3a60(time);
-		if (table.m28 || where == timers.end()) {
-			fn_006724f0_pair result = fn_006e0fd0_insert(table.m14, fn_006e0fd0_value(ref, table.mTimers.end()));
-			if (result.second) {
-				fn_005d9441_tree::iterator& link = (fn_005d9441_tree::iterator&)result.first;
-				fn_006e3ca0_pair* entry = new fn_006e3ca0_pair(ref, (const unsigned long&)link);
-				(*link).second = table.mTimers.FUN_006e39e0((fn_0060ac82_tree::iterator&)where, fn_0060ac82_tree::node::value(time, (tObject_006dbc40*)entry));
-			}
+		mSection = section;
+		::EnterCriticalSection(mSection);
+		mCount = 1;
+	}
+	~fn_006e2bd0_lock() { ((fn_006cdde0_owner*)this)->fn_006cdde0(); }
+
+	CRITICAL_SECTION* mSection;
+	unsigned int mCount;
+};
+
+// HYPOTHESIS: the counted pointer to an operation, with its release (0x0046de63) out of line.
+class fn_006e2bd0_ref : public fn_006e0700_ref
+{
+public:
+	fn_006e2bd0_ref(fn_006e0520_owner* object) { mPtr = object ? object->fn_addref() : 0; }
+	~fn_006e2bd0_ref()
+	{
+		if (mPtr)
+			((fn_0046de63_Object*)mPtr)->fn_0046de63();
+	}
+};
+
+// HYPOTHESIS: the value of the first tree, fn_0060ac82_tree::node::value, whose constructor
+// (0x006e3ba0) is called out of line here.
+struct fn_006e3ba0_value
+{
+	fn_006e3ba0_value(const unsigned long& _V1, tObject_006dbc40* const& _V2);
+
+	unsigned long first;
+	tObject_006dbc40* second;
+};
+
+// The library's map::insert around the second tree's, for a value with the constructor out of line.
+inline fn_006724f0_pair fn_006e2bd0_insert(fn_005d9441_tree& tree, const fn_006e3ca0_pair& value)
+{
+	fn_005d9441_tree::_Pairib _Ans = tree.FUN_006e3f40((const fn_005d9441_tree::value_type&)value);
+	return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)_Ans.first, _Ans.second));
+}
+
+// The timer thread's tables have the insert of fn_006e1280_table::fn_insert.
+// MATCH-ONLY: written twice: 0x006e2bd0 expands the map's insert the first time and calls it
+// (0x006e3bc0) the second, and takes the second time by value.
+inline void fn_006e28e0_object::fn_insert( const unsigned long& time, const fn_006e0700_ref& object )
+{
+	fn_006d3290_tree& timers = (fn_006d3290_tree&)m00;
+	fn_006d3290_tree::iterator where = timers.fn_006d3a60(time);
+	if (m28 || where == timers.end()) {
+		fn_006724f0_pair result = fn_006e2bd0_insert((fn_005d9441_tree&)m14, fn_006e3ca0_pair(object, (const unsigned long&)m00.end()));
+		if (result.second) {
+			fn_005d9441_tree::iterator& link = (fn_005d9441_tree::iterator&)result.first;
+			fn_006e3ca0_pair* entry = new fn_006e3ca0_pair(object, (const unsigned long&)link);
+			fn_006e0fd0_link(link, ((fn_0060ac82_tree&)m00).FUN_006e39e0((fn_0060ac82_tree::iterator&)where, (const fn_0060ac82_tree::node::value&)fn_006e3ba0_value(time, (tObject_006dbc40*)entry)));
 		}
 	}
-	return object;
+}
+
+inline void fn_006e28e0_object::fn_insert_value( unsigned long time, const fn_006e0700_ref& object )
+{
+	fn_006d3290_tree& timers = (fn_006d3290_tree&)m00;
+	fn_006d3290_tree::iterator where = timers.fn_006d3a60(time);
+	if (m28 || where == timers.end()) {
+		fn_005d9441_tree::_Pairib result = ((fn_006e45b0_tree&)m14).FUN_006e3bc0((const fn_005d9441_tree::value_type&)fn_006e3ca0_pair(object, (const unsigned long&)m00.end()));
+		if (result.second) {
+			fn_005d9441_tree::iterator& link = result.first;
+			fn_006e3ca0_pair* entry = new fn_006e3ca0_pair(object, (const unsigned long&)link);
+			fn_006e0fd0_link(link, ((fn_0060ac82_tree&)m00).FUN_006e39e0((fn_0060ac82_tree::iterator&)where, (const fn_0060ac82_tree::node::value&)fn_006e3ba0_value(time, (tObject_006dbc40*)entry)));
+		}
+	}
+}
+
+// Adds an operation's timer: to m5c when the tick count wraps before its time, to m30 otherwise.
+// HYPOTHESIS: not exact in the stack slots only: the instructions and registers are the original's,
+// but VC6 here gives a temporary pair and the tree's value a slot each, where the original has them
+// share one (0x30 bytes of locals, the original 0x2c). Same slots with early returns, with the
+// inserts as members of the trees, with the callees declared throw(), and with the times and the
+// references named; other forms of the last insert move the slots but read its result differently.
+// FUNCTION: STARFLEETOP 0x006e2bd0
+void WONAPI::TimerThread::fn_006e2bd0( fn_006e0520_owner* owner, DWORD time )
+{
+	fn_006e2bd0_lock lock(&m18.m00);
+	DWORD now = ::GetTickCount();
+	DWORD left = 0xffffffff - now;
+	owner->fn_006e04e0(1);
+	if (time > left) {
+		DWORD rest = time - left;
+		m5c.fn_insert(rest, fn_006e2bd0_ref(owner));
+	} else
+		m30.fn_insert_value(now + time, fn_006e2bd0_ref(owner));
+	fn_vfunction2();
 }

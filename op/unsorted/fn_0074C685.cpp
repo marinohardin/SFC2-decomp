@@ -4,10 +4,28 @@
 // Profile:   game-release (harness/units.json)
 
 #include <stdio.h>
+#include <stdlib.h>
 
 class fn_00404230_Item;
 extern const unsigned long g_007bd460[];
 extern const char* g_0089253c[];
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0074c685
+void fn_0074c685()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: as above.
+// FUNCTION: STARFLEETOP 0x0074c691
+void fn_0074c691()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x0074c69d
 fn_00404230_Item* fn_0074c69d( unsigned long name, unsigned long mode )

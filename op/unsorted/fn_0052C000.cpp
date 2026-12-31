@@ -2,7 +2,7 @@
 // Functions: 0x0052c03b to 0x0052cf9c, 35 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define tObject_0096ed60_fn_0052d40e 1	// the texts 0x0052d40e takes from itself, see tObject_0096ed60.h
 #define tObject_0096ed60_fn_0052b327 1	// expose fn_0052c692 as in fn_0052B000.cpp
 struct tNetMsg_Header;
 #include "unsorted/tObject_0096ed60.h"
@@ -821,10 +821,10 @@ tString *tObject_0096ed60::fn_0052ce67(tString *aText)
 tSettings *fn_0040c868();
 extern char* g_0083e2ec[];
 
-// HYPOTHESIS: the name of a race as an adjective; the cartels (8 to 15) have their own. A __stdcall
-// free function; it could also be a member of a class that is not known, since no object is read.
+// HYPOTHESIS: the name of a race as an adjective; the cartels (8 to 15) have their own. It does not
+// read this; 0x0052d40e calls it on itself.
 // FUNCTION: STARFLEETOP 0x0052cf9c
-tString __stdcall fn_0052cf9c(int aRace)
+tString tObject_0096ed60::fn_0052cf9c(int aRace)
 {
 	tString text;
 	std::vector<std::string> names;
