@@ -1,5 +1,12 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tShieldSystem.h"
 #include "unsorted/tShieldGroup.h"
+
+// HYPOTHESIS: a global tMatrix at 0x0090b280; its name is not known.
+// FUNCTION: STARFLEETOP 0x0043f923
+// FUNCTION: STARFLEETOP 0x0043f934
+tMatrix g_0090b280;
 
 // FUNCTION: STARFLEETOP 0x0043f946
 tShieldSystem::tShieldSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)
