@@ -27,7 +27,7 @@ protected:
 	iterator _First, _Last, _End;
 };
 }
-
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_EXPANDED_BASE_COPY	// MATCH-ONLY: 0x0071af70 expands it
 #include "Switch/AsyncDataHandler.h"

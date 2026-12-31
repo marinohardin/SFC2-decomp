@@ -12,7 +12,7 @@
 #include "unsorted/tDrawHTML.h"
 #define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
 #include "Tiger/tUniFont.h"
-
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 bool fn_0068ba20( unsigned long fontID );	// unsorted/fn_0068B000.cpp
 
 extern char g_00883628;	// HYPOTHESIS: set, a link whose +0x50 is set can be followed too

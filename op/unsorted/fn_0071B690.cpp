@@ -231,6 +231,43 @@ template<> std::vector< int16 >::iterator std::vector< int16 >::erase( iterator 
 // MATCH-ONLY: its address is taken so that the specialization above is emitted.
 std::vector< int16 >::iterator ( std::vector< int16 >::*g_fn_emit_0071b740 )( std::vector< int16 >::iterator ) = &std::vector< int16 >::erase;
 
+// The library's insert of a vector of unsigned long, claimed where the linker kept it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0071b780
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: its address is taken so that the specialization above is emitted.
+void ( std::vector< unsigned long >::*g_fn_emit_0071b780 )( std::vector< unsigned long >::iterator, std::vector< unsigned long >::size_type, const unsigned long& ) = &std::vector< unsigned long >::insert;
+
 // MATCH-ONLY: the destructors are written as specializations so that each claim has a line of its
 // own.
 // FUNCTION: STARFLEETOP 0x0071bba0
