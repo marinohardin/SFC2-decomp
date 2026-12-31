@@ -11,6 +11,9 @@
 // the key and value types are not recovered, and the four are written on that one map's tree.
 // tMap is the class derived from this one that names the map's own _Erase, as eraseRight.
 typedef std::map<char, eMapObjectType>::_Imp fn_0060fd00_imp;
+#ifndef fn_0060fd00_tree_ERASE_BODY	// MATCH-ONLY: VC6 emits no body for one declared first
+template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X );	// 0x00613280
+#endif
 template<class tMap>
 class fn_0060fd00_tree : public fn_0060fd00_imp
 {

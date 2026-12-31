@@ -3,7 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE_NODES	// MATCH-ONLY: so that VC6 emits 0x00613280
 #include "unsorted/fn_006137d0_Tree.h"
+#define fn_0060fd00_tree_ERASE_BODY	// MATCH-ONLY: this unit defines 0x00613280
+#include "unsorted/fn_0060fd00_tree.h"
 #include <map>
 #include <new>
 #include "unsorted/Integer.h"
@@ -49,6 +52,18 @@ struct fn_00613be0_vector
 fn_00613240_tree::iterator fn_00613240_tree::fn_00613240( const unsigned long& key )
 {
 	return lower_bound( key );
+}
+
+// The library's _Erase, under the name the table gives this address.
+// FUNCTION: STARFLEETOP 0x00613280
+template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Freenode( _X );
+	}
 }
 
 #include <string.h>

@@ -6,8 +6,10 @@
 #include <memory>
 #include <vector>
 #include <exception>
+#include <list>
 #include <stdarg.h>
 #include <stdio.h>
+#define CryptoPP_Integer_DESTRUCTOR	// MATCH-ONLY: for 0x00612750
 #include "unsorted/Integer.h"
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/tGLDC.h"
@@ -70,6 +72,9 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA( const char* 
 
 extern char g_00c3ac98[];	// the message buffer
 extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+
+extern long g_00c3b634;
+#include "unsorted/fn_00614330_Owner.h"
 
 extern bool g_00c3b630;	// HYPOTHESIS: set once the sessions were looked for over a modem
 
@@ -235,6 +240,37 @@ long fn_0060f950_Object::fn_00612710( int a )
 	return fn_00617960( ( (fn_00616000_DirectPlayHolder *)this )->fn_00616c50( true ) );
 }
 
+// HYPOTHESIS: gives the time last read by 0x00614380 and the timer's start; by its convention a
+// table entry or a callback, of no known class.
+// FUNCTION: STARFLEETOP 0x00612730
+long __stdcall fn_00612730( long* pTime, long* pStart )
+{
+	*pTime = g_00c3b634;
+	*pStart = g_00c3b62c->field_08;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00612750
+template<> std::vector< CryptoPP::Integer >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// HYPOTHESIS: a 0xc-byte element; only the vector's size and _Ufill are named for it.
+class tMapTerrain
+{
+public:
+	long	pad00[3];
+};
+
+// FUNCTION: STARFLEETOP 0x00612880
+template<> std::vector< tMapTerrain >::size_type std::vector< tMapTerrain >::size() const
+{
+	return _First == 0 ? 0 : _Last - _First;
+}
+
 #define fn_00612a20_class_INLINE_DESTRUCTOR	// MATCH-ONLY: this unit holds the claimed copy of the destructor (0x00612a20)
 #include "unsorted/fn_00612a20_class.h"
 
@@ -271,6 +307,14 @@ fn_00612a80_owner::~fn_00612a80_owner()
 long __stdcall fn_00612a90( long a, long b )
 {
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00612ac0
+template<> fn_00612ac0_list::iterator std::list< tJobManager::tJob >::erase( iterator first, iterator last )
+{
+	while ( first != last )
+		erase( first++ );
+	return first;
 }
 
 // FUNCTION: STARFLEETOP 0x00612b10
@@ -315,5 +359,19 @@ fn_00612be0_vector::entry* fn_00612be0_vector::fn_00612be0( entry* first, entry*
 void fn_00612a20_use( fn_00612a20_class* object )
 {
 	object->fn_00612a20_class::~fn_00612a20_class();
+}
+// MATCH-ONLY: never called; uses, so that VC6 emits the library bodies above.
+typedef std::vector< CryptoPP::Integer > fn_00612750_vector;
+void fn_emit_00612750( fn_00612750_vector* object )
+{
+	object->~fn_00612750_vector();
+}
+unsigned int fn_emit_00612880( const std::vector< tMapTerrain >* object )
+{
+	return object->size();
+}
+void fn_emit_00612ac0( fn_00612ac0_list* object )
+{
+	object->erase( object->begin(), object->end() );
 }
 #pragma inline_depth()
