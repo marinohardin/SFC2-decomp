@@ -22,6 +22,10 @@ extern char g_b008930a2;
 // HYPOTHESIS: the application singleton pointer (0x0089309c).
 tApp3dBase *g_pApp3dBase;
 
+// HYPOTHESIS: a global matrix at 0x00893058; its name is not known.
+// FUNCTION: STARFLEETOP 0x00401005
+tMatrix g_00893058;
+
 // FUNCTION: STARFLEETOP 0x00401017
 tApp3dBase::tApp3dBase()
 {

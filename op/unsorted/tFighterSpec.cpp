@@ -1,4 +1,21 @@
 #include "unsorted/tFighterSpec.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040183f
+void fn_0040183f()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00893130; its name is not known.
+// FUNCTION: STARFLEETOP 0x00401850
+tMatrix g_00893130;
 
 // FUNCTION: STARFLEETOP 0x00401862
 tFighterSpec::tFighterSpec()
