@@ -4,6 +4,16 @@
 
 #include "unsorted/ParseSFCSoundTable.h"
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0050e56b
+void fn_0050e56b()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0050e577
 ParseSFCSoundTable::ParseSFCSoundTable()
 {
