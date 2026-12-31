@@ -1002,6 +1002,22 @@ fn_006e3ca0_pair::fn_006e3ca0_pair(const fn_006e0700_ref& first, const unsigned 
 	m04 = second;
 }
 
+class tThread;
+
+// FUNCTION: STARFLEETOP 0x006e3ce0
+template<> std::list< tThread* >::iterator std::list< tThread* >::iterator::operator++( int )
+{
+	iterator _Tmp = *this;
+	++*this;
+	return _Tmp;
+}
+
+// MATCH-ONLY: the specialization stays inline; taking its address makes this unit emit it.
+void fn_emit_006e3ce0( std::list< tThread* >::iterator ( std::list< tThread* >::iterator::** step )( int ) )
+{
+	*step = &std::list< tThread* >::iterator::operator++;
+}
+
 // HYPOTHESIS: insert(iterator, const value_type&) of the timer table, built
 // where the compiler inlined the first _Insert and kept the rest out of line.
 // FUNCTION: STARFLEETOP 0x006e3cf0

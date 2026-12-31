@@ -304,6 +304,12 @@ int fn_006deec0_owner::fn_006e13f0(int a1, int a2)
 	return reinterpret_cast<int>(reinterpret_cast<fn_006e1280_owner*>(pad00 + 0x3c)->fn_006e0fd0(op, a2));
 }
 
+// FUNCTION: STARFLEETOP 0x006e1580
+void WONAPI::AsyncOpWithTracker::fn_006e1580()
+{
+	reinterpret_cast<fn_006e1280_owner*>(&field_3c)->fn_006e1280();
+}
+
 // HYPOTHESIS: the constructor writes three 16-bit values; the class's two dwords hold them.
 // FUNCTION: STARFLEETOP 0x006e1660
 fn_006e1660_object::fn_006e1660_object(unsigned short param_1, unsigned short param_2)
@@ -467,6 +473,12 @@ tRef_006e15b0 fn_006e19b0_object::fn_006e1c60(unsigned char width)
 {
 	long length = fn_006e19e0(width);
 	return new tObject_006e15b0(fn_006e1700(length), length, false);
+}
+
+// FUNCTION: STARFLEETOP 0x006e1d10
+void fn_006e19b0_object::fn_006e1d10()
+{
+	m00 = 0;
 }
 
 // The registry's root keys by number.

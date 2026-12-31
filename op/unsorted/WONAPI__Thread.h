@@ -40,6 +40,7 @@ namespace WONAPI { class Thread
 }
 
 #ifdef WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: for the unit whose original expands them
+// FUNCTION: STARFLEETOP 0x006e0b50
 inline WONAPI::Event::~Event() { ::CloseHandle( m_handle ); }
 inline WONAPI::Thread::~Thread() {}
 #endif

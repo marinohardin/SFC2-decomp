@@ -263,10 +263,29 @@ void fn_006f23c0_object::fn_006f25c0( unsigned long milliseconds )
 	} while( elapsed < milliseconds );
 }
 
+// Name from the exe's RTTI. HYPOTHESIS: a WONAPI::Thread with the object it pumps at +0x18.
+namespace WONAPI { class WONAPIPumpThread : public WONAPI::Thread
+	{
+	public:
+		void fn_006f26b0();
+
+		fn_006f23c0_object* field_18;
+	};
+}
+
 // FUNCTION: STARFLEETOP 0x006f2630
 fn_006f2630_object::fn_006f2630_object( int value )
 	: fn_006f2630_base( value )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x006f26b0
+void WONAPI::WONAPIPumpThread::fn_006f26b0()
+{
+	do
+	{
+		field_18->fn_006f25c0( 20 );
+	} while( !m_stopped );
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f3b1; its name is not known.

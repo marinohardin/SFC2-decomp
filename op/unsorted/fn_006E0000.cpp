@@ -426,6 +426,7 @@ public:
 	CRITICAL_SECTION mSection;
 };
 
+#define WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: this unit emits ~Event (0x006e0b50)
 #include "unsorted/WONAPI__Thread.h"
 
 // HYPOTHESIS: the counted pointer to an operation, with the constructor and destructor that
