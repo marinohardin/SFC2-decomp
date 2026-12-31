@@ -233,6 +233,185 @@ void fn_006c8800( fn_006c7260_list *list, fn_006c9540_message *message )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006c8890
+void fn_006c8890( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	fn_006c7260_key search;
+	int size;
+
+	if ( message->field_24 != 4 )
+		return;
+
+	char *channel = message->field_20[1];
+	char *name = message->field_20[2];
+	char *text = message->field_20[3];
+
+	// HYPOTHESIS: the texts "BCAST" (0x00888484) and "b_" (0x00888480) are guesses, as in
+	// 0x006c84b0; the string relocations are unverified.
+	if ( strcmp( name, "BCAST" ) == 0 )
+	{
+		int *events = fn_006c5870( (int)list, channel );
+		if ( !events )
+			return;
+		if ( !events[10] )
+			return;
+
+		fn_006c84b0_args args;
+		memset( &args, 0, sizeof( args ) );
+		args.field_00 = channel;
+		args.field_04 = 0;
+		while ( *text )
+		{
+			char *key = strstr( text, "b_" );
+			text = key;
+			while ( *text && *text != '\\' )
+				text++;
+			if ( !*text )
+				return;
+			*text++ = 0;
+			char *value = text;
+			while ( *text && *text != '\\' )
+				text++;
+			int saved = *text;
+			*text = 0;
+			args.field_08 = key;
+			args.field_0c = value;
+			fn_006c3f80( (int)list, 29, (void *)events[10], &args, (void *)events[11], 0, channel, sizeof( args ) );
+			*text = saved;
+		}
+	}
+	else
+	{
+		memset( &search, 0, sizeof( search ) );
+		search.field_00 = 14;
+		search.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &search );
+		if ( !node )
+			return;
+
+		int *data = node->field_1c;
+		int count = data[0];
+		char **values;
+		char *key;
+		char *value;
+		if ( count )
+		{
+			values = (char **)malloc( count * sizeof( char * ) );
+			if ( !values )
+				return;
+
+			for ( int i = 0; i < count; i++ )
+			{
+				values[i] = fn_006c83d0( text, &size );
+				if ( values[i] )
+					text += size;
+			}
+
+			if ( data[2] )
+			{
+				while ( ( key = fn_006c83d0( text, &size ) ) != 0 )
+				{
+					text += size;
+					value = fn_006c83d0( text, &size );
+					if ( !value )
+					{
+						free( key );
+						break;
+					}
+					text += size;
+
+					void *grown = realloc( (void *)data[1], ( count + 1 ) * sizeof( char * ) );
+					if ( grown )
+					{
+						data[1] = (int)grown;
+						grown = realloc( values, ( count + 1 ) * sizeof( char * ) );
+						if ( grown )
+						{
+							values = (char **)grown;
+							( (char **)data[1] )[count] = key;
+							values[count] = value;
+							count++;
+						}
+						else
+						{
+							free( key );
+							free( value );
+						}
+					}
+					else
+					{
+						free( key );
+						free( value );
+					}
+				}
+				data[0] = count;
+			}
+		}
+		else
+		{
+			char **keys = 0;
+			values = 0;
+			count = 0;
+			while ( 1 )
+			{
+				key = fn_006c83d0( text, &size );
+				if ( !key )
+					break;
+				text += size;
+				value = fn_006c83d0( text, &size );
+				if ( !value )
+				{
+					free( key );
+					break;
+				}
+				text += size;
+
+				char **newKeys = (char **)realloc( keys, ( count + 1 ) * sizeof( char * ) );
+				char **newValues = (char **)realloc( values, ( count + 1 ) * sizeof( char * ) );
+				if ( !newKeys || !newValues )
+				{
+					// the original goes on with the freed arrays here; kept
+					free( key );
+					free( value );
+					while ( count-- )
+					{
+						free( keys[count] );
+						free( values[count] );
+					}
+					if ( newKeys )
+						free( newKeys );
+					else
+						free( keys );
+					if ( newValues )
+						free( newValues );
+					else
+						free( values );
+				}
+				keys = newKeys;
+				values = newValues;
+				keys[count] = key;
+				values[count] = value;
+				count++;
+			}
+			data[0] = count;
+			data[1] = (int)keys;
+		}
+
+		int args[6];
+		args[0] = 1;
+		args[1] = (int)channel;
+		args[2] = 0;
+		args[3] = count;
+		args[4] = data[1];
+		args[5] = (int)values;
+		fn_006c63b0( (int)list, (int *)node, args );
+
+		for ( int j = 0; j < count; j++ )
+			free( values[j] );
+		free( values );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006c8d80
 void fn_006c8d80( fn_006c7260_list *list )
 {
