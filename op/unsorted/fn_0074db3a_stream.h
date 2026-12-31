@@ -79,6 +79,21 @@ public:
 			rdbuf()->pubseekpos( _P, out );
 		return *this;
 	}
+#ifdef OSTREAM_SEEK	// MATCH-ONLY: the library's bodies, for the unit whose 0x0070c100 expands both
+	_Myt& seekp( off_type _O, seekdir _W )
+	{
+		if( !fail() )
+			rdbuf()->pubseekoff( _O, _W, out );
+		return *this;
+	}
+	pos_type tellp()
+	{
+		if( !fail() )
+			return rdbuf()->pubseekoff( 0, cur, out );
+		else
+			return pos_type( _BADOFF );
+	}
+#endif
 };
 }
 
