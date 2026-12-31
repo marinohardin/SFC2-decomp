@@ -88,18 +88,18 @@ fn_00721100_pair* fn_00721100_pair::fn_00721100( const int32& key, tRefCount* co
 	return this;
 }
 
-// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb9; its name is not known.
-// FUNCTION: STARFLEETOP 0x00721140
-fn_0074d41f_Object g_00c7fdb9;
+// The global at 0x00c7fdb9 is the one <iostream> defines in every unit that includes it. Only <ios>
+// is included, so that no second copy of the global after it is emitted.
+#include <ios>
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00721160 is not defined in a unit yet.
-void fn_00721160();
-
+// FUNCTION: STARFLEETOP 0x00721160
 // FUNCTION: STARFLEETOP 0x00721150
-void fn_00721150()
-{
-	atexit(fn_00721160);
-}
+// FUNCTION: STARFLEETOP 0x00721140
+static std::ios_base::Init _Ios_init;
+
+
+
+
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdb8; its name is not known.
 // FUNCTION: STARFLEETOP 0x007211a0
