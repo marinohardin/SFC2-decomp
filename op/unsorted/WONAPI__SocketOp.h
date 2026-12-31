@@ -237,6 +237,9 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
 		virtual ~SocketOp();	// 0x005d7d05
 #endif
+#ifdef WONAPI_SOCKETOP_FN_005D800E	// MATCH-ONLY: declared only for the unit that defines it
+		void fn_005d800e();
+#endif
 
 	protected:
 		// HYPOTHESIS: the types and meaning of the members; only the constructor's stores are known.

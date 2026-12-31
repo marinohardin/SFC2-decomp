@@ -44,6 +44,17 @@ fn_005d913f_object::fn_005d913f_object(const fn_005d913f_object &other)
     m10 = p ? (::InterlockedIncrement(&p->m04), p) : 0;
 }
 
+#include "unsorted/WONAPI__CloseOp.h"
+#include "unsorted/WONAPI__QueueSocket.h"
+
+// The socket is seen through its vftable, as 0x005d804b does.
+// FUNCTION: STARFLEETOP 0x005d91bc
+int WONAPI::CloseOp::fn_005d91bc()
+{
+	reinterpret_cast< fn_006d03e0_object* >( field_4c.get() )->vfunction2();
+	return 0;
+}
+
 #include "unsorted/fn_005d91cc_object.h"
 // The class is in the header above; empty lines keep the line numbers.
 
