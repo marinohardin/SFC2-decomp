@@ -489,3 +489,32 @@ tGFItem* tGFSection::AddItem( tGFItem* item )
 	fn_00701360_budget( (const int*)item );
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00701520
+tGFEntry* tGFSection::AddEntry( std::string name, std::string value, tGFEntry::eGFEntryType type )
+{
+	std::string first;
+
+	if( name.length() == 0 )
+	{
+		return 0;
+	}
+
+	tGFEntry* entry = (tGFEntry*)FindItem( name, (eGFItemType)0 );
+	if( entry != 0 )
+	{
+		entry->Set( value, type );
+		return entry;
+	}
+
+	tGFSection* section = this;
+	first = utilSplitSectionName( &name );
+	while( name.length() != 0 )
+	{
+		section = section->AddSection( first );
+		first = utilSplitSectionName( &name );
+	}
+
+	entry = section->CreateEntry( first, value, type );
+	return entry;
+}
