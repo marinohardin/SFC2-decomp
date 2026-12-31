@@ -146,6 +146,13 @@ fn_005223dc_value::fn_005223dc_value(int arg)
 {
 }
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e9d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005224b5
+// FUNCTION: STARFLEETOP 0x005224c6
+g_0096d858_Owner g_0096e9d0;
+
 #include "unsorted/tAIManager.h"
 #include "unsorted/fn_0090bed4_Object.h"
 
