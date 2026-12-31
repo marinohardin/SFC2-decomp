@@ -98,6 +98,52 @@ void tSettings::CreateProfileList()
 	}
 }
 
+// Copies every "*.gf" file in the profile's folder into the section of fSection that the file's
+// "Name" entry names.
+// FUNCTION: STARFLEETOP 0x006f6fc0
+void tSettings::ReadProfile( const std::string& name )
+{
+	std::string path = fString18 + "/" + name + "/";
+	std::string pattern = path + "*.gf";
+
+	WIN32_FIND_DATA findData;
+	HANDLE find = FindFirstFile( pattern.c_str(), &findData );
+	if( find != INVALID_HANDLE_VALUE )
+	{
+		do
+		{
+			if( findData.dwFileAttributes & ~FILE_ATTRIBUTE_DIRECTORY )
+			{
+				std::string filename = path + findData.cFileName;
+				std::ifstream settingFile( filename.c_str(), std::ios::in | std::ios::binary );
+				if( !settingFile.good() )
+				{
+					nException::tValidationFailed failed( "settingFile.good()", "F:\\Projects\\Taldren\\Projects\\Common\\Settings.cpp", 139 );
+					failed.ReportException();
+				}
+
+				tGFSection section;
+				section.ReadStream( &settingFile );
+
+				std::string sectionName;
+				bool result = section.GetEntry( "Name", &sectionName, 0 );
+				if( !result )
+				{
+					nException::tValidationFailed failed( "result", "F:\\Projects\\Taldren\\Projects\\Common\\Settings.cpp", 146 );
+					failed.ReportException();
+				}
+
+				section.Rename( sectionName );
+				tGFSection* profileSection = fSection->AddSection( sectionName );
+				profileSection->Copy( section );
+			}
+		}
+		while( FindNextFile( find, &findData ) );
+
+		FindClose( find );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006f7570
 bool tSettings::CheckSectionName( const std::string& name )
 {
@@ -116,5 +162,5 @@ void tSettings::GetValue( const std::string& name, std::string* value )
 	bool result = fSection->GetEntry( name, value, &type );
 #line 187 "..\\Common\\Settings.cpp"
 	validate( result && type == tGFEntry::eGFEntryType_String );
-#line 120 "Settings.cpp"
+#line 166"Settings.cpp"
 }
