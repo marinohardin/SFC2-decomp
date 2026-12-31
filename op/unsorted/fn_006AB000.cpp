@@ -1,7 +1,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define tD3DViewMgr_draw_slots    // MATCH-ONLY: mDrawPolygon (tD3DViewMgr.h)
 #include "dmp3d/dx6/d3denum.h"
+#include <d3dtypes.h>
 #include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tParams.h"
 
@@ -72,4 +74,105 @@ void tD3DViewMgr::tD3DBatch::mRealFlush()
 	field_1cb4 = 0;
 	field_1cb8 = field_0000;
 	field_1cbc = -1;
+}
+
+// 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.
+static const float kFloatToInt = 12582912.0f;    // 0x007b96b8
+
+// MATCH-ONLY: this helper and the next have no address of their own; mDrawPolygon expands both
+// three times. The union, not a cast, gives the original's stack slots.
+// Packs the vertex's colour with the view's alpha.
+static inline unsigned long fn_006ab410_Color( const tView3DExt::tPolyVtx &v, unsigned long alpha )
+{
+	union { float f; short s; } r, g, b;
+	r.f = v.field_0x34 * 255.0f + kFloatToInt;
+	g.f = v.field_0x38 * 255.0f + kFloatToInt;
+	b.f = v.field_0x3c * 255.0f + kFloatToInt;
+	return ( ( ( ( ( alpha << 8 ) | r.s ) << 8 ) | g.s ) << 8 ) | b.s;
+}
+
+// Projects the vertex unless that is done (flag 0x02) and returns the part Direct3D reads: the
+// record from +0x14 on is a D3DTLVERTEX.
+static inline const D3DTLVERTEX &fn_006ab410_Project( tView3DExt::tPolyVtx &v )
+{
+	if ( !( v.field_0x00 & 2 ) )
+	{
+		v.field_0x00 |= 2;
+		float reciprocal;
+		if ( v.field_0x00 & 0x10 )
+			reciprocal = v.field_0x20;
+		else
+		{
+			v.field_0x00 |= 0x10;
+			v.field_0x20 = reciprocal = 1.0f / v.field_0x10;
+		}
+		( (float *)v.field_0x14 )[0] = v.field_0x04 * reciprocal;
+		( (float *)v.field_0x14 )[1] = v.field_0x08 * reciprocal;
+		( (float *)v.field_0x14 )[2] = v.field_0x0c * reciprocal;
+		v.field_0x20 = reciprocal;
+	}
+	return *(const D3DTLVERTEX *)v.field_0x14;
+}
+
+// FUNCTION: STARFLEETOP 0x006ab410
+unsigned char tD3DViewMgr::mDrawPolygon( int count, int texture, int texture2, unsigned char reversed )
+{
+	if ( !field_3c28 )
+		return 0;
+	if ( field_3c2c )
+		return 0;
+	if ( field_3c30 <= 0 )
+		return 0;
+
+	if ( field_3f58 != texture && field_8009 )
+	{
+		field_3f58 = texture;
+		mSetCurrentTexture( texture, 1 );
+	}
+	if ( field_3f5c != texture2 )
+	{
+		field_3f5c = texture2;
+		mSetCurrentTexture( texture2, 0 );
+	}
+
+	// The batch has indices for 0x48 triangles.
+	tD3DBatch *batch = &field_1f4c;
+	if ( batch->field_1cbc != 4 || batch->field_1cb4 + count - 2 >= sizeof( batch->field_1b00 ) / ( 3 * sizeof( batch->field_1b00[0] ) ) )
+	{
+		if ( batch->field_1cb0 )
+			batch->mRealFlush();
+		batch->field_1cbc = 4;
+	}
+
+	unsigned long alpha = field_0x1ed9;
+	int step = reversed ? -1 : 1;
+	int corner = reversed ? count - 1 : 0;
+	int first = field_1f4c.field_1cb0++;
+	D3DTLVERTEX *out = (D3DTLVERTEX *)field_1f4c.field_1cb8;
+
+	tPolyVtx *vtx = &mVtxCache[field_0x14[corner]];
+	corner += step;
+	*(unsigned long *)vtx->field_0x24 = fn_006ab410_Color( *vtx, alpha );
+	*out++ = fn_006ab410_Project( *vtx );
+	vtx = &mVtxCache[field_0x14[corner]];
+	corner += step;
+	*(unsigned long *)vtx->field_0x24 = fn_006ab410_Color( *vtx, alpha );
+	*out++ = fn_006ab410_Project( *vtx );
+
+	unsigned short *index = &field_1f4c.field_1b00[field_1f4c.field_1cb4 * 3];
+	for ( int i = 2; i < count; i++ )
+	{
+		vtx = &mVtxCache[field_0x14[corner]];
+		corner += step;
+		*(unsigned long *)vtx->field_0x24 = fn_006ab410_Color( *vtx, alpha );
+		*out++ = fn_006ab410_Project( *vtx );
+		index[0] = first;
+		index[1] = field_1f4c.field_1cb0;
+		index[2] = ++field_1f4c.field_1cb0;
+		index += 3;
+		field_1f4c.field_1cb4++;
+	}
+	field_1f4c.field_1cb0++;
+	field_1f4c.field_1cb8 = out;
+	return 1;
 }
