@@ -33,6 +33,13 @@ inline tGFItem::~tGFItem()
 {
 }
 
+// HYPOTHESIS: the base class finds nothing: it uses neither argument and answers the item itself.
+// FUNCTION: STARFLEETOP 0x00700010
+tGFItem* tGFItem::FindItem( std::string name, eGFItemType type )
+{
+	return this;
+}
+
 // HYPOTHESIS: only the members and the base are destroyed.
 // FUNCTION: STARFLEETOP 0x00700060
 // FUNCTION: STARFLEETOP 0x00700080
