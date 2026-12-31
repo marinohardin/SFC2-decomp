@@ -188,6 +188,32 @@ fn_0072aa40_tree::iterator fn_0072aa40_tree::fn_0072b0b0( iterator where )
 	return where;
 }
 
+#include "unsorted/tLanguageTag.h"
+#include "unsorted/fn_006d2e00_tree.h"
+
+// The library's lower_bound and upper_bound of the language tags' multimap.
+// MATCH-ONLY: written as specializations so that the bodies sit in this unit; the erase by key of
+// unsorted/fn_00727370.cpp calls them.
+// FUNCTION: STARFLEETOP 0x0072b490
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::lower_bound( const key_type& _Kv )
+{
+	return iterator( _Lbound( _Kv ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0072b4d0
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::upper_bound( const key_type& _Kv )
+{
+	return iterator( _Ubound( _Kv ) );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the two above.
+typedef fn_00613c70_tree::iterator (fn_00613c70_tree::*fn_0072b490_member)( const fn_00613c70_tree::key_type& );
+void fn_emit_0072b490( fn_0072b490_member* lower, fn_0072b490_member* upper )
+{
+	*lower = &fn_00613c70_tree::lower_bound;
+	*upper = &fn_00613c70_tree::upper_bound;
+}
+
 // HYPOTHESIS: the value the call at 0x0072a330 destroys; its class is not known.
 struct fn_0072a330_Value
 {

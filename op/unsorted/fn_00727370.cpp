@@ -390,8 +390,9 @@ namespace std
 template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N );
 }
 
-// MATCH-ONLY: the library's equal_range and erase by key, which the original expanded. The bounds
-// (0x0072b490, 0x0072b4d0) are called through pointers: VC6 expands a plain call of them here.
+// MATCH-ONLY: equal_range and erase by key, expanded; the bounds are called through pointers.
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::lower_bound( const key_type& _Kv );
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::upper_bound( const key_type& _Kv );
 class fn_00727890_tree : public fn_00613c70_tree
 {
 public:

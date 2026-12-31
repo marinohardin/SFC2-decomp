@@ -44,16 +44,16 @@ template<> void _Construct( tSmartPtr<nSwitch::tAddress>* _P, const tSmartPtr<nS
 {
 	new ( _P ) tConstSmartPtr<nSwitch::tAddress>( _V );
 }
+
+// MATCH-ONLY: built as the base, as above.
+// FUNCTION: STARFLEETOP 0x0072d100
+template<> void _Construct( tSmartPtr<tLanguageTag>* _P, const tSmartPtr<tLanguageTag>& _V )
+{
+	new ( _P ) tConstSmartPtr<tLanguageTag>( _V );
+}
 }
 
 #include "unsorted/fn_0072d150_type.h"
-
-
-
-
-
-
-
 
 
 
