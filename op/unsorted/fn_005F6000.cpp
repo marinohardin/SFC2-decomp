@@ -461,3 +461,9 @@ void fn_005f6cbb()
 {
 	atexit(fn_004bd431);
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c39960; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f6ccc
+tMatrix g_00c39960;

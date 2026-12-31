@@ -7,10 +7,27 @@ tThreadState *fn_005d4c97();
 // MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
 #define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
 
-// HYPOTHESIS: a global optex at 0x00c39900; the original's name is not known.
+#include "unsorted/g_00c39900_Owner.h"
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f49a7
+void fn_005f49a7()
+{ atexit(fn_004bd431); }
+
+// HYPOTHESIS: a global tMatrix at 0x00c39918; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f49b8
+tMatrix g_00c39918;
+
+// HYPOTHESIS: a static optex member, since its destructor is guarded; class and name are not known.
+// FUNCTION: STARFLEETOP 0x005f4a01
 // FUNCTION: STARFLEETOP 0x005f49f5
 // FUNCTION: STARFLEETOP 0x005f49d4
-tOptex g_00c39900 = DEFAULT_THREAD_USE;
+tOptex g_00c39900_Owner::g_00c39900 = DEFAULT_THREAD_USE;
 
 // HYPOTHESIS: the names of nine widgets, three each for three ships; they are variables, so VC6
 // fills the table below at startup. The original's names are not known.
