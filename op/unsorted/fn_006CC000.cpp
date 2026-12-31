@@ -248,6 +248,15 @@ void fn_006bf6a0(fn_006bf5f0_table *table, void *element);
 
 extern char g_008886f8[];
 
+// The release callback of the owner's pool: each element points to a server entry.
+// FUNCTION: STARFLEETOP 0x006cc510
+void fn_006cc510(void *element)
+{
+	fn_006cc530_record *record = *(fn_006cc530_record **)element;
+	fn_006bf660(record->field_0c);
+	operator delete(record);
+}
+
 // FUNCTION: STARFLEETOP 0x006cc530
 void *fn_006cc530(char **keys, int count, char *text, unsigned long param_4, fn_006bf5f0_table *param_5)
 {

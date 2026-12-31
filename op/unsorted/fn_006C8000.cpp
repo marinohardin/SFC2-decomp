@@ -131,3 +131,108 @@ void fn_006c96e0( fn_006c7260_list *list, fn_006c9540_message *message )
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c9750
+void fn_006c9750( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 1;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			int args[2];
+			args[0] = 0;
+			args[1] = (int)name;
+			fn_006c63b0( (int)list, (int *)node, args );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c97c0
+void fn_006c97c0( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 1;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			int args[2];
+			args[0] = 0;
+			args[1] = (int)name;
+			fn_006c63b0( (int)list, (int *)node, args );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c9830
+void fn_006c9830( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 1;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			int args[2];
+			args[0] = 0;
+			args[1] = (int)name;
+			fn_006c63b0( (int)list, (int *)node, args );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c98a0
+void fn_006c98a0( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 1;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			int args[2];
+			args[0] = 0;
+			args[1] = (int)name;
+			fn_006c63b0( (int)list, (int *)node, args );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c9910
+void fn_006c9910( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 == 3 )
+	{
+		char *name = message->field_20[1];
+		fn_006c7260_key key;
+		memset( &key, 0, sizeof( key ) );
+		key.field_00 = 1;
+		key.field_04 = name;
+		fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+		if ( node )
+		{
+			int args[2];
+			args[0] = 0;
+			args[1] = (int)name;
+			fn_006c63b0( (int)list, (int *)node, args );
+		}
+	}
+}
