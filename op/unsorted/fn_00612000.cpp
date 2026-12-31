@@ -39,16 +39,16 @@ template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V )
 
 
 
-// HYPOTHESIS: the same helper for a 0xc-byte element copied by 0x00613e50; its type is unknown.
-struct fn_00612be0_vector
-{
-	struct entry
-	{
-		char	m_pad[0xc];
-	};
+#include "unsorted/fn_00612be0_vector.h"
+#include "unsorted/fn_00612bb0_vector.h"
+// The classes are in the headers above; empty lines keep the line numbers.
 
-	entry* fn_00612be0( entry* first, entry* last, entry* dest );
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner of a vector of 0xc-byte elements at its start; only its capacity is read.
 class fn_00612b90_Owner
@@ -59,12 +59,12 @@ public:
 	std::vector<fn_00612be0_vector::entry> field_0;
 };
 
-// HYPOTHESIS: the library vector's _Destroy for the string class at 0x0060f640; the element type
-// is read from its size and its virtual destructor.
-struct fn_00612bb0_vector
-{
-	void fn_00612bb0( fn_0060f640_str* first, fn_0060f640_str* last );
-};
+
+
+
+
+
+
 
 void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
 void fn_00613e50( fn_00612be0_vector::entry* dest, fn_00612be0_vector::entry* src );
