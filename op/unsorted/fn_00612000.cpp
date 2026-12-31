@@ -71,6 +71,16 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA( const char* 
 extern char g_00c3ac98[];	// the message buffer
 extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
 
+extern bool g_00c3b630;	// HYPOTHESIS: set once the sessions were looked for over a modem
+
+// FUNCTION: STARFLEETOP 0x00612390
+long fn_0060f950_Object::fn_00612390()
+{
+	if ( field_40 == 3 )
+		g_00c3b630 = false;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006123a0
 int tGLDC::mDrawText( const unsigned short *text, tGLRectI &rect, unsigned long format, int count )
 {
@@ -211,6 +221,13 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 
+// FUNCTION: STARFLEETOP 0x00612560
+long fn_0060f950_Object::fn_00612560( long* value )
+{
+	*value = (long)field_158;
+	return 0;
+}
+
 // Waits until the lobby has sent the connection's settings.
 // FUNCTION: STARFLEETOP 0x00612710
 long fn_0060f950_Object::fn_00612710( int a )
@@ -247,6 +264,13 @@ public:
 // FUNCTION: STARFLEETOP 0x00612a80
 fn_00612a80_owner::~fn_00612a80_owner()
 {
+}
+
+// HYPOTHESIS: a table entry that takes two arguments and returns 0; its class is not known.
+// FUNCTION: STARFLEETOP 0x00612a90
+long __stdcall fn_00612a90( long a, long b )
+{
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00612b10

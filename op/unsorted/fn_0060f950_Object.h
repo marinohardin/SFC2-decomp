@@ -203,6 +203,9 @@ public:
 	long fn_00617960( long hr );
 	// HYPOTHESIS: slot 23 of the vtable; it does not read the argument.
 	long fn_00612710( int a );
+	// HYPOTHESIS: slots 36 and 40 of the vtable (0x007b6538 and 0x007b6548 hold their addresses).
+	long fn_00612390();
+	long fn_00612560( long* value );
 	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
 	void fn_00618560();
 
@@ -232,7 +235,7 @@ public:
 	int					field_14c;
 	int					field_150;
 	int					field_154;
-	int					field_158;
+	float				field_158;
 	int					field_15c;
 	int					field_160;
 	int					field_164;

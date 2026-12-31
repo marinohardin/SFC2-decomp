@@ -5,6 +5,8 @@
 
 #include <ctype.h>
 
+#include "Tiger/tZipInfoMgr.h"
+
 // HYPOTHESIS: a comparison for a sorted table of names: the key against the name the element
 // points to, ignoring case.
 // FUNCTION: STARFLEETOP 0x00628540
@@ -20,4 +22,11 @@ int fn_00628540( const char *a, const char **b )
 	}
 	while ( c1 != 0 && c1 == c2 );
 	return c1 - c2;
+}
+
+// FUNCTION: STARFLEETOP 0x00628580
+tZipInfoMgr::tZipEntry::~tZipEntry()
+{
+	if ( field_0 )
+		delete field_0;
 }
