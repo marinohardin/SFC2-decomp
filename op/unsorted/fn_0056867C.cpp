@@ -3,6 +3,12 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00568670 _$E3
+fn_004bd431_Object g_00568670_object;
+
 // HYPOTHESIS: a constructor of an unnamed class, with one more word than the one below.
 class fn_0056867c_owner
 {
