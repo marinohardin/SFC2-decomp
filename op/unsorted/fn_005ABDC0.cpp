@@ -14,6 +14,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005abdb4 _$E27
+fn_004bd431_Object g_005abdb4_object;
+
 // FUNCTION: STARFLEETOP 0x005abdc0
 nAsyncMapProcedures::tGetHexForUpdate::tGetHexForUpdate() :
 	field_44( tAddressMgr::Instance()->fn_005d2d7e() )
