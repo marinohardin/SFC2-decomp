@@ -5,6 +5,7 @@
 #define WONAPI_COMPLETIONBASE_EXPANDED
 #define WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: 0x006d2ad0 is the compiler's own destructor
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: and it expands the release
+#define FN_0046DE63_CALLED	// MATCH-ONLY: which 0x006d2110 calls
 #include <list>
 #include <set>
 #include <windows.h>
@@ -19,6 +20,8 @@
 #include "unsorted/WONAPI__SocketThreadEx.h"
 #include "unsorted/WONAPI__ParamCompletion.h"
 #include "unsorted/fn_006cdf80_owner.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/tElement_006dbc40.h"
 
 extern const char g_00888904[];
 
@@ -46,6 +49,15 @@ public:
 	int field_4;
 };
 
+// HYPOTHESIS: what the object below works on; only the value the thread's maps are keyed by is known.
+struct fn_006d2360_owner
+{
+	int handle() const { return field_20; }
+
+	char field_0[ 0x20 ];
+	int field_20;
+};
+
 // HYPOTHESIS: the reference-counted object the thread watches (a socket, perhaps); up to three
 // handles of it are in the thread's arrays.
 class fn_006d2360_object
@@ -57,7 +69,7 @@ public:
 	char field_8[ 0x3c - 0x08 ];
 	bool field_3c;
 	int field_40[ 3 ];	// its place in each of the thread's arrays, or -1
-	int field_4c;
+	fn_006d2360_owner *field_4c;
 	bool field_50[ 3 ];	// whether it uses that array
 };
 
@@ -126,6 +138,150 @@ public:
 	fn_006d2360_handles field_6c[ 3 ];
 	fn_006d2360_objects field_90[ 3 ];
 };
+
+// HYPOTHESIS: a 4-byte value beside a counted pointer whose count is at +4; the original names of
+// neither are known.
+struct fn_006d29e0_counted
+{
+	void *field_0;
+	long field_4;
+};
+
+struct fn_006d29e0_pointer
+{
+	fn_006d29e0_pointer( fn_006d29e0_counted *p )
+		: field_0( p ? ( ::InterlockedIncrement( &p->field_4 ), p ) : 0 ) {}
+	fn_006d29e0_pointer( const fn_006d29e0_pointer &other )
+		: field_0( fn_006d29e0_pointer( other.field_0 ).field_0 ) {}
+
+	fn_006d29e0_counted *field_0;
+};
+
+class fn_006d29e0_object
+{
+public:
+	fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer );
+	~fn_006d29e0_object() { reinterpret_cast< tElement_006dbc40 * >( &field_4 )->tElement_006dbc40::~tElement_006dbc40(); }
+
+	int field_0;
+	fn_006d29e0_pointer field_4;
+};
+
+// HYPOTHESIS: a growable array of 4-byte values; the third member is what it can hold.
+class fn_006d2a30_object
+{
+public:
+	void fn_006d2a30( int capacity );
+	void add( const int &value )
+	{
+		if ( field_4 == field_8 )
+			fn_006d2a30( field_8 * 2 < 0x20 ? 0x20 : field_8 * 2 );
+		field_0[ field_4 ] = value;
+		field_4++;
+	}
+
+	int *field_0;
+	unsigned int field_4;
+	int field_8;
+};
+
+// HYPOTHESIS: the null pointer the map's operator[] starts a new entry with.
+class fn_006d2110_null
+{
+public:
+	fn_006d2110_null( fn_006d29e0_counted *p = 0 )
+	{
+		field_0 = p;
+		if ( field_0 )
+			::InterlockedIncrement( &field_0->field_4 );
+	}
+	~fn_006d2110_null() { reinterpret_cast< tElement_006dbc40 * >( this )->tElement_006dbc40::~tElement_006dbc40(); }
+
+	fn_006d29e0_counted *field_0;
+};
+
+// HYPOTHESIS: the map's pair of a handle and a counted pointer, where the original expands its
+// constructor and calls the pointer's.
+class fn_006d2110_value
+{
+public:
+	fn_006d2110_value( const int &handle, const WONAPI::SmartPtr< WONAPI::RefCount > &pointer )
+		: first( handle )
+	{
+		typedef WONAPI::SmartPtr< fn_006dbaf0_Value > fn_pointer;
+		reinterpret_cast< fn_pointer * >( &second )->fn_pointer::SmartPtr(reinterpret_cast< const fn_pointer & >( pointer ) );
+	}
+	~fn_006d2110_value()
+	{
+		if ( second )
+			second->fn_0046de63();
+	}
+
+	int first;
+	fn_0046de63_Object *second;
+};
+
+// HYPOTHESIS: the counted pointer in an entry of the map, with the accessors the original expands.
+class fn_006d2110_entry : public fn_006e7f40_ref
+{
+public:
+	fn_006e0520_owner *operator->() const { return mPtr; }
+	fn_006d2360_object *get() const { return reinterpret_cast< fn_006d2360_object * >( mPtr ); }
+};
+
+inline fn_006d2110_entry &fn_006d2110_ref( const fn_006d3290_tree::iterator &where )
+{
+	return reinterpret_cast< fn_006d2110_entry & >( where._Mynode()->_Value.second );
+}
+
+// The map's operator[] (<map>).
+inline void *&fn_006d2110_at( fn_006d3290_tree &map, const int &handle )
+{
+	fn_006d3290_tree::iterator where = map.fn_006d2920( reinterpret_cast< const fn_006d3290_tree::value_type & >(
+		static_cast< const fn_006d29e0_object & >( fn_006d29e0_object( handle,
+			reinterpret_cast< const fn_006d29e0_pointer & >( static_cast< const fn_006d2110_null & >( fn_006d2110_null() ) ) ) ) ) ).first;
+	return where._Mynode()->_Value.second;
+}
+
+// HYPOTHESIS: puts the object in the maps and arrays it uses; another object that a map has for the
+// same handle is taken out first.
+// FUNCTION: STARFLEETOP 0x006d2110
+void WONAPI::SocketThreadEx::fn_006d2110( fn_006d2360_object* object )
+{
+	fn_006d2360_lock lock( &field_18.m_section );
+	int handle = object->field_4c->handle();
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( object->field_50[ i ] )
+		{
+			fn_006d3290_tree::_Pairib result = reinterpret_cast< fn_006d3290_tree & >( field_30[ i ] ).fn_006d3290( reinterpret_cast< const fn_006d3290_tree::value_type & >(
+				static_cast< const fn_006d2110_value & >( fn_006d2110_value( handle, reinterpret_cast< WONAPI::RefCount * >( object ) ) ) ) );
+			if ( !result.second )
+			{
+				fn_006d3290_tree::iterator where = result.first;
+				fn_006d2110_ref( where )->fn_006e0520();
+				reinterpret_cast< fn_006d2360_thread * >( this )->fn_006d2360( fn_006d2110_ref( where ).get(), i );
+				fn_006d2110_ref( where ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner * >( object ) );
+			}
+
+			// The pointer's assignment.
+			void *&entry = fn_006d2110_at( reinterpret_cast< fn_006d3290_tree & >( field_30[ i ] ), handle );
+			if ( entry != object )
+			{
+				if ( entry )
+					reinterpret_cast< fn_0046de63_Object * >( entry )->fn_0046de63();
+				::InterlockedIncrement( &object->field_4 );
+				entry = object;
+			}
+
+			object->field_40[ i ] = field_6c[ i ].m_count;
+			reinterpret_cast< fn_006d2a30_object * >( &field_6c[ i ] )->add( handle );
+			reinterpret_cast< fn_006d2a30_object * >( &field_90[ i ] )->add( reinterpret_cast< int >( object ) );
+		}
+	}
+	object->field_3c = true;
+	reinterpret_cast< fn_006d2360_thread * >( this )->vfunction3();
+}
 
 // FUNCTION: STARFLEETOP 0x006d2350
 void WONAPI::SocketThreadEx::fn_006d2350( fn_006d2360_object* object )
@@ -246,49 +402,11 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
 	return (_Pairib(_Ans.first, _Ans.second));
 }
 
-// HYPOTHESIS: a 4-byte value beside a counted pointer whose count is at +4; the original names of
-// neither are known.
-struct fn_006d29e0_counted
-{
-	void *field_0;
-	long field_4;
-};
-
-struct fn_006d29e0_pointer
-{
-	fn_006d29e0_pointer( fn_006d29e0_counted *p )
-		: field_0( p ? ( ::InterlockedIncrement( &p->field_4 ), p ) : 0 ) {}
-	fn_006d29e0_pointer( const fn_006d29e0_pointer &other )
-		: field_0( fn_006d29e0_pointer( other.field_0 ).field_0 ) {}
-
-	fn_006d29e0_counted *field_0;
-};
-
-class fn_006d29e0_object
-{
-public:
-	fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer );
-
-	int field_0;
-	fn_006d29e0_pointer field_4;
-};
-
 // FUNCTION: STARFLEETOP 0x006d29e0
 fn_006d29e0_object::fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer )
 	: field_0( value ), field_4( pointer )
 {
 }
-
-// HYPOTHESIS: a growable array of 4-byte values; the third member is what it can hold.
-class fn_006d2a30_object
-{
-public:
-	void fn_006d2a30( int capacity );
-
-	int *field_0;
-	unsigned int field_4;
-	int field_8;
-};
 
 // FUNCTION: STARFLEETOP 0x006d2a30
 void fn_006d2a30_object::fn_006d2a30( int capacity )

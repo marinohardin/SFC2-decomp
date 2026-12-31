@@ -97,6 +97,7 @@ namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
 	public:
 		SocketThreadEx();
 		virtual ~SocketThreadEx();	// 0x006d1fa0
+		void fn_006d2110( fn_006d2360_object* object );	// a slot of the vftable
 		void fn_006d2350( fn_006d2360_object* object );
 		void fn_006d24d0();
 		void fn_006d27e0();	// a slot of the vftable
