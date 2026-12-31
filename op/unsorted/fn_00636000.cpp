@@ -31,11 +31,41 @@ typedef std::map<twQueueName, twIORequestQueue *> fn_006360a0_map;
 template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
 template<> fn_00684120_tree::iterator fn_00684120_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00637160
 
+// MATCH-ONLY: the library's tree insert, which the original expands in 0x006360a0 with every _Insert
+// (0x00637160) a call; 0x00636c40 below expands the first one.
+struct fn_006360a0_access : public fn_00684120_tree
+{
+	_Pairib	insertValue( const value_type& _V )
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		bool _Ans = true;
+		while ( _X != _Nil )
+		{
+			_Y = _X;
+			_Ans = key_compare( fn_006360a0_map::_Kfn()( _V ), _Key( _X ) );
+			_X = _Ans ? _Left( _X ) : _Right( _X );
+		}
+		if ( _Multi )
+			return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+		iterator _P = iterator( _Y );
+		if ( !_Ans )
+			;
+		else if ( _P == begin() )
+			return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+		else
+			--_P;
+		if ( key_compare( _Key( _P._Mynode() ), fn_006360a0_map::_Kfn()( _V ) ) )
+			return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+		return ( _Pairib( _P, false ) );
+	}
+};
+
 // The library's insert of the map of request queues, with the tree's expanded.
 // FUNCTION: STARFLEETOP 0x006360a0
 template<> fn_006360a0_map::_Pairib fn_006360a0_map::insert( const value_type& _X )
 {
-	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	_Imp::_Pairib _Ans = ( (fn_006360a0_access&)_Tr ).insertValue( _X );
 	return ( _Pairib( _Ans.first, _Ans.second ) );
 }
 
