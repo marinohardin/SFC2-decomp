@@ -6,6 +6,72 @@
 #include <ios>
 #include <fstream>
 
+int fn_00736b21( FILE* stream, __int64* position );
+int fn_00736c14( FILE* stream, char* buffer, int mode, unsigned int size );
+
+// The library's virtual members of the file buffers, written out here: its header defines them in
+// the class.
+// MATCH-ONLY: inline, so that the copies other units compile from the header do not clash.
+// FUNCTION: STARFLEETOP 0x0074e0b7
+template<> inline std::wfilebuf::int_type std::wfilebuf::underflow()
+{
+	if( gptr() != 0 && gptr() < egptr() )
+		return std::char_traits<unsigned short>::to_int_type( *gptr() );
+	else
+		return pbackfail( uflow() );
+}
+
+// FUNCTION: STARFLEETOP 0x0074e203
+template<> inline std::wfilebuf::pos_type std::wfilebuf::seekoff( off_type offset, std::ios_base::seekdir way, std::ios_base::openmode )
+{
+	__int64 position;
+	if( _File == 0 || fseek( _File, offset, way ) != 0 || fn_00736b21( _File, &position ) != 0 )
+	{
+		// MATCH-ONLY: copies the temporary into the result, as the original does.
+		const pos_type* bad = &pos_type( _BADOFF );
+		return *bad;
+	}
+	const pos_type& answer = pos_type( _State, position );
+	return answer;
+}
+
+// FUNCTION: STARFLEETOP 0x0074e321
+template<> inline std::wstreambuf* std::wfilebuf::setbuf( unsigned short* buffer, std::streamsize count )
+{
+	return _File == 0 || fn_00736c14( _File, (char*)buffer, _IOFBF, count * sizeof( unsigned short ) ) != 0 ? 0 : this;
+}
+
+// FUNCTION: STARFLEETOP 0x0074e34f
+template<> inline int std::filebuf::sync()
+{
+	return _File == 0 || 0 <= fflush( _File ) ? 0 : -1;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the four inline members above in this unit.
+struct fn_emit_0074e0b7_wide : std::wfilebuf
+{
+	void apply( unsigned short* buffer, std::streamsize count );
+};
+
+struct fn_emit_0074e34f_narrow : std::filebuf
+{
+	void apply();
+};
+
+#pragma inline_depth(0)
+void fn_emit_0074e0b7_wide::apply( unsigned short* buffer, std::streamsize count )
+{
+	_Myt::underflow();
+	_Myt::seekoff( 0, std::ios_base::beg );
+	_Myt::setbuf( buffer, count );
+}
+
+void fn_emit_0074e34f_narrow::apply()
+{
+	_Myt::sync();
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the wide counterpart of 0x004043de. The final flag registers a standard stream.
 // FUNCTION: STARFLEETOP 0x0074e3fa
 template<> void std::basic_ios<unsigned short, std::char_traits<unsigned short> >::init(std::wstreambuf* buffer, bool standard)
