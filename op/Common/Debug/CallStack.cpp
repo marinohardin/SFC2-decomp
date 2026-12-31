@@ -11,6 +11,9 @@
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
 #include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
+#define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: the stack's inserter expands flush
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: put (0x0041a403) is called, never emitted here
 #include "Common/Thread/Thread.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -56,10 +59,40 @@ DWORD __stdcall fn_00712370( HANDLE process, DWORD address );
 DWORD ConvertAddress( DWORD address, char* text );
 
 #include "unsorted/tCompactStackPred.h"
-// The struct is in unsorted/tCompactStackPred.h; empty lines keep the line numbers.
+// The struct is in unsorted/tCompactStackPred.h.
 
+// MATCH-ONLY: the library's string inserter (0x00404e8a) with sputc expanded, as in Common/Log/Log.cpp.
+inline std::ostream& fn_emit_007111f0( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->fn_sputc_unused( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
 
+// MATCH-ONLY: opens the protected fields to the inserter below; the SDK's header names no friend.
+class fn_007111f0_stack : public tCallStack
+{
+public:
+	using tCallStack::fCallStackSize;
+	using tCallStack::fCallStack;
+};
 
+// FUNCTION: STARFLEETOP 0x007111f0
+std::ostream& operator<<( std::ostream& stream, tCallStack& callStack )
+{
+	callStack.CompactStack();
+
+	fn_007111f0_stack& stack = static_cast<fn_007111f0_stack&>( callStack );
+	for( int32u i = 0; i < stack.fCallStackSize; i++ )
+	{
+		fn_emit_007111f0( stream, stack.fCallStack[i] ) << std::endl;
+	}
+
+	return stream;
+}
 
 // FUNCTION: STARFLEETOP 0x00711450
 tCallStack::tCallStack( bool recordCurStack )

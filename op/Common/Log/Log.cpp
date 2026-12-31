@@ -2,7 +2,7 @@
 // Functions: 0x0070ff30 to 0x00710cc0, 12 in op/UNITS.tsv
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
-#define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( const char*, n ) of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	//MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: LogToFile expands flush
 #define FN_0041A2F0_OSTREAM_INLINE_DESTRUCTOR	// MATCH-ONLY: LogToFile expands the file stream's destructor
 #include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: sputc (0x00404ece) and the destructor (0x00402e5d) are called, never emitted here
@@ -393,6 +393,28 @@ void tLog::LogToDebugOut( tEventType eventType,
 	// MATCH-ONLY: the cast selects the inserter above; without it VC6 takes the template of its own <string>.
 	static_cast<std::ostream&>( stream ) << GetEventTypeString( eventType ) << ": " << description << std::endl;
 	::OutputDebugString( stream.str().c_str() );
+}
+
+// FUNCTION: STARFLEETOP 0x00710cc0
+std::string tLog::GetEventTypeString( tEventType eventType )
+{
+	switch( eventType )
+	{
+	case kErrorEvent:
+		return "Error!";
+	case kWarningEvent:
+		return "Warning";
+	case kInformationEvent:
+		return "Info";
+	case kDebugEvent:
+		return "Debug";
+	case kAuditSuccess:
+		return "Audit Success";
+	case kAuditFailure:
+		return "Audit Failed";
+	default:
+		return "";
+	}
 }
 
 }
