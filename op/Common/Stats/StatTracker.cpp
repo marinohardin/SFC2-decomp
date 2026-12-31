@@ -3,7 +3,10 @@
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: see unsorted/tStatTracker.h.
+#define SFCOP_STATCOUNTER_EXPANDED
 #include "unsorted/tStatTracker.h"
+#include "unsorted/tStats.h"
 
 // FUNCTION: STARFLEETOP 0x0070f440
 tStatTracker::tStatTracker()
@@ -16,4 +19,14 @@ tStatTracker::tStatTracker()
 tStatTracker::~tStatTracker()
 {
 	delete field_08;
+}
+
+// FUNCTION: STARFLEETOP 0x0070f4a0
+tStatCounter<long> tStatTracker::GetCounter32( const std::string& name )
+{
+	if( field_04 )
+		return field_08->GetCounter32( name );
+
+	tStatCounter<long> counter( true );
+	return counter;
 }

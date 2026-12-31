@@ -9,6 +9,7 @@
 // to 0x0070e6e0, in unsorted/tExtractor.cpp) come first.
 #include <iostream>
 #include "unsorted/tExtractor.h"
+#include <windows.h>
 
 // FUNCTION: STARFLEETOP 0x0070e6f0
 std::string tExtractor::GetRawPathFromPathAndFilename( const std::string& pathAndFilename ) const
@@ -38,4 +39,26 @@ std::string tExtractor::GetFilenameFromFullPath( const std::string& fullPath ) c
 			return fullPath;
 	}
 	return path.substr( slash + 1, path.size() );
+}
+
+// FUNCTION: STARFLEETOP 0x0070eb40
+std::string tExtractor::GetFullyQualifiedExecutablePath() const
+{
+	std::string path( GetCommandLineA() );
+
+	int end;
+	if ( path[0] == '"' )
+	{
+		path.erase( 0, 1 );
+		end = path.find_first_of( "\"" );
+		if ( end )
+			path.erase( end );
+	}
+	else
+	{
+		end = path.find_first_of( " " );
+		if ( end )
+			path.erase( end );
+	}
+	return path;
 }
