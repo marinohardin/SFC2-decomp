@@ -144,6 +144,21 @@ template<> std::ctype<wchar_t>::~ctype()
 		delete (void*)_Ctype._Table;
 }
 
+// FUNCTION: STARFLEETOP 0x007505f7
+// FUNCTION: STARFLEETOP 0x00750613
+template<> std::numpunct<wchar_t>::~numpunct()
+{
+	delete[] _Gr;
+	delete[] _Nf;
+	delete[] _Nt;
+}
+
+// MATCH-ONLY: Constructing the facet makes VC6 emit its vftable and deleting destructor.
+void fn_emit_00750613( void* storage, const std::_Locinfo& info )
+{
+	new ( storage ) std::numpunct<wchar_t>( info );
+}
+
 // FUNCTION: STARFLEETOP 0x0075065b
 template<> std::messages<wchar_t>::~messages()
 {

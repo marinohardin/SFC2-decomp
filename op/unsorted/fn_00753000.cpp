@@ -7,6 +7,7 @@
 // messages vtable reaches string assignment through do_get.
 #define XSTRING_OUT_OF_LINE_ERASE
 #include <locale>
+#include <new>
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b90_Obj.h"
 #include "unsorted/fn_00402b22_Inner.h"
@@ -218,6 +219,35 @@ template<> bool std::istreambuf_iterator<unsigned short, std::char_traits<unsign
 	if (!other._Got)
 		const_cast<_Myt&>(other)._Peek();
 	return (!_Sbuf && !other._Sbuf) || (_Sbuf && other._Sbuf);
+}
+
+// MATCH-ONLY: defined in fn_007514e3_init.h, fn_00750000.cpp and fn_0074F000.cpp; declared so
+// that the constructors below call them or emit no copy of them.
+template<> inline void std::numpunct<unsigned short>::_Init(const std::_Locinfo&);
+template<> std::numpunct<unsigned short>::~numpunct();
+template<> std::basic_string<unsigned short> std::collate<unsigned short>::do_transform(const unsigned short*, const unsigned short*) const;
+
+// HYPOTHESIS: the virtual table and the initialiser identify the wide numpunct facet.
+// FUNCTION: STARFLEETOP 0x00753729
+template<> std::numpunct<unsigned short>::numpunct(size_t refs)
+	: std::locale::facet(refs)
+{
+	_Init(std::_Locinfo());
+}
+
+// HYPOTHESIS: the virtual table and the collation data identify the wide collate facet.
+// FUNCTION: STARFLEETOP 0x00753782
+template<> std::collate<unsigned short>::collate(size_t refs)
+	: std::locale::facet(refs)
+{
+	_Init(std::_Locinfo());
+}
+
+// MATCH-ONLY: VC6 emits the two constructors above only where they are used.
+void fn_emit_00753729(void* numpunct, void* collate, size_t refs)
+{
+	new (numpunct) std::numpunct<unsigned short>(refs);
+	new (collate) std::collate<unsigned short>(refs);
 }
 
 // HYPOTHESIS: the allocation and table identify the wide messages facet.

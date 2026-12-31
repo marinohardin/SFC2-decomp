@@ -14,6 +14,7 @@ template<class _E> class collate;
 template<> const collate<char>& use_facet(const locale&, const collate<char>*, bool);
 }
 #include <locale>
+template<> int std::collate<char>::do_compare(const char*, const char*, const char*, const char*) const; template<> long std::collate<char>::do_hash(const char*, const char*) const;	// 0x00754458, 0x00754565
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/fn_00402b90_Obj.h"

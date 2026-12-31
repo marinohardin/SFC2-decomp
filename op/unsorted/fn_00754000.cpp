@@ -56,6 +56,24 @@ void fn_00754092()
 // Defined below; declared before its first use.
 template<> inline void std::string::resize(size_type);
 
+// HYPOTHESIS: the original is the library's collate<char>::do_compare. It does not rotate the loop and
+// reads both ends from the stack; this body rotates the loop and keeps one end in a register.
+// FUNCTION: STARFLEETOP 0x00754458
+template<> int std::collate<char>::do_compare(const char* first1, const char* last1,
+	const char* first2, const char* last2) const
+{
+	for (; first1 != last1 && first2 != last2; ++first1, ++first2)
+	{
+		if (*first2 > *first1)
+			return -1;
+		else if (*first2 < *first1)
+			return 1;
+	}
+	if (first1 == last1 && first2 != last2)
+		return -1;
+	return first1 != last1;
+}
+
 // FUNCTION: STARFLEETOP 0x00754496
 template<> inline std::string std::collate<char>::do_transform(const char* first, const char* last) const
 {
@@ -84,6 +102,36 @@ std::string fn_emit_00754496::emit(const char* first, const char* last) const
 	typedef std::collate<char> tFacet;
 	return this->tFacet::do_transform(first, last);
 }
+
+// FUNCTION: STARFLEETOP 0x00754565
+template<> long std::collate<char>::do_hash(const char* first, const char* last) const
+{
+	unsigned long value = 0;
+	for (; first != last; ++first)
+		value = (value << 8 | value >> 24) + *first;
+	return (long)value;
+}
+
+// MATCH-ONLY: VC6 emits do_compare and do_hash only where they are used.
+struct fn_emit_00754458 : std::collate<char>
+{
+	int compare_emit(const char* first, const char* last) const;
+	long hash_emit(const char* first, const char* last) const;
+};
+
+#pragma inline_depth(0)
+int fn_emit_00754458::compare_emit(const char* first, const char* last) const
+{
+	typedef std::collate<char> tFacet;
+	return this->tFacet::do_compare(first, last, first, last);
+}
+
+long fn_emit_00754458::hash_emit(const char* first, const char* last) const
+{
+	typedef std::collate<char> tFacet;
+	return this->tFacet::do_hash(first, last);
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00754586
 template<> inline std::string std::messages<char>::do_get(catalog, int,
