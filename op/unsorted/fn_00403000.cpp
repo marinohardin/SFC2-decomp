@@ -35,6 +35,17 @@ std::filebuf::~filebuf()
     delete _Str;
 }
 
+// The library's `vbase destructors' of std::ostream and std::istream, compiler-emitted here.
+// FUNCTION: STARFLEETOP 0x00403ac6 ??_D?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ
+
+// FUNCTION: STARFLEETOP 0x00403adb ??_D?$basic_istream@DU?$char_traits@D@std@@@std@@QAEXXZ
+
+// MATCH-ONLY: exists only to make this unit emit the ostream one; not a function of the original.
+void fn_emit_00403ac6( std::streambuf *buffer )
+{
+    std::ostream out( buffer );
+}
+
 #include <string>
 
 // FUNCTION: STARFLEETOP 0x00403af0
