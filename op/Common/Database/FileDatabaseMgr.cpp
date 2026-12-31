@@ -28,8 +28,19 @@ nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::t
 }
 #include "unsorted/fn_00576edb_vector.h"
 
+#include <fstream>
 #include <string>
 #include <vector>
+
+// MATCH-ONLY: the stream members that GetVersionInfo calls, declared only: the game's copies are the
+// ones built for size (0x00403e72, 0x004041d0, 0x00404230, 0x004034a5).
+template<> std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf(FILE* _F);
+template<> std::filebuf::~filebuf();
+template<> std::filebuf* std::filebuf::open(const char* _S, std::ios_base::openmode _M);
+template<> std::basic_istream<char, std::char_traits<char> >::basic_istream(std::streambuf* _S, bool _Isstd);
+
+// The library's operator>>(istream&, string&), by the name it is claimed under.
+std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);
 
 namespace nDatabase
 {
@@ -136,6 +147,30 @@ void tFileDatabaseMgr::AddDBInfo(const std::string& name)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x00708ca0
+std::string tFileDatabaseMgr::GetVersionInfo(const std::string& path)
+{
+    std::string filename;
+    if (path.empty())
+    {
+        filename = fField14 + "\\" + kDatabaseVersionFileName;
+    }
+    else
+    {
+        filename = path + "\\" + kDatabaseVersionFileName;
+    }
+
+    std::ifstream file(filename.c_str(), std::ios::in | std::ios::binary);
+    if (file.fail())
+    {
+        return "";
+    }
+
+    std::string version;
+    fn_00404f00(file, version);
+    return version;
+}
+
 // FUNCTION: STARFLEETOP 0x00708fc0
 tFileDatabaseMgr::tDatabaseInfo tFileDatabaseMgr::GetCurDBInfo()
 {
@@ -190,7 +225,7 @@ tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 
     return fField50;
 }
-#line 194
+#line 229
 
 // FUNCTION: STARFLEETOP 0x00709580
 tDatabase* tFileDatabaseMgr::Load(int32 index)
