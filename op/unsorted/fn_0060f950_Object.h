@@ -205,6 +205,14 @@ public:
 	long fn_00612710( int a );
 	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
 	void fn_00618560();
+	// HYPOTHESIS: small members, placed on this class by the offsets they use; 0x00610f20 and
+	// 0x00610f30 leave their first argument unread.
+	long fn_00610810();
+	long fn_00610f20( int unused, fn_00432c88_Object** out );
+	long fn_00610f30( int unused, long* out );
+	int fn_006115d0();
+	bool fn_006115e0();
+	long fn_00611c20( int value );
 
 	bool				field_04;
 	fn_00432c88_Object	field_08;

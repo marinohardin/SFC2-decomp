@@ -489,6 +489,13 @@ void tMetaClientChatCtlrC::fn_005f9b09()
 	}
 }
 
+// Prints one string of the command list.
+// FUNCTION: STARFLEETOP 0x005f9bdc
+void tMetaClientChatCtlrC::fn_005f9bdc( const std::string& text )
+{
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( text, 0x202020 );
+}
+
 // Prints one channel's name, marked when it is the current one; the client's own is left out.
 // MATCH-ONLY: the casts name the channel's folded getters by the classes they are claimed on.
 // FUNCTION: STARFLEETOP 0x005f9bed

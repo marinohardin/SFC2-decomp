@@ -154,6 +154,13 @@ char* fn_004307c5();
 
 
 
+// FUNCTION: STARFLEETOP 0x00610810
+long fn_0060f950_Object::fn_00610810()
+{
+	( (fn_00616000_DirectPlayHolder *)this )->fn_00614990();
+	return 0;
+}
+
 // MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790), which the
 // casts name.
 // FUNCTION: STARFLEETOP 0x00610860
@@ -192,6 +199,20 @@ long fn_0060f950_Object::fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_
 		( (fn_00610860_Object *)field_bc )->v3( 0x1450 );
 	fn_00618560();
 	return fn_00617960( hr );
+}
+
+// FUNCTION: STARFLEETOP 0x00610f20
+long fn_0060f950_Object::fn_00610f20( int unused, fn_00432c88_Object** out )
+{
+	*out = &field_08;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00610f30
+long fn_0060f950_Object::fn_00610f30( int unused, long* out )
+{
+	*out = g_00c3b62c->fn_00614380();
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00610f50

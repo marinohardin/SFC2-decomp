@@ -35,6 +35,7 @@
 #include "unsorted/fn_004c2264_owner.h"
 #include "unsorted/fn_004c2275_owner.h"
 #include "unsorted/fn_0052e000_tree.h"
+#define TPANELMGR_SWITCH_CALLBACK 1	// the class with fn_006093a0
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include "unsorted/tShadowBase.h"	// tValueIntStat
@@ -161,6 +162,13 @@ void tPanelMgr::dc_SelectSavedGame(int listBox)
 			break;
 		}
 	}
+}
+
+// The callback vfunction2 registers with the switch; it only notes that it was called.
+// FUNCTION: STARFLEETOP 0x006093a0
+void tPanelMgr::fn_006093a0( long result )
+{
+	m_0x170 = true;
 }
 
 // Loads the panel of saved games and keeps its three list boxes by their ids.

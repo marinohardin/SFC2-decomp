@@ -222,6 +222,18 @@ fn_00611580_owner::fn_00611580_owner( const fn_00611580_owner& other )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x006115d0
+int fn_0060f950_Object::fn_006115d0()
+{
+	return field_d8.m20;
+}
+
+// FUNCTION: STARFLEETOP 0x006115e0
+bool fn_0060f950_Object::fn_006115e0()
+{
+	return field_d8.m24;
+}
+
 // HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used, as in
 // 0x006104d0.
 inline bool fn_00611670_equal( const fn_0060f640_str& a, const char* b )
@@ -385,6 +397,13 @@ long fn_0060f950_Object::fn_00611af0( int to, int from, const void* data, unsign
 		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616330( field_d8.m00, player, flags, data, size, 0, 1000, 0, 0 );
 	}
 	return fn_00617960( hr );
+}
+
+// FUNCTION: STARFLEETOP 0x00611c20
+long fn_0060f950_Object::fn_00611c20( int value )
+{
+	field_bc = value;
+	return 0;
 }
 
 // HYPOTHESIS: the two results are DirectPlay's "connecting" and "no connection".
