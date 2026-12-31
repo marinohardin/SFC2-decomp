@@ -34,6 +34,18 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~
 	_Ptr = 0, _Len = 0, _Res = 0;
 }
 
+// MATCH-ONLY: the same for the wide string, whose destructor 0x006e8670 expands three times.
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::~basic_string()
+{
+	if( _Ptr == 0 )
+		;
+	else if( _Refcnt( _Ptr ) != 0 )
+		--_Refcnt( _Ptr );
+	else
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
 #include "unsorted/fn_006e4ef0_tree.h"
 #include "unsorted/fn_006e87b0_object.h"
 #define fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: see the header
@@ -43,6 +55,8 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_006dbaf0_Value.h"
 #include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006e87b0_block.h"
+#include "unsorted/WONAPI__RefCount.h"
 
 // The library's erase of one node, for the tree of 0x006e4ef0.
 // FUNCTION: STARFLEETOP 0x006e8090
@@ -219,26 +233,47 @@ void fn_006e8520_owner::fn_006e8520()
 	}
 }
 
-// HYPOTHESIS: the handle of a block of bytes, which may be empty; only the data pointer and the size
-// of the block are known.
-class fn_006e87b0_block
+// MATCH-ONLY: the list iterator's step the original shares (0x006e3ce0), by list<tThread*>'s name;
+// declared as a specialization, so that VC6 calls it, and the range erase of an entry's list, which
+// its destructor expands, steps with it.
+class tThread;
+typedef std::list< tThread* > fn_006e3ce0_list;
+template<> fn_006e3ce0_list::iterator fn_006e3ce0_list::iterator::operator++( int );
+
+template<> inline std::list<fn_005d913f_object>::iterator std::list<fn_005d913f_object>::erase( iterator _F, iterator _L )
 {
-public:
-	struct data
+	while( _F != _L )
+		erase( *(iterator *)&( *(fn_006e3ce0_list::iterator *)&_F )++ );
+	return _F;
+}
+
+// An entry of a directory reply, a directory or a service. Name from the exe's RTTI.
+// HYPOTHESIS: the members' names and meaning; fn_006e87b0_object is the same object.
+namespace WONAPI { struct DirEntity : public RefCount
 	{
-		char m_00[0x8];
-		void* m_08;
-		unsigned long m_0c;
+		DirEntity();	// 0x006e85a0
+		virtual ~DirEntity();
+
+		LONG mRefCount;
+		char m_08;	// 'D' for a directory, 'S' for a service
+		std::wstring m_0c;
+		std::wstring m_1c;
+		std::wstring m_2c;
+		unsigned long m_3c;
+		unsigned long m_40;
+		unsigned long m_44;
+		unsigned long m_48;
+		char m_4c;
+		tRef_006e15b0 m_50;
+		std::list<fn_005d913f_object> m_54;
 	};
+}
 
-	static const void* bytes( const data* block ) { return block ? block->m_08 : 0; }
-	static unsigned long size( const data* block ) { return block ? block->m_0c : 0; }
-
-	const void* bytes() const { return bytes( m_00 ); }
-	unsigned long size() const { return size( m_00 ); }
-
-	data* m_00;
-};
+// FUNCTION: STARFLEETOP 0x006e8650
+// FUNCTION: STARFLEETOP 0x006e8670
+WONAPI::DirEntity::~DirEntity()
+{
+}
 
 // HYPOTHESIS: the entry's address: empty, or made from the first six bytes of its block.
 // FUNCTION: STARFLEETOP 0x006e87b0
@@ -261,28 +296,6 @@ int fn_006e8800( unsigned long flags )
 int fn_006e8810( unsigned long flags )
 {
 	return (flags & 5) == 0;
-}
-
-// An entry of a directory reply, a directory or a service. Name from the exe's RTTI.
-// HYPOTHESIS: the members' names and meaning; fn_006e87b0_object is the same object.
-namespace WONAPI { struct DirEntity
-	{
-		DirEntity();	// 0x006e85a0
-		virtual ~DirEntity();	// 0x006e8670
-
-		LONG mRefCount;
-		char m_08;	// 'D' for a directory, 'S' for a service
-		std::wstring m_0c;
-		std::wstring m_1c;
-		std::wstring m_2c;
-		unsigned long m_3c;
-		unsigned long m_40;
-		unsigned long m_44;
-		unsigned long m_48;
-		char m_4c;
-		tRef_006e15b0 m_50;
-		std::list<fn_005d913f_object> m_54;
-	};
 }
 
 // The counted pointer to an entry.

@@ -4,13 +4,13 @@
 #ifndef tWONMemberCallback_h
 #define tWONMemberCallback_h 1
 
-namespace WONAPI { class RefCount
-	{
-	public:
-		RefCount() {}
-		virtual ~RefCount() {}
-	};
-}
+#include "unsorted/WONAPI__RefCount.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
 template< class tnObject, class tnArgument >

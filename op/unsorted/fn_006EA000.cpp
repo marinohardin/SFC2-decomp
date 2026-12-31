@@ -265,6 +265,14 @@ void fn_006eaa00_object::fn_006eac90()
 	m_1c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006eacd0
+// FUNCTION: STARFLEETOP 0x006eacb0
+WONAPI::BigInteger::~BigInteger()
+{
+	if( field_14 != (unsigned int*)field_4 )
+		delete[] field_14;
+}
+
 // FUNCTION: STARFLEETOP 0x006eacf0
 void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from )
 {

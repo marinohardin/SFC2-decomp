@@ -9,6 +9,14 @@
 #include <list>
 #include <string>
 #include "unsorted/fn_0046de63_Object.h"
+#include "unsorted/fn_006e87b0_block.h"
+#include "unsorted/WONAPI__GetDirOp.h"
+
+namespace WONAPI { template<class T> class SmartPtr; }
+class fn_006dbaf0_Value;
+
+// Takes a directory reply apart (unsorted/fn_006E8000.cpp).
+int fn_006e8820( const void* data, long size, std::list< WONAPI::SmartPtr< fn_006dbaf0_Value > >& entries );
 
 // HYPOTHESIS: the class is not known; this is its scalar deleting destructor, written as a member.
 class fn_006e9b10_object
@@ -158,6 +166,15 @@ void fn_006e9b10_object::fn_006e9290()
 {
 	fn_006e9290_string_scope scope( (fn_006e9290_value *)this );
 	( (fn_006e9290_value *)this )->m_10.~list();
+}
+
+// HYPOTHESIS: the reply is the block of bytes at +0xd8; its entries are appended to the list.
+// FUNCTION: STARFLEETOP 0x006e94f0
+int WONAPI::GetDirOp::fn_006e94f0()
+{
+	const fn_006e87b0_block& reply = *(const fn_006e87b0_block *)&field_80[0xd8 - 0x80];
+	return fn_006e8820( reply.bytes(), reply.size(),
+		*(std::list< WONAPI::SmartPtr< fn_006dbaf0_Value > > *)&field_104 );
 }
 
 // FUNCTION: STARFLEETOP 0x006e9530
