@@ -3,9 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"
 #include <algorithm>
 #include <new>
-#include <stdexcept>
 
 #include "unsorted/fn_0045e01d_object.h"
 #include "unsorted/tCampaignState.h"
@@ -82,6 +82,33 @@ void fn_0045e01d_object::fn_0045e01d( unsigned int count )
 void fn_0045e01d_object::fn_0045e12d()
 {
 	throw std::length_error( "deque<T> too long" );
+}
+
+// The library's exception classes (unsorted/logic_error.h), emitted here by the throw above.
+// FUNCTION: STARFLEETOP 0x0045e1eb
+void std::logic_error::_Doraise() const
+{
+	throw *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0045e245
+// FUNCTION: STARFLEETOP 0x0045e208
+inline std::logic_error::~logic_error()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0045e261 ??0logic_error@std@@QAE@ABV01@@Z
+
+// FUNCTION: STARFLEETOP 0x0045e318
+// FUNCTION: STARFLEETOP 0x0045e2be
+inline std::length_error::~length_error()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0045e2fb
+void std::length_error::_Doraise() const
+{
+	throw *this;
 }
 
 // The library's copy_backward and copy over the queue of names at tCampaignState+0x1114.
