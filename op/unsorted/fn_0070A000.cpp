@@ -21,14 +21,7 @@ extern "C" int atexit(void (*func)(void));
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
-// HYPOTHESIS: the element is declared only as far as the vector's destructor needs it, its virtual
-// destructor and its size; the member's name is not known.
-class tMapObject
-{
-public:
-	virtual ~tMapObject();
-	char field_04[0x28];
-};
+#include "unsorted/tMapObject.h"
 
 // MATCH-ONLY: the library's destructor of this vector, written out so that the claim has a line of
 // its own; inline, so that other units may emit their own copy.
