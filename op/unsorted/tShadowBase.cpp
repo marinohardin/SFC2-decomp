@@ -14,8 +14,8 @@
 extern tEntityMgr g_008e1060;
 
 tAngle ArcTangent( float x, float y );
-void __cdecl fn_007364c0( char *aDest, const char *aSource );
-void __cdecl fn_007364d0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 // HYPOTHESIS: a table of the original's names: "Shield1" to "Shield6" come first.
 extern const char *g_0084fe30[18];
 // HYPOTHESIS: tables of the original's: the 25 names "Weapon1"..., the name of each kind of
@@ -723,8 +723,8 @@ void tShadowPlayer::fn_004a851c()
 				if ( mfd4 >= 0 )
 				{
 					char name[0x50];
-					fn_007364c0( name, "PlayerSchem." );
-					fn_007364d0( name, g_0084fdcc[mfd4] );
+					strcpy( name, "PlayerSchem." );
+					strcat( name, g_0084fdcc[mfd4] );
 					fn_004a9d1b_Object *object = m30->fn_004bec6b( name );
 					if ( object )
 					{
@@ -760,14 +760,14 @@ void tShadowPlayer::fn_004a851c()
 				if ( mfd8 == 3 && m38 )
 				{
 					char name[0x64];
-					fn_007364c0( name, "PlayerSchem." );
+					strcpy( name, "PlayerSchem." );
 					for ( int i = 0; i < 6; i++ )
 					{
-						fn_007364c0( name + 12, g_0084fe30[i] );
+						strcpy( name + 12, g_0084fe30[i] );
 						fn_004a9d1b_Object *object = m38->fn_004bec6b( name );
 						if ( object )
 							object->vfunction49( 0 );
-						fn_007364c0( name + 12, g_0084fe30[i + 6] );
+						strcpy( name + 12, g_0084fe30[i + 6] );
 						object = m38->fn_004bec6b( name );
 						if ( object )
 							object->vfunction49( 0 );

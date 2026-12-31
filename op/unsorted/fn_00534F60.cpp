@@ -9,7 +9,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tSetupScript.h"
 
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 void fn_0060c3fa();
 void fn_0060c41e();
 // HYPOTHESIS: gives the name of the script with the index.
@@ -87,12 +87,12 @@ int tSetupScript::fn_00534fc1( const char *aName, bool aRefresh, int aKind )
 
 		if( !aName )
 		{
-			fn_007364c0( name, fn_0060e0cf( settings.m_0 ) );
+			strcpy( name, fn_0060e0cf( settings.m_0 ) );
 			msg.fField8 = name;
 		}
 		else
 		{
-			fn_007364c0( name, aName );
+			strcpy( name, aName );
 			const char *script = fn_0060e173( tString( name ), aKind );
 			if( !script && aKind == 4 )
 			{

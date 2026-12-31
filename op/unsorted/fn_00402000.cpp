@@ -320,7 +320,7 @@ std::string __stdcall fn_0040257f(std::string src, char* found)
     return result;
 }
 
-void __cdecl fn_007364c0(char* dst, const char* src);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 extern char g_0083a3e0[];
 char fn_0040503b(const std::string& self, char* key);
 
@@ -375,7 +375,7 @@ char fn_004026ec_Owner::fn_004026ec(fn_004026ec_Name* name, fn_004026ec_Dest* d,
     {
         if (name->fn_0040651e(e->data) == 0)
         {
-            fn_007364c0(d->m14, name->c_str());
+            strcpy(d->m14, name->c_str());
             fn_004027c8(e, d, a);
             return 1;
         }
@@ -418,9 +418,9 @@ void fn_004026ec_Owner::fn_004027c8(fn_004026ec_Entry* e, fn_004026ec_Dest* d, i
     *q = 6;
     p[0x5e0 / 4] = pe[0x38 / 4];
     p[0x5e4 / 4] = 999;
-    fn_007364c0((char*)&p[0x38 / 4], ((std::string*)&pe[0x58 / 4])->c_str());
-    fn_007364c0((char*)&p[0x238 / 4], ((std::string*)&pe[0x8 / 4])->c_str());
-    fn_007364c0((char*)&p[0x138 / 4], ((std::string*)&pe[0x48 / 4])->c_str());
+    strcpy((char*)&p[0x38 / 4], ((std::string*)&pe[0x58 / 4])->c_str());
+    strcpy((char*)&p[0x238 / 4], ((std::string*)&pe[0x8 / 4])->c_str());
+    strcpy((char*)&p[0x138 / 4], ((std::string*)&pe[0x48 / 4])->c_str());
     // HYPOTHESIS: the name string at +8 ends in a two-character suffix compared with g_0083a3e0.
     if (fn_0040503b(((std::string*)&pe[0x8 / 4])->substr(((std::string*)&pe[0x8 / 4])->size() - 2, std::string::npos), g_0083a3e0))
         p[0x10 / 4] = 0x17;

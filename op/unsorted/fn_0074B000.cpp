@@ -51,7 +51,7 @@ unsigned char* fn_0074bd92( const unsigned char* text, unsigned int ch );
 char** fn_0074bd2b( char** source );
 int fn_0074b5cf();
 int fn_0074bcd3( const char* name, unsigned int length );
-void fn_007364c0( char* dst, const char* src );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include <malloc.h>
 
@@ -649,7 +649,7 @@ int fn_0074bb4c( char* assignment, int update )
 		char* copy = (char*)malloc( strlen( assignment ) + 2 );
 		if ( copy )
 		{
-			fn_007364c0( copy, assignment );
+			strcpy( copy, assignment );
 			char* value = copy + ( equals - assignment );
 			*value++ = 0;
 			SetEnvironmentVariableA( copy, remove ? 0 : value );

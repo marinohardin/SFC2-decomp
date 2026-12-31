@@ -96,7 +96,7 @@ int fn_0046abc5();
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 
 void fn_004d350f( long arg1, long arg2 );
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 C_0060e11e *fn_0060e11e();
 const char *fn_0060e173( const tString &aName, int aKind );
 
@@ -541,7 +541,7 @@ void tState_CustomizeMultiplayer::fn_004629b7()
 			field_0x110->vfunction70( count );
 			tString text( *(const tString *)field_0x110->vfunction69() );
 			fn_00463381_elem name;
-			fn_007364c0( name.m_00, text.mCharStr( 0 ) );
+			strcpy( name.m_00, text.mCharStr( 0 ) );
 			((fn_00483398_owner *)&names)->fn_00483398( (int)&name );
 			fn_00463381( (fn_00463381_elem *)names.m_first, (fn_00463381_elem *)names.m_last, 0 );
 		}

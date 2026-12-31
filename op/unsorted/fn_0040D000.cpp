@@ -28,8 +28,8 @@ void fn_0040dae4(int* dst, tSFCStream& buf);
 tSFCStream& fn_0040d2d7(tSFCStream& stream, tMinMaxFloat& value);
 void fn_0040d3ab(tMinMaxFloat& value, tSFCStream& stream);
 void fn_0040d3ee(tMinMaxFloat& value, tSFCStream& stream);
-void fn_007364c0(char* dst, const char* src);
-void fn_007364d0(char* dst, const char* src);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 void fn_0040d924(int* p, tSFCStream& buf);
 void fn_0040d9bf(unsigned int* p, tSFCStream& buf);
 
@@ -125,8 +125,8 @@ void fn_0040d24d(const char* name, tMinMaxFloat* value, int param_1)
 	long val;
 
 	((tSFCStream*)param_1)->fn_0040d841();
-	fn_007364c0(format, name);
-	fn_007364d0(format, " = min=%ld max=%ld val=%ld");
+	strcpy(format, name);
+	strcat(format, " = min=%ld max=%ld val=%ld");
 	((tSFCStream*)param_1)->fn_0040e70f(text);
 	sscanf(text, format, &min, &max, &val);
 	((tMinMaxInt*)value)->vfunction4(min);
@@ -232,8 +232,8 @@ void fn_0040d4a1(const char* name, tMinMaxFloat* value, int param_1)
 	float val;
 
 	((tSFCStream*)param_1)->fn_0040d841();
-	fn_007364c0(format, name);
-	fn_007364d0(format, " = min=%f max=%f val=%f");
+	strcpy(format, name);
+	strcat(format, " = min=%f max=%f val=%f");
 	((tSFCStream*)param_1)->fn_0040e70f(text);
 	sscanf(text, format, &min, &max, &val);
 	value->vfunction5(min);

@@ -14,8 +14,8 @@ void fn_004d3306( long arg1 );
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3609( fn_004d3609_record* arg1, long arg2, long arg3 );
 void fn_004d37d3( long arg1, long arg2 );
-void fn_007364c0( char* aDest, const char* aSource );
-void fn_007364d0( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 // HYPOTHESIS: names indexed by the value tShadowShip's slot 3 returns; the last,
 // 43, is "UNKNOWN".
 extern char* g_0083d2a0[];
@@ -151,7 +151,7 @@ void tSchematicPanel::fn_004a6069( const char* text )
 {
 	fn_004d37d3((long) m_psz18, (long) text);
 	fn_004d37d3((long) m_psz58, (long) text);
-	fn_007364c0(m_1c, text);
+	strcpy(m_1c, text);
 }
 
 // FUNCTION: STARFLEETOP 0x004a6095
@@ -170,9 +170,9 @@ void tSchematicPanel::vfunction7()
 		if (index > 24 && index != 43)
 		{
 			clib::strcpy(m_60, "HORIZONTALS_");
-			fn_007364d0(m_60, g_0083d2a0[index]);
+			strcat(m_60, g_0083d2a0[index]);
 			clib::strcpy(m_9c, "HULL_");
-			fn_007364d0(m_9c, g_0083d2a0[index]);
+			strcat(m_9c, g_0083d2a0[index]);
 			clib::strcpy(m_d8, "WEAPONS_");
 			vfunction4();
 		}
@@ -187,19 +187,19 @@ void tSchematicPanel::vfunction7()
 				char name[52];
 				m_08 = m_118->vfunction5();
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_60, (long) name);
-				fn_007364c0(m_60, name);
+				strcpy(m_60, name);
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_9c, (long) name);
-				fn_007364c0(m_9c, name);
+				strcpy(m_9c, name);
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_d8, (long) name);
-				fn_007364c0(m_d8, name);
+				strcpy(m_d8, name);
 				vfunction4();
 			}
 			else if (index == 43)
 			{
 				clib::strcpy(m_60, "HORIZONTALS_");
-				fn_007364d0(m_60, g_0083d2a0[43]);
+				strcat(m_60, g_0083d2a0[43]);
 				clib::strcpy(m_9c, "HULL_");
-				fn_007364d0(m_9c, g_0083d2a0[43]);
+				strcat(m_9c, g_0083d2a0[43]);
 				clib::strcpy(m_d8, "WEAPONS_");
 				vfunction4();
 			}

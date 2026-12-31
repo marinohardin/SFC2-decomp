@@ -3,12 +3,12 @@
 #include "unsorted/tShadowValues.h"
 #include "unsorted/fn_004D3143.h"
 
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x004a03f0
 void tShadowGaugeStr::vfunction4( const char *param_1 )
 {
-	fn_007364c0( m0c, param_1 );
+	strcpy( m0c, param_1 );
 }
 
 // FUNCTION: STARFLEETOP 0x004a6a96

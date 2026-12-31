@@ -17,7 +17,7 @@
 #include "unsorted/tNetControl.h"
 
 int fn_0043244f();
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 const char *fn_0060e0cf( short aIndex );
 
 #include "unsorted/fn_0045a0f1_owner.h"
@@ -72,7 +72,7 @@ void fn_004587a5_Object::fn_0045a112( int aPlayer )
 					msg.field_0x41 = ship->fBelongsToHumanFleet;
 					msg.field_0x44 = ship->fTeam;
 					msg.field_0x4c = ship->vfunction44();
-					fn_007364c0( msg.field_0x74, ship->vfunction42() );
+					strcpy( msg.field_0x74, ship->vfunction42() );
 					msg.field_0x274 = values1[index];
 					msg.field_0x48 = values2[index];
 					msg.field_0x27c = ( (fn_00419be0_owner *)ship )->fn_00419be0();

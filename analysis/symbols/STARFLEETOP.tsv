@@ -21165,8 +21165,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007363f0	function	fn_007363f0		__chkstk	claim		none
 0x0073641f	function	fn_0073641f		?fn_0073641f@@YAJPBD@Z	claim		none
 0x007364aa	function	fn_007364aa		_atoi	claim		none
-0x007364c0	function	fn_007364c0		?fn_007364c0@@YAXPADPBD@Z	add		none
-0x007364d0	function	fn_007364d0		?fn_007364d0@@YAXPADPBD@Z	add		none
+0x007364c0	function	fn_007364c0		_strcpy	claim		none
+0x007364d0	function	fn_007364d0		_strcat	claim		none
 0x007365b0	function	fn_007365b0		_memcpy	add		none
 0x007368e5	function	fn_007368e5		_fwrite	claim		none
 0x00736914	function	fn_00736914		?fn_00736914@@YAIPBXIIPAU_iobuf@@@Z	claim		none

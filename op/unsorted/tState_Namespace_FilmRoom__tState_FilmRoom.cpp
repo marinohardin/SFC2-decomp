@@ -57,7 +57,7 @@ void fn_0060d7c6();
 // HYPOTHESIS: the argument is the address of a tString, as 0x0060de73 passes it.
 void fn_0060de93( char *aRecord );
 void *fn_0060df6e();
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // HYPOTHESIS: a C runtime function that deletes the file with the name.
 int fn_00738748( const char *name );
 
@@ -394,7 +394,7 @@ void tState_FilmRoom::fn_00464103()
 			m_0c->vfunction70( i );
 			tString name = fn_0046409d();
 			fn_00464ae0_record file;
-			fn_007364c0( file.m00.m00, name.mCharStr() );
+			strcpy( file.m00.m00, name.mCharStr() );
 			((fn_004645c6_owner *)&files)->fn_004645c6( (int)&file );
 			std::sort( (fn_00464ae0_record *)files.m_first, (fn_00464ae0_record *)files.m_last );
 		}

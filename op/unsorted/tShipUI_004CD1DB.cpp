@@ -21,8 +21,8 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 void fn_004d3306( long arg1 );
 void fn_004d3609( fn_004d3609_record *arg1, long arg2, long arg3 );
-void fn_007364c0( char *aDest, const char *aSource );
-void fn_007364d0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 int fn_0046abb9();
 int fn_0046abc5();
 extern fn_0040a621_List g_008949a0;
@@ -119,7 +119,7 @@ void tShipUI::fn_004cd323()
 		g_008949a0.dc_FindShipSpecs( m_0c[m_100c].m_pad, &specs );
 		fn_004d3609( (fn_004d3609_record *)&specs, (long)"HULL_", (long)name );
 		if( m_1100 )
-			fn_007364d0( name, "_VL" );
+			strcat( name, "_VL" );
 		tObjBase *hull = (tObjBase *)fn_004d3232( (long)name, m_1024, 0, m_1014, 0 );
 		if( hull )
 		{
@@ -131,7 +131,7 @@ void tShipUI::fn_004cd323()
 		if( m_1018 == 0 && hull )
 		{
 			m_1018 = new char[strlen( name ) + 1];
-			fn_007364c0( (char *)m_1018, name );
+			strcpy( (char *)m_1018, name );
 		}
 	}
 }
@@ -163,7 +163,7 @@ void tShipUI::fn_004cd48a( int a )
 			found = g_008949a0.dc_FindShipSpecs( (const char *)a, &specs );
 		fn_004d3609( (fn_004d3609_record *)&specs, (long)"WEAPONS_", (long)name );
 		if( m_1100 )
-			fn_007364d0( name, "_VL" );
+			strcat( name, "_VL" );
 		tVisObject *weapons = (tVisObject *)fn_004d3232( (long)name, m_1024, 0, m_1014, 0 );
 		if( weapons )
 		{
@@ -179,7 +179,7 @@ void tShipUI::fn_004cd48a( int a )
 		if( m_101c == 0 && weapons )
 		{
 			m_101c = new char[strlen( name ) + 1];
-			fn_007364c0( (char *)m_101c, name );
+			strcpy( (char *)m_101c, name );
 		}
 		int i;
 		for( i = 0; i < 0x36; i++ )

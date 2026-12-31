@@ -161,7 +161,7 @@ void tBitmapFontEx::vfunction4( void *buffer, int size )
 
 // HYPOTHESIS: the C library's _splitpath, from its arguments; the symbol table has no name for it.
 extern "C" void fn_00738a6f( const char *path, char *drive, char *dir, char *name, char *extension );
-void fn_007364c0( char *to, const char *from );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x00537d88
 bool tBitmapFontEx::vfunction7( const char *name )
@@ -176,7 +176,7 @@ bool tBitmapFontEx::vfunction7( const char *name )
     char base[0x100];
     fn_00738a6f(name, 0, 0, base, 0);
     field_04 = new char[strlen(base) + 1];
-    fn_007364c0((char *)field_04, base);
+    strcpy((char *)field_04, base);
     if (field_08 != 0) {
         delete[] field_08;
         field_08 = 0;

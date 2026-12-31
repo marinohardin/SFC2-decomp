@@ -124,7 +124,7 @@ extern int g_00c81d48;
 extern long g_00c81d4c;
 int fn_0073ebbb( unsigned long locale, unsigned long flags, const char* src, int count,
 	char* dst, int capacity, int page, int strict );
-void fn_007364c0( char* dst, const char* src );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 extern long g_0088f5e4;
 extern long g_0088f5ec;
@@ -143,7 +143,7 @@ const char* type_info::name() const
 		for ( size_t last = strlen( text ) - 1; text[last] == ' '; --last )
 			text[last] = 0;
 		fn_0073b130( 27 );
-		fn_007364c0( (char*)( ((type_info*)this)->_m_data = malloc( strlen( text ) + 1 ) ), text );
+		strcpy( (char*)( ((type_info*)this)->_m_data = malloc( strlen( text ) + 1 ) ), text );
 		::operator delete( text );
 		fn_0073b191( 27 );
 	}
@@ -634,7 +634,7 @@ char* fn_0073a510( char* text )
 	int size = fn_0073ebbb( g_00c7ffdc, LCMAP_LOWERCASE, text, -1, 0, 0, 0, 1 );
 	if ( size && ( buffer = (char*)malloc( size ) ) != 0 &&
 		fn_0073ebbb( g_00c7ffdc, LCMAP_LOWERCASE, text, -1, buffer, size, 0, 1 ) )
-		fn_007364c0( text, buffer );
+		strcpy( text, buffer );
 
 	if ( locked )
 		fn_0073b191( 19 );

@@ -21,7 +21,7 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 long fn_004d33a8( long arg1, long arg2 );
 void fn_004d3609( fn_004d3609_record* arg1, long arg2, long arg3 );
-void __cdecl fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the states of the communications panel's four buttons; four variables, since the
@@ -130,8 +130,8 @@ tVisGroup *tArea3Panel::fn_0048a77a(tObject_0042496f *pShip, int param_2, char *
 	}
 	else
 	{
-		fn_007364c0(pszName, "NoTgtHull");
-		fn_007364c0(pszForm, "NoTgtSys");
+		strcpy(pszName, "NoTgtHull");
+		strcpy(pszForm, "NoTgtSys");
 	}
 	return (tVisGroup *)group;
 }

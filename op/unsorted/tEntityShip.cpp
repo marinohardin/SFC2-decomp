@@ -496,7 +496,7 @@ extern tControlMgr g_008e07cc;
 extern char g_0083cbb8[];
 void * __stdcall fn_0040fda6(void *a, char *name);
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
-void fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x004156f9
 void tEntityShip::fn_004156f9(const char *aName)
@@ -513,11 +513,11 @@ void tEntityShip::fn_004156f9(const char *aName)
 	{
 		fn_00413a8d(fn_0042f39a(aName));
 		char *name = new char[strlen(aName) + strlen("_BRK.mod") + 1];
-		fn_007364c0(name, aName);
+		strcpy(name, aName);
 		char *extension = strrchr(name, '.');
 		if (extension)
 		{
-			fn_007364c0(extension, "_BRK.mod");
+			strcpy(extension, "_BRK.mod");
 			// HYPOTHESIS: 0x0053f2d6 is a folded setter of the dword at 0x8c.
 			((fn_0053f25c_owner *)this)->fn_0053f2d6((long)fn_0042f39a(name));
 		}

@@ -101,8 +101,8 @@ void __fastcall fn_005227c1(char* self)
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
 
-void fn_007364c0(char *aDest, const char *aSource);	// strcpy
-void fn_007364d0(char *aDest, const char *aSource);	// strcat
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );	// strcpy
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );	// strcat
 
 // HYPOTHESIS: the races' names, indexed by the entity's race.
 extern char* g_0083e2ec[];
@@ -116,12 +116,12 @@ char fn_0090bed4_Object::fn_0052280a(tEntity *pEntity)
 		int race = *(int *)((char *)pShip + 0x1cc);
 		char path1[260];
 		char path2[260];
-		fn_007364c0(path1, m_16b8);
-		fn_007364d0(path1, "\\");
-		fn_007364d0(path1, g_0083e2ec[race]);
-		fn_007364c0(path2, m_16bc);
-		fn_007364d0(path2, "\\");
-		fn_007364d0(path2, g_0083e2ec[race]);
+		strcpy(path1, m_16b8);
+		strcat(path1, "\\");
+		strcat(path1, g_0083e2ec[race]);
+		strcpy(path2, m_16bc);
+		strcat(path2, "\\");
+		strcat(path2, g_0083e2ec[race]);
 		float scale = *(float *)((char *)this + 0x1b8c);
 		int team = pShip->field_60;
 		int player = gObject_0092deb4->vfunction33();

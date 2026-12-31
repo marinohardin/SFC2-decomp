@@ -57,7 +57,7 @@ extern char g_00969090[];
 extern char g_00918738[];
 extern double g_00850b68;
 extern double g_0090bef0;
-void __cdecl fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // FUNCTION: STARFLEETOP 0x0050b227
 bool tScrollText_Base::vfunction13( float delay, const char* text, int count )
@@ -66,13 +66,13 @@ bool tScrollText_Base::vfunction13( float delay, const char* text, int count )
 	if ( count >= 0 )
 		sprintf( g_00969090, "%s-%d", text, count );
 	else
-		fn_007364c0( g_00969090, text );
+		strcpy( g_00969090, text );
 
 	double now = g_0090bef0;
 	if ( stricmp( g_00918738, g_00969090 ) != 0 || delay + g_00850b68 <= now )
 	{
 		g_00850b68 = now;
-		fn_007364c0( g_00918738, g_00969090 );
+		strcpy( g_00918738, g_00969090 );
 	}
 	else
 		result = false;

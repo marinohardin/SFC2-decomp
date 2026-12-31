@@ -59,7 +59,7 @@ extern unsigned int g_00c7ffec;
 extern char* g_0088f670[2];
 extern char* g_00c800b4;
 char* fn_00749da2( const char* name );
-void fn_007364c0( char* dst, const char* src );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 long fn_0073641f( const char* text );
 
 #include <malloc.h>
@@ -1556,7 +1556,7 @@ void fn_00740d92()
 		fn_0073b191( 12 );
 		return;
 	}
-	fn_007364c0( g_00c800b4, zone );
+	strcpy( g_00c800b4, zone );
 	fn_0073b191( 12 );
 
 	strncpy( g_0088f670[0], zone, 3 );

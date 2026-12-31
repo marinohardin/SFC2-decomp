@@ -236,7 +236,7 @@ int fn_0046abb9();
 void fn_004d32ef( long arg1, long arg2, long arg3 );
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_0050c715();
-void fn_007364c0( char *dest, const char *src );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 char fn_0040503b( const std::string& param_1, char* param_2 );
 void fn_004ab4f3( float *rgb );
 void fn_004ab5c6( float *rgb );
@@ -418,7 +418,7 @@ bool tState_Tactical::vfunction2()
 	{
 		char digits[32];
 		_itoa( fn_0046abb9(), digits, 10 );
-		fn_007364c0( number + 1, digits );
+		strcpy( number + 1, digits );
 		if ( g_00c38458 )
 			fn_004d31b2( (long) g_00850b70, 0 );
 		else

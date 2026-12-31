@@ -10,7 +10,7 @@
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/fn_004079c2_Obj.h"
 
-void fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 void fn_0040e689(tSFCStream& buf);
 void fn_0040e691(tSFCStream& buf);
@@ -31,12 +31,12 @@ tShipSpecs *tShipSpecs::fn_00408bc8( fn_004082c3_Source *source )
 
 	m_0c = OTHER.m_0c;
 	m_10 = OTHER.m_10;
-	fn_007364c0(m_14, OTHER.m_14);
+	strcpy(m_14, OTHER.m_14);
 	m_34 = OTHER.m_34;
-	fn_007364c0(m_38, OTHER.m_38);
-	fn_007364c0(m_138, OTHER.m_138);
-	fn_007364c0(m_238, OTHER.m_238);
-	fn_007364c0(m_338, OTHER.m_338);
+	strcpy(m_38, OTHER.m_38);
+	strcpy(m_138, OTHER.m_138);
+	strcpy(m_238, OTHER.m_238);
+	strcpy(m_338, OTHER.m_338);
 	m_378 = OTHER.m_378;
 	m_388 = OTHER.m_388;
 	m_38c = OTHER.m_38c;
@@ -117,7 +117,7 @@ tShipSpecs *tShipSpecs::fn_00408bc8( fn_004082c3_Source *source )
 	m_624 = OTHER.m_624;
 	m_628 = OTHER.m_628;
 	m_62c = OTHER.m_62c;
-	fn_007364c0(m_630, OTHER.m_630);
+	strcpy(m_630, OTHER.m_630);
 	m_650 = OTHER.m_650;
 	return this;
 }
@@ -191,7 +191,7 @@ void tShipSpecs::fn_00408ff5(tSFCStream *aStream, int a2)
 		sprintf(label, "fFighterBay %ld:", i);
 		fn_0040e9df(&m_5a4[i], *aStream, a2, label);
 		sprintf(label, "fFighterType %ld:", i);
-		fn_007364c0(type, m_66c[i].c_str());
+		strcpy(type, m_66c[i].c_str());
 		fn_0040ecc4((int)type, *aStream, a2, label);
 		m_66c[i].assign(type, strlen(type));
 	}

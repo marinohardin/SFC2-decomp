@@ -442,7 +442,7 @@ struct tChunk_0042dd9b
 };
 
 void fn_0042dd9b(tStream_BasicFile *stream, tChunk_0042dd9b *chunk);
-void fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // HYPOTHESIS: every compared byte agrees; the analysis lists the return path (0x004301aa) as a function of its own, so its 19 bytes are not compared.
 // FUNCTION: STARFLEETOP 0x0042fef9
 bool t3DVisual_Model::fn_0042fef9(const char *name)
@@ -521,7 +521,7 @@ bool t3DVisual_Model::fn_0042fef9(const char *name)
 
 		file->mClose();
 		file = file->mDispose();
-		fn_007364c0(m14, name);
+		strcpy(m14, name);
 		fn_00430367();
 		return true;
 	}

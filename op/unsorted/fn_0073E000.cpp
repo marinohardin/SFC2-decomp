@@ -1046,7 +1046,7 @@ char* fn_0073e95c(const char* spec, char* out, unsigned short* ids, unsigned int
 
 #include <stdarg.h>
 
-void fn_007364d0(char* dest, const char* source);
+extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 
 // The initializer of the first locale category in the table at 0x0088f2b0: nothing to do.
 // FUNCTION: STARFLEETOP 0x0073ea74
@@ -1062,7 +1062,7 @@ void fn_0073ea77(char* dest, int count, ...)
 	va_list sources;
 	va_start(sources, count);
 	for (int i = count; i > 0; --i)
-		fn_007364d0(dest, va_arg(sources, const char*));
+		strcat(dest, va_arg(sources, const char*));
 	va_end(sources);
 }
 
@@ -1113,13 +1113,13 @@ finished:
 	}
 }
 
-void fn_007364c0(char* dest, const char* source);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // HYPOTHESIS: language, country and code page start at offsets 0, 64 and 128.
 // FUNCTION: STARFLEETOP 0x0073eb68
 void fn_0073eb68(char* dest, const char* fields)
 {
-	fn_007364c0(dest, fields);
+	strcpy(dest, fields);
 	if (fields[64])
 		fn_0073ea77(dest, 2, "_", fields + 64);
 	if (fields[128])

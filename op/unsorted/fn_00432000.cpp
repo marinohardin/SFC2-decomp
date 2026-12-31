@@ -743,7 +743,7 @@ std::vector< c_004329af_entry > *tNetControl::fn_004329af()
 #include "unsorted/c_00432e26.h"
 #include "unsorted/tObject_0040ce21.h"
 
-void fn_007364c0( char *aDest, const char *aSource );
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 // HYPOTHESIS: a node of the list of sessions at field_8CC0, and the record 0x00432cea returns: the
 // next node, the session's name, its id, two numbers and its settings.
@@ -792,7 +792,7 @@ bool tNetControl::fn_00432a9e( int n )
 		if( !node )
 			return true;
 		c_00432e26 *record = *it;
-		fn_007364c0( node->m_4, record->field_4.fn_0060f6d0() );
+		strcpy( node->m_4, record->field_4.fn_0060f6d0() );
 		node->m_cc.m_0 = record->field_10;
 		it++;
 		node->m_dc = record->field_24;
@@ -860,7 +860,7 @@ char *tNetControl::fn_00432cea()
 	c_00432e26 record;
 	if( !field_8D00->fn_vtbl_30( g_008f5b38, &record ) )
 	{
-		fn_007364c0( session.m_4, record.field_4.fn_0060f6d0() );
+		strcpy( session.m_4, record.field_4.fn_0060f6d0() );
 		session.m_cc.m_0 = record.field_10;
 		session.m_dc = record.field_24;
 		session.m_de = record.field_26;

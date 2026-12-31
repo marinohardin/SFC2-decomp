@@ -126,7 +126,7 @@ fn_0050cc11_type::~fn_0050cc11_type()
 	}
 }
 
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include "unsorted/fn_0050cec5_Owner.h"
 
@@ -198,7 +198,7 @@ fn_0050cc11_type::fn_0050cc11_type( unsigned short param_1, const char *param_2 
 	assert( param_2 );
 	assert( strlen( param_2 ) < 32 );
 	field_38 = param_1;
-	fn_007364c0( field_3a, param_2 );
+	strcpy( field_3a, param_2 );
 	field_30 = field_24.begin();
 	field_34 = field_30;
 }
@@ -207,7 +207,7 @@ fn_0050cc11_type::fn_0050cc11_type( unsigned short param_1, const char *param_2 
 void fn_0050cec5_Owner::fn_0050cec5(const char *aName)
 {
 	char buf[16];
-	fn_007364c0(buf, aName);
+	strcpy(buf, aName);
 	field_24.dc_InsertName(&aName, field_28, buf);
 }
 
@@ -261,7 +261,7 @@ char fn_0050cb59_object::fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *p
 					assert( condition );
 					if ( kind == 2 && stricmp( buffer, name ) != 0 )
 					{
-						fn_007364c0( buffer, text );
+						strcpy( buffer, text );
 						char *end = strstr( buffer, "_" );
 						assert( end );
 						*end = 0;

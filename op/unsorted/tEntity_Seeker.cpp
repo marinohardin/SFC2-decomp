@@ -106,7 +106,7 @@ void* tEntity_Seeker::scalar_deleting_destructor(unsigned char flags)
 #include "unsorted/tFx_Base.h"
 #include "unsorted/tIndividualShipSystem.h"
 
-void fn_007364c0(char *aDest, const char *aSource);
+extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 extern const char g_007983a4[];	// the race letters, by the ship's race
 extern char g_0083a3e0[];
 extern int g_00855ff0[];
@@ -131,7 +131,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 	{
 	case 0:
 		field_0x1e8 = 31.0 * (1.0 / 36.0);
-		fn_007364c0((char *)&field_0x11c, "Plasma");
+		strcpy((char *)&field_0x11c, "Plasma");
 		field_0x260 = 360.0f;
 		if (a8 == 0.0f)
 		{
@@ -143,7 +143,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 		break;
 	case 2:
 		field_0x1e8 = 21.0 * (1.0 / 36.0);
-		fn_007364c0((char *)&field_0x11c, "Plasma");
+		strcpy((char *)&field_0x11c, "Plasma");
 		field_0x260 = 360.0f;
 		if (a8 == 0.0f)
 		{
@@ -156,7 +156,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 	case 3:
 	case 4:
 		field_0x1e8 = 16.0 * (1.0 / 36.0);
-		fn_007364c0((char *)&field_0x11c, "Plasma");
+		strcpy((char *)&field_0x11c, "Plasma");
 		field_0x260 = 360.0f;
 		if (a8 == 0.0f)
 		{
@@ -169,7 +169,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 	case 5:
 	case 0x28:
 		field_0x1e8 = 16.0 * (1.0 / 36.0);
-		fn_007364c0((char *)&field_0x11c, "Plasma");
+		strcpy((char *)&field_0x11c, "Plasma");
 		field_0x260 = 360.0f;
 		if (a8 == 0.0f)
 		{
@@ -181,7 +181,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 		break;
 	case 6:
 		field_0x1e8 = 3.1 * (1.0 / 5.0);
-		fn_007364c0((char *)&field_0x11c, "Plasma");
+		strcpy((char *)&field_0x11c, "Plasma");
 		field_0x260 = 400.0f;
 		if (a8 == 0.0f)
 		{
@@ -194,7 +194,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 	case 1:
 	case 7:
 		field_0x1e8 = 26.0 * (1.0 / 36.0);
-		fn_007364c0((char *)&field_0x11c, "Plasma");
+		strcpy((char *)&field_0x11c, "Plasma");
 		field_0x260 = 360.0f;
 		if (a8 == 0.0f)
 		{
@@ -214,7 +214,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 	case 0x2d:
 	case 0x2e:
 	case 0x30:
-		fn_007364c0((char *)&field_0x11c, "Drone");
+		strcpy((char *)&field_0x11c, "Drone");
 		field_0x1d8 = 0;
 		type = (unsigned char)a5;
 		if (a7 == 2)
@@ -228,7 +228,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 		break;
 	case 0x2f:
 		field_0x1e8 = 0.1f;
-		fn_007364c0((char *)&field_0x11c, "Drone");
+		strcpy((char *)&field_0x11c, "Drone");
 		field_0x1d8 = 0;
 		type = (unsigned char)a5;
 		if (a7 == 2)
@@ -274,7 +274,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 		field_0x1e8 = 0.25;
 		*(char *)&field_0x11c = race;
 		field_0x260 = 60.0f;
-		fn_007364c0((char *)&field_0x11c + 1, g_0083a3e0);
+		strcpy((char *)&field_0x11c + 1, g_0083a3e0);
 		field_0x268 = field_0x270 = 0x180;
 		break;
 	case 0x32:
@@ -283,7 +283,7 @@ char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a
 		field_0x1e8 = 3.0;
 		*(char *)&field_0x11c = race;
 		field_0x260 = 60.0f;
-		fn_007364c0((char *)&field_0x11c + 1, g_0083a3e0);
+		strcpy((char *)&field_0x11c + 1, g_0083a3e0);
 		field_0x268 = field_0x270 = 0x180;
 		break;
 	default:
