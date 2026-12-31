@@ -1,4 +1,4 @@
-#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COMPARE	// MATCH-ONLY: compare of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define SETTINGS_READ_PROFILE
@@ -13,6 +13,7 @@ template<> std::basic_filebuf< char, std::char_traits< char > >::~basic_filebuf(
 template<> std::filebuf* std::filebuf::open( const char* _S, std::ios_base::openmode _M );	// 0x00404230
 #include <windows.h>
 #include <string.h>
+#include <stdlib.h>
 #include <algorithm>
 #include <functional>
 #include "Common/Settings.h"
@@ -144,6 +145,12 @@ void tSettings::ReadProfile( const std::string& name )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006f7410
+void tGFItem::Rename( std::string name )
+{
+	field_0004 = name;
+}
+
 // FUNCTION: STARFLEETOP 0x006f7570
 bool tSettings::CheckSectionName( const std::string& name )
 {
@@ -162,5 +169,29 @@ void tSettings::GetValue( const std::string& name, std::string* value )
 	bool result = fSection->GetEntry( name, value, &type );
 #line 187 "..\\Common\\Settings.cpp"
 	validate( result && type == tGFEntry::eGFEntryType_String );
-#line 166"Settings.cpp"
+#line 173 "Settings.cpp"
+}
+
+// FUNCTION: STARFLEETOP 0x006f7640
+void tSettings::GetValue( const std::string& name, long* value )
+{
+	std::string string;
+	tGFEntry::eGFEntryType type;
+	bool result = fSection->GetEntry( name, &string, &type );
+#line 197 "..\\Common\\Settings.cpp"
+	validate( result && type == tGFEntry::eGFEntryType_Int );
+#line 184 "Settings.cpp"
+	*value = atoi( string.c_str() );
+}
+
+// FUNCTION: STARFLEETOP 0x006f7730
+void tSettings::GetValue( const std::string& name, float* value )
+{
+	std::string string;
+	tGFEntry::eGFEntryType type;
+	bool result = fSection->GetEntry( name, &string, &type );
+#line 209 "..\\Common\\Settings.cpp"
+	validate( result && type == tGFEntry::eGFEntryType_Float );
+#line 196 "Settings.cpp"
+	*value = atof( string.c_str() );
 }
