@@ -13,6 +13,8 @@
 #define TREF_006E15B0_EXPANDED
 #define FN_0046DE63_OBJECT_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006d79d0 expands it
 #define FN_006EE3D0_RESULT_EXPANDED
+#define FN_0046DE63_OBJECT_COUNT
+#define FN_006ED560_OBJECT_EXPANDED_DTOR
 #include "unsorted/fn_006d43f0_object.h"
 #include "unsorted/fn_006d4450_object.h"
 #include "unsorted/fn_006e19b0_object.h"
@@ -238,14 +240,23 @@ template<> inline void std::basic_string<unsigned char>::_Tidy( bool _Built )
 	_Ptr = 0, _Len = 0, _Res = 0;
 }
 
-// MATCH-ONLY: emits the vftable of AuthSession, and with it the two destructors.
+// The session keeps its own copy of the keyed object and notes the time.
+// FUNCTION: STARFLEETOP 0x006d7740
+WONAPI::AuthSession::AuthSession( int kind, unsigned short id, fn_006ed560_object key, unsigned char lengthSize ) :
+	field_08( kind ),
+	field_0c( lengthSize ),
+	field_0e( id ),
+	field_10( 0 ),
+	field_12( 0 ),
+	field_14( reinterpret_cast< const fn_006d7740_key& >( key ) )
+{
+	field_10c8 = time( 0 );
+}
+
+// The two implicit destructors, emitted with the vftable that the constructor above stores.
 // FUNCTION: STARFLEETOP 0x006d79b0 ??_GAuthSession@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x006d79d0 ??1AuthSession@WONAPI@@UAE@XZ
-WONAPI::AuthSession* fn_emit_006d79b0()
-{
-	return new WONAPI::AuthSession;
-}
 
 // Replaces a message by its keyed form: the length, the byte 12, for kind 1 the word at +0x0e, and
 // what the keyed object makes of the rest, which kind 1 numbers first.

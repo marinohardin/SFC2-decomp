@@ -91,21 +91,7 @@ public:
 	fn_006d4b60_ref< fn_0046de63_Object > field_d8;
 };
 
-// Name from the exe's RTTI, which gives it the bases WONAPI::ServerOp, AsyncOpWithTracker and
-// AsyncOp. HYPOTHESIS: fn_006e0520_owner stands for the last of them, whose members are claimed
-// there; and the constructor takes the counted object as a plain pointer.
-namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
-	{
-	public:
-		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
-		virtual ~ServerRequestOp();
-
-	protected:
-		char field_3c[ 0xd4 - 0x3c ];
-		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
-		char field_d8[ 0xdc - 0xd8 ];
-	};
-}
+#include "unsorted/WONAPI__ServerRequestOp.h"	// uses the counted pointer above
 
 // The operation that makes the connection; name from the exe's RTTI, by the vftable its constructor
 // stores. HYPOTHESIS: the types of the members; its result is the object at +0x119c.

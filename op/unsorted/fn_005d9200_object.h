@@ -5,6 +5,10 @@
 #define fn_005d9200_object_h 1
 
 #include "unsorted/fn_005d913f_object.h"
+#ifdef FN_005D9200_OBJECT_CONSTRUCTOR
+#include "unsorted/fn_006dfe90_map.h"
+#include "unsorted/fn_006e0150_tree.h"
+#endif
 
 // HYPOTHESIS: the object a tree node at 0x005d9200 points to: a counted pointer at +0x00,
 // released by its inlined destructor.
@@ -93,8 +97,16 @@ class fn_005d9200_object
 public:
     ~fn_005d9200_object();
 
+#ifdef FN_005D9200_OBJECT_CONSTRUCTOR	// MATCH-ONLY: for 0x006de820, which expands the constructor
+    fn_005d9200_object() : m00( std::less<unsigned long>(), true, std::allocator<unsigned long>() ), m28( true ) {}
+
+    fn_006e0150_tree m00;	// the two trees below, by the classes their constructors are claimed on
+    fn_006dfe90_map m14;
+    bool m28;
+#else
     fn_005d9281_tree m00;
     fn_005d92b9_object m14;
+#endif
 };
 
 #endif

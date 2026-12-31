@@ -10,6 +10,9 @@
 class fn_0046de63_Object
 {
 public:
+#ifdef FN_0046DE63_OBJECT_COUNT	// MATCH-ONLY: for the unit whose 0x006d7740 expands the constructor
+	fn_0046de63_Object() : fRefCount( 0 ) {}
+#endif
 #ifdef FN_0046DE63_OBJECT_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006d79d0 expands it
 	virtual ~fn_0046de63_Object() {}
 #else

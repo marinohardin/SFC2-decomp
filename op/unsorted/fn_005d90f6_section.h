@@ -10,6 +10,9 @@
 class fn_005d90f6_section
 {
 public:
+#ifdef FN_005D9200_OBJECT_CONSTRUCTOR	// MATCH-ONLY: for the unit of 0x006de820, which expands it
+	fn_005d90f6_section() { ::InitializeCriticalSection( &field_00 ); }
+#endif
 	~fn_005d90f6_section() { ::DeleteCriticalSection( &field_00 ); }
 
 	CRITICAL_SECTION field_00;

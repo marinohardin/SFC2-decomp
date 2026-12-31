@@ -29,6 +29,7 @@
 #define WONAPI_TRACKER_SLOT_DECLARED
 #define WONAPI_SOCKETOP_DTOR_DECLARED	// as below: this header includes WONAPI__SocketOp.h first
 #define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#define FN_005D9200_OBJECT_CONSTRUCTOR
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 // HYPOTHESIS: the tree's value as a pair of a key and a counted pointer.
@@ -468,6 +469,16 @@ void fn_006de3a0_owner::fn_006de710( const fn_006cf290_object& address )
 	where->second = ( (fn_006de710_list&)m_38 ).append( where->first );
 }
 
+#include "unsorted/WONAPI__ServerOp.h"
+
+// FUNCTION: STARFLEETOP 0x006de820
+WONAPI::ServerOp::ServerOp() :
+	field_90( 60000 ),
+	field_94( 60000 ),
+	field_98( 60000 )
+{
+}
+
 // HYPOTHESIS: a slot of this class's vftable that refuses; the parameters' types are not known.
 // FUNCTION: STARFLEETOP 0x006de8e0
 bool WONAPI::AsyncOpWithTracker::fn_006de8e0( long a1, long a2 )
@@ -475,14 +486,8 @@ bool WONAPI::AsyncOpWithTracker::fn_006de8e0( long a1, long a2 )
 	return false;
 }
 
-#include "unsorted/WONAPI__ServerOp.h"
-
-// MATCH-ONLY: emits the vftable of ServerOp, and with it the deleting destructor.
+// The implicit deleting destructor, emitted with the vftable that the constructor stores.
 // FUNCTION: STARFLEETOP 0x006de8f0 ??_GServerOp@WONAPI@@UAEPAXI@Z
-WONAPI::ServerOp* fn_emit_006de8f0()
-{
-	return new WONAPI::ServerOp;
-}
 
 // FUNCTION: STARFLEETOP 0x006de910
 void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
@@ -537,6 +542,18 @@ void fn_006de910_owner::fn_006dea00()
 	m_98 = 20000;
 	m_cc = 0x186a4;
 	m_c8 = false;
+}
+
+#define WONAPI_SERVERREQUESTOP_MEMBERS
+#include "unsorted/WONAPI__ServerRequestOp.h"
+
+// HYPOTHESIS: fn_006de910_owner and fn_006deaf0_object are this class and its argument's; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006dea40
+WONAPI::ServerRequestOp::ServerRequestOp( fn_0046de63_Object* param_1 )
+{
+	reinterpret_cast< fn_006de910_owner* >( this )->fn_006dea00();
+	reinterpret_cast< fn_006de910_owner* >( this )->fn_006deaf0( reinterpret_cast< fn_006deaf0_object* >( param_1 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x006deaf0

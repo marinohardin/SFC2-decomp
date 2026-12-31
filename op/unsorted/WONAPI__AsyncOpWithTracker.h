@@ -39,8 +39,10 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 		class TrackerCompletion;	// defined in fn_006E1000.cpp
 	private:
 		fn_005d90f6_tracker field_3c;
+#ifndef FN_005D9200_OBJECT_CONSTRUCTOR	// with it, field_3c has the flag that is here
 		// HYPOTHESIS: a member without a destructor; WONAPI::ServerOp's own members start at +0x80.
 		void* field_7c;
+#endif
 	};
 }
 

@@ -35,6 +35,8 @@ public:
 	{
 		_TidyStep( false );
 	}
+	// MATCH-ONLY: _Tidy( false ), which 0x006d7740 calls for one string it copies and not for the next.
+	void _TidyEmpty() { _Tidy( false ); }
 	basic_string& operator=( const basic_string& _X ) { return ( assign( _X ) ); }
 	basic_string& assign( const basic_string& _X ) { return ( assign( _X, 0, (size_type)-1 ) ); }
 	basic_string& assign( const basic_string& _X, size_type _P, size_type _M )
