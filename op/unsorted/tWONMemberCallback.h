@@ -7,8 +7,14 @@
 namespace WONAPI { class RefCount
 	{
 	public:
+#ifdef WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: the count, for the unit that builds a ServerContext
+		RefCount() : field_04( 0 ) {}
+		virtual ~RefCount() {}
+		long field_04;
+#else
 		RefCount() {}
 		virtual ~RefCount() {}
+#endif
 	};
 }
 

@@ -20,37 +20,37 @@ public:
 	void fn_005257b2();
 };
 
-// The node allocator of the list below, in unsorted/fn_005D6000.cpp.
-int* __stdcall fn_005d6b3c(int* a, int* b);
+#include "unsorted/fn_005d6b3c_list.h"
 
-// HYPOTHESIS: the list of the captains' requests (0x0051c280). The exe has one destructor for every
-// list of plain elements, claimed as std::list<int>'s (0x005d6a72), so this one has the library's
-// constructor (the allocator copied, an empty head node, no elements) and hands on its destruction.
-class fn_005d6b3c_list
-{
-public:
-	fn_005d6b3c_list(const std::allocator<int>& a = std::allocator<int>())
-		: m00(a), m04((int)(this->*fn_005d6b3c_member(fn_005d6b3c))(0, 0)), m08(0)
-	{
-	}
-	// MATCH-ONLY: the original calls 0x005d6b3c as a member of the list (its this in ecx, not
-	// read); it is claimed as a free function, so the call goes through a member pointer.
-	typedef int* (fn_005d6b3c_list::*fn_005d6b3c_method)(int*, int*);
-	static fn_005d6b3c_method fn_005d6b3c_member(int* (__stdcall *function)(int*, int*))
-	{
-		union
-		{
-			int* (__stdcall *function)(int*, int*);
-			fn_005d6b3c_method member;
-		} cast;
-		cast.function = function;
-		return cast.member;
-	}
-	~fn_005d6b3c_list() { typedef std::list<int> int_list; ((int_list*)this)->~int_list(); }
-	std::allocator<int> m00;
-	int m04;
-	int m08;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a 0x1a0-byte record of the vectors 0x00522e86 walks: up to 50 pairs of IDs, their
 // count at +0x190, and the score 0x0051bfdc sorts and draws by.
