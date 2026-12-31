@@ -121,6 +121,12 @@ tCountMap<tDir,twDir,std::less<tDir> >::tMapPair::~tMapPair()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00622b90
+// FUNCTION: STARFLEETOP 0x00622bb0
+tCountMap<tPath,twPath,std::less<tPath> >::tMapPair::~tMapPair()
+{
+}
+
 // The session at +0x3c is left invalid, and the copy starts with no open file.
 // FUNCTION: STARFLEETOP 0x00622c40
 twPath::twPath( const twPath &other )

@@ -1,6 +1,18 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00623000.cpp
-// Functions: 0x00623080 to 0x00623080, 1 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+
+#include <windows.h>
+#include "Tiger/tsay.h"
+#include "Tiger/tFSSession.h"
+#include "Tiger/tCountMap.h"
+
+// FUNCTION: STARFLEETOP 0x00623080
+template <>
+tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::less<tPath> >::iterator::operator++( int )
+{
+	iterator	old( *this );
+
+	if ( fNode == 0 )
+		throw "Access to uninitialized iterator";
+	fNode = fNode->fNext;
+	return old;
+}
