@@ -37,6 +37,7 @@ nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment::tReques
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054e9fb
 // FUNCTION: STARFLEETOP 0x0054ea67
 nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment::~tRequestBaseTransitionVictoryPointAdjustment()
 {

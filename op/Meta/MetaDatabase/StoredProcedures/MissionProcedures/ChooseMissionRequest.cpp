@@ -104,7 +104,9 @@ tChooseMissionRequest::tChooseMissionRequest()
 	fObjectVersion = 2;
 }
 
-// FUNCTION: STARFLEETOP 0x0054fef7 ??1tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+// FUNCTION: STARFLEETOP 0x0054fedb ??_GtChooseMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0054fef7??1tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0054ff2c
 tChooseMissionRequest::tChooseMissionRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, const std::vector<tMissionSelection>& selections, int32u value, bool flag )
