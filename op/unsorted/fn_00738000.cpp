@@ -30,6 +30,48 @@ extern "C" double __cdecl sqrt(double x);
 extern char g_0088eb40[];			// "sqrt"
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Turns a floating-point number into a whole number, cutting off the fraction. The
+//   compiler calls it for every conversion such as (int)x (639 calls in the game).
+// In: st(0) is the number.
+// Out: edx:eax is the 64-bit whole number (eax the lower half); the number is taken off the
+//   x87 stack. Beyond 64 bits it is 0x8000000000000000, whose lower half is 0.
+// Changes: the flags.
+// Uses: x86, x87.
+// Replace with: nothing by hand: a port's compiler converts by itself. Only numbers that do
+//   not fit the target type can come out differently. The original makes a 64-bit number and
+//   the program uses its lower 32 bits, so (int)5000000000.0 gives 705032704 here; other
+//   processors may give the largest or smallest int instead. So can a negative number turned
+//   into an unsigned one.
+// Evidence: the compiler library's own symbol, __ftol: the code of ftol.obj in LIBCMT.LIB is
+//   the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00738040
+void __cdecl _ftol()
+{
+	__asm
+	{
+		// Room for the settings and the whole number.
+		push ebp
+		mov ebp, esp
+		add esp, -0xc
+		// Keep the floating-point settings, and set rounding to "toward zero", as C asks for.
+		fstcw word ptr [ebp - 2]
+		wait
+		mov ax, word ptr [ebp - 2]
+		or ah, 0xc
+		mov word ptr [ebp - 4], ax
+		fldcw word ptr [ebp - 4]
+		// Store as a 64-bit whole number and restore the settings.
+		fistp qword ptr [ebp - 0xc]
+		fldcw word ptr [ebp - 2]
+		mov eax, dword ptr [ebp - 0xc]
+		mov edx, dword ptr [ebp - 8]
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Computes the square root of a number the caller already holds in a floating-point
 //   register: x.
 // In: st(0), the top of the x87 floating-point stack, is x. Not the normal convention:
@@ -511,6 +553,112 @@ int __cdecl _stricmp(const char* a, const char* b)
 }
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Finds the last place of a character in a string.
+// In: string, ended by a zero byte, and character, whose lowest byte is used, on the stack
+//   (the normal C convention).
+// Out: eax is the address of the character, or 0 if the string does not have it.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strrchr from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _strrchr: the code of strrchr.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00738470
+char* __cdecl strrchr(const char* string, int character)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		// Find the end of the string: ecx = its length with the zero byte.
+		mov edi, dword ptr [ebp + 8]
+		xor eax, eax
+		or ecx, 0xffffffff
+		repne scasb
+		inc ecx
+		neg ecx
+		dec edi
+		// Search backwards from there for the character.
+		mov al, byte ptr [ebp + 0xc]
+		std
+		repne scasb
+		inc edi
+		// Did the search stop at the character, or only run out of string?
+		_emit 0x38		// cmp byte ptr [edi], al
+		_emit 0x07
+		je found
+		xor eax, eax
+		jmp done
+	found:
+		mov eax, edi
+	done:
+		// String instructions run upwards again.
+		cld
+		pop edi
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Compares at most count characters of two strings.
+// In: a and b, two strings ended by a zero byte, and count, on the stack (the normal C
+//   convention).
+// Out: eax is 0 if they are the same, -1 if a comes first, 1 if b does. The bytes count as
+//   numbers from 0 to 255.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strncmp from the standard C library (<string.h>).
+// Evidence: the compiler library's own symbol, _strncmp: the code of strncmp.obj in
+//   LIBCMT.LIB is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007384a0
+int __cdecl strncmp(const char* a, const char* b, size_t count)
+{
+	__asm
+	{
+		push ebp
+		mov ebp, esp
+		push edi
+		push esi
+		push ebx
+		// ecx = count. Nothing to compare: the result is 0.
+		mov ecx, dword ptr [ebp + 0x10]
+		jecxz done
+		mov ebx, ecx
+		// ecx = the length of a with its zero byte, but at most count.
+		mov edi, dword ptr [ebp + 8]
+		mov esi, edi
+		xor eax, eax
+		repne scasb
+		neg ecx
+		add ecx, ebx
+		// Compare that many bytes, edi = a, esi = b, and look at the last pair compared.
+		mov edi, esi
+		mov esi, dword ptr [ebp + 0xc]
+		repe cmpsb
+		mov al, byte ptr [esi - 1]
+		xor ecx, ecx
+		cmp al, byte ptr [edi - 1]
+		ja setSign
+		je done
+		// b is lower: 1. b is higher: -1.
+		dec ecx
+		dec ecx
+	setSign:
+		not ecx
+	done:
+		mov eax, ecx
+		pop ebx
+		pop esi
+		pop edi
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Counts the characters at the start of a string that are not in a given set: the
 //   distance to the first one that is.
 // In: string and set, two strings ended by a zero byte, on the stack (the normal C
@@ -829,6 +977,118 @@ int __cdecl strcmp(const char* a, const char* b)
 		je same
 		add ecx, 2
 		jmp four
+	}
+}
+
+extern "C" char* __cdecl strchr(const char* string, int character);
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Finds the first place of a string inside another one.
+// In: string, to look in, and wanted, to look for, two strings ended by a zero byte, on the
+//   stack (the normal C convention).
+// Out: eax is the address where wanted starts, or 0 if it is not there.
+// Changes: eax, ecx, edx and the flags, as any C function may.
+// Uses: x86.
+// Replace with: strstr from the standard C library (<string.h>).
+// Layout: ends with a jump to the seventh byte of strchr (0x007377c0), so it needs that
+//   function as the original has it.
+// Evidence: the compiler library's own symbol, _strstr: the code of strstr.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00738870
+char* __cdecl strstr(const char* string, const char* wanted)
+{
+	__asm
+	{
+		// edi = string, ecx = wanted; dl and dh are its first two characters.
+		mov ecx, dword ptr [esp + 8]
+		push edi
+		push ebx
+		push esi
+		mov dl, byte ptr [ecx]
+		mov edi, dword ptr [esp + 0x10]
+		test dl, dl
+		je empty
+		mov dh, byte ptr [ecx + 1]
+		test dh, dh
+		je oneCharacter
+	start:
+		// Look for the first character.
+		mov esi, edi
+		mov ecx, dword ptr [esp + 0x14]
+		mov al, byte ptr [edi]
+		inc esi
+		_emit 0x38		// cmp al, dl
+		_emit 0xd0
+		je second
+		test al, al
+		je none
+	scan:
+		mov al, byte ptr [esi]
+		inc esi
+	first:
+		_emit 0x38		// cmp al, dl
+		_emit 0xd0
+		je second
+		test al, al
+		jne scan
+	none:
+		// The string ended: 0.
+		pop esi
+		pop ebx
+		pop edi
+		xor eax, eax
+		ret
+	second:
+		// Found it. Is the next one the second character?
+		mov al, byte ptr [esi]
+		inc esi
+		_emit 0x38		// cmp al, dh
+		_emit 0xf0
+		jne first
+		// edi = the second character of this place. Compare the rest, two at a time; on a
+		// difference start again one further.
+		lea edi, [esi - 1]
+	rest:
+		mov ah, byte ptr [ecx + 2]
+		test ah, ah
+		je found
+		mov al, byte ptr [esi]
+		add esi, 2
+		_emit 0x38		// cmp al, ah
+		_emit 0xe0
+		jne start
+		mov al, byte ptr [ecx + 3]
+		test al, al
+		je found
+		mov ah, byte ptr [esi - 1]
+		add ecx, 2
+		_emit 0x38		// cmp al, ah
+		_emit 0xe0
+		je rest
+		jmp start
+	oneCharacter:
+		// wanted has one character: the same as strchr. Go there, past the steps that fetch
+		// the character from the stack.
+		xor eax, eax
+		pop esi
+		pop ebx
+		pop edi
+		mov al, dl
+		jmp strchr + 6
+	found:
+		lea eax, [edi - 1]
+		pop esi
+		pop ebx
+		pop edi
+		ret
+	empty:
+		// wanted is empty: the answer is the string itself.
+		mov eax, edi
+		pop esi
+		pop ebx
+		pop edi
+		ret
 	}
 }
 

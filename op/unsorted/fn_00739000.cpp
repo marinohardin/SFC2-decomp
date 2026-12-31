@@ -1128,6 +1128,114 @@ long fn_00739bad(FILE* stream)
 	return pos + offset;
 }
 
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Divides one 64-bit whole number by another, both with a sign, and cuts off the
+//   fraction.
+// In: a, then b, each a 64-bit number in two halves on the stack, the lower half first. The
+//   function takes them off the stack itself, unlike a normal C function.
+// Out: edx:eax is the quotient (eax the lower half).
+// Changes: ecx and the flags.
+// Uses: x86.
+// Replace with: nothing by hand: the C++ code says a / b. The compiler calls this function
+//   because this processor's registers hold 32 bits; a port's compiler does it in its own
+//   way.
+// Evidence: the compiler library's own symbol, __alldiv: the code of lldiv.obj in LIBCMT.LIB
+//   is the code here.
+extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x00739d10
+void _alldiv()
+{
+	__asm
+	{
+		push edi
+		push esi
+		push ebx
+		// edi counts the negative numbers. Make a positive. Its halves are at 0x10 and 0x14
+		// above the stack pointer, those of b at 0x18 and 0x1c.
+		xor edi, edi
+		mov eax, dword ptr [esp + 0x14]
+		or eax, eax
+		jge aDone
+		inc edi
+		mov edx, dword ptr [esp + 0x10]
+		neg eax
+		neg edx
+		sbb eax, 0
+		mov dword ptr [esp + 0x14], eax
+		mov dword ptr [esp + 0x10], edx
+	aDone:
+		// The same for b.
+		mov eax, dword ptr [esp + 0x1c]
+		or eax, eax
+		jge bDone
+		inc edi
+		mov edx, dword ptr [esp + 0x18]
+		neg eax
+		neg edx
+		sbb eax, 0
+		mov dword ptr [esp + 0x1c], eax
+		mov dword ptr [esp + 0x18], edx
+	bDone:
+		// Does b fit 32 bits? Then divide in two steps, the upper half first.
+		or eax, eax
+		jne large
+		mov ecx, dword ptr [esp + 0x18]
+		mov eax, dword ptr [esp + 0x14]
+		xor edx, edx
+		div ecx
+		mov ebx, eax
+		mov eax, dword ptr [esp + 0x10]
+		div ecx
+		mov edx, ebx
+		jmp setSign
+	large:
+		// b has more than 32 bits. Halve both numbers until it has not, and divide: that gives
+		// the answer or one too many.
+		mov ebx, eax
+		mov ecx, dword ptr [esp + 0x18]
+		mov edx, dword ptr [esp + 0x14]
+		mov eax, dword ptr [esp + 0x10]
+	halve:
+		shr ebx, 1
+		rcr ecx, 1
+		shr edx, 1
+		rcr eax, 1
+		or ebx, ebx
+		jne halve
+		div ecx
+		mov esi, eax
+		// Multiply back and compare with a; if it is larger, take one less.
+		mul dword ptr [esp + 0x1c]
+		mov ecx, eax
+		mov eax, dword ptr [esp + 0x18]
+		mul esi
+		add edx, ecx
+		jb oneLess
+		cmp edx, dword ptr [esp + 0x14]
+		ja oneLess
+		jb quotient
+		cmp eax, dword ptr [esp + 0x10]
+		jbe quotient
+	oneLess:
+		dec esi
+	quotient:
+		xor edx, edx
+		mov eax, esi
+	setSign:
+		// Exactly one of the two was negative: change the sign.
+		dec edi
+		jne done
+		neg edx
+		neg eax
+		sbb edx, 0
+	done:
+		pop ebx
+		pop esi
+		pop edi
+		ret 0x10
+	}
+}
+
 extern long g_0088f5e4;
 extern int g_0088f5e8;
 extern long g_0088f5ec;
