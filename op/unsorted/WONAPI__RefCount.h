@@ -7,8 +7,15 @@
 namespace WONAPI { class RefCount
 	{
 	public:
+#ifdef WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: for a unit whose classes leave the count to this one; the others declare it themselves
+		RefCount() : mRefCount( 0 ) {}
+		virtual ~RefCount() {}
+
+		long mRefCount;	// HYPOTHESIS: the member's name
+#else
 		RefCount() {}
 		virtual ~RefCount() {}
+#endif
 	};
 }
 

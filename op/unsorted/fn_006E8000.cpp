@@ -56,6 +56,7 @@ inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wcha
 #include "unsorted/fn_006dbaf0_Value.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e87b0_block.h"
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__RefCount.h"
 
 // The library's erase of one node, for the tree of 0x006e4ef0.
@@ -254,7 +255,6 @@ namespace WONAPI { struct DirEntity : public RefCount
 		DirEntity();	// 0x006e85a0
 		virtual ~DirEntity();
 
-		LONG mRefCount;
 		char m_08;	// 'D' for a directory, 'S' for a service
 		std::wstring m_0c;
 		std::wstring m_1c;
@@ -267,6 +267,17 @@ namespace WONAPI { struct DirEntity : public RefCount
 		tRef_006e15b0 m_50;
 		std::list<fn_005d913f_object> m_54;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x006e85a0
+WONAPI::DirEntity::DirEntity()
+{
+	m_08 = 0;
+	m_3c = 0;
+	m_40 = 0;
+	m_44 = 0;
+	m_48 = 0;
+	m_4c = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006e8650
@@ -436,4 +447,35 @@ void fn_006e8e00_object::fn_006e8e00()
 {
 	m8c = 4;
 	mdc = 0x6020837;
+}
+
+#define WONAPI_GETDIROP_MEMBERS	// MATCH-ONLY: see the header
+#include "unsorted/WONAPI__GetDirOp.h"
+
+// MATCH-ONLY: the library's _Init and destructor of the first tree, over its _Buynode (0x006e8500) and
+// destructor (0x006e4ef0) by the names they are claimed with; one more inline level around _Buynode
+// moves the registers. The second tree's destructor is only declared, so that the unit emits none.
+typedef std::set< std::string >::_Imp fn_006e8e20_names;
+typedef std::set< fn_006e8e20_value >::_Imp fn_006e8e20_values;
+template<> inline void fn_006e8e20_names::_Init()
+{
+	_Nil = (_Nodeptr)( (fn_006e4ef0_tree *)this )->fn_006e8500( 0, _Black );
+	_Isnil( _Nil ) = true;
+	_Left( _Nil ) = 0, _Right( _Nil ) = 0;
+	_Head = (_Nodeptr)( (fn_006e4ef0_tree *)this )->fn_006e8500( (fn_006e8520_node *)_Nil, _Red );
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
+}
+template<> inline fn_006e8e20_names::~_Tree()
+{
+	( (fn_006e4ef0_tree *)this )->fn_006e4ef0();
+}
+template<> fn_006e8e20_values::~_Tree();
+
+// HYPOTHESIS: the parameter is the list of servers to ask for the directory.
+// FUNCTION: STARFLEETOP 0x006e8e20
+WONAPI::GetDirOp::GetDirOp( fn_0046de63_object* servers ) :
+	WONAPI::ServerRequestOp( reinterpret_cast< fn_0046de63_Object* >( servers ) )
+{
+	reinterpret_cast< fn_006e8e00_object* >( this )->fn_006e8e00();
 }
