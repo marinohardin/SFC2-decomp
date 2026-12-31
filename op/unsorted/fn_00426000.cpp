@@ -48,6 +48,14 @@ extern char g_008f5230;
 // HYPOTHESIS: the background texture handle.
 extern long g_008f522c;
 
+#include "unsorted/tEntity.h"
+
+// FUNCTION: STARFLEETOP 0x004260fa
+char __fastcall fn_004260fa(tEntity *aEntity)
+{
+	return aEntity->vfunction9();
+}
+
 // FUNCTION: STARFLEETOP 0x00426116
 void fn_00426116()
 {
