@@ -121,6 +121,8 @@ public:
 	virtual unsigned long mGetTexturingCaps() const;    // 0x0069f270
 
 	virtual unsigned long mGetSrcBlendCaps();    // +0xa8 0x0069e940
+	// HYPOTHESIS: the SDK's parameter (int) differs from tView3D's at this slot, +0x14c (long).
+	virtual tGLSurface *mGetTexture(int);    // 0x006a8e20
 
 	// MATCH-ONLY: the original's is probably virtual (a void * return, as tSWView3D's mDispose);
 	// declared non-virtual to add no slot.
