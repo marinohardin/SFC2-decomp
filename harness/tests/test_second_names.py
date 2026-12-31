@@ -50,7 +50,7 @@ def test_a_row_is_read(tmp_path):
      'cites no address but'),
     ({'proof': 'The body is the same as the one of this class, as every caller of it in the exe shows.'},
      'cites no address but'),
-    ({'evidence': 'looks right'}, 'is not one of vftable, sdk-library'),
+    ({'evidence': 'looks right'}, 'is not one of vftable, sdk-library, compiler-library'),
     ({'address': '401200'}, 'is not an address'),
     ({'symbol': 'fn_00401200'}, 'not a decorated'),
 ])
@@ -119,6 +119,66 @@ def test_another_library_match_proves_nothing(tmp_path, lib):
     assert 'does not match' in secondnames.check(r, None, {}, library(tmp_path, **lib), KNOWN)
     r['where'] = 'my_notes.tsv'
     assert 'not an SDK match table' in secondnames.check(r, None, {}, library(tmp_path, **lib), KNOWN)
+
+
+CODE = b'\x51\x8b\xc4\xc3'     # an invented four-byte routine
+CODE_SHA = '989c0ec3c24a80ccb9a173d84ff1aa5c3f4a9212950370918667803d9a80451a'
+
+
+def compiler_library(tmp_path, monkeypatch, code=CODE, symbol='__second'):
+    """A library folder with one object, dir\\pair.obj, that defines `symbol`."""
+    data = coff.write_object(code, symbol, [])
+    names = b'dir\\pair.obj\0'
+
+    def member(name, body):
+        return name.ljust(16) + b' ' * 32 + str(len(body)).encode().ljust(10) + b'`\n' + body \
+            + b'\n' * (len(body) & 1)
+    (tmp_path / 'RT.LIB').write_bytes(b'!<arch>\n' + member(b'//', names) + member(b'/0', data))
+    monkeypatch.setattr(paths, 'VC6_LIB', str(tmp_path))
+
+
+def runtime_row(**change):
+    return {**row(symbol='__second', address='0x00401020', evidence='compiler-library',
+                  where=f'RT.LIB:pair.obj:4:{CODE_SHA}',
+                  proof='The library object defines both names at offset 0, and 0x00401300 calls it.'),
+            **change}
+
+
+def exe_with_code(code=CODE):
+    return coff.PeImage(make_pe(b'\xcc' * 32 + code + b'\0' * 32))
+
+
+def test_a_runtime_routine_with_two_names_is_proven_by_its_object(tmp_path, monkeypatch):
+    compiler_library(tmp_path, monkeypatch)
+    assert secondnames.check(runtime_row(), exe_with_code(), {}, [], KNOWN) is None
+
+
+def test_without_the_library_the_body_alone_is_checked(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, 'VC6_LIB', str(tmp_path / 'none'))
+    assert secondnames.check(runtime_row(), exe_with_code(), {}, [], KNOWN) is None
+    why = secondnames.check(runtime_row(), exe_with_code(b'\x51\x8b\xc5\xc3'), {}, [], KNOWN)
+    assert why == 'the 4 bytes at the address are not those of pair.obj'
+
+
+@pytest.mark.parametrize('library, change, message', [
+    ({}, {'symbol': '__other'}, 'does not define this symbol'),
+    ({'code': b'\x51\x8b\xc5\xc3'}, {}, 'does not define this symbol'),
+    ({'code': CODE + b'\x90'}, {}, 'does not define this symbol'),
+    ({}, {'where': f'RT.LIB:other.obj:4:{CODE_SHA}'}, 'other.obj of RT.LIB does not define'),
+    ({}, {'where': 'RT.LIB:pair.obj'}, 'is not <library>:<object>:<size>:<sha256>'),
+])
+def test_an_object_that_does_not_show_the_name_is_refused(tmp_path, monkeypatch, library, change,
+                                                          message):
+    compiler_library(tmp_path, monkeypatch, **library)
+    assert message in secondnames.check(runtime_row(**change), exe_with_code(), {}, [], KNOWN)
+
+
+def test_a_c_name_is_read_only_with_the_compiler_library(tmp_path):
+    r = runtime_row()
+    assert secondnames.load(listed(tmp_path, tuple(r.values()))) == [r]
+    r['evidence'] = 'sdk-library'
+    with pytest.raises(secondnames.SecondNameError, match='not a decorated'):
+        secondnames.load(listed(tmp_path, tuple(r.values())))
 
 
 def test_a_placeholder_class_is_refused():
@@ -214,5 +274,9 @@ def test_the_committed_rows_are_proven_as_far_as_this_machine_can_check():
     for r in rows:
         if r['evidence'] == 'sdk-library':
             assert secondnames.check(r, None, vftables, paths.SYMBOL_TSVS) is None
+        elif r['evidence'] == 'compiler-library':
+            if os.path.isfile(paths.EXE):
+                with open(paths.EXE, 'rb') as f:
+                    assert secondnames.check(r, coff.PeImage(f.read()), vftables, []) is None
         else:
             assert int(r['where'].split('+')[0], 16) in vftables

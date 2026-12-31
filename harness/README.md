@@ -131,8 +131,12 @@ An interrupted run (Ctrl-C) stops the compiles it started, in every worker, and 
      call, a vftable), or the row is refused;
    - **evidence the harness checks itself on every run** (`lib/secondnames.py`): `vftable`, where
      the slot of the class's own vftable named in `where` (`0x<vftable>+<slot>`) holds the
-     address and the exe's type information names that vftable; or `sdk-library`, where the SDK
-     match table named in `where` lists this very symbol at the address in a label tier.
+     address and the exe's type information names that vftable; `sdk-library`, where the SDK
+     match table named in `where` lists this very symbol at the address in a label tier; or
+     `compiler-library`, for a routine that one object of the compiler's runtime library defines
+     under several names: `where` is `<library>:<object>:<size>:<sha256>` of that object's code,
+     the bytes at the address must have the hash, and where the library is installed the object
+     must define the symbol at the start of that code.
      The library match is the weaker one: a tiny body matches many functions, so the table can
      list unrelated symbols at the same address. It shows only that the name is possible; the
      written proof is what tells it from the others, and the owner judges it.

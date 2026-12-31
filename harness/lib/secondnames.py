@@ -10,21 +10,28 @@ A row is credited only with a written proof, and only when its evidence holds in
   address in a label tier: the library's body is the body at the address. This is the weaker of
   the two. A tiny body matches many library functions, so the table can list unrelated symbols
   at the same address: it shows that the name is possible, and the proof says why it is right.
+- `compiler-library`: a routine of the compiler's own runtime library that one object defines
+  under several names. `where` is `<library>:<object>:<size>:<sha256>`, the size and hash of the
+  object's code: the bytes at the address must have that hash. Where the library is installed
+  (toolchain/vc6-lib/fetch.sh), the object must also define this symbol at the start of a section
+  of exactly that code, without relocations.
 
 A row that does not hold is an error of the run, never a silent skip."""
 import csv
+import hashlib
 import os
 import re
 import struct
 
-from harness.lib import coff, funcs, twoclasses
+from harness.lib import coff, funcs, paths, twoclasses
 
 COLUMNS = ('address', 'symbol', 'evidence', 'where', 'proof')
-KINDS = ('vftable', 'sdk-library')
+KINDS = ('vftable', 'sdk-library', 'compiler-library')
 PROOF_MIN = 60      # characters: a proof says what was compared, not "same body"
 _ADDRESS = re.compile(r'0x[0-9a-f]{8}\Z')
 _CITED = re.compile(r'0x[0-9a-f]{8}\b')
 _SLOT = re.compile(r'(0x[0-9a-f]{8})\+(\d+)\Z')
+_OBJECT = re.compile(r'(\w+\.LIB):(\w+\.obj):(\d+):([0-9a-f]{64})\Z')
 _VIRTUAL = re.compile(r'\?(\w+)@((?:\w+@)+)@[UME][AB]E')
 _PLACEHOLDER_SLOT = re.compile(r'vfunction(\d+)\Z')
 
@@ -58,7 +65,8 @@ def load(path):
         where = f'{name}:{n}: {row["address"]} {row["symbol"]}'
         if not _ADDRESS.match(row['address']):
             raise SecondNameError(f'{name}:{n}: {row["address"]!r} is not an address (0x and 8 hex digits)')
-        if not row['symbol'].startswith('?'):
+        c_name = row['evidence'] == 'compiler-library' and row['symbol'].startswith('_')
+        if not row['symbol'].startswith('?') and not c_name:
             raise SecondNameError(f'{where}: not a decorated C++ symbol')
         if row['evidence'] not in KINDS:
             raise SecondNameError(f'{where}: evidence {row["evidence"]!r} is not one of {", ".join(KINDS)}')
@@ -114,6 +122,50 @@ def _check_library(row, tables):
     return f'{row["where"]} does not match this symbol at the address'
 
 
+def _members(raw):
+    """(name without its folder, contents) of each object in a COFF library."""
+    at, names = 8, b''
+    while at + 60 <= len(raw):
+        name, size = raw[at:at + 16].decode('latin1').strip(), int(raw[at + 48:at + 58])
+        data = raw[at + 60:at + 60 + size]
+        if name == '//':
+            names = data
+        elif name != '/':
+            if name[1:].isdigit():
+                name = names[int(name[1:]):].split(b'\0')[0].decode('latin1')
+            yield name.rstrip('/').replace('\\', '/').split('/')[-1], data
+        at += 60 + size + (size & 1)
+
+
+def _check_compiler_library(row, exe):
+    m = _OBJECT.match(row['where'])
+    if not m:
+        return f'`where` {row["where"]!r} is not <library>:<object>:<size>:<sha256>'
+    library, name, size, want = m.group(1), m.group(2), int(m.group(3)), m.group(4)
+    try:
+        body = exe.read(int(row['address'], 16), size)
+    except coff.CoffError as e:
+        return f'the body cannot be read: {e}'
+    if hashlib.sha256(body).hexdigest() != want:
+        return f'the {size} bytes at the address are not those of {name}'
+    try:
+        with open(os.path.join(paths.VC6_LIB, library), 'rb') as f:
+            raw = f.read()
+    except FileNotFoundError:
+        return None
+    for n, data in _members(raw):
+        if n != name:
+            continue
+        o = coff.CoffObject(data)
+        sym = o.by_name.get(row['symbol'])
+        if sym is None or sym.section <= 0:
+            continue
+        code = o.sections[sym.section]
+        if sym.value == 0 and code.data == body and not code.relocs:
+            return None
+    return f'{name} of {library} does not define this symbol at the start of this code'
+
+
 def check(row, exe, vftables, tables, known_names=None):
     """None when the row's evidence holds in the original, else what is wrong."""
     scope = twoclasses.scope(row['symbol'])
@@ -122,6 +174,8 @@ def check(row, exe, vftables, tables, known_names=None):
         return f'{scope} is a placeholder class: a second name is a real one'
     if row['evidence'] == 'vftable':
         return _check_vftable(row, exe, vftables)
+    if row['evidence'] == 'compiler-library':
+        return _check_compiler_library(row, exe)
     return _check_library(row, tables)
 
 
