@@ -6,7 +6,61 @@
 #include <new>
 #include <vector>
 
+// Defined below, in address order; declared here because operator= and reserve use them first.
+template<> inline std::vector<unsigned short>::size_type std::vector<unsigned short>::capacity() const;
+template<> inline std::vector<unsigned short>::size_type std::vector<unsigned short>::size() const;
+template<> inline std::vector<unsigned short>::iterator std::vector<unsigned short>::_Ucopy( const_iterator first, const_iterator last, iterator place );
+namespace std
+{
+template<> inline unsigned short *copy( const unsigned short *first, const unsigned short *last, unsigned short *place );
+template<> inline void _Construct( unsigned short *place, const unsigned short &value );
+}
+
 // The library's own bodies, written out so that the annotations have a definition to sit on.
+// FUNCTION: STARFLEETOP 0x00626280
+template<> inline std::vector<unsigned short>& std::vector<unsigned short>::operator=( const std::vector<unsigned short>& other )
+{
+	if ( this == &other )
+		;
+	else if ( other.size() <= size() )
+	{
+		iterator end = std::copy( other.begin(), other.end(), _First );
+		_Destroy( end, _Last );
+		_Last = _First + other.size();
+	}
+	else if ( other.size() <= capacity() )
+	{
+		const_iterator middle = other.begin() + size();
+		std::copy( other.begin(), middle, _First );
+		_Ucopy( middle, other.end(), _Last );
+		_Last = _First + other.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( other.size(), (void *)0 );
+		_Last = _Ucopy( other.begin(), other.end(), _First );
+		_End = _Last;
+	}
+	return ( *this );
+}
+
+// FUNCTION: STARFLEETOP 0x00626400
+template<> inline void std::vector<unsigned short>::reserve( size_type count )
+{
+	if ( capacity() < count )
+	{
+		iterator start = allocator.allocate( count, (void *)0 );
+		_Ucopy( _First, _Last, start );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = start + count;
+		_Last = start + size();
+		_First = start;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006264a0
 template<> inline std::vector<unsigned short>::size_type std::vector<unsigned short>::capacity() const
 {
@@ -44,7 +98,7 @@ template<> inline void _Construct( unsigned short *place, const unsigned short &
 }
 }
 
-// MATCH-ONLY: makes this unit emit the five instances above. Not a function of the original.
+// MATCH-ONLY: makes this unit emit the seven instances above. Not a function of the original.
 #pragma inline_depth( 0 )
 class fn_emit_006266f0 : public std::vector<unsigned short>
 {
@@ -63,6 +117,8 @@ void fn_emit_00626720( fn_emit_006266f0 *values, unsigned short *place )
 
 void fn_emit_00626280( std::vector<unsigned short> *values, unsigned short *place, const unsigned short &value )
 {
+	*values = *values;
+	values->reserve( 0 );
 	values->capacity();
 	values->size();
 	std::_Construct( place, value );

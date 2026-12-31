@@ -61,6 +61,18 @@ tString::tString(const char *s)
 	mIncorporateCharList(s);
 }
 
+// FUNCTION: STARFLEETOP 0x006231d0
+tString::tString(const std::string& s)
+{
+	fInstanceControl.fTempExternalCharRepresentation = NULL;
+	fInstanceControl.fSizeOfExternalCharAllocation = 0;
+	fInstanceControl.fTempOperatorSpace = NULL;
+	fInstanceControl.fMemLimit = 0;
+	fInstanceControl.fDataCount = 0;
+
+	mIncorporateCharList(s.c_str());
+}
+
 // MATCH-ONLY: the length loop is its own inline level behind the NULL test below, as in the char
 // form above; written in one body, VC6 swaps two registers in the single-character constructor.
 // HYPOTHESIS: the original's name for this helper is unknown.
