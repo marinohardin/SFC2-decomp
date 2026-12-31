@@ -111,6 +111,16 @@ public:
 	virtual void vfunction100();    // +0x18c
 	virtual void vfunction101();    // +0x190, called at the end of mInitD3D
 
+	// HYPOTHESIS: the slots of these five are not known (tView3D declares them, if at all, with
+	// placeholder signatures); declared last so that no known slot moves.
+	virtual const char *mGetView3DName();    // 0x0069d3a0
+	virtual unsigned char mEnableLuminanceTexturing(unsigned char);    // 0x0069dcb0
+	virtual unsigned long mGetDstBlendCaps();    // 0x0069e9b0
+	virtual unsigned char mSinglePassMultiTexturing() const;    // 0x0069f260
+	virtual unsigned long mGetTexturingCaps() const;    // 0x0069f270
+
+	virtual unsigned long mGetSrcBlendCaps();    // +0xa8 0x0069e940
+
 	tDDraw		*fn_0069d3e0( void );
 	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
 

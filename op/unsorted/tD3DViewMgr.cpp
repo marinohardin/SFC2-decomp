@@ -154,10 +154,24 @@ unsigned int tD3DViewMgr::mSetPolygonMode(unsigned int mode)
 	return old;
 }
 
+// FUNCTION: STARFLEETOP 0x0069e510
+unsigned int tD3DViewMgr::mGetPolygonMode()
+{
+	return field_3c34;
+}
+
 // FUNCTION: STARFLEETOP 0x0069e670
 unsigned char tD3DViewMgr::mIsBlendEnabled()
 {
 	return field_0x1ed8;
+}
+
+unsigned long fn_0069e950(unsigned long flags);
+
+// FUNCTION: STARFLEETOP 0x0069e940
+unsigned long tD3DViewMgr::mGetSrcBlendCaps()
+{
+	return fn_0069e950(((D3DDEVICEDESC *)field_3c58)->dpcTriCaps.dwSrcBlendCaps);
 }
 
 // FUNCTION: STARFLEETOP 0x0069e950
@@ -187,6 +201,12 @@ unsigned long fn_0069e950(unsigned long flags)
 	if (flags & 0x400)
 		result |= 0x400;
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e9b0
+unsigned long tD3DViewMgr::mGetDstBlendCaps()
+{
+	return fn_0069e950(((D3DDEVICEDESC *)field_3c58)->dpcTriCaps.dwDestBlendCaps);
 }
 
 // FUNCTION: STARFLEETOP 0x0069eb90
@@ -402,6 +422,24 @@ unsigned char tD3DViewSurfMgr::mIsSwapComplete()
 {
 	field_0004 = 6;
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f250
+tGLSurfMgr *tD3DViewMgr::mGetSurfMgr()
+{
+	return &field_3c10;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f260
+unsigned char tD3DViewMgr::mSinglePassMultiTexturing() const
+{
+	return field_8009;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f270
+unsigned long tD3DViewMgr::mGetTexturingCaps() const
+{
+	return field_800c;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f280

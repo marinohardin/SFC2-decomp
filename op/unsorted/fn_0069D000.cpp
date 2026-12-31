@@ -135,6 +135,12 @@ void tD3DViewMgr::mResetDataMembers()
 	field_800c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069d3a0
+const char *tD3DViewMgr::mGetView3DName()
+{
+	return "Direct3D";
+}
+
 // FUNCTION: STARFLEETOP 0x0069d3e0
 tDDraw *tD3DViewMgr::fn_0069d3e0( void )
 {
@@ -427,6 +433,14 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 #undef CHOSEN_CAPS
 #undef HARDWARE_CAPS
 #undef SOFTWARE_CAPS
+
+// FUNCTION: STARFLEETOP 0x0069dcb0
+unsigned char tD3DViewMgr::mEnableLuminanceTexturing(unsigned char enable)
+{
+	unsigned char old = field_8008;
+	field_8008 = enable;
+	return old;
+}
 
 // FUNCTION: STARFLEETOP 0x0069df50
 void tD3DViewMgr::mInitView3D(const tGLRectI *pViewPortRect)
