@@ -66,6 +66,60 @@ extern const float g_007aa094;
 // FUNCTION: STARFLEETOP 0x004ef1c3
 tMatrix gMatrix_00933960 = gMatrix_00933960_VALUE;
 
+// MATCH-ONLY: a macro, for the same reason as gMatrix_00933960_VALUE.
+#define g_00933720_VALUE { \
+	tPoint3( 0.7767f, 0.0f, 0.3883f ), \
+	tPoint3( -66.0792f, 0.0f, 11.9609f ), \
+	tPoint3( 67.6325f, 0.0f, 11.9609f ), \
+	tPoint3( -132.935f, 0.0f, 0.3883f ), \
+	tPoint3( -82.4181f, -35.3398f, 0.3884f ), \
+	tPoint3( 67.6326f, 0.0f, -11.1842f ), \
+	tPoint3( 83.9715f, -35.3398f, 0.3884f ), \
+	tPoint3( 42.3741f, -35.3398f, -6.812f ), \
+	tPoint3( 134.4884f, 0.0f, 0.3883f ), \
+	tPoint3( 0.8371f, 0.0f, -0.2848f ), \
+	tPoint3( 55.2415f, 0.0f, -0.2848f ), \
+	tPoint3( -55.2415f, 0.0f, -0.2848f ), \
+	tPoint3( -66.0791f, 0.0f, -11.1842f ), \
+	tPoint3( -0.8371f, 0.0f, -0.2848f ), \
+	tPoint3( -48.9487f, 0.0f, -11.1842f ), \
+	tPoint3( 48.9487f, 0.0f, -11.1842f ), \
+	tPoint3( 50.6463f, 0.0f, -8.2439f ), \
+	tPoint3( 42.7289f, -34.8434f, 7.6502f ), \
+	tPoint3( 49.8455f, 0.0f, 11.9609f ), \
+	tPoint3( -49.8455f, 0.0f, 11.9609f ), \
+	tPoint3( -43.3504f, -31.8004f, 8.0266f ), \
+	tPoint3( -42.0947f, -33.5572f, -7.0326f ), \
+	tPoint3( -40.8207f, -35.3398f, -6.812f ), \
+	tPoint3( 38.4161f, -64.0697f, 1.1651f ), \
+	tPoint3( 36.7884f, -68.3473f, 0.3884f ), \
+	tPoint3( -38.7872f, -62.7234f, 1.165f ), \
+	tPoint3( -37.1596f, -67.001f, 0.3884f ), \
+	tPoint3( 41.4732f, -36.6003f, -6.6561f ), \
+	tPoint3( 28.0393f, 0.0f, 49.7305f ), \
+	tPoint3( -18.1364f, -71.8446f, 32.5781f ), \
+	tPoint3( 18.1364f, -71.8446f, 32.5781f ), \
+	tPoint3( -28.0393f, 0.0f, 49.7305f ), \
+	tPoint3( -36.2727f, -71.8446f, 1.165f ), \
+	tPoint3( -28.0393f, 0.0f, -47.4004f ), \
+	tPoint3( 18.1364f, -71.8447f, -30.248f ), \
+	tPoint3( -18.1363f, -71.8447f, -30.248f ), \
+	tPoint3( 28.0393f, 0.0f, -47.4004f ), \
+	tPoint3( 36.2727f, -71.8446f, 1.1651f ), \
+	tPoint3( 8.2334f, -143.6893f, 15.4258f ), \
+	tPoint3( 16.4669f, -143.6893f, 1.1651f ), \
+	tPoint3( -8.2334f, -143.6893f, 15.4258f ), \
+	tPoint3( -16.4669f, -143.6893f, 1.1651f ), \
+	tPoint3( -8.2334f, -143.6893f, -13.0957f ), \
+	tPoint3( 8.2334f, -143.6893f, -13.0957f ), \
+	tPoint3( 0.0f, -143.6893f, 1.1651f ), \
+	tPoint3( 0.0f, 0.0f, 1.165f ), \
+	tPoint3( 56.0785f, 0.0f, 1.165f ), \
+	tPoint3( -56.0785f, 0.0f, 1.165f ) }
+// The 48 points of the mesh 0x004ef881 builds.
+// FUNCTION: STARFLEETOP 0x004ef23f
+tPoint3 g_00933720[48] = g_00933720_VALUE;
+
 extern const unsigned long g_007aa02c;
 extern const tPoint2 g_007aa030;
 
