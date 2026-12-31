@@ -14,7 +14,9 @@ struct fn_006c7260_node
 	unsigned long field_04;
 	char *field_08;
 	char *field_0c;
-	char field_10[0x14];
+	char field_10[0xc];
+	int *field_1c;
+	int field_20;
 	fn_006c7260_node *field_24;
 };
 
@@ -58,10 +60,195 @@ struct fn_006c77a0_message
 {
 	char field_00[8];
 	const char *field_08;
-	char field_0c[0x14];
+	const char *field_0c;
+	const char *field_10;
+	char field_14[0xc];
 	const char **field_20;
 	int field_24;
 };
+
+int fn_006c30f0(int *object, const char *format, ...);
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+int fn_006c5620(int chat, const char *channel);
+void fn_006c5680(int chat, const char *channel, const int *callbacks);
+void fn_006c57e0(int chat, const char *channel);
+int *fn_006c5870(int chat, const char *channel);
+int fn_006c58f0(int chat, const char *channel);
+void fn_006c5990(int chat, const char *channel, const char *topic);
+int fn_006c5a40(int chat, const char *channel);
+void fn_006c5aa0(int chat, const char *nick, const char *channel, int mode, const char *user, const char *host);
+void fn_006c5b80(int chat, const char *nick, const char *channel);
+
+// HYPOTHESIS: the arguments of callback type 6; the layout is taken from the stores below.
+struct fn_006c7300_args
+{
+	const char *m_channel;
+	const char *m_nick;
+	int m_mode;
+};
+
+// HYPOTHESIS: the arguments of callback type 12; the layout is taken from the stores below.
+struct fn_006c7300_channel_args
+{
+	const char *m_channel;
+};
+
+// MATCH-ONLY: the cast hides the "..." of fn_006c30f0 in 0x006c7300, whose call shares one stack cleanup
+// with the two calls before it; the compiler cleans up before a call it sees as variadic.
+typedef int (*fn_006c7300_format)(int *object, const char *format, const char *channel);
+
+// FUNCTION: STARFLEETOP 0x006c7300
+void fn_006c7300(int chat, fn_006c77a0_message *message)
+{
+	int *state = (int *)chat;
+	if (message->field_24 != 1)
+		return;
+	const char *channel = message->field_20[0];
+	const char *nick = message->field_08;
+	const char *user = message->field_0c;
+	const char *host = message->field_10;
+	int mode;
+	if (*nick == '@') {
+		nick++;
+		mode = 2;
+	}
+	else if (*nick == '+') {
+		nick++;
+		mode = 1;
+	}
+	else
+		mode = 0;
+	if (strcmp(nick, (const char *)state + 0x160) == 0) {
+		if (!fn_006c5620(chat, channel))
+			return;
+		fn_006c7260_key key;
+		memset(&key, 0, sizeof(key));
+		key.field_00 = 1;
+		key.field_04 = (char *)channel;
+		fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 1, &key);
+		if (!node)
+			return;
+		int *request = node->field_1c;
+		fn_006c5680(chat, channel, request);
+		fn_006c5990(chat, channel, (const char *)request + 0x34);
+		request[0x30 / 4] = 1;
+		((fn_006c7300_format)fn_006c30f0)(state + 6, "MODE %s", channel);
+	}
+	else {
+		if (fn_006c58f0(chat, channel))
+			fn_006c5aa0(chat, nick, channel, mode, user, host);
+		if (fn_006c5a40(chat, channel)) {
+			int *events = fn_006c5870(chat, channel);
+			if (events) {
+				if (events[0x8 / 4]) {
+					fn_006c7300_args args;
+					args.m_channel = channel;
+					args.m_nick = nick;
+					args.m_mode = mode;
+					fn_006c3f80(chat, 6, (void *)events[0x8 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+				}
+				if (events[0x20 / 4]) {
+					fn_006c7300_channel_args args;
+					args.m_channel = channel;
+					fn_006c3f80(chat, 12, (void *)events[0x20 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+				}
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: the arguments of callback type 7; the layout is taken from the stores below.
+struct fn_006c74c0_args
+{
+	const char *m_channel;
+	const char *m_nick;
+	int m_why;
+	const char *m_reason;
+	const char *m_kicker;
+};
+
+// FUNCTION: STARFLEETOP 0x006c74c0
+void fn_006c74c0(int chat, fn_006c77a0_message *message)
+{
+	const char *nick = message->field_08;
+	const char *channel = message->field_20[0];
+	const char *reason = message->field_20[1];
+	if (strcmp(nick, (const char *)chat + 0x160) == 0)
+		return;
+	fn_006c5b80(chat, nick, channel);
+	if (fn_006c5a40(chat, channel)) {
+		int *events = fn_006c5870(chat, channel);
+		if (events) {
+			if (events[0xc / 4]) {
+				fn_006c74c0_args args;
+				args.m_channel = channel;
+				args.m_nick = nick;
+				args.m_why = 0;
+				args.m_reason = reason;
+				args.m_kicker = NULL;
+				fn_006c3f80(chat, 7, (void *)events[0xc / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+			}
+			if (events[0x20 / 4]) {
+				fn_006c7300_channel_args args;
+				args.m_channel = channel;
+				fn_006c3f80(chat, 12, (void *)events[0x20 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: the arguments of callback type 5; the layout is taken from the stores below.
+struct fn_006c75b0_args
+{
+	const char *m_channel;
+	const char *m_kicker;
+	const char *m_reason;
+};
+
+// FUNCTION: STARFLEETOP 0x006c75b0
+void fn_006c75b0(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 2 && message->field_24 != 3)
+		return;
+	const char *channel = message->field_20[0];
+	const char *nick = message->field_20[1];
+	const char *kicker = message->field_08;
+	const char *reason;
+	if (message->field_24 == 3)
+		reason = message->field_20[2];
+	else
+		reason = "";
+	fn_006c5b80(chat, nick, channel);
+	int *events = fn_006c5870(chat, channel);
+	if (!events)
+		return;
+	if (stricmp(nick, (const char *)chat + 0x160) == 0) {
+		if (events[0x4 / 4]) {
+			fn_006c75b0_args args;
+			args.m_channel = channel;
+			args.m_kicker = kicker;
+			args.m_reason = reason;
+			fn_006c3f80(chat, 5, (void *)events[0x4 / 4], &args, (void *)events[0x2c / 4], 0, NULL, sizeof(args));
+		}
+		fn_006c57e0(chat, channel);
+	}
+	else if (fn_006c5a40(chat, channel)) {
+		if (events[0xc / 4]) {
+			fn_006c74c0_args args;
+			args.m_channel = channel;
+			args.m_nick = nick;
+			args.m_why = 2;
+			args.m_reason = reason;
+			args.m_kicker = kicker;
+			fn_006c3f80(chat, 7, (void *)events[0xc / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+		}
+		if (events[0x20 / 4]) {
+			fn_006c7300_channel_args args;
+			args.m_channel = channel;
+			fn_006c3f80(chat, 12, (void *)events[0x20 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+		}
+	}
+}
 
 void fn_006c5bf0(int chat, const char *nick, void (*callback)(int, const char *, const char *, void *), void *param);
 void fn_006c76f0(int chat, const char *nick, const char *channel, void *param);
@@ -83,8 +270,6 @@ void fn_006c7880(int chat, fn_006c77a0_message *message)
 }
 
 void fn_006c5a60(int chat, const char *channel, const char *password);
-int *fn_006c5870(int chat, const char *channel);
-int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
 
 // HYPOTHESIS: the arguments of callback type 9; the layout is taken from the stores below.
 struct fn_006c78b0_args
