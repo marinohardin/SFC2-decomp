@@ -15,6 +15,7 @@ tReconnector::tReconnector()
 
 // The destructor is inline, as in tReconnector.h; the vftable the constructor stores makes this
 // unit emit the copy claimed here.
+// FUNCTION: STARFLEETOP 0x0047f941
 // FUNCTION: STARFLEETOP 0x0047f906
 inline tReconnector::~tReconnector()
 {

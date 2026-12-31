@@ -111,6 +111,9 @@ void std::length_error::_Doraise() const
 	throw *this;
 }
 
+// The implicit copy constructor, which the copy thrown by _Doraise calls.
+// FUNCTION: STARFLEETOP 0x0045e334 ??0length_error@std@@QAE@ABV01@@Z
+
 // The library's copy_backward and copy over the queue of names at tCampaignState+0x1114.
 namespace std
 {
