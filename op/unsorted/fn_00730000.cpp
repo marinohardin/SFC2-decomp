@@ -190,6 +190,18 @@ expand:
 	return fn_00730540(pool, flags & ~2UL, size);
 }
 
+int __fastcall fn_0072fb10(char *page, int release);
+
+// FUNCTION: STARFLEETOP 0x00730510
+void __fastcall fn_00730510(char *block, int *result)
+{
+	char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+	*(char **)block = *(char **)(page + 0x0c);
+	*(char **)(page + 0x0c) = block;
+	if (!--*(unsigned short *)(page + 8))
+		*result = fn_0072fb10(page, 0);
+}
+
 char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size);
 char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags);
 

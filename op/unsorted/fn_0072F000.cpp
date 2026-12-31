@@ -34,6 +34,21 @@ unsigned long __stdcall fn_00731300(void *memory);
 extern char *g_00c7fe34;
 unsigned long __stdcall fn_0072f1c0(char *pool);
 
+unsigned long __stdcall fn_007313f0(char *pool);
+
+// FUNCTION: STARFLEETOP 0x0072f0c0
+unsigned long fn_0072f0c0(unsigned long *first, unsigned long *second)
+{
+	if (!g_00c7fe34)
+		return 0;
+	unsigned long value = fn_007313f0(g_00c7fe34);
+	if (first)
+		*first = value;
+	if (second)
+		*second = value;
+	return value;
+}
+
 // FUNCTION: STARFLEETOP 0x0072f0f0
 int fn_0072f0f0()
 {
@@ -48,7 +63,15 @@ unsigned long fn_0072f110(void *memory)
 	return fn_00731300(memory) & ~3UL;
 }
 
-void fn_0072f120();
+int __stdcall fn_00731d40(char *pool);
+
+// FUNCTION: STARFLEETOP 0x0072f120
+int fn_0072f120()
+{
+	if (!g_00c7fe34)
+		return -1;
+	return fn_00731d40(g_00c7fe34) ? -2 : -4;
+}
 
 // FUNCTION: STARFLEETOP 0x0072f140
 void fn_0072f140()
@@ -767,6 +790,18 @@ void __fastcall fn_0072fe80(char *page, unsigned short size, unsigned long bytes
 		block += size;
 	}
 	*(char **)block = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0072fed0
+void __fastcall fn_0072fed0(char *block, int *result)
+{
+	char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+	if (!*(char **)(page + 0x0c))
+		**(unsigned short **)(page + 4) = 1;
+	*(char **)block = *(char **)(page + 0x0c);
+	*(char **)(page + 0x0c) = block;
+	if (!--*(unsigned short *)(page + 8))
+		*result = fn_0072fb10(page, 0);
 }
 
 // HYPOTHESIS: the two links at offsets 2 and 6 form a circular free list.

@@ -6,6 +6,32 @@
 // HYPOTHESIS: the fourth argument selects the unsigned conversion.
 unsigned long fn_007374ca(const char* text, char** end, int base, int flags);
 
+extern "C" __declspec(dllimport) void __stdcall RaiseException(unsigned long code, unsigned long flags,
+	unsigned long count, const unsigned long* arguments);
+
+// HYPOTHESIS: the exception record handed to the system, its three arguments last.
+struct fn_00737479_record
+{
+	unsigned long code;
+	unsigned long flags;
+	void* record;
+	void* address;
+	unsigned long count;
+	unsigned long magic;
+	void* object;
+	const void* info;
+};
+
+// FUNCTION: STARFLEETOP 0x00737479
+extern "C" void __stdcall _CxxThrowException(void* object, _ThrowInfo* info)
+{
+	static const fn_00737479_record pattern = { 0xe06d7363, 1, 0, 0, 3, 0x19930520, 0, 0 };
+	fn_00737479_record thrown = pattern;
+	thrown.object = object;
+	thrown.info = info;
+	RaiseException(thrown.code, thrown.flags, thrown.count, (const unsigned long*)&thrown.magic);
+}
+
 // FUNCTION: STARFLEETOP 0x007374b3
 extern "C" long __cdecl strtol(const char* text, char** end, int base)
 {
