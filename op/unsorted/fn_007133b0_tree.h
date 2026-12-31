@@ -24,6 +24,8 @@ template<> fn_007133b0_tree::const_iterator fn_007133b0_tree::lower_bound( const
 template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatabase::tID& _Kv );
 template<> fn_007133b0_tree::_Nodeptr fn_007133b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );
 template<> void fn_007133b0_tree::iterator::_Dec();
+template<> fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00706fe0
+template<> std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Pairib std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::insert( const value_type& _X );	// 0x007062f0
 
 // The database's index of objects by allocator, by the SDK library's names for 0x007061d0,
 // 0x007064b0 (its single-element erase) and 0x00706890 (its subtree erase).
@@ -31,6 +33,7 @@ typedef std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Imp fn_00706
 template<> void fn_007061d0_tree::iterator::_Inc();
 template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _P );
 template<> void fn_007061d0_tree::_Erase( _Nodeptr _X );
+template<> std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Pairib std::map<long, std::vector<nDatabase::tDatabaseObject*> >::insert( const value_type& _X );	// 0x007060e0
 
 // MATCH-ONLY: the original calls the value's destructor (0x00571ade) directly.
 template<> inline void fn_007061d0_tree::_Destval( _Tptr _P )

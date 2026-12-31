@@ -14,28 +14,59 @@
 // The trees and their shared members are declared in unsorted/fn_007133b0_tree.h; empty lines keep
 // the line numbers.
 #include "unsorted/fn_007133b0_tree.h"
+#include "unsorted/fn_0042da9a_iterator.h"
+#include "unsorted/fn_005727a2_map.h"
 
+// The library's tree insert, which the original expands in the map's (0x007060e0).
+// MATCH-ONLY: a specialization that calls the node insertion (0x005727a2) and the iterator's step
+// back (0x0042dcfb) by the names their addresses have.
+template<> inline fn_007061d0_tree::_Pairib fn_007061d0_tree::insert( const value_type& _V )
+{
+	typedef iterator (fn_007061d0_tree::*iInsert)( _Nodeptr, _Nodeptr, const value_type& );
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( ( this->*(iInsert)&fn_005727a2_map::fn_005727a2 )( _X, _Y, _V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( ( this->*(iInsert)&fn_005727a2_map::fn_005727a2 )( _X, _Y, _V ), true ) );
+	else
+		( (fn_0042da9a_iterator *)&_P )->fn_0042dcfb();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( ( this->*(iInsert)&fn_005727a2_map::fn_005727a2 )( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
 
+// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
+// MATCH-ONLY: the value's destructor (0x0070ca70) carries the name of the storage's block map, whose
+// value is 8-byte aligned; the pack keeps this tree's value at +0xc.
+#pragma pack(push, 4)
+struct fn_00706fa0_Node
+{
+    fn_00706fa0_Node* left;
+    fn_00706fa0_Node* parent;
+    fn_00706fa0_Node* right;
+    std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> value;
+};
+#pragma pack(pop)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+class fn_00706fa0_Tree
+{
+public:
+    int field_0;
+    int field_4;
+    fn_00706fa0_Node* field_8;
+    void fn_00706fa0(fn_00706fa0_Node* node);
+};
 
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x00706010
@@ -85,6 +116,23 @@ void fn_emit_00706070( const std::vector<nDatabase::tDatabaseObject*>& v )
 }
 #pragma inline_depth()
 
+// The library's map insert (<map>), with the tree's expanded.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x007060e0
+template<> std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Pairib std::map<long, std::vector<nDatabase::tDatabaseObject*> >::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
+// MATCH-ONLY: makes VC6 emit the insert above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_007060e0( std::map<long, std::vector<nDatabase::tDatabaseObject*> >& objects, const std::map<long, std::vector<nDatabase::tDatabaseObject*> >::value_type& value )
+{
+	objects.insert( value );
+}
+#pragma inline_depth()
+
 // The library's range erase of that tree.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x007061d0
@@ -119,6 +167,57 @@ template<> inline std::pair<const long, std::vector<nDatabase::tDatabaseObject*>
 void fn_emit_00706280( const long& id, const std::vector<nDatabase::tDatabaseObject*>& v )
 {
 	std::pair<const long, std::vector<nDatabase::tDatabaseObject*> > value( id, v );
+}
+#pragma inline_depth()
+
+// The same insert, for the map from IDs to database objects.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x007062f0
+template<> std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Pairib std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
+// The library's range erase of that map's tree.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the subtree erase is
+// written out, as the original expands it once here and calls its copy (0x00706fa0) for the rest.
+// HYPOTHESIS: every byte agrees; the one difference is the name of that copy, claimed below as
+// fn_00706fa0_Tree::fn_00706fa0, which 0x00703be0 calls as this tree's _Erase.
+// FUNCTION: STARFLEETOP 0x007063e0
+template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_00706fa0_Tree *)this )->fn_00706fa0( (fn_00706fa0_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			_Destval( &_Value( _X ) );
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
+// MATCH-ONLY: makes VC6 emit the insert and the range erase above out of line.
+#pragma inline_depth( 0 )
+void fn_emit_007062f0( std::map<nDatabase::tID, nDatabase::tDatabaseObject*>& objects, const std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::value_type& value )
+{
+	objects.insert( value );
+}
+void fn_emit_007063e0( fn_007133b0_tree& tree, fn_007133b0_tree::iterator first, fn_007133b0_tree::iterator last )
+{
+	tree.erase( first, last );
 }
 #pragma inline_depth()
 
@@ -481,28 +580,6 @@ template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatab
 			_L = _X, _X = _Left( _X );
 	return ( _Pairii( iterator( _L ), iterator( _U ) ) );
 }
-
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-// MATCH-ONLY: the value's destructor (0x0070ca70) carries the name of the storage's block map, whose
-// value is 8-byte aligned; the pack keeps this tree's value at +0xc.
-#pragma pack(push, 4)
-struct fn_00706fa0_Node
-{
-    fn_00706fa0_Node* left;
-    fn_00706fa0_Node* parent;
-    fn_00706fa0_Node* right;
-    std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> value;
-};
-#pragma pack(pop)
-
-class fn_00706fa0_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_00706fa0_Node* field_8;
-    void fn_00706fa0(fn_00706fa0_Node* node);
-};
 
 // FUNCTION: STARFLEETOP 0x00706fa0
 void fn_00706fa0_Tree::fn_00706fa0(fn_00706fa0_Node* node)
