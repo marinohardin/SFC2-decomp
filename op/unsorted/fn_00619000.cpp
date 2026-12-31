@@ -372,3 +372,134 @@ int __stdcall fn_00619bc0( const void* pDesc, unsigned long* pTimeout, unsigned 
 	( (std::vector< tCoopThread* >*)pContext )->push_back( (tCoopThread*)new fn_00613f80_Target( (void*)pDesc ) );
 	return 1;
 }
+
+#include "unsorted/fn_006166c0_Name.h"
+#include "unsorted/fn_00616000_DirectPlayObject.h"
+#include "unsorted/fn_00616700_Entry.h"
+#include "unsorted/fn_00616700_Provider.h"
+#include "unsorted/fn_006724f0_pair.h"
+#include "unsorted/fn_00618840_owner.h"
+#include "unsorted/fn_00618950_owner.h"
+
+// HYPOTHESIS: DirectPlay's service providers; 0x00619dc0 gives each its name.
+extern const GUID g_007bb0d8;	// "Modem"
+extern const GUID g_007bb0f8;	// "IP"
+extern const GUID g_007bb108;	// "IPX"
+extern const GUID g_007b6650;	// "DPSim"
+extern const GUID g_007b6660;	// "MPlayer"
+// HYPOTHESIS: the class id and interface id of the DirectPlay object.
+extern const GUID g_007bb118;
+extern const GUID g_007bb128;
+
+// MATCH-ONLY: the library's _Insert (0x00613920) and the iterator's _Dec (0x006d40d0), which the
+// original shares between its trees, declared as specializations, so that VC6 calls them and emits
+// no copy of them.
+typedef std::map<long, long>::_Imp fn_00619dc0_tree;
+template<> fn_00619dc0_tree::iterator fn_00619dc0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
+typedef std::map<char, long>::_Imp fn_00619dc0_decTree;
+template<> void fn_00619dc0_decTree::iterator::_Dec();
+
+class fn_00619dc0_map : public fn_00619dc0_tree
+{
+public:
+	typedef std::map<long, long>::_Kfn	_Kfn;
+	// MATCH-ONLY: the library's insert(_V), which the original expanded here, with _Dec and the
+	// pair's constructor by their shared names. The last pair's constructor is a call, the others
+	// are expanded, as in the original.
+	__forceinline fn_006724f0_pair	insert( const value_type& _V )
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		bool _Ans = true;
+		while ( _X != _Nil )
+		{
+			_Y = _X;
+			_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+			_X = _Ans ? _Left( _X ) : _Right( _X );
+		}
+		if ( _Multi )
+			return fn_006724f0_pair( shared( _Insert( _X, _Y, _V ) ), true, fn_006724f0_inline );
+		iterator _P = iterator( _Y );
+		if ( !_Ans )
+			;
+		else if ( _P == begin() )
+			return fn_006724f0_pair( shared( _Insert( _X, _Y, _V ) ), true, fn_006724f0_inline );
+		else
+			( (fn_00619dc0_decTree::iterator *)&_P )->_Dec();
+		if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+			return fn_006724f0_pair( shared( _Insert( _X, _Y, _V ) ), true, fn_006724f0_inline );
+		return fn_006724f0_pair( shared( _P ), false );
+	}
+	// MATCH-ONLY: map's operator[].
+	__forceinline long&	operator[]( const long& key )
+	{
+		fn_006dc5c0_tree::iterator it = insert( value_type( key, long() ) ).first;
+		return ( **(iterator *)&it ).second;
+	}
+
+private:
+	static const fn_006dc5c0_tree::iterator&	shared( const iterator& _P ) { return (const fn_006dc5c0_tree::iterator&)_P; }
+};
+
+// DirectPlay's connection callback: tries the connection, and adds an entry with its name and its
+// provider object to the caller's map, under the number of its kind.
+// FUNCTION: STARFLEETOP 0x00619dc0
+int __stdcall fn_00619dc0( const GUID* pId, void* pConnection, unsigned long size, const void* pName, unsigned long flags, void* pContext )
+{
+	if ( pContext == 0 )
+		return 0;
+
+	bool isAvailable = true;
+	fn_00616000_DirectPlayObject* pDirectPlay;
+	long hr = CoCreateInstance( g_007bb118, 0, CLSCTX_ALL, g_007bb128, (void**)&pDirectPlay );
+	if ( hr < 0 )
+		return 0;
+	hr = pDirectPlay->InitializeConnection( pConnection, 0 );
+	if ( hr < 0 )
+		isAvailable = false;
+	pDirectPlay->Release();
+
+	fn_00616700_Entry* pEntry = new fn_00616700_Entry;
+	pEntry->fC.fn_0060f810( ( (const fn_006166c0_Name*)pName )->fShortName );
+	const fn_00618850_elem* pElem = (const fn_00618850_elem*)pId;
+	if ( *pId == g_007bb0f8 )
+	{
+		pEntry->f18 = 1;
+		pEntry->f0.fn_0060f810( "IP" );
+		pEntry->fProvider = (fn_00616700_Provider*)new fn_00618950_owner( pElem, size, pConnection );
+	}
+	else if ( *pId == g_007bb108 )
+	{
+		pEntry->f18 = 2;
+		pEntry->f0.fn_0060f810( "IPX" );
+		pEntry->fProvider = (fn_00616700_Provider*)new fn_00618af0_owner( pElem, size, pConnection );
+	}
+	else if ( *pId == g_007bb0d8 )
+	{
+		pEntry->f18 = 3;
+		pEntry->f0.fn_0060f810( "Modem" );
+		pEntry->fProvider = new fn_00616700_Provider( pElem, size, pConnection );
+	}
+	else if ( *pId == g_007bb0e8 )
+	{
+		pEntry->f18 = 4;
+		pEntry->f0.fn_0060f810( "Serial" );
+		pEntry->fProvider = (fn_00616700_Provider*)new fn_00618f70_owner( pElem, size, pConnection );
+	}
+	else if ( *pId == g_007b6650 )
+	{
+		pEntry->f18 = 6;
+		pEntry->f0.fn_0060f810( "DPSim" );
+		pEntry->fProvider = (fn_00616700_Provider*)new fn_00618950_owner( pElem, size, pConnection );
+	}
+	else if ( *pId == g_007b6660 )
+	{
+		pEntry->f18 = 7;
+		pEntry->f0.fn_0060f810( "MPlayer" );
+		pEntry->fProvider = (fn_00616700_Provider*)new fn_00618950_owner( pElem, size, pConnection );
+	}
+	( (fn_00618840_owner*)pEntry )->fn_00618840( isAvailable );
+	if ( pEntry->f18 != 0 )
+		( *(fn_00619dc0_map*)pContext )[ pEntry->f18 ] = (long)pEntry;
+	return 1;
+}
