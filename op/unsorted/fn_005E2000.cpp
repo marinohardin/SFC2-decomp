@@ -5,41 +5,115 @@
 
 #include <string>
 
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005e1eed
+void fn_005e1eed()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c38de8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e1efe
+tMatrix g_00c38de8;
+
+// HYPOTHESIS: a static std::string member at 0x00c38dd8; its class and name are not known.
+class g_00c38dd8_Owner
+{
+public:
+	static std::string g_00c38dd8;
+};
+
+// FUNCTION: STARFLEETOP 0x005e2112
 // FUNCTION: STARFLEETOP 0x005e2106
 // FUNCTION: STARFLEETOP 0x005e20d3
-std::string g_00c38dd8 = "MapCompass";
+std::string g_00c38dd8_Owner::g_00c38dd8 = "MapCompass";
 
-// HYPOTHESIS: a global std::string at 0x00c38dc0; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38dc0; its class and name are not known.
+class g_00c38dc0_Owner
+{
+public:
+	static std::string g_00c38dc0;
+};
+
+// FUNCTION: STARFLEETOP 0x005e2178
 // FUNCTION: STARFLEETOP 0x005e216c
 // FUNCTION: STARFLEETOP 0x005e2139
-std::string g_00c38dc0 = "mapup";
+std::string g_00c38dc0_Owner::g_00c38dc0 = "mapup";
 
-// HYPOTHESIS: a global std::string at 0x00c38db0; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38db0; its class and name are not known.
+class g_00c38db0_Owner
+{
+public:
+	static std::string g_00c38db0;
+};
+
+// FUNCTION: STARFLEETOP 0x005e21de
 // FUNCTION: STARFLEETOP 0x005e21d2
 // FUNCTION: STARFLEETOP 0x005e219f
-std::string g_00c38db0 = "mapdown";
+std::string g_00c38db0_Owner::g_00c38db0 = "mapdown";
 
-// HYPOTHESIS: a global std::string at 0x00c38da0; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38da0; its class and name are not known.
+class g_00c38da0_Owner
+{
+public:
+	static std::string g_00c38da0;
+};
+
+// FUNCTION: STARFLEETOP 0x005e2244
 // FUNCTION: STARFLEETOP 0x005e2238
 // FUNCTION: STARFLEETOP 0x005e2205
-std::string g_00c38da0 = "mapright";
+std::string g_00c38da0_Owner::g_00c38da0 = "mapright";
 
-// HYPOTHESIS: a global std::string at 0x00c38d90; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38d90; its class and name are not known.
+class g_00c38d90_Owner
+{
+public:
+	static std::string g_00c38d90;
+};
+
+// FUNCTION: STARFLEETOP 0x005e22aa
 // FUNCTION: STARFLEETOP 0x005e229e
 // FUNCTION: STARFLEETOP 0x005e226b
-std::string g_00c38d90 = "mapleft";
+std::string g_00c38d90_Owner::g_00c38d90 = "mapleft";
 
-// HYPOTHESIS: a global std::string at 0x00c38d80; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38d80; its class and name are not known.
+class g_00c38d80_Owner
+{
+public:
+	static std::string g_00c38d80;
+};
+
+// FUNCTION: STARFLEETOP 0x005e2310
 // FUNCTION: STARFLEETOP 0x005e2304
 // FUNCTION: STARFLEETOP 0x005e22d1
-std::string g_00c38d80 = "mapin";
+std::string g_00c38d80_Owner::g_00c38d80 = "mapin";
 
-// HYPOTHESIS: a global std::string at 0x00c38d70; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38d70; its class and name are not known.
+class g_00c38d70_Owner
+{
+public:
+	static std::string g_00c38d70;
+};
+
+// FUNCTION: STARFLEETOP 0x005e2376
 // FUNCTION: STARFLEETOP 0x005e236a
 // FUNCTION: STARFLEETOP 0x005e2337
-std::string g_00c38d70 = "mapout";
+std::string g_00c38d70_Owner::g_00c38d70 = "mapout";
 
-// HYPOTHESIS: a global std::string at 0x00c38d60; its name is not known.
+// HYPOTHESIS: a static std::string member at 0x00c38d60; its class and name are not known.
+class g_00c38d60_Owner
+{
+public:
+	static std::string g_00c38d60;
+};
+
+// FUNCTION: STARFLEETOP 0x005e23dc
 // FUNCTION: STARFLEETOP 0x005e23d0
 // FUNCTION: STARFLEETOP 0x005e239d
-std::string g_00c38d60 = "mapcenter";
+std::string g_00c38d60_Owner::g_00c38d60 = "mapcenter";
