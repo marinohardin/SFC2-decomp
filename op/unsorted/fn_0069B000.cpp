@@ -347,3 +347,11 @@ void tMatrix::mMult(tMatrix &a, const tMatrix &b) const
 		BestMult((float *)this, (float *)&b, (float *)&a);
 	}
 }
+
+extern "C" void M3DK6_Mat4Mul4x4_4x4( const float *a, const float *b, float *result );	// 0x0062accc
+
+// FUNCTION: STARFLEETOP 0x0069c230
+void ThreeDMult( float *a, float *b, float *result )
+{
+	M3DK6_Mat4Mul4x4_4x4( a, b, result );
+}
