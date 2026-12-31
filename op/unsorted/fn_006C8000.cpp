@@ -5,6 +5,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <winsock.h>
 
 #include "unsorted/fn_006c7260_list.h"
 #include "unsorted/fn_006c7260_key.h"
@@ -13,6 +14,12 @@ fn_006c7260_node *fn_006c7260( fn_006c7260_list *list, int count, fn_006c7260_ke
 void fn_006c63b0( int chat, int *request, int *args );
 int *fn_006c5870( int chat, const char *channel );
 int fn_006c3f80( int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size );
+struct fn_006c6ad0_mode;
+fn_006c6ad0_mode *fn_006c6ad0( const char *text, void **params, int count );
+void fn_006c6d00( int *flags, fn_006c6ad0_mode *modes );
+int fn_006c5910( int chat, const char *channel, int *mode );
+void fn_006c5950( int chat, const char *channel, const int *mode );
+void fn_006c2320( int chat );
 
 // Unit-local stand-in; the name is not known.
 struct fn_006c9540_message
@@ -412,6 +419,23 @@ void fn_006c8890( fn_006c7260_list *list, fn_006c9540_message *message )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006c8cf0
+void fn_006c8cf0( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	char text[128];
+
+	if ( message->field_24 == 1 )
+	{
+		char *at = strchr( message->field_20[0], '@' );
+		if ( at && list->field_0c )
+		{
+			list->field_0c( list, inet_addr( at + 1 ), text, list->field_14 );
+			strcpy( list->field_260, text );
+		}
+		fn_006c2320( (int)list );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006c8d80
 void fn_006c8d80( fn_006c7260_list *list )
 {
@@ -421,6 +445,102 @@ void fn_006c8d80( fn_006c7260_list *list )
 	fn_006c7260_node *node = fn_006c7260( list, 1, &key );
 	if ( node )
 		*node->field_1c = 1;
+}
+
+// Unit-local stand-in; the name is not known.
+struct fn_006c8dc0_data
+{
+	int field_00;
+	int field_04;
+	char **field_08;
+	int *field_0c;
+	char **field_10;
+};
+
+// Unit-local stand-in; the name is not known. The function leaves field_14 unset.
+struct fn_006c8dc0_args
+{
+	int field_00;
+	int field_04;
+	char *field_08;
+	char *field_0c;
+	int field_10;
+	int field_14;
+};
+
+// FUNCTION: STARFLEETOP 0x006c8dc0
+void fn_006c8dc0( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 != 4 )
+		return;
+
+	fn_006c7260_key key;
+	memset( &key, 0, sizeof( key ) );
+	key.field_00 = 0;
+	fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+	if ( node && node->field_10 )
+	{
+		fn_006c8dc0_data *data = (fn_006c8dc0_data *)node->field_1c;
+
+		int size = strlen( message->field_20[1] ) + 1;
+		char *first = (char *)malloc( size );
+		if ( !first )
+			return;
+		memcpy( first, message->field_20[1], size );
+
+		int number = atoi( message->field_20[2] );
+
+		size = strlen( message->field_20[3] ) + 1;
+		char *second = (char *)malloc( size );
+		if ( !second )
+		{
+			free( first );
+			return;
+		}
+		memcpy( second, message->field_20[3], size );
+
+		int index = data->field_04;
+		fn_006c8dc0_args args;
+		args.field_00 = 1;
+		args.field_04 = index;
+		args.field_08 = first;
+		args.field_0c = second;
+		args.field_10 = number;
+		fn_006c3f80( (int)list, 14, node->field_10, &args, node->field_18, node->field_20, 0, sizeof( args ) );
+
+		char **names = (char **)realloc( data->field_08, ( data->field_04 + 1 ) * sizeof( char * ) );
+		if ( !names )
+		{
+			free( first );
+			free( second );
+			return;
+		}
+		data->field_08 = names;
+		data->field_08[index] = first;
+
+		int *numbers = (int *)realloc( data->field_0c, ( data->field_04 + 1 ) * sizeof( int ) );
+		if ( !numbers )
+		{
+			free( first );
+			free( second );
+			return;
+		}
+		data->field_0c = numbers;
+		data->field_0c[index] = number;
+
+		char **texts = (char **)realloc( data->field_10, ( data->field_04 + 1 ) * sizeof( char * ) );
+		if ( !texts )
+		{
+			free( first );
+			free( second );
+		}
+		else
+		{
+			data->field_10 = texts;
+			data->field_10[index] = second;
+			data->field_04++;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006c8fb0
@@ -441,6 +561,55 @@ void fn_006c8fb0( fn_006c7260_list *list )
 		args[3] = data[4];
 		fn_006c63b0( (int)list, (int *)node, args );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c9020
+void fn_006c9020( fn_006c7260_list *list, fn_006c9540_message *message )
+{
+	if ( message->field_24 < 3 )
+		return;
+
+	char *channel = message->field_20[1];
+	char *text = message->field_20[2];
+	char **params = &message->field_20[3];
+	int count = message->field_24 - 3;
+	fn_006c6ad0_mode *modes = fn_006c6ad0( text, (void **)params, count );
+	if ( !modes )
+		return;
+
+	int flags[7];
+	memset( flags, 0, sizeof( flags ) );
+	fn_006c6d00( flags, modes );
+
+	int current[7];
+	if ( !fn_006c5910( (int)list, channel, current ) )
+	{
+		fn_006c5950( (int)list, channel, flags );
+		int *events = fn_006c5870( (int)list, channel );
+		if ( events && events[6] )
+		{
+			int args[2];
+			args[0] = (int)channel;
+			args[1] = (int)flags;
+			fn_006c3f80( (int)list, 10, (void *)events[6], args, (void *)events[11], 0, channel, sizeof( args ) );
+		}
+	}
+
+	fn_006c7260_key key;
+	memset( &key, 0, sizeof( key ) );
+	key.field_00 = 5;
+	key.field_04 = channel;
+	fn_006c7260_node *node = fn_006c7260( list, 1, &key );
+	if ( node )
+	{
+		int args[3];
+		args[0] = 1;
+		args[1] = (int)channel;
+		args[2] = (int)flags;
+		fn_006c63b0( (int)list, (int *)node, args );
+	}
+
+	free( modes );
 }
 
 // FUNCTION: STARFLEETOP 0x006c9540

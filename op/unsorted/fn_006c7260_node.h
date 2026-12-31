@@ -8,9 +8,11 @@ struct fn_006c7260_node
 	unsigned long field_04;
 	char *field_08;
 	char *field_0c;
-	char field_10[0xc];
+	void *field_10;
+	void *field_14;
+	void *field_18;
 	int *field_1c;
-	char field_20[4];
+	int field_20;
 	fn_006c7260_node *field_24;
 };
 
