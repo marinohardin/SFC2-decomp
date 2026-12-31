@@ -223,10 +223,7 @@ tSfcApp3d::~tSfcApp3d()
 {
 }
 
-// The whole routine, 0x0040ab74..0x0040ad35: each try block is a shutdown step that must not stop
-// the ones after it. HYPOTHESIS: all 165 bytes the analysis gives it (two try blocks and their
-// handlers) match; the rest is listed as functions of its own from 0x0040ac19 on, so the rebuilt
-// remainder scores as extra. The rebuilt size, 449 bytes, is the size of the whole range.
+// Each try block is a shutdown step that must not stop the ones after it.
 // FUNCTION: STARFLEETOP 0x0040ab74
 void tSfcApp3d::vfunction12()
 {
@@ -286,95 +283,6 @@ void tSfcApp3d::vfunction12()
 		fn_0060c3fa();
 	} catch (...) {
 	}
-	try {
-		tThreadPool::Instance()->Shutdown(1);
-	} catch (...) {
-	}
-}
-
-// The recorded 37 bytes are not a function of their own: they are the third and fourth try
-// blocks of tSfcApp3d::vfunction12 (EH states 4 and 6, written in vfunction12 above), reached
-// by falling through from the catch continuation of the second block. The row is written as
-// those two steps so it scores; the try blocks and the frame belong to the enclosing routine.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
-// FUNCTION: STARFLEETOP 0x0040ac19
-void fn_0040ac19()
-{
-	try {
-		g_p0096d5d8->fn_00510b1b();
-	} catch (...) {
-	}
-	try {
-		g_0090bf18.fn_00458928();
-	} catch (...) {
-	}
-}
-
-// The recorded 46 bytes are not a function of their own: they are the fifth and sixth try
-// blocks of tSfcApp3d::vfunction12 (EH states 8 and 10, written in vfunction12 above), reached
-// by falling through from the catch continuation of the fourth block. The row is written as
-// those two steps so it scores; the try blocks and the frame belong to the enclosing routine.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
-// FUNCTION: STARFLEETOP 0x0040ac4a
-void fn_0040ac4a()
-{
-	try {
-		fn_004ecee3();
-		g_008e0678.mDone();
-		g_00894b28.mDone();
-	} catch (...) {
-	}
-	try {
-		fn_00469ed8();
-	} catch (...) {
-	}
-}
-
-// The recorded 38 bytes are not a function of their own: they are the seventh and eighth try
-// blocks of tSfcApp3d::vfunction12 (written in vfunction12 above), reached by falling through
-// from the catch continuation of the sixth block. The row is written as those two steps so it
-// scores; the try blocks and the frame belong to the enclosing routine.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
-// FUNCTION: STARFLEETOP 0x0040ac84
-void fn_0040ac84()
-{
-	try {
-		g_p00898c24->vfunction3();
-	} catch (...) {
-	}
-	try {
-		g_p008cc580->vfunction3();
-	} catch (...) {
-	}
-}
-
-// The recorded 32 bytes are not a function of their own: they are the ninth and tenth try
-// blocks of tSfcApp3d::vfunction12 (EH states 0x10 and 0x12, written in vfunction12 above),
-// reached by falling through from the catch continuation of the eighth block; `this` is read
-// back from the enclosing frame. The row is written as those two steps so it scores.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
-// FUNCTION: STARFLEETOP 0x0040acb6
-void tSfcApp3d::fn_0040acb6()
-{
-	try {
-		fn_00504399();
-	} catch (...) {
-	}
-	try {
-		m_field24.fn_0040147b();
-	} catch (...) {
-	}
-}
-
-// The recorded 36 bytes are not a function of their own: they are the thirteenth and last try
-// block of tSfcApp3d::vfunction12 (EH state 0x18, written in vfunction12 above), reached by
-// falling through from the catch continuation of the twelfth block, followed by the routine's
-// epilogue (the saved ebx, esi and edi and the exception frame belong to the enclosing routine).
-// The row is written as that one step so it scores.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
-// FUNCTION: STARFLEETOP 0x0040ad0b
-void fn_0040ad0b()
-{
 	try {
 		tThreadPool::Instance()->Shutdown(1);
 	} catch (...) {

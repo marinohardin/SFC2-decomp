@@ -139,6 +139,14 @@ Two things are still open:
 
 ## Version history
 
+- `17`: the function list gains the code that lay between its rows (`analysis/results/function_corrections.tsv`
+  gives each row and the reason): 2,660 functions, most of them pieces the compiler writes for a global
+  object (initializer bodies, `atexit` registrations and destructors), unnamed and unclaimed. 15 rows
+  that were pieces of a function or filler are gone; 0x0040ac19, 0x0040ac4a, 0x0040ac84, 0x0040acb6 and
+  0x0040ad0b of them were claimed as partials, and their code is in 0x0040ab74. 66 rows have a new size.
+  No file under `op/` is renamed: the new functions belong to the units beside them, whose ranges in
+  `op/UNITS.tsv` grow. A consumer that takes a function's extent from the list, or treats the space between
+  rows as data, reads the new list.
 - `16`: new: `op/X86_ASSEMBLY.tsv` and the `X86-ASSEMBLY` marker, which list and mark every function
   and inline helper written in x86 assembly ("x86 assembly" above). 84 functions of Microsoft's runtime
   library are newly claimed, under their original names where C++ allows them, among them `strlen`,

@@ -2,12 +2,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00401d61	FUN_00401d61	unsorted/fn_00401D61.cpp	structural	99.439	23	0	
 0x00407a31	tSession::~tSession	unsorted/fn_00407000.cpp	structural	99.589	1	0	
 0x004085c2	FUN_004085c2	unsorted/fn_00408000.cpp	registers	99.460	23	0	
-0x0040ab74	tSfcApp3d::vfunction12	unsorted/tSfcApp3d.cpp	structural	0.000	72	0	
-0x0040ac19	FUN_0040ac19	unsorted/tSfcApp3d.cpp	structural	26.364	25	0	
-0x0040ac4a	FUN_0040ac4a	unsorted/tSfcApp3d.cpp	structural	22.609	27	0	
-0x0040ac84	FUN_0040ac84	unsorted/tSfcApp3d.cpp	structural	36.154	27	0	
-0x0040acb6	FUN_0040acb6	unsorted/tSfcApp3d.cpp	structural	11.429	27	0	
-0x0040ad0b	FUN_0040ad0b	unsorted/tSfcApp3d.cpp	structural	38.182	22	0	
 0x0040e699	FUN_0040e699	unsorted/fn_0040D63F.cpp	structural	89.448	5	0	
 0x0040e70f	FUN_0040e70f	unsorted/fn_0040D63F.cpp	structural	88.667	5	0	
 0x0040f15a	tSphere::vfunction2	unsorted/tSphere.cpp	registers	99.984	1	0	
@@ -32,7 +26,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0046f292	tState_Namespace_Multiplayer::tState_Multiplayer::vfunction3	unsorted/tState_Namespace_Multiplayer__tState_Multiplayer.cpp	structural	99.766	5	0	
 0x00479156	FUN_00479156	unsorted/fn_00479000.cpp	structural	99.919	1	0	
 0x0047b31b	tState_ContCampaign::vfunction2	unsorted/tState_ContCampaign.cpp	structural	88.200	30	0	
-0x0048402c	tSndMgr_None::tSndMgr_None_Constructor_or_Destructor	unsorted/tSndMgr_None.cpp	structural	20.000	8	0	
 0x00492858	FUN_00492858	unsorted/tShuttlePanel.cpp	structural	96.629	62	0	
 0x004955fc	tMultiPhotonPanel::vfunction9	unsorted/tMultiPhotonPanel.cpp	structural	91.087	3	0	
 0x00495a02	tMultiPlasmaPanel::vfunction9	unsorted/tMultiPlasmaPanel.cpp	structural	91.800	3	0	
@@ -133,7 +126,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00695510	FUN_00695510	unsorted/fn_00695000.cpp	order	99.267	2	0	
 0x00695970	FUN_00695970	unsorted/fn_00695000.cpp	registers	99.497	23	0	
 0x00696db0	FUN_00696db0	unsorted/fn_00696000.cpp	structural	95.273	88	0	
-0x0069d3f0	FUN_0069d3f0	unsorted/fn_0069D000.cpp	structural	36.945	674	0	
+0x0069d3f0	FUN_0069d3f0	unsorted/fn_0069D000.cpp	structural	12.986	1990	0	
 0x006a13c0	tGLSurface::vfunction19	unsorted/tGLSurface.cpp	registers	99.972	2	0	
 0x006a1770	tGLSurface::vfunction20	unsorted/tGLSurface.cpp	structural	99.641	13	0	
 0x006a8930	FUN_006a8930	dmp3d/d3d/d3dViewMgr_Tex.cpp	structural	99.777	63	0	
@@ -142,7 +135,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006b05f0	FUN_006b05f0	unsorted/fn_006B0000.cpp	structural	17.826	1077	0	
 0x006b0b60	FUN_006b0b60	unsorted/fn_006B0000.cpp	structural	18.326	1041	0	
 0x006b1230	tSWView3D::vfunction100	unsorted/fn_006B1000.cpp	structural	99.099	13	0	
-0x006b1660	tSWView3D::vfunction99	unsorted/fn_006B1000.cpp	structural	87.083	149	0	
+0x006b1660	tSWView3D::vfunction99	unsorted/fn_006B1000.cpp	structural	89.695	135	0	
 0x006b50c0	FUN_006b50c0	unsorted/fn_006B5000.cpp	structural	94.351	152	0	
 0x006b6080	FUN_006b6080	unsorted/fn_006B6000.cpp	structural	99.177	48	0	
 0x006bdc80	FUN_006bdc80	unsorted/fn_006BD000.cpp	structural	99.486	14	0	
@@ -181,7 +174,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x007310b0	FUN_007310b0	unsorted/fn_00731000.cpp	structural	84.034	57	0	
 0x00731750	FUN_00731750	unsorted/fn_00731000.cpp	structural	99.104	1	0	
 0x00731a50	FUN_00731a50	unsorted/fn_00731000.cpp	structural	99.478	1	0	
-0x00732740	FUN_00732740	unsorted/fn_00732000.cpp	structural	69.415	19	0	
+0x00732740	FUN_00732740	unsorted/fn_00732000.cpp	structural	95.806	6	0	
 0x00732ad0	FUN_00732ad0	unsorted/fn_00732000.cpp	structural	22.105	371	0	
 0x00733250	FUN_00733250	unsorted/fn_00733000.cpp	structural	54.000	12	0	
 0x00733b80	FUN_00733b80	unsorted/fn_00733000.cpp	structural	97.753	2	0	

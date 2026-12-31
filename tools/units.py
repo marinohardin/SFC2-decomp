@@ -30,6 +30,10 @@ Evidence, strongest first:
 address: a class of the game that is the only one with members in it, with the unit's address
 behind the class where another unit has that name. It moves no function and changes no label.
 
+`analysis/results/unit_added_functions.tsv` lists functions that entered the function list after the
+tree was laid out. They are no evidence and start no unit: each joins the unit beside it (the one after
+it when the marker of an object start lies before it, else the one before it), of its own profile.
+
 An object start is a hard boundary for every unit but those the evidence above names (assert-path,
 sdk-member, recorded): a class unit never runs across one (the class keeps its largest run between
 two of them) and neither does a run of the rest. An assert-path or sdk-member unit that runs across
@@ -63,6 +67,7 @@ FUNCTIONS_CSV = os.path.join(REPO, 'ghidra', 'exports', 'functions.csv')
 SDK_MATCHES = os.path.join(REPO, 'analysis', 'results', 'StarFleetOP_2552_sdklib_matches.tsv')
 RECORDED = os.path.join(REPO, 'analysis', 'results', 'unit_evidence.tsv')
 UNIT_NAMES = os.path.join(REPO, 'analysis', 'results', 'unit_names.tsv')
+ADDED = os.path.join(REPO, 'analysis', 'results', 'unit_added_functions.tsv')
 OBJECT_MARKERS = os.path.join(REPO, 'analysis', 'results', 'object_markers.tsv')
 MARKER_HOLDS = os.path.join(REPO, 'analysis', 'results', 'object_marker_holds.tsv')
 GAME = os.path.join(REPO, 'op')
@@ -181,12 +186,23 @@ def _read_table(path):
         return list(csv.DictReader((line for line in f if not line.startswith('#')), delimiter='\t'))
 
 
-def read_starts(path=OBJECT_MARKERS, holds=MARKER_HOLDS):
+def _laid_out(address, core):
+    """The first function at or after `address` that the tree was laid out with: `core` holds
+    those in order, without the functions added later. `address` itself when `core` is None."""
+    if core is None:
+        return address
+    i = bisect.bisect_left(core, address)
+    return core[i] if i < len(core) else address
+
+
+def read_starts(path=OBJECT_MARKERS, holds=MARKER_HOLDS, core=None):
     """The object starts: the set of first functions of the object-marker table, less those the
-    holds table lists (first_function, reason). An empty set when there is no marker table."""
+    holds table lists (first_function, reason). An empty set when there is no marker table.
+    With `core`, the addresses of the functions the tree was laid out with, a start that is a
+    function added later (unit_added_functions.tsv) counts as the next of those."""
     if not os.path.exists(path):
         return set()
-    starts = {int(r['first_function'], 16) for r in _read_table(path)}
+    starts = {_laid_out(int(r['first_function'], 16), core) for r in _read_table(path)}
     held = set()
     if os.path.exists(holds):
         for r in _read_table(holds):
@@ -200,6 +216,51 @@ def read_starts(path=OBJECT_MARKERS, holds=MARKER_HOLDS):
                 raise ValueError(f'{name}: 0x{address:08x} is no object start')
             held.add(address)
     return starts - held
+
+
+def read_added(path=ADDED):
+    """The addresses of the functions that join the unit beside them; empty without the table."""
+    if not os.path.exists(path):
+        return set()
+    out = set()
+    for r in _read_table(path):
+        address = int(r['address'], 16)
+        if address in out:
+            raise ValueError(f'{os.path.basename(path)}: 0x{address:08x} is listed twice')
+        out.add(address)
+    return out
+
+
+def read_markers(path=OBJECT_MARKERS, starts=(), core=None):
+    """{object start: address of the marker before it}, for the object starts that are applied."""
+    if not os.path.exists(path):
+        return {}
+    markers = {_laid_out(int(r['first_function'], 16), core): int(r['marker'], 16)
+               for r in _read_table(path)}
+    return {start: marker for start, marker in markers.items() if start in starts}
+
+
+def join_added(rows, added, markers):
+    """Put each function of `added` in the unit of `rows` beside it. Changes no unit's name,
+    evidence or profile, only its range and its number of functions."""
+    firsts = [int(r['first'], 16) for r in rows]
+    lasts = [int(r['last'], 16) for r in rows]
+    for address in sorted(added):
+        i = bisect.bisect_right(firsts, address) - 1
+        if i < 0 or address > lasts[i]:                        # between two units
+            after = i + 1 if i + 1 < len(rows) else None
+            marker = markers.get(firsts[after]) if after is not None else None
+            order = [after, i] if marker is not None and marker <= address else [i, after]
+            own = profile_of(address, address)
+            order = [k for k in order if k is not None and k >= 0]
+            i = next((k for k in order if rows[k]['profile'] == own), None)
+            if i is None:
+                raise ValueError(f'{os.path.basename(ADDED)}: no unit beside 0x{address:08x} is '
+                                 f'compiled with its profile, {own}')
+        rows[i]['functions'] += 1
+        rows[i]['first'] = f"0x{min(address, int(rows[i]['first'], 16)):08x}"
+        rows[i]['last'] = f"0x{max(address, int(rows[i]['last'], 16)):08x}"
+    return rows
 
 
 def game_path(original):
@@ -772,8 +833,14 @@ def main(argv=None):
     sdk_units, object_headers = sdk_evidence(sdk)
     try:
         recorded = read_recorded()
-        starts = read_starts()
         names = read_recorded(UNIT_NAMES)
+        added = read_added()
+        absent = added - {fn.address for fn in fns}
+        if absent:
+            raise ValueError(f'{os.path.basename(ADDED)}: 0x{min(absent):08x} is no function')
+        listed, fns = fns, [fn for fn in fns if fn.address not in added]
+        core = [fn.address for fn in fns]
+        starts = read_starts(core=core)
         rows = build(fns, sdk_units, [], recorded, starts, names)
     except ValueError as e:
         sys.exit(f'units.py: {e}')
@@ -788,6 +855,10 @@ def main(argv=None):
               file=sys.stderr)
     if crossed:
         return 1
+    try:
+        rows = join_added(rows, added, read_markers(starts=starts, core=core))
+    except ValueError as e:
+        sys.exit(f'units.py: {e}')
     text = format_tsv(rows)
     if args.check:
         with open(UNITS_TSV) as f:
@@ -803,7 +874,7 @@ def main(argv=None):
     fn_counts = collections.Counter()
     for r in rows:
         fn_counts[r['evidence']] += r['functions']
-    print(f'units.py: {len(rows)} units for {len(fns)} functions; '
+    print(f'units.py: {len(rows)} units for {len(listed)} functions; '
           + ', '.join(f'{k} {counts[k]} units / {fn_counts[k]} functions' for k in EVIDENCE_TEXT))
     print(f'units.py: placeholders written {len(written)}, removed {len(removed)}, '
           f'left alone because they have content {len(kept)}')

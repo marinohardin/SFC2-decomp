@@ -67,6 +67,11 @@ below if you want the arm64 decompiler.
     stays 0.
   - `kind`: `function`, `thunk`, `eh-funclet` (an unwind funclet, a catch handler, or the
     ten-byte exception handler of a function; the compiler writes all three).
+  - Heads have no row, on purpose. A static initializer starts with a few instructions that only test
+    a guard or jump on (`call; jmp`, one `jmp`, a guard test); the code they lead to is the row. The
+    2,105 heads without a row hold 32,856 bytes, are not counted in the progress figures, and are
+    code of the original all the same: a full rebuild has to produce them. A few heads the
+    analysis found by itself do have rows.
 - `classes.csv`: `class,parents,all_bases,vtables,size,size_source,type_descriptor,is_library`.
   Parents come straight from the RTTI base class arrays (direct bases = skipping each base's
   `numContainedBases`); `size` is the structure length RecoverClassesFromRTTIScript inferred
