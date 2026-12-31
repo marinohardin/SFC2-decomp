@@ -78,84 +78,84 @@ public:
 // FUNCTION: STARFLEETOP 0x005e20d3
 std::string g_00c38dd8_Owner::g_00c38dd8 = "MapCompass";
 
-// HYPOTHESIS: a static std::string member at 0x00c38dc0; its class and name are not known.
-class g_00c38dc0_Owner
-{
-public:
-	static std::string g_00c38dc0;
-};
+#include "unsorted/g_00c38dc0_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e2178
 // FUNCTION: STARFLEETOP 0x005e216c
 // FUNCTION: STARFLEETOP 0x005e2139
 std::string g_00c38dc0_Owner::g_00c38dc0 = "mapup";
 
-// HYPOTHESIS: a static std::string member at 0x00c38db0; its class and name are not known.
-class g_00c38db0_Owner
-{
-public:
-	static std::string g_00c38db0;
-};
+#include "unsorted/g_00c38db0_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e21de
 // FUNCTION: STARFLEETOP 0x005e21d2
 // FUNCTION: STARFLEETOP 0x005e219f
 std::string g_00c38db0_Owner::g_00c38db0 = "mapdown";
 
-// HYPOTHESIS: a static std::string member at 0x00c38da0; its class and name are not known.
-class g_00c38da0_Owner
-{
-public:
-	static std::string g_00c38da0;
-};
+#include "unsorted/g_00c38da0_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e2244
 // FUNCTION: STARFLEETOP 0x005e2238
 // FUNCTION: STARFLEETOP 0x005e2205
 std::string g_00c38da0_Owner::g_00c38da0 = "mapright";
 
-// HYPOTHESIS: a static std::string member at 0x00c38d90; its class and name are not known.
-class g_00c38d90_Owner
-{
-public:
-	static std::string g_00c38d90;
-};
+#include "unsorted/g_00c38d90_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e22aa
 // FUNCTION: STARFLEETOP 0x005e229e
 // FUNCTION: STARFLEETOP 0x005e226b
 std::string g_00c38d90_Owner::g_00c38d90 = "mapleft";
 
-// HYPOTHESIS: a static std::string member at 0x00c38d80; its class and name are not known.
-class g_00c38d80_Owner
-{
-public:
-	static std::string g_00c38d80;
-};
+#include "unsorted/g_00c38d80_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e2310
 // FUNCTION: STARFLEETOP 0x005e2304
 // FUNCTION: STARFLEETOP 0x005e22d1
 std::string g_00c38d80_Owner::g_00c38d80 = "mapin";
 
-// HYPOTHESIS: a static std::string member at 0x00c38d70; its class and name are not known.
-class g_00c38d70_Owner
-{
-public:
-	static std::string g_00c38d70;
-};
+#include "unsorted/g_00c38d70_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e2376
 // FUNCTION: STARFLEETOP 0x005e236a
 // FUNCTION: STARFLEETOP 0x005e2337
 std::string g_00c38d70_Owner::g_00c38d70 = "mapout";
 
-// HYPOTHESIS: a static std::string member at 0x00c38d60; its class and name are not known.
-class g_00c38d60_Owner
-{
-public:
-	static std::string g_00c38d60;
-};
+#include "unsorted/g_00c38d60_Owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e23dc
 // FUNCTION: STARFLEETOP 0x005e23d0

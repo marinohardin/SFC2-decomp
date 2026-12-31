@@ -76,6 +76,42 @@ std::string g_00c3a5c0 = "MessengerRelayNameC";
 // FUNCTION: STARFLEETOP 0x00607b98
 std::string g_00c3a5b0_Owner::g_00c3a5b0 = "cRaceIcons";
 
+#include "unsorted/g_00c38dc0_Owner.h"
+#include "unsorted/g_00c38db0_Owner.h"
+#include "unsorted/g_00c38da0_Owner.h"
+#include "unsorted/g_00c38d90_Owner.h"
+#include "unsorted/g_00c38d80_Owner.h"
+#include "unsorted/g_00c38d70_Owner.h"
+#include "unsorted/g_00c38d60_Owner.h"
+#include "unsorted/g_00c39e88_Owner.h"
+#include "unsorted/g_00c39a70_Owner.h"
+
+// HYPOTHESIS: a table of ten control messages, each with the name of its button, at 0x0087b780;
+// the names of the table and its class are not known. The initializer does not store the first
+// message, so 0x11800 is taken from the same row of the table at 0x00876088.
+struct g_0087b780_Entry
+{
+	long message;
+	const char* name;
+};
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_0087b780_VALUE { \
+	{ 0x11800, g_00c38dc0_Owner::g_00c38dc0.c_str() }, \
+	{ 0x11801, g_00c38db0_Owner::g_00c38db0.c_str() }, \
+	{ 0x11802, g_00c38da0_Owner::g_00c38da0.c_str() }, \
+	{ 0x11803, g_00c38d90_Owner::g_00c38d90.c_str() }, \
+	{ 0x11804, g_00c38d80_Owner::g_00c38d80.c_str() }, \
+	{ 0x11805, g_00c38d70_Owner::g_00c38d70.c_str() }, \
+	{ 0x11806, g_00c38d60_Owner::g_00c38d60.c_str() }, \
+	{ 0x10032, g_00c39e88_Owner::g_00c39e88.c_str() }, \
+	{ 0x10c01, g_00c39a70_Owner::g_s00c39a38.c_str() }, \
+	{ 0x10c02, g_00c39a70_Owner::g_s00c39a28.c_str() } }
+
+// FUNCTION: STARFLEETOP 0x00607bf9
+g_0087b780_Entry g_0087b780[10] = g_0087b780_VALUE;
+
 // HYPOTHESIS: the global at 0x00c3a5a0 is the owner of the panel manager; its initializer zeroes
 // the flag and the pointer and registers a destructor, as c_auto_ptr's do.
 // HYPOTHESIS: a static member, as its guarded destructor shows; its class is not known.
