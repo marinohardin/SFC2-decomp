@@ -197,6 +197,47 @@ tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::iterator tCo
 	return it;
 }
 
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::tMapPair::tMapPair( tDirIterator &key, tDirIterParent &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// As the volume iterator map's.
+// FUNCTION: STARFLEETOP 0x00621f00
+template <>
+tDirIterParent &tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::operator[]( tDirIterator &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey == key )
+			break;
+
+	if ( pair == 0 )
+	{
+		tDirIterParent	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+			pair->fNext = fHead;
+		else
+			fTail = pair;
+		fHead = pair;
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
+}
+
 // FUNCTION: STARFLEETOP 0x00622070
 // FUNCTION: STARFLEETOP 0x00622090
 tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::tMapPair::~tMapPair()
@@ -217,6 +258,47 @@ template <>
 tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::less<tPath> >::end( void )
 {
 	return iterator( 0 );
+}
+
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::tMapPair::tMapPair( tPathIterator &key, tPathIterParent &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// As the volume iterator map's.
+// FUNCTION: STARFLEETOP 0x006220f0
+template <>
+tPathIterParent &tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::operator[]( tPathIterator &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey == key )
+			break;
+
+	if ( pair == 0 )
+	{
+		tPathIterParent	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+			pair->fNext = fHead;
+		else
+			fTail = pair;
+		fHead = pair;
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
 }
 
 // FUNCTION: STARFLEETOP 0x00622260

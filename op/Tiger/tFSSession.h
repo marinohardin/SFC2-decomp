@@ -88,8 +88,27 @@ public:
 class tDirIterParent
 {
 public:
+#ifdef TVOLITERPARENT_INLINE
+	// MATCH-ONLY: as tVolIterParent's, for tCountMap<tDirIterator,tDirIterParent>::operator[]
+	// (STARFLEETOP 0x00621f00).
+	tDirIterParent() {}
+	tDirIterParent( const tDirIterParent &other ) throw()
+	{
+		fDirs.fHead = other.fDirs.fHead;
+		fDirs.fTail = other.fDirs.fTail;
+		fDirs.fCurrent = other.fDirs.fCurrent;
+		f_10.fCookie = other.f_10.fCookie;
+		fn_00621f00_assign( f_18, other.f_18 );
+	}
+	static void fn_00621f00_assign( tDirIterator &to, const tDirIterator &from )
+	{
+		to.fCookie = from.fCookie;
+		to.fSession.fCookie = from.fSession.fCookie;
+	}
+#else
 	// Out of line in the exe (STARFLEETOP 0x0061ba80, 0x00634f20).
 	tDirIterParent();
+#endif
 
 	int32u	mAdd( tDir dir );
 	// HYPOTHESIS: out of line, as tDirIterator::mNext (STARFLEETOP 0x0061f7f0) calls it with the
@@ -113,8 +132,27 @@ public:
 class tPathIterParent
 {
 public:
+#ifdef TVOLITERPARENT_INLINE
+	// MATCH-ONLY: as tVolIterParent's, for tCountMap<tPathIterator,tPathIterParent>::operator[]
+	// (STARFLEETOP 0x006220f0).
+	tPathIterParent() {}
+	tPathIterParent( const tPathIterParent &other ) throw()
+	{
+		fPaths.fHead = other.fPaths.fHead;
+		fPaths.fTail = other.fPaths.fTail;
+		fPaths.fCurrent = other.fPaths.fCurrent;
+		f_10.fCookie = other.f_10.fCookie;
+		fn_006220f0_assign( f_18, other.f_18 );
+	}
+	static void fn_006220f0_assign( tPathIterator &to, const tPathIterator &from )
+	{
+		to.fCookie = from.fCookie;
+		to.fSession.fCookie = from.fSession.fCookie;
+	}
+#else
 	// Out of line in the exe (STARFLEETOP 0x0061bab0, 0x00634f50).
 	tPathIterParent();
+#endif
 
 	int32u	mAdd( tPath path );
 	// HYPOTHESIS: out of line, as tPathIterator::mFirst (STARFLEETOP 0x0061fa60) calls it on the
