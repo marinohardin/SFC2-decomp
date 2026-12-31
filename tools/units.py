@@ -186,12 +186,23 @@ def _read_table(path):
         return list(csv.DictReader((line for line in f if not line.startswith('#')), delimiter='\t'))
 
 
-def read_starts(path=OBJECT_MARKERS, holds=MARKER_HOLDS):
+def _laid_out(address, core):
+    """The first function at or after `address` that the tree was laid out with: `core` holds
+    those in order, without the functions added later. `address` itself when `core` is None."""
+    if core is None:
+        return address
+    i = bisect.bisect_left(core, address)
+    return core[i] if i < len(core) else address
+
+
+def read_starts(path=OBJECT_MARKERS, holds=MARKER_HOLDS, core=None):
     """The object starts: the set of first functions of the object-marker table, less those the
-    holds table lists (first_function, reason). An empty set when there is no marker table."""
+    holds table lists (first_function, reason). An empty set when there is no marker table.
+    With `core`, the addresses of the functions the tree was laid out with, a start that is a
+    function added later (unit_added_functions.tsv) counts as the next of those."""
     if not os.path.exists(path):
         return set()
-    starts = {int(r['first_function'], 16) for r in _read_table(path)}
+    starts = {_laid_out(int(r['first_function'], 16), core) for r in _read_table(path)}
     held = set()
     if os.path.exists(holds):
         for r in _read_table(holds):
@@ -220,12 +231,13 @@ def read_added(path=ADDED):
     return out
 
 
-def read_markers(path=OBJECT_MARKERS, starts=()):
+def read_markers(path=OBJECT_MARKERS, starts=(), core=None):
     """{object start: address of the marker before it}, for the object starts that are applied."""
     if not os.path.exists(path):
         return {}
-    return {int(r['first_function'], 16): int(r['marker'], 16) for r in _read_table(path)
-            if int(r['first_function'], 16) in starts}
+    markers = {_laid_out(int(r['first_function'], 16), core): int(r['marker'], 16)
+               for r in _read_table(path)}
+    return {start: marker for start, marker in markers.items() if start in starts}
 
 
 def join_added(rows, added, markers):
@@ -818,13 +830,14 @@ def main(argv=None):
     sdk_units, object_headers = sdk_evidence(sdk)
     try:
         recorded = read_recorded()
-        starts = read_starts()
         names = read_recorded(UNIT_NAMES)
         added = read_added()
         absent = added - {fn.address for fn in fns}
         if absent:
             raise ValueError(f'{os.path.basename(ADDED)}: 0x{min(absent):08x} is no function')
         listed, fns = fns, [fn for fn in fns if fn.address not in added]
+        core = [fn.address for fn in fns]
+        starts = read_starts(core=core)
         rows = build(fns, sdk_units, [], recorded, starts, names)
     except ValueError as e:
         sys.exit(f'units.py: {e}')
@@ -839,7 +852,7 @@ def main(argv=None):
               file=sys.stderr)
     if crossed:
         return 1
-    rows = join_added(rows, added, read_markers(starts=starts))
+    rows = join_added(rows, added, read_markers(starts=starts, core=core))
     text = format_tsv(rows)
     if args.check:
         with open(UNITS_TSV) as f:
