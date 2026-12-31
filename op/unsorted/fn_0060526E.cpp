@@ -1,14 +1,32 @@
-#include "Common/Thread/Optex.h"
+#include "Tiger/tvectormath.h"
+#include "unsorted/g_00c3a2a0_Owner.h"
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();
 
 // MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
 #define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id (its guard, 0x00c8193c, is
+// tested just before), written out: the compiler gives its own copy a stray library line, so it
+// cannot be claimed by symbol. The destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00605088
+void fn_00605088()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c3a2b8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00605099
+tMatrix g_00c3a2b8;
+
+// HYPOTHESIS: a static optex member at 0x00c3a2a0; its class and name are not known.
+// FUNCTION: STARFLEETOP 0x0060529b
 // FUNCTION: STARFLEETOP 0x0060528f
-// HYPOTHESIS: a global optex at 0x00c3a2a0; the original's name is not known.
 // FUNCTION: STARFLEETOP 0x0060526e
-tOptex g_00c3a2a0 = DEFAULT_THREAD_USE;
+tOptex g_00c3a2a0_Owner::g_00c3a2a0 = DEFAULT_THREAD_USE;
 
 #define TMETACLIENTHELPLISTPANEL_LOCKED_POINTER
 #include "unsorted/tMetaClientHelpListPanelCreator.h"
