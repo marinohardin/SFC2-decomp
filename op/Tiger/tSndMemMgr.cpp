@@ -568,6 +568,13 @@ unsigned char tSoundMemoryBlockManager::mFreeLowestPriorityBlockWithNoLocks()
     return 1;
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c672b8, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x0066eab0
+tMatrix g_00c672b8;
+
 // The destructor's own body is 0x00645480, which the linker folded with the base class's;
 // this definition carries the claim on the vector deleting destructor the compiler
 // generates from it.
