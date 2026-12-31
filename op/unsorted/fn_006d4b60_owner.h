@@ -118,6 +118,7 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		int fn_006d86d0();
 		int fn_006d89e0();
 		int fn_006d9740( fn_006e19b0_object& reader );
+		int fn_006d8b90();
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
 		int result() const { return m30; }
 

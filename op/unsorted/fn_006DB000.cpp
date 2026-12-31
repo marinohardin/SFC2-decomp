@@ -157,6 +157,7 @@
 
 #include <list>
 #include <set>
+#include "unsorted/fn_006dbb20_vector.h"
 
 #include "unsorted/fn_006dbcb0_Value.h"
 #include "unsorted/fn_006e0520_owner.h"
@@ -299,6 +300,9 @@ void fn_006db870_owner::fn_006db870()
 	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
 }
 
+// The base's inline destructor, by the vftable it stores.
+// FUNCTION: STARFLEETOP 0x006db900 ??_GMsgTransform@WONAPI@@UAEPAXI@Z
+
 // HYPOTHESIS: the object the transform counts is the session of 0x006d7a50; the casts call it there.
 // FUNCTION: STARFLEETOP 0x006db920
 int WONAPI::CryptTransform::fn_006db920( tRef_006e15b0& message )
@@ -311,6 +315,11 @@ int WONAPI::CryptTransform::fn_006db930( tRef_006e15b0& message )
 {
 	return reinterpret_cast< fn_006d7a50_owner* >( m_crypt.get() )->fn_006d7a50( message );
 }
+
+// The transform's implicit destructors: the counted pointer's release, then the base.
+// FUNCTION: STARFLEETOP 0x006db940 ??_GCryptTransform@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006db960 ??1CryptTransform@WONAPI@@UAE@XZ
 
 // The library's erase, with _Freeze, the traits' move, _Grow and _Tidy expanded.
 // FUNCTION: STARFLEETOP 0x006db9e0
@@ -349,6 +358,13 @@ void fn_emit_006dbaf0( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
 	new WONAPI::SmartPtr< fn_006dbaf0_Value >( other );
 }
 #pragma inline_depth()
+
+// The library's vector constructor, the one body the linker shares between vectors.
+// FUNCTION: STARFLEETOP 0x006dbb20
+std::vector< unsigned short, std::allocator< unsigned short > >::vector( const std::allocator< unsigned short >& al )
+	: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 )
+{
+}
 
 // The constructor of the set whose tree 0x006dc2f0 erases from.
 // HYPOTHESIS: the element.

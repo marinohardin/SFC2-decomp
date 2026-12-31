@@ -69,7 +69,9 @@ public:
 		return ( *( reinterpret_cast< fn_006dc5c0_tree* >( m_1c )->*begin )( &first ) )->value;
 	}
 
-	char m_00[ 0x1c ];
+	char m_00[ 0x18 ];
+	bool field_18;	// HYPOTHESIS: whether the keys have arrived
+	char m_19[ 0x1c - 0x19 ];
 	char m_1c[ 0x28 - 0x1c ];	// the list
 	unsigned short field_28;
 };
@@ -150,4 +152,15 @@ int WONAPI::GetCertOp::fn_006d89e0()
 	field_d4.set( reinterpret_cast< fn_0046de63_Object* >(
 		reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().mPtr ) );
 	return 100054;
+}
+
+// Goes on with whichever of the three steps is due.
+// FUNCTION: STARFLEETOP 0x006d8b90
+int WONAPI::GetCertOp::fn_006d8b90()
+{
+	if( !reinterpret_cast< fn_006d86d0_keys* >( field_1194.get() )->field_18 )
+		return fn_006d85d0();
+	if( field_11c4 == 2 )
+		return fn_006d89e0();
+	return fn_006d86d0();
 }

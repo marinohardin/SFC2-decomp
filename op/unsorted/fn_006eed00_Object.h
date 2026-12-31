@@ -4,7 +4,7 @@
 #include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006f1ae0_object.h"
 
-// HYPOTHESIS: an unnamed 0x1c0-byte class: six big integers behind a 0x006f1ae0 object, filled from
+// HYPOTHESIS: an unnamed 0x1a8-byte class: six big integers behind a 0x006f1ae0 object, filled from
 // a block of DER-encoded data by 0x006eee10 or 0x006eefc0 and destroyed by 0x006d56b0.
 class fn_006eed00_Object
 {
@@ -33,7 +33,7 @@ public:
 	int		m_0x19c;	// the whole bytes in m_0xd8
 	bool	m_0x1a0;	// set by 0x006eee10 only
 	bool	m_0x1a1;	// set once the integers are read
-	char	pad1a2[0x1e];
+	char	pad1a2[0x6];	// the certificate that holds one at +0x20 ends at +0x1c8
 };
 
 #endif	// fn_006eed00_Object_h

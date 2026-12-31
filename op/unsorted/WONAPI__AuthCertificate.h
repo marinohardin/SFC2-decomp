@@ -57,6 +57,38 @@ struct fn_006d6a10_key
 #define FN_006D68C0_ROOT
 #endif
 
+// MATCH-ONLY: unsorted/fn_006D9000.cpp sets this switch for the constructor of the base, which calls
+// the constructor of its own base, WONAPI::AuthBase (RTTI), and then that of the key.
+#ifdef WONAPI_AUTH_CERTIFICATE_CONSTRUCTOR
+#include "unsorted/fn_006eed00_Object.h"
+
+// HYPOTHESIS: the members and the parameters' types; only the size and the flag are used.
+namespace WONAPI { class AuthBase
+	{
+	public:
+		AuthBase( const void* data, unsigned long size );	// 0x006d41f0
+		virtual ~AuthBase();
+
+		char field_04[ 0x18 - 0x4 ];
+		bool field_18;	// whether the certificate could be taken apart
+		char field_19[ 0x1c - 0x19 ];
+	};
+}
+
+// HYPOTHESIS: a second base, by the order of the constructor's stores: a pointer that starts empty and
+// the key. Its name and the pointer's meaning are not known.
+#pragma pack( push, 4 )	// MATCH-ONLY: the base starts at +0x1c, not on a boundary of eight
+class fn_006d96e0_base
+{
+public:
+	fn_006d96e0_base() : field_1c( 0 ) {}
+
+	long field_1c;
+	fn_006eed00_Object m_key;
+};
+#pragma pack( pop )
+#endif
+
 // HYPOTHESIS: a counted base of the certificate and the public key block with one counted pointer,
 // by the unwind states of their destructors. The units that see no members have it empty, so their
 // layout does not change.
@@ -71,7 +103,13 @@ public:
 
 // HYPOTHESIS: fn_006d43f0_object is this class; its members are claimed there, so the constructors
 // below cast to it. The members' types and meaning are not known.
-namespace WONAPI { class AuthCertificateBase : public fn_006d68c0_base
+#ifdef WONAPI_AUTH_CERTIFICATE_CONSTRUCTOR
+#define FN_006D96E0_BASES public WONAPI::AuthBase, public fn_006d96e0_base
+#else
+#define FN_006D96E0_BASES public fn_006d68c0_base
+#endif
+
+namespace WONAPI { class AuthCertificateBase : FN_006D96E0_BASES
 	{
 	public:
 		AuthCertificateBase( const void* data, unsigned long size );	// 0x006d96e0
@@ -84,6 +122,11 @@ namespace WONAPI { class AuthCertificateBase : public fn_006d68c0_base
 		// HYPOTHESIS: the three parameters' types; the body reads none.
 		virtual bool fn_006d6890( long first, long second, long third );
 
+#ifdef WONAPI_AUTH_CERTIFICATE_CONSTRUCTOR
+		// MATCH-ONLY: the key read as bytes, the name the other units' layout has for it.
+		__declspec( property( get = fn_key_bytes ) ) char* field_20;
+		char* fn_key_bytes() { return reinterpret_cast< char* >( &m_key ); }
+#else
 #ifdef WONAPI_AUTH_CERTIFICATE_MEMBERS
 		char field_0c[ 0x18 - 0xc ];
 #else
@@ -96,6 +139,7 @@ namespace WONAPI { class AuthCertificateBase : public fn_006d68c0_base
 		char field_1b8[ 0x1c8 - 0x1b8 ];
 #else
 		char field_20[ 0x1c8 - 0x20 ];	// HYPOTHESIS: starts with the key 0x006ef120 runs
+#endif
 #endif
 	};
 }

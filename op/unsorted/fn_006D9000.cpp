@@ -9,7 +9,7 @@
 #define FN_006EE3D0_RESULT_EXPANDED
 #define FN_0046DE63_EXPANDED_2	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
 #include <string>
-
+#define WONAPI_AUTH_CERTIFICATE_CONSTRUCTOR
 // MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
 // where the header's _Tidy() is expanded.
 inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::allocator<wchar_t>& _Al )
@@ -33,6 +33,12 @@ template<> __forceinline bool std::basic_string<unsigned char>::_Grow( size_type
 #include "unsorted/fn_006d7360_owner.h"
 #include "unsorted/fn_006e7f40_object.h"
 #include "unsorted/fn_006ef570_block.h"
+
+// FUNCTION: STARFLEETOP 0x006d96e0
+WONAPI::AuthCertificateBase::AuthCertificateBase( const void* data, unsigned long size ) :
+	WONAPI::AuthBase( data, size )
+{
+}
 
 // Takes the answer to the second step apart: the seed for the third, of sixteen bytes, which also
 // goes to the front of the owner's list of blocks.
