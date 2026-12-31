@@ -611,3 +611,154 @@ void fn_006c7e10(int chat, fn_006c77a0_message *message)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c7ed0
+void fn_006c7ed0(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 < 2)
+		return;
+	const char *channel = message->field_20[1];
+	fn_006c7260_key key;
+	memset(&key, 0, sizeof(key));
+	key.field_00 = 2;
+	key.field_04 = (char *)channel;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 1, &key);
+	if (node) {
+		fn_006c7e10_args args;
+		args.m_success = 1;
+		args.m_channel = channel;
+		args.m_text = "";
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else {
+		int *events = fn_006c5870(chat, channel);
+		if (events && events[0x14 / 4]) {
+			fn_006c78b0_args args;
+			args.m_channel = channel;
+			args.m_password = "";
+			fn_006c3f80(chat, 9, (void *)events[0x14 / 4], &args, (void *)events[0x2c / 4], 0, channel, sizeof(args));
+		}
+	}
+}
+
+void fn_006c6da0(int chat, int result);
+
+// HYPOTHESIS: the arguments of callback type 27; the layout is taken from the stores below.
+struct fn_006c7f90_args
+{
+	int m_success;
+	const char *m_first;
+	const char *m_second;
+};
+
+// FUNCTION: STARFLEETOP 0x006c7f90
+void fn_006c7f90(int chat, fn_006c77a0_message *message)
+{
+	int *state = (int *)chat;
+	if (message->field_24 != 3)
+		return;
+	const char *first = message->field_20[0];
+	const char *second = message->field_20[1];
+	fn_006c7260_key key;
+	memset(&key, 0, sizeof(key));
+	key.field_00 = 9;
+	key.field_04 = (char *)first;
+	key.field_08 = (char *)second;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 1, &key);
+	if (node) {
+		fn_006c7f90_args args;
+		args.m_success = 0;
+		args.m_first = first;
+		args.m_second = second;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else if (state[1])
+		fn_006c6da0(chat, 0);
+}
+
+void fn_006c5f10(int chat, const char *nick, const char *user, const char *host);
+
+// HYPOTHESIS: the arguments of callback type 24; the layout is taken from the stores below.
+struct fn_006c8020_mode_args
+{
+	int m_success;
+	const char *m_channel;
+	const char *m_nick;
+	int m_mode;
+};
+
+// HYPOTHESIS: the arguments of callback type 22; the layout is taken from the stores below.
+struct fn_006c8020_user_args
+{
+	int m_success;
+	const char *m_nick;
+	const char *m_user;
+	const char *m_host;
+};
+
+// HYPOTHESIS: the arguments of callback type 23; the layout is taken from the stores below.
+struct fn_006c8020_channel_args
+{
+	int m_success;
+	const char *m_channel;
+	const char *m_nick;
+	const char *m_user;
+	const char *m_host;
+};
+
+// FUNCTION: STARFLEETOP 0x006c8020
+void fn_006c8020(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 8)
+		return;
+	const char *channel = message->field_20[1];
+	const char *user = message->field_20[2];
+	const char *host = message->field_20[3];
+	const char *nick = message->field_20[5];
+	fn_006c5f10(chat, nick, user, host);
+	fn_006c7260_key keys[3];
+	memset(keys, 0, sizeof(keys));
+	keys[0].field_00 = 6;
+	keys[0].field_04 = (char *)nick;
+	keys[0].field_08 = (char *)channel;
+	keys[1].field_00 = 10;
+	keys[1].field_04 = (char *)nick;
+	keys[2].field_00 = 11;
+	keys[2].field_04 = (char *)channel;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 3, keys);
+	if (!node)
+		return;
+	if (node->field_00 == 6) {
+		int mode = 0;
+		if (strchr(message->field_20[6], '@'))
+			mode = 2;
+		if (strchr(message->field_20[6], '+'))
+			mode |= 1;
+		fn_006c8020_mode_args args;
+		args.m_success = 1;
+		args.m_channel = channel;
+		args.m_nick = nick;
+		args.m_mode = mode;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else if (node->field_00 == 10) {
+		fn_006c8020_user_args args;
+		args.m_success = 1;
+		args.m_nick = nick;
+		args.m_user = user;
+		args.m_host = host;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else if (node->field_00 == 11) {
+		int *request = (int *)node;
+		if (request[0x10 / 4]) {
+			fn_006c8020_channel_args args;
+			args.m_success = 1;
+			args.m_channel = node->field_08;
+			args.m_nick = nick;
+			args.m_user = user;
+			args.m_host = host;
+			fn_006c3f80(chat, 23, (void *)request[0x10 / 4], &args, (void *)request[0x18 / 4], request[0x20 / 4], 0, sizeof(args));
+		}
+	}
+}
