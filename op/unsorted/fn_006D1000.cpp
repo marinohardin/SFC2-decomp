@@ -33,23 +33,22 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 #include "unsorted/tAsset.h"
 #include "unsorted/fn_006e19b0_object.h"
 
-// Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
-// functions and is called on an operation's socket), and so are the three that 0x006d1ad0 calls;
-// the parameters' and the results' types; the member at +0x20 is the system's socket.
-namespace WONAPI { class AsyncSocket
-	{
-	public:
-		AsyncSocket( bool flag );	// 0x006cdb50
-		int fn_006cde10( tRef_006e15b0& message );
-		long fn_006cdf90();
-		int fn_006ce1e0( int a1, int a2 );
-		int fn_006ce330( const fn_006cf290_object& address );
+#include "unsorted/WONAPI__AsyncSocket.h"
 
-		char field_00[ 0x20 ];
-		unsigned int field_20;
-		char field_24[ 0x4c - 0x24 ];
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Keeps the received bytes as the message and passes it to the socket.
 // FUNCTION: STARFLEETOP 0x006d1030
@@ -63,11 +62,25 @@ int WONAPI::RecvMsgOp::fn_006d1030()
 class fn_006d1500_operation : public fn_006e0520_owner
 {
 public:
-	virtual void fn_vfunction3();
+	virtual int fn_vfunction3();
 	virtual int fn_vfunction4();
 
 	bool field_3c;
 };
+
+// Goes on with the receive; the message's length is read first.
+// FUNCTION: STARFLEETOP 0x006d10f0
+int WONAPI::RecvMsgOp::fn_006d10f0()
+{
+	int result = fn_006d0880();
+	if( result == 0 )
+	{
+		if( field_a0 == 1 )
+			return fn_006d0ed0();
+		return fn_006d1030();
+	}
+	return result;
+}
 
 // FUNCTION: STARFLEETOP 0x006d1120
 int WONAPI::SendBytesOp::fn_006d1120()
@@ -77,6 +90,24 @@ int WONAPI::SendBytesOp::fn_006d1120()
 }
 
 void fn_006d14e0( fn_006e0520_owner* op );
+
+void fn_006d14c0( fn_006e0520_owner* op );
+
+// Runs the operation; one that stays pending is handed to the thread or waited for.
+// FUNCTION: STARFLEETOP 0x006d1270
+void WONAPI::SocketOp::fn_006d1270()
+{
+	fn_006d1500_operation* self = reinterpret_cast< fn_006d1500_operation* >( this );
+	if( !field_4c.get() )
+		self->fn_006e0530( 0x186b1 );
+	int result = self->fn_vfunction3();
+	if( result != 0x186a1 )
+		self->fn_006e0530( result );
+	else if( self->m2c == 1 )
+		fn_006d14c0( reinterpret_cast< fn_006e0520_owner* >( this ) );
+	else
+		self->fn_006e0530( self->fn_vfunction4() );
+}
 
 // FUNCTION: STARFLEETOP 0x006d12c0
 void WONAPI::SocketOp::fn_006d12c0()
@@ -256,6 +287,8 @@ bool fn_006d1500( fn_006d1500_operation* op )
 // HYPOTHESIS: WONAPI::Thread is the object 0x006d12d0 starts and 0x006d1450 stops.
 #define WONAPI_THREAD_DESTRUCTOR_BODIES
 #include "unsorted/WONAPI__Thread.h"
+
+// FUNCTION: STARFLEETOP 0x006d1670 ??_GEvent@WONAPI@@UAEPAXI@Z
 
 // Sets the thread's event.
 // FUNCTION: STARFLEETOP 0x006d16a0

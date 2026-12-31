@@ -110,9 +110,21 @@ namespace WONAPI { class fn_006dc760_object
 		fn_006dc760_object( fn_0046de63_Object* value );	// 0x006dc760
 		~fn_006dc760_object()
 		{
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: the body of 0x0046de63, expanded in 0x006cf1c0
+			if( m_value )
+				fn_release( m_value );
+#else
 			if( m_value )
 				m_value->fn_0046de63();
+#endif
 		}
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED
+		static void fn_release( fn_0046de63_Object* object )
+		{
+			if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )
+				delete object;
+		}
+#endif
 
 	private:
 		fn_0046de63_Object* m_value;
@@ -234,11 +246,14 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 #endif
 		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
 		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
+// MATCH-ONLY: WONAPI_SOCKETOP_DTOR_EXPANDED is set by unsorted/fn_006CF000.cpp alone: 0x006cf1c0
+// expands this destructor.
+#if ( defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) && !defined( WONAPI_SOCKETOP_DTOR_EXPANDED ) ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
 		virtual ~SocketOp();	// 0x005d7d05
 #endif
 
 #ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: set by the units that claim them
+		void fn_006d1270();	// HYPOTHESIS: a slot of the vftable
 		void fn_006d12c0();	// HYPOTHESIS: a slot of the vftable
 #endif
 
@@ -431,6 +446,7 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 #endif
 #ifdef WONAPI_RECVMSGOP_MEMBERS
 		int fn_006d07f0();	// a slot of the vftable, called directly
+		int fn_006d0880();	// a slot of the vftable, called directly
 
 	protected:
 #else
@@ -471,6 +487,7 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		tRef_006e15b0 fn_006ced70();
 		int fn_006d0ed0();
 		int fn_006d1030();
+		int fn_006d10f0();
 #endif
 
 	private:

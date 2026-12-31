@@ -85,11 +85,21 @@ template<> __declspec(selectany) const std::string::size_type std::string::npos 
 #include "unsorted/fn_006cf770_owner.h"
 #define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #define WONAPI_SOCKETOP_SMALL_MEMBERS
+#define WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: see WONAPI__SocketOp.h
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006cdf80_owner.h"
 #include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/WONAPI__RecvCRMsgOp.h"
 
+// MATCH-ONLY: the class's vftable, and with it its two implicit destructors, comes out of this unit.
+void fn_emit_006cf1a0( long socket )
+{
+	WONAPI::RecvCRMsgOp op( socket );
+}
 
+// FUNCTION: STARFLEETOP 0x006cf1a0 ??_GRecvCRMsgOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006cf1c0 ??1RecvCRMsgOp@WONAPI@@UAE@XZ
 
 
 // Connects the operation's socket to its address.
@@ -305,12 +315,36 @@ static std::_Winit _Wios_init;
 #include "unsorted/fn_006cdde0_owner.h"
 #include "unsorted/tObject_006e3000_shared.h"
 #include "unsorted/tWONMemberCallback.h"
+#define WONAPI_QUEUESOCKET_BUILT	// MATCH-ONLY: see WONAPI__QueueSocket.h
 #include "unsorted/WONAPI__QueueSocket.h"
 #define FN_006D0110_OWNER_MEMBERS
 #include "unsorted/fn_006d0110_owner.h"
 #include "unsorted/fn_006cdf80_owner.h"
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/sfcstreams.h"
+
+// FUNCTION: STARFLEETOP 0x006cf830
+WONAPI::QueueSocket::QueueSocket( long param_1 ) : AsyncSocket( param_1 )
+{
+}
+
+// MATCH-ONLY: without a function of this file here, the listing files the next one under a header.
+void fn_emit_006cf8b0()
+{
+}
+
+// A new socket with the same argument as this one.
+// FUNCTION: STARFLEETOP 0x006cf8b0
+WONAPI::AsyncSocket* WONAPI::QueueSocket::fn_006cf8b0()
+{
+	return new QueueSocket( field_24 );
+}
+
+// FUNCTION: STARFLEETOP 0x006cf910 ??_GQueueSocket@WONAPI@@UAEPAXI@Z
+
+// HYPOTHESIS: not exact: the members are probably the class's own, not bases; as bases their
+// destructors test the pointer to the socket, which the original does not.
+// FUNCTION: STARFLEETOP 0x006cf930 ??1QueueSocket@WONAPI@@UAE@XZ
 
 // HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
 // members.
