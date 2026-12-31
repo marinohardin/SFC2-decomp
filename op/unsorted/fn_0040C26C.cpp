@@ -7,6 +7,19 @@
 #include "unsorted/fn_0040c28c_object.h"
 #include "unsorted/tSfcApp3d.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040c256
+void fn_0040c256()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the object at 0x00898c28, twelve bytes before the flag at 0x00898c34, which is
 // tMyApp's size.
 // FUNCTION: STARFLEETOP 0x0040c282
