@@ -12,6 +12,13 @@
 
 
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096ea68; its name is not known.
+// FUNCTION: STARFLEETOP 0x005240c9
+// FUNCTION: STARFLEETOP 0x005240da
+g_0096d858_Owner g_0096ea68;
+
 // FUNCTION: STARFLEETOP 0x005240ec
 tEnergyRequest::tEnergyRequest()
 {
