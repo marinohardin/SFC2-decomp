@@ -227,6 +227,13 @@ public:
 	int fn_006115d0();
 	bool fn_006115e0();
 	long fn_00611c20( int value );
+	// HYPOTHESIS: takes the oldest message from the queue: the numbers of the players it is to and
+	// from (0 for none), its data and its size. It does not read the first two arguments. Returns
+	// 0x835 when a player is not known and 0x401 when the buffer is smaller than the message.
+	long fn_006119c0( int a, int b, long* to, long* from, void* data, unsigned long capacity, unsigned long* size );
+	// HYPOTHESIS: lists the names of the modems or the serial ports, for the kind of connection that
+	// is chosen; it does not read the second argument.
+	long fn_00611c30( std::vector< c_004329af_entry >* list, int unused );
 	// HYPOTHESIS: lists sessions with flags chosen by the last argument; the first is not read.
 	long fn_00610820( int unused, std::vector< void* >* list, bool flag );
 	// HYPOTHESIS: creates a player with the flags 0x200.

@@ -79,7 +79,7 @@ typedef std::map<long, long> fn_006104d0_map;
 char* fn_004307c5();
 char **fn_006d4050( char **node );
 
-class tMapTerrain;
+#include "unsorted/tMapTerrain_vector.h"
 
 // MATCH-ONLY: the library's functions for 0xc-byte elements that 0x00610250 calls, by the names the
 // symbol table has for the folded copies. They are declared only, so that this unit emits none.
@@ -88,15 +88,15 @@ namespace std
 template<> void fill( CryptoPP::Integer* _F, CryptoPP::Integer* _L, const CryptoPP::Integer& _X );
 template<> CryptoPP::Integer* copy_backward( CryptoPP::Integer* _F, CryptoPP::Integer* _L, CryptoPP::Integer* _X );
 
-template<> class vector< tMapTerrain, allocator< tMapTerrain > >
-{
-public:
-	unsigned int	size() const;
 
-protected:
-	void	_Ufill( tMapTerrain* _F, unsigned int _N, const tMapTerrain& _X );
-};
+
+
+
+
+
+
 }
+
 
 // MATCH-ONLY: the library's vector of the names, with the members that 0x00610250 expands; the
 // casts name the shared functions it calls.
