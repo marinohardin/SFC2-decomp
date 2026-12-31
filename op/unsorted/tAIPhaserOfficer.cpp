@@ -34,6 +34,13 @@ extern double g_0090bef0;
 
 
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096d8a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00512b8e
+// FUNCTION: STARFLEETOP 0x00512b9f
+g_0096d858_Owner g_0096d8a0;
+
 // FUNCTION: STARFLEETOP 0x00512bb1
 tAIPhaserOfficer::tAIPhaserOfficer(int aPowerParam, int aOfficerParam)
 	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 8, 0xe),
