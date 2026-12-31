@@ -231,7 +231,8 @@ fn_004288d1_Object::~fn_004288d1_Object()
 inline int fn_004288d1_type( const tBaseWeapon *weapon ) { return weapon->fWeaponType; }
 
 // HYPOTHESIS: not exact in one instruction: the store of field_18[j] has its base and index
-// registers the other way round.
+// registers the other way round. Tried, same score: the constructor's own class for the table, an
+// inline setter, a local pointer to the array, *( j + array ), a bool array with an unsigned index.
 // FUNCTION: STARFLEETOP 0x004288d1
 void fn_004288d1_Object::fn_004288d1()
 {
