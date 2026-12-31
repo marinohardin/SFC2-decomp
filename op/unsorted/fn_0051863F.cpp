@@ -10,14 +10,14 @@ void __stdcall fn_005248bf(float, float);
 // FUNCTION: STARFLEETOP 0x0051862d
 g_0096d858_Owner g_0096e460;
 
-// HYPOTHESIS: the original is a constructor of a class not yet declared; written as a struct.
-struct fn_0051863f_Holder
-{
-    int m0;
-    long m4;
-    float m8;
-    fn_0051863f_Holder(long a, float b, float c);
-};
+#include "unsorted/g_0096e418_Entry.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0051863f
 fn_0051863f_Holder::fn_0051863f_Holder(long a, float b, float c)
@@ -27,16 +27,16 @@ fn_0051863f_Holder::fn_0051863f_Holder(long a, float b, float c)
     m8 = 0.0f;
 }
 
+// HYPOTHESIS: the six shields' arcs, in degrees; the name is not known. The macro is there because
+// the manifest tool reads a definition only when its line holds no parenthesis.
+#define g_0096e418_VALUE { fn_0051863f_Holder(0, 330.0f, 30.0f), \
+    fn_0051863f_Holder(1, 30.0f, 90.0f), fn_0051863f_Holder(2, 90.0f, 150.0f), \
+    fn_0051863f_Holder(3, 150.0f, 210.0f), fn_0051863f_Holder(4, 210.0f, 270.0f), \
+    fn_0051863f_Holder(5, 270.0f, 330.0f) }
+// FUNCTION: STARFLEETOP 0x0051866e
+fn_0051863f_Holder g_0096e418[6] = g_0096e418_VALUE;
+
 #include "unsorted/fn_0051872f_Holder.h"
-
-
-
-
-
-
-
-
-
 
 // FUNCTION: STARFLEETOP 0x0051872f
 fn_0051872f_Holder::fn_0051872f_Holder()
@@ -62,7 +62,7 @@ fn_0051872f_Holder::fn_0051872f_Holder()
 #include "unsorted/tAIESGLanceOfficer.h"
 #include "unsorted/taiTRBeamOfficer.h"
 #include "unsorted/fn_00524933.h"
-#include "unsorted/g_0096e418_Entry.h"
+
 
 // Makes an officer for each kind of weapon and keeps those the ship can use; the heavy weapons'
 // officers also go on the list at 0x138.
