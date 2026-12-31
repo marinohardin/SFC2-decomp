@@ -4,12 +4,12 @@
 
 #include "unsorted/fn_0055809f_Record.h"
 
+#include <stdlib.h>
+void fn_004bd431();
 
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00558093
+void fn_00558093() { atexit( fn_004bd431 ); }
 
 
 

@@ -4,12 +4,12 @@
 #include "unsorted/fn_005584ee_Tree.h"
 #include "unsorted/fn_00558621_Pair.h"
 
+#include <stdlib.h>
+void fn_004bd431();
 
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x005580ed
+void fn_005580ed() { atexit( fn_004bd431 ); }
 
 
 

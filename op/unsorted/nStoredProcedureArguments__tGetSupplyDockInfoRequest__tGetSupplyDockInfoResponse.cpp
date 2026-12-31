@@ -8,12 +8,12 @@
 #include "unsorted/tShip.h"	// the supply dock's implicit destructor destroys a vector of it
 #include "unsorted/fn_00485d7f_tree.h"	// the destructors of the supply dock's maps (0x00485d47, 0x004859bc)
 
+#include <stdlib.h>
+void fn_004bd431();
 
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00558c91
+void fn_00558c91() { atexit( fn_004bd431 ); }
 
 
 
