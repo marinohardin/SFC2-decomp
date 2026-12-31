@@ -6,8 +6,8 @@
 //
 
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
+#define DYNAMIC_ALLOCATOR_PUBLIC_INFO	// MATCH-ONLY: std::_Unguarded_partition is fn_006FD000.cpp's
 #include "Common/DynamicAllocator.h"
-
 #include <string.h>
 #include <algorithm>
 // FUNCTION: STARFLEETOP 0x006fc490

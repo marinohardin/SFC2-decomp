@@ -34,3 +34,21 @@ void fn_006f9eb0_Tree::fn_006f9eb0(fn_006f9eb0_Node* node)
         operator delete(node);
     }
 }
+
+typedef nDataStore::tStreamable::iObjectIDInfoLookup::_Imp fn_006f9ef0_tree;
+
+// The library's step forward (<xtree>), written as a specialization so its body sits in this unit.
+// FUNCTION: STARFLEETOP 0x006f9ef0
+template<> void fn_006f9ef0_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
