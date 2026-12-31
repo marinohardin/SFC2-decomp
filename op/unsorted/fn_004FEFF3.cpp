@@ -21,3 +21,25 @@ tFx_NatExplosion *fn_004feff3()
 	static tObject_0040ce21 report("Oh my, what will we do");
 	return new tFx_NatExplosion;
 }
+
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+extern const float g_007aa7f0;
+extern const float g_0079686c;
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004ff065
+void fn_004ff065()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004ff076
+tMatrix g_009666a0;
+
+// HYPOTHESIS: a float global; its use is not known.
+// FUNCTION: STARFLEETOP 0x004ff08d
+float g_00966698 = g_0079686c * g_007aa7f0;

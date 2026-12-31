@@ -22,6 +22,33 @@ tFx_Phaser *fn_0050037b( tBmpSurf *arg )
 
 float fn_005050e2( float value );
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+extern double g_007aa8c8;
+extern const double g_007aa448;
+extern const double g_007aa450;
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x005003f0
+void fn_005003f0()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x00500401
+tMatrix g_009669a8;
+
+// HYPOTHESIS: a float global; its use is not known.
+// FUNCTION: STARFLEETOP 0x00500418
+float g_009669a0 = g_007aa448 * g_007aa8c8;
+
+// HYPOTHESIS: a float global; its use is not known.
+// FUNCTION: STARFLEETOP 0x00500430
+float g_0096699c = g_007aa450 * g_007aa8c8;
+
 // MATCH-ONLY: the initial values here and below are macros because the manifest tool reads a global's
 // definition only when its line holds no brace or parenthesis.
 #define g_009669f0_VALUE { \
