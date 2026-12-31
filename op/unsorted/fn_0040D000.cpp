@@ -33,6 +33,18 @@ extern "C" char* __cdecl strcat( char* aDest, const char* aSource );
 void fn_0040d924(int* p, tSFCStream& buf);
 void fn_0040d9bf(unsigned int* p, tSFCStream& buf);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040d0a6
+void fn_0040d0a6()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: parameter names and that the stream and the value are passed as references.
 // FUNCTION: STARFLEETOP 0x0040d0b2
 tSFCStream& fn_0040d0b2(tSFCStream& stream, tMinMaxFloat& value)
@@ -239,4 +251,13 @@ void fn_0040d4a1(const char* name, tMinMaxFloat* value, int param_1)
 	value->vfunction5(min);
 	value->vfunction4(max);
 	value->vfunction3(val);
+}
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040d54b
+void fn_0040d54b()
+{
+	atexit(fn_004bd431);
 }
