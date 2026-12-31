@@ -88,6 +88,26 @@ std::string tGFEntry::Set( std::string name, std::string value, eGFEntryType typ
 	return Set( value, type );
 }
 
+// FUNCTION: STARFLEETOP 0x007001e0
+std::string tGFEntry::Set( std::string value, eGFEntryType entryType )
+{
+	field_001c = entryType;
+	field_0020 = value;
+	return value;
+}
+
+// FUNCTION: STARFLEETOP 0x00700330
+tGFEntry* tGFSection::FindEntry( std::string name )
+{
+	return (tGFEntry*)FindItem( name, (eGFItemType)0 );
+}
+
+// FUNCTION: STARFLEETOP 0x007003c0
+int tGFEntry::GetSerialTextLength( std::string prefix )
+{
+	return GetSerialText( &prefix ).length();
+}
+
 // FUNCTION: STARFLEETOP 0x007007d0
 tGFSection::tGFSection()
 {
