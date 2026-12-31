@@ -8,30 +8,28 @@
 extern "C" unsigned long __stdcall GetTickCount(void);
 
 // Unit-local stand-ins; the names are not known.
-struct fn_006c7260_node
-{
-	int field_00;
-	unsigned long field_04;
-	char *field_08;
-	char *field_0c;
-	int field_10;
-	char field_14[8];
-	int *field_1c;
-	int field_20;
-	fn_006c7260_node *field_24;
-};
-
+#include "unsorted/fn_006c7260_list.h"
 #include "unsorted/fn_006c7260_key.h"
 
 
 
 
 
-struct fn_006c7260_list
-{
-	char field_00[0x384];
-	fn_006c7260_node *field_384;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006c7260
 fn_006c7260_node *fn_006c7260( fn_006c7260_list *list, int count, fn_006c7260_key *keys )

@@ -14,7 +14,7 @@
 
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006de910_owner.h"
-
+#define WONAPI_RECVMSGOP_DTOR_DECLARED	// MATCH-ONLY: 0x006deef0 expands the constructor; another unit defines the destructor
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006de100 calls these three, which other units define
 #define XSTRING_OUT_OF_LINE_ERASE
 #define XSTRING_OUT_OF_LINE_GROW
@@ -26,10 +26,11 @@
 #include "unsorted/fn_006dbd80_Value.h"
 #include "unsorted/fn_006e0530_lock.h"
 #include "unsorted/fn_006dc5c0_tree.h"	// above every function, or VC6 expands begin()
-
-
-
-
+#define WONAPI_TRACKER_SLOT_DECLARED
+#define WONAPI_SOCKETOP_DTOR_DECLARED	// as below: this header includes WONAPI__SocketOp.h first
+#define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#define FN_005D9200_OBJECT_CONSTRUCTOR
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 // HYPOTHESIS: the tree's value as a pair of a key and a counted pointer.
 struct fn_006de0c0_ref
@@ -468,6 +469,26 @@ void fn_006de3a0_owner::fn_006de710( const fn_006cf290_object& address )
 	where->second = ( (fn_006de710_list&)m_38 ).append( where->first );
 }
 
+#include "unsorted/WONAPI__ServerOp.h"
+
+// FUNCTION: STARFLEETOP 0x006de820
+WONAPI::ServerOp::ServerOp() :
+	field_90( 60000 ),
+	field_94( 60000 ),
+	field_98( 60000 )
+{
+}
+
+// HYPOTHESIS: a slot of this class's vftable that refuses; the parameters' types are not known.
+// FUNCTION: STARFLEETOP 0x006de8e0
+bool WONAPI::AsyncOpWithTracker::fn_006de8e0( long a1, long a2 )
+{
+	return false;
+}
+
+// The implicit deleting destructor, emitted with the vftable that the constructor stores.
+// FUNCTION: STARFLEETOP 0x006de8f0 ??_GServerOp@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x006de910
 void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
 {
@@ -521,6 +542,18 @@ void fn_006de910_owner::fn_006dea00()
 	m_98 = 20000;
 	m_cc = 0x186a4;
 	m_c8 = false;
+}
+
+#define WONAPI_SERVERREQUESTOP_MEMBERS
+#include "unsorted/WONAPI__ServerRequestOp.h"
+
+// HYPOTHESIS: fn_006de910_owner and fn_006deaf0_object are this class and its argument's; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006dea40
+WONAPI::ServerRequestOp::ServerRequestOp( fn_0046de63_Object* param_1 )
+{
+	reinterpret_cast< fn_006de910_owner* >( this )->fn_006dea00();
+	reinterpret_cast< fn_006de910_owner* >( this )->fn_006deaf0( reinterpret_cast< fn_006deaf0_object* >( param_1 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x006deaf0
@@ -621,4 +654,70 @@ void fn_006deec0_owner::fn_006deec0(int a1, int a2)
 {
 	fn_006d0110_owner* target = m_80;
 	target->fn_006d0110(fn_006e13f0(a1, 1), a2);
+}
+
+// Goes on with the request when one of the operations it started has ended: 1 is a message received,
+// 2 a session opened with the peer.
+// HYPOTHESIS: fn_006de910_owner, fn_006deec0_owner and fn_006e0520_owner are this class; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006deef0
+bool WONAPI::ServerRequestOp::fn_006deef0( WONAPI::AsyncOp* op, int kind )
+{
+	long error = op->field_30;
+	if ( error == 0x186a2 )
+	{
+		reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0520();
+		return true;
+	}
+	if ( error != 0 )
+	{
+		if ( kind == 2 && error == 0x186d0 )
+		{
+			field_cc = static_cast< WONAPI::PeerAuthOp* >( op )->field_b0;
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0x186d8 );
+			return true;
+		}
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+		return true;
+	}
+	switch ( kind )
+	{
+	case 2:
+		reinterpret_cast< fn_006cefc0_ref& >( field_ac ) = static_cast< WONAPI::PeerAuthOp* >( op )->field_2230;
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006df3b0();
+		break;
+	case 1:
+		{
+			WONAPI::RecvMsgOp* receive = dynamic_cast< WONAPI::RecvMsgOp* >( op );
+			if ( receive )
+			{
+				reinterpret_cast< fn_006cefc0_ref& >( field_d8 ) = receive->fn_005d86d8().get();
+				if ( reinterpret_cast< fn_006de910_owner* >( this )->fn_006df560() )
+					reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+				else
+				{
+					try
+					{
+						int result = reinterpret_cast< fn_006de910_owner* >( this )->fn_vfunction5();
+						if ( result == 0x186d4 )
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+						else if ( result == 0x186d5 )
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006df3b0();
+						else if ( result == 0x186d6 )
+							reinterpret_cast< fn_006deec0_owner* >( this )->fn_006deec0( reinterpret_cast< int >( new WONAPI::RecvMsgOp( 0, 0 ) ), reinterpret_cast< fn_006de910_owner* >( this )->fn_006de9a0() );
+						else
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006deb50( result );
+					}
+					catch ( ... )
+					{
+						reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+					}
+				}
+			}
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
 }

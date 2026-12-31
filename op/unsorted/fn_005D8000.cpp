@@ -330,7 +330,7 @@ void fn_005d8fe9()
 
 #define WONAPI_SERVEROP_DTOR_DECLARED
 #define SERVERREQUESTOP_ON_SERVEROP
-#include "unsorted/ServerOp.h"
+#include "unsorted/WONAPI__ServerOp.h"
 #include "unsorted/fn_006d4b60_owner.h"
 
 // FUNCTION: STARFLEETOP 0x005d9088

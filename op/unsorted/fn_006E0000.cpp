@@ -137,13 +137,13 @@ void fn_006e2790(fn_006e0520_owner*);
 // HYPOTHESIS: the constructor of the tree of a std::map with 8-byte values; its key and value
 // types are not known, so it is written on a stand-in's tree.
 // HYPOTHESIS: not exact only because the original saves edi one instruction later.
-typedef std::map<unsigned long, unsigned long>::_Imp fn_006e0150_base;
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006e0150_tree.h"
 
-class fn_006e0150_tree : public fn_006e0150_base
-{
-public:
-	fn_006e0150_tree(const std::less<unsigned long>& pred, bool multi, const std::allocator<unsigned long>& al);
-};
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006e0150
 fn_006e0150_tree::fn_006e0150_tree(const std::less<unsigned long>& pred, bool multi, const std::allocator<unsigned long>& al)

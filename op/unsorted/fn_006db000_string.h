@@ -1,5 +1,5 @@
-//	fn_006db000_string.h: the second copy of std::string, shared by unsorted/fn_006DB000.cpp,
-//	unsorted/fn_006DC000.cpp and unsorted/fn_006DD000.cpp.
+//	fn_006db000_string.h: the second copy of std::string, shared by unsorted/fn_006D7000.cpp,
+//	unsorted/fn_006DB000.cpp, unsorted/fn_006DC000.cpp and unsorted/fn_006DD000.cpp.
 
 #ifndef fn_006db000_string_h
 #define fn_006db000_string_h 1
@@ -28,7 +28,70 @@ public:
 		_Ptr = 0, _Len = 0, _Res = 0;
 		fn_006dbde0( _X, 0, (size_type)-1 );
 	}
+#ifdef FN_006DB000_STRING_FN_006D7000
+	// MATCH-ONLY: the default constructor and the assignment as 0x006d7fa0 and 0x006d7fd0 expand them:
+	// the library's own forms (op/xstring), with _Grow and _Freeze called.
+	explicit basic_string( const allocator< char >& _Alloc = allocator< char >() ) : _Al( _Alloc )
+	{
+		_TidyStep( false );
+	}
+	// MATCH-ONLY: _Tidy( false ), which 0x006d7740 calls for one string it copies and not for the next.
+	void _TidyEmpty() { _Tidy( false ); }
+	basic_string& operator=( const basic_string& _X ) { return ( assign( _X ) ); }
+	basic_string& assign( const basic_string& _X ) { return ( assign( _X, 0, (size_type)-1 ) ); }
+	basic_string& assign( const basic_string& _X, size_type _P, size_type _M )
+	{
+		if ( _X.size() < _P )
+			_Xran();
+		size_type _N = _X.size() - _P;
+		if ( _M < _N )
+			_N = _M;
+		if ( this == &_X )
+			erase( (size_type)( _P + _N ) ), erase( 0, _P );
+		else if ( 0 < _N && _N == _X.size() && _Refcnt( _X.c_str() ) < _FROZEN - 1
+			&& _Al == _X._Al )
+		{
+			_TidyStep( true );
+			_Ptr = (char*)_X.c_str();
+			_Len = _X.size();
+			_Res = _X.capacity();
+			++_Refcnt( _Ptr );
+		}
+		else if ( _Grow( _N, true ) )
+		{
+			char_traits< char >::copy( _Ptr, &_X.c_str()[_P], _N );
+			_Eos( _N );
+		}
+		return ( *this );
+	}
+	basic_string& erase( size_type _P0 = 0, size_type _M = (size_type)-1 )
+	{
+		if ( _Len < _P0 )
+			_Xran();
+		if ( _Len - _P0 < _M )
+			_M = _Len - _P0;
+		if ( 0 < _M )
+		{
+			_Freeze();
+			char_traits< char >::move( _Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M );
+			size_type _N = _Len - _M;
+			if ( _Grow( _N ) )
+				_Eos( _N );
+		}
+		return ( *this );
+	}
+#endif
+#ifdef FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: 0x006d73f0 expands it
+	~basic_string() { _Tidy( true ); }
+	// MATCH-ONLY: _Tidy( true ) without its throw(), which the pointer's type leaves out.
+	void _TidyThrowing()
+	{
+		void (basic_string::*tidy)( bool ) = &basic_string::_Tidy;
+		( this->*tidy )( true );
+	}
+#else
 	~basic_string();
+#endif
 	basic_string& operator=( const char* _S );
 	basic_string& fn_006db9e0( size_type _P0, size_type _M );
 	basic_string& fn_006dbde0( const basic_string& _X, size_type _P, size_type _M );
@@ -38,13 +101,21 @@ public:
 	size_type max_size() const;
 	size_type size() const { return ( _Len ); }
 	size_type capacity() const { return ( _Res ); }
+#ifdef FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: 0x006d7fd0 uses the library's empty string
+	const char* c_str() const { return ( _Ptr == 0 ? _Nullstr() : _Ptr ); }
+#else
 	const char* c_str() const { return ( _Ptr == 0 ? &g_007b4be4 : _Ptr ); }
+#endif
 
 private:
 	enum { _MIN_SIZE = 31 };
 	enum _Mref { _FROZEN = 0 };
 
+#ifdef FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: throw(): 0x006d73f0 has no unwind state between the calls
+	void _Tidy( bool _Built ) throw();
+#else
 	void _Tidy( bool _Built );
+#endif
 	void fn_005da242( size_type _N );
 	unsigned char& _Refcnt( const char* _U ) { return ( ( (unsigned char*)_U )[-1] ); }
 	void _Eos( size_type _N ) { char_traits< char >::assign( _Ptr[_Len = _N], char( 0 ) ); }
@@ -187,6 +258,30 @@ private:
 			return ( true );
 		}
 	}
+#ifdef FN_006DB000_STRING_FN_006D7000
+	static const char* __cdecl _Nullstr()
+	{
+		static const char _C = char( 0 );
+		return ( &_C );
+	}
+	bool _Grow( size_type _N, bool _Trim = false );
+	void _Freeze();
+	// MATCH-ONLY: _Tidy, stepping a pointer of its own back to the count byte: 0x006d7fd0 keeps that
+	// pointer in the register it read the buffer into.
+	void _TidyStep( bool _Built )
+	{
+		unsigned char* p = (unsigned char*)_Ptr;
+		if ( _Built && p != 0 )
+		{
+			--p;
+			if ( *p == 0 || *p == _FROZEN )
+				_Al.deallocate( (char*)p, _Res + 2 );
+			else
+				--*p;
+		}
+		_Ptr = 0, _Len = 0, _Res = 0;
+	}
+#else
 	void _Freeze()
 	{
 		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
@@ -194,6 +289,7 @@ private:
 		if ( _Ptr != 0 )
 			_Refcnt( _Ptr ) = _FROZEN;
 	}
+#endif
 
 	allocator< char > _Al;
 	char* _Ptr;

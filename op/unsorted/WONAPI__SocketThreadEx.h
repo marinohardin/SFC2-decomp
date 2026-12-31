@@ -26,7 +26,9 @@ namespace WONAPI { class SocketThread : public WONAPI::Thread
 	{
 	public:
 		SocketThread() {}
+#ifndef WONAPI_SOCKETTHREAD_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: unsorted/fn_006D1000.cpp expands the compiler's own
 		virtual ~SocketThread();	// 0x006d1f80 deletes through it
+#endif
 
 		fn_006d1ad0_section field_18;
 	};
@@ -75,15 +77,19 @@ public:
 	int m_capacity;
 };
 
-// HYPOTHESIS: as the array above, with the destructor 0x006d1e60.
+// The two instantiations share one body each (0x006d1e50, 0x006d2a20).
+template<> fn_006d1e50_array< unsigned int >::fn_006d1e50_array();
+template<> fn_006d1e50_array< unsigned int >::~fn_006d1e50_array();
+
+// HYPOTHESIS: as the array above, with the destructor 0x006d1e60, which deletes the pointer at +4.
 class fn_006d1e60_array
 {
 public:
 	fn_006d1e60_array();
 	~fn_006d1e60_array();
 
+	unsigned int m_count;	// HYPOTHESIS: the members at +0 and +8
 	void* m_data;
-	unsigned int m_count;
 	int m_capacity;
 };
 

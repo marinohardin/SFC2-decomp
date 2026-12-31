@@ -10,7 +10,14 @@
 class fn_0046de63_Object
 {
 public:
+#ifdef FN_0046DE63_OBJECT_COUNT	// MATCH-ONLY: for the unit whose 0x006d7740 expands the constructor
+	fn_0046de63_Object() : fRefCount( 0 ) {}
+#endif
+#ifdef FN_0046DE63_OBJECT_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006d79d0 expands it
+	virtual ~fn_0046de63_Object() {}
+#else
 	virtual ~fn_0046de63_Object();
+#endif
 #if defined( FN_0046DE63_EXPANDED_4 )	// MATCH-ONLY: a result, for a fourth such unit
 	int fn_0046de63();
 #elif defined( FN_0046DE63_EXPANDED_3 )	// MATCH-ONLY: const volatile, for a third such unit
