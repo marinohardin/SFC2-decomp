@@ -1,11 +1,13 @@
 #include "unsorted/tMetaClientChatPanelCreator.h"
 #include "unsorted/fn_004D3143.h"
+#include <stdlib.h>
 #include <string>
 
 void fn_004d3306( long arg1 );
+void fn_004bd431();
 
-extern std::string g_s00c39a48;
-extern std::string g_s00c39a70;
+#include "unsorted/g_00c39a70_Owner.h"
+
 
 // The SDK's template bodies, which Common/MemberCallback.h leaves to the units that instantiate
 // them.
@@ -61,8 +63,16 @@ void tMetaClientChatPanel::fn_slot4()
 void tMetaClientChatPanel::fn_005fc46f()
 {
 	tOptex::tGuard guard( &field_b8 );
-	fn_004d3306( (long)g_s00c39a70.c_str() );
-	fn_004d3306( (long)g_s00c39a48.c_str() );
+	fn_004d3306( (long)g_00c39a70_Owner::g_s00c39a70.c_str() );
+	fn_004d3306( (long)g_00c39a70_Owner::g_s00c39a48.c_str() );
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005fc842
+void fn_005fc842()
+{
+	atexit( fn_004bd431 );
 }
 
 // FUNCTION: STARFLEETOP 0x005fc84e

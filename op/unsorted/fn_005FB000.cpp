@@ -6,6 +6,9 @@
 #include "unsorted/fn_005fb1c2_map.h"
 #include "unsorted/fn_0045cabb_map.h"
 #include "unsorted/fn_005fb3df_tree.h"
+#include "Tiger/tvectormath.h"
+#include "unsorted/g_00c39a70_Owner.h"
+#include "unsorted/g_00c39a10_Owner.h"
 
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types.
 // HYPOTHESIS: key and value are int; the insert it calls (0x0057f946) does not tell 4-byte types apart.
@@ -703,29 +706,50 @@ void fn_005fbc64()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005fbe2e
+tMatrix g_00c39a80;
+
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbe89
 // FUNCTION: STARFLEETOP 0x005fbe7d
 // FUNCTION: STARFLEETOP 0x005fbe4a
-std::string g_s00c39a70 = "MetaChatBar";
+std::string g_00c39a70_Owner::g_s00c39a70 = "MetaChatBar";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbeef
 // FUNCTION: STARFLEETOP 0x005fbee3
 // FUNCTION: STARFLEETOP 0x005fbeb0
-std::string g_s00c39a58 = "MetaChat";
+std::string g_00c39a70_Owner::g_s00c39a58 = "MetaChat";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbf55
 // FUNCTION: STARFLEETOP 0x005fbf49
 // FUNCTION: STARFLEETOP 0x005fbf16
-std::string g_s00c39a48 = "BigAssChat";
+std::string g_00c39a70_Owner::g_s00c39a48 = "BigAssChat";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its initializer, atexit registration and destructor.
+// FUNCTION: STARFLEETOP 0x005fbfbb
 // FUNCTION: STARFLEETOP 0x005fbfaf
 // FUNCTION: STARFLEETOP 0x005fbf7c
-std::string g_s00c39a38 = "MaxChat";
+std::string g_00c39a70_Owner::g_s00c39a38 = "MaxChat";
 
-// HYPOTHESIS: a global byte string; its dynamic initializer and atexit registration.
+// HYPOTHESIS: a static byte string; its dynamic initializer. Its registration is 0x005fc015 and
+// its destructor 0x005fc021, in unsorted/fn_005FC000.cpp.
 // FUNCTION: STARFLEETOP 0x005fbfe2
-std::string g_s00c39a28 = "MinChat";
+std::string g_00c39a70_Owner::g_s00c39a28 = "MinChat";
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
+// MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
+#define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
+
+// HYPOTHESIS: a static optex at 0x00c39a10; its name is not known.
+// FUNCTION: STARFLEETOP 0x005fc075
+// FUNCTION: STARFLEETOP 0x005fc069
+// FUNCTION: STARFLEETOP 0x005fc048
+tOptex g_00c39a10_Owner::g_00c39a10 = DEFAULT_THREAD_USE;
 
 // MATCH-ONLY: the caller of 0x005fb00a is not written yet; VC6 emits the specialization only
 // once the class is instantiated. Drop this line when the caller lands.
