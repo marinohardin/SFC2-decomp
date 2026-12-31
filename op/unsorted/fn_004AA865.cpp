@@ -17,3 +17,62 @@ tMatrix g_009186f0;
 // FUNCTION: STARFLEETOP 0x004aa875
 // FUNCTION: STARFLEETOP 0x004aa865
 tString g_009186c8 = "Assets/WeaponGroups/wqsb.ini";
+
+// Two tables of 21 points; tState_Tactical's slot 1 (0x004ab0f1) indexes them by the player's race.
+// HYPOTHESIS: the points are colours, red, green and blue from 0 to 1; the names are not known.
+// MATCH-ONLY: the lists are macros because tools/manifest.py reads a global's definition from one line.
+#define POINTS_009185C0 \
+{ \
+	tPoint3( 0.0f, 0.1f, 0.2f ), \
+	tPoint3( 0.2f, 0.0f, 0.0f ), \
+	tPoint3( 0.1f, 0.1f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.0f ), \
+	tPoint3( 0.0f, 0.0f, 0.2f ), \
+	tPoint3( 0.0f, 0.2f, 0.0f ), \
+	tPoint3( 0.2025f, 0.0925f, 0.225f ), \
+	tPoint3( 0.0175f, 0.215f, 0.2f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.4f, 0.4f ), \
+	tPoint3( 0.4f, 0.1f, 0.4f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ) \
+}
+
+// FUNCTION: STARFLEETOP 0x004aa890
+tPoint3 g_009185c0[21] = POINTS_009185C0;
+
+#define POINTS_009184C0 \
+{ \
+	tPoint3( 0.0f, 0.19f, 1.0f ), \
+	tPoint3( 0.85f, 0.0f, 0.0f ), \
+	tPoint3( 0.0f, 0.56f, 0.31f ), \
+	tPoint3( 0.73f, 0.23f, 0.0f ), \
+	tPoint3( 0.61f, 0.01f, 0.74f ), \
+	tPoint3( 0.0f, 0.5f, 0.0f ), \
+	tPoint3( 0.81f, 0.37f, 0.9f ), \
+	tPoint3( 0.07f, 0.86f, 0.8f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.7f, 0.7f, 0.7f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ), \
+	tPoint3( 0.2f, 0.2f, 0.2f ) \
+}
+
+// FUNCTION: STARFLEETOP 0x004aaa52
+tPoint3 g_009184c0[21] = POINTS_009184C0;
