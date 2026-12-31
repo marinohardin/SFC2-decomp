@@ -7,8 +7,8 @@
 
 #include "unsorted/fn_004D3143.h"
 
-// HYPOTHESIS: the "General_Error" string defined in unsorted/fn_00600208.cpp.
-extern std::string g_00c39ea0;
+// HYPOTHESIS: the "General_Error" string defined in unsorted/fn_006003C2.cpp.
+#include "unsorted/g_00c39ea0_Owner.h"
 
 #include "unsorted/tMessageDialog.h"
 
@@ -29,8 +29,8 @@ tMessageDialog::tMessageDialog( const std::string &aFirst, const std::string &aS
 // FUNCTION: STARFLEETOP 0x006006b3
 void tMessageDialog::dc_LoadErrorWindow()	// loads "General_Error", hidden
 {
-	fn_004d31ed( g_00c39ea0.c_str(), 1, 0, 0x280, 0x1e0 );
-	fn_004d3340( g_00c39ea0.c_str() );
+	fn_004d31ed( g_00c39ea0_Owner::g_00c39ea0.c_str(), 1, 0, 0x280, 0x1e0 );
+	fn_004d3340( g_00c39ea0_Owner::g_00c39ea0.c_str() );
 }
 
 // HYPOTHESIS: the objects 0x00607d61 and 0x004bcfd3 return are unnamed; the methods are named
@@ -83,25 +83,25 @@ void tMessageDialog::dc_ShowMessage( int panelNumber, char returnToPanel )
 			field_24 = fn_00607d61()->dc_GetCurrentPanelNumber();
 		fn_00607d61()->dc_SelectPanel( panelNumber );
 		dc_CloseMessage();
-		fn_004d31b2( (long) g_00c39ea0.c_str(), 0 );
-		fn_004d3340( g_00c39ea0.c_str() );
-		fn_004d3331( g_00c39ea0.c_str() );
+		fn_004d31b2( (long) g_00c39ea0_Owner::g_00c39ea0.c_str(), 0 );
+		fn_004d3340( g_00c39ea0_Owner::g_00c39ea0.c_str() );
+		fn_004d3331( g_00c39ea0_Owner::g_00c39ea0.c_str() );
 		fn_006007f9( 1 );
 		dc_SetMessage( &field_04 );
 		dc_SetTitle( &field_14 );
 		fn_004bcfd3()->fn_004bd0e5( this );
-		fn_004d3331( g_00c39ea0.c_str() );
+		fn_004d3331( g_00c39ea0_Owner::g_00c39ea0.c_str() );
 	}
 }
 
 #include "Tiger/tstring.h"
 #include "unsorted/tVisStateObject.h"
 
-// HYPOTHESIS: the "ErrorMessage" and "ErrorTitle" strings defined in unsorted/fn_00600208.cpp.
-extern std::string g_00c39e78;
-extern std::string g_00c39e68;
+// HYPOTHESIS: the "ErrorMessage" and "ErrorTitle" strings defined in unsorted/fn_006003C2.cpp.
+#include "unsorted/g_00c39e78_Owner.h"
+#include "unsorted/g_00c39e68_Owner.h"
 // HYPOTHESIS: the "ErrorOk" string defined there too.
-extern std::string g_00c39e88;
+#include "unsorted/g_00c39e88_Owner.h"
 
 void fn_004d353e( long arg1, long arg2 );
 
@@ -113,7 +113,7 @@ typedef tVisObject* (*fn_004d353e_function)( long, long );
 // FUNCTION: STARFLEETOP 0x006007f9
 void tMessageDialog::fn_006007f9( int param_1 )
 {
-	tVisStateObject* button = dynamic_cast<tVisStateObject*>( ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e88.c_str() ) );
+	tVisStateObject* button = dynamic_cast<tVisStateObject*>( ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0_Owner::g_00c39ea0.c_str(), (long) g_00c39e88_Owner::g_00c39e88.c_str() ) );
 	if ( (char) param_1 != 0 )
 	{
 		button->vfunction15( 0 );
@@ -133,11 +133,11 @@ void tMessageDialog::dc_SetMessage( void* message )
 	if ( fn_00607d61()->dc_IsExitDialogOpen() == 0 )
 	{
 		field_04 = *(const std::string*) message;
-		tVisObject* object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e78.c_str() );
+		tVisObject* object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0_Owner::g_00c39ea0.c_str(), (long) g_00c39e78_Owner::g_00c39e78.c_str() );
 		if ( object == 0 )
 		{
 			dc_LoadErrorWindow();
-			object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e78.c_str() );
+			object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0_Owner::g_00c39ea0.c_str(), (long) g_00c39e78_Owner::g_00c39e78.c_str() );
 		}
 		object->vfunction24( tString( ( (const std::string*) message )->c_str() ) );
 	}
@@ -151,11 +151,11 @@ void tMessageDialog::dc_SetTitle( void* title )
 	if ( fn_00607d61()->dc_IsExitDialogOpen() == 0 )
 	{
 		field_14 = *(const std::string*) title;
-		tVisObject* object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e68.c_str() );
+		tVisObject* object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0_Owner::g_00c39ea0.c_str(), (long) g_00c39e68_Owner::g_00c39e68.c_str() );
 		if ( object == 0 )
 		{
 			dc_LoadErrorWindow();
-			object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0.c_str(), (long) g_00c39e78.c_str() );
+			object = ( (fn_004d353e_function) fn_004d353e )( (long) g_00c39ea0_Owner::g_00c39ea0.c_str(), (long) g_00c39e78_Owner::g_00c39e78.c_str() );
 		}
 		object->vfunction24( tString( ( (const std::string*) title )->c_str() ) );
 	}
@@ -165,11 +165,11 @@ void tMessageDialog::dc_SetTitle( void* title )
 void tMessageDialog::dc_CloseMessage()
 {
 	fn_004bcfd3()->fn_004bd135( this );
-	fn_004d3340( g_00c39ea0.c_str() );
+	fn_004d3340( g_00c39ea0_Owner::g_00c39ea0.c_str() );
 	fn_004bcfd3()->fn_004bd135( this );
 	if ( field_28 != 0 )
 		fn_00607d61()->dc_SelectPanel( field_24 );
-	fn_004d32c4( g_00c39ea0.c_str() );
+	fn_004d32c4( g_00c39ea0_Owner::g_00c39ea0.c_str() );
 }
 
 void fn_004d335e( long arg1 );
@@ -177,6 +177,6 @@ void fn_004d335e( long arg1 );
 // FUNCTION: STARFLEETOP 0x00600a4c
 void tMessageDialog::vfunction1()
 {
-	fn_004d335e( (long) g_00c39ea0.c_str() );
-	fn_004d3331( g_00c39ea0.c_str() );
+	fn_004d335e( (long) g_00c39ea0_Owner::g_00c39ea0.c_str() );
+	fn_004d3331( g_00c39ea0_Owner::g_00c39ea0.c_str() );
 }

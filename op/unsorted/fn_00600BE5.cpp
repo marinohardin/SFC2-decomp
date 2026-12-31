@@ -4,13 +4,14 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00600be5_holder.h"
-// The classes are in the header; empty lines keep the line numbers.
-
-
-
-
-
-
+// The holder's class is in the header above.
+#include "unsorted/fn_00600208_string.h"
+#include "Tiger/tvectormath.h"
+#include "unsorted/g_00c39f40_Owner.h"
+#include "unsorted/g_00c39f28_Owner.h"
+#include "unsorted/g_00c39f18_Owner.h"
+#include "unsorted/g_00c39f08_Owner.h"
+#include "unsorted/g_00c39ef8_Owner.h"
 
 
 // FUNCTION: STARFLEETOP 0x00600be5
@@ -39,63 +40,47 @@ fn_00600be5_holder::~fn_00600be5_holder()
 		delete m_ptr;
 }
 
-extern "C" unsigned int strlen(const char*);
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
-// HYPOTHESIS: the callees are basic_string::_Tidy (0x005da20a) and basic_string::assign
-// (0x0040428e); a reduced stand-in of the standard class keeps this unit free of <string>.
-namespace std
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00600c4f
+void fn_00600c4f()
 {
-	template <class T> struct char_traits;
-	template <class T> class allocator;
-	template <class C, class Tr, class A> class basic_string
-	{
-	public:
-		// MATCH-ONLY: the original inlined the const char* constructor into the initializer.
-		__forceinline basic_string(const char* s)
-		{
-			char allocator;
-			m_al = allocator; // HYPOTHESIS: uninitialised allocator byte
-			_Tidy(false);
-			assign(s, strlen(s));
-		}
-		~basic_string()
-		{
-			_Tidy(true);
-		}
-		basic_string& assign(const char* s, unsigned int n);
-	private:
-		void _Tidy(bool built);
-	public:
-		char m_al;
-		char* _Ptr;
-		unsigned int m_len;
-		unsigned int m_res;
-	};
+	atexit( fn_004bd431 );
 }
 
-// HYPOTHESIS: the global's name is not known.
-typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > fn_00600be5_string;
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x00600c60
+tMatrix g_00c39f50;
 
+// HYPOTHESIS: the global's name is not known.
+// FUNCTION: STARFLEETOP 0x00600cbb
 // FUNCTION: STARFLEETOP 0x00600caf
 // FUNCTION: STARFLEETOP 0x00600c7c
-fn_00600be5_string g_00c39f40 = "MetaMedals";
+fn_00600208_string g_00c39f40_Owner::g_00c39f40 = "MetaMedals";
 
 // HYPOTHESIS: the global's name is not known.
+// FUNCTION: STARFLEETOP 0x00600d21
 // FUNCTION: STARFLEETOP 0x00600d15
 // FUNCTION: STARFLEETOP 0x00600ce2
-fn_00600be5_string g_00c39f28 = "Medals";
+fn_00600208_string g_00c39f28_Owner::g_00c39f28 = "Medals";
 
 // HYPOTHESIS: the global's name is not known.
+// FUNCTION: STARFLEETOP 0x00600d87
 // FUNCTION: STARFLEETOP 0x00600d7b
 // FUNCTION: STARFLEETOP 0x00600d48
-fn_00600be5_string g_00c39f18 = "cRankMedals_";
+fn_00600208_string g_00c39f18_Owner::g_00c39f18 = "cRankMedals_";
 
 // HYPOTHESIS: the global's name is not known.
+// FUNCTION: STARFLEETOP 0x00600ded
 // FUNCTION: STARFLEETOP 0x00600de1
 // FUNCTION: STARFLEETOP 0x00600dae
-fn_00600be5_string g_00c39f08 = "cMissionMedals_";
+fn_00600208_string g_00c39f08_Owner::g_00c39f08 = "cMissionMedals_";
 
 // HYPOTHESIS: the global's name is not known.
+// FUNCTION: STARFLEETOP 0x00600e53
 // FUNCTION: STARFLEETOP 0x00600e47
 // FUNCTION: STARFLEETOP 0x00600e14
-fn_00600be5_string g_00c39ef8 = "cSpecialMedals_";
+fn_00600208_string g_00c39ef8_Owner::g_00c39ef8 = "cSpecialMedals_";

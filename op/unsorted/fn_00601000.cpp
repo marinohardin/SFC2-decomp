@@ -12,9 +12,9 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
 
 // The prefixes of the medals' control names, defined in unsorted/fn_00600BE5.cpp.
-extern std::string g_00c39f18;
-extern std::string g_00c39f08;
-extern std::string g_00c39ef8;
+#include "unsorted/g_00c39f18_Owner.h"
+#include "unsorted/g_00c39f08_Owner.h"
+#include "unsorted/g_00c39ef8_Owner.h"
 
 // The control name of a medal: 1 to 5 are the rank medals, 6 to 9 the mission medals, the rest the
 // special ones; each group counts from 0.
@@ -23,11 +23,11 @@ std::string __stdcall fn_00601054( int index )
 {
 	std::stringstream name;
 	if( index >= 1 && index <= 5 )
-		fn_00404e8a( name, g_00c39f18 ) << index - 1;
+		fn_00404e8a( name, g_00c39f18_Owner::g_00c39f18 ) << index - 1;
 	else if( index >= 6 && index <= 9 )
-		fn_00404e8a( name, g_00c39f08 ) << index - 6;
+		fn_00404e8a( name, g_00c39f08_Owner::g_00c39f08 ) << index - 6;
 	else
-		fn_00404e8a( name, g_00c39ef8 ) << index - 10;
+		fn_00404e8a( name, g_00c39ef8_Owner::g_00c39ef8 ) << index - 10;
 	return name.str();
 }
 
