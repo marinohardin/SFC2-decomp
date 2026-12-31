@@ -25,6 +25,25 @@ void fn_emit_tPathIterator_copy( tPathIterator &iterator )
 
 // FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
 
+typedef std::map<twQueueName, twIORequestQueue *> fn_006360a0_map;
+
+// MATCH-ONLY: declared as specializations, so that VC6 calls them and emits no copy of them.
+template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
+template<> fn_00684120_tree::iterator fn_00684120_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00637160
+
+// The library's insert of the map of request queues, with the tree's expanded.
+// FUNCTION: STARFLEETOP 0x006360a0
+template<> fn_006360a0_map::_Pairib fn_006360a0_map::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
+
+// MATCH-ONLY: makes this unit emit the insert above. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006360a0( fn_006360a0_map &map, const fn_006360a0_map::value_type &value ) { map.insert( value ); }
+#pragma inline_depth()
+
 // MATCH-ONLY: tgVolume::mCookie (STARFLEETOP 0x00634e50, unsorted/tgVolume.cpp) as the volume's
 // mMake has it expanded inline.
 inline tVolume fn_00636250_mCookie( tgVolume &volume, tVolume &cookie )
