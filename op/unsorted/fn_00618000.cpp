@@ -215,6 +215,16 @@ tNetSessionBase::tNetSessionBase( fn_0060f640_str name, GUID id, unsigned long f
 	}
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is empty (0x004bd431); neither
+// the global nor its class is identified.
+// FUNCTION: STARFLEETOP 0x00618770
+void fn_00618770()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00618780
 fn_00616700_Entry::fn_00616700_Entry()
 	: f18( 0 ), fProvider( 0 ), f20( 0 )
