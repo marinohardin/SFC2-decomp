@@ -5,8 +5,98 @@
 
 #include "unsorted/fn_0062A000_3dnow.h"
 
-// MATCH-ONLY: the original vector routines use hand-written 3DNow! assembly.
-// HYPOTHESIS: the pointers each address three floats.
+// The game's 3D library for processors with AMD's 3DNow! instructions, which work on two floats at
+// once (in the MMX registers). It is one object of the SDK, written in assembly; it goes on in
+// unsorted/fn_0062B000.cpp. The PF... words are macros of the header above.
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Stores the square root of a number, in low precision: it takes a quick estimate of 1
+//   / root and then an estimate of 1 divided by that.
+// In: value, a float, and result, the address of a float, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: the square root of a float (sqrtf). The original works with a quick estimate,
+//   good to about 4 digits, where ordinary code gives the full 7.
+// Evidence: the SDK's own symbol, _M3DK6_LpSqrt: the function list names it from the SDK's
+//   library.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062aa30): 27 bytes in the original, padded to 32 here.
+extern "C" __declspec( naked ) void M3DK6_LpSqrt( float value, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		movd	mm0, value
+		mov		edi, result
+		// 1 / root, then 1 divided by that.
+		PFRSQRT( 1, 0 )
+		PFRCP( 1, 1 )
+		movd	[edi], mm1
+		FEMMS
+
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Stores 1 divided by the square root of a number, in full float precision: a quick
+//   estimate, made better by one step of calculation.
+// In: value, a float, and result, the address of a float, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: 1 divided by the square root of a float (1.0f / sqrtf). Nothing in this game
+//   reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062aa4b): 38 bytes in the original, padded to 48 here.
+__declspec( naked ) void fn_0062aa4b( float value, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		movd	mm0, value
+		mov		edi, result
+		// The estimate, its square, and the two instructions that make it exact to a float.
+		PFRSQRT( 1, 0 )
+		movq	mm2, mm1
+		PFMUL( 1, 1 )
+		PFRSQIT1( 0, 1 )
+		PFRCPIT2( 0, 2 )
+		movd	[edi], mm0
+		FEMMS
+
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Adds two vectors of three floats: result = a + b.
+// In: a, b and result, the addresses of three floats each, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: three additions of floats. Nothing in this game reaches it, so a port can
+//   also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 __declspec( naked )
 // FUNCTION: STARFLEETOP 0x0062aa71
 void fn_0062aa71( const float *a, const float *b, float *result )
@@ -38,9 +128,66 @@ void fn_0062aa71( const float *a, const float *b, float *result )
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Scales the vector v of three floats to unit length.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Stores the dot product of two vectors of three floats: a.x * b.x + a.y * b.y + a.z *
+//   b.z.
+// In: a and b, the addresses of three floats each, and result, the address of one float, on
+//   the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: three multiplications and two additions of floats. Nothing in this game
+//   reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062aaa1): 52 bytes in the original, padded to 64 here.
+__declspec( naked ) void fn_0062aaa1( const float *a, const float *b, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	esi
+		push	eax
+		mov		esi, a
+		mov		edi, result
+		mov		eax, b
+		movq	mm0, [esi]
+		movd	mm1, [esi + 8]
+		PFMUL_EAX0( 0 )
+		movd	mm2, [eax + 8]
+		PFMUL( 1, 2 )
+		// x and y together, then z.
+		PFACC( 0, 0 )
+		PFADD( 0, 1 )
+		movd	[edi], mm0
+		FEMMS
+
+		pop		eax
+		pop		esi
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Scales a vector of three floats to length 1: result = v / length of v.
+// In: v and result, the addresses of three floats each, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a division of the three floats by the square root of the sum of their
+//   squares. The original works with a quick estimate, good to about 4 digits, where ordinary
+//   code gives the full 7. Nothing in this game reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062aad5): the instructions are the original's 65 bytes, but /O2 pads
 // the function to 80, and in the original the next function follows the ret at once.
 __declspec( naked ) void fn_0062aad5( const float *v, float *result )
@@ -57,11 +204,13 @@ __declspec( naked ) void fn_0062aad5( const float *v, float *result )
 		movd	mm1, [esi + 8]
 		movq	mm2, mm0
 		movq	mm3, mm1
+		// x * x + y * y + z * z, then the estimate of 1 / root of that.
 		PFMUL( 0, 0 )
 		PFMUL( 1, 1 )
 		PFACC( 0, 0 )
 		PFADD( 0, 1 )
 		PFRSQRT( 0, 0 )
+		// Multiply x, y and z by it.
 		PFMUL( 2, 0 )
 		PFMUL( 3, 0 )
 		movq	[edi], mm2
@@ -75,9 +224,20 @@ __declspec( naked ) void fn_0062aad5( const float *v, float *result )
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Stores the length of the vector v of three floats.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Stores the length of a vector of three floats.
+// In: v, the address of three floats, and result, the address of one float, on the stack (the
+//   normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: the square root of the sum of the squares of the three floats. The original
+//   works with a quick estimate, good to about 4 digits, where ordinary code gives the full
+//   7. Nothing in this game reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062ab16): 57 bytes in the original, padded to 64 here.
 __declspec( naked ) void fn_0062ab16( const float *v, float *result )
 {
@@ -93,10 +253,12 @@ __declspec( naked ) void fn_0062ab16( const float *v, float *result )
 		movd	mm1, [esi + 8]
 		movq	mm2, mm0
 		movq	mm3, mm1
+		// x * x + y * y + z * z.
 		PFMUL( 0, 0 )
 		PFMUL( 1, 1 )
 		PFACC( 0, 0 )
 		PFADD( 0, 1 )
+		// 1 / root of that, then 1 divided by that.
 		PFRSQRT( 0, 0 )
 		PFRCP( 0, 0 )
 		movd	[edi], mm0
@@ -109,9 +271,19 @@ __declspec( naked ) void fn_0062ab16( const float *v, float *result )
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies the vector v of three floats by scale.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies a vector of three floats by a number: result = v * scale.
+// In: v, the address of three floats, scale, a float, and result, the address of three
+//   floats, on the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: three multiplications of floats. Nothing in this game reaches it, so a port
+//   can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062ab4f): 46 bytes in the original, padded to 48 here.
 __declspec( naked ) void fn_0062ab4f( const float *v, float scale, float *result )
 {
@@ -125,6 +297,7 @@ __declspec( naked ) void fn_0062ab4f( const float *v, float scale, float *result
 		mov		edi, result
 		movd	mm0, scale
 		movq	mm1, [esi]
+		// scale twice side by side, to multiply x and y at once.
 		punpckldq	mm0, mm0
 		movd	mm2, [esi + 8]
 		PFMUL( 1, 0 )
@@ -140,9 +313,20 @@ __declspec( naked ) void fn_0062ab4f( const float *v, float scale, float *result
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Divides the vector v of three floats by divisor.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Divides a vector of three floats by a number: result = v / divisor. It calculates 1 /
+//   divisor once, in full float precision, and multiplies by it.
+// In: v, the address of three floats, divisor, a float, and result, the address of three
+//   floats, on the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: three divisions of floats, or one and three multiplications. Nothing in this
+//   game reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062ab7d): 58 bytes in the original, padded to 64 here.
 __declspec( naked ) void fn_0062ab7d( const float *v, float divisor, float *result )
 {
@@ -155,12 +339,14 @@ __declspec( naked ) void fn_0062ab7d( const float *v, float divisor, float *resu
 		movd	mm0, divisor
 		mov		esi, v
 		mov		edi, result
+		// The estimate of 1 / divisor; the two PFRCPIT steps below make it exact to a float.
 		PFRCP( 1, 0 )
 		movq	mm2, [esi]
 		PFRCPIT1( 0, 1 )
 		movd	mm3, [esi + 8]
 		PFRCPIT2( 0, 1 )
 		punpckldq	mm0, mm0
+		// Multiply x, y and z by it.
 		PFMUL( 2, 0 )
 		PFMUL( 3, 0 )
 		movq	[edi], mm2
@@ -174,9 +360,20 @@ __declspec( naked ) void fn_0062ab7d( const float *v, float divisor, float *resu
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here. It
-// multiplies two 3x3 matrices of floats, each stored as three rows: result = a * b.
-// HYPOTHESIS: the parameters' types; the body reads nine floats at a and b and writes nine at result.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies two 3x3 matrices of floats: result = a * b. A matrix is stored row after
+//   row.
+// In: a, b and result, the addresses of nine floats each, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a loop: element (row, column) of the result is the sum over k of a(row, k) *
+//   b(k, column). Nothing in this game reaches it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062abb7): its 277 bytes are the original's, but /O2 pads the function
 // to 288, and in the original the next function follows the ret at once, as an assembler leaves it.
 __declspec( naked ) void fn_0062abb7( const float *a, const float *b, float *result )
@@ -274,11 +471,22 @@ __declspec( naked ) void fn_0062abb7( const float *a, const float *b, float *res
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies two 4x4 matrices of floats: result = a * b, where result may be a itself.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies two 4x4 matrices of floats: result = a * b, where result may be a itself.
+//   A matrix is stored row after row.
+// In: a, b and result, the addresses of 16 floats each, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a loop: element (row, column) of the result is the sum over k of a(row, k) *
+//   b(k, column). Keep the case where result is a.
+// Evidence: the SDK's own symbol, _M3DK6_Mat4Mul4x4_4x4: the SDK's ThreeDMult, the same bytes
+//   as 0x0069c230, calls that name where the executable calls this address.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062accc): 249 bytes in the original, padded to 256 here.
-__declspec( naked ) void fn_0062accc( const float *a, const float *b, float *result )
+extern "C" __declspec( naked ) void M3DK6_Mat4Mul4x4_4x4( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -387,10 +595,22 @@ __declspec( naked ) void fn_0062accc( const float *a, const float *b, float *res
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies the 3x3 parts of two matrices whose rows are four floats apart: result = a * b. The
-// fourth column of the result is not written.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies the upper left 3x3 parts of two 4x4 (or 3x4) matrices of floats: result =
+//   a * b. The fourth column of the result is left as it was. A matrix is stored row after
+//   row.
+// In: a, b and result, the addresses of the matrices, whose rows are four floats apart, on
+//   the stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a loop: element (row, column) of the result is the sum over k from 0 to 2 of
+//   a(row, k) * b(k, column). Nothing in this game reaches it, so a port can also leave it
+//   out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062adc5): 277 bytes in the original, padded to 288 here.
 __declspec( naked ) void fn_0062adc5( const float *a, const float *b, float *result )
 {
@@ -487,9 +707,21 @@ __declspec( naked ) void fn_0062adc5( const float *a, const float *b, float *res
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies two 3x4 matrices of floats, each with an implied last row 0, 0, 0, 1: result = a * b.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies two 3x4 matrices of floats, each taken to have a last row 0, 0, 0, 1:
+//   result = a * b. A matrix is stored row after row.
+// In: a, b and result, the addresses of 12 floats each, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a loop: element (row, column) of the result is the sum over k from 0 to 2 of
+//   a(row, k) * b(k, column), plus a(row, 3) in the last column. Nothing in this game reaches
+//   it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062aeda): 130 bytes in the original, padded to 144 here.
 __declspec( naked ) void fn_0062aeda( const float *a, const float *b, float *result )
 {
@@ -506,6 +738,7 @@ __declspec( naked ) void fn_0062aeda( const float *a, const float *b, float *res
 		mov		edi, result
 		mov		ecx, 3
 	next_row:
+		// Each of the three elements of a row of a twice side by side; its fourth in mm7.
 		movq	mm0, [eax]
 		movd	mm2, [eax + 8]
 		movq	mm1, mm0
@@ -545,10 +778,21 @@ __declspec( naked ) void fn_0062aeda( const float *a, const float *b, float *res
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies a 3x4 matrix of floats, with an implied last row 0, 0, 0, 1, by a 4x4 matrix:
-// result = a * b.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies a 3x4 matrix of floats, taken to have a last row 0, 0, 0, 1, by a 4x4
+//   matrix: result = a * b. A matrix is stored row after row.
+// In: a, the address of 12 floats, b and result, the addresses of 16 floats each, on the
+//   stack (the normal C convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a loop, as for two 4x4 matrices, for the first three rows; the last row of
+//   the result is the last row of b. Nothing in this game reaches it, so a port can also
+//   leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062af5c): 161 bytes in the original, padded to 176 here.
 __declspec( naked ) void fn_0062af5c( const float *a, const float *b, float *result )
 {
@@ -565,6 +809,7 @@ __declspec( naked ) void fn_0062af5c( const float *a, const float *b, float *res
 		mov		edi, result
 		mov		ecx, 3
 	next_row:
+		// Each of the four elements of a row of a twice side by side.
 		movq	mm0, [eax]
 		movq	mm2, [eax + 8]
 		movq	mm1, mm0
@@ -614,10 +859,21 @@ __declspec( naked ) void fn_0062af5c( const float *a, const float *b, float *res
 	}
 }
 
-// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
-// Multiplies a 4x4 matrix of floats by a 3x4 matrix with an implied last row 0, 0, 0, 1:
-// result = a * b.
-// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// X86-ASSEMBLY: a port to any other processor must replace this function.
+// Does: Multiplies a 4x4 matrix of floats by a 3x4 matrix taken to have a last row 0, 0, 0,
+//   1: result = a * b. A matrix is stored row after row.
+// In: a, the address of 16 floats, b, of 12, and result, of 16, on the stack (the normal C
+//   convention).
+// Out: nothing in a register; the result is written to memory.
+// Changes: the MMX registers, which share their place with the x87 floating-point stack; the
+//   last instruction (femms) frees them for x87 again. No other register is changed.
+// Uses: x86, MMX, 3DNow!.
+// Replace with: a loop: element (row, column) of the result is the sum over k from 0 to 2 of
+//   a(row, k) * b(k, column), plus a(row, 3) in the last column. Nothing in this game reaches
+//   it, so a port can also leave it out.
+// Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
+//   0x0062b341, whose functions follow each other without filler.
+// Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
 // Unclaimed (STARFLEETOP 0x0062affd): 130 bytes in the original, padded to 144 here.
 __declspec( naked ) void fn_0062affd( const float *a, const float *b, float *result )
 {
@@ -634,6 +890,7 @@ __declspec( naked ) void fn_0062affd( const float *a, const float *b, float *res
 		mov		edi, result
 		mov		ecx, 4
 	next_row:
+		// Each of the three elements of a row of a twice side by side; its fourth in mm7.
 		movq	mm0, [eax]
 		movd	mm2, [eax + 8]
 		movq	mm1, mm0
