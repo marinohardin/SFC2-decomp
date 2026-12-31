@@ -4,6 +4,17 @@
 // Profile:   game-release (harness/units.json)
 
 #include <memory>
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d3b0f
+void fn_005d3b0f()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: the owner and the element are unknown. The atexit destructor of 0x00c388e8 runs once behind a
 // guard bit, the shape VC6 gives a static data member, so the auto_ptr is one here.
