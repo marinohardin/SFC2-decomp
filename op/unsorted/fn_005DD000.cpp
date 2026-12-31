@@ -5,10 +5,8 @@
 
 #include <string>
 
-// HYPOTHESIS: a global std::string at 0x00c389c0; its name is not known.
-// FUNCTION: STARFLEETOP 0x005dd091
-// FUNCTION: STARFLEETOP 0x005dd05e
-std::string g_00c389c0 = " -- Ein";
+// The page's first object, at 0x00c389c0, is defined in unsorted/fn_005DCB96.cpp: its
+// destructor's guard bit is counted with the objects there.
 
 // HYPOTHESIS: a global std::string at 0x00c389b0; its name is not known.
 // FUNCTION: STARFLEETOP 0x005dd0f7
