@@ -72,6 +72,26 @@ void fn_emit_007500cd::emit( fn_0075076e_Iter out, std::ios_base& stream, const 
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x00750209
+template<> inline unsigned short std::numpunct<unsigned short>::do_decimal_point() const
+{
+	return _Dp;
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_00750209 : std::numpunct<unsigned short>
+{
+	unsigned short emit() const;
+};
+
+#pragma inline_depth( 0 )
+unsigned short fn_emit_00750209::emit() const
+{
+	typedef std::numpunct<unsigned short> tFacet;
+	return this->tFacet::do_decimal_point();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00750244
 template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const
 {

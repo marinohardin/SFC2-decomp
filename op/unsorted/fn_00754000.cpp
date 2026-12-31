@@ -210,6 +210,26 @@ void fn_emit_007547af::emit(fn_007547af_Iter out, std::ios_base& stream, const s
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x007549f1
+template<> inline char std::numpunct<char>::do_decimal_point() const
+{
+	return _Dp;
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_007549f1 : std::numpunct<char>
+{
+	char emit() const;
+};
+
+#pragma inline_depth( 0 )
+char fn_emit_007549f1::emit() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_decimal_point();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x007549f5
 bool tFx_Base::vfunction6()
 {
