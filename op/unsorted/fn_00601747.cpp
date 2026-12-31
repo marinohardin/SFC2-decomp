@@ -46,6 +46,17 @@ void fn_00601747_class::fn_00601747( tMetaClientCreator** result )
 	*result = reinterpret_cast<tMetaClientCreator*>( new nAsyncClientMessengerProcedures::tAcceptMessage );
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006017bb
+void fn_006017bb()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a third global std::string built from the same literal as g_00c39fe0 and g_00c39ff0; its dynamic initializer is this function.
 // FUNCTION: STARFLEETOP 0x00601810
 // FUNCTION: STARFLEETOP 0x00601804

@@ -1,5 +1,6 @@
 #include <string>
 #include "Common/MemberCallback.h"
+#include "Tiger/tvectormath.h"
 #include "unsorted/nAsyncClientMessengerProcedures__tAcceptMessage.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -25,6 +26,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x006012aa
+tMatrix g_00c39f98;
 
 // FUNCTION: STARFLEETOP 0x006012bc
 nAsyncClientMessengerProcedures::tAcceptMessage::tAcceptMessage()
