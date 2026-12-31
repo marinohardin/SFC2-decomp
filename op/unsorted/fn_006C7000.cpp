@@ -762,3 +762,101 @@ void fn_006c8020(int chat, fn_006c77a0_message *message)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c81c0
+void fn_006c81c0(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 3)
+		return;
+	const char *name = message->field_20[1];
+	fn_006c7260_key keys[2];
+	memset(keys, 0, sizeof(keys));
+	keys[0].field_00 = 10;
+	keys[0].field_04 = (char *)name;
+	keys[1].field_00 = 11;
+	keys[1].field_04 = (char *)name;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 2, keys);
+	if (!node)
+		return;
+	if (node->field_00 == 10) {
+		fn_006c8020_user_args args;
+		args.m_success = 0;
+		args.m_nick = name;
+		args.m_user = NULL;
+		args.m_host = NULL;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+	else if (node->field_00 == 11) {
+		fn_006c8020_channel_args args;
+		args.m_success = 1;
+		args.m_channel = name;
+		args.m_nick = NULL;
+		args.m_user = NULL;
+		args.m_host = NULL;
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	}
+}
+
+char* fn_006c83d0( const char* path, int* pSize );
+
+// HYPOTHESIS: the data of a request of type 12; the layout is taken from the uses below.
+struct fn_006c8280_data
+{
+	int m_count;
+	char **m_keys;
+	int field_08;
+};
+
+// HYPOTHESIS: the arguments of callback type 30; the layout is taken from the stores below.
+struct fn_006c8280_args
+{
+	int m_success;
+	const char *m_name;
+	int m_count;
+	char **m_keys;
+	char **m_values;
+};
+
+// FUNCTION: STARFLEETOP 0x006c8280
+void fn_006c8280(int chat, fn_006c77a0_message *message)
+{
+	if (message->field_24 != 4)
+		return;
+	const char *name = message->field_20[1];
+	const char *id = message->field_20[2];
+	const char *text = message->field_20[3];
+	fn_006c7260_key key;
+	memset(&key, 0, sizeof(key));
+	key.field_00 = 12;
+	key.field_04 = (char *)id;
+	fn_006c7260_node *node = fn_006c7260((fn_006c7260_list *)chat, 1, &key);
+	if (!node)
+		return;
+	fn_006c8280_data *data = (fn_006c8280_data *)node->field_1c;
+	int count = data->m_count;
+	char **values = (char **)malloc(count * sizeof(char *));
+	if (!values)
+		return;
+	int i;
+	for (i = 0; i < count; i++) {
+		int size;
+		values[i] = fn_006c83d0(text, &size);
+		if (values[i])
+			text += size;
+	}
+	fn_006c8280_args args;
+	args.m_success = 1;
+	args.m_name = name;
+	args.m_count = count;
+	args.m_keys = data->m_keys;
+	args.m_values = values;
+	if (!data->field_08)
+		fn_006c63b0(chat, (int *)node, (int *)&args);
+	else {
+		int *request = (int *)node;
+		fn_006c3f80(chat, 30, (void *)request[0x10 / 4], &args, (void *)request[0x18 / 4], request[0x20 / 4], 0, sizeof(args));
+	}
+	for (i = 0; i < count; i++)
+		free(values[i]);
+	free(values);
+}
