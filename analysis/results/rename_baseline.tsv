@@ -750,3 +750,5 @@ address	base symbol	new symbol
 0x00735f0c	?fn_00735f0c@@YAHPAX000@Z	___CxxFrameHandler
 0x00735f42	?fn_00735f42@@YAPAXPAX00HK@Z	?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
 0x00735f96	?fn_00735f96@@YAHPAXPAUtCatchGuard_00735f42@@00@Z	?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z
+# The _Erase of the map from IDs to database objects: that map's range erase, 0x007063e0, expands it once and calls it for the right subtree at 0x00706411.
+0x00706fa0	?fn_00706fa0@fn_00706fa0_Tree@@QAEXPAUfn_00706fa0_Node@@@Z	?_Erase@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@PAVtDatabaseObject@2@@std@@U_Kfn@?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@PAVtDatabaseObject@nDatabase@@@4@@std@@IAEXPAU_Node@12@@Z
