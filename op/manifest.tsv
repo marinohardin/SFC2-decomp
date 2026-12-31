@@ -237,7 +237,7 @@ address	size	symbol	source	modes	decorated
 0x0040aad2	75	tSfcApp3d::tSfcApp3d()	unsorted/tSfcApp3d.cpp	vc6	??0tSfcApp3d@@QAE@XZ
 0x0040ab1d	28	tSfcApp3d::`scalar deleting destructor'	unsorted/tSfcApp3d.cpp	vc6	??_GtSfcApp3d@@UAEPAXI@Z
 0x0040ab39	59	tSfcApp3d::~tSfcApp3d()	unsorted/tSfcApp3d.cpp	vc6	??1tSfcApp3d@@UAE@XZ
-0x0040ab74	371	tSfcApp3d::vfunction12()	unsorted/tSfcApp3d.cpp	partial	?vfunction12@tSfcApp3d@@UAEXXZ
+0x0040ab74	371	tSfcApp3d::vfunction12()	unsorted/tSfcApp3d.cpp	vc6 guest	?vfunction12@tSfcApp3d@@UAEXXZ
 0x0040ad35	843	tSfcApp3d::vfunction21(tApplication *)	unsorted/tSfcApp3d.cpp	vc6 guest	?vfunction21@tSfcApp3d@@UAE_NPAVtApplication@@@Z
 0x0040b080	85	fn_0040105e_Params::fn_0040105e_Params()	unsorted/tSfcApp3d.cpp	vc6	??0fn_0040105e_Params@@QAE@XZ
 0x0040b0d5	117	tStrManagerPart::Search_tStrManagerPart()	unsorted/tSfcApp3d.cpp	vc6 guest	?Search_tStrManagerPart@tStrManagerPart@@SAPAV1@XZ
@@ -3850,7 +3850,7 @@ address	size	symbol	source	modes	decorated
 0x00483dd4	150	fn_00483dd4(fn_004635ea_Object*,fn_004635ea_Object*,fn_004635ea_Object*)	unsorted/fn_00483000.cpp	vc6 guest	?fn_00483dd4@@YAXPAVfn_004635ea_Object@@00@Z
 0x00483e8b	191	fn_00483e8b(fn_004635ea_Object*,fn_004635ea_Object*,fn_004635ea_Object*)	unsorted/fn_00483E8B.cpp	vc6 guest	?fn_00483e8b@@YAXPAVfn_004635ea_Object@@00@Z
 0x00483f4a	193	fn_00483f4a(fn_004635ea_Object*,fn_004635ea_Object*,fn_004635ea_Object*)	unsorted/fn_00483E8B.cpp	vc6 guest	?fn_00483f4a@@YAXPAVfn_004635ea_Object@@00@Z
-0x0048402c	10	g_00915608 (dynamic initializer)	unsorted/tSndMgr_None.cpp	partial	
+0x0048402c	10	g_00915608 (dynamic initializer)	unsorted/tSndMgr_None.cpp	vc6	
 0x0048404b	6	tSndMgr_None::vfunction7(long,long)	unsorted/tSndMgr_None.cpp	vc6 guest	?vfunction7@tSndMgr_None@@UAEJJJ@Z
 0x00484051	6	tSndMgr_None::vfunction13(long)	unsorted/tSndMgr_None.cpp	vc6 guest	?vfunction13@tSndMgr_None@@UAEJJ@Z
 0x00484057	28	tSndMgr_None::`scalar deleting destructor'	unsorted/tSndMgr_None.cpp	vc6	??_GtSndMgr_None@@UAEPAXI@Z
