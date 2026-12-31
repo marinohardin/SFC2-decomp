@@ -6,7 +6,6 @@
 #include "unsorted/tApp3dBase.h"
 
 extern long g_00934068;
-extern tPoint2 g_009340b8[4];	// HYPOTHESIS: the texture corners of the four frames (0x20 bytes, up to g_009340d8)
 extern bool g_009340d8;
 extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
 
@@ -27,6 +26,17 @@ void fn_004f2363()
 // HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
 // FUNCTION: STARFLEETOP 0x004f2374
 tMatrix g_00934070;
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_009340b8_VALUE { \
+	{ fn_004baeb1( 0.0f ), fn_004baeb1( 255.0f ) }, \
+	{ fn_004baeb1( 64.0f ), fn_004baeb1( 255.0f ) }, \
+	{ fn_004baeb1( 128.0f ), fn_004baeb1( 255.0f ) }, \
+	{ fn_004baeb1( 192.0f ), fn_004baeb1( 255.0f ) } }
+// HYPOTHESIS: the texture corners of the four frames (0x20 bytes, up to g_009340d8).
+// FUNCTION: STARFLEETOP 0x004f238b
+tPoint2 g_009340b8[4] = g_009340b8_VALUE;
 
 // FUNCTION: STARFLEETOP 0x004f242a
 tFx_ESGLance::tFx_ESGLance()
