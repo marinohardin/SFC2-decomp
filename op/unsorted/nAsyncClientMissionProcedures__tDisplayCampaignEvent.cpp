@@ -18,7 +18,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x005eba38
 // FUNCTION: STARFLEETOP 0x005eba54
 nAsyncClientMissionProcedures::tDisplayCampaignEvent::~tDisplayCampaignEvent()
 {

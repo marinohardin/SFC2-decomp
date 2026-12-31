@@ -17,6 +17,25 @@ extern "C" int atexit(void (*func)(void));
 extern fn_00402b90_Obj* g_008e0dc0;
 void fn_0041b2a1();
 
+// Defined in fn_00404000.cpp (0x00404ece).
+template<> std::streambuf::int_type std::streambuf::sputc( char _C );
+
+// The library's ostreambuf_iterator<char>::operator=. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041b232
+template<> inline std::ostreambuf_iterator<char, std::char_traits<char> >& std::ostreambuf_iterator<char, std::char_traits<char> >::operator=( char _X )
+{
+	if ( !_Sbuf || std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), _Sbuf->sputc( _X ) ) )
+		_Failed = true;
+	return *this;
+}
+// MATCH-ONLY: never called; taking its address makes this unit emit the operator above.
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041b232_Iter;
+typedef fn_0041b232_Iter& ( fn_0041b232_Iter::*fn_0041b232_Assignment )( char );
+fn_0041b232_Assignment fn_emit_0041b232()
+{
+	return &fn_0041b232_Iter::operator=;
+}
+
 // HYPOTHESIS: the facet registration of 0x0040678d, for another library-owned facet.
 // FUNCTION: STARFLEETOP 0x0041b253
 fn_00402b90_Obj* fn_0041b253(fn_00402b90_Obj* p)

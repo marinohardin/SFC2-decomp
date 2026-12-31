@@ -19,7 +19,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x00588dcc
 // FUNCTION: STARFLEETOP 0x00588de8
 nAsyncShipProcedures::tScrapShips::~tScrapShips()
 {

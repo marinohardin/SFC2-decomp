@@ -171,3 +171,5 @@ tState_Credits::tState_Credits()
 }
 
 }
+
+// FUNCTION: STARFLEETOP 0x00461c07 ??_GtState_Credits@tState_Namespace_Credits@@UAEPAXI@Z

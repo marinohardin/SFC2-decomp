@@ -43,6 +43,7 @@ nStoredProcedureArguments::tRequestAssignShip::tRequestAssignShip( tSmartPtr<nSw
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00559b29
 // FUNCTION: STARFLEETOP 0x00559bd4
 nStoredProcedureArguments::tRequestAssignShip::~tRequestAssignShip()
 {

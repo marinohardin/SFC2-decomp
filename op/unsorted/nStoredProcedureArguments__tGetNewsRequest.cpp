@@ -19,6 +19,7 @@ nStoredProcedureArguments::tGetNewsRequest::tGetNewsRequest( tSmartPtr<tObject_0
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055c970
 // FUNCTION: STARFLEETOP 0x0055ca03
 nStoredProcedureArguments::tGetNewsRequest::~tGetNewsRequest()
 {

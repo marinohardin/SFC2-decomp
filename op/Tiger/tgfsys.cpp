@@ -336,10 +336,10 @@
 //
 
 #include "Tiger/tCountMap.h"
-
+template<> tCountMap<tSession,tFSSession,std::less<tSession> >::iterator tCountMap<tSession,tFSSession,std::less<tSession> >::find( tSession &key );	// unsorted/twPath.cpp
 // tCountMap, tValueCountMap and tCookieManager are declared in Tiger/tCountMap.h, as
 // unsorted/fn_00436000.cpp uses them too; these lines keep the line numbers.
-
+template<> tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::iterator tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::find( tPathIterator &key );	// unsorted/twPath.cpp
 // MATCH-ONLY: declared with its reason in Tiger/tCountMap.h.
 template <class tCookieType, class tObjectType>
 inline tCountMap<tCookieType,tObjectType,std::less<tCookieType> >::iterator tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mFind( tCookieType &cookie )

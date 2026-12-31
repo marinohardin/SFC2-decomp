@@ -345,6 +345,7 @@ tEntityControlShip::tEntityControlShip(tEntity *entity)
     m_60 = 0.0;
 }
 
+
 // FUNCTION: STARFLEETOP 0x00421b42
 void tEntityControlShip::fn_00421b42(short param_1, int param_2)
 {
@@ -469,6 +470,7 @@ void tEntityControlShip::fn_00421db6()
 // HYPOTHESIS: the analysis puts this function at 0x00421e45, but the exe's
 // bytes show it begins at 0x00421e3b with the EH prolog; from 0x00421e45 on
 // the original and this build agree byte for byte.
+// FUNCTION: STARFLEETOP 0x00421b26
 // FUNCTION: STARFLEETOP 0x00421e3b
 tEntityControlShip::~tEntityControlShip()
 {

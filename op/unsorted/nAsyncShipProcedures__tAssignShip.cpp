@@ -16,7 +16,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x00586953
 // FUNCTION: STARFLEETOP 0x0058696f
 nAsyncShipProcedures::tAssignShip::~tAssignShip()
 {

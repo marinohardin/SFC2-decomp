@@ -40,6 +40,7 @@ nStoredProcedureArguments::tRequestRemoveBase::tRequestRemoveBase( const tCompre
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055e8fc
 // FUNCTION: STARFLEETOP 0x0055e966
 nStoredProcedureArguments::tRequestRemoveBase::~tRequestRemoveBase()
 {

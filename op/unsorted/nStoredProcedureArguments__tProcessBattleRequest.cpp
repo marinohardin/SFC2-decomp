@@ -33,6 +33,7 @@ nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054e766
 // FUNCTION: STARFLEETOP 0x0054e7b9
 nStoredProcedureArguments::tProcessBattleRequest::~tProcessBattleRequest()
 {

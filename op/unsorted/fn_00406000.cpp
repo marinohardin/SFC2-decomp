@@ -1,5 +1,6 @@
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <locale>
+template<> char std::istreambuf_iterator<char, std::char_traits<char> >::_Peek();	// 0x00405fdf
 #include "unsorted/fn_00405f77_assign.h"
 
 // FUNCTION: STARFLEETOP 0x00406003

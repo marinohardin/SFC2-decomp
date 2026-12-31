@@ -224,9 +224,11 @@ bool tState_Namespace_Setup::tState_Setup::fn_0047c08a()
 // FUNCTION: STARFLEETOP 0x0047c100
 tState_Namespace_Setup::tState_Setup g_009132a8;
 
-// The implicit destructor. Its scalar deleting destructor (0x0047c17b) belongs to another unit.
+// The implicit destructor and, below, its scalar deleting destructor.
 // FUNCTION: STARFLEETOP 0x0047c120 ??1tState_Setup@tState_Namespace_Setup@@UAE@XZ
 
 // HYPOTHESIS: the implicit constructor too; it lies among the functions VC6 emits after the
 // global's initializer, not in source order.
 // FUNCTION: STARFLEETOP 0x0047c155 ??0tState_Setup@tState_Namespace_Setup@@QAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0047c17b ??_GtState_Setup@tState_Namespace_Setup@@UAEPAXI@Z

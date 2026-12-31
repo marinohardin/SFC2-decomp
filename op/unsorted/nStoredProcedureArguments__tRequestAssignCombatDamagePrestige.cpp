@@ -17,6 +17,7 @@ nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::tRequestAssignCom
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054e910
 // FUNCTION: STARFLEETOP 0x0054e966
 nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::~tRequestAssignCombatDamagePrestige()
 {

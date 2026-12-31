@@ -25,6 +25,8 @@ nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionRequ
 	fObjectVersion = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00550e0e ??_GtKillPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00550e2a ??1tKillPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00550e5f

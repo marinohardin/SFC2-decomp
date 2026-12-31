@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nAsyncCharacterProcedures__tConnectPlayer.h"
-
+// FUNCTION: STARFLEETOP 0x00591d92
 // FUNCTION: STARFLEETOP 0x00591dae
 nAsyncCharacterProcedures::tConnectPlayer::~tConnectPlayer()
 {

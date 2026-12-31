@@ -42,6 +42,7 @@ nStoredProcedureArguments::tGetSupplyDockInfoRequest::tGetSupplyDockInfoRequest(
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00558e34
 // FUNCTION: STARFLEETOP 0x00558ec7
 nStoredProcedureArguments::tGetSupplyDockInfoRequest::~tGetSupplyDockInfoRequest()
 {

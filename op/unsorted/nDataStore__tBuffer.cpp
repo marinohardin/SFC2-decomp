@@ -22,6 +22,8 @@ inline tBuffer::tBuffer( iBufferSize initSize )
 	((std::vector< byte >*)&fBuffer)->reserve( initSize );
 }
 
+// The deleting destructor (0x0053b265) is emitted with the vftable.
+// FUNCTION: STARFLEETOP 0x0053b265
 // FUNCTION: STARFLEETOP 0x0053b281
 inline tBuffer::~tBuffer()
 {

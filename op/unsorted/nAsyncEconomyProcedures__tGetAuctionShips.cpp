@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nAsyncEconomyProcedures__tGetAuctionShips.h"
-
+// FUNCTION: STARFLEETOP 0x005a6885
 // FUNCTION: STARFLEETOP 0x005a68a1
 nAsyncEconomyProcedures::tGetAuctionShips::~tGetAuctionShips()
 {

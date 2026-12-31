@@ -36,8 +36,31 @@ enum eVolType
 class tVolIterParent
 {
 public:
+#ifdef TVOLITERPARENT_INLINE
+	// MATCH-ONLY: tCountMap<tVolIterator,tVolIterParent>::operator[] (STARFLEETOP 0x00621ce0) has
+	// both constructors expanded inline; only unsorted/twPath.cpp sets the switch.
+	// HYPOTHESIS: the copy assigns to a default constructed parent. It is written word by word, as
+	// with a whole assignment VC6 calls the list's and the iterator's out of line. Declared to throw
+	// nothing, as the original has no cleanup for the list while the iterator is constructed.
+	tVolIterParent() {}
+	tVolIterParent( const tVolIterParent &other ) throw()
+	{
+		fVolumes.fHead = other.fVolumes.fHead;
+		fVolumes.fTail = other.fVolumes.fTail;
+		fVolumes.fCurrent = other.fVolumes.fCurrent;
+		f_10.fCookie = other.f_10.fCookie;
+		fn_00621ce0_assign( f_18, other.f_18 );
+	}
+	// MATCH-ONLY: the iterator's part of that assignment, through a pointer as the original has it.
+	static void fn_00621ce0_assign( tVolIterator &to, const tVolIterator &from )
+	{
+		to.fCookie = from.fCookie;
+		to.fSession.fCookie = from.fSession.fCookie;
+	}
+#else
 	// Out of line in the exe (STARFLEETOP 0x0061ba50).
 	tVolIterParent();
+#endif
 
 	int32u	mAdd( tVolume volume );
 	// HYPOTHESIS: out of line, as tVolIterator::mNext (STARFLEETOP 0x0061f450) calls it with the
@@ -65,8 +88,27 @@ public:
 class tDirIterParent
 {
 public:
+#ifdef TVOLITERPARENT_INLINE
+	// MATCH-ONLY: as tVolIterParent's, for tCountMap<tDirIterator,tDirIterParent>::operator[]
+	// (STARFLEETOP 0x00621f00).
+	tDirIterParent() {}
+	tDirIterParent( const tDirIterParent &other ) throw()
+	{
+		fDirs.fHead = other.fDirs.fHead;
+		fDirs.fTail = other.fDirs.fTail;
+		fDirs.fCurrent = other.fDirs.fCurrent;
+		f_10.fCookie = other.f_10.fCookie;
+		fn_00621f00_assign( f_18, other.f_18 );
+	}
+	static void fn_00621f00_assign( tDirIterator &to, const tDirIterator &from )
+	{
+		to.fCookie = from.fCookie;
+		to.fSession.fCookie = from.fSession.fCookie;
+	}
+#else
 	// Out of line in the exe (STARFLEETOP 0x0061ba80, 0x00634f20).
 	tDirIterParent();
+#endif
 
 	int32u	mAdd( tDir dir );
 	// HYPOTHESIS: out of line, as tDirIterator::mNext (STARFLEETOP 0x0061f7f0) calls it with the
@@ -90,8 +132,27 @@ public:
 class tPathIterParent
 {
 public:
+#ifdef TVOLITERPARENT_INLINE
+	// MATCH-ONLY: as tVolIterParent's, for tCountMap<tPathIterator,tPathIterParent>::operator[]
+	// (STARFLEETOP 0x006220f0).
+	tPathIterParent() {}
+	tPathIterParent( const tPathIterParent &other ) throw()
+	{
+		fPaths.fHead = other.fPaths.fHead;
+		fPaths.fTail = other.fPaths.fTail;
+		fPaths.fCurrent = other.fPaths.fCurrent;
+		f_10.fCookie = other.f_10.fCookie;
+		fn_006220f0_assign( f_18, other.f_18 );
+	}
+	static void fn_006220f0_assign( tPathIterator &to, const tPathIterator &from )
+	{
+		to.fCookie = from.fCookie;
+		to.fSession.fCookie = from.fSession.fCookie;
+	}
+#else
 	// Out of line in the exe (STARFLEETOP 0x0061bab0, 0x00634f50).
 	tPathIterParent();
+#endif
 
 	int32u	mAdd( tPath path );
 	// HYPOTHESIS: out of line, as tPathIterator::mFirst (STARFLEETOP 0x0061fa60) calls it on the
@@ -180,7 +241,13 @@ class tFSSession
 
 public:
 	tFSSession();
+#ifdef TFSSESSION_COPY_THROWS_NOTHING
+	// MATCH-ONLY: tCountMap<tSession,tFSSession>::operator[] (STARFLEETOP 0x00621ba0) has no
+	// cleanup for a new pair whose copy throws; only unsorted/twPath.cpp sets the switch.
+	tFSSession( const tFSSession &other ) throw();
+#else
 	tFSSession( const tFSSession &other );
+#endif
 	virtual ~tFSSession();
 
 	// HYPOTHESIS: two sessions never compare equal, as the searches of
@@ -299,6 +366,22 @@ public:
 		f_44 = f_04 + f_6c;
 	}
 #endif
+#ifdef TWVOLUME_COPY_INLINE
+	// MATCH-ONLY: tCountMap<tVolume,twVolume>::operator[] (STARFLEETOP 0x006222b0) has both
+	// constructors expanded inline; only unsorted/twPath.cpp sets the switch.
+	// HYPOTHESIS: the copy assigns to a default constructed volume, like twPath's and twDir's.
+	// The cookie is assigned as a tCookie, as the original folded tVolume's assignment into
+	// tCookie's (STARFLEETOP 0x00636080), the one that is claimed.
+	twVolume() {}
+	twVolume( const twVolume &other )
+	{
+		f_04 = other.f_04;
+		f_2c = other.f_2c;
+		(tCookie &)f_34 = other.f_34;
+		f_6c = other.f_6c;
+		f_44 = other.f_44;
+	}
+#endif
 
 	// Not virtual: compares the sort names and the sessions (STARFLEETOP 0x00635790).
 	iTruth	operator==( const twVolume &other ) const;
@@ -400,13 +483,33 @@ public:
 
 	// HYPOTHESIS: out of line, as tDir::mGetNamedFile calls both on the default value its inline
 	// map lookup builds.
+#ifdef TWDIR_CONSTRUCTOR_INLINE
+	// MATCH-ONLY: tCountMap<tDir,twDir>::operator[] (STARFLEETOP 0x006225d0) has the constructor
+	// expanded inline; only unsorted/twPath.cpp sets the switch.
+	twDir() { f_8c = ""; }
+#else
 	twDir();
+#endif
 	// HYPOTHESIS: the name, the parent volume and the parent directory, as twVolume::mGetRoot
 	// (STARFLEETOP 0x006313e0) passes them; the argument names are not recovered.
 	twDir( const tString &name, tVolume volume, tDir parent );
 	// Named by the exe's symbols, STARFLEETOP 0x00622870 (the copy constructor) and 0x00636770
 	// (the comparison, which returns a byte).
 	twDir( const twDir &other );
+#ifdef TWDIR_COPY_TWIN
+	// MATCH-ONLY: the inline twin of that copy constructor (0x00622870), for
+	// unsorted/fn_00622000.cpp alone: the directory map pair's constructor (STARFLEETOP
+	// 0x00622f20) has it expanded.
+	twDir( const twDir &other, fn_eInlineTwin )
+	{
+		f_04 = other.f_04;
+		f_14 = other.f_14;
+		f_24 = other.f_24;
+		f_54 = other.f_54;
+		f_8c = other.f_8c;
+		f_64 = other.f_64;
+	}
+#endif
 	iTruth	operator==( const twDir &other );
 
 
@@ -502,6 +605,16 @@ public:
 	// HYPOTHESIS: inline, as twDir::mGetPathIterator (STARFLEETOP 0x00632700) has it expanded:
 	// the twPath vtable store, the call to mFree and the members' destructors.
 	~twPath();
+#ifdef TWPATH_CONSTRUCTOR
+	// MATCH-ONLY: declared for unsorted/twPath.cpp alone, as no other unit builds an empty path.
+	// HYPOTHESIS: an empty path has no open file, as tCountMap<tPath,twPath>::operator[]
+	// (STARFLEETOP 0x00622980) has it expanded.
+	twPath()
+	{
+		f_a4 = (void *)-1;
+		f_a8 = 0;
+	}
+#endif
 	// Named by the exe's symbol, STARFLEETOP 0x00622c40.
 	twPath( const twPath &other );
 	// Named by the exe's symbol (STARFLEETOP 0x00636a90): compares the strings at +0x54 and the

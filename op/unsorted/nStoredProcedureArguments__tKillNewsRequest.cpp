@@ -30,6 +30,7 @@ nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest( const tNewsStory:
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055cc4d
 // FUNCTION: STARFLEETOP 0x0055cca9
 nStoredProcedureArguments::tKillNewsRequest::~tKillNewsRequest()
 {
