@@ -15,6 +15,18 @@ void *fn_004f367d();	// HYPOTHESIS: the return type, as fn_004f2cb9
 
 extern const char *g_0085ae44;	// HYPOTHESIS: the class name string pointer
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is the shared empty body;
+// the global and its initializer are not known.
+// FUNCTION: STARFLEETOP 0x00537106
+void fn_00537106() { atexit(fn_004bd431); }
+
+// HYPOTHESIS: a matrix at 0x00c321b8, built with its constructor's default mode (identity).
+// FUNCTION: STARFLEETOP 0x00537117
+tMatrix g_00c321b8;
+
 // FUNCTION: STARFLEETOP 0x00537129
 tETrait_Explosion_Debris::tETrait_Explosion_Debris()
 {
