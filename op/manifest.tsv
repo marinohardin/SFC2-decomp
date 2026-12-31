@@ -15389,7 +15389,25 @@ address	size	symbol	source	modes	decorated
 0x0062a9e0	11	tDebugPart::~tDebugPart()	unsorted/tDebugPart.cpp	vc6	??1tDebugPart@@UAE@XZ
 0x0062a9f0	30	tDebugPart::scalar_deleting_destructor(unsigned char)	unsorted/tDebugPart.cpp	vc6 guest	?scalar_deleting_destructor@tDebugPart@@QAEPAXE@Z
 0x0062aa10	32	twDebugPart::tDbgTarget::`scalar deleting destructor'	unsorted/twDebugPart__tDbgTarget.cpp	vc6	??_GtDbgTarget@twDebugPart@@UAEPAXI@Z
+0x0062aa30	27	M3DK6_LpSqrt(float,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062aa4b	38	fn_0062aa4b(float,float *)	unsorted/fn_0062A000.cpp	partial	
 0x0062aa71	48	fn_0062aa71(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	vc6 guest	?fn_0062aa71@@YAXPBM0PAM@Z
+0x0062aaa1	52	fn_0062aaa1(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062aad5	65	fn_0062aad5(const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062ab16	57	fn_0062ab16(const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062ab4f	46	fn_0062ab4f(const float *,float,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062ab7d	58	fn_0062ab7d(const float *,float,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062abb7	277	fn_0062abb7(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062accc	249	M3DK6_Mat4Mul4x4_4x4(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062adc5	277	fn_0062adc5(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062aeda	130	fn_0062aeda(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062af5c	161	fn_0062af5c(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062affd	130	fn_0062affd(const float *,const float *,float *)	unsorted/fn_0062A000.cpp	partial	
+0x0062b07f	119	fn_0062b07f(float *,float,float,float)	unsorted/fn_0062B000.cpp	partial	
+0x0062b0f6	147	fn_0062b0f6(float *,float,float,float)	unsorted/fn_0062B000.cpp	partial	
+0x0062b189	110	fn_0062b189(const float *,const float *,float *)	unsorted/fn_0062B000.cpp	partial	
+0x0062b1f7	130	M3DK6_Mat4TransformVec4(const float *,const float *,float *)	unsorted/fn_0062B000.cpp	partial	
+0x0062b279	97	fn_0062b279(const float *,const float *,float *)	unsorted/fn_0062B000.cpp	partial	
 0x0062b2da	104	M3DK6_Mat4InvTransform3x3Vec3(const float *,const float *,float *)	unsorted/fn_0062B000.cpp	partial	?fn_0062b2da@@YAXPBM0PAM@Z
 0x0062b350	64	CPU_CmpStrings(const char*,const char*)	unsorted/fn_0062B000.cpp	vc6 guest	_CPU_CmpStrings
 0x0062b390	437	CPU_Identify(char*,int*,int*,int*,char*)	unsorted/fn_0062B000.cpp	partial	_CPU_Identify

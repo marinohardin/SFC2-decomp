@@ -407,6 +407,14 @@ def test_profile_of_follows_the_address_range():
     assert units.profile_of(0x00401000, 0x00401010) == 'game-release'
     assert units.profile_of(0x0060f5e0, 0x0060f5ff) == 'game-release'
     assert units.profile_of(0x0060f600, 0x0060f700) == 'sdk-release'
+    assert units.profile_of(0x0062a9e0, 0x0062a9f0) == 'sdk-release'
+    assert units.profile_of(0x0062aa30, 0x0062affd) == 'plain-release'
+    assert units.profile_of(0x0062b07f, 0x0062b390) == 'plain-release'
+    assert units.profile_of(0x0062b550, 0x0062c670) == 'sdk-release'
+    with pytest.raises(ValueError, match='start of the vector routines'):
+        units.profile_of(0x0062aa10, 0x0062aa30)
+    with pytest.raises(ValueError, match='end of the vector routines'):
+        units.profile_of(0x0062b390, 0x0062b550)
     assert units.profile_of(0x006cd070, 0x006cdaa0) == 'sdk-release'
     assert units.profile_of(0x006cdb50, 0x006cdfe0) == 'network-release'
     assert units.profile_of(0x006f20b0, 0x006f2860) == 'network-release'
@@ -778,6 +786,8 @@ def _profile(row):
     if (int(row['last'], 16) < 0x0060f600 or 0x00735c90 <= first < 0x00757000
             or 0x0075a650 <= first < 0x0075b000):
         return 'game-release'
+    if 0x0062aa30 <= first < 0x0062b550:
+        return 'plain-release'
     return 'network-release' if 0x006cdb50 <= first < 0x006f3000 else 'sdk-release'
 
 
@@ -790,6 +800,7 @@ def test_committed_profiles_follow_the_address_ranges():
     assert wrong == []
     assert '/O1 ' in cfg['profiles']['game-release']['flags']
     assert '/O2 ' in cfg['profiles']['sdk-release']['flags']
+    assert '/Od /Gy ' in cfg['profiles']['plain-release']['flags']
     assert cfg['profiles']['network-release']['compiler'] == '6.5pp'
     assert cfg['profiles']['network-release']['flags'] == cfg['profiles']['sdk-release']['flags']
 

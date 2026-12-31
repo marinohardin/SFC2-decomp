@@ -2876,8 +2876,8 @@ Tiger/tatomic.cpp	0x00628e90	0x00628f20	5	sdk-member	sdk-release
 Tiger/Twdebug.cpp	0x00628f30	0x0062a930	28	sdk-member	sdk-release	
 unsorted/tDebugPart.cpp	0x0062a9e0	0x0062a9f0	2	class	sdk-release	
 unsorted/twDebugPart__tDbgTarget.cpp	0x0062aa10	0x0062aa10	1	class	sdk-release	
-unsorted/fn_0062A000.cpp	0x0062aa30	0x0062affd	14	page	sdk-release	
-unsorted/fn_0062B000.cpp	0x0062b07f	0x0062b390	8	page	sdk-release	
+unsorted/fn_0062A000.cpp	0x0062aa30	0x0062affd	14	page	plain-release	
+unsorted/fn_0062B000.cpp	0x0062b07f	0x0062b390	8	page	plain-release	
 Tiger/tinifile.cpp	0x0062b550	0x0062c670	21	sdk-member	sdk-release	
 unsorted/tINIFile.cpp	0x0062c760	0x0062c770	2	class	sdk-release	
 unsorted/tFormatStr.cpp	0x0062c790	0x0062c790	1	class	sdk-release	

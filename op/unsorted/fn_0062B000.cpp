@@ -14,9 +14,9 @@
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b07f): the instructions are the original's 119 bytes, but /O2 pads
-// the function to 128, and in the original the next function follows the ret at once.
-__declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b07f
+void fn_0062b07f( float *matrix, float x, float y, float z )
 {
 	__asm
 	{
@@ -78,8 +78,9 @@ __declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b0f6): 147 bytes in the original, padded to 160 here.
-__declspec( naked ) void fn_0062b0f6( float *matrix, float x, float y, float z )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b0f6
+void fn_0062b0f6( float *matrix, float x, float y, float z )
 {
 	__asm
 	{
@@ -149,8 +150,9 @@ __declspec( naked ) void fn_0062b0f6( float *matrix, float x, float y, float z )
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b189): 110 bytes in the original, padded to 112 here.
-__declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b189
+void fn_0062b189( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -214,8 +216,9 @@ __declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float
 //   table of 3D functions, the same bytes as 0x0069ae90, stores that name where the
 //   executable stores this address (0x0069af6b).
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b1f7): 130 bytes in the original, padded to 144 here.
-extern "C" __declspec( naked ) void M3DK6_Mat4TransformVec4( const float *matrix, const float *v, float *result )
+extern "C" __declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b1f7
+void M3DK6_Mat4TransformVec4( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -284,8 +287,9 @@ extern "C" __declspec( naked ) void M3DK6_Mat4TransformVec4( const float *matrix
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062b279): 97 bytes in the original, padded to 112 here.
-__declspec( naked ) void fn_0062b279( const float *matrix, const float *v, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062b279
+void fn_0062b279( const float *matrix, const float *v, float *result )
 {
 	__asm
 	{
@@ -436,10 +440,7 @@ extern "C" int CPU_CmpStrings(const char* string1, const char* string2)
 
 #include <stdlib.h>
 
-// HYPOTHESIS: short of exact because the original was compiled without optimisation: it keeps every
-// variable in its frame and loads it again for each use. The volatile variables imitate that.
-// HYPOTHESIS: the temporary vendor buffer comes from calloc at 0x0072ef40.
-
+// The original asks calloc at 0x0072ef40 for the buffer when the caller gives none.
 // X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Asks the processor what it is: its maker, family, model and stepping, and which extra
 //   instructions it has. The game asks twice, at 0x0040cdd8 and 0x0069af42, and uses only the
@@ -460,13 +461,9 @@ extern "C" int CPU_CmpStrings(const char* string1, const char* string2)
 // FUNCTION: STARFLEETOP 0x0062b390
 extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepping, char* name)
 {
-    // MATCH-ONLY: CPU_Identify reloads the flags and vendor state from its frame.
-    // VC6 otherwise retains the buffer in esi and tests the vendor mask in eax.
-    volatile int features = 0;
+    int features = 0;
     unsigned int maxLeaf;
-    char* volatile idString;
-    volatile int vendorKind;
-
+    char* idString;
     // The original saves the flags in ebx but compares against ecx.
     // Change bit 21 of the flags and see whether it stays changed: only then is there CPUID.
     __asm
@@ -487,9 +484,14 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
     if (!features)
         return features;
 
-    idString = vendor ? vendor : (char*)calloc(13, 1);
-    if (!idString)
-        return features;
+    if (vendor)
+        idString = vendor;
+    else
+    {
+        idString = (char*)calloc(13, 1);
+        if (!idString)
+            return features;
+    }
 
     // CPUID, question 0: the highest question it answers, and 12 letters naming the maker.
     __asm
@@ -511,9 +513,9 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
     if (!vendor)
         free(idString);
 
-    vendorKind = features & 6;
-    if (vendorKind == 2)
+    switch (features & 6)
     {
+    case 2:
         __asm
         {
             // CPUID, question 1: stepping, model and family, four bits each, from the lowest bit up;
@@ -554,9 +556,8 @@ extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepp
             or features, 400h
         intelDone:
         }
-    }
-    else if (vendorKind == 4)
-    {
+        break;
+    case 4:
         __asm
         {
             // CPUID, question 1: stepping, model and family, four bits each, from the lowest bit up;

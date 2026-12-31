@@ -128,6 +128,10 @@ A row whose function has no `// FUNCTION:` line (`Unclaimed` in its comment) is 
   0x0062b2da and 0x00735cf0, 0x00735e7b, 0x00735eaf, 0x00735eb6, 0x00735ebd, 0x00735f0c, 0x00735f42 and
   0x00735f96; a consumer that calls one by its old symbol follows it. A consumer for x86 needs no other
   change.
+  A fourth compile profile, `plain-release`, holds for the two units from `0x0062aa30` to `0x0062b550`, the
+  vector routines and the processor check: the flags of `sdk-release` with `/Od /Gy` for `/O2`
+  (`toolchain/calibration/vector_routines.md`). A consumer that takes each unit's profile from
+  `harness/units.json` needs no change for it. 18 functions of these units are newly claimed.
 - `15`: the function list is corrected again (`analysis/results/function_corrections.tsv` gives the
   reasons): 0x0040f868, 0x0040f86c, 0x005f4444, 0x0061236d and 0x006f2860 are not functions and are gone,
   and 0x0040f15a, 0x005f4429, 0x00611f90 and 0x0073a18d have their full or right size. 0x0040f86c was

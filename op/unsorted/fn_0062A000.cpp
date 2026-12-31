@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_0062A000.cpp
 // Functions: 0x0062aa30 to 0x0062affd, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   plain-release (harness/units.json)
 
 #include "unsorted/fn_0062A000_3dnow.h"
 
@@ -23,8 +23,9 @@
 // Evidence: the SDK's own symbol, _M3DK6_LpSqrt: the function list names it from the SDK's
 //   library.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062aa30): 27 bytes in the original, padded to 32 here.
-extern "C" __declspec( naked ) void M3DK6_LpSqrt( float value, float *result )
+extern "C" __declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062aa30
+void M3DK6_LpSqrt( float value, float *result )
 {
 	__asm
 	{
@@ -59,8 +60,9 @@ extern "C" __declspec( naked ) void M3DK6_LpSqrt( float value, float *result )
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062aa4b): 38 bytes in the original, padded to 48 here.
-__declspec( naked ) void fn_0062aa4b( float value, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062aa4b
+void fn_0062aa4b( float value, float *result )
 {
 	__asm
 	{
@@ -142,8 +144,9 @@ void fn_0062aa71( const float *a, const float *b, float *result )
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062aaa1): 52 bytes in the original, padded to 64 here.
-__declspec( naked ) void fn_0062aaa1( const float *a, const float *b, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062aaa1
+void fn_0062aaa1( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -188,9 +191,9 @@ __declspec( naked ) void fn_0062aaa1( const float *a, const float *b, float *res
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062aad5): the instructions are the original's 65 bytes, but /O2 pads
-// the function to 80, and in the original the next function follows the ret at once.
-__declspec( naked ) void fn_0062aad5( const float *v, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062aad5
+void fn_0062aad5( const float *v, float *result )
 {
 	__asm
 	{
@@ -238,8 +241,9 @@ __declspec( naked ) void fn_0062aad5( const float *v, float *result )
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062ab16): 57 bytes in the original, padded to 64 here.
-__declspec( naked ) void fn_0062ab16( const float *v, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062ab16
+void fn_0062ab16( const float *v, float *result )
 {
 	__asm
 	{
@@ -284,8 +288,9 @@ __declspec( naked ) void fn_0062ab16( const float *v, float *result )
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062ab4f): 46 bytes in the original, padded to 48 here.
-__declspec( naked ) void fn_0062ab4f( const float *v, float scale, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062ab4f
+void fn_0062ab4f( const float *v, float scale, float *result )
 {
 	__asm
 	{
@@ -327,8 +332,9 @@ __declspec( naked ) void fn_0062ab4f( const float *v, float scale, float *result
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062ab7d): 58 bytes in the original, padded to 64 here.
-__declspec( naked ) void fn_0062ab7d( const float *v, float divisor, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062ab7d
+void fn_0062ab7d( const float *v, float divisor, float *result )
 {
 	__asm
 	{
@@ -374,9 +380,9 @@ __declspec( naked ) void fn_0062ab7d( const float *v, float divisor, float *resu
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062abb7): its 277 bytes are the original's, but /O2 pads the function
-// to 288, and in the original the next function follows the ret at once, as an assembler leaves it.
-__declspec( naked ) void fn_0062abb7( const float *a, const float *b, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062abb7
+void fn_0062abb7( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -485,8 +491,9 @@ __declspec( naked ) void fn_0062abb7( const float *a, const float *b, float *res
 // Evidence: the SDK's own symbol, _M3DK6_Mat4Mul4x4_4x4: the SDK's ThreeDMult, the same bytes
 //   as 0x0069c230, calls that name where the executable calls this address.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062accc): 249 bytes in the original, padded to 256 here.
-extern "C" __declspec( naked ) void M3DK6_Mat4Mul4x4_4x4( const float *a, const float *b, float *result )
+extern "C" __declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062accc
+void M3DK6_Mat4Mul4x4_4x4( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -611,8 +618,9 @@ extern "C" __declspec( naked ) void M3DK6_Mat4Mul4x4_4x4( const float *a, const 
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062adc5): 277 bytes in the original, padded to 288 here.
-__declspec( naked ) void fn_0062adc5( const float *a, const float *b, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062adc5
+void fn_0062adc5( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -722,8 +730,9 @@ __declspec( naked ) void fn_0062adc5( const float *a, const float *b, float *res
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062aeda): 130 bytes in the original, padded to 144 here.
-__declspec( naked ) void fn_0062aeda( const float *a, const float *b, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062aeda
+void fn_0062aeda( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -793,8 +802,9 @@ __declspec( naked ) void fn_0062aeda( const float *a, const float *b, float *res
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062af5c): 161 bytes in the original, padded to 176 here.
-__declspec( naked ) void fn_0062af5c( const float *a, const float *b, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062af5c
+void fn_0062af5c( const float *a, const float *b, float *result )
 {
 	__asm
 	{
@@ -874,8 +884,9 @@ __declspec( naked ) void fn_0062af5c( const float *a, const float *b, float *res
 // Evidence: no name found for it. It stands in one object of the SDK, from 0x0062aa30 to
 //   0x0062b341, whose functions follow each other without filler.
 // Note: HYPOTHESIS: the types of the parameters, from the floats the body reads and writes.
-// Unclaimed (STARFLEETOP 0x0062affd): 130 bytes in the original, padded to 144 here.
-__declspec( naked ) void fn_0062affd( const float *a, const float *b, float *result )
+__declspec( naked )
+// FUNCTION: STARFLEETOP 0x0062affd
+void fn_0062affd( const float *a, const float *b, float *result )
 {
 	__asm
 	{
