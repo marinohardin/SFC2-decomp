@@ -149,3 +149,16 @@ void tFx_Explosion_Debris::fn_004f30f3()
 	for (long i = 0; i < mCount; i++)
 		mDebris[i].fn_004f324a();
 }
+
+extern const float g_007961cc;
+extern const float g_00799ed0;
+extern const float g_007a0ab8;
+
+float fn_004edd2f(float value);
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_00934178_VALUE { fn_004edd2f(0.0f), fn_004edd2f(g_007961cc), fn_004edd2f(g_00799ed0), fn_004edd2f(g_007a0ab8) }
+// HYPOTHESIS: texture coordinates (u, v, u, v); one initializer stores them all.
+// FUNCTION: STARFLEETOP 0x004f311b
+float g_00934178[4] = g_00934178_VALUE;

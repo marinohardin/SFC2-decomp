@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include "unsorted/tFx_HeavyDisruptor.h"
 #include "unsorted/tFx_ESGLance.h"
 #include "unsorted/tApp3dBase.h"
@@ -12,8 +13,20 @@ extern bool g_00934514;
 extern long g_009344c8;
 
 float fn_004baeb1(float x);
+void fn_004bd431();
 
 static const float kFloatToInt = 12582912.0f;	// 0x007aa380
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004f4d37
+void fn_004f4d37()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004f4d48
+tMatrix gMatrix_009344d0;
 
 // FUNCTION: STARFLEETOP 0x004f4d5a
 tFx_HeavyDisruptor::tFx_HeavyDisruptor()
