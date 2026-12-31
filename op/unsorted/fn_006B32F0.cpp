@@ -7,6 +7,7 @@
 #include "unsorted/tGDISurface.h"
 #include "unsorted/tSysMemSurf.h"
 #include "unsorted/tD3DViewSurfMgr.h"
+#include "unsorted/tGLRectI.h"
 #include "Tiger/tSndMemMgr.h"
 #include "dmp3d/glsurface/tDDSurfMgr.h"
 
@@ -69,6 +70,56 @@ HRESULT WINAPI tDDSurfMgr::mEnumDisplayModesCallback( DDSURFACEDESC2 *desc, LPVO
     return DDENUMRET_OK;
 }
 
+// MATCH-ONLY: the original compiled the three functions with error reports below in its own
+// tDDSurfMgr.cpp; the #line pairs give __FILE__ and __LINE__ that file's values.
+
+// FUNCTION: STARFLEETOP 0x006b35c0
+unsigned char tDDSurfMgr::mEnumDispModes( unsigned char (*callback)( int, int, int, void * ), void *context )
+{
+    LPDIRECTDRAW dd = fDD;
+    LPDIRECTDRAW2 dd2 = fDD2;
+    int created = 0;
+
+    if ( !dd2 )
+    {
+        created = 1;
+        HRESULT hr = DirectDrawCreate( NULL, &dd, NULL );
+        if ( hr != DD_OK )
+        {
+#line 164 "tDDSurfMgr.cpp"
+            mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mEnumDispModes(): DirectDrawCreate() failed" );
+#line 92 "fn_006B32F0.cpp"
+            return false;
+        }
+
+        hr = dd->QueryInterface( IID_IDirectDraw2, (void **)&dd2 );
+        if ( hr != DD_OK )
+        {
+#line 175 "tDDSurfMgr.cpp"
+            mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mEnumDispModes(): Could not obtain DirectDraw2 interface" );
+#line 101 "fn_006B32F0.cpp"
+            dd->Release();
+            return false;
+        }
+    }
+
+    g_00c7c60c = callback;
+    HRESULT hr = dd2->EnumDisplayModes( 0, NULL, context, (LPDDENUMMODESCALLBACK)mEnumDisplayModesCallback );
+#line 189 "tDDSurfMgr.cpp"
+    mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mEnumDispModes(): IDirectDraw2::EnumDisplayModes() failed" );
+#line 111 "fn_006B32F0.cpp"
+
+    if ( created )
+    {
+        if ( dd )
+            dd->Release();
+        if ( dd2 )
+            dd2->Release();
+    }
+
+    return hr == DD_OK;
+}
+
 // HYPOTHESIS: only the callee's symbol differs: the exe knows 0x006b4090 as tDDSurfMgr::mInit, and
 // the tree claims it as fn_006b4090. The same holds for the two functions below.
 // FUNCTION: STARFLEETOP 0x006b36d0
@@ -95,6 +146,136 @@ unsigned char tDDSurfMgr::mInitWindowed( unsigned int bitDepth, unsigned int wid
     ReleaseDC( desktop, hdc );
 
     return fn_006b4090( bitDepth, width, height, screenWidth, screenHeight, false, false, 1, (HWND)pWnd, (int)arg5 );
+}
+
+// FUNCTION: STARFLEETOP 0x006b38c0
+unsigned char tDDSurfMgr::mSwapBuffers( unsigned char wait )
+{
+    if ( m75c )
+        return false;
+
+    LPDIRECTDRAWSURFACE front = fDDFront;
+    LPDIRECTDRAWSURFACE back = m72c;
+    if ( !front )
+    {
+        field_0004 = 3;
+        return false;
+    }
+    if ( !back )
+    {
+        field_0004 = 3;
+        return false;
+    }
+
+    if ( fFlag3 )
+    {
+        HRESULT hr;
+        for ( int i = 0; i < 2; i++ )
+        {
+            hr = front->Flip( back, DDFLIP_WAIT );
+            if ( hr == DD_OK )
+                break;
+            if ( hr != DDERR_SURFACELOST )
+                break;
+            if ( front->IsLost() )
+                front->Restore();
+            if ( back->IsLost() )
+                back->Restore();
+        }
+        if ( hr != DD_OK )
+        {
+#line 401 "tDDSurfMgr.cpp"
+            mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mSwapBuffers(): DirectDraw flip failure" );
+#line 190"fn_006B32F0.cpp"
+            field_0004 = 2;
+            return false;
+        }
+        field_0004 = 0;
+        return true;
+    }
+
+    tGLRectI destRect;
+    destRect.left = 0;
+    destRect.top = 0;
+    destRect.right = m748.right - m748.left;
+    destRect.bottom = m748.bottom - m748.top;
+
+    tGLRectI sourceRect;
+    sourceRect.left = 0;
+    sourceRect.top = 0;
+    sourceRect.right = m724;
+    sourceRect.bottom = m728;
+
+    return mCopyToFront( destRect, sourceRect, m6a4, wait );
+}
+
+// FUNCTION: STARFLEETOP 0x006b3a30
+unsigned char tDDSurfMgr::mCopyToFront( const tGLRectI &destRect, const tGLRectI &sourceRect, tGLSurface *surface, unsigned char )
+{
+    if ( m75c )
+        return false;
+
+    LPDIRECTDRAWSURFACE front = fDDFront;
+    if ( !front )
+    {
+        field_0004 = 3;
+        return false;
+    }
+
+    if ( !surface )
+    {
+        surface = m6a4;
+        if ( !surface )
+        {
+            field_0004 = 3;
+            return false;
+        }
+    }
+
+    LPDIRECTDRAWSURFACE source = (LPDIRECTDRAWSURFACE)surface->mGetOSSpecificPtr();
+    if ( !source )
+    {
+        field_0004 = 13;
+        return false;
+    }
+
+    RECT dest;
+    dest.left = destRect.left;
+    dest.top = destRect.top;
+    dest.right = destRect.right;
+    dest.bottom = destRect.bottom;
+    OffsetRect( &dest, m748.left, m748.top );
+
+    RECT src;
+    src.left = sourceRect.left;
+    src.top = sourceRect.top;
+    src.right = sourceRect.right;
+    src.bottom = sourceRect.bottom;
+
+    HRESULT hr;
+    for ( int i = 0; i < 2; i++ )
+    {
+        hr = front->Blt( &dest, source, &src, DDBLT_WAIT, NULL );
+        if ( hr == DD_OK )
+            break;
+        if ( hr != DDERR_SURFACELOST )
+            break;
+        if ( front->IsLost() )
+            front->Restore();
+        if ( source->IsLost() )
+            source->Restore();
+    }
+    if ( hr != DD_OK )
+    {
+#line 535 "tDDSurfMgr.cpp"
+        mDDCheck( hr, __FILE__, __LINE__, "tDDSurfMgr::mCopyToFront(): DirectDraw BitBlt() failure" );
+#line 273"fn_006B32F0.cpp"
+        field_0004 = 2;
+        return false;
+    }
+
+    field_0004 = 0;
+    return true;
 }
 
 // Also the slot of mIsCopyComplete: both hold this address.
