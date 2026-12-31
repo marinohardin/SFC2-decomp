@@ -12,10 +12,10 @@
 // FUNCTION: STARFLEETOP 0x005390a6
 tClassAllocator< tMetaMapHex > g_00c38498;
 
-
-
-
-
+// MATCH-ONLY: the library's destructors, sent to the one folded copy (0x00571a7a) by the name it is claimed with.
+#include "unsorted/fn_005717f7_vector.h"
+template<> inline std::vector< long >::~vector() { ( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector(); }
+template<> inline std::vector< float >::~vector() { ( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector(); }
 
 // HYPOTHESIS: the values read once from the HexValues settings by tMetaMapHex::tMetaMapHex; their names are not known.
 // FUNCTION: STARFLEETOP 0x005390f9
