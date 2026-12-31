@@ -50,3 +50,16 @@ void tCommandLineArgs::Setup(const std::string &commandLine)
 	}
 	while (end != std::string::npos);
 }
+
+// FUNCTION: STARFLEETOP 0x006fdf20
+bool tCommandLineArgs::ParameterPresent(const std::string &parameter) const
+{
+	std::string::size_type position = m14.find(parameter);
+
+	if (position == std::string::npos)
+	{
+		return false;
+	}
+
+	return true;
+}
