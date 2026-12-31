@@ -3,6 +3,7 @@
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
+#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
 #include <windows.h>
 #undef GetCurrentTime	// windows.h defines it as GetTickCount(); tDateAndTime has a member of that name
 #include "Common/BaseTypes.h"
@@ -27,11 +28,10 @@ nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::t
     nDatabase::tFileDatabaseMgr::tDatabaseInfo* _L, nDatabase::tFileDatabaseMgr::tDatabaseInfo* _X );
 }
 #include "unsorted/fn_00576edb_vector.h"
-
 #include <fstream>
 #include <string>
 #include <vector>
-
+#include "unsorted/fn_00709d90_stream.h"
 // MATCH-ONLY: the stream members that GetVersionInfo calls, declared only: the game's copies are the
 // ones built for size (0x00403e72, 0x004041d0, 0x00404230, 0x004034a5).
 template<> std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf(FILE* _F);
@@ -324,6 +324,39 @@ const std::vector<tFileDatabaseMgr::tDatabaseInfo>& tFileDatabaseMgr::GetListOfD
     }
 
     return fField54;
+}
+
+// Skips an entry whose only attribute is the directory one; the copy of any other directory just fails.
+// FUNCTION: STARFLEETOP 0x00709d90
+void tFileDatabaseMgr::CopyDirectory(const std::string& from, const std::string& to)
+{
+    CreateDirectoryA(to.c_str(), NULL);
+
+    std::stringstream pattern;
+    ::operator<<(pattern, from) << "\\*.*";
+
+    WIN32_FIND_DATAA findData;
+    HANDLE find = FindFirstFileA(pattern.str().c_str(), &findData);
+    if (find != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            if (findData.dwFileAttributes & ~FILE_ATTRIBUTE_DIRECTORY)
+            {
+                std::stringstream source;
+                ::operator<<(source, from) << "\\" << findData.cFileName;
+
+                std::stringstream destination;
+                ::operator<<(destination, to) << "\\" << findData.cFileName;
+
+                CopyFileA(source.str().c_str(), destination.str().c_str(), FALSE);
+                fn_00709d90_budget((const int*)this); fn_00709d90_budget((const int*)this);
+                fn_00709d90_budget((const int*)this); fn_00709d90_budget((const int*)this);
+            }
+        } while (FindNextFileA(find, &findData));
+
+        FindClose(find);
+    }
 }
 
 } // namespace nDatabase
