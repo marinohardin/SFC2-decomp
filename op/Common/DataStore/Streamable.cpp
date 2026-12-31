@@ -5,8 +5,26 @@
 #include "Common/Crypto/CRC32.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include <typeinfo.h>
+// MATCH-ONLY: the lookup's insert (0x006f98a0) is a specialization in unsorted/fn_006F98A0.cpp,
+// declared here before its first use. VC6 still emits the library's copy of it in this unit.
+typedef nDataStore::tStreamable::iObjectIDInfoLookup::_Imp fn_006f98a0_tree;
+template<> fn_006f98a0_tree::_Pairib fn_006f98a0_tree::insert( const value_type& _V );
 namespace nDataStore
 {
+// FUNCTION: STARFLEETOP 0x006f8b00
+tStreamable::tCRCFailed::tCRCFailed( const std::string& toObject, const std::string& forObject, const char* file, int32 lineNumber )
+: tBaseException( "tStreamable::tCRCFailed", file, lineNumber )
+{
+	try
+	{
+		fToObject = toObject;
+		fForObject = forObject;
+	}
+	catch( ... )
+	{
+	}
+}
+
 // The destructor is implicit (base and member destructors); the vftable brings both in.
 // FUNCTION: STARFLEETOP 0x006f8cb0 ??_GtCRCFailed@tStreamable@nDataStore@@UAEPAXI@Z
 
@@ -121,7 +139,7 @@ nDataStore::tInput& operator>>( nDataStore::tInput& input, tStreamable& object )
 
 	return input;
 }
-#line 125
+#line 143
 // MATCH-ONLY: defined here, not in address order; placed earlier it changes the copy constructor.
 // FUNCTION: STARFLEETOP 0x006f8d90
 // FUNCTION: STARFLEETOP 0x006f8d70
