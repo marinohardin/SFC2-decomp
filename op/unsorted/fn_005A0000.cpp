@@ -13,6 +13,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005a011d _$E24
+fn_004bd431_Object g_005a011d_object;
+
 // FUNCTION: STARFLEETOP 0x005a0129
 nAsyncScoreProcedures::tPostMissionTeamUpdate::tPostMissionTeamUpdate() :
 	field_68( -1, -1 ),
