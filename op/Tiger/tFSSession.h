@@ -483,7 +483,13 @@ public:
 
 	// HYPOTHESIS: out of line, as tDir::mGetNamedFile calls both on the default value its inline
 	// map lookup builds.
+#ifdef TWDIR_CONSTRUCTOR_INLINE
+	// MATCH-ONLY: tCountMap<tDir,twDir>::operator[] (STARFLEETOP 0x006225d0) has the constructor
+	// expanded inline; only unsorted/twPath.cpp sets the switch.
+	twDir() { f_8c = ""; }
+#else
 	twDir();
+#endif
 	// HYPOTHESIS: the name, the parent volume and the parent directory, as twVolume::mGetRoot
 	// (STARFLEETOP 0x006313e0) passes them; the argument names are not recovered.
 	twDir( const tString &name, tVolume volume, tDir parent );
@@ -585,6 +591,16 @@ public:
 	// HYPOTHESIS: inline, as twDir::mGetPathIterator (STARFLEETOP 0x00632700) has it expanded:
 	// the twPath vtable store, the call to mFree and the members' destructors.
 	~twPath();
+#ifdef TWPATH_CONSTRUCTOR
+	// MATCH-ONLY: declared for unsorted/twPath.cpp alone, as no other unit builds an empty path.
+	// HYPOTHESIS: an empty path has no open file, as tCountMap<tPath,twPath>::operator[]
+	// (STARFLEETOP 0x00622980) has it expanded.
+	twPath()
+	{
+		f_a4 = (void *)-1;
+		f_a8 = 0;
+	}
+#endif
 	// Named by the exe's symbol, STARFLEETOP 0x00622c40.
 	twPath( const twPath &other );
 	// Named by the exe's symbol (STARFLEETOP 0x00636a90): compares the strings at +0x54 and the

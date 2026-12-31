@@ -5,6 +5,8 @@
 #define TFSSESSION_COPY_THROWS_NOTHING
 #define TVOLITERPARENT_INLINE
 #define TWVOLUME_COPY_INLINE
+#define TWDIR_CONSTRUCTOR_INLINE
+#define TWPATH_CONSTRUCTOR
 #define TQUEUELIST_CLEAR_IN_BODY
 #include "Tiger/tFSSession.h"
 #define TVALUECOUNTMAP_ITERATOR_COPY
@@ -355,10 +357,104 @@ tCountMap<tVolume,twVolume,std::less<tVolume> >::tMapPair::~tMapPair()
 {
 }
 
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tDir,twDir,std::less<tDir> >::tMapPair::tMapPair( tDir &key, twDir &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// As the volume iterator map's.
+// MATCH-ONLY: the new head is stored in both arms; VC6 merges the two stores, but with one it gives
+// this, the key and the constants other registers. The path map's below is the same.
+// FUNCTION: STARFLEETOP 0x006225d0
+template <>
+twDir &tCountMap<tDir,twDir,std::less<tDir> >::operator[]( tDir &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey == key )
+			break;
+
+	if ( pair == 0 )
+	{
+		twDir	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+		{
+			pair->fNext = fHead;
+			fHead = pair;
+		}
+		else
+		{
+			fTail = pair;
+			fHead = pair;
+		}
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
+}
+
 // FUNCTION: STARFLEETOP 0x006227e0
 // FUNCTION: STARFLEETOP 0x00622800
 tCountMap<tDir,twDir,std::less<tDir> >::tMapPair::~tMapPair()
 {
+}
+
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tPath,twPath,std::less<tPath> >::tMapPair::tMapPair( tPath &key, twPath &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// As the directory map's.
+// FUNCTION: STARFLEETOP 0x00622980
+template <>
+twPath &tCountMap<tPath,twPath,std::less<tPath> >::operator[]( tPath &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey == key )
+			break;
+
+	if ( pair == 0 )
+	{
+		twPath	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+		{
+			pair->fNext = fHead;
+			fHead = pair;
+		}
+		else
+		{
+			fTail = pair;
+			fHead = pair;
+		}
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
 }
 
 // FUNCTION: STARFLEETOP 0x00622b90
