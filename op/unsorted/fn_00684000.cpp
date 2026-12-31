@@ -4,8 +4,11 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define TVISNOTIFIEE_FN_00684900	// MATCH-ONLY: this unit holds the body
+#include <new>
 #include <utility>
 #include "Tiger/tstring.h"
+#include <map>
+#include "unsorted/fn_006353f0_tree.h"
 #define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit emits no copy of it
 #include "unsorted/fn_00684500_Tree.h"
 #define TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x00684a70 expands its base's constructor
@@ -33,6 +36,73 @@ void fn_00684500_Tree::fn_00684500(fn_00684500_Node* node)
         node->value.~pair();
         operator delete(node);
     }
+}
+
+// The library tree's members of the map the symbol table names, keyed by tString with an int.
+typedef std::map< tString, int, less_ss >::_Imp fn_006373b0_tree;
+// FUNCTION: STARFLEETOP 0x00684790
+template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Lbound( const tString& _Kv ) const
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_Y = _X, _X = _Left( _X );
+	return ( _Y );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the _Lbound above. Not a function of
+// the original.
+struct fn_00684790_use : public fn_006373b0_tree { void use( const tString& key ); };
+#pragma inline_depth( 0 )
+void fn_00684790_use::use( const tString& key ) { _Lbound( key ); }
+#pragma inline_depth()
+
+// The library tree's iterator steps for the map of request queues.
+// FUNCTION: STARFLEETOP 0x006847e0
+template<> void fn_00684120_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00684840
+template<> void fn_00684120_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+class tVisObject;
+typedef tVisObject *(*fn_00683b30_factory)();
+
+// The library's std::_Construct for the value of the map of control factories.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00684890
+template<> void _Construct( std::pair< const tString, fn_00683b30_factory >* _P, const std::pair< const tString, fn_00683b30_factory >& _V )
+{
+	new ( (void*)_P ) std::pair< const tString, fn_00683b30_factory >( _V );
+}
 }
 
 #include "unsorted/fn_006848e0_object.h"

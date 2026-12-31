@@ -16,6 +16,10 @@
 
 bool fn_0068ba20( unsigned long fontID );	// unsorted/fn_0068B000.cpp
 
+class tCoopThread;
+// MATCH-ONLY: defined at the end; declared before the first use.
+template<> inline tCoopThread** std::vector< tCoopThread* >::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
+
 extern char g_00883628;	// HYPOTHESIS: set, a link whose +0x50 is set can be followed too
 
 // MATCH-ONLY: the links' insert (0x0068f050) by its address: under its own name this unit emits a copy of it.
@@ -298,6 +302,23 @@ unsigned int vector< tSmartPtr< tLanguageTag > >::capacity() const
 
 
 
+
+// The library's _Ucopy of the vector of the threads' pointers, which the original's vectors of
+// pointers share.
+// FUNCTION: STARFLEETOP 0x0068eda0
+template<> inline tCoopThread** std::vector< tCoopThread* >::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
+{
+	for ( ; _F != _L; ++_P, ++_F )
+		allocator.construct( _P, *_F );
+	return ( _P );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the _Ucopy above. Not a function of
+// the original.
+struct fn_0068eda0_use : public std::vector< tCoopThread* > { void use(); };
+#pragma inline_depth( 0 )
+void fn_0068eda0_use::use() { _Ucopy( 0, 0, 0 ); }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0068edd0
 int * fn_0068edd0_owner::fn_0068edd0()
