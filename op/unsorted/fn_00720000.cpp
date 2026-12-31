@@ -285,6 +285,57 @@ fn_00720d50_vector::iterator fn_00720d50_vector::fn_00720d50( iterator _P, const
 	return begin() + _O;
 }
 
+// The members that the original shares between its trees, by the names the symbol table has.
+// MATCH-ONLY: declared only, so that they are called (0x007217a0, 0x006d40d0), not expanded.
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
+typedef std::map< char, long >::_Imp fn_006d40d0_tree;
+template<> void fn_006d40d0_tree::iterator::_Dec();
+
+// MATCH-ONLY: the library tree's insert( value ) for the map of requests, with those members.
+class fn_00720ee0_tree : public fn_00613c70_tree
+{
+public:
+	typedef fn_00720ee0_index::iterator iShared;
+	typedef std::pair< iShared, bool > _Pairib;
+
+	static const long& _Key( _Nodeptr _P ) { return (const long&)_Value( _P ).first; }
+	static const long& _Key( const value_type& _V ) { return (const long&)_V.first; }
+
+	_Pairib insert( const value_type& _V )
+	{
+		std::less< long > compare;
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		bool _Ans = true;
+		while( _X != _Nil )
+		{
+			_Y = _X;
+			_Ans = compare( _Key( _V ), _Key( _X ) );
+			_X = _Ans ? _Left( _X ) : _Right( _X );
+		}
+		if( _Multi )
+			return _Pairib( (const iShared&)_Insert( _X, _Y, _V ), true );
+		iterator _P = iterator( _Y );
+		if( !_Ans )
+			;
+		else if( _P == begin() )
+			return _Pairib( (const iShared&)_Insert( _X, _Y, _V ), true );
+		else
+			( (fn_006d40d0_tree::iterator&)_P )._Dec();
+		if( compare( _Key( _P._Mynode() ), _Key( _V ) ) )
+			return _Pairib( (const iShared&)_Insert( _X, _Y, _V ), true );
+		return _Pairib( (const iShared&)_P, false );
+	}
+};
+
+// The library's insert( value ) of the map of requests.
+// FUNCTION: STARFLEETOP 0x00720ee0
+std::pair< fn_00720ee0_index::iterator, bool > std::map< long, fn_00720ee0_value >::insert( const value_type& _X )
+{
+	fn_00720ee0_tree::_Pairib _Ans = ( (fn_00720ee0_tree*)this )->insert( *(const fn_00720ee0_tree::value_type*)&_X );
+	return fn_00720ee0_tree::_Pairib( _Ans.first, _Ans.second );
+}
+
 // The library's constructor of the tree of map<char, eMapObjectType>.
 // MATCH-ONLY: written as a specialization so that the unit emits it.
 // FUNCTION: STARFLEETOP 0x00720fd0

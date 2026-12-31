@@ -655,24 +655,24 @@ void fn_0072be30_Iterator::fn_0072be30()
     }
 }
 
-// HYPOTHESIS: the iterator of another std::map tree and its decrement, as 0x0072be30 with a
-// smaller value. Its class is not known.
-struct fn_0072be90_Node
-{
-    fn_0072be90_Node* left;
-    fn_0072be90_Node* parent;
-    fn_0072be90_Node* right;
-    char value[0x34];
-    char color;
-    char isnil;
-};
+#include "unsorted/fn_0072be90_Iterator.h"
 
-class fn_0072be90_Iterator
-{
-public:
-    fn_0072be90_Node* node;
-    void fn_0072be90();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0072be90
 void fn_0072be90_Iterator::fn_0072be90()
