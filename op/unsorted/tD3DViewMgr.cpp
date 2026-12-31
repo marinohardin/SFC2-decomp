@@ -194,6 +194,44 @@ unsigned char tD3DViewMgr::mSetClearColor(unsigned char red, unsigned char green
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x0069e590
+unsigned char tD3DViewMgr::mEnableGlobalBlend(unsigned char enable)
+{
+	unsigned char old = field_0x1ed8;
+	if (!field_3c28 || field_3c2c || field_3c30 <= 0)
+		return old;
+	bool value = enable != 0;
+	if (field_0x1ed8 != value)
+	{
+		tD3DBatch *sub = &field_1f4c;
+		field_0x1ed8 = value;
+		if (sub->field_1cb0 != 0)
+			sub->mRealFlush();
+		int destBlend;
+		if (value)
+		{
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHABLENDENABLE, TRUE);
+			destBlend = D3DBLEND_ONE;
+		}
+		else
+		{
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_ALPHABLENDENABLE, FALSE);
+			destBlend = D3DBLEND_ZERO;
+		}
+		if (field_3f4c != D3DBLEND_ONE)
+		{
+			field_3f4c = D3DBLEND_ONE;
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
+		}
+		if (destBlend != field_3f50)
+		{
+			field_3f50 = destBlend;
+			field_7f64->vtbl->SetState(field_7f64, D3DRENDERSTATE_DESTBLEND, destBlend);
+		}
+	}
+	return old;
+}
+
 // FUNCTION: STARFLEETOP 0x0069e670
 unsigned char tD3DViewMgr::mIsBlendEnabled()
 {

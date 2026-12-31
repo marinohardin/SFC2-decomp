@@ -225,6 +225,7 @@ struct IDirect3DDevice3 : public IUnknown
     STDMETHOD(SetTexture)(THIS_ DWORD, IUnknown*) PURE;
     STDMETHOD(GetTextureStageState)(THIS_ DWORD, DWORD, LPDWORD) PURE;
     STDMETHOD(SetTextureStageState)(THIS_ DWORD, DWORD, DWORD) PURE;
+    STDMETHOD(ValidateDevice)(THIS_ LPDWORD) PURE;
 };
 
 struct IDirect3DViewport3 : public IUnknown

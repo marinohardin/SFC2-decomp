@@ -1,4 +1,5 @@
 #define STRICT
+#define tView3D_multipass_textures   // MATCH-ONLY: the enum of mSetupTexture (tApp3dBase.h, tD3DViewMgr.h)
 #include <windows.h>
 #include <string.h>
 #include "dmp3d/dx6/d3dframe.h"
@@ -445,7 +446,6 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 	return 0;
 }
 
-#undef D3D_DEVICE
 #undef CHOSEN_CAPS
 #undef HARDWARE_CAPS
 #undef SOFTWARE_CAPS
@@ -457,6 +457,80 @@ unsigned char tD3DViewMgr::mEnableLuminanceTexturing(unsigned char enable)
 	field_8008 = enable;
 	return old;
 }
+
+// The stage and state numbers are DirectX 6's, as in mInitD3D.
+// FUNCTION: STARFLEETOP 0x0069dcd0
+void tD3DViewMgr::mSetupTexture(eMultipassTextures textures) const
+{
+	switch (textures)
+	{
+	case 2:
+		D3D_DEVICE->SetTextureStageState(0, 2, 2);
+		D3D_DEVICE->SetTextureStageState(0, 3, 0);
+		D3D_DEVICE->SetTextureStageState(0, 1, 7);
+		D3D_DEVICE->SetTextureStageState(0, 5, 2);
+		D3D_DEVICE->SetTextureStageState(0, 4, 2);
+		D3D_DEVICE->SetTextureStageState(1, 1, 1);
+		D3D_DEVICE->SetTextureStageState(1, 4, 1);
+		break;
+	case 1:
+		D3D_DEVICE->SetTextureStageState(0, 2, 2);
+		D3D_DEVICE->SetTextureStageState(0, 3, 0);
+		D3D_DEVICE->SetTextureStageState(0, 1, 2);
+		D3D_DEVICE->SetTextureStageState(0, 5, 2);
+		D3D_DEVICE->SetTextureStageState(0, 4, 2);
+		D3D_DEVICE->SetTextureStageState(1, 1, 1);
+		D3D_DEVICE->SetTextureStageState(1, 4, 1);
+		break;
+	case 0:
+		D3D_DEVICE->SetTextureStageState(0, 2, 2);
+		D3D_DEVICE->SetTextureStageState(0, 3, 0);
+		D3D_DEVICE->SetTextureStageState(0, 1, 4);
+		D3D_DEVICE->SetTextureStageState(0, 5, 2);
+		D3D_DEVICE->SetTextureStageState(0, 4, 2);
+		D3D_DEVICE->SetTextureStageState(1, 1, 1);
+		D3D_DEVICE->SetTextureStageState(1, 4, 1);
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0069ddf0
+void tD3DViewMgr::mTestLuminanceTexturing()
+{
+	if (field_8009)
+		return;
+
+	DWORD passes;
+	unsigned char alphaTest = mAlphaTestEnable(0);
+	unsigned char blend = mBlendEnable(0);
+	vfunction54(2);
+	if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+	{
+		mBlendEnable(1);
+		vfunction42(1, 4);
+		vfunction54(1);
+		if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+			field_800c |= 1;
+	}
+
+	mAlphaTestEnable(1);
+	mBlendEnable(0);
+	vfunction54(2);
+	if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+	{
+		mBlendEnable(1);
+		vfunction42(1, 4);
+		vfunction54(1);
+		if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+			field_800c |= 2;
+	}
+
+	mAlphaTestEnable(alphaTest);
+	mBlendEnable(blend);
+	vfunction54(0);
+}
+
+#undef D3D_DEVICE
 
 // FUNCTION: STARFLEETOP 0x0069df50
 void tD3DViewMgr::mInitView3D(const tGLRectI *pViewPortRect)
