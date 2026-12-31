@@ -1,6 +1,8 @@
 //	tArea3Panel.cpp: tArea3Panel, the base class of the fleet panel.
 // Evidence:  the analysis's class names for the panel's functions (original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tArea3Panel.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_0043c6a2_owner.h"
@@ -37,6 +39,11 @@ extern const char *g_0084c5bc[];
 extern const char *g_0084fdcc[25];
 extern const char *g_0084fe78[4];
 extern const char *g_0084fe98[];
+
+// HYPOTHESIS: a global matrix at 0x00916ef8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048a701
+// FUNCTION: STARFLEETOP 0x0048a712
+tMatrix g_00916ef8;
 
 // HYPOTHESIS: the player's entity is kept at +0x0c, which tArea3Panel does not declare: the
 // derived panels declare their own members from +0x08.

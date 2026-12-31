@@ -1,6 +1,8 @@
 //	tState_EndSkirmish.cpp: tState_EndSkirmish, the state shown when a skirmish ends.
 // Evidence:  class (RTTI; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
@@ -51,6 +53,11 @@ public:
 	// HYPOTHESIS: a name handed to fn_004d32c4, as the other states' control names are.
 	const char *m_0c;
 };
+
+// HYPOTHESIS: a global matrix at 0x009170b8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00495dce
+// FUNCTION: STARFLEETOP 0x00495ddf
+tMatrix g_009170b8;
 
 // HYPOTHESIS: returns the state's name.
 // FUNCTION: STARFLEETOP 0x00495df1
