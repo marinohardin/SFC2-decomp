@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tstring.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueBase.h"
@@ -35,6 +37,11 @@ extern const char *g_00846db8[38];
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090e200; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046c507
+// FUNCTION: STARFLEETOP 0x0046c518
+tMatrix g_0090e200;
 
 // FUNCTION: STARFLEETOP 0x0046c52a
 void fn_0046c52a_Object::fn_0046c52a()

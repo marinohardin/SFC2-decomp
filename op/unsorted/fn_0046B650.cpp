@@ -2,6 +2,8 @@
 // Functions: 0x0046b650 to 0x0046bf4d, 22 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <string>
 #include <typeinfo>
 #include <vector>
@@ -88,6 +90,11 @@ template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::era
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090e190; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046b62d
+// FUNCTION: STARFLEETOP 0x0046b63e
+tMatrix g_0090e190;
 
 // FUNCTION: STARFLEETOP 0x0046b650
 fn_0046b6ac_Object::fn_0046b6ac_Object()
