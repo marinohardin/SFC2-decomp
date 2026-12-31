@@ -15,6 +15,18 @@
 
 
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// nothing names the object or its class.
+// FUNCTION: STARFLEETOP 0x00555d19
+void fn_00555d19()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00555d25
 nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse::tSetPreparedMissionsIDResponse()
 	: tResponse( 0 )

@@ -8,6 +8,18 @@
 #include "Common/DateAndTime.h"
 #include "unsorted/nStoredProcedureArguments__tBidRequest__tBidResponse.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// nothing names the object or its class.
+// FUNCTION: STARFLEETOP 0x00555f9e
+void fn_00555f9e()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00555faa
 nStoredProcedureArguments::tBidRequest::tBidResponse::tBidResponse() :
 	tResponse( 0 ), field_c8( 0 ), field_cc( 0 )
