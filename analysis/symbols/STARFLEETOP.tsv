@@ -21241,7 +21241,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737f63	function	fn_00737f63		?fn_00737f63@@YAHPADPBH@Z	claim		none
 0x00737f86	function	fn_00737f86	tSfcMouseMgr	__purecall	claim		vtable
 0x00737f90	function	fn_00737f90					none
-0x00737fa4	function	fn_00737fa4		_fn_00737fa4	add		none
+0x00737fa4	function	fn_00737fa4		_sin	add		none
 0x00737fad	function	fn_00737fad					none
 0x00738040	function	__ftol		__ftol	callers		fid
 0x00738070	function	fn_00738070					none
@@ -21251,7 +21251,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00738166	function	fn_00738166		?fn_00738166@@YAPAU_iobuf@@PBD0H@Z	claim		none
 0x00738197	function	fn_00738197		_fopen	claim		none
 0x007381b0	function	fn_007381b0					none
-0x007381c4	function	fn_007381c4		_sin	callers		none
+0x007381c4	function	fn_007381c4		_cos	add		none
 0x007381cd	function	fn_007381cd					none
 0x0073825e	function	fn_0073825e		_tolower	claim		none
 0x007382cd	function	fn_007382cd		?fn_007382cd@@YAHH@Z	claim		none
@@ -21287,7 +21287,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739204	function	fn_00739204		__itoa	claim		none
 0x00739231	function	fn_00739231		?fn_00739231@@YAXKPADIH@Z	claim		none
 0x00739290	function	fn_00739290					none
-0x007392a4	function	fn_007392a4		_fn_007392a4	callers		none
+0x007392a4	function	fn_007392a4		_asin	add		none
 0x007392ad	function	fn_007392ad					none
 0x00739360	function	fn_00739360					none
 0x00739374	function	fn_00739374		_tan	add		none
@@ -21296,12 +21296,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739566	function	fn_00739566		?fn_00739566@@YAXPAD0IP6AHPBX1@Z@Z	claim		none
 0x007395b4	function	fn_007395b4		?fn_007395b4@@YAXPAD0I@Z	claim		none
 0x007395e0	function	fn_007395e0					none
-0x007395f4	function	fn_007395f4		_fn_007395f4	callers		none
+0x007395f4	function	fn_007395f4		_atan	add		none
 0x007395fd	function	fn_007395fd					none
 0x0073965b	function	fn_0073965b					none
 0x0073967f	function	fn_0073967f		_floor	add		none
 0x00739750	function	fn_00739750		__CIpow	add		none
-0x00739769	function	fn_00739769		_fn_00739769	callers		none
+0x00739769	function	fn_00739769		_pow	add		none
 0x00739772	function	fn_00739772					none
 0x007397a1	function	fn_007397a1					none
 0x00739812	function	fn_00739812					none
@@ -21316,7 +21316,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00739bad	function	fn_00739bad		?fn_00739bad@@YAJPAU_iobuf@@@Z	claim		none
 0x00739d10	function	__alldiv		__alldiv	callers		fid
 0x00739dba	function	fn_00739dba		_localtime	claim		none
-0x00739f20	function	fn_00739f20		?fn_00739f20@@YANN@Z	add		none
+0x00739f20	function	fn_00739f20		_exp	add		none
 0x00739f2a	function	fn_00739f2a					none
 0x00739f34	function	fn_00739f34		_ctime	claim		none
 0x00739f4d	function	fn_00739f4d		__ftime	claim		none
