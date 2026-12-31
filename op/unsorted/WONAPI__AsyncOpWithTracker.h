@@ -8,9 +8,9 @@
 #include "unsorted/fn_005d9200_object.h"
 
 #include "unsorted/fn_005d90f6_section.h"
-
-
-
+#ifdef WONAPI_SERVERREQUESTOP_EXPANDED
+#include "unsorted/fn_006e4af0_object.h"
+#endif
 
 
 
@@ -35,7 +35,11 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 		class TrackerCompletion;	// defined in fn_006E1000.cpp
 		void fn_006e1580();	// HYPOTHESIS: slot 3 of the vtable, declared as a plain member
 	protected:
+#ifdef WONAPI_SERVERREQUESTOP_EXPANDED	// MATCH-ONLY: unsorted/fn_006E4000.cpp alone: the library's copy of the member's destructor
+		fn_006e4af0_object field_3c;
+#else
 		fn_005d90f6_tracker field_3c;
+#endif
 		// HYPOTHESIS: a member without a destructor; WONAPI::ServerOp's own members start at +0x80.
 		void* field_7c;
 	};

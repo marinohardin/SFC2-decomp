@@ -96,6 +96,29 @@ public:
 #ifdef WONAPI_GETCERTOP_MEMBERS
 #include "unsorted/fn_006d8230_members.h"
 #define WONAPI_SERVERREQUESTOP_BASE WONAPI::ServerOp
+// MATCH-ONLY: unsorted/fn_006E4000.cpp sets this one: DetectFirewallOp's destructor expands those of
+// the pointers and the list, where GetCertOp's calls them.
+#elif defined( WONAPI_SERVERREQUESTOP_EXPANDED )
+#include <list>
+#include "unsorted/WONAPI__ServerOp.h"
+#define WONAPI_SERVERREQUESTOP_BASE WONAPI::ServerOp
+class tThread;
+// The list's step (0x006e3ce0) and its erase of one element (0x006dd880), which the original shares
+// between its lists.
+typedef std::list< tThread* > fn_006e3ce0_list;
+template<> fn_006e3ce0_list::iterator fn_006e3ce0_list::iterator::operator++( int );
+template<> std::list< tThread* >::iterator std::list< tThread* >::erase( iterator _P );
+// MATCH-ONLY: the library's range erase, its step _F++ through a pointer to the member, or VC6
+// expands it.
+template<> inline std::list< tThread* >::iterator std::list< tThread* >::erase( iterator _F, iterator _L )
+{
+	typedef fn_006e3ce0_list::iterator tIterator;
+	typedef tIterator (tIterator::*iStep)( int );
+	iStep step = &tIterator::operator++;
+	while ( _F != _L )
+		erase( ( _F.*step )( 0 ) );
+	return ( _F );
+}
 #else
 #define WONAPI_SERVERREQUESTOP_BASE fn_006e0520_owner
 #endif
@@ -120,6 +143,21 @@ namespace WONAPI { class ServerRequestOp : public WONAPI_SERVERREQUESTOP_BASE
 		fn_006d8230_value field_d0;
 		fn_006d8230_ref field_d4;	// HYPOTHESIS: the request, a byte block
 		fn_006d8230_ref field_d8;	// HYPOTHESIS: the reply, a byte block
+#elif defined( WONAPI_SERVERREQUESTOP_EXPANDED )
+		virtual ~ServerRequestOp() {}
+
+	protected:
+		char field_88[ 0x9c - 0x88 ];
+		std::list< tThread* > field_9c;	// HYPOTHESIS: a list; its element is not known
+		char field_a8[ 0xac - 0xa8 ];
+		fn_006d4b60_ref< fn_0046de63_Object > field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		fn_006d4b60_ref< fn_0046de63_Object > field_d0;
+		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
+		// MATCH-ONLY: the reply read as bytes, the name the other units' layout has for it.
+		__declspec( property( get = fn_reply ) ) char* field_d8;
+		char* fn_reply() { return reinterpret_cast< char* >( &m_reply ); }
+		fn_006d4b60_ref< fn_0046de63_Object > m_reply;	// HYPOTHESIS: the reply, a byte block
 #else
 		virtual ~ServerRequestOp();
 
@@ -150,7 +188,7 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		int fn_006d8bc0( fn_006e19b0_object& reader );
 		int fn_006d9870();
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
-#ifndef WONAPI_GETCERTOP_MEMBERS
+#if !defined( WONAPI_GETCERTOP_MEMBERS ) && !defined( WONAPI_SERVERREQUESTOP_EXPANDED )
 		int result() const { return m30; }
 #endif
 

@@ -30,11 +30,7 @@ public:
 #include "unsorted/tWONMemberCallback.h"
 #include "unsorted/fn_006dc2f0_Tree.h"
 #include "unsorted/fn_006dc510_Tree.h"
-
-// MATCH-ONLY: declared as a specialization, so that VC6 calls the range erase (0x006dc150) and emits
-// no copy of it. HYPOTHESIS: the map's types, from the library name of that function.
-typedef std::map< long, long >::_Imp fn_006dc150_tree;
-template<> fn_006dc150_tree::iterator fn_006dc150_tree::erase( iterator _F, iterator _L );
+#include "unsorted/fn_006dc150_tree.h"
 
 // MATCH-ONLY: the library's ~_Tree for the three maps of the second certificate, written out on the
 // range erase the original calls for each: two of them are claimed on classes derived from the trees.

@@ -50,24 +50,24 @@ void fn_006dd3b0_use( fn_006dd3b0_tree* tree, const unsigned int& key )
 	( tree->*member )( key );
 }
 
-// HYPOTHESIS: a std::map tree's _Erase(node) whose value needs no destruction. Its class is not
-// known.
-struct fn_006dd3e0_Node
-{
-	fn_006dd3e0_Node* left;
-	fn_006dd3e0_Node* parent;
-	fn_006dd3e0_Node* right;
-};
+#include "unsorted/fn_006dd3e0_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-class fn_006dd3e0_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006dd3e0_Node* field_8;
-	void fn_006dd3e0(fn_006dd3e0_Node* node);
-	fn_006dd3e0_Node* Nil() { return field_8; }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd3e0
 void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
@@ -352,11 +352,11 @@ void fn_006dd940_Tree::fn_006dd940(fn_006dd940_Node* node)
 // HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbcb0 destroys.
 void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V );
 
-// HYPOTHESIS: the value starts with the string that orders the tree; 0x005d6fea compares two.
-inline bool operator<( const fn_006dbcb0_Value& left, const fn_006dbcb0_Value& right )
-{
-	return ( (const fn_005d6fea_String&)left ).fn_005d6fea( (const fn_005d6fea_String&)right ) < 0;
-}
+#include "unsorted/fn_006dbcb0_Value_less.h"
+// The values' order is in the header above; empty lines keep the line numbers.
+
+
+
 
 // The library's tree insert step (link and rebalance, <xtree>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

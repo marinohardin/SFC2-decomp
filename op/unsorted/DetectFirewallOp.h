@@ -16,11 +16,15 @@
 
 class fn_0046de63_object;
 #ifdef DETECTFIREWALLOP_MEMBERS
-// MATCH-ONLY: a pointer with a constructor of its own and no destructor; with a plain pointer the
-// constructor stores the vftable before it clears the member.
+// HYPOTHESIS: the counted pointer of fn_006d4b60_owner.h.
 struct fn_006e4900_ref
 {
 	fn_006e4900_ref() : m_00( 0 ) {}
+	~fn_006e4900_ref()
+	{
+		if( m_00 )
+			fn_006d4b60_ref< fn_006e0520_owner >::release( m_00 );
+	}
 	fn_006e0520_owner* m_00;
 };
 #endif
