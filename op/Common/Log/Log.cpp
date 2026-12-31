@@ -83,4 +83,44 @@ tLog* tLog::Instance()
 	return fLog;
 }
 
+// FUNCTION: STARFLEETOP 0x007107d0
+void tLog::LogToEventLog( tEventType eventType,
+						const std::string& description,
+						int16u category,
+						int32u eventID,
+						nDataStore::tBuffer* rawData )
+{
+	if( fLogOpen )
+	{
+		WORD type;
+
+		switch( eventType )
+		{
+		case kErrorEvent:
+			type = EVENTLOG_ERROR_TYPE;
+			break;
+		case kWarningEvent:
+			type = EVENTLOG_WARNING_TYPE;
+			break;
+		case kInformationEvent:
+		case kDebugEvent:
+			type = EVENTLOG_INFORMATION_TYPE;
+			break;
+		case kAuditSuccess:
+			type = EVENTLOG_AUDIT_SUCCESS;
+			break;
+		case kAuditFailure:
+			type = EVENTLOG_AUDIT_FAILURE;
+			break;
+		default:
+			// MATCH-ONLY: the original reads the argument again here.
+			type = static_cast<WORD>( *static_cast<const volatile tEventType*>( &eventType ) );
+			break;
+		}
+
+		const char* message = description.c_str();
+		::ReportEvent( fLogHandle, type, category, eventID, NULL, 1, 0, &message, NULL );
+	}
+}
+
 }
