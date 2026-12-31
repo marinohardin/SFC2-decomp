@@ -4,6 +4,21 @@
 #include "unsorted/tShipFlightPath.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_0052635d_Type.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x005278e5
+void fn_005278e5()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x005278f6
+tMatrix g_0096ec60;
 
 // HYPOTHESIS: the element of tShipFlightPath's array; this zeroes it, with 1.0 at +0x3c.
 // FUNCTION: STARFLEETOP 0x00527908
