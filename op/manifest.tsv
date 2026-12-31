@@ -2914,7 +2914,7 @@ address	size	symbol	source	modes	decorated
 0x00456aa5	427	tTransporterSystem::fn_00456aa5(int,tEntityShip *,tEntityShip *)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456aa5@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z
 0x00456c50	249	tTransporterSystem::fn_00456c50(int,tEntityShip *,tEntityShip *)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456c50@tTransporterSystem@@QAE_NHPAVtEntityShip@@0@Z
 0x00456d49	56	tTransporterSystem::fn_00456d49(int,int)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?fn_00456d49@tTransporterSystem@@QAEXHH@Z
-0x00456d81	140	tTransporterSystem::fn_00456d81(int,int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?fn_00456d81@tTransporterSystem@@QAEXHH@Z
+0x00456d81	140	tTransporterSystem::dc_AddHoldItems(int,int)	unsorted/tNetMsg_kTransportMen.cpp	vc6 guest	?dc_AddHoldItems@tTransporterSystem@@QAEXHH@Z
 0x00456e0d	68	tTransporterSystem::dc_RemoveHoldItems(int,int)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?dc_RemoveHoldItems@tTransporterSystem@@QAE_NHH@Z
 0x00456e51	66	tTransporterSystem::dc_AreUncloakedAndInTransportRange(tEntityShip *,tEntityShip *)	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?dc_AreUncloakedAndInTransportRange@tTransporterSystem@@QAE_NPAVtEntityShip@@0@Z
 0x00456e93	218	tTransporterSystem::dc_CanTransportToTarget()	unsorted/tTransporterSystem_00456D49.cpp	vc6 guest	?dc_CanTransportToTarget@tTransporterSystem@@QAE_NXZ
@@ -8508,7 +8508,7 @@ address	size	symbol	source	modes	decorated
 0x00537bd8	37	fn_00537bd8(int*)	unsorted/tBitmapFontEx.cpp	vc6	?fn_00537bd8@@YIXPAH@Z
 0x00537bfd	77	fn_00537bfd(int*)	unsorted/tBitmapFontEx.cpp	vc6	?fn_00537bfd@@YIXPAH@Z
 0x00537c4a	41	tBitmapFontEx::tBitmapFontEx()	unsorted/tBitmapFontEx.cpp	vc6	??0tBitmapFontEx@@QAE@XZ
-0x00537c73	75	fn_00537c73(void*,int,unsigned char)	unsorted/tBitmapFontEx.cpp	partial	?fn_00537c73@@YIPAXPAXHE@Z
+0x00537c73	75	fn_00537bc2_Object::`vector deleting destructor'	unsorted/tBitmapFontEx.cpp	partial	??_Efn_00537bc2_Object@@QAEPAXI@Z
 0x00537cbe	55	tBitmapFontEx::~tBitmapFontEx()	unsorted/tBitmapFontEx.cpp	vc6	??1tBitmapFontEx@@QAE@XZ
 0x00537cf5	26	tBitmapFontEx::vfunction1(unsigned short)	unsorted/tBitmapFontEx.cpp	vc6 guest	?vfunction1@tBitmapFontEx@@UAEPAXG@Z
 0x00537d0f	87	tBitmapFontEx::vfunction3(unsigned short *,int)	unsorted/tBitmapFontEx.cpp	vc6 guest	?vfunction3@tBitmapFontEx@@UAEHPAGH@Z
@@ -15088,8 +15088,8 @@ address	size	symbol	source	modes	decorated
 0x0060e9bc	62	tMissionMap::mGetMapData(tPoint3)	unsorted/tMissionMap_0060E7A5.cpp	vc6 guest	?mGetMapData@tMissionMap@@QAEABVtMapObjectType@@UtPoint3@@@Z
 0x0060e9fa	104	fn_0060e9fa(int)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6	?fn_0060e9fa@@YGXH@Z
 0x0060ea62	104	fn_0060ea62(int)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6	?fn_0060ea62@@YGXH@Z
-0x0060eaca	190	tMissionMap::fn_0060eaca(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?fn_0060eaca@tMissionMap@@QAEXHUtMapPoint@@@Z
-0x0060eb88	130	tMissionMap::fn_0060eb88(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?fn_0060eb88@tMissionMap@@QAEXHUtMapPoint@@@Z
+0x0060eaca	190	tMissionMap::dc_SendCreateAsteroidAndDustCloud(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateAsteroidAndDustCloud@tMissionMap@@QAEXHUtMapPoint@@@Z
+0x0060eb88	130	tMissionMap::dc_SendCreateBlackHole(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateBlackHole@tMissionMap@@QAEXHUtMapPoint@@@Z
 0x0060ec0a	122	tMissionMap::dc_SendCreateWormHole(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateWormHole@tMissionMap@@QAEXHUtMapPoint@@@Z
 0x0060ec84	122	tMissionMap::dc_SendCreateFissure(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateFissure@tMissionMap@@QAEXHUtMapPoint@@@Z
 0x0060ecfe	122	tMissionMap::dc_SendCreateOrganian(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateOrganian@tMissionMap@@QAEXHUtMapPoint@@@Z
@@ -15100,7 +15100,7 @@ address	size	symbol	source	modes	decorated
 0x0060ef4e	78	tMissionMap::dc_AddShipEnd(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_AddShipEnd@tMissionMap@@QAEXHUtMapPoint@@@Z
 0x0060ef9c	31	fn_0060ef9c(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6	?fn_0060ef9c@@YGXHUtMapPoint@@@Z
 0x0060efbb	452	tMissionMap::dc_SendCreateShip(std::string,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateShip@tMissionMap@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UtMapPoint@@@Z
-0x0060f17f	129	tMissionMap::fn_0060f17f(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?fn_0060f17f@tMissionMap@@QAEXHUtMapPoint@@@Z
+0x0060f17f	129	tMissionMap::dc_SendCreateSun(int,tMapPoint)	unsorted/kNetMsg_CreatePhysicalEntity.cpp	vc6 guest	?dc_SendCreateSun@tMissionMap@@QAEXHUtMapPoint@@@Z
 0x0060f200	87	tMissionMap::dc_AddShipStart(int,tMapPoint)	unsorted/tMissionMap_0060F200.cpp	vc6 guest	?dc_AddShipStart@tMissionMap@@QAEXHUtMapPoint@@@Z
 0x0060f257	62	tMissionMap::dc_GetShipEnd(long,bool *)	unsorted/tMissionMap_0060F200.cpp	vc6 guest	?dc_GetShipEnd@tMissionMap@@QAE?AUtPoint3@@JPA_N@Z
 0x0060f295	68	tMissionMap::dc_GetShipStart(long,bool *)	unsorted/tMissionMap_0060F200.cpp	vc6 guest	?dc_GetShipStart@tMissionMap@@QAE?AUtPoint3@@JPA_N@Z
@@ -15177,7 +15177,7 @@ address	size	symbol	source	modes	decorated
 0x00613f80	352	fn_00613f80_Target::fn_00613f80(void*)	unsorted/fn_00613000.cpp	vc6 guest	?fn_00613f80@fn_00613f80_Target@@QAEAAV1@PAX@Z
 0x006140e0	62	fn_00613f80_Target::~fn_00613f80_Target()	unsorted/fn_00614000.cpp	vc6	??1fn_00613f80_Target@@QAE@XZ
 0x00614120	140	fn_006141b0_class::fn_006141b0_class()	unsorted/fn_00614000.cpp	vc6	??0fn_006141b0_class@@QAE@XZ
-0x006141b0	90	fn_006141b0_class::~fn_006141b0_class()	unsorted/twVolume.cpp	vc6	??1fn_006141b0_class@@QAE@XZ
+0x006141b0	90	fn_006141b0_class::~fn_006141b0_class()	unsorted/fn_00614000.cpp	vc6	??1fn_006141b0_class@@QAE@XZ
 0x00614210	91	fn_00614270_owner::fn_00614270_owner()	unsorted/fn_00614210.cpp	vc6	??0fn_00614270_owner@@QAE@XZ
 0x00614270	77	fn_00614270_owner::~fn_00614270_owner()	unsorted/fn_00614210.cpp	vc6	??1fn_00614270_owner@@QAE@XZ
 0x006142c0	12	fn_006142c0_owner::fn_006142c0()	unsorted/fn_00614210.cpp	vc6 guest	?fn_006142c0@fn_006142c0_owner@@QAEXXZ
@@ -15400,7 +15400,7 @@ address	size	symbol	source	modes	decorated
 0x00620d10	107	tQueueList<tType>::first()	unsorted/fn_00620DD0.cpp	vc6	?first@?$tQueueList@VtPath@@@@QAE?AVtPath@@XZ
 0x00620d80	68	tPathIterParent::mNext(tPath)	unsorted/fn_00620DD0.cpp	vc6 guest	?mNext@tPathIterParent@@QAE?AVtPath@@V2@@Z
 0x00620dd0	263	tQueueList<tPath>::next(tPath &)	unsorted/fn_00620DD0.cpp	vc6	?next@?$tQueueList@VtPath@@@@QAE?AVtPath@@AAV2@@Z
-0x00620ee0	90	??1twVolume@@QAE@XZ	unsorted/fn_00620DD0.cpp	vc6	??1twVolume@@QAE@XZ
+0x00620ee0	90	??1twVolume@@QAE@XZ	unsorted/twVolume.cpp	vc6	??1twVolume@@QAE@XZ
 0x00620f40	93	??1twDir@@QAE@XZ	unsorted/twDir.cpp	vc6	??1twDir@@QAE@XZ
 0x00620fa0	122	tgFileSystemPart::Search_tgFileSystemPart()	unsorted/twDir.cpp	vc6 guest	?Search_tgFileSystemPart@tgFileSystemPart@@SAPAV1@XZ
 0x00621020	126	??0twVolume@@QAE@XZ	unsorted/twDir.cpp	vc6	??0twVolume@@QAE@XZ
