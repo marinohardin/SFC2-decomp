@@ -15,6 +15,136 @@ typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::_Im
 
 // MATCH-ONLY: the library's members below are written out as specializations so that each claim
 // has a line of its own; inline, so that other units may emit their own copies.
+// FUNCTION: STARFLEETOP 0x0070d180
+template<> inline fn_0070d560_tree::iterator fn_0070d560_tree::erase( iterator _P )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		while ( _X != _Root() && _Color( _X ) == _Black )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
+				}
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
+				}
+			}
+		_Color( _X ) = _Black;
+	}
+	_Destval( &_Value( _Y ) );
+	_Freenode( _Y );
+	--_Size;
+	return ( _P );
+}
+
 // FUNCTION: STARFLEETOP 0x0070d560
 template<> inline fn_0070d560_tree::_Pairii fn_0070d560_tree::equal_range( const nDatabase::tID& _Kv )
 {
@@ -58,7 +188,14 @@ template<> inline void fn_0070d560_tree::_Init()
 	_Size = 0;
 }
 
-// MATCH-ONLY: taking the address makes this unit emit the inline member.
+// MATCH-ONLY: taking the addresses makes this unit emit the inline members.
+typedef fn_0070d560_tree::iterator ( fn_0070d560_tree::*fn_0070d180_member )( fn_0070d560_tree::iterator );
+
+fn_0070d180_member fn_emit_0070d180()
+{
+	return &fn_0070d560_tree::erase;
+}
+
 typedef fn_0070d560_tree::_Pairii ( fn_0070d560_tree::*fn_0070d560_member )( const nDatabase::tID& );
 
 fn_0070d560_member fn_emit_0070d560()
