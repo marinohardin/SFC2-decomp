@@ -14,6 +14,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ac5ff _$E25
+fn_004bd431_Object g_005ac5ff_object;
+
 // FUNCTION: STARFLEETOP 0x005ac60b
 nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate::tGetPoliticalTensionMatrixForUpdate() :
 	field_44( tAddressMgr::Instance()->fn_005d2d7e() )
