@@ -72,7 +72,10 @@ void fn_004079c2_Obj::fn_004079c2(tSFCStream &s, unsigned char mode)
 
 // Finds a file by name in a directory next to the program's and loads the specifications from it.
 // HYPOTHESIS: one instruction differs: the original tests the comparison's result with
-// test eax, eax, this build with cmp eax, ebx (ebx is zero).
+// test eax, eax, this build with cmp eax, ebx (ebx is zero). Tried: the assignment inside the
+// condition (same score); the call straight in the condition, also with name declared before the
+// loop, with an inline comparison, or with a local for the checksum. Each of those four gives
+// test eax, eax but leaves edi unused and name on the stack.
 // FUNCTION: STARFLEETOP 0x00407a31
 void tShipSpecManager::fn_00407a31( char *dirName, char *fileName )
 {
