@@ -20,7 +20,7 @@ void fn_004d33d4( long id, tString text );
 
 extern const char* g_00876e44[7];
 extern const char* g_00876e60[7];
-extern std::string g_00c39410;
+#include "unsorted/g_00c39410_Owner.h"
 // HYPOTHESIS: 22 pairs whose first word is a button's control name; the second is not read here.
 extern const char* g_00876e84[22][2];
 void fn_004d353e( long arg1, long arg2 );
@@ -120,7 +120,7 @@ void tMetaClientMissionPanel::fn_005ed1b7()
     for ( int i = 0; i < 22; i++ )
     {
         // MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
-        tSFCPushBtn* button = dynamic_cast<tSFCPushBtn*>( ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39410.c_str(), (long) g_00876e84[i][0] ) );
+        tSFCPushBtn* button = dynamic_cast<tSFCPushBtn*>( ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39410_Owner::g_00c39410.c_str(), (long) g_00876e84[i][0] ) );
         if ( button )
         {
             // HYPOTHESIS: the tVisNotifiee (a tNotifiee) tValueBtn holds at +0x110 (unsorted/tValueBtn.h).
@@ -136,7 +136,7 @@ void tMetaClientMissionPanel::fn_slot18( void )
 {
     tOptex::tGuard guard( &field_b8 );
 
-    fn_004d31ed( g_00c39410.c_str(), 1, g_00876e80, 800, 600 );
+    fn_004d31ed( g_00c39410_Owner::g_00c39410.c_str(), 1, g_00876e80, 800, 600 );
 
     // The name is destroyed before the guard leaves, so it has a scope of its own.
     {
