@@ -465,6 +465,7 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		// HYPOTHESIS: members of this class: they use the message at +0x9c and the dword after it.
 		// HYPOTHESIS: returns its own reference to a byte block; the class it belongs to.
 		tRef_006e15b0 fn_006ced70();
+		int fn_006d0e80();	// a slot of the vftable
 		int fn_006d0ed0();
 		int fn_006d1030();
 #endif

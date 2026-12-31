@@ -29,6 +29,7 @@
 
 #include "unsorted/WONAPI__ParamCompletion.h"
 #include "unsorted/WONAPI__RecvCRMsgOp.h"
+#include "unsorted/fn_006cdd30_owner.h"
 
 
 
@@ -436,6 +437,21 @@ public:
 
 	tObject_006e15b0* m_00;
 };
+
+// Reads the size of the message's length field and starts to receive that field.
+// FUNCTION: STARFLEETOP 0x006d0e80
+int WONAPI::RecvMsgOp::fn_006d0e80()
+{
+	field_a0 = 1;
+	long size = static_cast< unsigned char >( reinterpret_cast< fn_006cdd30_owner* >( field_4c.get() )->fn_006cdd30() );
+	field_6c[ 0 ] = size;
+	if( size != 1 && size != 2 && size != 4 )
+		return 0x186b2;
+	int result = fn_006d07f0();
+	if( result == 0 )
+		return fn_006d0ed0();
+	return result;
+}
 
 // Reads the length in front of a message and receives the rest of it.
 // The two returns of a result share the release's tail: with the error returned from an else VC6

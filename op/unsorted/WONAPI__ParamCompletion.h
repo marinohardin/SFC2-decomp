@@ -110,6 +110,12 @@ namespace WONAPI { template< class tnResult > class CompletionBase : public WONA
 template< class tnResult > inline WONAPI::CompletionBase< tnResult >::CompletionBase() : m_count( 0 ) {}
 #endif
 
+#ifdef WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: the unit of 0x006d2ad0 expands the base's destructor
+// MATCH-ONLY: the empty body is what the deleting destructor expands.
+// FUNCTION: STARFLEETOP 0x006d2a80
+template< class tnResult > inline WONAPI::CompletionBase< tnResult >::~CompletionBase() {}
+#endif
+
 namespace WONAPI { template< class tnResult, class tnParam > class ParamCompletion : public WONAPI::CompletionBase< tnResult >
 	{
 	public:
@@ -135,7 +141,9 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 		{
 		}
 #endif
+#ifndef WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: the destructor of 0x006d2ad0 is the compiler's own
 		virtual ~ParamCompletion();
+#endif
 		virtual void vfunction2( tnResult result );	// 0x006d2870
 
 	private:

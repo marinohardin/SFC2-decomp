@@ -3,6 +3,8 @@
 //	Functions at 0x006d2110 to 0x006d2e00 whose original unit is not known yet.
 //
 #define WONAPI_COMPLETIONBASE_EXPANDED
+#define WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: 0x006d2ad0 is the compiler's own destructor
+#define FN_0046DE63_EXPANDED	// MATCH-ONLY: and it expands the release
 #include <list>
 #include <set>
 #include <windows.h>
@@ -170,11 +172,38 @@ void WONAPI::SocketThreadEx::fn_006d24d0()
 	reinterpret_cast< fn_006cdf80_owner* >( field_b4.get() )->fn_006ce750( g_00888904, 1, 0 );
 }
 
+// Waits in slices until the thread is told to stop.
+// FUNCTION: STARFLEETOP 0x006d27e0
+void WONAPI::SocketThreadEx::fn_006d27e0()
+{
+	while( !m_stopped )
+		fn_vfunction5( 1000 );
+}
+
 // FUNCTION: STARFLEETOP 0x006d2800
 int tSFCStream::mGetVersionNumber()
 {
 	return fVersionNumber;
 }
+
+// The library's list destructor (<list>) for the list of threads.
+class tThread;
+// FUNCTION: STARFLEETOP 0x006d2810
+template<> inline std::list< tThread* >::~list()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above.
+typedef std::list< tThread* > fn_006d2810_list;
+#pragma inline_depth( 0 )
+void fn_emit_006d2810( fn_006d2810_list* value )
+{
+	value->~fn_006d2810_list();
+}
+#pragma inline_depth()
 
 inline fn_006d3290_tree::_Pairib fn_006d3290_tree::insert(const value_type& _V)
 {
@@ -274,6 +303,19 @@ void fn_006d2a30_object::fn_006d2a30( int capacity )
 		field_8 = capacity;
 	}
 }
+
+// The table has 0x006d2ad0 as RefCount's destructor; it ends the parameter first.
+// FUNCTION: STARFLEETOP 0x006d2aa0 ??_G?$ParamCompletion@V?$SmartPtr@VAsyncOp@WONAPI@@@WONAPI@@V?$SmartPtr@VRefCount@WONAPI@@@2@@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d2ad0 ??1?$ParamCompletion@V?$SmartPtr@VAsyncOp@WONAPI@@@WONAPI@@V?$SmartPtr@VRefCount@WONAPI@@@2@@WONAPI@@UAE@XZ
+
+// MATCH-ONLY: never called; makes VC6 emit the vftable, and with it the two destructors.
+#pragma inline_depth( 0 )
+void fn_emit_006d2ad0( const WONAPI::SmartPtr< WONAPI::RefCount >& param )
+{
+	new WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >( 0, param );
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: never called; makes VC6 emit the template's constructor (unsorted/WONAPI__ParamCompletion.h).
 struct fn_emit_006d2ac0_use : public WONAPI::CompletionBase< WONAPI::SmartPtr< WONAPI::AsyncOp > >

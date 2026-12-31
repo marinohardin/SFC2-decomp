@@ -28,6 +28,10 @@ namespace WONAPI { class SocketThread : public WONAPI::Thread
 	public:
 		SocketThread() {}
 		virtual ~SocketThread();	// 0x006d1f80 deletes through it
+		// HYPOTHESIS: the next three slots; only the call of the last, with 1000, is known.
+		virtual void fn_vfunction3();
+		virtual void fn_vfunction4();
+		virtual void fn_vfunction5( DWORD timeout );
 
 		fn_006d1ad0_section field_18;
 	};
@@ -95,6 +99,7 @@ namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
 		virtual ~SocketThreadEx();	// 0x006d1fa0
 		void fn_006d2350( fn_006d2360_object* object );
 		void fn_006d24d0();
+		void fn_006d27e0();	// a slot of the vftable
 
 		fn_006d1e90_object field_30[ 3 ];
 		fn_006d1e50_array< unsigned int > field_6c[ 3 ];
