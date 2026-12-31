@@ -149,6 +149,8 @@ protected:
 	virtual unsigned char mDrawPolygon( int count, int texture, int texture2, unsigned char reversed );    // 0x006ab410
 	// Likewise, the slot +0x188 (vfunction99).
 	virtual unsigned char mDrawLine( int texture );    // 0x006ab830
+	// Likewise, the slot +0x18c (vfunction100).
+	virtual unsigned char mDrawPoints( int texture, int count );    // 0x006aba70
 #endif
 
 	// Members the virtuals call (SDK symbols, protected and not virtual).

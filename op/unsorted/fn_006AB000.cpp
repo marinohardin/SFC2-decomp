@@ -1,7 +1,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define tD3DViewMgr_draw_slots    // MATCH-ONLY: mDrawPolygon, mDrawLine (tD3DViewMgr.h)
+#define tD3DViewMgr_draw_slots    // MATCH-ONLY: mDrawPolygon, mDrawLine, mDrawPoints (tD3DViewMgr.h)
 #include "dmp3d/dx6/d3denum.h"
 #include <d3dtypes.h>
 #include "dmp3d/d3d/tD3DViewMgr.h"
@@ -245,4 +245,87 @@ unsigned char tD3DViewMgr::mDrawLine( int texture )
 	// Type 2 is a list of lines.
 	bool drawn = field_7f64->vtbl->DrawPrimitive( field_7f64, 2, 0x1c4, line, 2, 0xc ) == 0;
 	return drawn;
+}
+
+// MATCH-ONLY: mRealFlush (0x006ab380) written out for mDrawPoints, where the original expands it
+// twice; a call to the member itself stays a call.
+static __forceinline void fn_006aba70_Flush( tD3DViewMgr::tD3DBatch *batch )
+{
+	if ( batch->field_1cc0 )
+	{
+		switch ( batch->field_1cbc )
+		{
+		case 4:
+			batch->field_1cc0->vtbl->DrawIndexedPrimitive( batch->field_1cc0, 4, 0x1c4, batch->field_0000, batch->field_1cb0, batch->field_1b00, batch->field_1cb4 * 3, 0x1c );
+			break;
+		case 1:
+			batch->field_1cc0->vtbl->DrawPrimitive( batch->field_1cc0, 1, 0x1c4, batch->field_0000, batch->field_1cb0, 0x1c );
+			break;
+		}
+	}
+	batch->field_1cb0 = 0;
+	batch->field_1cb4 = 0;
+	batch->field_1cb8 = batch->field_0000;
+	batch->field_1cbc = -1;
+}
+
+// FUNCTION: STARFLEETOP 0x006aba70
+unsigned char tD3DViewMgr::mDrawPoints( int texture, int count )
+{
+	if ( !field_3c28 )
+		return 0;
+	if ( field_3c2c )
+		return 0;
+	if ( field_3c30 <= 0 )
+		return 0;
+
+	// The original compares stage 1's texture with this one, then empties the stage; kept.
+	if ( field_3f58 != texture && field_8009 )
+	{
+		field_3f58 = 0;
+		mSetCurrentTexture( 0, 1 );
+	}
+	if ( field_3f5c != texture )
+	{
+		field_3f5c = texture;
+		mSetCurrentTexture( texture, 0 );
+	}
+
+	tD3DBatch *batch = &field_1f4c;
+	if ( batch->field_1cbc != 1 )
+	{
+		if ( batch->field_1cb0 )
+			fn_006aba70_Flush( batch );
+		batch->field_1cbc = 1;
+	}
+
+	unsigned long alpha = field_0x1ed9;
+	const float minX = fClipMin.x;
+	const float minY = fClipMin.y;
+	const float maxX = fClipMax.x;
+	const float maxY = fClipMax.y;
+	for ( int i = 0; i < count; i++ )
+	{
+		tPolyVtx &vtx = mVtxCache[i];
+		float w = vtx.field_0x10;
+		if ( -w > vtx.field_0x0c || vtx.field_0x0c > w
+			|| w * minX > vtx.field_0x04 || w * maxX < vtx.field_0x04
+			|| w * minY > vtx.field_0x08 || w * maxY < vtx.field_0x08 )
+			continue;
+
+		fn_006ab410_Project( vtx );
+		if ( !( vtx.field_0x00 & 8 ) )
+		{
+			vtx.field_0x00 |= 8;
+			*(unsigned long *)vtx.field_0x24 = fn_006ab410_Color( vtx, alpha );
+		}
+		*(D3DTLVERTEX *)batch->field_1cb8 = *(const D3DTLVERTEX *)vtx.field_0x14;
+		batch->field_1cb8 = (D3DTLVERTEX *)batch->field_1cb8 + 1;
+		if ( ++batch->field_1cb0 >= sizeof( batch->field_0000 ) / sizeof( D3DTLVERTEX ) )
+		{
+			fn_006aba70_Flush( batch );
+			batch->field_1cbc = 1;
+		}
+	}
+	return 1;
 }
