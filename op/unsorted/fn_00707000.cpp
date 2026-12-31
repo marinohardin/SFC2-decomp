@@ -178,8 +178,39 @@ template<> inline std::deque<nDatabase::tDatabase::tLockInfo>::iterator std::deq
 	return ( _Tmp += _N );
 }
 
+// HYPOTHESIS: the library compares the iterators' indices as signed numbers: the sort (0x007074e0)
+// tests them with jge, where unsorted/std_deque.h's unsigned comparison gives jae.
+// MATCH-ONLY: a specialization, since that header is shared widely; no other unit uses the operator.
+template<> inline bool std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator<( const std::deque<nDatabase::tDatabase::tLockInfo>::iterator& _X ) const
+{
+	return ( (ptrdiff_t)_Idx < (ptrdiff_t)_X._Idx );
+}
+
+// The library's sort over the database's locks.
 namespace std
 {
+// FUNCTION: STARFLEETOP 0x007074e0
+template<> inline void _Sort( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo* )
+{
+	for ( ; _SORT_MAX < _L - _F; )
+	{
+		deque<nDatabase::tDatabase::tLockInfo>::iterator _M = _Unguarded_partition( _F, _L, _Median( nDatabase::tDatabase::tLockInfo( *_F ),
+			nDatabase::tDatabase::tLockInfo( *( _F + ( _L - _F ) / 2 ) ), nDatabase::tDatabase::tLockInfo( *( _L - 1 ) ) ) );
+		if ( _L - _M <= _M - _F )
+			_Sort( _M, _L, _Val_type( _F ) ), _L = _M;
+		else
+			_Sort( _F, _M, _Val_type( _F ) ), _F = _M;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00707830
+template<> inline void _Unguarded_insert( deque<nDatabase::tDatabase::tLockInfo>::iterator _L, nDatabase::tDatabase::tLockInfo _V )
+{
+	for ( deque<nDatabase::tDatabase::tLockInfo>::iterator _M = _L; _V < *--_M; _L = _M )
+		*_L = *_M;
+	*_L = _V;
+}
+
 // FUNCTION: STARFLEETOP 0x00707940
 template<> inline void _Distance( deque<nDatabase::tDatabase::tLockInfo>::iterator _F, deque<nDatabase::tDatabase::tLockInfo>::iterator _L, int& _N )
 {
@@ -187,11 +218,14 @@ template<> inline void _Distance( deque<nDatabase::tDatabase::tLockInfo>::iterat
 }
 }
 
-// MATCH-ONLY: makes VC6 emit the two copies above out of line.
+// MATCH-ONLY: makes VC6 emit the four copies above out of line.
 #pragma inline_depth( 0 )
-void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it, int& n )
+void fn_emit_007074c0( std::deque<nDatabase::tDatabase::tLockInfo>::iterator it, int& n,
+	const nDatabase::tDatabase::tLockInfo& lock )
 {
 	it + 1;
+	std::_Sort( it, it, (nDatabase::tDatabase::tLockInfo*)0 );
+	std::_Unguarded_insert( it, lock );
 	std::_Distance( it, it, n );
 }
 #pragma inline_depth()
