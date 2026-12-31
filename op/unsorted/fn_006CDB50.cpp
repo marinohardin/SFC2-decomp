@@ -9,14 +9,22 @@
 #include <list>
 
 #include "unsorted/fn_006cdd20_owner.h"
+#include "unsorted/WONAPI__AsyncSocket.h"
 
+// FUNCTION: STARFLEETOP 0x006cdbe0
+WONAPI::AsyncSocket* WONAPI::AsyncSocket::fn_006cdbe0()
+{
+	return new WONAPI::AsyncSocket( field_24 );
+}
 
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006cdc40
+// FUNCTION: STARFLEETOP 0x006cdc60
+WONAPI::AsyncSocket::~AsyncSocket()
+{
+	fn_006ce960();
+	for (std::list<tThread*>::iterator it = field_40.begin(); it != field_40.end(); ++it)
+		delete reinterpret_cast<fn_006cdc60_entry*>(*it);
+}
 
 // FUNCTION: STARFLEETOP 0x006cdd20
 void fn_006cdd20_owner::fn_006cdd20(char a1)

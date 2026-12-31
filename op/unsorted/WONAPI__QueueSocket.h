@@ -12,7 +12,23 @@ namespace WONAPI { class AsyncOp; }
 // Name from the exe's RTTI, vftable 0x007b9d24; 0x005d7616 and 0x005d77d2 allocate 0x70 bytes.
 // HYPOTHESIS: the base, whose first dword is then the vftable pointer: the counted pointer's
 // assignment (0x005d91cc) takes the socket. The type of the constructor's parameter is a guess.
-namespace WONAPI { class QueueSocket : public fn_0046de63_object
+// MATCH-ONLY: the socket is polymorphic (0x006ce990 stores a vftable over its first dword); only
+// the unit that needs that sees a base with a virtual function, of the same size.
+#ifdef WONAPI_QUEUESOCKET_POLYMORPHIC
+class fn_006ce990_base
+{
+public:
+	virtual ~fn_006ce990_base();
+	long m04;
+	long m08;
+	long m0c;
+};
+#define WONAPI_QUEUESOCKET_BASE fn_006ce990_base
+#else
+#define WONAPI_QUEUESOCKET_BASE fn_0046de63_object
+#endif
+
+namespace WONAPI { class QueueSocket : public WONAPI_QUEUESOCKET_BASE
 	{
 	public:
 		QueueSocket( long param_1 );	// 0x006cf830

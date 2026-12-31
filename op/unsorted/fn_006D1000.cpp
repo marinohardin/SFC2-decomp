@@ -30,23 +30,23 @@ inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::b
 #include "unsorted/fn_006cf2d0_object.h"
 #include "unsorted/tAsset.h"
 
-// Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
-// functions and is called on an operation's socket), and so are the three that 0x006d1ad0 calls;
-// the parameters' and the results' types; the member at +0x20 is the system's socket.
-namespace WONAPI { class AsyncSocket
-	{
-	public:
-		AsyncSocket( bool flag );	// 0x006cdb50
-		int fn_006cde10( tRef_006e15b0& message );
-		long fn_006cdf90();
-		int fn_006ce1e0( int a1, int a2 );
-		int fn_006ce330( const fn_006cf290_object& address );
+#include "unsorted/WONAPI__AsyncSocket.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-		char field_00[ 0x20 ];
-		unsigned int field_20;
-		char field_24[ 0x4c - 0x24 ];
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Keeps the received bytes as the message and passes it to the socket.
 // FUNCTION: STARFLEETOP 0x006d1030

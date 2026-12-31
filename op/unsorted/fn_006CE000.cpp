@@ -10,6 +10,9 @@
 #include "unsorted/fn_006cdde0_owner.h"
 #include "unsorted/fn_006cdf80_owner.h"
 #include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/WONAPI__AsyncSocket.h"
+#define WONAPI_QUEUESOCKET_POLYMORPHIC	// MATCH-ONLY: see WONAPI__QueueSocket.h
+#include "unsorted/WONAPI__BlockingSocket.h"
 
 // HYPOTHESIS: ends a connection: a datagram socket is connected to the null address, and any
 // other one, or one for which that fails, is closed (slot 1).
@@ -29,6 +32,21 @@ void fn_006cdf80_owner::fn_006ce8c0()
 		if (::connect(m_20, &address, sizeof(address)) != 0)
 			fn_vfunction1();
 	}
+}
+
+// HYPOTHESIS: closes the socket and forgets the connection.
+// FUNCTION: STARFLEETOP 0x006ce960
+void WONAPI::AsyncSocket::fn_006ce960()
+{
+	if (reinterpret_cast<fn_006cdf80_owner*>(this)->fn_006cdf80())
+		::closesocket(field_20);
+	field_20 = INVALID_SOCKET;
+	field_3d = false;
+}
+
+// FUNCTION: STARFLEETOP 0x006ce990
+WONAPI::BlockingSocket::BlockingSocket( long param_1 ) : WONAPI::QueueSocket( param_1 )
+{
 }
 
 // MATCH-ONLY: an operation seen through slot 0 of its vftable, the deleting destructor. The
