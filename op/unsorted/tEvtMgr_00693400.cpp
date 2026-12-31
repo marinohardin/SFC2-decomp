@@ -30,6 +30,16 @@ bool tEvtMgr::fn_00693400(int arg1, int arg2, int arg3, tObjBase *target, int ki
 	return true;
 }
 
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006934e0_Type
+{
+	~g_006934e0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006934e0 _$E3
+g_006934e0_Type g_006934e0;
+
 // MATCH-ONLY: never called; it makes the compiler emit tEvtMgr's vftable and with it the
 // deleting destructor, 0x00693490, whose claim is in tEvtMgr.h.
 void fn_00693490_emit()

@@ -14,3 +14,13 @@ tDirtyRectList::~tDirtyRectList()
 	field_04.mSet( 0, 0, 0, 0 );
 	field_0c = 0;
 }
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_00694120_Type
+{
+	~g_00694120_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x00694120 _$E3
+g_00694120_Type g_00694120;
