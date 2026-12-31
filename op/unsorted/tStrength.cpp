@@ -25,6 +25,17 @@ struct fn_00535c7d_owner : public std::vector<tShipStrength>
 	void clear() { fn_00535c7d( begin(), end() ); }
 };
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified yet; 0x004bd431 is its destructor.
+// FUNCTION: STARFLEETOP 0x005355a4
+void fn_005355a4()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x005355b0
 tStrength::tStrength()
 {
