@@ -282,6 +282,24 @@ fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_It
 		sprintf( text, _Ffmt( format, 'L', stream.flags() ), shown, value ) ) );
 }
 
+// HYPOTHESIS: the frame gives the buffer 65 to 68 bytes; 64 and a terminator is the likeliest.
+// FUNCTION: STARFLEETOP 0x0074fae5
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, const void* value ) const
+{
+	char text[64 + 1];
+	const int count = sprintf( text, "%p", value );
+	size_t padding = stream.width() <= 0 || stream.width() <= count ? 0 : stream.width() - count;
+	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
+	if( adjust != std::ios_base::left )
+	{
+		out = _Rep( out, fill, padding );
+		padding = 0;
+	}
+	out = _Putc( out, text, count );
+	stream.width( 0 );
+	return _Rep( out, fill, padding );
+}
+
 // HYPOTHESIS: the separator at +0x0e of the wide numpunct.
 // FUNCTION: STARFLEETOP 0x0074fbb7
 template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const
@@ -458,6 +476,7 @@ void fn_emit_0074f786::emit( fn_0074f786_Iter out, std::ios_base& stream )
 {
 	typedef std::num_put<wchar_t, fn_0074f786_Iter> OutputFacet;
 	this->OutputFacet::do_put( out, stream, 0, true );
+	this->OutputFacet::do_put( out, stream, 0, (const void*)0 );
 }
 
 void fn_emit_0074fc6b::emit( const wchar_t* text )
