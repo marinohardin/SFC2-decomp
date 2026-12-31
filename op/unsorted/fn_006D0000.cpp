@@ -30,6 +30,9 @@
 #include "unsorted/WONAPI__ParamCompletion.h"
 #include "unsorted/WONAPI__RecvCRMsgOp.h"
 #include "unsorted/fn_006cdd30_owner.h"
+#include "unsorted/fn_006e3730_object.h"
+#define WONAPI_QUEUESOCKET_POLYMORPHIC	// MATCH-ONLY: see WONAPI__QueueSocket.h
+#include "unsorted/WONAPI__QueueSocket.h"
 
 
 
@@ -246,6 +249,68 @@ void fn_006d0110_owner::fn_006d0270()
 		reinterpret_cast< fn_006e0520_owner* >( this ) );
 	reinterpret_cast< tObject_006e3000_shared* >( field_60 )->fn_006e08f0(
 		reinterpret_cast< tObject_006e3000_shared* >( field_60 )->m28 );
+}
+
+// MATCH-ONLY: the library's clear of the waiting operations, with the element's deleting destructor
+// under its shared name (0x006e3730).
+class fn_006d03e0_queue : public std::list< tCallback< long >* >
+{
+public:
+	void clear_refs()
+	{
+		iterator _F = begin();
+		iterator _L = end();
+		while( _F != _L )
+			erase_ref( _F++ );
+	}
+	void erase_ref( iterator _P )
+	{
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		reinterpret_cast< fn_006e3730_object* >( &_Acc::_Value( _S ) )->fn_006e3730( 0 );
+		_Freenode( _S );
+		--_Size;
+	}
+};
+
+// Ends the receive operation, the running one and every waiting one, and closes the socket.
+// FUNCTION: STARFLEETOP 0x006d03e0
+void WONAPI::QueueSocket::fn_006d03e0()
+{
+	fn_006e0530_lock lock( &field_08.field_00 );
+	fn_006d0270_ref& receiving = reinterpret_cast< fn_006d0270_ref& >( field_5c );
+	if( receiving.get() )
+	{
+		receiving.get()->field_20 = reinterpret_cast< fn_0046de63_object* >( field_54.get() );
+		receiving.mPtr->fn_006e0520();
+		receiving.assign( 0 );
+	}
+	fn_006d0270_ref& running = reinterpret_cast< fn_006d0270_ref& >( field_60 );
+	if( running.get() )
+	{
+		running.get()->field_20 = reinterpret_cast< fn_0046de63_object* >( field_50.get() );
+		running.mPtr->fn_006e0520();
+		fn_006d0110_assign( reinterpret_cast< fn_0046de63_object*& >( field_60 ), 0 );
+		fn_006d0110_assign( reinterpret_cast< fn_0046de63_object*& >( field_50 ), 0 );
+	}
+	fn_006d03e0_queue& waiting = reinterpret_cast< fn_006d03e0_queue& >( field_64 );
+	for( fn_006d03e0_queue::iterator it = waiting.begin(); it != waiting.end(); ++it )
+		reinterpret_cast< fn_006e0520_owner* >( *it )->fn_006e0520();
+	waiting.clear_refs();
+	AsyncSocket::fn_006ce960();
+}
+
+// Closes the socket and lets the four completions go.
+// FUNCTION: STARFLEETOP 0x006d0500
+void WONAPI::QueueSocket::fn_006d0500()
+{
+	fn_006e0530_lock lock( &field_08.field_00 );
+	fn_006ce960();
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_4c ), 0 );
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_50 ), 0 );
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_54 ), 0 );
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_58 ), 0 );
 }
 
 // MATCH-ONLY: the original expands this constructor below; its out-of-line copy (0x005d7fc3) is

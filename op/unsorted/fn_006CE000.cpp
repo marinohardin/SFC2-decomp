@@ -49,11 +49,20 @@ WONAPI::BlockingSocket::BlockingSocket( long param_1 ) : WONAPI::QueueSocket( pa
 {
 }
 
+// MATCH-ONLY: not a function of the original, as fn_emit_006cdbe0 in unsorted/fn_006CDB50.cpp: the
+// constructor makes VC6 emit the destructors of the headers here, and a function of this file after
+// them puts the file's name back in the compiler's listing, by which the harness finds 0x006ce9b0.
+void fn_emit_006ce9b0() {}
+
 // FUNCTION: STARFLEETOP 0x006ce9b0
 WONAPI::BlockingSocket* WONAPI::BlockingSocket::fn_006ce9b0()
 {
 	return new WONAPI::BlockingSocket( field_24 );
 }
+
+// FUNCTION: STARFLEETOP 0x006cea10 ??_GBlockingSocket@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006cea30 ??1BlockingSocket@WONAPI@@UAE@XZ
 
 // MATCH-ONLY: an operation seen through slot 0 of its vftable, the deleting destructor. The
 // original calls it with 1 and no test for null, which this compiler adds to a delete here.
