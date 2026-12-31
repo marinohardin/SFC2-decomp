@@ -1,19 +1,19 @@
 //	<Name>	NetMsgClass.cpp
-//
-//
 //	<Info>	DESCRIPTION
-//
-
-
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/sfcstreams.h"
 #include "Tiger/tstring.h"
 #include "dmp3d/common/stream_basicfile.h"
-
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x00434a08
+void fn_00434a08()
+{
+	atexit( fn_004bd431 );
+}
 
 //--------------------------------------------------------------------------------
-//
-//
 // FUNCTION: STARFLEETOP 0x00434a14
 unsigned int tNetMsg::mStream(const void *pStreamBuffer, unsigned char bOutput, tNetMsg *pMsg)
 {
