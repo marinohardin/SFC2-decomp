@@ -28,7 +28,7 @@ public:
 };
 
 #include "unsorted/fn_0040a6c3_owner.h"
-
+#include "unsorted/fn_00406c05_Source.h"
 // MATCH-ONLY: the library's string constructor, specialized inline so that it is claimed here;
 // defined at the end of the file.
 template<> inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(const char* _S, const std::allocator<char>& _Al);
@@ -97,6 +97,14 @@ int fn_0040a621_List::dc_GetNamesOfMatchingSpecs(int a, int b, char *buffer, int
 		}
 	}
 	return count;
+}
+
+// HYPOTHESIS: the target is not used; the number is kept on the parsing object itself.
+// FUNCTION: STARFLEETOP 0x0040a834
+bool fn_00406c05_Source::fn_0040a834(int target, const char* s)
+{
+	m_1c = fn_00408365(s, 0);
+	return true;
 }
 
 // HYPOTHESIS: the last argument is not used; 0x00406add is given this function's address.
