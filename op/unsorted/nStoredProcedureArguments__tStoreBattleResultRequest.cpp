@@ -25,6 +25,7 @@ nStoredProcedureArguments::tStoreBattleResultRequest::tStoreBattleResultRequest(
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055ffa6
 // FUNCTION: STARFLEETOP 0x00560000
 nStoredProcedureArguments::tStoreBattleResultRequest::~tStoreBattleResultRequest()
 {
