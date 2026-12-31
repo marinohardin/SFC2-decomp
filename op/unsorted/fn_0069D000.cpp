@@ -9,27 +9,27 @@
 #include "unsorted/tGLSurfMgr.h"
 #include "unsorted/tDDSurface.h"
 
-// HYPOTHESIS: small accessors of tGLPixFmt that the original inlined; tGLPixFmt.h does not
-// declare them and no symbol names them.
-inline tGLPixFmt::ePixFmtID PixFmtID(const tGLPixFmt &pixFmt)
-{
-	return pixFmt.field_0034;
-}
+#include "unsorted/tGLPixFmt_accessors.h"
 
-inline unsigned long PixFmtBits(const tGLPixFmt &pixFmt)
-{
-	return pixFmt.field_0038;
-}
 
-inline unsigned long PixFmtMask(const tGLPixFmt &pixFmt, int component)
-{
-	return pixFmt.field_0004[component].field_0000;
-}
 
-inline unsigned char PixFmtIsValid(const tGLPixFmt &pixFmt)
-{
-	return pixFmt.field_0034 != 0 && pixFmt.field_0038 != 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0069d080
 tGLSurface *tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &pixFmt, unsigned int width, unsigned int height, unsigned char bMakeNative)

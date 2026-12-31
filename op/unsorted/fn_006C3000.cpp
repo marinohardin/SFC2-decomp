@@ -443,6 +443,12 @@ void *fn_006c15c0(fn_006c1510_pool *pool, int index);
 void fn_006c1560(fn_006c1510_pool *pool);
 void fn_006c3a90(int *entry);
 
+// FUNCTION: STARFLEETOP 0x006c3a30
+void fn_006c3a30(void *entry)
+{
+	operator delete((void *)((int *)entry)[0x14 / 4]);
+}
+
 // FUNCTION: STARFLEETOP 0x006c3a40
 void fn_006c3a40(int chat)
 {

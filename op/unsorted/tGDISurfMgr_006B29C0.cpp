@@ -95,6 +95,95 @@ inline void tGDISurfMgr::mDone()
 	gOSDisplayMgr.mDone();
 }
 
+// MATCH-ONLY: the original inlined tGLRectI::mWidth and mHeight (0x006a2220, 0x006a2240) in the
+// two functions below; tGLRectI.h only declares them, so their bodies are repeated here.
+static __forceinline int RectWidth( const tGLRectI &rect )
+{
+	int width = rect.right - rect.left;
+	return width < 0 ? 0 : width;
+}
+
+static __forceinline int RectHeight( const tGLRectI &rect )
+{
+	int height = rect.bottom - rect.top;
+	return height < 0 ? 0 : height;
+}
+
+// FUNCTION: STARFLEETOP 0x006b2b80
+unsigned char tGDISurfMgr::mSwapBuffers( unsigned char )
+{
+	tGLSurface *surface = field_000c;
+	if ( !surface )
+	{
+		field_0004 = 3;
+		return 0;
+	}
+
+	if ( surface->mGetLockCnt() > 0 )
+		return 0;
+
+	HBITMAP hBitmap = (HBITMAP)surface->mGetOSSpecificPtr();
+	if ( !hBitmap )
+	{
+		field_0004 = 13;
+		return 0;
+	}
+
+	HGDIOBJ hOldBitmap = SelectObject( fMemDC, hBitmap );
+
+	int width = RectWidth( surface->mGetBounds() );
+	int height = RectHeight( surface->mGetBounds() );
+
+	HDC hDC = GetDC( field_0010 );
+	unsigned char copied = BitBlt( hDC, 0, 0, width, height, fMemDC, 0, 0, SRCCOPY );
+	ReleaseDC( field_0010, hDC );
+	SelectObject( fMemDC, hOldBitmap );
+	return copied;
+}
+
+// FUNCTION: STARFLEETOP 0x006b2c70
+unsigned char tGDISurfMgr::mCopyToFront( const tGLRectI &destRect, const tGLRectI &sourceRect, tGLSurface *surface, unsigned char )
+{
+	if ( !surface )
+	{
+		surface = field_000c;
+		if ( !surface )
+		{
+			field_0004 = 3;
+			return 0;
+		}
+	}
+
+	if ( surface->mGetLockCnt() > 0 )
+		return 0;
+
+	HBITMAP hBitmap = (HBITMAP)surface->mGetOSSpecificPtr();
+	if ( !hBitmap )
+	{
+		field_0004 = 13;
+		return 0;
+	}
+
+	HGDIOBJ hOldBitmap = SelectObject( fMemDC, hBitmap );
+	HDC hDC = GetDC( field_0010 );
+	unsigned char copied;
+
+	if ( RectWidth( sourceRect ) == RectWidth( destRect ) && RectHeight( sourceRect ) == RectHeight( destRect ) )
+	{
+		copied = BitBlt( hDC, destRect.left, destRect.top, RectWidth( destRect ), RectHeight( destRect ),
+			fMemDC, sourceRect.left, sourceRect.top, SRCCOPY );
+	}
+	else
+	{
+		copied = StretchBlt( hDC, destRect.left, destRect.top, RectWidth( destRect ), RectHeight( destRect ),
+			fMemDC, sourceRect.left, sourceRect.top, RectWidth( sourceRect ), RectHeight( sourceRect ), SRCCOPY );
+	}
+
+	ReleaseDC( field_0010, hDC );
+	SelectObject( fMemDC, hOldBitmap );
+	return copied;
+}
+
 // FUNCTION: STARFLEETOP 0x006b2e40
 tGLSurface *tGDISurfMgr::mCreateSurface( const tGLPixFmt &pixFmt, unsigned int kWidth, unsigned int kHeight, unsigned char bMakeNative )
 {

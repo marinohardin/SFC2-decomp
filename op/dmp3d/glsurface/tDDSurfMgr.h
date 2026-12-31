@@ -36,7 +36,7 @@ public:
 	virtual tGLSurfMgr *mDispose();    // +0x08 0x0069f180
 	virtual int mRelease();    // +0x0c 0x006a7b00, calls mTrueRelease when the count reaches 0
 	virtual int mGetErrorCode();    // +0x10 0x006454b0, returns field_0004 (an enum of tGLSurfMgr's)
-	virtual unsigned char mEnumDispModes( unsigned char (*)( int, int, int, void * ), void * );    // +0x14 0x006b35c0
+	virtual unsigned char mEnumDispModes( unsigned char (*callback)( int, int, int, void * ), void *context );    // +0x14 0x006b35c0
 	virtual unsigned char mInitFullScreenFlipping( unsigned int, unsigned int, unsigned int, void *, void *, unsigned int );    // +0x18 0x006b36d0
 	virtual unsigned char mInitFullScreenBitBlt( unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *, void * );    // +0x1c 0x006b3700
 	virtual unsigned char mInitWindowed( unsigned int, unsigned int, unsigned int, void *, void * );    // +0x20 0x006b3740
@@ -67,6 +67,7 @@ protected:
 	unsigned char mDDCheck( HRESULT hr, const char* file, int line, const char* format, ... );
 	static LRESULT CALLBACK mWndProcStub( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );    // 0x006b4b90
 	LRESULT __stdcall fn_006b4be0( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );    // called by mWndProcStub
+	static HRESULT WINAPI mEnumDisplayModesCallback( DDSURFACEDESC2 *desc, LPVOID context );    // 0x006b3570
 
 	static tDDSurfMgr *fMaster;    // 0x00c7c600
 	static HWND fHWnd;    // 0x00c7c604
