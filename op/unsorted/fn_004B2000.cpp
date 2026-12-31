@@ -38,7 +38,7 @@ tMatrix g_00919ab8;
 // FUNCTION: STARFLEETOP 0x004b2cd3
 void fn_004b2cd3_View::fn_004b2cd3(float fov, float distance, float width, float height)
 {
-	float halfY = (float)tan(fov * kPi * gObject_007a13a8 * gObject_007977c8) * distance;
+	float halfY = (float)tan(fov * gObject_007977c8 * gObject_007a13a8 * kPi) * distance;
 	float halfX = width / height * halfY;
 	m38 = width * 0.5f;
 	m3c = 0.5f * height;

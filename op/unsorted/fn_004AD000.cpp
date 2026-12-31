@@ -237,7 +237,7 @@ extern const double g_007977c8;
 
 // HYPOTHESIS: an angle computed from four constants; its name is not known.
 // FUNCTION: STARFLEETOP 0x004adcda
-double g_00918a88 = g_007a13a0 * g_007a1398 * g_007a13a8 * g_007977c8;
+double g_00918a88 = g_007a13a0 * g_007977c8 * g_007a13a8 * g_007a1398;
 
 // HYPOTHESIS: the tangent of the angle above; its name is not known.
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition

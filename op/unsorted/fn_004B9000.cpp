@@ -252,7 +252,7 @@ extern const double g_007977c8;
 
 // HYPOTHESIS: half the field of view in radians; its name is not known.
 // FUNCTION: STARFLEETOP 0x004b978f
-double g_00919fe8 = g_007a170c * g_007a1700 * g_007a13a8 * g_007977c8;
+double g_00919fe8 = g_007a170c * g_007977c8 * g_007a13a8 * g_007a1700;
 
 // HYPOTHESIS: the tangent of the angle above; its name is not known.
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
