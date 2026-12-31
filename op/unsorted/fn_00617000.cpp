@@ -323,37 +323,37 @@ fn_0060f640_str fn_006173a0( long hr )
 	return text;
 }
 
-// HYPOTHESIS: the owner is not known. 0x00617cd0 fills four longs of its first argument's
-// record (+0x40 to +0x4c) from a byte buffer through 0x00617d50, which does not use this.
-// Its size and the fields 0x00617bc0 reads fit DirectPlay's DPSESSIONDESC2.
-struct fn_00617cd0_Record
-{
-	long f0;
-	unsigned long f4;	// HYPOTHESIS: the session's flags
-	GUID f8;	// HYPOTHESIS: the session's id
-	GUID f18;
-	unsigned long f28;	// HYPOTHESIS: the most players
-	unsigned long f2c;	// HYPOTHESIS: the current players
-	const char* f30;	// HYPOTHESIS: the session's name
-	const char* f34;
-	long f38;
-	long f3c;
-	long f40;
-	long f44;
-	long f48;
-	long f4c;
-};
+#include "unsorted/fn_00617cd0_owner.h"
 
-// HYPOTHESIS: 0x00617bc0 does not use this either; it is taken to be a member because it sits beside
-// the two that are.
-class fn_00617cd0_owner
-{
-public:
 
-	void fn_00617bc0( const fn_00617cd0_Record* pRecord, tNetSessionBase** ppObject );
-	long fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pData, int size );
-	void fn_00617d50( long* pValue, int* pLeft, const void* pData );
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The values fit DirectPlay's results (0x88770000 + n), turned into other codes.
 // A code that is not listed leaves result unset, as the original does: the compiler keeps result

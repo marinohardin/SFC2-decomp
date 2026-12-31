@@ -106,6 +106,7 @@ typedef fn_0060fd00_map	fn_0060f950_map5c;
 #endif
 
 class fn_00613f80_Target;
+class tNetSessionBase;
 struct fn_0060f950_Entry;	// HYPOTHESIS: an element of the list at +0xb0; its type is not known
 
 // MATCH-ONLY: the library's ~list, with the erase under its shared name (0x00612ac0).
@@ -142,6 +143,12 @@ public:
 	long fn_00610a00( const GUID* guid, int b, fn_0060f640_str* password );
 	// HYPOTHESIS: slot 7 of the vtable, which leaves the session as the player with the given number.
 	long fn_00610b80( long number );
+	// HYPOTHESIS: adds the session's id to the list at +0x13c, which 0x00610a00 refuses to join, and
+	// leaves the session as the player with the given number. The return type is not known.
+	void fn_00610d20( long number );
+	// HYPOTHESIS: copies the description of the session with the given id, this one or one of the
+	// list at +0x70. Returns 0 on success.
+	long fn_00611000( const GUID* guid, tNetSessionBase* session );
 	// HYPOTHESIS: slot 11 of the vtable, which changes the session's flags and player limit.
 	long fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e );
 	// HYPOTHESIS: slot 14 of the vtable (fn_vtbl_38), which lists the players of the session with the

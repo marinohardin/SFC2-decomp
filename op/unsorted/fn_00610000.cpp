@@ -464,6 +464,81 @@ long fn_0060f950_Object::fn_00610b80( long number )
 	return 0;
 }
 
+#include "unsorted/fn_00613be0_vector.h"
+#include "unsorted/fn_00677940_vector.h"
+
+void fn_00613ea0( fn_00613be0_entry* _P, const fn_00613be0_entry& _V );
+
+// MATCH-ONLY: the library's vector of the session ids, with the members that 0x00610d20 expands. The
+// calls name the shared functions; the base class names the empty _Destroy (0x006dfe40), which it
+// only declares, because VC6 drops the call when it sees the empty body.
+class fn_00610d20_vector : public fn_00677940_vector
+{
+public:
+	typedef fn_00613be0_entry	*iterator;
+
+	iterator	first() const { return (iterator)_First; }
+	iterator	last() const { return (iterator)_Last; }
+	unsigned int	size() const { return first() == 0 ? 0 : last() - first(); }
+	void	push_back( const fn_00613be0_entry& _X ) { insert( last(), 1, _X ); }
+
+	__forceinline void	insert( iterator _P, unsigned int _M, const fn_00613be0_entry& _X )
+	{
+		if ( (iterator)_End - last() < _M )
+		{
+			unsigned int _N = size() + ( _M < size() ? size() : _M );
+			iterator _S = std::allocator<fn_00613be0_entry>().allocate( _N, (void *)0 );
+			iterator _Q = copyConstruct( first(), _P, _S );
+			( (fn_00613be0_vector *)this )->fn_00613c30( _Q, _M, _X );
+			( (fn_00613be0_vector *)this )->fn_00613be0( _P, last(), _Q + _M );
+			_Destroy( _First, _Last );
+			_Alloc.deallocate( _First, _End - _First );
+			*(iterator *)&_End = _S + _N;
+			*(iterator *)&_Last = _S + size() + _M;
+			*(iterator *)&_First = _S;
+		}
+		else if ( last() - _P < _M )
+		{
+			( (fn_00613be0_vector *)this )->fn_00613be0( _P, last(), _P + _M );
+			( (fn_00613be0_vector *)this )->fn_00613c30( last(), _M - ( last() - _P ), _X );
+			fill( _P, last(), _X );
+			*(iterator *)&_Last += _M;
+		}
+		else if ( 0 < _M )
+		{
+			( (fn_00613be0_vector *)this )->fn_00613be0( last() - _M, last(), last() );
+			copyBackward( _P, last() - _M, last() );
+			fill( _P, _P + _M, _X );
+			*(iterator *)&_Last += _M;
+		}
+	}
+
+private:
+	static __forceinline iterator	copyConstruct( iterator _F, iterator _L, iterator _P )
+	{
+		for ( ; _F != _L; ++_P, ++_F )
+			fn_00613ea0( _P, *_F );
+		return _P;
+	}
+	static __forceinline void	fill( iterator _F, iterator _L, const fn_00613be0_entry& _X )
+	{
+		for ( ; _F != _L; ++_F )
+			*_F = _X;
+	}
+	static __forceinline void	copyBackward( iterator _F, iterator _L, iterator _X )
+	{
+		while ( _F != _L )
+			*--_X = *--_L;
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x00610d20
+void fn_0060f950_Object::fn_00610d20( long number )
+{
+	( (fn_00610d20_vector *)&field_13c )->push_back( *(const fn_00613be0_entry *)&field_08 );
+	fn_vtbl_1C( number );
+}
+
 // FUNCTION: STARFLEETOP 0x00610f20
 long fn_0060f950_Object::fn_00610f20( int unused, fn_00432c88_Object** out )
 {
@@ -490,6 +565,66 @@ long fn_0060f950_Object::fn_00610f50( int a, fn_0060f640_str* b, unsigned short 
 		desc.m28 = c;
 		fn_00617cd0( &desc, d, e );
 		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616620( &desc );
+	}
+	return fn_00617960( hr );
+}
+
+#include "unsorted/fn_00617cd0_owner.h"
+#include "unsorted/tNetSessionBase.h"
+
+// HYPOTHESIS: finds the record of the session with the given id; 0 when the list has none.
+inline fn_00617cd0_Record* fn_00611000_find( std::vector<fn_00617cd0_Record*>* records, const GUID& id )
+{
+	for ( std::vector<fn_00617cd0_Record*>::iterator it = records->begin(); it != records->end(); ++it )
+	{
+		GUID other = ( *it )->f8;
+		if ( id == other )
+			return *it;
+	}
+	return 0;
+}
+
+// MATCH-ONLY: the compiler's assignment of a session's description, written out, because the
+// string's assignment is claimed as CryptoPP::Integer's (0x0060f790), which the casts name.
+inline void fn_00611000_assign( tNetSessionBase& to, const tNetSessionBase& from )
+{
+	*(CryptoPP::Integer *)&to.field_04 = *(const CryptoPP::Integer *)&from.field_04;
+	to.field_10 = from.field_10;
+	to.field_20 = from.field_20;
+	to.field_24 = from.field_24;
+	to.field_26 = from.field_26;
+	for ( unsigned int i = 0; i < sizeof( to.field_28 ); ++i )
+		to.field_28[i] = from.field_28[i];
+	to.field_17C = from.field_17C;
+}
+
+// FUNCTION: STARFLEETOP 0x00611000
+long fn_0060f950_Object::fn_00611000( const GUID* guid, tNetSessionBase* session )
+{
+	if ( guid == 0 )
+		return 0x16;
+	fn_00613f80_Target desc;
+	tNetSessionBase* found = 0;
+	long hr = 0;
+	GUID id = *guid;
+	if ( id == field_08.m_0 )
+	{
+		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616540( &desc );
+		if ( hr == 0 )
+			( (fn_00617cd0_owner *)this )->fn_00617bc0( (const fn_00617cd0_Record *)&desc, &found );
+	}
+	else
+	{
+		fn_00617cd0_Record* record = fn_00611000_find( (std::vector<fn_00617cd0_Record*> *)&field_70, id );
+		if ( record )
+			( (fn_00617cd0_owner *)this )->fn_00617bc0( record, &found );
+		else
+			hr = 0x887700dc;
+	}
+	if ( found )
+	{
+		fn_00611000_assign( *session, *found );
+		delete found;
 	}
 	return fn_00617960( hr );
 }

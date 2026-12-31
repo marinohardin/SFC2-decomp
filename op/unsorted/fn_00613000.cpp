@@ -32,18 +32,18 @@ public:
 	iterator	fn_00613240( const unsigned long& key );
 };
 
-// HYPOTHESIS: the 0x10-byte element of the vector helpers and the copy below; its type is not known.
-struct fn_00613be0_entry
-{
-	long	m_pad[4];
-};
+#include "unsorted/fn_00613be0_vector.h"
 
-// HYPOTHESIS: the library vector's _Ucopy and _Ufill for those elements.
-struct fn_00613be0_vector
-{
-	fn_00613be0_entry*	fn_00613be0( const fn_00613be0_entry* first, const fn_00613be0_entry* last, fn_00613be0_entry* dest );
-	void	fn_00613c30( fn_00613be0_entry* first, unsigned int n, const fn_00613be0_entry& value );
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00613240
 fn_00613240_tree::iterator fn_00613240_tree::fn_00613240( const unsigned long& key )
