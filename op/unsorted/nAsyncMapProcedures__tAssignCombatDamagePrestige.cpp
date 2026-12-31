@@ -18,7 +18,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x005a8f04
 // FUNCTION: STARFLEETOP 0x005a8f20
 nAsyncMapProcedures::tAssignCombatDamagePrestige::~tAssignCombatDamagePrestige()
 {

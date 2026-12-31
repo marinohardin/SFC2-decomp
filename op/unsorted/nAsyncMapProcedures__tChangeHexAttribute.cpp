@@ -18,7 +18,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x005a9c19
 // FUNCTION: STARFLEETOP 0x005a9c35
 nAsyncMapProcedures::tChangeHexAttribute::~tChangeHexAttribute()
 {
