@@ -8,6 +8,8 @@ class tStats
 {
 public:
 	class tSharedMemoryInfo;
+	class tStat;
+	class tStat32;
 };
 
 #endif

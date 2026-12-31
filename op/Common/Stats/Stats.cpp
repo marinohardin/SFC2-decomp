@@ -10,6 +10,48 @@
 #include "unsorted/fn_00712f90_tree.h"
 
 extern "C" int atexit(void (*func)(void));
+extern "C" char* strncpy( char* destination, const char* source, unsigned int count );
+extern "C" int strcmp( const char* first, const char* second );
+#pragma intrinsic( strcmp )
+
+// HYPOTHESIS: the name of a statistic. The four bytes after it are not read or written here.
+class tStats::tStat
+{
+public:
+	tStat( const std::string& name );
+	bool operator==( const std::string& name );
+
+	char fName[ 0x14 ];
+	int field_14;
+};
+
+class tStats::tStat32 : public tStats::tStat
+{
+public:
+	tStat32( const std::string& name );
+
+	int field_18;
+};
+
+// FUNCTION: STARFLEETOP 0x00712710
+tStats::tStat::tStat( const std::string& name )
+{
+	fName[ 0 ] = 0;
+	strncpy( fName, name.c_str(), sizeof( fName ) );
+}
+
+// FUNCTION: STARFLEETOP 0x00712740
+bool tStats::tStat::operator==( const std::string& name )
+{
+	bool equal = strcmp( fName, name.c_str() ) == 0;
+	return equal;
+}
+
+// FUNCTION: STARFLEETOP 0x007127a0
+tStats::tStat32::tStat32( const std::string& name )
+	: tStat( name ), field_18( 0 )
+{
+}
 
 // HYPOTHESIS: each string's atexit destructor tests a bit of the guard byte 0x00c7fd50 and its initializer
 // tests none, as VC6 does for the explicit specialization of a template's static member. The class is not

@@ -153,6 +153,58 @@ inline tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
 	CommonConstructor( use, spinCount, false, NULL );
 }
 
+#include "unsorted/fn_005d8703_ptr.h"
+#include "unsorted/fn_007212e0_vector.h"
+
+class fn_00720b30_ptr;
+namespace std
+{
+template<> void _Construct( fn_00720b30_ptr* _P, const fn_00720b30_ptr& _V );	// 0x00722420
+}
+
+// MATCH-ONLY: the library's _Destroy, the element's destructor (0x005d8703) by the name it is claimed under.
+// FUNCTION: STARFLEETOP 0x007212e0
+template<> void std::vector< tSmartPtr<tLanguageTag> >::_Destroy( iterator _F, iterator _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_005d8703_ptr*)_F )->fn_005d8703_ptr::~fn_005d8703_ptr();
+}
+
+// MATCH-ONLY: the library's _Ucopy, with _Construct by the name the symbol table gives it.
+// FUNCTION: STARFLEETOP 0x00721310
+template<> std::vector< tSmartPtr<tLanguageTag> >::iterator std::vector< tSmartPtr<tLanguageTag> >::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		std::_Construct( (fn_00720b30_ptr*)_P, *(const fn_00720b30_ptr*)_F );
+	return _P;
+}
+
+// MATCH-ONLY: the library's _Ufill, likewise.
+// FUNCTION: STARFLEETOP 0x00721350
+template<> void std::vector< tSmartPtr<tLanguageTag> >::_Ufill( iterator _F, size_type _N, const tSmartPtr<tLanguageTag>& _X )
+{
+	for( ; 0 < _N; --_N, ++_F )
+		std::_Construct( (fn_00720b30_ptr*)_F, *(const fn_00720b30_ptr*)&_X );
+}
+
+// MATCH-ONLY: a user so that the two specializations above are emitted: the members are inline in the
+// library's class.
+class fn_emit_00721310 : public std::vector< tSmartPtr<tLanguageTag> >
+{
+public:
+	static void Use( iterator (fn_emit_00721310::**copy)( const_iterator, const_iterator, iterator ),
+		void (fn_emit_00721310::**fill)( iterator, size_type, const tSmartPtr<tLanguageTag>& ) )
+	{
+		*copy = &fn_emit_00721310::_Ucopy;
+		*fill = &fn_emit_00721310::_Ufill;
+	}
+};
+
+void fn_emit_00721350( void* use )
+{
+	*(void (**)())use = (void (*)())&fn_emit_00721310::Use;
+}
+
 // The library's _Erase of the language tags' multimap, which the destructor above calls.
 // FUNCTION: STARFLEETOP 0x00721760
 template<> void fn_00613c70_tree::_Erase( _Nodeptr _X )
