@@ -586,3 +586,53 @@ tGFEntry* tGFSection::AddEntry( std::string line )
 
 	return 0;
 }
+
+// HYPOTHESIS: differs only where a found section answers: there VC6 calls _Tidy to destroy the name,
+// where the original expands it and shares that code with the last return.
+// FUNCTION: STARFLEETOP 0x00701db0
+tGFSection* tGFSection::AddSection( std::string name )
+{
+	std::string first;
+
+	if( name.length() == 0 )
+	{
+		return this;
+	}
+
+	first = utilSplitSectionName( &name );
+
+	// The first part names a section (GetType answers 1); the rest is added below it.
+	for( tGFItem* item = field_001c; item != 0; item = item->GetNext() )
+	{
+		if( item->GetType() == 1 && item->GetName() == first )
+		{
+			return ( (tGFSection*)item )->AddSection( name );
+		}
+	}
+
+	// MATCH-ONLY: the two budget calls leave no code. With them the string's _Tidy stays a call for
+	// CreateSubSection's argument and is expanded for AddSection's, as in the original; without them
+	// VC6 does the opposite (see fn_00701360_budget).
+	tGFSection* section = CreateSubSection( first );
+	fn_00701360_budget( (const int*)this );
+	fn_00701360_budget( (const int*)this );
+	return section->AddSection( name );
+}
+
+// FUNCTION: STARFLEETOP 0x00701fe0
+bool tGFSection::GetEntry( std::string name, std::string* value, tGFEntry::eGFEntryType* type )
+{
+	std::string text;
+
+	tGFEntry* entry = (tGFEntry*)FindItem( name, (eGFItemType)0 );
+	if( entry != 0 )
+	{
+		if( value != 0 )
+		{
+			*value = entry->GetEntryValue( type );
+		}
+		return true;
+	}
+
+	return false;
+}
