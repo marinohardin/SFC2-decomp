@@ -44,6 +44,17 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d16f2
+void fn_005d16f2()
+{
+	atexit( fn_004bd431 );
+}
+
 // MATCH-ONLY: the casts: the first two callbacks are claimed on placeholder classes.
 // FUNCTION: STARFLEETOP 0x005d16fe
 tInfoCtlrS::tInfoCtlrS() :
