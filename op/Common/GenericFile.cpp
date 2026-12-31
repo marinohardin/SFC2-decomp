@@ -413,6 +413,48 @@ tGFItem* tGFSection::FindItem( std::string name, eGFItemType type )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00701190
+bool tGFSection::DeleteItem( std::string name, eGFItemType type )
+{
+	tGFItem* item = FindItem( name, type );
+
+	if( item != 0 )
+	{
+		tGFSection* section = item->field_0014;
+
+		if( section != 0 )
+		{
+			if( section == this )
+			{
+				tGFItem* previous = section->GetFirst();
+
+				if( previous == item )
+				{
+					field_001c = item->GetNext();
+					delete item;
+					return true;
+				}
+
+				for( ; previous != 0; previous = previous->GetNext() )
+				{
+					if( previous->GetNext() == item )
+					{
+						previous->field_0018 = item->GetNext();
+						delete item;
+						return true;
+					}
+				}
+			}
+			else
+			{
+				return section->DeleteItem( item->GetName(), item->GetType() );
+			}
+		}
+	}
+
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x00701360
 tGFItem* tGFSection::AddItem( tGFItem* item )
 {
