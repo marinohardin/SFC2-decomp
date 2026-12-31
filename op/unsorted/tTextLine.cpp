@@ -253,26 +253,26 @@ void tTextLine::vfunction5( tSurface *surface, tPoint *point, const tRect *area,
 }
 
 // MATCH-ONLY: the library's vector assignment, written out to name the copies of capacity
-// (0x0068ed80) and std::copy (0x00687860) that the linker kept by the symbols they are known under.
-// The function below names its pointer vectors' members as the unsigned long vector's for the same
-// reason; in the original they are the pointer vectors' own.
-class fn_0068c4a0_vector : public std::vector<unsigned long>
+// (0x0068ed80) and std::copy (0x00687860) that the linker kept by the symbols they are known under,
+// and _Destroy (0x006dfe40), size (0x00677940) and _Ucopy (0x0068eda0) by the element type they are
+// claimed with; in the original they are the pointer vectors' own.
+class fn_0068c4a0_vector : public std::vector<tCoopThread *>
 {
 public:
-	fn_0068c4a0_vector &operator=( const std::vector<unsigned long> &_X )
+	fn_0068c4a0_vector &operator=( const std::vector<tCoopThread *> &_X )
 	{
 		if ( this == &_X )
 			;
 		else if ( _X.size() <= size() )
 		{
-			iterator _S = std::copy( _X.begin(), _X.end(), _First );
+			iterator _S = (iterator)std::copy( (unsigned long *)_X.begin(), (unsigned long *)_X.end(), (unsigned long *)_First );
 			_Destroy( _S, _Last );
 			_Last = _First + _X.size();
 		}
 		else if ( _X.size() <= ( (const std::vector< tSmartPtr<tLanguageTag> > *)this )->capacity() )
 		{
 			const_iterator _S = _X.begin() + size();
-			std::copy( (iterator)_X.begin(), (iterator)_S, _First );
+			std::copy( (unsigned long *)_X.begin(), (unsigned long *)_S, (unsigned long *)_First );
 			_Ucopy( _S, _X.end(), _Last );
 			_Last = _First + _X.size();
 		}
@@ -342,7 +342,7 @@ void tTextLine::vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width 
 			for ( it = rest; it != field_10.end(); ++it )
 				if ( *it != part )
 					others.push_back( (unsigned long&)*it );
-			(fn_0068c4a0_vector&)field_10 = others;
+			(fn_0068c4a0_vector&)field_10 = (std::vector<tCoopThread *>&)others;
 			line->fn_0068bd70();
 			( (std::vector<unsigned long> *)lines )->push_back( (unsigned long)(tHTMLLine *)line );
 		}
