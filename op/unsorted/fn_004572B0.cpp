@@ -1,5 +1,7 @@
 // Unit: unsorted/fn_004572B0.cpp (marker unit; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <windows.h>
 #include <stdio.h>
 #include "Source/network/NetMsgClass.h"	// MATCH-ONLY: before tEntity.h's "class tNetMsg", for mQueueMsg's symbol
@@ -10,6 +12,11 @@
 #include "unsorted/fn_004572d6_Object.h"
 #include "unsorted/tINIMgr.h"
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090b628; its name is not known.
+// FUNCTION: STARFLEETOP 0x00457283
+// FUNCTION: STARFLEETOP 0x00457294
+tMatrix g_0090b628;
 
 // HYPOTHESIS: the name of the global string.
 // FUNCTION: STARFLEETOP 0x004572cc

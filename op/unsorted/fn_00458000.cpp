@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tbasicfile.h"
 #include "unsorted/tObject_0092deb4.h"
 
@@ -40,6 +42,11 @@ struct fn_004584d9_Header
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090b680; its name is not known.
+// FUNCTION: STARFLEETOP 0x0045847b
+// FUNCTION: STARFLEETOP 0x0045848c
+tMatrix g_0090b680;
 
 // FUNCTION: STARFLEETOP 0x0045849e
 fn_0045849e_Object::fn_0045849e_Object()
