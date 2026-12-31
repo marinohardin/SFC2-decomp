@@ -1,5 +1,12 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tDisruptorTube.h"
 #include "unsorted/fn_0040ce21_type.h"
+
+// HYPOTHESIS: a global tMatrix at 0x0092eb58; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d9ab6
+// FUNCTION: STARFLEETOP 0x004d9ac7
+tMatrix g_0092eb58;
 
 // FUNCTION: STARFLEETOP 0x004d9ad9
 unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)

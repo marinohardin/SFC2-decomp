@@ -4,6 +4,8 @@
 // MATCH-ONLY: fn_004e2895_field148_type.h declares 0x004d6eec and 0x004d6fef for this unit only.
 #define FN_004E2895_TABLE_COPIES 1
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_004d703f_Array.h"
 
@@ -18,6 +20,11 @@ struct fn_004d6f22_Record
     float m08;
     float m0c;
 };
+
+// HYPOTHESIS: a global tMatrix at 0x0092ea78; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d6e67
+// FUNCTION: STARFLEETOP 0x004d6ea4
+tMatrix g_0092ea78;
 
 // FUNCTION: STARFLEETOP 0x004d6ec7
 fn_004e2895_field148_type::fn_004e2895_field148_type()
