@@ -63,6 +63,13 @@ tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::tMapPair::~tMap
 {
 }
 
+// FUNCTION: STARFLEETOP 0x006220e0
+template <>
+tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::less<tPath> >::end( void )
+{
+	return iterator( 0 );
+}
+
 // FUNCTION: STARFLEETOP 0x00622260
 // FUNCTION: STARFLEETOP 0x00622280
 tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::tMapPair::~tMapPair()

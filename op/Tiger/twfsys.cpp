@@ -11,7 +11,7 @@
 // headers, as the exe's global part instance needs the class too. The values 4 to 6 of the enum
 // are the ones mGetSpecialDir tests.
 
-
+template<> tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::less<tPath> >::end( void );	// unsorted/twPath.cpp
 
 
 

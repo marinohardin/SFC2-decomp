@@ -99,6 +99,8 @@ namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
 		virtual ~ServerRequestOp();
+		// HYPOTHESIS: virtual, as the table knows it from a vftable; the slots before it are not declared.
+		virtual long fn_005d9082();
 
 	protected:
 		char field_3c[ 0xd4 - 0x3c ];
