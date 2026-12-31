@@ -21302,6 +21302,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00736071,117,FUN_00736071,,,default,,,,0,,function,corrected
 007360e6,123,FUN_007360e6,,,default,,,,0,,function,
 00736164,32,__global_unwind2,,undefined __global_unwind2(void),ghidra-fid-vs,,,,1,crt,function,
+00736184,34,__unwind_handler,,,rtti-class-recovery,,,,0,,function,corrected
 007361a6,104,__local_unwind2,,undefined __local_unwind2(void),ghidra-fid-vs,,,,1,crt,function,
 0073620e,35,__abnormal_termination,,int __cdecl __abnormal_termination(void),ghidra-fid-vs,,,,1,crt,function,
 00736231,9,__NLG_Notify1,,undefined __NLG_Notify1(void),ghidra-fid-vs,,,,1,crt,function,
@@ -21316,15 +21317,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 007364aa,11,FUN_007364aa,,,default,,,,0,,function,
 007364c0,7,FUN_007364c0,,,default,,,,0,,function,
 007364d0,224,FUN_007364d0,,,default,,,,0,,function,corrected
-007365b0,177,FUN_007365b0,,,default,,,,0,,function,
-00736649,140,FUN_00736649,,,default,,,,0,,function,
-00736708,7,switchD_007365e5::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-0073672d,26,FUN_0073672d,,,default,,,,0,,function,
-0073676e,11,FUN_0073676e,,,default,,,,0,,function,
-00736779,63,FUN_00736779,,,default,,,,0,,function,
-007367c5,154,FUN_007367c5,,,default,,,,0,,function,
-007368a0,7,switchD_00736767::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-007368b5,22,FUN_007368b5,,,default,,,,0,,function,
+007365b0,821,_memcpy,,,rtti-class-recovery,,,,0,,function,corrected
 007368e5,47,FUN_007368e5,,,default,,,,0,,function,
 00736914,266,FUN_00736914,,,default,,,,0,,function,
 00736a1e,59,FUN_00736a1e,,,default,,,,0,,function,
@@ -21342,15 +21335,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00736d7c,9,FUN_00736d7c,,,default,,,,0,,function,
 00736d85,164,FUN_00736d85,,,default,,,,0,,function,
 00736e30,88,_memset,,"void * __cdecl _memset(void * _Dst, int _Val, size_t _Size)",ghidra-fid-vs,,,,1,crt,function,
-00736e90,177,FUN_00736e90,,,default,,,,0,,function,
-00736f29,140,FUN_00736f29,,,default,,,,0,,function,
-00736fe8,7,switchD_00736ec5::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-0073700d,26,FUN_0073700d,,,default,,,,0,,function,
-0073704e,11,FUN_0073704e,,,default,,,,0,,function,
-00737059,63,FUN_00737059,,,default,,,,0,,function,
-007370a5,154,FUN_007370a5,,,default,,,,0,,function,
-00737180,7,switchD_00737047::caseD_0,,undefined4 __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
-00737195,22,FUN_00737195,,,default,,,,0,,function,
+00736e90,821,_memmove,,,rtti-class-recovery,,,,0,,function,corrected
 007371d0,172,_memcmp,,"int __cdecl _memcmp(void * _Buf1, void * _Buf2, size_t _Size)",ghidra-fid-vs,,,,1,crt,function,
 00737280,165,_memchr,,"void * __cdecl _memchr(void * _Buf, int _Val, size_t _MaxCount)",ghidra-fid-vs,,,,1,crt,function,
 00737325,49,FUN_00737325,,,default,,,,0,,function,
@@ -21370,6 +21355,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00737762,9,FUN_00737762,,,default,,,,0,,function,
 0073776b,6,FUN_0073776b,,,default,,,,0,,function,
 00737771,52,FUN_00737771,,,default,,,,0,,function,
+007377b0,5,FUN_007377b0,,,default,,,,0,,function,corrected
 007377c0,188,_strchr,,"char * __cdecl _strchr(char * _Str, int _Val)",ghidra-fid-vs,,,,1,crt,function,corrected
 0073787c,82,FUN_0073787c,,,default,,,,0,,function,
 007378d0,254,_strncpy,,"char * __cdecl _strncpy(char * _Dest, char * _Source, size_t _Count)",ghidra-fid-vs,,,,1,crt,function,

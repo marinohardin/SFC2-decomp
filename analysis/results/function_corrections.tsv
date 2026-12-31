@@ -219,3 +219,7 @@ address	size	replaces	name	why
 007406c5	29	007406db		87triga.obj, static _rtforatn20; the next symbol is at 0x007406e2
 007406e2	16			new row: 87triga.obj, static _rtforatnby0, reached through the table of atan2
 0074077b	384	007407c3 007407ca	__ctrandisp2	87cdisp.obj; no symbol between it and __ctrandisp1 at 0x007408fb
+00736184	34		__unwind_handler	new row: static function of exsup.obj, between __global_unwind2 and __local_unwind2
+007365b0	821	00736649 00736708 0073672d 0073676e 00736779 007367c5 007368a0 007368b5	_memcpy	one function of memcpy.obj; the pieces are the targets of its jump tables
+00736e90	821	00736f29 00736fe8 0073700d 0073704e 00737059 007370a5 00737180 00737195	_memmove	one function of memmove.obj; the pieces are the targets of its jump tables
+007377b0	5		FUN_007377b0	new row: first bytes of strchr.obj, which strchr at 0x007377c0 jumps back to; the library gives them no symbol

@@ -140,7 +140,7 @@ Two things are still open:
 ## Version history
 
 - `16`: new: `op/X86_ASSEMBLY.tsv` and the `X86-ASSEMBLY` marker, which list and mark every function
-  and inline helper written in x86 assembly ("x86 assembly" above). 82 functions of Microsoft's runtime
+  and inline helper written in x86 assembly ("x86 assembly" above). 84 functions of Microsoft's runtime
   library are newly claimed, under their original names where C++ allows them, among them `strlen`,
   `strcpy`, `strcat`, `memset`, `memcmp`, `memchr`, `strchr`, `strrchr`, `strstr`, `strncpy`, `strncmp`,
   `_ftol` the 64-bit arithmetic (`_alldiv`, `_allrem`, `_allmul`, `_allshr`, `_aulldiv`), and `sin`, `cos`,
@@ -154,9 +154,12 @@ Two things are still open:
   vector routines and the processor check: the flags of `sdk-release` with `/Od /Gy` for `/O2`
   (`toolchain/calibration/vector_routines.md`). A consumer that takes each unit's profile from
   `harness/units.json` needs no change for it. 18 functions of these units are newly claimed.
-  The function list has 28 rows less and four more, all in the runtime library: pieces of 19 routines are
-  joined and four missing starts added (`analysis/results/function_corrections.tsv` gives the reasons).
-  None of the rows that went was claimed.
+  The function list has 44 rows less and six more, all in the runtime library: the pieces of routines it cut
+  are joined, wrong sizes are right, and six missing starts are added
+  (`analysis/results/function_corrections.tsv` gives the reasons). None of the rows that went was claimed.
+  Seven units under `unsorted/` go with them: `switchD_007365e5.cpp`, `fn_0073672D.cpp`, `switchD_00736767.cpp`,
+  `switchD_00736ec5.cpp` and `switchD_00737047.cpp` held nothing else, and the functions of
+  `fn_007368B5.cpp` and `fn_00737195.cpp` are in `fn_00736000.cpp` and `fn_00737000.cpp`.
   In the source, the calls of `sin` and `cos` were the wrong way round, and are corrected: 0x00737fa4 is `sin`
   and 0x007381c4 is `cos`. A consumer that supplied its own functions under the old names, `_fn_00737fa4` for
   sine and `_sin` for cosine, swaps them. `asin`, `atan`, `pow` and `exp` have their own names too, in

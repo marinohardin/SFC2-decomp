@@ -189,9 +189,8 @@ extern "C" int __cdecl sscanf(const char* text, const char* format, ...)
 //   bytes before the start of strchr; the original has 11 bytes of filling between them.
 // Evidence: the first bytes of strchr.obj in LIBCMT.LIB are the code here. The library gives
 //   the place no symbol; the name is this repository's.
-// Unclaimed (STARFLEETOP 0x007377b0): the function list has no row for it. With a row of 5
-// bytes it is exact.
 extern "C" __declspec(naked)
+// FUNCTION: STARFLEETOP 0x007377b0
 void __cdecl strchr_foundAligning()
 {
 	__asm

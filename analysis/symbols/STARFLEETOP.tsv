@@ -21152,6 +21152,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736071	function	fn_00736071					none
 0x007360e6	function	fn_007360e6		?fn_007360e6@@YAPBHPBHHHPAI1@Z	claim		none
 0x00736164	function	__global_unwind2					fid
+0x00736184	function	fn_00736184					none
 0x007361a6	function	__local_unwind2					fid
 0x0073620e	function	__abnormal_termination					fid
 0x00736231	function	__NLG_Notify1					fid
@@ -21167,14 +21168,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007364c0	function	fn_007364c0		?fn_007364c0@@YAXPADPBD@Z	add		none
 0x007364d0	function	fn_007364d0		?fn_007364d0@@YAXPADPBD@Z	add		none
 0x007365b0	function	fn_007365b0		_memcpy	add		none
-0x00736649	function	fn_00736649					none
-0x00736708	function	fn_00736708					none
-0x0073672d	function	fn_0073672d					none
-0x0073676e	function	fn_0073676e					none
-0x00736779	function	fn_00736779					none
-0x007367c5	function	fn_007367c5					none
-0x007368a0	function	fn_007368a0					none
-0x007368b5	function	fn_007368b5					none
 0x007368e5	function	fn_007368e5		_fwrite	claim		none
 0x00736914	function	fn_00736914		?fn_00736914@@YAIPBXIIPAU_iobuf@@@Z	claim		none
 0x00736a1e	function	fn_00736a1e		?fn_00736a1e@@YAHHPAU_iobuf@@@Z	claim		none
@@ -21193,14 +21186,6 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00736d85	function	fn_00736d85		?fn_00736d85@@YAHH@Z	claim		none
 0x00736e30	function	_memset		_memset	callers		fid
 0x00736e90	function	fn_00736e90		_memmove	callers		none
-0x00736f29	function	fn_00736f29					none
-0x00736fe8	function	fn_00736fe8					none
-0x0073700d	function	fn_0073700d					none
-0x0073704e	function	fn_0073704e					none
-0x00737059	function	fn_00737059					none
-0x007370a5	function	fn_007370a5					none
-0x00737180	function	fn_00737180					none
-0x00737195	function	fn_00737195					none
 0x007371d0	function	_memcmp		_memcmp	callers		fid
 0x00737280	function	_memchr		_memchr	callers		fid
 0x00737325	function	fn_00737325		_fclose	claim		none
@@ -21220,6 +21205,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737762	function	fn_00737762		?fn_00737762@@YAPAKXZ	claim		none
 0x0073776b	function	fn_0073776b		_localeconv	claim		none
 0x00737771	function	fn_00737771		_sscanf	claim		none
+0x007377b0	function	fn_007377b0					none
 0x007377c0	function	_strchr		_strchr	callers		fid
 0x0073787c	function	fn_0073787c		_sprintf	callers		none
 0x007378d0	function	_strncpy		_strncpy	callers		fid

@@ -19868,6 +19868,7 @@ address	size	symbol	source	modes	decorated
 0x00736071	117	TranslatorGuardHandler(EHExceptionRecord*,TranslatorGuardRN*,void*,void*)	unsorted/fn_00736000.cpp	partial	
 0x007360e6	123	fn_007360e6(const int*,int,int,unsigned int*,unsigned int*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_007360e6@@YAPBHPBHHHPAI1@Z
 0x00736164	32	_global_unwind2(void*)	unsorted/fn_00736000.cpp	partial	
+0x00736184	34	_unwind_handler(void*,void*,void*,void*)	unsorted/fn_00736000.cpp	partial	
 0x007361a6	104	_local_unwind2(void*,int)	unsorted/fn_00736000.cpp	partial	
 0x0073620e	35	fn_0073620e()	unsorted/fn_00736000.cpp	partial	
 0x00736231	9	_NLG_Notify1(unsigned long)	unsorted/fn_00736000.cpp	partial	
@@ -19882,26 +19883,26 @@ address	size	symbol	source	modes	decorated
 0x007364aa	11	atoi(const char*)	unsorted/fn_00736000.cpp	vc6 guest	_atoi
 0x007364c0	7	strcpy(char*,const char*)	unsorted/fn_00736000.cpp	partial	
 0x007364d0	224	strcat(char*,const char*)	unsorted/fn_00736000.cpp	partial	
-0x007368e5	47	fwrite(const void*,size_t,size_t,FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	_fwrite
-0x00736914	266	fn_00736914(const void*,size_t,size_t,FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736914@@YAIPBXIIPAU_iobuf@@@Z
-0x00736a1e	59	fn_00736a1e(int,FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736a1e@@YAHHPAU_iobuf@@@Z
-0x00736a59	41	fn_00736a59(int,FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736a59@@YAHHPAU_iobuf@@@Z
-0x00736a82	110	fn_00736a82(int,FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736a82@@YAHHPAU_iobuf@@@Z
-0x00736af0	49	fgetc(FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	_fgetc
-0x00736b21	34	fn_00736b21(FILE*,fpos_t*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736b21@@YAHPAU_iobuf@@PA_J@Z
-0x00736b43	44	fseek(FILE*,long,int)	unsorted/fn_007368B5.cpp	vc6 guest	_fseek
-0x00736b6f	141	fn_00736b6f(FILE*,long,int)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736b6f@@YAHPAU_iobuf@@JH@Z
-0x00736bfc	24	fn_00736bfc(FILE*,const fpos_t*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736bfc@@YAHPAU_iobuf@@PB_J@Z
-0x00736c14	175	fn_00736c14(FILE*,char*,int,unsigned int)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736c14@@YAHPAU_iobuf@@PADHI@Z
-0x00736cc3	47	fflush(FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	_fflush
-0x00736cf2	46	fn_00736cf2(FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736cf2@@YAHPAU_iobuf@@@Z
-0x00736d20	92	fn_00736d20(FILE*)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736d20@@YAHPAU_iobuf@@@Z
-0x00736d7c	9	fn_00736d7c()	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736d7c@@YAHXZ
-0x00736d85	164	fn_00736d85(int)	unsorted/fn_007368B5.cpp	vc6 guest	?fn_00736d85@@YAHH@Z
-0x00736e30	88	memset(void*,int,size_t)	unsorted/fn_007368B5.cpp	partial	
-0x007371d0	172	memcmp(const void*,const void*,size_t)	unsorted/fn_00737195.cpp	partial	
-0x00737280	165	memchr(const void*,int,size_t)	unsorted/fn_00737195.cpp	partial	
-0x00737325	49	fclose(FILE*)	unsorted/fn_00737195.cpp	vc6 guest	_fclose
+0x007368e5	47	fwrite(const void*,size_t,size_t,FILE*)	unsorted/fn_00736000.cpp	vc6 guest	_fwrite
+0x00736914	266	fn_00736914(const void*,size_t,size_t,FILE*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736914@@YAIPBXIIPAU_iobuf@@@Z
+0x00736a1e	59	fn_00736a1e(int,FILE*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736a1e@@YAHHPAU_iobuf@@@Z
+0x00736a59	41	fn_00736a59(int,FILE*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736a59@@YAHHPAU_iobuf@@@Z
+0x00736a82	110	fn_00736a82(int,FILE*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736a82@@YAHHPAU_iobuf@@@Z
+0x00736af0	49	fgetc(FILE*)	unsorted/fn_00736000.cpp	vc6 guest	_fgetc
+0x00736b21	34	fn_00736b21(FILE*,fpos_t*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736b21@@YAHPAU_iobuf@@PA_J@Z
+0x00736b43	44	fseek(FILE*,long,int)	unsorted/fn_00736000.cpp	vc6 guest	_fseek
+0x00736b6f	141	fn_00736b6f(FILE*,long,int)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736b6f@@YAHPAU_iobuf@@JH@Z
+0x00736bfc	24	fn_00736bfc(FILE*,const fpos_t*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736bfc@@YAHPAU_iobuf@@PB_J@Z
+0x00736c14	175	fn_00736c14(FILE*,char*,int,unsigned int)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736c14@@YAHPAU_iobuf@@PADHI@Z
+0x00736cc3	47	fflush(FILE*)	unsorted/fn_00736000.cpp	vc6 guest	_fflush
+0x00736cf2	46	fn_00736cf2(FILE*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736cf2@@YAHPAU_iobuf@@@Z
+0x00736d20	92	fn_00736d20(FILE*)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736d20@@YAHPAU_iobuf@@@Z
+0x00736d7c	9	fn_00736d7c()	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736d7c@@YAHXZ
+0x00736d85	164	fn_00736d85(int)	unsorted/fn_00736000.cpp	vc6 guest	?fn_00736d85@@YAHH@Z
+0x00736e30	88	memset(void*,int,size_t)	unsorted/fn_00736000.cpp	partial	
+0x007371d0	172	memcmp(const void*,const void*,size_t)	unsorted/fn_00737000.cpp	partial	
+0x00737280	165	memchr(const void*,int,size_t)	unsorted/fn_00737000.cpp	partial	
+0x00737325	49	fclose(FILE*)	unsorted/fn_00737000.cpp	vc6 guest	_fclose
 0x007373a2	17	exception::exception()	unsorted/exception.cpp	vc6	??0exception@@QAE@XZ
 0x007373b3	28	exception::`scalar deleting destructor'	unsorted/exception.cpp	vc6	??_Gexception@@UAEPAXI@Z
 0x007373cf	61	exception::exception(const char* const&)	unsorted/exception.cpp	vc6	??0exception@@QAE@ABQBD@Z
@@ -19916,6 +19917,7 @@ address	size	symbol	source	modes	decorated
 0x00737762	9	fn_00737762()	unsorted/fn_00737479.cpp	vc6 guest	?fn_00737762@@YAPAKXZ
 0x0073776b	6	localeconv()	unsorted/fn_00737479.cpp	vc6 guest	_localeconv
 0x00737771	52	sscanf(const char*,const char*,...)	unsorted/fn_00737479.cpp	vc6 guest	_sscanf
+0x007377b0	5	strchr_foundAligning()	unsorted/fn_00737479.cpp	partial	
 0x007377c0	188	strchr(const char*,int)	unsorted/fn_00737479.cpp	partial	
 0x007378d0	254	strncpy(char*,const char*,size_t)	unsorted/fn_00737479.cpp	partial	
 0x007379ce	87	atof(const char*)	unsorted/fn_00737479.cpp	vc6 guest	_atof
