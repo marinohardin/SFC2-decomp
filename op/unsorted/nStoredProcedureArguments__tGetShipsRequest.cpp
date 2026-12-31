@@ -27,6 +27,7 @@ nStoredProcedureArguments::tGetShipsRequest::tGetShipsRequest( tSmartPtr<nSwitch
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00558aa2
 // FUNCTION: STARFLEETOP 0x00558c03
 nStoredProcedureArguments::tGetShipsRequest::~tGetShipsRequest()
 {

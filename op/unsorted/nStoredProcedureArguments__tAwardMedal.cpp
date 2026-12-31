@@ -33,6 +33,7 @@ nStoredProcedureArguments::tAwardMedal::tAwardMedal( const nDatabase::tID& id, i
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00551b3e
 // FUNCTION: STARFLEETOP 0x00551b9b
 nStoredProcedureArguments::tAwardMedal::~tAwardMedal()
 {

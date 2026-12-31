@@ -41,6 +41,8 @@ nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionRe
 {
 	fObjectVersion = 0;
 }
+// FUNCTION: STARFLEETOP 0x0055084c ??_GtExistPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00550868 ??1tExistPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0055089d
