@@ -7,6 +7,16 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005c7d64
+void fn_005c7d64()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the defaults are the settings' fallbacks: 60000 ms per turn, base year 2160 and
 // the starting dates 0, 7, 25 and 100.
 // FUNCTION: STARFLEETOP 0x005c7d70
