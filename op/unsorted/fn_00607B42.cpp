@@ -23,6 +23,50 @@ void fn_0060795c()
 // FUNCTION: STARFLEETOP 0x0060796d
 tMatrix g_00c3a5d0;
 
+unsigned int __fastcall fn_006078f5( const unsigned char* p );
+
+// HYPOTHESIS: 29 three-byte entries at 0x007b6250 and the values read from them, at 0x00c3a614;
+// their names are not known.
+extern const unsigned char g_007b6250[29][3];
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00c3a614_VALUE { \
+	fn_006078f5( g_007b6250[0] ), \
+	fn_006078f5( g_007b6250[1] ), \
+	fn_006078f5( g_007b6250[2] ), \
+	fn_006078f5( g_007b6250[3] ), \
+	fn_006078f5( g_007b6250[4] ), \
+	fn_006078f5( g_007b6250[5] ), \
+	fn_006078f5( g_007b6250[6] ), \
+	fn_006078f5( g_007b6250[7] ), \
+	fn_006078f5( g_007b6250[8] ), \
+	fn_006078f5( g_007b6250[9] ), \
+	fn_006078f5( g_007b6250[10] ), \
+	fn_006078f5( g_007b6250[11] ), \
+	fn_006078f5( g_007b6250[12] ), \
+	fn_006078f5( g_007b6250[13] ), \
+	fn_006078f5( g_007b6250[14] ), \
+	fn_006078f5( g_007b6250[15] ), \
+	fn_006078f5( g_007b6250[16] ), \
+	fn_006078f5( g_007b6250[17] ), \
+	fn_006078f5( g_007b6250[18] ), \
+	fn_006078f5( g_007b6250[19] ), \
+	fn_006078f5( g_007b6250[20] ), \
+	fn_006078f5( g_007b6250[21] ), \
+	fn_006078f5( g_007b6250[22] ), \
+	fn_006078f5( g_007b6250[23] ), \
+	fn_006078f5( g_007b6250[24] ), \
+	fn_006078f5( g_007b6250[25] ), \
+	fn_006078f5( g_007b6250[26] ), \
+	fn_006078f5( g_007b6250[27] ), \
+	fn_006078f5( g_007b6250[28] ) }
+
+typedef unsigned int UINT;	// as <windows.h> has it; the manifest reads a one-word type only
+
+// FUNCTION: STARFLEETOP 0x00607984
+UINT g_00c3a614[29] = g_00c3a614_VALUE;
+
 // FUNCTION: STARFLEETOP 0x00607b81
 // FUNCTION: STARFLEETOP 0x00607b75
 // FUNCTION: STARFLEETOP 0x00607b42
