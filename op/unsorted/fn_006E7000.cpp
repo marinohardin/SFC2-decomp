@@ -19,6 +19,7 @@
 #include "unsorted/fn_006e5cf0_object.h"
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/tObject_006e3000_shared.h"
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 // Queues a receive operation on the socket.
 // FUNCTION: STARFLEETOP 0x006e7160
@@ -196,6 +197,7 @@ namespace WONAPI { class HTTPGetOp : public fn_006e5cf0_object
 	public:
 		HTTPGetOp( const std::string& host, std::string path );	// 0x006e58a0
 		virtual ~HTTPGetOp();	// 0x006e5a30
+		void fn_006e7d40();
 
 		// HYPOTHESIS: an inline setter: with a plain assignment 0x006e7910 differs in registers.
 		void fn_set_a4( const std::string& text )
@@ -279,6 +281,23 @@ void fn_006e7ac0_object::fn_006e7ac0()
 		fn_006e7910();
 	else
 		fn_006e7220();
+}
+
+// Ends the operation and lets the socket go.
+// MATCH-ONLY: the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006e7d40
+void WONAPI::HTTPGetOp::fn_006e7d40()
+{
+	reinterpret_cast< WONAPI::AsyncOpWithTracker* >( this )->fn_006e1580();
+	if( m_80 )
+	{
+		m_80->fn_vfunction1();
+		if( m_80 )
+		{
+			fn_006e5be0_release( reinterpret_cast< fn_006e0520_owner* >( m_80 ) );
+			m_80 = 0;
+		}
+	}
 }
 
 // HYPOTHESIS: a timer table like the one 0x006e28e0 destroys (the same two trees and flag); no

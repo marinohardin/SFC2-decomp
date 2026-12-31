@@ -607,6 +607,18 @@ void fn_006e4ef0_tree::fn_006e4ef0()
 	destroy();
 }
 
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
+
+// The compiler's deleting destructor; 0x005d90f6 is the implicit destructor it calls.
+// FUNCTION: STARFLEETOP 0x006e4fc0 ??_GAsyncOpWithTracker@WONAPI@@UAEPAXI@Z
+
+// MATCH-ONLY: exists only to make this unit emit the class's vftable and with it the deleting
+// destructor above; not a function of the original.
+void fn_emit_006e4fc0()
+{
+	new WONAPI::AsyncOpWithTracker;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 // FUNCTION: STARFLEETOP 0x006e4fe0
 int fn_006e4fe0(int a1)

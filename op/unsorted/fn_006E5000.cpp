@@ -54,6 +54,7 @@ template<> inline std::string& std::string::operator=( const char* _S )
 #include "unsorted/fn_005d6967_object.h"
 #include "unsorted/fn_006e5cf0_object.h"
 #include "unsorted/tObject_006e3240.h"
+#include "unsorted/WONAPI__GetMOTDOp.h"
 
 // HYPOTHESIS: a reference-counted owner with two further fields that pick the state it ends in;
 // the class is not known.
@@ -118,6 +119,17 @@ void fn_005d6967_object::fn_006e5350( fn_006e5350_object* download, int index )
 			fclose( file );
 		}
 	}
+}
+
+// Keeps a text's download; when the tracker has no download left, the operation ends.
+// MATCH-ONLY: the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006e5410
+bool WONAPI::GetMOTDOp::fn_006e5410( fn_006e5350_object* download, int index )
+{
+	reinterpret_cast< fn_005d6967_object* >( this )->fn_006e5350( download, index );
+	if( !field_3c.field_18.m00.m_size )
+		reinterpret_cast< fn_006e5310_object* >( this )->fn_006e5310();
+	return true;
 }
 
 // Reads a stored file, without its first character, into a counted block.

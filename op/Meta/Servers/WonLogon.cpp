@@ -17,18 +17,18 @@
 #include "unsorted/fn_006e87b0_object.h"
 #include "unsorted/tObject_006e3000_shared.h"
 
-// Names from the exe's RTTI, which derives this class from AsyncOpWithTracker; 0x005d5b53 allocates
-// 0xc4 bytes.
-// HYPOTHESIS: the constructor's parameter; only that it is the address of an object is known.
-namespace WONAPI { class GetMOTDOp : public WONAPI::AsyncOpWithTracker
-	{
-	public:
-		GetMOTDOp( const void* param_1 );	// 0x006e4ff0
+#include "unsorted/WONAPI__GetMOTDOp.h"
 
-	private:
-		char field_80[ 0xc4 - 0x80 ];
-	};
-}
+
+
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI; 0x005d5d88 allocates 0x128 bytes. The bases between it and
 // AsyncOpWithTracker (ServerRequestOp, ServerOp) are kept in the unnamed bytes.
