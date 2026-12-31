@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tCampaignInfo.h"
 
 #include "unsorted/fn_0046180d_Vector.h"
@@ -148,3 +150,7 @@ void fn_0046191b()
 
 // The adjustor thunk of the deleting destructor, in the stream base's vftable.
 // FUNCTION: STARFLEETOP 0x00461927 ??_EtCampaignInfo@@W7AEPAXI@Z
+
+// HYPOTHESIS: a global tMatrix at 0x0090d2f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00461934
+tMatrix g_0090d2f8;
