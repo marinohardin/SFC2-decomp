@@ -18,6 +18,38 @@ void fn_0070c770( bool value )
 	g_00c7fc9e = value;
 }
 
+// MATCH-ONLY: defined in unsorted/fn_0074D6D4.cpp; called, never emitted here.
+template<> std::ostream& std::ostream::flush();
+
+// MATCH-ONLY: the library's member, written out so that the claim has a line of its own; inline, so
+// that other units may emit their own copy.
+// FUNCTION: STARFLEETOP 0x0070c780
+template<>
+inline std::ostream& std::ostream::write( const char* _S, std::streamsize _N )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( !_Ok )
+		_St |= badbit;
+	else
+	{
+		_TRY_IO_BEGIN
+		if ( rdbuf()->sputn( _S, _N ) != _N )
+			_St |= badbit;
+		_CATCH_IO_END
+	}
+	setstate( _St );
+	return ( *this );
+}
+
+// MATCH-ONLY: taking the address makes this unit emit the member above.
+typedef std::ostream& ( std::ostream::*fn_0070c780_member )( const char*, std::streamsize );
+
+fn_0070c780_member fn_emit_0070c780()
+{
+	return &std::ostream::write;
+}
+
 // MATCH-ONLY: the library's seek of the output stream, written out so that the claim has a line of
 // its own; inline, so that other units may emit their own copy.
 // FUNCTION: STARFLEETOP 0x0070c8e0

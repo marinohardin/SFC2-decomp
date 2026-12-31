@@ -37,7 +37,12 @@ class tBuffer : public tObject
 public:
 	typedef int32u iBufferSize;
 
+#ifndef DATASTORE_EXPANDED_DEFAULT_CTOR
 	inline tBuffer( iBufferSize initSize = 0 );
+#else	// MATCH-ONLY: for a unit that expands the constructor for its locals and calls it (0x0053b216) elsewhere
+	inline tBuffer();
+	tBuffer( iBufferSize initSize );
+#endif
 #ifdef DATASTORE_EXPANDED_BUFFER_CTOR	// MATCH-ONLY: the constructor under a second signature, for a unit that both expands and calls it
 	enum eExpanded { kExpanded };
 	inline tBuffer( eExpanded );

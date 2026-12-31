@@ -8,6 +8,8 @@
 #define DATASTORE_OUT_OF_LINE_READ	// MATCH-ONLY: operator>> calls the out-of-line tInput::Read (0x0042a377)
 #define VECTOR_BYTE_FOLDED_CONSTRUCTOR	// MATCH-ONLY: operator>> builds its buffer's vector through 0x006dbb20
 #define VECTOR_BYTE_FOLDED_DESTRUCTOR	// MATCH-ONLY: and destroys it through 0x00571a7a
+#define DATASTORE_EXPANDED_DEFAULT_CTOR	// MATCH-ONLY: operator>> expands the buffer's constructor, SaveBlock calls it (0x0053b216)
+#define OSTREAM_SEEK	// MATCH-ONLY: SaveBlock expands the library's seekp and tellp
 #define ISTREAM_SEEK	// MATCH-ONLY: operator>> expands the library's tellg and seekg
 #include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read and flush are called, never emitted here
 #include <vector>
@@ -111,9 +113,9 @@ extern bool g_00c7fc9e;
 
 // The SDK's inline functions of the buffer and its reader, expanded into operator>> below as in the
 // original.
-inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+inline nDataStore::tBuffer::tBuffer()
 {
-	fBuffer.reserve( initSize );
+	fBuffer.reserve( 0 );
 }
 
 inline nDataStore::tBuffer::~tBuffer()
@@ -382,6 +384,129 @@ void tStreamDatabaseStorage::Flush()
 {
 	SaveObjectsToFile();
 	CompactDatabaseFile();
+}
+
+}
+
+// The SDK's inline functions of the writer, expanded into SaveBlock below as in the original.
+inline nDataStore::tOutput::tOutput( int32u initSize ) :
+	fOutputFlags( fDefaultOutputFlags ),
+	fCleanUpBuffer( true ),
+	fBuffer( new tBuffer( initSize ) )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", ".\\DataStore\\DataStoreOutput.cpp", 33 );
+		failed.ReportException();
+	}
+}
+
+inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
+{
+	tBuffer* buffer = fBuffer;
+	if( fBuffer != NULL )
+	{
+		if( cleanUpBuffer )
+		{
+			delete buffer;
+			fBuffer = NULL;
+			return NULL;
+		}
+		fBuffer = NULL;
+	}
+	return buffer;
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline void nDataStore::tOutput::AddFlags( iOutputFlags newFlags, bool replaceNewFlags )
+{
+	fOutputFlags = replaceNewFlags ? newFlags : ( fOutputFlags | newFlags );
+}
+
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
+{
+	return fBuffer;
+}
+
+namespace nDataStore
+{
+inline std::ostream& operator<<( std::ostream& outputStream, const tOutput& output )
+{
+	return outputStream << *output.GetBuffer();
+}
+}
+
+namespace nDatabase
+{
+
+// HYPOTHESIS: an inline test, whose name and class are not known: with the comparison written in
+// SaveBlock itself VC6 expands the constructor of streampos (0x00403e38), which the original calls.
+inline bool fn_0070c100_is_set( const std::streampos& pos )
+{
+	return std::streampos( 0 ) != pos;
+}
+
+inline bool fn_0070c100_is_placed( const tStreamDatabaseStorage::tBlock& block )
+{
+	return fn_0070c100_is_set( block.field_08 );
+}
+
+// Writes a block: its size, then the buffer that holds the object. A block that has outgrown its place
+// in the file is marked free there and moves to a free block that is large enough, or to the file's end.
+// HYPOTHESIS: 97.60%: VC6 expands pubseekoff (0x0070ca80) in the last seek to the end, where the original
+// calls it as in the two places before; the registers after it differ for that reason only.
+// FUNCTION: STARFLEETOP 0x0070c100
+void tStreamDatabaseStorage::SaveBlock( std::ofstream& file, tBlock& block )
+{
+	nDataStore::tOutput output;
+	output.AddFlags( nDataStore::tOutput::kOutputVersion | nDataStore::tOutput::kOutputCRC, true );
+	output << block;
+
+	int32u size = output.GetBuffer()->Size();
+	int32u blockSize = block.fn_0070c400_get04();
+
+	if( size > blockSize )
+	{
+		if( fn_0070c100_is_placed( block ) )
+		{
+			int32u freeSize = blockSize | 0x80000000;
+			file.seekp( block.fn_0070c400_get08() );
+			file.write( (const char*)&freeSize, sizeof( freeSize ) );
+			field_30.push_back( block );
+		}
+
+		if( FindBlockInFreeList( block, size ) )
+		{
+			file.seekp( block.fn_0070c400_get08() );
+			blockSize = block.fn_0070c400_get04();
+		}
+		else
+		{
+			file.seekp( 0, std::ios::end );
+			block.fn_0070c400_set08( file.tellp() );
+			block.fn_0070b560_set04( size );
+			blockSize = block.fn_0070c400_get04();
+		}
+	}
+	else
+	{
+		if( fn_0070c100_is_placed( block ) )
+			file.seekp( block.fn_0070c400_get08() );
+		else
+		{
+			file.seekp( 0, std::ios::end );
+			blockSize = size;
+		}
+	}
+
+	file.write( (const char*)&blockSize, sizeof( blockSize ) );
+	file << output;
+	block.fn_0070b560_set00( false );
 }
 
 // FUNCTION: STARFLEETOP 0x0070c400
