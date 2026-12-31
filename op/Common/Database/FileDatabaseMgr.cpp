@@ -52,17 +52,20 @@ void tFileDatabaseMgr::tDatabaseInfo::StreamIn(nDataStore::tInput& input)
 // source line of their own: the dynamic initializer, the atexit registration and the atexit
 // destructor. The destructors (0x00708420, 0x00708580, 0x007086e0) are reached only through
 // atexit and are not yet in the function list, so only the first two are claimed.
+// FUNCTION: STARFLEETOP 0x00708420
 // FUNCTION: STARFLEETOP 0x00708410
 // FUNCTION: STARFLEETOP 0x00708330
 const std::string tFileDatabaseMgr::kDatabaseInfoFileName = "db.info";
 
 // The original's inlined basic_string::_Grow has no _FROZEN reference-count test and no
 // decrement before _Tidy, unlike the toolchain's <xstring>; 0x00708330 differs the same way.
+// FUNCTION: STARFLEETOP 0x00708580
 // FUNCTION: STARFLEETOP 0x00708570
 // FUNCTION: STARFLEETOP 0x00708490
 const std::string tFileDatabaseMgr::kDatabaseVersionFileName = "version.info";
 
 // Same inlined basic_string::_Grow difference as 0x00708330 and 0x00708490.
+// FUNCTION: STARFLEETOP 0x007086e0
 // FUNCTION: STARFLEETOP 0x007086d0
 // FUNCTION: STARFLEETOP 0x007085f0
 const std::string tFileDatabaseMgr::kDatabaseSaveDirectory = "\\saves";

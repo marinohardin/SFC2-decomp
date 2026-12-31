@@ -274,10 +274,12 @@ namespace std { class _CRTIMP _Winit
 	};
 }
 
+// FUNCTION: STARFLEETOP 0x006cf7e0
 // FUNCTION: STARFLEETOP 0x006cf7d0
 // FUNCTION: STARFLEETOP 0x006cf7c0
 static std::ios_base::Init _Ios_init;
 
+// FUNCTION: STARFLEETOP 0x006cf820
 // FUNCTION: STARFLEETOP 0x006cf810
 // FUNCTION: STARFLEETOP 0x006cf800
 static std::_Winit _Wios_init;

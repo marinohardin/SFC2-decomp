@@ -359,6 +359,7 @@ tCampaignState::tCampaignState()
 // HYPOTHESIS: a global tState_Campaign at 0x0090bfd8; its name is not known. The compiler
 // generates its dynamic initializer (0x0045ddc0, a tail call to the constructor) from this
 // definition, and its atexit registration of the destructor (0x0045ddca) too.
+// FUNCTION: STARFLEETOP 0x0045ddd6
 // FUNCTION: STARFLEETOP 0x0045ddca
 // FUNCTION: STARFLEETOP 0x0045ddc0
 tState_Campaign g_0090bfd8;

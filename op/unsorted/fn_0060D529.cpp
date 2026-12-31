@@ -55,6 +55,7 @@ std::vector<tObject*> g_00c3abc0;
 	"Kli_1ExpeditionToOrgania.scr" }
 
 // HYPOTHESIS: 18 script file names, of which the definition gives the first eight.
+// FUNCTION: STARFLEETOP 0x0060d6b8
 // FUNCTION: STARFLEETOP 0x0060d6ac
 // FUNCTION: STARFLEETOP 0x0060d613
 tString g_00c3a8f0[18] = SCRIPT_NAMES_00C3A8F0;

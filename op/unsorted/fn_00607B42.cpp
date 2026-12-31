@@ -6,6 +6,7 @@
 
 class fn_0060a54d_class;
 
+// FUNCTION: STARFLEETOP 0x00607b81
 // FUNCTION: STARFLEETOP 0x00607b75
 // FUNCTION: STARFLEETOP 0x00607b42
 std::string g_00c3a5c0 = "MessengerRelayNameC";

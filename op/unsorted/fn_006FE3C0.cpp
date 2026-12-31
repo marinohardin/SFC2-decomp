@@ -5,6 +5,7 @@
 
 #include "Common/Log/LogStream.h"
 
+// FUNCTION: STARFLEETOP 0x006fe3e0
 // FUNCTION: STARFLEETOP 0x006fe3d0
 // FUNCTION: STARFLEETOP 0x006fe3c0
 nLog::tLogStream nLog::warning = nLog::tLog::kWarningEvent;
@@ -16,14 +17,17 @@ nLog::tLogStream nLog::warning = nLog::tLog::kWarningEvent;
 
 
 
+// FUNCTION: STARFLEETOP 0x006fe430
 // FUNCTION: STARFLEETOP 0x006fe420
 // FUNCTION: STARFLEETOP 0x006fe410
 nLog::tLogStream nLog::error = nLog::tLog::kErrorEvent;
 
+// FUNCTION: STARFLEETOP 0x006fe480
 // FUNCTION: STARFLEETOP 0x006fe470
 // FUNCTION: STARFLEETOP 0x006fe460
 nLog::tLogStream nLog::info = nLog::tLog::kInformationEvent;
 
+// FUNCTION: STARFLEETOP 0x006fe4d0
 // FUNCTION: STARFLEETOP 0x006fe4c0
 // FUNCTION: STARFLEETOP 0x006fe4b0
 nLog::tLogStream nLog::debug = nLog::tLog::kDebugEvent;

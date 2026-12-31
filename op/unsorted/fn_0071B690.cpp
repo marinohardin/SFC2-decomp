@@ -22,6 +22,7 @@ void fn_0071b6a0()
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fda4; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071b6f0
 // FUNCTION: STARFLEETOP 0x0071b6e0
 // FUNCTION: STARFLEETOP 0x0071b6d0
 fn_0074d8ad_Object g_00c7fda4;

@@ -75,6 +75,7 @@ void tState_Namespace_LoadSave::tState_Load::vfunction6(int param_1)
 }
 
 // HYPOTHESIS: the one object of the state; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046b5f6
 // FUNCTION: STARFLEETOP 0x0046b5ea
 // FUNCTION: STARFLEETOP 0x0046b5e0
 tState_Namespace_LoadSave::tState_Load g_0090e080;

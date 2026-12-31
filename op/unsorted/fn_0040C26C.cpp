@@ -9,6 +9,7 @@
 
 // HYPOTHESIS: the object at 0x00898c28, twelve bytes before the flag at 0x00898c34, which is
 // tMyApp's size.
+// FUNCTION: STARFLEETOP 0x0040c282
 // FUNCTION: STARFLEETOP 0x0040c276
 // FUNCTION: STARFLEETOP 0x0040c26c
 fn_0040c28c_object g_00898c28;

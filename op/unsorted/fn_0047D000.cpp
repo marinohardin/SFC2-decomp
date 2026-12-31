@@ -670,6 +670,7 @@ void fn_0047dd24_owner::fn_0047dd24()
 
 #include "unsorted/tState_SingleCampaignScreen.h"
 
+// FUNCTION: STARFLEETOP 0x0047dd58
 // FUNCTION: STARFLEETOP 0x0047dd4c
 // FUNCTION: STARFLEETOP 0x0047dd42
 tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;

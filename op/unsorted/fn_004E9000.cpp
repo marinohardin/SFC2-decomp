@@ -27,6 +27,7 @@ void tPlasmaLauncher::fn_004e917f(float param_1)
 	gNetControl.mQueueMsg(&msg, 0xb, vfunction37(), delay);
 }
 
+// FUNCTION: STARFLEETOP 0x004e9263
 // FUNCTION: STARFLEETOP 0x004e9257
 // FUNCTION: STARFLEETOP 0x004e924d
 tPlasmaR_Creator g_0092f0f0;

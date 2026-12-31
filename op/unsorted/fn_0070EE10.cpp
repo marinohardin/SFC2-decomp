@@ -10,6 +10,7 @@
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fca5; its name is not known.
+// FUNCTION: STARFLEETOP 0x0070ee30
 // FUNCTION: STARFLEETOP 0x0070ee20
 // FUNCTION: STARFLEETOP 0x0070ee10
 fn_0074d41f_Object g_00c7fca5;
@@ -20,6 +21,7 @@ fn_0074d41f_Object g_00c7fca5;
 
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fca4; its name is not known.
+// FUNCTION: STARFLEETOP 0x0070ee70
 // FUNCTION: STARFLEETOP 0x0070ee60
 // FUNCTION: STARFLEETOP 0x0070ee50
 fn_0074d8ad_Object g_00c7fca4;
@@ -66,11 +68,13 @@ void fn_0070ef10()
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fca9; its name is not known.
+// FUNCTION: STARFLEETOP 0x0070ef50
 // FUNCTION: STARFLEETOP 0x0070ef40
 // FUNCTION: STARFLEETOP 0x0070ef30
 fn_0074d41f_Object g_00c7fca9;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fca8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0070ef90
 // FUNCTION: STARFLEETOP 0x0070ef80
 // FUNCTION: STARFLEETOP 0x0070ef70
 fn_0074d8ad_Object g_00c7fca8;

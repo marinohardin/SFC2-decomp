@@ -2,6 +2,7 @@
 #include "Common/MemberCallback.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tUpdateFleetIcons.h"
 
+// FUNCTION: STARFLEETOP 0x005e17c1
 // FUNCTION: STARFLEETOP 0x005e17b5
 // FUNCTION: STARFLEETOP 0x005e1782
 std::string g_00c38d50 = "MetaViewPortHandlerNameC";

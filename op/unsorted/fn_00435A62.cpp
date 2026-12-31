@@ -23,10 +23,12 @@ void fn_00435a62()
 }
 
 // HYPOTHESIS: the global's name is unknown; its class is the one whose constructor it calls.
+// FUNCTION: STARFLEETOP 0x00435aad
 // FUNCTION: STARFLEETOP 0x00435aa1
 // FUNCTION: STARFLEETOP 0x00435a97
 tBasicSoundFileManager g_008ff178;
 
+// FUNCTION: STARFLEETOP 0x00435aec
 // FUNCTION: STARFLEETOP 0x00435ae0
 // FUNCTION: STARFLEETOP 0x00435ad6
 twView3DMgrDLL g_008ff168;

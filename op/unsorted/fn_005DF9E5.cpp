@@ -6,6 +6,7 @@
 #include <string>
 
 // HYPOTHESIS: a global std::string at 0x00c38ba0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dfa24
 // FUNCTION: STARFLEETOP 0x005dfa18
 // FUNCTION: STARFLEETOP 0x005df9e5
 std::string g_00c38ba0 = "MetaViewPortHandlerNameC";

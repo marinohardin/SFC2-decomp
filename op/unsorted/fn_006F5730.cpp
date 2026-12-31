@@ -23,11 +23,13 @@ void tAllocatedClass::mSetAllocatorID( iAllocatorID allocID )
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f851; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f57a0
 // FUNCTION: STARFLEETOP 0x006f5790
 // FUNCTION: STARFLEETOP 0x006f5780
 fn_0074d41f_Object g_00c7f851;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f850; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f57e0
 // FUNCTION: STARFLEETOP 0x006f57d0
 // FUNCTION: STARFLEETOP 0x006f57c0
 fn_0074d8ad_Object g_00c7f850;

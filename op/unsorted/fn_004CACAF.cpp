@@ -8,6 +8,7 @@
 
 // HYPOTHESIS: the global connector; its name is not known. Other units declare the address as a
 // fn_004bf6b9_owner, which describes the same layout.
+// FUNCTION: STARFLEETOP 0x004cada0
 // FUNCTION: STARFLEETOP 0x004cad94
 // FUNCTION: STARFLEETOP 0x004cad8a
 tSFCAppConnector g_009254f8;

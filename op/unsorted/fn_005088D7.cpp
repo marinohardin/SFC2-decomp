@@ -6,6 +6,7 @@
 #include "unsorted/tNebula_GlobalExt.h"
 
 // HYPOTHESIS: the nebula backdrop at 0x00967af8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005088ed
 // FUNCTION: STARFLEETOP 0x005088e1
 // FUNCTION: STARFLEETOP 0x005088d7
 tNebula_GlobalExt g_00967af8;

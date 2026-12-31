@@ -142,11 +142,13 @@ inline fn_00727500_addresses::~fn_00727500_addresses()
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fddd; its name is not known.
+// FUNCTION: STARFLEETOP 0x00727390
 // FUNCTION: STARFLEETOP 0x00727380
 // FUNCTION: STARFLEETOP 0x00727370
 fn_0074d41f_Object g_00c7fddd;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fddc; its name is not known.
+// FUNCTION: STARFLEETOP 0x007273d0
 // FUNCTION: STARFLEETOP 0x007273c0
 // FUNCTION: STARFLEETOP 0x007273b0
 fn_0074d8ad_Object g_00c7fddc;

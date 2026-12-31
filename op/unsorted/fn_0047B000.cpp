@@ -86,6 +86,7 @@ void tState_RunCampaign::fn_0047b260()
 }
 
 // HYPOTHESIS: the campaign state at 0x00910da0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047b2d2
 // FUNCTION: STARFLEETOP 0x0047b2c6
 // FUNCTION: STARFLEETOP 0x0047b2bc
 tState_ContCampaign g_00910da0;

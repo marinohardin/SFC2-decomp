@@ -37,6 +37,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 {}
 
 // HYPOTHESIS: a global std::string at 0x00c38828; its name is not known.
+// FUNCTION: STARFLEETOP 0x005b0826
 // FUNCTION: STARFLEETOP 0x005b081a
 // FUNCTION: STARFLEETOP 0x005b07e7
 std::string g_00c38828 = "MissionRelayNameC";

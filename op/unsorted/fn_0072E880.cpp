@@ -38,26 +38,31 @@ void fn_0072e8e0()
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdec; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072e930
 // FUNCTION: STARFLEETOP 0x0072e920
 // FUNCTION: STARFLEETOP 0x0072e910
 fn_0074d8ad_Object g_00c7fdec;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdf1; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072e970
 // FUNCTION: STARFLEETOP 0x0072e960
 // FUNCTION: STARFLEETOP 0x0072e950
 fn_0074d41f_Object g_00c7fdf1;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdf0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072e9b0
 // FUNCTION: STARFLEETOP 0x0072e9a0
 // FUNCTION: STARFLEETOP 0x0072e990
 fn_0074d8ad_Object g_00c7fdf0;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdf5; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072ea20
 // FUNCTION: STARFLEETOP 0x0072ea10
 // FUNCTION: STARFLEETOP 0x0072ea00
 fn_0074d41f_Object g_00c7fdf5;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdf4; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072ea60
 // FUNCTION: STARFLEETOP 0x0072ea50
 // FUNCTION: STARFLEETOP 0x0072ea40
 fn_0074d8ad_Object g_00c7fdf4;

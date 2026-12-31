@@ -320,6 +320,7 @@ namespace tState_Namespace_SingleCampaignSelector
 {
 
 // HYPOTHESIS: the state object at 0x00914190; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047f716
 // FUNCTION: STARFLEETOP 0x0047f70a
 // FUNCTION: STARFLEETOP 0x0047f700
 tState_SingleCampaignSelector g_00914190;

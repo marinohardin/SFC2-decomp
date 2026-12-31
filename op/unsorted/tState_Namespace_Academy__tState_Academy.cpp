@@ -172,6 +172,7 @@ void tState_Academy::vfunction15( c_0046aa10_message *param_1 )
 }
 
 // HYPOTHESIS: a global at 0x0090bf80; its name is not known.
+// FUNCTION: STARFLEETOP 0x0045d8ae
 // FUNCTION: STARFLEETOP 0x0045d8a2
 // FUNCTION: STARFLEETOP 0x0045d898
 tState_Academy g_0090bf80;

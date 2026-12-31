@@ -306,6 +306,7 @@ void tState_Namespace_Startup::tState_Startup::vfunction17(int *param_1)
 }
 
 // HYPOTHESIS: a global at 0x00915590; its name is not known.
+// FUNCTION: STARFLEETOP 0x004847f4
 // FUNCTION: STARFLEETOP 0x004847e8
 // FUNCTION: STARFLEETOP 0x004847de
 tState_Namespace_Startup::tState_Startup g_00915590;

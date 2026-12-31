@@ -162,6 +162,7 @@ float tDroneRack::vfunction135(unsigned char param_1)
 	return lowest;
 }
 
+// FUNCTION: STARFLEETOP 0x004db869
 // FUNCTION: STARFLEETOP 0x004db85d
 // FUNCTION: STARFLEETOP 0x004db853
 tDroneRackA_Creator g_DroneRackA_Creator;

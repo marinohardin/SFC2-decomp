@@ -86,6 +86,7 @@ int tPhaserB::vfunction136(char param_1)
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004e522e
 // FUNCTION: STARFLEETOP 0x004e5222
 // FUNCTION: STARFLEETOP 0x004e5218
 tPhaserB_Creator g_0092efb0;

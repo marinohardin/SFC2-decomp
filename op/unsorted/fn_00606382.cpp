@@ -1,5 +1,6 @@
 #include <string>
 // HYPOTHESIS: a global std::string at 0x00c3a398; its name is not known.
+// FUNCTION: STARFLEETOP 0x006063c1
 // FUNCTION: STARFLEETOP 0x006063b5
 // FUNCTION: STARFLEETOP 0x00606382
 std::string g_00c3a398 = "StarfleetCommand2";

@@ -628,6 +628,7 @@ void tState_CustomizeMultiplayer::fn_00462da4( int param_1 )
 }
 
 // HYPOTHESIS: the one object of the state; its name is ours.
+// FUNCTION: STARFLEETOP 0x00462df1
 // FUNCTION: STARFLEETOP 0x00462de5
 // FUNCTION: STARFLEETOP 0x00462ddb
 tState_CustomizeMultiplayer g_tState_CustomizeMultiplayer;

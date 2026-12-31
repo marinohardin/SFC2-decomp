@@ -11,6 +11,7 @@ extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 // line numbers.
 
 // HYPOTHESIS: the global manager at 0x00925378; its name is not known.
+// FUNCTION: STARFLEETOP 0x004c5273
 // FUNCTION: STARFLEETOP 0x004c5267
 // FUNCTION: STARFLEETOP 0x004c525d
 tHelpWinMgr_SFC g_00925378;

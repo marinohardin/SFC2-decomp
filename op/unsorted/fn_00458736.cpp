@@ -29,6 +29,7 @@ extern int g_00842c40[6][2];
 
 
 
+// FUNCTION: STARFLEETOP 0x0045874c
 // FUNCTION: STARFLEETOP 0x00458740
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;
@@ -61,9 +62,11 @@ fn_004587a5_Object::fn_004587a5_Object()
 // MATCH-ONLY: the manifest reads a global's definition only without parentheses, so the bit size
 // that selects the constructor is a typed constant instead of a cast argument.
 const int8u kBitSize_0090bea0 = 31;
+// FUNCTION: STARFLEETOP 0x004587e9
 // FUNCTION: STARFLEETOP 0x004587dd
 // FUNCTION: STARFLEETOP 0x004587cc
 tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
+// FUNCTION: STARFLEETOP 0x00458818
 // FUNCTION: STARFLEETOP 0x0045880c
 // FUNCTION: STARFLEETOP 0x004587fd
 tCRandomSequence g_0090be68;

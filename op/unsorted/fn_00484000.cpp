@@ -17,6 +17,7 @@ void fn_00484090()
 }
 
 // HYPOTHESIS: a global std::string at 0x009155f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004840ef
 // FUNCTION: STARFLEETOP 0x004840e3
 // FUNCTION: STARFLEETOP 0x004840b0
 std::string g_009155f8 = "StarfleetCommand2";

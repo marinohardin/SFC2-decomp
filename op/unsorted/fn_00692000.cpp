@@ -372,6 +372,7 @@ tFontDraw::eFontDrawFmt fn_00692e50( int font )
 #include "Tiger/tsay.h"
 
 // The say that other units' warnings go through, built with the default target.
+// FUNCTION: STARFLEETOP 0x00692ef0
 // FUNCTION: STARFLEETOP 0x00692ee0
 // FUNCTION: STARFLEETOP 0x00692ed0
 tSay g_00c693a0;

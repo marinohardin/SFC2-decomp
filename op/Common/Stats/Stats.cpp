@@ -35,11 +35,13 @@ template<>
 std::string g_00c7fd58 = "_~*StatDirectoryInfo*~_";
 
 template<>
+// FUNCTION: STARFLEETOP 0x00712a20
 // FUNCTION: STARFLEETOP 0x00712a10
 // FUNCTION: STARFLEETOP 0x00712930
 std::string g_00c7fd40 = ".info";
 
 template<>
+// FUNCTION: STARFLEETOP 0x00712b80
 // FUNCTION: STARFLEETOP 0x00712b70
 // FUNCTION: STARFLEETOP 0x00712a90
 std::string g_00c7fd30 = ".32";

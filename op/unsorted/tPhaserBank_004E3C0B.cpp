@@ -118,6 +118,7 @@ bool tPhaserBank::dc_IsPhaserG()	// the types logged as "PhaserG"
     return false;
 }
 
+// FUNCTION: STARFLEETOP 0x004e3dd0
 // FUNCTION: STARFLEETOP 0x004e3dc4
 // FUNCTION: STARFLEETOP 0x004e3dba
 tHeavyPhaser_Creator g_HeavyPhaser_Creator;

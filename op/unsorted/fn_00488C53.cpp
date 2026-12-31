@@ -43,6 +43,7 @@ void tState_TutorialSelector::fn_00488c53()
 }
 
 // HYPOTHESIS: the tutorial list's state is a global object; its name is not known.
+// FUNCTION: STARFLEETOP 0x00488e7c
 // FUNCTION: STARFLEETOP 0x00488e70
 // FUNCTION: STARFLEETOP 0x00488e66
 tState_Namespace_TutorialSelector::tState_TutorialSelector g_00915830;

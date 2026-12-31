@@ -9,6 +9,7 @@
 #include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
 
 // HYPOTHESIS: a global std::string at 0x00c387f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0059c803
 // FUNCTION: STARFLEETOP 0x0059c7f7
 // FUNCTION: STARFLEETOP 0x0059c7c4
 std::string g_00c387f8 = "MissionRelayNameC";

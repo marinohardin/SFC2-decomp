@@ -37,6 +37,7 @@ void fn_0043588d()
 }
 
 // HYPOTHESIS: the global tChannelGroupManagerPart at 0x00903b40; its name is not known.
+// FUNCTION: STARFLEETOP 0x004358d8
 // FUNCTION: STARFLEETOP 0x004358cc
 // FUNCTION: STARFLEETOP 0x004358c2
 tChannelGroupManagerPart g_00903b40;

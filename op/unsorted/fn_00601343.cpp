@@ -74,6 +74,7 @@ void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601557( const std::st
 }
 
 // HYPOTHESIS: a second global std::string built from the same literal; its dynamic initializer is this function.
+// FUNCTION: STARFLEETOP 0x0060165c
 // FUNCTION: STARFLEETOP 0x00601650
 // FUNCTION: STARFLEETOP 0x0060161d
 std::string g_00c39ff0 = "MessengerRelayNameC";

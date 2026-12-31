@@ -6,6 +6,7 @@
 #include <string>
 
 // HYPOTHESIS: a global std::string at 0x00c387d8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00598b7e
 // FUNCTION: STARFLEETOP 0x00598b72
 // FUNCTION: STARFLEETOP 0x00598b3f
 std::string g_00c387d8 = "CharacterLogOnRelayNameC";

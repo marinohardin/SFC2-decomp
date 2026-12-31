@@ -483,6 +483,7 @@ bool tState_FilmRoom::fn_004641e4( bool check )
 }
 
 // HYPOTHESIS: the one object of the state. Its name is ours.
+// FUNCTION: STARFLEETOP 0x004644f6
 // FUNCTION: STARFLEETOP 0x004644ea
 // FUNCTION: STARFLEETOP 0x004644e0
 tState_FilmRoom g_tState_FilmRoom;

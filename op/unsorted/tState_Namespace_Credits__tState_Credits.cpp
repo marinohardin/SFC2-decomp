@@ -153,6 +153,7 @@ void tState_Credits::vfunction15(c_0046aa10_message *param_1)
 
 }
 
+// FUNCTION: STARFLEETOP 0x00461b91
 // FUNCTION: STARFLEETOP 0x00461b85
 // FUNCTION: STARFLEETOP 0x00461b7b
 tState_Namespace_Credits::tState_Credits g_0090d2b0;

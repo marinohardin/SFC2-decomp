@@ -447,6 +447,7 @@ void fn_004026ec_Owner::fn_004027c8(fn_004026ec_Entry* e, fn_004026ec_Dest* d, i
 
 #include "unsorted/tFighterSpecMgr.h"
 
+// FUNCTION: STARFLEETOP 0x0040297d
 // FUNCTION: STARFLEETOP 0x00402971
 // FUNCTION: STARFLEETOP 0x00402967
 tFighterSpecMgr g_fn_00402967_Obj;

@@ -5,6 +5,7 @@
 #include "unsorted/tObject_0090b730.h"
 
 // HYPOTHESIS: a global at 0x008fe8d8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004309a3
 // FUNCTION: STARFLEETOP 0x00430997
 // FUNCTION: STARFLEETOP 0x00430981
 tOptex g_008fe8d8;
@@ -26,6 +27,7 @@ void* __fastcall fn_004309ad( void* object )
 }
 
 // HYPOTHESIS: a global at 0x008f5b98; its name is not known.
+// FUNCTION: STARFLEETOP 0x004309f8
 // FUNCTION: STARFLEETOP 0x004309ec
 // FUNCTION: STARFLEETOP 0x004309e2
 tNetControl g_008f5b98;
@@ -72,6 +74,7 @@ public:
 	bool	field_88;
 	bool	field_89;
 };
+// FUNCTION: STARFLEETOP 0x00430a22
 // FUNCTION: STARFLEETOP 0x00430a16
 // FUNCTION: STARFLEETOP 0x00430a0c
 fn_00430ae7_Object g_008f5b08;

@@ -215,6 +215,7 @@ void fn_00510a85_object::fn_004adc89()
 }
 
 // HYPOTHESIS: the one camera manager; its name is not known.
+// FUNCTION: STARFLEETOP 0x004add37
 // FUNCTION: STARFLEETOP 0x004add2b
 // FUNCTION: STARFLEETOP 0x004add21
 tCameraMgrEx g_00918890;

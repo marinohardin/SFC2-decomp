@@ -19,6 +19,7 @@ public:
 	static std::auto_ptr<fn_0070f310_elem> g_00c7fcb8;
 };
 
+// FUNCTION: STARFLEETOP 0x0070f330
 // FUNCTION: STARFLEETOP 0x0070f320
 // FUNCTION: STARFLEETOP 0x0070f310
 std::auto_ptr<fn_0070f310_elem> fn_0070f310_owner::g_00c7fcb8;

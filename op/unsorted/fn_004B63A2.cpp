@@ -4,6 +4,7 @@
 
 // HYPOTHESIS: the definition of the static object at 0x00919f00; the compiler emits its initializer
 // and its atexit registration.
+// FUNCTION: STARFLEETOP 0x004b63b8
 // FUNCTION: STARFLEETOP 0x004b63ac
 // FUNCTION: STARFLEETOP 0x004b63a2
 fn_00919f00_object g_00919f00;

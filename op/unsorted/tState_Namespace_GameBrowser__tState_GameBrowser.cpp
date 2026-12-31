@@ -777,6 +777,7 @@ void tState_GameBrowser::fn_004661f0()
 
 }	// namespace tState_Namespace_GameBrowser
 
+// FUNCTION: STARFLEETOP 0x0046623d
 // FUNCTION: STARFLEETOP 0x00466231
 // FUNCTION: STARFLEETOP 0x00466227
 tState_Namespace_GameBrowser::tState_GameBrowser g_0090d600;

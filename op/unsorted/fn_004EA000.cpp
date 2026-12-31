@@ -71,6 +71,7 @@ void tPlasmaDRackTube::vfunction105(int param_1)
 	*(int *)&pad471[0x478 - 0x471] = total;
 }
 
+// FUNCTION: STARFLEETOP 0x004ea4e3
 // FUNCTION: STARFLEETOP 0x004ea4d7
 // FUNCTION: STARFLEETOP 0x004ea4cd
 tPlasmaDRackTube12 g_0092f168;

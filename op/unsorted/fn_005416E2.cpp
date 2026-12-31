@@ -73,6 +73,7 @@ void fn_005417c9()
 }
 
 // HYPOTHESIS: the allocator of tServCharacter at 0x00c384c8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005417f5
 // FUNCTION: STARFLEETOP 0x005417e9
 // FUNCTION: STARFLEETOP 0x005417df
 tClassAllocator<tServCharacter> g_00c384c8;

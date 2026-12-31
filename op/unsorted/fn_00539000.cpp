@@ -7,6 +7,7 @@
 #include "unsorted/tMetaMapHex.h"
 
 // HYPOTHESIS: the allocator of tMetaMapHex at 0x00c38498; its name is not known.
+// FUNCTION: STARFLEETOP 0x005390bc
 // FUNCTION: STARFLEETOP 0x005390b0
 // FUNCTION: STARFLEETOP 0x005390a6
 tClassAllocator< tMetaMapHex > g_00c38498;

@@ -2,6 +2,7 @@
 #include "Common/MemberCallback.h"
 #include "unsorted/nAsyncClientMissionProcedures__tClearMissionLists.h"
 
+// FUNCTION: STARFLEETOP 0x005eb857
 // FUNCTION: STARFLEETOP 0x005eb84b
 // FUNCTION: STARFLEETOP 0x005eb818
 std::string g_00c39250 = "MissionRelayNameC";

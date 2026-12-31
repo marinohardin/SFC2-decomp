@@ -352,6 +352,7 @@ inline fn_00510a85_object::~fn_00510a85_object()
 }
 
 // HYPOTHESIS: the voice message queue at 0x0096d5e0.
+// FUNCTION: STARFLEETOP 0x00510f70
 // FUNCTION: STARFLEETOP 0x00510f64
 // FUNCTION: STARFLEETOP 0x00510f5a
 fn_00510a85_object g_0096d5e0;

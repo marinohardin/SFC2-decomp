@@ -130,6 +130,7 @@ int tHeavyPhotonTube::fn_004e0819(int step, int range)
 	return damage;
 }
 
+// FUNCTION: STARFLEETOP 0x004e08e4
 // FUNCTION: STARFLEETOP 0x004e08d8
 // FUNCTION: STARFLEETOP 0x004e08ce
 tHeavy_Photon_Creator g_Heavy_Photon_Creator;

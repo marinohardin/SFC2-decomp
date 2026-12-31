@@ -7,6 +7,7 @@
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_00527c83_Holder.h"
 
+// FUNCTION: STARFLEETOP 0x0052889a
 // FUNCTION: STARFLEETOP 0x0052888e
 // FUNCTION: STARFLEETOP 0x0052887d
 tObject_0096eca8 gObject_0096eca8 = 1.0f;

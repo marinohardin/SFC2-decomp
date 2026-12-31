@@ -82,6 +82,7 @@ void tAntiDroneRack::vfunction105(int param_1)
 	field_478 = iVar2;
 }
 
+// FUNCTION: STARFLEETOP 0x004d9842
 // FUNCTION: STARFLEETOP 0x004d9836
 // FUNCTION: STARFLEETOP 0x004d982c
 tAntiDroneRack6 g_AntiDroneRack6_Creator;

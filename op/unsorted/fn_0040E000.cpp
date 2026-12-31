@@ -1,5 +1,6 @@
 #include "unsorted/tSFCTexMgr.h"
 
+// FUNCTION: STARFLEETOP 0x0040edf1
 // FUNCTION: STARFLEETOP 0x0040ede5
 // FUNCTION: STARFLEETOP 0x0040eddb
 tSFCTexMgrEx g_tSFCTexMgrEx;
