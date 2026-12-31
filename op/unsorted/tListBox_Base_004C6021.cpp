@@ -20,3 +20,14 @@ int fn_004c6021(int code)
     g_0092548c[1] = 0;
     return (int)g_0092548c;
 }
+
+extern "C" int atexit( void ( *func )( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004c6079
+void fn_004c6079()
+{
+    atexit( fn_004bd431 );
+}

@@ -21,6 +21,16 @@ struct c_0046aa2b_Message
 // HYPOTHESIS: sends a message (0x0046aa2b).
 void fn_0046aa2b( c_0046aa2b_Message *message );
 
+extern "C" int atexit( void ( *func )( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004c70a7
+void fn_004c70a7()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x004c70b3
 tListBox_Select::tListBox_Select()
@@ -264,4 +274,16 @@ int tListBox_Select::vfunction70( int index )
 int tListBox_Select::vfunction71()
 {
 	return field_CC;
+}
+
+tListBox_Select *fn_004c7597();
+typedef tVisObject *( *fn_00683b30_factory )();
+bool fn_00683b30( const char *name, fn_00683b30_factory factory );
+
+// HYPOTHESIS: a static initializer that registers the factory of tListBox_Select under its name;
+// it stores nothing, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004c7585
+void fn_004c7585()
+{
+	fn_00683b30( "selectListbox", (fn_00683b30_factory)fn_004c7597 );
 }
