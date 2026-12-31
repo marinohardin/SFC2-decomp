@@ -10,6 +10,14 @@
 // HYPOTHESIS: writes the response's list to the stream, the output twin of fn_00554004.
 nDataStore::tOutput& fn_00553fa5(nDataStore::tOutput& output, const tAddItem& item );
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00553c18
+void fn_00553c18() { atexit( fn_004bd431 ); }
+
 namespace nStoredProcedureArguments
 {
 
