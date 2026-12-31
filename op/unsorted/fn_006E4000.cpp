@@ -373,6 +373,18 @@ void FUN_006e4860(fn_005d9441_tree::value_type *_P, const fn_005d9441_tree::valu
 	new ((void *)_P) fn_005d9441_tree::value_type(_V);
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006e48c0
+void fn_006e48c0()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the class is unknown; only the offsets and sizes written are known.
 class fn_006e48d0_object
 {

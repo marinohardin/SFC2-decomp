@@ -16,7 +16,8 @@
 #include "unsorted/WONAPI__ArithmeticException.h"
 // The class is in the header above; empty lines keep the line numbers.
 #include "unsorted/fn_006eaa00_object.h"
-
+#include "unsorted/g_00c7f388_Owner.h"
+#include "unsorted/g_00c7f368_Owner.h"
 
 
 
@@ -306,30 +307,13 @@ void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 	fn_006eacf0( result, *u1 );
 }
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: a global at 0x00c7f388; its name is not known.
-// FUNCTION: STARFLEETOP 0x006ece30
-WONAPI::BigInteger g_00c7f388 = 0;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006ece50 is not defined in a unit yet.
-void fn_006ece50();
-
+// Two static members: their atexit destructors test one guard byte, 0x00c7f3a8, bits 1 and 2.
+// FUNCTION: STARFLEETOP 0x006ece50
 // FUNCTION: STARFLEETOP 0x006ece40
-void fn_006ece40()
-{
-	atexit(fn_006ece50);
-}
+// FUNCTION: STARFLEETOP 0x006ece30
+WONAPI::BigInteger g_00c7f388_Owner::g_00c7f388 = 0;
 
-// HYPOTHESIS: a global at 0x00c7f368; its name is not known.
-// FUNCTION: STARFLEETOP 0x006ece80
-WONAPI::BigInteger g_00c7f368 = 1;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006ecea0 is not defined in a unit yet.
-void fn_006ecea0();
-
+// FUNCTION: STARFLEETOP 0x006ecea0
 // FUNCTION: STARFLEETOP 0x006ece90
-void fn_006ece90()
-{
-	atexit(fn_006ecea0);
-}
+// FUNCTION: STARFLEETOP 0x006ece80
+WONAPI::BigInteger g_00c7f368_Owner::g_00c7f368 = 1;

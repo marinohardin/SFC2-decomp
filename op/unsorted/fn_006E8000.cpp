@@ -219,6 +219,18 @@ void fn_006e8520_owner::fn_006e8520()
 	}
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006e8590
+void fn_006e8590()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the handle of a block of bytes, which may be empty; only the data pointer and the size
 // of the block are known.
 class fn_006e87b0_block

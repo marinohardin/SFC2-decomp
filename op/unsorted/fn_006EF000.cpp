@@ -45,7 +45,7 @@ inline WONAPI::SmartPtr< fn_006ef570_block >::SmartPtr( tObject_006e3240& buffer
 	( buffer.*block )( this );
 }
 
-extern WONAPI::BigInteger g_00c7f368;	// HYPOTHESIS: the number one
+#include "unsorted/g_00c7f368_Owner.h"
 
 // MATCH-ONLY: the body of the library's _Tidy (0x005da20a): the original expands it in some places and
 // calls it in others. A template, not a specialization: VC6 then compiles it after the functions
@@ -251,7 +251,7 @@ bool fn_006eed00_Object::fn_006efe20( const WONAPI::BigInteger& value, WONAPI::B
 {
 	try
 	{
-		WONAPI::BigInteger order = m_0xd8.fn_006ed320( g_00c7f368 );
+		WONAPI::BigInteger order = m_0xd8.fn_006ed320( g_00c7f368_Owner::g_00c7f368 );
 		WONAPI::BigInteger exponent;
 		do
 		{
@@ -259,7 +259,7 @@ bool fn_006eed00_Object::fn_006efe20( const WONAPI::BigInteger& value, WONAPI::B
 			if ( !exponent.fn_006ed040( 0 ) )
 				exponent.fn_006ed020( exponent.fn_006ed060( 0 ) );
 		}
-		while ( !exponent.fn_006ed080( order ).fn_006ed3e0( g_00c7f368 ) );
+		while ( !exponent.fn_006ed080( order ).fn_006ed3e0( g_00c7f368_Owner::g_00c7f368 ) );
 
 		result[0].fn_006ed020( m_0x118.fn_006ed110( exponent, m_0xd8, m_0x178, m_0x198 ) );
 		result[1].fn_006ed020( m_0x138.fn_006ed110( exponent, m_0xd8, m_0x178, m_0x198 ).fn_006ed480( value, m_0xd8, m_0x178, m_0x198 ) );
