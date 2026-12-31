@@ -752,6 +752,88 @@ void fn_00402d77_Obj::fn_00402d77(const std::string& a)
     m0.insert(m0.end(), 1, a);
 }
 
+// The library's string stream and stream buffer members that this unit holds.
+#include <sstream>
+
+// MATCH-ONLY: each is written out as the library header writes it, so that its claim has a line of
+// its own; fn_emit_00402d88 makes this unit emit them.
+// FUNCTION: STARFLEETOP 0x00402d88
+template<>
+inline std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::basic_stringstream(int _W)
+    : std::basic_iostream<char, std::char_traits<char> >(&_Sb), _Sb(_W)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00402dfe
+template<>
+inline std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_stringstream()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00402e75
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::uflow()
+{
+    return (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), underflow())
+        ? std::char_traits<char>::eof() : std::char_traits<char>::to_int_type(*_Gninc()));
+}
+
+// FUNCTION: STARFLEETOP 0x00402e92
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::xsgetn(char* _S, int _N)
+{
+    int _C;
+    int _M, _Size;
+    for (_Size = 0; 0 < _N; )
+        if (gptr() != 0 && 0 < (_M = egptr() - gptr()))
+        {
+            if (_N < _M)
+                _M = _N;
+            std::char_traits<char>::copy(_S, gptr(), _M);
+            _S += _M, _Size += _M, _N -= _M, gbump(_M);
+        }
+        else if (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C = uflow()))
+            break;
+        else
+            *_S++ = std::char_traits<char>::to_char_type(_C), ++_Size, --_N;
+    return (_Size);
+}
+
+// FUNCTION: STARFLEETOP 0x00402f06
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::xsputn(const char* _S, int _N)
+{
+    int _M, _Size;
+    for (_Size = 0; 0 < _N; )
+        if (pptr() != 0 && 0 < (_M = epptr() - pptr()))
+        {
+            if (_N < _M)
+                _M = _N;
+            std::char_traits<char>::copy(pptr(), _S, _M);
+            _S += _M, _Size += _M, _N -= _M, pbump(_M);
+        }
+        else if (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), overflow(std::char_traits<char>::to_int_type(*_S))))
+            break;
+        else
+            ++_S, ++_Size, --_N;
+    return (_Size);
+}
+
+// FUNCTION: STARFLEETOP 0x00402fa8
+template<>
+inline std::basic_iostream<char, std::char_traits<char> >::~basic_iostream()
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the functions claimed above; not a function of
+// the original.
+#pragma inline_depth( 0 )
+void fn_emit_00402d88()
+{
+    std::stringstream stream;
+}
+#pragma inline_depth()
+
 
 
 
