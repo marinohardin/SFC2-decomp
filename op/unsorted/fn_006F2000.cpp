@@ -193,6 +193,17 @@ unsigned char* fn_006f2360( unsigned char* to, unsigned int count, const unsigne
 	return first;
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006f23b0
+void fn_006f23b0()
+{
+	atexit( fn_004bd431 );
+}
+
 // Starts the sockets, the socket thread, the timer thread and, when asked to, a thread that polls.
 // FUNCTION: STARFLEETOP 0x006f23c0
 fn_006f23c0_object::fn_006f23c0_object( bool start, bool threaded, bool extended )
@@ -270,20 +281,22 @@ fn_006f2630_object::fn_006f2630_object( int value )
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f3b1; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f2700
+// FUNCTION: STARFLEETOP 0x006f26f0
 // FUNCTION: STARFLEETOP 0x006f26e0
 fn_0074d41f_Object g_00c7f3b1;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006f2700 is not defined in a unit yet.
-void fn_006f2700();
-
-// FUNCTION: STARFLEETOP 0x006f26f0
-void fn_006f26f0()
-{
-	atexit(fn_006f2700);
-}
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f3b0; its name is not known.
 // FUNCTION: STARFLEETOP 0x006f2740
 // FUNCTION: STARFLEETOP 0x006f2730
 // FUNCTION: STARFLEETOP 0x006f2720
 fn_0074d8ad_Object g_00c7f3b0;
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006f2770
+void fn_006f2770()
+{
+	atexit( fn_004bd431 );
+}
