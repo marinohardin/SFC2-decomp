@@ -352,6 +352,44 @@ template<> inline fn_006dc680_tree::~_Tree()
 #define WONAPI_SOCKETTHREAD_IMPLICIT_DESTRUCTOR
 #include "unsorted/WONAPI__SocketThreadEx.h"
 #include "unsorted/WONAPI__SocketThreadSimple.h"
+#include "unsorted/fn_006d3880_Tree.h"
+#include "unsorted/fn_006d3dc0_Tree.h"
+#include "unsorted/fn_006de350_type.h"
+
+// MATCH-ONLY: the release (0x0046de63) expanded, as 0x006d1fa0 has it.
+inline void fn_006d1fa0_release( WONAPI::AsyncSocket* object )
+{
+	if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )
+		delete object;
+}
+
+template<> inline WONAPI::SmartPtr< WONAPI::AsyncSocket >::~SmartPtr()
+{
+	if( m_value )
+		fn_006d1fa0_release( m_value );
+}
+
+// MATCH-ONLY: the library's _Inc, expanded, for the trees whose iterators call the shared copy.
+template< class T > class fn_006d19a0_tree : public T
+{
+public:
+	typedef typename T::_Nodeptr _Nodeptr;
+
+	static void next( typename T::iterator& it )
+	{
+		_Nodeptr& _Ptr = reinterpret_cast< _Nodeptr& >( it );
+		if ( !_Isnil( _Right( _Ptr ) ) )
+			_Ptr = _Min( _Right( _Ptr ) );
+		else
+		{
+			_Nodeptr _P;
+			while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+				_Ptr = _P;
+			if ( _Right( _Ptr ) != _P )
+				_Ptr = _P;
+		}
+	}
+};
 
 // HYPOTHESIS: the two halves of the reference count and the smart pointer that uses them; inline.
 inline fn_006e0520_owner* fn_006d1540_addref( fn_006e0520_owner* object )
@@ -544,6 +582,25 @@ void WONAPI::SocketThreadSimple::fn_006d1890( fn_006d1500_operation* op )
 	op->field_3c = false;
 }
 
+// Goes on with the operations and drops those that have ended, then waits for the event, 20 ms at most.
+// FUNCTION: STARFLEETOP 0x006d19a0
+void WONAPI::SocketThreadSimple::fn_006d19a0( unsigned long milliseconds )
+{
+	fn_006e0530_lock lock( &field_18.m_section );
+	fn_006d2e00_tree::iterator it = reinterpret_cast< fn_006d2e00_tree& >( field_30 ).begin();
+	while( it != reinterpret_cast< fn_006d2e00_tree& >( field_30 ).end() )
+	{
+		fn_006d1500_operation* op = reinterpret_cast< fn_006d1500_operation*& >( *it );
+		if( fn_006d1500( op ) )
+			reinterpret_cast< fn_006d2e00_Tree& >( field_30 ).fn_006d2e00( it++ );
+		else
+			fn_006d19a0_tree< fn_006d2e00_tree >::next( it );
+	}
+	unsigned long wait = milliseconds < 20 ? milliseconds : 20;
+	if( wait > 0 )
+		::WaitForSingleObject( m_event.m_handle, wait );
+}
+
 // Waits in steps of 20 ms until the thread is told to stop.
 // HYPOTHESIS: the slot called is the sixth, as 0x006d14a0 calls it on the current object.
 // FUNCTION: STARFLEETOP 0x006d1ab0
@@ -678,4 +735,79 @@ template<> fn_006d1e50_array< unsigned int >::fn_006d1e50_array()
 fn_006d1e60_array::~fn_006d1e60_array()
 {
 	delete[] m_data;
+}
+
+// HYPOTHESIS: the tree 0x006d34a0 erases one element of, as each of the thread's three maps.
+class fn_006d1eb0_tree : public fn_006d34a0_tree
+{
+public:
+	// MATCH-ONLY: the library's _Erase, which the original expanded here.
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			((fn_006d3dc0_Tree *)this)->fn_006d3dc0( (fn_006d3dc0_Node *)_Right( next ) );
+			next = _Left( next );
+			((fn_006de350_type *)&_Value( root ))->fn_006de350( 0 );
+			_Freenode( root );
+		}
+	}
+	// MATCH-ONLY: the library's range erase, which ends in the begin() the original shares
+	// between its trees (0x006dc5c0).
+	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				((fn_006d34a0_Tree *)this)->fn_006d34a0( first++ );
+			return *(fn_006dc5c0_tree::iterator *)&first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return ( (fn_006dc5c0_tree *)this )->begin();
+		}
+	}
+	// MATCH-ONLY: the library's ~_Tree.
+	void	destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+// The map's destructor.
+// FUNCTION: STARFLEETOP 0x006d1eb0
+fn_006d1e90_object::~fn_006d1e90_object()
+{
+	reinterpret_cast< fn_006d1eb0_tree* >( this )->destroy();
+}
+
+// Runs the operations that are left to their end.
+// FUNCTION: STARFLEETOP 0x006d1e70
+// FUNCTION: STARFLEETOP 0x006d1fa0
+WONAPI::SocketThreadEx::~SocketThreadEx()
+{
+	for( int i = 0; i < 3; i++ )
+	{
+		for( fn_006d1eb0_tree::iterator it = reinterpret_cast< fn_006d1eb0_tree& >( field_30[ i ] ).begin();
+			it != reinterpret_cast< fn_006d1eb0_tree& >( field_30[ i ] ).end();
+			fn_006d19a0_tree< fn_006d34a0_tree >::next( it ) )
+		{
+			fn_006d1500_operation* op = reinterpret_cast< fn_006d1500_operation* >( (*it).field_4 );
+			if( op->field_3c )
+			{
+				op->field_3c = false;
+				op->fn_006e0520();
+			}
+		}
+		reinterpret_cast< fn_006d3880_Tree& >( field_30[ i ] ).fn_006d3880(
+			reinterpret_cast< fn_006d1eb0_tree& >( field_30[ i ] ).begin(),
+			reinterpret_cast< fn_006d1eb0_tree& >( field_30[ i ] ).end() );
+	}
 }

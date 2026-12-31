@@ -29,23 +29,23 @@
 
 #include "unsorted/fn_006d6200_Value.h"
 
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-struct fn_006d3dc0_Node
-{
-    fn_006d3dc0_Node* left;
-    fn_006d3dc0_Node* parent;
-    fn_006d3dc0_Node* right;
-    fn_006d6200_Value value;
-};
+// The tree is in unsorted/fn_006d3dc0_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_006d3dc0_Tree.h"
 
-class fn_006d3dc0_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_006d3dc0_Node* field_8;
-    void fn_006d3dc0(fn_006d3dc0_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/fn_0060ac82_tree.h"
@@ -373,13 +373,13 @@ fn_006d34a0_Tree::iterator fn_006d34a0_Tree::fn_006d34a0( iterator _P )
 	return ( _P );
 }
 
-// HYPOTHESIS: as 0x006d31e0, for the tree 0x006d34a0 erases one element of; the subtree erase is
-// 0x006d3dc0 and the second copy 0x006dc510.
-class fn_006d3880_Tree : public fn_006d34a0_tree
-{
-public:
-	iterator fn_006d3880( iterator _F, iterator _L );
-};
+// The tree is in unsorted/fn_006d3880_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_006d3880_Tree.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006d3880
 fn_006d3880_Tree::iterator fn_006d3880_Tree::fn_006d3880( iterator _F, iterator _L )

@@ -23,6 +23,7 @@ namespace WONAPI { class SocketThreadSimple : public WONAPI::SocketThread
 		// HYPOTHESIS: slots of the vftable; the parameters' class.
 		void fn_006d17d0( fn_006d1500_operation* op );
 		void fn_006d1890( fn_006d1500_operation* op );
+		void fn_006d19a0( unsigned long milliseconds );
 		void fn_006d1ab0();
 	};
 }
