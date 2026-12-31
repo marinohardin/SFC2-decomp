@@ -27,13 +27,13 @@
 
 
 
-// HYPOTHESIS: the library's lower_bound of a tree with an unsigned key; the key and value types are
-// stand-ins.
-struct fn_006dd3b0_less
-{
-	bool operator()(const unsigned int& _X, const unsigned int& _Y) const { return (_X < _Y); }
-};
-typedef std::set<unsigned int, fn_006dd3b0_less>::_Imp fn_006dd3b0_tree;
+// The tree is in unsorted/fn_006dd3b0_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_006dd3b0_tree.h"
+
+
+
+
+
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x006dd3b0

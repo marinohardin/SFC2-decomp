@@ -330,6 +330,98 @@ bool fn_006d1500( fn_006d1500_operation* op )
 #define WONAPI_THREAD_DESTRUCTOR_BODIES
 #include "unsorted/WONAPI__Thread.h"
 
+#include "unsorted/fn_006d31e0_Tree.h"
+#include "unsorted/fn_006d3b10_tree.h"
+#include "unsorted/fn_006d4160_tree.h"
+#define FN_006DD3B0_TREE_DECLARED
+#include "unsorted/fn_006dd3b0_tree.h"
+#include "unsorted/fn_00672780_tree.h"
+#include "unsorted/fn_006e0530_lock.h"
+
+// MATCH-ONLY: the library's ~_Tree with the range erase the original calls (0x006d31e0).
+template<> inline fn_006dc680_tree::~_Tree()
+{
+	fn_006d31e0_Tree* tree = (fn_006d31e0_Tree *)this;
+	tree->fn_006d31e0( tree->begin(), tree->end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+#define WONAPI_SOCKETTHREAD_IMPLICIT_DESTRUCTOR
+#include "unsorted/WONAPI__SocketThreadEx.h"
+#include "unsorted/WONAPI__SocketThreadSimple.h"
+
+// HYPOTHESIS: the two halves of the reference count and the smart pointer that uses them; inline.
+inline fn_006e0520_owner* fn_006d1540_addref( fn_006e0520_owner* object )
+{
+	::InterlockedIncrement( &object->mRefCount );
+	return object;
+}
+
+inline void fn_006d1540_release( fn_006e0520_owner* object )
+{
+	if( ::InterlockedDecrement( &object->mRefCount ) <= 0 )
+		delete object;
+}
+
+class fn_006d1540_ref
+{
+public:
+	fn_006d1540_ref( fn_006e0520_owner* object ) { mPtr = object ? fn_006d1540_addref( object ) : 0; }
+	~fn_006d1540_ref()
+	{
+		if( mPtr )
+			fn_006d1540_release( mPtr );
+	}
+	fn_006e0520_owner* operator->() const { return mPtr; }
+
+	fn_006e0520_owner* mPtr;
+};
+
+// MATCH-ONLY: the set's iterator with the library's _Inc written in its operator, which VC6 otherwise
+// calls in the destructor below.
+class fn_006d1540_iterator
+{
+public:
+	typedef fn_006d3b10_tree::node* _Nodeptr;
+
+	void operator++()
+	{
+		if( !_Ptr->_Right->_Isnil )
+		{
+			_Ptr = _Ptr->_Right;
+			while( !_Ptr->_Left->_Isnil )
+				_Ptr = _Ptr->_Left;
+		}
+		else
+		{
+			_Nodeptr parent;
+			while( _Ptr == ( parent = _Ptr->_Parent )->_Right )
+				_Ptr = parent;
+			if( _Ptr->_Right != parent )
+				_Ptr = parent;
+		}
+	}
+
+	_Nodeptr _Ptr;
+};
+
+// Runs the operations that are left to their end.
+// FUNCTION: STARFLEETOP 0x006d16b0
+// FUNCTION: STARFLEETOP 0x006d1540
+WONAPI::SocketThreadSimple::~SocketThreadSimple()
+{
+	fn_006d4160_tree::iterator it = reinterpret_cast< fn_006d4160_tree& >( field_30 ).begin();
+	while( it != reinterpret_cast< fn_006d4160_tree& >( field_30 ).end() )
+	{
+		fn_006d1540_ref op( reinterpret_cast< fn_006e0520_owner* >( (*it).m_0 ) );
+		op->fn_006e0520();
+		++reinterpret_cast< fn_006d1540_iterator& >( it );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006d1670 ??_GEvent@WONAPI@@UAEPAXI@Z
 
 // Sets the thread's event.
@@ -410,9 +502,47 @@ void fn_006d1700_tree::fn_006d1700()
 	destroy();
 }
 
-// The socket threads are in unsorted/WONAPI__SocketThreadEx.h; empty lines keep the line numbers.
-#include "unsorted/WONAPI__SocketThreadEx.h"
-#include "unsorted/WONAPI__SocketThreadSimple.h"
+// Adds an operation to those the thread works on.
+// FUNCTION: STARFLEETOP 0x006d17d0
+void WONAPI::SocketThreadSimple::fn_006d17d0( fn_006d1500_operation* op )
+{
+	fn_006e0530_lock lock( &field_18.m_section );
+	reinterpret_cast< fn_006d3b10_tree& >( field_30 ).fn_006d2bf0( reinterpret_cast< const unsigned long& >(
+		static_cast< const fn_006d1540_ref& >( fn_006d1540_ref( op ) ) ) );
+	op->field_3c = true;
+}
+
+// MATCH-ONLY: the library's erase by key, whose parts the original shares with other trees.
+class fn_006d1890_tree : public fn_006d2e00_tree
+{
+public:
+	// The original pushes a fourth argument for _Distance, the iterators' category, which the claimed
+	// declaration of 0x006d4160 does not have.
+	typedef fn_006d4160_tree::iterator iSharedIterator;
+	typedef void (*iSharedDistance)( iSharedIterator, iSharedIterator, unsigned int& );
+	typedef void (*iTaggedDistance)( iSharedIterator, iSharedIterator, unsigned int&, std::bidirectional_iterator_tag );
+
+	size_type	eraseKey( const fn_006d1540_ref& key )
+	{
+		_Pairii range = _Pairii( (const iterator &)((fn_006dd3b0_tree *)this)->lower_bound( (const unsigned int &)key ),
+			iterator( (_Nodeptr)((fn_00672780_tree *)this)->fn_006727b0( (const unsigned long &)key ) ) );
+		size_type count = 0;
+		iSharedDistance distance = &std::_Distance;
+		((iTaggedDistance)distance)( (iSharedIterator &)range.first, (iSharedIterator &)range.second, count, std::bidirectional_iterator_tag() );
+		// The result is named so that it keeps a stack slot of its own, as in the original.
+		iterator next = ((fn_006d31e0_Tree *)this)->fn_006d31e0( range.first, range.second );
+		return count;
+	}
+};
+
+// Takes an operation out of those the thread works on.
+// FUNCTION: STARFLEETOP 0x006d1890
+void WONAPI::SocketThreadSimple::fn_006d1890( fn_006d1500_operation* op )
+{
+	fn_006e0530_lock lock( &field_18.m_section );
+	reinterpret_cast< fn_006d1890_tree& >( field_30 ).eraseKey( fn_006d1540_ref( op ) );
+	op->field_3c = false;
+}
 
 // Waits in steps of 20 ms until the thread is told to stop.
 // HYPOTHESIS: the slot called is the sixth, as 0x006d14a0 calls it on the current object.

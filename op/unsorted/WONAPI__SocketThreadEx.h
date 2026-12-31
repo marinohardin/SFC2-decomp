@@ -26,7 +26,9 @@ namespace WONAPI { class SocketThread : public WONAPI::Thread
 	{
 	public:
 		SocketThread() {}
+#ifndef WONAPI_SOCKETTHREAD_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: unsorted/fn_006D1000.cpp expands the compiler's own
 		virtual ~SocketThread();	// 0x006d1f80 deletes through it
+#endif
 
 		fn_006d1ad0_section field_18;
 	};
