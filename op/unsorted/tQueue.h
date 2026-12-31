@@ -108,7 +108,13 @@ public:
 		tQueueListObj	*fNext;		// +0x08
 	};
 
+#ifdef TQUEUELIST_CLEAR_IN_BODY
+	// MATCH-ONLY: tCountMap<tVolIterator,tVolIterParent>::operator[] (STARFLEETOP 0x00621ce0) stores
+	// the vtable before it clears both words; only unsorted/twPath.cpp sets the switch.
+	tQueueList() { fCurrent = 0; fHead = 0; }
+#else
 	tQueueList(): fCurrent( 0 ) { fHead = 0; }
+#endif
 	virtual ~tQueueList();
 	tQueueList &operator=( const tQueueList &other );
 	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)

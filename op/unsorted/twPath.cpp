@@ -1,6 +1,12 @@
 #include <windows.h>
 #include "Tiger/tsay.h"
+// MATCH-ONLY: the constructors of the values this unit's operator[] instances make; the header has
+// the reasons.
+#define TFSSESSION_COPY_THROWS_NOTHING
+#define TVOLITERPARENT_INLINE
+#define TQUEUELIST_CLEAR_IN_BODY
 #include "Tiger/tFSSession.h"
+#define TVALUECOUNTMAP_ITERATOR_COPY
 #include "Tiger/tCountMap.h"
 #include "Tiger/tFSCookiePart.h"
 
@@ -10,6 +16,135 @@
 template class tCookieManager<tVolume,twVolume>;
 template class tCookieManager<tDir,twDir>;
 template class tCookieManager<tPath,twPath>;
+
+// The destructor is the compiler's own.
+// FUNCTION: STARFLEETOP 0x00621670 ??1tgPath@@QAE@XZ
+
+// Steps to the next pair of the current map, or to the first pair of the next map that has one.
+// MATCH-ONLY: the pair is stepped through a reference to it as the map's own iterator: the original
+// reads the map and its index again after the step, as after a store through a pointer.
+// FUNCTION: STARFLEETOP 0x00621aa0
+template <>
+tValueCountMap<tSession,tFSSession,std::less<tSession> >::iterator tValueCountMap<tSession,tFSSession,std::less<tSession> >::iterator::operator++( int )
+{
+	if ( f_00 == 0 || f_04 >= 256 )
+		throw "Access to uninitialized or invalid iterator";
+
+	iterator	old( *this );
+	tCountMap<tSession,tFSSession,std::less<tSession> >::iterator	&pair = (tCountMap<tSession,tFSSession,std::less<tSession> >::iterator &)f_08;
+
+	pair.fn_00621aa0_next();
+	if ( f_08 != 0 )
+		return old;
+	for ( f_04++; f_04 < 256; f_04++ )
+		if ( f_00[f_04].fHead != 0 )
+		{
+			pair.fNode = f_00[f_04].fHead;
+			return old;
+		}
+	pair.fNode = 0;
+	return old;
+}
+
+// FUNCTION: STARFLEETOP 0x00621b60
+template <>
+tCountMap<tSession,tFSSession,std::less<tSession> >::iterator tCountMap<tSession,tFSSession,std::less<tSession> >::find( tSession &key )
+{
+	iterator	it( fHead );
+
+	for ( ; it.fNode != 0; it.fNode = it.fNode->fNext )
+		if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
+			break;
+	return it;
+}
+
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tSession,tFSSession,std::less<tSession> >::tMapPair::tMapPair( tSession &key, tFSSession &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// A found pair moves to the front of the map; a missing key gets a new pair with a default value.
+// FUNCTION: STARFLEETOP 0x00621ba0
+template <>
+tFSSession &tCountMap<tSession,tFSSession,std::less<tSession> >::operator[]( tSession &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey.fCookie == key.fCookie )
+			break;
+
+	if ( pair == 0 )
+	{
+		tFSSession	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+			pair->fNext = fHead;
+		else
+			fTail = pair;
+		fHead = pair;
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
+}
+
+// FUNCTION: STARFLEETOP 0x00621cb0
+// FUNCTION: STARFLEETOP 0x00621cd0
+tCountMap<tSession,tFSSession,std::less<tSession> >::tMapPair::~tMapPair()
+{
+}
+
+// HYPOTHESIS: inline, as operator[] has it expanded.
+inline tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator> >::tMapPair::tMapPair( tVolIterator &key, tVolIterParent &value ): fKey( key ), fValue( value )
+{
+	fNext = 0;
+	fCount = 1;
+}
+
+// As the session map's, with the keys compared through their virtual operator==.
+// FUNCTION: STARFLEETOP 0x00621ce0
+template <>
+tVolIterParent &tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator> >::operator[]( tVolIterator &key )
+{
+	tMapPair	*prev = 0;
+	tMapPair	*pair;
+
+	for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+		if ( pair->fKey == key )
+			break;
+
+	if ( pair == 0 )
+	{
+		tVolIterParent	value;
+
+		pair = new tMapPair( key, value );
+		if ( fHead != 0 )
+			pair->fNext = fHead;
+		else
+			fTail = pair;
+		fHead = pair;
+	}
+	else if ( prev != 0 )
+	{
+		prev->fNext = pair->fNext;
+		pair->fNext = fHead;
+		fHead = pair;
+		if ( fTail == pair )
+			fTail = prev;
+	}
+	return pair->fValue;
+}
 
 // MATCH-ONLY: as fn_emit_tCookie below, for tgVolume's default constructor (STARFLEETOP
 // 0x00622500, claimed in Tiger/tFSSession.h). Not a class of the original.
@@ -22,6 +157,8 @@ public:
 // MATCH-ONLY: the original's instance of tCookie's default constructor (0x00621e50) is the
 // compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a definition
 // makes this unit emit it. Not a function of the original.
+// It stays below operator[] (0x00621ce0), which frees the new pair if this constructor throws: once
+// VC6 has compiled the copy it knows that it throws nothing.
 #pragma inline_depth( 0 )
 fn_emit_tgVolume::fn_emit_tgVolume()
 {
@@ -39,27 +176,6 @@ void fn_emit_tCookie()
 	BindPart( tFSCookiePart );
 }
 #pragma inline_depth()
-
-// The destructor is the compiler's own.
-// FUNCTION: STARFLEETOP 0x00621670 ??1tgPath@@QAE@XZ
-
-// FUNCTION: STARFLEETOP 0x00621b60
-template <>
-tCountMap<tSession,tFSSession,std::less<tSession> >::iterator tCountMap<tSession,tFSSession,std::less<tSession> >::find( tSession &key )
-{
-	iterator	it( fHead );
-
-	for ( ; it.fNode != 0; it.fNode = it.fNode->fNext )
-		if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
-			break;
-	return it;
-}
-
-// FUNCTION: STARFLEETOP 0x00621cb0
-// FUNCTION: STARFLEETOP 0x00621cd0
-tCountMap<tSession,tFSSession,std::less<tSession> >::tMapPair::~tMapPair()
-{
-}
 
 // HYPOTHESIS: the original's is probably the compiler's own for the pair, which destroys the
 // iterator parent's list; it is specialised here, the one unit that holds it.

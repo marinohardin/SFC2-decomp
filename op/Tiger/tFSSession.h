@@ -36,8 +36,31 @@ enum eVolType
 class tVolIterParent
 {
 public:
+#ifdef TVOLITERPARENT_INLINE
+	// MATCH-ONLY: tCountMap<tVolIterator,tVolIterParent>::operator[] (STARFLEETOP 0x00621ce0) has
+	// both constructors expanded inline; only unsorted/twPath.cpp sets the switch.
+	// HYPOTHESIS: the copy assigns to a default constructed parent. It is written word by word, as
+	// with a whole assignment VC6 calls the list's and the iterator's out of line. Declared to throw
+	// nothing, as the original has no cleanup for the list while the iterator is constructed.
+	tVolIterParent() {}
+	tVolIterParent( const tVolIterParent &other ) throw()
+	{
+		fVolumes.fHead = other.fVolumes.fHead;
+		fVolumes.fTail = other.fVolumes.fTail;
+		fVolumes.fCurrent = other.fVolumes.fCurrent;
+		f_10.fCookie = other.f_10.fCookie;
+		fn_00621ce0_assign( f_18, other.f_18 );
+	}
+	// MATCH-ONLY: the iterator's part of that assignment, through a pointer as the original has it.
+	static void fn_00621ce0_assign( tVolIterator &to, const tVolIterator &from )
+	{
+		to.fCookie = from.fCookie;
+		to.fSession.fCookie = from.fSession.fCookie;
+	}
+#else
 	// Out of line in the exe (STARFLEETOP 0x0061ba50).
 	tVolIterParent();
+#endif
 
 	int32u	mAdd( tVolume volume );
 	// HYPOTHESIS: out of line, as tVolIterator::mNext (STARFLEETOP 0x0061f450) calls it with the
@@ -180,7 +203,13 @@ class tFSSession
 
 public:
 	tFSSession();
+#ifdef TFSSESSION_COPY_THROWS_NOTHING
+	// MATCH-ONLY: tCountMap<tSession,tFSSession>::operator[] (STARFLEETOP 0x00621ba0) has no
+	// cleanup for a new pair whose copy throws; only unsorted/twPath.cpp sets the switch.
+	tFSSession( const tFSSession &other ) throw();
+#else
 	tFSSession( const tFSSession &other );
+#endif
 	virtual ~tFSSession();
 
 	// HYPOTHESIS: two sessions never compare equal, as the searches of

@@ -54,6 +54,14 @@ public:
 				throw "Access to uninitialized iterator";
 			return *fNode;
 		}
+		// MATCH-ONLY: operator++ as tValueCountMap<tSession,tFSSession>::iterator::operator++
+		// (STARFLEETOP 0x00621aa0) has it expanded inline.
+		void	fn_00621aa0_next( void )
+		{
+			if ( fNode == 0 )
+				throw "Access to uninitialized iterator";
+			fNode = fNode->fNext;
+		}
 
 		tMapPair	*fNode;
 	};
@@ -211,6 +219,21 @@ public:
 	{
 	public:
 		iterator(): f_00( 0 ), f_04( 0 ), f_08( 0 ) {}
+#ifdef TVALUECOUNTMAP_ITERATOR_COPY
+		// MATCH-ONLY: the copy word by word, as operator++ (STARFLEETOP 0x00621aa0) has it, stored
+		// through pointers, which keeps the stores in order; only unsorted/twPath.cpp sets the
+		// switch.
+		iterator( const iterator &other )
+		{
+			tCountMap<tKeyType,tValueType,tCompare>				**maps = &f_00;
+			int32u												*index = &f_04;
+			tCountMap<tKeyType,tValueType,tCompare>::tMapPair	**pair = &f_08;
+
+			*maps = other.f_00;
+			*index = other.f_04;
+			*pair = other.f_08;
+		}
+#endif
 
 		iTruth	operator==( const iterator &other );
 		// HYPOTHESIS: inline, as the exe holds operator== only.
@@ -218,9 +241,11 @@ public:
 		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	&operator*();
 		iterator	operator++( int );
 
-		int32u	f_00;
-		int32u	f_04;
-		int32u	f_08;
+		// The maps, the index of the current one and its current pair, as operator++ (STARFLEETOP
+		// 0x00621aa0) steps through them.
+		tCountMap<tKeyType,tValueType,tCompare>				*f_00;
+		int32u												f_04;
+		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	*f_08;
 	};
 
 	iterator	begin( void );
