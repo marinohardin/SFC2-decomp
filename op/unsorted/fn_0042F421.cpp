@@ -19,6 +19,23 @@ long fn_0042f756(const char *name, const char *format);
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x0042f3fe
+void fn_0042f3fe()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008f5978; its name is not known.
+// FUNCTION: STARFLEETOP 0x0042f40f
+tMatrix g_008f5978;
+
 // FUNCTION: STARFLEETOP 0x0042f421
 tNode_0042f467::tNode_0042f467(const char *name, int length)
 {
