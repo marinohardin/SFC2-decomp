@@ -21,6 +21,7 @@ extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t 
 #define WONAPI_PARAMCOMPLETION_POINTER
 #define TREF_006E15B0_EXPANDED	// MATCH-ONLY: 0x006d4560 expands the release
 #define fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: see the header
+#define WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: 0x006d4ad0 and 0x006d4cd0 expand the release
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/tWONMemberCallback.h"
@@ -298,6 +299,8 @@ bool WONAPI::AuthCertificate::fn_006d4520( unsigned long first, unsigned long se
 #include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/fn_006dbcb0_Value.h"
 #include "unsorted/fn_006dc090_Tree.h"
+#define FN_006DD3B0_TREE_DECLARED	// MATCH-ONLY: 0x006d48e0 calls the lower_bound
+#include "unsorted/fn_006dd3b0_tree.h"
 
 namespace std
 {
@@ -352,6 +355,23 @@ public:
 	{
 		fn_0060ac82_tree::iterator where = reinterpret_cast< fn_006dc090_Tree* >( this )->fn_006dc090(
 			reinterpret_cast< const fn_0060ac82_tree::node::value& >( value_type( key, unsigned short() ) ) ).first;
+		return reinterpret_cast< value_type& >( *where ).second;
+	}
+
+	typedef fn_0060ac82_tree::iterator iterator;
+
+	iterator begin() { return reinterpret_cast< fn_0060ac82_tree* >( this )->begin(); }
+	iterator end() { return reinterpret_cast< fn_0060ac82_tree* >( this )->end(); }
+	// The library's find, over the lower_bound the original shares between its trees (0x006dd3b0).
+	iterator find( const unsigned long& key )
+	{
+		fn_006dd3b0_tree::iterator found = reinterpret_cast< fn_006dd3b0_tree* >( this )->lower_bound(
+			reinterpret_cast< const unsigned int& >( key ) );
+		iterator& where = reinterpret_cast< iterator& >( found );
+		return ( where == end() || key < ( *where ).first ? end() : where );
+	}
+	static unsigned short word( const iterator& where )
+	{
 		return reinterpret_cast< value_type& >( *where ).second;
 	}
 };
@@ -465,6 +485,30 @@ bool WONAPI::Auth2Certificate::fn_vfunction1( WONAPI::fn_006e16c0_object& buffer
 	return true;
 }
 
+// Whether the number is the one asked for, where one is asked for, and the word held under the second
+// number is at least the one given. With no second number the test is the other way round: whether any
+// word is less than the one given.
+// FUNCTION: STARFLEETOP 0x006d48e0
+bool WONAPI::Auth2Certificate::fn_006d48e0( unsigned long first, unsigned long second, unsigned short value )
+{
+	if( first && field_1c != first )
+		return false;
+	if( second )
+	{
+		fn_006d4560_words::iterator where = reinterpret_cast< fn_006d4560_words& >( field_1d8 ).find( second );
+		if( where == reinterpret_cast< fn_006d4560_words& >( field_1d8 ).end() )
+			return false;
+		return fn_006d4560_words::word( where ) >= value;
+	}
+	for( fn_006d4560_words::iterator i = reinterpret_cast< fn_006d4560_words& >( field_1d8 ).begin();
+		i != reinterpret_cast< fn_006d4560_words& >( field_1d8 ).end(); ++i )
+	{
+		if( value > fn_006d4560_words::word( i ) )
+			return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x006d49d0
 extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *dest, const wchar_t *src, size_t count )
 {
@@ -541,6 +585,12 @@ void fn_006d4a00_tree::fn_006d4a00()
 	destroy();
 }
 
+// Called when the first operation ends: tells its owner.
+// FUNCTION: STARFLEETOP 0x006d4ad0
+void fn_006d4ad0( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > owner )
+{
+	reinterpret_cast< fn_006d4b60_owner* >( owner.get() )->fn_006d4b60( reinterpret_cast< fn_006e0520_owner* >( op.get() ) );
+}
 
 // Ends the first operation: hands its object and result to every waiting one.
 // FUNCTION: STARFLEETOP 0x006d4b60
@@ -561,6 +611,13 @@ void fn_006d4b60_owner::fn_006d4b60( fn_006e0520_owner* ended )
 	field_34.clear();
 	field_3c = op->result();
 	fn_006d4ee0();
+}
+
+// Called when the second operation ends: tells its owner.
+// FUNCTION: STARFLEETOP 0x006d4cd0
+void fn_006d4cd0( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > owner )
+{
+	reinterpret_cast< fn_006d4b60_owner* >( owner.get() )->fn_006d4d60( reinterpret_cast< fn_006e0520_owner* >( op.get() ) );
 }
 
 // Forgets the second operation when it ends, and goes on unless it was stopped.
@@ -593,9 +650,6 @@ void fn_006d4b60_owner::fn_006d4e50()
 #include "unsorted/tObject_006e3000_shared.h"
 
 typedef WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > > fn_006d4ee0_completion;
-
-// HYPOTHESIS: called when the second operation ends; the arguments follow from the completion.
-void fn_006d4cd0( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > owner );
 
 // Starts the second operation, which ends two minutes before the certificates expire, but not
 // sooner than in two minutes.

@@ -267,8 +267,8 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 #endif
 		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
 		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
-// MATCH-ONLY: WONAPI_SOCKETOP_DTOR_EXPANDED is set by unsorted/fn_006CF000.cpp alone: 0x006cf1c0
-// expands this destructor.
+// MATCH-ONLY: WONAPI_SOCKETOP_DTOR_EXPANDED is set by unsorted/fn_006CF000.cpp, whose 0x006cf1c0
+// expands this destructor, and by unsorted/fn_006D4000.cpp for the counted pointer's.
 #if ( defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) && !defined( WONAPI_SOCKETOP_DTOR_EXPANDED ) ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
 		virtual ~SocketOp();	// 0x005d7d05
 #endif

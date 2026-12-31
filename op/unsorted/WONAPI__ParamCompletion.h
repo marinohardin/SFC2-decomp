@@ -24,10 +24,7 @@ namespace WONAPI { template<> class SmartPtr< RefCount >
 			m_value = value;
 		}
 		SmartPtr( const SmartPtr& other );	// 0x006dbaf0
-#ifdef WONAPI_PARAMCOMPLETION_POINTER	// MATCH-ONLY: that unit calls the release's copy at 0x006dbc40
-		~SmartPtr() { reinterpret_cast< tElement_006dbc40* >( this )->tElement_006dbc40::~tElement_006dbc40(); }
-		RefCount* get() const { return m_value; }
-#elif defined( WONAPI_PARAMCOMPLETION_BY_VALUE )	// MATCH-ONLY: 0x006cfc00 expands the release
+#if defined( WONAPI_PARAMCOMPLETION_POINTER ) || defined( WONAPI_PARAMCOMPLETION_BY_VALUE )	// MATCH-ONLY: 0x006cfc00, 0x006d4ad0 and 0x006d4cd0 expand the release
 		~SmartPtr()
 		{
 			if( m_value )
@@ -70,6 +67,32 @@ namespace WONAPI { template<> class SmartPtr< fn_006dbaf0_Value >
 	};
 }
 
+#if defined( WONAPI_PARAMCOMPLETION_POINTER ) || defined( WONAPI_PARAMCOMPLETION_BY_VALUE )
+// MATCH-ONLY: the constructor's parameter, a SmartPtr< RefCount > by value: 0x006cff90 calls the
+// release that 0x006cfc00 expands, and 0x006d4ee0 calls its copy at 0x006dbc40, which 0x006d4ad0 and
+// 0x006d4cd0 expand.
+class fn_006cff90_argument
+{
+public:
+	fn_006cff90_argument( WONAPI::RefCount* object )
+	{
+		::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 );
+		m_value = object;
+	}
+#ifdef WONAPI_PARAMCOMPLETION_POINTER
+	~fn_006cff90_argument() { reinterpret_cast< tElement_006dbc40* >( this )->tElement_006dbc40::~tElement_006dbc40(); }
+#else
+	~fn_006cff90_argument()
+	{
+		if( m_value )
+			reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+	}
+#endif
+
+	WONAPI::RefCount* m_value;
+};
+#endif
+
 #ifdef WONAPI_PARAMCOMPLETION_POINTER
 // MATCH-ONLY: for unsorted/fn_006D4000.cpp alone: 0x006d4ee0 builds the parameter from the plain
 // pointer, by the constructor 0x006dc760, which is claimed in unsorted/fn_006DC000.cpp under this
@@ -94,31 +117,10 @@ namespace WONAPI { template<> class SmartPtr< fn_006dc760_Value >
 class fn_006dc760_copy : public WONAPI::SmartPtr< fn_006dc760_Value >
 {
 public:
-	fn_006dc760_copy( const WONAPI::SmartPtr< WONAPI::RefCount >& other ) :
-		WONAPI::SmartPtr< fn_006dc760_Value >( reinterpret_cast< fn_006dc760_Value* >( other.get() ) )
+	fn_006dc760_copy( const fn_006cff90_argument& other ) :
+		WONAPI::SmartPtr< fn_006dc760_Value >( reinterpret_cast< fn_006dc760_Value* >( other.m_value ) )
 	{
 	}
-};
-#endif
-
-#ifdef WONAPI_PARAMCOMPLETION_BY_VALUE
-// MATCH-ONLY: the constructor's parameter, a SmartPtr< RefCount > by value: 0x006cff90 calls the
-// release that 0x006cfc00 expands.
-class fn_006cff90_argument
-{
-public:
-	fn_006cff90_argument( WONAPI::RefCount* object )
-	{
-		::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 );
-		m_value = object;
-	}
-	~fn_006cff90_argument()
-	{
-		if( m_value )
-			reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
-	}
-
-	WONAPI::RefCount* m_value;
 };
 #endif
 
@@ -150,7 +152,7 @@ namespace WONAPI { template< class tnResult, class tnParam > class ParamCompleti
 
 #ifdef WONAPI_PARAMCOMPLETION_POINTER
 		// HYPOTHESIS: the parameter by value; its release is the last thing the constructor does.
-		ParamCompletion( iHandler handler, tnParam param ) :
+		ParamCompletion( iHandler handler, fn_006cff90_argument param ) :
 			m_handler( handler ),
 			m_param( param )
 		{

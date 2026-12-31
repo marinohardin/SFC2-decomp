@@ -66,6 +66,7 @@ namespace WONAPI { class Auth2Certificate : public WONAPI::AuthCertificateBase
 		}
 		virtual ~Auth2Certificate();	// 0x006d8bc0
 		virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );
+		virtual bool fn_006d48e0( unsigned long first, unsigned long second, unsigned short value );
 
 	private:
 #ifdef WONAPI_AUTH2CERTIFICATE_SECTIONS	// MATCH-ONLY: for the unit of 0x006d4560, which expands the first
