@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tNetMsg_kCreateDirect.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/fn_004e20f4_field2c_type.h"
@@ -72,6 +74,11 @@ extern const float dc_g_phaser2Ranges[];	// 0x00856a9c
 extern const float dc_g_phaser3Ranges[];	// 0x00856ae0
 extern const float dc_g_phaser4Ranges[];	// 0x00856b48
 extern const float dc_g_phaserG2Ranges[];	// 0x00856bac
+
+// HYPOTHESIS: a global matrix at 0x0092ef10; its name is not known.
+// FUNCTION: STARFLEETOP 0x004e1e6c
+// FUNCTION: STARFLEETOP 0x004e1e7d
+tMatrix g_0092ef10;
 
 // FUNCTION: STARFLEETOP 0x004e1e8f
 tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
