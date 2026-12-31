@@ -270,6 +270,7 @@ class fn_006b9b20_object
 public:
 	void fn_006b9b40();
 	fn_006b9b20_object* fn_006b9b20( unsigned int flags );
+	fn_006b9b20_object* fn_006b9c20( unsigned int flags );
 };
 
 // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
@@ -327,6 +328,17 @@ struct fn_006b9d00_argument
 
 typedef void (*fn_006b9d00_callback)( fn_006b9c80_object** handle, fn_006b9d00_argument* argument, void* context );
 void fn_006bb790( fn_006b9c80_object** handle, int );
+
+// MATCH-ONLY: stands in for a compiler-generated scalar deleting destructor with the
+// destructor inlined; it stores the same vftable as 0x006b9b40.
+// FUNCTION: STARFLEETOP 0x006b9c20
+fn_006b9b20_object* fn_006b9b20_object::fn_006b9c20( unsigned int flags )
+{
+	*(void**) this = g_007b9cb4;
+	if ( flags & 1 )
+		operator delete( this );
+	return this;
+}
 
 // FUNCTION: STARFLEETOP 0x006b9c40
 int fn_006b9c40( void* object )

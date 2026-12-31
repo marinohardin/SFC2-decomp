@@ -616,3 +616,9 @@ void fn_006c6e10(int chat, int *message)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c7190
+int fn_006c7190(int chat, int *request)
+{
+	return fn_006c30f0((int *)chat + 6, "PONG %s", request[7]);
+}

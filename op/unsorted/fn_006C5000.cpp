@@ -618,3 +618,20 @@ void fn_006c5f10(int chat, const char *nick, const char *user, const char *host)
 	args[2] = (int)host;
 	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5f90, args);
 }
+
+void *fn_006bf750(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006c5f90
+void fn_006c5f90(void *entry, void *data)
+{
+	const char **args = (const char **)data;
+	fn_006c5aa0_member *member =
+		(fn_006c5aa0_member *)fn_006bf750((fn_006bf5f0_table *)((int *)entry)[0xb0 / 4], (void *)args[0]);
+	if (member) {
+		strncpy(member->m_80, args[1], 24);
+		member->m_80[23] = 0;
+		strncpy(member->m_98, args[2], 24);
+		member->m_98[23] = 0;
+		member->m_b0 = 1;
+	}
+}
