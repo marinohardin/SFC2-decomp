@@ -45,14 +45,14 @@ public:
 	~tSmartPtr();
 };
 
-// MATCH-ONLY: the smart pointer to the requests and the pipes, whose class is not recovered, as the
-// class above under a name of its own; its destructor is 0x005d8703.
-class fn_00720b30_ptr : public tConstSmartPtr<tLanguageTag>
-{
-public:
-	fn_00720b30_ptr() {}
-	~fn_00720b30_ptr();
-};
+#include "unsorted/fn_00720b30_ptr.h"
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the map of requests as 0x00720b30 inserts into it (0x00720ee0), specialized with the
 // library's types and that member only, so that it stays a call. The values are of a type of their

@@ -21,6 +21,11 @@ nSwitch::tGetConnectionIP::tGetConnectionIP( const tAddress& address, int32 para
 {
 }
 
+// The deleting destructor of the request; the compiler generates it.
+// HYPOTHESIS: every byte agrees; the difference is the name of the destructor it calls (0x00714750),
+// which the symbol table gives to a preference pair's and fn_00714380.cpp claims as the request's.
+// FUNCTION: STARFLEETOP 0x007267d0 ??_GtGetConnectionIP@nSwitch@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x007267f0
 nSwitch::tGetConnectionIP::tGetConnectionIP()
 {
