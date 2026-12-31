@@ -94,7 +94,19 @@ public:
 // Name from the exe's RTTI, which gives it the bases WONAPI::ServerOp, AsyncOpWithTracker and
 // AsyncOp. HYPOTHESIS: fn_006e0520_owner stands for the last of them, whose members are claimed
 // there; and the constructor takes the counted object as a plain pointer.
-namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
+// MATCH-ONLY: the unit of the destructor (0x005d8ff5) takes the base and the members it destroys;
+// the other units keep the members of the stand-in base they use. The size is the same.
+#ifdef SERVERREQUESTOP_ON_SERVEROP
+#include <list>
+#define SERVERREQUESTOP_BASE WONAPI::ServerOp
+#define SERVERREQUESTOP_RESULT field_30
+// The copy of the list's destructor that 0x005d8ff5 calls (0x005d6a72).
+template<> std::list<int>::~list();
+#else
+#define SERVERREQUESTOP_BASE fn_006e0520_owner
+#define SERVERREQUESTOP_RESULT m30
+#endif
+namespace WONAPI { class ServerRequestOp : public SERVERREQUESTOP_BASE
 	{
 	public:
 		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
@@ -103,9 +115,21 @@ namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
 		virtual long fn_005d9082();
 
 	protected:
+#ifdef SERVERREQUESTOP_ON_SERVEROP
+		// HYPOTHESIS: the types, from what the destructor releases; only their offsets are recovered.
+		char field_88[ 0x9c - 0x88 ];
+		std::list<int> field_9c;
+		char field_a8[ 0xac - 0xa8 ];
+		WONAPI::SmartPtr< fn_0046de63_Object > field_ac;
+		char field_b0[ 0xd0 - 0xb0 ];
+		WONAPI::SmartPtr< fn_0046de63_Object > field_d0;
+		WONAPI::SmartPtr< fn_0046de63_Object > field_d4;
+		WONAPI::SmartPtr< fn_0046de63_Object > field_d8;
+#else
 		char field_3c[ 0xd4 - 0x3c ];
 		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
 		char field_d8[ 0xdc - 0xd8 ];
+#endif
 	};
 }
 
@@ -121,7 +145,7 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		int fn_006d89e0();
 		int fn_006d9740( fn_006e19b0_object& reader );
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
-		int result() const { return m30; }
+		int result() const { return SERVERREQUESTOP_RESULT; }
 
 	private:
 		fn_006d4b60_ref< fn_0046de63_Object > field_dc;	// the owner

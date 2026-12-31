@@ -324,3 +324,14 @@ void fn_005d8fe9()
 {
 	atexit(fn_004bd431);
 }
+
+#define WONAPI_SERVEROP_DTOR_DECLARED
+#define SERVERREQUESTOP_ON_SERVEROP
+#include "unsorted/ServerOp.h"
+#include "unsorted/fn_006d4b60_owner.h"
+
+// FUNCTION: STARFLEETOP 0x005d9088
+// FUNCTION: STARFLEETOP 0x005d8ff5
+WONAPI::ServerRequestOp::~ServerRequestOp()
+{
+}
