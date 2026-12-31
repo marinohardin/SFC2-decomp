@@ -26,6 +26,11 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 {
 }
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00594a10 _$E17
+fn_004bd431_Object g_00594a10_object;
+
 // FUNCTION: STARFLEETOP 0x00594a1c
 nAsyncCharacterProcedures::tGetCharacterPosition::tGetCharacterPosition()
 {
