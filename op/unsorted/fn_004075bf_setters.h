@@ -153,4 +153,76 @@ void tShipSpecs::fn_004076ea( long value )
     m_588 = value;
 }
 
+// FUNCTION: STARFLEETOP 0x004076f7
+void tShipSpecs::fn_004076f7( long value )
+{
+    m_58c = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407704
+void tShipSpecs::fn_00407704( long value )
+{
+    m_590 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407711
+void tShipSpecs::fn_00407711( long value )
+{
+    m_594 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0040771e
+void tShipSpecs::fn_0040771e( long value )
+{
+    m_598 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0040772b
+void tShipSpecs::fn_0040772b( long value )
+{
+    m_59c = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407738
+void tShipSpecs::fn_00407738( long value )
+{
+    m_5b4 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407745
+void tShipSpecs::fn_00407745( long value )
+{
+    m_5b8 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407752
+void tShipSpecs::fn_00407752( long value )
+{
+    m_5bc = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0040775f
+void tShipSpecs::fn_0040775f( long value )
+{
+    m_5c0 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0040776c
+void tShipSpecs::fn_0040776c( long value )
+{
+    m_5c4 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407779
+void tShipSpecs::fn_00407779( long value )
+{
+    m_5c8 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00407786
+void tShipSpecs::fn_00407786( long value )
+{
+    m_5cc = value;
+}
+
 #endif // fn_004075bf_setters_h
