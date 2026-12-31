@@ -38,6 +38,14 @@ template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits
 	return --*_IGnext;
 }
 
+// HYPOTHESIS: the pointer precedes the two-byte advance of the get area, as at 0x0074e48d.
+// FUNCTION: STARFLEETOP 0x0074e469
+template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::_Gninc()
+{
+	--*_IGcnt;
+	return (*_IGnext)++;
+}
+
 // HYPOTHESIS: 0x0074dd78 advances the put area by a wide character count.
 // FUNCTION: STARFLEETOP 0x0074e479
 template<> void std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::pbump(int amount)
@@ -65,6 +73,7 @@ void fn_0074e444_use::apply(int amount)
 {
 	gbump(amount);
 	_Gndec();
+	_Gninc();
 	pbump(amount);
 	_Pninc();
 }

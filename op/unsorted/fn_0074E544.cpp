@@ -46,6 +46,7 @@ template<> void std::wstring::_Tidy( bool );
 template<> std::wstring& std::wstring::append( const std::wstring&, size_type, size_type );
 template<> std::wstring& std::wstring::append( size_type, wchar_t );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
+template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const;	// 0x0074fbb7
 
 int fn_0074d2ae(unsigned short value);
 

@@ -13,6 +13,7 @@
 // The library's members, defined here and in unsorted/fn_0074E000.cpp.
 template<> std::wfilebuf::~wfilebuf();
 template<> std::wfilebuf* std::wfilebuf::close();
+template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::_Gninc();	// 0x0074e469
 template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl which );
 
 extern std::wfilebuf g_00c80650;

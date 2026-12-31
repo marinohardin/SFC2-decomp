@@ -28,6 +28,20 @@ static inline int poolTakeToken(void **word)
 	}
 }
 
+// HYPOTHESIS: only the member at 0x0072f020 is declared.
+namespace CryptoPP { class DSABase
+{
+public:
+	virtual unsigned int MaxDigestLength() const;
+};
+}
+
+// FUNCTION: STARFLEETOP 0x0072f020
+unsigned int CryptoPP::DSABase::MaxDigestLength() const
+{
+	return 0xffffffff;
+}
+
 // HYPOTHESIS: the low two bits of the returned value are flags.
 unsigned long __stdcall fn_00731300(void *memory);
 

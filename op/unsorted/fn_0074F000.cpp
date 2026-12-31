@@ -231,6 +231,28 @@ fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_It
 	return _Rep( out, fill, padding );
 }
 
+// HYPOTHESIS: the separator at +0x0e of the wide numpunct.
+// FUNCTION: STARFLEETOP 0x0074fbb7
+template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const
+{
+	return _Ks;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit 0x0074fbb7, an inline member, in this unit.
+class fn_emit_0074fbb7 : public std::numpunct<wchar_t>
+{
+public:
+	typedef std::numpunct<wchar_t> Facet;
+	wchar_t emit() const;
+};
+
+#pragma inline_depth(0)
+wchar_t fn_emit_0074fbb7::emit() const
+{
+	return this->Facet::do_thousands_sep();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x0074fc6b
 template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* first, const wchar_t* last ) const
 {

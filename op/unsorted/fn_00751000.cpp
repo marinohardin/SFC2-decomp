@@ -174,6 +174,7 @@ template<> std::wstring std::numpunct<wchar_t>::truename() const
 #include "unsorted/fn_007514e3_init.h"	// 0x007514e3
 
 // MATCH-ONLY: VC6 otherwise inlines or omits the member at 0x007514cc.
+template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const;	// 0x0074fbb7
 template class std::numpunct<wchar_t>;
 
 // FUNCTION: STARFLEETOP 0x00751540

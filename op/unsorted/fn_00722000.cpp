@@ -17,6 +17,8 @@
 // MATCH-ONLY: declares operator delete as not throwing, which the destructors below rely on.
 #include <new>
 
+// FUNCTION: STARFLEETOP 0x00720d40 ??1?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@QAE@XZ
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the SDK defines tOptex's destructor and Leave inline; the unit expands both.
