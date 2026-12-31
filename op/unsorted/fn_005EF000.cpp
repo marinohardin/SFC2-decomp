@@ -52,8 +52,8 @@ public:
 #include "unsorted/fn_005ee1f6_owner.h"
 
 void fn_004d353e( long arg1, long arg2 );
-extern std::string g_00c394a0; // HYPOTHESIS: the timer group name, defined in fn_005ED8E5.cpp
-extern std::string g_00c39480; // HYPOTHESIS: the timer name, defined in fn_005ED8E5.cpp
+#include "unsorted/g_00c394a0_Owner.h" // HYPOTHESIS: the timer group name, defined in fn_005ED8E5.cpp
+#include "unsorted/g_00c39480_Owner.h" // HYPOTHESIS: the timer name, defined in fn_005ED8E5.cpp
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/fn_005EE000.cpp.
 inline void tOptex::Leave() throw()
@@ -90,7 +90,7 @@ void fn_005ee1f6_owner::fn_005ef01b()
 {
 	tOptex::tGuard guard( &f_19c );
 	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
-	tVisObject* object = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c394a0.c_str(), (long) g_00c39480.c_str() );
+	tVisObject* object = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c394a0_Owner::g_00c394a0.c_str(), (long) g_00c39480_Owner::g_00c39480.c_str() );
 	if ( object )
 	{
 		object->vfunction24( tString( f_16c ) );
@@ -333,6 +333,12 @@ void fn_005ef8a9()
 {
 	atexit(fn_004bd431);
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c39550; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ef8ba
+tMatrix g_00c39550;
 
 // FUNCTION: STARFLEETOP 0x005ef8cc
 fn_005ef938_object::fn_005ef938_object()
