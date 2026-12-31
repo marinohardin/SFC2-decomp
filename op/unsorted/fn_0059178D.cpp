@@ -13,6 +13,12 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00591781 _$E17
+fn_004bd431_Object g_00591781_object;
+
 // FUNCTION: STARFLEETOP 0x0059178d
 nAsyncCharacterProcedures::tAwardMedal::tAwardMedal()
 {

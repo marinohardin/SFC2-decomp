@@ -10,6 +10,13 @@
 
 extern tEntityMgr g_008e1060;
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e338; its name is not known.
+// FUNCTION: STARFLEETOP 0x00515c1a
+// FUNCTION: STARFLEETOP 0x00515c2b
+g_0096d858_Owner g_0096e338;
+
 // FUNCTION: STARFLEETOP 0x00515c3d
 tAIHelmOfficer::tAIHelmOfficer(int aShipID, tObject_005237dc *aPower)
 	: tPriorityPowerRequest((int)aPower),

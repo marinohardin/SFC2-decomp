@@ -1,5 +1,12 @@
 #include "unsorted/tAIWeaponOfficer.h"
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e188; its name is not known.
+// FUNCTION: STARFLEETOP 0x00513cec
+// FUNCTION: STARFLEETOP 0x00513cfd
+g_0096d858_Owner g_0096e188;
+
 // FUNCTION: STARFLEETOP 0x00513d0f
 tObject_00513d0f::tObject_00513d0f()
 {

@@ -9,6 +9,7 @@ class tCalculationData;
 // HYPOTHESIS: a global object at 0x0096e7c8 updated through 0x0051d7cf.
 class fn_0096e7c8_Object {
 public:
+	fn_0096e7c8_Object();
 	void fn_0051d7cf();
 	// HYPOTHESIS: false while the object cannot take the result yet (0x00521149 then calls it
 	// again); the types of the first three parameters are not recovered.

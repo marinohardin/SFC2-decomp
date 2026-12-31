@@ -12,7 +12,7 @@
 #include "unsorted/fn_00404230_open.h"
 
 // The campaign-info filename; 0x00576c0e writes the file under the same name.
-extern std::string g_00c38758;
+#include "unsorted/g_00c38758_Owner.h"
 
 // MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
 // (0x00571a7a); the function below calls it under that name.
@@ -53,7 +53,7 @@ inline int fn_00576ad6_budget( const int* p )
 // FUNCTION: STARFLEETOP 0x00576ad6
 bool tSFCFileDatabaseMgr::fn_00576ad6( tCampaignInfo* campaignInfo, const std::string& path )
 {
-	std::string filename = path + "\\" + g_00c38758;
+	std::string filename = path + "\\" + g_00c38758_Owner::g_00c38758;
 	bool loaded = false;
 	std::ifstream campaignInfoFile( filename.c_str(), std::ios::in | std::ios::binary );
 

@@ -1,17 +1,17 @@
 #include "unsorted/tBasicFileCache.h"
 
-// The class is in unsorted/tBasicFileCache.h; empty lines keep the line numbers.
+// The class is in unsorted/tBasicFileCache.h.
 
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a guarded static of a common header; its object is not known.
+// FUNCTION: STARFLEETOP 0x0050b95e
+void fn_0050b95e()
+{
+	atexit(fn_004bd431);
+}
 
 // FUNCTION: STARFLEETOP 0x0050b96a
 tBasicFileCache::tBasicFileCache( void ) throw()

@@ -12,6 +12,11 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tSpecEntry.h"
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0058ff41 _$E26
+fn_004bd431_Object g_0058ff41_object;
+
 // FUNCTION: STARFLEETOP 0x0058ff4d
 tSpecEntry::tSpecEntry()
 	: field_0xc( 23 ), field_0x30( 7 ), field_0x34( 0 ), field_0x38( 0 ), field_0x3c( 1 ),

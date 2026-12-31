@@ -11,6 +11,13 @@
 #include "unsorted/tMissionMap.h"
 #include "unsorted/tBaseWeapon.h"
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e1d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00514ab5
+// FUNCTION: STARFLEETOP 0x00514ac6
+g_0096d858_Owner g_0096e1d0;
+
 // MATCH-ONLY: the original calls 0x004382e3 without loading ecx, as a static member, while the
 // function is claimed as an ordinary one that does not use this.
 inline float fn_004382e3_call()

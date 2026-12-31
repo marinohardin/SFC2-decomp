@@ -151,3 +151,11 @@ void fn_005354fe()
 {
 	atexit(fn_0053550a);
 }
+
+// HYPOTHESIS: the atexit destructor of g_00c2f468, written out because its registration above
+// is claimed as a function of its own.
+// FUNCTION: STARFLEETOP 0x0053550a
+void fn_0053550a()
+{
+	g_00c2f468.~tSetupScript();
+}

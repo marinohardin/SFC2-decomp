@@ -44,6 +44,11 @@ inline tOptex::tGuard::~tGuard()
 
 tThreadState *fn_005d4c97();
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005838f3 _$E21
+fn_004bd431_Object g_005838f3_object;
+
 // FUNCTION: STARFLEETOP 0x005838ff
 fn_00585bde_owner::fn_00585bde_owner()
 	: fAccess( fn_005d4c97()->DefaultThreadObjectUse() ),

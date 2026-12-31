@@ -27,6 +27,14 @@ void __fastcall fn_005c7fc6( char* param_1, int, float param_2 );
 template<>
 std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055e630
+void fn_0055e630() { atexit( fn_004bd431 ); }
+
 // FUNCTION: STARFLEETOP 0x0055e63c
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate( const nDatabase::tID& param_1, bool param_2, const std::vector<tShip>& param_3, const tCompressedPosition& param_4, int32 param_5 )
 	: field_18( param_1, param_2 ), field_2c( param_3 ), field_3c( param_4 ), field_50( param_5 )

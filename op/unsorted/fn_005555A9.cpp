@@ -5,10 +5,10 @@
 #include "unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h"
 // The class is in unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h; empty lines keep the line numbers.
 
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0055559d _$E19
+fn_004bd431_Object g_0055559d_object;
 
 
 

@@ -1,5 +1,21 @@
 #include "unsorted/tAIDisruptorOfficer.h"
 #include "unsorted/tObject_0096eca8.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x005112b4
+void fn_005112b4()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a matrix at 0x0096d660 that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x005112c5
+tMatrix g_0096d660;
 
 // HYPOTHESIS: a named constant, not a literal: 0x005113c3 reads it only after the byte store
 // before it, which a literal does not wait for. The name is its address.

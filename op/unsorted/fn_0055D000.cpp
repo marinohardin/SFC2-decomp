@@ -24,13 +24,13 @@ tInput& operator>>( tInput& input, std::vector< tChatChannel >& value );
 
 #include "unsorted/fn_0055d1a4_string.h"
 // The wide string's erase (0x0055d0ee) and the class are in that header; empty lines keep the line numbers.
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055d001
+void fn_0055d001() { atexit( fn_004bd431 ); }
 
 
 
@@ -127,6 +127,10 @@ template<> std::wstring& std::wstring::append( size_type _M, wchar_t _C )
 
 // MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
 std::wstring& (std::wstring::*g_fn_0055d1cb)( std::wstring::size_type, wchar_t ) = &std::wstring::append;
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055d247
+void fn_0055d247() { atexit( fn_004bd431 ); }
 
 namespace nStoredProcedureArguments
 {

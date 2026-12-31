@@ -10,6 +10,12 @@
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0056bf9c _$E27
+fn_004bd431_Object g_0056bf9c_object;
+
 // FUNCTION: STARFLEETOP 0x0056bfa8
 nAsyncDatabaseProcedure::tAsyncDatabaseSingle::tAsyncDatabaseSingle() :
 	fField08( "Auto Save" ),

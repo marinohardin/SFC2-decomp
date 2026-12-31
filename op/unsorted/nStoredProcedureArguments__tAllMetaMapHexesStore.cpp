@@ -48,6 +48,18 @@ namespace nDataStore
 
 using namespace nStoredProcedureArguments;
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0054b28e
+void fn_0054b28e()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0054b29a
 tAllMetaMapHexesStore::tAllMetaMapHexesStore()
 {

@@ -8,6 +8,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+#include <stdlib.h>
 #include <vector>
 
 // HYPOTHESIS: the element class of the vector at +0x9c, as 0x0053cab7 is declared so far; the
@@ -27,6 +28,17 @@ tOutput& operator<<( tOutput& output, const std::vector< fn_0053cab7_elem >& val
 template<>
 tInput& operator>>( tInput& input, std::vector< tPlayingTeamInfo >& value );
 
+}
+
+// The destructor wrapper registered below, claimed in tListBox_News.cpp.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0053c60b
+void fn_0053c60b()
+{
+	atexit( fn_004bd431 );
 }
 
 // FUNCTION: STARFLEETOP 0x0053c617

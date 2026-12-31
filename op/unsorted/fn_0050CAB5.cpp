@@ -16,6 +16,16 @@
 // MATCH-ONLY: the list's node allocation is written out in unsorted/fn_00520000.cpp.
 template<> std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0050caa9
+void fn_0050caa9()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0050cab5
 fn_0050cb59_object::fn_0050cb59_object()
 {
@@ -56,16 +66,6 @@ template<> inline std::list<fn_0050cc11_entry*>::_Nodeptr std::list<fn_0050cc11_
 }
 
 #include "unsorted/fn_0050cc11_type.h"
-
-
-
-
-
-
-
-
-
-
 
 
 

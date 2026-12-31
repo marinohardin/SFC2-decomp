@@ -17,6 +17,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncDatabaseProcedure;
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0056762e _$E24
+fn_004bd431_Object g_0056762e_object;
+
 // The analysis names this address as the destructor; the body is the constructor.
 // FUNCTION: STARFLEETOP 0x0056763a
 tGetPreparedMission::tGetPreparedMission( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )

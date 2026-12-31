@@ -4,7 +4,22 @@ extern char g_00946688;
 extern long g_00946534;
 extern long g_00946538;
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
 float fn_005050e2( float value );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004fe7ff
+void fn_004fe7ff()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004fe810
+tMatrix g_00946540;
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.

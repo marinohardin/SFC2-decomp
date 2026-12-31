@@ -30,10 +30,10 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 
 
 
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00574538 _$E24
+fn_004bd431_Object g_00574538_object;
 // FUNCTION: STARFLEETOP 0x00574544
 tDataBaseHandler::tDataBaseHandler()
 {

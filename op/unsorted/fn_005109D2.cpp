@@ -1,3 +1,20 @@
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x005109af
+void fn_005109af()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a matrix at 0x0096d618 that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x005109c0
+tMatrix g_0096d618;
+
 // HYPOTHESIS: a 20-byte value type (five dwords) with an equality test; class unknown.
 struct fn_005109d2_Value {
     int m00;
@@ -356,6 +373,13 @@ inline fn_00510a85_object::~fn_00510a85_object()
 // FUNCTION: STARFLEETOP 0x00510f64
 // FUNCTION: STARFLEETOP 0x00510f5a
 fn_00510a85_object g_0096d5e0;
+
+// HYPOTHESIS: the startup code that points the queue pointer at 0x0096d5d8 to the queue above.
+// FUNCTION: STARFLEETOP 0x00510f7f
+void fn_00510f7f()
+{
+	g_p0096d5d8 = &g_0096d5e0;
+}
 
 // FUNCTION: STARFLEETOP 0x00510f8a
 void fn_00510f8a_object::fn_00510f8a()

@@ -5,6 +5,7 @@
 
 #include <list>
 #include <utility>
+#include <stdlib.h>
 
 // MATCH-ONLY: the library's node allocation of the list of long pairs, written out as a
 // specialization with the header's body so that it has source lines in this unit.
@@ -41,3 +42,13 @@ template<> list< pair<long, long> >::_Nodeptr list< pair<long, long> >::_Buynode
 // MATCH-ONLY: a pointer to a public member that calls _Buynode, so that the specialization is
 // emitted in this unit.
 void (std::list< std::pair<long, long> >::*g_fn_00510955)( const std::pair<long, long>& ) = &std::list< std::pair<long, long> >::push_back;
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0051098e
+void fn_0051098e()
+{
+	atexit( fn_004bd431 );
+}

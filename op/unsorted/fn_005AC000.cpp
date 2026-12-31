@@ -13,6 +13,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ac08c _$E17
+fn_004bd431_Object g_005ac08c_object;
+
 // FUNCTION: STARFLEETOP 0x005ac098
 nAsyncMapProcedures::tGetNearestBase::tGetNearestBase( void* relay ) :
 	field_44( relay )

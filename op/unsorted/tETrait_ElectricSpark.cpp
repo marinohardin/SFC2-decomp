@@ -15,6 +15,18 @@ extern double g_00c7c150;	// HYPOTHESIS: the game clock
 
 extern const char *g_0085ad90;	// HYPOTHESIS: the class name string pointer
 
+// HYPOTHESIS: a global matrix at 0x00c32118. It has a destructor that does nothing (the one
+// registered at exit is folded to 0x004bd431), so its class is a stand-in derived from tMatrix.
+class g_00c32118_Matrix : public tMatrix
+{
+public:
+	~g_00c32118_Matrix() {}
+};
+
+// FUNCTION: STARFLEETOP 0x0053699b
+// FUNCTION: STARFLEETOP 0x005369ac
+g_00c32118_Matrix g_00c32118;
+
 // FUNCTION: STARFLEETOP 0x005369be
 tETrait_ElectricSpark::tETrait_ElectricSpark() throw()
 {

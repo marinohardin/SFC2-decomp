@@ -10,11 +10,11 @@
 #include "unsorted/tDataBaseHandler.h"
 
 #include "unsorted/tDatabaseWatchdog.h"
+#include "unsorted/fn_004bd431_Object.h"
 
-
-
-
-
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00576122 _$E24
+fn_004bd431_Object g_00576122_object;
 
 
 

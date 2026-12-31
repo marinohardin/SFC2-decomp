@@ -7,8 +7,15 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include <stdlib.h>
 
 using namespace nStoredProcedureArguments;
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0054cf37
+void fn_0054cf37() { atexit( fn_004bd431 ); }
 
 // FUNCTION: STARFLEETOP 0x0054cf43
 tMetaMapHexRequest::tMetaMapHexRequest()

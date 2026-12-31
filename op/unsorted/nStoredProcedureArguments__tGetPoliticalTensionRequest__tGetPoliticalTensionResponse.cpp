@@ -29,17 +29,16 @@ long __fastcall fn_005c7fb7(tCurrentTime* param_1);
 
 #include "unsorted/tGetPoliticalTensionResponse.h"
 
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0054b849
+void fn_0054b849()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x0054b855
 nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::tGetPoliticalTensionResponse()

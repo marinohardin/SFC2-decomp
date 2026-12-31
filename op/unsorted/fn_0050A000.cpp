@@ -23,14 +23,22 @@ fn_0050a25d_objg00967c68::fn_0050a25d_objg00967c68()
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the atexit registration of the global at 0x00967c68; its destructor wrapper at
-// 0x0050a253 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of the global at 0x00967c68, and its destructor wrapper.
 void fn_0050a253();
+void fn_005d80e0( void * );
 
 // FUNCTION: STARFLEETOP 0x0050a247
 void fn_0050a247()
 {
 	atexit(fn_0050a253);
+}
+
+// MATCH-ONLY: the empty body at 0x005d80e0, called with the object in ecx, as a destructor is.
+// FUNCTION: STARFLEETOP 0x0050a253
+void fn_0050a253()
+{
+	typedef void (__fastcall *fn_005d80e0_Call)( void * );
+	((fn_005d80e0_Call)fn_005d80e0)( &g_00967c68 );
 }
 
 // FUNCTION: STARFLEETOP 0x0050a25d

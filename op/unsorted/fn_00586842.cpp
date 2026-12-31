@@ -13,6 +13,11 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00586836 _$E17
+fn_004bd431_Object g_00586836_object;
+
 // FUNCTION: STARFLEETOP 0x00586842
 nAsyncShipProcedures::tAssignShip::tAssignShip( void* relay ) :
 	field_84( (int32)relay )

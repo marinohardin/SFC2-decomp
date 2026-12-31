@@ -15,7 +15,7 @@ inline tOptex::tGuard::~tGuard()
 
 #include "unsorted/fn_0059c139_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
-
+#include "unsorted/fn_004bd431_Object.h"
 
 
 
@@ -291,3 +291,7 @@ long fn_0059c139_owner::fn_0059c427()
 
 	return fValue178;
 }
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0059c45c _$E8
+fn_004bd431_Object g_0059c45c_object;

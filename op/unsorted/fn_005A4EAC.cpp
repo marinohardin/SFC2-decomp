@@ -11,6 +11,11 @@
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005a4ea0 _$E17
+fn_004bd431_Object g_005a4ea0_object;
+
 // MATCH-ONLY: leaves no code. Its calls below, after the block and never reached (as in
 // unsorted/fn_00636000.cpp), change the shares of VC6's inline budget, so that the stream's `vbase destructor' (0x00401fd2) is expanded, as in the original;
 // what changed that budget there is not recovered.

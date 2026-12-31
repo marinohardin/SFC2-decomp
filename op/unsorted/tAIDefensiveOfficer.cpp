@@ -9,6 +9,13 @@
 
 extern tEntityMgr g_008e1060;
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e218; its name is not known.
+// FUNCTION: STARFLEETOP 0x00514e7e
+// FUNCTION: STARFLEETOP 0x00514e8f
+g_0096d858_Owner g_0096e218;
+
 // FUNCTION: STARFLEETOP 0x00514ea1
 tAIDefensiveOfficer::tAIDefensiveOfficer(int aShipID)
 	: tAIShieldReinforcementOfficer(aShipID), field_0x24(0), field_0x28(-1), field_0x30(0.0)

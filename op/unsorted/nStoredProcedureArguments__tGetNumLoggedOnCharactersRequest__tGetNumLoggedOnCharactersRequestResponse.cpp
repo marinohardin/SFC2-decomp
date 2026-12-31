@@ -8,10 +8,10 @@
 
 // The class is in the header included above; empty lines keep the line numbers.
 
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005551f3 _$E17
+fn_004bd431_Object g_005551f3_object;
 
 
 

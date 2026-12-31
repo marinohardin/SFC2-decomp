@@ -29,6 +29,20 @@ public:
 
 extern tMatrix gMatrix_00967bc8;	// HYPOTHESIS: an identity matrix
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a library static's exit destructor; which static
+// is not known.
+// FUNCTION: STARFLEETOP 0x0050973c
+void fn_0050973c()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x00967bc8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0050974d
+tMatrix gMatrix_00967bc8;
+
 // Draws the model around the camera: the camera matrix without its translation, and no depth test.
 // FUNCTION: STARFLEETOP 0x0050975f
 void fn_00967bc0_Object::fn_0050975f(tView3D *view)
@@ -161,6 +175,10 @@ void fn_00509b30()
 	atexit(fn_004bd431);
 }
 
+// HYPOTHESIS: a global matrix at 0x00967c20; its name is not known.
+// FUNCTION: STARFLEETOP 0x00509b41
+tMatrix gMatrix_00967c20;
+
 // HYPOTHESIS: the global holds an allocator-like object whose second virtual releases a pointer.
 class fn_008cc620_Object {
 public:
@@ -176,10 +194,15 @@ class fn_00509ba2_Holder {
 public:
 	void* m_ptr[3];
 	char m_active;
+	fn_00509ba2_Holder() : m_active(0) {}
 	void fn_00509b60();
 	void fn_00509ba2();
 	void fn_00509bd1(tView3D *view, const tPoint3 &center);
 };
+
+// HYPOTHESIS: the space dust textures at 0x00967c10; its name is not known.
+// FUNCTION: STARFLEETOP 0x00509b58
+fn_00509ba2_Holder g_00967c10;
 
 // FUNCTION: STARFLEETOP 0x00509b60
 void fn_00509ba2_Holder::fn_00509b60()

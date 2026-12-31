@@ -19,6 +19,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0059645f _$E17
+fn_004bd431_Object g_0059645f_object;
+
 // FUNCTION: STARFLEETOP 0x0059646b
 nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate::tGetLoggedOnAICharactersAnyForUpdate( fn_0059af50_owner* owner ) :
 	field_5c( owner )

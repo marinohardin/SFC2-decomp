@@ -3,7 +3,21 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00525c44
+void fn_00525c44()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00525c55
+tMatrix g_0096eb88;
 
 // Moves a point from the leader's place in a formation to that of the ship with the given index.
 // HYPOTHESIS: param_1 is the formation's shape, param_2 its side (0, 1 for both, 2), param_6 the

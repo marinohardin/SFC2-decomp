@@ -20,6 +20,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncDatabaseProcedure;
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005642be _$E17
+fn_004bd431_Object g_005642be_object;
+
 // FUNCTION: STARFLEETOP 0x005642ca
 tLogOnCharacter::tLogOnCharacter( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
 {

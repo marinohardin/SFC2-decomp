@@ -87,6 +87,11 @@ inline tOptex::~tOptex() throw()
 
 
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0058fccf _$E22
+fn_004bd431_Object g_0058fccf_object;
+
 // FUNCTION: STARFLEETOP 0x0058fcdb
 tShipYard::tShipYard()
 	: m_04( fn_005d4c97()->DefaultThreadObjectUse() )

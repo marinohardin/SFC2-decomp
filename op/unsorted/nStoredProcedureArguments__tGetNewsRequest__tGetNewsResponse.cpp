@@ -1,6 +1,13 @@
 #include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055c909
+void fn_0055c909() { atexit( fn_004bd431 ); }
 
 // FUNCTION: STARFLEETOP 0x0055c915
 void nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::StreamOut( nDataStore::tOutput& output ) const

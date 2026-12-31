@@ -8,6 +8,7 @@
 
 #include "unsorted/tFx_HeavyPhaser.h"
 #include "unsorted/tFx_ESGLance.h"
+#include <stdlib.h>
 
 extern int gObject_0092f600;
 
@@ -15,9 +16,20 @@ float fn_004baeb1(float x);
 
 static const float kFloatToInt = 12582912.0f;	// 0x007aa3e8
 
+// The destructor the atexit stubs of the library's statics register: it only returns.
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id (its guard is at
+// 0x00c8193c); the harness cannot claim the library's own copy, which has source lines.
+// FUNCTION: STARFLEETOP 0x004f5502
+void fn_004f5502()
+{
+	atexit(fn_004bd431);
+}
 
-
+// HYPOTHESIS: a global matrix at 0x00934530; its name is not known.
+// FUNCTION: STARFLEETOP 0x004f5513
+tMatrix g_00934530;
 
 // FUNCTION: STARFLEETOP 0x004f5525
 tFx_HeavyPhaser::tFx_HeavyPhaser(const tPoint3 &p, const tPoint3 &p2)

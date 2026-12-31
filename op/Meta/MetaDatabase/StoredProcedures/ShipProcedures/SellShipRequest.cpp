@@ -14,6 +14,12 @@
 template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init(); // unsorted/fn_00485000.cpp
 #include "unsorted/fn_00485818_init.h"	// the other map's
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00559ccd _$E19
+fn_004bd431_Object g_00559ccd_object;
+
 // FUNCTION: STARFLEETOP 0x00559cd9
 nStoredProcedureArguments::tSellShipRequest::tSellShipResponse::tSellShipResponse( int32 param_1 )
 	: tResponse( param_1 )
@@ -107,7 +113,7 @@ double tTradeInRates::fGetRate( const std::string& shipClass )
 	validate( rate != fTradeInRates.end() );
 	return rate->second;
 }
-#line 111
+#line 117
 
 // FUNCTION: STARFLEETOP 0x0055a18e
 double tShipRepairRates::fGetRate( fShipRepairRateNode* rate )
@@ -117,7 +123,7 @@ double tShipRepairRates::fGetRate( fShipRepairRateNode* rate )
 	validate( rate != fRepairRates.end() );
 	return rate->fRate;
 }
-#line 121
+#line 127
 
 // FUNCTION: STARFLEETOP 0x0055a1e2
 double* tShipItemRates::fGetRateAddress( fShipRepairRateNode* rate )

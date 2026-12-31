@@ -192,3 +192,26 @@ void fn_00535de0_use( std::vector< tShipStrength >* v )
 {
 	v->reserve( 1 );
 }
+
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified yet; 0x004bd431 is its destructor.
+// FUNCTION: STARFLEETOP 0x00535eb5
+void fn_00535eb5()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00535ec6
+tMatrix g_00c31f60;
+
+// HYPOTHESIS: the atexit registration of a global not identified yet; 0x004bd431 is its destructor.
+// FUNCTION: STARFLEETOP 0x00535eed
+void fn_00535eed()
+{
+	atexit(fn_004bd431);
+}

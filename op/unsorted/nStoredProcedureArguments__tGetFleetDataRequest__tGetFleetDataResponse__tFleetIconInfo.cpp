@@ -10,6 +10,14 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tGetFleetDataRequest__tGetFleetDataResponse.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x005544af
+void fn_005544af() { atexit( fn_004bd431 ); }
+
 namespace nStoredProcedureArguments
 {
 

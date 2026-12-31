@@ -3,6 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include <string>
 #include <vector>
 
@@ -43,6 +44,17 @@ std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
 
 
+
+// The destructor wrapper registered below, claimed in tListBox_News.cpp.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0053d1ff
+void fn_0053d1ff()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: tObject_0053d20b is tTeamMissionCompleteResults; this is its compiler-made
 // memberwise assignment, written out.

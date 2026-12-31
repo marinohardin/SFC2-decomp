@@ -9,17 +9,17 @@
 #define DATASTORE_OUT_OF_LINE_GET	// MATCH-ONLY: the original calls the out-of-line copy of tInput::Get (0x0042a309)
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0053aa7a_find.h"
-
-
-// The blank lines below keep the original's line numbers, which the assertions carry.
-// The vector writer is defined in unsorted/fn_0054C000.cpp.
+#include <stdlib.h>
+void fn_004bd431();
+// The blank lines below keep the original's line numbers, which the assertions carry. The vector writer is in unsorted/fn_0054C000.cpp.
 namespace nDataStore
 {
 template<> tOutput& operator<<( tOutput& output, const std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value );
 }
 #include "unsorted/fn_0054c6bb_vector.h"
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0054bd67
+void fn_0054bd67() { atexit( fn_004bd431 ); }
 namespace nStoredProcedureArguments
 {
 

@@ -6,6 +6,18 @@
 
 
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// the object it belongs to is not known.
+// FUNCTION: STARFLEETOP 0x00524863
+void fn_00524863()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0052486f
 fn_0052486f_Owner::fn_0052486f_Owner()
 {

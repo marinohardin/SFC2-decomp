@@ -11,11 +11,11 @@
 #include <math.h>
 
 // HYPOTHESIS: a list of up to 25 pairs and its count; the exe gives no names.
-struct fn_0050c35e_entry
-{
-	long field_0;
-	long field_4;
-};
+#include "unsorted/fn_0050c35e_entry.h"
+
+
+
+
 
 extern long g_009691d8;
 extern fn_0050c35e_entry g_009691e0[];

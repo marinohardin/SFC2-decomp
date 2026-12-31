@@ -22,10 +22,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 #include "unsorted/fn_00561106_object.h"
 // The class is in the header; empty lines keep the line numbers.
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005610e9 _$E24
+fn_004bd431_Object g_005610e9_object;
 
 
 

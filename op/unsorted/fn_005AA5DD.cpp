@@ -13,6 +13,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005aa5d1 _$E17
+fn_004bd431_Object g_005aa5d1_object;
+
 // FUNCTION: STARFLEETOP 0x005aa5dd
 nAsyncMapProcedures::tCorrectBaseAIBug::tCorrectBaseAIBug( tMapRelayS* relay, void* ctlr ) :
 	field_44( relay ),

@@ -419,6 +419,13 @@ void tObject_00523644::fn_00523668(int index)
 	m_200--;
 }
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096ea20; its name is not known.
+// FUNCTION: STARFLEETOP 0x005236b5
+// FUNCTION: STARFLEETOP 0x005236c6
+g_0096d858_Owner g_0096ea20;
+
 #include "unsorted/tObject_005237dc.h"
 #include "unsorted/tHelmOfficerSystem.h"
 

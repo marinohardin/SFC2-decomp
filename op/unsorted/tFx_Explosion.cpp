@@ -18,6 +18,22 @@
 
 // The class was a stand-in with its own slots; empty lines keep the line numbers.
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004f29be
+void fn_004f29be()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: an identity matrix (the name other units use).
+// FUNCTION: STARFLEETOP 0x004f29cf
+tMatrix gMatrix_009340e0;
+
 // FUNCTION: STARFLEETOP 0x004f29e1
 tFx_Explosion::tFx_Explosion()
 {

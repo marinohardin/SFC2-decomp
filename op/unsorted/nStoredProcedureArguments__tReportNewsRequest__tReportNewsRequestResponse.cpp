@@ -4,6 +4,13 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nStoredProcedureArguments__tReportNewsRequest.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055ccf9
+void fn_0055ccf9() { atexit( fn_004bd431 ); }
 
 // FUNCTION: STARFLEETOP 0x0055cd05
 nStoredProcedureArguments::tReportNewsRequest::tReportNewsRequestResponse::tReportNewsRequestResponse()
