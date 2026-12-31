@@ -1,5 +1,5 @@
 #define STRICT
-#define tView3D_multipass_textures   // MATCH-ONLY: the enum of mSetupTexture (tApp3dBase.h, tD3DViewMgr.h)
+
 #include <windows.h>
 #include <string.h>
 #include "dmp3d/dx6/d3dframe.h"
@@ -384,7 +384,7 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 									}
 									else
 									{
-										vfunction54(0);
+										mSetupTexture( (eMultipassTextures)0 );
 									}
 
 									if (HARDWARE_CAPS.dwFlags)
@@ -431,7 +431,7 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 									field_3c3c = 1;
 									if (field_3c42 && !HasZBufferLessHSR(CHOSEN_CAPS))
 										field_3c3c = 3;
-									vfunction101();
+									mTestLuminanceTexturing();
 									return 1;
 								}
 							}
@@ -503,31 +503,31 @@ void tD3DViewMgr::mTestLuminanceTexturing()
 	DWORD passes;
 	unsigned char alphaTest = mAlphaTestEnable(0);
 	unsigned char blend = mBlendEnable(0);
-	vfunction54(2);
+	mSetupTexture( (eMultipassTextures)2 );
 	if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
 	{
 		mBlendEnable(1);
 		vfunction42(1, 4);
-		vfunction54(1);
+		mSetupTexture( (eMultipassTextures)1 );
 		if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
 			field_800c |= 1;
 	}
 
 	mAlphaTestEnable(1);
 	mBlendEnable(0);
-	vfunction54(2);
+	mSetupTexture( (eMultipassTextures)2 );
 	if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
 	{
 		mBlendEnable(1);
 		vfunction42(1, 4);
-		vfunction54(1);
+		mSetupTexture( (eMultipassTextures)1 );
 		if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
 			field_800c |= 2;
 	}
 
 	mAlphaTestEnable(alphaTest);
 	mBlendEnable(blend);
-	vfunction54(0);
+	mSetupTexture( (eMultipassTextures)0 );
 }
 
 #undef D3D_DEVICE
