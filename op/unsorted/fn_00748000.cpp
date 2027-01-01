@@ -307,3 +307,10 @@ BOOL CALLBACK fn_00748ab4(LPSTR locale)
 	}
 	return !(g_00c80298 & 4);
 }
+
+// FUNCTION: STARFLEETOP 0x00748b3a
+void fn_00748b3a()
+{
+	g_00c80298 |= 0x104;
+	g_00c80280 = g_00c8029c = GetUserDefaultLCID();
+}
