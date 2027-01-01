@@ -374,3 +374,21 @@ void fn_007457e6()
 	*out = 0;
 	g_00c81d50 = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x0074589f
+void fn_0074589f()
+{
+	int argc, size;
+	if (!g_00c81d54)
+		fn_0073fa84();
+	GetModuleFileNameA(0, (char *)g_00c80114, MAX_PATH);
+	g_00c7ffa8 = g_00c80114;
+	unsigned char *cmd = !*g_00c82d84 ? g_00c80114 : g_00c82d84;
+	fn_00745938(cmd, 0, 0, &argc, &size);
+	char **argv = (char **)malloc(argc * sizeof(char *) + size);
+	if (!argv)
+		_amsg_exit(8);
+	fn_00745938(cmd, argv, (char *)(argv + argc), &argc, &size);
+	g_00c7ff8c = argc - 1;
+	g_00c7ff90 = argv;
+}
