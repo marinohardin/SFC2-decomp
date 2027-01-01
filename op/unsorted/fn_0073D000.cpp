@@ -113,3 +113,9 @@ int fn_0073ddeb(va_list *args)
 }
 
 #include <stdarg.h>
+
+// FUNCTION: STARFLEETOP 0x0073ddf8
+__int64 fn_0073ddf8(va_list *args)
+{
+	return va_arg(*args, __int64);
+}
