@@ -310,3 +310,41 @@ void fn_0073fa84()
 		g_00c81d54 = 1;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073faa0
+char *fn_0073faa0(char *out, const char *src, unsigned int count)
+{
+	char *saved = out;
+	if (!g_00c81b3c) {
+		return strncpy(out, src, count);
+	} else {
+		fn_0073b130(25);
+		while (count) {
+			--count;
+			unsigned char c = *src;
+			if (g_00c81c41[c] & 4) {
+				*out = c;
+				++out;
+				++src;
+				if (!count) {
+					out[-1] = 0;
+					break;
+				}
+				--count;
+				if (!(*out++ = *src++)) {
+					out[-2] = 0;
+					break;
+				}
+			} else {
+				*out = c;
+				++out;
+				++src;
+				if (!c) break;
+			}
+		}
+		while (count--)
+			*out++ = 0;
+		fn_0073b191(25);
+	}
+	return saved;
+}
