@@ -174,3 +174,15 @@ Replicator::Replicator() : error(3), invalid(1)
 fn_0074538f_node::fn_0074538f_node() throw() : next(0)
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0074539c
+fn_0074538f_node *fn_0074538f_node::fn_0074539c()
+{
+	void *storage = g_00c800e0.fn_00744a09(sizeof(fn_00745500_ref), 0);
+	if (storage) {
+		void *inner = g_00c800e0.fn_00744a09(sizeof(DName), 0);
+		DName *name = inner ? ::new (inner) DName(this) : 0;
+		return ::new (storage) fn_00745500_ref(name);
+	}
+	return 0;
+}
