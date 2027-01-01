@@ -385,3 +385,15 @@ int fn_0073bcee(const unsigned int **exception)
 	const unsigned int *record = *exception;
 	return record[0] == 0xe06d7363 && record[4] == 3 && record[5] == 0x19930520 && !record[7];
 }
+
+// FUNCTION: STARFLEETOP 0x0073bf43
+char *fn_0073bf43(char *object, const int *offsets)
+{
+	char *result = object + offsets[0];
+	int displacement = offsets[1];
+	if (displacement >= 0) {
+		char *table = *(char **)(object + displacement);
+		result += *(int *)(table + offsets[2]) + displacement;
+	}
+	return result;
+}
