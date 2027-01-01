@@ -350,3 +350,32 @@ overflow:
 	((unsigned int *)value)[2] = sign ? 0xffff8000 : 0x7fff8000;
 	((unsigned int *)value)[0] = ((unsigned int *)value)[1] = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a6ca
+void fn_0074a6ca(unsigned short *value, int power, int extended)
+{
+	unsigned long table = (unsigned long)g_00892210 - 8 * 12;
+	if (!power)
+		return;
+	if (power < 0) {
+		power = -power;
+		table = (unsigned long)g_00892370 - 8 * 12;
+	}
+	if (!extended)
+		value[0] = 0;
+	while (power) {
+		int digit = power & 7;
+		table += 7 * 12;
+		power >>= 3;
+		if (digit) {
+			const unsigned short *factor = (const unsigned short *)(table + digit * 12);
+			struct Factor { unsigned short parts[6]; } copy;
+			if (factor[0] >= 0x8000) {
+				copy = *(const Factor *)factor;
+				--*(unsigned int *)(copy.parts + 1);
+				factor = copy.parts;
+			}
+			fn_0074a4aa(value, factor);
+		}
+	}
+}
