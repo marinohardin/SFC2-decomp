@@ -343,3 +343,21 @@ void fn_0073b9b3(Record *e, Frame *frame, void *ctx, void *disp, Info *info, int
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073ba5d
+int fn_0073ba5d(Handler *handler, Conversion *type, Thrown *info)
+{
+	const char *wanted = (const char *)handler->type;
+	if (!wanted || !wanted[8])
+		return 1;
+	const char *actual = (const char *)type->type;
+	if (wanted != actual && strcmp(wanted + 8, actual + 8))
+		return 0;
+	if ((type->flags & 2) && !(handler->flags & 8))
+		return 0;
+	if ((info->flags & 1) && !(handler->flags & 1))
+		return 0;
+	if ((info->flags & 2) && !(handler->flags & 2))
+		return 0;
+	return 1;
+}
