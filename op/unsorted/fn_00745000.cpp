@@ -343,3 +343,34 @@ unsigned char *fn_0074578e()
 		++p;
 	return p;
 }
+
+// FUNCTION: STARFLEETOP 0x007457e6
+void fn_007457e6()
+{
+	if (!g_00c81d54)
+		fn_0073fa84();
+	int count = 0;
+	char *p;
+	for (p = g_00c7fecc; *p; p += strlen(p) + 1) {
+		if (*p != '=')
+			++count;
+	}
+	char **out;
+	if (!(g_00c7ff98 = out = (char **)malloc((count + 1) * sizeof(char *))))
+		_amsg_exit(9);
+	for (p = g_00c7fecc; *p;) {
+		unsigned size = strlen(p) + 1;
+		if (*p != '=') {
+			*out = (char *)malloc(size);
+			if (!*out)
+				_amsg_exit(9);
+			strcpy(*out, p);
+			++out;
+		}
+		p += size;
+	}
+	::operator delete(g_00c7fecc);
+	g_00c7fecc = 0;
+	*out = 0;
+	g_00c81d50 = 1;
+}
