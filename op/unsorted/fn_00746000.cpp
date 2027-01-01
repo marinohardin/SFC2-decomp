@@ -353,3 +353,28 @@ int fn_007465bd(const unsigned int *value)
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x007465d8
+void fn_007465d8(unsigned int *value, int count)
+{
+	unsigned int *p = value;
+	int words = count / 32;
+	int shift = count % 32;
+	unsigned mask = ~(~0u << shift);
+	unsigned carry = 0;
+	int i;
+	for (i = 0; i < 3; ++i) {
+		// MATCH-ONLY: VC6 keeps the low bits in a stack slot while shifting.
+		// Without the temporary spill it chooses different registers throughout.
+		volatile unsigned rest = *p & mask;
+		*p = (*p >> shift) | carry;
+		carry = (unsigned)((unsigned __int64)rest << (32 - shift));
+		++p;
+	}
+	for (i = 2; i >= 0; --i) {
+		if (i >= words)
+			value[i] = value[i - words];
+		else
+			value[i] = 0;
+	}
+}
