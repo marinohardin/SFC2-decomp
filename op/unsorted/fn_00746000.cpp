@@ -463,3 +463,23 @@ int fn_0074682a(float *result, const char *text)
 	fn_00747041(value, &text, text, 0, 0, 0, 0);
 	return fn_007467e7(value, result);
 }
+
+// FUNCTION: STARFLEETOP 0x00746857
+void fn_00746857(char *out, int count, int *parts)
+{
+	const char *digits = (const char *)parts[3];
+	char *p = out + 1;
+	*out = '0';
+	for (; count > 0; --count)
+		*p++ = (char)(*digits ? *digits++ : 0x30);
+	*p = 0;
+	if (count >= 0 && *digits >= '5') {
+		while (*--p == '9')
+			*p = '0';
+		++*p;
+	}
+	if (*out == '1')
+		++parts[1];
+	else
+		memmove(out, out + 1, strlen(out + 1) + 1);
+}
