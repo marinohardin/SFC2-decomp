@@ -248,3 +248,9 @@ void fn_0073b739()
 {
 	fn_0073b130(13);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b742
+void fn_0073b742()
+{
+	fn_0073b191(13);
+}
