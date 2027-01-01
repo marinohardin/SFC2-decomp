@@ -705,3 +705,9 @@ void fn_00746cc2(int fd)
 	}
 	EnterCriticalSection(&descriptorGroup(fd >> 5)[fd & 31].lock);
 }
+
+// FUNCTION: STARFLEETOP 0x00746d21
+void fn_00746d21(int fd)
+{
+	LeaveCriticalSection(&descriptorGroup(fd >> 5)[fd & 31].lock);
+}
