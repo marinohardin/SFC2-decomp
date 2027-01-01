@@ -4,7 +4,7 @@
 
 #include <stdlib.h>
 #include <time.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 #include "Tiger/tvectormath.h"

@@ -532,7 +532,7 @@ fn_0060ff40_map::iterator fn_0060ff40_map::fn_00612dc0( iterator first, iterator
 // The library's single-element tree erase (<xtree>), the one copy the original shares between its
 // trees.
 // FUNCTION: STARFLEETOP 0x00612e70
-template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator where )
+template<> inline fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator where )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( where++ )._Mynode();

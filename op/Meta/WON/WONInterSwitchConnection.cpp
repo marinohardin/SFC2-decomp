@@ -1,7 +1,7 @@
 // Meta/WON/WONInterSwitchConnection.cpp
 
 #include <winsock2.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "Common/Thread/Thread.h"
 
 #define WONAPI_SENDMSGOP_POINTER_DECLARED	// MATCH-ONLY: 0x005d8476 calls the constructor claimed at 0x005d8e02

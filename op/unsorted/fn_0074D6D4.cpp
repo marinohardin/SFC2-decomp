@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include "unsorted/fn_00404184_Locale.h"
 #include "unsorted/fn_00404b1c_Streambuf.h"
+#include "unsorted/fn_0074e000_filebuf.h"	// MATCH-ONLY: the wide file buffer's members, for this unit's copies of them
 
 // The library's members, defined here and in unsorted/fn_0074E000.cpp.
 template<> std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::basic_filebuf( FILE* file );

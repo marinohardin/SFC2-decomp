@@ -5,12 +5,12 @@
 
 // MATCH-ONLY: 0x006e1b60 calls the library's wmemmove (0x0055d15f), which VC6 expands there when it
 // sees the body in <wchar.h>; so that body gets another name here and the function is declared.
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define wmemmove wmemmove_expanded
 #include <wchar.h>
 #undef wmemmove
 extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
-
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow is called, never emitted here
 #define XSTRING_GROW_EXPANDED

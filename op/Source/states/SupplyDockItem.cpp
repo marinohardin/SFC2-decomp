@@ -1066,7 +1066,7 @@ void tSupplyDockMisc::fn_00487757( long i, long count )
 	}
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "unsorted/fn_004d288f_object.h"
 

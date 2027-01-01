@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the streams' members are called, never emitted here
 #include "unsorted/fn_0041a2f0_ostream.h"
+#define STRINGBUF_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the string buffer's destructor (0x00403a44) is called, never emitted here
 #include "unsorted/fn_0042d292_stringstream.h"
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)

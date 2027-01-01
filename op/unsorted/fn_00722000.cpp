@@ -231,7 +231,7 @@ template<> void _Construct( fn_00720b30_ptr* _P, const fn_00720b30_ptr& _V )
 }
 
 // FUNCTION: STARFLEETOP 0x00722470
-template<> void _Construct( pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >* _P, const pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >& _V )
+template<> inline void _Construct( pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >* _P, const pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >& _V )
 {
 	// MATCH-ONLY: copied as a pair of the base pointer, whose copy the original expands; the
 	// derived pointer's own (0x00722050) would stay a call.
@@ -508,3 +508,8 @@ void fn_00722840()
 {
 	atexit(fn_004bd431);
 }
+
+// MATCH-ONLY: makes VC6 emit the _Construct, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00722470( std::pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >* value ) { std::_Construct( value, *value ); }
+#pragma inline_depth()

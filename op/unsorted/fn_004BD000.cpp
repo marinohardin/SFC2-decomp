@@ -21,12 +21,12 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: a class derived from that list that owns a lock at +0xc.
-class fn_004bd1ee_object : public fn_005d6a72_list
-{
-public:
-	tOptex m0c;
-};
+#include "unsorted/fn_004bd1ee_object.h"
+
+
+
+
+
 
 // MATCH-ONLY: empty body; the bytes are only the implicit member construction.
 // FUNCTION: STARFLEETOP 0x004bd03d

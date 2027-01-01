@@ -5,7 +5,7 @@
 
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <map>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string.h>
 #include <utility>
 #include "Common/Crypto/CRC32.h"

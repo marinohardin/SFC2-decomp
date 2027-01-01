@@ -261,7 +261,7 @@ extern const char* g_00878970;
 // HYPOTHESIS: the name pointer beside it, the radio group's name.
 extern const char* g_00878974;
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_00487f9d_owner.h"
 #include "unsorted/fn_004d2797_owner.h"
 #include "unsorted/fn_004d27fa_owner.h"

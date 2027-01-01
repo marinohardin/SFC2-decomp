@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include <new>
 #include "unsorted/tInterpreter.h"
 #include "unsorted/fn_00680270_value.h"
@@ -10,7 +11,6 @@
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/less_ps.h"
 #include "unsorted/fn_00683590_insert.h"
-
 // tInterpreter's destructor is inline in unsorted/tInterpreter.h.
 
 #include "unsorted/fn_00682e90_Tree.h"

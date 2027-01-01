@@ -251,7 +251,7 @@ void tCastMgr::fn_006777f0( unsigned int id )
 }
 
 // FUNCTION: STARFLEETOP 0x00677940
-unsigned int std::vector<tCoopThread*>::size() const
+inline unsigned int std::vector<tCoopThread*>::size() const
 {
     return _First == 0 ? 0 : _Last - _First;
 }
@@ -424,4 +424,9 @@ tAsset* tAsset::fn_00677d00( unsigned int flags )
 		operator delete( this );
 	return this;
 }
+#pragma inline_depth()
+
+// MATCH-ONLY: makes VC6 emit size, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+unsigned int fn_emit_00677940( const std::vector<tCoopThread*>& threads ) { return threads.size(); }
 #pragma inline_depth()

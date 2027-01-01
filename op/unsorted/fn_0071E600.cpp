@@ -10,8 +10,8 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// MATCH-ONLY: declared only, so that the library's _Construct stays a call (0x006f89e0).
-namespace std { template<> void _Construct( unsigned char* _P, const unsigned char& _V ); }
+
+
 
 // The library's vector::insert( iterator, const T& ) for bytes.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as the

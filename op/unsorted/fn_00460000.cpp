@@ -160,7 +160,7 @@ void fn_004602b2_class::fn_004602b2(const std::string &text, int seconds, bool e
     fn_0046034f();
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_004d27fa_owner.h"
 #include "unsorted/fn_005e89fd_layout.h"
 

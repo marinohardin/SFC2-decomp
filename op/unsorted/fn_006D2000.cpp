@@ -2,6 +2,7 @@
 //
 //	Functions at 0x006d2110 to 0x006d2e00 whose original unit is not known yet.
 //
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #define WONAPI_COMPLETIONBASE_EXPANDED
 #define WONAPI_PARAMCOMPLETION_EXPANDED	// MATCH-ONLY: 0x006d2ad0 is the compiler's own destructor
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: and it expands the release
@@ -24,7 +25,6 @@
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/tElement_006dbc40.h"
 #include "unsorted/fn_006d2e00_tree.h"
-
 extern const char g_00888904[];
 extern char g_00c7ed82[];
 
@@ -472,15 +472,15 @@ int tSFCStream::mGetVersionNumber()
 	return fVersionNumber;
 }
 
-// The library's list destructor (<list>) for the list of threads.
-class tThread;
-// FUNCTION: STARFLEETOP 0x006d2810
-template<> inline std::list< tThread* >::~list()
-{
-	erase( begin(), end() );
-	_Freenode( _Head );
-	_Head = 0, _Size = 0;
-}
+#include "unsorted/fn_006d2810_list.h"	// 0x006d2810
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; makes VC6 emit the destructor above.
 typedef std::list< tThread* > fn_006d2810_list;

@@ -3,6 +3,7 @@
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
 #define XSTRING_OUT_OF_LINE_GROW	//MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define FN_0041A2F0_OSTREAM_TWO_FLUSHES	// MATCH-ONLY: and LogToDebugOut calls it (0x0074db3a)
 #define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: LogToFile expands flush
 #define FN_0041A2F0_OSTREAM_INLINE_DESTRUCTOR	// MATCH-ONLY: LogToFile expands the file stream's destructor
 #include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: sputc (0x00404ece) and the destructor (0x00402e5d) are called, never emitted here
@@ -15,6 +16,14 @@
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
 #include "Common/Thread/Optex.inl"
+
+// MATCH-ONLY: the library's endl on the expanded flush, for the one use the original expands down to it.
+inline std::ostream& fn_00710870_endl( std::ostream& _O )
+{
+	_O.put( '\n' );
+	_O.ExpandedFlush();
+	return ( _O );
+}
 
 // HYPOTHESIS: the SDK defines this destructor inline in its header; the original inlines it
 // into ~tLog.
@@ -327,7 +336,7 @@ void tLog::LogToFile( tEventType eventType,
 		sprintf( timeText, "%02d:%02d:%02d ", localTime->tm_hour, localTime->tm_min, localTime->tm_sec );
 
 		file << timeText << GetEventTypeString( eventType ) << ": " << description << std::endl;
-		file.flush();
+		file.ExpandedFlush();
 	}
 }
 
@@ -378,7 +387,7 @@ void tLog::LogToConsole( tEventType eventType,
 						int32u eventID,
 						nDataStore::tBuffer* rawData )
 {
-	fn_emit_00404e8a( fn_emit_00404e8a( g_00c803e0, GetEventTypeString( eventType ) ) << ": ", description ) << std::endl;
+	fn_emit_00404e8a( fn_emit_00404e8a( g_00c803e0, GetEventTypeString( eventType ) ) << ": ", description ) << fn_00710870_endl;
 }
 
 // FUNCTION: STARFLEETOP 0x00710a60

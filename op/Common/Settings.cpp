@@ -3,14 +3,14 @@
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define SETTINGS_READ_PROFILE
 #define SETTINGS_GET_SECTION_LIST
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are called, never emitted here
 #include <ios>
 // MATCH-ONLY: the library's stream members that the constructor calls are declared, never emitted here.
 template<> void std::basic_ios< char, std::char_traits< char > >::setstate( std::ios_base::iostate _St, bool _Ex );	// 0x006f7ed0
 #include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: the istream constructor is called, never emitted here
-#include <fstream>
-template<> std::basic_filebuf< char, std::char_traits< char > >::basic_filebuf( FILE* _F );	// 0x004041d0
-template<> std::basic_filebuf< char, std::char_traits< char > >::~basic_filebuf();	// 0x004034a5
-template<> std::filebuf* std::filebuf::open( const char* _S, std::ios_base::openmode _M );	// 0x00404230
+#include "unsorted/fn_004034a5_filebuf.h"	// MATCH-ONLY: and the file buffer's
+
+
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
@@ -227,8 +227,8 @@ void tSettings::GetList( const std::string& name, std::vector<std::string>* list
 
 // MATCH-ONLY: the game keeps one insert for every vector of four-byte values, claimed at 0x00427883
 // under this element type (unsorted/fn_00427382.cpp); it is called, never emitted here.
-struct fn_00427883_entry;
-template<> void std::vector< fn_00427883_entry* >::insert( iterator _P, size_type _M, fn_00427883_entry* const& _X );
+#include "unsorted/fn_00427883_vector.h"
+
 
 // FUNCTION: STARFLEETOP 0x006f7a00
 void tSettings::GetList( const std::string& name, std::vector< long >* values, std::vector< std::string >* strings )
@@ -260,8 +260,8 @@ void tSettings::GetList( const std::string& name, std::vector< long >* values, s
 
 // MATCH-ONLY: the insert for four-byte values that the list of floats calls, claimed at 0x0043463f
 // under this element type (unsorted/tNetControl_00434289.cpp); it is called, never emitted here.
-class fn_00534461_entry;
-template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
+#include "unsorted/fn_0043463f_vector.h"
+
 
 // FUNCTION: STARFLEETOP 0x006f7be0
 void tSettings::GetList( const std::string& name, std::vector< float >* values, std::vector< std::string >* strings )

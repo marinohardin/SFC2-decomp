@@ -7,9 +7,9 @@
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
-// MATCH-ONLY: the original's _Timevec releases its block with operator delete (0x00754edd), where
-// this compiler's header writes free.
-#define free(pointer) operator delete(pointer)
+
+
+
 #include <xlocale>
 // MATCH-ONLY: <locale> itself uses this instance, so the specialization at 0x007560cd is declared before it.
 namespace std
@@ -18,7 +18,7 @@ template<class _E> class collate;
 template<> const collate<char>& use_facet(const locale&, const collate<char>*, bool);
 }
 #include <locale>
-#undef free
+
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/tFx_Base.h"
@@ -130,23 +130,23 @@ void __cdecl std::locale::_Locimp::_Makexloc(const _Locinfo& info, category cate
 // Defined below; declared before its first use.
 template<> inline void std::string::resize(size_type);
 
-// HYPOTHESIS: the original is the library's collate<char>::do_compare. It does not rotate the loop and
-// reads both ends from the stack; this body rotates the loop and keeps one end in a register.
+// The library's own body.
 // FUNCTION: STARFLEETOP 0x00754458
 template<> int std::collate<char>::do_compare(const char* first1, const char* last1,
 	const char* first2, const char* last2) const
 {
-	for (; first1 != last1 && first2 != last2; ++first1, ++first2)
-	{
-		if (*first2 > *first1)
-			return -1;
-		else if (*first2 < *first1)
-			return 1;
-	}
-	if (first1 == last1 && first2 != last2)
-		return -1;
-	return first1 != last1;
+	return (std::_Strcoll(first1, last1, first2, last2, &_Coll));
 }
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00754496
 template<> inline std::string std::collate<char>::do_transform(const char* first, const char* last) const

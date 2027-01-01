@@ -3,16 +3,20 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define OUT_OF_RANGE_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see unsorted/logic_error.h
+#define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
+#define LOGIC_ERROR_COPIES_DECLARED	// MATCH-ONLY: the exceptions' copy constructors are called, never emitted here
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Database/Database.h"
 #include <list>
 #include "unsorted/tGLSurfMgr.h"
-
 extern "C" int atexit(void (*func)(void));
 void fn_004bd431();
-
 // The library's pop_back; the destroy leaves no code, since a queued item has no destructor.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x006f51a0
@@ -26,7 +30,6 @@ template<> void std::deque<tThreadPool::tWork>::pop_back()
 		}
 	}
 }
-
 // The library's insert.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.
 // FUNCTION: STARFLEETOP 0x006f51c0
@@ -40,10 +43,8 @@ template<> std::list<tThread*>::iterator std::list<tThread*>::insert( std::list<
 	++_Size;
 	return ( iterator( _S ) );
 }
-
 // MATCH-ONLY: the specialization above is inline, so only this makes the compiler emit it.
 template class std::list<tThread*>;
-
 // MATCH-ONLY: written as a specialization so the deque's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x006f5220
 template<> void std::deque<nDatabase::tDatabase::tLockInfo>::_Freemap()
@@ -56,14 +57,13 @@ template<> void std::deque<nDatabase::tDatabase::tLockInfo>::_Freemap()
 	_Mapsize = 0;
 	_Map = 0;
 }
-
 // The library's fill_n.
 // MATCH-ONLY: written as an overload, which VC6 gives the instantiation's symbol, since it cannot
 // specialize the library's template for a pointer.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x006f5260
-void fill_n( nDatabase::tDatabase::tLockInfo** _F, unsigned int _N, nDatabase::tDatabase::tLockInfo* const& _X )
+inline void fill_n( nDatabase::tDatabase::tLockInfo** _F, unsigned int _N, nDatabase::tDatabase::tLockInfo* const& _X )
 {
 	for( ; 0 < _N; --_N, ++_F )
 	{
@@ -133,3 +133,8 @@ public:
 // FUNCTION: STARFLEETOP 0x006f53a0
 // FUNCTION: STARFLEETOP 0x006f5390
 g_00c7f828_object g_00c7f828_Owner::g_00c7f828;
+
+// MATCH-ONLY: makes VC6 emit fill_n, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006f5260( nDatabase::tDatabase::tLockInfo** locks ) { std::fill_n( locks, 0u, *locks ); }
+#pragma inline_depth()

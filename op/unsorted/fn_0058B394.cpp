@@ -104,7 +104,7 @@ void fn_0058b434_owner::fn_0058b4d3( std::string& text )
 #include "unsorted/fn_00402bb6_Istream.h"
 #include "unsorted/fn_0058c9d1_elem.h"
 #include "unsorted/fn_0058cabd_elem.h"
-
+namespace std { template<> locale _Addfac( locale, codecvt<char, char, int>* ); }	// MATCH-ONLY: called (0x00406419), never emitted here
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // HYPOTHESIS: the text logged before the name of a file that does not open; its content is not recovered.
@@ -113,13 +113,13 @@ extern char g_00869664[];
 // The vector members below are claimed in unsorted/fn_0058C000.cpp under elements of their own.
 class fn_0058caac_elem;
 class fn_0058cb98_elem;
+#include "unsorted/fn_0058cba9_vector.h"
+#include "unsorted/fn_0058ce20_vector.h"
 // MATCH-ONLY: declared so that this unit emits no copy of the two _Construct bodies.
 namespace std { template<> void _Construct( fn_0058c9d1_elem* _P, const fn_0058c9d1_elem& _V ); }
 namespace std { template<> void _Construct( fn_0058cabd_elem* _P, const fn_0058cabd_elem& _V ); }
 template<> void std::vector< fn_0058c9d1_elem >::reserve( size_type _N );
-template<> void std::vector< fn_0058caac_elem * >::push_back( fn_0058caac_elem * const& _X );
 template<> void std::vector< fn_0058cabd_elem >::reserve( size_type _N );
-template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X );
 
 // Reads the ship entries: two heading lines, then one entry per line. False when the file does not open.
 // MATCH-ONLY: the casts name getline and the vector's members as they are claimed.

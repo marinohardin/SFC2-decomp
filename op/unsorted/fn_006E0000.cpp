@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #include <windows.h>
 #include <string.h>
 #include <map>
@@ -18,7 +19,6 @@
 #include "unsorted/tObject_006e3640.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/Database.h"
-
 
 
 

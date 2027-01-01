@@ -7,7 +7,7 @@
 #include "unsorted/fn_005da821_owner.h"
 #include "unsorted/tPresence.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 // HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.

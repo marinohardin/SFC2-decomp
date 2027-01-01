@@ -95,7 +95,7 @@ fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf* _S)
 {
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <fstream>
 #include "unsorted/fn_00404184_Locale.h"
 #include "unsorted/fn_00404b1c_Streambuf.h"

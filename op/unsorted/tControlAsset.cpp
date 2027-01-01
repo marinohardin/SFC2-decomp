@@ -5,13 +5,13 @@
 
 // tControlAsset's destructor is inline in unsorted/c_00678500_members.h, which the derived
 // assets' units expand.
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #define TCONTROLASSET_VFUNCTION4
 #include "unsorted/tAsset.h"
 #include <map>
 #define c_00678500_calls 1	// MATCH-ONLY: see unsorted/c_00678500_inline.h
 #include "unsorted/c_00678500_members.h"
 #include "unsorted/fn_0067c580_Record.h"
-
 
 
 

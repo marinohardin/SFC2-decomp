@@ -3,16 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define LENGTH_ERROR_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see unsorted/logic_error.h
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_CONSTRUCTOR_CHARS	// MATCH-ONLY: 0x0040a9ca is called, never emitted here
-
 // MATCH-ONLY: the library's length_error, with its constructor (0x006f5040) defined at the end of the
 // file: the original calls it, and VC6 expands it here when the class holds the body.
 #define LENGTH_ERROR_CONSTRUCTOR_DECLARED
+#define LOGIC_ERROR_COPIES_DECLARED	// MATCH-ONLY: the exceptions' copy constructors are called, never emitted here
 #include "unsorted/logic_error.h"
-
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Database/Database.h"
-
 // The library's copy and fill_n for a deque's map. The linker kept one copy of each for all pointer
 // types, under the names they have for the lock entries of the database.
 namespace std
@@ -20,7 +22,6 @@ namespace std
 nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F, nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X );	// 0x00687860
 void fill_n( nDatabase::tDatabase::tLockInfo** _F, unsigned int _N, nDatabase::tDatabase::tLockInfo* const& _X );	// 0x006f5260
 }
-
 // MATCH-ONLY: the library's uninitialized_copy and fill_n where 0x006f4e40 expands them, under names
 // of their own, as the same unit also calls fill_n.
 typedef nDatabase::tDatabase::tLockInfo* fn_emit_006f4e40_entry;
@@ -35,7 +36,6 @@ inline void fn_emit_006f4e40_fill( fn_emit_006f4e40_entry* _F, unsigned int _N, 
 	for( ; 0 < _N; --_N, ++_F )
 		*_F = _X;
 }
-
 // The library's push_back, with its _Growmap( 1 ) expanded.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Growmap is written
 // out because VC6 does not expand a member that builds the string. The casts name the two shared
@@ -92,5 +92,5 @@ template<> void std::deque<tThreadPool::tWork>::push_back( const std::allocator<
 // The constructor that 0x006f4e40 calls.
 // FUNCTION: STARFLEETOP 0x006f5040
 std::length_error::length_error( const string& _S ) : logic_error( _S )
-{
+{ *reinterpret_cast< const void* const** >( this ) = g_0079e8a0;	// MATCH-ONLY: see unsorted/logic_error.h
 }

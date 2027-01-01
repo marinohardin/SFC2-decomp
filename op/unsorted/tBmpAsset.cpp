@@ -11,7 +11,7 @@ void fn_00678ae0_use( tBmpAsset* p )
 
 // FUNCTION: STARFLEETOP 0x00678cc0
 // FUNCTION: STARFLEETOP 0x00678b10
-tBmpAsset::~tBmpAsset()
+inline tBmpAsset::~tBmpAsset()
 {
 }
 

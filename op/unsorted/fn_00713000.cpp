@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
 #include <map>
 #include <string>
@@ -13,7 +14,6 @@
 #include "Common/AutoPtr.h"
 #include <map>
 #include "Common/Database/DatabaseID.h"
-
 // MATCH-ONLY: the two lines of unsorted/fn_007133b0_tree.h that the step below needs; with the whole
 // header 0x007134c0 compiles differently.
 namespace nDatabase { class tDatabaseObject; }

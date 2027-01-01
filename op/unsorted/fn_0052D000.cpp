@@ -138,7 +138,7 @@ tString tObject_0096ed60::fn_0052d3a3(char* aGroup, long aIndex)
 	return tString(text.mCharStr(0));
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/fn_00426988_Class.h"
 #include "unsorted/fn_00427145_Owner.h"

@@ -90,7 +90,7 @@ void tPlayerInfoPanel::fn_005fed42( c_004280f1* param_1 )
 }
 #pragma inline_depth()
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #define FN_0060A54D_CLASS_NAMES
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/fn_0042a480_object.h"

@@ -184,6 +184,9 @@ class tGenericBmpAsset : public tBmpAsset
 {
 public:
 	tGenericBmpAsset();
+#ifdef TGENERICBMPASSET_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: for a unit that must emit no copy of it
+	virtual ~tGenericBmpAsset();
+#endif
 	// The destructor is the compiler's own (0x0067c310).
 	virtual tStream& vfunction5( tStream& s );	// 0x0067c1a0
 	virtual tStream& vfunction6( tStream& s );	// 0x0067c260

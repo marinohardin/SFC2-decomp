@@ -30,7 +30,7 @@ short tHTMLLine::vfunction6( tPoint point )
 
 // The library's default overflow: returns end of file.
 // FUNCTION: STARFLEETOP 0x0068eed0
-int std::basic_streambuf<char, std::char_traits<char> >::overflow( int )
+inline int std::basic_streambuf<char, std::char_traits<char> >::overflow( int )
 {
 	return std::char_traits<char>::eof();
 }
@@ -49,3 +49,9 @@ tHTMLLine *tHTMLLine::fn_0068eef0( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+// MATCH-ONLY: makes VC6 emit overflow, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+struct fn_emit_0068eed0 : public std::basic_streambuf<char, std::char_traits<char> > { void use(); };
+void fn_emit_0068eed0::use() { typedef std::basic_streambuf<char, std::char_traits<char> > iBase; this->iBase::overflow( 0 ); }
+#pragma inline_depth()

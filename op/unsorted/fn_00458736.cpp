@@ -614,4 +614,4 @@ int fn_004587a5_Object::fn_00458b0c()
 
 // MATCH-ONLY: the atexit destructor of fn_00458b0c's static list of ships, which VC6 generates with
 // no source line.
-// FUNCTION: STARFLEETOP 0x0045a0e7 _$E55
+// FUNCTION: STARFLEETOP 0x0045a0e7 _$E64

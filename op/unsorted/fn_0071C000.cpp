@@ -51,9 +51,10 @@ namespace OSSPECIFIC
 	extern LONG (*OS_InterlockedCompareExchange)( LPLONG Destination, LONG Exchange, LONG Comperand );
 }
 
-// The SDK's inline TryEnter: Delete (0x0071c190) expands it, the wrapper destructor (0x0071c040)
-// calls it.
-inline bool tOptex::TryEnter()
+// The SDK's inline TryEnter: Delete (0x0071c190) expands it, the wrapper destructor (0x0071c040) calls it.
+// MATCH-ONLY: the expanded one has a class of its own, so that this unit emits no copy of tOptex's (0x00429785).
+class fn_0071c190_optex : public tOptex { public: bool TryEnter(); };
+inline bool fn_0071c190_optex::TryEnter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -96,13 +97,13 @@ inline bool tOptex::TryEnter()
 // MATCH-ONLY: the wrapper destructor below expands the SDK's inline tOptex::Enter, while the owners'
 // destructors after it (0x0071c2f0 and on) call its out-of-line copy. With the body on tOptex itself
 // the compiler expands it in both, so it stands here on a class that adds nothing to tOptex.
-class fn_0071c040_optex : public tOptex
+template< typename tnOptex > class fn_0071c040_optex : public tOptex
 {
 public:
 	void Enter();
 };
 
-inline void fn_0071c040_optex::Enter()
+template< typename tnOptex > inline void fn_0071c040_optex<tnOptex>::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -115,7 +116,7 @@ inline void fn_0071c040_optex::Enter()
 		return;
 	}
 
-	if( TryEnter() )
+	if( reinterpret_cast< tnOptex* >( this )->TryEnter() )
 	{
 		return;
 	}
@@ -147,7 +148,7 @@ inline void fn_0071c040_optex::Enter()
 template< typename tPtrType >
 inline void tSingleAccessWrapper<tPtrType>::Delete()
 {
-	static_cast< fn_0071c040_optex& >( fPointerOptex ).Enter();
+	static_cast< fn_0071c040_optex< fn_0071c190_optex >& >( fPointerOptex ).Enter();
 	if( fpPointer != NULL )
 	{
 		// MATCH-ONLY: the cast names the vector's folded _Destroy (0x006dfe40) by the element type
@@ -162,11 +163,27 @@ inline void tSingleAccessWrapper<tPtrType>::Delete()
 // wrapped vector of elements with no destructor, not the element type.
 typedef tSingleAccessWrapper< std::vector< tCallback< unsigned long >* > > fn_0071c040_wrapper;
 
+// MATCH-ONLY: Delete as the destructor expands it, with TryEnter called.
+class fn_0071c040_open : public fn_0071c040_wrapper
+{
+public:
+	void Delete()
+	{
+		static_cast< fn_0071c040_optex< tOptex >& >( fPointerOptex ).Enter();
+		if( fpPointer != NULL )
+		{
+			delete reinterpret_cast< std::vector< int16u >* >( fpPointer );
+			fpPointer = NULL;
+		}
+		fPointerOptex.Leave();
+	}
+};
+
 // MATCH-ONLY: the destructor is written as a specialization so that its claim has a line of its own.
 // FUNCTION: STARFLEETOP 0x0071c040
 template<> tSingleAccessWrapper< std::vector< tCallback< unsigned long >* > >::~tSingleAccessWrapper()
 {
-	Delete();
+	static_cast< fn_0071c040_open* >( this )->Delete();
 }
 
 // MATCH-ONLY: a user so that the specialization above is emitted out of line.

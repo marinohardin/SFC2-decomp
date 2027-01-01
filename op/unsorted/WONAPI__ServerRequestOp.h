@@ -66,6 +66,15 @@ typedef fn_006e0520_owner fn_006dea40_base;
 #define SERVERREQUESTOP_RESULT m30
 #endif
 
+// MATCH-ONLY: the vftable by address, stored by the constructor's own statement, for unsorted/fn_006DE000.cpp:
+// that unit otherwise emits the vftable, and with it a speed-built copy of the claimed deleting destructor
+// (0x005d9088).
+#ifdef WONAPI_SERVERREQUESTOP_VFTABLE_BY_ADDRESS
+extern const void* const g_007b4bac [];
+namespace WONAPI { class __declspec( novtable ) ServerRequestOp; }
+#define WONAPI_STORE_SERVERREQUESTOP_VFTABLE *reinterpret_cast< const void* const** >( this ) = g_007b4bac ;
+#endif
+
 // Name from the exe's RTTI, which gives it the bases WONAPI::ServerOp, AsyncOpWithTracker and
 // AsyncOp. HYPOTHESIS: fn_006e0520_owner stands for the last of them, whose members are claimed
 // there; and the constructor takes the counted object as a plain pointer.

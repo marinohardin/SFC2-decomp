@@ -3,7 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 #include "unsorted/fn_00460e13_class.h"

@@ -19,7 +19,7 @@
 // HYPOTHESIS: its _Construct (0x0067c4d0) is not that of the pair with an int (0x00627f00): a stand-in.
 struct fn_0067c4d0_value { tString first; int second; };
 namespace std {
-template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );	// 0x00627f00
+template<> inline void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );	// 0x00627f00
 template<> void _Construct( fn_0067c4d0_value* _P, const fn_0067c4d0_value& _V ); }	// 0x0067c4d0
 
 // The map of request queues, whose names the folded _Inc and single erase have.

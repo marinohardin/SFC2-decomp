@@ -26,7 +26,7 @@ void tNewsStory::fn_0054715e( long field0C, long field10 )
 	fDetailTime.fField10 = field10;
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <vector>
 
 #include "Common/Log/LogStream.h"

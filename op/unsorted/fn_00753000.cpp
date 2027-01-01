@@ -2,6 +2,7 @@
 // Functions: 0x007530a4 to 0x00753ff8, 39 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define XSTRING_OUT_OF_LINE_APPEND	// MATCH-ONLY: append of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow and _Copy of basic_string are called, never emitted here
 // MATCH-ONLY: keep the existing wide erase at 0x0055d0ee when the
 // messages vtable reaches string assignment through do_get.
@@ -11,7 +12,6 @@
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00402b90_Obj.h"
 #include "unsorted/fn_00402b22_Inner.h"
-
 fn_00402b90_Obj* fn_00753b5f(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753bad(fn_00402b90_Obj* facet);
 fn_00402b90_Obj* fn_00753bfb(fn_00402b90_Obj* facet);
@@ -575,3 +575,5 @@ void fn_00753ff8()
 	delete ((fn_00402b22_Inner*)g_00c807dc)->fn_00402b3a();
 	g_00c807dc = 0;
 }
+
+#include "unsorted/fn_007514e3_init.h"	// MATCH-ONLY: the wide numpunct's initialiser as every unit emits it

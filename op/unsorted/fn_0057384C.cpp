@@ -15,7 +15,7 @@
 #undef DATASTORE_BUFFER_VECTOR
 #undef DATASTORE_FOLDED_BUFFER_VECTOR
 #include <stdio.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
 #include "Common/MemberCallback.h"
 

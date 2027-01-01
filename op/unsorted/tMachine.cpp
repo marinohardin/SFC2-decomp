@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include <new>
 #define TMACHINE_SPELLED_DELETING_DESTRUCTOR	// MATCH-ONLY: declares the member defined below
 #define TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: the members as the destructor expands them
@@ -14,7 +15,6 @@
 #include "unsorted/tPushBtnBase.h"
 #include "unsorted/tUIActionBase.h"
 #include "Tiger/tsay.h"
-
 extern c_00c690d0_Object *g_00c690d0;
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings

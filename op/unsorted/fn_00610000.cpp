@@ -3,12 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the tree's insert is called, never emitted here
+#define XTREE_OUT_OF_LINE_RANGE_ERASE	// MATCH-ONLY: the trees' range erase is called, never emitted here
 #include <windows.h>
 #include <objbase.h>
-
 #include "unsorted/fn_00619af0_owner.h"
 #include "unsorted/fn_00614330_Owner.h"
-
 #include "unsorted/fn_0060fd00_tree.h"
 // MATCH-ONLY: the shared _Erase (0x00613280) and erase (0x00612e70) 0x00610b80 calls, declared as
 // specializations, so that VC6 calls them and emits no copy of them.

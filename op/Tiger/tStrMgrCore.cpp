@@ -1,10 +1,10 @@
 // tStrMgrCore.cpp: tStrMgrCore, the string-table core behind tgStrManager.
 
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the trees' inserts are called (0x00627a80), never emitted here
 #include "Tiger/tgStrMgr.h"
 #include "Tiger/tbasicfile.h"
 #include "unsorted/fn_00424e71_map.h"
 #include "unsorted/fn_00424ea9_map.h"
-
 // Name from the SDK library symbol at 0x00c3b650; a failed lookup returns it.
 tString gErrStr( "???" );
 
@@ -286,12 +286,12 @@ unsigned char tStrMgrCore::mLoadStringFile( tBasicFile &file, bool swap )
 
 		// MATCH-ONLY: view the member as the type whose insert the exe calls (0x0057f946); the
 		// map<long, long> insert is another copy (0x006135a0).
-		typedef std::map<unsigned long, unsigned long> tCountMapView;
+		typedef std::map<int, long> tCountMapView;
 		if ( key.mStrLen() )
 		{
 			group = fn_00627180_count;
 			fn_00627180_map1[key] = fn_00627180_count;
-			( *(tCountMapView *)&fn_00627180_map2 )[fn_00627180_count] = 1;
+			( *(tCountMapView *)&fn_00627180_map2 )[(long)fn_00627180_count] = 1;
 		}
 		else if ( group != -1 )
 		{

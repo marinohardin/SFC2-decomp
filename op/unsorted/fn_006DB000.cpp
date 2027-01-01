@@ -3,9 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #define FN_0046DE63_EXPANDED_6	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release, 0x006db340 also calls it
 #include "unsorted/fn_006db000_string.h"
-
 
 
 
@@ -479,7 +479,7 @@ void fn_emit_006dbaf0( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
 
 // The library's vector constructor, the one body the linker shares between vectors.
 // FUNCTION: STARFLEETOP 0x006dbb20
-std::vector< unsigned short, std::allocator< unsigned short > >::vector( const std::allocator< unsigned short >& al )
+inline std::vector< unsigned short, std::allocator< unsigned short > >::vector( const std::allocator< unsigned short >& al )
 	: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 )
 {
 }
@@ -629,3 +629,8 @@ void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_
 {
 	_Eos( _N );
 }
+
+// MATCH-ONLY: makes VC6 emit the vector constructor, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006dbb20( void* where, const std::allocator< unsigned short >& al ) { new( where ) std::vector< unsigned short, std::allocator< unsigned short > >( al ); }
+#pragma inline_depth()

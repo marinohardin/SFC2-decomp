@@ -1,17 +1,17 @@
 // Unit:      unsorted/fn_00616000.cpp
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the trees' inserts are called (0x006135a0), never emitted here
 #include <windows.h>
 #include <malloc.h>
 #include <string.h>
 #include <list>
 #include <map>
-
 #include "unsorted/tNetControl.h"
 #include "unsorted/Integer.h"
 #include "unsorted/MapObject.h"	// eMapObjectType
 #include "unsorted/fn_00616000_Error.h"
-
 // The type the exe's throw info at 0x00823548 names: 0x1c bytes, derived from exception.
 // HYPOTHESIS: its bases TRuntimeError and TException are left out here. Its constructor is
 // 0x00619b50, claimed as fn_00619b50_Error in unsorted/fn_00619000.cpp.

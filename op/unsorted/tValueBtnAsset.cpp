@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #define tSpriteCntl_stream 1
 #define c_00678500_calls 1
 #include "unsorted/tButtonAsset_dtor.h"
@@ -19,7 +20,6 @@ tStream& tValueBtnAsset::vfunction5( tStream& s )
 	s << (unsigned short)field_118;
 	return field_11C.fn_006852e0( s );
 }
-
 // FUNCTION: STARFLEETOP 0x0067a230
 tStream& tValueBtnAsset::vfunction6( tStream& s )
 {

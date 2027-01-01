@@ -5,6 +5,8 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tDropListData.h"
 #include "unsorted/tDropItem.h"
+#include <map>
+namespace std { template<> void _Construct( pair<const tString, int>* _P, const pair<const tString, int>& _V ); }	// MATCH-ONLY: called (0x00627f00), never emitted here
 class tObject;
 template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 class fn_00534461_entry;

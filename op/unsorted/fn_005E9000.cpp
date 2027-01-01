@@ -406,7 +406,7 @@ void fn_emit_005e9627( std::vector< fn_005eaa12_elem >& v )
 
 // The exception's members, which the throw above makes this unit use.
 // FUNCTION: STARFLEETOP 0x005e969d
-void std::out_of_range::_Doraise() const
+inline void std::out_of_range::_Doraise() const
 {
 	_RAISE( *this );
 }

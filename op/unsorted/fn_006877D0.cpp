@@ -41,7 +41,7 @@ class fn_00401038_Object { public: void fn_00401038( tPoint pt ); };
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00687860
-nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
+inline nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
 	nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X )
 {
 	for ( ; _F != _L; ++_X, ++_F )
@@ -163,3 +163,8 @@ void tSliderThumb::fn_00687b60( int which )
 		break;
 	}
 }
+
+// MATCH-ONLY: makes VC6 emit the copy, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00687860( nDatabase::tDatabase::tLockInfo** locks ) { std::copy( locks, locks, locks ); }
+#pragma inline_depth()

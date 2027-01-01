@@ -189,13 +189,13 @@ template<> inline std::deque<nDatabase::tDatabase::tLockInfo>::iterator std::deq
 	return ( _Tmp += _N );
 }
 
-// HYPOTHESIS: the library compares the iterators' indices as signed numbers: the sort (0x007074e0)
-// tests them with jge, where unsorted/std_deque.h's unsigned comparison gives jae.
-// MATCH-ONLY: a specialization, since that header is shared widely; no other unit uses the operator.
-template<> inline bool std::deque<nDatabase::tDatabase::tLockInfo>::iterator::operator<( const std::deque<nDatabase::tDatabase::tLockInfo>::iterator& _X ) const
-{
-	return ( (ptrdiff_t)_Idx < (ptrdiff_t)_X._Idx );
-}
+// MATCH-ONLY: the comparison of the iterators, as the sort expands it.
+#include "unsorted/fn_007074e0_iterator.h"
+
+
+
+
+
 
 // The library's sort over the database's locks.
 namespace std

@@ -3,12 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
+#define XTREE_OUT_OF_LINE_RANGE_ERASE	// MATCH-ONLY: the trees' range erase is called (0x006dc150), never emitted here
 #define FN_0046DE63_EXPANDED_5	// MATCH-ONLY: 0x006d68c0 and 0x006d6a10 expand the release, 0x006d6cf0 calls it
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_006d6200_Value.h"
 #include "unsorted/fn_006d4b60_owner.h"
-
 // HYPOTHESIS: the counted object the value holds, which deletes itself at its last release.
 class fn_006d6200_counted
 {
@@ -19,7 +20,6 @@ public:
 		if( ::InterlockedDecrement( &m_04 ) <= 0 )
 			delete this;
 	}
-
 	LONG m_04;
 };
 

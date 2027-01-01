@@ -26,11 +26,15 @@ template<> class basic_stringbuf<char, char_traits<char>, allocator<char> > : pu
 {
 public:
 	explicit basic_stringbuf( ios_base::openmode _M = ios_base::in | ios_base::out );
+#ifdef STRINGBUF_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: for a unit whose original calls it (0x00403a44)
+	virtual ~basic_stringbuf();
+#else
 	virtual ~basic_stringbuf()
 	{
 		// The library's _Tidy, by the name it is claimed under.
 		( (fn_004041b2_Obj*)this )->fn_004041b2();
 	}
+#endif
 
 protected:
 	virtual int_type overflow( int_type _C );

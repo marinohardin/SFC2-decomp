@@ -61,12 +61,14 @@ void fn_004b6692()
 	atexit(fn_004b669e);
 }
 
+#pragma inline_depth( 0 )	// MATCH-ONLY: keeps the call, with the body in view below
 // HYPOTHESIS: written as a function, as the registration above is; it destroys the bitmap's base.
 // FUNCTION: STARFLEETOP 0x004b669e
 void fn_004b669e()
 {
 	g_00919db8.tTexBmp::~tTexBmp();
 }
+#pragma inline_depth()
 
 class fn_0040163a_Object;
 int __fastcall fn_0040163a( fn_0040163a_Object *object );	// a surface's width
@@ -343,4 +345,11 @@ void fn_004b6f40(tEntity *entity, tString &name)
 			}
 		}
 	}
+}
+
+// MATCH-ONLY: the base's destructor as unsorted/tTexBmpZip.h claims it (0x004b6637), after every caller: the
+// deleting destructor (0x004b65f9), which VC6 emits here too, expands it.
+inline tTexBmp::~tTexBmp()
+{
+	mDone();
 }

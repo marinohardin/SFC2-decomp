@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #include <windows.h>
 #include <list>
 #include <map>
 #include <memory>
-
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR
 #include "unsorted/WONAPI__SocketOp.h"
@@ -676,7 +676,7 @@ struct fn_006dfc40_open : public fn_006dfc10_vector
 };
 
 // FUNCTION: STARFLEETOP 0x006dfc40
-template<> std::vector< fn_006cf290_object >::iterator std::vector< fn_006cf290_object >::insert( iterator _P, const fn_006cf290_object& _X )
+template<> inline std::vector< fn_006cf290_object >::iterator std::vector< fn_006cf290_object >::insert( iterator _P, const fn_006cf290_object& _X )
 {
 	return ( (iterator)( (fn_006dfc40_open*)this )->fn_insert( (fn_006dfc10_elem*)_P, (const fn_006dfc10_elem&)_X ) );
 }
@@ -786,4 +786,9 @@ void fn_006dff00_open::fn_006dff00_use( const fn_006e0270_Value& value )
 {
 	_Insert( _Nil, _Head, value );
 }
+#pragma inline_depth()
+
+// MATCH-ONLY: makes VC6 emit the insert, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006dfc40( std::vector< fn_006cf290_object >& addresses, const fn_006cf290_object& address ) { addresses.insert( 0, address ); }
 #pragma inline_depth()

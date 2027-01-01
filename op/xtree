@@ -283,6 +283,9 @@ public:
 	{
 		return ( key_compare );
 	}
+#ifdef XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: for a unit that must emit no copy of it
+	_Pairib insert( const value_type& _V );
+#else
 	_Pairib insert( const value_type& _V )
 	{
 		_Nodeptr _X = _Root();
@@ -307,6 +310,7 @@ public:
 			return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
 		return ( _Pairib( _P, false ) );
 	}
+#endif
 	iterator insert( iterator _P, const value_type& _V )
 	{
 		if ( size() == 0 )
@@ -346,6 +350,9 @@ public:
 			insert( *_F );
 	}
 	iterator erase( iterator _P );
+#ifdef XTREE_OUT_OF_LINE_RANGE_ERASE	// MATCH-ONLY: for a unit that must emit no copy of it
+	iterator erase( iterator _F, iterator _L );
+#else
 	iterator erase( iterator _F, iterator _L )
 	{
 		if ( size() == 0 || _F != begin() || _L != end() )
@@ -362,6 +369,7 @@ public:
 			return ( begin() );
 		}
 	}
+#endif
 	size_type erase( const _K& _X )
 	{
 		_Pairii _P = equal_range( _X );
@@ -832,7 +840,7 @@ _Tree<_K, _Ty, _Kfn, _Pr, _A>::iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::erase( it
 	}
 	if ( _Color( _Y ) == _Black )
 	{
-		for ( ; _X != _Root() && _Color( _X ) == _Black; _X = _Parent( _X ) )
+		while ( _X != _Root() && _Color( _X ) == _Black )
 			if ( _X == _Left( _Parent( _X ) ) )
 			{
 				_Nodeptr _W = _Right( _Parent( _X ) );
@@ -846,20 +854,23 @@ _Tree<_K, _Ty, _Kfn, _Pr, _A>::iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::erase( it
 				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
 				{
 					_Color( _W ) = _Red;
-					continue;
+					_X = _Parent( _X );
 				}
-				else if ( _Color( _Right( _W ) ) == _Black )
+				else
 				{
-					_Color( _Left( _W ) ) = _Black;
-					_Color( _W ) = _Red;
-					_Rrotate( _W );
-					_W = _Right( _Parent( _X ) );
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
 				}
-				_Color( _W ) = _Color( _Parent( _X ) );
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Right( _W ) ) = _Black;
-				_Lrotate( _Parent( _X ) );
-				break;
 			}
 			else
 			{
@@ -874,20 +885,23 @@ _Tree<_K, _Ty, _Kfn, _Pr, _A>::iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::erase( it
 				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
 				{
 					_Color( _W ) = _Red;
-					continue;
+					_X = _Parent( _X );
 				}
-				else if ( _Color( _Left( _W ) ) == _Black )
+				else
 				{
-					_Color( _Right( _W ) ) = _Black;
-					_Color( _W ) = _Red;
-					_Lrotate( _W );
-					_W = _Left( _Parent( _X ) );
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
 				}
-				_Color( _W ) = _Color( _Parent( _X ) );
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Left( _W ) ) = _Black;
-				_Rrotate( _Parent( _X ) );
-				break;
 			}
 		_Color( _X ) = _Black;
 	}

@@ -2,7 +2,11 @@
 // Functions: 0x006ffcc0 to 0x00702880, 37 in op/UNITS.tsv
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
+#define XSTRING_OUT_OF_LINE_FIND_FIRST_OF	// MATCH-ONLY: find_first_of of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FIND_FIRST_NOT_OF	// MATCH-ONLY: find_first_not_of of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_COMPARE	// MATCH-ONLY: compare of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
+#include "unsorted/fn_00404b5e_ctype.h"	// MATCH-ONLY: use_facet of ctype<char> is called, never emitted here
 #include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: put (0x0041a403) is called, never emitted here
 // MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
 // one in the later ones, as the original's 0x006ffcc0 does. The stream initializer that this header
@@ -10,7 +14,6 @@
 #include <iostream>
 #include "Common/GenericFile.h"
 #include "unsorted/fn_00403d05_String.h"
-
 // Declared as defined elsewhere, so this unit only calls them (0x00403af0, 0x0042d2fd, 0x00702cb0,
 // 0x0057aa2e, 0x00450d17, 0x00461358; the stream's 0x005b613a, 0x00702a10, 0x00702b90).
 // MATCH-ONLY: append is not left out with XSTRING_OUT_OF_LINE_APPEND: VC6 then expands _Eos in 0x006ffcc0.
@@ -26,12 +29,10 @@ template<> istream::int_type istream::peek();
 template<> istream& istream::get( char* _S, streamsize _N, char _D );
 template<> istream& istream::ignore( streamsize _N, istream::int_type _D );
 }
-
 // FUNCTION: STARFLEETOP 0x006ffcc0
 std::string utilSplitSectionName( std::string* name )
 {
 	std::string first;
-
 	if( name != 0 )
 	{
 		int position = name->find_first_of( "\\/" );

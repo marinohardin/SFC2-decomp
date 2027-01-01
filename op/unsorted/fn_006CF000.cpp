@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <string.h>
 #include <stdlib.h>
 #include <winsock2.h>
-
 // MATCH-ONLY: the original calls the game's copies of these members of basic_string; none is emitted here.
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
 #define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87

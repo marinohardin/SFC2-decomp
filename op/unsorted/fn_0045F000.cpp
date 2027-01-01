@@ -168,7 +168,7 @@ void tState_CampaignSelector::fn_0045f500()
 
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include <vector>
 #include "Common/Settings.h"

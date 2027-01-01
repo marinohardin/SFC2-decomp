@@ -3,13 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define FN_006DB000_STRING_FN_006D7000	// MATCH-ONLY: the string members this unit expands
 #include "unsorted/fn_006db000_string.h"
 #include <list>
 #include <time.h>
-
 #define TREF_006E15B0_EXPANDED
 #define FN_0046DE63_OBJECT_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006d79d0 expands it
 #define FN_006EE3D0_RESULT_EXPANDED

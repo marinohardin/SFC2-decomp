@@ -31,16 +31,16 @@ inline void tSingleAccessWrapper<tPtrType>::Done() const
 	fPointerOptex.Leave();
 }
 
-template< typename tnPtrType, typename tnPtrGuard >
-inline void tAccessPointer<tnPtrType,tnPtrGuard>::Done()
-{
-	tOptex::tGuard lock( &fAccess );
-	if( fPointer != NULL )
-	{
-		fPointerGuard->Done();
-		fPointer = NULL;
-	}
-}
+
+
+
+
+
+
+
+
+
+
 
 template< typename tnPtrType, typename tnPtrGuard >
 inline tnPtrType* tAccessPointer<tnPtrType,tnPtrGuard>::operator->()
@@ -50,6 +50,17 @@ inline tnPtrType* tAccessPointer<tnPtrType,tnPtrGuard>::operator->()
 }
 
 typedef fn_00727a40_owner::iAddresses iAddresses;
+// MATCH-ONLY: for this pointer only: the job list's (0x0072cae0) is called, never emitted here.
+template<>
+inline void tAccessPointer< iAddresses, tSingleAccessWrapper< iAddresses > >::Done()
+{
+	tOptex::tGuard lock( &fAccess );
+	if( fPointer != NULL )
+	{
+		fPointerGuard->Done();
+		fPointer = NULL;
+	}
+}
 // MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
 typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > iSharedMap;
 typedef tSingleAccessWrapper< std::list< tJobManager::tJob > >::iPtr iJobsPtr;

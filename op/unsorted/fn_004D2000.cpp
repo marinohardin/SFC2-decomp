@@ -424,7 +424,7 @@ namespace std
 	{
 	public:
 		virtual ~ios_base();
-		char m_base[0x38];
+		char m_base[0x28];
 	};
 	template <class C, class Tr> class basic_ios : public ios_base
 	{
@@ -453,13 +453,13 @@ namespace std
 	{
 	public:
 		~basic_stringbuf();
-		char m_buf[0x3c];
+		char m_buf[0x4c];
 	};
 	template <class C, class Tr, class A> class basic_stringstream : public basic_iostream<C, Tr>
 	{
 	public:
 		basic_stringstream(int mode = 3);
-		virtual ~basic_stringstream() {}
+		virtual ~basic_stringstream();	// 0x00402dfe
 		basic_string<C, Tr, A> str() const;
 		basic_stringbuf<C, Tr, A> _Sb;
 	};

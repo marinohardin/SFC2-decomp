@@ -1,5 +1,6 @@
 // Tiger/twfsys.cpp
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #define TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE	// MATCH-ONLY: 0x006340b0 calls mResolve (0x00636ad0)
 #define TWVOLUME_CONSTRUCTOR	// MATCH-ONLY: Tiger/tFSSession.h has the reason
 #include <windows.h>
@@ -10,7 +11,6 @@
 // eSpecialDir (Tiger/tFileSession.h) and twFileSystemPart (Tiger/tFSSession.h) are declared in
 // headers, as the exe's global part instance needs the class too. The values 4 to 6 of the enum
 // are the ones mGetSpecialDir tests.
-
 template<> tCountMap<tPath,twPath,std::less<tPath> >::iterator tCountMap<tPath,twPath,std::less<tPath> >::end( void );	// unsorted/twPath.cpp
 
 
@@ -983,6 +983,11 @@ twIORequestQueue::twIORequestQueue(twQueueName name)
 typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;
 template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _F, iterator _L );	// 0x006361a0
 template<> fn_00684120_tree::_Pairib fn_00684120_tree::insert( const value_type& _V );	// 0x00636c40
+namespace std
+{
+template<> void _Distance( fn_00684120_tree::const_iterator _F, fn_00684120_tree::const_iterator _L, unsigned int &_N, bidirectional_iterator_tag );	// 0x006377b0
+template<> void _Construct( fn_00684120_tree::value_type *_P, const fn_00684120_tree::value_type &_V );	// 0x00637750
+}
 
 // The exe rethrows (_CxxThrowException with no object) when the semaphore calls fail.
 // FUNCTION: STARFLEETOP 0x00634770
@@ -1094,3 +1099,7 @@ void fn_emit_tVolume_copy( tVolume &volume )
 	tVolume copy( volume );
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: the name's copy constructor (0x00635310) again, after the functions that call the game's copy:
+// the map's operator[], which VC6 compiles last, expands it, as the claimed copy in unsorted/fn_00635360.cpp does.
+inline twQueueName::twQueueName( const twQueueName &other ) { f_00 = other.f_00; }

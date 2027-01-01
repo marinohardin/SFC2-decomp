@@ -1,5 +1,5 @@
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include <windows.h>
-
 #define TVOLUME_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00636250 calls the copy (0x00633e40)
 #define TDIR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x006364e0 calls the copy (0x00633e80)
 #define TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE	// MATCH-ONLY: 0x00636ad0 is defined here
@@ -365,7 +365,7 @@ void fn_emit_00636c40( fn_00684120_tree &tree, const fn_00684120_tree::value_typ
 
 // The library's equal_range of the map of request queues.
 // FUNCTION: STARFLEETOP 0x00636e70
-template<> fn_00684120_tree::_Paircc fn_00684120_tree::equal_range( const twQueueName& _Kv ) const
+template<> inline fn_00684120_tree::_Paircc fn_00684120_tree::equal_range( const twQueueName& _Kv ) const
 {
 	return ( _Paircc( const_iterator( _Lbound( _Kv ) ), const_iterator( _Ubound( _Kv ) ) ) );
 }
@@ -473,3 +473,8 @@ template<> int32u tValueCountMap<tPath,twPath,std::less<tPath> >::count( tPath &
 		return 0;
 	return pair->fCount;
 }
+
+// MATCH-ONLY: makes VC6 emit the equal_range, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00636e70( const fn_00684120_tree& tree, const twQueueName& name ) { tree.equal_range( name ); }
+#pragma inline_depth()

@@ -442,7 +442,7 @@ int fn_005bd808(int a1, int a2, int)
 }
 #pragma warning( default : 4716 )
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/tMapRelayS.h"
 #include "unsorted/fn_00460e13_class.h"
 #include "unsorted/tIdiom.h"

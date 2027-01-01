@@ -16,7 +16,7 @@
 
 // The library tree's single erase, for the map of request queues.
 // FUNCTION: STARFLEETOP 0x00684120
-template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P )
+template<> inline fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( _P++ )._Mynode();
@@ -542,3 +542,8 @@ void c_00684c00::fn_00684d30( tVisStateObject *object, const tRect *area )
 		surface->fn_006757f0( 0, r.right, r.top, r.right, r.bottom, 1, area );
 	}
 }
+
+// MATCH-ONLY: makes VC6 emit the erase, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00684120( fn_00684120_tree& tree, fn_00684120_tree::iterator where ) { tree.erase( where ); }
+#pragma inline_depth()

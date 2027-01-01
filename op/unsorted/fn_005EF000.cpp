@@ -3,8 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #include <string>
-
 extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/fn_005edda5_object.h"

@@ -28,7 +28,7 @@ template<> fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr _X, _N
 template<> fn_007133b0_tree::_Pairib fn_007133b0_tree::insert( const value_type& _V );	// 0x007068d0
 namespace std
 {
-template<> void _Construct( pair<const nDatabase::tID, nDatabase::tDatabaseObject*>* _P, const pair<const nDatabase::tID, nDatabase::tDatabaseObject*>& _V );	// 0x00707310
+template<> inline void _Construct( pair<const nDatabase::tID, nDatabase::tDatabaseObject*>* _P, const pair<const nDatabase::tID, nDatabase::tDatabaseObject*>& _V );	// 0x00707310
 }
 template<> std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Pairib std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::insert( const value_type& _X );	// 0x007062f0
 

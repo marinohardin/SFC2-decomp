@@ -5,7 +5,7 @@
 
 #include <string.h>
 #include <string>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "unsorted/tFighterSpecEntry.h"
 #include "unsorted/fn_00402a26_Istream.h"

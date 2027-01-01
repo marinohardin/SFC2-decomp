@@ -1,10 +1,10 @@
 // Common/CommandLineArgs.cpp
 
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign( string, pos, n ) of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_SUBSTR	// MATCH-ONLY: substr (0x004029e8) is called, never emitted here
 #include <windows.h>
 #include <string>
-
 #include "Common/CommandLineArgs.h"
 
 // MATCH-ONLY: the counted insert (0x00404695) is called, never emitted here.

@@ -1,6 +1,6 @@
+#define DATABASEOBJECT_LIBRARY_SSTREAM	// MATCH-ONLY: see DatabaseObject.h
 #define TCAMPAIGNINFO_NO_VECTOR_HELPERS	// MATCH-ONLY: see tCampaignInfo.h; this file copies no campaign info
 #include "unsorted/tEntity.h"
-
 // The tree of unsorted/fn_005EA000.cpp, whose iterator this tree shares, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
 #include "unsorted/tTree_005ea14b.h"
 

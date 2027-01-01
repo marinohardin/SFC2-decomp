@@ -824,7 +824,7 @@ fn_006ee3d0_result fn_005d9b26_object::fn_005d9db1() const
 }
 
 // FUNCTION: STARFLEETOP 0x005d9e48
-fn_006ed560_object::~fn_006ed560_object()
+inline fn_006ed560_object::~fn_006ed560_object()
 {
 }
 
@@ -899,3 +899,8 @@ char fn_005d9b26_object::fn_005d9ffe(HKEY root)
         return 0;
     return fn_005d9e88(r.m00 ? (const unsigned char *)r.m00->m08 : 0, r.m00 ? r.m00->m0c : 0);
 }
+
+// MATCH-ONLY: makes VC6 emit the destructor of the keyed object, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_005d9e48( fn_006ed560_object* object ) { object->~fn_006ed560_object(); }
+#pragma inline_depth()

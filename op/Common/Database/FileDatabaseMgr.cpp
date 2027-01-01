@@ -3,8 +3,8 @@
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
-#include "unsorted/fn_00404ece_Streambuf.h"	// MATCH-ONLY: sputc is called (0x00404ece), never emitted here
-#include "unsorted/fn_0074db3a_stream.h"	// MATCH-ONLY: put and flush are called, never emitted here
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are called, never emitted here
+#include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read, put and flush are called, never emitted here
 #include <windows.h>
 #undef GetCurrentTime	// windows.h defines it as GetTickCount(); tDateAndTime has a member of that name
 #include "Common/BaseTypes.h"
@@ -32,7 +32,7 @@ nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::t
     nDatabase::tFileDatabaseMgr::tDatabaseInfo* _L, nDatabase::tFileDatabaseMgr::tDatabaseInfo* _X );
 }
 #include "unsorted/fn_00576edb_vector.h"
-#include <fstream>
+#include "unsorted/fn_004034a5_filebuf.h"	// MATCH-ONLY: the file buffer's members are called, never emitted here
 #include "unsorted/fn_00709d90_stream.h"
 // MATCH-ONLY: the stream members that the functions below call, declared only: the game's copies are the
 // ones built for size (0x00403e72, 0x00404374, 0x004041d0, 0x00404230, 0x004034a5).

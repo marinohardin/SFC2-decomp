@@ -1,6 +1,6 @@
 #define TMETAMAPHEXTERRAINRESPONSE_TYPED_MEMBERS	// MATCH-ONLY: see the response's header
 #define PERFORMANCECOUNTER_NO_CONSTRUCTOR_BODY	// MATCH-ONLY: see Common/Timer/PerformanceCounter.h
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest__tResponse.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/BaseException.h"

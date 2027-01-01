@@ -3,13 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define FN_00402E5D_STREAMBUF_DECLARED_SEEK	// MATCH-ONLY: defined below
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are called, never emitted here
+#define OSTREAM_DECLARED_WRITE	// MATCH-ONLY: write and seekp are defined below
+#include "unsorted/fn_0074db3a_stream.h"	// MATCH-ONLY: flush is called (0x0074db3a), never emitted here
 #include <map>
-#include <ostream>
 
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_0070cf60_insert.h"	// the tree's insert, which the map's insert below expands
 #include "unsorted/fn_0070d680_tree.h"	// the iterator's increment, which operator++ below expands
+#include "unsorted/fn_0070d180_erase.h"
+#include "unsorted/fn_0070d9d0_insert.h"
 
 // HYPOTHESIS: the global's name is not known.
 extern bool g_00c7fc9e;
@@ -20,13 +25,9 @@ void fn_0070c770( bool value )
 	g_00c7fc9e = value;
 }
 
-// MATCH-ONLY: defined in unsorted/fn_0074D6D4.cpp; called, never emitted here.
-template<> std::ostream& std::ostream::flush();
-
 // MATCH-ONLY: the library's member, written out so that the claim has a line of its own; inline, so
 // that other units may emit their own copy.
 // FUNCTION: STARFLEETOP 0x0070c780
-template<>
 inline std::ostream& std::ostream::write( const char* _S, std::streamsize _N )
 {
 	iostate _St = goodbit;
@@ -55,7 +56,6 @@ fn_0070c780_member fn_emit_0070c780()
 // MATCH-ONLY: the library's seek of the output stream, written out so that the claim has a line of
 // its own; inline, so that other units may emit their own copy.
 // FUNCTION: STARFLEETOP 0x0070c8e0
-template<>
 inline std::ostream& std::ostream::seekp( pos_type _P )
 {
 	if ( !fail() )
@@ -75,12 +75,12 @@ typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> fn_0
 
 // MATCH-ONLY: the library's member, written out so that the claim has a line of its own; inline, so
 // that other units may emit their own copy.
-// FUNCTION: STARFLEETOP 0x0070c920
-template<> inline nDatabase::tStreamDatabaseStorage::tBlock& fn_0070c920_map::operator[]( const nDatabase::tID& _Kv )
-{
-	iterator _P = insert( value_type( _Kv, nDatabase::tStreamDatabaseStorage::tBlock() ) ).first;
-	return ( ( *_P ).second );
-}
+// The map's operator[] (0x0070c920) is in unsorted/fn_0070cf60_insert.h.
+
+
+
+
+
 
 // MATCH-ONLY: taking the address makes this unit emit the inline member.
 typedef nDatabase::tStreamDatabaseStorage::tBlock& ( fn_0070c920_map::*fn_0070c920_member )( const nDatabase::tID& );
@@ -127,7 +127,7 @@ fn_0070ca10_member fn_emit_0070ca10()
 }
 
 // FUNCTION: STARFLEETOP 0x0070ca80
-template<> inline std::streampos std::streambuf::pubseekoff( off_type _O, std::ios_base::seekdir _W, std::ios_base::openmode _M )
+inline std::streampos std::streambuf::pubseekoff( off_type _O, std::ios_base::seekdir _W, std::ios_base::openmode _M )
 {
 	return ( seekoff( _O, _W, _M ) );
 }
@@ -145,12 +145,12 @@ fn_0070ca80_member fn_emit_0070ca80()
 template<> void fn_0070ca00_tree::iterator::_Dec();
 template<> void fn_0070ca00_tree::_Erase( _Nodeptr _X );
 
-// FUNCTION: STARFLEETOP 0x0070caa0
-template<> inline fn_0070c920_map::_Pairib fn_0070c920_map::insert( const value_type& _X )
-{
-	_Imp::_Pairib _Ans = _Tr.insert( _X );
-	return ( _Pairib( _Ans.first, _Ans.second ) );
-}
+// The map's insert (0x0070caa0) is in unsorted/fn_0070cf60_insert.h.
+
+
+
+
+
 
 // MATCH-ONLY: taking the address makes this unit emit the inline member.
 typedef fn_0070c920_map::_Pairib ( fn_0070c920_map::*fn_0070caa0_member )( const fn_0070c920_map::value_type& );
@@ -246,7 +246,7 @@ fn_0070ce80_member fn_emit_0070ce80()
 }
 
 // FUNCTION: STARFLEETOP 0x0070ceb0
-template<> inline std::streambuf::streambuf()
+inline std::streambuf::streambuf()
 {
 	_Init();
 }
