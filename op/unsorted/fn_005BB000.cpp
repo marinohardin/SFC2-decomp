@@ -232,6 +232,16 @@ tHexPoint tMapCtlrS::fn_005bb2f7( int param_1, const tHexPoint& param_2 )
 #include "unsorted/fn_0053aa7a_find.h"
 
 
+#include "unsorted/fn_005bb6fc_elem.h"
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: the element's destructor; the part at +4 is a tHexPoint, whose destructor it runs.
+// FUNCTION: STARFLEETOP 0x005bb6fc
+void fn_005bb6fc_elem::FUN_005bb6fc()
+{
+	( (tHexPoint*)&m04 )->tHexPoint::~tHexPoint();
+}
+
 // MATCH-ONLY: the map's value is read as the integer it is used as, as in unsorted/fn_005B7000.cpp.
 // FUNCTION: STARFLEETOP 0x005bb704
 int tMapCtlrS::fn_005bb704( int param_1, tMetaMapHex* param_2 )
@@ -480,6 +490,15 @@ void fn_005bc1d5_tree::FUN_005bbe0a()
 	_Head = 0, _Size = 0;
 	::operator delete(_Nil);
 	_Nil = 0;
+}
+
+#include "unsorted/fn_005bc938_vector.h"
+
+// HYPOTHESIS: the vector's push_back: one value inserted at its end.
+// FUNCTION: STARFLEETOP 0x005bbeaa
+void fn_005aae14_vector::fn_005bbeaa( const fn_005bc938_elem& value )
+{
+	( (fn_005bc938_vector*)this )->FUN_005bc938( m_last, 1, value );
 }
 
 #include "unsorted/fn_005bc2a0_vector.h"
