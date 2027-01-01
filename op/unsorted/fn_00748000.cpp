@@ -314,3 +314,19 @@ void fn_00748b3a()
 	g_00c80298 |= 0x104;
 	g_00c80280 = g_00c8029c = GetUserDefaultLCID();
 }
+
+// FUNCTION: STARFLEETOP 0x00748b54
+int fn_00748b54(const char *codePage)
+{
+	char value[8];
+	if (!codePage || !*codePage || !strcmp(codePage, "ACP")) {
+		if (!g_00c802a0(g_00c8029c, LOCALE_IDEFAULTANSICODEPAGE, value, sizeof(value)))
+			return 0;
+		codePage = value;
+	} else if (!strcmp(codePage, "OCP")) {
+		if (!g_00c802a0(g_00c8029c, LOCALE_IDEFAULTCODEPAGE, value, sizeof(value)))
+			return 0;
+		codePage = value;
+	}
+	return fn_0073641f(codePage);
+}
