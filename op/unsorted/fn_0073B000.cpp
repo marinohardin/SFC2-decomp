@@ -152,3 +152,14 @@ char *fn_0073b31d(const double *value, char *out, int precision, int upper)
 	fn_0073b37e(out, precision, upper, parts, 0);
 	return out;
 }
+
+// FUNCTION: STARFLEETOP 0x0073b440
+char *fn_0073b440(const double *value, char *out, int precision)
+{
+	int parts[4];
+	char digits[24];
+	fn_007468ce(*value, parts, digits);
+	fn_00746857(out + (parts[0] == '-'), parts[1] + precision, parts);
+	fn_0073b495(out, precision, parts, 0);
+	return out;
+}
