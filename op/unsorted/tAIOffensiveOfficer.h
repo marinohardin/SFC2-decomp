@@ -52,6 +52,11 @@ public:
 	void fn_00518f89();
 	// HYPOTHESIS: 0x00518cf0 calls it on itself without arguments; a result would not be used.
 	void fn_005191f9();
+	// HYPOTHESIS: 0x005191f9 calls these three on itself without arguments; it tests only the byte
+	// the second returns.
+	void fn_0051932c();
+	bool fn_0051949d();
+	void fn_0051959f();
 	// HYPOTHESIS: takes a value; tAICaptain's 0x0051f0e1 passes 0 before ordering a disengage.
 	void fn_00519130(int param_1);
 	// HYPOTHESIS: reads six floats of the target's shields into the table at 0x0096e41c.

@@ -15,6 +15,9 @@
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tObject_0051c81f_result.h"
+#include "unsorted/fn_004a9803_Object.h"
+#include "unsorted/tPhaserBank.h"
+#include "unsorted/tShipSystems.h"
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the current time
@@ -173,6 +176,114 @@ void tAIOffensiveOfficer::fn_00518f89()
 				for (i = 0; i < 1; i++)
 					for (j = 0; j < 4; j++)
 						field_0xd0[i][j] /= best;
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00519130
+void tAIOffensiveOfficer::fn_00519130(int param_1)
+{
+	if (field_0xa8 == param_1)
+		return;
+	if (field_0xa8 == 2)
+	{
+		for (int i = 0; i < field_0xf8; i++)
+			if (field_0xfc[i])
+				((tAIWeaponOfficer *)field_0xfc[i])->fn_005142a6(0);
+	}
+	field_0xa8 = param_1;
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	if (ship)
+	{
+		if (field_0xa8 == 3)
+			((tShipSystems *)ship->field_0xad4)->vfunction144(1);
+		else if (field_0xa8 == 2)
+		{
+			for (int i = 0; i < field_0xf8; i++)
+				if (field_0xfc[i])
+					((tAIWeaponOfficer *)field_0xfc[i])->fn_005142a6(1);
+		}
+		else
+			((tShipSystems *)ship->field_0xad4)->vfunction144(0);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005191f9
+void tAIOffensiveOfficer::fn_005191f9()
+{
+	if (field_0x17c && !field_0x17c->fn_005253e8(fShipID, false))
+		return;
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fShipID);
+	tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(field_0x9c);
+	if (!ship || !target)
+		return;
+	if (gObject_0096eca8.fn_0052944d(0.0f, (int *)&field_0xac) >= 350.0f && ship->vfunction63() >= 10.0)
+		return;
+	if (ship->vfunction59() != -1)
+		return;
+	if (target->vfunction59() != -1)
+	{
+		fn_0051932c();
+		return;
+	}
+	if (field_0xa8 != 1 && field_0xa8 != 3)
+	{
+		if (field_0xa8 == 2)
+		{
+			fn_00519895();
+			if (!fn_0051949d())
+				fn_0051959f();
+		}
+	}
+	else
+	{
+		if (field_0xa8 == 1)
+		{
+			fn_004a9803_Object *marines = (fn_004a9803_Object *)((tShipSystems *)target->field_ad4)->vfunction84();
+			if (marines && marines->fn_004380e2(false) > 0)
+				((tShipSystems *)ship->field_ad4)->vfunction144(1);
+			else
+				((tShipSystems *)ship->field_ad4)->vfunction144(0);
+		}
+		fn_00519895();
+		fn_0051959f();
+	}
+}
+
+// HYPOTHESIS: fires the ship's weapons of types 8 to 14 at the entity whose ID the target's slot
+// 58 returns, when it is within 20, until slot 113's results use up what its slot 22 returned.
+// FUNCTION: STARFLEETOP 0x0051932c
+void tAIOffensiveOfficer::fn_0051932c()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fShipID);
+	tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(field_0x9c);
+	if (!ship || !target)
+		return;
+	tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(target->vfunction59());
+	if (!entity)
+		return;
+	int strength = entity->vfunction23();
+	float distance = g_008e1060.mGetDistanceFromEntities(ship, entity);
+	if (strength > 0 && distance <= 20.0f)
+	{
+		((tObject_0042496f *)ship)->fn_004168ff(field_0x9c);
+		tBaseWeapon **weapons = (tBaseWeapon **)((tShipSystems *)ship->field_ad4)->vfunction58();
+		for (int i = 0; i < 25; i++)
+		{
+			tBaseWeapon *weapon = weapons[i];
+			if (weapon && weapon->fWeaponType >= 8 && weapon->fWeaponType <= 14
+				&& ((tPhaserBank *)weapon)->fn_004e2aaa(strength, 0) >= distance
+				&& weapon->vfunction136(0) == 0)
+			{
+				tObject_0042496f *owner = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+				owner->vfunction61();
+				tObject_0043c0f2 *helm = owner->field_0xad4->vfunction80();
+				if (helm)
+					helm->fn_0043c0f2();
+				strength -= weapon->vfunction114(distance, (int)entity, 0);
+				if (strength <= 0)
+					break;
 			}
 		}
 	}
