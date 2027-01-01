@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include "unsorted/fn_006353f0_tree.h"
 #include "unsorted/fn_00684500_Tree.h"
 #include "Tiger/tStream.h"
 #include "unsorted/c_00678500_assign.h"
-
 void fn_00676a00( unsigned short* p );
 
 // MATCH-ONLY: the library tree's members that the original calls out of line, by the names their

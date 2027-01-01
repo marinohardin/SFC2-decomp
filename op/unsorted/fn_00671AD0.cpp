@@ -6,10 +6,10 @@
 // MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
 // one in the later ones, as the original's 0x00671ad0 does. The stream initializer that this header
 // defines is compiled before it.
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the trees' inserts are called (0x006722c0), never emitted here
 #include <iostream>
 #include "Tiger/tstring.h"
 #include <map>
-
 #include "unsorted/tConnectManager.h"
 #include "unsorted/tConnector.h"
 #include "unsorted/tObject_00c68b98.h"

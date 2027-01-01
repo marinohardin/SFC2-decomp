@@ -1,7 +1,7 @@
+#define XTREE_OUT_OF_LINE_RANGE_ERASE	// MATCH-ONLY: the tree's range erase is called (0x00612d10), never emitted here
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/fn_00424e71_map.h"
 #include "unsorted/fn_00425066_tree.h"
-
 // MATCH-ONLY: the set-up (0x0042509e) and the destructor (0x00424e71) of the first map's tree, called
 // by the names they are claimed under.
 typedef std::map< tString, int, less_ss >::_Imp fn_00424e71_type;

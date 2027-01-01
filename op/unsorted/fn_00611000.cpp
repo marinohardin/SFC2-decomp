@@ -4,13 +4,13 @@
 // Profile:   sdk-release (harness/units.json)
 
 // MATCH-ONLY: these members of basic_string are called, never emitted here.
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the tree's insert is called, never emitted here
 #define XSTRING_OUT_OF_LINE_ERASE
 #define XSTRING_OUT_OF_LINE_FREEZE
 #define XSTRING_OUT_OF_LINE_GROW
 #include <string.h>
 #include <map>
 #include <vector>
-
 #include "unsorted/fn_00619af0_owner.h"
 #include "unsorted/fn_00614330_Owner.h"
 #include "unsorted/fn_00614460_Error.h"

@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #include <ios>
 #include <streambuf>
 #include "unsorted/fn_006f7fa0_sort.h"
-
 extern "C" int atexit(void (*func)(void));
 
 // MATCH-ONLY: written as specializations so their bodies sit in this unit; inline, as the

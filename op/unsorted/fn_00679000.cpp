@@ -3,8 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include <windows.h>
-
 #include "Tiger/tFSCookiePart.h"
 #include "Tiger/tstring.h"
 #include "unsorted/twIORequest.h"

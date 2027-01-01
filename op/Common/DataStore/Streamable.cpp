@@ -1,3 +1,4 @@
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the tree's insert is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
@@ -24,7 +25,6 @@ tStreamable::tCRCFailed::tCRCFailed( const std::string& toObject, const std::str
 	{
 	}
 }
-
 // The destructor is implicit (base and member destructors); the vftable brings both in.
 // FUNCTION: STARFLEETOP 0x006f8cb0 ??_GtCRCFailed@tStreamable@nDataStore@@UAEPAXI@Z
 
