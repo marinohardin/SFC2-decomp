@@ -165,3 +165,38 @@ int fn_0073f4eb(double value)
 		return 4;
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f545
+double fn_0073f545(double value, int *volatile exponent)
+{
+	int power;
+	double result;
+	if (value == 0.0) {
+		result = 0.0;
+		power = 0;
+	} else {
+		unsigned int *bits = (unsigned int *)&value;
+		if (!(((unsigned short *)&value)[3] & 0x7ff0) && ((bits[1] & 0xfffff) || bits[0])) {
+			power = -1021;
+			int negative = value < 0.0 ? 1 : 0;
+			while (!(((unsigned char *)&value)[6] & 0x10)) {
+				bits[1] <<= 1;
+				if (((unsigned char *)&value)[3] & 0x80)
+					bits[1] |= 1;
+				bits[0] <<= 1;
+				--power;
+			}
+			((unsigned short *)&value)[3] &= ~0x10;
+			if (negative)
+				((unsigned char *)&value)[7] |= 0x80;
+			result = fn_0073f4c2(value, 0);
+		} else {
+			result = fn_0073f4c2(value, 0);
+			power = (short)((((unsigned short *)&value)[3] >> 4) & 0x7ff) - 1022;
+		}
+	}
+	int *out = exponent;
+	double fraction = *(volatile double *)&result;
+	*out = power;
+	return fraction;
+}
