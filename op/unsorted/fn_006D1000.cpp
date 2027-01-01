@@ -677,8 +677,8 @@ void WONAPI::SocketThreadSimple::fn_006d1ab0()
 
 
 // Opens a socket connected to itself, the first one the thread waits for.
-// HYPOTHESIS: not exact: every byte agrees, but the symbol table names the arrays' constructor
-// (0x006d1e50) as a library match of its three zeros, tValueCountMap's iterator.
+// HYPOTHESIS: not exact: every byte agrees, but the symbol table has only the first array's name for the
+// constructor the three arrays share (0x006d1e50), not those of the other two.
 // FUNCTION: STARFLEETOP 0x006d1ad0
 WONAPI::SocketThreadEx::SocketThreadEx()
 {
