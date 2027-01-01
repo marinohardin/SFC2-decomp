@@ -250,3 +250,16 @@ BOOL CALLBACK fn_00748766(LPSTR locale)
 	g_00c80298 = 0;
 	return TRUE;
 }
+
+// FUNCTION: STARFLEETOP 0x0074896a
+void fn_0074896a()
+{
+	g_00c8028c = strlen(g_00c80290) == 3;
+	if (g_00c8028c)
+		g_00c80288 = 2;
+	else
+		g_00c80288 = fn_00748d90(g_00c80290);
+	EnumSystemLocalesA(fn_007489c0, LCID_INSTALLED);
+	if (!(g_00c80298 & 4))
+		g_00c80298 = 0;
+}
