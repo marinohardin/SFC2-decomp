@@ -408,3 +408,25 @@ int fn_0073fb3a(const char *left, const char *right)
 	fn_0073b191(25);
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fccf
+long fn_0073fccf(int year, int month, int date, int hour, int minute, int second, int dst)
+{
+	year -= 1900;
+	if (year < 70 || year > 138)
+		return -1;
+	int day = g_0088f7e8[month] + date;
+	if (!(year & 3) && month > 2)
+		++day;
+	fn_00740d64();
+	struct tm time;
+	unsigned long result = (((year * 365 + (day + ((year - 1) >> 2))) * 24UL + hour) *
+			60 + minute) * 60 + g_0088f5e4 + second + 0x7c558180;
+	time.tm_yday = day;
+	time.tm_year = year;
+	time.tm_hour = hour;
+	time.tm_mon = month - 1;
+	if (dst == 1 || (dst == -1 && g_0088f5e8 && fn_00741019(&time)))
+		result += g_0088f5ec;
+	return result;
+}
