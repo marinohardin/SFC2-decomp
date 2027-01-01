@@ -112,3 +112,15 @@ void fn_0073b1a6()
 {
 	fn_0074633a(0x10000, 0x30000);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b1f6
+int fn_0073b1f6()
+{
+	HMODULE kernel = GetModuleHandleA("KERNEL32");
+	if (kernel) {
+		BOOL (WINAPI *present)(DWORD) = (BOOL (WINAPI *)(DWORD))GetProcAddress(kernel, "IsProcessorFeaturePresent");
+		if (present)
+			return present(0);
+	}
+	return fn_0073b1b8();
+}
