@@ -411,3 +411,19 @@ DName::DName(const char *&src, char delimiter)
 	} else
 		status = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00744c43
+DName::DName(unsigned int number)
+{
+	char buffer[11];
+	char *end = buffer + 10;
+	node = 0;
+	status = flag4 = flag5 = flag6 = 0;
+	char *p = end;
+	*p = 0;
+	do {
+		*--p = (char)('0' + number % 10);
+		number /= 10;
+	} while (number);
+	fn_00745266(p, end - p);
+}
