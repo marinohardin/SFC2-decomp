@@ -252,3 +252,11 @@ void fn_005f4406()
 // HYPOTHESIS: a global matrix at 0x00c39790; its name is not known.
 // FUNCTION: STARFLEETOP 0x005f4417
 tMatrix g_00c39790;
+
+#include "unsorted/tMetaClientShipPanelCreator.h"
+
+// FUNCTION: STARFLEETOP 0x005f4429
+tMetaClientShipPanelCreator::tMetaClientShipPanelCreator()
+	: tMetaClientCreator( "MetaClientShipPanel" )
+{
+}

@@ -5,6 +5,7 @@
 
 #include "Common/Thread/Optex.h"
 #include <stdlib.h>
+#include "unsorted/fn_00607364_holder.h"
 
 void fn_004bd431();
 
@@ -13,8 +14,9 @@ class fn_005f722e_Object
 {
 public:
 	fn_005f722e_Object() : field_0(false), field_4(0) {}
-	// HYPOTHESIS: it has a destructor (registered by 0x005f723d, body at 0x005f7249, not written).
-	~fn_005f722e_Object();
+	// HYPOTHESIS: the object is an fn_00607364_holder, by the destructor its atexit wrapper (0x005f7249)
+	// jumps to.
+	~fn_005f722e_Object() { ((fn_00607364_holder*)this)->fn_00607364(); }
 
 	bool field_0;
 	long field_4;
@@ -42,6 +44,7 @@ void fn_005f7218()
 	atexit( fn_004bd431 );
 }
 
+// FUNCTION: STARFLEETOP 0x005f7249
 // FUNCTION: STARFLEETOP 0x005f723d
 // FUNCTION: STARFLEETOP 0x005f722e
 fn_005f722e_Object g_00c399c0_Owner::g_00c399c0;
