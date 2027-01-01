@@ -326,3 +326,20 @@ next:		;
 }
 
 // HYPOTHESIS: separate ordered loads from the catch block. Original qualifiers unknown.
+// FUNCTION: STARFLEETOP 0x0073b9b3
+void fn_0073b9b3(Record *e, Frame *frame, void *ctx, void *disp, Info *info, int state, int depth, Frame *marker)
+{
+	if (((Thread *)fn_0073c023())->translate && fn_00735fbb(e, frame, ctx, disp, info, depth, marker))
+		return;
+	unsigned i, end;
+	Block *block = fn_007360e6(info, depth, state, &i, &end);
+	for (; i < end; ++i, ++block) {
+		if (state >= block->low && state <= block->high) {
+			int count = ((volatile Block *)block)->count;
+			Handler *handlers = ((volatile Block *)block)->handlers;
+			Handler *limit = handlers + count;
+			if (!limit[-1].type || !limit[-1].type->name[0])
+				fn_0073bb58(e, frame, ctx, disp, info, limit - 1, 0, block, depth, marker, 1);
+		}
+	}
+}
