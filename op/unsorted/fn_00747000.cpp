@@ -205,3 +205,34 @@ release:
 	fn_00746d21(fd);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007478c8
+int fn_007478c8()
+{
+	int result;
+	if (g_00c7ffe8) {
+		char **names = (char **)calloc(1, 0xac);
+		if (!names) {
+			result = 1;
+			goto complete;
+		}
+		if (fn_00747959(names)) {
+			fn_00747ca7(names);
+			::operator delete(names);
+			result = 1;
+			goto complete;
+		}
+		g_00892158 = names;
+		fn_00747ca7(g_00c80240);
+		::operator delete(g_00c80240);
+		g_00c80240 = names;
+	} else {
+		g_00892158 = g_00892160;
+		fn_00747ca7(g_00c80240);
+		::operator delete(g_00c80240);
+		g_00c80240 = 0;
+	}
+	result = 0;
+complete:
+	return result;
+}
