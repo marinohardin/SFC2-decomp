@@ -292,3 +292,34 @@ const char *fn_007449f0(int index)
 {
 	return (~g_00c8010c & 1) ? g_007bc0b4[index] : g_007bc0b4[index] + 2;
 }
+
+// FUNCTION: STARFLEETOP 0x00744a09
+void *fn_00744a09_pool::fn_00744a09(unsigned int size, int direct)
+{
+	size = (size + 7) & ~7U;
+	if (direct)
+		return allocate(size);
+	if (!size)
+		size = 1;
+	if (remaining < size) {
+		// MATCH-ONLY: a separate oversize exit puts the null return before
+		// the allocation. With two early returns VC6 emits it after the call.
+		if (size > 508)
+			goto tooLarge;
+		void *storage = g_00c800e0.fn_00744a09(sizeof(Block), 1);
+		Block *block = storage ? ::new (storage) Block : 0;
+		if (block == 0)
+			return 0;
+		if (last) {
+			last->next = block;
+			last = block;
+		} else
+			first = last = block;
+		remaining = 508 - size;
+	} else
+		remaining -= size;
+	return last->bytes + remaining;
+
+tooLarge:
+	return 0;
+}
