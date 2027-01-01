@@ -393,3 +393,18 @@ int WINAPI fn_00748c71(LCID locale, LCTYPE type, LPSTR buffer, int length)
 fallback:
 	return GetLocaleInfoA(locale, type, buffer, length);
 }
+
+// FUNCTION: STARFLEETOP 0x00748d57
+unsigned long fn_00748d57(const char *text)
+{
+	unsigned long value = 0;
+	char c;
+	while ((c = *text++) != 0) {
+		if (c >= 'a' && c <= 'f')
+			c -= 'a' - '0' - 10;
+		else if (c >= 'A' && c <= 'F')
+			c -= 'A' - '0' - 10;
+		value = value * 16 + c - '0';
+	}
+	return value;
+}
