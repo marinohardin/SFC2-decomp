@@ -235,3 +235,10 @@ fn_00745500_ref::fn_00745500_ref(DName *other) throw()
 {
 	value = other && (other->status == 1 || other->status == 3) ? 0 : other;
 }
+
+// FUNCTION: STARFLEETOP 0x00745576
+fn_00745576_status::fn_00745576_status(int status) throw()
+{
+	code = status;
+	size = status == 2 ? 4 : 0;
+}
