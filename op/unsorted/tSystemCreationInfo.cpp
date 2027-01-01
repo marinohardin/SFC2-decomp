@@ -1,12 +1,12 @@
-class tSystemCreationInfo {
-public:
-	tSystemCreationInfo();
-	virtual ~tSystemCreationInfo();
-	long m04;
-	long m08;
-	long m0c;
-	long m10;
-};
+#include "unsorted/tSystemCreationInfo.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040a5b9
 tSystemCreationInfo::tSystemCreationInfo()

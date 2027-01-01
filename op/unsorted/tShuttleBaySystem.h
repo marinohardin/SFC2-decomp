@@ -59,7 +59,11 @@ public:
     // vftable slot 16; adds four products of member pairs to the base's value.
     virtual int vfunction17();
     virtual void vfunction100();
+#ifdef TSHUTTLEBAYSYSTEM_SLOT100_TAKES_INT	// MATCH-ONLY: only unsorted/fn_00409000.cpp sets it, so that no other unit changes
+    virtual void vfunction101(int param_1);	// 0x00409793 passes it a 32-bit value of the ship's specs
+#else
     virtual void vfunction101();
+#endif
     // vftable slot 101; returns the address of field_a0.
     virtual tValue<long>* vfunction102();
     // vftable slot 102; returns the address of field_c4.
