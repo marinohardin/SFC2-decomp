@@ -85,3 +85,123 @@ int fn_007475e2(const char *name, int flags, int mode)
 {
 	return fn_007475f9(name, flags, 0x40, mode);
 }
+
+// FUNCTION: STARFLEETOP 0x007475f9
+int fn_007475f9(const char *name, int flags, int share, ...)
+{
+	SECURITY_ATTRIBUTES security;
+	security.nLength = sizeof(security);
+	security.lpSecurityDescriptor = 0;
+	unsigned char state;
+	if (flags & 0x80) {
+		security.bInheritHandle = 0;
+		state = 0x10;
+	} else {
+		security.bInheritHandle = 1;
+		state = 0;
+	}
+	if (!(flags & 0x8000) && ((flags & 0x4000) || g_00c802b8 != 0x8000))
+		state |= 0x80;
+	DWORD access, sharing, creation, attributes;
+	int fd, result;
+	HANDLE file;
+	DWORD type;
+	switch (flags & 3) {
+	case 0: access = GENERIC_READ; break;
+	case 1: access = GENERIC_WRITE; break;
+	case 2: access = GENERIC_READ | GENERIC_WRITE; break;
+	default: goto invalid;
+	}
+	switch (share) {
+	case 0x10: sharing = 0; break;
+	case 0x20: sharing = FILE_SHARE_READ; break;
+	case 0x30: sharing = FILE_SHARE_WRITE; break;
+	case 0x40: sharing = FILE_SHARE_READ | FILE_SHARE_WRITE; break;
+	default: goto invalid;
+	}
+	switch (flags & 0x700) {
+	case 0:
+	case 0x400: creation = OPEN_EXISTING; break;
+	case 0x100: creation = OPEN_ALWAYS; break;
+	case 0x200:
+	case 0x600: creation = TRUNCATE_EXISTING; break;
+	case 0x300: creation = CREATE_ALWAYS; break;
+	case 0x500:
+	case 0x700: creation = CREATE_NEW; break;
+	default:
+	invalid:
+		errno = EINVAL;
+		*fn_00737762() = 0;
+		return -1;
+	}
+	attributes = FILE_ATTRIBUTE_NORMAL;
+	if (flags & 0x100) {
+		va_list args;
+		va_start(args, share);
+		int mode = va_arg(args, int);
+		va_end(args);
+		if (!(mode & ~g_00c7ff78 & 0x80))
+			attributes = FILE_ATTRIBUTE_READONLY;
+	}
+	if (flags & 0x40) {
+		attributes |= FILE_FLAG_DELETE_ON_CLOSE;
+		access |= DELETE;
+	}
+	if (flags & 0x1000)
+		attributes |= FILE_ATTRIBUTE_TEMPORARY;
+	if (flags & 0x20)
+		attributes |= FILE_FLAG_SEQUENTIAL_SCAN;
+	else if (flags & 0x10)
+		attributes |= FILE_FLAG_RANDOM_ACCESS;
+	fd = fn_00746a62();
+	if (fd == -1) {
+		errno = EMFILE;
+		*fn_00737762() = 0;
+		return -1;
+	}
+	file = CreateFileA(name, access, sharing, &security, creation, attributes, 0);
+	if (file == INVALID_HANDLE_VALUE) {
+		fn_007376e6(GetLastError());
+		result = -1;
+		goto release;
+	}
+	type = GetFileType(file);
+	if (!type) {
+		CloseHandle(file);
+		fn_007376e6(GetLastError());
+		result = -1;
+		goto release;
+	}
+	if (type == FILE_TYPE_CHAR)
+		state |= 0x40;
+	else if (type == FILE_TYPE_PIPE)
+		state |= 8;
+	fn_00746b85(fd, (long)file);
+	state |= 1;
+	g_00c81a20[fd >> 5][36 * (fd & 31) + 4] = state;
+	if (!(state & 0x48) && (state & 0x80) && (flags & 2)) {
+		char last;
+		long end = fn_0073c826(fd, -1, FILE_END);
+		if (end == -1) {
+			if (*fn_00737762() != ERROR_NEGATIVE_SEEK) {
+				fn_0073ca17(fd);
+				result = -1;
+				goto release;
+			}
+		} else {
+			last = 0;
+			if ((!fn_007409cf(fd, &last, 1) && last == 0x1a && fn_0074a746(fd, end) == -1) ||
+					fn_0073c826(fd, 0, FILE_BEGIN) == -1) {
+				fn_0073ca17(fd);
+				result = -1;
+				goto release;
+			}
+		}
+	}
+	if (!(state & 0x48) && (flags & 8))
+		g_00c81a20[fd >> 5][36 * (fd & 31) + 4] |= 0x20;
+	result = fd;
+release:
+	fn_00746d21(fd);
+	return result;
+}
