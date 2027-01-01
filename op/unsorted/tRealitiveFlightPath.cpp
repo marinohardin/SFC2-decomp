@@ -239,10 +239,10 @@ short fn_00526ee6(float x, float y)
 void __stdcall fn_00527012(unsigned short* angle);
 
 // HYPOTHESIS: turns the offset of a point from an origin by an angle, in place (x and y only), and
-// adds the angle to a heading; the argument names and types. The original keeps this in ecx and
-// reloads it for the call to 0x00527012, so both are probably members of one unnamed class.
+// adds the angle to a heading; the argument names. A member because 0x0052702f calls it with its
+// this, which the original reloads for the call to 0x00527012, so that is probably a member too.
 // FUNCTION: STARFLEETOP 0x00526fa0
-void __stdcall fn_00526fa0(tPoint3 origin, int angle, tPoint3* point, unsigned short* heading)
+void tRealitiveFlightPath::fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading)
 {
 	if (point)
 	{
@@ -267,6 +267,120 @@ void __stdcall fn_00527012(unsigned short* angle)
 		*angle += 0x2000;
 	}
 	*angle &= 0x1fff;
+}
+
+#include "unsorted/fn_00527958_Holder.h"
+
+// HYPOTHESIS: a float object holding 1000, declared as in unsorted/fn_00526000.cpp.
+extern float g_007b038c;
+// HYPOTHESIS: a double object holding 0.00001, not a literal: the original adds the step to it.
+extern double g_007b0398;
+
+// FUNCTION: STARFLEETOP 0x0052702f
+unsigned char tRealitiveFlightPath::fn_0052702f(const tShipFlightPath* a, const tShipFlightPath* b)
+{
+	if (a->field_34 && b->field_34)
+	{
+		unsigned char bIndex = 0;
+		unsigned char aIndex = 0;
+		field_34 = 0;
+		double total = 0.0;
+		double bTime = b->field_38[0].field_10;
+		double aTime = a->field_38[0].field_10;
+		short aHeading = ((fn_00526d57_Element*)a->field_28)->field_c;
+		tPoint3 aPoint = *(tPoint3*)a->field_28;
+		tPoint3 aMove(0.0f, 0.0f, 0.0f);
+		tPoint3 bMove(0.0f, 0.0f, 0.0f);
+		short bHeading = ((fn_00526d57_Element*)b->field_28)->field_c;
+		tPoint3 bPoint = *(tPoint3*)b->field_28;
+		tPoint3 point = bPoint;
+		unsigned short heading = bHeading;
+		fn_00526fa0(aPoint, -aHeading, &point, &heading);
+		while (total < field_c)
+		{
+			if (bIndex >= b->field_34 && aIndex >= a->field_34)
+			{
+				break;
+			}
+			if (field_34 >= 24)
+			{
+				break;
+			}
+			if (g_007b038c == bTime && g_007b038c == aTime)
+			{
+				break;
+			}
+			double step = bTime < aTime ? bTime : aTime;
+			float duration = step;
+			field_38[field_34].field_10 = step;
+			fn_00526d57_Element* aLeg = (fn_00526d57_Element*)&a->field_38[aIndex];
+			fn_00526d57_Element* bLeg = (fn_00526d57_Element*)&b->field_38[bIndex];
+			*(tPoint3*)&field_38[field_34] = point;
+			field_38[field_34].field_c = heading;
+			field_38[field_34].field_1a = bLeg->field_1a;
+			aMove = *(tPoint3*)((fn_00527958_Holder*)aLeg)->fn_00527965() * (aLeg->field_14 * duration);
+			bMove = *(tPoint3*)((fn_00527958_Holder*)bLeg)->fn_00527965() * (bLeg->field_14 * duration);
+			short aTurn = aLeg->field_1a * duration;
+			short bTurn = bLeg->field_1a * duration;
+			bPoint += bMove;
+			aPoint += aMove;
+			bHeading += bTurn;
+			aHeading += aTurn;
+			point = bPoint;
+			heading = bHeading;
+			fn_00526fa0(aPoint, -aHeading, &point, &heading);
+			tPoint3 offset = point - *(tPoint3*)&field_38[field_34];
+			float length = offset.mLength();
+			if (length != 0.0f)
+			{
+				field_38[field_34].field_18 = fn_00526ee6(offset.x / length, offset.y / length);
+				field_38[field_34].field_14 = length / step;
+			}
+			else
+			{
+				field_38[field_34].field_18 = 0;
+				field_38[field_34].field_14 = 0.0f;
+			}
+			total += step;
+			field_34++;
+			if (step - g_007b0398 < bTime && g_007b0398 + step > bTime)
+			{
+				if (bIndex + 1 < b->field_34)
+				{
+					bIndex++;
+					bTime = b->field_38[bIndex].field_10;
+				}
+				else
+				{
+					bTime = g_007b038c;
+				}
+			}
+			else
+			{
+				bTime -= step;
+			}
+			if (step - g_007b0398 < aTime && aTime < g_007b0398 + step)
+			{
+				if (aIndex + 1 < a->field_34)
+				{
+					aIndex++;
+					aTime = a->field_38[aIndex].field_10;
+				}
+				else
+				{
+					aTime = g_007b038c;
+				}
+			}
+			else
+			{
+				aTime -= step;
+			}
+		}
+		m889.mSet(0.0f, 0.0f, 0.0f);
+		m896 = 0;
+		return field_34;
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the argument types of fn_00524c17 and of this function follow the words 0x0052628e and

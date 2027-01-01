@@ -38,6 +38,8 @@ public:
     // HYPOTHESIS: members because 0x00526b55 calls both with its this; the signatures follow that.
     unsigned char fn_0052702f(const tShipFlightPath* a, const tShipFlightPath* b);
     void fn_00526de4();
+    // HYPOTHESIS: a member because 0x0052702f calls it with its this; the angle is pushed unextended.
+    void fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading);
     short fn_0052628e(float a);
     // HYPOTHESIS: 0x00529485 passes its first argument through; not yet matched.
     float fn_00527570(float &a);
