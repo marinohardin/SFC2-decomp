@@ -367,3 +367,18 @@ __int64 fn_0073c631(FILE *stream)
 	}
 	return position + offset;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c7c1
+long fn_0073c7c1(int fd, long offset, int origin)
+{
+	if ((unsigned int)fd < (unsigned int)g_00c81b20 &&
+			(g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 1)) {
+		fn_00746cc2(fd);
+		long result = fn_0073c826(fd, offset, origin);
+		fn_00746d21(fd);
+		return result;
+	}
+	errno = EBADF;
+	*fn_00737762() = 0;
+	return -1;
+}
