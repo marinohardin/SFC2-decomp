@@ -430,3 +430,34 @@ long fn_0073fccf(int year, int month, int date, int hour, int minute, int second
 		result += g_0088f5ec;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fd91
+char *fn_0073fd91(char *out, const char *path, unsigned int size)
+{
+	if (!path || !*path)
+		return getcwd(out, size);
+	char *buffer = out;
+	if (!buffer) {
+		buffer = (char *)malloc(MAX_PATH);
+		if (!buffer) {
+			errno = ENOMEM;
+			return 0;
+		}
+		size = MAX_PATH;
+	}
+	char *filePart;
+	DWORD length = GetFullPathNameA(path, size, buffer, &filePart);
+	if (length >= size) {
+		if (!out)
+			::operator delete(buffer);
+		errno = ERANGE;
+		return 0;
+	}
+	if (!length) {
+		if (!out)
+			::operator delete(buffer);
+		fn_007376e6(GetLastError());
+		return 0;
+	}
+	return buffer;
+}
