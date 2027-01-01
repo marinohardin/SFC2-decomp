@@ -42,6 +42,45 @@ bool tShuttleConversionBase::vfunction4()
 	return fn_004aa000( field_0c, field_08 );
 }
 
+// Lowers the bay's count of kind n by one, if it is above zero.
+// FUNCTION: STARFLEETOP 0x004aa000
+bool fn_004aa000( tID id, long n )
+{
+	if( fn_004a9f1d( id, n ) > 0 )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( id );
+		if( ship )
+		{
+			tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_0xad4->vfunction89();
+			if( bay )
+			{
+				switch( n )
+				{
+				case 0:
+					bay->vfunction123( bay->vfunction104() - 1 );
+					break;
+				case 1:
+					bay->vfunction130( bay->vfunction109() - 1 );
+					break;
+				case 2:
+					bay->vfunction129( bay->vfunction108() - 1 );
+					break;
+				case 3:
+					bay->vfunction128( bay->vfunction107() - 1 );
+					break;
+				case 4:
+					bay->vfunction126( bay->vfunction127() - 1 );
+					break;
+				default:
+					return false;
+				}
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x004aa0d1
 void tShuttleConversionBase::vfunction5()
 {
@@ -50,6 +89,45 @@ void tShuttleConversionBase::vfunction5()
 		fn_004aa0ed( field_0c, field_08 );
 		field_14 = 1;
 	}
+}
+
+// Raises the bay's count of kind n by one, if 0x004aa1be allows it.
+// FUNCTION: STARFLEETOP 0x004aa0ed
+bool fn_004aa0ed( tID id, long n )
+{
+	if( fn_004aa1be( id, n ) )
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( id );
+		if( ship )
+		{
+			tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_0xad4->vfunction89();
+			if( bay )
+			{
+				switch( n )
+				{
+				case 0:
+					bay->vfunction123( bay->vfunction104() + 1 );
+					break;
+				case 1:
+					bay->vfunction130( bay->vfunction109() + 1 );
+					break;
+				case 2:
+					bay->vfunction129( bay->vfunction108() + 1 );
+					break;
+				case 3:
+					bay->vfunction128( bay->vfunction107() + 1 );
+					break;
+				case 4:
+					bay->vfunction126( bay->vfunction127() + 1 );
+					break;
+				default:
+					return false;
+				}
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // HYPOTHESIS: kinds 1 to 4 need only a shuttle bay; kind 0 also a count (slot 103) below slot 105's.
