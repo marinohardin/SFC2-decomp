@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_RECVCRMSGOP_DTOR_DECLARED	// MATCH-ONLY: no copy of RecvCRMsgOp's destructor (0x006cf1c0) from here
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign( string, pos, n ) is called, never emitted here
 #define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( text, length ) is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY// MATCH-ONLY: the copy constructor is given its body below
@@ -22,7 +24,6 @@
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/tObject_006e3000_shared.h"
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
-
 // Queues a receive operation on the socket.
 // FUNCTION: STARFLEETOP 0x006e7160
 void fn_006deec0_owner::fn_006e7160(int a1)
@@ -31,7 +32,6 @@ void fn_006deec0_owner::fn_006e7160(int a1)
 	fn_006d0110_owner* target = m_80;
 	target->fn_006d0110(fn_006e13f0(reinterpret_cast< int >( op ), a1), -1);
 }
-
 // HYPOTHESIS: a download with the status of its reply at +0x110; the class is not known.
 class fn_006e7ac0_object : public fn_006e5cf0_object
 {

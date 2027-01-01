@@ -3,10 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define FN_006CF290_TEXT_MEMBERS
 #include <string>
-
 // MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that 0x006e8820 keeps.
 inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::allocator<char>& _Al ) : allocator( _Al )
 {
@@ -511,8 +511,8 @@ template<> inline fn_006e8fb0_entries::~list()
 	_Freenode( _Head );
 	_Head = 0, _Size = 0;
 }
+#include "unsorted/fn_00450bff_list.h"
 typedef std::list< int > fn_00450bff_list;
-template<> fn_00450bff_list::iterator fn_00450bff_list::erase( iterator _F, iterator _L );
 template<> inline std::list< unsigned long >::~list()
 {
 	fn_006dc5c0_tree::iterator (fn_006dc5c0_tree::*first)() = &fn_006dc5c0_tree::begin;

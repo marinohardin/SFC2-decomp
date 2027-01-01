@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #include <winsock2.h>
 #include <stdio.h>
 #include <string.h>
 #include <list>
-
 #include "unsorted/fn_006cdd20_owner.h"
 #define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see unsorted/tWONMemberCallback.h
 #include "unsorted/WONAPI__AsyncSocket.h"

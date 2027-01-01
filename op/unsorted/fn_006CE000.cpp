@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_RECVCRMSGOP_DTOR_DECLARED	// MATCH-ONLY: no copy of RecvCRMsgOp's destructor (0x006cf1c0) from here
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #include <winsock2.h>
 #include <string.h>
 #define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
@@ -13,14 +15,12 @@
 #include "unsorted/WONAPI__AsyncSocket.h"
 #define WONAPI_QUEUESOCKET_POLYMORPHIC	// MATCH-ONLY: see WONAPI__QueueSocket.h
 #include "unsorted/WONAPI__BlockingSocket.h"
-
 // HYPOTHESIS: ends a connection: a datagram socket is connected to the null address, and any
 // other one, or one for which that fails, is closed (slot 1).
 // FUNCTION: STARFLEETOP 0x006ce8c0
 void fn_006cdf80_owner::fn_006ce8c0()
 {
 	fn_006cdde0_owner lock(&m_08);
-
 	if (m_24 == 0)
 	{
 		fn_vfunction1();

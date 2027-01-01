@@ -3,12 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
 #include <windows.h>
 #include <list>
 #include <string>
 #include <stdio.h>
 #include <sys/utime.h>
-
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVBYTESOP_DTOR_IMPLICIT	// MATCH-ONLY: 0x006d0760 is claimed by symbol
 #define WONAPI_RECVMSGOP_MEMBERS
@@ -319,7 +320,7 @@ void WONAPI::QueueSocket::fn_006d0500()
 inline WONAPI::SocketOp::SocketOp( long param_1 ) :
 	field_3c( false ),
 	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
-{
+{	WONAPI_STORE_VFTABLE( g_007b4b48 );
 	for( int i = 0; i < 3; i++ )
 	{
 		field_50[ i ] = false;

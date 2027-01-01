@@ -5,11 +5,12 @@
 
 // MATCH-ONLY: give the inline copy in wchar.h a separate name so this unit can
 // emit wmemcpy as the same inline COMDAT as the other network units.
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
+
 #define wmemcpy wmemcpy_expanded
 #include <wchar.h>
 #undef wmemcpy
 extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t );
-
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006d4560 calls it (0x0055d00d)
 #include <map>
 #include <set>
@@ -26,7 +27,6 @@ extern "C" inline wchar_t * __cdecl wmemcpy( wchar_t *, const wchar_t *, size_t 
 #include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "unsorted/fn_006d2e00_tree.h"
-
 // HYPOTHESIS: the _Min of a tree, as 0x00672510: a node starts with its left pointer and has its
 // nil flag at +0x15; the node's value type is not known.
 // FUNCTION: STARFLEETOP 0x006d4050

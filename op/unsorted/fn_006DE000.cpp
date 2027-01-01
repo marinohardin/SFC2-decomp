@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_SERVERREQUESTOP_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__ServerRequestOp.h
+// The deleting destructor of ServerOp (0x006de8f0) is claimed by symbol, so ServerOp keeps its implicit destructor here.
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: 0x006deef0 stores the vftable of RecvMsgOp by address: no copy of 0x005d7c44 from here
 #include <new>
 #define FN_0046DE63_EXPANDED_4	// MATCH-ONLY: 0x006ded20 expands the release twice and calls it twice
 #include "unsorted/fn_006d3290_tree.h"
@@ -11,7 +14,6 @@
 #include "unsorted/fn_006dbcb0_Value.h"
 #include "unsorted/fn_006de330_type.h"
 #include "unsorted/fn_006de350_type.h"
-
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006de910_owner.h"
 #define WONAPI_RECVMSGOP_DTOR_DECLARED	// MATCH-ONLY: 0x006deef0 expands the constructor; another unit defines the destructor
@@ -19,8 +21,6 @@
 #define XSTRING_OUT_OF_LINE_ERASE
 #define XSTRING_OUT_OF_LINE_GROW
 #include <list>
-
-
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/fn_006cf770_owner.h"
 #include "unsorted/fn_006dbd80_Value.h"
@@ -337,9 +337,12 @@ bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 class tCoopThread; namespace CryptoPP { struct EC2NPoint; }
 namespace std { template<> class vector< CryptoPP::EC2NPoint > { public: unsigned int size() const; }; }	// 0x0067c710
 typedef std::vector< tCoopThread* > fn_006de4b0_pointers;
-typedef std::vector< fn_006cf290_object > fn_006de4b0_vector;
+struct fn_006de4b0_address : public fn_006cf290_object {};	// MATCH-ONLY: the element by a second name, for the members that are expanded
+typedef std::vector< fn_006de4b0_address > fn_006de4b0_vector;
 typedef std::vector< CryptoPP::EC2NPoint > fn_006de4b0_points;
-template<> fn_006de4b0_vector::iterator fn_006de4b0_vector::insert( iterator _P, const fn_006cf290_object& _X );	// 0x006dfc40
+// The class of addresses declares its insert only: the library's would emit a copy here.
+namespace std { template<> class vector< fn_006cf290_object > { public: fn_006cf290_object* insert( fn_006cf290_object* _P, const fn_006cf290_object& _X ); }; }	// 0x006dfc40
+typedef std::vector< fn_006cf290_object > fn_006dfc40_vector;
 template<> void fn_006de4b0_pointers::_Destroy( iterator _F, iterator _L );	// 0x006dfe40
 namespace std { template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L, int* ); }	// 0x006e0290
 
@@ -373,6 +376,10 @@ template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::size(
 template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::capacity() const
 {
 	return ( (fn_006dfc10_vector*)this )->fn_006dfc10();
+}
+template<> __forceinline void fn_006de4b0_vector::push_back( const fn_006de4b0_address& _X )
+{
+	( (fn_006dfc40_vector*)this )->insert( end(), _X );
 }
 template<> __forceinline void fn_006de4b0_vector::reserve( size_type _N )
 {
@@ -455,15 +462,15 @@ void fn_006de3a0_owner::fn_006de4b0( std::list< fn_006cf290_object >& addresses 
 	fn_006e0530_lock lock( &m_0c );
 	if ( m_08 )
 	{
-		std::vector< fn_006cf290_object > shuffled;
+		fn_006de4b0_vector shuffled;
 		shuffled.reserve( m_38.size() );
 		for ( std::list< fn_006cf290_object >::iterator it = m_38.begin(); it != m_38.end(); ++it )
-			shuffled.push_back( *it );
+			shuffled.push_back( (const fn_006de4b0_address&)*it );
 		srand( time( 0 ) );
-		std::random_shuffle( shuffled.begin(), shuffled.end() );
+		std::random_shuffle( (fn_006cf290_object*)shuffled.begin(), (fn_006cf290_object*)shuffled.end() );
 		( (fn_006de4b0_map&)m_24 ).clearAll();
 		( (fn_006de4b0_list&)m_38 ).clearAll();
-		for ( std::vector< fn_006cf290_object >::iterator next = shuffled.begin(); next != shuffled.end(); ++next )
+		for ( fn_006de4b0_vector::iterator next = shuffled.begin(); next != shuffled.end(); ++next )
 			( (fn_006de4b0_map&)m_24 )[ *next ] = ( (fn_006de4b0_list&)m_38 ).insertAt( m_38.end(), *next );
 		m_08 = false;
 	}
@@ -563,7 +570,7 @@ void fn_006de910_owner::fn_006dea00()
 // call the members where they are claimed.
 // FUNCTION: STARFLEETOP 0x006dea40
 WONAPI::ServerRequestOp::ServerRequestOp( fn_0046de63_Object* param_1 )
-{
+{	WONAPI_STORE_SERVERREQUESTOP_VFTABLE	// MATCH-ONLY: see WONAPI__ServerRequestOp.h
 	reinterpret_cast< fn_006de910_owner* >( this )->fn_006dea00();
 	reinterpret_cast< fn_006de910_owner* >( this )->fn_006deaf0( reinterpret_cast< fn_006deaf0_object* >( param_1 ) );
 }

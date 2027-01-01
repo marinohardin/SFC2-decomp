@@ -15,7 +15,7 @@
 #include "unsorted/tElement_006dbc40.h"
 
 // Defined in unsorted/fn_0045092A.cpp (0x00450bff).
-template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );
+#include "unsorted/fn_00450bff_list.h"
 
 // HYPOTHESIS: a list; its element is not known.
 // MATCH-ONLY: the library's ~list on the two functions the original shares: the begin() of its trees
