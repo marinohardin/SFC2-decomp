@@ -572,7 +572,13 @@ void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)
 // FUNCTION: STARFLEETOP 0x005faeed
 void fn_005faeed(int a1, int a2, int a3, int a4)
 {
-	fn_005fad0d(a1, a2, a3);
+	// MATCH-ONLY: the receiver is in ecx and each word stays on the stack.
+	struct Word { int value; };
+	typedef void (__fastcall *Callback)(int, Word, Word, Word);
+	Word w1 = { a1 };
+	Word w2 = { a2 };
+	Word w3 = { a3 };
+	((Callback)fn_005fad0d)(a4, w1, w2, w3);
 }
 
 // HYPOTHESIS: the original passes a7 as the object of 0x005fad10 (thiscall); that callee's class is unknown, so it is called as claimed.
