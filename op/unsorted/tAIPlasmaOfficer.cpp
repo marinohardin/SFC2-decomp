@@ -18,6 +18,17 @@ struct c_005135af_Officer
 	virtual short vfunction7();
 };
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: shared shutdown callback registered at startup; its original name is unknown.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005132b2
+void fn_005132b2()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x005135af
 int tAIPlasmaOfficer::vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3)
 {
