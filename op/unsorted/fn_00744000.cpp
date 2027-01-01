@@ -45,3 +45,118 @@ DName fn_00744016(const DName &prefix, const DName &name,
 		return result;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0074414b
+DName fn_0074414b(const DName &name, char symbol,
+	const DName &prefix, int thisType)
+{
+	if (*g_00c800fc) {
+		unsigned code = *g_00c800fc - (*g_00c800fc >= 'A' ? 'A' : 22);
+		DName qualifier;
+		if ((~g_00c8010c & 2)) {
+			for (;;) {
+				switch (code & 12) {
+				case 4:
+					if (!qualifier.fn_00744d09())
+						qualifier = qualifier + ' ' + fn_007449f0(7);
+					else
+						qualifier.fn_00745172(fn_007449f0(7));
+					++g_00c800fc;
+					code = *g_00c800fc - (*g_00c800fc >= 'A' ? 'A' : 22);
+					continue;
+				case 8:
+					if (!qualifier.fn_00744d09())
+						qualifier = qualifier + ' ' + fn_007449f0(8);
+					else
+						qualifier.fn_00745172(fn_007449f0(8));
+					break;
+				default:
+					goto done;
+				}
+				++g_00c800fc;
+				code = *g_00c800fc - (*g_00c800fc >= 'A' ? 'A' : 22);
+			}
+		}
+done:
+		++g_00c800fc;
+		if (code <= 31) {
+			DName result(symbol);
+			if (!qualifier.fn_00744d09())
+				result = result + ' ' + qualifier;
+			if (code & 16) {
+				if (thisType)
+					goto invalid;
+				if (symbol) {
+					{
+						DName qualified = DName("::") + result;
+						result = qualified;
+					}
+					if (*g_00c800fc)
+						result = fn_00741bbb() + result;
+					else
+						{
+							DName qualified = DName(2) + result;
+							result = qualified;
+						}
+				} else if (*g_00c800fc)
+					result.fn_0074511d(fn_00741bbb());
+				if (!*g_00c800fc)
+					result.fn_007450a4(2);
+				else if (*g_00c800fc++ != '@')
+					goto invalid;
+			}
+			if ((~g_00c8010c & 2)) {
+				if ((code & 12) == 12) {
+					if (!thisType)
+						result = fn_00743166() + result;
+					else
+						goto invalid;
+				}
+			} else if ((code & 12) == 12)
+				result.fn_0074511d(fn_00743166());
+			if (code & 2)
+				{
+					DName qualified = DName("volatile ") + result;
+					result = qualified;
+				}
+			if (code & 1)
+				{
+					DName qualified = DName("const ") + result;
+					result = qualified;
+				}
+			if (!thisType) {
+				if (!name.fn_00744d09()) {
+					if (!name.flag4 && !prefix.fn_00744d09())
+						{
+							result += (' ' + prefix) + ' ' + name;
+						}
+					else
+						{
+							DName text = DName(' ') + name;
+							result += text;
+						}
+				} else if (!prefix.fn_00744d09())
+					{
+						DName text = DName(' ') + prefix;
+						result += text;
+					}
+			}
+			result.flag4 = 1;
+			return result;
+		} else {
+invalid:
+			return DName(1);
+		}
+	}
+	if (!thisType) {
+		if (!name.fn_00744d09()) {
+			if (!name.flag4 && !prefix.fn_00744d09()) {
+				return (2 + prefix) + ' ' + name;
+			}
+			return DName(2) + name;
+		}
+		if (!prefix.fn_00744d09())
+			return DName(2) + prefix;
+	}
+	return DName(2);
+}
