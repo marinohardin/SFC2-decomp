@@ -427,3 +427,14 @@ DName::DName(unsigned int number)
 	} while (number);
 	fn_00745266(p, end - p);
 }
+
+// FUNCTION: STARFLEETOP 0x00744c93
+DName::DName(int code)
+{
+	status = code == 1 || code == 3 ? code : 0;
+	void *storage = g_00c800e0.fn_00744a09(sizeof(fn_00745576_status), 0);
+	node = storage ? ::new (storage) fn_00745576_status(code) : 0;
+	flag4 = flag5 = flag6 = 0;
+	if (!node)
+		status = 3;
+}
