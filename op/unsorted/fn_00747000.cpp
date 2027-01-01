@@ -79,3 +79,9 @@ restore:
 	if (e->type == 8 || g_0088ffc8 || !_matherr(e))
 		fn_0073f448(e->type);
 }
+
+// FUNCTION: STARFLEETOP 0x007475e2
+int fn_007475e2(const char *name, int flags, int mode)
+{
+	return fn_007475f9(name, flags, 0x40, mode);
+}
