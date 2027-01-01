@@ -456,3 +456,9 @@ int DName::fn_00744d1e() const
 {
 	return !fn_00744d09() && flag5;
 }
+
+// FUNCTION: STARFLEETOP 0x00744d39
+int DName::fn_00744d39() const
+{
+	return !fn_00744d09() && flag6;
+}
