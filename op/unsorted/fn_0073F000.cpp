@@ -236,3 +236,16 @@ int fn_0073f893(int codePage)
 		return 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073f8c6
+void fn_0073f8c6()
+{
+	int i;
+	for (i = 0; i < 257; ++i)
+		g_00c81c40[i] = 0;
+	g_00c81b24 = 0;
+	g_00c81b3c = 0;
+	g_00c81d44 = 0;
+	for (i = 0; i < 6; ++i)
+		g_00c81b30[i] = 0;
+}
