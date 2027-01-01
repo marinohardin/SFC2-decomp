@@ -409,3 +409,24 @@ int fn_0073c899(FILE *stream, __int64 offset, int origin)
 	fn_0073aa41(stream);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c8c8
+int fn_0073c8c8(FILE *stream, __int64 offset, int origin)
+{
+	if (!(stream->_flag & 0x83) ||
+			(origin != SEEK_SET && origin != SEEK_CUR && origin != SEEK_END)) {
+		errno = EINVAL;
+		return -1;
+	}
+	stream->_flag &= ~_IOEOF;
+	if (origin == SEEK_CUR) {
+		offset += fn_0073c631(stream);
+		origin = SEEK_SET;
+	}
+	fn_00736d20(stream);
+	if (stream->_flag & _IORW)
+		stream->_flag &= ~(_IOREAD | _IOWRT);
+	else if ((stream->_flag & _IOREAD) && (stream->_flag & _IOMYBUF) && !(stream->_flag & 0x400))
+		stream->_bufsiz = 512;
+	return fn_00746d43(stream->_file, offset, origin) == -1 ? -1 : 0;
+}
