@@ -310,3 +310,20 @@ int fn_007464b4(unsigned int *value, int bit)
 		carry = fn_0074a076(value[index], 1, &value[index]);
 	return carry;
 }
+
+// FUNCTION: STARFLEETOP 0x0074650a
+int fn_0074650a(unsigned int *value, int precision)
+{
+	int last = precision - 1;
+	int next = last + 1;
+	int carry = 0;
+	int index = next / 32;
+	int shift = 31 - next % 32;
+	unsigned int *word = &value[index];
+	if ((*word & (1U << shift)) != 0 && fn_0074646b(value, next + 1) == 0)
+		carry = fn_007464b4(value, last);
+	*word &= ~0U << shift;
+	for (int k = index + 1; k < 3; ++k)
+		value[k] = 0;
+	return carry;
+}
