@@ -636,3 +636,14 @@ int fn_00745d93(int serialized)
 	HeapDestroy(g_00c81a18);
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00745df0
+void fn_00745df0()
+{
+	if (g_00c7fed4 == 1 || (!g_00c7fed4 && g_0088ebc4 == 1)) {
+		fn_00745e29(252);
+		if (g_00c8021c)
+			g_00c8021c();
+		fn_00745e29(255);
+	}
+}
