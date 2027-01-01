@@ -418,3 +418,45 @@ int fn_0074a746(int fd, long size)
 	}
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0074abc1
+unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, const struct tm *time, char **names)
+{
+	unsigned int remaining = size;
+	int locked;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48) {
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	} else
+		locked = 0;
+	char **selected = names ? names : g_00892158;
+	while (remaining > 0 && *format) {
+		if (*format != '%') {
+			if ((g_0088ebd0[(unsigned char)*format] & 0x8000) && remaining > 1) {
+				*dest++ = *format++;
+				--remaining;
+			}
+			*dest++ = *format++;
+			--remaining;
+		} else {
+			g_00c819f8 = 0;
+			if (*++format == '#') {
+				g_00c819f8 = 1;
+				++format;
+			}
+			fn_0074acbb(*format, time, &dest, &remaining, selected);
+			++format;
+		}
+	}
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	if (remaining > 0) {
+		*dest = 0;
+		return size - remaining;
+	}
+	return 0;
+}
