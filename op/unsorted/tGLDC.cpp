@@ -1,9 +1,43 @@
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#define TGLPIXFMT_PLAIN_DESTRUCTOR	// MATCH-ONLY: 0x0069ff40 expands the destructor (unsorted/tGLPixFmt.h)
 #include "unsorted/tGLDC.h"
+#include "unsorted/tGLRectI.h"
+#include "unsorted/tGLSurface.h"
+
+// FUNCTION: STARFLEETOP 0x0069ff20
+// FUNCTION: STARFLEETOP 0x0069ff40
+tGLDC::~tGLDC()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x006a0110
 tGLSurface *tGLDC::mGetSurface()
 {
 	return m28;
+}
+
+// FUNCTION: STARFLEETOP 0x006a0120
+long tGLDC::mGetSurfaceWidth()
+{
+	if (m28 != 0)
+	{
+		const tGLRectI &bounds = m28->mGetBounds();
+		int width = bounds.right - bounds.left;
+		return width < 0 ? 0 : width;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006a0150
+long tGLDC::mGetSurfaceHeight()
+{
+	if (m28 != 0)
+	{
+		const tGLRectI &bounds = m28->mGetBounds();
+		int height = bounds.bottom - bounds.top;
+		return height < 0 ? 0 : height;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006a0220
@@ -16,6 +50,18 @@ const tGLRectI &tGLDC::mGetClipRect()
 tUniFont &tGLDC::mFont()
 {
 	return m68;
+}
+
+// FUNCTION: STARFLEETOP 0x006a0240
+tGLRgbQuad tGLDC::mSetFgColor(const tGLRgbQuad &color)
+{
+	tGLRgbQuad previous = m14;
+	m14 = color;
+	if (m28 != 0)
+		m18 = m28->mRGBToNative(m14);
+	else
+		m24[0] = 1;
+	return previous;
 }
 
 // FUNCTION: STARFLEETOP 0x006a02c0
