@@ -1,6 +1,99 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0073F000.cpp
-// Functions: 0x0073f1a9 to 0x0073ff90, 27 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <math.h>
+int fn_0073f470(int);
+int fn_0073f623(int, int);
+void fn_0073f448(int);
+struct Words { unsigned low, high; };
+struct MathError { int type; char *name; Words arg1, arg2, retval; };
+
+void fn_0073f646(int flags);
+double fn_0073f545(double value, int *exponent);
+extern double g_0088f3d0;
+extern double g_0088f3e0;
+
+int fn_0073f1a9(int flags, double *value, unsigned int control);
+
+#include <errno.h>
+
+extern int g_0088f2f8[];
+
+int fn_0073f495(unsigned char status);
+
+double fn_0073f4c2(double value, int exponent);
+
+int fn_0073f4eb(double value);
+
+int fn_0073f623(int value, int mask);
+
+extern unsigned char g_0088f3f8[];
+extern unsigned char g_0088f404[];
+
+#include <windows.h>
+#include <string.h>
+extern int g_00c81b24;
+extern int g_00c81d44;
+extern unsigned char g_00c81b40[];
+extern unsigned char g_00c81c41[];
+extern int g_00c7fff8;
+extern int g_00c81b3c;
+extern unsigned short g_00c81b30[6];
+extern unsigned char g_00c81c40[257];
+extern unsigned char g_0088f418[];
+extern unsigned char g_0088f410[];
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+int fn_0073f849(int codePage);
+int fn_0073f893(int codePage);
+void fn_0073f8c6();
+void fn_0073f8ef();
+
+int fn_0073f69c(int codePage);
+
+extern int g_00c7ffec;
+
+int fn_00745f7c(DWORD type, const char *src, int length, unsigned short *out, int codePage, LCID locale, int strict);
+int fn_0073ebbb(LCID locale, DWORD flags, const char *src, int length, char *dst, int size, int codePage, int strict);
+
+extern int g_00c81d54;
+
+char *fn_0073faa0(char *out, const char *src, unsigned int count);
+
+int fn_0073fb3a(const char *left, const char *right);
+
+#include <time.h>
+extern int g_0088f7e8[];
+extern int g_0088f5e4, g_0088f5e8, g_0088f5ec;
+void fn_00740d64();
+int fn_00741019(void *block);
+
+#include <direct.h>
+#include <stdlib.h>
+#include <new>
+void fn_007376e6(unsigned long error);
+
+#include <ctype.h>
+
+const char *fn_007484d0(const char *text, const char *reject);
+
+const char *fn_0073fef4(const char *text, const char *reject);
+
+// FUNCTION: STARFLEETOP 0x0073f3c0
+double fn_0073f3c0(int type, int code, Words a, Words b, Words value, int control)
+{
+	union { MathError parts; _exception original; } error;
+	MathError &e = error.parts;
+	if (e.name = (char *)fn_0073f470(code)) {
+		e.arg1 = a;
+		e.arg2 = b;
+		e.type = type;
+		e.retval = value;
+		fn_0073f623(control, 0xffff);
+		if (!_matherr(&error.original))
+			fn_0073f448(type);
+		return error.original.retval;
+	}
+	fn_0073f623(control, 0xffff);
+	fn_0073f448(type);
+	union { Words parts; double d; } result;
+	result.parts = value;
+	return result.d;
+}
