@@ -327,3 +327,12 @@ int fn_0074650a(unsigned int *value, int precision)
 		value[k] = 0;
 	return carry;
 }
+
+// FUNCTION: STARFLEETOP 0x00746596
+void fn_00746596(unsigned *destination, const unsigned *source)
+{
+	const unsigned *src = source;
+	unsigned *dest = destination;
+	for (int i = 0; i < 3; ++i)
+		*dest++ = *src++;
+}
