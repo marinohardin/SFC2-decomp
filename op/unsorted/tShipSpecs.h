@@ -26,6 +26,10 @@ class tShipSpecs : public tListMember
 		// MATCH-ONLY: only their unit sees them; more declarations change the code of other units.
 #ifdef TSHIPSPECS_COLUMN_SETTERS
 		void fn_0040755c( const char *value );
+		void fn_0040756e( const char *value );
+		void fn_00407580( const char *value );
+		void fn_00407595( const char *value );
+		void fn_004075aa( const char *value );
 		void fn_004075bf( long value );
 		void fn_004075cc( float value );
 		void fn_004075d9( long value );

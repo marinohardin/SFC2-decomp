@@ -36,6 +36,30 @@ void tShipSpecs::fn_0040755c( const char *value )
     strcpy( m_14, value );
 }
 
+// FUNCTION: STARFLEETOP 0x0040756e
+void tShipSpecs::fn_0040756e( const char *value )
+{
+    strcpy( m_38, value );
+}
+
+// FUNCTION: STARFLEETOP 0x00407580
+void tShipSpecs::fn_00407580( const char *value )
+{
+    strcpy( m_138, value );
+}
+
+// FUNCTION: STARFLEETOP 0x00407595
+void tShipSpecs::fn_00407595( const char *value )
+{
+    strcpy( m_238, value );
+}
+
+// FUNCTION: STARFLEETOP 0x004075aa
+void tShipSpecs::fn_004075aa( const char *value )
+{
+    strcpy( m_338, value );
+}
+
 // FUNCTION: STARFLEETOP 0x004075bf
 void tShipSpecs::fn_004075bf( long value )
 {

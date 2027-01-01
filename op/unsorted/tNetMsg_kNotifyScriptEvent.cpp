@@ -1,3 +1,5 @@
+#define TENTITY_OWNED_SLOT2
+#include "unsorted/tEntity.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/tNetControl.h"
@@ -22,6 +24,14 @@ public:
 const tNetMsg::tMapItem *tNetMsg_kNotifyScriptEvent::mGetMap(void) const
 {
 	return (const tNetMsg::tMapItem *)g_0083bddc;
+}
+
+// FUNCTION: STARFLEETOP 0x004101ce
+void tEntity::vfunction3()
+{
+	fn_00410447();
+	if (fField14)
+		fField14->vfunction2();
 }
 
 // FUNCTION: STARFLEETOP 0x0041021f
