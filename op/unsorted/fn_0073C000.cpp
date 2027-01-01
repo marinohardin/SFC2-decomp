@@ -123,3 +123,51 @@ void fn_0073c08a(int *data)
 		TlsSetValue(g_0088f150, 0);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073c1e1
+int fn_0073c1e1(int ch, FILE *stream)
+{
+	int fd = stream->_file;
+	if (!(stream->_flag & 0x82) || (stream->_flag & 0x40)) {
+		stream->_flag |= _IOERR;
+		return EOF;
+	}
+	if (stream->_flag & _IOREAD) {
+		stream->_cnt = 0;
+		if (!(stream->_flag & _IOEOF)) {
+			stream->_flag |= _IOERR;
+			return EOF;
+		}
+		stream->_ptr = stream->_base;
+		stream->_flag &= ~_IOREAD;
+	}
+	stream->_cnt = 0;
+	int written = 0;
+	stream->_flag &= ~_IOEOF;
+	stream->_flag |= _IOWRT;
+	if (!(stream->_flag & 0x10c) &&
+			((stream != stdout && stream != stderr) || !fn_00746a39(fd)))
+		fn_0073c4e9(stream);
+	int count;
+	if (stream->_flag & 0x108) {
+		count = stream->_ptr - stream->_base;
+		stream->_ptr = stream->_base + 1;
+		stream->_cnt = stream->_bufsiz - 1;
+		if (count > 0) {
+			written = fn_0073c2f9(fd, stream->_base, count);
+		} else {
+			unsigned char *entry = fd != -1 ? g_00c81a20[fd >> 5] + 36 * (fd & 31) : g_0088f5c0;
+			if (entry[4] & 0x20)
+				fn_0073c7c1(fd, 0, SEEK_END);
+		}
+		*stream->_base = (char)ch;
+	} else {
+		count = 1;
+		written = fn_0073c2f9(fd, &ch, 1);
+	}
+	if (written != count) {
+		stream->_flag |= _IOERR;
+		return EOF;
+	}
+	return ch & 0xff;
+}
