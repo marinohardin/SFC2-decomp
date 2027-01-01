@@ -577,3 +577,17 @@ DName &DName::fn_00744f6f(char value)
 	}
 	return *this;
 }
+
+// FUNCTION: STARFLEETOP 0x00744fd4
+DName &DName::fn_00744fd4(const char * value)
+{
+	if (value && *value) {
+		if (fn_00744d09())
+			fn_00745172(value);
+		else if (node = node->fn_0074539c())
+			node->fn_007453f1(new (0) fn_00745454_text(value, 0));
+		else
+			status = 3;
+	}
+	return *this;
+}
