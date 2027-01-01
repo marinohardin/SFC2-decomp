@@ -254,3 +254,12 @@ void fn_0073b742()
 {
 	fn_0073b191(13);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b74b
+void fn_0073b74b(void (**first)(), void (**last)())
+{
+	for (; first < last; first++) {
+		if (*first)
+			(*first)();
+	}
+}
