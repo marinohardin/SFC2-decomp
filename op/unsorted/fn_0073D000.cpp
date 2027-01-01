@@ -82,3 +82,16 @@ void fn_0073dd4d(int ch, FILE *stream, int *count)
 
 #include <stdio.h>
 void fn_0073dd4d(int ch, FILE *stream, int *count);
+
+// FUNCTION: STARFLEETOP 0x0073dd82
+void fn_0073dd82(int ch, int repeats, FILE *stream, int *count)
+{
+	while (repeats-- > 0) {
+		fn_0073dd4d(ch, stream, count);
+		if (*count == -1)
+			break;
+	}
+}
+
+#include <stdio.h>
+void fn_0073dd4d(int ch, FILE *stream, int *count);
