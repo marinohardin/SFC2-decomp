@@ -124,3 +124,20 @@ int fn_0073b1f6()
 	}
 	return fn_0073b1b8();
 }
+
+// FUNCTION: STARFLEETOP 0x0073b21f
+void fn_0073b21f(char *text)
+{
+	if (tolower(*text) != 'e') {
+		do {
+			++text;
+		} while (g_0088eddc > 1 ? fn_0073a6d1(*text, 4) : g_0088ebd0[*text] & 4);
+	}
+	char saved = *text;
+	*text++ = g_0088ede0;
+	do {
+		char next = *text;
+		*text = saved;
+		saved = next;
+	} while (*text++);
+}
