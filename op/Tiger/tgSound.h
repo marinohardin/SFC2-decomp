@@ -271,6 +271,10 @@ public:
     virtual unsigned char mGetSoundPartHasNoMoreUseForThis();
     // HYPOTHESIS: slot not recovered either; it may be one of the vfunction(long) slots above.
     virtual void mSetUserData(long userData);
+#ifdef TSOUNDSELECTION_SET_DONE_PLAYING // MATCH-ONLY: only the unit that defines it
+    // HYPOTHESIS: slot not recovered; declared last so that the known slots keep their places.
+    virtual void mSetDonePlaying(void (*callback)(long));
+#endif
     char field_0x4[0x20]; // mSetUserData writes the long at +0x1c
     unsigned char field_0x24;
 };

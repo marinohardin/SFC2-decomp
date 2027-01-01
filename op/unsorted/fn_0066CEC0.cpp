@@ -29,3 +29,7 @@ const tSndZipInfoMgr::tSndZipEntry *tSndZipInfoMgr::dc_FindEntry( const char *pN
 	return (const tSndZipEntry *)bsearch( name, field_0, field_4, sizeof( tSndZipEntry ),
 		(int (*)( const void *, const void * ))fn_00628540 );
 }
+
+// The sound zip directory at 0x00c66f38. Its initializer (0x0066cf40) is not claimed.
+// FUNCTION: STARFLEETOP 0x0066cf60 _$E3
+tSndZipInfoMgr	g_00c66f38;
