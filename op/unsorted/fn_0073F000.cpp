@@ -97,3 +97,17 @@ double fn_0073f3c0(int type, int code, Words a, Words b, Words value, int contro
 	result.parts = value;
 	return result.d;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f448
+void fn_0073f448(int type)
+{
+	switch (type) {
+	case 1:
+		errno = EDOM;
+		break;
+	case 2:
+	case 3:
+		errno = ERANGE;
+		break;
+	}
+}
