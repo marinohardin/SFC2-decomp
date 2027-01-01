@@ -171,3 +171,18 @@ int fn_0073c1e1(int ch, FILE *stream)
 	}
 	return ch & 0xff;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c2f9
+int fn_0073c2f9(int fd, const void *buffer, unsigned int count)
+{
+	if ((unsigned int)fd < (unsigned int)g_00c81b20 &&
+			(g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 1)) {
+		fn_00746cc2(fd);
+		int result = fn_0073c35e(fd, buffer, count);
+		fn_00746d21(fd);
+		return result;
+	}
+	errno = EBADF;
+	*fn_00737762() = 0;
+	return -1;
+}
