@@ -585,7 +585,16 @@ void fn_005faeed(int a1, int a2, int a3, int a4)
 // FUNCTION: STARFLEETOP 0x005faf03
 void fn_005faf03(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-	fn_005fad10(a1, a2, a3, a4, a5, a6);
+	// MATCH-ONLY: the receiver is in ecx and each word stays on the stack.
+	struct Word { int value; };
+	typedef void (__fastcall *Callback)(int, Word, Word, Word, Word, Word, Word);
+	Word w1 = { a1 };
+	Word w2 = { a2 };
+	Word w3 = { a3 };
+	Word w4 = { a4 };
+	Word w5 = { a5 };
+	Word w6 = { a6 };
+	((Callback)fn_005fad10)(a7, w1, w2, w3, w4, w5, w6);
 }
 
 // HYPOTHESIS: 0x0054814e is a three-byte body the linker shares; only its symbol and two arguments are known.
