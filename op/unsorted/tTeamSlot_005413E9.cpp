@@ -20,6 +20,11 @@ namespace nDataStore
 template<> tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >& value );
 }
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005413dd _$E19
+fn_004bd431_Object g_005413dd_object;
+
 // HYPOTHESIS: the casts; the original calls the unsigned writer (0x00535919) for the three words
 // and the unsigned reader (0x00535998) reads them back.
 // FUNCTION: STARFLEETOP 0x005413e9

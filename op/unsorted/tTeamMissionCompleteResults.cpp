@@ -15,6 +15,11 @@
 #include "unsorted/tSupplyDockInfo.h"
 #include "unsorted/tTeamMissionCompleteResults.h"
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0054120e _$E26
+fn_004bd431_Object g_0054120e_object;
+
 // FUNCTION: STARFLEETOP 0x0054121a
 tTeamMissionCompleteResults::tTeamMissionCompleteResults()
 	: field_0xc( -1 ),
