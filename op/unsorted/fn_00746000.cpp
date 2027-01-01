@@ -796,3 +796,22 @@ int fn_00746e96(wchar_t *dest, const char *src, unsigned int count)
 	} else
 		return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00746f7f
+int fn_00746f7f(char *dest, wchar_t c)
+{
+	int locked;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48) {
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	} else
+		locked = 0;
+	int result = fn_00746fd8(dest, c);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return result;
+}
