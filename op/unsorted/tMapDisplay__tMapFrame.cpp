@@ -4,6 +4,7 @@
 #define TMAPFRAME_FROM_TOBJBASE
 #include "unsorted/tMapDisplay__tMapFrame.h"
 #include "unsorted/tApplication.h"
+#include "unsorted/fn_0046b6ac_Object.h"
 
 // FUNCTION: STARFLEETOP 0x0046c3ed
 tMapDisplay::tMapFrame::tMapFrame( fn_0046b6ac_Object* owner )
@@ -74,3 +75,9 @@ tRect tObjBase::vfunction34( tRect r )
 // FUNCTION: STARFLEETOP 0x0046c4bc ??1tMapFrame@tMapDisplay@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0046c4c3 ??_GtObjBase@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0046c4e0
+void tMapDisplay::tMapFrame::vfunction8( const tRect *area )
+{
+	field_60->fn_0046c34f( field_14, area );
+}
