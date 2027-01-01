@@ -435,3 +435,9 @@ int fn_00746665(unsigned short *value, void *out, const fn_00746665_format *form
 		*(unsigned int *)out = high;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007467d1
+int fn_007467d1(unsigned short *value, double *result)
+{
+	return fn_00746665(value, result, &g_0088f820);
+}
