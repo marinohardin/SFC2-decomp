@@ -271,3 +271,35 @@ void fn_0073c4e9(FILE *stream)
 	stream->_ptr = stream->_base;
 	stream->_cnt = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c52d
+int fn_0073c52d(FILE *stream)
+{
+	if (!(stream->_flag & 0x83) || (stream->_flag & 0x40))
+		return EOF;
+	if (stream->_flag & _IOWRT) {
+		stream->_flag |= _IOERR;
+		return EOF;
+	}
+	stream->_flag |= _IOREAD;
+	if (!(stream->_flag & 0x10c))
+		fn_0073c4e9(stream);
+	else
+		stream->_ptr = stream->_base;
+	stream->_cnt = fn_0074096a(stream->_file, stream->_base, stream->_bufsiz);
+	if (stream->_cnt == 0 || stream->_cnt == -1) {
+		stream->_flag |= stream->_cnt ? _IOERR : _IOEOF;
+		stream->_cnt = 0;
+		return EOF;
+	}
+	if (!(stream->_flag & 0x82)) {
+		int fd = stream->_file;
+		unsigned char *entry = fd != -1 ? g_00c81a20[fd >> 5] + 36 * (fd & 31) : g_0088f5c0;
+		if ((entry[4] & 0x82) == 0x82)
+			stream->_flag |= 0x2000;
+	}
+	if (stream->_bufsiz == 512 && (stream->_flag & _IOMYBUF) && !(stream->_flag & 0x400))
+		stream->_bufsiz = 4096;
+	--stream->_cnt;
+	return (unsigned char)*stream->_ptr++;
+}
