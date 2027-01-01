@@ -97,3 +97,12 @@ int fn_0073b008()
 {
 	return g_00c80224;
 }
+
+// FUNCTION: STARFLEETOP 0x0073b107
+void fn_0073b107()
+{
+	InitializeCriticalSection(g_0088f070[17]);
+	InitializeCriticalSection(g_0088f070[13]);
+	InitializeCriticalSection(g_0088f070[9]);
+	InitializeCriticalSection(g_0088f070[1]);
+}
