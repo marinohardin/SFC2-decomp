@@ -485,3 +485,33 @@ char DName::fn_00744d7b() const
 		return last->lastChar();
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00744db5
+char *DName::fn_00744db5(char *buffer, int count) const
+{
+	if (!fn_00744d09()) {
+		if (!buffer) {
+			count = fn_00744d54() + 1;
+			buffer = (char *)g_00c800e0.fn_00744a09(count, 0);
+			if (!buffer)
+				goto done;
+		}
+		char *out = buffer;
+		int remaining = count;
+		for (fn_0074538f_node *p = node; p && remaining > 0; p = p->next) {
+			int length = p->length();
+			if (length) {
+				if (remaining - length < 0)
+					length = remaining;
+				if (p->copy(out, length)) {
+					remaining -= length;
+					out += length;
+				}
+			}
+		}
+		*out = 0;
+	} else if (buffer)
+		*buffer = 0;
+	done:
+	return buffer;
+}
