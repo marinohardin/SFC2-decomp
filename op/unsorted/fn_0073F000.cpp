@@ -111,3 +111,13 @@ void fn_0073f448(int type)
 		break;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073f470
+int fn_0073f470(int code)
+{
+	for (int i = 0; i < 27; i++) {
+		if (g_0088f2f8[2 * i] == code)
+			return g_0088f2f8[2 * i + 1];
+	}
+	return 0;
+}
