@@ -1,6 +1,6 @@
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <fstream>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "unsorted/fn_00404230_open.h"
 #include "unsorted/fn_004041b2_Obj.h"
@@ -135,11 +135,11 @@ void fn_emit_00403131()
 }
 #pragma inline_depth()
 
-int fn_00736b21(FILE* file, __int64* position);
-int fn_00736bfc(FILE* file, const __int64* position);
-int fn_00736c14(FILE* file, char* buffer, int mode, unsigned int size);
-int fn_00736a1e(int ch, FILE* stream);
-int fn_00736a59(int ch, FILE* stream);
+
+
+
+
+
 bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count);
 
 // Declared ahead of the first use of filebuf's vtable; defined below in address order.
@@ -196,7 +196,7 @@ inline int std::filebuf::overflow(int _C)
     else if (_File == 0)
         return (std::char_traits<char>::eof());
     else if (_Pcvt == 0)
-        return (fn_00736a1e(std::char_traits<char>::to_char_type(_C), _File) != EOF
+        return (fputc(std::char_traits<char>::to_char_type(_C), _File) != EOF
             ? _C : std::char_traits<char>::eof());
     else
     {
@@ -219,7 +219,7 @@ inline int std::filebuf::overflow(int _C)
                 return (fwrite(_Str->begin(), _N, 1, _File) == _N ? _C : std::char_traits<char>::eof());
             }
             case std::codecvt_base::noconv:
-                return (fn_00736a1e(_X, _File) != EOF ? _C : std::char_traits<char>::eof());
+                return (fputc(_X, _File) != EOF ? _C : std::char_traits<char>::eof());
             default:
                 return (std::char_traits<char>::eof());
             }
@@ -241,7 +241,7 @@ inline int std::filebuf::pbackfail(int _C)
     else if (_File == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C))
         return (std::char_traits<char>::eof());
     else if (_Pcvt == 0)
-        return (fn_00736a59((unsigned char)std::char_traits<char>::to_char_type(_C), _File) != EOF
+        return (ungetc((unsigned char)std::char_traits<char>::to_char_type(_C), _File) != EOF
             ? _C : std::char_traits<char>::eof());
     else if (0 < _Str->size()
         && fn_0040608b((const unsigned char*)_Str->begin(), _File, _Str->size()))
@@ -310,7 +310,7 @@ inline std::filebuf::pos_type std::filebuf::seekoff(std::filebuf::off_type _O,
 {
     fpos_t _Fp;
     if (_File == 0 || fseek(_File, _O, _Way) != 0
-        || fn_00736b21(_File, &_Fp) != 0)
+        || fgetpos(_File, &_Fp) != 0)
         return (pos_type(_BADOFF));
     return (pos_type(_State, _Fp));
 }
@@ -322,9 +322,9 @@ inline std::filebuf::pos_type std::filebuf::seekpos(std::filebuf::pos_type _P,
 {
     fpos_t _Fp = _P.get_fpos_t();
     std::filebuf::off_type _Off = (std::filebuf::off_type)_P - _FPOSOFF(_Fp);
-    if (_File == 0 || fn_00736bfc(_File, &_Fp) != 0
+    if (_File == 0 || fsetpos(_File, &_Fp) != 0
         || _Off != 0 && fseek(_File, _Off, SEEK_CUR) != 0
-        || fn_00736b21(_File, &_Fp) != 0)
+        || fgetpos(_File, &_Fp) != 0)
         return (pos_type(_BADOFF));
     if (_Str != 0)
     {
@@ -338,7 +338,7 @@ inline std::filebuf::pos_type std::filebuf::seekpos(std::filebuf::pos_type _P,
 template<>
 inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N)
 {
-    return (_File == 0 || fn_00736c14(_File, _S, _IOFBF, _N * sizeof(char)) != 0 ? 0 : this);
+    return (_File == 0 || setvbuf(_File, _S, _IOFBF, _N * sizeof(char)) != 0 ? 0 : this);
 }
 
 // The library's string buffer destructor, written as the header writes it; 0x004041b2 is the

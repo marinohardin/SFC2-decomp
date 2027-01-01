@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <winsock2.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include "Common/MemberCallback.h"
 #include "Common/Thread/Thread.h"
@@ -335,6 +335,11 @@ void fn_005d8fe9()
 
 // FUNCTION: STARFLEETOP 0x005d9088
 // FUNCTION: STARFLEETOP 0x005d8ff5
-WONAPI::ServerRequestOp::~ServerRequestOp()
+inline WONAPI::ServerRequestOp::~ServerRequestOp()
 {
 }
+
+// MATCH-ONLY: makes VC6 emit the destructor of ServerRequestOp and its deleting form, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_005d8ff5( WONAPI::ServerRequestOp* op ) { op->ServerRequestOp::~ServerRequestOp(); }
+#pragma inline_depth()

@@ -3,8 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #include <set>
-
 #include "unsorted/fn_00485d3d_value.h"
 
 
@@ -150,7 +150,7 @@ template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std:
 	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tObject_0090b730.h"
 

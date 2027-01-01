@@ -417,7 +417,7 @@ void fn_00478db4_owner::fn_00478ec6(const std::string &text, int seconds, bool e
 	fn_00478f66();
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_004d27fa_owner.h"
 #include "unsorted/fn_005e89fd_layout.h"
 

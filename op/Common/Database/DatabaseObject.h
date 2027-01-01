@@ -8,7 +8,11 @@
 #if !defined( DatabaseObject_h )
 #define DatabaseObject_h
 
+#ifdef DATABASEOBJECT_LIBRARY_SSTREAM	// MATCH-ONLY: for unsorted/fn_005D6000.cpp, which emits no string stream: the header below swaps two reloads in 0x005d6617
 #include <sstream>
+#else
+#include "unsorted/fn_00402fe2_sstream.h"
+#endif
 
 #include "port/types.h"
 #include "Common/DynamicAllocator.h"

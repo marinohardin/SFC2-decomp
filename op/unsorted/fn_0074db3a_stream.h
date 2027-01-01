@@ -48,12 +48,34 @@ public:
 			tie()->flush();
 		return good();
 	}
+#ifdef OSTREAM_DECLARED_WRITE	// MATCH-ONLY: 0x0070c780 calls flush in opfx and expands it here
+	void osfx()
+	{
+		if( flags() & unitbuf )
+			fn_flush_unused();
+	}
+	_Myt& fn_flush_unused()
+	{
+		iostate _St = goodbit;
+		if( !fail() && rdbuf()->pubsync() == -1 )
+			_St |= badbit;
+		setstate( _St );
+		return *this;
+	}
+#else
 	void osfx()
 	{
 		if( flags() & unitbuf )
 			flush();
 	}
+#endif
 	_Myt& put( char _X );	// 0x0041a403
+#ifdef OSTREAM_DECLARED_WRITE	// MATCH-ONLY: for unsorted/fn_0070C000.cpp, which defines them (0x0070c780, 0x0070c8e0), and units that call write
+	_Myt& write( const char* _S, streamsize _N );
+#ifndef OSTREAM_SEEK
+	_Myt& seekp( pos_type _P );
+#endif
+#else
 	_Myt& write( const char* _S, streamsize _N )
 	{
 		iostate _St = goodbit;
@@ -72,13 +94,16 @@ public:
 		setstate( _St );
 		return *this;
 	}
+#endif
 	_Myt& flush();	// 0x0074db3a
+#if defined( OSTREAM_SEEK ) || !defined( OSTREAM_DECLARED_WRITE )
 	_Myt& seekp( pos_type _P )
 	{
 		if( !fail() )
 			rdbuf()->pubseekpos( _P, out );
 		return *this;
 	}
+#endif
 #ifdef OSTREAM_SEEK	// MATCH-ONLY: the library's bodies, for the unit whose 0x0070c100 expands both
 	_Myt& seekp( off_type _O, seekdir _W )
 	{

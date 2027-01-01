@@ -1,4 +1,6 @@
 // Unit:      Common/Database/StreamDatabaseStorage.cpp
+#define XSTRING_OUT_OF_LINE_APPEND	// MATCH-ONLY: append of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: erase of basic_string is called, never emitted here
 #define DATABASEID_OUT_OF_LINE_COPY	// MATCH-ONLY: the ID's copy constructor is the out-of-line copy in unsorted/fn_00564870.cpp (0x00564909)
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
@@ -11,6 +13,8 @@
 #define DATASTORE_EXPANDED_DEFAULT_CTOR	// MATCH-ONLY: operator>> expands the buffer's constructor, SaveBlock calls it (0x0053b216)
 #define OSTREAM_SEEK	// MATCH-ONLY: SaveBlock expands the library's seekp and tellp
 #define ISTREAM_SEEK	// MATCH-ONLY: operator>> expands the library's tellg and seekg
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are called, never emitted here
+#define OSTREAM_DECLARED_WRITE	// MATCH-ONLY: write is called (0x0070c780), never emitted here
 #include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read and flush are called, never emitted here
 #include <vector>
 // MATCH-ONLY: only the constructor, declared: the name the symbol table has for the folded 0x006dbb20.
@@ -20,7 +24,6 @@ template<> class vector< unsigned short, allocator< unsigned short > >
 {
 public:
 	explicit vector( const allocator< unsigned short >& _Al );
-
 private:
 	allocator< unsigned short > allocator;
 	unsigned short* _First;
@@ -34,17 +37,17 @@ private:
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
+#define FN_004034A5_FILEBUF_EXPANDED	// MATCH-ONLY: the file streams' constructors and destructors expand the buffer's
+#include "unsorted/fn_004034a5_filebuf.h"	// MATCH-ONLY: its other members are called, never emitted here
 #include "unsorted/fn_00404230_open.h"
 #include <typeinfo.h>
 // MATCH-ONLY: two members of the library's filebuf that the functions below call, forwarded to the
 // copies in unsorted/fn_00404000.cpp by the names they are claimed under.
 #include "unsorted/fn_0040499a_Obj.h"
-
 template<> inline void std::filebuf::_Init( FILE* _Fp, _Initfl _Which )
 {
 	( (fn_0040499a_Obj *)this )->fn_0040499a( (char **)_Fp, _Which );
 }
-
 template<> inline std::filebuf* std::filebuf::close()
 {
 	return (std::filebuf *)( (fn_00404230_Obj *)this )->fn_00404267();
@@ -78,18 +81,17 @@ inline std::basic_istream< char, std::char_traits< char > >::basic_istream( std:
 // constructor (0x00404184) under the name it is claimed by. CreateFileA expands the filebuf's.
 #include "unsorted/fn_004041d0_filebuf.h"
 
-// MATCH-ONLY: the block vector's _Destroy by the name the symbol table knows the folded copy
-// (0x006dfe40) under, as in unsorted/fn_0070C000.cpp.
-class tCoopThread;
-template<> void std::vector< tCoopThread* >::_Destroy( iterator _F, iterator _L );
-struct fn_0070b560_vector : public std::vector< tCoopThread* >
-{
-	void destroyRange( void* _F, void* _L ) { _Destroy( (iterator)_F, (iterator)_L ); }
-};
-template<> __forceinline void std::vector< nDatabase::tStreamDatabaseStorage::tBlock >::_Destroy( iterator _F, iterator _L )
-{
-	( (fn_0070b560_vector*)this )->destroyRange( _F, _L );
-}
+
+
+
+
+
+
+
+
+
+
+
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
 
@@ -109,6 +111,17 @@ extern const char* DEFAULT_FILENAME;
 // that claim them; with the first, this unit's copy of the insert is the same.
 #include "unsorted/fn_0070cf60_insert.h"
 #include "unsorted/fn_0070d680_tree.h"
+#include "unsorted/fn_0070d6d0_insert.h"
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the global's name is not known; 0x0070c770 sets it.
 extern bool g_00c7fc9e;
@@ -529,10 +542,21 @@ bool tStreamDatabaseStorage::FindBlockInFreeList( tBlock& block, int32u size )
 	return false;
 }
 
+// MATCH-ONLY: the map's operator[] as 0x0070c490 expands it, which calls the map's insert (0x0070caa0).
+struct fn_0070c490_map : public std::map< tID, tStreamDatabaseStorage::tBlock >
+{
+	typedef tStreamDatabaseStorage::tBlock tBlock;
+	tBlock& at( const tID& _Kv )
+	{
+		iterator _P = insert( value_type( _Kv, tBlock() ) ).first;
+		return ( ( *_P ).second );
+	}
+};
+
 // FUNCTION: STARFLEETOP 0x0070c490
 void tStreamDatabaseStorage::Free( tID id )
 {
-	tBlock& block = field_1c[id];
+	tBlock& block = ( (fn_0070c490_map&)field_1c ).at( id );
 
 	if( std::streampos( 0 ) != block.field_08 )
 	{
@@ -556,3 +580,7 @@ void tStreamDatabaseStorage::Free( tID id )
 }
 
 }
+
+// MATCH-ONLY: the ID's copy constructor again, after the functions that call the game's copy: the library's
+// templates, which VC6 compiles last, expand it, as the claimed copies in unsorted/fn_0070C000.cpp do.
+inline nDatabase::tID::tID( const tID& copy ) : nDataStore::tStreamable( copy ), fObjectID( copy.fObjectID ) {}

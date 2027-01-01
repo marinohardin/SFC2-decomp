@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #include <ctype.h>
 #include <list>
 #include <stdio.h>
@@ -10,7 +11,6 @@
 #include <xstring>
 #include "unsorted/fn_0042d5ff_owner.h"
 #include "unsorted/fn_005f762d_object.h"
-
 // HYPOTHESIS: the checksum of one file, computed on the first call.
 // FUNCTION: STARFLEETOP 0x0042d5ff
 int fn_0042d5ff_owner::fn_0042d5ff()

@@ -252,7 +252,7 @@ void c_0047f439_Owner::fn_0047f4ff()
     gObject_0090b730.fn_0060ca42(0);
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 extern const char g_00843190[];
 extern const char g_00844538[];

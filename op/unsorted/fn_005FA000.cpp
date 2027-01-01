@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include <vector>
 // MATCH-ONLY: the appends, written as the units that claim them write them (0x00406003, 0x0040ed42).

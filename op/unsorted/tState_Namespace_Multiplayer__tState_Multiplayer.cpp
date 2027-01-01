@@ -246,7 +246,7 @@ int tState_Multiplayer::fn_0046f24b( int param_1 )
 }
 
 #include <string.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "Tiger/tstringtag.h"
 #include "unsorted/c_0046aa10_msg.h"

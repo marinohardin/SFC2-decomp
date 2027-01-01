@@ -25,7 +25,7 @@ fn_00604930_object::~fn_00604930_object()
 #include "unsorted/tLiveHelpTopic.h"
 #include "unsorted/tHelpSettings.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <vector>
 
 #define SETTINGS_GET_SECTION_LIST

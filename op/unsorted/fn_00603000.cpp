@@ -3,7 +3,7 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_00571a58_owner.h"
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/tClientCharacter.h"
 #include "unsorted/tMetaClientPlayerListPanel.h"
 #include "unsorted/tAccessPointer_0060422e.h"

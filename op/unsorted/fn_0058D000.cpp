@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <new>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 #include "unsorted/fn_00460e13_class.h"

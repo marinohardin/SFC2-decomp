@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_00404b5e_ctype.h"	// MATCH-ONLY: use_facet of ctype<char> is called, never emitted here
 #include "unsorted/fn_005b6086_istream.h"
 
 // MATCH-ONLY: taking the address makes this unit emit the library's get (0x0070e110), which stands

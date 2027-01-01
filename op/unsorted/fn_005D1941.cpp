@@ -191,7 +191,7 @@ int fn_005d1c99_owner::fn_005d1c99(int a1)
 	return fn_005d1941(a1);
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "Common/Log/LogStream.h"
 

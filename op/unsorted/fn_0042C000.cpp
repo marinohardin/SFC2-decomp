@@ -990,7 +990,7 @@ fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
 {
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 // HYPOTHESIS: an unidentified class whose member 0x0042d079 returns a string by value.
 #include "unsorted/fn_0042cfd9_Class.h"

@@ -11,7 +11,7 @@
 
 #include <string>
 #include <vector>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 // HYPOTHESIS: returns the game's tSettings (0x0040c868).
 tSettings* fn_0040c868();

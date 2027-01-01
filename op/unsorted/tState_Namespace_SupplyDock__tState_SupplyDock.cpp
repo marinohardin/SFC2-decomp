@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <map>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 #include "Common/Thread/SingleAccessWrapper.h"

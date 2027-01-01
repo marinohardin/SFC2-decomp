@@ -12,6 +12,13 @@
 
 namespace std
 {
+template<> class basic_iostream<char, char_traits<char> > : public basic_istream<char, char_traits<char> >, public basic_ostream<char, char_traits<char> >
+{
+public:
+	explicit basic_iostream( basic_streambuf<char, char_traits<char> >* _S );
+	virtual ~basic_iostream();
+};
+
 template<> class basic_stringbuf<char, char_traits<char>, allocator<char> > : public basic_streambuf<char, char_traits<char> >
 {
 public:
@@ -31,7 +38,7 @@ template<> class basic_stringstream<char, char_traits<char>, allocator<char> > :
 public:
 	explicit basic_stringstream( openmode _W = in | out )
 		: basic_iostream<char, char_traits<char> >( &_Sb ), _Sb( _W ) {}
-	virtual ~basic_stringstream() {}
+	virtual ~basic_stringstream();
 	basic_string<char, char_traits<char>, allocator<char> > str() const;
 
 private:

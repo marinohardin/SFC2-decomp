@@ -61,7 +61,7 @@ void fn_0047cd54()
 
 #include <windows.h>
 #include "unsorted/fn_00404230_open.h"
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 // HYPOTHESIS: reads every campaign file of a directory into the list; the owner is unknown (the
 // original ignores ecx).

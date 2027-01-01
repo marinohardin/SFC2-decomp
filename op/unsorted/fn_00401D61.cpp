@@ -11,7 +11,7 @@
 #include "unsorted/fn_00402d31_Obj.h"
 #include "unsorted/tFighterSpecMgr.h"
 #include "unsorted/fn_00404230_open.h"
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str);
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);

@@ -2,6 +2,11 @@
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define OPTEX_OWNER_TEST	// MATCH-ONLY: declares tOptex::CurThreadOwnsOptex
 
+#define FN_00402E5D_STREAMBUF_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x006fe4f0 expands it
+#define FN_00402E5D_STREAMBUF_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006fe620 expands it
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are called, never emitted here
+#include <ostream>
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 #include "Common/BaseTypes.h"
 #include "Common/OSVersion.h"
 #include "Common/Thread/ThreadState.h"
