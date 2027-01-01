@@ -352,3 +352,11 @@ int fn_00748bd9(LCID locale, int checkName)
 		return 0;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00748c3b
+int fn_00748c3b()
+{
+	OSVERSIONINFOA info;
+	info.dwOSVersionInfoSize = sizeof(info);
+	return GetVersionExA(&info) && info.dwPlatformId == VER_PLATFORM_WIN32_NT;
+}
