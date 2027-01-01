@@ -340,3 +340,15 @@ int fn_00748bba(unsigned short value)
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00748bd9
+int fn_00748bd9(LCID locale, int checkName)
+{
+	char value[120];
+	if (!g_00c802a0((locale & 0x3ff) | 0x400, LOCALE_ILANGUAGE, value, sizeof(value)))
+		return 0;
+	if (locale != fn_00748d57(value) && checkName &&
+			fn_00748d90(g_00c80290) == strlen(g_00c80290))
+		return 0;
+	return 1;
+}
