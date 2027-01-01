@@ -5,8 +5,6 @@ function	offset	symbol	target	claimed
 0x00403e72	0x53	?init@?$basic_ios@DU?$char_traits@D@std@@@std@@IAEXPAV?$basic_streambuf@DU?$char_traits@D@std@@@2@_N@Z	0x004043de	?fn_004043de@fn_004043de_Ios@@QAEXPAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@_N@Z
 0x00404374	0x55	?init@?$basic_ios@DU?$char_traits@D@std@@@std@@IAEXPAV?$basic_streambuf@DU?$char_traits@D@std@@@2@_N@Z	0x004043de	?fn_004043de@fn_004043de_Ios@@QAEXPAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@_N@Z
 0x0040499a	0x27	??0locale@std@@QAE@XZ	0x00404184	??0?$fn_00404184_LocaleT@D@@QAE@XZ
-0x00404b5e	0x6b	??0?$ctype@D@std@@QAE@PBF_NI@Z	0x00404cb2	??0fn_00404cb2_Ctype@@QAE@PBF_NI@Z
-0x00404b5e	0x78	?_Save@?$_Tidyfac@V?$ctype@D@std@@@std@@SAPAV?$ctype@D@2@PAV32@@Z	0x004066a3	?fn_004066a3@@YAPAVfn_00402b90_Obj@@PAV1@@Z
 0x00406419	0x44	?_Incref@facet@locale@std@@QAEXXZ	0x00402b90	?fn_00402b90@fn_00402b90_Obj@@QAEXXZ
 0x0040683e	0x1d	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z
 0x0040683e	0x2c	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z
@@ -14,3 +12,6 @@ function	offset	symbol	target	claimed
 0x0044ec9a	0xbc	?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z	0x00403d05	?fn_00403d05@fn_00403d05_String@@QBEIPBDII@Z
 0x0046090a	0x12b	?_Construct@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV21@@Z	0x004064d5	?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z
 0x0046090a	0x1a0	?_Construct@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV21@@Z	0x004064d5	?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z
+0x00703be0	0x3f	??_G?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@QAEPAXI@Z	0x007073a0	?fn_007073a0@?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@QAEPAXE@Z
+0x0070b300	0x3f	??_G?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@QAEPAXI@Z	0x007073a0	?fn_007073a0@?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@QAEPAXE@Z
+0x00712da0	0x3f	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVtSharedMemoryInfo@tStats@@@std@@QAEPAXI@Z	0x00713400	?fn_00713400@fn_00713400_class@@QAEPAXE@Z

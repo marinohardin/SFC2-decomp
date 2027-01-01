@@ -38,7 +38,6 @@ Common/Database/FileDatabaseMgr.cpp	?assign@?$basic_string@DU?$char_traits@D@std
 Common/DynamicAllocator.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 Common/DynamicAllocator.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/DynamicAllocator.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
-Common/Log/LogStream.cpp	??0?$fpos@H@std@@QAE@J@Z
 Common/Log/LogStream.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/Settings.cpp	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 Common/Thread/Thread.cpp	??1tGuard@tOptex@@QAE@XZ
@@ -118,7 +117,6 @@ unsorted/fn_006877D0.cpp	??1tVisObject@@UAE@XZ
 unsorted/tVisGroup.cpp	??1tVisObject@@UAE@XZ
 # Accepted 2026-12-24: copies in units built for speed (/O2). Each equals, byte for byte and in its
 # relocation targets, a copy in the SDK's static libraries; the exe keeps the size-built one.
-Common/DataStore/DataStoreBuffer.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
 Common/DataStore/Streamable.cpp	??0tBaseException@nException@@QAE@ABV01@@Z
 Common/DataStore/Streamable.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 Common/Database/DatabaseObjectUpdate.cpp	??1tBuffer@nDataStore@@UAE@XZ
@@ -256,7 +254,6 @@ unsorted/nSwitch__tInterSwitchConnection.cpp	??1tBuffer@nDataStore@@UAE@XZ
 # nSwitch__tInterSwitchConnection: 0x0071ddd0 (exact) calls Write once and expands it once. Declared only, the expanded use written out as a member, a __forceinline member or in place: 100 falls to 25.53, 25.53 and 25.54 (tBuffer::Get is no longer expanded). The copy is now 32 bytes (was 544), the claim 26.
 unsorted/nSwitch__tInterSwitchConnection.cpp	?Write@tBuffer@nDataStore@@QAEXPBEK@Z
 # ostream sentry and opfx, num_put (Thread.cpp): declared only as specializations in the .cpp: every score kept, copies still emitted (VC6 takes the body from its own header).
-Common/Database/StreamDatabaseStorage.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
 # StreamDatabaseStorage.cpp, stream constructors, destructors, open, fpos: declared only as specializations: scores kept, copies still emitted. The ??_D was not tried on its own: it is compiler-made.
 Common/Database/StreamDatabaseStorage.cpp	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
 Common/Database/StreamDatabaseStorage.cpp	??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N1@Z
@@ -325,9 +322,7 @@ Common/Database/StreamDatabaseStorage.cpp	??_D?$basic_ofstream@DU?$char_traits@D
 # ConnectOp, SendBytesOp, RecvMsgOp: the expanded constructors name the vftable. Destructors declared only: still emitted.
 unsorted/fn_006CE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
 # As ConnectOp.
-unsorted/fn_006CE000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
 # As ConnectOp.
-unsorted/fn_006CE000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
 # Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in these units and for size in the claiming
 # ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
 # ~tObjBase: declared only, exact functions in every one of these units fall to 60-81%.
@@ -408,8 +403,6 @@ unsorted/fn_006EC000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocat
 # ConnectOp, SendBytesOp, RecvMsgOp: come with the vftables that the expanded constructors store. The destructors are declared only in these units (WONAPI_SOCKETOP_DTOR_DECLARED, WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR): still emitted.
 unsorted/fn_006DB000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
 unsorted/fn_006DE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
-unsorted/fn_006DF000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
-unsorted/fn_006DF000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
 # Declared only: 0x006e1700 falls from exact to 82.90%.
 unsorted/fn_006E1000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 # Declared only: 0x006e1840 falls from 88.27% to 3.39%, 0x006e1f90 from 50.24% to 8.54%.
@@ -433,3 +426,111 @@ unsorted/fn_006EF000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D
 Tiger/tFile.cpp	??0tCookie@@QAE@ABV0@@Z
 # AsyncDataHandler.cpp: the 8 bytes of ~string (0x005f762d) and padding; an unwind handler there calls it. Declared only: 0x0071aaa0 falls.
 Switch/AsyncDataHandler.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# Accepted 2026-12-31 (Wave 29): copies of library members and other inline functions, built for speed or expanded to another
+# depth than in the claiming unit. One build or more was made for each to stop the copy or make it the original's: an exact
+# function of the unit falls, or VC6 still emits the copy. sgetc (0x00402cc1): declared only, as a member and as an extern template.
+Common/CommandLineArgs.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+Common/CommandLineArgs.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Database/Database.cpp	??0tID@nDatabase@@QAE@ABV01@@Z
+Common/Database/DatabaseObjectUpdate.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+Common/Database/FileDatabaseMgr.cpp	??0tBuffer@nDataStore@@QAE@K@Z
+Common/Database/FileDatabaseMgr.cpp	??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??1?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??1tBuffer@nDataStore@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??1tOutput@nDataStore@@QAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??_D?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+Common/Database/FileDatabaseMgr.cpp	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+Common/Database/FileDatabaseMgr.cpp	??_D?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+Common/Database/FileDatabaseMgr.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+Common/Database/StreamDatabaseStorage.cpp	??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z
+Common/Database/StreamDatabaseStorage.cpp	??0tID@nDatabase@@QAE@ABV01@@Z
+Common/Database/StreamDatabaseStorage.cpp	??1tBuffer@nDataStore@@UAE@XZ
+Common/Database/StreamDatabaseStorage.cpp	??1tOutput@nDataStore@@QAE@XZ
+Common/Database/StreamDatabaseStorage.cpp	??_G?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
+Common/Database/StreamDatabaseStorage.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+Common/Extractor.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+Common/Extractor.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Extractor.cpp	?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z
+Common/GenericFile.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+Common/GenericFile.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z
+Common/GenericFile.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+Common/GenericFile.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
+Common/GenericFile.cpp	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z
+Common/GenericFile.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+Common/GenericFile.cpp	?peek@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ
+Common/GenericFile.cpp	?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
+Common/GenericFile.cpp	?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z
+Common/Log/Log.cpp	??1?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Log/Log.cpp	??1?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ
+Common/Log/Log.cpp	??1?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ
+Common/Log/Log.cpp	??1tGuard@tOptex@@QAE@XZ
+Common/Log/Log.cpp	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+Common/Log/Log.cpp	??_D?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+Common/Log/Log.cpp	??_G?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAEPAXI@Z
+Common/Log/Log.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Log/Log.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
+Common/Log/LogStream.cpp	??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Log/LogStream.cpp	??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
+Common/Settings.cpp	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z
+Common/Settings.cpp	??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Settings.cpp	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z
+Common/Settings.cpp	??_D?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+Common/Settings.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+Common/Settings.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+Common/Thread/ThreadPool.cpp	??1?$deque@VtWork@tThreadPool@@V?$allocator@VtWork@tThreadPool@@@std@@@std@@QAE@XZ
+Switch/ObjectDirectory.cpp	?Done@?$tAccessPointer@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@V?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@@@QAEXXZ
+Switch/ObjectDirectory.cpp	?Lock@?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@QAE?AV?$tAccessPointer@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@V?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@@@XZ
+unsorted/fn_005E9000.cpp	??1logic_error@std@@UAE@XZ
+unsorted/fn_00671000.cpp	??1?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAE@XZ
+unsorted/fn_00687000.cpp	??_GtButton@@UAEPAXI@Z
+unsorted/fn_006CF000.cpp	??1SocketOp@WONAPI@@UAE@XZ
+unsorted/fn_006D0000.cpp	??1RecvBytesOp@WONAPI@@UAE@XZ
+unsorted/fn_006D4000.cpp	?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z
+unsorted/fn_006D6000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_006D6000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_006D7000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_006D7000.cpp	??1fn_006ed560_object@@QAE@XZ
+unsorted/fn_006D8000.cpp	??1ServerRequestOp@WONAPI@@UAE@XZ
+unsorted/fn_006D8000.cpp	??_GServerRequestOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006D8000.cpp	?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z
+unsorted/fn_006DA000.cpp	??1AsyncOpWithTracker@WONAPI@@UAE@XZ
+unsorted/fn_006DA000.cpp	??1ServerOp@WONAPI@@UAE@XZ
+unsorted/fn_006DE000.cpp	??1AsyncOpWithTracker@WONAPI@@UAE@XZ
+unsorted/fn_006DE000.cpp	??1ServerOp@WONAPI@@UAE@XZ
+unsorted/fn_006E1000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_006E4000.cpp	??1?$list@PAVtThread@@V?$allocator@PAVtThread@@@std@@@std@@QAE@XZ
+unsorted/fn_006E4000.cpp	??1AsyncOpWithTracker@WONAPI@@UAE@XZ
+unsorted/fn_006E4000.cpp	??1ServerOp@WONAPI@@UAE@XZ
+unsorted/fn_006E4000.cpp	??1ServerRequestOp@WONAPI@@UAE@XZ
+unsorted/fn_006E4000.cpp	??_GServerRequestOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006E5000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_006E5000.cpp	??1AsyncOpWithTracker@WONAPI@@UAE@XZ
+unsorted/fn_006E5000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_006E8000.cpp	??1ServerRequestOp@WONAPI@@UAE@XZ
+unsorted/fn_006E8000.cpp	??_GServerRequestOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006F4000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_006F8000.cpp	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+unsorted/fn_006F8000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_006F8000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_006F8000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/fn_006F8000.cpp	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z
+unsorted/fn_006FA000.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+unsorted/fn_00702000.cpp	?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
+unsorted/fn_00705000.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+unsorted/fn_00707000.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+unsorted/fn_0070C000.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/fn_0070C000.cpp	??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
+unsorted/fn_0070C000.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+unsorted/fn_0070D000.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+unsorted/fn_00714000.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+unsorted/fn_00720000.cpp	?Done@?$tAccessPointer@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@V?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@@@QAEXXZ
+unsorted/fn_0072D000.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+unsorted/fn_0072DB80.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+unsorted/nSwitch__tInterSwitchConnection.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+unsorted/nSwitch__tMessageCache.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+unsorted/nSwitch__tPacket.cpp	??_GtBuffer@nDataStore@@UAEPAXI@Z
+unsorted/nSwitch__tUniqueName.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/nSwitch__tUniqueName.cpp	??1?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ
+unsorted/nSwitch__tUniqueName.cpp	??_D?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+unsorted/nSwitch__tUniqueName.cpp	?CommonConstructor@tOptex@@IAEXW4eUse@tThreadState@@K_NPBX@Z
+unsorted/twPath.cpp	??1tPath@@UAE@XZ
