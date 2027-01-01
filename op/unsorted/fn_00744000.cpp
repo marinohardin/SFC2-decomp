@@ -330,3 +330,12 @@ DName::DName() throw()
 	node = 0;
 	status = flag4 = flag5 = flag6 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00744a9a
+DName::DName(char ch)
+{
+	status = flag4 = flag5 = flag6 = 0;
+	node = 0;
+	if (ch)
+		fn_00745266(&ch, 1);
+}
