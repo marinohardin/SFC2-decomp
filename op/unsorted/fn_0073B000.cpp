@@ -263,3 +263,19 @@ void fn_0073b74b(void (**first)(), void (**last)())
 			(*first)();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073b765
+int fn_0073b765(Record *e, Frame *frame, void *ctx, void *disp, Info *info, int depth, Frame *marker, unsigned char nested)
+{
+	if (info->magic != 0x19930520)
+		fn_0073c18b();
+	if (e->flags & 0x66) {
+		if (info->states && !depth)
+			fn_0073baba(frame, disp, info, -1);
+	} else if (info->blocks) {
+		if (e->code == 0xe06d7363 && e->magic > 0x19930520 && e->info->forward)
+			return e->info->forward(e, frame, ctx, disp, info, depth, marker, nested);
+		fn_0073b800(e, frame, ctx, disp, info, nested, depth, marker);
+	}
+	return 1;
+}
