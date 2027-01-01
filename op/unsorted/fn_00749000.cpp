@@ -155,3 +155,19 @@ unsigned int *fn_00749ea9()
 		HeapFree(g_00c81a18, 0, region);
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00749fed
+int fn_00749fed(const char *text, const char *caption, unsigned int style)
+{
+	HWND owner = 0;
+	if (!g_00c802ac) {
+		HMODULE user = LoadLibraryA("user32.dll");
+		if (user && (g_00c802ac = (int (WINAPI *)(HWND, LPCSTR, LPCSTR, UINT))GetProcAddress(user, "MessageBoxA"))) {
+			g_00c802b0 = (HWND (WINAPI *)())GetProcAddress(user, "GetActiveWindow");
+			g_00c802b4 = (HWND (WINAPI *)(HWND))GetProcAddress(user, "GetLastActivePopup");
+		} else return 0;
+	}
+	if (g_00c802b0 && (owner = g_00c802b0()) && g_00c802b4)
+		owner = g_00c802b4(owner);
+	return g_00c802ac(owner, text, caption, style);
+}
