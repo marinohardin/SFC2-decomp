@@ -400,3 +400,12 @@ long fn_0073c826(int fd, long offset, int origin)
 	g_00c81a20[fd >> 5][36 * (fd & 31) + 4] &= ~2;
 	return pos;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c899
+int fn_0073c899(FILE *stream, __int64 offset, int origin)
+{
+	fn_0073a9ef(stream);
+	int result = fn_0073c8c8(stream, offset, origin);
+	fn_0073aa41(stream);
+	return result;
+}
