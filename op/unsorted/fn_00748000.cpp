@@ -408,3 +408,16 @@ unsigned long fn_00748d57(const char *text)
 	}
 	return value;
 }
+
+// FUNCTION: STARFLEETOP 0x00748d90
+int fn_00748d90(const char *text)
+{
+	int length = 0;
+	for (;;) {
+		char c = *text++;
+		if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
+			length++;
+		else
+			return length;
+	}
+}
