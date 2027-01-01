@@ -206,3 +206,10 @@ DName fn_007445df(const DName &name)
 	}
 	return fn_0074379d(DName('[') + 2 + ']');
 }
+
+// FUNCTION: STARFLEETOP 0x0074472d
+DName fn_0074472d()
+{
+	DName quoted = DName('`') + fn_00741e8c();
+	return quoted + '\'';
+}
