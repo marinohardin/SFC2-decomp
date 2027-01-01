@@ -489,3 +489,15 @@ int fn_0073ca74(int fd)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073caf7
+LONG WINAPI fn_0073caf7(EXCEPTION_POINTERS *info)
+{
+	EXCEPTION_RECORD *record = info->ExceptionRecord;
+	if (record->ExceptionCode == 0xe06d7363 && record->NumberParameters == 3 &&
+			record->ExceptionInformation[0] == 0x19930520)
+		fn_0073c12a();
+	if (g_00c7ffbc && fn_00746a21((FARPROC)g_00c7ffbc))
+		return g_00c7ffbc(info);
+	return EXCEPTION_CONTINUE_SEARCH;
+}
