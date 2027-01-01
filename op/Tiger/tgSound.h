@@ -34,14 +34,14 @@ extern tSay gSoundSay;
 class tSoundChannelList : public tDynamicMemoryFreeListViaHandles
 {
 public:
-    virtual ~tSoundChannelList();
+    // The destructor is the compiler's: the deleting destructor (0x0064fbc0) calls the base's.
     virtual tListMemberWithHandle* mGetListMemberWithHandleFromHandle(long handle);
 };
 
 // t3DListenerProfile, which tgSoundPart holds at 0x68, is declared in its own header.
-#ifdef TGSOUND_INLINE_CHANNEL_LIST_DESTRUCTOR // MATCH-ONLY: ~tgSoundPart (0x00435318) expands it
-inline tSoundChannelList::~tSoundChannelList() {}
-#endif
+
+
+
 // The vftable (0x00798f9c) holds tTimerResponse's three slots, then the destructor.
 // HYPOTHESIS: tSoundTimerResponse derives from tTimerResponse and its size is a guess.
 class tSoundTimerResponse

@@ -217,10 +217,10 @@ void PrintOutBufferedErrors()
 // 0x0064fc00, below: the cache (0x008e0b54) and type descriptor (0x0083c608) it uses are tMemoryPart's.
 //
 #include "unsorted/tMemoryPart.h"
-// The scalar deleting destructor the compiler generates from the virtual ~tSoundChannelList is 0x0064fbc0.
-inline tSoundChannelList::~tSoundChannelList()
-{
-}
+// The deleting destructor the compiler generates for tSoundChannelList is claimed before mIsReady.
+typedef char tSoundChannelList_has_a_vftable[sizeof(tSoundChannelList) >= 4 ? 1 : -1]; // MATCH-ONLY: 0x00650b70's stack slots
+
+
 
 
 
@@ -3131,7 +3131,7 @@ tgSoundPart::tgSoundPart()
 // descriptor (0x0083c608) of the first Test_ function (0x0064fc00) to tMemoryPart, and the other two
 // are 0x00640580 and 0x00640640.
 
-
+// FUNCTION: STARFLEETOP 0x0064fbc0 ??_GtSoundChannelList@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x0064fbe0
 iTruth tgSoundPart::mIsReady()

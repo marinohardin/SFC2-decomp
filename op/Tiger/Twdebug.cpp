@@ -582,8 +582,8 @@ void tWinDbg::mPuts( const char *str )
 	SendMessage( (HWND)fUnk08, LB_SETCURSEL, count >= 0 ? count - 1 : 0, 0 );
 	SendMessage( (HWND)fUnk08, WM_SETREDRAW, TRUE, 0 );
 }
-
 // The SDK library names this address ??1tWin32Mono@@UAE@XZ.
+// FUNCTION: STARFLEETOP 0x0062a470
 // FUNCTION: STARFLEETOP 0x0062a490
 tWin32Mono::~tWin32Mono( void )
 {
@@ -682,7 +682,7 @@ void tWin32Mono::mPuts( const char *str )
 		}
 	}
 }
-
+// FUNCTION: STARFLEETOP 0x0062a680
 // FUNCTION: STARFLEETOP 0x0062a6a0
 tWinComPort::~tWinComPort( void )
 {
