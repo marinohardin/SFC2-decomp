@@ -286,3 +286,9 @@ DName fn_00744981(const DName &other)
 	*name = prefix + ' ' + other;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007449f0
+const char *fn_007449f0(int index)
+{
+	return (~g_00c8010c & 1) ? g_007bc0b4[index] : g_007bc0b4[index] + 2;
+}
