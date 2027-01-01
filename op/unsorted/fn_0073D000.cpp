@@ -13,3 +13,11 @@ int fn_0073d580(int ch)
 #include <stdio.h>
 
 int fn_0073c52d(FILE *stream);
+
+// FUNCTION: STARFLEETOP 0x0073d5b7
+int fn_0073d5b7(FILE *stream)
+{
+	return --stream->_cnt >= 0 ? (unsigned char)*stream->_ptr++ : fn_0073c52d(stream);
+}
+
+#include <stdio.h>
