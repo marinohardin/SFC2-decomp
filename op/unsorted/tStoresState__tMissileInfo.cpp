@@ -20,6 +20,28 @@ tStoresState::tMissileInfo::tMissileInfo()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0045154e
+tStoresState::tMissileInfo& tStoresState::tMissileInfo::fn_0045154e( tMissileInfo *info )
+{
+	for( long i = 0; i < 25; i++ )
+	{
+		m1a[i] = info->m1a[i];
+		m4c[i] = info->m4c[i];
+		m7e[i] = info->m7e[i];
+		mb0[i] = info->mb0[i];
+	}
+	m0c = info->m0c;
+	m0d = info->m0d;
+	m0e = info->m0e;
+	m0f = info->m0f;
+	m10 = info->m10;
+	m12 = info->m12;
+	m14 = info->m14;
+	m16 = info->m16;
+	m18 = info->m18;
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x004515db
 void tStoresState::tMissileInfo::StreamOut( nDataStore::tOutput& output ) const
 {

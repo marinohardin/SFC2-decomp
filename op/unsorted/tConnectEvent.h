@@ -12,12 +12,18 @@
 class tConnectEvent : public tConnector
 {
 public:
-	virtual ~tConnectEvent() {}
+	virtual ~tConnectEvent();
 
 	// HYPOTHESIS: the word between tConnector's 0x28 bytes and tSFCAppConnector's map at +0x2c;
 	// which of the two classes holds it is not known.
 	int m28;
 };
 typedef char tConnectEvent_size_is_0x2c[ sizeof( tConnectEvent ) == 0x2c ? 1 : -1 ];
+
+// FUNCTION: STARFLEETOP 0x004cae31
+// FUNCTION: STARFLEETOP 0x004cae26
+inline tConnectEvent::~tConnectEvent()
+{
+}
 
 #endif

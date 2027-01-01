@@ -14,6 +14,11 @@ public:
 	// constructor changes 0x00526cdc, so it is claimed as a member.
 	fn_00526d57_Element* fn_00527908();
 	fn_00526d57_Element& operator=(const fn_00526d57_Element& other);
+#ifdef SHIP_FLIGHT_PATH_IMPLICIT_COPY
+	// MATCH-ONLY: an inline copy constructor that calls 0x00526d57, so the compiler makes
+	// 0x00526cdc itself; only the unit that claims it asks for this.
+	fn_00526d57_Element(const fn_00526d57_Element& other) { *this = other; }
+#endif
 	float field_0;
 	float field_4;
 	float field_8;
@@ -64,12 +69,19 @@ public:
 	tShipFlightPath(long a, long b, long c, float d);
 	// HYPOTHESIS: 0x00527ba5; the element is found by index, and both results are optional.
 	void fn_00527ba5(char index, float* start, float* end);
+#ifndef SHIP_FLIGHT_PATH_IMPLICIT_COPY
 	tShipFlightPath(const tShipFlightPath& other);
-	virtual void vfunction1();
+#endif
+	virtual bool vfunction1(class tView3D* view);
 	// HYPOTHESIS: slot 1; 0x00528b17 and 0x00528ddb call it on each path they return.
 	virtual void vfunction2();
 	// HYPOTHESIS: 0x00528698 is a member because it draws the elements of the path in ecx.
 	void fn_00528698(class tView3D* view);
+	// HYPOTHESIS: members because 0x00527c91 calls both with its this; the signatures follow that.
+	void fn_00527ccd(class tObject_00423a6a_entity* entity);
+	void fn_00528032();
+	// HYPOTHESIS: a member because 0x00528032 calls it with its this and the address of a leg.
+	void fn_005283f8(fn_00526d57_Element* leg);
 	float field_8;
 	float field_c;
 	long field_10;

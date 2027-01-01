@@ -1,6 +1,11 @@
 #include "unsorted/tMarineGroup.h"
 #include "unsorted/c_0046aa10_msg.h"
 
+// The implicit destructor and the deleting form, emitted with the vftables.
+// FUNCTION: STARFLEETOP 0x004bf41e ??_GtMarineGroup@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004bf43a ??1tMarineGroup@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004bf478
 bool tMarineGroup::vfunction31_for_tVisGroup(int *param_1)
 {

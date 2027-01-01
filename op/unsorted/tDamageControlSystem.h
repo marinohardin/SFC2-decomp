@@ -34,6 +34,9 @@ public:
 	// HYPOTHESIS: likewise a member; 0x0048b7c5 calls it on what the same slot returns, once the
 	// engineering officer has taken a repair off its count.
 	void fn_00438f62();
+	// HYPOTHESIS: likewise a member; slot 38 calls it on itself. Picks one of five of the ship's
+	// systems at random, weighted by what slot 85 returns for each, and calls slot 90 on it.
+	void fn_0043901c();
 
 	// HYPOTHESIS: the types; the constructor clears two bytes and stores a float zero at +0x84.
 	bool field_80;

@@ -14,7 +14,8 @@ class fn_004afa40_Array;
 class fn_00428cb5_owner;
 struct fn_00519915_List;
 
-// HYPOTHESIS: one of five pairs of shorts the constructor clears; what they hold is not known.
+// HYPOTHESIS: one of five pairs of shorts the constructor clears; 0x00518cf0 fills them with the
+// two ends of a range of angles and passes them on as fn_005248f5_Range.
 struct tAIOffensiveOfficer_Pair
 {
 	tAIOffensiveOfficer_Pair()
@@ -34,6 +35,11 @@ class tAIOffensiveOfficer : public tAIOfficer
 public:
 	tAIOffensiveOfficer(int aShipID, tObject_005237dc *aPower);
 	virtual ~tAIOffensiveOfficer();
+	// 0x00518cf0, in the vftable: takes a selector and the target's ID, and hands them to every
+	// officer in the list.
+	virtual void vfunction2(int *param_1, int param_2);
+	// 0x00519854, in the vftable: keeps the formation and hands it to every officer in the list.
+	virtual void vfunction5(tObject_00525081 *param_1);
 	// HYPOTHESIS: as tAIDefensiveOfficer's vfunction15: rates a selector against the target's ID.
 	virtual float vfunction15(int *param_1, int param_2);
 	void fn_0051e275_inline(const int &param_1, const int &param_2);
@@ -44,6 +50,13 @@ public:
 	// for which it is false.
 	bool fn_00518cbc(tAIOfficer *aOfficer);
 	void fn_00518f89();
+	// HYPOTHESIS: 0x00518cf0 calls it on itself without arguments; a result would not be used.
+	void fn_005191f9();
+	// HYPOTHESIS: 0x005191f9 calls these three on itself without arguments; it tests only the byte
+	// the second returns.
+	void fn_0051932c();
+	bool fn_0051949d();
+	void fn_0051959f();
 	// HYPOTHESIS: takes a value; tAICaptain's 0x0051f0e1 passes 0 before ordering a disengage.
 	void fn_00519130(int param_1);
 	// HYPOTHESIS: reads six floats of the target's shields into the table at 0x0096e41c.
@@ -88,8 +101,9 @@ public:
 	tAIOfficer *field_0x138[15];            // +0x138
 	tAIOfficer *field_0x174;                // +0x174, the phaser officer
 	// HYPOTHESIS: 0x0051e454 sets it to 3 for a ship standing still outside a larger formation.
-	short field_0x178;                      // +0x178
-	int field_0x17c;                        // +0x17c
+	// 0x00518cf0 reads it as an unsigned count of the pairs at 0x182.
+	unsigned short field_0x178;             // +0x178
+	tObject_00525081 *field_0x17c;          // +0x17c
 	char field_0x180[0x2];
 	tAIOffensiveOfficer_Pair field_0x182[5];	// +0x182
 	float field_0x198;                      // +0x198, the constructor copies fField0c

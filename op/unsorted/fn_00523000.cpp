@@ -143,14 +143,14 @@ void fn_0090bed4_Object::fn_00523198()
 }
 
 // HYPOTHESIS: AI flags that 0x00523222 resets; tAICaptain and tAIHelmOfficer read some of them.
-// 0x0096ea1a and 0x0096ea1c are cleared with 16-bit stores, so they are shorts.
+// 0x0096ea1a and 0x0096ea1c are cleared with 16-bit stores, so they are shorts; 0x005277b0 reads the second zero-extended.
 extern bool g_0096ea15;
 extern bool g_0096ea16;
 extern bool g_0096ea17;
 extern bool g_0096ea18;
 extern bool g_0096ea19;
 extern short g_0096ea1a;
-extern short g_0096ea1c;
+extern unsigned short g_0096ea1c;
 extern char g_0085922a;
 extern char g_b0085922b;
 

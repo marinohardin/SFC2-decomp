@@ -31,11 +31,19 @@ public:
     // HYPOTHESIS: 0x00526214; the point is passed by value.
     tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, float c);
     ~tRealitiveFlightPath() {}
-    virtual void vfunction1();
+    virtual bool vfunction1(class tView3D* view);
+    virtual void vfunction2();
+    // HYPOTHESIS: a member because 0x00526a77 calls it with its this.
+    void fn_00526b55();
+    // HYPOTHESIS: members because 0x00526b55 calls both with its this; the signatures follow that.
+    unsigned char fn_0052702f(const tShipFlightPath* a, const tShipFlightPath* b);
+    void fn_00526de4();
+    // HYPOTHESIS: a member because 0x0052702f calls it with its this; the angle is pushed unextended.
+    void fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading);
     short fn_0052628e(float a);
-    // HYPOTHESIS: 0x00529485 passes its first argument through; not yet matched.
+    // 0x00529485 passes its first argument through.
     float fn_00527570(float &a);
-    // HYPOTHESIS: 0x005294aa passes its two references through; not yet matched.
+    // 0x005294aa passes its two references through.
     void fn_00527437(float &a, float &b);
     short fn_005263a3(float a, unsigned char index, long id);
     // HYPOTHESIS: these four are members because each is called with the path as its this; the
