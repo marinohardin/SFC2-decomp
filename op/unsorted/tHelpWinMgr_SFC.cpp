@@ -60,6 +60,13 @@ tHelpWinMgr_SFC::~tHelpWinMgr_SFC()
 
 #include "Tiger/tbasicfile.h"
 
+// FUNCTION: STARFLEETOP 0x004c5304
+inline tHelpWinMgr_Base::~tHelpWinMgr_Base()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004c530b ??_GtHelpWinMgr_Base@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004c5328
 unsigned char tHelpWinMgr_SFC::fn_004c5328()
 {

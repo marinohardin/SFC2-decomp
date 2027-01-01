@@ -275,6 +275,12 @@ void fn_00509ba2_Holder::fn_00509bd1(tView3D *view, const tPoint3 &center)
 
 extern fn_00509ba2_Holder g_00967c10;
 
+// FUNCTION: STARFLEETOP 0x00509df5
+void fn_00509df5()
+{
+	g_00967c10.fn_00509b60();
+}
+
 // FUNCTION: STARFLEETOP 0x00509dff
 void fn_00509dff()
 {

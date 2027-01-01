@@ -110,6 +110,13 @@ float tAntiDroneRack::vfunction114(unsigned char param_1, int param_2, int param
 	return g_00855ae4[param_1] * g_00855ae8[param_1] * (1.0 / 6);
 }
 
+// The base's body of slot 120, which this unit emits.
+// FUNCTION: STARFLEETOP 0x004d8f50
+float tBaseWeapon::vfunction120(unsigned char)
+{
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004d8f59
 float tAntiDroneRack::vfunction118(unsigned char param_1)
 {

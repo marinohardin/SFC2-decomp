@@ -1,6 +1,7 @@
 //	tMainStage.cpp
 
 #include "unsorted/tUIStage.h"
+#include "unsorted/tApp3dBase.h"
 
 extern tMainStage* g_00c690d0;
 
@@ -31,6 +32,13 @@ void tMainStage::vfunction47()
 	vfunction42();
 	fn_00673a20();
 	vfunction44( 0 );
+}
+
+// The base's slot 16 (+0x40): it does nothing and returns false.
+// FUNCTION: STARFLEETOP 0x004d3c89
+bool tApp3dBase::vfunction17( int, int, int, int )
+{
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x004d3c8e ??_GtMainStage@@UAEPAXI@Z
