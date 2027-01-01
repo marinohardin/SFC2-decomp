@@ -575,3 +575,53 @@ int fn_00746a39(int fd)
 		return 0;
 	return descriptorGroup(fd >> 5)[fd & 31].flags & 0x40;
 }
+
+// FUNCTION: STARFLEETOP 0x00746a62
+int fn_00746a62()
+{
+	int fd = -1;
+	fn_0073b130(18);
+	for (int group = 0; group < 64; ++group) {
+		fn_00746a62_file *file = descriptorGroup(group);
+		if (file) {
+			for (; file < descriptorGroup(group) + 32; ++file) {
+				if (file->flags & 1)
+					continue;
+				if (!file->initialized) {
+					fn_0073b130(17);
+					if (!file->initialized) {
+						InitializeCriticalSection(&file->lock);
+						++file->initialized;
+					}
+					fn_0073b191(17);
+				}
+				EnterCriticalSection(&file->lock);
+				if (!(file->flags & 1)) {
+					file->handle = -1;
+					fd = group * 32 + (file - descriptorGroup(group));
+					break;
+				}
+				LeaveCriticalSection(&file->lock);
+			}
+			if (fd != -1)
+				break;
+		} else {
+			file = (fn_00746a62_file *)malloc(32 * sizeof(*file));
+			if (!file)
+				break;
+			g_00c81b20 += 32;
+			g_00c81a20[group] = reinterpret_cast<unsigned char *>(file);
+			for (; file < descriptorGroup(group) + 32; ++file) {
+				file->flags = 0;
+				file->handle = -1;
+				file->initialized = 0;
+				file->lookahead = '\n';
+			}
+			fd = group * 32;
+			fn_00746cc2(fd);
+			break;
+		}
+	}
+	fn_0073b191(18);
+	return fd;
+}
