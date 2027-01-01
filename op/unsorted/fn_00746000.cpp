@@ -725,3 +725,23 @@ __int64 fn_00746d43(int fd, __int64 distance, int origin)
 	*fn_00737762() = 0;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x00746db4
+__int64 fn_00746db4(int fd, __int64 distance, int origin)
+{
+	LARGE_INTEGER offset;
+	offset.QuadPart = distance;
+	HANDLE handle = (HANDLE)fn_00746c80(fd);
+	if (handle == INVALID_HANDLE_VALUE) {
+		errno = 9;
+		return -1;
+	}
+	offset.LowPart = SetFilePointer(handle, offset.LowPart, &offset.HighPart, origin);
+	DWORD error;
+	if (offset.LowPart == 0xffffffff && (error = GetLastError()) != 0) {
+		fn_007376e6(error);
+		return -1;
+	}
+	descriptorGroup(fd >> 5)[fd & 31].flags &= ~2;
+	return offset.QuadPart;
+}
