@@ -573,3 +573,45 @@ void fn_00745c1e(unsigned int *version)
 		((unsigned char *)version)[1] = nt->OptionalHeader.MinorLinkerVersion;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00745c4b
+int fn_00745c4b()
+{
+	unsigned int version;
+	OSVERSIONINFOA info;
+	char path[MAX_PATH];
+	char value[0x1090];
+	info.dwOSVersionInfoSize = sizeof(info);
+	if (GetVersionExA(&info) && info.dwPlatformId == VER_PLATFORM_WIN32_NT && info.dwMajorVersion >= 5)
+		return 1;
+	if (GetEnvironmentVariableA("__MSVCRT_HEAP_SELECT", value, sizeof(value))) {
+		char *p;
+		for (p = value; *p; ++p)
+			if (*p >= 'a' && *p <= 'z')
+				*p -= 'a' - 'A';
+		if (strncmp("__GLOBAL_HEAP_SELECTED", value, 22) == 0)
+			p = value;
+		else {
+			GetModuleFileNameA(0, path, sizeof(path));
+			for (p = path; *p; ++p)
+				if (*p >= 'a' && *p <= 'z')
+					*p -= 'a' - 'A';
+			p = strstr(value, path);
+		}
+		if (p && (p = strchr(p, ',')) != 0) {
+			++p;
+			char *q = p;
+			while (*q) {
+				if (*q == ';')
+					*q = 0;
+				else
+					++q;
+			}
+			int selected = strtol(p, 0, 10);
+			if (selected == 2 || selected == 3 || selected == 1)
+				return selected;
+		}
+	}
+	fn_00745c1e(&version);
+	return (unsigned char)version < 6 ? 2 : 3;
+}
