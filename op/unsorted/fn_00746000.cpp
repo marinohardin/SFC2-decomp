@@ -497,3 +497,40 @@ int *fn_007468ce(double value, int *parts, char *digits)
 	parts[3] = (int)digits;
 	return parts;
 }
+
+// FUNCTION: STARFLEETOP 0x0074692a
+void fn_0074692a(_FP80 *out, const double *number)
+{
+	unsigned int *mantissa = (unsigned int *)out->W;
+	unsigned int integer = 0x80000000U;
+	unsigned short upper = ((const unsigned short *)number)[3];
+	unsigned short exponent = (upper >> 4) & 0x7ff;
+	unsigned int sign = upper & 0x8000;
+	unsigned int high = ((const unsigned int *)number)[1] & 0xfffff;
+	unsigned int low = *(const unsigned int *)number;
+	unsigned short power;
+	switch (exponent) {
+	case 0x7ff:
+		power = 0x7fff;
+		break;
+	default:
+		power = exponent + 0x3c00;
+		break;
+	case 0:
+		if (!high && !low) {
+			mantissa[0] = mantissa[1] = 0;
+			out->W[4] = 0;
+			return;
+		}
+		power = exponent + 0x3c01;
+		integer = 0;
+	}
+	mantissa[1] = (low >> 21) | (high << 11) | integer;
+	mantissa[0] = low << 11;
+	while (!(mantissa[1] & 0x80000000U)) {
+		mantissa[1] = (mantissa[0] >> 31) | (mantissa[1] << 1);
+		mantissa[0] <<= 1;
+		--power;
+	}
+	out->W[4] = (unsigned short)(sign | power);
+}
