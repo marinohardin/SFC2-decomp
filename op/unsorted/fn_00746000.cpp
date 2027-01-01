@@ -549,3 +549,12 @@ int fn_007469e9(const void *p, unsigned int size)
 		valid = 0;
 	return valid;
 }
+
+// FUNCTION: STARFLEETOP 0x00746a05
+int fn_00746a05(void *p, unsigned int size)
+{
+	int valid = 1;
+	if (IsBadWritePtr(p, size))
+		valid = 0;
+	return valid;
+}
