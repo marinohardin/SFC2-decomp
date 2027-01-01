@@ -163,3 +163,9 @@ void DName::fn_00745266(const char *text, int length)
 	} else
 		status = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00745301
+Replicator::Replicator() : error(3), invalid(1)
+{
+	index = -1;
+}
