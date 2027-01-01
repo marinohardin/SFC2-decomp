@@ -360,3 +360,36 @@ int fn_00748c3b()
 	info.dwOSVersionInfoSize = sizeof(info);
 	return GetVersionExA(&info) && info.dwPlatformId == VER_PLATFORM_WIN32_NT;
 }
+
+// FUNCTION: STARFLEETOP 0x00748c71
+int WINAPI fn_00748c71(LCID locale, LCTYPE type, LPSTR buffer, int length)
+{
+    int low = 0, high = 26, mid;
+    while (low <= high) {
+        mid = (low + high) / 2;
+        LCID id = g_0088f850[mid].id;
+        if (locale == id) {
+			const char *text = 0;
+			switch (type) {
+			case 1: text = g_0088f850[mid].language; break;
+			case 3: text = g_0088f850[mid].abbreviated; break;
+			case 7: text = g_0088f850[mid].countryCode; break;
+			case 11: text = g_0088f850[mid].field11; break;
+			case 0x1001: text = g_0088f850[mid].languageName; break;
+			case 0x1002: text = g_0088f850[mid].countryName; break;
+			case 0x1004: text = g_0088f850[mid].field1004; break;
+			default: goto fallback;
+			}
+			if (text && length >= 1) {
+				strncpy(buffer, text, length - 1);
+				buffer[length - 1] = 0;
+				return 1;
+			}
+			break;
+		}
+		if (locale < id) high = mid - 1;
+		else low = mid + 1;
+	}
+fallback:
+	return GetLocaleInfoA(locale, type, buffer, length);
+}
