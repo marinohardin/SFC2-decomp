@@ -141,3 +141,14 @@ void fn_0073b21f(char *text)
 		saved = next;
 	} while (*text++);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b31d
+char *fn_0073b31d(const double *value, char *out, int precision, int upper)
+{
+	int parts[4];
+	char digits[24];
+	fn_007468ce(*value, parts, digits);
+	fn_00746857(out + (parts[0] == '-') + (precision > 0), precision + 1, parts);
+	fn_0073b37e(out, precision, upper, parts, 0);
+	return out;
+}
