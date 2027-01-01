@@ -249,3 +249,104 @@ int fn_0074a217(_FP80 value, int precision, int flags, char *out)
 done:
 	return status;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a4aa
+void fn_0074a4aa(unsigned short *value, const unsigned short *factor)
+{
+	int lost = 0;
+	unsigned int product[3];
+	product[2] = product[1] = product[0] = 0;
+	unsigned short *parts = (unsigned short *)product;
+	unsigned short sign = (value[5] ^ factor[5]) & 0x8000;
+	unsigned short left = value[5] & 0x7fff;
+	unsigned short right = factor[5] & 0x7fff;
+	unsigned short power = left + right;
+
+	int i;
+	// MATCH-ONLY: keep the row index distinct from the count and the element cursors.
+	const volatile int &rowIndex = i;
+	// HYPOTHESIS: the carry follows the two-word sum in a 12-byte accumulator.
+	size_t carryAddress;
+	if (left >= 0x7fff || right >= 0x7fff || power > 0xbffd)
+		goto overflow;
+	if (power <= 0x3fbf) {
+		((unsigned int *)value)[0] = ((unsigned int *)value)[1] = ((unsigned int *)value)[2] = 0;
+		return;
+	}
+	if (!left) {
+		++power;
+		if (!(((unsigned int *)value)[2] & 0x7fffffff) && !((unsigned int *)value)[1] && !((unsigned int *)value)[0]) {
+			value[5] = 0;
+			return;
+		}
+	}
+	if (!right) {
+		++power;
+		if (!(((const unsigned int *)factor)[2] & 0x7fffffff) && !((const unsigned int *)factor)[1] && !((const unsigned int *)factor)[0])
+			goto zero;
+	}
+
+	int count;
+	i = 0;
+	carryAddress = (size_t)(parts + 2);
+	count = 5;
+	do {
+		int pos = rowIndex;
+		pos += pos;
+		for (int j = 0, r = 0; j < count; ++j, --r) {
+			unsigned int term = (unsigned int)*(unsigned short *)((unsigned char *)value + pos + 2 * j)
+				* factor[4 + r];
+			unsigned int *sum = (unsigned int *)(carryAddress - 4);
+			if (fn_0074a076(*sum, term, sum))
+				++*(unsigned short *)carryAddress;
+		}
+		carryAddress += 2;
+		++i;
+	} while (--count > 0);
+	power -= 0x3ffe;
+	while ((short)power > 0 && !(((unsigned char *)product)[11] & 0x80)) {
+		fn_0074a0f5(product);
+		--power;
+	}
+	if ((short)power <= 0) {
+		--power;
+		while ((short)power < 0) {
+			if (*(unsigned char *)product & 1)
+				++lost;
+			fn_0074a123(product);
+			++power;
+		}
+		if (lost)
+			*(unsigned char *)product |= 1;
+	}
+	if (parts[0] > 0x8000 || (product[0] & 0x1ffff) == 0x18000) {
+		unsigned int *lo = (unsigned int *)(parts + 1);
+		unsigned int *hi = (unsigned int *)(parts + 3);
+		if (*lo == 0xffffffff) {
+			*lo = 0;
+			if (*hi == 0xffffffff) {
+				*hi = 0;
+				if (parts[5] == 0xffff) {
+					++power;
+					parts[5] = 0x8000;
+				} else
+					++parts[5];
+			} else
+				++*hi;
+		} else
+			++*lo;
+	}
+	if (power >= 0x7fff)
+		goto overflow;
+	value[0] = parts[1];
+	*(unsigned int *)(value + 1) = product[1];
+	*(unsigned int *)(value + 3) = product[2];
+	value[5] = sign | power;
+	return;
+zero:
+	((unsigned int *)value)[0] = ((unsigned int *)value)[1] = ((unsigned int *)value)[2] = 0;
+	return;
+overflow:
+	((unsigned int *)value)[2] = sign ? 0xffff8000 : 0x7fff8000;
+	((unsigned int *)value)[0] = ((unsigned int *)value)[1] = 0;
+}
