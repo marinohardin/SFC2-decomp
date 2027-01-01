@@ -312,3 +312,58 @@ __int64 fn_0073c609(FILE *stream)
 	fn_0073aa41(stream);
 	return pos;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c631
+__int64 fn_0073c631(FILE *stream)
+{
+	int fd = stream->_file;
+	if (stream->_cnt < 0)
+		stream->_cnt = 0;
+	__int64 position = fn_00746d43(fd, 0, SEEK_CUR);
+	if (position < 0)
+		return -1;
+	if (!(stream->_flag & 0x108))
+		return position - stream->_cnt;
+	unsigned int offset = stream->_ptr - stream->_base;
+	if (stream->_flag & (_IOREAD | _IOWRT)) {
+		if (g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 0x80) {
+			for (char *p = stream->_base; p < stream->_ptr; p++) {
+				if (*p == '\n')
+					++offset;
+			}
+		}
+	} else if (!(stream->_flag & _IORW)) {
+		errno = EINVAL;
+		return -1;
+	}
+	if (!position)
+		return offset;
+	if (stream->_flag & _IOREAD) {
+		if (stream->_cnt == 0) {
+			offset = 0;
+		} else {
+			unsigned int count = stream->_ptr - stream->_base + stream->_cnt;
+			if (g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 0x80) {
+				if (fn_00746d43(fd, 0, SEEK_END) == position) {
+					char *end = stream->_base + count;
+					for (char *p = stream->_base; p < end; p++) {
+						if (*p == '\n')
+							++count;
+					}
+					if (stream->_flag & 0x2000)
+						++count;
+				} else {
+					fn_00746d43(fd, position, SEEK_SET);
+					if (count <= 512 && (stream->_flag & _IOMYBUF) && !(stream->_flag & 0x400))
+						count = 512;
+					else
+						count = stream->_bufsiz;
+					if (g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 4)
+						++count;
+				}
+			}
+			position -= count;
+		}
+	}
+	return position + offset;
+}
