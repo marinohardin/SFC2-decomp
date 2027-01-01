@@ -105,3 +105,16 @@ DName &DName::fn_00745172(const char *text)
 	fn_00745266(text, fn_007455e3(text));
 	return *this;
 }
+
+// FUNCTION: STARFLEETOP 0x00745195
+DName &DName::operator=(const DName &other)
+{
+	if (!status || status == 2) {
+		status = other.status;
+		flag4 = other.flag4;
+		flag5 = other.flag5;
+		flag6 = other.flag6;
+		node = other.node;
+	}
+	return *this;
+}
