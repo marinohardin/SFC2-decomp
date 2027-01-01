@@ -119,3 +119,15 @@ __int64 fn_0073ddf8(va_list *args)
 {
 	return va_arg(*args, __int64);
 }
+
+// FUNCTION: STARFLEETOP 0x0073de08
+short fn_0073de08(va_list *args)
+{
+	return va_arg(*args, short);
+}
+
+int fn_00747041(unsigned short *value, const char **end, const char *text,
+	int scale, int decimals, int mode, int flags);
+int fn_007467d1(unsigned short *value, double *result);
+
+int *fn_0073de16(int *out, const char *text);
