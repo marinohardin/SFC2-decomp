@@ -13,6 +13,7 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/c_00546027.h"
+#include "unsorted/c_00546337.h"
 #include "unsorted/c_005cf073_Object.h"
 #include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.h"
@@ -32,7 +33,6 @@ tSettings* fn_005d481f();
 
 c_005cf073_Object* fn_005b6e73();
 long __stdcall fn_005b6edd( long classType );
-
 
 
 
@@ -126,5 +126,77 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a05e4( std::vector<tSh
 			nStoredProcedureArguments::tRequestPlaceBase request( field_44, it->GetID(), ( fn_005b6e73()->*classFlag.member )( it->fn_00546292() ) );
 			field_1c->fn_00714020( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d30c2().Get(), 4, &request );
 		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Repairs each of the ships that is a base, by the ratio and the minimum in the settings.
+// MATCH-ONLY: the check is validate() written out: its text shows that the original's parameter was
+// a pointer, and the callers here pass a reference.
+// FUNCTION: STARFLEETOP 0x005a069d
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a069d( std::vector<tShip>& damagedShips )
+{
+	if( !&damagedShips )
+	{
+		nException::tValidationFailed failed( "damagedShips", __FILE__, __LINE__ );
+		failed.ReportException();
+	}
+
+	float ratio;
+	fn_005d481f()->GetValue( "Score/Base/PostBattleRepairRatio", &ratio );
+	long minimum;
+	fn_005d481f()->GetValue( "Score/Base/PostBattleMinimumRepair", &minimum );
+	char minimumRepair = minimum;
+
+	for( std::vector< tShip >::iterator it = damagedShips.begin(); it != damagedShips.end(); ++it )
+	{
+		if( (int8u)( (c_00546027*)it )->fn_00546264() )
+			( (c_00546337*)it )->fn_005463cb( ratio, minimumRepair );
+	}
+}
+
+
+
+
+// Resupplies each of the ships that is a base, by the ratio and the minimum in the settings.
+// MATCH-ONLY: the check is written out as in 0x005a069d.
+// FUNCTION: STARFLEETOP 0x005a07b7
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a07b7( std::vector<tShip>& damagedShips )
+{
+	if( !&damagedShips )
+	{
+		nException::tValidationFailed failed( "damagedShips", __FILE__, __LINE__ );
+		failed.ReportException();
+	}
+
+	float ratio;
+	fn_005d481f()->GetValue( "Score/Base/PostBattleResupplyRatio", &ratio );
+	long minimum;
+	fn_005d481f()->GetValue( "Score/Base/PostBattleMinimumResupply", &minimum );
+
+	for( std::vector< tShip >::iterator it = damagedShips.begin(); it != damagedShips.end(); ++it )
+	{
+		if( (int8u)( (c_00546027*)it )->fn_00546264() )
+			( (c_00546027*)it )->fn_005465d5( ratio, minimum );
 	}
 }
