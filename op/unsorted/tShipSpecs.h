@@ -25,6 +25,7 @@ class tShipSpecs : public tListMember
 		// The setters of single fields that the ship list columns at 0x00406c9b are given.
 		// MATCH-ONLY: only their unit sees them; more declarations change the code of other units.
 #ifdef TSHIPSPECS_COLUMN_SETTERS
+		void fn_0040755c( const char *value );
 		void fn_004075bf( long value );
 		void fn_004075cc( float value );
 		void fn_004075d9( long value );

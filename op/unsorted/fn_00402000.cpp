@@ -4,6 +4,14 @@
 #include <streambuf>
 // Declared ahead of the first use of streambuf's vtable; defined below in address order.
 template<> inline std::basic_streambuf<char, std::char_traits<char> >::~basic_streambuf();
+template<> inline std::basic_ios<char, std::char_traits<char> >::~basic_ios();
+template<> inline int std::basic_streambuf<char, std::char_traits<char> >::underflow();
+template<> inline std::basic_streambuf<char, std::char_traits<char> >::pos_type std::basic_streambuf<char, std::char_traits<char> >::seekoff(std::basic_streambuf<char, std::char_traits<char> >::off_type,
+    std::ios_base::seekdir, std::ios_base::openmode);
+template<> inline std::basic_streambuf<char, std::char_traits<char> >::pos_type std::basic_streambuf<char, std::char_traits<char> >::seekpos(std::basic_streambuf<char, std::char_traits<char> >::pos_type,
+    std::ios_base::openmode);
+template<> inline std::streambuf* std::basic_streambuf<char, std::char_traits<char> >::setbuf(char*, std::streamsize);
+template<> inline int std::basic_streambuf<char, std::char_traits<char> >::sync();
 #include "unsorted/fn_00404230_open.h"
 
 // The library's `vbase destructor' of std::ifstream (it matches the SDK libraries' copy).
@@ -517,6 +525,13 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basi
 
 #include "unsorted/fn_00402b73_Src.h"
 
+// The library's stream base destructor, written as the header writes it.
+// FUNCTION: STARFLEETOP 0x00402a1b
+template<>
+inline std::basic_ios<char, std::char_traits<char> >::~basic_ios()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00402a26
 fn_00402a26_Istream& fn_00402a26_Istream::fn_00402a26(long& x)
 {
@@ -783,6 +798,13 @@ inline std::basic_streambuf<char, std::char_traits<char> >::~basic_streambuf()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00402e71
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::underflow()
+{
+    return (std::char_traits<char>::eof());
+}
+
 // FUNCTION: STARFLEETOP 0x00402e75
 template<>
 inline int std::basic_streambuf<char, std::char_traits<char> >::uflow()
@@ -830,6 +852,36 @@ inline int std::basic_streambuf<char, std::char_traits<char> >::xsputn(const cha
         else
             ++_S, ++_Size, --_N;
     return (_Size);
+}
+
+// FUNCTION: STARFLEETOP 0x00402f7c
+template<>
+inline std::basic_streambuf<char, std::char_traits<char> >::pos_type std::basic_streambuf<char, std::char_traits<char> >::seekoff(std::basic_streambuf<char, std::char_traits<char> >::off_type,
+    std::ios_base::seekdir, std::ios_base::openmode)
+{
+    return (std::streampos(_BADOFF));
+}
+
+// FUNCTION: STARFLEETOP 0x00402f8e
+template<>
+inline std::basic_streambuf<char, std::char_traits<char> >::pos_type std::basic_streambuf<char, std::char_traits<char> >::seekpos(std::basic_streambuf<char, std::char_traits<char> >::pos_type,
+    std::ios_base::openmode)
+{
+    return (std::streampos(_BADOFF));
+}
+
+// FUNCTION: STARFLEETOP 0x00402fa0
+template<>
+inline std::streambuf* std::basic_streambuf<char, std::char_traits<char> >::setbuf(char*, std::streamsize)
+{
+    return (this);
+}
+
+// FUNCTION: STARFLEETOP 0x00402fa5
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::sync()
+{
+    return (0);
 }
 
 // FUNCTION: STARFLEETOP 0x004039fd

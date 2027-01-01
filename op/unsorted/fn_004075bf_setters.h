@@ -8,6 +8,33 @@
 
 #define TSHIPSPECS_COLUMN_SETTERS
 #include "unsorted/tShipSpecs.h"
+#include <string.h>
+#include "Tiger/tvectormath.h"
+#include "unsorted/tShipSpecManager.h"
+
+extern tMatrix g_008949d0;
+extern char g_00894a11;
+
+// HYPOTHESIS: the initializer of the matrix at 0x008949d0 and of the flag that follows it.
+// FUNCTION: STARFLEETOP 0x00406a6a
+void fn_00406a6a()
+{
+    g_008949d0.mIdentity();
+    g_00894a11 = 1;
+}
+
+// HYPOTHESIS: destroys the global at 0x008949a0, the one tShipSpecManager.
+// FUNCTION: STARFLEETOP 0x00406a9c
+void fn_00406a9c()
+{
+    ((tShipSpecManager*)&g_008949a0)->tShipSpecManager::~tShipSpecManager();
+}
+
+// FUNCTION: STARFLEETOP 0x0040755c
+void tShipSpecs::fn_0040755c( const char *value )
+{
+    strcpy( m_14, value );
+}
 
 // FUNCTION: STARFLEETOP 0x004075bf
 void tShipSpecs::fn_004075bf( long value )

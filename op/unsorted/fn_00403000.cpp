@@ -10,6 +10,7 @@ template<> char* std::streambuf::_Pninc();	// MATCH-ONLY: defined in unsorted/fn
 
 // Declared ahead of the first use of stringbuf's vtable; defined below in address order.
 template<> inline std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::~basic_stringbuf();
+template<> inline std::basic_istream<char, std::char_traits<char> >::~basic_istream();
 
 // MATCH-ONLY: the library's stream buffer members that this unit holds, each written out as the
 // library header writes it, so that its claim has a line of its own.
@@ -161,6 +162,13 @@ std::ifstream::ifstream(const char* _S, std::ios_base::openmode _M)
 {
     if (_Fb.open(_S, _M | in) == 0)
         setstate(failbit);
+}
+
+// The library's input stream destructor, written as the header writes it.
+// FUNCTION: STARFLEETOP 0x00403450
+template<>
+inline std::basic_istream<char, std::char_traits<char> >::~basic_istream()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0040345f
