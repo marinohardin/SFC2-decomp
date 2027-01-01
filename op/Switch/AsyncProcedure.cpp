@@ -72,3 +72,16 @@ void tAsyncProcedure::fn_00719200( int32 param_1 )
 	}
 	field_20 = (int32)field_24[stateID];
 }
+
+// FUNCTION: STARFLEETOP 0x00719580
+int32 tAsyncProcedure::fn_00719580( int32 param_1 )
+{
+	fn_00429a18_guard guard( &field_08 );
+	if ( field_40 == 0 )
+	{
+		nException::tValidationFailed failed( "fProcedureID != tAsyncDataHandler::kInvalidProcedureID",
+			"F:\\Projects\\Taldren\\Projects\\Switch\\AsyncProcedure.cpp", 233 );
+		failed.ReportException();
+	}
+	return ( (int32u)field_40 << 16 ) | (int16)param_1;
+}
