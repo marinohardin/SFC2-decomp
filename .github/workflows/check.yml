@@ -50,7 +50,9 @@ jobs:
       ${{ inputs.runner == 'mac' && fromJSON('["self-hosted", "sfcop-mac"]')
       || inputs.runner == 'linux' && fromJSON('["self-hosted", "sfcop-linux"]')
       || 'self-hosted' }}
-    timeout-minutes: 60
+    # A whole-tree rebuild took 56 minutes on the Mac runner (2027-01-01), and a grind batch adds
+    # units; 120 keeps a good run from being cancelled.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
