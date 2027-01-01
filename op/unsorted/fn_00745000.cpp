@@ -253,3 +253,15 @@ int fn_007455e3(const char *text)
 	}
 	return length;
 }
+
+// FUNCTION: STARFLEETOP 0x007455f3
+char *fn_007455f3(char *dest, const char *src, unsigned int count)
+{
+	char *out = dest;
+	while (count && (*out = *src)) {
+		++out;
+		++src;
+		--count;
+	}
+	return dest;
+}
