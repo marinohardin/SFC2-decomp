@@ -10,6 +10,29 @@
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
 
+#include "unsorted/tRealitiveFlightPath.h"
+
+void __fastcall fn_00526ac3(void* p);
+
+// FUNCTION: STARFLEETOP 0x00526a77
+void tRealitiveFlightPath::vfunction2()
+{
+	fn_00526ac3(this);
+	if (m878)
+	{
+		m878 = false;
+		fn_00526b55();
+		if (field_34 >= 1)
+		{
+			ma1c = m898[0].m0 - ma18;
+			if (ma1c < 0.0f)
+			{
+				ma1c = 0.0f;
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: a method of an unnamed class (a double time at +0x20 and a byte flag at +0x878, set
 // when the time changes); with no class to name it is written as a __fastcall function.
 // FUNCTION: STARFLEETOP 0x00526ac3

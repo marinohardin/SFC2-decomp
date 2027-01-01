@@ -65,11 +65,14 @@ public:
 	// HYPOTHESIS: 0x00527ba5; the element is found by index, and both results are optional.
 	void fn_00527ba5(char index, float* start, float* end);
 	tShipFlightPath(const tShipFlightPath& other);
-	virtual void vfunction1();
+	virtual bool vfunction1(class tView3D* view);
 	// HYPOTHESIS: slot 1; 0x00528b17 and 0x00528ddb call it on each path they return.
 	virtual void vfunction2();
 	// HYPOTHESIS: 0x00528698 is a member because it draws the elements of the path in ecx.
 	void fn_00528698(class tView3D* view);
+	// HYPOTHESIS: members because 0x00527c91 calls both with its this; the signatures follow that.
+	void fn_00527ccd(class tObject_00423a6a_entity* entity);
+	void fn_00528032();
 	float field_8;
 	float field_c;
 	long field_10;

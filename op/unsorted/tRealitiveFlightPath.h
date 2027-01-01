@@ -31,7 +31,10 @@ public:
     // HYPOTHESIS: 0x00526214; the point is passed by value.
     tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, float c);
     ~tRealitiveFlightPath() {}
-    virtual void vfunction1();
+    virtual bool vfunction1(class tView3D* view);
+    virtual void vfunction2();
+    // HYPOTHESIS: a member because 0x00526a77 calls it with its this.
+    void fn_00526b55();
     short fn_0052628e(float a);
     // HYPOTHESIS: 0x00529485 passes its first argument through; not yet matched.
     float fn_00527570(float &a);
