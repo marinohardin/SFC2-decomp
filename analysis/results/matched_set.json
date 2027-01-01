@@ -23231,7 +23231,7 @@
    "recorded": "2026-12-24"
   },
   "0x00443409": {
-   "name": "_AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE",
+   "name": "FUN_00443409",
    "symbol": "??1fn_004433a9_Object@@QAE@XZ",
    "unit": "unsorted/fn_00443000.cpp",
    "size": 39,
@@ -23262,9 +23262,9 @@
    "symbol": "?fn_004434c3@tShipSystemManager@@QAEXHH@Z",
    "unit": "unsorted/fn_00443000.cpp",
    "size": 821,
-   "score": 99.929,
+   "score": 99.946,
    "exact": false,
-   "recorded": "2026-12-25"
+   "recorded": "2026-12-31"
   },
   "0x004437f8": {
    "name": "FUN_004437f8",
@@ -141672,7 +141672,7 @@
   },
   "0x005f3c4f": {
    "name": "FUN_005f3c4f",
-   "symbol": "?fn_005f3c4f@fn_005f3c4f_tree@@QAEXXZ",
+   "symbol": "?fn_005f3c4f@fn_005f3dfb_tree@@QAEXXZ",
    "unit": "unsorted/fn_005F3000.cpp",
    "size": 56,
    "score": 100.0,
@@ -141699,7 +141699,7 @@
   },
   "0x005f3d32": {
    "name": "FUN_005f3d32",
-   "symbol": "?fn_005f3d32@fn_005f3c4f_tree@@QAE?AViterator@1@V21@0@Z",
+   "symbol": "?fn_005f3d32@fn_005f3dfb_tree@@QAE?AUfn_005f3dfb_iterator@@U2@0@Z",
    "unit": "unsorted/fn_005F3000.cpp",
    "size": 116,
    "score": 100.0,
@@ -141708,7 +141708,7 @@
   },
   "0x005f3da6": {
    "name": "FUN_005f3da6",
-   "symbol": "?fn_005f3da6@fn_005f3c4f_tree@@QAEXXZ",
+   "symbol": "?fn_005f3da6@fn_005f3dfb_tree@@QAEXXZ",
    "unit": "unsorted/fn_005F3000.cpp",
    "size": 20,
    "score": 100.0,
@@ -141744,7 +141744,7 @@
   },
   "0x005f410b": {
    "name": "FUN_005f410b",
-   "symbol": "?fn_005f410b@fn_005f3c4f_tree@@QAEXPAUfn_005f3c4f_node@@@Z",
+   "symbol": "?fn_005f410b@fn_005f3dfb_tree@@QAEXPAUfn_005f3dfb_node@@@Z",
    "unit": "unsorted/fn_005F4000.cpp",
    "size": 56,
    "score": 100.0,
@@ -153131,9 +153131,9 @@
    "name": "std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>::insert",
    "symbol": "?insert@?$vector@VInteger@CryptoPP@@V?$allocator@VInteger@CryptoPP@@@std@@@std@@QAEXPAVInteger@CryptoPP@@IABV34@@Z",
    "unit": "unsorted/fn_00619000.cpp",
-   "size": 723,
-   "score": 22.016,
-   "exact": false,
+   "size": 736,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-31"
   },
   "0x00619750": {
@@ -166965,8 +166965,8 @@
    "symbol": "_$E37",
    "unit": "unsorted/fn_00672000.cpp",
    "size": 16,
-   "score": 97.5,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-31"
   },
   "0x006729b0": {
@@ -167014,8 +167014,17 @@
    "exact": true,
    "recorded": "2026-12-28"
   },
+  "0x00672a10": {
+   "name": "tQBoxRectListEx::`scalar_deleting_destructor'",
+   "symbol": "??_GtQBoxRectListEx@@UAEPAXI@Z",
+   "unit": "unsorted/tQBoxRectListEx.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-31"
+  },
   "0x00672a30": {
-   "name": "tBasicFileCRTNamespace::tBasicFileCRT::~tBasicFileCRT",
+   "name": "tQBoxRectListEx::~tQBoxRectListEx",
    "symbol": "??1tQBoxRectListEx@@UAE@XZ",
    "unit": "unsorted/tQBoxRectListEx.cpp",
    "size": 48,
@@ -170085,7 +170094,7 @@
   },
   "0x00683590": {
    "name": "FUN_00683590",
-   "symbol": "?insert@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@QAE?AViterator@12@V312@ABU?$pair@$$CBVtString@@H@2@@Z",
+   "symbol": "?fn_00683590@fn_00683590_insert@@QAE?AViterator@?$_Tree@VtString@@U?$pair@$$CBVtString@@H@std@@U_Kfn@?$map@VtString@@HVless_ss@@V?$allocator@H@std@@@3@Vless_ss@@V?$allocator@H@3@@std@@V234@ABU?$pair@$$CBVtString@@H@4@@Z",
    "unit": "unsorted/fn_00683000.cpp",
    "size": 624,
    "score": 100.0,
@@ -196185,7 +196194,7 @@
   },
   "0x0070ee10": {
    "name": "FUN_0070ee10",
-   "symbol": "_$E6",
+   "symbol": "_$E1",
    "unit": "unsorted/fn_0070EE10.cpp",
    "size": 16,
    "score": 100.0,
@@ -196194,7 +196203,7 @@
   },
   "0x0070ee20": {
    "name": "FUN_0070ee20",
-   "symbol": "_$E8",
+   "symbol": "_$E3",
    "unit": "unsorted/fn_0070EE10.cpp",
    "size": 16,
    "score": 100.0,
@@ -196203,7 +196212,7 @@
   },
   "0x0070ee30": {
    "name": "FUN_0070ee30",
-   "symbol": "_$E7",
+   "symbol": "_$E2",
    "unit": "unsorted/fn_0070EE10.cpp",
    "size": 16,
    "score": 100.0,
@@ -196212,7 +196221,7 @@
   },
   "0x0070ee50": {
    "name": "FUN_0070ee50",
-   "symbol": "_$E11",
+   "symbol": "_$E6",
    "unit": "unsorted/fn_0070EE10.cpp",
    "size": 16,
    "score": 100.0,
@@ -196221,7 +196230,7 @@
   },
   "0x0070ee60": {
    "name": "FUN_0070ee60",
-   "symbol": "_$E13",
+   "symbol": "_$E8",
    "unit": "unsorted/fn_0070EE10.cpp",
    "size": 16,
    "score": 100.0,
@@ -196230,7 +196239,7 @@
   },
   "0x0070ee70": {
    "name": "FUN_0070ee70",
-   "symbol": "_$E12",
+   "symbol": "_$E7",
    "unit": "unsorted/fn_0070EE10.cpp",
    "size": 16,
    "score": 100.0,
@@ -196240,7 +196249,7 @@
   "0x0070ee80": {
    "name": "tOptex::SetSpinCount",
    "symbol": "?SetSpinCount@tOptex@@QAEXK@Z",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "unit": "unsorted/tOptex.cpp",
    "size": 32,
    "score": 100.0,
    "exact": true,
@@ -196249,7 +196258,7 @@
   "0x0070eef0": {
    "name": "FUN_0070eef0",
    "symbol": "?fn_0070eef0@@YAXXZ",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196258,7 +196267,7 @@
   "0x0070ef00": {
    "name": "FUN_0070ef00",
    "symbol": "?fn_0070ef00@@YAXXZ",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196267,7 +196276,7 @@
   "0x0070ef10": {
    "name": "FUN_0070ef10",
    "symbol": "?fn_0070ef10@@YAXXZ",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196275,8 +196284,8 @@
   },
   "0x0070ef30": {
    "name": "FUN_0070ef30",
-   "symbol": "_$E16",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "symbol": "_$E1",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196284,8 +196293,8 @@
   },
   "0x0070ef40": {
    "name": "FUN_0070ef40",
-   "symbol": "_$E18",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "symbol": "_$E3",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196293,8 +196302,8 @@
   },
   "0x0070ef50": {
    "name": "FUN_0070ef50",
-   "symbol": "_$E17",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "symbol": "_$E2",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196302,8 +196311,8 @@
   },
   "0x0070ef70": {
    "name": "FUN_0070ef70",
-   "symbol": "_$E21",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "symbol": "_$E6",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196311,8 +196320,8 @@
   },
   "0x0070ef80": {
    "name": "FUN_0070ef80",
-   "symbol": "_$E23",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "symbol": "_$E8",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -196320,8 +196329,8 @@
   },
   "0x0070ef90": {
    "name": "FUN_0070ef90",
-   "symbol": "_$E22",
-   "unit": "unsorted/fn_0070EE10.cpp",
+   "symbol": "_$E7",
+   "unit": "unsorted/fn_0070EEF0.cpp",
    "size": 16,
    "score": 100.0,
    "exact": true,
@@ -197466,8 +197475,8 @@
    "symbol": "?GetCounter32@tStats@@QAE?AV?$tStatCounter@J@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
    "unit": "Common/Stats/Stats.cpp",
    "size": 176,
-   "score": 99.934,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-31"
   },
   "0x00712f20": {
@@ -198852,23 +198861,23 @@
    "symbol": "??1tObject_007197c0@nSwitch@@QAE@XZ",
    "unit": "unsorted/fn_007197C0.cpp",
    "size": 240,
-   "score": 99.932,
-   "exact": false,
-   "recorded": "2026-12-28"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-31"
   },
   "0x00719990": {
-   "name": "tOptex::Enter",
-   "symbol": "?Enter@tOptex@@QAEXXZ",
-   "unit": "unsorted/tOptex.cpp",
+   "name": "FUN_00719990",
+   "symbol": "?fn_00719990@tObject_007197c0@nSwitch@@QAEXXZ",
+   "unit": "unsorted/fn_007197C0.cpp",
    "size": 224,
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-25"
   },
   "0x00719a70": {
-   "name": "tOptex::Leave",
-   "symbol": "?fn_00719a70@fn_00719a70_optex@@QAEXXZ",
-   "unit": "unsorted/tOptex.cpp",
+   "name": "FUN_00719a70",
+   "symbol": "?fn_00719a70@tObject_007197c0@nSwitch@@QAEXXZ",
+   "unit": "unsorted/fn_007197C0.cpp",
    "size": 96,
    "score": 100.0,
    "exact": true,
@@ -198877,7 +198886,7 @@
   "0x00719ad0": {
    "name": "FUN_00719ad0",
    "symbol": "?fn_00719ad0@tObject_007197c0@nSwitch@@QAEXKFV?$tConstSmartPtr@VtRefCount@@@@@Z",
-   "unit": "unsorted/fn_00719AD0.cpp",
+   "unit": "unsorted/fn_007197C0.cpp",
    "size": 464,
    "score": 100.0,
    "exact": true,
@@ -198886,7 +198895,7 @@
   "0x00719ca0": {
    "name": "FUN_00719ca0",
    "symbol": "?fn_00719ca0@tObject_007197c0@nSwitch@@QAEXXZ",
-   "unit": "unsorted/fn_00719AD0.cpp",
+   "unit": "unsorted/fn_007197C0.cpp",
    "size": 352,
    "score": 100.0,
    "exact": true,
@@ -198895,7 +198904,7 @@
   "0x00719e00": {
    "name": "FUN_00719e00",
    "symbol": "?fn_00719e00@tObject_007197c0@nSwitch@@QAEXXZ",
-   "unit": "unsorted/fn_00719AD0.cpp",
+   "unit": "unsorted/fn_007197C0.cpp",
    "size": 304,
    "score": 100.0,
    "exact": true,
@@ -198904,7 +198913,7 @@
   "0x00719f30": {
    "name": "FUN_00719f30",
    "symbol": "?fn_00719f30@tObject_007197c0@nSwitch@@QAEXXZ",
-   "unit": "unsorted/fn_00719AD0.cpp",
+   "unit": "unsorted/fn_007197C0.cpp",
    "size": 304,
    "score": 100.0,
    "exact": true,
@@ -198978,9 +198987,9 @@
    "symbol": "??1tImpl@tAsyncDataHandler@nSwitch@@UAE@XZ",
    "unit": "unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp",
    "size": 720,
-   "score": 99.975,
-   "exact": false,
-   "recorded": "2026-12-25"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-31"
   },
   "0x0071a8c0": {
    "name": "nSwitch::tAsyncDataHandler::tImpl::vfunction2",
@@ -199014,9 +199023,9 @@
    "symbol": "?fn_0071afa0@tImpl@tAsyncDataHandler@nSwitch@@QAEXPAVtObject_007197c0@3@@Z",
    "unit": "Switch/AsyncDataHandler.cpp",
    "size": 432,
-   "score": 99.962,
-   "exact": false,
-   "recorded": "2026-12-28"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-31"
   },
   "0x0071b150": {
    "name": "FUN_0071b150",
@@ -199032,9 +199041,9 @@
    "symbol": "?fn_0071b2e0@tImpl@tAsyncDataHandler@nSwitch@@QAEPAVtObject_007197c0@3@F@Z",
    "unit": "Switch/AsyncDataHandler.cpp",
    "size": 464,
-   "score": 99.962,
-   "exact": false,
-   "recorded": "2026-12-28"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-31"
   },
   "0x0071b4b0": {
    "name": "nSwitch::tAsyncDataHandler::tImpl::vfunction4",
@@ -200154,7 +200163,7 @@
   },
   "0x00720ee0": {
    "name": "FUN_00720ee0",
-   "symbol": "?insert@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@JU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJV?$vector@PAVfn_00720ee0_object@@V?$allocator@PAVfn_00720ee0_object@@@std@@@std@@@2@@Z",
+   "symbol": "?fn_00720ee0@fn_00720ee0_index@@QAE?AU?$pair@PAUfn_00720ee0_node@@_N@std@@ABVfn_00721100_pair@@@Z",
    "unit": "unsorted/fn_00720000.cpp",
    "size": 240,
    "score": 100.0,

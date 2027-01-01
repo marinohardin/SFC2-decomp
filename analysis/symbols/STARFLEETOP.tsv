@@ -1571,7 +1571,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004295cb	thunk	fn_004295cb					none
 0x004295d0	function	tClientCharacter::~tClientCharacter	tClientCharacter	??1tClientCharacter@@UAE@XZ	claim		claim
 0x004296c8	function	tOptex::~tOptex	tOptex	??1tOptex@@QAE@XZ	claim		claim
-0x00429717	function	tOptex::Enter	tOptex				mangled
+0x00429717	function	tOptex::Enter	tOptex	?Enter@tOptex@@QAEXXZ	claim		claim
 0x00429785	function	tOptex::TryEnter	tOptex	?TryEnter@tOptex@@QAE_NXZ	claim		claim
 0x004297fa	function	tOptex::Leave	tOptex	?Leave@tOptex@@QAEXXZ	claim		claim
 0x0042984d	function	fn_0042984d	tClientCharacter	?fn_0042984d@tClientCharacter@@QAEAAV1@ABV1@@Z	claim		none
@@ -2715,7 +2715,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00443333	function	fn_00443333		?fn_00443333@fn_004432c7_Object@@QAEHH_N@Z	claim		none
 0x0044337b	function	fn_0044337b	tNetMsg_kGetPercentAtMark_Trigger	?fn_0044337b@tNetMsg_kGetPercentAtMark_Trigger@@QAEHH@Z	claim		none
 0x004433a9	function	fn_004433a9		??0fn_004433a9_Object@@QAE@HPAH@Z	claim		none
-0x00443409	function	_AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE	_AFX_OLESYMBOLTABLE	??1fn_004433a9_Object@@QAE@XZ	claim		mangled
+0x00443409	function	fn_00443409		??1fn_004433a9_Object@@QAE@XZ	claim		none
 0x00443430	function	fn_00443430		?fn_00443430@fn_004433a9_Object@@QAEHXZ	claim		none
 0x0044347d	function	fn_0044347d		?fn_0044347d@fn_004433a9_Object@@QAEHXZ	claim		none
 0x004434c3	function	fn_004434c3	tShipSystemManager	?fn_004434c3@tShipSystemManager@@QAEXHH@Z	claim		none
@@ -19524,7 +19524,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006729d0	function	fn_006729d0		?fn_006729d0@@YAXXZ	callers		none
 0x006729e0	function	TextStreamCompress		?TextStreamCompress@@YAXPADAAVtSFCStream@@@Z	claim		claim
 0x006729f0	function	tQBoxRectListEx::tQBoxRectListEx	tQBoxRectListEx	??0tQBoxRectListEx@@QAE@XZ	claim		claim
-0x00672a10	function	tBasicFileCRTNamespace::tBasicFileCRT::`scalar_deleting_destructor'	tBasicFileCRTNamespace::tBasicFileCRT	??_GtQBoxRectListEx@@UAEPAXI@Z	claim		mangled
+0x00672a10	function	tQBoxRectListEx::`scalar_deleting_destructor'	tQBoxRectListEx	??_GtQBoxRectListEx@@UAEPAXI@Z	claim		rtti
 0x00672a30	function	tQBoxRectListEx::~tQBoxRectListEx	tQBoxRectListEx	??1tQBoxRectListEx@@UAE@XZ	claim		claim
 0x00672a60	function	fn_00672a60	tQBoxRectListEx	?fn_00672a60@tQBoxRectListEx@@UAEPADXZ	claim		none
 0x00672a80	function	fn_00672a80	tQBoxRectListEx	?fn_00672a80@tQBoxRectListEx@@UAEPADXZ	claim		none
@@ -23196,8 +23196,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00719790	function	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion::tAsyncDataHandlerExcpetion	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion	??0tAsyncDataHandlerExcpetion@tImpl@tAsyncDataHandler@nSwitch@@QAE@PBDJ@Z	claim		claim
 0x007197c0	function	tInterlockedScalar<short>::tInterlockedScalar<short>	tInterlockedScalar<short>	??0tObject_007197c0@nSwitch@@QAE@KFV?$tConstSmartPtr@VtRefCount@@@@@Z	claim		rtti
 0x007198a0	function	fn_007198a0		??1tObject_007197c0@nSwitch@@QAE@XZ	claim		none
-0x00719990	function	tOptex::Enter	tOptex	?fn_00719990@tObject_007197c0@nSwitch@@QAEXXZ	claim		mangled
-0x00719a70	function	tOptex::Leave	tOptex	?fn_00719a70@tObject_007197c0@nSwitch@@QAEXXZ	claim		mangled
+0x00719990	function	fn_00719990		?fn_00719990@tObject_007197c0@nSwitch@@QAEXXZ	claim		none
+0x00719a70	function	fn_00719a70		?fn_00719a70@tObject_007197c0@nSwitch@@QAEXXZ	claim		none
 0x00719ad0	function	fn_00719ad0		?fn_00719ad0@tObject_007197c0@nSwitch@@QAEXKFV?$tConstSmartPtr@VtRefCount@@@@@Z	claim		none
 0x00719ca0	function	fn_00719ca0		?fn_00719ca0@tObject_007197c0@nSwitch@@QAEXXZ	claim		none
 0x00719e00	function	fn_00719e00		?fn_00719e00@tObject_007197c0@nSwitch@@QAEXXZ	claim		none

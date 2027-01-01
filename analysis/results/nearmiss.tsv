@@ -17,7 +17,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0043e201	FUN_0043e201	unsorted/tSensorGroupSystem.cpp	structural	37.143	155	0	
 0x0043e911	FUN_0043e911	unsorted/tSensorGroupSystem.cpp	structural	85.406	42	0	
 0x0043f023	FUN_0043f023	unsorted/tSensorGroupSystem.cpp	structural	93.562	46	0	
-0x004434c3	FUN_004434c3	unsorted/fn_00443000.cpp	structural	99.929	17	0	
+0x004434c3	FUN_004434c3	unsorted/fn_00443000.cpp	stack	99.946	16	0	
 0x0044ea7e	FUN_0044ea7e	unsorted/tShuttleBaySystem.cpp	structural	79.815	44	0	
 0x0046f292	tState_Namespace_Multiplayer::tState_Multiplayer::vfunction3	unsorted/tState_Namespace_Multiplayer__tState_Multiplayer.cpp	structural	99.766	5	0	
 0x00479156	FUN_00479156	unsorted/fn_00479000.cpp	structural	99.919	1	0	
@@ -88,7 +88,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00614300	FUN_00614300	unsorted/fn_00614210.cpp	order	88.235	2	0	
 0x00617080	FUN_00617080	unsorted/fn_00617000.cpp	structural	84.262	10	0	
 0x00617210	FUN_00617210	unsorted/fn_00617000.cpp	registers	99.836	2	0	
-0x00619470	std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>::insert	unsorted/fn_00619000.cpp	structural	22.016	576	0	
 0x0062c130	tINISimpleNamespace::tINIFileSimple::mInit	Tiger/tinifile.cpp	structural	80.186	103	0	
 0x0063aee0	twMemoryBlock::mReallocate	Tiger/twmemory.cpp	structural	87.547	104	0	
 0x0063be00	tPagingMechanism::mClosePage	Tiger/tpaging.cpp	order	99.024	2	0	
@@ -103,7 +102,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00661fa0	tAudioPriorityManagerPart::mAreWeAllowedToPlay	Tiger/taudiopriority.cpp	registers	99.756	15	0	
 0x00668970	tBasicSoundFileManager::mParseAllSoundsFile	Tiger/tsndmgr.cpp	structural	1.943	2499	0	
 0x00670220	FUN_00670220	unsorted/fn_00670000.cpp	structural	70.000	3	0	
-0x00672990	FUN_00672990	unsorted/fn_00672000.cpp	reference-only	97.500	1	1	evidence: the source names the table's symbol at 0x00672a30 and the scorer knows it elsewhere
 0x006731d0	FUN_006731d0	unsorted/fn_00673000.cpp	registers	99.430	13	0	
 0x00686220	tButton::vfunction37	unsorted/fn_00686000.cpp	order	99.259	6	0	
 0x00690de0	FUN_00690de0	unsorted/tSession.cpp	registers	99.556	4	0	
@@ -153,13 +151,8 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00701db0	tGFSection::AddSection	Common/GenericFile.cpp	structural	78.024	60	0	
 0x0070c100	nDatabase::tStreamDatabaseStorage::SaveBlock	Common/Database/StreamDatabaseStorage.cpp	structural	97.552	15	0	
 0x0070e300	FUN_0070e300	unsorted/fn_0070E300.cpp	reference-only	99.938	1	1	
-0x00712e70	tStats::GetCounter32	Common/Stats/Stats.cpp	structural	99.934	4	0	
 0x00713de0	FUN_00713de0	unsorted/fn_00713DA0.cpp	registers	99.851	2	0	
-0x007198a0	FUN_007198a0	unsorted/fn_007197C0.cpp	reference-only	99.932	1	1	evidence: the source names the table's symbol at 0x00719a70 and the scorer knows it elsewhere
-0x0071a5f0	nSwitch::tAsyncDataHandler::tImpl::~tImpl	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	reference-only	99.975	1	2	unnamed: no symbol yet at 0x00719990
 0x0071aaa0	nSwitch::tAsyncDataHandler::tImpl::vfunction3	Switch/AsyncDataHandler.cpp	structural	59.912	248	0	
-0x0071afa0	FUN_0071afa0	Switch/AsyncDataHandler.cpp	reference-only	99.962	1	1	evidence: the source names the table's symbol at 0x00719a70 and the scorer knows it elsewhere
-0x0071b2e0	FUN_0071b2e0	Switch/AsyncDataHandler.cpp	reference-only	99.962	1	2	unnamed: no symbol yet at 0x00719990
 0x0071ff00	FUN_0071ff00	Switch/SwitchDirectory.cpp	structural	74.530	158	0	
 0x00727a70	FUN_00727a70	unsorted/fn_00727370.cpp	reference-only	99.545	1	1	
 0x00730370	FUN_00730370	unsorted/fn_00730000.cpp	structural	98.015	4	0	
