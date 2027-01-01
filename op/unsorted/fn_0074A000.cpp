@@ -84,3 +84,13 @@ void fn_0074a0f5(unsigned int *value)
 	value[1] = (value[1] << 1) | low;
 	value[2] = (value[2] << 1) | middle;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a123
+void fn_0074a123(unsigned int *value)
+{
+	unsigned carry2 = (value[2] & 1) << 31;
+	unsigned carry1 = (value[1] & 1) << 31;
+	value[2] >>= 1;
+	value[1] = (value[1] >> 1) | carry2;
+	value[0] = (value[0] >> 1) | carry1;
+}
