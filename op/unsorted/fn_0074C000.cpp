@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0074C000.cpp
 // Functions: 0x0074c010 to 0x0074c33c, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <ios>
+#include <new>
+
+extern std::ios_base *g_00c802d4[];
+extern unsigned char g_00c802f8[];
+
+// FUNCTION: STARFLEETOP 0x0074c0ee
+void std::ios_base::_Callfns(event action)
+{
+	for (_Fnarray *entry = _Calls; entry; entry = entry->_Next)
+		entry->_Pfn(action, *this, entry->_Index);
+}
