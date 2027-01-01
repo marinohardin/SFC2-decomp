@@ -764,3 +764,35 @@ int fn_00746e39(wchar_t *dest, const char *src, unsigned int count)
 		InterlockedDecrement(&g_00c81d4c);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00746e96
+int fn_00746e96(wchar_t *dest, const char *src, unsigned int count)
+{
+	if (!src || !count)
+		return 0;
+	if (!*src) {
+		if (dest)
+			*dest = 0;
+		return 0;
+	}
+	if (!g_00c7ffdc) {
+		if (dest)
+			*dest = (unsigned char)*src;
+		return 1;
+	}
+	if (g_0088ebd0[(unsigned char)*src] & 0x8000) {
+		if (g_0088eddc <= 1 || (int)count < g_0088eddc ||
+		    !MultiByteToWideChar(g_00c7ffec, 9, src, g_0088eddc, dest, dest != 0)) {
+			if (count < (unsigned)g_0088eddc || !src[1]) {
+				errno = 42;
+				return -1;
+			}
+		}
+		return g_0088eddc;
+	}
+	else if (!MultiByteToWideChar(g_00c7ffec, 9, src, 1, dest, dest != 0)) {
+		errno = 42;
+		return -1;
+	} else
+		return 1;
+}
