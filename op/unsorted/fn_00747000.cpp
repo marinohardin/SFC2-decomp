@@ -236,3 +236,56 @@ int fn_007478c8()
 complete:
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00747959
+int fn_00747959(char **names)
+{
+	unsigned long language = g_00c8027a;
+	unsigned long country = g_00c8027c;
+	if (!names)
+		return -1;
+	int result = fn_0074b458(1, language, 0x31, &names[1]);
+	result |= fn_0074b458(1, language, 0x32, &names[2]);
+	result |= fn_0074b458(1, language, 0x33, &names[3]);
+	result |= fn_0074b458(1, language, 0x34, &names[4]);
+	result |= fn_0074b458(1, language, 0x35, &names[5]);
+	result |= fn_0074b458(1, language, 0x36, &names[6]);
+	result |= fn_0074b458(1, language, 0x37, &names[0]);
+	result |= fn_0074b458(1, language, 0x2a, &names[8]);
+	result |= fn_0074b458(1, language, 0x2b, &names[9]);
+	result |= fn_0074b458(1, language, 0x2c, &names[10]);
+	result |= fn_0074b458(1, language, 0x2d, &names[11]);
+	result |= fn_0074b458(1, language, 0x2e, &names[12]);
+	result |= fn_0074b458(1, language, 0x2f, &names[13]);
+	result |= fn_0074b458(1, language, 0x30, &names[7]);
+	result |= fn_0074b458(1, language, 0x44, &names[14]);
+	result |= fn_0074b458(1, language, 0x45, &names[15]);
+	result |= fn_0074b458(1, language, 0x46, &names[16]);
+	result |= fn_0074b458(1, language, 0x47, &names[17]);
+	result |= fn_0074b458(1, language, 0x48, &names[18]);
+	result |= fn_0074b458(1, language, 0x49, &names[19]);
+	result |= fn_0074b458(1, language, 0x4a, &names[20]);
+	result |= fn_0074b458(1, language, 0x4b, &names[21]);
+	result |= fn_0074b458(1, language, 0x4c, &names[22]);
+	result |= fn_0074b458(1, language, 0x4d, &names[23]);
+	result |= fn_0074b458(1, language, 0x4e, &names[24]);
+	result |= fn_0074b458(1, language, 0x4f, &names[25]);
+	result |= fn_0074b458(1, language, 0x38, &names[26]);
+	result |= fn_0074b458(1, language, 0x39, &names[27]);
+	result |= fn_0074b458(1, language, 0x3a, &names[28]);
+	result |= fn_0074b458(1, language, 0x3b, &names[29]);
+	result |= fn_0074b458(1, language, 0x3c, &names[30]);
+	result |= fn_0074b458(1, language, 0x3d, &names[31]);
+	result |= fn_0074b458(1, language, 0x3e, &names[32]);
+	result |= fn_0074b458(1, language, 0x3f, &names[33]);
+	result |= fn_0074b458(1, language, 0x40, &names[34]);
+	result |= fn_0074b458(1, language, 0x41, &names[35]);
+	result |= fn_0074b458(1, language, 0x42, &names[36]);
+	result |= fn_0074b458(1, language, 0x43, &names[37]);
+	result |= fn_0074b458(1, language, 0x28, &names[38]);
+	result |= fn_0074b458(1, language, 0x29, &names[39]);
+	result |= fn_0074b458(1, country, 0x1f, &names[40]);
+	result |= fn_0074b458(1, country, 0x20, &names[41]);
+	result |= fn_0074b458(1, country, 0x1003, &names[42]);
+	return result;
+}
