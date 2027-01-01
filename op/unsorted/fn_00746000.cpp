@@ -676,3 +676,16 @@ int fn_00746c01(int fd)
 	*fn_00737762() = 0;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x00746c80
+long fn_00746c80(int fd)
+{
+	if ((unsigned)fd < (unsigned)g_00c81b20) {
+		fn_00746a62_file *file = &descriptorGroup(fd >> 5)[fd & 31];
+		if (file->flags & 1)
+			return file->handle;
+	}
+	errno = 9;
+	*fn_00737762() = 0;
+	return -1;
+}
