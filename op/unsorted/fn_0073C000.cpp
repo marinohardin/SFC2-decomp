@@ -303,3 +303,12 @@ int fn_0073c52d(FILE *stream)
 	--stream->_cnt;
 	return (unsigned char)*stream->_ptr++;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c609
+__int64 fn_0073c609(FILE *stream)
+{
+	fn_0073a9ef(stream);
+	__int64 pos = fn_0073c631(stream);
+	fn_0073aa41(stream);
+	return pos;
+}
