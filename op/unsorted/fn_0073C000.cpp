@@ -430,3 +430,28 @@ int fn_0073c8c8(FILE *stream, __int64 offset, int origin)
 		stream->_bufsiz = 512;
 	return fn_00746d43(stream->_file, offset, origin) == -1 ? -1 : 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c984
+int fn_0073c984(int fd)
+{
+	if ((unsigned int)fd < (unsigned int)g_00c81b20 &&
+			(g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 1)) {
+		fn_00746cc2(fd);
+		int result;
+		if (g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 1) {
+			result = !FlushFileBuffers((HANDLE)fn_00746c80(fd)) ? GetLastError() : 0;
+			if (result) {
+				*fn_00737762() = result;
+				errno = EBADF;
+				result = -1;
+			}
+		} else {
+			errno = EBADF;
+			result = -1;
+		}
+		fn_00746d21(fd);
+		return result;
+	}
+	errno = EBADF;
+	return -1;
+}
