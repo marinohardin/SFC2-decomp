@@ -58,6 +58,11 @@ unsigned char tTexBmp::mUnlock( void )
 // FUNCTION: STARFLEETOP 0x006a6570
 tMatrix g_00c7c1a0;
 
+// The exit-time destructor of gDLLMgr. The original's initializer (0x006a6590) is one function;
+// this build splits it, so it is not claimed.
+// FUNCTION: STARFLEETOP 0x006a65b0 _$E14
+twDLLMgrBase gDLLMgr;
+
 // Looks for the view DLLs in the default folders, then in a dmp3d folder beside the current one,
 // then in \work\dmp3d.
 // FUNCTION: STARFLEETOP 0x006a65d0

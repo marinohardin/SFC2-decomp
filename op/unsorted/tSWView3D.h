@@ -66,6 +66,8 @@ public:
 	// MATCH-ONLY: the original's is virtual, slot +0x1c (?mDispose@tSWView3D@@UAEPAXXZ), where
 	// tView3D declares vfunction8 returning bool; declared non-virtual to add no slot.
 	void *mDispose();    // 0x0069fcf0, drops a reference to the shared instance
+	// MATCH-ONLY: likewise virtual in the original, slot +0x20, where tView3D declares vfunction9.
+	const char *mGetView3DName();    // 0x0069fac0
 
 	// MATCH-ONLY: mCreateTexture by its earlier placeholder name and types, which mLoadTexture
 	// (0x006b23c0) still calls.

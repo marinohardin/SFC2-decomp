@@ -64,6 +64,8 @@ int tTextEdit::fn_00697380()
 	return (int)&empty;
 }
 
+// FUNCTION: STARFLEETOP 0x006973d0 _$E4
+
 // HYPOTHESIS: hands the text to the value object the control follows.
 // FUNCTION: STARFLEETOP 0x006973e0
 void tTextEdit::fn_006973e0()
