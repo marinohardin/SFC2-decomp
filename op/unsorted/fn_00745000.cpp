@@ -615,3 +615,24 @@ int fn_00745c4b()
 	fn_00745c1e(&version);
 	return (unsigned char)version < 6 ? 2 : 3;
 }
+
+// FUNCTION: STARFLEETOP 0x00745d93
+int fn_00745d93(int serialized)
+{
+	g_00c81a18 = HeapCreate(!serialized, 4096, 0);
+	if (!g_00c81a18)
+		return 0;
+	g_00c81a1c = fn_00745c4b();
+	if (g_00c81a1c == 3) {
+		if (fn_00749e61(1016))
+			return 1;
+	} else if (g_00c81a1c == 2) {
+		if (fn_00749ea9())
+			return 1;
+	} else {
+		return 1;
+	}
+
+	HeapDestroy(g_00c81a18);
+	return 0;
+}
