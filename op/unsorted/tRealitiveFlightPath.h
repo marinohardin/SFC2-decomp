@@ -41,9 +41,9 @@ public:
     // HYPOTHESIS: a member because 0x0052702f calls it with its this; the angle is pushed unextended.
     void fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading);
     short fn_0052628e(float a);
-    // HYPOTHESIS: 0x00529485 passes its first argument through; not yet matched.
+    // 0x00529485 passes its first argument through.
     float fn_00527570(float &a);
-    // HYPOTHESIS: 0x005294aa passes its two references through; not yet matched.
+    // 0x005294aa passes its two references through.
     void fn_00527437(float &a, float &b);
     short fn_005263a3(float a, unsigned char index, long id);
     // HYPOTHESIS: these four are members because each is called with the path as its this; the

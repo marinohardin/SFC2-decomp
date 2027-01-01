@@ -392,3 +392,155 @@ short tRealitiveFlightPath::fn_00527417(short a, short b, int* c)
 {
 	return abs(fn_00524c17(a, b, c));
 }
+
+#include "unsorted/fn_00527a2c_Holder.h"
+#include "unsorted/fn_0052635d_Type.h"
+#include "unsorted/fn_0052645c_Type.h"
+
+// The closest approach of the two ships along the path: its time and its distance.
+// FUNCTION: STARFLEETOP 0x00527437
+void tRealitiveFlightPath::fn_00527437(float &a, float &b)
+{
+	struct
+	{
+		float distance;
+		float time;
+	} approaches[24];
+	unsigned char count = 0;
+	float elapsed = 0.0f;
+	for (int i = 0; i < field_34; i++)
+	{
+		float time = Cosine(m898[i].m4) * m898[i].m0 / field_38[i].field_14;
+		if (time > 0.0f && time <= field_38[i].field_10)
+		{
+			approaches[count].distance = Sine(m898[i].m4) * m898[i].m0;
+			approaches[count].time = time + elapsed;
+			count++;
+		}
+		else
+		{
+			tPoint3 offset = m889 - ((fn_00527a2c_Holder*)&field_38[i])->fn_00527a2c();
+			approaches[count].distance = offset.mLength();
+			approaches[count].time = elapsed + field_38[i].field_10;
+			count++;
+		}
+		elapsed += field_38[i].field_10;
+	}
+	unsigned char closest = 0;
+	for (int j = 1; j < count; j++)
+	{
+		if (approaches[j].distance < approaches[closest].distance)
+		{
+			closest = j;
+		}
+	}
+	a = approaches[closest].time;
+	b = approaches[closest].distance;
+}
+
+// FUNCTION: STARFLEETOP 0x00527570
+float tRealitiveFlightPath::fn_00527570(float &a)
+{
+	float start = 0.0f;
+	if (&a)
+	{
+		start = a;
+	}
+	char index = ((fn_0052635d_Type*)this)->fn_00527b1f(start, 0, 0);
+	if (index == -1)
+	{
+		return 0.0f;
+	}
+	float angle = m898[index++].m4;
+	if (angle > 4096.0f)
+	{
+		angle = abs(angle - 8192.0f);
+	}
+	bool ahead;
+	if (angle < 2048.0f)
+	{
+		ahead = true;
+	}
+	else
+	{
+		ahead = false;
+	}
+	char change = -1;
+	while (index < field_34)
+	{
+		if (ahead)
+		{
+			for (; index < field_34; index++)
+			{
+				float angle = m898[index].m4;
+				if (angle > 4096.0f)
+				{
+					angle = abs(angle - 8192.0f);
+				}
+				if (angle > 2048.0f)
+				{
+					ahead = false;
+					change = index;
+					break;
+				}
+			}
+		}
+		else
+		{
+			for (; index < field_34; index++)
+			{
+				float angle = m898[index].m4;
+				if (angle > 4096.0f)
+				{
+					angle = abs(angle - 8192.0f);
+				}
+				if (angle < 2048.0f)
+				{
+					ahead = true;
+					change = index;
+					break;
+				}
+			}
+		}
+	}
+	if (!ahead && change != -1)
+	{
+		float time;
+		float end;
+		fn_00527ba5(change - 1, &time, &end);
+		if (time < start)
+		{
+			time = start;
+		}
+		short bearing = kAngle90;
+		float result = fn_00526514(time, &bearing);
+		if (result == g_007b038c)
+		{
+			bearing = kAngle270;
+			result = fn_00526514(time, &bearing);
+			if (result == g_007b038c)
+			{
+				result = end;
+			}
+			else
+			{
+				result += time;
+			}
+		}
+		else
+		{
+			result += time;
+		}
+		if (&a)
+		{
+			a = result;
+		}
+		return ((fn_0052645c_Type*)this)->fn_0052648f(result);
+	}
+	if (&a)
+	{
+		a = field_c;
+	}
+	tPoint3 offset = m889 - ((fn_00527a2c_Holder*)&field_38[field_34 - 1])->fn_00527a2c();
+	return offset.mLength();
+}
