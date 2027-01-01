@@ -233,3 +233,39 @@ DName fn_00744791()
 		return DName(1);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x007447cb
+DName fn_007447cb(const DName &name)
+{
+	DName result(name);
+	if (result.fn_00744cf5() && *g_00c800fc) {
+		{
+			DName prefix = fn_00744955();
+			result = prefix + ' ' + result;
+		}
+		if (result.fn_00744cf5()) {
+			if (*g_00c800fc != '@') {
+				result.fn_00744fd4("{for ");
+				while (result.fn_00744cf5() && *g_00c800fc && *g_00c800fc != '@') {
+					DName member = DName('`') + fn_00741bbb();
+					result += member + '\'';
+					if (*g_00c800fc == '@')
+						++g_00c800fc;
+					if (result.fn_00744cf5() && *g_00c800fc != '@')
+						result.fn_00744fd4("s ");
+				}
+				if (result.fn_00744cf5()) {
+					if (!*g_00c800fc)
+						result.fn_007450a4(2);
+					result.fn_00744f6f('}');
+				}
+			}
+			if (*g_00c800fc == '@')
+				++g_00c800fc;
+		}
+	} else if (result.fn_00744cf5()) {
+		DName truncated = DName(2) + result;
+		result = truncated;
+	}
+	return result;
+}
