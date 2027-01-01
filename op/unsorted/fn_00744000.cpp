@@ -339,3 +339,13 @@ DName::DName(char ch)
 	if (ch)
 		fn_00745266(&ch, 1);
 }
+
+// FUNCTION: STARFLEETOP 0x00744abd
+DName::DName(const DName &other)
+{
+	status = other.status;
+	flag4 = other.flag4;
+	flag5 = other.flag5;
+	flag6 = other.flag6;
+	node = other.node;
+}
