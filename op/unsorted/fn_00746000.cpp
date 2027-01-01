@@ -558,3 +558,12 @@ int fn_00746a05(void *p, unsigned int size)
 		valid = 0;
 	return valid;
 }
+
+// FUNCTION: STARFLEETOP 0x00746a21
+int fn_00746a21(FARPROC p)
+{
+	int valid = 1;
+	if (IsBadCodePtr(p))
+		valid = 0;
+	return valid;
+}
