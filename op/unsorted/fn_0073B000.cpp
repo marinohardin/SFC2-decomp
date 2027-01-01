@@ -106,3 +106,9 @@ void fn_0073b107()
 	InitializeCriticalSection(g_0088f070[9]);
 	InitializeCriticalSection(g_0088f070[1]);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b1a6
+void fn_0073b1a6()
+{
+	fn_0074633a(0x10000, 0x30000);
+}
