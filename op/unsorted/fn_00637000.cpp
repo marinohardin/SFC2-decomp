@@ -28,6 +28,14 @@ namespace std
 template<> void _Construct( fn_00684120_tree::value_type* _P, const fn_00684120_tree::value_type& _V );	// 0x00637750
 }
 
+// Past the last map, on no pair.
+// FUNCTION: STARFLEETOP 0x00621a60
+template<> tValueCountMap<tVolume,twVolume,std::less<tVolume> >::iterator tValueCountMap<tVolume,twVolume,std::less<tVolume> >::end( void )
+{
+	iterator	last( fMaps, 0x100, tMap::iterator( 0 ) );
+	return last;
+}
+
 // The first pair of the first map that holds one, or the end.
 // FUNCTION: STARFLEETOP 0x00637010
 template<> tValueCountMap<tVolume,twVolume,std::less<tVolume> >::iterator tValueCountMap<tVolume,twVolume,std::less<tVolume> >::begin( void )
