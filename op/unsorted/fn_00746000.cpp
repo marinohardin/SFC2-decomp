@@ -689,3 +689,19 @@ long fn_00746c80(int fd)
 	*fn_00737762() = 0;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x00746cc2
+void fn_00746cc2(int fd)
+{
+	fn_00746a62_file *file = &descriptorGroup(fd >> 5)[fd & 31];
+	int *initialized = &file->initialized;
+	if (!*initialized) {
+		fn_0073b130(17);
+		if (!*initialized) {
+			InitializeCriticalSection(&file->lock);
+			++*initialized;
+		}
+		fn_0073b191(17);
+	}
+	EnterCriticalSection(&descriptorGroup(fd >> 5)[fd & 31].lock);
+}
