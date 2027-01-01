@@ -64,6 +64,18 @@ tGLRgbQuad tGLDC::mSetFgColor(const tGLRgbQuad &color)
 	return previous;
 }
 
+// FUNCTION: STARFLEETOP 0x006a0280
+tGLRgbQuad tGLDC::mSetBgColor(const tGLRgbQuad &color)
+{
+	tGLRgbQuad previous = m1c;
+	m1c = color;
+	if (m28 != 0)
+		m20 = m28->mRGBToNative(m1c);
+	else
+		m24[0] = 1;
+	return previous;
+}
+
 // FUNCTION: STARFLEETOP 0x006a02c0
 tGLRgbQuad tGLDC::mGetFgColor()
 {
@@ -124,4 +136,23 @@ unsigned char tGLDC::mTextOut(int x, int y, const char *text, int count, int fla
 unsigned char tGLDC::mTextOut(int x, int y, const unsigned short *text, int count, int flags)
 {
 	return _mTextOut(m04, flags, x, y, text, 1, count);
+}
+
+// FUNCTION: STARFLEETOP 0x006a03c0
+unsigned char tGLDC::mFillRect(const tGLRectI *rect, const tGLRgbQuad *color)
+{
+	tGLSurface *surface = m28;
+	if (surface == 0)
+		return 0;
+	return surface->mFillRect(color == 0 ? m18 : surface->mRGBToNative(*color), rect);
+}
+
+// FUNCTION: STARFLEETOP 0x006a0410
+unsigned char tGLDC::mCopyBits(const tGLRectI &rect, tGLDC &source, int x, int y)
+{
+	tGLSurface *from = source.mGetSurface();
+	tGLSurface *to = mGetSurface();
+	if (from != 0 && to != 0)
+		return to->mCopyBits(rect, from, x, y);
+	return 0;
 }

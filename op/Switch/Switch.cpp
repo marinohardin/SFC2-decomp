@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Switch/Switch.cpp
-// Functions: 0x00713b20 to 0x00713c60, 3 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   sdk-release (harness/units.json)
+
+#include "Common/Exceptions/Validate.h"
+#include "unsorted/g_00c7fd88_Owner.h"
+
+// FUNCTION: STARFLEETOP 0x00713b20
+nSwitch::tSwitch* nSwitch::tSwitch::fn_00713b20()
+{
+	if( !g_00c7fd88_Owner::fSwitch.get() )
+	{
+		nException::tValidationFailed failed( "fSwitch.get()", "F:\\Projects\\Taldren\\Projects\\Switch\\Switch.cpp", 112 );
+		failed.ReportException();
+	}
+	return g_00c7fd88_Owner::fSwitch.get();
+}
