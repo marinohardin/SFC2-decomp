@@ -488,3 +488,32 @@ unsigned int fn_0073fe79(unsigned int ch)
 	}
 	return ch;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fef4
+const char *fn_0073fef4(const char *text, const char *reject)
+{
+	if (!g_00c81b3c)
+		return fn_007484d0(text, reject);
+	fn_0073b130(25);
+	while (*(const volatile char *)text) {
+		const char *p = reject;
+		while (*p) {
+			unsigned char c = *p;
+			if (g_00c81c41[c] & 4) {
+				if ((c == (unsigned char)*text && p[1] == text[1]) || !p[1])
+					break;
+				++p;
+			} else if (c == (unsigned char)*text) {
+				break;
+			}
+			++p;
+		}
+		if (*p)
+			break;
+		if ((g_00c81c41[(unsigned char)*text] & 4) && !*++text)
+			break;
+		++text;
+	}
+	fn_0073b191(25);
+	return *text ? text : 0;
+}
