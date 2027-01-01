@@ -392,3 +392,108 @@ void fn_0074589f()
 	g_00c7ff8c = argc - 1;
 	g_00c7ff90 = argv;
 }
+
+// FUNCTION: STARFLEETOP 0x00745938
+void fn_00745938(unsigned char *cmd, char **argv, char *out, int *argc, int *size)
+{
+	*size = 0;
+	*argc = 1;
+	unsigned char *p = cmd;
+	if (argv)
+		*argv++ = out;
+	if (*p == '"') {
+		while (*++p != '"' && *p) {
+			if (g_00c81c41[*p] & 4) {
+				++*size;
+				if (out)
+					*out++ = *p++;
+			}
+			++*size;
+			if (out)
+				*out++ = *p;
+		}
+		++*size;
+		if (out)
+			*out++ = 0;
+		if (*p == '"')
+			++p;
+	} else {
+		unsigned char c;
+		do {
+			++*size;
+			if (out)
+				*out++ = *p;
+			c = *p++;
+			if (g_00c81c41[c] & 4) {
+				++*size;
+				if (out)
+					*out++ = *p;
+				++p;
+			}
+		} while (c != ' ' && c && c != '\t');
+		if (!c)
+			--p;
+		else if (out)
+			out[-1] = 0;
+	}
+	int quoted = 0;
+	for (;;) {
+		if (!*p)
+			break;
+		while (*p == ' ' || *p == '\t')
+			++p;
+		if (!*p)
+			break;
+		if (argv)
+			*argv++ = out;
+		++*argc;
+		for (;;) {
+			int copy = 1;
+			unsigned slashes = 0;
+			while (*p == '\\') {
+				++p;
+				++slashes;
+			}
+			if (*p == '"') {
+				if (!(slashes & 1)) {
+					if (quoted) {
+						if (p[1] == '"')
+							++p;
+						else
+							copy = 0;
+					} else
+						copy = 0;
+					quoted = !quoted;
+				}
+				slashes >>= 1;
+			}
+			while (slashes--) {
+				if (out)
+					*out++ = '\\';
+				++*size;
+			}
+			if (!*p || (!quoted && (*p == ' ' || *p == '\t')))
+				break;
+			if (copy) {
+				if (out) {
+					if (g_00c81c41[*p] & 4) {
+						*out++ = *p++;
+						++*size;
+					}
+					*out++ = *p;
+				} else if (g_00c81c41[*p] & 4) {
+					++p;
+					++*size;
+				}
+				++*size;
+			}
+			++p;
+		}
+		if (out)
+			*out++ = 0;
+		++*size;
+	}
+	if (argv)
+		*argv = 0;
+	++*argc;
+}
