@@ -21,6 +21,14 @@ void tListMember::vfunction7(tListMember *aMember)
     mNext = aMember;
 }
 
+// FUNCTION: STARFLEETOP 0x004a0384
+void tNotifiee::fn_004a0384()
+{
+	if ( field_0x4 )
+		field_0x4->fn_00671410( this );
+	field_0x4 = 0;
+}
+
 // MATCH-ONLY: emits tNotifiee's vftable, and with it the deleting destructor 0x004a039a; a
 // tNotifiee on the stack does that. It has no original address and is never called.
 void fn_004a039a_emit()
