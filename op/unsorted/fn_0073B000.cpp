@@ -361,3 +361,20 @@ int fn_0073ba5d(Handler *handler, Conversion *type, Thrown *info)
 		return 0;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073bb58
+void fn_0073bb58(Record *e, Frame *frame, void *ctx, void *disp, Info *info,
+	Handler *handler, Conversion *conv, Block *block, int depth, Frame *marker, char rethrow)
+{
+	if (conv)
+		fn_0073bd18(e, frame, handler, conv);
+	if (!marker)
+		fn_00735ebd(frame, e);
+	else
+		fn_00735ebd(marker, e);
+	fn_0073baba(frame, disp, info, block->low);
+	frame->state = block->high + 1;
+	void *resume = fn_0073bbd3(e, frame, ctx, info, handler->code, depth, 0x100);
+	if (resume)
+		fn_00735e7b(resume, frame);
+}
