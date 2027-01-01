@@ -76,6 +76,20 @@ void tgSoundPart::vfunction123(long field)
     field_0xc8--;
 }
 
+// HYPOTHESIS: asks the channel list at 0x40 through its slot 26.
+// FUNCTION: STARFLEETOP 0x00435784
+unsigned char tgSoundPart::fn_00435784(long handle)
+{
+    return field_0x40.vfunction26(handle);
+}
+
+// HYPOTHESIS: slot 124 (the global volume factor) is this one by its type and address order.
+// FUNCTION: STARFLEETOP 0x00435794
+double tgSoundPart::vfunction124()
+{
+    return field_0x60;
+}
+
 // FUNCTION: STARFLEETOP 0x00435798
 double tgSoundPart::vfunction125()
 {
@@ -96,6 +110,12 @@ long tgSoundPart::vfunction77()
     return field_0x54;
 }
 
+// FUNCTION: STARFLEETOP 0x004357a4
+double tgSoundPart::fn_004357a4()
+{
+    return field_0xb8;
+}
+
 // FUNCTION: STARFLEETOP 0x004357ab
 // HYPOTHESIS: slot 127 samples the time callback at 0xb0 into 0xb8, or 0 without one.
 void tgSoundPart::vfunction127()
@@ -113,6 +133,13 @@ long tgSoundPart::vfunction128()
     return (long)field_0xb0;
 }
 
+// HYPOTHESIS: sets the time callback slot 128 returns.
+// FUNCTION: STARFLEETOP 0x004357d6
+void tgSoundPart::fn_004357d6(double (*function)())
+{
+    field_0xb0 = function;
+}
+
 // HYPOTHESIS: slot 90 queues a delay command (slot 89) for slot 125's value plus delay.
 // FUNCTION: STARFLEETOP 0x004357e3
 unsigned char tgSoundPart::vfunction90(long channel, double delay, unsigned char immediate)
@@ -125,6 +152,12 @@ unsigned char tgSoundPart::vfunction90(long channel, double delay, unsigned char
 unsigned char tgSoundPart::vfunction25()
 {
     return field_0x12a;
+}
+
+// FUNCTION: STARFLEETOP 0x00435814
+void tgSoundPart::mLoadingNowIsOK(unsigned char value)
+{
+    field_0x12a = value;
 }
 
 // FUNCTION: STARFLEETOP 0x00435821

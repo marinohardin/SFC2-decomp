@@ -21,6 +21,9 @@ public:
 	virtual iTruth mIsValid( void );
 #endif
 		void* scalar_deleting_destructor(unsigned char flags);
+#ifdef TWSOUNDPART_DESTRUCTOR // MATCH-ONLY: only unsorted/twSoundPart.cpp declares it
+	virtual	~twSoundPart					( void );
+#endif
 					twSoundPart					( void );
 	virtual	unsigned char	mDetermineHardwareCaps	( void );
 	virtual	iTruth	mInitDirectSound			( tInitSoundPartInfo* initInfo );

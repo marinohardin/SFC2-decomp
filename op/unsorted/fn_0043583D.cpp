@@ -15,6 +15,14 @@ extern twSoundPart g_00903ba8;
 
 extern "C" int atexit(void (*func)(void));
 
+// MATCH-ONLY: never called; the call kept out of line makes VC6 emit the inline destructor.
+#pragma inline_depth( 0 )
+void fn_emit_0043583d( tDynamicMemoryFreeListViaHandles* p )
+{
+	p->tDynamicMemoryFreeListViaHandles::~tDynamicMemoryFreeListViaHandles();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00435848
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
 // destructor definition here leads to.
