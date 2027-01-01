@@ -149,3 +149,19 @@ double fn_0073f4c2(double value, int exponent)
 	((unsigned short *)&result)[3] = (unsigned short)((words[3] & 0x800f) | (((unsigned)exponent + 1022) << 4));
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f4eb
+int fn_0073f4eb(double value)
+{
+	unsigned int *words = (unsigned int *)&value;
+	if (words[1] == 0x7ff00000 && !words[0])
+		return 1;
+	if (words[1] == 0xfff00000 && !words[0])
+		return 2;
+	unsigned short top = ((unsigned short *)&value)[3];
+	if ((top & 0x7ff8) == 0x7ff8)
+		return 3;
+	if ((top & 0x7ff8) == 0x7ff0 && ((words[1] & 0x7ffff) || words[0]))
+		return 4;
+	return 0;
+}
