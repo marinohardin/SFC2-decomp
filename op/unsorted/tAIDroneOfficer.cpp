@@ -21,6 +21,17 @@ struct c_00511881_ShuttleBay : public tShuttleBaySystem
 	bool fn_00450021();
 };
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: shared shutdown callback registered at startup; its original name is unknown.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00511596
+void fn_00511596()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x005115b9
 tAIDroneOfficer::tAIDroneOfficer(int aPowerParam, int aOfficerParam)
 	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x25, 0x2f)
