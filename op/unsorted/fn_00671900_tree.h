@@ -6,19 +6,19 @@
 #define fn_00671900_tree_h 1
 
 #include <map>
-
+#include <set>
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/fn_006724f0_pair.h"
 #include "unsorted/fn_006dc5c0_tree.h"
-
+class tNotifiee;
 // The iterator's _Dec (0x006d4070), which the original shares between its trees.
 // MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
 template<> void fn_006dc680_tree::iterator::_Dec();
 
-// HYPOTHESIS: the set at +0x2c, written on the tree whose _Insert (0x00671ee0) the original shares
-// with it; only the key, a pointer or an unsigned long, is used here.
-typedef std::map<const type_info *, nDataStore::tStreamable::tObjectIDInfo>::_Imp fn_00671ee0_tree;
+// The tree of the set of notifiees: tNotifier (0x00671300) and tReconnector (0x00671900) both hand its
+// _Insert (0x00671ee0) a tNotifiee pointer, and a node there is 0x14 bytes, with a value of 4.
+typedef std::set<tNotifiee *>::_Imp fn_00671ee0_tree;
 template<> fn_00671ee0_tree::iterator fn_00671ee0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type & _V );
 
 class fn_00671900_tree : public fn_00671ee0_tree
@@ -32,7 +32,7 @@ public:
 		bool _Ans = true;
 		while (_X != _Nil)
 			{_Y = _X;
-			_Ans = key_compare(_V.first, _Key(_X));
+			_Ans = key_compare(_V, _Key(_X));
 			_X = _Ans ? _Left(_X) : _Right(_X); }
 		if (_Multi)
 			return (_Pairib(_Insert(_X, _Y, _V), true));
@@ -43,7 +43,7 @@ public:
 			return (_Pairib(_Insert(_X, _Y, _V), true));
 		else
 			( (fn_006dc680_tree::iterator *)&_P )->_Dec();
-		if (key_compare(_Key(_P._Mynode()), _V.first))
+		if (key_compare(_Key(_P._Mynode()), _V))
 			return (_Pairib(_Insert(_X, _Y, _V), true));
 		fn_006724f0_pair _R(*(fn_006dc5c0_tree::iterator *)&_P, false);
 		return (*(const _Pairib *)&_R);
