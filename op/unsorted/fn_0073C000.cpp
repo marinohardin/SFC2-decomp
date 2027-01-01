@@ -186,3 +186,72 @@ int fn_0073c2f9(int fd, const void *buffer, unsigned int count)
 	*fn_00737762() = 0;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c35e
+int fn_0073c35e(int fd, const void *buffer, unsigned int count)
+{
+	int total = 0;
+	int extra = 0;
+
+	DWORD written;
+	int result, offset;
+	unsigned char **page;
+	if (!count) {
+		result = 0;
+		goto done;
+	}
+	page = &g_00c81a20[fd >> 5];
+	offset = 36 * (fd & 31);
+	if ((*page)[offset + 4] & 0x20)
+		fn_0073c826(fd, 0, FILE_END);
+	if ((*page)[offset + 4] & 0x80) {
+		const char *src = (const char *)buffer;
+		fd = 0;
+		while ((unsigned int)(src - (const char *)buffer) < count) {
+			char text[1025];
+			char *dst = text;
+			do {
+				if ((unsigned int)(src - (const char *)buffer) >= count) break;
+				char c = *src++;
+				if (c == '\n') {
+					++extra;
+					*dst++ = '\r';
+				}
+				*dst++ = c;
+			} while (dst - text < 1024);
+			if (!WriteFile(*(HANDLE *)(*page + offset), text, dst - text, &written, 0)) {
+				fd = GetLastError();
+				break;
+			}
+			total += written;
+			if ((int)written < dst - text)
+				break;
+		}
+	} else if (WriteFile(*(HANDLE *)(*page + offset), buffer, count, &written, 0)) {
+		total = written;
+		fd = 0;
+	} else {
+		fd = GetLastError();
+	}
+	if (!total) {
+	if (fd) {
+		if (fd == ERROR_ACCESS_DENIED) {
+			errno = EBADF;
+			*fn_00737762() = fd;
+		} else {
+			fn_007376e6(fd);
+		}
+		result = -1;
+	} else {
+		if (((*page)[offset + 4] & 0x40) && *(const char *)buffer == 0x1a) {
+			result = 0;
+			goto done;
+		}
+		errno = ENOSPC;
+		*fn_00737762() = 0;
+		result = -1;
+	}
+	} else result = total - extra;
+done:
+	return result;
+}
