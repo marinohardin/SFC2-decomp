@@ -14,3 +14,13 @@ tOutOfBounds::tOutOfBounds( const char* object, int32 min, int32 max, int32 valu
 }
 
 };
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fd2b0
+void fn_006fd2b0()
+{
+	atexit( fn_004bd431 );
+}
