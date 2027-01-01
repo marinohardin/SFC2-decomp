@@ -450,3 +450,9 @@ int DName::fn_00744d09() const
 {
 	return !node || !fn_00744cf5();
 }
+
+// FUNCTION: STARFLEETOP 0x00744d1e
+int DName::fn_00744d1e() const
+{
+	return !fn_00744d09() && flag5;
+}
