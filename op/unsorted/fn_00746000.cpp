@@ -378,3 +378,60 @@ void fn_007465d8(unsigned int *value, int count)
 			value[i] = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00746665
+int fn_00746665(unsigned short *value, void *out, const fn_00746665_format *format)
+{
+	int exponent = (value[5] & 0x7fff) - 0x3fff;
+	int sign = value[5] & 0x8000;
+	unsigned int mantissa[3], saved[3];
+	mantissa[0] = *(unsigned int *)(value + 3);
+	mantissa[1] = *(unsigned int *)(value + 1);
+	mantissa[2] = (unsigned int)value[0] << 16;
+	int result, biased;
+	if (exponent == -0x3fff) {
+		biased = 0;
+		if (fn_007465bd(mantissa))
+			result = 0;
+		else {
+			fn_007465b1(mantissa);
+			result = 2;
+		}
+	} else {
+		fn_00746596(saved, mantissa);
+		if (fn_0074650a(mantissa, format->precision))
+			++exponent;
+		if (exponent < format->minimum - format->precision) {
+			fn_007465b1(mantissa);
+			biased = 0;
+			result = 2;
+		} else if (exponent <= format->minimum) {
+			int shift = format->minimum - exponent;
+			fn_00746596(mantissa, saved);
+			fn_007465d8(mantissa, shift);
+			fn_0074650a(mantissa, format->precision);
+			fn_007465d8(mantissa, format->exponentBits + 1);
+			biased = 0;
+			result = 2;
+		} else if (exponent >= format->maximum) {
+			fn_007465b1(mantissa);
+			mantissa[0] |= 0x80000000U;
+			fn_007465d8(mantissa, format->exponentBits);
+			biased = format->maximum + format->bias;
+			result = 1;
+		} else {
+			biased = exponent + format->bias;
+			mantissa[0] &= 0x7fffffff;
+			fn_007465d8(mantissa, format->exponentBits);
+			result = 0;
+		}
+	}
+	unsigned int high = ((unsigned int)biased << (31 - format->exponentBits))
+		| (sign ? 0x80000000U : 0) | mantissa[0];
+	if (format->width == 64) {
+		((unsigned int *)out)[1] = high;
+		((unsigned int *)out)[0] = mantissa[1];
+	} else if (format->width == 32)
+		*(unsigned int *)out = high;
+	return result;
+}
