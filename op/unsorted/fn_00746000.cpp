@@ -243,3 +243,46 @@ unsigned int fn_00746350(unsigned short control)
 		flags |= 0x40000;
 	return flags;
 }
+
+// FUNCTION: STARFLEETOP 0x007463e2
+unsigned int fn_007463e2(unsigned int flags)
+{
+	unsigned int control = 0;
+	if (flags & 0x10)
+		control |= 0x1;
+	if (flags & 0x8)
+		control |= 0x4;
+	if (flags & 0x4)
+		control |= 0x8;
+	if (flags & 0x2)
+		control |= 0x10;
+	if (flags & 0x1)
+		control |= 0x20;
+	if (flags & 0x80000)
+		control |= 0x2;
+	switch (flags & 0x300) {
+	case 0:
+		control |= 0;
+		break;
+	case 0x100:
+		control |= 0x400;
+		break;
+	case 0x200:
+		control |= 0x800;
+		break;
+	case 0x300:
+		control |= 0xc00;
+		break;
+	}
+	switch (flags & 0x30000) {
+	case 0x0:
+		control |= 0x300;
+		break;
+	case 0x10000:
+		control |= 0x200;
+		break;
+	}
+	if (flags & 0x40000)
+		control |= 0x1000;
+	return control;
+}
