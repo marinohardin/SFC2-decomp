@@ -550,3 +550,14 @@ DName DName::operator+(const DName & other) const
 		result += other;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00744f30
+DName DName::operator+(int other) const
+{
+	DName result(*this);
+	if (result.fn_00744d09())
+		result.fn_007451ed(other);
+	else
+		result.fn_007450a4(other);
+	return result;
+}
