@@ -1,6 +1,81 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00748000.cpp
-// Functions: 0x0074800c to 0x00748ed7, 23 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+extern unsigned short g_00c80270;
+void fn_0074800c(char *grouping);
+int fn_0074b458(int stringValue, unsigned long locale, unsigned long type, void *out);
+
+#include <new>
+extern char g_00c7feac[];
+
+const char *fn_007484d0(const char *text, const char *reject);
+
+#include <stdlib.h>
+#include <windows.h>
+extern int (WINAPI *g_00c802a0)(LCID, LCTYPE, LPSTR, int);
+extern LCID g_00c8029c;
+extern LCID g_00c80280;
+extern unsigned int g_00c80298;
+extern char *g_00c80290, *g_00c80294;
+extern char g_0088fdc0[], g_0088fd08[];
+int fn_00748c3b();
+int WINAPI fn_00748c71(LCID locale, LCTYPE type, LPSTR buffer, int length);
+int fn_00748687(char *table, int hi, char **key);
+void fn_007486df();
+void fn_0074896a();
+void fn_00748a7d();
+void fn_00748b3a();
+int fn_00748b54(const char *codePage);
+
+#include <string.h>
+
+extern int g_00c8028c;
+extern int g_00c80288;
+extern char *g_00c80290;
+int fn_00748d90(const char *text);
+BOOL CALLBACK fn_00748766(LPSTR locale);
+extern int g_00c80284;
+extern char *g_00c80294;
+
+extern int g_00c80284, g_00c8028c, g_00c80288;
+unsigned long fn_00748d57(const char *text);
+int fn_00748bba(unsigned short value);
+int fn_00748bd9(LCID locale, int checkName);
+
+BOOL CALLBACK fn_007489c0(LPSTR locale);
+
+BOOL CALLBACK fn_00748ab4(LPSTR locale);
+
+long fn_0073641f(const char *text);
+
+extern unsigned short g_0088fcf4[10];
+
+// HYPOTHESIS: 27 records at 44-byte intervals. Array lengths inferred from field spacing.
+struct LocaleEntry {
+ LCID id;
+ char language[8];
+ const char *languageName;
+ char abbreviated[4];
+ const char *countryName;
+ char countryCode[4], field11[8], field1004[8];
+};
+extern const LocaleEntry g_0088f850[];
+
+extern int g_00c7ffdc, g_00c7ffec, g_0088eddc;
+extern unsigned short g_00c80268, g_0088ebda[], *g_0088ebd0, *g_0088ebd4, *g_00c80254, *g_00c80258;
+int fn_00745f7c(DWORD type, const char *src, int length, unsigned short *out, int codePage, LCID locale, int strict);
+int fn_00749bdd(int, unsigned short *, int, unsigned short *, int, int);
+
+// FUNCTION: STARFLEETOP 0x0074800c
+void fn_0074800c(char *grouping)
+{
+	while (*grouping) {
+		if (*grouping >= '0' && *grouping <= '9')
+			*grouping -= '0';
+		else if (*grouping == ';') {
+			char *p = grouping;
+			do {
+				*p = p[1];
+			} while (*++p);
+			continue;
+		}
+		grouping++;
+	}
+}
