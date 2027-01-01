@@ -213,3 +213,9 @@ DName fn_0074472d()
 	DName quoted = DName('`') + fn_00741e8c();
 	return quoted + '\'';
 }
+
+// FUNCTION: STARFLEETOP 0x00744765
+DName fn_00744765()
+{
+	return fn_0074414b(DName(), 0, DName(), 1);
+}
