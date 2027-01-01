@@ -1,6 +1,63 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00745000.cpp
 // Functions: 0x00745040 to 0x00745f7c, 42 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <windows.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <string.h>
+void fn_007364d0(char *dest, const char *src);
+
+extern int g_00c81d54, g_00c81d50, g_00c7ff8c, g_00c80218;
+extern char *g_00c7fecc, **g_00c7ff98, **g_00c7ff90;
+extern unsigned char *g_00c82d84, *g_00c7ffa8, g_00c80114[260], g_00c81c41[];
+void fn_0073fa84();
+extern "C" void __cdecl _amsg_exit(int);
+void fn_00745938(unsigned char *, char **, char *, int *, int *);
+void fn_00745c1e(unsigned int *);
+
+extern int g_00c7fed4, g_0088ebc4;
+struct fn_00745e29_entry {
+	int code;
+	const char *message;
+};
+extern fn_00745e29_entry g_0088f728[];
+int fn_00749fed(const char *, const char *, unsigned int);
+
+struct fn_00745754_entry {
+	int key;
+	unsigned field4, field8;
+};
+typedef void (__cdecl *fn_00745616_handler)(int);
+typedef void (__cdecl *fn_00745616_fp)(int, int);
+extern int g_0088f710, g_0088f714;
+int *fn_0073c023();
+fn_00745754_entry *fn_00745754(int key, fn_00745754_entry *table);
+
+extern void (__cdecl *g_00c8021c)();
+void fn_00745e29(int);
+int fn_00749e1f(int);
+extern int g_0088f71c;
+extern HANDLE g_00c81a18;
+extern int g_00c81a1c;
+int fn_00745c4b();
+int fn_00749e61(unsigned);
+unsigned int *fn_00749ea9();
+
+#include "unsorted/fn_00744a09_pool.h"
+
+// FUNCTION: STARFLEETOP 0x00745040
+DName &DName::operator+=(const DName &other)
+{
+	if (other.fn_00744d09())
+		fn_007450a4(other.status);
+	else if (fn_00744d09())
+		*this = other;
+	else if (node = node->fn_0074539c())
+		node->fn_007453f1(other.node);
+	else
+		status = 3;
+	return *this;
+}
