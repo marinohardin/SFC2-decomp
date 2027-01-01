@@ -438,3 +438,9 @@ DName::DName(int code)
 	if (!node)
 		status = 3;
 }
+
+// FUNCTION: STARFLEETOP 0x00744cf5
+int DName::fn_00744cf5() const
+{
+	return !status || status == 2;
+}
