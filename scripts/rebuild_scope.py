@@ -4,8 +4,8 @@
     python3 scripts/rebuild_scope.py BASE
 
 Prints `rebuild` or `skip` for the files that differ between BASE and the working tree, untracked
-files included. `skip` only when every changed file is documentation, repository metadata or the
-chart script, which no build, harness or gate reads; any other file, or no changed file at all, is
+files included. `skip` only when every changed file is documentation, repository metadata, a
+workflow or the chart script, which no build, harness or gate reads; any other file, or no changed file at all, is
 `rebuild`.
 """
 import fnmatch
@@ -19,6 +19,9 @@ import sys
 # tools/progress_chart.py, whose gate runs whatever this says, but for the files in READ_BY_REBUILD.
 # tools/progress_chart.py only draws the README's pictures from progress.json; the test step runs
 # its tests on every change. scripts/progress.py works out the figures and is a gate: never list it.
+# A workflow says when and where a job runs (its time limit, its trigger), not how a function is
+# compiled or scored, and the test step runs the workflow tests on every change.
+# .github/actions/ stays off the list: its setup step installs the compiler.
 DOC_ONLY = (
     '*.md',
     '*.svg',
@@ -31,9 +34,14 @@ DOC_ONLY = (
     '.github/pull_request_template.md',
     '.github/CODEOWNERS',
     '.github/hotspots.txt',
+    '.github/ISSUE_TEMPLATE/*',
+    '.github/scripts/checkHotspots.sh',
+    '.github/workflows/*',
     'LICENSE*',
     'tools/progress_chart.py',
     'tests/test_progress_chart.py',
+    'tests/test_contributor_workflows.py',
+    'tests/test_workflow_pins.py',
 )
 
 # Files under a DOC_ONLY folder that the rebuild does read: the harness takes the end of a function

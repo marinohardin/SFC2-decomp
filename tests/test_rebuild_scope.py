@@ -45,6 +45,23 @@ def test_the_chart_script_and_its_tests_alone_skip_the_rebuild():
     ]) == 'skip'
 
 
+def test_workflows_and_their_tests_alone_skip_the_rebuild():
+    assert rebuild_scope.classify([
+        '.github/workflows/check.yml',
+        '.github/workflows/pull-request.yml',
+        '.github/ISSUE_TEMPLATE/claim.yml',
+        '.github/scripts/checkHotspots.sh',
+        'tests/test_workflow_pins.py',
+        'tests/test_contributor_workflows.py',
+    ]) == 'skip'
+
+
+def test_a_workflow_beside_code_or_the_compiler_setup_keeps_the_rebuild():
+    for path in ('op/Tiger/tsay.cpp', '.github/actions/setup/action.yml', 'scripts/check.sh',
+                 'harness/lib/verify.py', 'toolchain/fetch-native.sh'):
+        assert rebuild_scope.classify(['.github/workflows/check.yml', path]) == 'rebuild', path
+
+
 def test_any_source_tool_or_result_change_keeps_the_rebuild():
     for path in (
         'op/Common/DynamicAllocator.cpp',
@@ -62,7 +79,6 @@ def test_any_source_tool_or_result_change_keeps_the_rebuild():
         'ghidra/exports/functions.csv',
         'scripts/check.sh',
         'tests/test_manifest.py',
-        '.github/workflows/pull-request.yml',
         '.github/actions/setup/action.yml',
         '.githooks/pre-push',
         'pytest.ini',

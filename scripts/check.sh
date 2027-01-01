@@ -20,7 +20,7 @@
 #   6. the progress gate: no function loses its status (scripts/progress.py)
 #   7. the matched-set gate: no score drops below the base branch's. With the install and the
 #      compiler image, every matched function is rebuilt (harness/build-and-verify.sh), unless
-#      every changed file is documentation (scripts/rebuild_scope.py); otherwise only the
+#      every changed file is documentation or a workflow (scripts/rebuild_scope.py); then only the
 #      recorded scores are compared
 #
 # A step whose inputs are absent on this machine prints `skip: <why>` and does not fail; it is
@@ -155,7 +155,7 @@ elif [ -n "$have_install" ] && [ -n "$have_image" ] && [ "$scope" != skip ]; the
     fi
 else
     if [ "$scope" = skip ]; then
-        skip "only documentation changed since $base: the matched functions are not rebuilt; only their scores are held to it"
+        skip "only documentation or workflows changed since $base: the matched functions are not rebuilt; only their scores are held to it"
     else
         skip "no compiler (native or the sfcop-msvc6 image) or no install: the matched functions are not rebuilt; only their scores are held to $base"
     fi
