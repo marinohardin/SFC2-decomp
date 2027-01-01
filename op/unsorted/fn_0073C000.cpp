@@ -470,3 +470,22 @@ int fn_0073ca17(int fd)
 	*fn_00737762() = 0;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073ca74
+int fn_0073ca74(int fd)
+{
+	DWORD error;
+	if ((HANDLE)fn_00746c80(fd) != INVALID_HANDLE_VALUE &&
+			((fd != 1 && fd != 2) || fn_00746c80(1) != fn_00746c80(2)) &&
+			!CloseHandle((HANDLE)fn_00746c80(fd)))
+		error = GetLastError();
+	else
+		error = 0;
+	fn_00746c01(fd);
+	g_00c81a20[fd >> 5][36 * (fd & 31) + 4] = 0;
+	if (error) {
+		fn_007376e6(error);
+		return -1;
+	}
+	return 0;
+}
