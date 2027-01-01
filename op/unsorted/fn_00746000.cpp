@@ -534,3 +534,9 @@ void fn_0074692a(_FP80 *out, const double *number)
 	}
 	out->W[4] = (unsigned short)(sign | power);
 }
+
+// FUNCTION: STARFLEETOP 0x007469e0
+void fn_007469e0()
+{
+	_amsg_exit(2);
+}
