@@ -625,3 +625,28 @@ int fn_00746a62()
 	fn_0073b191(18);
 	return fd;
 }
+
+// FUNCTION: STARFLEETOP 0x00746b85
+int fn_00746b85(int fd, long handle)
+{
+	if ((unsigned)fd < (unsigned)g_00c81b20 && descriptorGroup(fd >> 5)[fd & 31].handle == -1) {
+		if (g_0088ebc4 == 1) {
+			switch (fd) {
+			case 0:
+				SetStdHandle(STD_INPUT_HANDLE, (HANDLE)handle);
+				break;
+			case 1:
+				SetStdHandle(STD_OUTPUT_HANDLE, (HANDLE)handle);
+				break;
+			case 2:
+				SetStdHandle(STD_ERROR_HANDLE, (HANDLE)handle);
+				break;
+			}
+		}
+		descriptorGroup(fd >> 5)[fd & 31].handle = handle;
+		return 0;
+	}
+	errno = 9;
+	*fn_00737762() = 0;
+	return -1;
+}
