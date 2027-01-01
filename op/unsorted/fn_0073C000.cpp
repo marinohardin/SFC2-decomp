@@ -96,3 +96,30 @@ int *fn_0073c023()
 	SetLastError(error);
 	return data;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c08a
+void fn_0073c08a(int *data)
+{
+	if (g_0088f150 != TLS_OUT_OF_INDEXES) {
+		if (!data)
+			data = (int *)TlsGetValue(g_0088f150);
+		if (data) {
+			if (data[9])
+				::operator delete((void *)data[9]);
+			if (data[10])
+				::operator delete((void *)data[10]);
+			if (data[12])
+				::operator delete((void *)data[12]);
+			if (data[14])
+				::operator delete((void *)data[14]);
+			if (data[16])
+				::operator delete((void *)data[16]);
+			if (data[17])
+				::operator delete((void *)data[17]);
+			if ((char *)data[20] != g_0088f698)
+				::operator delete((void *)data[20]);
+			::operator delete(data);
+		}
+		TlsSetValue(g_0088f150, 0);
+	}
+}
