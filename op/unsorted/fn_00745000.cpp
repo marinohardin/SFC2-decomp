@@ -193,3 +193,18 @@ DName::DName(fn_0074538f_node *head) throw()
 	status = flag4 = flag5 = flag6 = 0;
 	node = head;
 }
+
+// FUNCTION: STARFLEETOP 0x007453f1
+fn_0074538f_node *fn_0074538f_node::fn_007453f1(fn_0074538f_node *tail)
+{
+	if (tail) {
+		fn_0074538f_node *p = next;
+		if (p) {
+			while (p->next)
+				p = p->next;
+			p->next = tail;
+		} else
+			next = tail;
+	}
+	return this;
+}
