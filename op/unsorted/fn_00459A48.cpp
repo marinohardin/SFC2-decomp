@@ -8,7 +8,7 @@
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_0090bed8_type.h"
 #include <stdio.h>
-#include "unsorted/fn_005fb1e5_erase.h"
+
 #include "unsorted/fn_0045cabb_map.h"
 
 extern int g_00842c70;	// the ShowNetCommands setting; negative until it is read
@@ -17,7 +17,7 @@ extern int g_00842c78;	// the time of the last update of cmdStats.txt; negative 
 extern double g_00c7c148;	// the current time
 
 // Writes the count of each network command to the file.
-void fn_00459c26(std::map<int, int>* counts, FILE* file);
+void fn_00459c26(std::map<long, int>* counts, FILE* file);
 // 0x00458b0c hands it the command, which it does not read.
 // FUNCTION: STARFLEETOP 0x00459a48
 void fn_00459a48(int)
@@ -39,10 +39,10 @@ void fn_00459a74(int command)
 		if (g_00842c78 < 0)
 			g_00842c78 = g_00c7c148;
 
-		static std::map<int, int> total;
+		static std::map<long, int> total;
 		int totalCount = *((fn_0045cade_object*)&total)->fn_0045cade((char*)&command);
 		*((fn_0045cade_object*)&total)->fn_0045cade((char*)&command) = totalCount + 1;
-		static std::map<int, int> recent;
+		static std::map<long, int> recent;
 		int recentCount = *((fn_0045cade_object*)&recent)->fn_0045cade((char*)&command);
 		*((fn_0045cade_object*)&recent)->fn_0045cade((char*)&command) = recentCount + 1;
 
@@ -74,7 +74,7 @@ void fn_00459a74(int command)
 // class whose iterator step is claimed (0x0052e144). The original leaves the name unset for an
 // unknown command: the text goes to the buffer, which is never printed.
 // FUNCTION: STARFLEETOP 0x00459c26
-void fn_00459c26(std::map<int, int>* counts, FILE* file)
+void fn_00459c26(std::map<long, int>* counts, FILE* file)
 {
 	fn_0052e000_tree* tree = (fn_0052e000_tree*)counts;
 	for (fn_0052e144_Iterator it(tree->m_head->left); it.ptr != tree->m_head; it.fn_0052e144())
@@ -162,4 +162,4 @@ void fn_00459c26(std::map<int, int>* counts, FILE* file)
 }
 
 // The library's map destructor, which the two static maps of 0x00459a74 use.
-// FUNCTION: STARFLEETOP 0x0045a0d7 ??1?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAE@XZ
+// FUNCTION: STARFLEETOP 0x0045a0d7 ??1?$map@JHU?$less@J@std@@V?$allocator@H@2@@std@@QAE@XZ

@@ -780,3 +780,6 @@ address	base symbol	new symbol
 0x00406419	?fn_00406419@@YA?AVlocale@std@@V12@H@Z	?_Addfac@std@@YA?AVlocale@1@V21@PAV?$codecvt@DDH@1@@Z
 # The destructor of tPrimitiveSphere with its base's expanded into it: its deleting destructor (0x004ec28d) and the exit destructors of two of its globals (0x004ec24f, 0x004fe13e) call it.
 0x004ec26a	??1tSphere@@UAE@XZ	??1tPrimitiveSphere@@UAE@XZ
+# The map the network commands are counted in, whose two static objects 0x00459a74 makes, is not the map<int, int> of the chat controller (0x005fb00a): the executable has a tree destructor of its own for each (0x0045cb07, called by the map's destructor 0x0045a0d7; 0x005fb033, called by 0x005f8375). The key is long here, as 0x0045cade reads it.
+0x00459c26	?fn_00459c26@@YAXPAV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@PAU_iobuf@@@Z	?fn_00459c26@@YAXPAV?$map@JHU?$less@J@std@@V?$allocator@H@2@@std@@PAU_iobuf@@@Z
+0x0045cabb	??0?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAE@ABU?$less@H@1@ABV?$allocator@H@1@@Z	??0?$map@JHU?$less@J@std@@V?$allocator@H@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@H@1@@Z

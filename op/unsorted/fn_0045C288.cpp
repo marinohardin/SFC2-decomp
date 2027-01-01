@@ -398,22 +398,22 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 
 
 #include "unsorted/fn_0045cabb_map.h"
-#include "unsorted/fn_005fb1e5_erase.h"
 
-typedef std::map<int, int>::_Imp fn_0045cb07_tree;
+
+typedef std::map<long, int>::_Imp fn_0045cb07_tree;
 template<> fn_0045cb07_tree::~_Tree();	// 0x0045cb07, below
-// The constructor of std::map<int, int> from its predicate and allocator.
+// The constructor of std::map<long, int> from its predicate and allocator.
 // FUNCTION: STARFLEETOP 0x0045cabb
-template<> std::map<int, int>::map(const std::less<int>& pred, const std::allocator<int>& al)
+template<> std::map<long, int>::map(const std::less<long>& pred, const std::allocator<int>& al)
 	: _Tr(pred, false, al)
 {
 }
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the constructor above.
 #pragma inline_depth( 0 )
-void fn_0045cabb_use(const std::less<int>& pred, const std::allocator<int>& al)
+void fn_0045cabb_use(const std::less<long>& pred, const std::allocator<int>& al)
 {
-	std::map<int, int> map(pred, al);
+	std::map<long, int> map(pred, al);
 }
 #pragma inline_depth()
 
@@ -473,7 +473,7 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 
 
 
-// The library's ~_Tree of the map 0x0045a0d7 destroys. MATCH-ONLY: its range erase by the claimed name. HYPOTHESIS: int, not long; the code fits both.
+// The library's ~_Tree of the map 0x0045a0d7 destroys. MATCH-ONLY: its range erase by the claimed name. HYPOTHESIS: its key is long (unsorted/fn_0045cabb_map.h).
 // FUNCTION: STARFLEETOP 0x0045cb07
 template<> fn_0045cb07_tree::~_Tree()
 {
