@@ -34,6 +34,8 @@ class tAIOffensiveOfficer : public tAIOfficer
 public:
 	tAIOffensiveOfficer(int aShipID, tObject_005237dc *aPower);
 	virtual ~tAIOffensiveOfficer();
+	// 0x00519854, in the vftable: keeps the formation and hands it to every officer in the list.
+	virtual void vfunction5(tObject_00525081 *param_1);
 	// HYPOTHESIS: as tAIDefensiveOfficer's vfunction15: rates a selector against the target's ID.
 	virtual float vfunction15(int *param_1, int param_2);
 	void fn_0051e275_inline(const int &param_1, const int &param_2);
@@ -89,7 +91,7 @@ public:
 	tAIOfficer *field_0x174;                // +0x174, the phaser officer
 	// HYPOTHESIS: 0x0051e454 sets it to 3 for a ship standing still outside a larger formation.
 	short field_0x178;                      // +0x178
-	int field_0x17c;                        // +0x17c
+	tObject_00525081 *field_0x17c;          // +0x17c
 	char field_0x180[0x2];
 	tAIOffensiveOfficer_Pair field_0x182[5];	// +0x182
 	float field_0x198;                      // +0x198, the constructor copies fField0c

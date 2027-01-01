@@ -14,7 +14,7 @@ class tTallyButton : public tValueBtn
 {
 public:
 	tTallyButton() { field_17c = true; }	// stored after the vftables
-	virtual ~tTallyButton();	// 0x004c8eee; the deleting form is 0x004ca357
+	// No destructor is declared: the implicit one is 0x004c8eee, the deleting form 0x004ca357.
 	// 0x004ca390 (ret 4): tObjBase's slot 7 (0x0067d040) with the area unless field_17c is set.
 	virtual void vfunction8( const tRect *area );
 	// 0x004ca373 (ret 4): stores the flag in field_17c, then calls slot 17 when set, else
