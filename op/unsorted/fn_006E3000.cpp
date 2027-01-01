@@ -961,6 +961,7 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const nod
 }
 
 #include "unsorted/fn_006e45b0_tree.h"
+#include "unsorted/fn_006e3ba0_value.h"
 // The class is in the header above; empty lines keep the line numbers.
 
 
@@ -997,6 +998,12 @@ inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
 _Last:
 		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true)); }
 	return (_Pairib(_P, false));
+}
+
+// FUNCTION: STARFLEETOP 0x006e3ba0
+fn_006e3ba0_value::fn_006e3ba0_value(const unsigned long& _V1, tObject_006dbc40* const& _V2)
+	: first(_V1), second(_V2)
+{
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
