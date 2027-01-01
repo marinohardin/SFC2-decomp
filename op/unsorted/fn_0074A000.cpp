@@ -460,3 +460,124 @@ unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, cons
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0074acbb
+void fn_0074acbb(char code, const struct tm *time, char **dest, unsigned int *remaining, char **names)
+{
+	int weekday, week, hour;
+	switch (code) {
+	case 'a':
+		fn_0074b0aa(names[time->tm_wday], dest, remaining);
+		break;
+	case 'A':
+		fn_0074b0aa(names[7 + time->tm_wday], dest, remaining);
+		break;
+	case 'b':
+		fn_0074b0aa(names[14 + time->tm_mon], dest, remaining);
+		break;
+	case 'B':
+		fn_0074b0aa(names[26 + time->tm_mon], dest, remaining);
+		break;
+	case 'c':
+		if (g_00c819f8) {
+			g_00c819f8 = 0;
+			fn_0074b189(names[41], time, dest, remaining, names);
+			if (*remaining) {
+				*(*dest)++ = ' ';
+				--*remaining;
+				fn_0074b189(names[42], time, dest, remaining, names);
+			}
+		} else {
+			fn_0074b189(names[40], time, dest, remaining, names);
+			if (*remaining) {
+				*(*dest)++ = ' ';
+				--*remaining;
+				fn_0074b189(names[42], time, dest, remaining, names);
+			}
+		}
+		break;
+	case 'd':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_mday, 2, dest, remaining);
+		break;
+	case 'H':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_hour, 2, dest, remaining);
+		break;
+	case 'I':
+		g_00c819fc = g_00c819f8;
+		hour = time->tm_hour % 12;
+		fn_0074b0d1(hour ? hour : 12, 2, dest, remaining);
+		break;
+	case 'j':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_yday + 1, 3, dest, remaining);
+		break;
+	case 'm':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_mon + 1, 2, dest, remaining);
+		break;
+	case 'M':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_min, 2, dest, remaining);
+		break;
+	case 'p':
+		if (time->tm_hour <= 11) fn_0074b0aa(names[38], dest, remaining);
+		else fn_0074b0aa(names[39], dest, remaining);
+		break;
+	case 'S':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_sec, 2, dest, remaining);
+		break;
+	case 'U':
+		g_00c819fc = g_00c819f8;
+		weekday = time->tm_wday;
+weekNumber:
+		if (time->tm_yday < weekday)
+			week = 0;
+		else {
+			week = time->tm_yday / 7;
+			if (time->tm_yday % 7 >= weekday)
+				++week;
+		}
+		fn_0074b0d1(week, 2, dest, remaining);
+		break;
+	case 'w':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_wday, 1, dest, remaining);
+		break;
+	case 'W':
+		g_00c819fc = g_00c819f8;
+		weekday = time->tm_wday == 0 ? 6 : time->tm_wday - 1;
+		goto weekNumber;
+	case 'x':
+		if (g_00c819f8) {
+			g_00c819f8 = 0;
+			fn_0074b189(names[41], time, dest, remaining, names);
+		} else {
+			fn_0074b189(names[40], time, dest, remaining, names);
+		}
+		break;
+	case 'X':
+		g_00c819f8 = 0;
+		fn_0074b189(names[42], time, dest, remaining, names);
+		break;
+	case 'y':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1(time->tm_year % 100, 2, dest, remaining);
+		break;
+	case 'Y':
+		g_00c819fc = g_00c819f8;
+		fn_0074b0d1((time->tm_year / 100 + 19) * 100 + time->tm_year % 100, 4, dest, remaining);
+		break;
+	case 'Z':
+	case 'z':
+		fn_00740d64();
+		fn_0074b0aa(g_0088f670[time->tm_isdst != 0], dest, remaining);
+		break;
+	case '%':
+		*(*dest)++ = '%';
+		--*remaining;
+		break;
+	}
+}
