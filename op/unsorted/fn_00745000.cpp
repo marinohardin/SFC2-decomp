@@ -647,3 +647,33 @@ void fn_00745df0()
 		fn_00745e29(255);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00745e29
+void fn_00745e29(int code)
+{
+	unsigned i;
+	for (i = 0; i < 18; ++i)
+		if (code == g_0088f728[i].code)
+			break;
+	if (code != g_0088f728[i].code)
+		return;
+	if (g_00c7fed4 == 1 || (!g_00c7fed4 && g_0088ebc4 == 1)) {
+		DWORD written;
+		WriteFile(GetStdHandle(STD_ERROR_HANDLE), g_0088f728[i].message,
+			strlen(g_0088f728[i].message), &written, 0);
+	} else if (code != 252) {
+		char message[160], path[MAX_PATH];
+		if (!GetModuleFileNameA(0, path, sizeof(path)))
+			strcpy(path, "<program name unknown>");
+		char *name = path;
+		if (strlen(path) + 1 > 60) {
+			name = path + strlen(path) - 59;
+			strncpy(name, "...", 3);
+		}
+		strcpy(message, "Runtime Error!\n\nProgram: ");
+		fn_007364d0(message, name);
+		fn_007364d0(message, "\n\n");
+		fn_007364d0(message, g_0088f728[i].message);
+		fn_00749fed(message, "Microsoft Visual C++ Runtime Library", 0x12010);
+	}
+}
