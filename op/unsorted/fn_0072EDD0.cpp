@@ -66,3 +66,17 @@ extern "C" void *__cdecl malloc(size_t size)
 		;
 	return block;
 }
+
+// FUNCTION: STARFLEETOP 0x0072ef40
+extern "C" void *__cdecl calloc(size_t count, size_t elementSize)
+{
+	size_t size = count * elementSize;
+	if (!size)
+		size = 4;
+	else
+		size = (size + 3) & ~3U;
+	void *block;
+	while (!(block = fn_0072fff0(g_00c7fe34, size, 1)) && fn_00731340(size, 1))
+		;
+	return block;
+}
