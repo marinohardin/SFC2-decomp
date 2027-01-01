@@ -336,3 +336,10 @@ void fn_00746596(unsigned *destination, const unsigned *source)
 	for (int i = 0; i < 3; ++i)
 		*dest++ = *src++;
 }
+
+// FUNCTION: STARFLEETOP 0x007465b1
+void fn_007465b1(unsigned int *value)
+{
+	for (int i = 0; i < 3; ++i)
+		*value++ = 0;
+}
