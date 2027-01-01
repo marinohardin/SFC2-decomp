@@ -462,3 +462,13 @@ int DName::fn_00744d39() const
 {
 	return !fn_00744d09() && flag6;
 }
+
+// FUNCTION: STARFLEETOP 0x00744d54
+int DName::fn_00744d54() const
+{
+	int count = 0;
+	if (!fn_00744d09())
+		for (fn_0074538f_node *p = node; p; p = p->next)
+			count += p->length();
+	return count;
+}
