@@ -95,3 +95,13 @@ void fn_0073dd82(int ch, int repeats, FILE *stream, int *count)
 
 #include <stdio.h>
 void fn_0073dd4d(int ch, FILE *stream, int *count);
+
+// FUNCTION: STARFLEETOP 0x0073ddb3
+void fn_0073ddb3(const char *text, int length, FILE *stream, int *count)
+{
+	while (length-- > 0) {
+		fn_0073dd4d(*text++, stream, count);
+		if (*count == -1)
+			break;
+	}
+}
