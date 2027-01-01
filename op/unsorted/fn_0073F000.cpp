@@ -219,3 +219,20 @@ int fn_0073f849(int codePage)
 	}
 	return codePage;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f893
+int fn_0073f893(int codePage)
+{
+	switch (codePage) {
+	case 932:
+		return 0x411;
+	case 936:
+		return 0x804;
+	case 949:
+		return 0x412;
+	case 950:
+		return 0x404;
+	default:
+		return 0;
+	}
+}
