@@ -109,6 +109,10 @@ void	ReadAtInterrupt	( void )
 	theAsynchSoundQueue->mReadNextInterrupt();
 }
 
+// MATCH-ONLY: the lock's atexit destructor, which the compiler writes, claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0066fa20 _$E21
+tAtomicLock	tSoundFileIO::fLock;
+
 // FUNCTION: STARFLEETOP 0x0066ebd0
 tAsynchSoundQueue::tAsynchSoundQueue( void )
 {
