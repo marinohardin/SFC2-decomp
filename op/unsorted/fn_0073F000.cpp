@@ -140,3 +140,12 @@ int fn_0073f495(unsigned char status)
 		result = 0;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f4c2
+double fn_0073f4c2(double value, int exponent)
+{
+	unsigned short *words = (unsigned short *)&value;
+	double result = value;
+	((unsigned short *)&result)[3] = (unsigned short)((words[3] & 0x800f) | (((unsigned)exponent + 1022) << 4));
+	return result;
+}
