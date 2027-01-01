@@ -330,3 +330,13 @@ int fn_00748b54(const char *codePage)
 	}
 	return fn_0073641f(codePage);
 }
+
+// FUNCTION: STARFLEETOP 0x00748bba
+int fn_00748bba(unsigned short value)
+{
+	for (unsigned short *p = g_0088fcf4; p < g_0088fcf4 + 10; p++) {
+		if (value == *p)
+			return 0;
+	}
+	return 1;
+}
