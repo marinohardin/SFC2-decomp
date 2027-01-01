@@ -224,3 +224,28 @@ void tPresence::fn_005daed9( unsigned long context )
 {
 	fn_006b9c80( (fn_006b9c80_object**)m04 );
 }
+
+// The callbacks that the members above give the calls they start; the context is the object.
+// FUNCTION: STARFLEETOP 0x005daee6
+void fn_005daee6( void* handle, const fn_005dac76_argument* value, void* context )
+{
+	((fn_005da821_owner*)context)->fn_005dac76( handle, value );
+}
+
+// FUNCTION: STARFLEETOP 0x005daef8
+void fn_005daef8( void* handle, const long* value, void* context )
+{
+	((fn_005da821_owner*)context)->fn_005dad2e( handle, value );
+}
+
+// FUNCTION: STARFLEETOP 0x005daf0a
+void fn_005daf0a( void* handle, const long* value, void* context )
+{
+	((fn_005da821_owner*)context)->fn_005dad5f( handle, value );
+}
+
+// FUNCTION: STARFLEETOP 0x005daf1c
+void fn_005daf1c( void* handle, const fn_005dad90_argument* value, void* context )
+{
+	((fn_005da821_owner*)context)->fn_005dad90( handle, value );
+}

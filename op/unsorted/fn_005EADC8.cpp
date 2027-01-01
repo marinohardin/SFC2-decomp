@@ -18,6 +18,14 @@
 // and 0x005eae4a pass it on.
 #include "unsorted/g_00c391e8_Owner.h"
 
+// Erases all the sprites.
+// MATCH-ONLY: the casts reach the erase under the name it is claimed with.
+// FUNCTION: STARFLEETOP 0x005eadcd
+void tMovementArrow::fn_005eadcd()
+{
+	( (fn_005eb438_owner&)field_4 ).fn_005eb449( (fn_005eb4a0_elem*)field_4.begin(), (fn_005eb4a0_elem*)field_4.end() );
+}
+
 // HYPOTHESIS: the number at +0x14 indexes 56-byte records at +0x4, each drawn from as a
 // fn_005e1cfb_owner.
 // FUNCTION: STARFLEETOP 0x005eaddc
@@ -87,6 +95,12 @@ int * fn_005eae6a_owner::fn_005eae6a()
 const tPoint &tMovementArrow::fn_005eae6e()
 {
 	return *(const tPoint *)field_40;
+}
+
+// FUNCTION: STARFLEETOP 0x005eae72
+void tMovementArrow::fn_005eae72( const tPoint &point )
+{
+	*(tPoint *)field_40 = point;
 }
 
 // HYPOTHESIS: the owner is unnamed; the object at +0x58 has a child list whose first tGauge is

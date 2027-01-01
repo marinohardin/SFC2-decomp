@@ -238,6 +238,13 @@ void tTree_005ea14b::fn_005e93c2()
 	m_nil = 0;
 }
 
+// The value's vector, which the exe destroys under the icon vector's name (see above).
+// FUNCTION: STARFLEETOP 0x005e93fa
+tTree_005ea14b::tValue::~tValue()
+{
+	reinterpret_cast< fn_005e45d3_vector* >( m_08 )->~fn_005e45d3_vector();
+}
+
 // HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005e98a6 (declared
 // again below).
 class fn_005e9425_tree
