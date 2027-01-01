@@ -61,3 +61,21 @@ DName &DName::operator+=(const DName &other)
 		status = 3;
 	return *this;
 }
+
+// FUNCTION: STARFLEETOP 0x007450a4
+DName &DName::fn_007450a4(int code)
+{
+	if (!fn_00744d09() && code != 1 && code != 3) {
+		void *storage = g_00c800e0.fn_00744a09(sizeof(fn_00745576_status), 0);
+		fn_0074538f_node *tail = storage ? ::new (storage) fn_00745576_status(code) : 0;
+		if (tail) {
+			if (node = node->fn_0074539c())
+				node->fn_007453f1(tail);
+		} else
+			node = 0;
+		if (!node)
+			status = 3;
+	} else
+		fn_007451ed(code);
+	return *this;
+}
