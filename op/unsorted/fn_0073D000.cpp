@@ -131,3 +131,27 @@ int fn_00747041(unsigned short *value, const char **end, const char *text,
 int fn_007467d1(unsigned short *value, double *result);
 
 int *fn_0073de16(int *out, const char *text);
+
+// FUNCTION: STARFLEETOP 0x0073de16
+int *fn_0073de16(int *out, const char *text)
+{
+	unsigned short value[6];
+	const char *end;
+	union { double number; int bits[2]; } result;
+	int status = 0;
+	int flags = fn_00747041(value, &end, text, 0, 0, 0, 0);
+	if (flags & 4) {
+		status = 0x200;
+		result.bits[1] = result.bits[0] = 0;
+	} else {
+		int conversion = fn_007467d1(value, &result.number);
+		if ((flags & 2) || conversion == 1)
+			status = 0x80;
+		if ((flags & 1) || conversion == 2)
+			status |= 0x100;
+	}
+	out[1] = end - text;
+	out[0] = status;
+	*(double *)(out + 4) = result.number;
+	return out;
+}
