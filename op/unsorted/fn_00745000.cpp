@@ -229,3 +229,9 @@ fn_00745454_text::fn_00745454_text(const char *src, int count)
 		size = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00745500
+fn_00745500_ref::fn_00745500_ref(DName *other) throw()
+{
+	value = other && (other->status == 1 || other->status == 3) ? 0 : other;
+}
