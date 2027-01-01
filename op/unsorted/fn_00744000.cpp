@@ -561,3 +561,19 @@ DName DName::operator+(int other) const
 		result.fn_007450a4(other);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00744f6f
+DName &DName::fn_00744f6f(char value)
+{
+	if (value) {
+		if (fn_00744d09())
+			fn_00745159(value);
+		else if (node = node->fn_0074539c()) {
+			void *storage = g_00c800e0.fn_00744a09(sizeof(fn_0074541a_char), 0);
+			node->fn_007453f1(storage ? ::new (storage) fn_0074541a_char(value) : 0);
+		}
+		else
+			status = 3;
+	}
+	return *this;
+}
