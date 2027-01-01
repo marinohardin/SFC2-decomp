@@ -15,3 +15,13 @@ void std::ios_base::_Callfns(event action)
 	for (_Fnarray *entry = _Calls; entry; entry = entry->_Next)
 		entry->_Pfn(action, *this, entry->_Index);
 }
+
+// FUNCTION: STARFLEETOP 0x0074c110
+void std::ios_base::_Addstd()
+{
+	std::_Lockit lock;
+	while (_Stdstr < 8 && g_00c802d4[_Stdstr] && g_00c802d4[_Stdstr] != this)
+		++_Stdstr;
+	g_00c802d4[_Stdstr] = this;
+	++g_00c802f8[_Stdstr];
+}
