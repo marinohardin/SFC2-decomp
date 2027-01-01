@@ -455,3 +455,18 @@ int fn_0073c984(int fd)
 	errno = EBADF;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073ca17
+int fn_0073ca17(int fd)
+{
+	if ((unsigned int)fd < (unsigned int)g_00c81b20 &&
+			(g_00c81a20[fd >> 5][36 * (fd & 31) + 4] & 1)) {
+		fn_00746cc2(fd);
+		int result = fn_0073ca74(fd);
+		fn_00746d21(fd);
+		return result;
+	}
+	errno = EBADF;
+	*fn_00737762() = 0;
+	return -1;
+}
