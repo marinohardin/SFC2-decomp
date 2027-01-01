@@ -69,3 +69,16 @@ int fn_0073d60c(FILE *stream, const char *format, va_list args);
 
 #include <stdio.h>
 int fn_0073c1e1(int ch, FILE *stream);
+
+// FUNCTION: STARFLEETOP 0x0073dd4d
+void fn_0073dd4d(int ch, FILE *stream, int *count)
+{
+	if ((--stream->_cnt >= 0 ? (unsigned char)(*stream->_ptr++ = (char)ch)
+				: fn_0073c1e1(ch, stream)) == EOF)
+		*count = -1;
+	else
+		++*count;
+}
+
+#include <stdio.h>
+void fn_0073dd4d(int ch, FILE *stream, int *count);
