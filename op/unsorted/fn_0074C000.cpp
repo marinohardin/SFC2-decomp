@@ -25,3 +25,23 @@ void std::ios_base::_Addstd()
 	g_00c802d4[_Stdstr] = this;
 	++g_00c802f8[_Stdstr];
 }
+
+// FUNCTION: STARFLEETOP 0x0074c196
+void std::ios_base::_Tidy()
+{
+	_Callfns(erase_event);
+	_Iosarray *item = _Arr;
+	while (item) {
+		_Iosarray *next = item->_Next;
+		delete item;
+		item = next;
+	}
+	_Arr = 0;
+	_Fnarray *entry = _Calls;
+	while (entry) {
+		_Fnarray *next = entry->_Next;
+		delete entry;
+		entry = next;
+	}
+	_Calls = 0;
+}
