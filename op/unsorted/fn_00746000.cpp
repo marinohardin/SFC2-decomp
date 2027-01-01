@@ -176,3 +176,18 @@ int fn_00746146(int sig)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x007462c8
+fn_007462c8_entry *fn_007462c8(int key, fn_007462c8_entry *table)
+{
+	fn_007462c8_entry *entry = table;
+	while (entry->key != key) {
+		if (++entry >= table + g_0088f71c)
+			break;
+	}
+	if (entry >= table + g_0088f71c || entry->key != key)
+		return 0;
+	return entry;
+}
+
+unsigned int fn_00746305(unsigned int value, unsigned int mask);
