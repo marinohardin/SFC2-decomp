@@ -286,3 +286,16 @@ unsigned int fn_007463e2(unsigned int flags)
 		control |= 0x1000;
 	return control;
 }
+
+// FUNCTION: STARFLEETOP 0x0074646b
+int fn_0074646b(const unsigned int *value, int bit)
+{
+	int index = bit / 32;
+	int shift = 31 - bit % 32;
+	if (value[index] & ~(~0U << shift))
+		return 0;
+	while (++index < 3)
+		if (value[index])
+			return 0;
+	return 1;
+}
