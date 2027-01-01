@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TGSOUNDPART_MGETGLOBALVOLUME // MATCH-ONLY: declares 0x006b3310's member
 #include "unsorted/tDDSurface.h"
 #include "unsorted/tGDISurface.h"
 #include "unsorted/tSysMemSurf.h"
@@ -10,6 +11,7 @@
 #include "unsorted/tGLRectI.h"
 #include "Tiger/tSndMemMgr.h"
 #include "dmp3d/glsurface/tDDSurfMgr.h"
+#include "Tiger/tgSound.h"
 
 // HYPOTHESIS: the slot name follows the field read, the lock count.
 // FUNCTION: STARFLEETOP 0x006b32f0
@@ -23,6 +25,12 @@ unsigned char tGDISurface::mLock()
 {
     ++field_0054;
     return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006b3310
+long tgSoundPart::mGetGlobalVolume()
+{
+    return field_0x54;
 }
 
 // FUNCTION: STARFLEETOP 0x006b3320

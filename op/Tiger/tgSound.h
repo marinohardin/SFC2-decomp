@@ -955,6 +955,10 @@ public:
     // ("Someone is waiting for control!"). The name is ours.
     int8u fSomeoneIsWaitingForControl;
     unsigned char field_0x12a;
+#ifdef TGSOUNDPART_MGETGLOBALVOLUME // MATCH-ONLY: only unsorted/fn_006B32F0.cpp declares it
+    // HYPOTHESIS: its slot in the vtable is not known; the linker shares its body (0x006b3310).
+    virtual long mGetGlobalVolume();
+#endif
 };
 
 extern tgSoundPart* atgSoundPart;
