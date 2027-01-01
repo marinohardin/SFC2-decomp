@@ -191,3 +191,9 @@ fn_007462c8_entry *fn_007462c8(int key, fn_007462c8_entry *table)
 }
 
 unsigned int fn_00746305(unsigned int value, unsigned int mask);
+
+// FUNCTION: STARFLEETOP 0x0074633a
+unsigned int fn_0074633a(unsigned int value, unsigned int mask)
+{
+	return fn_00746305(value, mask & ~0x80000U);
+}
