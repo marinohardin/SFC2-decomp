@@ -71,56 +71,63 @@ bool __fastcall fn_00526adf(void* p)
 	return false;
 }
 
-#include "unsorted/tRealitiveFlightPath.h"
+#include "unsorted/tObject_0096eca8.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00526b55
+void tRealitiveFlightPath::fn_00526b55()
+{
+	bool docked = false;
+	tShipFlightPath* own = (tShipFlightPath*)gObject_0096eca8.fn_00528ddb(field_10, field_14, field_18, 0);
+	if (m87c != -1)
+	{
+		tShipFlightPath* other = (tShipFlightPath*)gObject_0096eca8.fn_00528ddb(m87c, m880, m884, 0);
+		if (fn_00526adf(this))
+		{
+			docked = true;
+		}
+		if (!docked && other->field_34 == 1 && ((fn_00526d57_Element*)other->field_28)->field_14 <= 0.00001)
+		{
+			m889 = *(tPoint3*)other->field_28;
+			m896 = ((fn_00526d57_Element*)other->field_28)->field_c;
+		}
+		else
+		{
+			m888 = true;
+			if (!docked)
+			{
+				field_34 = fn_0052702f(other, own);
+			}
+			else
+			{
+				tShipFlightPath ownCopy(*own);
+				tShipFlightPath otherCopy(*other);
+				int i;
+				for (i = 0; i < ownCopy.field_34; i++)
+				{
+					ownCopy.field_38[i].field_14 = 0.0f;
+				}
+				for (i = 0; i < otherCopy.field_34; i++)
+				{
+					otherCopy.field_38[i].field_14 = 0.0f;
+				}
+				field_34 = fn_0052702f(&otherCopy, &ownCopy);
+			}
+			goto done;	// MATCH-ONLY: 0x00526b55; a call and a return here put the two branches above in another order
+		}
+	}
+	m888 = false;
+	*(fn_00526d57_Element*)field_28 = *(fn_00526d57_Element*)own->field_28;
+	field_2c = own->field_2c;
+	field_30 = own->field_30;
+	field_34 = own->field_34;
+	int i;
+	for (i = 0; i < field_34; i++)
+	{
+		field_38[i] = own->field_38[i];
+	}
+done:
+	fn_00526de4();
+}
 
 // FUNCTION: STARFLEETOP 0x00526cdc
 tShipFlightPath::tShipFlightPath(const tShipFlightPath& other)
@@ -164,6 +171,32 @@ fn_00526d57_Element& fn_00526d57_Element::operator=(const fn_00526d57_Element& o
 	field_4c = other.field_4c;
 	field_50 = other.field_50;
 	return *this;
+}
+
+short fn_00526ee6(float x, float y);
+
+// FUNCTION: STARFLEETOP 0x00526de4
+void tRealitiveFlightPath::fn_00526de4()
+{
+	for (unsigned char i = 0; i < field_34; i++)
+	{
+		tPoint3 offset = m889 - *(tPoint3*)&field_38[i];
+		float distance = offset.mLength();
+		m898[i].m0 = distance;
+		if (distance != 0.0f)
+		{
+			m898[i].me = fn_00526ee6(offset.x / distance, offset.y / distance);
+			m898[i].mc = fn_00526ee6(-(offset.x / distance), -(offset.y / distance));
+		}
+		else
+		{
+			m898[i].me = 0;
+			m898[i].mc = 0;
+		}
+		int mode = 0;
+		m898[i].m4 = fn_00527417(field_38[i].field_18, m898[i].me, &mode);
+		m898[i].m8 = mode;
+	}
 }
 
 // HYPOTHESIS: four tables of 10001 shorts, one per quadrant, indexed by the first argument's
