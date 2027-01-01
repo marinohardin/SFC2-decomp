@@ -141,7 +141,7 @@ template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_neg_format(
 template<> std::ctype<wchar_t>::~ctype()
 {
 	if( _Ctype._Delfl )
-		delete (void*)_Ctype._Table;
+		free( (void*)_Ctype._Table );
 }
 
 // FUNCTION: STARFLEETOP 0x007505f7
@@ -466,7 +466,7 @@ int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* text,
 }
 
 // FUNCTION: STARFLEETOP 0x00750edb
-char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
+inline char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
 {
 	char* p = buffer;
 	*p++ = '%';
@@ -548,3 +548,9 @@ void fn_emit_0075067e( void* storage )
 
 #include "unsorted/fn_0074eedb_narrow.h"
 #include "unsorted/fn_007514e3_init.h"
+
+// MATCH-ONLY: makes VC6 emit _Ffmt, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+struct fn_emit_00750edb : std::num_put<wchar_t, fn_0075076e_Iter> { static char* use( char* buffer, std::ios_base::fmtflags flags ) { return _Ffmt( buffer, 0, flags ); } };
+char* fn_emit_00750edb_use( char* buffer, std::ios_base::fmtflags flags ) { return fn_emit_00750edb::use( buffer, flags ); }
+#pragma inline_depth()
