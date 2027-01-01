@@ -126192,12 +126192,12 @@
   },
   "0x005c7fbb": {
    "name": "FUN_005c7fbb",
-   "symbol": "?fn_005c7fbb@@YIJPAVtCurrentTime@@J@Z",
+   "symbol": "?fn_005c7fbb@@YIJPAVtCurrentTime@@Ufn_005c7fbb_index@@@Z",
    "unit": "unsorted/fn_005C7EAC.cpp",
    "size": 11,
-   "score": 26.667,
-   "exact": false,
-   "recorded": "2026-11-26"
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-31"
   },
   "0x005c7fc6": {
    "name": "FUN_005c7fc6",
