@@ -269,3 +269,9 @@ DName fn_007447cb(const DName &name)
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00744955
+DName fn_00744955()
+{
+	return fn_0074414b(DName(), 0, DName(), 0);
+}
