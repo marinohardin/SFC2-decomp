@@ -544,3 +544,88 @@ float tRealitiveFlightPath::fn_00527570(float &a)
 	tPoint3 offset = m889 - ((fn_00527a2c_Holder*)&field_38[field_34 - 1])->fn_00527a2c();
 	return offset.mLength();
 }
+
+#include "Source/entity/entity_physical.h"
+#include "unsorted/tApp3dBase.h"	// tView3D
+
+// HYPOTHESIS: chooses which paths are drawn, one bit for each value of field_18 and 0x1ff for all;
+// unsigned because it is read zero-extended.
+extern unsigned short g_0096ea1c;
+
+// Sets the colour and the model matrix for drawing the path; false when it is not to be drawn.
+// FUNCTION: STARFLEETOP 0x005277b0
+bool tRealitiveFlightPath::vfunction1(class tView3D* view)
+{
+	if (field_34 <= 0)
+	{
+		return false;
+	}
+	switch (g_0096ea1c)
+	{
+	case 0x1ff:
+		break;
+	case 0x20:
+		if (field_18 != 4)
+			return false;
+		break;
+	case 8:
+		if (field_18 != 0)
+			return false;
+		break;
+	case 4:
+		if (field_18 != 3)
+			return false;
+		break;
+	case 2:
+		if (field_18 != 2)
+			return false;
+		break;
+	case 1:
+		if (field_18 != 1)
+			return false;
+		break;
+	default:
+		return false;
+	}
+	float red;
+	float green;
+	float blue;
+	switch (field_18)
+	{
+	case 0:
+		red = 0.5f;
+		green = 0.5f;
+		blue = 0.5f;
+		break;
+	case 1:
+		red = 0.0f;
+		green = 0.0f;
+		blue = 0.5f;
+		break;
+	case 2:
+		red = 0.0f;
+		green = 0.5f;
+		blue = 0.0f;
+		break;
+	case 3:
+		red = 0.5f;
+		green = 0.0f;
+		blue = 0.0f;
+		break;
+	case 4:
+		red = 0.5f;
+		green = 0.5f;
+		blue = 0.0f;
+		break;
+	}
+	view->mVtxColor(red, green, blue);
+	tMatrix matrix;
+	if (m888)
+	{
+		tPhysicalEntity* entity = (tPhysicalEntity*)((tEntityMgr*)&gObject_008e1060)->fn_004249d3(m87c);
+		matrix = *entity->fn_00413b34(false);
+		matrix.mRotX(-0x800);
+	}
+	view->mSetModelMtx(matrix);
+	return true;
+}
