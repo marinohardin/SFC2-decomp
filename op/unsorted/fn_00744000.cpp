@@ -160,3 +160,22 @@ invalid:
 	}
 	return DName(2);
 }
+
+// FUNCTION: STARFLEETOP 0x0074454d
+DName fn_0074454d(const DName &name, int pointer)
+{
+	if (*g_00c800fc) {
+		if (pointer && *g_00c800fc == 'X') {
+			++g_00c800fc;
+			if (name.fn_00744d09())
+				return DName("void");
+			return DName("void ") + name;
+		}
+		if (*g_00c800fc == 'Y') {
+			++g_00c800fc;
+			return fn_007445df(name);
+		}
+		return fn_0074379d(name);
+	}
+	return DName(2) + name;
+}
