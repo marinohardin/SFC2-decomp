@@ -12,13 +12,14 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/Optex.inl"
 
-// MATCH-ONLY: 0x00717580 calls the out-of-line copy of tOptex::TryEnter (0x00429785), which the other
-// functions expand. With the body on tOptex itself the unit would emit a second copy of it, so it
-// stands on a class that adds nothing to tOptex.
+// MATCH-ONLY: 0x00717580 calls the out-of-line copy of tOptex::TryEnter (0x00429785) and 0x007176f0 that
+// of Enter (0x00429717), which the other functions expand. With the bodies on tOptex itself the unit
+// would emit second copies of them, so they stand on a class that adds nothing to tOptex.
 class fn_00717170_optex : public tOptex
 {
 public:
 	bool TryEnter();
+	void Enter();
 };
 
 inline bool fn_00717170_optex::TryEnter()
@@ -66,7 +67,7 @@ inline void tOptex::Wait()
 	::WaitForSingleObject( fEvent, INFINITE );
 }
 
-inline void tOptex::Enter()
+inline void fn_00717170_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -79,7 +80,7 @@ inline void tOptex::Enter()
 		return;
 	}
 
-	if( static_cast< fn_00717170_optex* >( this )->TryEnter() )
+	if( TryEnter() )
 	{
 		return;
 	}
@@ -135,8 +136,9 @@ inline void tOptex::Leave()
 }
 
 // MATCH-ONLY: tOptex::tGuard under a name of its own, with the SDK's inline members; under the
-// guard's name the unit would emit a copy of ~tGuard (0x00429a18) unlike the original's.
-class fn_00717170_guard
+// guard's name the unit would emit a copy of ~tGuard (0x00429a18) unlike the original's. tnOptex is the
+// class whose Enter it expands, or tOptex where the original calls the copy at 0x00429717.
+template< class tnOptex > class fn_00717170_guard
 {
 public:
 	fn_00717170_guard( tOptex* optex )
@@ -154,7 +156,7 @@ public:
 	void Enter()
 	{
 		fNeedToLeave = true;
-		fOptex->Enter();
+		static_cast< tnOptex* >( fOptex )->Enter();
 	}
 
 protected:
@@ -173,7 +175,7 @@ namespace nSwitch
 // FUNCTION: STARFLEETOP 0x00717170
 void tAddress::fn_00717170( const tAddress& copy )
 {
-	fn_00717170_guard guard( &field_14 );
+	fn_00717170_guard< fn_00717170_optex > guard( &field_14 );
 
 	field_28 = copy.field_28;
 	field_2c = copy.field_2c;
@@ -185,7 +187,7 @@ void tAddress::fn_00717170( const tAddress& copy )
 // FUNCTION: STARFLEETOP 0x00717300
 int32u fn_00717300_owner::fn_00717300() const
 {
-	fn_00717170_guard guard( &field_14 );
+	fn_00717170_guard< fn_00717170_optex > guard( &field_14 );
 
 	return field_28;
 }
@@ -193,7 +195,7 @@ int32u fn_00717300_owner::fn_00717300() const
 // FUNCTION: STARFLEETOP 0x00717440
 int32u fn_00717300_owner::fn_00717440() const
 {
-	fn_00717170_guard guard( &field_14 );
+	fn_00717170_guard< fn_00717170_optex > guard( &field_14 );
 
 	return field_2c;
 }
@@ -301,7 +303,7 @@ void tAddress::fn_00717580( bool param_1 )
 // FUNCTION: STARFLEETOP 0x007176f0
 void tAddress::fn_007176f0( tCallback< tStatusChangeInfo >* callback )
 {
-	fn_00717170_guard guard( &field_14 );
+	fn_00717170_guard< tOptex > guard( &field_14 );
 
 	int32 status = fTempAddress ? 1 : 0;
 
@@ -347,7 +349,7 @@ void tAddress::fn_007178f0( long result )
 // FUNCTION: STARFLEETOP 0x00717950
 bool tAddress::fn_00717950()
 {
-	fn_00717170_guard guard( &field_14 );
+	fn_00717170_guard< fn_00717170_optex > guard( &field_14 );
 
 	return fTempAddress;
 }

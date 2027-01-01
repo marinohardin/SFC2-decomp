@@ -132,9 +132,9 @@ bool tDatabaseObject::operator==( const tDatabaseObject& obj )
 }
 
 }
-
-// HYPOTHESIS: Enter, TryEnter and Wait are inline (MakeReadOnly expands all three) but defined
-// only here, after operator=, which still calls the out-of-line Enter.
+// MATCH-ONLY: the expanded Enter stands on a class that adds nothing to tOptex; the others call the copy at 0x00429717.
+class fn_006faa50_optex : public tOptex { public: void Enter(); };
+#define GUARD_ENTER_OPTEX fn_006faa50_optex
 inline bool tOptex::TryEnter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
@@ -174,13 +174,13 @@ inline bool tOptex::TryEnter()
 
 	return( thisThreadOwnsTheOptex );
 }
-
+#include "unsorted/fn_00429a18_guard.h"
 inline void tOptex::Wait()
 {
 	::WaitForSingleObject( fEvent, INFINITE );
 }
 
-inline void tOptex::Enter()
+inline void fn_006faa50_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -228,7 +228,7 @@ namespace nDatabase
 // FUNCTION: STARFLEETOP 0x006faa50
 tDatabaseObject::~tDatabaseObject()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	delete fLockEvent;
 
@@ -241,7 +241,7 @@ tDatabaseObject::~tDatabaseObject()
 // FUNCTION: STARFLEETOP 0x006fac20
 void tDatabaseObject::MakeReadOnly()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fLockID = 0;
 	if( fLockEvent != NULL )
@@ -260,7 +260,7 @@ void tDatabaseObject::SetID( const tID& id )
 // FUNCTION: STARFLEETOP 0x006fade0
 void tDatabaseObject::SetLockID( const int32u id )
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fLockID = id;
 }
@@ -282,7 +282,7 @@ void tDatabaseObject::AttachToDB( const tID& id )
 // FUNCTION: STARFLEETOP 0x006fb0f0
 void tDatabaseObject::RemoveFromDB()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fID = tID();
 	fLockID = 0;
@@ -316,7 +316,7 @@ bool tDatabaseObject::Lock( int32u lockId )
 // FUNCTION: STARFLEETOP 0x006fb3f0
 void tDatabaseObject::UnLock()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	validate( fLockEvent );
 	fLockID = 0;
@@ -327,7 +327,7 @@ void tDatabaseObject::UnLock()
 // FUNCTION: STARFLEETOP 0x006fb560
 int32u tDatabaseObject::GetLockID() const
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	return fLockID;
 }
@@ -337,7 +337,7 @@ int32u tDatabaseObject::GetLockID() const
 // FUNCTION: STARFLEETOP 0x006fb6a0
 bool tDatabaseObject::IsLocked() const
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	if( fLockID == 0 )
 		return false;
@@ -348,7 +348,7 @@ bool tDatabaseObject::IsLocked() const
 // FUNCTION: STARFLEETOP 0x006fb7f0
 void tDatabaseObject::Kill()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fAlive = false;
 	guard.Leave();
@@ -359,7 +359,7 @@ void tDatabaseObject::Kill()
 // FUNCTION: STARFLEETOP 0x006fb900
 bool tDatabaseObject::IsDead()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	if( !fAlive )
 		return true;
@@ -370,7 +370,7 @@ bool tDatabaseObject::IsDead()
 // FUNCTION: STARFLEETOP 0x006fba50
 void tDatabaseObject::AddReference()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fReferenceCount++;
 }
@@ -378,7 +378,7 @@ void tDatabaseObject::AddReference()
 // FUNCTION: STARFLEETOP 0x006fbb90
 void tDatabaseObject::RemoveReference()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 // MATCH-ONLY: the validate below carries line 303 in the exe; this file's numbering above has drifted.
 #line 303
@@ -393,7 +393,7 @@ void tDatabaseObject::RemoveReference()
 // FUNCTION: STARFLEETOP 0x006fbce0
 void tDatabaseObject::CheckForDeath()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	if( !fAlive && fReferenceCount == 0 )
 	{

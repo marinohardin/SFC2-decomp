@@ -69,15 +69,15 @@ tHeartbeatTimer::tHeartbeatTimerData::~tHeartbeatTimerData()
 {
 	delete fpClock;
 }
-
-// HYPOTHESIS: the SDK defines Enter, Wait, Leave and the guard's destructor inline; the
-// constructor below expands them and calls TryEnter out of line.
+// MATCH-ONLY: the expanded Enter stands on a class that adds nothing to tOptex; the others call the copy at 0x00429717.
+class fn_006f5b00_optex : public tOptex { public: void Enter(); };
+#define GUARD_ENTER_OPTEX fn_006f5b00_optex
 inline void tOptex::Wait()
 {
 	::WaitForSingleObject( fEvent, INFINITE );
 }
 
-inline void tOptex::Enter()
+inline void fn_006f5b00_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -144,7 +144,7 @@ inline void tOptex::Leave()
 		}
 	}
 }
-
+#include "unsorted/fn_00429a18_guard.h"
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
@@ -159,7 +159,7 @@ tHeartbeatTimer::tHeartbeatTimer() :
 	fInitalTime( 0 )
 {
 	fHBData = tHeartbeatTimerData::Instance();
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 	fTimerIndex = fHBData->fTimers.size();
 	fHBData->fTimers.push_back( NULL );
@@ -170,7 +170,7 @@ tHeartbeatTimer::tHeartbeatTimer() :
 // FUNCTION: STARFLEETOP 0x006f5c70
 tHeartbeatTimer::~tHeartbeatTimer()
 {
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 	fHBData->fTimers[ fTimerIndex ] = NULL;
 }
@@ -178,7 +178,7 @@ tHeartbeatTimer::~tHeartbeatTimer()
 // FUNCTION: STARFLEETOP 0x006f5da0
 void tHeartbeatTimer::StartTimer( int32u dueTime, int32u period, tTimerHandler* pTimerHandler )
 {
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 	fLastTime = fInitalTime = fHBData->fpClock->GetCurrentSystemTime();
 	tTimer::StartTimer( dueTime, period, pTimerHandler );
@@ -188,7 +188,7 @@ void tHeartbeatTimer::StartTimer( int32u dueTime, int32u period, tTimerHandler* 
 // FUNCTION: STARFLEETOP 0x006f5ee0
 void tHeartbeatTimer::StartTimer( int32u dueTime, int32u period, iTimerCallbackFunc* pCallback, int32u context )
 {
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 	fLastTime = fInitalTime = fHBData->fpClock->GetCurrentSystemTime();
 	tTimer::StartTimer( dueTime, period, pCallback, context );
@@ -198,7 +198,7 @@ void tHeartbeatTimer::StartTimer( int32u dueTime, int32u period, iTimerCallbackF
 // FUNCTION: STARFLEETOP 0x006f6020
 void tHeartbeatTimer::StartTimer( int32u dueTime, int32u period, iTimerCallback* pCallback, int32u context )
 {
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 	fLastTime = fInitalTime = fHBData->fpClock->GetCurrentSystemTime();
 	tTimer::StartTimer( dueTime, period, pCallback, context );
@@ -208,7 +208,7 @@ void tHeartbeatTimer::StartTimer( int32u dueTime, int32u period, iTimerCallback*
 // FUNCTION: STARFLEETOP 0x006f6160
 void tHeartbeatTimer::ChangeTiming( int32u newDueTime, int32u newPeriod )
 {
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 #line 123
 	validate( fHBData->fTimers[fTimerIndex] );
@@ -220,7 +220,7 @@ void tHeartbeatTimer::ChangeTiming( int32u newDueTime, int32u newPeriod )
 // FUNCTION: STARFLEETOP 0x006f62c0
 void tHeartbeatTimer::StopTimer()
 {
-	tOptex::tGuard guard( &fHBData->fAccessGlobalData );
+	fn_00429a18_guard guard( &fHBData->fAccessGlobalData );
 
 	tTimer::StopTimer();
 	fHBData->fTimers[ fTimerIndex ] = NULL;
