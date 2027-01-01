@@ -255,3 +255,19 @@ int fn_0073c35e(int fd, const void *buffer, unsigned int count)
 done:
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c4e9
+void fn_0073c4e9(FILE *stream)
+{
+	++g_00c7fee0;
+	if ((stream->_base = (char *)malloc(4096)) != 0) {
+		stream->_flag |= _IOMYBUF;
+		stream->_bufsiz = 4096;
+	} else {
+		stream->_flag |= _IONBF;
+		stream->_base = (char *)&stream->_charbuf;
+		stream->_bufsiz = 2;
+	}
+	stream->_ptr = stream->_base;
+	stream->_cnt = 0;
+}
