@@ -29,6 +29,12 @@ void fn_005132b2()
 	atexit(fn_004bd431);
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x0096d930; its original name is unknown.
+// FUNCTION: STARFLEETOP 0x005132c3
+tMatrix g_0096d930;
+
 // FUNCTION: STARFLEETOP 0x005135af
 int tAIPlasmaOfficer::vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3)
 {
