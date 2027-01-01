@@ -18,6 +18,9 @@
 #include "unsorted/fn_004a9803_Object.h"
 #include "unsorted/tPhaserBank.h"
 #include "unsorted/tShipSystems.h"
+#include "unsorted/tCloakSystem.h"
+#include "unsorted/tTransporterSystem.h"
+#include "unsorted/tWeaponsOfficerSystem.h"
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the current time
@@ -33,7 +36,9 @@ public:
 	virtual void vfunction3();
 	virtual void vfunction4();
 	virtual void vfunction5();
-	virtual void vfunction6();
+	// HYPOTHESIS: slot 6 (offset 0x14) takes the selector, whether the ship is in the formation and
+	// a limit, and returns an amount 0x0051959f takes off what is left of the target's strength.
+	virtual int vfunction6(tObject_00528a11 *param_1, bool param_2, int param_3);
 	virtual void vfunction7();
 	virtual void vfunction8();
 	virtual void vfunction9();
@@ -286,6 +291,98 @@ void tAIOffensiveOfficer::fn_0051932c()
 					break;
 			}
 		}
+	}
+}
+
+// Sends the marines to the target when the transporters can reach it, as long as one is ready.
+// FUNCTION: STARFLEETOP 0x0051949d
+bool tAIOffensiveOfficer::fn_0051949d()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fShipID);
+	tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(field_0x9c);
+	if (ship && ship->field_ad4)
+	{
+		fn_004a9803_Object *marines = (fn_004a9803_Object *)((tShipSystems *)ship->field_ad4)->vfunction84();
+		int count = 0;
+		if (marines)
+			count = marines->fn_004380e2(true);
+		if (count >= 1 && target && target->field_870 != 15
+			&& target->field_934 != 7 && target->field_86c != 17)
+		{
+			((tObject_0042496f *)ship)->fn_004168ff(field_0x9c);
+			tTransporterSystem *transporter = (tTransporterSystem *)((tShipSystems *)ship->field_ad4)->vfunction88();
+			if (transporter && transporter->dc_CheckShieldsBetween(target, ship) > -1)
+			{
+				if (transporter->dc_CanTransportToTarget())
+				{
+					transporter->field_b0 = 2;
+					while (transporter->dc_HasReadyTransporter())
+					{
+						transporter->field_bc = 1;
+						transporter->fn_00456276();
+					}
+				}
+				g_008e1060.mGetDistanceFromEntities(ship, target);
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+// Goes through the officers until what they return uses up 1.2 times the target's strength, then
+// calls the weapons officer's 0x0043ce89 when the target follows close behind.
+// FUNCTION: STARFLEETOP 0x0051959f
+void tAIOffensiveOfficer::fn_0051959f()
+{
+	bool inFormation = false;
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fShipID);
+	tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(field_0x9c);
+	if (!ship || !target)
+		return;
+	bool weak = ship->vfunction24() < 0.15;
+	tCloakSystem *cloak = (tCloakSystem *)((tShipSystems *)target->field_ad4)->vfunction96();
+	bool flag = false;
+	if (cloak && cloak->vfunction102(&flag) == 6 && !flag
+		&& gObject_0096eca8.fn_00528fbc(fShipID, field_0x9c) > 190.0f)
+		return;
+	((tObject_0042496f *)ship)->fn_004168ff(field_0x9c);
+	int left = (int)(((target->vfunction23() + 127) >> 7) * 1.2);
+	int total = 0;
+	if (field_0x17c && field_0x17c->fn_00525458(fShipID))
+	{
+		inFormation = true;
+		left = 0xfffffff;
+	}
+	for (int i = 0; i < field_0xf8; i++)
+	{
+		if (g_0090be9c->fn_004105b4() < field_0x198 || inFormation)
+		{
+			if (left > -5 || weak || inFormation)
+			{
+				int amount = ((c_00518f89_Officer *)field_0xfc[i])->vfunction6(&field_0xac, inFormation, 1000);
+				total += amount;
+				left -= amount;
+			}
+			else if (left < -5)
+				break;
+		}
+	}
+	field_0x180[0] = total > 0;
+	tTractorSystem *tractor = (tTractorSystem *)((tShipSystems *)ship->field_ad4)->vfunction76();
+	if (tractor && (tractor->field_144 != -1 || tractor->field_128 == 1))
+		return;
+	tWeaponsOfficerSystem *weapons = (tWeaponsOfficerSystem *)((tShipSystems *)ship->field_ad4)->vfunction79();
+	if (weapons && weapons->field_b4.m18 == 1.0f && weapons->field_d8.m18 > 0)
+	{
+		float shipSpeed = ((tShipSystems *)ship->field_ad4)->vfunction27()->m18;
+		float targetSpeed = ((tShipSystems *)target->field_ad4)->vfunction27()->m18;
+		float distance = gObject_0096eca8.fn_0052944d(0.0f, (int *)&field_0xac);
+		short targetAngle = gObject_0096eca8.fn_00529416(0.0f, field_0x9c, (int *)&field_0xac);
+		short shipAngle = gObject_0096eca8.fn_00529416(0.0f, fShipID, (int *)&field_0xac);
+		if (shipSpeed >= 5.0f && targetSpeed >= 10.0f && shipAngle > 0xc00 && targetAngle < 0x400
+			&& distance < 40.0f && distance > 10.0f)
+			weapons->fn_0043ce89(false);
 	}
 }
 
