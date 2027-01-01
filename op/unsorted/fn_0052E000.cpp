@@ -346,15 +346,15 @@ int fn_0052e3a5_owner::fn_0052e41e(const char *aName)
 	return result;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052e645_owner
-{
-public:
-	int fn_0052e645();
+#include "unsorted/fn_0052e645_owner.h"
 
-	char	pad00[0x194];
-	int	m_194;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052e645
 int fn_0052e645_owner::fn_0052e645()

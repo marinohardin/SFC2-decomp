@@ -98,7 +98,7 @@ public:
 	void fn_0052c692();	// 0x0052b327 calls it with no arguments and uses no result
 #endif
 	void fn_0052be58();	// 0x00484340 calls it with no arguments and uses no result
-	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
+	bool fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
 	void fn_0052c64e(int32 aTeam, int32 aRace);
 	// HYPOTHESIS: as 0x0052c64e, with the second flag set.
@@ -171,9 +171,12 @@ public:
 	int fn_0052da6d(int a, int rank);
 	const tString &fn_0052da80(int a, int rank);
 	int fn_0052da93(int a, int rank);
-#ifdef TOBJECT_0096ED60_FN_0052C69F
-	// MATCH-ONLY: declared for unsorted/fn_00458736.cpp alone, as this header is widely included.
+#if defined(TOBJECT_0096ED60_FN_0052C69F) || defined(tObject_0096ed60_fn_0052b327)
+	// MATCH-ONLY: declared for its own unit and unsorted/fn_00458736.cpp alone, as this header is
+	// widely included.
 	void fn_0052c69f();
+#endif
+#ifdef TOBJECT_0096ED60_FN_0052C69F
 	// HYPOTHESIS: takes a message that 0x00458b0c does not handle itself.
 	void fn_0052b327(struct tNetMsg_Header *aHeader, const unsigned char *aBuffer);
 #endif

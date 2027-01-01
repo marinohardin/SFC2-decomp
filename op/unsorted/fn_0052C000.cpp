@@ -16,6 +16,8 @@ struct tNetMsg_Header;
 #include "unsorted/fn_00426e9b_Class.h"
 #include "unsorted/fn_0052e64c_owner.h"
 #include "unsorted/fn_0052dadd_owner.h"
+#include "unsorted/fn_0052e3a5_owner.h"
+#include "unsorted/fn_0052e645_owner.h"
 #include "unsorted/tObject_0090be60.h"
 
 extern tObject_0090be60 *gObject_0090be60;
@@ -136,6 +138,18 @@ struct fn_0052c36b_entry
 // member keeps that symbol.
 typedef void (fn_0052db00_owner::*fn_0052c2d2_set)(fn_0052db00_elem, int, float);
 
+// FUNCTION: STARFLEETOP 0x0052c2bc
+bool tObject_0096ed60::fn_0052c2bc()
+{
+	m_44 = true;
+	if (m_48)
+	{
+		m_48->fn_0052ecdf();
+		return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0052c2d2
 void tObject_0096ed60::fn_0052c2d2(fn_0052dadd_owner aKey, int aClock, float aTime)
 {
@@ -186,6 +200,16 @@ void tObject_0096ed60::fn_0052c36b(fn_0052dadd_owner aKey)
 			entry->m_0 = 0;
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0052c39f
+int tObject_0096ed60::fn_0052c39f()
+{
+	if (m_48)
+	{
+		return ((fn_0052e645_owner *)m_48)->fn_0052e645();
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0052c3ae
@@ -346,6 +370,15 @@ void tObject_0096ed60::fn_0052c692()
 	fn_00531079_owner *script = (fn_00531079_owner *)m_48;
 	if (script)
 		script->fn_00531079();
+}
+
+// FUNCTION: STARFLEETOP 0x0052c69f
+void tObject_0096ed60::fn_0052c69f()
+{
+	if (m_48)
+	{
+		((fn_00531079_owner *)m_48)->fn_00531088();
+	}
 }
 
 // MATCH-ONLY: 0x0053108f hands on the byte its interface returns. Its claimed declaration returns

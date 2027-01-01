@@ -180,6 +180,18 @@ void tPreparedMissions::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 	*SQL << (int32s)fNumHumanPlayers << ", " << (int32s)fX << ", " << (int32s)fY << ") ";
 }
 
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053efc7
+void tBuffer::Clear()
+{
+	fn_0053f5ad_owner* bytes = (fn_0053f5ad_owner*)&fBuffer;
+	bytes->fn_0053f5ad( bytes->m_04, bytes->end() );
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x0053efd6
 void tPreparedMissions::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
