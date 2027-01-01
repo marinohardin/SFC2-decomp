@@ -515,3 +515,14 @@ char *DName::fn_00744db5(char *buffer, int count) const
 	done:
 	return buffer;
 }
+
+// FUNCTION: STARFLEETOP 0x00744e4b
+DName DName::operator+(char other) const
+{
+	DName result(*this);
+	if (result.fn_00744d09())
+		result.fn_00745159(other);
+	else
+		result.fn_00744f6f(other);
+	return result;
+}
