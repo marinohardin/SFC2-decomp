@@ -179,3 +179,30 @@ DName fn_0074454d(const DName &name, int pointer)
 	}
 	return DName(2) + name;
 }
+
+// FUNCTION: STARFLEETOP 0x007445df
+DName fn_007445df(const DName &name)
+{
+	if (*g_00c800fc) {
+		int count = static_cast<int>(fn_00741f07());
+		if (count < 0)
+			count = 0;
+		if (!count)
+			return fn_0074379d(DName('[') + 2 + ']');
+		else {
+			DName dimensions;
+			do {
+				DName start = DName('[') + fn_00741e8c();
+				dimensions += start + ']';
+			} while (--count);
+			if (!name.fn_00744d09()) {
+				dimensions = ('(' + name) + ')' + dimensions;
+			}
+			return fn_00743455(dimensions);
+		}
+	}
+	if (!name.fn_00744d09()) {
+		return fn_0074379d(('(' + name) + ")[" + 2 + ']');
+	}
+	return fn_0074379d(DName('[') + 2 + ']');
+}
