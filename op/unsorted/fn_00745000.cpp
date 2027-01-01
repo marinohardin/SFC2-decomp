@@ -309,3 +309,16 @@ int fn_00745616(int code, EXCEPTION_POINTERS *exception)
 	thread[21] = saved;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x00745754
+fn_00745754_entry *fn_00745754(int key, fn_00745754_entry *table)
+{
+	fn_00745754_entry *entry = table;
+	while (entry->key != key) {
+		if (++entry >= table + g_0088f71c)
+			break;
+	}
+	if (entry >= table + g_0088f71c || entry->key != key)
+		return 0;
+	return entry;
+}
