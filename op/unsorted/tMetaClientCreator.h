@@ -7,6 +7,19 @@ namespace nSwitch {
 
 class tUniqueName;
 
+#ifdef CREATE_HANDLER_NAME_MEMBER
+// MATCH-ONLY: for the unit that defines the constructor. It builds the name at +4 before it stores
+// the vftable, as a member does; the destructor there still destroys the bytes by hand.
+struct tCreateHandlerName
+{
+    tCreateHandlerName() { ((tUniqueName *)bytes)->tUniqueName::tUniqueName(); }
+    // The conversions the other bodies' casts of the member use.
+    operator tUniqueName *() { return (tUniqueName *)bytes; }
+    operator unsigned long() { return (unsigned long)bytes; }
+    char bytes[0x30];
+};
+#endif
+
 // HYPOTHESIS: only the constructor (0x0071d3f0), the virtual destructor (0x0071d450) and the size
 // (0x34 bytes, from the offset of the string member that tMetaClientCreator's destructor destroys)
 // are known.
@@ -21,7 +34,11 @@ public:
     virtual void *vfunction2();
     virtual void vfunction3() = 0;
 
+#ifdef CREATE_HANDLER_NAME_MEMBER
+    tCreateHandlerName m_0x04;
+#else
     char m_0x04[0x30];
+#endif
 };
 
 }
