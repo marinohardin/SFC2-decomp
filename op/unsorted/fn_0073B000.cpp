@@ -397,3 +397,19 @@ char *fn_0073bf43(char *object, const int *offsets)
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0073bfbc
+int fn_0073bfbc()
+{
+	fn_0073b107();
+	g_0088f150 = TlsAlloc();
+	if (g_0088f150 == TLS_OUT_OF_INDEXES)
+		return 0;
+	int *data = (int *)calloc(1, 0x74);
+	if (!data || !TlsSetValue(g_0088f150, data))
+		return 0;
+	fn_0073c010(data);
+	data[0] = GetCurrentThreadId();
+	data[1] = -1;
+	return 1;
+}
