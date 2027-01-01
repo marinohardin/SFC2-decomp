@@ -208,3 +208,8 @@ fn_0074538f_node *fn_0074538f_node::fn_007453f1(fn_0074538f_node *tail)
 	}
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x0074541a
+fn_0074541a_char::fn_0074541a_char(char c) throw() : ch(c)
+{
+}
