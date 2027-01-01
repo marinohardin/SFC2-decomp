@@ -540,3 +540,12 @@ void fn_007469e0()
 {
 	_amsg_exit(2);
 }
+
+// FUNCTION: STARFLEETOP 0x007469e9
+int fn_007469e9(const void *p, unsigned int size)
+{
+	int valid = 1;
+	if (IsBadReadPtr(p, size))
+		valid = 0;
+	return valid;
+}
