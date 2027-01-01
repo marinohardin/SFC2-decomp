@@ -200,3 +200,53 @@ void fn_007486df()
 	if (!(g_00c80298 & 0x100) || !(g_00c80298 & 0x200) || !(g_00c80298 & 7))
 		g_00c80298 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00748766
+BOOL CALLBACK fn_00748766(LPSTR locale)
+{
+	char text[120];
+	LCID id = fn_00748d57(locale);
+	if (!g_00c802a0(id, g_00c80284 ? 7 : 0x1002, text, sizeof(text)))
+		goto failed;
+	if (!stricmp(g_00c80294, text)) {
+		if (!g_00c802a0(id, g_00c8028c ? 3 : 0x1001, text, sizeof(text)))
+			goto failed;
+		if (!stricmp(g_00c80290, text)) {
+			g_00c80298 |= 0x304;
+			g_00c80280 = g_00c8029c = id;
+		} else if (!(g_00c80298 & 2)) {
+			if (g_00c80288 && !_strnicmp(g_00c80290, text, g_00c80288)) {
+				g_00c80298 |= 2;
+				g_00c8029c = id;
+				if (strlen(g_00c80290) == g_00c80288)
+					g_00c80280 = id;
+			} else if (!(g_00c80298 & 1) && fn_00748bba((unsigned short)id)) {
+				g_00c80298 |= 1;
+				g_00c8029c = id;
+			}
+		}
+	}
+	if ((g_00c80298 & 0x300) != 0x300) {
+		if (!g_00c802a0(id, g_00c8028c ? 3 : 0x1001, text, sizeof(text)))
+			goto failed;
+		if (!stricmp(g_00c80290, text)) {
+			g_00c80298 |= 0x200;
+			if (g_00c8028c || !g_00c80288 || strlen(g_00c80290) != g_00c80288 ||
+					fn_00748bd9(id, 1)) {
+				g_00c80298 |= 0x100;
+				if (!g_00c80280)
+					g_00c80280 = id;
+			}
+		} else if (!g_00c8028c && g_00c80288 &&
+				!_strnicmp(g_00c80290, text, g_00c80288) &&
+				fn_00748bd9(id, 0)) {
+			g_00c80298 |= 0x100;
+			if (!g_00c80280)
+				g_00c80280 = id;
+		}
+	}
+	return !(g_00c80298 & 4);
+	failed:
+	g_00c80298 = 0;
+	return TRUE;
+}
