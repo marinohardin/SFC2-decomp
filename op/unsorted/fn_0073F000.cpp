@@ -249,3 +249,49 @@ void fn_0073f8c6()
 	for (i = 0; i < 6; ++i)
 		g_00c81b30[i] = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f8ef
+void fn_0073f8ef()
+{
+	CPINFO info;
+	unsigned int i;
+	if (GetCPInfo(g_00c81b24, &info) == TRUE) {
+		unsigned char chars[256];
+		unsigned char lower[256];
+		unsigned char upper[256];
+		unsigned short types[256];
+		for (i = 0; i < 256; i++)
+			chars[i] = (unsigned char)i;
+		chars[0] = ' ';
+		for (unsigned char *range = info.LeadByte; range[0]; range += 2) {
+			for (i = range[0]; i <= range[1]; i++)
+				chars[i] = ' ';
+		}
+		fn_00745f7c(CT_CTYPE1, (char *)chars, 256, types, g_00c81b24, g_00c81d44, 0);
+		fn_0073ebbb(g_00c81d44, LCMAP_LOWERCASE, (char *)chars, 256, (char *)lower, 256, g_00c81b24, 0);
+		fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, (char *)chars, 256, (char *)upper, 256, g_00c81b24, 0);
+		for (i = 0; i < 256; i++) {
+			if (types[i] & C1_UPPER) {
+				g_00c81c41[i] |= 0x10;
+				g_00c81b40[i] = lower[i];
+			} else if (types[i] & C1_LOWER) {
+				g_00c81c41[i] |= 0x20;
+				g_00c81b40[i] = upper[i];
+			} else {
+				g_00c81b40[i] = 0;
+			}
+		}
+	} else {
+		for (i = 0; i < 256; i++) {
+			if (i >= 'A' && i <= 'Z') {
+				g_00c81c41[i] |= 0x10;
+				g_00c81b40[i] = (unsigned char)(i + 32);
+			} else if (i >= 'a' && i <= 'z') {
+				g_00c81c41[i] |= 0x20;
+				g_00c81b40[i] = (unsigned char)(i - 32);
+			} else {
+				g_00c81b40[i] = 0;
+			}
+		}
+	}
+}
