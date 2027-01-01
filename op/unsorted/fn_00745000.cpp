@@ -169,3 +169,8 @@ Replicator::Replicator() : error(3), invalid(1)
 {
 	index = -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0074538f
+fn_0074538f_node::fn_0074538f_node() throw() : next(0)
+{
+}
