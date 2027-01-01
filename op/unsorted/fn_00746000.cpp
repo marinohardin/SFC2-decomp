@@ -815,3 +815,23 @@ int fn_00746f7f(char *dest, wchar_t c)
 		InterlockedDecrement(&g_00c81d4c);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00746fd8
+int fn_00746fd8(char *dest, wchar_t c)
+{
+	if (!dest)
+		return 0;
+	if (!g_00c7ffdc) {
+		if (c <= 255) {
+			*dest = (char)c;
+			return 1;
+		}
+	} else {
+		BOOL usedDefault = FALSE;
+		int count = WideCharToMultiByte(g_00c7ffec, 0x220, &c, 1, dest, g_0088eddc, 0, &usedDefault);
+		if (count && !usedDefault)
+			return count;
+	}
+	errno = 42;
+	return -1;
+}
