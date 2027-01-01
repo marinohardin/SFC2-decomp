@@ -9,6 +9,7 @@
 #include "unsorted/fn_0060fd00_tree.h"
 #include <map>
 #include <new>
+#define CryptoPP_Integer_DESTRUCTOR_BODY	// MATCH-ONLY: for 0x00613ed0
 #include "unsorted/Integer.h"
 #include "unsorted/fn_00613850_tree.h"
 #include "unsorted/fn_00612b50_vector.h"
@@ -549,6 +550,17 @@ void fn_00613ea0( fn_00613be0_entry* _P, const fn_00613be0_entry& _V )
 }
 
 #include <stdlib.h>
+#include "unsorted/fn_00613ed0_port.h"
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x00613ed0
+fn_00613ed0_port* fn_00613ed0_port::fn_00613ed0( unsigned int flags )
+{
+	( (CryptoPP::Integer*)this )->fn_00611ea0();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
+}
 
 void fn_004bd431();
 

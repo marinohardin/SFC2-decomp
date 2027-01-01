@@ -216,6 +216,8 @@ class fn_00611580_owner : public fn_00619af0_owner
 {
 public:
 	fn_00611580_owner( const fn_00611580_owner& other );
+	void fn_006115a0();	// HYPOTHESIS: the implicit destructor, a jump to the base's
+	fn_00611580_owner* fn_006115b0( unsigned char flags );
 };
 
 // HYPOTHESIS: the compiler's implicit copy constructor, written out.
@@ -223,6 +225,16 @@ public:
 fn_00611580_owner::fn_00611580_owner( const fn_00611580_owner& other )
 	: fn_00619af0_owner( other )
 {
+}
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x006115b0
+fn_00611580_owner* fn_00611580_owner::fn_006115b0( unsigned char flags )
+{
+	fn_006115a0();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x006115d0
@@ -547,10 +559,10 @@ struct fn_00611c30_port
 };
 
 // MATCH-ONLY: the port's deleting destructor, by its address.
-struct fn_00613ed0_port
-{
-	void	fn_00613ed0( unsigned int flags );
-};
+#include "unsorted/fn_00613ed0_port.h"
+
+
+
 
 // MATCH-ONLY: the library's vector of the ports, as far as 0x00611c30 expands it.
 class fn_00611c30_ports

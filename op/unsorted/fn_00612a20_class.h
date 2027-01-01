@@ -21,6 +21,9 @@ public:
 	fn_00612a20_class();
 #endif
 	virtual ~fn_00612a20_class();
+#ifdef fn_00612a20_class_DELETING_DESTRUCTOR
+	fn_00612a20_class* fn_00612a00( unsigned char flags );	// MATCH-ONLY: for 0x00612a00
+#endif
 
 	char				m08[6];	// the class is aligned to 8, so that the vtable pointer takes 8 bytes
 	fn_0060f640_str		m10;
