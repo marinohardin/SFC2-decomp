@@ -1,6 +1,93 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0073B000.cpp
-// Functions: 0x0073b002 to 0x0073bfbc, 52 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include <excpt.h>
+// Inferred VC6 exception records. Opaque fields describe observed spans only.
+struct Frame { void *prev, *handler; int state; };
+struct Handler { unsigned flags; struct Type *type; int offset; void *code; };
+struct Type { void *vptr, *spare; char name[1]; };
+struct Block { int low, high, end, count; Handler *handlers; };
+struct Info { unsigned magic; int states; void *map; int blocks; };
+struct Conversion { int flags; Type *type; int delta[3], size; void *copy; };
+struct List { int count; Conversion *items[1]; };
+struct Record;
+typedef int (*Forward)(Record *, Frame *, void *, void *, Info *, int, Frame *, int);
+struct Thrown { unsigned flags; void *destroy; Forward forward; List *types; };
+struct Record { unsigned code, flags; void *next, *address; unsigned count, magic; void *object; Thrown *info; };
+struct Thread { char prefix[0x68]; void *translate; Record *current; void *context; };
+int *fn_0073c023();
+void fn_0073c18b();
+__declspec(noreturn) void fn_0073c12a();
+void fn_0073baba(Frame *,void *,Info *,int);
+void fn_0073b800(Record *,Frame *,void *,void *,Info *,char,int,Frame *);
+int fn_00735fbb(Record *,Frame *,void *,void *,Info *,int,Frame *);
+Block *fn_007360e6(Info *,int,int,unsigned *,unsigned *);
+void fn_0073bb58(Record *,Frame *,void *,void *,Info *,Handler *,Conversion *,Block *,int,Frame *,char);
+void fn_0073bd18(Record *,Frame *,Handler *,Conversion *);
+void __stdcall fn_00735ebd(Frame *,Record *);
+void *fn_0073bbd3(Record *,Frame *,void *,Info *,void *,int,unsigned);
+void __stdcall fn_00735e7b(void *,Frame *);
+int fn_007469e9(const void *, unsigned int);
+int fn_00746a05(void *,int);
+void *fn_0073bf43(void *,int *);
+#include <string.h>
+void __stdcall fn_00735eb6(void *,void *,void *,int);
+void fn_0073bedc(Record *,char);
+void fn_0073b9b3(Record *,Frame *,void *,void *,Info *,int,int,Frame *);
+int fn_0073ba5d(Handler *,Conversion *,Thrown *);
+void *fn_00735f42(Frame *,Info *,void *,int,unsigned);
+int fn_0073bcee(void *);
+char fn_0073620e();
+
+extern int g_00c7ff10;
+
+extern int g_00c80224;
+
+#include <windows.h>
+
+extern CRITICAL_SECTION *g_0088f070[];
+
+#include <stdlib.h>
+
+extern "C" void __cdecl _amsg_exit(int code);
+void fn_0073b191(int index);
+
+void fn_0073b130(int index);
+
+unsigned int fn_0074633a(unsigned int value, unsigned int mask);
+
+int fn_0073b1b8();
+
+#include <ctype.h>
+extern int g_0088eddc;
+extern unsigned short *g_0088ebd0;
+int fn_0073a6d1(int ch, int mask);
+extern char g_0088ede0;
+
+int *fn_007468ce(double value, int *parts, char *digits);
+void fn_00746857(char *out, int count, int *parts);
+char *fn_0073b37e(char *out, int precision, int upper, int *parts, char general);
+
+// HYPOTHESIS: All four exits return dest. Private ABI trial only.
+#include <string.h>
+void fn_0073b620(char *text, int offset);
+
+char *fn_0073b495(char *out, int precision, int *parts, char general);
+
+char *fn_0073b53c(const double *value, char *out, int precision, int upper);
+
+extern void (*g_0088e900)();
+extern void (*g_0083a278[])();
+extern void (*g_0083a290[])();
+extern void (*g_00838000[])();
+extern void (*g_0083a274[])();
+void fn_0073b74b(void (**first)(), void (**last)());
+
+void fn_0073b694(int status, int quick, int returnToCaller);
+
+extern DWORD g_0088f150;
+void fn_0073b107();
+void fn_0073c010(int *data);
+
+// FUNCTION: STARFLEETOP 0x0073b002
+int fn_0073b002()
+{
+	return g_00c7ff10;
+}
