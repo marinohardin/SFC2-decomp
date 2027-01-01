@@ -291,3 +291,19 @@ void fn_00748a7d()
 	if (!(g_00c80298 & 4))
 		g_00c80298 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00748ab4
+BOOL CALLBACK fn_00748ab4(LPSTR locale)
+{
+	LCID id = fn_00748d57(locale);
+	char country[120];
+	if (!g_00c802a0(id, g_00c80284 ? 7 : 0x1002, country, sizeof(country))) {
+		g_00c80298 = 0;
+		return TRUE;
+	}
+	if (!stricmp(g_00c80294, country) && fn_00748bba((unsigned short)id)) {
+		g_00c80298 |= 4;
+		g_00c80280 = g_00c8029c = id;
+	}
+	return !(g_00c80298 & 4);
+}
