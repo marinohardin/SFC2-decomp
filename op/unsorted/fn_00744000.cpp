@@ -219,3 +219,17 @@ DName fn_00744765()
 {
 	return fn_0074414b(DName(), 0, DName(), 1);
 }
+
+// FUNCTION: STARFLEETOP 0x00744791
+DName fn_00744791()
+{
+	switch (*g_00c800fc) {
+	case 0:
+		return DName(2);
+	case 'A':
+		++g_00c800fc;
+		return DName("{flat}");
+	default:
+		return DName(1);
+	}
+}
