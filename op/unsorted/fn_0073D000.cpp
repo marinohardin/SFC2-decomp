@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0073D000.cpp
-// Functions: 0x0073d580 to 0x0073dfb2, 20 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+extern int g_0088eddc;
+extern unsigned short *g_0088ebd0;
+int fn_0073a6d1(int ch, int mask);
+
+// FUNCTION: STARFLEETOP 0x0073d580
+int fn_0073d580(int ch)
+{
+	if (!(g_0088eddc > 1 ? fn_0073a6d1(ch, 4) : g_0088ebd0[ch] & 4))
+		ch = (ch & ~0x20) - 7;
+	return ch;
+}
+
+#include <stdio.h>
+
+int fn_0073c52d(FILE *stream);
