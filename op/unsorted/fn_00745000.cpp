@@ -135,3 +135,31 @@ DName &DName::fn_007451ed(int code)
 	}
 	return *this;
 }
+
+// FUNCTION: STARFLEETOP 0x00745266
+void DName::fn_00745266(const char *text, int length)
+{
+	if (status == 1 || status == 3)
+		return;
+	if (node != 0)
+		fn_007451ed(3);
+	else if (text && length) {
+		fn_0074538f_node *result;
+		switch (length) {
+		case 0:
+			status = 3;
+			return;
+		case 1: {
+			void *storage = g_00c800e0.fn_00744a09(sizeof(fn_0074541a_char), 0);
+			result = storage ? ::new (storage) fn_0074541a_char(*text) : 0;
+		}
+			break;
+		default:
+			result = new (0) fn_00745454_text(text, length);
+			break;
+		}
+		if (!(node = result))
+			status = 3;
+	} else
+		status = 1;
+}
