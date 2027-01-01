@@ -5,9 +5,9 @@
 
 #include <map>
 
-// MATCH-ONLY: the library member claimed at 0x0060ac82, by a name of its own: named as the library's, VC6 would emit a second copy here.
-typedef std::map<int, int>::_Imp fn_005fb1e5_tree;
-struct fn_0060ac82_owner { fn_005fb1e5_tree::iterator fn_0060ac82( fn_005fb1e5_tree::iterator _P ); };
+#include "unsorted/fn_0060ac82_owner.h"
+
+
 
 // MATCH-ONLY: written as a specialization, as the unit that claims it (unsorted/fn_005FB000.cpp)
 // writes it, so that the copy the including unit compiles is the same.

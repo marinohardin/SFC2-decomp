@@ -199,6 +199,21 @@ void fn_00618f70_owner::fn_006191a0( const fn_00619a00_owner* pPort, int baudRat
 	m_18 = 0;
 }
 
+// MATCH-ONLY: the library's fill and copy_backward under names of their own: 0x00619470 expands them,
+// where 0x0061a2c0 calls the copies declared above.
+inline void fn_00619470_fill( CryptoPP::Integer* _F, CryptoPP::Integer* _L, const CryptoPP::Integer& _X )
+{
+	for (; _F != _L; ++_F)
+		*_F = _X;
+}
+
+inline CryptoPP::Integer* fn_00619470_copy_backward( CryptoPP::Integer* _F, CryptoPP::Integer* _L, CryptoPP::Integer* _X )
+{
+	while (_F != _L)
+		*--_X = *--_L;
+	return _X;
+}
+
 // MATCH-ONLY: the library's insert( iterator, size_type, const T& ) for CryptoPP::Integer, written
 // as a specialization so that this unit emits it; its caller is in unsorted/fn_00618940.cpp.
 // FUNCTION: STARFLEETOP 0x00619470
@@ -221,14 +236,14 @@ template<> void std::vector< CryptoPP::Integer >::insert( iterator _P, size_type
 	{
 		_Ucopy( _P, _Last, _P + _M );
 		_Ufill( _Last, _M - ( _Last - _P ), _X );
-		fill( _P, _Last, _X );
+		fn_00619470_fill( _P, _Last, _X );
 		_Last += _M;
 	}
 	else if( 0 < _M )
 	{
 		_Ucopy( _Last - _M, _Last, _Last );
-		copy_backward( _P, _Last - _M, _Last );
-		fill( _P, _P + _M, _X );
+		fn_00619470_copy_backward( _P, _Last - _M, _Last );
+		fn_00619470_fill( _P, _P + _M, _X );
 		_Last += _M;
 	}
 }

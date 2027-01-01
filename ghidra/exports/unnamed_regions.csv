@@ -126,10 +126,12 @@ start,end,functions,bytes,named_before,named_after
 004620cf,00462dfa,13,3362,00462072 tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer::vfunction15,00462dfb tState_Namespace_CustomizeMultiplayer::tState_CustomizeMultiplayer::~tState_CustomizeMultiplayer
 005c68ce,005c75db,31,3342,005c6888 tClockRelayS::vfunction4,"005c75dc tMemberCallback<tMetaClientChatCtlrC,unsigned_long>::scalar_deleting_destructor"
 00526ac3,005277af,13,3309,00526a77 tRealitiveFlightPath::vfunction2,005277b0 tRealitiveFlightPath::vfunction1
+007198a0,0071a5c5,13,3308,007197c0 tInterlockedScalar<short>::tInterlockedScalar<short>,0071a5d0 nSwitch::tAsyncDataHandler::tImpl::scalar_deleting_destructor
 0053b478,0053c135,10,3225,0053b472 tPoliticalTensionMatrix::vfunction9_for_tAllocatedClass,0053c136 tClassAllocator<tPoliticalTensionMatrix>::tClassAllocator<tPoliticalTensionMatrix>
 00500f26,00501bd2,8,3204,00500c30 tFx_Photon::vfunction2,00501bd3 tFx_Plasma::tFx_Plasma
 0072a7e0,0072b481,7,3187,"0072a640 std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert","0072b490 std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::lower_bound"
 0047eaad,0047f7a4,22,3175,0047eaa7 tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfunction13,0047f7a5 tState_Skirmish::vfunction13
+0044323c,00443e9d,14,3170,004431d9 tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger,00443e9e tNetMsg_kQUERRYREQUEST_HEALTH::FUN_00443e9e
 007537d6,00754457,30,3169,00753782 std::collate<unsigned_short>::collate<unsigned_short>,00754458 std::collate<char>::vfunction2
 006a8740,006a9499,11,3155,006a8730 tGLPixFmt::~tGLPixFmt,006a94a0 D3DUtil_InitSurfaceDesc
 00474222,00474e78,12,3149,004741fd tState_Namespace_IPandIPX::tState_IPandIPX::vfunction15,00474e79 tState_Namespace_IPandIPX::tState_IPandIPX::~tState_IPandIPX
@@ -156,7 +158,6 @@ start,end,functions,bytes,named_before,named_after
 0057b07e,0057bbb3,8,2808,0057b021 nAsyncMissionProcedures::tForfeitCharacter::~tForfeitCharacter,"0057bbb4 tMemberCallback<nAsyncMissionProcedures::tInitialize,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMissionProcedures::tInitialize,nDataStore::tBuffer_const*>"
 004f311b,004f3c0c,10,2771,004f30f3 tFx_Explosion_Debris::vfunction13,004f3c0d tFx_Fissure::tFx_Fissure
 004feff3,004ffaf2,9,2754,004fef80 tFx_NatExplosion::vfunction2,004ffaf3 tFx_Organian::tFx_Organian
-00719ad0,0071a5c5,10,2754,00719a70 tOptex::Leave,0071a5d0 nSwitch::tAsyncDataHandler::tImpl::scalar_deleting_destructor
 00505d0a,005067ed,7,2752,00505c97 tFx_Shockwave::vfunction2,005067ee tFx_Shockwave2::tFx_Shockwave2
 0060a84f,0060b30d,24,2751,0060a82b tValue<tListData>::tValue<tListData>,0060b30e tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene
 00569c83,0056a746,3,2735,00569c78 nAsyncDatabaseProcedure::tTransactionUpdateStores::~tTransactionUpdateStores,0056a747 nAsyncDatabaseProcedure::tUpdateShips::scalar_deleting_destructor
@@ -164,7 +165,6 @@ start,end,functions,bytes,named_before,named_after
 005f745f,005f7f1f,30,2719,005f73f6 tClientChatData::~tClientChatData,005f7f20 std::length_error::~length_error
 005d1941,005d2419,21,2715,005d1879 tInfoCtlrS::~tInfoCtlrS,005d241a tInfoRelayS::scalar_deleting_destructor
 00681aa0,006825a1,6,2688,00680710 tNotifiee::~tNotifiee,006825b0 tNotifiee::~tNotifiee
-00443430,00443e9d,6,2670,00443409 _AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE,00443e9e tNetMsg_kQUERRYREQUEST_HEALTH::FUN_00443e9e
 005e5957,005e63b7,22,2657,005e58f6 tMetaClientMapPanel::vfunction20,005e6d7c tMetaMapNormalHex::tMetaMapNormalHex
 0069e680,0069f187,18,2654,0069e670 tSWView3D::vfunction40,0069f190 tView3DExt::vfunction38
 005a176e,005a21ba,15,2616,005a16d9 nAsyncScoreProcedures::tPostMissionTeamUpdate::vfunction5,"005a21bb tMemberCallback<nAsyncScoreProcedures::tRemoveBase,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncScoreProcedures::tRemoveBase,nDataStore::tBuffer_const*>"
@@ -778,7 +778,6 @@ start,end,functions,bytes,named_before,named_after
 00604644,00604830,4,467,00604639 nAsyncClientHelpListProcedures::tGetEmpireInfo::~tGetEmpireInfo,00604831 tHelpSettings::tHelpSettings
 005a65d7,005a67bc,3,465,005a6586 nAsyncEconomyProcedures::tBidRequest::~tBidRequest,"005a67bd tMemberCallback<nAsyncEconomyProcedures::tGetAuctionShips,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncEconomyProcedures::tGetAuctionShips,nDataStore::tBuffer_const*>"
 0045b7ad,0045b97c,3,464,0045b76b tNetMsg_kSetPlayerReady::~tNetMsg_kSetPlayerReady,0045b97d tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription
-0044323c,00443408,7,461,004431d9 tNetMsg_kClearPreviousTrigger::~tNetMsg_kClearPreviousTrigger,00443409 _AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE
 00529c78,00529e43,3,460,00529c13 tTeamSpec::~tTeamSpec,0052b327 tNetMsg_kTeamReady::~tNetMsg_kTeamReady
 00579add,00579ca8,1,460,005794ec nDataStore::tStreamable::~tStreamable,00579ca9 nAsyncMissionProcedures::tChooseMission::vfunction5
 005acd98,005acf63,3,460,005acd32 nAsyncMapProcedures::tInitialize::~tInitialize,005acf64 nStoredProcedureArguments::tMetaMapDescRequest::tResponse::tResponse
@@ -1077,7 +1076,6 @@ start,end,functions,bytes,named_before,named_after
 0060432e,0060445a,7,239,0060430d tMetaClientPlayerListPanel::tRemoveItem::scalar_deleting_destructor,0060445b tMetaClientPlayerListPanelCreator::tMetaClientPlayerListPanelCreator
 00538e72,00538f5f,1,238,00538e6c tMetaMapDesc::vfunction9_for_tAllocatedClass,00538f85 tClassAllocator<tMetaMapDesc>::tClassAllocator<tMetaMapDesc>
 0068b9c0,0068bab5,3,238,0068b920 tBrowser::vfunction42,0068bac0 tRulerBreak::vfunction5
-007198a0,0071998d,1,238,007197c0 tInterlockedScalar<short>::tInterlockedScalar<short>,00719990 tOptex::Enter
 006e5310,006e540a,2,237,006e51b0 WONAPI::GetMOTDOp::~GetMOTDOp,006e5410 WONAPI::GetMOTDOp::vfunction4
 005390a6,005391af,12,236,00539094 tMetaMapDesc::vfunction1_for_tStreamable,005391b0 tMetaMapHex::tMetaMapHex
 006e7d90,006e7e7b,1,236,006e7d40 WONAPI::HTTPGetOp::vfunction3,006e7e80 nTestSim::tSimulator::tSimulator

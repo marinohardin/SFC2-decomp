@@ -32,7 +32,7 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 // The getters of unsorted/tNotify.cpp, claimed there as free functions.
 byte __fastcall fn_00547a20(const void *pObject);
 void *__fastcall fn_00547a24(void *pObject);
-unsigned long __fastcall fn_00547a28(const void *pObject);
+#include "unsorted/fn_00547a28.h"
 
 bool __stdcall fn_005cc8a2(long param_1);
 

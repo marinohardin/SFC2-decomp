@@ -5,6 +5,7 @@
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/tClientCharacter.h"
+#define TMETACLIENTPLAYERLISTPANEL_WITH_ITEMS
 #include "unsorted/tMetaClientPlayerListPanel.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }	// The SDK's inline tOptex destructor, as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp. MATCH-ONLY: the SDK declares no throw(); 0x00603d8f otherwise keeps an unwind state store. One line keeps the line numbers. HYPOTHESIS: it belongs in Common/Thread/Optex.h once every unit agrees.
@@ -481,15 +482,14 @@ template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vec
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
 
-// Name and base from the exe's RTTI (vtable 0x007b5f48, .?AVtRemoveItem@tMetaClientPlayerListPanel@@).
-// HYPOTHESIS: a character to take off the list, with a flag its constructor clears.
-class tMetaClientPlayerListPanel::tRemoveItem : public tClientCharacter
-{
-public:
-	tRemoveItem() : field_f8( false ) {}
+// tMetaClientPlayerListPanel::tRemoveItem is in the header; empty lines keep the line numbers.
 
-	bool	field_f8;
-};
+
+
+
+
+
+
 
 // Queues the character with this database identifier for removal from the list.
 // HYPOTHESIS: the parameter is the identifier, by the call that stores it in the character.

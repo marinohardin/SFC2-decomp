@@ -1,22 +1,22 @@
 {
  "schema": 3,
- "generated_at": "2027-01-01T03:45:42Z",
+ "generated_at": "2027-01-01T07:35:30Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
    "path": "ghidra/exports/functions.csv",
    "present": true,
-   "sha256": "d45fc4980f838f64867a67f40bd211d8e57dcf4b2cab46cd5e8b8f3a88896793"
+   "sha256": "edae45eeb4579f3d208b720d90ef907c84179f71a24eb0e0eddf6926c7b3bd9a"
   },
   "sdk_exact_tsv": {
    "path": "analysis/results/StarFleetOP_2552_sdklib_matches.tsv",
    "present": true,
-   "sha256": "37b438ba1dc19916f5aa1a5e080103861f4ecaa4af960d985c1031c4d992de11"
+   "sha256": "985dac89d5f3339e08e72f6aa50aa0b41a8bfa95254178472847a5e150271915"
   },
   "sdk_fuzzy_tsv": {
    "path": "analysis/results/StarFleetOP_2552_sdklib_fuzzy.tsv",
    "present": true,
-   "sha256": "9dcef36972cf5921815579386dfe149e4a76a541458386de3e42692d3e9893f5"
+   "sha256": "c76d5c41d763c195a315743c0a94a715a267e829b59ca7d55ed555de41b6fb1f"
   },
   "eh_funclet_parents": {
    "path": "analysis/results/progress/op/eh_funclet_parents.tsv",
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "f00477bc96f12307e497feef0fade1fff35a5851b858c780b1d5dab443ab801a"
+   "sha256": "7520fea639378385a91bf2956d75c47766eb268aba7991c69f32c19822bd7164"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "220b153c76dc0fb56121a178afbc6122438ce016bb2239ad76c8cb4a9cbe8608"
+   "sha256": "55f98a21d6fcac0d6cbe63d16a61776e013c4aae6cdd85a537c7eac663ae8215"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3576670,
    "status": {
     "exact": {
-     "functions": 23203,
-     "pct_functions": 94.0268,
-     "function_bytes": 3122092,
-     "funclet_bytes": 157259,
-     "bytes": 3279351,
-     "pct_bytes": 91.6873,
-     "pct_text": 87.4042
+     "functions": 23211,
+     "pct_functions": 94.0592,
+     "function_bytes": 3124860,
+     "funclet_bytes": 157440,
+     "bytes": 3282300,
+     "pct_bytes": 91.7697,
+     "pct_text": 87.4828
     },
     "functional": {
      "functions": 0,
@@ -102,13 +102,13 @@
      "pct_text": 0.0
     },
     "partial": {
-     "functions": 182,
-     "pct_functions": 0.7375,
-     "function_bytes": 117381,
-     "funclet_bytes": 2823,
-     "bytes": 120204,
-     "pct_bytes": 3.3608,
-     "pct_text": 3.2038
+     "functions": 175,
+     "pct_functions": 0.7092,
+     "function_bytes": 114643,
+     "funclet_bytes": 2642,
+     "bytes": 117285,
+     "pct_bytes": 3.2792,
+     "pct_text": 3.126
     },
     "lifted": {
      "functions": 0,
@@ -120,30 +120,30 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 1292,
-     "pct_functions": 5.2356,
-     "function_bytes": 169355,
+     "functions": 1291,
+     "pct_functions": 5.2316,
+     "function_bytes": 169325,
      "funclet_bytes": 7760,
-     "bytes": 177115,
-     "pct_bytes": 4.952,
-     "pct_text": 4.7206
+     "bytes": 177085,
+     "pct_bytes": 4.9511,
+     "pct_text": 4.7198
     }
    },
    "named": {
     "sdk-exact": {
-     "functions": 1858,
-     "function_bytes": 442822,
-     "pct_functions": 7.5293
+     "functions": 1856,
+     "function_bytes": 442506,
+     "pct_functions": 7.5212
     },
     "sdk-fid": {
-     "functions": 172,
-     "function_bytes": 18720,
-     "pct_functions": 0.697
+     "functions": 170,
+     "function_bytes": 18650,
+     "pct_functions": 0.6889
     },
     "vs-fid": {
-     "functions": 265,
-     "function_bytes": 12275,
-     "pct_functions": 1.0739
+     "functions": 264,
+     "function_bytes": 12236,
+     "pct_functions": 1.0698
     },
     "manual": {
      "functions": 2,
@@ -161,9 +161,9 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 5043,
-     "function_bytes": 500785,
-     "pct_functions": 20.436
+     "functions": 5045,
+     "function_bytes": 500855,
+     "pct_functions": 20.4441
     },
     "rtti-class": {
      "functions": 3670,
@@ -171,18 +171,18 @@
      "pct_functions": 14.8721
     },
     "none": {
-     "functions": 12934,
-     "function_bytes": 1687058,
-     "pct_functions": 52.4132
+     "functions": 12937,
+     "function_bytes": 1687413,
+     "pct_functions": 52.4253
     }
    },
    "named_real_symbol": {
-    "functions": 8073,
-    "pct_functions": 32.7147
+    "functions": 8070,
+    "pct_functions": 32.7025
    },
    "named_with_class": {
-    "functions": 11743,
-    "pct_functions": 47.5868
+    "functions": 11740,
+    "pct_functions": 47.5747
    }
   },
   "game": {
@@ -192,12 +192,12 @@
    "bytes": 3433278,
    "status": {
     "exact": {
-     "functions": 22378,
-     "pct_functions": 94.136,
-     "function_bytes": 2998400,
-     "funclet_bytes": 150259,
-     "bytes": 3148659,
-     "pct_bytes": 91.71
+     "functions": 22384,
+     "pct_functions": 94.1612,
+     "function_bytes": 3000270,
+     "funclet_bytes": 150440,
+     "bytes": 3150710,
+     "pct_bytes": 91.7697
     },
     "functional": {
      "functions": 0,
@@ -208,12 +208,12 @@
      "pct_bytes": 0.0
     },
     "partial": {
-     "functions": 176,
-     "pct_functions": 0.7404,
-     "function_bytes": 113952,
-     "funclet_bytes": 2650,
-     "bytes": 116602,
-     "pct_bytes": 3.3962
+     "functions": 171,
+     "pct_functions": 0.7193,
+     "function_bytes": 112112,
+     "funclet_bytes": 2469,
+     "bytes": 114581,
+     "pct_bytes": 3.3374
     },
     "lifted": {
      "functions": 0,
@@ -224,24 +224,24 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 1218,
-     "pct_functions": 5.1237,
-     "function_bytes": 161269,
+     "functions": 1217,
+     "pct_functions": 5.1195,
+     "function_bytes": 161239,
      "funclet_bytes": 6748,
-     "bytes": 168017,
-     "pct_bytes": 4.8938
+     "bytes": 167987,
+     "pct_bytes": 4.8929
     }
    },
    "named": {
     "sdk-exact": {
-     "functions": 1550,
-     "function_bytes": 372749,
-     "pct_functions": 6.5203
+     "functions": 1548,
+     "function_bytes": 372433,
+     "pct_functions": 6.5119
     },
     "sdk-fid": {
-     "functions": 146,
-     "function_bytes": 14014,
-     "pct_functions": 0.6142
+     "functions": 144,
+     "function_bytes": 13944,
+     "pct_functions": 0.6058
     },
     "vs-fid": {
      "functions": 83,
@@ -264,9 +264,9 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 4822,
-     "function_bytes": 477766,
-     "pct_functions": 20.2844
+     "functions": 4824,
+     "function_bytes": 477836,
+     "pct_functions": 20.2928
     },
     "rtti-class": {
      "functions": 3538,
@@ -274,18 +274,18 @@
      "pct_functions": 14.8831
     },
     "none": {
-     "functions": 12910,
-     "function_bytes": 1680586,
-     "pct_functions": 54.3076
+     "functions": 12912,
+     "function_bytes": 1680902,
+     "pct_functions": 54.316
     }
    },
    "named_real_symbol": {
-    "functions": 7324,
-    "pct_functions": 30.8094
+    "functions": 7322,
+    "pct_functions": 30.8009
    },
    "named_with_class": {
-    "functions": 10862,
-    "pct_functions": 45.6924
+    "functions": 10860,
+    "pct_functions": 45.684
    }
   }
  },
@@ -10562,7 +10562,7 @@
   },
   {
    "address": "00443409",
-   "name": "_AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE"
+   "name": "FUN_00443409"
   },
   {
    "address": "00443430",
@@ -67969,6 +67969,10 @@
    "name": "FUN_006191a0"
   },
   {
+   "address": "00619470",
+   "name": "std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>::insert"
+  },
+  {
    "address": "00619750",
    "name": "FUN_00619750"
   },
@@ -74053,6 +74057,10 @@
    "name": "FUN_00672980"
   },
   {
+   "address": "00672990",
+   "name": "FUN_00672990"
+  },
+  {
    "address": "006729b0",
    "name": "FUN_006729b0"
   },
@@ -74073,8 +74081,12 @@
    "name": "tQBoxRectListEx::tQBoxRectListEx"
   },
   {
+   "address": "00672a10",
+   "name": "tQBoxRectListEx::`scalar_deleting_destructor'"
+  },
+  {
    "address": "00672a30",
-   "name": "tBasicFileCRTNamespace::tBasicFileCRT::~tBasicFileCRT"
+   "name": "tQBoxRectListEx::~tQBoxRectListEx"
   },
   {
    "address": "00672a60",
@@ -87405,6 +87417,10 @@
    "name": "FUN_00712da0"
   },
   {
+   "address": "00712e70",
+   "name": "tStats::GetCounter32"
+  },
+  {
    "address": "00712f20",
    "name": "std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,tStats::tSharedMemoryInfo*,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<tStats::tSharedMemoryInfo*>_>::map<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,tStats::tSharedMemoryInfo*,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<tStats::tSharedMemoryInfo*>_>"
   },
@@ -88013,12 +88029,16 @@
    "name": "tInterlockedScalar<short>::tInterlockedScalar<short>"
   },
   {
+   "address": "007198a0",
+   "name": "FUN_007198a0"
+  },
+  {
    "address": "00719990",
-   "name": "tOptex::Enter"
+   "name": "FUN_00719990"
   },
   {
    "address": "00719a70",
-   "name": "tOptex::Leave"
+   "name": "FUN_00719a70"
   },
   {
    "address": "00719ad0",
@@ -88065,6 +88085,10 @@
    "name": "nSwitch::tAsyncDataHandler::tImpl::scalar_deleting_destructor"
   },
   {
+   "address": "0071a5f0",
+   "name": "nSwitch::tAsyncDataHandler::tImpl::~tImpl"
+  },
+  {
    "address": "0071a8c0",
    "name": "nSwitch::tAsyncDataHandler::tImpl::vfunction2"
   },
@@ -88073,8 +88097,16 @@
    "name": "nException::tBaseException::tBaseException"
   },
   {
+   "address": "0071afa0",
+   "name": "FUN_0071afa0"
+  },
+  {
    "address": "0071b150",
    "name": "FUN_0071b150"
+  },
+  {
+   "address": "0071b2e0",
+   "name": "FUN_0071b2e0"
   },
   {
    "address": "0071b4b0",
@@ -93488,10 +93520,6 @@
    "name": "FUN_00617210"
   },
   {
-   "address": "00619470",
-   "name": "std::vector<CryptoPP::Integer,std::allocator<CryptoPP::Integer>_>::insert"
-  },
-  {
    "address": "0062c130",
    "name": "tINISimpleNamespace::tINIFileSimple::mInit"
   },
@@ -93546,10 +93574,6 @@
   {
    "address": "00670220",
    "name": "FUN_00670220"
-  },
-  {
-   "address": "00672990",
-   "name": "FUN_00672990"
   },
   {
    "address": "006731d0",
@@ -93748,32 +93772,12 @@
    "name": "FUN_0070e300"
   },
   {
-   "address": "00712e70",
-   "name": "tStats::GetCounter32"
-  },
-  {
    "address": "00713de0",
    "name": "FUN_00713de0"
   },
   {
-   "address": "007198a0",
-   "name": "FUN_007198a0"
-  },
-  {
-   "address": "0071a5f0",
-   "name": "nSwitch::tAsyncDataHandler::tImpl::~tImpl"
-  },
-  {
    "address": "0071aaa0",
    "name": "nSwitch::tAsyncDataHandler::tImpl::vfunction3"
-  },
-  {
-   "address": "0071afa0",
-   "name": "FUN_0071afa0"
-  },
-  {
-   "address": "0071b2e0",
-   "name": "FUN_0071b2e0"
   },
   {
    "address": "0071ff00",

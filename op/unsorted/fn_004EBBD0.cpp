@@ -7,7 +7,7 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tBaseWeapon.h"
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 // HYPOTHESIS: a global tMatrix at 0x0092f280; its name is not known.
 // FUNCTION: STARFLEETOP 0x004ebbad

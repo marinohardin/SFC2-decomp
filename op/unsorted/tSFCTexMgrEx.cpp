@@ -5,7 +5,7 @@
 #include "unsorted/tBmpSurf.h"
 
 // HYPOTHESIS: 0x0040f9ea compares two names and returns 0 when they are equal.
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 // FUNCTION: STARFLEETOP 0x0040eedd
 int tSFCTexMgrEx::vfunction3(char *name, char param_2, char param_3, int param_4)

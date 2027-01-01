@@ -118,9 +118,9 @@ RTTI, globals and string literals, taken from the same relocation evidence.
 ### Rows withheld from the committed 2.5.5.2 evidence
 
 The two files the harness reads as evidence (`StarFleetOP_2552_sdklib_fuzzy.tsv` and `_fuzzy_data.tsv`)
-are the script's output minus the 28 rows (27 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
+are the script's output minus the 30 rows (29 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
 (columns `file` = `fuzzy`, `data` or `matches`, `address`, `name`, `tier`, `score`, `reason`,
-`claimed_functions`). Its three `matches` rows are held out of `StarFleetOP_2552_sdklib_matches.tsv` below.
+`claimed_functions`). Its five `matches` rows are held out of `StarFleetOP_2552_sdklib_matches.tsv` below.
 - `reason` = `claim` (8 rows): the claimed source in `op/` still refers to that address by a
   placeholder symbol or another name, and a row there fails the claim's relocation check, which would
   lower the claim's score (`harness/README.md`). The row is not wrong; the claim has to be corrected
@@ -134,7 +134,7 @@ are the script's output minus the 28 rows (27 and 1) listed in `StarFleetOP_2552
     constructor and `tDDSurface::mSetDDSurface` (for 0x6a8930), and `tD3DViewMgr::tD3DBatch::mRealFlush`
     (for 0x69e490): those claims reach them through stand-in classes, because `tD3DViewMgr` and
     `tGLPixFmt` are declared only inside their own units; they need a shared header first.
-- `reason` = `wrong-placement` (23 rows), where the executable's own bytes contradict the name:
+- `reason` = `wrong-placement` (27 rows), where the executable's own bytes contradict the name:
   - `twDLLMgrBase::mDone` at 0x6b5c80, a fuzzy placement (score 0.708) that libmatch's exact match
     at 0x6b5ca0 contradicts.
   - `tFile::gSetFileCallback` at 0x67d030, a three-instruction setter that any global fits. It sets
@@ -174,6 +174,11 @@ are the script's output minus the 28 rows (27 and 1) listed in `StarFleetOP_2552
     (0x7bb48c).
   - `_Construct` of `tSmartPtr<tLanguageTag>` at 0x722420. The executable has no type information for
     `tLanguageTag`, a class with virtual functions; the elements it copies are the switch directory's.
+  - `tOptex::Enter` and `Leave` at 0x719990 and 0x719a70 (`fuzzy` and `matches`). The linker keeps one
+    body for a name, and those are 0x429717 and 0x4297fa; 0x71a5f0 calls both 0x429717 and 0x719990.
+    The two stand among the members of the 0x78-byte procedure entry of `nSwitch::tAsyncDataHandler`
+    (0x7197c0 to 0x71a460), all their callers pass an entry, and its optex is at +0, so a member that
+    expands the SDK's inline body has the library's bytes.
   - Three exception constructors at 0x726e40, which stores the vftable of `nSwitch::tInvalidSwitchID`
     (0x7bb8a0).
 

@@ -117,10 +117,6 @@ public:
 };
 
 
-// MATCH-ONLY: the destructor calls both copies of tOptex::Enter, the game's (0x00429717) and the SDK
-// library's (0x00719990). One name stands for one address, so the second has a name of its own here.
-#include "unsorted/fn_00719990_optex.h"
-// HYPOTHESIS: every byte of 0x0071a5f0 agrees; that name is what the harness counts as different.
 // FUNCTION: STARFLEETOP 0x0071a5d0
 // FUNCTION: STARFLEETOP 0x0071a5f0
 nSwitch::tAsyncDataHandler::tImpl::~tImpl()
@@ -148,7 +144,7 @@ nSwitch::tAsyncDataHandler::tImpl::~tImpl()
 	{
 		if( *it != NULL )
 		{
-			( (fn_00719990_optex&)( (tObject_007197c0*)*it )->field_00 ).fn_00719990();
+			( (tObject_007197c0*)*it )->fn_00719990();
 			tObject_007197c0* procedure = (tObject_007197c0*)*it;
 			if( procedure != NULL )
 			{

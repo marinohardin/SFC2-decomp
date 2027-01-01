@@ -15,8 +15,7 @@ tQBoxRectListEx::tQBoxRectListEx()
 	field_0c = 0;
 }
 
-// The symbol table names both under tBasicFileCRT; the vftable the destructor stores is this
-// class's (0x007b799c), over tQBoxRectList's (0x007b79ac).
+// FUNCTION: STARFLEETOP 0x00672a10
 // FUNCTION: STARFLEETOP 0x00672a30
 tQBoxRectListEx::~tQBoxRectListEx()
 {

@@ -140,7 +140,7 @@ void tState_Skirmish::fn_00480677( class C_0060e11e *param_1 )
 	}
 }
 
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 
 // HYPOTHESIS: six values, which tState_Multiplayer adds to its counts.
 extern int g_00915724[6];

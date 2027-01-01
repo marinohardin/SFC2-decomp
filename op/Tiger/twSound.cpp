@@ -4,27 +4,27 @@
 
 #include "Tiger/tsay.h"
 
-// HYPOTHESIS: only the three slots this unit calls are known (offsets 0x0c,
-// 0x30 and 0x34: the window, the bits per sample and the sample rate of the
-// primary buffer); the other slots and their names are not.
-class tInitSoundPartInfo
-{
-public:
-	virtual	void	vfunction1	( void );
-	virtual	void	vfunction2	( void );
-	virtual	void	vfunction3	( void );
-	virtual	HWND	vfunction4	( void );
-	virtual	void	vfunction5	( void );
-	virtual	long	vfunction6	( void );
-	virtual	long	vfunction7	( void );
-	virtual	void	vfunction8	( void );
-	virtual	void	vfunction9	( void );
-	virtual	void	vfunction10	( void );
-	virtual	void	vfunction11	( void );
-	virtual	void	vfunction12	( void );
-	virtual	WORD	vfunction13	( void );
-	virtual	DWORD	vfunction14	( void );
-};
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/tInitSoundPartInfo.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "Tiger/tgSound.h"
 #include "Tiger/twSound.h"
@@ -220,7 +220,7 @@ iTruth twSoundPart::mInitDirectSound( tInitSoundPartInfo* initInfo )
 		SOUNDSAY2(( "Null initInfo" ));
 		return kFalse;
 	}
-	HWND hwnd = initInfo->vfunction4();
+	HWND hwnd = initInfo->vfunction3();
 
 	fDirectSound = NULL;
 	if( DirectSoundCreate( NULL, &fDirectSound, NULL ) != DS_OK )
@@ -256,8 +256,8 @@ iTruth twSoundPart::mInitDirectSound( tInitSoundPartInfo* initInfo )
 	desc.dwSize				= sizeof( desc );
 	format.wFormatTag		= WAVE_FORMAT_PCM;
 	format.nChannels		= 2;
-	format.nSamplesPerSec	= initInfo->vfunction14();
-	format.wBitsPerSample	= initInfo->vfunction13();
+	format.nSamplesPerSec	= initInfo->vfunction13();
+	format.wBitsPerSample	= initInfo->vfunction12();
 	format.nBlockAlign		= (BYTE)( (WORD)( format.wBitsPerSample * format.nChannels ) / 8 );
 	format.nAvgBytesPerSec	= format.nSamplesPerSec * format.nBlockAlign;
 	format.cbSize			= 0;
@@ -2404,13 +2404,13 @@ iTruth	twSoundPart::mInit( tInitSoundPartInfo* initInfo )
 	fUnknown_0130 = NULL;
 	fUnknown_0134 = NULL;
 	fDirectSound = NULL;
-	if( initInfo->vfunction4() == NULL || mInitDirectSound( initInfo ) == kFalse )
+	if( initInfo->vfunction3() == NULL || mInitDirectSound( initInfo ) == kFalse )
 	{
 		field_0x114.field_0x4[2] = 4;
 		mReleaseControl();
 		return kFalse;
 	}
-	switch( initInfo->vfunction6() )
+	switch( initInfo->vfunction5() )
 	{
 		case 1:
 			fDirectSound->SetSpeakerConfig( DSSPEAKER_MONO );
@@ -2425,11 +2425,11 @@ iTruth	twSoundPart::mInit( tInitSoundPartInfo* initInfo )
 			fDirectSound->SetSpeakerConfig( DSSPEAKER_HEADPHONE );
 			break;
 		case 2:
-			if( initInfo->vfunction7() < 7 )
+			if( initInfo->vfunction6() < 7 )
 				fDirectSound->SetSpeakerConfig( DSSPEAKER_COMBINED( DSSPEAKER_STEREO, DSSPEAKER_GEOMETRY_MIN ) );
-			else if( initInfo->vfunction7() < 15 )
+			else if( initInfo->vfunction6() < 15 )
 				fDirectSound->SetSpeakerConfig( DSSPEAKER_COMBINED( DSSPEAKER_STEREO, DSSPEAKER_GEOMETRY_NARROW ) );
-			else if( initInfo->vfunction7() < 60 )
+			else if( initInfo->vfunction6() < 60 )
 				fDirectSound->SetSpeakerConfig( DSSPEAKER_COMBINED( DSSPEAKER_STEREO, DSSPEAKER_GEOMETRY_WIDE ) );
 			else
 				fDirectSound->SetSpeakerConfig( DSSPEAKER_COMBINED( DSSPEAKER_STEREO, DSSPEAKER_GEOMETRY_MAX ) );

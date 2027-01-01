@@ -1058,7 +1058,7 @@ void tMapCtlrS::fn_005ba77c( float low, float high )
 
 #include "Common/Exceptions/Validate.h"
 // HYPOTHESIS: the free-function form and char return type are inferred from the calls.
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 
 // FUNCTION: STARFLEETOP 0x005baa25
 int tMapCtlrS::fn_005baa25( const std::string& param_1 )

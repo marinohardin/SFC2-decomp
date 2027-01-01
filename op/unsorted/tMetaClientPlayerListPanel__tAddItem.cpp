@@ -78,15 +78,15 @@ template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std:
 	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
 }
 
-// The element of the panel's list at +0x160 (vftable 0x007b5f38): a character and a flag.
-// HYPOTHESIS: the flag says that 0x00602bc7 adds the character rather than removes it.
-class tMetaClientPlayerListPanel::tAddItem : public tClientCharacter
-{
-public:
-	tAddItem( bool add = true ) : field_f8( add ) {}
+// tMetaClientPlayerListPanel::tAddItem is in the header; empty lines keep the line numbers.
 
-	bool	field_f8;
-};
+
+
+
+
+
+
+
 
 typedef char tMetaClientPlayerListPanel_tAddItem_size_is_0xfc[ sizeof( tMetaClientPlayerListPanel::tAddItem ) == 0xfc ? 1 : -1 ];
 

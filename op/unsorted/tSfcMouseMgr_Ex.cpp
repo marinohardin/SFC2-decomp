@@ -75,7 +75,7 @@ struct fn_0040c183_image {
 };
 
 // HYPOTHESIS: compares two strings, 0 when equal.
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 // HYPOTHESIS: an object held at +0xc of the mouse manager; slot 1 takes five
 // arguments that the manager passes through unchanged.

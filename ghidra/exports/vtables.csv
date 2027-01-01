@@ -19307,7 +19307,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007b79ac,tQBoxRectList,vftable,0,00673860,tQBoxRectList::scalar_deleting_destructor
 007b79ac,tQBoxRectList,vftable,1,00737f86,tSfcMouseMgr::vfunction2
 007b79ac,tQBoxRectList,vftable,2,00737f86,tSfcMouseMgr::vfunction2
-007b799c,tQBoxRectListEx,vftable,0,00672a10,tBasicFileCRTNamespace::tBasicFileCRT::`scalar_deleting_destructor'
+007b799c,tQBoxRectListEx,vftable,0,00672a10,tQBoxRectListEx::`scalar_deleting_destructor'
 007b799c,tQBoxRectListEx,vftable,1,00672a60,tQBoxRectListEx::vfunction2
 007b799c,tQBoxRectListEx,vftable,2,00672a80,tQBoxRectListEx::vfunction3
 007b6700,tQueue<tDir>,vftable,0,00620440,tQueue<tDir>::scalar_deleting_destructor

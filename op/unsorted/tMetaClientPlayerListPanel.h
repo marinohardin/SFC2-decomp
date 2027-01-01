@@ -31,10 +31,8 @@ public:
 	virtual void	fn_slot15( void );				// STARFLEETOP 0x00602bc7
 	virtual void	fn_slot18( void );				// STARFLEETOP 0x00602914
 
-	// Name from the exe's RTTI (vtable 0x007b5f48); defined in fn_00603000.cpp.
+	// Names from the exe's RTTI (vtables 0x007b5f48 and 0x007b5f58); defined below.
 	class tRemoveItem;
-	// Name from the exe's RTTI (vtable 0x007b5f58); defined in
-	// tMetaClientPlayerListPanel__tRemoveItem.cpp.
 	class tAddRemoveItem;
 
 #ifdef TMETACLIENTPLAYERLISTPANEL_WITH_BASES
@@ -87,5 +85,51 @@ protected:
 };
 
 typedef char tMetaClientPlayerListPanel_size_is_0x1a8[ sizeof( tMetaClientPlayerListPanel ) == 0x1a8 ? 1 : -1 ];
+
+// MATCH-ONLY: the items derive from tClientCharacter, which only the units that use them include.
+#ifdef TMETACLIENTPLAYERLISTPANEL_WITH_ITEMS
+#include "unsorted/tClientCharacter.h"
+
+// Name and base from the exe's RTTI (vtable 0x007b5f48, .?AVtRemoveItem@tMetaClientPlayerListPanel@@).
+// HYPOTHESIS: a character to take off the list, with a flag its constructor clears.
+class tMetaClientPlayerListPanel::tRemoveItem : public tClientCharacter
+{
+public:
+	tRemoveItem() : field_f8( false ) {}
+
+	bool	field_f8;
+};
+
+// HYPOTHESIS: a tClientCharacter followed by a flag byte, by its copy (0x006042c7) and the
+// assignment inlined in the vector's erase (0x00603e41); the members' names are not known.
+class tMetaClientPlayerListPanel::tAddRemoveItem : public tClientCharacter
+{
+public:
+	tAddRemoveItem(const tAddRemoveItem &other) : tClientCharacter(other), field_f8(other.field_f8) {}
+
+	tAddRemoveItem &operator=(const tAddRemoveItem &other)
+	{
+		fn_0042984d(other);
+		field_f8 = other.field_f8;
+		return *this;
+	}
+
+	char field_f8;
+};
+#endif
+
+#ifdef TMETACLIENTPLAYERLISTPANEL_WITH_ADD_ITEM
+#include "unsorted/tClientCharacter.h"
+
+// The element of the panel's list at +0x160 (vftable 0x007b5f38): a character and a flag.
+// HYPOTHESIS: the flag says that 0x00602bc7 adds the character rather than removes it.
+class tMetaClientPlayerListPanel::tAddItem : public tClientCharacter
+{
+public:
+	tAddItem( bool add = true ) : field_f8( add ) {}
+
+	bool	field_f8;
+};
+#endif
 
 #endif

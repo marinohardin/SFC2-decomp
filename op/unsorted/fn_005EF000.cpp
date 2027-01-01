@@ -398,7 +398,7 @@ bool fn_005ef938_object::fn_005efa59()
 	return false;
 }
 
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 
 // HYPOTHESIS: puts the name and its flag in the first empty place but the last, and returns the
 // place, or -1.

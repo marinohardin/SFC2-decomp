@@ -21,6 +21,8 @@ fuzzy	006e1d10	??_F?$member_ptr@VJoinInterface@CryptoPP@@@CryptoPP@@QAEXXZ	exact
 fuzzy	006e33f0	?Put@Deflator@CryptoPP@@UAEXE@Z	exact	1.0	wrong-placement	
 fuzzy	006e33f0	?Put@Inflator@CryptoPP@@UAEXE@Z	exact	1.0	wrong-placement	
 fuzzy	00702d80	??1BlockTransformation@CryptoPP@@UAE@XZ	exact+ctx	0.912	wrong-placement	
+fuzzy	00719990	?Enter@tOptex@@QAEXXZ	exact	1.0	wrong-placement	
+fuzzy	00719a70	?Leave@tOptex@@QAEXXZ	exact	1.0	wrong-placement	
 fuzzy	00722420	?_Construct@std@@YAXPAV?$tSmartPtr@VtLanguageTag@@@@ABV2@@Z	exact+ctx	0.956	wrong-placement	
 fuzzy	00726e40	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@PBD0J@Z	exact+ctx	0.912	wrong-placement	
 fuzzy	00726e40	??0tInitFailed@nException@@QAE@PBD0J@Z	exact+ctx	0.912	wrong-placement	
@@ -30,3 +32,5 @@ fuzzy	00733550	?mRest@tAsynchSoundQueue@@QAEXXZ	masked	0.9	wrong-placement
 matches	006e1d10	??_F?$member_ptr@VBufferedTransformation@CryptoPP@@@CryptoPP@@QAEXXZ			wrong-placement	
 matches	006e1d10	??_F?$member_ptr@VByteQueue@CryptoPP@@@CryptoPP@@QAEXXZ			wrong-placement	
 matches	006e1d10	??_F?$member_ptr@VJoinInterface@CryptoPP@@@CryptoPP@@QAEXXZ			wrong-placement	
+matches	00719990	?Enter@tOptex@@QAEXXZ			wrong-placement	
+matches	00719a70	?Leave@tOptex@@QAEXXZ			wrong-placement	

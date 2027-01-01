@@ -760,7 +760,7 @@ int fn_0046a5cd()
 	return 0;
 }
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 // HYPOTHESIS: state virtual slot 0x30 returns a name; fn_0040f9ea compares it with the argument.
 // FUNCTION: STARFLEETOP 0x0046a5f6

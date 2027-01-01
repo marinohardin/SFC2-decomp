@@ -71,7 +71,7 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 
 
 
-#include "unsorted/fn_005f3c4f_tree.h"
+
 #include "unsorted/fn_0042a3f3_object.h"
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_0052e000_tree.h"
@@ -350,7 +350,7 @@ int& fn_005f3dfb_tree::fn_005f3bf1( const nDatabase::tID& key )
 }
 
 // FUNCTION: STARFLEETOP 0x005f3c4f
-void fn_005f3c4f_tree::fn_005f3c4f()
+void fn_005f3dfb_tree::fn_005f3c4f()
 {
 	fn_005f3d32(iterator(m_head->left), iterator(m_head));
 	::operator delete(m_head);
@@ -386,7 +386,7 @@ unsigned int fn_00557334_map::fn_005f3ce1( const nDatabase::tID& key )
 // HYPOTHESIS: the library's tree range erase; 0x005f410b erases a subtree and 0x005f3ea0 one
 // element.
 // FUNCTION: STARFLEETOP 0x005f3d32
-fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterator last)
+fn_005f3dfb_tree::iterator fn_005f3dfb_tree::fn_005f3d32(iterator first, iterator last)
 {
 	if (m_size == 0 || first != iterator(m_head->left) || last != iterator(m_head))
 	{
@@ -402,7 +402,7 @@ fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterato
 
 // HYPOTHESIS: empties the tree; a second body beside the destructor's (0x005f3c4f).
 // FUNCTION: STARFLEETOP 0x005f3da6
-void fn_005f3c4f_tree::fn_005f3da6()
+void fn_005f3dfb_tree::fn_005f3da6()
 {
 	fn_005f3d32(iterator(m_head->left), iterator(m_head));
 }

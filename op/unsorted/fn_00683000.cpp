@@ -18,7 +18,7 @@ template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
 template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
 
-template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V );	// 0x00683590
+#include "unsorted/fn_00683590_insert.h"
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Lbound( const tString& _Kv ) const;	// 0x00684790
 
 class fn_00683e20_tree;
@@ -222,6 +222,12 @@ tStream& fn_00683230( tStream& s, c_00678500_members::vector& entries )
 	return s;
 }
 
+// The map by the tree its insert (0x00683590) is declared on, with the library map's inline insert.
+struct fn_00683400_map : public fn_00683590_insert
+{
+	iterator	insert( iterator _P, const value_type& _X ) { return ( fn_00683590( (iterator&)_P, _X ) ); }
+};
+
 // Reads the map at +0x10 of c_00678500: the count, then each name and its value, each entry
 // inserted next to the one before it.
 // FUNCTION: STARFLEETOP 0x00683400
@@ -230,8 +236,7 @@ tStream& fn_00683400( tStream& s, c_00678500_members::tree& map )
 	unsigned int count;
 	fn_00683230_read( s, (int&)count );
 	map.erase( map.begin(), map.end() );
-	// MATCH-ONLY: the map by the library's type, whose insert is 0x00683590.
-	typedef std::map< tString, int, less_ss > named_map;
+	typedef fn_00683400_map named_map;
 	named_map& named = (named_map&)map;
 	named_map::iterator it = named.begin();
 	for ( unsigned int i = 0; i < count; i++ )
@@ -331,46 +336,39 @@ struct fn_00683590_access : public fn_006373b0_tree
 	}
 };
 
-// MATCH-ONLY: the plain insert that 0x00683590 calls, by its address (unsorted/fn_00682000.cpp).
-#include "unsorted/fn_00683590_insert.h"
-
-
-
-
 // The library's insert next to a given place, for the map of names and values.
 
 
-// MATCH-ONLY: written as a specialization: it hands _Insert the head where op/xtree has other nodes,
-// and leaves the empty tree to the plain insert.
+// It hands _Insert the head where op/xtree has other nodes, and leaves the empty tree to the plain insert.
 // FUNCTION: STARFLEETOP 0x00683590
-template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V )
+fn_00683590_insert::iterator fn_00683590_insert::fn_00683590( iterator _P, const value_type& _V )
 {
 	if ( size() == 0 )
 		;
 	else if ( _P == begin() )
 	{
-		if ( key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
+		if ( key_compare( std::map< tString, int, less_ss >::_Kfn()( _V ), _Key( _P._Mynode() ) ) )
 			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const fn_0067c4d0_value*)0 ) );
 	}
 	else if ( _P == end() )
 	{
-		if ( key_compare( _Key( _Rmost() ), _Kfn()( _V ) ) )
-			return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Nil, _Rmost(), _V ) );
+		if ( key_compare( _Key( _Rmost() ), std::map< tString, int, less_ss >::_Kfn()( _V ) ) )
+			return ( fn_00682ed0( _Nil, _Rmost(), _V ) );
 	}
 	else
 	{
 		iterator _S = _P;
 		( (fn_00684120_tree::iterator&)_S )._Dec();
-		if ( key_compare( _Key( _S._Mynode() ), _Kfn()( _V ) )
-			&& key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
+		if ( key_compare( _Key( _S._Mynode() ), std::map< tString, int, less_ss >::_Kfn()( _V ) )
+			&& key_compare( std::map< tString, int, less_ss >::_Kfn()( _V ), _Key( _P._Mynode() ) ) )
 		{
 			if ( _Right( _S._Mynode() ) == _Nil )
-				return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Nil, _S._Mynode(), _V ) );
+				return ( fn_00682ed0( _Nil, _S._Mynode(), _V ) );
 			else
-				return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Head, _P._Mynode(), _V ) );
+				return ( fn_00682ed0( _Head, _P._Mynode(), _V ) );
 		}
 	}
-	return ( ( (fn_00683590_insert*)this )->fn_00682c10( _V ).first );
+	return ( fn_00682c10( _V ).first );
 }
 
 // The library's _Construct of the vector's entry.

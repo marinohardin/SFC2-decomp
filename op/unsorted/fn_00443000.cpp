@@ -153,8 +153,6 @@ struct fn_004433a9_entry
 	int field_0x4;
 };
 
-// The symbol table's name for the destructor (0x00443409) is a library's; 0x004434c3 calls it on
-// the object 0x004433a9 built.
 // HYPOTHESIS: the symbol table gives 0x004433a9, 0x00443430 and 0x0044347d no class; all three
 // use an array of entry pointers at 0x0 and its count at 0x4, and 0x004433a9 returns this.
 class fn_004433a9_Object

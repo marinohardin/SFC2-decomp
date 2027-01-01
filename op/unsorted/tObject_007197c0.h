@@ -31,6 +31,8 @@ namespace nSwitch { class tObject_007197c0
 		// MATCH-ONLY: tImpl's destructor calls it by this name, before operator delete. An inline member
 		// that forwards takes a share of VC6's inline budget there and changes 0x0071a5f0.
 #define fn_007198a0 ~tObject_007197c0
+		void fn_00719990();
+		void fn_00719a70();
 		int16 fn_0071a460();
 		void fn_00719ad0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 		void fn_00719f30();

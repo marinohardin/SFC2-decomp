@@ -14,12 +14,12 @@ long tCompassRose::vfunction2()
 	return 800;
 }
 
-// HYPOTHESIS: its class is not known; it takes no argument and does not use this.
-class fn_006076f6_owner
-{
-public:
-	tCurrentTime fn_006076f6();
-};
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_006076f6_owner.h"
+
+
+
+
 
 // HYPOTHESIS: answers the time the player info panel holds.
 // FUNCTION: STARFLEETOP 0x006076f6

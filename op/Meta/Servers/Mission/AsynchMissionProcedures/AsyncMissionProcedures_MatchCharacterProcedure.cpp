@@ -66,7 +66,7 @@ template<> int& tAccessPointer< int, int >::operator*();
 
 // Defined in unsorted/fn_00405000.cpp, unsorted/fn_0045092A.cpp (0x00450d17) and
 // unsorted/fn_0057E000.cpp (0x0057e338).
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 namespace std { template<> string __cdecl operator+( const string& _L, const char* _R ); }
 template<> std::vector< fn_0057e338_elem >& std::vector< fn_0057e338_elem >::operator=( const std::vector< fn_0057e338_elem >& _X );
 

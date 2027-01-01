@@ -3330,7 +3330,9 @@ unsorted/tThreadEvent.cpp	0x0070e530	0x0070e590	3	class	sdk-release
 unsorted/fn_0070E5B0.cpp	0x0070e5b0	0x0070e6a0	9	page	sdk-release	
 unsorted/tExtractor.cpp	0x0070e6b0	0x0070e6e0	3	class	sdk-release	
 Common/Extractor.cpp	0x0070e6f0	0x0070edf0	4	sdk-member	sdk-release	
-unsorted/fn_0070EE10.cpp	0x0070ee10	0x0070ef90	16	page	sdk-release	
+unsorted/fn_0070EE10.cpp	0x0070ee10	0x0070ee70	6	page	sdk-release	
+unsorted/tOptex.cpp	0x0070ee80	0x0070ee80	1	class	sdk-release	
+unsorted/fn_0070EEF0.cpp	0x0070eef0	0x0070ef90	9	page	sdk-release	
 Common/Thread/ResourceGuard.cpp	0x0070efa0	0x0070f2f0	7	sdk-member	sdk-release	Common/Thread/ResourceGuard.h
 unsorted/fn_0070F000.cpp	0x0070f310	0x0070f330	3	page	sdk-release	
 unsorted/tStatTracker.cpp	0x0070f370	0x0070f370	1	class	sdk-release	
@@ -3380,9 +3382,7 @@ unsorted/nSwitch__tAsyncProcedure.cpp	0x007186f0	0x007187a0	3	class	sdk-release
 Switch/AsyncProcedure.cpp	0x00718910	0x00719580	11	assert-path	sdk-release	
 unsorted/fn_00719000.cpp	0x007196f0	0x00719780	7	page	sdk-release	
 unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.cpp	0x00719790	0x00719790	1	class	sdk-release	
-unsorted/fn_007197C0.cpp	0x007197c0	0x007198a0	2	page	sdk-release	
-unsorted/tOptex.cpp	0x00719990	0x00719a70	2	class	sdk-release	
-unsorted/fn_00719AD0.cpp	0x00719ad0	0x00719f30	4	page	sdk-release	
+unsorted/fn_007197C0.cpp	0x007197c0	0x00719f30	8	page	sdk-release	
 unsorted/fn_0071A000.cpp	0x0071a060	0x0071a490	6	page	sdk-release	
 unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	0x0071a5d0	0x0071a8c0	3	class	sdk-release	
 Switch/AsyncDataHandler.cpp	0x0071aaa0	0x0071b2e0	7	assert-path	sdk-release	

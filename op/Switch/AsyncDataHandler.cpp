@@ -46,9 +46,9 @@ inline T& tAccessPointer<T, Guard>::operator*()
 template<> void std::vector< int16u >::insert( iterator _P, size_type _M, const int16u& _X );	// 0x0071b990
 #include "unsorted/tObject_007197c0.h"
 #include "unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.h"
-#include "unsorted/fn_00719a70_optex.h"
+
 #include "unsorted/fn_0071afa0_pointer.h"
-#include "unsorted/fn_00719990_optex.h"
+
 #include "Common/Log/LogStream.h"
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/fn_007186e0_holder.h"
@@ -216,12 +216,12 @@ void nSwitch::tAsyncDataHandler::tImpl::fn_slot2( int32u arg1, int32u arg2 )
 		if( procedure->fn_0071a2f0() )
 			fn_0071afa0( procedure );
 		else
-			( (fn_00719a70_optex&)procedure->field_00 ).fn_00719a70();
+			procedure->fn_00719a70();
 	}
 	catch( ... )
 	{
 		if( procedure != NULL )
-			( (fn_00719a70_optex&)procedure->field_00 ).fn_00719a70();
+			procedure->fn_00719a70();
 		throw;
 	}
 }
@@ -241,15 +241,15 @@ void fn_0071af70_use( const nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandler
 }
 
 // The casts here and in 0x0071b150 name the folded callees by their one symbol each.
-// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the second call,
-// the library's copy of tOptex::Leave (unsorted/fn_00719a70_optex.h).
+
+
 // FUNCTION: STARFLEETOP 0x0071afa0
 void nSwitch::tAsyncDataHandler::tImpl::fn_0071afa0( nSwitch::tObject_007197c0* procedure )
 {
 	int16 id = procedure->fn_0071a460();
 	if ( id != 0 )
 	{
-		( (fn_00719a70_optex&)procedure->field_00 ).fn_00719a70();
+		procedure->fn_00719a70();
 		procedure->fn_00719f30();
 		procedure->fn_00719ca0();
 		( (std::vector<int16u>*)( (fn_0071afa0_wrapper&)field_38 ).Lock().operator->() )->push_back( *(const int16u*)&id );
@@ -336,8 +336,8 @@ private:
 	fn_0071c2f0_node*	fPointerGuard;
 };
 
-// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the last Enter,
-// the library's copy of tOptex::Enter (unsorted/fn_00719990_optex.h).
+
+
 // FUNCTION: STARFLEETOP 0x0071b2e0
 nSwitch::tObject_007197c0* nSwitch::tAsyncDataHandler::tImpl::fn_0071b2e0( int16 id )
 {
@@ -353,6 +353,6 @@ nSwitch::tObject_007197c0* nSwitch::tAsyncDataHandler::tImpl::fn_0071b2e0( int16
 	}
 	tObject_007197c0* procedure = (*pCurProcedures)[ index ];
 	pCurProcedures.Done();
-	( (fn_00719990_optex&)procedure->field_00 ).fn_00719990();
+	procedure->fn_00719990();
 	return procedure;
 }

@@ -41,7 +41,7 @@ inline void tOptex::Leave() throw()
 #include <stdlib.h>
 #include "unsorted/tDataFactory.h"
 
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 
 // FUNCTION: STARFLEETOP 0x005b8060
 bool fn_005b76c9_class::fn_005b8060( tDataFactory* data )

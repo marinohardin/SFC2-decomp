@@ -18,7 +18,7 @@
 
 
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 extern "C" int atexit(void (*func)(void));
 void fn_004bd431();

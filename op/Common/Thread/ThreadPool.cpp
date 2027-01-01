@@ -175,16 +175,16 @@ inline void tOptex::Leave()
 // HYPOTHESIS: a scoped lock on a tOptex, fully inline (no symbol survives); its name is not
 // recovered. Layout follows the stack slots in ~tThreadPool: the flag is stored after the
 // pointer and never read on this path, and the destructor leaves unconditionally.
-class tOptexLock
+template< class tnOptex > class fn_006f3b40_lock	// MATCH-ONLY: tnOptex is the class whose Enter it uses
 {
 public:
-	inline tOptexLock( tOptex& optex )
+	inline fn_006f3b40_lock( tOptex& optex )
 		: fpOptex( &optex )
 	{
 		fLocked = true;
-		fpOptex->Enter();
+		static_cast< tnOptex* >( fpOptex )->Enter();
 	}
-	inline ~tOptexLock()
+	inline ~fn_006f3b40_lock()
 	{
 		fpOptex->Leave();
 	}
@@ -193,7 +193,7 @@ protected:
 	bool	fLocked;
 	tOptex*	fpOptex;
 };
-
+typedef fn_006f3b40_lock< tOptex > tOptexLock;
 #include "Common/Thread/ThreadPool.h"	// tThreadPool, and the std::deque it holds
 // The lines below up to tPerformanceCounter stay blank so the code keeps its line numbers.
 
@@ -472,16 +472,16 @@ bool tThreadPool::ShutdownComplete()
 
 	return complete;
 }
+// MATCH-ONLY: the expanded Enter stands on a class that adds nothing to tOptex; the others call the copy at 0x00429717.
+class fn_006f3f30_optex : public tOptex { public: void Enter(); };
+typedef fn_006f3b40_lock< fn_006f3f30_optex > fn_006f3f30_lock;
 
-// HYPOTHESIS: Enter is inline (SetMaxThreads expands it) but defined only here, after the
-// functions above that call its out-of-line copy; TryEnter stays a call and Wait expands to the
-// event wait.
 inline void tOptex::Wait()
 {
 	::WaitForSingleObject( fEvent, INFINITE );
 }
 
-inline void tOptex::Enter()
+inline void fn_006f3f30_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -525,7 +525,7 @@ inline void tOptex::Enter()
 // FUNCTION: STARFLEETOP 0x006f3f30
 void tThreadPool::SetMaxThreads( int32u maxThreadCount )
 {
-	tOptexLock lock( fUnknown40 );
+	fn_006f3f30_lock lock( fUnknown40 );
 
 	fMaxThreadCount = maxThreadCount;
 
@@ -585,7 +585,7 @@ inline bool tOptex::TryEnter()
 // FUNCTION: STARFLEETOP 0x006f40a0
 int32u tThreadPool::GetMaxThreads() const
 {
-	tOptexLock lock( const_cast<tOptex&>( fUnknown40 ) );
+	fn_006f3f30_lock lock( const_cast<tOptex&>( fUnknown40 ) );
 
 	return fMaxThreadCount;
 }
@@ -654,7 +654,7 @@ void tThreadPool::SetMemoryChecking( bool memoryChecking )
 // HYPOTHESIS: the float at 0x30 (Heartbeat's delay scale, 1.0 by default) is the delay multiple.
 void tThreadPool::SetDelayMultiple( float delayMultiple )
 {
-	tOptexLock lock( fUnknown40 );
+	fn_006f3f30_lock lock( fUnknown40 );
 
 	fUnknown30 = delayMultiple;
 }
@@ -663,7 +663,7 @@ void tThreadPool::SetDelayMultiple( float delayMultiple )
 // HYPOTHESIS: the value at 0x34 (Heartbeat's work time budget in microseconds) is the time block.
 void tThreadPool::SetTimeBlockSize( int32u timeBlockSize )
 {
-	tOptexLock lock( fUnknown40 );
+	fn_006f3f30_lock lock( fUnknown40 );
 
 	fUnknown34 = timeBlockSize;
 }
@@ -673,7 +673,7 @@ void tThreadPool::SetTimeBlockSize( int32u timeBlockSize )
 // queue limit.
 void tThreadPool::SetPacketQueLimit( int32u packetQueLimit )
 {
-	tOptexLock lock( fUnknown40 );
+	fn_006f3f30_lock lock( fUnknown40 );
 
 	fUnknown38 = packetQueLimit;
 }
@@ -682,7 +682,7 @@ void tThreadPool::SetPacketQueLimit( int32u packetQueLimit )
 // HYPOTHESIS: the float at 0x30 is the delay multiple, as in SetDelayMultiple.
 float tThreadPool::GetDelayMultiple() const
 {
-	tOptexLock lock( const_cast<tOptex&>( fUnknown40 ) );
+	fn_006f3f30_lock lock( const_cast<tOptex&>( fUnknown40 ) );
 
 	return fUnknown30;
 }
@@ -691,7 +691,7 @@ float tThreadPool::GetDelayMultiple() const
 // HYPOTHESIS: the value at 0x34 is the time block size, as in SetTimeBlockSize.
 int32u tThreadPool::GetTimeBlockSize() const
 {
-	tOptexLock lock( const_cast<tOptex&>( fUnknown40 ) );
+	fn_006f3f30_lock lock( const_cast<tOptex&>( fUnknown40 ) );
 
 	return fUnknown34;
 }

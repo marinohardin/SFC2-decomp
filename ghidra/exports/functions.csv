@@ -2745,7 +2745,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00443333,72,FUN_00443333,,,default,,,,0,,function,
 0044337b,46,FUN_0044337b,,,default,,,,0,,function,
 004433a9,96,FUN_004433a9,,,default,,,,0,,function,
-00443409,39,_AFX_OLESYMBOLTABLE::~_AFX_OLESYMBOLTABLE,??1_AFX_OLESYMBOLTABLE@@QAE@XZ,void __thiscall ~_AFX_OLESYMBOLTABLE(_AFX_OLESYMBOLTABLE * this),ghidra-fid-vs,,,,1,crt,function,
+00443409,39,FUN_00443409,,,default,,,,1,crt,function,corrected
 00443430,77,FUN_00443430,,,default,,,,0,,function,
 0044347d,70,FUN_0044347d,,,default,,,,0,,function,
 004434c3,821,FUN_004434c3,,,default,,,,0,,function,eh-prolog-joined
@@ -19567,8 +19567,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006729d0,10,FUN_006729d0,,,default,,,,0,,function,corrected
 006729e0,16,TextStreamCompress,?TextStreamCompress@@YAXPADAAVtSFCStream@@@Z,"void __cdecl TextStreamCompress(char * param_1, tSFCStream * param_2)",sdklib-exact,,,,0,,function,sdklib-exact;sdklib-exact-icf
 006729f0,20,tQBoxRectListEx::tQBoxRectListEx,,void __thiscall tQBoxRectListEx(tQBoxRectListEx * this),rtti-class-recovery,,,,0,,function,
-00672a10,30,tBasicFileCRTNamespace::tBasicFileCRT::`scalar_deleting_destructor',??_GtBasicFileCRT@tBasicFileCRTNamespace@@UAEPAXI@Z,"tQBoxRectListEx * __thiscall `scalar_deleting_destructor'(tBasicFileCRT * this, byte param_1)",sdk-fid,,,,0,,function,sdk-fid
-00672a30,40,tBasicFileCRTNamespace::tBasicFileCRT::~tBasicFileCRT,??1tBasicFileCRT@tBasicFileCRTNamespace@@UAE@XZ,void __thiscall ~tBasicFileCRT(tBasicFileCRT * this),sdk-fid,,,,0,,function,sdk-fid
+00672a10,30,tQBoxRectListEx::`scalar_deleting_destructor',,,rtti-class-recovery,,,,0,,function,sdk-fid;corrected
+00672a30,40,tQBoxRectListEx::~tQBoxRectListEx,,,rtti-class-recovery,,,,0,,function,sdk-fid;corrected
 00672a60,28,tQBoxRectListEx::vfunction2,,undefined4 __thiscall vfunction2(tQBoxRectListEx * this),rtti-class-recovery,,,,0,,function,
 00672a80,30,tQBoxRectListEx::vfunction3,,int __thiscall vfunction3(tQBoxRectListEx * this),rtti-class-recovery,,,,0,,function,
 00672aa0,95,FUN_00672aa0,,,default,,,,0,,function,
@@ -23268,8 +23268,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00719790,37,nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion::tAsyncDataHandlerExcpetion,,"tAsyncDataHandlerExcpetion * __thiscall tAsyncDataHandlerExcpetion(tAsyncDataHandlerExcpetion * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
 007197c0,224,tInterlockedScalar<short>::tInterlockedScalar<short>,,"tInterlockedScalar<short> * __thiscall tInterlockedScalar<short>(tInterlockedScalar<short> * this, undefined4 param_1, undefined4 param_2, int param_3)",rtti-class-recovery,,,,0,,function,
 007198a0,238,FUN_007198a0,,,default,,,,0,,function,
-00719990,221,tOptex::Enter,?Enter@tOptex@@QAEXXZ,void __thiscall Enter(tOptex * this),sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
-00719a70,95,tOptex::Leave,?Leave@tOptex@@QAEXXZ,void __thiscall Leave(tOptex * this),sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
+00719990,221,FUN_00719990,,,default,,,,0,,function,sdk-fid;sdklib-exact;corrected
+00719a70,95,FUN_00719a70,,,default,,,,0,,function,sdk-fid;sdklib-exact;corrected
 00719ad0,464,FUN_00719ad0,,,default,,,,0,,function,
 00719ca0,346,FUN_00719ca0,,,default,,,,0,,function,
 00719e00,300,FUN_00719e00,,,default,,,,0,,function,

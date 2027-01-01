@@ -3239,9 +3239,9 @@ void tgSoundPart::mDone()
 
 // MATCH-ONLY: the #line directives in mDone shifted the listing, so the line is reset here.
 #line 3056
-// HYPOTHESIS: tInitSoundPartInfo is declared only as far as mInit needs it: slots 7 and 8 give
-// the memory block manager's arguments and slot 15 the value kept at 0x124.
-class tInitSoundPartInfo { public: virtual void vfunction0(); virtual void vfunction1(); virtual void vfunction2(); virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5(); virtual void vfunction6(); virtual unsigned short vfunction7(); virtual long vfunction8(); virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12(); virtual void vfunction13(); virtual void vfunction14(); virtual long vfunction15(); };
+// tInitSoundPartInfo is in the header; the empty line keeps the line numbers.
+#include "unsorted/tInitSoundPartInfo.h"
+
 double SoundPartCurrentTime();
 // FUNCTION: STARFLEETOP 0x0064ff30
 // HYPOTHESIS: the part initializes only from the activated state (4 at 0x120) and leaves it in

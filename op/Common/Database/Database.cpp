@@ -419,9 +419,9 @@ const tDatabaseObject* tDatabase::GetObjectA( const tID& id ) const
 }
 
 }
-
-// HYPOTHESIS: Enter, TryEnter and Wait are inline (Flush expands all three) but defined only
-// here, after GetObjectA, which still calls the out-of-line Enter.
+// MATCH-ONLY: the expanded Enter stands on a class that adds nothing to tOptex; the others call the copy at 0x00429717.
+class fn_00704290_optex : public tOptex { public: void Enter(); };
+#define GUARD_ENTER_OPTEX fn_00704290_optex
 inline bool tOptex::TryEnter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
@@ -461,13 +461,13 @@ inline bool tOptex::TryEnter()
 
 	return( thisThreadOwnsTheOptex );
 }
-
+#include "unsorted/fn_00429a18_guard.h"
 inline void tOptex::Wait()
 {
 	::WaitForSingleObject( fEvent, INFINITE );
 }
 
-inline void tOptex::Enter()
+inline void fn_00704290_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -514,7 +514,7 @@ namespace nDatabase
 // FUNCTION: STARFLEETOP 0x00704290
 void tDatabase::Flush()
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fDatabaseStorage->Flush();
 }
@@ -522,7 +522,7 @@ void tDatabase::Flush()
 // FUNCTION: STARFLEETOP 0x00704420
 void tDatabase::Store( const tDatabaseObject* pObject )
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fDatabaseStorage->Store( pObject->GetID() );
 }
@@ -530,7 +530,7 @@ void tDatabase::Store( const tDatabaseObject* pObject )
 // FUNCTION: STARFLEETOP 0x007045a0
 void tDatabase::Store( const tDatabaseObject& object )
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	fDatabaseStorage->Store( object.GetID() );
 }
@@ -729,7 +729,7 @@ void tDatabase::RecordLock( int32u lockID, tDatabaseObject* pObject )
 // FUNCTION: STARFLEETOP 0x00705320
 void tDatabase::UnLock( tDatabaseObject* pObject )
 {
-	tOptex::tGuard guard( &fAccess );
+	fn_00429a18_guard guard( &fAccess );
 
 	UnLock( pObject->GetID() );
 }
