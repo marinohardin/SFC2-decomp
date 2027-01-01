@@ -242,3 +242,9 @@ void fn_0073b672(int status)
 {
 	fn_0073b694(status, 0, 0);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b739
+void fn_0073b739()
+{
+	fn_0073b130(13);
+}
