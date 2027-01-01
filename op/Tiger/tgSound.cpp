@@ -85,8 +85,8 @@ unsigned char tSoundChannelFormat::mDoWeRetainSelections() { unsigned char retai
 
 // FUNCTION: STARFLEETOP 0x00646720
 tSoundCommandList* tSoundChannel::mGetAttachmentsList() { return &field_0xec; }
-// Unclaimed: the original returns eSoundChannelUpdateMode; declaring that moves a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands
-long tSoundChannel::mGetUpdateMode() { return field_0xfc; }
+// FUNCTION: STARFLEETOP 0x00646730
+eSoundChannelUpdateMode tSoundChannel::mGetUpdateMode() { return (eSoundChannelUpdateMode)field_0xfc; }
 
 // FUNCTION: STARFLEETOP 0x00646740
 long tSoundChannel::mGetAmountThatCanBeAdded() { return field_0x168; }

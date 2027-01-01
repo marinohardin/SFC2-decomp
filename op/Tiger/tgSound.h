@@ -399,7 +399,7 @@ public:
     virtual iTruth mAddImmediateCommand(long handle);
     virtual iTruth mAddAttachment(long handle);
     virtual iTruth mAddImmediateNonInterruptCommandCommand(long handle);
-    virtual long mGetUpdateMode();
+    virtual eSoundChannelUpdateMode mGetUpdateMode();
     virtual long mGetAmountThatCanBeAdded();
     virtual void mDone();
     virtual void mInit();
@@ -448,7 +448,7 @@ public:
     virtual void vfunction62(); virtual void vfunction63();
     virtual long mGetUserData();
     virtual void mSetUserData(long userData);
-    virtual long mGetFinishSoundCallback();
+    virtual void (*mGetFinishSoundCallback())(unsigned long, iTruth);
     virtual void mSetFinishSoundCallback(long callback);
     virtual long mGetTotalBytesLeftToPlay();
     virtual double mGetTotalNumberOfSecondsLeftToPlay();

@@ -6,6 +6,7 @@
 #include "unsorted/fn_00424e71_map.h"
 #include "unsorted/fn_00424ea9_map.h"
 // Name from the SDK library symbol at 0x00c3b650; a failed lookup returns it.
+// FUNCTION: STARFLEETOP 0x00627170 _$E12
 tString gErrStr( "???" );
 
 // FUNCTION: STARFLEETOP 0x00627180
