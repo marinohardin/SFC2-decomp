@@ -104,3 +104,54 @@ int fn_00749e61(unsigned int threshold)
 	g_00c81a00 = 16;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00749ea9
+unsigned int *fn_00749ea9()
+{
+	unsigned int *region;
+	if (g_00890130[4] == (unsigned int)-1)
+		region = g_00890130;
+	else {
+		region = (unsigned int *)HeapAlloc(g_00c81a18, 0, 0x2020);
+		if (!region)
+			return 0;
+	}
+	unsigned char *pages = (unsigned char *)VirtualAlloc(0, 0x400000, MEM_RESERVE, PAGE_READWRITE);
+	if (pages) {
+		if (VirtualAlloc(pages, 0x10000, MEM_COMMIT, PAGE_READWRITE)) {
+			if (region == g_00890130) {
+				if (!g_00890130[0])
+					g_00890130[0] = (unsigned int)g_00890130;
+				if (!g_00890130[1])
+					g_00890130[1] = (unsigned int)g_00890130;
+			} else {
+				region[0] = (unsigned int)g_00890130;
+				region[1] = g_00890130[1];
+				g_00890130[1] = (unsigned int)region;
+				*(unsigned int *)region[1] = (unsigned int)region;
+			}
+			unsigned int end = (unsigned int)(pages + 0x400000);
+			unsigned int next = (unsigned int)(region + 38);
+			region[5] = end;
+			region[4] = (unsigned int)pages;
+			unsigned int *entry = region + 6;
+			region[3] = next;
+			region[2] = (unsigned int)entry;
+			for (int i = 0; i < 1024; i++, entry += 2) {
+				if (i < 16) entry[0] = 240; else entry[0] = -1;
+				entry[1] = 241;
+			}
+			memset(pages, 0, 0x10000);
+			for (; pages < (unsigned char *)region[4] + 0x10000; pages += 4096) {
+				pages[0xf8] = 0xff;
+				*(unsigned char **)pages = pages + 8;
+				*(int *)(pages + 4) = 240;
+			}
+			return region;
+		}
+		VirtualFree(pages, 0, MEM_RELEASE);
+	}
+	if (region != g_00890130)
+		HeapFree(g_00c81a18, 0, region);
+	return 0;
+}
