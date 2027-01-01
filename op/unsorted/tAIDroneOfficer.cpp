@@ -32,6 +32,12 @@ void fn_00511596()
 	atexit(fn_004bd431);
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x0096d6a8; its original name is unknown.
+// FUNCTION: STARFLEETOP 0x005115a7
+tMatrix g_0096d6a8;
+
 // FUNCTION: STARFLEETOP 0x005115b9
 tAIDroneOfficer::tAIDroneOfficer(int aPowerParam, int aOfficerParam)
 	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x25, 0x2f)
