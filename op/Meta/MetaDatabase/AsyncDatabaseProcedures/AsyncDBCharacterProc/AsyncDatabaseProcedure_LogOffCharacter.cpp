@@ -18,12 +18,12 @@ using namespace nAsyncDatabaseProcedure;
 
 // The original's assertion records the validate on line 31.
 
+extern "C" int atexit(void (*func)(void));
+// HYPOTHESIS: shared shutdown callback registered at startup; its original name is unknown.
+void fn_004bd431();
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00563f77
+void fn_00563f77() { atexit(fn_004bd431); }
 
 // FUNCTION: STARFLEETOP 0x00563f83
 tLogOffCharacter::tLogOffCharacter( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
