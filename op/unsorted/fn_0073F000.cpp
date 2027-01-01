@@ -461,3 +461,13 @@ char *fn_0073fd91(char *out, const char *path, unsigned int size)
 	}
 	return buffer;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fe36
+int fn_0073fe36()
+{
+	char path[MAX_PATH];
+	int drive = 0;
+	if (GetCurrentDirectoryA(sizeof(path), path) && path[1] == ':')
+		drive = toupper((unsigned char)path[0]) - '@';
+	return drive;
+}
