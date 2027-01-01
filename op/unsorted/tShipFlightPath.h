@@ -14,6 +14,11 @@ public:
 	// constructor changes 0x00526cdc, so it is claimed as a member.
 	fn_00526d57_Element* fn_00527908();
 	fn_00526d57_Element& operator=(const fn_00526d57_Element& other);
+#ifdef SHIP_FLIGHT_PATH_IMPLICIT_COPY
+	// MATCH-ONLY: an inline copy constructor that calls 0x00526d57, so the compiler makes
+	// 0x00526cdc itself; only the unit that claims it asks for this.
+	fn_00526d57_Element(const fn_00526d57_Element& other) { *this = other; }
+#endif
 	float field_0;
 	float field_4;
 	float field_8;
@@ -64,7 +69,9 @@ public:
 	tShipFlightPath(long a, long b, long c, float d);
 	// HYPOTHESIS: 0x00527ba5; the element is found by index, and both results are optional.
 	void fn_00527ba5(char index, float* start, float* end);
+#ifndef SHIP_FLIGHT_PATH_IMPLICIT_COPY
 	tShipFlightPath(const tShipFlightPath& other);
+#endif
 	virtual bool vfunction1(class tView3D* view);
 	// HYPOTHESIS: slot 1; 0x00528b17 and 0x00528ddb call it on each path they return.
 	virtual void vfunction2();

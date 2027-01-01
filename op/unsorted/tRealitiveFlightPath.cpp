@@ -10,6 +10,7 @@
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
 
+#define SHIP_FLIGHT_PATH_IMPLICIT_COPY	// MATCH-ONLY: 0x00526cdc is compiler-made
 #include "unsorted/tRealitiveFlightPath.h"
 
 void __fastcall fn_00526ac3(void* p);
@@ -129,22 +130,8 @@ done:
 	fn_00526de4();
 }
 
-// FUNCTION: STARFLEETOP 0x00526cdc
-tShipFlightPath::tShipFlightPath(const tShipFlightPath& other)
-{
-	field_8 = other.field_8;
-	field_c = other.field_c;
-	field_10 = other.field_10;
-	field_14 = other.field_14;
-	field_18 = other.field_18;
-	field_20 = other.field_20;
-	field_28 = other.field_28;
-	field_2c = other.field_2c;
-	field_30 = other.field_30;
-	field_34 = other.field_34;
-	for (int i = 0; i < 24; i++)
-		field_38[i] = other.field_38[i];
-}
+// The copy constructor is the compiler's own; 0x00526b55 makes it.
+// FUNCTION: STARFLEETOP 0x00526cdc ??0tShipFlightPath@@QAE@ABV0@@Z
 
 // FUNCTION: STARFLEETOP 0x00526d57
 fn_00526d57_Element& fn_00526d57_Element::operator=(const fn_00526d57_Element& other)
@@ -238,9 +225,10 @@ short fn_00526ee6(float x, float y)
 
 void __stdcall fn_00527012(unsigned short* angle);
 
-// HYPOTHESIS: turns the offset of a point from an origin by an angle, in place (x and y only), and
-// adds the angle to a heading; the argument names. A member because 0x0052702f calls it with its
-// this, which the original reloads for the call to 0x00527012, so that is probably a member too.
+// Turns the offset of a point from an origin by an angle, in place (x and y only), and adds the
+// angle to a heading.
+// HYPOTHESIS: the argument names. What differs: the original keeps this across the call to
+// 0x00527012 (mov edi, ecx; mov ecx, edi), so that function is probably a member, not __stdcall.
 // FUNCTION: STARFLEETOP 0x00526fa0
 void tRealitiveFlightPath::fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading)
 {
@@ -248,7 +236,8 @@ void tRealitiveFlightPath::fn_00526fa0(tPoint3 origin, short angle, tPoint3* poi
 	{
 		tPoint3 offset = *point - origin;
 		point->x = Cosine(angle) * offset.x - Sine(angle) * offset.y;
-		point->y = Sine(angle) * offset.x + Cosine(angle) * offset.y;
+		float turned = Cosine(angle) * offset.y;	// MATCH-ONLY: one expression adds the products in the other order
+		point->y = turned + Sine(angle) * offset.x;
 		if (heading)
 		{
 			*heading += angle;
