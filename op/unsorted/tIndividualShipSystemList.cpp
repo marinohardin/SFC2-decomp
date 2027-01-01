@@ -5,6 +5,9 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/fn_00452f29_owner.h"
+
+long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def);
 
 // MATCH-ONLY: slot 59 of a system, whose signed result orders the list's members;
 // tIndividualShipSystem declares it void, which 0x004dae0e needs to match. Only the slot's place
@@ -91,6 +94,20 @@ void tIndividualShipSystemList::vfunction35(float param_1)
 {
     for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem))
         pSystem->vfunction77(param_1);
+}
+
+// MATCH-ONLY: the original calls 0x00452ebd with the global object in ecx, as a member call, but
+// the function is claimed as a free __stdcall one; the union makes that call under its name.
+// FUNCTION: STARFLEETOP 0x00453c60
+int fn_00453c60(const char* name, int a2, int a3)
+{
+    union
+    {
+        long (__stdcall* free)(const char*, const char*, long);
+        long (fn_00452f29_owner::*member)(const char*, const char*, long);
+    } call;
+    call.free = fn_00452ebd;
+    return (g_0090b510.*call.member)((const char*)a3, name, a2);
 }
 
 // FUNCTION: STARFLEETOP 0x00453c77

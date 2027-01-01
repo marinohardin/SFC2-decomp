@@ -168,7 +168,13 @@ public:
 #else
 	virtual void vfunction93();
 #endif
+	// HYPOTHESIS: 0x0043a520 passes an officer's rank.
+	// MATCH-ONLY: only its unit sets the switch.
+#if defined( TOBJECT_0092DEB4_VFUNCTION94_LONG )
+	virtual void vfunction94(long n);
+#else
 	virtual void vfunction94();
+#endif
 	virtual void vfunction95();
 	virtual void vfunction96();
 	virtual void vfunction97();
