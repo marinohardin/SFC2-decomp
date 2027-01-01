@@ -372,3 +372,42 @@ DName::DName(const char *text)
 	if (text)
 		fn_00745266(text, fn_007455e3(text));
 }
+
+// FUNCTION: STARFLEETOP 0x00744b89
+DName::DName(const char *&src, char delimiter)
+{
+	int length = 0;
+	status = flag4 = flag5 = flag6 = 0;
+	node = 0;
+	if (src) {
+		if (!*src) {
+			status = 2;
+			return;
+		} else {
+			const char *start = src;
+			while (*src && *src != delimiter) {
+				char c = *src;
+				if (c != '_' && c != '$' && !(c >= 'a' && c <= 'z') &&
+				    !(c >= 'A' && c <= 'Z') && !(c >= '0' && c <= '9') &&
+				    !(g_00c8010c & 0x10000)) {
+					status = 1;
+					return;
+				}
+				++length;
+				++src;
+			}
+			fn_00745266(start, length);
+			if (*src) {
+				if (*src++ != delimiter) {
+					status = 3;
+					node = 0;
+				} else
+					status = 0;
+				return;
+			}
+		}
+		if (!status)
+			status = 2;
+	} else
+		status = 1;
+}
