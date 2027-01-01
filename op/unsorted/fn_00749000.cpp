@@ -83,3 +83,10 @@ int fn_00749e1f(int ch)
 {
 	return fn_00749e30(ch, 0, 4);
 }
+
+// FUNCTION: STARFLEETOP 0x00749e30
+int fn_00749e30(int ch, int type, int mask)
+{
+	unsigned char c = (unsigned char)ch;
+	return (g_00c81c41[c] & mask) || (type ? g_0088ebda[c] & type : 0);
+}
