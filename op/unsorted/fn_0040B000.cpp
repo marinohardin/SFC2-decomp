@@ -15,23 +15,23 @@ void fn_0040b627()
 	atexit( fn_004bd431 );
 }
 
-// HYPOTHESIS: an object owning three heap blocks at +0x10, +0x18 and +0x1c; the class
-// name is unknown.
-class fn_0040b659_Object {
-public:
-    fn_0040b659_Object();
-    void fn_0040b659();
-    long m_0;   // +0x00 HYPOTHESIS: the link of the cursor's image list
-    short m_4;  // +0x04
-    short m_6;  // +0x06
-    short m_8;  // +0x08
-    short m_a;  // +0x0a
-    long m_c;   // +0x0c
-    char *m_10; // +0x10
-    long m_14;  // +0x14
-    char *m_18; // +0x18
-    char *m_1c; // +0x1c
-};
+// The class is in unsorted/fn_0040b659_Object.h; empty lines keep the line numbers.
+#include "unsorted/fn_0040b659_Object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040b633
 fn_0040b659_Object::fn_0040b659_Object()
