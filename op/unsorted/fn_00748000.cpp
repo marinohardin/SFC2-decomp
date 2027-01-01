@@ -104,3 +104,17 @@ int fn_0074810e(char *data)
 	result |= fn_0074b458(0, locale, 0x53, data + 0x2f);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00748230
+void fn_00748230(char **data)
+{
+	if (data && data[3] != g_00c7feac) {
+		::operator delete(data[3]);
+		::operator delete(data[4]);
+		::operator delete(data[5]);
+		::operator delete(data[6]);
+		::operator delete(data[7]);
+		::operator delete(data[8]);
+		::operator delete(data[9]);
+	}
+}
