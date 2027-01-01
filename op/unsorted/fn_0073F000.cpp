@@ -348,3 +348,63 @@ char *fn_0073faa0(char *out, const char *src, unsigned int count)
 	}
 	return saved;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fb3a
+int fn_0073fb3a(const char *left, const char *right)
+{
+	if (!g_00c81b3c)
+		return stricmp(left, right);
+	fn_0073b130(25);
+	unsigned short a, b, code;
+	unsigned char mapped[4];
+	do {
+		code = (unsigned char)*left++;
+		if (g_00c81c41[(unsigned char)code] & 4) {
+			if (!*left) {
+				a = 0;
+			} else {
+				int n = fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, left - 1, 2,
+						(char *)mapped, 2, g_00c81b24, 1);
+				if (n == 1)
+					a = mapped[0];
+				else if (n == 2)
+					a = (unsigned short)((unsigned short)mapped[0] << 8) + (unsigned short)mapped[1];
+				else {
+					fn_0073b191(25);
+					return 0x7fffffff;
+				}
+				++left;
+			}
+		} else {
+			unsigned int c = code;
+			a = (g_00c81c41[c] & 0x10) == 0x10 ? g_00c81b40[c] : c;
+		}
+		code = (unsigned char)*right++;
+		if (g_00c81c41[(unsigned char)code] & 4) {
+			if (!*right) {
+				b = 0;
+			} else {
+				int n = fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, right - 1, 2,
+						(char *)mapped, 2, g_00c81b24, 1);
+				if (n == 1)
+					b = mapped[0];
+				else if (n == 2)
+					b = (unsigned short)((unsigned short)mapped[0] << 8) + (unsigned short)mapped[1];
+				else {
+					fn_0073b191(25);
+					return 0x7fffffff;
+				}
+				++right;
+			}
+		} else {
+			unsigned int c = code;
+			b = (g_00c81c41[c] & 0x10) == 0x10 ? g_00c81b40[c] : c;
+		}
+		if (a != b) {
+			fn_0073b191(25);
+			return a > b ? 1 : -1;
+		}
+	} while (a);
+	fn_0073b191(25);
+	return 0;
+}
