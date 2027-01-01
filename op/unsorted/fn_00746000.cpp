@@ -745,3 +745,22 @@ __int64 fn_00746db4(int fd, __int64 distance, int origin)
 	descriptorGroup(fd >> 5)[fd & 31].flags &= ~2;
 	return offset.QuadPart;
 }
+
+// FUNCTION: STARFLEETOP 0x00746e39
+int fn_00746e39(wchar_t *dest, const char *src, unsigned int count)
+{
+	int locked;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48) {
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	} else
+		locked = 0;
+	int result = fn_00746e96(dest, src, count);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return result;
+}
