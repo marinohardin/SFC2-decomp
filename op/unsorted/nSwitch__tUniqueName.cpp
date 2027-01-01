@@ -38,7 +38,7 @@ public:
 #include "unsorted/fn_0053f5ad_owner.h"
 #include "unsorted/fn_00715500_Object.h"
 #include "unsorted/fn_00715ac0_object.h"
-#include "unsorted/fn_005c72c4_tree.h"
+
 #include "unsorted/nSwitch__tUniqueName.h"
 
 // MATCH-ONLY: the linker shares one empty body (0x006dfe40) between the _Destroy of every vector of
@@ -200,7 +200,7 @@ struct fn_00715500_access : public nSwitch::tUniqueName
 {
 	friend class fn_00715500_Object;
 	friend class fn_00715ac0_object;
-	friend struct fn_00715c00_key;
+
 };
 
 // MATCH-ONLY: the library's string inserter (0x00404e8a), which 0x00714f30 expands; as in Common/Log/Log.cpp.
@@ -308,19 +308,19 @@ char fn_00715ac0_object::fn_00715ac0(long v)
 	return false;
 }
 
-// HYPOTHESIS: tUniqueName's operator<, under the class and signature its callers name it by.
-// FUNCTION: STARFLEETOP 0x00715c00
-bool fn_00715c00_key::fn_00715c00(const fn_00715c00_key &_X) const
-{
-	fn_00715500_access* name = (fn_00715500_access*)this;
-	fn_00715500_access* compare = (fn_00715500_access*)&_X;
-	fn_00715ac0_guard guard( (tOptex*)&name->fAccess );
-
-	return ( (const fn_007158e0_vector&)name->field_20 )._Lt( compare->field_20 );
-}
-
 namespace nSwitch
 {
+// The order of the maps keyed by a name.
+// FUNCTION: STARFLEETOP 0x00715c00
+bool tUniqueName::operator<( const tUniqueName& compare ) const
+{
+	fn_00715ac0_guard guard( (tOptex*)&fAccess );
+
+	return ( (const fn_007158e0_vector&)field_20 )._Lt( compare.field_20 );
+}
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00715cd0
 void tUniqueName::StreamIn( nDataStore::tInput& input )

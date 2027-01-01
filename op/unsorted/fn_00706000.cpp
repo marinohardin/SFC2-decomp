@@ -613,16 +613,16 @@ template<> void fn_007133b0_tree::_Erase( _Nodeptr _X )
 	}
 }
 
-// MATCH-ONLY: the rotations that the original shares between its trees (0x00613b70, 0x006d3d60), by the
-// names their addresses have; they are protected, hence the class.
-typedef std::map<char, long>::_Imp fn_00613b70_tree;
-class fn_00706fe0_shared : public fn_00613b70_tree
-{
-public:
-	typedef _Nodeptr	nodeptr;
-	using fn_00613b70_tree::_Lrotate;
-	using fn_00613b70_tree::_Rrotate;
-};
+// MATCH-ONLY: the rotations that the original shares between its trees (0x00613b70, 0x006d3d60) are
+// called, never emitted here.
+template<> void fn_007133b0_tree::_Lrotate( _Nodeptr _X );
+template<> void fn_007133b0_tree::_Rrotate( _Nodeptr _X );
+
+
+
+
+
+
 
 // The library's node insertion for the map from IDs to database objects.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, because the
@@ -667,11 +667,11 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr
 				if ( _X == _Right( _Parent( _X ) ) )
 				{
 					_X = _Parent( _X );
-					( (fn_00706fe0_shared *)this )->_Lrotate( (fn_00706fe0_shared::nodeptr)_X );
+					_Lrotate( _X );
 				}
 				_Color( _Parent( _X ) ) = _Black;
 				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				( (fn_00706fe0_shared *)this )->_Rrotate( (fn_00706fe0_shared::nodeptr)_Parent( _Parent( _X ) ) );
+				_Rrotate( _Parent( _Parent( _X ) ) );
 			}
 		}
 		else
@@ -689,11 +689,11 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr
 				if ( _X == _Left( _Parent( _X ) ) )
 				{
 					_X = _Parent( _X );
-					( (fn_00706fe0_shared *)this )->_Rrotate( (fn_00706fe0_shared::nodeptr)_X );
+					_Rrotate( _X );
 				}
 				_Color( _Parent( _X ) ) = _Black;
 				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				( (fn_00706fe0_shared *)this )->_Lrotate( (fn_00706fe0_shared::nodeptr)_Parent( _Parent( _X ) ) );
+				_Lrotate( _Parent( _Parent( _X ) ) );
 			}
 		}
 	_Color( _Root() ) = _Black;

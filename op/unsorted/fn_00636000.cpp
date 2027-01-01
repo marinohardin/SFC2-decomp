@@ -229,38 +229,38 @@ template<> twPath *tCookieManager<tPath,twPath>::mResolve( tPath &cookie )
 	return &fValues.fMaps[cookie.fCookie & 0xff][cookie];
 }
 
-// MATCH-ONLY: the members that the original's trees share, by the names their addresses have; declared
+// MATCH-ONLY: the members that the original's trees share (0x00613b70, 0x006d3d60, 0x006373b0); declared
 // as specializations, so that VC6 calls them and emits no copy of them.
-typedef std::map< char, long >::_Imp fn_00613b70_tree;
-template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X );	// 0x00613b70
-template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
-typedef std::map< tString, int, less_ss >::_Imp fn_006373b0_tree;
-template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
+template<> void fn_00684120_tree::_Lrotate( _Nodeptr _X );
+template<> void fn_00684120_tree::_Rrotate( _Nodeptr _X );
+template<> fn_00684120_tree::_Nodeptr fn_00684120_tree::_Buynode( _Nodeptr _Parg, char _Carg );
 namespace std
 {
 template<> void _Construct( fn_00684120_tree::value_type* _P, const fn_00684120_tree::value_type& _V );	// 0x00637750
 }
 
-// MATCH-ONLY: these two reach the protected members above.
-struct fn_00636c40_rotate : public fn_00613b70_tree
-{
-	void	left( void* node ) { _Lrotate( (_Nodeptr)node ); }
-	void	right( void* node ) { _Rrotate( (_Nodeptr)node ); }
-};
-struct fn_00636c40_buynode : public fn_006373b0_tree
-{
-	void*	buy( void* parent ) { return _Buynode( (_Nodeptr)parent, _Red ); }
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's _Insert, which the original expands once in 0x00636c40 and calls
 // (0x00637160) elsewhere in it.
 struct fn_00636c40_access : public fn_00684120_tree
 {
-	void	rotateLeft( _Nodeptr _X ) { ( (fn_00636c40_rotate*)this )->left( _X ); }
-	void	rotateRight( _Nodeptr _X ) { ( (fn_00636c40_rotate*)this )->right( _X ); }
+
+
 	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
 	{
-		_Nodeptr _Z = (_Nodeptr)( (fn_00636c40_buynode*)this )->buy( _Y );
+		_Nodeptr _Z = _Buynode( _Y, _Red );
 		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
 		std::_Construct( &_Value( _Z ), _V );
 		++_Size;
@@ -297,11 +297,11 @@ struct fn_00636c40_access : public fn_00684120_tree
 					if ( _X == _Right( _Parent( _X ) ) )
 					{
 						_X = _Parent( _X );
-						rotateLeft( _X );
+						_Lrotate( _X );
 					}
 					_Color( _Parent( _X ) ) = _Black;
 					_Color( _Parent( _Parent( _X ) ) ) = _Red;
-					rotateRight( _Parent( _Parent( _X ) ) );
+					_Rrotate( _Parent( _Parent( _X ) ) );
 				}
 			}
 			else
@@ -319,11 +319,11 @@ struct fn_00636c40_access : public fn_00684120_tree
 					if ( _X == _Left( _Parent( _X ) ) )
 					{
 						_X = _Parent( _X );
-						rotateRight( _X );
+						_Rrotate( _X );
 					}
 					_Color( _Parent( _X ) ) = _Black;
 					_Color( _Parent( _Parent( _X ) ) ) = _Red;
-					rotateLeft( _Parent( _Parent( _X ) ) );
+					_Lrotate( _Parent( _Parent( _X ) ) );
 				}
 			}
 		_Color( _Root() ) = _Black;

@@ -350,7 +350,7 @@ void fn_006dd940_Tree::fn_006dd940(fn_006dd940_Node* node)
 }
 
 // HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbcb0 destroys.
-void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V );
+namespace std { template<> void _Construct( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V ); }	// 0x006de100
 
 #include "unsorted/fn_006dbcb0_Value_less.h"
 // The values' order is in the header above; empty lines keep the line numbers.
@@ -365,7 +365,7 @@ template<> fn_006dd420_tree::iterator fn_006dd420_tree::_Insert( _Nodeptr _X, _N
 {
 	_Nodeptr _Z = _Buynode( _Y, _Red );
 	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	fn_006de100( &_Value( _Z ), _V );
+	std::_Construct( &_Value( _Z ), _V );
 	++_Size;
 	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
 	{

@@ -158,56 +158,56 @@ void fn_0072a3d0_tree::fn_0072a3d0()
 }
 
 #include "unsorted/fn_0072bbe0_tree.h"
-#include "unsorted/fn_0072be90_Iterator.h"
 
-// MATCH-ONLY: the library tree's insert( value ) for the directory's map of names, with _Insert
-// (0x0072bbe0), _Dec (0x0072be90) and the ordering (0x00715c00) by the names they are claimed under.
-class fn_0072a490_tree : public fn_0072bbe0_tree
-{
-public:
-	typedef std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::iterator iShared;
-	typedef std::pair< iShared, bool > _Pairib;
 
-	_Pairib insert( const value_type& _V )
-	{
-		node* _X = _Root();
-		node* _Y = _Head;
-		bool _Ans = true;
-		while( _X != _Nil )
-		{
-			_Y = _X;
-			_Ans = _Key( _V ).fn_00715c00( _Key( _X ) );
-			_X = _Ans ? _Left( _X ) : _Right( _X );
-		}
-		if( _Multi )
-			return _Pairib( (const iShared&)fn_0072bbe0( _X, _Y, _V ), true );
-		iterator _P = iterator( _Y );
-		if( !_Ans )
-			;
-		else if( _P._Ptr == _Lmost() )
-			return _Pairib( (const iShared&)fn_0072bbe0( _X, _Y, _V ), true );
-		else
-			( (fn_0072be90_Iterator&)_P ).fn_0072be90();
-		if( _Key( _P._Ptr ).fn_00715c00( _Key( _V ) ) )
-			return _Pairib( (const iShared&)fn_0072bbe0( _X, _Y, _V ), true );
-		return _Pairib( (const iShared&)_P, false );
-	}
-};
 
-// The library's insert( value ) of the directory's map of names.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The library's insert( value ) of the directory's map of names, with the tree's expanded in it.
 // MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
 // FUNCTION: STARFLEETOP 0x0072a490
 template<> std::pair< std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::iterator, bool > std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::insert( const value_type& _X )
 {
-	fn_0072a490_tree::_Pairib _Ans = ( (fn_0072a490_tree*)this )->insert( _X );
-	return fn_0072a490_tree::_Pairib( _Ans.first, _Ans.second );
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return _Pairib( _Ans.first, _Ans.second );
 }
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
-typedef fn_0072a490_tree::_Pairib (std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::*fn_0072a490_member)( const fn_0072a490_tree::value_type& );
+typedef std::map< nSwitch::tUniqueName, fn_00727a40_owner* > fn_0072a490_map;
+typedef fn_0072a490_map::_Pairib (fn_0072a490_map::*fn_0072a490_member)( const fn_0072a490_map::value_type& );
 void fn_emit_0072a490( fn_0072a490_member* member )
 {
-	*member = &std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::insert;
+	*member = &fn_0072a490_map::insert;
 }
 
 #include "unsorted/fn_0072b7c0_tree.h"
@@ -278,16 +278,16 @@ template struct std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >;
 
 #include <vector>
 
-class tCoopThread;
-
 // MATCH-ONLY: the library's insert( position, count, value ), which the original expands in 0x0072a640,
-// under a name of its own: the copy other units call is 0x0071b780. The element type is the one the
-// symbol table knows the folded _Construct (0x006727e0), _Ucopy (0x0068eda0), _Destroy (0x006dfe40),
-// size (0x00677940) and _Ufill (0x00675000) under.
-class fn_0072a640_vector : public std::vector< tCoopThread* >
+// under a name of its own: the copy other units call is 0x0071b780. The members it calls are shared
+// with the vectors of pointers: _Construct (0x006727e0), _Ucopy (0x0068eda0), _Destroy (0x006dfe40),
+// size (0x00677940) and _Ufill (0x00675000).
+class fn_0072a640_vector : public std::vector< unsigned long >
+
+
 {
 public:
-	void insertCount( iterator _P, size_type _M, tCoopThread* const& _X )
+	void insertCount( iterator _P, size_type _M, const unsigned long& _X )
 	{
 		if( _End - _Last < _M )
 		{
@@ -325,7 +325,7 @@ public:
 template<> inline std::vector< unsigned long >::iterator std::vector< unsigned long >::insert( iterator _P, const unsigned long& _X )
 {
 	size_type _O = _P - begin();
-	( (fn_0072a640_vector*)this )->insertCount( (tCoopThread**)_P, 1, (tCoopThread* const&)_X );
+	( (fn_0072a640_vector*)this )->insertCount( _P, 1, _X );
 	return begin() + _O;
 }
 

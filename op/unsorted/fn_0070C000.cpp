@@ -197,21 +197,21 @@ template struct std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorag
 
 typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070ce80_vector;
 
-// MATCH-ONLY: the vector's _Destroy by the name the symbol table knows the folded copy (0x006dfe40)
-// under, for the insert below.
-class tCoopThread;
-template<> void std::vector<tCoopThread*>::_Destroy( iterator _F, iterator _L );
+// MATCH-ONLY: the vector's _Destroy (0x006dfe40, shared with the other vectors) is called, for the
+// insert below.
+template<> void fn_0070ce80_vector::_Destroy( iterator _F, iterator _L );
 
-class fn_0070cc80_vector : public std::vector<tCoopThread*>
-{
-public:
-	void destroyRange( iterator _F, iterator _L ) { _Destroy( _F, _L ); }
-};
 
-template<> __forceinline void fn_0070ce80_vector::_Destroy( iterator _F, iterator _L )
-{
-	( (fn_0070cc80_vector*)this )->destroyRange( (tCoopThread**)_F, (tCoopThread**)_L );
-}
+
+
+
+
+
+
+
+
+
+
 
 template<> inline fn_0070ce80_vector::size_type fn_0070ce80_vector::size() const;	// 0x0070ce80, below
 

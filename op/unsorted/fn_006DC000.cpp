@@ -150,7 +150,7 @@ template<> fn_006dc150_tree::iterator fn_006dc150_tree::erase( iterator _F, iter
 #include "unsorted/fn_006dd420_tree.h"
 extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set< fn_006dbcb0_Value >::_Kfn, std::less< fn_006dbcb0_Value >, std::allocator< fn_006dbcb0_Value > >;	// MATCH-ONLY: emitted by unsorted/fn_006DD000.cpp
 #include "unsorted/fn_006dbcb0_Value_less.h"
-
+namespace std { template<> void _Construct( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V ); }	// MATCH-ONLY: called (0x006de100), never emitted here
 // MATCH-ONLY: the iterator's _Dec, by the copy the original calls (0x006dde20).
 template<> void std::map< std::string, std::string >::_Imp::iterator::_Dec();
 template<> inline void fn_006dd420_tree::iterator::_Dec()

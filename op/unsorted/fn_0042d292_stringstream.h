@@ -11,7 +11,6 @@
 
 #include <istream>
 #include <sstream>
-#include "unsorted/fn_004041b2_Obj.h"
 
 namespace std
 {
@@ -31,8 +30,7 @@ public:
 #else
 	virtual ~basic_stringbuf()
 	{
-		// The library's _Tidy, by the name it is claimed under.
-		( (fn_004041b2_Obj*)this )->fn_004041b2();
+		_Tidy();
 	}
 #endif
 
@@ -42,6 +40,7 @@ protected:
 	virtual int_type underflow();
 	virtual pos_type seekoff( off_type _O, ios_base::seekdir _Way, ios_base::openmode _M );
 	virtual pos_type seekpos( pos_type _P, ios_base::openmode _M );
+	void _Tidy();	// 0x004041b2
 
 private:
 	char field_38[0x14];	// the library's own members, which no includer reads

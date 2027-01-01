@@ -221,7 +221,7 @@ __forceinline std::_Uninitialized fn_0074dc56_build( std::locale* locale )
 
 template<> inline void std::wstreambuf::_Init()
 {
-	( (fn_00404b1c_Streambuf*)this )->fn_00404b1c();
+	( (fn_00404b1c_Streambuf*)this )->fn_init();
 }
 
 template<> inline std::basic_streambuf<wchar_t, std::char_traits<wchar_t> >::basic_streambuf()

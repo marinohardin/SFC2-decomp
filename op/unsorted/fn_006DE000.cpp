@@ -104,12 +104,12 @@ struct fn_006de100_pair
 	std::wstring second;
 };
 
-// HYPOTHESIS: the library's _Construct(pointer, value).
+namespace std {	// the library's _Construct( pointer, value ), which 0x006dd980 calls
 // FUNCTION: STARFLEETOP 0x006de100
-void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V )
+template<> void _Construct( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V )
 {
 	new ((void*)_P) fn_006de100_pair( (const fn_006de100_pair&)_V );
-}
+} }
 
 // The counted pointer whose constructor 0x006dc760 is defined in unsorted/fn_006DC000.cpp.
 // MATCH-ONLY: a specialization that only declares, so that this unit emits no copy of that

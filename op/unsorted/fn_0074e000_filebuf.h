@@ -12,7 +12,7 @@ int fn_00736c14( FILE* stream, char* buffer, int mode, unsigned int size );
 int fn_00736bfc( FILE* stream, const __int64* position );
 unsigned short fn_0075a991( unsigned short ch, FILE* stream );
 unsigned short fn_0075aaa8( FILE* stream );
-bool fn_0040608b( const unsigned char* buf, void* stream, unsigned int count );
+namespace std { template<> bool _Ungetc( const char& _C, FILE* _Fi, size_t _N ); }	// 0x0040608b
 
 // The library's virtual members of the file buffers, written out here: its header defines them in
 // the class.
@@ -31,7 +31,7 @@ template<> inline std::wfilebuf::int_type std::wfilebuf::pbackfail( int_type _C 
 		return std::char_traits<unsigned short>::eof();
 	else if( _Pcvt == 0 )
 		return fn_0075a991( std::char_traits<unsigned short>::to_char_type( _C ), _File ) != WEOF ? _C : std::char_traits<unsigned short>::eof();
-	else if( 0 < _Str->size() && fn_0040608b( (const unsigned char*)_Str->begin(), _File, _Str->size() ) )
+	else if( 0 < _Str->size() && std::_Ungetc( *_Str->begin(), _File, _Str->size() ) )
 	{
 		_Str->erase();
 		_State = _State0;

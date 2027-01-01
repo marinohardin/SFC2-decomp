@@ -139,8 +139,8 @@ template<> inline fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _
 			}
 		_Color( _X ) = _Black;
 	}
-	// The value's destructor is folded with this pair's (0x006358d0).
-	std::_Destroy( (std::pair< const tString, int >*)&_Value( _Y ) );
+	_Destval( &_Value( _Y ) );
+
 	_Freenode( _Y );
 	--_Size;
 	return ( _P );

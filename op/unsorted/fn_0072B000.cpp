@@ -542,16 +542,16 @@ void fn_0072bba0_Tree::fn_0072bba0(fn_0072bba0_Node* node)
 
 // The library's _Insert( x, y, value ), with _Buynode and the rotations expanded.
 // FUNCTION: STARFLEETOP 0x0072bbe0
-fn_0072bbe0_tree::iterator fn_0072bbe0_tree::fn_0072bbe0( node* _X, node* _Y, const value_type& _V )
+template<> inline fn_0072bbe0_tree::iterator fn_0072bbe0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
 {
-	node* _Z = (node*)operator new( sizeof( node ) );
-	_Parent( _Z ) = _Y;
-	_Color( _Z ) = _Red;
-	_Z->isnil = false;
+	_Nodeptr _Z = _Buynode( _Y, _Red );
 	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	std::_Construct( (value_type*)_Z->value, _V );
+	std::_Construct( &_Value( _Z ), _V );
 	++_Size;
-	if ( _Y == _Head || _X != _Nil || _Key( _V ).fn_00715c00( _Key( _Y ) ) )
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+
+
+
 	{
 		_Left( _Y ) = _Z;
 		if ( _Y == _Head )
@@ -617,15 +617,15 @@ fn_0072bbe0_tree::iterator fn_0072bbe0_tree::fn_0072bbe0( node* _X, node* _Y, co
 	return iterator( _Z );
 }
 
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth( 0 )
+struct fn_emit_0072bbe0 : public fn_0072bbe0_tree
+{
+	iterator	emit( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
+};
+fn_0072bbe0_tree::iterator fn_emit_0072bbe0::emit( _Nodeptr _X, _Nodeptr _Y, const value_type& _V ) { return _Insert( _X, _Y, _V ); }
+#pragma inline_depth()
 #include "unsorted/fn_0072be30_Iterator.h"
-
-
-
-
-
-
-
-
 
 
 
@@ -655,7 +655,7 @@ void fn_0072be30_Iterator::fn_0072be30()
     }
 }
 
-#include "unsorted/fn_0072be90_Iterator.h"
+// The library's _Dec of that map's iterator.
 
 
 
@@ -675,23 +675,23 @@ void fn_0072be30_Iterator::fn_0072be30()
 
 
 // FUNCTION: STARFLEETOP 0x0072be90
-void fn_0072be90_Iterator::fn_0072be90()
+template<> void fn_0072bbe0_tree::iterator::_Dec()
 {
-    if (node->color == 0 && node->parent->parent == node)
-        node = node->right;
-    else if (!node->left->isnil) {
-        fn_0072be90_Node* y = node->left;
-        while (!y->right->isnil)
-            y = y->right;
-        node = y;
-    }
-    else {
-        fn_0072be90_Node* y;
-        while (node == (y = node->parent)->left)
-            node = y;
-        node = y;
-    }
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
 }
+
+
+
 
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"

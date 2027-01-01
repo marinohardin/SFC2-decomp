@@ -639,8 +639,8 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
     if (_Ok && 0 < _N)
         {int _M = (unsigned char)_D;
         _TRY_IO_BEGIN
-        int _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cc1();
-        for (; ; _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cdf())
+        int _C = rdbuf()->sgetc();
+        for (; ; _C = rdbuf()->snextc())
             if (_C == -1)
                 {_St |= eofbit;
                 break;}
@@ -661,15 +661,15 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
 }
 
 // FUNCTION: STARFLEETOP 0x00402cc1
-int fn_00402bb6_Streambuf::fn_00402cc1()
+template<> std::streambuf::int_type std::streambuf::sgetc()
 {
-    return (*m1c != 0 && *m1c < *m1c + *m2c ? (int)**m1c : fn_underflow());
+    return (gptr() != 0 && gptr() < egptr() ? std::char_traits<char>::to_int_type(*gptr()) : underflow());
 }
 
 // FUNCTION: STARFLEETOP 0x00402cdf
-int fn_00402bb6_Streambuf::fn_00402cdf()
+template<> std::streambuf::int_type std::streambuf::snextc()
 {
-    return (((std::streambuf*)this)->sbumpc() == -1 ? -1 : fn_00402cc1());
+    return (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), sbumpc()) ? std::char_traits<char>::eof() : sgetc());
 }
 
 #include "unsorted/fn_00402cf9_Vec.h"

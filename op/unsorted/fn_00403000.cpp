@@ -3,7 +3,7 @@
 #include "unsorted/fn_00402fe2_sstream.h"
 
 #include "unsorted/fn_00404230_open.h"
-#include "unsorted/fn_004041b2_Obj.h"
+template<> void std::stringbuf::_Tidy();	// MATCH-ONLY: called (0x004041b2), never emitted here
 template<> char* std::streambuf::_Gndec();	// MATCH-ONLY: defined in unsorted/fn_00404000.cpp (0x00404014)
 
 template<> char* std::streambuf::_Pninc();	// MATCH-ONLY: defined in unsorted/fn_00404000.cpp (0x00404034)
@@ -140,7 +140,7 @@ void fn_emit_00403131()
 
 
 
-bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count);
+namespace std { template<> bool _Ungetc(const char& _C, FILE* _Fi, size_t _N); }	// 0x0040608b
 
 // Declared ahead of the first use of filebuf's vtable; defined below in address order.
 template<> inline int std::filebuf::overflow(int _C);
@@ -244,7 +244,7 @@ inline int std::filebuf::pbackfail(int _C)
         return (ungetc((unsigned char)std::char_traits<char>::to_char_type(_C), _File) != EOF
             ? _C : std::char_traits<char>::eof());
     else if (0 < _Str->size()
-        && fn_0040608b((const unsigned char*)_Str->begin(), _File, _Str->size()))
+        && std::_Ungetc(*_Str->begin(), _File, _Str->size()))
     {
         _Str->erase();
         _State = _State0;
@@ -341,14 +341,14 @@ inline std::streambuf* std::filebuf::setbuf(char* _S, std::streamsize _N)
     return (_File == 0 || setvbuf(_File, _S, _IOFBF, _N * sizeof(char)) != 0 ? 0 : this);
 }
 
-// The library's string buffer destructor, written as the header writes it; 0x004041b2 is the
-// buffer's _Tidy.
+// The library's string buffer destructor, written as the header writes it; it calls the
+// buffer's _Tidy (0x004041b2).
 // FUNCTION: STARFLEETOP 0x00403a28
 // FUNCTION: STARFLEETOP 0x00403a44
 template<>
 inline std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::~basic_stringbuf()
 {
-    ((fn_004041b2_Obj*)this)->fn_004041b2();
+    _Tidy();
 }
 
 // The library's `vbase destructors' of std::ostream and std::istream, compiler-emitted here.

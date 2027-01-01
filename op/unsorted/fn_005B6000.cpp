@@ -32,7 +32,7 @@ template<> inline std::istream& std::istream::read( char* _S, std::streamsize _N
 }
 
 // std::istream::peek, out of line, as the library header writes it.
-// MATCH-ONLY: the streambuf's sgetc is called by the name it is claimed under (0x00402cc1).
+
 // FUNCTION: STARFLEETOP 0x005b613a
 template<> std::istream::int_type std::istream::peek()
 {
@@ -46,7 +46,7 @@ template<> std::istream::int_type std::istream::peek()
 	{
 		_TRY_IO_BEGIN
 		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(),
-			_C = ( (fn_00402bb6_Streambuf*)rdbuf() )->fn_00402cc1() ) )
+			_C = rdbuf()->sgetc() ) )
 			_St |= eofbit;
 		_CATCH_IO_END
 	}

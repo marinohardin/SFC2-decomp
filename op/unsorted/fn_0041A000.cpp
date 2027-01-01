@@ -53,13 +53,13 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long double _V) const;
 
 // MATCH-ONLY: the original's linker folded the char number writer's _Ffmt with the wide one, claimed
-// in fn_00750000.cpp (0x00750edb); this derived class reaches that protected member.
-typedef std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > fn_00750edb_Iter;
-template<> char* std::num_put<wchar_t, fn_00750edb_Iter>::_Ffmt(char* _Fmt, char _Spec, std::ios_base::fmtflags _Fl);
-struct fn_00750edb_Access : std::num_put<wchar_t, fn_00750edb_Iter>
-{
-	static char* ffmt(char* fmt, char spec, std::ios_base::fmtflags flags) { return _Ffmt(fmt, spec, flags); }
-};
+// in fn_00750000.cpp (0x00750edb); the symbol table has the char one's name as a folded row.
+template<> char* std::num_put<char, fn_0041af9d_Iter>::_Ffmt(char* _Fmt, char _Spec, std::ios_base::fmtflags _Fl);
+
+
+
+
+
 
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
@@ -360,7 +360,7 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	std::streamsize _Prec = _X.precision() <= 0 && !(_X.flags() & std::ios_base::fixed) ? 6 : _X.precision();
 	int _Psig = _MAX_SIG_DIG < _Prec ? _MAX_SIG_DIG : _Prec;
 	_Prec -= _Psig;
-	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, fn_00750edb_Access::ffmt(_Fmt, 0, _X.flags()), _Psig, _V)));
+	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, _Ffmt(_Fmt, 0, _X.flags()), _Psig, _V)));
 }
 
 // std::num_put<char>::do_put(long double), as the library header writes it.
@@ -371,7 +371,7 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	std::streamsize _Prec = _X.precision() <= 0 && !(_X.flags() & std::ios_base::fixed) ? 6 : _X.precision();
 	int _Psig = _MAX_SIG_DIG < _Prec ? _MAX_SIG_DIG : _Prec;
 	_Prec -= _Psig;
-	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, fn_00750edb_Access::ffmt(_Fmt, 'L', _X.flags()), _Psig, _V)));
+	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, _Ffmt(_Fmt, 'L', _X.flags()), _Psig, _V)));
 }
 
 // std::num_put<char>::do_put(const void*), a pointer's text with its padding. HYPOTHESIS: the

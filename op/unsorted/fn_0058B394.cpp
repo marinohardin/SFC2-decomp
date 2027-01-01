@@ -99,7 +99,7 @@ void fn_0058b434_owner::fn_0058b4d3( std::string& text )
 	}
 }
 
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"	// MATCH-ONLY: the file buffer's open as the game has it (0x00404230)
 #include "Common/Log/LogStream.h"
 #include "unsorted/fn_00402bb6_Istream.h"
 #include "unsorted/fn_0058c9d1_elem.h"

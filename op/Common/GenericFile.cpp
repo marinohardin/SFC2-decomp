@@ -25,7 +25,7 @@ template<> string::size_type string::find_last_not_of( const char* _S, size_type
 template<> string __cdecl operator+(const char* _L, const string& _R);
 template<> string __cdecl operator+(const string& _L, const char* _R);
 template<> string __cdecl operator+(const string& _L, const string& _R);
-template<> istream::int_type istream::peek();
+template<> istream::int_type istream::peek(); template<> streambuf::int_type streambuf::sgetc();	// 0x00402cc1
 template<> istream& istream::get( char* _S, streamsize _N, char _D );
 template<> istream& istream::ignore( streamsize _N, istream::int_type _D );
 }

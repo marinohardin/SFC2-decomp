@@ -140,14 +140,14 @@ template<> void std::istreambuf_iterator<char, std::char_traits<char> >::_Inc()
         _Got = false;
 }
 
-// The library iterator's _Peek, as the library header writes it; sgetc is called by the name it is
-// claimed under.
+// The library iterator's _Peek, as the library header writes it.
+
 // FUNCTION: STARFLEETOP 0x00405fdf
 template<> char std::istreambuf_iterator<char, std::char_traits<char> >::_Peek()
 {
     int _C;
     if (_Sbuf == 0 || std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(),
-        _C = ((fn_00402bb6_Streambuf*)_Sbuf)->fn_00402cc1()))
+        _C = _Sbuf->sgetc()))
         _Sbuf = 0;
     else
         _Val = std::char_traits<char>::to_char_type(_C);

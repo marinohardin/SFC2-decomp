@@ -24,33 +24,32 @@ std::string& std::string::append(const std::string& _X, size_type _P, size_type 
 // HYPOTHESIS: a caller in the original uses this instantiation.
 std::string& (std::string::*g_fn_00406003)(const std::string&, std::string::size_type, std::string::size_type) = &std::string::append;
 
-int fn_00736a59(int ch, void* stream);
-extern "C" int __cdecl fgetc(struct _iobuf* stream);
-
+#include <fstream>
+// The library's _Ungetc of the file buffer, as its header writes it.
+namespace std {
 // FUNCTION: STARFLEETOP 0x0040608b
-bool fn_0040608b(const unsigned char* buf, void* stream, unsigned int count)
+template<> inline bool _Ungetc(const char& _C, FILE* _Fi, size_t _N)
 {
-    const unsigned char* p = buf + count;
-    while (count > 0)
+    const unsigned char* _P = (const unsigned char*)&_C;
+    for (_P += _N; 0 < _N && ungetc(*--_P, _Fi) != EOF; --_N)
+        ;
+    if (_N == 0)
+        return (true);
+    else
     {
-        --p;
-        if (fn_00736a59(*p, stream) == -1)
-            break;
-        --count;
+        for (; _N < sizeof (char); ++_N)
+            fgetc(_Fi);
+        return (false);
     }
-    if (count == 0)
-        return true;
-    unsigned int want = 1;
-    if (count < want)
-    {
-        unsigned int n = want - count;
-        do
-        {
-            fgetc((struct _iobuf*)stream);
-        } while (--n != 0);
-    }
-    return false;
-}
+} }
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth(0)
+bool fn_emit_0040608b(const char& _C, FILE* _Fi, size_t _N) { return std::_Ungetc(_C, _Fi, _N); }
+#pragma inline_depth()
+
+
+
+
 class fn_00402b90_Obj;
 fn_00402b90_Obj* fn_0040673f(fn_00402b90_Obj* p);
 template<> void std::numpunct<char>::_Init(const std::_Locinfo& _Lobj);	template<> std::string std::numpunct<char>::do_grouping() const;	// 0x0040683e, 0x0075020e
@@ -111,7 +110,8 @@ int fn_0040619c(_II& _F, _II& _L, size_t _N, const _E* _S)
 }
 template int fn_0040619c<char, std::istreambuf_iterator<char> >(std::istreambuf_iterator<char>&, std::istreambuf_iterator<char>&, size_t, const char*);
 
-fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p);
+// The library's registration of that facet, defined below (0x0040678d).
+template<> std::codecvt<char, char, int>* std::_Tidyfac<std::codecvt<char, char, int> >::_Save(std::codecvt<char, char, int>* _Fac);
 
 // The library's codecvt<char, char, int> constructor (0x0040657f), before its first use. The table at
 // 0x007957c8 that it stores is named for this facet by its type information.
@@ -137,7 +137,7 @@ template<> inline const std::codecvt<char, char, int>& use_facet(const std::loca
     else if (_Psave != 0)
         _Pf = _Psave;
     else
-        _Pf = _Psave = (const std::locale::facet*)fn_0040678d((fn_00402b90_Obj*)new std::codecvt<char, char, int>(0));
+        _Pf = _Psave = std::_Tidyfac<std::codecvt<char, char, int> >::_Save(new std::codecvt<char, char, int>(0));
     return *(const std::codecvt<char, char, int>*)_Pf;
 } }
 
@@ -333,15 +333,15 @@ fn_00402b90_Obj* fn_0040673f(fn_00402b90_Obj* p)
 extern fn_00402b90_Obj* g_00893190;
 void fn_004068ec();
 
-// HYPOTHESIS: the same facet registration as 0x004066a3, for a fourth library-owned facet.
+// The library's _Save for codecvt<char, char, int>, whose use_facet (0x00406355) calls it.
 // FUNCTION: STARFLEETOP 0x0040678d
-fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
+template<> std::codecvt<char, char, int>* std::_Tidyfac<std::codecvt<char, char, int> >::_Save(std::codecvt<char, char, int>* _Fac)
 {
-    std::_Lockit lock;
-    g_00893190 = p;
-    p->fn_00402b90();
+    std::_Lockit _Lk;
+    g_00893190 = (fn_00402b90_Obj*)_Fac;
+    g_00893190->fn_00402b90();
     atexit(fn_004068ec);
-    return p;
+    return (_Fac);
 }
 
 #include "unsorted/fn_004067db_String.h"

@@ -81,19 +81,19 @@ std::string* fn_00404044_Vector::fn_00404044(std::string* _F, std::string* _L)
     return _F;
 }
 
-// HYPOTHESIS: the library's std::iostream constructor taking a streambuf, written out as a
-// stand-in class with the same bases.
-class fn_004040a4_Iostream : public std::istream, public std::ostream
-{
-public:
-    fn_004040a4_Iostream(std::streambuf* _S);
-};
+// The library's iostream constructor, as its header writes it. MATCH-ONLY: written as a
+// specialization, since the copy the header instantiates carries no line of this unit.
+
 
 // FUNCTION: STARFLEETOP 0x004040a4
-fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf* _S)
+template<> std::basic_iostream<char, std::char_traits<char> >::basic_iostream(std::streambuf* _S)
     : std::basic_istream<char, std::char_traits<char> >(_S), std::basic_ostream<char, std::char_traits<char> >(_S, false, false)
 {
 }
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth(0)
+void fn_emit_004040a4(void* p, std::streambuf* buffer) { new (p) std::iostream(buffer); }
+#pragma inline_depth()
 
 #include "unsorted/fn_00402fe2_sstream.h"
 #include <fstream>
@@ -101,42 +101,42 @@ fn_004040a4_Iostream::fn_004040a4_Iostream(std::streambuf* _S)
 #include "unsorted/fn_00404b1c_Streambuf.h"
 #include "unsorted/fn_0040499a_Obj.h"
 
-// HYPOTHESIS: the buffer setup of a string-stream buffer; the pointers at +0x0c to +0x30 are the
-// streambuf's get and put area pointers, held by address.
-class fn_004048dd_Buf
-{
-public:
-    void fn_004048dd(char* _G, int _N, int _Mode);
-    char pad0[0x0c];
-    char** m0c;
-    char** m10;
-    char pad14[0x08];
-    char** m1c;
-    char** m20;
-    char pad24[0x08];
-    char** m2c;
-    char** m30;
-    char pad34[0x04];
-    char* m38;
-    char* m3c;
-    int m40;
-    int m44;
-};
+// The library's _Init and _Tidy of the string buffer, defined below (0x004048dd, 0x004041b2).
+template<> void std::stringbuf::_Init(const char* _S, size_t _N, int _M);
+template<> void std::stringbuf::_Tidy();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // fn_00404184_build, which both library constructors here use, is in this header.
 #include "unsorted/fn_004041d0_filebuf.h"
 
-// MATCH-ONLY: the library's streambuf constructor, with its two calls under their claimed names.
+// MATCH-ONLY: the library's streambuf constructor, with its locale under the name 0x00404184 is claimed by.
 template<> inline std::basic_streambuf<char, std::char_traits<char> >::basic_streambuf() : _Loc(fn_00404184_build(&_Loc))
 {
-    ((fn_00404b1c_Streambuf*)this)->fn_00404b1c();
+    _Init();
 }
 
 // The library's stringbuf constructor.
 // FUNCTION: STARFLEETOP 0x0040411e
 template<> std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::basic_stringbuf(std::ios_base::openmode _W)
 {
-    ((fn_004048dd_Buf*)this)->fn_004048dd(0, 0, _Mode(_W));
+    _Init(0, 0, _Mode(_W));
 }
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
 #pragma inline_depth(0)
@@ -174,8 +174,8 @@ template class fn_00404184_LocaleT<char>;
 
 
 
-#include "unsorted/fn_004041b2_Obj.h"
-// The class is in the header; empty lines keep the line numbers.
+
+
 
 
 
@@ -189,12 +189,12 @@ template class fn_00404184_LocaleT<char>;
 
 
 // FUNCTION: STARFLEETOP 0x004041b2
-void fn_004041b2_Obj::fn_004041b2()
+template<> void std::stringbuf::_Tidy()
 {
-    if (m44 & 1)
-        operator delete(*m0c);
-    m3c = 0;
-    m44 &= 0xfffffffe;
+    if (_Strmode & _Allocated)
+        _Al.deallocate(eback(), (pptr() != 0 ? epptr() : egptr()) - eback());
+    _Seekhigh = 0;
+    _Strmode &= ~_Allocated;
 }
 
 // The library's filebuf constructor is in unsorted/fn_004041d0_filebuf.h.
@@ -406,50 +406,50 @@ void fn_0040441e_Vector::fn_0040441e(iterator _P, size_type _M, const fn_0040441
 void* fn_007365b0(void* dst, const void* src, unsigned int n);
 
 // FUNCTION: STARFLEETOP 0x004048dd
-void fn_004048dd_Buf::fn_004048dd(char* _G, int _N, int _Mode)
+template<> void std::stringbuf::_Init(const char* _S, size_t _N, int _M)
 {
-    m38 = 0;
-    m3c = 0;
-    m40 = 0x20;
-    m44 = _Mode;
-    if (_N == 0 || (_Mode & 6) == 6)
+    _Pendsave = 0, _Seekhigh = 0;
+    _Alsize = _MINSIZE, _Strmode = _M;
+    if (_N == 0 || (_Strmode & (_Noread | _Constant)) == (_Noread | _Constant))
     {
-        *m0c = 0;
-        *m1c = 0;
-        *m2c = 0;
-        *m10 = 0;
-        *m20 = 0;
-        *m30 = 0;
+        setg(0, 0, 0);
+        setp(0, 0);
     }
     else
     {
-        int n = _N;
-        if (n < 0)
-            n = 0;
-        char* p = (char*)operator new(n);
-        fn_007365b0(p, _G, _N);
-        m3c = p + _N;
-        if ((m44 & 4) == 0)
+        char* _P = _Al.allocate(_N, (void *)0);
+        std::char_traits<char>::copy(_P, _S, _N);
+        _Seekhigh = _P + _N;
+        if (!(_Strmode & _Noread))
+            setg(_P, _P, _P + _N);
+        if (!(_Strmode & _Constant))
         {
-            *m0c = p;
-            *m1c = p;
-            *m2c = (char*)_N;
+            setp(_P, _P + _N);
+            if (gptr() == 0)
+                setg(_P, _P, _P);
         }
-        if ((m44 & 2) == 0)
-        {
-            *m10 = p;
-            *m20 = p;
-            *m30 = (char*)_N;
-            if (*m1c == 0)
-            {
-                *m0c = p;
-                *m1c = p;
-                *m2c = 0;
-            }
-        }
-        m44 |= 1;
+        _Strmode |= _Allocated;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a stream buffer's area-pointer setup; +0x4c holds a locale object (constructed by
 // 0x00404184, released by 0x00402b22), +0x50 the area base, 0x00404b1c resets the buffer state.
@@ -491,7 +491,7 @@ void fn_0040499a_Obj::fn_0040499a(char** _P, int _M)
             new (&m4c) std::locale;
         m44 = 0;
     }
-    fn_00404b1c();
+    ((fn_00404b1c_Streambuf*)this)->fn_init();
     if (_P != 0)
     {
         m1c = _P;
@@ -612,8 +612,6 @@ fn_00404aff_Locale fn_00404aff_Ios::fn_00404aff() const
     return m34;
 }
 
-// HYPOTHESIS: std::streambuf initialiser: each area pointer pair points at its own slots, then is cleared.
-#include "unsorted/fn_00404b1c_Streambuf.h"
 
 
 
@@ -634,26 +632,28 @@ fn_00404aff_Locale fn_00404aff_Ios::fn_00404aff() const
 
 
 
-// HYPOTHESIS: the library's setp and setg, inlined into the initialiser.
-inline void fn_00404b1c_Streambuf::fn_setp(char* f, char* l)
-{
-    *m10 = f, *m20 = f;
-    *m30 = l - f;
-}
 
-inline void fn_00404b1c_Streambuf::fn_setg(char* b, char* n, char* l)
-{
-    *mc = b, *m1c = n;
-    *m2c = l - n;
-}
+
+// The library's _Init of the stream buffer: each area pointer points at its own slot, then is cleared.
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00404b1c
-void fn_00404b1c_Streambuf::fn_00404b1c()
+template<> void std::streambuf::_Init()
 {
-    mc = &m4, m10 = &m8;
-    m1c = &m14, m20 = &m18;
-    m2c = &m24, m30 = &m28;
-    fn_setp(0, 0), fn_setg(0, 0, 0);
+    _IGbeg = &_Gbeg, _IPbeg = &_Pbeg;
+    _IGnext = &_Gnext, _IPnext = &_Pnext;
+    _IGcnt = &_Gcnt, _IPcnt = &_Pcnt;
+    setp(0, 0), setg(0, 0, 0);
 }
 
 // HYPOTHESIS: the out-of-line copy of the library's ctype<char> constructor, written as a stand-in
@@ -859,8 +859,8 @@ template<> std::streambuf::int_type std::streambuf::sputc(char _C)
 }
 
 
-// The library's operator>>(istream&, string&), written as a plain function. MATCH-ONLY: getloc, sgetc
-// and snextc are called by the names 0x00402b73, 0x00402cc1 and 0x00402cdf are claimed under.
+// The library's operator>>(istream&, string&), written as a plain function. MATCH-ONLY: getloc
+// is called by the name 0x00402b73 is claimed under.
 // FUNCTION: STARFLEETOP 0x00404f00
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
 {
@@ -876,8 +876,8 @@ std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
         _TRY_IO_BEGIN
         std::string::size_type _N = 0 < _I.width() && _I.width() < _X.max_size()
             ? _I.width() : _X.max_size();
-        int _C = ((fn_00402bb6_Streambuf*)_I.rdbuf())->fn_00402cc1();
-        for (; 0 < --_N; _C = ((fn_00402bb6_Streambuf*)_I.rdbuf())->fn_00402cdf())
+        int _C = _I.rdbuf()->sgetc();
+        for (; 0 < --_N; _C = _I.rdbuf()->snextc())
             if (_C == EOF)
             {
                 _St |= std::ios_base::eofbit;

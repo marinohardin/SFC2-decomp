@@ -6,18 +6,18 @@
 #include "unsorted/fn_00404b5e_ctype.h"	// MATCH-ONLY: use_facet of ctype<char> is called, never emitted here
 #include <istream>
 #include <string>
-#include "unsorted/fn_00402bb6_Streambuf.h"
+
 
 // MATCH-ONLY: ipfx (0x00403eda) is called, never emitted here.
 template<> bool std::istream::ipfx( bool _Noskip );
 
-// MATCH-ONLY: the library's snextc, with the streambuf's sgetc called by the name it is claimed
-// under (0x00402cc1).
-template<> inline std::streambuf::int_type std::streambuf::snextc()
-{
-	return ( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), sbumpc() )
-		? std::char_traits<char>::eof() : ( (fn_00402bb6_Streambuf*)this )->fn_00402cc1() );
-}
+// MATCH-ONLY: the streambuf's sgetc (0x00402cc1) is called, never emitted here. Its snextc is the
+// header's, expanded in the functions below.
+template<> std::streambuf::int_type std::streambuf::sgetc();
+
+
+
+
 
 // The library's basic_istream::get( char*, streamsize, char ) and ignore, as its header writes them.
 // MATCH-ONLY: written as specializations so the copies' bodies sit in this unit; inline, as the
