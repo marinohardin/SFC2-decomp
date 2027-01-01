@@ -400,8 +400,8 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 #include "unsorted/fn_0045cabb_map.h"
 
 
-typedef std::map<long, int>::_Imp fn_0045cb07_tree;
-template<> fn_0045cb07_tree::~_Tree();	// 0x0045cb07, below
+// fn_0045cb07_tree, the tree of std::map<long, int>, is named in fn_0045cabb_map.h.
+// Its destructor is 0x0045cb07, below; fn_0045cabb_map.h defines it.
 // The constructor of std::map<long, int> from its predicate and allocator.
 // FUNCTION: STARFLEETOP 0x0045cabb
 template<> std::map<long, int>::map(const std::less<long>& pred, const std::allocator<int>& al)
@@ -473,17 +473,17 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 
 
 
-// The library's ~_Tree of the map 0x0045a0d7 destroys. MATCH-ONLY: its range erase by the claimed name. HYPOTHESIS: its key is long (unsorted/fn_0045cabb_map.h).
-// FUNCTION: STARFLEETOP 0x0045cb07
-template<> fn_0045cb07_tree::~_Tree()
-{
-	typedef iterator (fn_0045cb07_tree::*iErase)( iterator, iterator );
-	( this->*(iErase)&fn_0045cbfa_list::fn_0045cb86 )( begin(), end() );
-	_Freenode( _Head );
-	_Head = 0, _Size = 0;
-	_Freenode( _Nil );
-	_Nil = 0;
-}
+// 0x0045cb07, the library's ~_Tree of the map 0x0045a0d7 destroys, is claimed in unsorted/fn_0045cabb_map.h.
+
+
+
+
+
+
+
+
+
+
 
 
 #pragma inline_depth( 0 )
