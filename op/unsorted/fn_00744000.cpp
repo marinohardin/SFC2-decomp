@@ -363,3 +363,12 @@ DName::DName(DName *other)
 	}
 	flag4 = flag5 = flag6 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00744b5f
+DName::DName(const char *text)
+{
+	node = 0;
+	status = flag4 = flag5 = flag6 = 0;
+	if (text)
+		fn_00745266(text, fn_007455e3(text));
+}
