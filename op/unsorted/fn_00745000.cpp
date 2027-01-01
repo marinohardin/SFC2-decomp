@@ -213,3 +213,19 @@ fn_0074538f_node *fn_0074538f_node::fn_007453f1(fn_0074538f_node *tail)
 fn_0074541a_char::fn_0074541a_char(char c) throw() : ch(c)
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00745454
+fn_00745454_text::fn_00745454_text(const char *src, int count)
+{
+	if (!count && src)
+		count = fn_007455e3(src);
+	if (count && src) {
+		text = (char *)g_00c800e0.fn_00744a09(count, 0);
+		size = count;
+		if (text)
+			fn_007455f3(text, src, count);
+	} else {
+		text = 0;
+		size = 0;
+	}
+}
