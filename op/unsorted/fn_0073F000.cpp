@@ -295,3 +295,9 @@ void fn_0073f8ef()
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073fa74
+int fn_0073fa74()
+{
+	return g_00c81b3c ? g_00c81b24 : 0;
+}
