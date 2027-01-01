@@ -9,6 +9,7 @@
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_004b2b56_target.h"
 #include "unsorted/tMirakOutlinedRedicle.h"
 
 const float g_007a0be0 = 64.0f;
@@ -32,6 +33,11 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the reticle object at 0x00917ab0.
 // FUNCTION: STARFLEETOP 0x0049e136
 tMirakOutlinedRedicle g_00917ab0;
+
+// HYPOTHESIS: the pointer tMyHud3D.cpp reaches the reticle through.
+#define gObject_00917aa8_VALUE fn_emit_004b2b56( &g_00917ab0 )
+// FUNCTION: STARFLEETOP 0x0049e157
+tObject_004b2b56_target *gObject_00917aa8 = gObject_00917aa8_VALUE;
 
 // FUNCTION: STARFLEETOP 0x0049e162
 void fn_0049e162()

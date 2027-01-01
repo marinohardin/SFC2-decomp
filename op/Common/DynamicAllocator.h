@@ -61,6 +61,9 @@ public:
 	iAllocatorID mGetAllocatorID( const char* raw_name );
 
 private:
+#if defined( DYNAMIC_ALLOCATOR_PUBLIC_INFO )
+public:	// MATCH-ONLY: std::_Unguarded_partition (0x006fd1c0) names the class from its own unit
+#endif
 	class tAllocatorInfo
 	{
 	public:
@@ -71,6 +74,9 @@ private:
 		const type_info* fTypeID;
 		tAllocator* fAllocator;
 	};
+#if defined( DYNAMIC_ALLOCATOR_PUBLIC_INFO )
+private:
+#endif
 
 	typedef std::vector< tAllocatorInfo > tAllocatorList;
 
@@ -104,5 +110,15 @@ protected:
 
 	static iAllocatorID fAllocID;
 };
+
+#if defined( DYNAMIC_ALLOCATOR_PUBLIC_INFO )
+// MATCH-ONLY: the specialization is defined in unsorted/fn_006FD000.cpp; a unit that sorts the list
+// must see this before its first use.
+#include <algorithm>
+namespace std
+{
+template<> tDynamicAllocator::tAllocatorInfo* _Unguarded_partition( tDynamicAllocator::tAllocatorInfo* _F, tDynamicAllocator::tAllocatorInfo* _L, tDynamicAllocator::tAllocatorInfo _Piv );
+}
+#endif
 
 #endif

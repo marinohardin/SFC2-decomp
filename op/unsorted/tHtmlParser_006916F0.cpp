@@ -101,17 +101,17 @@ struct fn_006916f0_vector : public fn_00692720_vector
 	iterator	m_end;
 };
 
-// MATCH-ONLY: declared only, so that the call names the folded copy (0x00692700) as the symbol
-// table does.
-namespace CryptoPP { class PolynomialMod2; }
-namespace std
-{
-template<> class vector< CryptoPP::PolynomialMod2 >
-{
-public:
-	unsigned int	size() const;
-};
-}
+#include "unsorted/fn_00692700_vector.h"
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the same insert as 0x00691b70 expands it, where the compiler left the last size()
 // out of line.

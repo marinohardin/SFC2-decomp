@@ -128,3 +128,13 @@ bool fn_006942d0_owner::fn_006942f0()
 	}
 	return true;
 }
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006943c0_Type
+{
+	~g_006943c0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006943c0 _$E4
+g_006943c0_Type g_006943c0;

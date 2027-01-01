@@ -22,6 +22,13 @@ int fn_0043ed12(int param_1);
 #define ECCM_MEMBER(type, offset) (*(type *)((char *)this + (offset)))
 #define ECCM_SETTING(type, offset) (*(type *)((char *)this + ECCM_MEMBER(unsigned char, 0x25) * 12 + (offset)))
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e260; its name is not known.
+// FUNCTION: STARFLEETOP 0x005152e9
+// FUNCTION: STARFLEETOP 0x005152fa
+g_0096d858_Owner g_0096e260;
+
 // MATCH-ONLY: the members are written by offset, as the macros above explain, and 0x1c before
 // 0x4c, which gives the original's FPU load order.
 // FUNCTION: STARFLEETOP 0x0051530c

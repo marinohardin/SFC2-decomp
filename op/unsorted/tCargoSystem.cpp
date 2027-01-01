@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tCargoSystem.h"
 
 
@@ -12,6 +14,11 @@
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090b108; its name is not known.
+// FUNCTION: STARFLEETOP 0x00439b8e
+// FUNCTION: STARFLEETOP 0x00439b9f
+tMatrix g_0090b108;
 
 // FUNCTION: STARFLEETOP 0x00439bb1
 // HYPOTHESIS: param_3 points at two ints (+4, +8) the system's levels are counted from, as in

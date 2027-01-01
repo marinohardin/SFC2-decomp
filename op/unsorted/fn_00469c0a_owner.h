@@ -11,6 +11,7 @@
 class fn_00469c0a_owner
 {
 public:
+	fn_00469c0a_owner();	// 0x00469a13
 	bool fn_00469c0a(int *ev);
 	bool fn_00469c84(c_0046aa10_message *msg);
 

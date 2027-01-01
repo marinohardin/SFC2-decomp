@@ -7,6 +7,7 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fc45; its name is not known.
+// FUNCTION: STARFLEETOP 0x006fef80
 // FUNCTION: STARFLEETOP 0x006fef70
 // FUNCTION: STARFLEETOP 0x006fef60
 fn_0074d41f_Object g_00c7fc45;
@@ -17,6 +18,7 @@ fn_0074d41f_Object g_00c7fc45;
 
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fc44; its name is not known.
+// FUNCTION: STARFLEETOP 0x006fefc0
 // FUNCTION: STARFLEETOP 0x006fefb0
 // FUNCTION: STARFLEETOP 0x006fefa0
 fn_0074d8ad_Object g_00c7fc44;

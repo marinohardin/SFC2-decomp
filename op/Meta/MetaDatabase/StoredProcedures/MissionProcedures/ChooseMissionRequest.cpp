@@ -21,6 +21,14 @@ tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterIn
 template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection >& value );
 }
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0054fbcd
+void fn_0054fbcd() { atexit( fn_004bd431 ); }
+
 namespace nStoredProcedureArguments
 {
 
@@ -103,6 +111,8 @@ tChooseMissionRequest::tChooseMissionRequest()
 {
 	fObjectVersion = 2;
 }
+
+// FUNCTION: STARFLEETOP 0x0054fedb ??_GtChooseMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x0054fef7 ??1tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
 

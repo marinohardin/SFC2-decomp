@@ -15,6 +15,14 @@
 template<> std::vector<nDatabase::tID>::~vector();
 template<> std::vector<tShip>::~vector();
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055c644
+void fn_0055c644() { atexit( fn_004bd431 ); }
+
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x0055c650

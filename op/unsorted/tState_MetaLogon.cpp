@@ -24,7 +24,7 @@ inline tValueBase::tValueBase()
 #include "unsorted/fn_005d5643_object.h"
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/tObject_0092deb4.h"
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <windows.h>
 #include <string.h>
 #include "unsorted/fn_004d27fa_owner.h"

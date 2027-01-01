@@ -1,4 +1,5 @@
 #define STRICT
+
 #include <windows.h>
 #include <string.h>
 #include "dmp3d/dx6/d3dframe.h"
@@ -8,27 +9,27 @@
 #include "unsorted/tGLSurfMgr.h"
 #include "unsorted/tDDSurface.h"
 
-// HYPOTHESIS: small accessors of tGLPixFmt that the original inlined; tGLPixFmt.h does not
-// declare them and no symbol names them.
-inline tGLPixFmt::ePixFmtID PixFmtID(const tGLPixFmt &pixFmt)
-{
-	return pixFmt.field_0034;
-}
+#include "unsorted/tGLPixFmt_accessors.h"
 
-inline unsigned long PixFmtBits(const tGLPixFmt &pixFmt)
-{
-	return pixFmt.field_0038;
-}
 
-inline unsigned long PixFmtMask(const tGLPixFmt &pixFmt, int component)
-{
-	return pixFmt.field_0004[component].field_0000;
-}
 
-inline unsigned char PixFmtIsValid(const tGLPixFmt &pixFmt)
-{
-	return pixFmt.field_0034 != 0 && pixFmt.field_0038 != 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0069d080
 tGLSurface *tD3DViewSurfMgr::mCreateSurface(const tGLPixFmt &pixFmt, unsigned int width, unsigned int height, unsigned char bMakeNative)
@@ -135,6 +136,27 @@ void tD3DViewMgr::mResetDataMembers()
 	field_800c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069d3a0
+const char *tD3DViewMgr::mGetView3DName()
+{
+	return "Direct3D";
+}
+
+// FUNCTION: STARFLEETOP 0x0069d3b0
+unsigned long tD3DViewMgr::mGetCaps()
+{
+	unsigned long caps = 0xe;
+	if (((D3DDEVICEDESC *)field_3d54)->dwFlags)
+		caps = 0x2e;
+	if (field_3c42)
+	{
+		caps |= 1;
+		if (((D3DDEVICEDESC *)field_3c58)->dpcTriCaps.dwMiscCaps & 0x2)    // z writes can be masked
+			caps |= 0x10;
+	}
+	return caps;
+}
+
 // FUNCTION: STARFLEETOP 0x0069d3e0
 tDDraw *tD3DViewMgr::fn_0069d3e0( void )
 {
@@ -155,10 +177,11 @@ inline int RectHeight(const tGLRectI &rect)
 	return height < 0 ? 0 : height;
 }
 
-// The original's object keeps these three as file statics.
-static unsigned long fCurrZCmpFunc = D3DCMP_LESSEQUAL;    // 0x00884134; HYPOTHESIS: the initial value
-static unsigned long fZEnabled;    // 0x00884138
-static unsigned long fZWriteEnabled;    // 0x0088413c
+// The original's object keeps these three as file statics. MATCH-ONLY: the last two have external
+// linkage, because unsorted/tD3DViewMgr.cpp holds functions of the same object that use them.
+unsigned long fCurrZCmpFunc = D3DCMP_LESSEQUAL;    // 0x00884134; HYPOTHESIS: the initial value
+unsigned long fZEnabled;    // 0x00884138
+unsigned long fZWriteEnabled;    // 0x0088413c
 
 // Both are expanded twice in mInitD3D. HYPOTHESIS: the names; the original has no copy of either.
 inline int ReadRegistryValue(HKEY key, const char *name, unsigned long &value)
@@ -361,7 +384,7 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 									}
 									else
 									{
-										vfunction54(0);
+										mSetupTexture( (eMultipassTextures)0 );
 									}
 
 									if (HARDWARE_CAPS.dwFlags)
@@ -408,7 +431,7 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 									field_3c3c = 1;
 									if (field_3c42 && !HasZBufferLessHSR(CHOSEN_CAPS))
 										field_3c3c = 3;
-									vfunction101();
+									mTestLuminanceTexturing();
 									return 1;
 								}
 							}
@@ -423,10 +446,91 @@ unsigned char tD3DViewMgr::mInitD3D(HWND__ *hWnd, _GUID *driver, _GUID *device, 
 	return 0;
 }
 
-#undef D3D_DEVICE
 #undef CHOSEN_CAPS
 #undef HARDWARE_CAPS
 #undef SOFTWARE_CAPS
+
+// FUNCTION: STARFLEETOP 0x0069dcb0
+unsigned char tD3DViewMgr::mEnableLuminanceTexturing(unsigned char enable)
+{
+	unsigned char old = field_8008;
+	field_8008 = enable;
+	return old;
+}
+
+// The stage and state numbers are DirectX 6's, as in mInitD3D.
+// FUNCTION: STARFLEETOP 0x0069dcd0
+void tD3DViewMgr::mSetupTexture(eMultipassTextures textures) const
+{
+	switch (textures)
+	{
+	case 2:
+		D3D_DEVICE->SetTextureStageState(0, 2, 2);
+		D3D_DEVICE->SetTextureStageState(0, 3, 0);
+		D3D_DEVICE->SetTextureStageState(0, 1, 7);
+		D3D_DEVICE->SetTextureStageState(0, 5, 2);
+		D3D_DEVICE->SetTextureStageState(0, 4, 2);
+		D3D_DEVICE->SetTextureStageState(1, 1, 1);
+		D3D_DEVICE->SetTextureStageState(1, 4, 1);
+		break;
+	case 1:
+		D3D_DEVICE->SetTextureStageState(0, 2, 2);
+		D3D_DEVICE->SetTextureStageState(0, 3, 0);
+		D3D_DEVICE->SetTextureStageState(0, 1, 2);
+		D3D_DEVICE->SetTextureStageState(0, 5, 2);
+		D3D_DEVICE->SetTextureStageState(0, 4, 2);
+		D3D_DEVICE->SetTextureStageState(1, 1, 1);
+		D3D_DEVICE->SetTextureStageState(1, 4, 1);
+		break;
+	case 0:
+		D3D_DEVICE->SetTextureStageState(0, 2, 2);
+		D3D_DEVICE->SetTextureStageState(0, 3, 0);
+		D3D_DEVICE->SetTextureStageState(0, 1, 4);
+		D3D_DEVICE->SetTextureStageState(0, 5, 2);
+		D3D_DEVICE->SetTextureStageState(0, 4, 2);
+		D3D_DEVICE->SetTextureStageState(1, 1, 1);
+		D3D_DEVICE->SetTextureStageState(1, 4, 1);
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0069ddf0
+void tD3DViewMgr::mTestLuminanceTexturing()
+{
+	if (field_8009)
+		return;
+
+	DWORD passes;
+	unsigned char alphaTest = mAlphaTestEnable(0);
+	unsigned char blend = mBlendEnable(0);
+	mSetupTexture( (eMultipassTextures)2 );
+	if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+	{
+		mBlendEnable(1);
+		vfunction42(1, 4);
+		mSetupTexture( (eMultipassTextures)1 );
+		if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+			field_800c |= 1;
+	}
+
+	mAlphaTestEnable(1);
+	mBlendEnable(0);
+	mSetupTexture( (eMultipassTextures)2 );
+	if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+	{
+		mBlendEnable(1);
+		vfunction42(1, 4);
+		mSetupTexture( (eMultipassTextures)1 );
+		if (D3D_DEVICE->ValidateDevice(&passes) == DD_OK)
+			field_800c |= 2;
+	}
+
+	mAlphaTestEnable(alphaTest);
+	mBlendEnable(blend);
+	mSetupTexture( (eMultipassTextures)0 );
+}
+
+#undef D3D_DEVICE
 
 // FUNCTION: STARFLEETOP 0x0069df50
 void tD3DViewMgr::mInitView3D(const tGLRectI *pViewPortRect)

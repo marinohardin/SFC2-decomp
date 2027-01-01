@@ -7,15 +7,17 @@
 
 #include "unsorted/fn_0053735b_Object.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose destructor is the shared empty body;
+// the global and its initializer are not known.
+// FUNCTION: STARFLEETOP 0x00537338
+void fn_00537338() { atexit(fn_004bd431); }
 
-
-
-
-
-
-
-
+// HYPOTHESIS: the identity matrix at 0x00c32208, its constructor's default mode.
+// FUNCTION: STARFLEETOP 0x00537349
+tMatrix g_00c32208;
 
 
 

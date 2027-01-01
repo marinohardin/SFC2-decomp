@@ -28,6 +28,18 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005daf43
+void fn_005daf43()
+{
+	atexit( fn_004bd431 );
+}
+
 // The cast names 0x005db4c7 by its claim, which is written on a view of this class.
 // FUNCTION: STARFLEETOP 0x005daf4f
 tServerListAquisition::tServerListAquisition() :

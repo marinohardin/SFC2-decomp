@@ -21,10 +21,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 // The empty lines keep the validate below on the original's line 32.
 
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00587ae5 _$E17
+fn_004bd431_Object g_00587ae5_object;
 
 // FUNCTION: STARFLEETOP 0x00587af1
 nAsyncShipProcedures::tGetSupplyDockInfo::tGetSupplyDockInfo( void* relay ) : field_44( relay )
@@ -35,7 +35,7 @@ nAsyncShipProcedures::tGetSupplyDockInfo::tGetSupplyDockInfo( void* relay ) : fi
 	fn_00718f10( 7, new tMemberCallback<tGetSupplyDockInfo,const nDataStore::tBuffer*>( this, fn_00587eac ) );
 	fn_00719050();
 }
-
+// FUNCTION: STARFLEETOP 0x00587bdf
 // FUNCTION: STARFLEETOP 0x00587bfb
 nAsyncShipProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo()
 {

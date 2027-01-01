@@ -10,29 +10,29 @@
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0092deb4.h"
 class tObject; template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
-namespace tState_Namespace_Setup
-{
+#include "unsorted/tState_SelectGame.h"
 
-// HYPOTHESIS: derived from tGameState like the other states. Only the slots needed here are declared.
-class tState_SelectGame : public tGameState
-{
-public:
-	tState_SelectGame();
-	virtual bool vfunction2();
-	virtual void vfunction3();
-	virtual bool vfunction4();
-	virtual char *vfunction13();
 
-	// HYPOTHESIS: field_0d is set while the exit dialog is up; the meaning of field_0c is not known.
-	bool field_0c;
-	bool field_0d;
-	// This state's name, as vfunction13 returns it.
-	const char *field_10;
-	// HYPOTHESIS: the member follows the destructor at 0x0047b8bc.
-	fn_005717f7_vector field_14;
-};
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // A pointer to the state name "GameBrowser".
 extern const char *g_00849d8c;

@@ -22,7 +22,7 @@ template<> inline void std::wfilebuf::_Init( FILE* file, std::wfilebuf::_Initfl 
 		new ( (fn_00404184_LocaleT<char>*)&_Loc ) fn_00404184_LocaleT<char>;
 		_Str = 0;
 	}
-	( (fn_00404b1c_Streambuf*)this )->fn_00404b1c();
+	( (fn_00404b1c_Streambuf*)this )->fn_init();
 	_File = file;
 	_State = state;
 	_State0 = state;

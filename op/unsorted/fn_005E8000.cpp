@@ -205,7 +205,7 @@ void tMetaClientMapPanel::fn_005e8376( long value )
 	}
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_0053baaf.h"
 #include "unsorted/tMetaMapHex.h"
 

@@ -8,6 +8,13 @@ nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader() :
 {
 }
 
+// The implicit destructor and its deleting destructor, which the vftable holds.
+
+
+// FUNCTION: STARFLEETOP 0x0071d5e0 ??_GtInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0071d600 ??1tInterSwitchHeader@tInterSwitchConnection@nSwitch@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0071d650
 nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader( const tAddress& address, int32 param_2 ) :
 	field_0c( address ),

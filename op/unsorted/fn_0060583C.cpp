@@ -159,7 +159,7 @@ void tMetaClientHelpListPanel::fn_00605988( long param_1 )
 	}
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
 #include "unsorted/fn_00607d61_class.h"
 #include "unsorted/fn_0060a54d_class.h"

@@ -244,6 +244,13 @@
 
 // MATCH-ONLY: the shared empty body of two arguments, which is claimed on tBattles.
 class fn_0054814e_Object { public: void fn_0054814e(int param_1, const char *param_2); };
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e8e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051dac4
+// FUNCTION: STARFLEETOP 0x0051dad5
+g_0096d858_Owner g_0096e8e8;
+
 // FUNCTION: STARFLEETOP 0x0051dae7
 tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	: field_0x88(aShipID),
@@ -788,6 +795,10 @@ inline void tAIHelmOfficer::fn_0051e613_inline(int aMode)
 // the source although the compiler puts them last; the two tests of distance are separate ifs.
 // HYPOTHESIS: not exact: only the stack slots of some locals differ (distance, mode, target, the
 // near count, the share's numerator, the helm's rating), and one sum adds its terms in the other order.
+// Tried, the same 51 differences each time: the compound assignments in the loop written out;
+// helm, score and defense declared before closeRatio, in the other order; the three ratings scaled
+// in a statement of their own. One variable each for level and score, part and helm, share and
+// defense, which share slots in the original: 55%.
 // FUNCTION: STARFLEETOP 0x0051e613
 void tAICaptain::fn_0051e613()
 {

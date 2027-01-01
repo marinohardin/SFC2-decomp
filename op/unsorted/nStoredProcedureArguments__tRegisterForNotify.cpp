@@ -20,6 +20,7 @@ nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotify( const tNotify
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055f395
 // FUNCTION: STARFLEETOP 0x0055f3f1
 nStoredProcedureArguments::tRegisterForNotify::~tRegisterForNotify()
 {

@@ -6,6 +6,7 @@
 #include "unsorted/fn_006db000_string.h"
 
 #include <list>
+#include <map>
 #include <set>
 
 #include "unsorted/tElement_006d56b0.h"
@@ -27,13 +28,13 @@
 
 
 
-// HYPOTHESIS: the library's lower_bound of a tree with an unsigned key; the key and value types are
-// stand-ins.
-struct fn_006dd3b0_less
-{
-	bool operator()(const unsigned int& _X, const unsigned int& _Y) const { return (_X < _Y); }
-};
-typedef std::set<unsigned int, fn_006dd3b0_less>::_Imp fn_006dd3b0_tree;
+// The tree is in unsorted/fn_006dd3b0_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_006dd3b0_tree.h"
+
+
+
+
+
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x006dd3b0
@@ -49,24 +50,24 @@ void fn_006dd3b0_use( fn_006dd3b0_tree* tree, const unsigned int& key )
 	( tree->*member )( key );
 }
 
-// HYPOTHESIS: a std::map tree's _Erase(node) whose value needs no destruction. Its class is not
-// known.
-struct fn_006dd3e0_Node
-{
-	fn_006dd3e0_Node* left;
-	fn_006dd3e0_Node* parent;
-	fn_006dd3e0_Node* right;
-};
+#include "unsorted/fn_006dd3e0_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-class fn_006dd3e0_Tree
-{
-public:
-	int field_0;
-	int field_4;
-	fn_006dd3e0_Node* field_8;
-	void fn_006dd3e0(fn_006dd3e0_Node* node);
-	fn_006dd3e0_Node* Nil() { return field_8; }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd3e0
 void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
@@ -250,15 +251,38 @@ void fn_006dd840_Tree::fn_006dd840(fn_006dd840_Node* node)
 	}
 }
 
-// HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
-// next, as 0x006e3750 does.
-class tObject_006dd8c0
+// The library's erase of one element (<list>), for a list of thread pointers.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+class tThread;
+// FUNCTION: STARFLEETOP 0x006dd880
+template<> inline std::list<tThread*>::iterator std::list<tThread*>::erase( iterator _P )
 {
-public:
-	std::list<tElement_006d56b0>::iterator fn_006dd8c0( std::list<tElement_006d56b0>::iterator where );
+	_Nodeptr _S = ( _P++ )._Mynode();
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+	_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+	allocator.destroy( &_Acc::_Value( _S ) );
+	_Freenode( _S );
+	--_Size;
+	return ( _P );
+}
 
-	std::list<tElement_006d56b0> mList;
-};
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth( 0 )
+void fn_006dd880_emit( std::list<tThread*>& list )
+{
+	list.erase( list.begin() );
+}
+#pragma inline_depth()
+
+#include "unsorted/tObject_006dd8c0.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dd8c0
 std::list<tElement_006d56b0>::iterator tObject_006dd8c0::fn_006dd8c0( std::list<tElement_006d56b0>::iterator where )
@@ -326,13 +350,13 @@ void fn_006dd940_Tree::fn_006dd940(fn_006dd940_Node* node)
 }
 
 // HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbcb0 destroys.
-void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V );
+namespace std { template<> void _Construct( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V ); }	// 0x006de100
 
-// HYPOTHESIS: the value starts with the string that orders the tree; 0x005d6fea compares two.
-inline bool operator<( const fn_006dbcb0_Value& left, const fn_006dbcb0_Value& right )
-{
-	return ( (const fn_005d6fea_String&)left ).fn_005d6fea( (const fn_005d6fea_String&)right ) < 0;
-}
+#include "unsorted/fn_006dbcb0_Value_less.h"
+// The values' order is in the header above; empty lines keep the line numbers.
+
+
+
 
 // The library's tree insert step (link and rebalance, <xtree>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -341,7 +365,7 @@ template<> fn_006dd420_tree::iterator fn_006dd420_tree::_Insert( _Nodeptr _X, _N
 {
 	_Nodeptr _Z = _Buynode( _Y, _Red );
 	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	fn_006de100( &_Value( _Z ), _V );
+	std::_Construct( &_Value( _Z ), _V );
 	++_Size;
 	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
 	{
@@ -538,6 +562,25 @@ void fn_006ddbd0_open::fn_006ddbd0_use( const fn_006dbd80_Value& value )
 
 
 
+// The library's tree iterator decrement (<xtree>) for a map of strings to strings.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+typedef std::map<std::string, std::string>::_Imp fn_006dde20_tree;
+// FUNCTION: STARFLEETOP 0x006dde20
+template<> void fn_006dde20_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006dde80
 void fn_006dde80_Iterator::fn_006dde80()
 {
@@ -557,58 +600,58 @@ void fn_006dde80_Iterator::fn_006dde80()
 	}
 }
 
-// The string copy as 0x006ddee0 has it for all but the first: _Tidy is called.
-inline std::basic_string< char, std::char_traits< char >, std::allocator< char > >::basic_string( const basic_string& _X ) :
-	_Al( _X._Al )
-{
-	_Tidy( false );
-	fn_006dbde0( _X, 0, (size_type)-1 );
-}
+// The string copy that 0x006ddee0 expands and the classes are in this header; empty lines keep the
+// line numbers.
+#include "unsorted/fn_006ddee0_Value.h"
 
-// MATCH-ONLY: a string whose copy has _Tidy expanded.
-struct fn_006ddee0_string : public std::basic_string< char, std::char_traits< char >, std::allocator< char > >
-{
-	fn_006ddee0_string( const fn_006ddee0_string& other ) :
-		std::basic_string< char, std::char_traits< char >, std::allocator< char > >( other, 0 )
-	{
-	}
-};
 
-// HYPOTHESIS: a value of 0x1a8 bytes that holds three strings and six big integers. Its class is
-// not known, and the other members' types are only sizes. The part at +0x10 and the base up to
-// +0xd8 are shown by where the copy stores its unwind states and how it addresses the members.
-struct fn_006ddee0_Part
-{
-	std::basic_string< char, std::char_traits< char >, std::allocator< char > >	field_0;
-	char	field_10[0x40];
-	char	field_50[0x10];
-	char	field_60[0x40];
-	int	field_a0;
-	int	field_a4;
-};
 
-struct fn_006ddee0_Base
-{
-	fn_006ddee0_string	field_0;
-	fn_006ddee0_Part	field_10;
-	std::basic_string< char, std::char_traits< char >, std::allocator< char > >	field_b8;
-	int	field_c8;
-	__int64	field_d0;
-};
 
-struct fn_006ddee0_Value : public fn_006ddee0_Base
-{
-	WONAPI::BigInteger	field_d8;
-	WONAPI::BigInteger	field_f8;
-	WONAPI::BigInteger	field_118;
-	WONAPI::BigInteger	field_138;
-	WONAPI::BigInteger	field_158;
-	WONAPI::BigInteger	field_178;
-	int	field_198;
-	int	field_19c;
-	bool	field_1a0;
-	bool	field_1a1;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's _Construct(pointer, value).
 // FUNCTION: STARFLEETOP 0x006ddee0

@@ -14,6 +14,7 @@
 #include "unsorted/fn_00618850_owner.h"
 #include "unsorted/Integer.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/g_00c3b638_Owner.h"
 
 // HYPOTHESIS: the kinds of data an address element holds; the values are DirectPlay's.
 extern const GUID g_007bb068;	// the port
@@ -26,31 +27,31 @@ extern const GUID g_007bb0d8;
 extern const GUID g_007bb0f8;
 extern const GUID g_007bb108;
 
-#include "unsorted/fn_00618990_Element.h"
+#include "unsorted/fn_00618950_owner.h"
+// The classes are in the header above; empty lines keep the line numbers.
 
-// HYPOTHESIS: three kinds of 0x00618850's class (vftables 0x007b6630, 0x007b6634, 0x007b663c),
-// told apart by the number each gives its base; their names are not known.
-class fn_00618950_owner : public fn_00618850_owner
-{
-public:
-	fn_00618950_owner( const fn_00618850_elem* a1, int a2, const void* a3 );
-	void fn_00618990( const char* pAddress, unsigned short port );
 
-	unsigned char m_24;	// HYPOTHESIS: the number of elements in use
-	fn_00618990_Element m_28[3];
-	const char* m_70;
-	unsigned short m_74;
-};
 
-class fn_00618af0_owner : public fn_00618850_owner
-{
-public:
-	fn_00618af0_owner( const fn_00618850_elem* a1, int a2, const void* a3 );
-	void fn_00618b40();
 
-	unsigned char m_24;	// HYPOTHESIS: the number of elements in use
-	fn_00618990_Element m_28[3];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_00618f70_owner.h"
 
@@ -150,11 +151,11 @@ fn_00616700_Provider::fn_00616700_Provider( const fn_00618850_elem* a1, int a2, 
 // has no vftable of this class to check it by).
 // FUNCTION: STARFLEETOP 0x00618c80 ??1fn_00616700_Provider@@UAE@XZ
 
-// HYPOTHESIS: a global at 0x00c3b638 built from the empty string.
-// The function that registers the destructor with _atexit follows, outside this claim.
+// The static member at 0x00c3b638, built from the empty string.
+// FUNCTION: STARFLEETOP 0x00618d40
 // FUNCTION: STARFLEETOP 0x00618d30
 // FUNCTION: STARFLEETOP 0x00618d20
-fn_0060f640_str g_00c3b638 = "";
+fn_0060f640_str g_00c3b638_Owner::g_00c3b638 = "";
 
 // Adds a copy of each entry to the provider's own list.
 // MATCH-ONLY: the original assigns through 0x0060f790 and inserts through 0x00619470, which the

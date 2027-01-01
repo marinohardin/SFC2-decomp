@@ -16,7 +16,13 @@ template<> class basic_ostream<char, char_traits<char> > : virtual public basic_
 {
 public:
 	explicit basic_ostream( basic_streambuf<char, char_traits<char> >* _S, bool _Isstd = false, bool _Doinit = true );
+#ifdef FN_0041A2F0_OSTREAM_INLINE_DESTRUCTOR	// MATCH-ONLY: for the unit whose 0x00710510 expands it
+	virtual ~basic_ostream()
+	{
+	}
+#else
 	virtual ~basic_ostream();
+#endif
 
 	basic_ostream& operator<<( basic_ostream& ( __cdecl *_F )( basic_ostream& ) )
 	{
@@ -30,7 +36,12 @@ public:
 #endif
 	basic_ostream& put( char _X );
 #ifdef FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: for the unit whose 0x006fd380 expands it
+#ifdef FN_0041A2F0_OSTREAM_TWO_FLUSHES	// MATCH-ONLY: for a unit that also calls it (0x0074db3a): the expanded one by a name of its own
+	basic_ostream& flush();
+	basic_ostream& ExpandedFlush()
+#else
 	basic_ostream& flush()
+#endif
 	{
 		iostate _St = goodbit;
 		if ( !fail() && rdbuf()->pubsync() == -1 )

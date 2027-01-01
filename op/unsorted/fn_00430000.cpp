@@ -54,3 +54,16 @@ template<> void std::vector< tEntry_0042f918 >::insert( iterator _P, size_type _
 		_Last += _M;
 	}
 }
+
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00430798
+void fn_00430798()
+{
+	atexit( fn_004bd431 );
+}

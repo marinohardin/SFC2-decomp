@@ -160,7 +160,7 @@ void fn_004602b2_class::fn_004602b2(const std::string &text, int seconds, bool e
     fn_0046034f();
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_004d27fa_owner.h"
 #include "unsorted/fn_005e89fd_layout.h"
 
@@ -455,6 +455,7 @@ tCampaignInfo &tCampaignInfo::operator=(const tCampaignInfo &other)
 #include "unsorted/tState_CampaignSelector.h"
 
 // HYPOTHESIS: the state's one instance; its initializer follows this unit's code.
+// FUNCTION: STARFLEETOP 0x00460900
 // FUNCTION: STARFLEETOP 0x004608f4
 // FUNCTION: STARFLEETOP 0x004608ea
 tState_Namespace_CampaignSelector::tState_CampaignSelector g_0090d158;

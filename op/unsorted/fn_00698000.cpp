@@ -118,6 +118,26 @@ void *tTextEdit::scalar_deleting_destructor( unsigned char flags )
 
 // FUNCTION: STARFLEETOP 0x00698580 ??_EtTextEdit@@WOE@AEPAXI@Z
 
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006985b0_Type
+{
+	~g_006985b0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006985b0 _$E4
+g_006985b0_Type g_006985b0;
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006985e0_Type
+{
+	~g_006985e0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006985e0 _$E9
+g_006985e0_Type g_006985e0;
+
 // Adds a rectangle to the list, unless one there encloses it; those it encloses go.
 // FUNCTION: STARFLEETOP 0x006985f0
 void tRect::fn_006985f0( const tRect *r )

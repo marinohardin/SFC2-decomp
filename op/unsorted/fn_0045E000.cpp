@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"
 #include <algorithm>
 #include <new>
 
@@ -74,6 +75,44 @@ void fn_0045e01d_object::fn_0045e01d( unsigned int count )
 	field_04 = newmap;
 	field_08 += count;
 }
+
+// The deque's report of a length over its limit. MATCH-ONLY: the class the analysis files it under
+// is the exception it throws.
+// FUNCTION: STARFLEETOP 0x0045e12d
+void fn_0045e01d_object::fn_0045e12d()
+{
+	throw std::length_error( "deque<T> too long" );
+}
+
+// The library's exception classes (unsorted/logic_error.h), emitted here by the throw above.
+// FUNCTION: STARFLEETOP 0x0045e1eb
+inline void std::logic_error::_Doraise() const
+{
+	throw *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0045e245
+// FUNCTION: STARFLEETOP 0x0045e208
+inline std::logic_error::~logic_error()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0045e261 ??0logic_error@std@@QAE@ABV01@@Z
+
+// FUNCTION: STARFLEETOP 0x0045e318
+// FUNCTION: STARFLEETOP 0x0045e2be
+inline std::length_error::~length_error()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0045e2fb
+inline void std::length_error::_Doraise() const
+{
+	throw *this;
+}
+
+// The implicit copy constructor, which the copy thrown by _Doraise calls.
+// FUNCTION: STARFLEETOP 0x0045e334 ??0length_error@std@@QAE@ABV01@@Z
 
 // The library's copy_backward and copy over the queue of names at tCampaignState+0x1114.
 namespace std

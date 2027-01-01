@@ -1,35 +1,31 @@
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the tree's insert is called, never emitted here
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include <windows.h>
-
+#define TWQUEUENAME_INLINE_COPY	// MATCH-ONLY: 0x00635360 expands the name's copy
 #define TVOLITERATOR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x006358e0 calls the copy (0x006345b0)
 #define TPATHITERATOR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00635de0 calls the copy (0x00636040)
 #include "Tiger/tFSCookiePart.h"
 #include "Tiger/tstring.h"
 #include "unsorted/twIORequest.h"
 #include "unsorted/fn_006dc5c0_tree.h"
-
 #include "unsorted/fn_006353f0_tree.h"
+typedef std::map<twQueueName, twIORequestQueue *> fn_00635360_map;
 
+// MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
+template<> fn_00684120_tree::_Pairib fn_00684120_tree::insert( const value_type& _V );	// 0x00636c40
 
+// The library's operator[] of the map of request queues.
+// FUNCTION: STARFLEETOP 0x00635360
+template<> twIORequestQueue*& fn_00635360_map::operator[]( const twQueueName& _Kv )
+{
+	iterator _P = insert( value_type( _Kv, (twIORequestQueue*)0 ) ).first;
+	return ( (*_P).second );
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: makes this unit emit the operator above. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_00635360( fn_00635360_map &map, const twQueueName &name ) { map[name]; }
+#pragma inline_depth()
 
 
 

@@ -1,7 +1,9 @@
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign( string, pos, n ) of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
 #define DATASTORE_BUFFER_READ_LINE	// MATCH-ONLY: StreamIn's inlined read throws with the original's line
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: the stream classes' members are called, never emitted here
 #include "Common/Database/DatabaseObject.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
@@ -15,12 +17,10 @@ inline tOptex::~tOptex()
 		{
 			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
 		}
-
 		if( fEvent != NULL )
 		{
 			::CloseHandle( fEvent );
 		}
-
 		if( fFileMapping == NULL )
 		{
 			delete fpSharedInfo;
@@ -421,6 +421,27 @@ void tDatabaseObject::StreamOut( nDataStore::tOutput& output ) const
 void tDatabaseObject::StreamIn( nDataStore::tInput& input )
 {
 	input >> fID >> fLockID;
+}
+
+}
+
+// Claimed in unsorted/fn_0053F000.cpp (0x0053f34e).
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
+
+namespace nDatabase
+{
+
+// Opens the values of an insert statement with the object's ID; the derived classes write the rest.
+// MATCH-ONLY: the linker folded tID::GetObjectID with tBaseException::GetFile (0x006fd600); the
+// cast reaches it under the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x006fc140
+void tDatabaseObject::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
+{
+	*SQL << "Values( " << (int32u)( (nException::tBaseException&)fID ).tBaseException::GetFile() << ", '1969-12-31 19:00:00', 0";
+	if( lastOne )
+		*SQL << " )";
+	else
+		*SQL << ", ";
 }
 
 }

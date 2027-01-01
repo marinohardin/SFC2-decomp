@@ -4,12 +4,24 @@
 
 #include "unsorted/tHUDText_SFC.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a guarded static of a common header; its object is not known.
+// FUNCTION: STARFLEETOP 0x0050a281
+void fn_0050a281()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: a HUD text block at 0x00968d70; its name is not known.
+// FUNCTION: STARFLEETOP 0x0050a2ad
 // FUNCTION: STARFLEETOP 0x0050a2a1
 // FUNCTION: STARFLEETOP 0x0050a297
 tState_Namespace_HUDText::tHUDText_SFC g_00968d70;
 
 // HYPOTHESIS: a HUD text block at 0x00968d40; its name is not known.
+// FUNCTION: STARFLEETOP 0x0050a2d7
 // FUNCTION: STARFLEETOP 0x0050a2cb
 // FUNCTION: STARFLEETOP 0x0050a2c1
 tState_Namespace_HUDText::tHUDText_SFC g_00968d40;

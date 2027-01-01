@@ -28,6 +28,19 @@ bool tAITractorOfficer::fn_005240fa(float amount)
 	return false;
 }
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e6f0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051b667
+// FUNCTION: STARFLEETOP 0x0051b678
+g_0096d858_Owner g_0096e6f0;
+
+extern float g_0079e29c;
+extern float g_007962f8;
+
+// FUNCTION: STARFLEETOP 0x0051b68f
+float g_0096e6e8 = g_007962f8 * g_0079e29c;
+
 // FUNCTION: STARFLEETOP 0x0051b6a2
 tAITractorOfficer::tAITractorOfficer(int aShipID)
 	: tAIOfficer(aShipID)

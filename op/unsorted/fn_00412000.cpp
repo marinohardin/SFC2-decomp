@@ -3,13 +3,31 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include "Tiger/tvectormath.h"
 #include "unsorted/fn_00c7c120_Object.h"
 
+void fn_004bd431();
+
+extern float g_007969ac;
+extern float g_007969c0;	// 5.0f
 extern int g_0083c314;
 extern tPoint2 g_008e09c0[4];
 
 static const float kFloatToInt = 12582912.0f;	// 0x007969a8
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00412123
+void fn_00412123()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008e09e0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00412134
+tMatrix g_008e09e0;
 
 // HYPOTHESIS: the four corners of a square of half-size 0.15, turned by the clock.
 // FUNCTION: STARFLEETOP 0x00412146
@@ -42,3 +60,7 @@ tPoint2* fn_00412146()
 	}
 	return g_008e09c0;
 }
+
+// HYPOTHESIS: a global float at 0x008e09b8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0041220f
+float g_008e09b8 = g_007969c0 * g_007969ac;

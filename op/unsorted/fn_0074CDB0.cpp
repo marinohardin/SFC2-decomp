@@ -26,6 +26,22 @@ extern int g_0088eddc;
 int fn_0073ebbb( unsigned long locale, unsigned long flags, const char* src, int count,
 	char* dst, int capacity, int page, int strict );
 
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0074cdb0
+void fn_0074cdb0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0074cdbc
+void fn_0074cdbc()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0074cdc8
 int __cdecl _Tolower( int ch, const _Ctypevec* table )
 {

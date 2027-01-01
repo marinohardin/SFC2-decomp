@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
 #include "Common/DynamicAllocator.h"
 #include "unsorted/tSwitchThreadState.h"
 
@@ -20,19 +21,19 @@ tSwitchThreadState::~tSwitchThreadState()
 {
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c7fd88;
-extern int g_00c7fd8c;
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
-class fn_00713690_owner
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00713670
+void fn_00713670()
 {
-public:
-	void fn_00713690();
-};
-
-// FUNCTION: STARFLEETOP 0x00713690
-void fn_00713690_owner::fn_00713690()
-{
-	g_00c7fd88 = 0;
-	g_00c7fd8c = 0;
+	atexit( fn_004bd431 );
 }
+
+#include "unsorted/g_00c7fd88_Owner.h"
+
+// FUNCTION: STARFLEETOP 0x007136b0
+// FUNCTION: STARFLEETOP 0x007136a0
+// FUNCTION: STARFLEETOP 0x00713690
+std::auto_ptr<nSwitch::tSwitch> g_00c7fd88_Owner::fSwitch;

@@ -94,6 +94,12 @@ void __cdecl std::locale::_Tidy()
 		delete global->fn_00402b3a();
 }
 
+// FUNCTION: STARFLEETOP 0x0074c545
+std::locale::_Locimp::_Locimp( bool transparent )
+	: locale::facet( 1 ), _Fv( 0 ), _Nfv( 0 ), _Cat( none ), _Xpar( transparent ), _Name( "*" )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0074c5b7
 // FUNCTION: STARFLEETOP 0x0074c5d3
 std::locale::_Locimp::~_Locimp()

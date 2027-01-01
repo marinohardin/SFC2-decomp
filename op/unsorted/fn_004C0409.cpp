@@ -18,6 +18,10 @@
 #include "unsorted/tVoiceVolBar.h"
 #include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 #include "unsorted/tObject_0040ce21.h"
+#include "unsorted/g_00925000_Owner.h"
+#include "unsorted/g_00925028_Owner.h"
+#include "unsorted/g_00925050_Owner.h"
+#include "unsorted/g_00925078_Owner.h"
 
 void fn_0050b2ad( float speed );
 
@@ -79,9 +83,10 @@ void tChargeRateBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tMusicVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0587
 // FUNCTION: STARFLEETOP 0x004c057b
 // FUNCTION: STARFLEETOP 0x004c0571
-tMinMaxFloat g_00925050;
+tMinMaxFloat g_00925050_Owner::g_00925050;
 
 // MATCH-ONLY: the second guard bit, as in tSoundVolBar's below.
 // FUNCTION: STARFLEETOP 0x004c05a2
@@ -97,21 +102,17 @@ void tMusicVolBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tSoundVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0618
 // FUNCTION: STARFLEETOP 0x004c060c
 // FUNCTION: STARFLEETOP 0x004c0602
-tMinMaxFloat g_00925078;
+tMinMaxFloat g_00925078_Owner::g_00925078;
 
-// MATCH-ONLY: the original's report takes the second guard bit of this function, so a static
-// that emits no code comes before it; what the first one was is not known.
+// The report takes the second guard bit: the static member above takes the first.
 // FUNCTION: STARFLEETOP 0x004c0633
 void tSoundVolBar::vfunction55( float value )
 {
 	tDragBar::vfunction55( value );
 	g_0084b47c->vfunction17( (int)value );
-	if ( 0 )
-	{
-		static int unused = (int)value;
-	}
 	static tObject_0040ce21 report( "rock n roll" );
 }
 
@@ -126,9 +127,10 @@ void tAmbientLightBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tVoiceVolBar's step value, by its place between that class's functions.
+// FUNCTION: STARFLEETOP 0x004c06d9
 // FUNCTION: STARFLEETOP 0x004c06cd
 // FUNCTION: STARFLEETOP 0x004c06c3
-tMinMaxFloat g_00925028;
+tMinMaxFloat g_00925028_Owner::g_00925028;
 
 // FUNCTION: STARFLEETOP 0x004c06f4
 void tVoiceVolBar::vfunction55( float value )
@@ -138,21 +140,24 @@ void tVoiceVolBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tScrollSpeedBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c073f
 // FUNCTION: STARFLEETOP 0x004c0733
 // FUNCTION: STARFLEETOP 0x004c0729
-tMinMaxFloat g_00925000;
+tMinMaxFloat g_00925000_Owner::g_00925000;
 
-// MATCH-ONLY: the second guard bit, as in tSoundVolBar's above.
+// The second guard bit, as in tSoundVolBar's above.
 // FUNCTION: STARFLEETOP 0x004c075a
 void tScrollSpeedBar::vfunction55( float value )
 {
 	tDragBar::vfunction55( value );
 	fn_0050b2ad( value );
-	if ( 0 )
-	{
-		static int unused = (int)value;
-	}
 	static tObject_0040ce21 report( "Evelyn Wood" );
+}
+
+// FUNCTION: STARFLEETOP 0x004c07a3
+tDragBar* fn_004c07a3()
+{
+	return new tDragBar;
 }
 
 // FUNCTION: STARFLEETOP 0x004c07d8

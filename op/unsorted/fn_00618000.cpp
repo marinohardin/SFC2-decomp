@@ -19,14 +19,14 @@
 #include "unsorted/fn_00614330_Owner.h"
 #include "Tiger/tstring.h"
 
-// HYPOTHESIS: the value kept in 0x006181d0's map: a number and a name.
-struct fn_006181d0_Entry
-{
-	long f0;
-	fn_0060f640_str f4;
-};
+#include "unsorted/fn_006181d0_owner.h"
 
-typedef std::map< long, fn_006181d0_Entry* > fn_006181d0_map;
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
 // 0x006181d0 has it expanded.
@@ -44,15 +44,15 @@ template<> inline void fn_006181d0_map::_Imp::iterator::_Inc()
 	}
 }
 
-// HYPOTHESIS: the owner is not known; 0x00615e00 is a member of it that fills the map.
-class fn_006181d0_owner
-{
-public:
-	long fn_006181d0( const fn_0060f640_str& name );
-	void fn_00615e00( GUID id, int a );
-	char fPad[0x94];
-	fn_006181d0_map f94;
-};
+
+
+
+
+
+
+
+
+
 
 // The number of the entry with this name, or 0.
 // FUNCTION: STARFLEETOP 0x006181d0
@@ -215,6 +215,16 @@ tNetSessionBase::tNetSessionBase( fn_0060f640_str name, GUID id, unsigned long f
 	}
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is empty (0x004bd431); neither
+// the global nor its class is identified.
+// FUNCTION: STARFLEETOP 0x00618770
+void fn_00618770()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00618780
 fn_00616700_Entry::fn_00616700_Entry()
 	: f18( 0 ), fProvider( 0 ), f20( 0 )
@@ -237,15 +247,15 @@ char fn_00618830_owner::fn_00618830()
 	return m_20;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00618840_owner
-{
-public:
-	void fn_00618840(char a1);
+#include "unsorted/fn_00618840_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x20];
-	char	m_20;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00618840
 void fn_00618840_owner::fn_00618840(char a1)

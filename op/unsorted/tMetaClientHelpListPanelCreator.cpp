@@ -5,6 +5,18 @@
 
 #include "unsorted/tMetaClientHelpListPanelCreator.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id (its guard, 0x00c8193c, is
+// tested just before), written out: the compiler gives its own copy a stray library line, so it
+// cannot be claimed by symbol. The destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060626b
+void fn_0060626b()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00606277
 tMetaClientHelpListPanelCreator::tMetaClientHelpListPanelCreator()
 	: tMetaClientCreator("MetaClientHelpListPanel")

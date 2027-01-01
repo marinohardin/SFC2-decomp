@@ -19,6 +19,11 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005a7c38 _$E22
+fn_004bd431_Object g_005a7c38_object;
+
 // FUNCTION: STARFLEETOP 0x005a7c44
 tEconomyRelayS::tEconomyRelayS()
 	: field_d0( 0 ), field_d4( 1 )

@@ -2,6 +2,7 @@
 
 #include "Tiger/tinifile.h"
 #include "unsorted/sfcstreams.h"
+#include "Tiger/tvectormath.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/fn_00452b6f_elem.h"
@@ -23,6 +24,17 @@ extern tINIFile* g_0090b514;
 // HYPOTHESIS: the section name used when none is given
 extern const char g_0083ad7c[];
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a static whose object and
+// initializer are not identified.
+// FUNCTION: STARFLEETOP 0x00452dd5
+void fn_00452dd5()
+{
+	atexit( fn_004bd431 );
+}
+
 // The element is a tStoresState::tFighterInfo, and the body is what its implicit
 // assignment does.
 // FUNCTION: STARFLEETOP 0x00452de1
@@ -43,6 +55,10 @@ tStoresState::tFighterInfo::tFighterInfo( const tFighterInfo& other )
 {
 }
 
+// HYPOTHESIS: a global tMatrix at 0x0090b520; its name is not known.
+// FUNCTION: STARFLEETOP 0x00452e8a
+tMatrix g_0090b520;
+
 // FUNCTION: STARFLEETOP 0x00452ea6
 void fn_00452ea6()
 {
@@ -50,13 +66,28 @@ void fn_00452ea6()
 
 extern "C" int atexit( void (*func)( void ) );
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00452eb3 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global; its destructor wrapper is fn_00452eb3.
 void fn_00452eb3();
 
 // FUNCTION: STARFLEETOP 0x00452ea7
 void fn_00452ea7()
 {
 	atexit( fn_00452eb3 );
+}
+
+// HYPOTHESIS: the global at 0x0090b510 (the flag and the file above are inside it) and its
+// destructor at 0x00452f29; a stand-in for a class whose name is not known.
+class fn_00452f29_owner
+{
+public:
+	void fn_00452f29();
+};
+extern fn_00452f29_owner g_0090b510;
+
+// FUNCTION: STARFLEETOP 0x00452eb3
+void fn_00452eb3()
+{
+	g_0090b510.fn_00452f29();
 }
 
 // HYPOTHESIS: the callee pops its arguments; __stdcall, or a member that does not read this
@@ -78,6 +109,16 @@ long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def)
 			return section->mGetInt32s(key, def);
 	}
 	return def;
+}
+
+// FUNCTION: STARFLEETOP 0x00452f29
+void fn_00452f29()
+{
+	if (g_0090b514)
+	{
+		g_0090b514->mRelease();
+		g_0090b514 = 0;
+	}
 }
 
 // HYPOTHESIS: a table of system type names, indexed by the type index at +0xc

@@ -175,7 +175,7 @@ tCurrentTime fn_00582dab_owner::fn_00582dab()
 	return m_1f4;
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_00529d55_elem.h"
 
 // The string inserter (unsorted/fn_00404000.cpp).

@@ -6,7 +6,23 @@
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_00527c83_Holder.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00528850
+void fn_00528850()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00528861
+tMatrix g_0096ecb0;
+
+// FUNCTION: STARFLEETOP 0x0052889a
 // FUNCTION: STARFLEETOP 0x0052888e
 // FUNCTION: STARFLEETOP 0x0052887d
 tObject_0096eca8 gObject_0096eca8 = 1.0f;

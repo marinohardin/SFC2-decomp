@@ -1,5 +1,7 @@
 // Unit:      unsorted/tShipSystemsFighter.cpp
 // Functions of tShipSystemsFighter (0x00444004 to 0x00444723); original file unknown.
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
@@ -15,6 +17,11 @@ extern double g_00c7c148;
 #include "unsorted/tShipSystemsFighter.h"
 
 // The class is in unsorted/tShipSystemsFighter.h; empty lines keep the line numbers.
+
+// HYPOTHESIS: a global tMatrix at 0x0090b368; its name is not known.
+// FUNCTION: STARFLEETOP 0x00443fe1
+// FUNCTION: STARFLEETOP 0x00443ff2
+tMatrix g_0090b368;
 
 // MATCH-ONLY: the constructor (0x00444046) has the constructors of tValueBase and tNotifier
 // expanded inline, which unsorted/tValueBase.h declares out of line, and calls the set's
@@ -240,7 +247,7 @@ tShipSystemsFighter::~tShipSystemsFighter()
     tIndividualShipSystemList* list = &m44;
     list->vfunction24();
 }
-// HYPOTHESIS: the last stores. Not exact: the original pops edi after it stores m830, the rebuilt code before.
+// The local at the end matters: storing g_0090bef0 directly moves the pop of edi before the store.
 // FUNCTION: STARFLEETOP 0x00444046
 tShipSystemsFighter::tShipSystemsFighter( int param_1 )
 {
@@ -298,7 +305,8 @@ tShipSystemsFighter::tShipSystemsFighter( int param_1 )
     m828 = -1;
     m82c = 1;
     m818 = 0.0;
-    m830 = g_0090bef0;
+    double now = g_0090bef0;
+    m830 = now;
 }
 
 // HYPOTHESIS: the types; the original clears eax and pops three dword arguments.

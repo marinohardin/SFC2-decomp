@@ -801,6 +801,28 @@ def test_no_assert_path_or_sdk_member_unit_runs_across_an_object_start():
                for r in rows if r['evidence'] in ('marker', 'page'))
 
 
+def test_a_unit_crosses_an_object_start_only_where_the_object_has_no_unit():
+    """Functions added later join the unit beside them. That may carry a unit past an object start
+    only when every function of that object was added later, or where the profile changes."""
+    rows, addresses = _committed()
+    added = units.read_added()
+    core = sorted(set(addresses) - added)
+    applied = units.read_starts(core=core)
+    starts = sorted(int(r['first_function'], 16) for r in units._read_table(units.OBJECT_MARKERS))
+    wrong = []
+    for r in rows:
+        last = int(r['last'], 16)
+        for start in starts[bisect.bisect_right(starts, int(r['first'], 16)):
+                            bisect.bisect_right(starts, last)]:
+            if units._laid_out(start, core) not in applied:
+                continue
+            end = next((s for s in starts if s > start), 1 << 32)
+            after = core[bisect.bisect_left(core, start):bisect.bisect_left(core, end)]
+            if after and units.profile_of(after[0], after[0]) == r['profile']:
+                wrong.append((r['unit'], f'0x{start:08x}'))
+    assert wrong == []
+
+
 def test_placeholders_match_the_tsv():
     rows, _ = _committed()
     game = ROOT / 'op'

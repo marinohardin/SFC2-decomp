@@ -104,3 +104,22 @@ void tHUDText_SFC::fn_0050a552(long length, short* text, long param_3)
 }
 
 }
+
+extern tState_Namespace_HUDText::tHUDText_SFC g_00968d70;
+extern tState_Namespace_HUDText::tHUDText_SFC g_00968d40;
+
+// HYPOTHESIS: a pointer to a HUD text block, set by an inline constructor; the class's name is not known.
+// The original stores it at run time, which a plain pointer given an address would not.
+struct g_00968d3c_Ptr
+{
+	tState_Namespace_HUDText::tHUDText_SFC* m00;
+
+	g_00968d3c_Ptr( tState_Namespace_HUDText::tHUDText_SFC& text ) : m00( &text ) {}
+};
+
+// HYPOTHESIS: two pointers to the HUD text blocks; their names are not known.
+// FUNCTION: STARFLEETOP 0x0050a6d4
+g_00968d3c_Ptr g_00968d3c = g_00968d70;
+
+// FUNCTION: STARFLEETOP 0x0050a6e4
+g_00968d3c_Ptr g_00968d38 = g_00968d40;

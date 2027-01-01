@@ -43,6 +43,23 @@ fn_00402b90_Obj* fn_0041b253(fn_00402b90_Obj* p);
 
 // Defined below (0x0041a8b2), after the operators whose num_put holds it in its vftable.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const;
+// Defined below (0x0041aa4e), likewise.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long _V) const;
+
+// Defined below (0x0041abc6, 0x0041aa99, 0x0041aae4, 0x0041ab55), likewise.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const void* _V) const;
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, unsigned long _V) const;
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, double _V) const;
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long double _V) const;
+
+// MATCH-ONLY: the original's linker folded the char number writer's _Ffmt with the wide one, claimed
+// in fn_00750000.cpp (0x00750edb); the symbol table has the char one's name as a folded row.
+template<> char* std::num_put<char, fn_0041af9d_Iter>::_Ffmt(char* _Fmt, char _Spec, std::ios_base::fmtflags _Fl);
+
+
+
+
+
 
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
@@ -315,6 +332,60 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	if (_Afl != std::ios_base::left)
 		_F = _Rep(_F, _Fill, _M), _M = 0;
 	_F = _Putc(_F, _Str.c_str(), _Str.size());
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
+
+// std::num_put<char>::do_put(long), as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041aa4e
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long _V) const
+{
+	char _Buf[2 * 32], _Fmt[6];
+	return (_Iput(_F, _X, _Fill, _Buf, sprintf(_Buf, _Ifmt(_Fmt, 'd', _X.flags()), _V)));
+}
+
+// std::num_put<char>::do_put(unsigned long), as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041aa99
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, unsigned long _V) const
+{
+	char _Buf[2 * 32], _Fmt[6];
+	return (_Iput(_F, _X, _Fill, _Buf, sprintf(_Buf, _Ifmt(_Fmt, 'u', _X.flags()), _V)));
+}
+
+// std::num_put<char>::do_put(double), as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041aae4
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, double _V) const
+{
+	char _Buf[_MAX_EXP_DIG + _MAX_SIG_DIG + 32], _Fmt[8];
+	std::streamsize _Prec = _X.precision() <= 0 && !(_X.flags() & std::ios_base::fixed) ? 6 : _X.precision();
+	int _Psig = _MAX_SIG_DIG < _Prec ? _MAX_SIG_DIG : _Prec;
+	_Prec -= _Psig;
+	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, _Ffmt(_Fmt, 0, _X.flags()), _Psig, _V)));
+}
+
+// std::num_put<char>::do_put(long double), as the library header writes it.
+// FUNCTION: STARFLEETOP 0x0041ab55
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, long double _V) const
+{
+	char _Buf[_MAX_EXP_DIG + _MAX_SIG_DIG + 32], _Fmt[8];
+	std::streamsize _Prec = _X.precision() <= 0 && !(_X.flags() & std::ios_base::fixed) ? 6 : _X.precision();
+	int _Psig = _MAX_SIG_DIG < _Prec ? _MAX_SIG_DIG : _Prec;
+	_Prec -= _Psig;
+	return (_Fput(_F, _X, _Fill, _Buf, _Prec, sprintf(_Buf, _Ffmt(_Fmt, 'L', _X.flags()), _Psig, _V)));
+}
+
+// std::num_put<char>::do_put(const void*), a pointer's text with its padding. HYPOTHESIS: the
+// buffer's size; the frame allows 65 to 68 bytes.
+// FUNCTION: STARFLEETOP 0x0041abc6
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const void* _V) const
+{
+	char _Buf[2 * 32 + 1];
+	int _N = sprintf(_Buf, "%p", _V);
+	size_t _M = _X.width() <= 0 || _X.width() <= _N ? 0 : _X.width() - _N;
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	_F = _Putc(_F, _Buf, _N);
 	_X.width(0);
 	return (_Rep(_F, _Fill, _M));
 }

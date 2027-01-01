@@ -13,7 +13,7 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/tGauge.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_0042a0e4_guard.h"
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_005bc138_vector.h"

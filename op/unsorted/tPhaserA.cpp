@@ -1,6 +1,8 @@
 //	tPhaserA.cpp: tPhaserA's members from 0x004e4552 to 0x004e48e4 (original file unknown).
 // Evidence:  class (functions of this class outside every evidenced unit)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tPhaserA.h"
 #include "unsorted/fn_0090be9c_type.h"
@@ -27,6 +29,11 @@ extern const float g_007a82b8;
 extern const float g_007a82bc;
 
 int fn_00453c60(const char* param_1, int param_2, int param_3);
+
+// HYPOTHESIS: a global tMatrix at 0x0092ef68; its name is not known.
+// FUNCTION: STARFLEETOP 0x004e452f
+// FUNCTION: STARFLEETOP 0x004e4540
+tMatrix g_0092ef68;
 
 // FUNCTION: STARFLEETOP 0x004e4552
 tPhaserA::tPhaserA(int param_1, fn_004e1e99_arg* param_2)

@@ -17,7 +17,7 @@ extern tEntity *g_008e1090[];
 // HYPOTHESIS: a per-kind byte table and a per-step int table, read by vfunction114.
 extern signed char g_007a8cb4[];
 extern int g_007a8cbc[];
-
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tEntity_Weapon.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042772f.h"
@@ -29,7 +29,7 @@ extern int g_007a8cbc[];
 extern tEntityMgr g_008e1060;
 extern double g_0090bef0;
 // HYPOTHESIS: the IDs the launchers have fired at in the current step, and that step's time.
-extern std::vector<void*> g_0092f100;
+extern fn_005717f7_vector g_0092f100;
 extern double g_0092f158;
 
 class tObject;
@@ -152,7 +152,7 @@ void tPlasmaLauncher::vfunction39(float param_1)
                 }
                 if (!taken)
                 {
-                    if (fn_004e72fd_contains(g_0092f100, entity->fID))
+                    if (fn_004e72fd_contains(*(std::vector<void*> *)&g_0092f100, entity->fID))
                         taken = true;
                 }
                 if (!entity->fIsAlive)

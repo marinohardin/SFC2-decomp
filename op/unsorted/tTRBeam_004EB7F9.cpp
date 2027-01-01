@@ -82,6 +82,7 @@ int tTRBeam::vfunction136(char param_1)
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004eb9f0
 // FUNCTION: STARFLEETOP 0x004eb9e4
 // FUNCTION: STARFLEETOP 0x004eb9da
 tTRBeamLight_Creator g_0092f220;

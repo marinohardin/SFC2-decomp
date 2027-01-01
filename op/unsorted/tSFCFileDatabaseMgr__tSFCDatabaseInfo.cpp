@@ -14,6 +14,8 @@ tSFCFileDatabaseMgr::tSFCDatabaseInfo::tSFCDatabaseInfo() : field_002c(false)
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00576356 ??_GtSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vtable that the constructor above refers to.
 // FUNCTION: STARFLEETOP 0x005763b8 ??1tSFCDatabaseInfo@tSFCFileDatabaseMgr@@UAE@XZ
 

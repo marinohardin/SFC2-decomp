@@ -5,6 +5,22 @@
 
 float fn_005050e2( float value );
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00505d7c
+void fn_00505d7c()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: an identity matrix (the name tFx_Shockwave2 uses).
+// FUNCTION: STARFLEETOP 0x00505d8d
+tMatrix gMatrix_00967730;
+
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
 #define g_00967778_VALUE { \

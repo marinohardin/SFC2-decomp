@@ -11,16 +11,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 #include "unsorted/fn_005da4a8_Object.h"
 #include "unsorted/tPatch.h"
 // The classes are in the two headers; empty lines keep the line numbers.
+#include <stdlib.h>
 
+// HYPOTHESIS: the atexit registration of a global whose destructor is the empty one at 0x004bd431.
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005da30b
+void fn_005da30b()
+{
+	atexit(fn_004bd431);
+}
 
 
 

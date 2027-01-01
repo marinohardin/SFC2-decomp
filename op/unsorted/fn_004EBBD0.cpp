@@ -2,10 +2,17 @@
 // Functions: 0x004ebbd0 to 0x004ebbd0, 1 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tBaseWeapon.h"
 
 int fn_0040f9ea(char *a, char *b);
+
+// HYPOTHESIS: a global tMatrix at 0x0092f280; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ebbad
+// FUNCTION: STARFLEETOP 0x004ebbbe
+tMatrix g_0092f280;
 
 // HYPOTHESIS: a member of tWeaponMgr: both callers load the object at 0x0092f278 into ecx, though
 // the body reads only the static list head. The argument names are not known: the first and the last go to the creator, the third is the slot number

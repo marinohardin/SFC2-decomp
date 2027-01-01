@@ -5,6 +5,11 @@
 
 #include "unsorted/nSwitch__tPing.h"
 
+// The deleting destructor of the ping, which its vftable holds; the compiler generates it. The
+// destructor it calls is 0x00714a40.
+
+// FUNCTION: STARFLEETOP 0x00726ce0 ??_GtPing@nSwitch@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00726d00
 nSwitch::tPing::tPing()
 {
@@ -24,4 +29,14 @@ void nSwitch::tPing::StreamOut( nDataStore::tOutput& output ) const
 void nSwitch::tPing::StreamIn( nDataStore::tInput& input )
 {
 	input >> field_0c;
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00726db0
+void fn_00726db0()
+{
+	atexit( fn_004bd431 );
 }

@@ -14,7 +14,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #define TNEWSSTORY_IMPLICIT_DESTRUCTOR
 #include "unsorted/fn_0046090a_assign.h"

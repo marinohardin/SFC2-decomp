@@ -23,7 +23,7 @@
 #include "unsorted/fn_0053f5ad_owner.h"
 #include "unsorted/fn_00715ac0_object.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 // The SDK's inline destructors of the buffer and its writer, expanded into the SQL functions
 // below as in the original.

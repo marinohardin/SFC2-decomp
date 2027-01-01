@@ -9,7 +9,7 @@
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include "unsorted/tMetaMapHex.h"
 #include "unsorted/tMissionCompleteResults.h"
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOTHESIS: fn_005d481f returns the server settings; name not known. RTTI names tPoliticalTensionMatrix and tNotify through nDatabase::tQuery<tPoliticalTensionMatrix> and nDatabase::tQuery<tNotify>. Only the names are needed here.
 #include "unsorted/tNewsStory.h"
 #include "unsorted/tPreparedMissions.h"

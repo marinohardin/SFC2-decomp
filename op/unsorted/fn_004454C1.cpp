@@ -6,9 +6,16 @@
 // MATCH-ONLY: tShip.h declares the officers as raw storage for tOfficerList's copy constructor;
 // this unit asks for the array, so that the compiler's vector constructor builds it.
 #define SFCOP_OFFICER_ARRAY
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tShip.h"
 #include "unsorted/tShipSystemMask.h"
 #include "unsorted/tStoresState.h"
+
+// HYPOTHESIS: a global tMatrix at 0x0090b3b0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0044549e
+// FUNCTION: STARFLEETOP 0x004454af
+tMatrix g_0090b3b0;
 
 // FUNCTION: STARFLEETOP 0x004454c1
 tShipSystemMask::tShipSystemMask()

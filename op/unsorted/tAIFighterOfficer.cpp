@@ -11,6 +11,13 @@
 
 extern tEntityMgr g_008e1060;
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e2f0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005159ea
+// FUNCTION: STARFLEETOP 0x005159fb
+g_0096d858_Owner g_0096e2f0;
+
 // FUNCTION: STARFLEETOP 0x00515a0d
 tAIFighterOfficer::tAIFighterOfficer(int aShipID)
 	: tAIOfficer(aShipID)

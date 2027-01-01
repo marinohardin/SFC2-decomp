@@ -11,6 +11,16 @@ BOOL fn_004348f2( char* commandLine );
 BOOL fn_00434940( char* directory );
 BOOL fn_004349d8( const char* path );
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x00434824
+void fn_00434824()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00434830
 BOOL fn_00434830( const char* url, const char* file )
 {

@@ -5,6 +5,23 @@
 #include "unsorted/tGLDC.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/tGLSurfMgr.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004014be
+void fn_004014be()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008930a8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004014cf
+tMatrix g_008930a8;
 
 // HYPOTHESIS: the name and return type are not known; clears the window to black and writes the
 // text in white at its centre.

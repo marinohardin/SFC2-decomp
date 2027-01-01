@@ -189,6 +189,11 @@ public:
 	void mTransform(tPoint3 &p) const;
 	void mTransform(tPoint4 &out, const tPoint3 &in) const;
 	void mTransform3x3(tPoint3 &p) const;
+// MATCH-ONLY: the original registers an empty destructor at exit for some global matrices (the lone
+// ret at 0x004bd431). Under a switch, so that the other units keep the class without one.
+#if defined( tvectormath_destructor )
+	inline ~tMatrix()	{}
+#endif
 };
 // HYPOTHESIS: 0x44, from the members (sixteen floats and two flag bytes, padded to four).
 typedef char tMatrix_size_is_0x44[ sizeof( tMatrix ) == 0x44 ? 1 : -1 ];

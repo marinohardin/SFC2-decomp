@@ -20,6 +20,17 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005cb975
+void fn_005cb975()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the cast: tObject_005d27f1 is laid out as fn_005d2a41_Object.
 // FUNCTION: STARFLEETOP 0x005cb981
 tNotifierAgent::tNotifierAgent()

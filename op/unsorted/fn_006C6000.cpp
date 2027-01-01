@@ -1,5 +1,5 @@
 // Unit:      unsorted/fn_006C6000.cpp
-// Functions: 0x006c6000 to 0x006c6e10, 14 in op/UNITS.tsv
+// Functions: 0x006c6000 to 0x006c71b0, 18 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
@@ -379,13 +379,13 @@ int fn_006c6a40(int chat, const char *channel, void (*callback)(void *, int, con
 	return id;
 }
 
-// HYPOTHESIS: one parsed channel mode; the layout is taken from the stores below.
-struct fn_006c6ad0_mode
-{
-	int m_type;
-	int m_enable;
-	void *m_param;
-};
+#include "unsorted/fn_006c6ad0_mode.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006c6ad0
 fn_006c6ad0_mode *fn_006c6ad0(const char *text, void **params, int count)
@@ -615,4 +615,116 @@ void fn_006c6e10(int chat, int *message)
 			fn_006c3f80(chat, 4, (void *)events[0], &args, (void *)events[11], 0, target, sizeof(args));
 		}
 	}
+}
+
+// HYPOTHESIS: the original loads m_nick into ebx in the private branch and edx/ecx are swapped in the other;
+// the instructions are otherwise the same.
+// FUNCTION: STARFLEETOP 0x006c6ff0
+void fn_006c6ff0(int chat, int *message)
+{
+	int *state = (int *)chat;
+	if (message[9] != 2)
+		return;
+	char *target = ((char **)message[8])[0];
+	char *text = ((char **)message[8])[1];
+	if (stricmp(target, (char *)chat + 0x160) == 0) {
+		if (state[0x370 / 4]) {
+			fn_006c6e10_private args;
+			args.m_nick = (char *)message[2];
+			args.m_text = text;
+			args.m_type = 2;
+			fn_006c3f80(chat, 2, (void *)state[0x370 / 4], &args, (void *)state[0x378 / 4], 0, 0, sizeof(args));
+		}
+	}
+	else {
+		int *events = fn_006c5870(chat, target);
+		if (events && events[0]) {
+			fn_006c6e10_channel args;
+			args.m_channel = target;
+			args.m_nick = (char *)message[2];
+			args.m_text = text;
+			args.m_type = 2;
+			fn_006c3f80(chat, 4, (void *)events[0], &args, (void *)events[11], 0, target, sizeof(args));
+		}
+	}
+}
+
+// HYPOTHESIS: the original loads m_nick into ebx, after the callback's parameter, in both branches; here it
+// goes through ecx or edx and is stored earlier.
+// FUNCTION: STARFLEETOP 0x006c70c0
+void fn_006c70c0(int chat, int *message)
+{
+	int *state = (int *)chat;
+	if (message[9] != 2)
+		return;
+	char *target = ((char **)message[8])[0];
+	char *text = ((char **)message[8])[1];
+	if (stricmp(target, (char *)chat + 0x160) == 0) {
+		if (state[0x370 / 4]) {
+			fn_006c6e10_private args;
+			args.m_nick = (char *)message[2];
+			args.m_text = text;
+			args.m_type = 3;
+			fn_006c3f80(chat, 2, (void *)state[0x370 / 4], &args, (void *)state[0x378 / 4], 0, 0, sizeof(args));
+		}
+	}
+	else {
+		int *events = fn_006c5870(chat, target);
+		if (events && events[0]) {
+			fn_006c6e10_channel args;
+			args.m_channel = target;
+			args.m_nick = (char *)message[2];
+			args.m_text = text;
+			args.m_type = 3;
+			fn_006c3f80(chat, 4, (void *)events[0], &args, (void *)events[11], 0, target, sizeof(args));
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006c7190
+int fn_006c7190(int chat, int *request)
+{
+	return fn_006c30f0((int *)chat + 6, "PONG %s", request[7]);
+}
+
+#include "unsorted/fn_006c7260_key.h"
+
+struct fn_006c7260_node;
+struct fn_006c7260_list;
+fn_006c7260_node *fn_006c7260( fn_006c7260_list *list, int count, fn_006c7260_key *keys );
+void fn_006c5cb0(int chat, void *oldNick, void *newNick);
+
+// HYPOTHESIS: the arguments of callback type 27; the layout is taken from the stores below.
+struct fn_006c71b0_args
+{
+	int m_result;
+	char *m_oldNick;
+	char *m_newNick;
+};
+
+// FUNCTION: STARFLEETOP 0x006c71b0
+void fn_006c71b0(int chat, int *message)
+{
+	if (message[9] != 1)
+		return;
+	char *oldNick = (char *)message[2];
+	char *newNick = ((char **)message[8])[0];
+	if (stricmp(oldNick, (char *)chat + 0x160) == 0) {
+		strncpy((char *)chat + 0x160, newNick, 128);
+		((char *)chat)[0x160 + 127] = '\0';
+		fn_006c7260_key key;
+		memset(&key, 0, sizeof(key));
+		key.field_00 = 9;
+		key.field_04 = oldNick;
+		key.field_08 = newNick;
+		fn_006c7260_node *request = fn_006c7260((fn_006c7260_list *)chat, 1, &key);
+		if (request) {
+			fn_006c71b0_args args;
+			args.m_result = 1;
+			args.m_oldNick = oldNick;
+			args.m_newNick = newNick;
+			fn_006c63b0(chat, (int *)request, (int *)&args);
+		}
+	}
+	fn_006c5cb0(chat, oldNick, newNick);
 }

@@ -35,7 +35,7 @@ extern char g_009176e0;
 // HYPOTHESIS: the targeting reticle's texture handles: plain, then two with noise.
 extern long g_0084ee68[3];
 // HYPOTHESIS: the largest size of the marks and the smallest radius.
-const float g_007a0a60 = 64.0f;
+extern const float g_007a0a60;
 const float g_007a0a64 = 10.0f;
 const float g_007a0a68 = 1.0f / 32.0f;
 const float g_007a0a70 = 2.0f;
@@ -46,9 +46,87 @@ float fn_004baeb1( float x );
 // its line has no parentheses.
 #define OUTLINE_COLOUR tPoint3( fn_004baeb1( 152.0f ), fn_004baeb1( 106.0f ), fn_004baeb1( 170.0f ) )
 
+extern "C" int atexit( void (*func)(void) );
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of gMatrix_00917638, written as a function: it pushes the
+// empty cleanup at 0x004bd431, and a destructor on tMatrix here changes 0x00499b2d.
+// FUNCTION: STARFLEETOP 0x0049929a
+void fn_0049929a()
+{
+	atexit( fn_004bd431 );
+}
+
+// FUNCTION: STARFLEETOP 0x004992ab
+tMatrix gMatrix_00917638;
+
 // HYPOTHESIS: the outline's colour of the Hydran outlined reticle.
 // FUNCTION: STARFLEETOP 0x004992c2
 tPoint3 g_00917628 = OUTLINE_COLOUR;
+
+// HYPOTHESIS: the pixel positions of two texture rectangles, held in constants, as in
+// fn_00496000.cpp: the original loads each one from memory.
+extern const float g_007961b8;
+extern const float g_007a0918;
+extern const float g_007a0978;
+extern const float g_007a0a84;
+extern const float g_007a0a88;
+extern const float g_007a0a8c;
+
+// MATCH-ONLY: a macro for the same reason as OUTLINE_COLOUR.
+#define g_00917680_VALUE { \
+	fn_004baeb1( g_007a0a8c ), fn_004baeb1( g_007a0978 ), fn_004baeb1( g_007a0a88 ), fn_004baeb1( g_007a0a84 ), \
+	fn_004baeb1( g_007961b8 ), fn_004baeb1( g_007a0978 ), fn_004baeb1( g_007a0918 ), fn_004baeb1( g_007a0a84 ) }
+// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of two rectangles; 0x00499b2d
+// reads the first one, for the four corners.
+// FUNCTION: STARFLEETOP 0x00499316
+float g_00917680[8] = g_00917680_VALUE;
+
+extern const float g_007961b4;
+extern const float g_007a0a90;
+extern const float g_007a0a94;
+extern const float g_007a0a98;
+extern const float g_007a0a9c;
+extern const float g_007a0aa0;
+extern const float g_007a0aa4;
+extern const float g_007a0aa8;
+extern const float g_007a0aac;
+extern const float g_007a0ab0;
+extern const float g_007a0ab4;
+extern const float g_007a0ab8;
+extern const float g_007a0abc;
+
+// MATCH-ONLY: a literal passed through an inline function is loaded from the literal pool, as the
+// original does at 0x004993be.
+inline float fn_emit_004993be( float value ) { return fn_004baeb1( value ); }
+
+// MATCH-ONLY: macros for the same reason as OUTLINE_COLOUR.
+#define g_009176a0_VALUE { \
+	{ fn_004baeb1( g_007a0aa0 ), fn_emit_004993be( 255.0f ), fn_004baeb1( g_007a0a9c ), fn_004baeb1( g_007a0a98 ) }, \
+	{ fn_004baeb1( g_007a0a94 ), fn_emit_004993be( 255.0f ), fn_004baeb1( g_007a0a90 ), fn_004baeb1( g_007a0a98 ) } }
+#define g_009176c0_VALUE { \
+	{ fn_004baeb1( g_007a0abc ), fn_004baeb1( g_007a0ab8 ), fn_004baeb1( g_007a0ab4 ), fn_004baeb1( g_007961b4 ) }, \
+	{ fn_004baeb1( g_007a0ab0 ), fn_004baeb1( g_007a0aac ), fn_004baeb1( g_007a0aa8 ), fn_004baeb1( g_007a0aa4 ) } }
+
+// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of the large and the small mark.
+// FUNCTION: STARFLEETOP 0x004993be
+float g_009176a0[2][4] = g_009176a0_VALUE;
+
+// HYPOTHESIS: the texture coordinates of a second pair of marks, laid out as the first pair's.
+// FUNCTION: STARFLEETOP 0x00499466
+float g_009176c0[2][4] = g_009176c0_VALUE;
+
+// FUNCTION: STARFLEETOP 0x0049950e
+float g_00917624 = g_007a0a60;
+
+extern const float g_007a0a74;
+
+// HYPOTHESIS: the brightness of the marks.
+// FUNCTION: STARFLEETOP 0x0049951e
+float g_00917620 = g_007a0a74;
+
+// MATCH-ONLY: defined after g_00917624, which the original sets at startup from the stored value.
+extern const float g_007a0a60 = 64.0f;
 
 // FUNCTION: STARFLEETOP 0x00499529
 void fn_00499529()
@@ -76,6 +154,20 @@ extern const float g_007a0a78;
 // HYPOTHESIS: the reticle object at 0x00917508.
 // FUNCTION: STARFLEETOP 0x00499635
 tHydranRedicle g_00917508;
+
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_00499656()
+{
+	return &g_00917508;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_00499656_value fn_emit_00499656()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x00499656
+tTargetRedicle* g_00917500 = fn_emit_00499656_value;
 
 // FUNCTION: STARFLEETOP 0x00499661
 void tHydranRedicle::fn_00499661( tView3D *view )
@@ -113,9 +205,6 @@ void tHydranRedicle::fn_00499661( tView3D *view )
 	view->mEndPrimitive();
 }
 
-// HYPOTHESIS: the texture coordinates (left, top, right, bottom) of the large and the small mark.
-extern float g_009176a0[2][4];
-
 // FUNCTION: STARFLEETOP 0x00499887
 void tHydranRedicle::fn_00499887( tView3D *view, bool large, int sign, float x, float y )
 {
@@ -132,9 +221,6 @@ void tHydranRedicle::fn_00499887( tView3D *view, bool large, int sign, float x, 
 	view->mVtxTexCoord( g_009176a0[i][0], g_009176a0[i][3] );
 	view->mVtxCoord( x * sign, ( y + size ) * sign, 0.0f );
 }
-
-// HYPOTHESIS: the texture coordinates of a second pair of marks, laid out as the first pair's.
-extern float g_009176c0[2][4];
 
 // FUNCTION: STARFLEETOP 0x004999da
 void tHydranRedicle::fn_004999da( tView3D *view, bool large, int sign, float x, float y )
@@ -153,9 +239,9 @@ void tHydranRedicle::fn_004999da( tView3D *view, bool large, int sign, float x, 
 	view->mVtxCoord( x * sign, ( y + size ) * sign, 0.0f );
 }
 
-extern float g_00917620;	// HYPOTHESIS: the brightness of the marks
-extern tMatrix gMatrix_00917638;
-extern float g_00917680[4];	// HYPOTHESIS: the four corners' texture coordinates: left, top, right, bottom
+
+
+
 extern float g_009176e4;	// the time in seconds at which the entity was first marked
 extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;

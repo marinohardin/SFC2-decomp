@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string.h>
 
 #include "Common/Thread/Optex.h"
@@ -43,6 +43,31 @@ void tInfoCtlrS::fn_005d2224( char* buffer, int length )
 		strncpy( buffer, stream.str().c_str(), min( length, stream.str().size() + 1 ) );
 	}
 	guard.Leave();
+}
+
+// The four query callbacks that 0x005d198b hands to the reporting record.
+// FUNCTION: STARFLEETOP 0x005d2319
+void fn_005d2319( char* buffer, int length, void* context )
+{
+	((tInfoCtlrS*)context)->fn_005d1ca5( buffer, length );
+}
+
+// FUNCTION: STARFLEETOP 0x005d232b
+void fn_005d232b( char* buffer, int length, void* context )
+{
+	((tInfoCtlrS*)context)->fn_005d1ea0( buffer, length );
+}
+
+// FUNCTION: STARFLEETOP 0x005d233d
+void fn_005d233d( char* buffer, int length, void* context )
+{
+	((tInfoCtlrS*)context)->fn_005d212f( buffer, length );
+}
+
+// FUNCTION: STARFLEETOP 0x005d234f
+void fn_005d234f( char* buffer, int length, void* context )
+{
+	((tInfoCtlrS*)context)->fn_005d2224( buffer, length );
 }
 
 extern "C" int atexit(void (*func)(void));

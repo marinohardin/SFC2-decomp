@@ -16,11 +16,11 @@
 // single erase (0x00684120) are folded with the other maps of the same shape. The mapped
 // type is not known. Written out because the toolchain's xtree keeps a static nil node,
 // where the original's library kept one per instance at +0x8 and the size at +0x10.
-// The library's _Construct for the node value is held out of line at 0x0067c4d0.
-namespace std
-{
-template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );
-};
+// HYPOTHESIS: its _Construct (0x0067c4d0) is not that of the pair with an int (0x00627f00): a stand-in.
+struct fn_0067c4d0_value { tString first; int second; };
+namespace std {
+template<> inline void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );	// 0x00627f00
+template<> void _Construct( fn_0067c4d0_value* _P, const fn_0067c4d0_value& _V ); }	// 0x0067c4d0
 
 // The map of request queues, whose names the folded _Inc and single erase have.
 typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;

@@ -19,6 +19,33 @@ tFx_Plasma *fn_005023f9( tBmpSurf *arg )
 
 float fn_005050e2( float value );
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00502471
+void fn_00502471()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x00502482
+tMatrix g_00966d80;
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x005024a9
+void fn_005024a9()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: an identity matrix (the name tFx_PPDPulse uses).
+// FUNCTION: STARFLEETOP 0x005024ba
+tMatrix gMatrix_009672f0;
+
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
 #define g_00967338_VALUE { \
@@ -54,6 +81,13 @@ float g_00967338[4][4] = g_00967338_VALUE;
 float g_00967378[16][4] = g_00967378_VALUE;
 
 #include "unsorted/fn_008cc620_object.h"
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_009672e0_VALUE tPoint3( 1.0f, 1.0f, 1.0f )
+// HYPOTHESIS: three floats that start at one; no unit reads them by name yet.
+// FUNCTION: STARFLEETOP 0x00502af1
+tPoint3 g_009672e0 = g_009672e0_VALUE;
 
 extern char g_00967478;
 extern long g_009672dc;

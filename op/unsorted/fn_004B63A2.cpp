@@ -1,9 +1,17 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/fn_00919f00_object.h"
 
+// HYPOTHESIS: a global tMatrix at 0x00919f80; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b6375
+// FUNCTION: STARFLEETOP 0x004b6386
+tMatrix g_00919f80;
+
 // HYPOTHESIS: the definition of the static object at 0x00919f00; the compiler emits its initializer
 // and its atexit registration.
+// FUNCTION: STARFLEETOP 0x004b63b8
 // FUNCTION: STARFLEETOP 0x004b63ac
 // FUNCTION: STARFLEETOP 0x004b63a2
 fn_00919f00_object g_00919f00;

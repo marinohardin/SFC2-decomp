@@ -202,20 +202,21 @@ void fn_00723b90_owner::fn_00723b90()
 	}
 }
 
-// HYPOTHESIS: a global of an unnamed class at 0x00c7fdbd; its name is not known.
-// FUNCTION: STARFLEETOP 0x00723bf0
-fn_0074d41f_Object g_00c7fdbd;
+// The global at 0x00c7fdbd is the one <iostream> defines in every unit that includes it. Only <ios>
+// is included, so that no second copy of the global after it is emitted.
+#include <ios>
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00723c10 is not defined in a unit yet.
-void fn_00723c10();
-
+// FUNCTION: STARFLEETOP 0x00723c10
 // FUNCTION: STARFLEETOP 0x00723c00
-void fn_00723c00()
-{
-	atexit(fn_00723c10);
-}
+// FUNCTION: STARFLEETOP 0x00723bf0
+static std::ios_base::Init _Ios_init;
+
+
+
+
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdbc; its name is not known.
+// FUNCTION: STARFLEETOP 0x00723c50
 // FUNCTION: STARFLEETOP 0x00723c40
 // FUNCTION: STARFLEETOP 0x00723c30
 fn_0074d8ad_Object g_00c7fdbc;

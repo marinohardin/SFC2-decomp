@@ -12,15 +12,15 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 using namespace nAsyncClientPlayerProcedures;
 
 // Empty lines keep the validate on the original's line, 37.
+#include <stdlib.h>
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x005fdde2
+void fn_005fdde2()
+{
+	atexit( fn_004bd431 );
+}
 
 
 

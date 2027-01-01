@@ -95,9 +95,16 @@ extern fn_00919f00_object g_00919f00;
 // global at 0x0092f478 that the three matrices at 0x0092f528 to 0x0092f5b8 follow). The member
 // split follows 0x004afd4d's stores and 0x004b9d12's copy, which copies +0x40 and +0x70 as
 // four 12-byte elements each.
+#if defined( tState_Tactical_0092f478_constructor )
+void * __fastcall fn_004afd4d( void *self );
+#endif
 class fn_0092f478_object
 {
 public:
+// MATCH-ONLY: only the unit that defines the global sees the constructor, whose body is the call.
+#if defined( tState_Tactical_0092f478_constructor )
+	fn_0092f478_object()	{ fn_004afd4d( this ); }
+#endif
 	// HYPOTHESIS: a member: 0x004b97cc calls it on field_360 with a field of view, the near and
 	// far distances and the view's rectangle.
 	void fn_004afdb6( float fov, float nearDistance, float farDistance, const fn_004b7f9e_Rect *rect );

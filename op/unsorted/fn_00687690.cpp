@@ -5,6 +5,11 @@
 
 #include "unsorted/tSeqScene.h"
 #include "unsorted/tTableBox.h"
+#include <set>
+#include "Common/SmartPtr.h"
+
+class tLanguageTag;
+typedef std::set< tSmartPtr<tLanguageTag> >::_Imp fn_006dc680_tree;
 
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x00687690 ??1tTableBox@@UAE@XZ
@@ -46,3 +51,21 @@ char *fn_00687780( char *aObject )
 {
 	return aObject + 0x8;
 }
+
+// The library's _Buynode, which the original shares between the trees with 4-byte values.
+// FUNCTION: STARFLEETOP 0x00687790
+template<> fn_006dc680_tree::_Nodeptr fn_006dc680_tree::_Buynode( _Nodeptr _Parg, char _Carg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof ( _Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_Isnil( _S ) = false;
+	return ( _S );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the _Buynode above. Not a function
+// of the original.
+struct fn_00687790_use : public fn_006dc680_tree { void use(); };
+#pragma inline_depth( 0 )
+void fn_00687790_use::use() { _Buynode( 0, 0 ); }
+#pragma inline_depth()

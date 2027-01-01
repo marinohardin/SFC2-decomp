@@ -7,12 +7,22 @@ const float g_007af8c4 = 80.0f;
 
 // The class is in unsorted/tAIHellboreOfficer.h; empty lines keep the line numbers.
 #include "unsorted/tAIHellboreOfficer.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0051275f
+void fn_0051275f()
+{
+	atexit( fn_004bd431 );
+}
 
-
-
-
+// HYPOTHESIS: a matrix at 0x0096d810 that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x00512770
+tMatrix g_0096d810;
 
 // FUNCTION: STARFLEETOP 0x00512782
 tAIHellboreOfficer::tAIHellboreOfficer(int aPowerParam, int aOfficerParam)

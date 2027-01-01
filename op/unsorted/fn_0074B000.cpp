@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <xstring>	// MATCH-ONLY: not <string>, which brings the library's inline runtime_error, declared below
 
 extern char** g_00c7ff98;
 int fn_0074b590( const char* first, const char* second, unsigned int length );
@@ -54,6 +55,27 @@ int fn_0074bcd3( const char* name, unsigned int length );
 extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include <malloc.h>
+
+// The C++ library's exception classes; this unit defines runtime_error's members.
+#define RUNTIME_ERROR_MEMBERS_DECLARED
+#include "unsorted/logic_error.h"
+
+
+
+
+
+
+
+
+
+
+
+
+#include <xiosbase>
+
+extern unsigned long g_00c81d44;
+extern int g_00c81b24;
+int fn_0074b8cf( unsigned long locale, unsigned long flags, const char* first, int firstCount, const char* second, int secondCount, int page );
 
 extern int g_00c802c4;
 extern int g_00c802c8;
@@ -341,6 +363,17 @@ release:
 	else
 		return -1;
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0074b590
+int fn_0074b590( const char* first, const char* second, unsigned int length )
+{
+	if ( !length )
+		return 0;
+	int result = fn_0074b8cf( g_00c81d44, NORM_IGNORECASE, first, length, second, length, g_00c81b24 );
+	if ( !result )
+		return 0x7fffffff;
+	return result - 2;
 }
 
 // FUNCTION: STARFLEETOP 0x0074b5cf
@@ -722,4 +755,40 @@ unsigned char* fn_0074bd92( const unsigned char* text, unsigned int ch )
 	}
 	fn_0073b191( 25 );
 	return ch == current ? (unsigned char*)text : 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0074be30
+void std::ios_base::clear( iostate state, bool rethrow )
+{
+	_State = (iostate)( state & 7 );
+	if ( ( _State & _Except ) == 0 )
+		return;
+	if ( rethrow )
+		throw;
+	throw failure( _State & _Except & badbit ? "ios::badbit set"
+		: _State & _Except & failbit ? "ios::failbit set" : "ios::eofbit set" );
+}
+
+// FUNCTION: STARFLEETOP 0x0074becc
+std::runtime_error::runtime_error( const string& what )
+	: exception( "" ), _Str( what )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0074bf3d
+void std::runtime_error::_Doraise() const
+{
+	throw *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0074bf97
+// FUNCTION: STARFLEETOP 0x0074bf5a
+std::runtime_error::~runtime_error()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0074bfb3
+std::runtime_error::runtime_error( const runtime_error& that )
+	: exception( that ), _Str( that._Str )
+{
 }

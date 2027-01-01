@@ -24,6 +24,18 @@
 
 
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// nothing names the object or its class.
+// FUNCTION: STARFLEETOP 0x00555bc3
+void fn_00555bc3()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00555bcf
 void nStoredProcedureArguments::tSetMustPlayRequest::StreamIn( nDataStore::tInput& input )
 {

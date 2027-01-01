@@ -31,15 +31,17 @@ void fn_004078c6()
 	atexit(fn_004078d2);
 }
 
-// HYPOTHESIS: a global std::string at 0x008931b0; its name is not known.
+#include "unsorted/g_008931b0_Owner.h"
+// FUNCTION: STARFLEETOP 0x0040793f
 // FUNCTION: STARFLEETOP 0x00407933
 // FUNCTION: STARFLEETOP 0x00407900
-std::string g_008931b0 = "Race";
+std::string g_008931b0_Owner::g_008931b0 = "Race";
 
-// HYPOTHESIS: a global std::string at 0x00893198; its name is not known.
+#include "unsorted/g_00893198_Owner.h"
+// FUNCTION: STARFLEETOP 0x004079a5
 // FUNCTION: STARFLEETOP 0x00407999
 // FUNCTION: STARFLEETOP 0x00407966
-std::string g_00893198 = "End";
+std::string g_00893198_Owner::g_00893198 = "End";
 
 #include "unsorted/fn_004079c2_Obj.h"
 
@@ -72,7 +74,10 @@ void fn_004079c2_Obj::fn_004079c2(tSFCStream &s, unsigned char mode)
 
 // Finds a file by name in a directory next to the program's and loads the specifications from it.
 // HYPOTHESIS: one instruction differs: the original tests the comparison's result with
-// test eax, eax, this build with cmp eax, ebx (ebx is zero).
+// test eax, eax, this build with cmp eax, ebx (ebx is zero). Tried: the assignment inside the
+// condition (same score); the call straight in the condition, also with name declared before the
+// loop, with an inline comparison, or with a local for the checksum. Each of those four gives
+// test eax, eax but leaves edi unused and name on the stack.
 // FUNCTION: STARFLEETOP 0x00407a31
 void tShipSpecManager::fn_00407a31( char *dirName, char *fileName )
 {

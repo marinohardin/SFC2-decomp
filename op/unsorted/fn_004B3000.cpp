@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tEntity.h"
@@ -7,6 +9,7 @@
 #include "unsorted/fn_004b2f8b_SubState.h"
 #include "unsorted/fn_004b2fe6_Binding.h"
 #include "unsorted/Object_004c5b85.h"
+#include "unsorted/g_00852da8_Entry.h"
 #include "Tiger/tinifile.h"
 
 extern tEntityMgr g_008e1060;
@@ -278,6 +281,70 @@ void tState_Tactical::vfunction17( int *param_1 )
 }
 
 }	// namespace tState_Namespace_Tactical
+
+// HYPOTHESIS: a global tMatrix at 0x00919b68; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b390a
+// FUNCTION: STARFLEETOP 0x004b391b
+tMatrix g_00919b68;
+
+extern const char *g_00852d98;	// the template of area 3's controls
+extern const char *g_00852da0;	// the template of area 6's controls
+
+// The controls of the panels of areas 3 and 6, each with the controls made under it. The rows from
+// "A3_WEAPONS" on have no template: 0x004b4482 makes those itself, and 0x004b422c unmakes all.
+// HYPOTHESIS: the first row's name is not known and stands as 0 here. It is not null in the
+// original; it is static data that this initializer does not store, so the match does not check it.
+// The rows stand in a macro because the manifest tool reads a claimed global from one line.
+#define G_00852DA8_ROWS \
+{ \
+	{ 0, g_00852d98, 0, 0, 0 }, \
+	{ "A3_HELM", g_00852d98, 0, 0, 0 }, \
+	{ "A3_SCIENCE", g_00852d98, 0, 0, 0 }, \
+	{ "A3_COMM", g_00852d98, 0, 0, 0 }, \
+	{ "A3_COMM_CHOICE1", g_00852d98, 0, 0, 0 }, \
+	{ "A3_COMM_CHOICE2", g_00852d98, 0, 0, 0 }, \
+	{ "CommButtons", g_00852d98, 0, 0, 0 }, \
+	{ "A3_ENERGY", g_00852d98, 0, 0, 0 }, \
+	{ "A3_2DMAP", g_00852d98, 0, 0, 0 }, \
+	{ "A3_ShuttleConversion", g_00852d98, 0, 0, 0 }, \
+	{ "A3_PREFS", g_00852d98, "CameraRadio", 0, 0 }, \
+	{ "A6_DRONES", g_00852da0, 0, 0, 0 }, \
+	{ "A6_FIGHTER", g_00852da0, "FighterRadio", 0, 0 }, \
+	{ "A6_FUSION", g_00852da0, "FusionRadio", 0, 0 }, \
+	{ "A6_HELLBORE", g_00852da0, "HellboreRadio", 0, 0 }, \
+	{ "A6_PHOTON", g_00852da0, "PhotonRadio", 0, 0 }, \
+	{ "A6_PLASMA", g_00852da0, "PlasmaRadio", "PlasmaType", "PlasmaIRadio" }, \
+	{ "A6_TRACTOR", g_00852da0, "mTractorPower", "mTractorRotate", 0 }, \
+	{ "A6_MULTIPLE", g_00852da0, "MultiRadio", 0, 0 }, \
+	{ "A6_PHASER", g_00852da0, "PhaserRadio", 0, 0 }, \
+	{ "A6_DISRUPTOR", g_00852da0, "DisruptRadio", 0, 0 }, \
+	{ "A6_ESG", g_00852da0, "ESGRadius", 0, 0 }, \
+	{ "A6_PPD", g_00852da0, "PPDRadio", 0, 0 }, \
+	{ "A6_PHASERX", g_00852da0, "PhaserXRadio", 0, 0 }, \
+	{ "A6_AMD", g_00852da0, "AMDRadio", 0, 0 }, \
+	{ "A6_PHASERA", g_00852da0, "PhaserARadio", 0, 0 }, \
+	{ "A6_PHASERB", g_00852da0, "PhaserBRadio", 0, 0 }, \
+	{ "A6_DISRUPTORH", g_00852da0, "DisruptHRadio", 0, 0 }, \
+	{ "A6_PHOTONH", g_00852da0, "PhotonHRadio", 0, 0 }, \
+	{ "A6_ESGLANCE", g_00852da0, "ESGLanceRadio", 0, 0 }, \
+	{ "A6_PLASMAE", g_00852da0, "PlasmaERadio", 0, 0 }, \
+	{ "A6_PLASMAX", g_00852da0, "PlasmaXRadio", 0, 0 }, \
+	{ "A6_MAULER", g_00852da0, "MaulerRadio", 0, 0 }, \
+	{ "A6_SENSOR", g_00852da0, "ECMRadio", "ECCMRadio", 0 }, \
+	{ "A3_WEAPONS", 0, 0, 0, 0 }, \
+	{ "A3_ALLWEAPONS", 0, 0, 0, 0 }, \
+	{ "A3_SECURITY", 0, 0, 0, 0 }, \
+	{ "A3_MultiSECURITY", 0, 0, 0, 0 }, \
+	{ "A3_SECURITY_CAPTURE", 0, 0, 0, 0 }, \
+	{ "A6_SHUTTLE", 0, 0, 0, 0 }, \
+	{ "A6_TRANSPORTER", 0, 0, 0, 0 }, \
+	{ "A6_SHIELDS", 0, 0, 0, 0 }, \
+	{ "A3_FLEET", 0, 0, 0, 0 }, \
+	{ "A3_ENGINEER", 0, 0, 0, 0 }, \
+	{ "A3_DEFENSE", 0, 0, 0, 0 }, \
+}
+// FUNCTION: STARFLEETOP 0x004b3932
+g_00852da8_Entry g_00852da8[45] = G_00852DA8_ROWS;
 
 // HYPOTHESIS: the argument is the screen width; at 640 or less the 800-wide panels are hidden.
 // FUNCTION: STARFLEETOP 0x004b3f79

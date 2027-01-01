@@ -3,10 +3,22 @@ extern char data_00924f58[];
 extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "unsorted/tBitmapFontEx.h"
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
 
 // HYPOTHESIS: 0x005380e3 finds or makes the font of this name.
 tBitmapFontEx *fn_005380e3( const char *name );
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (0x004bd431); the object has no other claimed piece, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004be767
+void fn_004be767()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: returns the font of a name, or of the name and size; failing that the one of the
 // name at 0x00924f58 and the size, then Arial's of the size, and at last "Arial8".
@@ -71,6 +83,14 @@ extern double data_00c7c148;
 
 extern tUIStage g_0092e4a0;
 extern c_00c690d0_Object *g_00c690d0;
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (0x004bd431); the object has no other claimed piece, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004be85e
+void fn_004be85e()
+{
+	atexit( fn_004bd431 );
+}
 
 // HYPOTHESIS: starts a move of the named control by an offset, in the time given (at once for none).
 // FUNCTION: STARFLEETOP 0x004be86a
@@ -173,6 +193,18 @@ void t_004bea49::fn_004bea49()
 
 #define TVARBUTTONGROUP_WITH_BASES	// MATCH-ONLY: see the header
 #include "unsorted/fn_004D3143.h"
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (0x004bd431); the object has no other claimed piece, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bea97
+void fn_004bea97()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00924fa8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004beaa8
+tMatrix g_00924fa8;
 
 // HYPOTHESIS: a factory for tVarButtonGroup; the symbol table gives it no name.
 // FUNCTION: STARFLEETOP 0x004beaba

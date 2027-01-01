@@ -8,6 +8,17 @@
 #include "Common/Database/DatabaseID.h"
 #include <algorithm>
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b4275
+void fn_005b4275()
+{
+	atexit( fn_004bd431 );
+}
+
 // The library's _Iter_swap (<algorithm>), called by the random_shuffle helper 0x005b4194.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.
 namespace std

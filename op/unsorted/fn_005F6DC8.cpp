@@ -6,6 +6,9 @@
 #include "unsorted/nAsyncChatPanelProcedures__tInitialize.h"
 #include "unsorted/fn_0055dca2_tree.h"
 #include "Common/MemberCallback.h"
+#include <stdlib.h>
+
+void fn_004bd431();
 
 // Defined in unsorted/tVerification.cpp (0x0055fd14).
 template<> void fn_0055dd78_tree::_Init();
@@ -28,6 +31,14 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f6dbc
+void fn_005f6dbc()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x005f6dc8
 nAsyncChatPanelProcedures::tInitialize::tInitialize( void* relay, void* param_2 )

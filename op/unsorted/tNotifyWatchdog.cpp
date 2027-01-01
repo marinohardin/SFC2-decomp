@@ -11,16 +11,16 @@ class tNotifyRelayS;
 
 #include "unsorted/tNotifyWatchdog.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005ce510
+void fn_005ce510()
+{
+	atexit( fn_004bd431 );
+}
 // The class is in the header above; empty lines keep the line numbers.
 
 // FUNCTION: STARFLEETOP 0x005ce51c

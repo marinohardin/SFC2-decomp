@@ -34,6 +34,13 @@ extern float g_00795620;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e780; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051be2f
+// FUNCTION: STARFLEETOP 0x0051be40
+g_0096d858_Owner g_0096e780;
+
 // HYPOTHESIS: every team's value starts at 3, and the vector at +0x98 holds the target entries, as
 // 0x0051c6fc uses it.
 // FUNCTION: STARFLEETOP 0x0051be52

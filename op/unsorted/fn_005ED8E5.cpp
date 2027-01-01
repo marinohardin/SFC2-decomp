@@ -6,6 +6,7 @@
 #include <memory>
 #include <string>
 #include "Common/Settings.h"
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_005edda5_object.h"
 #include "unsorted/fn_005ee1f6_owner.h"
 #include "unsorted/tMatchedMission.h"
@@ -57,69 +58,105 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005ed8b8
+void fn_005ed8b8()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c39508; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed8c9
+tMatrix g_00c39508;
+
 // HYPOTHESIS: a global std::string at 0x00c394f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005ed924
 // FUNCTION: STARFLEETOP 0x005ed918
 // FUNCTION: STARFLEETOP 0x005ed8e5
 std::string g_00c394f8 = "MissionRelayNameC";
 
-// HYPOTHESIS: a global std::string at 0x00c394e8; its name is not known.
-// FUNCTION: STARFLEETOP 0x005ed96e
-// FUNCTION: STARFLEETOP 0x005ed93b
-std::string g_00c394e8 = "MetaGameSession";
-
-// HYPOTHESIS: a global std::string at 0x00c394d0; its name is not known.
-// FUNCTION: STARFLEETOP 0x005ed9d4
-// FUNCTION: STARFLEETOP 0x005ed9a1
-std::string g_00c394d0 = "PreBriefingText";
-
-// HYPOTHESIS: a global std::string at 0x00c394c0; its name is not known.
-// FUNCTION: STARFLEETOP 0x005eda3a
-// FUNCTION: STARFLEETOP 0x005eda07
-std::string g_00c394c0 = "PreBriefingTextBox";
-
-// HYPOTHESIS: a global std::string at 0x00c394b0; its name is not known.
-// FUNCTION: STARFLEETOP 0x005edaa0
-// FUNCTION: STARFLEETOP 0x005eda6d
-std::string g_00c394b0 = "Briefing_Timer_A";
-
-// HYPOTHESIS: a global std::string at 0x00c394a0; its name is not known.
-// FUNCTION: STARFLEETOP 0x005edb06
-// FUNCTION: STARFLEETOP 0x005edad3
-std::string g_00c394a0 = "Briefing_Timer_B";
-
-// HYPOTHESIS: a global std::string at 0x00c39490; its name is not known.
-// FUNCTION: STARFLEETOP 0x005edb6c
-// FUNCTION: STARFLEETOP 0x005edb39
-std::string g_00c39490 = "CountdownTimerA";
-
-// HYPOTHESIS: a global std::string at 0x00c39480; its name is not known.
-// FUNCTION: STARFLEETOP 0x005edbd2
-// FUNCTION: STARFLEETOP 0x005edb9f
-std::string g_00c39480 = "CountdownTimerB";
-
-// HYPOTHESIS: a global at 0x00c39478 whose constructor clears a byte at +0
-// and a word at +4; its class, member types and name are not known.
-class fn_005edc05_Object {
+// HYPOTHESIS: a static std::string member at 0x00c394e8 (its destructor is guarded); its class
+// and name are not known.
+class g_00c394e8_Owner
+{
 public:
-    fn_005edc05_Object() : field_0(false), field_4(0) {}
-
-    bool field_0;
-    long field_4;
+	static std::string g_00c394e8;
 };
 
-// FUNCTION: STARFLEETOP 0x005edc05
-fn_005edc05_Object g_00c39478;
+// FUNCTION: STARFLEETOP 0x005ed97a
+// FUNCTION: STARFLEETOP 0x005ed96e
+// FUNCTION: STARFLEETOP 0x005ed93b
+std::string g_00c394e8_Owner::g_00c394e8 = "MetaGameSession";
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005edc20 is not defined in a unit yet.
-void fn_005edc20();
-
-// FUNCTION: STARFLEETOP 0x005edc14
-void fn_005edc14()
+// HYPOTHESIS: a static std::string member at 0x00c394d0 (its destructor is guarded); its class
+// and name are not known.
+class g_00c394d0_Owner
 {
-	atexit(fn_005edc20);
-}
+public:
+	static std::string g_00c394d0;
+};
+
+// FUNCTION: STARFLEETOP 0x005ed9e0
+// FUNCTION: STARFLEETOP 0x005ed9d4
+// FUNCTION: STARFLEETOP 0x005ed9a1
+std::string g_00c394d0_Owner::g_00c394d0 = "PreBriefingText";
+
+// HYPOTHESIS: a static std::string member at 0x00c394c0 (its destructor is guarded); its class
+// and name are not known.
+class g_00c394c0_Owner
+{
+public:
+	static std::string g_00c394c0;
+};
+
+// FUNCTION: STARFLEETOP 0x005eda46
+// FUNCTION: STARFLEETOP 0x005eda3a
+// FUNCTION: STARFLEETOP 0x005eda07
+std::string g_00c394c0_Owner::g_00c394c0 = "PreBriefingTextBox";
+
+// HYPOTHESIS: a static std::string member at 0x00c394b0 (its destructor is guarded); its class
+// and name are not known.
+class g_00c394b0_Owner
+{
+public:
+	static std::string g_00c394b0;
+};
+
+// FUNCTION: STARFLEETOP 0x005edaac
+// FUNCTION: STARFLEETOP 0x005edaa0
+// FUNCTION: STARFLEETOP 0x005eda6d
+std::string g_00c394b0_Owner::g_00c394b0 = "Briefing_Timer_A";
+
+// HYPOTHESIS: a static std::string member at 0x00c394a0 (its destructor is guarded); its class
+// and name are not known.
+#include "unsorted/g_00c394a0_Owner.h"
+// FUNCTION: STARFLEETOP 0x005edb12
+// FUNCTION: STARFLEETOP 0x005edb06
+// FUNCTION: STARFLEETOP 0x005edad3
+std::string g_00c394a0_Owner::g_00c394a0 = "Briefing_Timer_B";
+
+// HYPOTHESIS: a static std::string member at 0x00c39490 (its destructor is guarded); its class
+// and name are not known.
+class g_00c39490_Owner
+{
+public:
+	static std::string g_00c39490;
+};
+
+// FUNCTION: STARFLEETOP 0x005edb78
+// FUNCTION: STARFLEETOP 0x005edb6c
+// FUNCTION: STARFLEETOP 0x005edb39
+std::string g_00c39490_Owner::g_00c39490 = "CountdownTimerA";
+
+// HYPOTHESIS: a static std::string member at 0x00c39480 (its destructor is guarded); its class
+// and name are not known.
+#include "unsorted/g_00c39480_Owner.h"
+// FUNCTION: STARFLEETOP 0x005edbde
+// FUNCTION: STARFLEETOP 0x005edbd2
+// FUNCTION: STARFLEETOP 0x005edb9f
+std::string g_00c39480_Owner::g_00c39480 = "CountdownTimerB";
 
 // HYPOTHESIS: the 0x1b0-byte object 0x005edca8 constructs; it is handed out as a tMatchedMission.
 class fn_005edca8_class : public tMatchedMission
@@ -130,13 +167,25 @@ public:
 	char field_134[0x1b0 - 0x134];
 };
 
-// HYPOTHESIS: g_00c39478, declared above by its fields, is the std::auto_ptr that owns the object.
+// HYPOTHESIS: the std::auto_ptr that owns the object, a static member (its destructor is guarded); its
+// class and name are not known.
+class g_00c39478_Owner
+{
+public:
+	static std::auto_ptr<fn_005edca8_class> g_00c39478;	// 0x00c39478
+};
+
+// FUNCTION: STARFLEETOP 0x005edc20
+// FUNCTION: STARFLEETOP 0x005edc14
+// FUNCTION: STARFLEETOP 0x005edc05
+std::auto_ptr<fn_005edca8_class> g_00c39478_Owner::g_00c39478;
+
 // FUNCTION: STARFLEETOP 0x005edc3b
 tMatchedMission *fn_005edc3b()
 {
-	if ( reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get() == 0 )
-		reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ) = std::auto_ptr<fn_005edca8_class>( new fn_005edca8_class );
-	return reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get();
+	if ( g_00c39478_Owner::g_00c39478.get() == 0 )
+		g_00c39478_Owner::g_00c39478 = std::auto_ptr<fn_005edca8_class>( new fn_005edca8_class );
+	return g_00c39478_Owner::g_00c39478.get();
 }
 
 // HYPOTHESIS: the object 0x005edc3b makes; that function names it fn_005edca8_class, a

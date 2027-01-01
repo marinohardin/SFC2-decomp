@@ -5,8 +5,12 @@
 
 #include "Tiger/tvectormath.h"
 #include "unsorted/fn_008cc620_object.h"
+#include "unsorted/tKlingonRedicle.h"
 
 float fn_005050e2( float value );
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+extern const float g_007a0b28;
 
 // HYPOTHESIS: the Klingon reticles' texture coordinates, from pixel positions held in constants.
 extern const float g_007a08fc;
@@ -27,6 +31,20 @@ extern const float g_007a0b78;
 extern const float g_007a0b7c;
 extern const float g_0079de40;
 extern const float g_0079e28c;
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a static object.
+// FUNCTION: STARFLEETOP 0x0049b308
+void fn_0049b308()
+{
+	atexit( fn_004bd431 );
+}
+
+// FUNCTION: STARFLEETOP 0x0049b319
+tMatrix gMatrix_00917850;
+
+// HYPOTHESIS: the Klingon reticles' size of the markers, at first 64.
+// FUNCTION: STARFLEETOP 0x0049b330
+float g_00917848 = g_007a0b28;
 
 // MATCH-ONLY: the initial values are macros because the manifest tool reads a global's definition
 // only when its line holds no parenthesis.
@@ -58,6 +76,24 @@ tPoint2 g_009178e8[2] = g_009178e8_VALUE;
 extern char g_009178fc;
 // HYPOTHESIS: three targeting reticle texture handles.
 extern long g_0084eff4[3];
+
+// HYPOTHESIS: the reticle object at 0x009177e8; the class is the one its vftable names.
+// FUNCTION: STARFLEETOP 0x0049b550
+tKlingonRedicle g_009177e8;
+
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tTargetRedicle* fn_emit_0049b55f()
+{
+	return &g_009177e8;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_0049b55f_value fn_emit_0049b55f()
+
+// HYPOTHESIS: a pointer to the reticle object; its name and type are not known.
+// FUNCTION: STARFLEETOP 0x0049b55f
+tTargetRedicle* g_009177e0 = fn_emit_0049b55f_value;
 
 // FUNCTION: STARFLEETOP 0x0049b56a
 void fn_0049b56a()

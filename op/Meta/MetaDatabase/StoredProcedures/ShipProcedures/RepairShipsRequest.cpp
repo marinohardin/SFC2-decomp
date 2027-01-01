@@ -23,6 +23,12 @@ namespace nDataStore
 template<> tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >& value );
 };
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00559429 _$E26
+fn_004bd431_Object g_00559429_object;
+
 // FUNCTION: STARFLEETOP 0x00559435
 nStoredProcedureArguments::tRepairShipsRequest::tRepairShipsResponse::tRepairShipsResponse()
 	: tResponse( 0 )

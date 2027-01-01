@@ -3,7 +3,11 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
 float fn_005050e2( float value );
+void fn_004bd431();
 
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
@@ -24,6 +28,17 @@ float fn_005050e2( float value );
 	{ fn_005050e2( 160.0f ), fn_005050e2( 191.0f ), fn_005050e2( 191.0f ), fn_005050e2( 128.0f ) }, \
 	{ fn_005050e2( 192.0f ), fn_005050e2( 191.0f ), fn_005050e2( 223.0f ), fn_005050e2( 128.0f ) }, \
 	{ fn_005050e2( 224.0f ), fn_005050e2( 191.0f ), fn_005050e2( 255.0f ), fn_005050e2( 128.0f ) } }
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004f3f21
+void fn_004f3f21()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: an identity matrix (the name tFx_FusionCannon uses).
+// FUNCTION: STARFLEETOP 0x004f3f32
+tMatrix gMatrix_009342e8;
+
 // HYPOTHESIS: a set of texture coordinates (u, v, u, v) for each of 16 frames, in cells of 32 by
 // 64 pixels, eight to a row; one initializer stores them all.
 // FUNCTION: STARFLEETOP 0x004f3f49

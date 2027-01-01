@@ -7,6 +7,7 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tGenericBitmap.h"
 #include "unsorted/tSlider.h"
+#include "Common/Database/Database.h"
 
 // The class is in unsorted/tSliderThumb.h; empty lines keep the line numbers.
 #include "unsorted/tSliderThumb.h"
@@ -36,12 +37,25 @@ class fn_00401038_Object { public: void fn_00401038( tPoint pt ); };
 
 
 
+// The library's std::copy of the lock pointers, one copy of which the original shares.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00687860
+inline nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
+	nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		*_X = *_F;
+	return _X;
+}
+}
 
-
-
-
-
-
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
+// destructor are empty, both folded into 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006878b0
+void fn_006878b0() { atexit( fn_004bd431 ); }
 // FUNCTION: STARFLEETOP 0x006878c0
 void tSliderThumb::fn_006878c0( int *x, int *y )
 {
@@ -149,3 +163,8 @@ void tSliderThumb::fn_00687b60( int which )
 		break;
 	}
 }
+
+// MATCH-ONLY: makes VC6 emit the copy, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00687860( nDatabase::tDatabase::tLockInfo** locks ) { std::copy( locks, locks, locks ); }
+#pragma inline_depth()

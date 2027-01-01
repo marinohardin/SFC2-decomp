@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <vector>
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
@@ -16,6 +18,11 @@ extern tEntityMgr g_008e1060;
 extern fn_004255b5_class g_008f5170;
 extern char g_00917e74;
 extern int g_00850390[14];	// HYPOTHESIS: the distance at which each level starts, in ascending order
+
+// HYPOTHESIS: a global matrix at 0x00917de8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a6cae
+// FUNCTION: STARFLEETOP 0x004a6cbf
+tMatrix gMatrix_00917de8;
 
 // HYPOTHESIS: how little the player's side knows of a ship, 0 (all) to 13 (nothing): the best
 // level that any ship of the player's team, or of a team whose relation is 2 or 3, has of it,

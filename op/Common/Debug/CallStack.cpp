@@ -11,6 +11,9 @@
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
 #include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
+#define FN_0041A2F0_OSTREAM_INLINE_FLUSH	// MATCH-ONLY: the stack's inserter expands flush
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"	// MATCH-ONLY: put (0x0041a403) is called, never emitted here
 #include "Common/Thread/Thread.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -56,10 +59,77 @@ DWORD __stdcall fn_00712370( HANDLE process, DWORD address );
 DWORD ConvertAddress( DWORD address, char* text );
 
 #include "unsorted/tCompactStackPred.h"
-// The struct is in unsorted/tCompactStackPred.h; empty lines keep the line numbers.
+// The struct is in unsorted/tCompactStackPred.h.
 
+// MATCH-ONLY: the library's string inserter (0x00404e8a) with sputc expanded, as in Common/Log/Log.cpp.
+inline std::ostream& fn_emit_007111f0( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->fn_sputc_unused( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
 
+// MATCH-ONLY: opens the protected fields to the inserter below; the SDK's header names no friend.
+class fn_007111f0_stack : public tCallStack
+{
+public:
+	using tCallStack::fCallStackSize;
+	using tCallStack::fCallStack;
+};
 
+// FUNCTION: STARFLEETOP 0x007111f0
+std::ostream& operator<<( std::ostream& stream, tCallStack& callStack )
+{
+	callStack.CompactStack();
+
+	fn_007111f0_stack& stack = static_cast<fn_007111f0_stack&>( callStack );
+	for( int32u i = 0; i < stack.fCallStackSize; i++ )
+	{
+		fn_emit_007111f0( stream, stack.fCallStack[i] ) << std::endl;
+	}
+
+	return stream;
+}
+
+// MATCH-ONLY: the library's string::find, as op/xstring has it, with the step to the next candidate
+// written through a second count; find itself gives the count and the position each other's register.
+inline std::string::size_type fn_emit_00711330( const std::string& line, const char* text,
+	std::string::size_type start, std::string::size_type length )
+{
+	if( length == 0 && start <= line.size() )
+		return start;
+	std::string::size_type count;
+	if( start < line.size() && length <= ( count = line.size() - start ) )
+	{
+		const char* found;
+		const char* position;
+		for( count -= length - 1, position = line.begin() + start;
+			( found = std::char_traits<char>::find( position, count, *text ) ) != 0; )
+		{
+			if( std::char_traits<char>::compare( found, text, length ) == 0 )
+				return found - line.begin();
+			std::string::size_type remaining = count - ( found - position + 1 );
+			position = found + 1;
+			count = remaining;
+		}
+	}
+	return std::string::npos;
+}
+
+// FUNCTION: STARFLEETOP 0x00711330
+bool tCallStack::tCompactStackPred::operator()( const std::string& line )
+{
+	for( int32u i = 0; i < fSkipLinePhraseList.size(); i++ )
+	{
+		if( fn_emit_00711330( line, fSkipLinePhraseList[i].c_str(), 0, fSkipLinePhraseList[i].size() ) != std::string::npos )
+			return true;
+	}
+
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x00711450
 tCallStack::tCallStack( bool recordCurStack )

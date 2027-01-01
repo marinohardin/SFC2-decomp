@@ -125,6 +125,7 @@ bool fn_004e12f6(float range, int param_2)
 	return param_2 == g_00856888[i];
 }
 
+// FUNCTION: STARFLEETOP 0x004e1359
 // FUNCTION: STARFLEETOP 0x004e134d
 // FUNCTION: STARFLEETOP 0x004e1343
 tStandard_Hellbore_Creator g_Standard_Hellbore_Creator;

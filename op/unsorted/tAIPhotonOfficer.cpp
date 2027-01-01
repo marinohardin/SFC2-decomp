@@ -10,6 +10,13 @@ extern tEntityMgr g_008e1060;
 const float g_007afa2c = 80.0f;
 const float g_007afa30 = 130.0f;
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096d8e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00512e73
+// FUNCTION: STARFLEETOP 0x00512e84
+g_0096d858_Owner g_0096d8e8;
+
 // FUNCTION: STARFLEETOP 0x00512e96
 tAIPhotonOfficer::tAIPhotonOfficer(int aPowerParam, int aOfficerParam)
 	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0xf, 0x11)

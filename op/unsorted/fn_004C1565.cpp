@@ -7,6 +7,17 @@
 #include "unsorted/tDropItem.h"	// fn_004c2095_twin
 #include "unsorted/tDropList.h"
 #include "unsorted/tDropListData.h"	// tListData
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object is not known.
+// FUNCTION: STARFLEETOP 0x004c1559
+void fn_004c1559()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x004c15d3
 void tDropList::vfunction37( tAsset *asset )

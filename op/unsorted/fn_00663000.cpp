@@ -55,6 +55,13 @@ unsigned long tSafeArray<tClassTrackingInfo>::mGetIndexFromRealIndex( unsigned l
 	return ( f08[index] << 16 ) + index;
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c66a28, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006632d0
+tMatrix g_00c66a28;
+
 // The allocation lines belong to the array template's header, whose path is in the exe.
 #define kArrayFile "D:\\work\\QSI\\Projects\\QSIInc\\Tiger\\tindexedarray.h"
 
@@ -76,7 +83,7 @@ void tSafeArray<tClassTrackingInfo>::mAddMoreRoom( long newSize )
 #line 713
 		f04 = (tClassTrackingInfo **) BindPart( tMemoryPart )->mAllocate( newSize * sizeof( tClassTrackingInfo * ), __LINE__, kArrayFile );
 		f08 = (unsigned short *) BindPart( tMemoryPart )->mAllocate( newSize * sizeof( unsigned short ), __LINE__, kArrayFile );
-#line 80 "fn_00663000.cpp"
+#line 87 "fn_00663000.cpp"
 	}
 	else
 	{

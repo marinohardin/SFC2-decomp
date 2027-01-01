@@ -5,12 +5,12 @@
 
 // MATCH-ONLY: 0x006e1b60 calls the library's wmemmove (0x0055d15f), which VC6 expands there when it
 // sees the body in <wchar.h>; so that body gets another name here and the function is declared.
+#define WONAPI_REFCOUNT_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__RefCount.h
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define wmemmove wmemmove_expanded
 #include <wchar.h>
 #undef wmemmove
 extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
-
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow is called, never emitted here
 #define XSTRING_GROW_EXPANDED
@@ -85,6 +85,7 @@ template<> inline string& string::append( const char* _S, size_type _M )
 }
 
 #include <windows.h>
+#define WONAPI_SMARTPTR_RELEASE_EXPANDED	// MATCH-ONLY: see unsorted/WONAPI__SocketOp.h
 #include "unsorted/fn_006e1660_object.h"
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e0530_lock.h"
@@ -234,7 +235,9 @@ void fn_006e13c0_owner::fn_006e13c0(int a1, int a2)
 
 // What an operation calls when it is done. Name and argument from the exe's RTTI.
 // HYPOTHESIS: the members' names; the count is at +4, as fn_0046de63_Object has it.
-namespace WONAPI { template< class T > class CompletionBase
+// Its base: 0x006e1520 ends by storing the vftable at 0x007b4a74, not this class's (0x007b9d44).
+#include "unsorted/tWONMemberCallback.h"
+namespace WONAPI { template< class T > class CompletionBase : public WONAPI::RefCount
 	{
 	public:
 		CompletionBase() : mRefCount( 0 ) {}
@@ -266,8 +269,6 @@ namespace WONAPI { class AsyncOpWithTracker::TrackerCompletion : public WONAPI::
 			m0c( param_2 )
 		{
 		}
-		// MATCH-ONLY: declared, so that this unit emits no copy of it.
-		virtual ~TrackerCompletion();
 		virtual void fn_vfunction1( WONAPI::SmartPtr< WONAPI::AsyncOp > op );	// 0x006e1490
 
 	private:
@@ -302,6 +303,68 @@ int fn_006deec0_owner::fn_006e13f0(int a1, int a2)
 	fn_006e0520_owner* op = reinterpret_cast<fn_006e0520_owner*>(a1);
 	((fn_006e13f0_ref&)op->m20).set(new WONAPI::AsyncOpWithTracker::TrackerCompletion(reinterpret_cast<WONAPI::AsyncOpWithTracker*>(this), a2));
 	return reinterpret_cast<int>(reinterpret_cast<fn_006e1280_owner*>(pad00 + 0x3c)->fn_006e0fd0(op, a2));
+}
+
+// Tells the tracker that one of its operations is done.
+// FUNCTION: STARFLEETOP 0x006e1490
+void WONAPI::AsyncOpWithTracker::TrackerCompletion::fn_vfunction1( WONAPI::SmartPtr< WONAPI::AsyncOp > op )
+{
+	reinterpret_cast<fn_006e13c0_owner*>(mTracker.get())->fn_006e13c0(reinterpret_cast<int>(op.get()), m0c);
+}
+
+// The deleting destructor and the compiler's implicit destructor.
+// FUNCTION: STARFLEETOP 0x006e1500 ??_GTrackerCompletion@AsyncOpWithTracker@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006e1520 ??1TrackerCompletion@AsyncOpWithTracker@WONAPI@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x006e1580
+void WONAPI::AsyncOpWithTracker::fn_006e1580()
+{
+	reinterpret_cast<fn_006e1280_owner*>(&field_3c)->fn_006e1280();
+}
+
+// The exe's type information names the class and its base.
+// MATCH-ONLY: RefCount with its count at +4, which tWONMemberCallback.h declares only behind a switch
+// that the other classes here cannot take: 0x006e15b0 clears it before it stores its own vftable.
+class fn_006e15b0_count : public WONAPI::RefCount
+{
+public:
+	fn_006e15b0_count() : mRefCount(0) {}
+
+	long mRefCount;
+};
+
+// HYPOTHESIS: the members' names. The units that make one see the class as tObject_006e15b0.
+namespace WONAPI { class ByteBuffer : public fn_006e15b0_count
+{
+public:
+	ByteBuffer(const void* data, unsigned long length, bool owned);
+	virtual ~ByteBuffer();
+
+	char* mData;
+	unsigned long mLength;
+}; }
+
+// Keeps the data itself when it is handed over as owned, and a copy of it otherwise.
+// FUNCTION: STARFLEETOP 0x006e15b0
+WONAPI::ByteBuffer::ByteBuffer(const void* data, unsigned long length, bool owned)
+{
+	if (owned) {
+		mData = (char*)data;
+		mLength = length;
+	} else {
+		mData = new char[length];
+		mLength = length;
+		if (length > 0)
+			memcpy(mData, data, length);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006e1590
+// FUNCTION: STARFLEETOP 0x006e1640
+WONAPI::ByteBuffer::~ByteBuffer()
+{
+	delete[] mData;
 }
 
 // HYPOTHESIS: the constructor writes three 16-bit values; the class's two dwords hold them.
@@ -469,6 +532,12 @@ tRef_006e15b0 fn_006e19b0_object::fn_006e1c60(unsigned char width)
 	return new tObject_006e15b0(fn_006e1700(length), length, false);
 }
 
+// FUNCTION: STARFLEETOP 0x006e1d10
+void fn_006e19b0_object::fn_006e1d10()
+{
+	m00 = 0;
+}
+
 // The registry's root keys by number.
 // FUNCTION: STARFLEETOP 0x006e1d20
 HKEY __stdcall fn_006e1d20(int root)
@@ -491,6 +560,36 @@ HKEY __stdcall fn_006e1d20(int root)
 		return HKEY_DYN_DATA;
 	}
 	return 0;
+}
+
+#include "unsorted/WONAPI__RegKey.h"
+
+// MATCH-ONLY: the library's destructor, which 0x006e1e30 expands; the switch above only declares it,
+// for the functions that call it.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+{
+	_Tidy( true );
+}
+
+// MATCH-ONLY: the open by the name it is claimed with.
+// FUNCTION: STARFLEETOP 0x006e1db0
+WONAPI::RegKey::RegKey( int root, const std::string& path, bool create, bool keep ) :
+	m08( false ),
+	m1c( 0 ),
+	m20( 0 ),
+	m24( 0 ),
+	m28( 0 )
+{
+	reinterpret_cast<fn_006e1db0_object*>(this)->fn_006e1f60(root, path, create, keep);
+}
+
+// FUNCTION: STARFLEETOP 0x006e1d90
+// FUNCTION: STARFLEETOP 0x006e1e30
+WONAPI::RegKey::~RegKey()
+{
+	if (m08)
+		::RegCloseKey(m04);
+	delete[] m1c;
 }
 
 // FUNCTION: STARFLEETOP 0x006e1e90

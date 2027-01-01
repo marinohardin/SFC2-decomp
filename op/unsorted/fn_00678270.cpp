@@ -233,6 +233,7 @@ fn_00678600_Tree::~fn_00678600_Tree()
 }
 
 #include "unsorted/fn_006786d0_Tree.h"
+#include "unsorted/fn_0060fd00_tree.h"
 
 
 
@@ -260,6 +261,39 @@ void fn_006786d0_Tree::fn_006786d0(fn_006786d0_Node* node)
         operator delete(node);
     }
 }
+
+#include "unsorted/fn_00678710_iterator.h"	// MATCH-ONLY: the iterator's step, which 0x00678710 expands
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The library's iterator::operator++( int ) (<xtree>).
+// FUNCTION: STARFLEETOP 0x00678710
+template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::iterator::operator++( int )
+{
+	iterator _Tmp = *this;
+	_Inc();
+	return ( _Tmp );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+#pragma inline_depth( 0 )
+void fn_emit_00678710( fn_0060fd00_imp::iterator* it )
+{
+	( *it )++;
+}
+#pragma inline_depth()
 
 #include "unsorted/ProjectivePoint.h"
 #include "unsorted/fn_00677bd0_Element.h"

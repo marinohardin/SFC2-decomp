@@ -14,14 +14,17 @@ extern tMatrix gMatrix_0092f5b8;
 extern tMatrix gMatrix_0092f7e8;
 extern float g_0092f7c8;	// half the width of the burst at the bolt's middle
 extern float g_0092f7d0;	// half the length of the bolt
-extern float g_0092f830;	// the bolt's texture coordinates: u, v, u, v
-extern float g_0092f834;
-extern float g_0092f838;
-extern float g_0092f83c;
-extern float g_0092f840;	// the burst's texture coordinates: u, v, u, v
-extern float g_0092f844;
-extern float g_0092f848;
-extern float g_0092f84c;
+extern float g_0092f830[4];	// the bolt's texture coordinates: u, v, u, v
+extern float g_0092f840[4];	// the burst's texture coordinates: u, v, u, v
+// MATCH-ONLY: each set is one array (one initializer); these names index it.
+#define g_0092f834 (&g_0092f830)[1]
+#define g_0092f838 (&g_0092f830)[2]
+#define g_0092f83c (&g_0092f830)[3]
+#define g_0092f830 (g_0092f830[0])
+#define g_0092f844 (&g_0092f840)[1]
+#define g_0092f848 (&g_0092f840)[2]
+#define g_0092f84c (&g_0092f840)[3]
+#define g_0092f840 (g_0092f840[0])
 
 // Adding 1.5 * 2^23 leaves the rounded value in the low word of the float.
 static const float kFloatToInt = 12582912.0f;	// 0x007a9910

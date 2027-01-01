@@ -269,6 +269,14 @@ int fn_006c5480(int chat)
 
 #include <ctype.h>
 
+int fn_006c5500(const char *name);
+
+// FUNCTION: STARFLEETOP 0x006c54f0
+int fn_006c54f0(const void *key, int buckets)
+{
+	return fn_006c5500((const char *)key);
+}
+
 // FUNCTION: STARFLEETOP 0x006c5500
 int fn_006c5500(const char *name)
 {
@@ -309,6 +317,12 @@ void fn_006c55a0(int chat, const char *channel)
 	memset(entry, 0, sizeof(entry));
 	strcpy(entry, channel);
 	fn_006c15e0((fn_006c1510_pool *)((int *)chat)[0x380 / 4], entry);
+}
+
+// FUNCTION: STARFLEETOP 0x006c5600
+int fn_006c5600(const void *a, const void *b)
+{
+	return stricmp((const char *)a, (const char *)b);
 }
 
 // FUNCTION: STARFLEETOP 0x006c5620
@@ -357,6 +371,18 @@ void fn_006c5680(int chat, const char *channel, const int *callbacks)
 }
 
 int fn_006bf700(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006c57a0
+int fn_006c57a0(const void *key, int buckets)
+{
+	return fn_006c5500((const char *)key);
+}
+
+// FUNCTION: STARFLEETOP 0x006c57b0
+int fn_006c57b0(const void *a, const void *b)
+{
+	return stricmp((const char *)a, (const char *)b);
+}
 
 // FUNCTION: STARFLEETOP 0x006c57e0
 void fn_006c57e0(int chat, const char *channel)
@@ -545,6 +571,37 @@ void fn_006c5cb0(int chat, void *callback, void *param)
 
 int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
 
+// HYPOTHESIS: the arguments of callback type 8; the layout is taken from the stores below.
+struct fn_006c5cf0_args
+{
+	const char *m_channel;
+	const char *m_oldNick;
+	const char *m_newNick;
+};
+
+// FUNCTION: STARFLEETOP 0x006c5cf0
+void fn_006c5cf0(void *entry, void *data)
+{
+	int *channel = (int *)entry;
+	int *change = (int *)data;
+	fn_006c5aa0_member *found =
+		(fn_006c5aa0_member *)fn_006bf750((fn_006bf5f0_table *)channel[0xb0 / 4], (void *)change[1]);
+	if (!found)
+		return;
+	fn_006c5aa0_member member = *found;
+	fn_006bf700((fn_006bf5f0_table *)channel[0xb0 / 4], found);
+	strcpy(member.m_00, (const char *)change[2]);
+	fn_006bf6a0((fn_006bf5f0_table *)channel[0xb0 / 4], &member);
+	if (fn_006c5a40(change[0], (const char *)channel) && channel[0x90 / 4]) {
+		fn_006c5cf0_args args;
+		args.m_channel = (const char *)channel;
+		args.m_oldNick = (const char *)change[1];
+		args.m_newNick = (const char *)change[2];
+		fn_006c3f80(change[0], 8, (void *)channel[0x90 / 4], &args, (void *)channel[0xac / 4], 0,
+			(const char *)channel, sizeof(args));
+	}
+}
+
 // HYPOTHESIS: the arguments of callback type 11; the layout is taken from the stores below.
 struct fn_006c5dd0_args
 {
@@ -591,4 +648,21 @@ void fn_006c5f10(int chat, const char *nick, const char *user, const char *host)
 	args[1] = (int)user;
 	args[2] = (int)host;
 	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5f90, args);
+}
+
+void *fn_006bf750(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006c5f90
+void fn_006c5f90(void *entry, void *data)
+{
+	const char **args = (const char **)data;
+	fn_006c5aa0_member *member =
+		(fn_006c5aa0_member *)fn_006bf750((fn_006bf5f0_table *)((int *)entry)[0xb0 / 4], (void *)args[0]);
+	if (member) {
+		strncpy(member->m_80, args[1], 24);
+		member->m_80[23] = 0;
+		strncpy(member->m_98, args[2], 24);
+		member->m_98[23] = 0;
+		member->m_b0 = 1;
+	}
 }

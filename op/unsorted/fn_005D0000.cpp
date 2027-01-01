@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <algorithm>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 #include "Common/Log/LogStream.h"
@@ -13,6 +13,7 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/tExtractor.h"
+#include "unsorted/tSecurityCtlrS.h"
 #include "unsorted/tVerification.h"
 
 // MATCH-ONLY: the SDK's inline tOptex::Leave with its body in view (the game's copy is 0x004297fa,
@@ -61,6 +62,7 @@ template<> void _Random_shuffle( char* _F, char* _L, int* );
 };
 
 std::pair<char*, char*> fn_005d03d2( std::string& text );
+void fn_006c1ae0();
 
 #include "unsorted/fn_005d01da_owner.h"
 
@@ -146,6 +148,15 @@ void fn_005d01da_owner::fn_005d0314( const std::string& text )
 
 	fn_00404e8a( nLog::info, text ) << nLog::report;
 	guard.Leave();
+}
+
+// HYPOTHESIS: 0x006c1ae0 is a library's periodic work, run under the controller's optex.
+// FUNCTION: STARFLEETOP 0x005d0362
+void tSecurityCtlrS::fn_005d0362( int32u context )
+{
+	m20.Enter();
+	fn_006c1ae0();
+	m20.Leave();
 }
 
 // HYPOTHESIS: the class is the one whose optex is at +0x20, as the functions above.

@@ -11,6 +11,9 @@
 #include "unsorted/tMetaClientChatCtlrC.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tSpecEntry.h"
+#include <stdlib.h>
+
+void fn_004bd431();
 
 // The callback for the message 1: hands the chat channels to the panel's controller, then each
 // entry of the procedure's map.
@@ -42,4 +45,12 @@ void nAsyncChatPanelProcedures::tInitialize::fn_005f7113( const nDataStore::tBuf
 		( (tMetaClientChatCtlrC*)field_48 )->fn_005fa1a4( (*it).second, (*it).first );
 		( (fn_0052aad3_Iterator*)&it )->fn_0052aad3();
 	}
+}
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f71f7
+void fn_005f71f7()
+{
+	atexit( fn_004bd431 );
 }

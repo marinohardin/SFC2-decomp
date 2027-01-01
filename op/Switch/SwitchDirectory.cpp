@@ -51,12 +51,26 @@ public:
 };
 
 
-template<> inline void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done()
+// MATCH-ONLY: Done (0x0072cae0) is declared only, so that no copy of it is emitted here; where the
+// original expands it, it goes by a name of its own.
+template<> void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done();
+class fn_0072cae0_wrapper : public fn_0071bcf0_wrapper
+{
+public:
+	void ExpandedDone() const { fPointerOptex.Leave(); }
+};
+class fn_0072cae0_pointer : public fn_0071bcf0_wrapper::iPtr
+{
+public:
+	void ExpandedDone();
+};
+
+inline void fn_0072cae0_pointer::ExpandedDone()
 {
 	fn_0071f1d0_guard guard( &fAccess );
 	if( fPointer != NULL )
 	{
-		fPointerGuard->Done();
+		( (const fn_0072cae0_wrapper*)fPointerGuard )->ExpandedDone();
 		fPointer = NULL;
 	}
 }
@@ -73,20 +87,6 @@ template<> inline tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::~tAcc
 }
 
 #include "unsorted/fn_00722760_scalar.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -122,7 +122,7 @@ void nSwitch::tSwitchDirectory::fn_0071f1d0()
 			if( it->Get() )
 				it->Get()->vfunction4();
 		}
-		pipes.Done();
+		( (fn_0072cae0_pointer&)pipes ).ExpandedDone();
 	}
 	if( fpDefaultPipe.Get() )
 		fpDefaultPipe.Get()->vfunction4();
@@ -150,7 +150,7 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 			if( it->Get() )
 				done = it->Get()->vfunction5();
 		}
-		pipes.Done();
+		( (fn_0072cae0_pointer&)pipes ).ExpandedDone();
 	}
 	if( done )
 	{
@@ -869,9 +869,9 @@ namespace nSwitch
 
 // Asks for the IP address of a switch's connection. The central switch answers from its own list; any
 // other sends the request to it, once per switch, and returns the result that is waited for.
-// HYPOTHESIS: every byte agrees; the differences are the names of the insert (0x00720ee0), of the
-// smart pointer's destructor (0x005d8703) and of the request's destructor (0x00714750), which the
-// symbol table also gives to 0x007060e0 and 0x00729470 or has under another class's name.
+// HYPOTHESIS: the insert (0x00720ee0) and the smart pointer's destructor (0x005d8703) are called by
+// names of our own: the names the libraries' templates have are used for 0x007060e0 and 0x00729470.
+// The request's destructor is 0x00714750, which slot 0 of its vftable calls.
 // FUNCTION: STARFLEETOP 0x00720540
 fn_005d8703_ptr nSwitch::tSwitchDirectory::fn_00720540( int32u switchID )
 {

@@ -170,6 +170,16 @@ void fn_0059f59e(fn_0059f5fc_elem *_P, const fn_0059f5fc_elem &_V)
 		*reinterpret_cast< const nStoredProcedureArguments::tRequestPostMissionTeamUpdate* >( &_V ) );
 }
 
+// The library's _Construct for the element of unsorted/fn_0059ed42_elem.h, an ID and a dword.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0059f5cb
+void _Construct( fn_0059ed42_elem* _P, const fn_0059ed42_elem& _V )
+{
+	new ((void*)_P) fn_0059ed42_elem( _V );
+}
+}
+
 // HYPOTHESIS: the element is tRequestPostMissionTeamUpdate, and this is its assignment, written
 // out member by member.
 // FUNCTION: STARFLEETOP 0x0059f5fc

@@ -6,7 +6,7 @@
 
 // HYPOTHESIS: a tMinMaxFloat global (0x009250a0) that the destructor tells the same step as
 // its own value object; its name and owner are not known.
-extern tMinMaxFloat g_009250a0;
+#include "unsorted/g_009250a0_Owner.h"
 extern int g_0090bf08;	// HYPOTHESIS: the game speed setting, 1 to 11
 
 // HYPOTHESIS: the return type, as for fn_004c0c2a.
@@ -32,9 +32,9 @@ tGameSpeedBar *fn_004c0c2a()
 // FUNCTION: STARFLEETOP 0x004c0c5f
 tGameSpeedBar::tGameSpeedBar()
 {
-	fn_004d35ac( &g_009250a0, "DesireGameSpeed" );
-	g_009250a0.vfunction6( 1.0f, 11.0f );
-	g_009250a0.vfunction3( g_0090bf08 );
+	fn_004d35ac( &g_009250a0_Owner::g_009250a0, "DesireGameSpeed" );
+	g_009250a0_Owner::g_009250a0.vfunction6( 1.0f, 11.0f );
+	g_009250a0_Owner::g_009250a0.vfunction3( g_0090bf08 );
 	static tObject_0040ce21 report( "Rush Hour" );
 	fn_004d35ac( &field_124, "GameSpeed" );
 }
@@ -44,7 +44,7 @@ tGameSpeedBar::tGameSpeedBar()
 tGameSpeedBar::~tGameSpeedBar()
 {
 	field_124.fn_00671520();
-	g_009250a0.fn_00671520();
+	g_009250a0_Owner::g_009250a0.fn_00671520();
 	fn_004d35bf( "DesireGameSpeed", false );
 }
 

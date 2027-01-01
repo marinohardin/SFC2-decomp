@@ -1,6 +1,8 @@
 //	tSchematicPanel.cpp: tSchematicPanel.
 // Evidence:  RTTI and vtable class names (original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tVisGroup.h"
 #include "unsorted/tSFCRadio.h"
@@ -24,6 +26,11 @@ extern char g_00843fa4[];
 
 #include "unsorted/tSchematicPanel.h"
 #include "unsorted/tShadowBase.h"
+
+// HYPOTHESIS: a global matrix at 0x00917da0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a5d1d
+// FUNCTION: STARFLEETOP 0x004a5d2e
+tMatrix gMatrix_00917da0;
 
 // FUNCTION: STARFLEETOP 0x004a5d40
 tSchematicPanel::tSchematicPanel()

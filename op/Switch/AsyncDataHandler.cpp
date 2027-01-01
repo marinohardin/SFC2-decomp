@@ -27,7 +27,7 @@ protected:
 	iterator _First, _Last, _End;
 };
 }
-
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_EXPANDED_BASE_COPY	// MATCH-ONLY: 0x0071af70 expands it
 #include "Switch/AsyncDataHandler.h"
@@ -43,7 +43,7 @@ inline T& tAccessPointer<T, Guard>::operator*()
 	tOptex::tGuard lock( &fAccess );
 	return *fPointer;
 }
-
+template<> void std::vector< int16u >::insert( iterator _P, size_type _M, const int16u& _X );	// 0x0071b990
 #include "unsorted/tObject_007197c0.h"
 #include "unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.h"
 #include "unsorted/fn_00719a70_optex.h"

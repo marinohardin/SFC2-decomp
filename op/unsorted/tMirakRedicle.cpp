@@ -9,6 +9,7 @@
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_004b2b56_target.h"
 #include "unsorted/tTargetRedicle.h"
 #include "unsorted/tWinClockGlobal.h"
 
@@ -48,6 +49,11 @@ extern tEntityMgr g_008e1060;
 // FUNCTION: STARFLEETOP 0x0049d741
 tMirakRedicle g_00917ad0;
 
+// HYPOTHESIS: the pointer tMyHud3D.cpp reaches the reticle through.
+#define gObject_00917ac8_VALUE fn_emit_004b2b56( &g_00917ad0 )
+// FUNCTION: STARFLEETOP 0x0049d762
+tObject_004b2b56_target *gObject_00917ac8 = gObject_00917ac8_VALUE;
+
 // FUNCTION: STARFLEETOP 0x0049d76d
 void fn_0049d76d()
 {
@@ -68,6 +74,8 @@ void fn_0049d76d()
 // Tried: both orders in the source, twelve separate points, the signs as floats or declared before the
 // points, x and y in locals for the vertices or for the turned points. More expressions before a
 // product make the change of order come earlier; the first five products then change too.
+// Three arrays of four points move the change two products earlier (99.67%); an inline function around
+// &points[n] or the sum written product first changes nothing; SIZE as an inline function loses the fchs.
 // FUNCTION: STARFLEETOP 0x0049d798
 void tMirakRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 {

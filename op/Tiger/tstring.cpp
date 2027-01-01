@@ -2,7 +2,7 @@
 #define fn_tstring_cpp	// MATCH-ONLY: see tstring.h
 #include "Tiger/tstring.h"
 #include "Tiger/tcglue.h"
-
+template<> void std::vector< int16u >::insert( iterator _P, size_type _M, const int16u& _X );	// 0x0071b990
 // MATCH-ONLY: inline and throw() stand for the original's /Ob2, where VC6 may inline this member and
 // already knows that it cannot throw; operator+ below then calls it without an unwind state of its own.
 // FUNCTION: STARFLEETOP 0x006230b0
@@ -59,6 +59,18 @@ tString::tString(const char *s)
 	fInstanceControl.fDataCount = 0;
 
 	mIncorporateCharList(s);
+}
+
+// FUNCTION: STARFLEETOP 0x006231d0
+tString::tString(const std::string& s)
+{
+	fInstanceControl.fTempExternalCharRepresentation = NULL;
+	fInstanceControl.fSizeOfExternalCharAllocation = 0;
+	fInstanceControl.fTempOperatorSpace = NULL;
+	fInstanceControl.fMemLimit = 0;
+	fInstanceControl.fDataCount = 0;
+
+	mIncorporateCharList(s.c_str());
 }
 
 // MATCH-ONLY: the length loop is its own inline level behind the NULL test below, as in the char

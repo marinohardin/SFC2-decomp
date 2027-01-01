@@ -23,7 +23,14 @@
 typedef std::list< tJobManager::tJob > fn_00612ac0_list;
 typedef std::vector< tSmartPtr< tLanguageTag > > fn_00722690_vector;
 template<> fn_00612ac0_list::iterator std::list< tJobManager::tJob >::erase( iterator first, iterator last );
-template<> std::vector< tSmartPtr< tLanguageTag > >::~vector();
+// The vector's destructor (0x00722690) is the library's, which VC6 emits here; the elements are destroyed by
+// the pointer's destructor that the linker shares (0x005d8703), as in unsorted/fn_00722000.cpp.
+#include "unsorted/fn_005d8703_ptr.h"
+template<> inline void std::vector< tSmartPtr< tLanguageTag > >::_Destroy( iterator _F, iterator _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_005d8703_ptr*)_F )->fn_005d8703_ptr::~fn_005d8703_ptr();
+}
 
 // MATCH-ONLY: the library's ~list, with the erase under its shared name (0x00612ac0).
 template<> inline std::list< tCallback< long >* >::~list()

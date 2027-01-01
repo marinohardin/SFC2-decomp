@@ -4,7 +4,21 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_00524f48_List.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00524cc9
+void fn_00524cc9()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00524cda
+tMatrix g_0096eb40;
 
 
 

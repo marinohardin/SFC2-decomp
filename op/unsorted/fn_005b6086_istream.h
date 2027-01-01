@@ -25,6 +25,21 @@ public:
 	bool ipfx( bool _Noskip = false );
 	int_type get();
 	_Myt& read( char* _S, streamsize _N );	// 0x005b6086
+#ifdef ISTREAM_SEEK	// MATCH-ONLY: the library's bodies, for the unit whose 0x0070ac90 expands both
+	pos_type tellg()
+	{
+		if( !fail() )
+			return rdbuf()->pubseekoff( 0, cur, in );
+		else
+			return pos_type( _BADOFF );
+	}
+	_Myt& seekg( off_type _O, seekdir _W )
+	{
+		if( !fail() )
+			rdbuf()->pubseekoff( _O, _W, in );
+		return *this;
+	}
+#endif
 private:
 	streamsize _Chcount;
 };
@@ -70,6 +85,7 @@ inline bool basic_istream<char, char_traits<char> >::ipfx( bool _Noskip )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0070e110
 inline basic_istream<char, char_traits<char> >::int_type basic_istream<char, char_traits<char> >::get()
 {
 	int_type _C;

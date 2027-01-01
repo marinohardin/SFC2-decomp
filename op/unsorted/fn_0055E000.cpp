@@ -313,3 +313,11 @@ fn_0055e326_iterator fn_0055e326_map::fn_0055e326(fn_0055e326_node* x, fn_0055e3
 	m_0x04->m_0x04->m_0x20 = true;
 	return fn_0055e326_iterator(z);
 }
+
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055e485
+void fn_0055e485() { atexit( fn_004bd431 ); }

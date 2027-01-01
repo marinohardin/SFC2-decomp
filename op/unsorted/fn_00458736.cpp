@@ -3,6 +3,9 @@
 #define TOBJECT_0096ED60_FN_0052C69F
 #define CREATE_SHIP_INLINE_DTOR
 #define SET_PLAYER_READY_PLAIN_CONSTRUCTOR
+#define FN_0045D3AD_OBJECT_DESTRUCTOR
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tcrandsequence.h"
 
 // HYPOTHESIS: six pairs of a key and a value.
@@ -29,12 +32,21 @@ extern int g_00842c40[6][2];
 
 
 
+// HYPOTHESIS: a global tMatrix at 0x0090bf30; its name is not known.
+// FUNCTION: STARFLEETOP 0x00458709
+// FUNCTION: STARFLEETOP 0x0045871a
+tMatrix g_0090bf30;
+
+// FUNCTION: STARFLEETOP 0x0045874c
 // FUNCTION: STARFLEETOP 0x00458740
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;
 
+extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read
 extern unsigned long g_0090bf78;	// the network time at which the wait for the other players began, or 0
 
+// FUNCTION: STARFLEETOP 0x00458776
+// FUNCTION: STARFLEETOP 0x0045876a
 // FUNCTION: STARFLEETOP 0x00458760
 fn_0045d3ad_Object g_0090bed8;
 
@@ -58,29 +70,29 @@ fn_004587a5_Object::fn_004587a5_Object()
 	m12 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004587bd
+fn_004587a5_Object::~fn_004587a5_Object()
+{
+	fn_00458928();
+}
+
 // MATCH-ONLY: the manifest reads a global's definition only without parentheses, so the bit size
 // that selects the constructor is a typed constant instead of a cast argument.
 const int8u kBitSize_0090bea0 = 31;
+// FUNCTION: STARFLEETOP 0x004587e9
 // FUNCTION: STARFLEETOP 0x004587dd
 // FUNCTION: STARFLEETOP 0x004587cc
 tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
+// FUNCTION: STARFLEETOP 0x00458818
 // FUNCTION: STARFLEETOP 0x0045880c
 // FUNCTION: STARFLEETOP 0x004587fd
 tCRandomSequence g_0090be68;
 
+// FUNCTION: STARFLEETOP 0x00458842
+// FUNCTION: STARFLEETOP 0x00458836
 // FUNCTION: STARFLEETOP 0x0045882c
 tObject_0090b730 gObject_0090b730;
 
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00458842 is not defined in a unit yet.
-void fn_00458842();
-
-// FUNCTION: STARFLEETOP 0x00458836
-void fn_00458836()
-{
-	atexit(fn_00458842);
-}
 
 extern tEntityMgr g_008e1060;
 extern tObject_00455897 *g_0090be5c;	// the tractor clumps
@@ -229,7 +241,7 @@ int fn_004587a5_Object::fn_004589a0()
 #define TSTATE_MULTIPLAYER_OWN_ENTRY
 #include "unsorted/tState_Multiplayer.h"
 
-extern int g_00842c3c;	// the SynchWait setting in milliseconds; not above zero until it is read
+
 extern int g_0090bf74;
 extern const char g_0079e5f8[];	// HYPOTHESIS: a color, as tScrollText_Base::vfunction7 takes one
 extern c_008cc580 *g_008cc580;
@@ -599,3 +611,7 @@ int fn_004587a5_Object::fn_00458b0c()
 	while (buffer);
 	return 0;
 }
+
+// MATCH-ONLY: the atexit destructor of fn_00458b0c's static list of ships, which VC6 generates with
+// no source line.
+// FUNCTION: STARFLEETOP 0x0045a0e7 _$E64

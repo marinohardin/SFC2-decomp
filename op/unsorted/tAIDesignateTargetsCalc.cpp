@@ -108,8 +108,8 @@ void tAIDesignateTargetsCalc::vfunction6()
 	( (fn_00521b98_owner*)this )->fn_00521b98( (fn_00521b98_owner*)&field_149c[0] );
 }
 
-// Only the name of the vector default constructor closure differs, as in 0x00521cfb: it is claimed
-// at 0x0052132e (unsorted/fn_00521000.cpp), where the library matches name three other classes'.
+// The vector default constructor closure it passes, as 0x00521cfb does, is claimed at 0x0052132e
+// (unsorted/fn_00521000.cpp).
 // FUNCTION: STARFLEETOP 0x00521149
 void tAIDesignateTargetsCalc::vfunction7()
 {

@@ -8,6 +8,7 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fc41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006fe2c0
 // FUNCTION: STARFLEETOP 0x006fe2b0
 // FUNCTION: STARFLEETOP 0x006fe2a0
 fn_0074d41f_Object g_00c7fc41;
@@ -19,10 +20,12 @@ fn_0074d41f_Object g_00c7fc41;
 
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fc40; its name is not known.
+// FUNCTION: STARFLEETOP 0x006fe300
 // FUNCTION: STARFLEETOP 0x006fe2f0
 // FUNCTION: STARFLEETOP 0x006fe2e0
 fn_0074d8ad_Object g_00c7fc40;
 
+// FUNCTION: STARFLEETOP 0x006fe340
 // FUNCTION: STARFLEETOP 0x006fe330
 // FUNCTION: STARFLEETOP 0x006fe320
 nLog::tLogStream nLog::out;

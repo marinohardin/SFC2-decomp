@@ -44,16 +44,16 @@ template<> void _Construct( tSmartPtr<nSwitch::tAddress>* _P, const tSmartPtr<nS
 {
 	new ( _P ) tConstSmartPtr<nSwitch::tAddress>( _V );
 }
+
+// MATCH-ONLY: built as the base, as above.
+// FUNCTION: STARFLEETOP 0x0072d100
+template<> void _Construct( tSmartPtr<tLanguageTag>* _P, const tSmartPtr<tLanguageTag>& _V )
+{
+	new ( _P ) tConstSmartPtr<tLanguageTag>( _V );
+}
 }
 
 #include "unsorted/fn_0072d150_type.h"
-
-
-
-
-
-
-
 
 
 
@@ -140,7 +140,7 @@ fn_0072d170_type *fn_0072d170_type::fn_0072d170( unsigned char flags )
 }
 
 #include "unsorted/fn_0072d1c0_type.h"
-
+#include "unsorted/fn_007212e0_vector.h"
 
 
 
@@ -314,7 +314,7 @@ template<> inline void fn_0072d3b0_tree::iterator::_Inc()
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x0072d3b0
-template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N )
+template<> void _Distance( set<fn_0072d3b0_elem>::iterator _F, set<fn_0072d3b0_elem>::iterator _L, unsigned int& _N, bidirectional_iterator_tag )
 {
 	for ( ; _F != _L; ++_F )
 		++_N;

@@ -283,6 +283,22 @@ void tEntityControlShip::fn_004177c8(int param_1, int param_2, int param_3, int 
 {
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0042190c
+void fn_0042190c()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix of unknown name; its initializer is tMatrix's default constructor.
+// FUNCTION: STARFLEETOP 0x0042191d
+tMatrix g_008e0ff0;
+
 // FUNCTION: STARFLEETOP 0x0042192f
 tEntityControlShip::tEntityControlShip(tEntity *entity)
     : tEntityControl(entity)
@@ -344,6 +360,7 @@ tEntityControlShip::tEntityControlShip(tEntity *entity)
     g_008e0f54.m_08[31] = 0.0f;
     m_60 = 0.0;
 }
+
 
 // FUNCTION: STARFLEETOP 0x00421b42
 void tEntityControlShip::fn_00421b42(short param_1, int param_2)
@@ -469,6 +486,7 @@ void tEntityControlShip::fn_00421db6()
 // HYPOTHESIS: the analysis puts this function at 0x00421e45, but the exe's
 // bytes show it begins at 0x00421e3b with the EH prolog; from 0x00421e45 on
 // the original and this build agree byte for byte.
+// FUNCTION: STARFLEETOP 0x00421b26
 // FUNCTION: STARFLEETOP 0x00421e3b
 tEntityControlShip::~tEntityControlShip()
 {

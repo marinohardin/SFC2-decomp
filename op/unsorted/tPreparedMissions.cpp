@@ -9,7 +9,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "unsorted/tPreparedMissions.h"
 #include "unsorted/fn_0053f25c_owner.h"

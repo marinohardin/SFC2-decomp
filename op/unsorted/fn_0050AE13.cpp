@@ -18,6 +18,15 @@ extern long g_008586ac;
 extern char g_00968ea4[];
 extern char g_00968da0[];
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a guarded static of a common header; its object is not known.
+// FUNCTION: STARFLEETOP 0x0050ae07
+void fn_0050ae07()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0050ae13
 char* fn_0050ae13()
 {

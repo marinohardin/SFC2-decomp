@@ -3,6 +3,7 @@
 #define XTREE_OUT_OF_CLASS_LOWER_BOUND	// MATCH-ONLY: GetObjectA calls it (0x00706ed0)
 #define DATABASEID_OUT_OF_LINE_COPY	// MATCH-ONLY: the ID's copy constructor is the out-of-line copy in unsorted/fn_00564870.cpp (0x00564909)
 #define ACCESSVIOLATION_OUT_OF_LINE_COPY	// MATCH-ONLY: as above, for the copy constructor at 0x00705cd0
+#define XTREE_OUT_OF_LINE_ERASE_NODES	// MATCH-ONLY: and their subtree erases, there too
 #define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are the copies in unsorted/fn_00706000.cpp
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #include "Tiger/tstring.h"
@@ -22,6 +23,8 @@
 namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }	// MATCH-ONLY: called (0x00461164), never emitted here
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
+#include "unsorted/fn_007074e0_iterator.h"	// MATCH-ONLY: the sort's comparison of iterators as the original has it
+#include "unsorted/fn_007060e0_insert.h"	// MATCH-ONLY: the insert that the map's expands
 #include "unsorted/nDatabase__tAccessViolationOnNonLockedObject.h"
 inline tOptex::~tOptex()
 {
@@ -124,7 +127,7 @@ public:
 		{
 			_Erase( _Right( next ) );
 			next = _Left( next );
-			std::_Destroy( &_Value( root ) );
+			_Destval( &_Value( root ) );
 			_Freenode( root );
 		}
 	}
@@ -246,7 +249,7 @@ typedef std::vector< int32u > tLockIDVector;
 typedef std::vector< tThreadEvent* > tLockEventVector;
 template<> tCoopThreadVector::iterator tCoopThreadVector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
 template<> tObjectVector::vector( const tObjectVector& _X );
-
+template<> std::vector< unsigned long >::iterator std::vector< unsigned long >::insert( iterator _P, const unsigned long& _X );	// 0x0072a640
 class fn_00704b70_vector : public tCoopThreadVector
 {
 public:
@@ -823,3 +826,7 @@ void tDatabase::UpdateObject( const tDatabaseObjectUpdate& update, bool unlock )
 }
 
 }
+
+// MATCH-ONLY: the ID's copy constructor again, after the functions that call the game's copy: the library's
+// templates, which VC6 compiles last, expand it, as the claimed copies in unsorted/fn_00705000.cpp do.
+inline nDatabase::tID::tID( const tID& copy ) : nDataStore::tStreamable( copy ), fObjectID( copy.fObjectID ) {}

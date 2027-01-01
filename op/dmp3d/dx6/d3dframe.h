@@ -105,6 +105,8 @@ typedef struct _D3DFINDDEVICERESULT
 #define D3DFDS_GUID 0x00000002L
 #define DDPF_STENCILBUFFER 0x00004000L
 #define D3DPRASTERCAPS_ZBUFFERLESSHSR 0x00008000L
+#define D3DPCMPCAPS_GREATER 0x00000010L
+#define D3DPCMPCAPS_GREATEREQUAL 0x00000040L
 typedef HRESULT (CALLBACK* LPD3DENUMPIXELFORMATSCALLBACK)(DDPIXELFORMAT*, LPVOID);
 
 struct IDirectDrawSurface4;
@@ -225,6 +227,7 @@ struct IDirect3DDevice3 : public IUnknown
     STDMETHOD(SetTexture)(THIS_ DWORD, IUnknown*) PURE;
     STDMETHOD(GetTextureStageState)(THIS_ DWORD, DWORD, LPDWORD) PURE;
     STDMETHOD(SetTextureStageState)(THIS_ DWORD, DWORD, DWORD) PURE;
+    STDMETHOD(ValidateDevice)(THIS_ LPDWORD) PURE;
 };
 
 struct IDirect3DViewport3 : public IUnknown
@@ -244,6 +247,9 @@ struct IDirect3DViewport3 : public IUnknown
     STDMETHOD(NextLight)(THIS_ IUnknown*, IUnknown**, DWORD) PURE;
     STDMETHOD(GetViewport2)(THIS_ LPD3DVIEWPORT2) PURE;
     STDMETHOD(SetViewport2)(THIS_ LPD3DVIEWPORT2) PURE;
+    STDMETHOD(SetBackgroundDepth2)(THIS_ IDirectDrawSurface4*) PURE;
+    STDMETHOD(GetBackgroundDepth2)(THIS_ IDirectDrawSurface4**, LPBOOL) PURE;
+    STDMETHOD(Clear2)(THIS_ DWORD, LPD3DRECT, DWORD, D3DCOLOR, D3DVALUE, DWORD) PURE;
 };
 
 VOID D3DUtil_InitViewport( D3DVIEWPORT2& vp, DWORD dwWidth, DWORD dwHeight );

@@ -1,6 +1,6 @@
+#define DATABASEOBJECT_LIBRARY_SSTREAM	// MATCH-ONLY: see DatabaseObject.h
 #define TCAMPAIGNINFO_NO_VECTOR_HELPERS	// MATCH-ONLY: see tCampaignInfo.h; this file copies no campaign info
 #include "unsorted/tEntity.h"
-
 // The tree of unsorted/fn_005EA000.cpp, whose iterator this tree shares, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
 #include "unsorted/tTree_005ea14b.h"
 
@@ -290,6 +290,12 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 
 
 // HYPOTHESIS: an operation's answer: keeps its two texts and its status.
+// FUNCTION: STARFLEETOP 0x005d6852
+bool fn_005d6852( const fn_005d70c1_element& a, const fn_005d70c1_element& b )
+{
+	return a.m_168 < b.m_168 ? false : true;
+}
+
 // FUNCTION: STARFLEETOP 0x005d6872
 void fn_005d6617_owner::fn_005d6872( WONAPI::SmartPtr< fn_005d6967_object > operation )
 {

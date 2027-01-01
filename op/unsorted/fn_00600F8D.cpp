@@ -32,14 +32,14 @@ void tMedalsPanel::FUN_00600f90( fn_0042a480_object* character )
 // HYPOTHESIS: the string 0x00601054 builds for medal number index (a lookup name); a free
 // function that pops its own arguments.
 std::string __stdcall fn_00601054( int index );
-extern std::string g_00c39f28; // HYPOTHESIS: the control group name, defined in fn_00600BE5.cpp
+#include "unsorted/g_00c39f28_Owner.h" // HYPOTHESIS: the control group name, defined in fn_00600BE5.cpp
 void fn_004d353e( long arg1, long arg2 );
 
 // FUNCTION: STARFLEETOP 0x00600fba
 void tMedalsPanel::FUN_00600fba( int index )
 {
 	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
-	tValueBtn* button = dynamic_cast<tValueBtn*>( ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39f28.c_str(), (long) fn_00601054( index ).c_str() ) );
+	tValueBtn* button = dynamic_cast<tValueBtn*>( ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39f28_Owner::g_00c39f28.c_str(), (long) fn_00601054( index ).c_str() ) );
 	button->vfunction21( 1 );
 	// HYPOTHESIS: the tVisNotifiee (a tNotifiee) tValueBtn holds at +0x110 (unsorted/tValueBtn.h).
 	( (tNotifiee*) ( (char*) button + 0x110 ) )->fn_004a0384();

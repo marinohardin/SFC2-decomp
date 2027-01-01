@@ -7,6 +7,12 @@
 
 // Slot 12 of the vtable of tAudioFileClass (0x007b759c).
 
+// FUNCTION: STARFLEETOP 0x00663650
+void tAudioFileClass::vfunction8( long value )
+{
+	f28 = value;
+}
+
 // FUNCTION: STARFLEETOP 0x006636b0
 double tAudioFileClass::mGetEarliestNextStartTime( void )
 {

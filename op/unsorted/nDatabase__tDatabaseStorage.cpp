@@ -5,6 +5,9 @@
 
 #include "Common/Database/Database.h"
 
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
 namespace nDatabase
 {
 
@@ -14,4 +17,11 @@ tDatabaseStorage::~tDatabaseStorage()
 {
 }
 
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00712700
+void fn_00712700()
+{
+	atexit( fn_004bd431 );
 }

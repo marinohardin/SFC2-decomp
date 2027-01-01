@@ -15,7 +15,7 @@
 #undef DATASTORE_BUFFER_VECTOR
 #undef DATASTORE_FOLDED_BUFFER_VECTOR
 #include <stdio.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
 #include "Common/MemberCallback.h"
 
@@ -31,19 +31,33 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-// HYPOTHESIS: a global auto_ptr at 0x00c38740; its name is not known.
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00573836 _$E17
+fn_004bd431_Object g_00573836_object;
+
+// HYPOTHESIS: an auto_ptr at 0x00c38740 whose destructor is guarded, so it is a static data
+// member; its class and name are not known.
+class g_00c38740_Owner
+{
+public:
+	static c_auto_ptr<c_005cf073_Object> g_00c38740;
+};
+
+// FUNCTION: STARFLEETOP 0x00573867
 // FUNCTION: STARFLEETOP 0x0057385b
 // FUNCTION: STARFLEETOP 0x0057384c
-c_auto_ptr<c_005cf073_Object> g_00c38740;
+c_auto_ptr<c_005cf073_Object> g_00c38740_Owner::g_00c38740;
 
 // HYPOTHESIS: the one instance is held as the one-byte class of unsorted/c_005cf073_Object.h,
 // as at 0x004bdc4d and 0x005b6e73.
 // FUNCTION: STARFLEETOP 0x00573882
 fn_00573a8a_Object *fn_00573882()
 {
-	if ( g_00c38740.get() == 0 )
-		g_00c38740 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
-	return (fn_00573a8a_Object*)g_00c38740.get();
+	if ( g_00c38740_Owner::g_00c38740.get() == 0 )
+		g_00c38740_Owner::g_00c38740 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
+	return (fn_00573a8a_Object*)g_00c38740_Owner::g_00c38740.get();
 }
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)

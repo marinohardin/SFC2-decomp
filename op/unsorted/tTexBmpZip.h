@@ -33,11 +33,13 @@ inline tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr ) { field_144 = zipInfoMg
 // The original expands this in 0x004b64b4 and holds a copy; unsorted/tTexBmp.cpp emits the one
 // claimed here.
 // MATCH-ONLY: defined here, not in texBmp.h, as units that see only that header call it.
+#ifndef TEXBMP_OUT_OF_LINE_DTOR	// MATCH-ONLY: the wrapper at 0x004b669e jumps to the destructor
 // FUNCTION: STARFLEETOP 0x004b65f9
 // FUNCTION: STARFLEETOP 0x004b6637
 inline tTexBmp::~tTexBmp()
 {
 	tTexBmp::mDone();
 }
+#endif
 
 #endif	// tTexBmpZip_h

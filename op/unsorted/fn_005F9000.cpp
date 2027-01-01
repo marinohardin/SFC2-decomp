@@ -5,7 +5,7 @@
 
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <map>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string.h>
 #include <utility>
 #include "Common/Crypto/CRC32.h"
@@ -487,6 +487,13 @@ void tMetaClientChatCtlrC::fn_005f9b09()
 		}
 		FUN_005fba36( fn_005f9a6d_range< std::string >( ( *it ).second ), CreateCallback( this, &tMetaClientChatCtlrC::fn_005f9bdc ) );
 	}
+}
+
+// Prints one string of the command list.
+// FUNCTION: STARFLEETOP 0x005f9bdc
+void tMetaClientChatCtlrC::fn_005f9bdc( const std::string& text )
+{
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( text, 0x202020 );
 }
 
 // Prints one channel's name, marked when it is the current one; the client's own is left out.

@@ -5,18 +5,24 @@
 
 #include "unsorted/tModelMgr.h"
 
-// HYPOTHESIS: the model manager at 0x008f5340; its name is not known. Its atexit registration is
-// fn_0042d507 below.
+#include "Tiger/tvectormath.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x0042d4d0
+void fn_0042d4d0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix, built with the default mode; its name is not known.
+// FUNCTION: STARFLEETOP 0x0042d4e1
+tMatrix g_008f5768;
+
+// HYPOTHESIS: the model manager at 0x008f5340; its name is not known.
+// FUNCTION: STARFLEETOP 0x0042d513
+// FUNCTION: STARFLEETOP 0x0042d507
 // FUNCTION: STARFLEETOP 0x0042d4fd
 tModelMgr g_008f5340;
-
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0042d513 is not defined in a unit yet.
-void fn_0042d513();
-
-// FUNCTION: STARFLEETOP 0x0042d507
-void fn_0042d507()
-{
-	atexit(fn_0042d513);
-}

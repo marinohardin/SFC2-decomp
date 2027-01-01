@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -34,6 +36,11 @@ public:
 	const char *m_14;
 	int m_18;
 };
+
+// HYPOTHESIS: a global tMatrix at 0x0090e038; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046add2
+// FUNCTION: STARFLEETOP 0x0046ade3
+tMatrix g_0090e038;
 
 // HYPOTHESIS: returns the state's name.
 // FUNCTION: STARFLEETOP 0x0046adf5
@@ -216,6 +223,7 @@ void tState_HotKeys::fn_0046b363(int param_1)
 		fn_004d31ed( "Options", 1, 0, 640, 480 );
 }
 
+// FUNCTION: STARFLEETOP 0x0046b446
 // FUNCTION: STARFLEETOP 0x0046b43a
 // FUNCTION: STARFLEETOP 0x0046b417
 tState_HotKeys g_0090e018;

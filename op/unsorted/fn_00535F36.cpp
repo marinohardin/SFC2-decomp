@@ -5,6 +5,22 @@
 
 float fn_005050e2( float value );
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified yet; 0x004bd431 is its destructor.
+// FUNCTION: STARFLEETOP 0x00535f0e
+void fn_00535f0e()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; the name is the one another unit uses.
+// FUNCTION: STARFLEETOP 0x00535f1f
+tMatrix gMatrix_00c31fb0;
+
 // MATCH-ONLY: the initializer list is a macro because tools/manifest.py reads a global's
 // definition only when it is one line without parentheses.
 #define FRAMES_00C31FF8 { \

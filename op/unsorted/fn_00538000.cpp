@@ -94,6 +94,17 @@ tBitmapFontEx *fn_005380e3( const char *name )
 	return font;
 }
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// the global itself is not identified.
+// FUNCTION: STARFLEETOP 0x00538197
+void fn_00538197()
+{
+	atexit( fn_004bd431 );
+}
+
 char fn_0053860e( int c );
 void fn_00538621( const int *clip, unsigned int color, int x, int y, int pitch, unsigned char *dest, int width, int height, const unsigned char *src );
 void fn_00538897( const int *clip, unsigned int color, int x, int y, int pitch, unsigned char *dest, int width, int height, const unsigned char *src );

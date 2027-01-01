@@ -17,6 +17,13 @@ namespace nDataStore
 tInput& operator>>( tInput& input, std::vector<tShip>& value );
 }
 
+#include <stdlib.h>
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x005589b5
+void fn_005589b5() { atexit( fn_004bd431 ); }
+
 // MATCH-ONLY: the cast; the original hands the argument's word to tResponse's constructor.
 // FUNCTION: STARFLEETOP 0x005589c1
 nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::tGetShipsResponse( const tGetShipsRequest* pRequest )

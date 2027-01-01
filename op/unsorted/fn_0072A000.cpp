@@ -8,6 +8,7 @@
 #include "unsorted/nSwitch__tUniqueName.h"
 
 #include <map>
+#include <ios>
 
 class fn_00727a40_owner;
 
@@ -34,7 +35,7 @@ void fn_0072a340_Value::fn_0072a340()
 // FUNCTION: STARFLEETOP 0x0072a360
 fn_0074d41f_Object g_00c7fde1;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072a380 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global.
 void fn_0072a380();
 
 // FUNCTION: STARFLEETOP 0x0072a370
@@ -43,7 +44,16 @@ void fn_0072a370()
 	atexit(fn_0072a380);
 }
 
+// HYPOTHESIS: compiler-made in the original, the atexit destructor of the object at 0x00c7fde1,
+// a std::ios_base::Init by what it calls; written as a function because its registration above is one.
+// FUNCTION: STARFLEETOP 0x0072a380
+void fn_0072a380()
+{
+	((std::ios_base::Init*)&g_00c7fde1)->~Init();
+}
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fde0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072a3c0
 // FUNCTION: STARFLEETOP 0x0072a3b0
 // FUNCTION: STARFLEETOP 0x0072a3a0
 fn_0074d8ad_Object g_00c7fde0;
@@ -147,6 +157,59 @@ void fn_0072a3d0_tree::fn_0072a3d0()
 	m_nil = 0;
 }
 
+#include "unsorted/fn_0072bbe0_tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The library's insert( value ) of the directory's map of names, with the tree's expanded in it.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x0072a490
+template<> std::pair< std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::iterator, bool > std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::insert( const value_type& _X )
+{
+	_Imp::_Pairib _Ans = _Tr.insert( _X );
+	return _Pairib( _Ans.first, _Ans.second );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+typedef std::map< nSwitch::tUniqueName, fn_00727a40_owner* > fn_0072a490_map;
+typedef fn_0072a490_map::_Pairib (fn_0072a490_map::*fn_0072a490_member)( const fn_0072a490_map::value_type& );
+void fn_emit_0072a490( fn_0072a490_member* member )
+{
+	*member = &fn_0072a490_map::insert;
+}
+
 #include "unsorted/fn_0072b7c0_tree.h"
 
 #include "unsorted/fn_0072a580_tree.h"
@@ -212,6 +275,62 @@ inline std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >::pair( const 
 }
 
 template struct std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >;
+
+#include <vector>
+
+// MATCH-ONLY: the library's insert( position, count, value ), which the original expands in 0x0072a640,
+// under a name of its own: the copy other units call is 0x0071b780. The members it calls are shared
+// with the vectors of pointers: _Construct (0x006727e0), _Ucopy (0x0068eda0), _Destroy (0x006dfe40),
+// size (0x00677940) and _Ufill (0x00675000).
+class fn_0072a640_vector : public std::vector< unsigned long >
+
+
+{
+public:
+	void insertCount( iterator _P, size_type _M, const unsigned long& _X )
+	{
+		if( _End - _Last < _M )
+		{
+			size_type _N = size() + ( _M < size() ? size() : _M );
+			iterator _S = allocator.allocate( _N, (void*)0 );
+			iterator _Q = _Ucopy( _First, _P, _S );
+			_Ufill( _Q, _M, _X );
+			_Ucopy( _P, _Last, _Q + _M );
+			_Destroy( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_End = _S + _N;
+			_Last = _S + size() + _M;
+			_First = _S;
+		}
+		else if( _Last - _P < _M )
+		{
+			_Ucopy( _P, _Last, _P + _M );
+			_Ufill( _Last, _M - ( _Last - _P ), _X );
+			std::fill( _P, _Last, _X );
+			_Last += _M;
+		}
+		else if( 0 < _M )
+		{
+			_Ucopy( _Last - _M, _Last, _Last );
+			std::copy_backward( _P, _Last - _M, _Last );
+			std::fill( _P, _P + _M, _X );
+			_Last += _M;
+		}
+	}
+};
+
+// The library's insert( position, value ).
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x0072a640
+template<> inline std::vector< unsigned long >::iterator std::vector< unsigned long >::insert( iterator _P, const unsigned long& _X )
+{
+	size_type _O = _P - begin();
+	( (fn_0072a640_vector*)this )->insertCount( _P, 1, _X );
+	return begin() + _O;
+}
+
+// MATCH-ONLY: its address is taken so that the specialization above is emitted.
+std::vector< unsigned long >::iterator ( std::vector< unsigned long >::*g_fn_emit_0072a640 )( std::vector< unsigned long >::iterator, const unsigned long& ) = &std::vector< unsigned long >::insert;
 
 // The library's name for this address, _Destroy of the vector of tSmartPtr<tLanguageTag>, is that of
 // 0x007212e0, whose elements have another destructor (0x005d8703 against 0x00729470).

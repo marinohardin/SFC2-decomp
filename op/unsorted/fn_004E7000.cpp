@@ -9,6 +9,7 @@ bool tPhotonTube::vfunction134()
 	return field_3c >= field_38 && vfunction106() > 0 && vfunction64();
 }
 
+// FUNCTION: STARFLEETOP 0x004e7078
 // FUNCTION: STARFLEETOP 0x004e706c
 // FUNCTION: STARFLEETOP 0x004e7062
 tStandard_Photon_Creator g_Standard_Photon_Creator;

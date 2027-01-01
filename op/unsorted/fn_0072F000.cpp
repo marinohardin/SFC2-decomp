@@ -28,13 +28,104 @@ static inline int poolTakeToken(void **word)
 	}
 }
 
+// HYPOTHESIS: only the member at 0x0072f020 is declared.
+namespace CryptoPP { class DSABase
+{
+public:
+	virtual unsigned int MaxDigestLength() const;
+};
+}
+
+// FUNCTION: STARFLEETOP 0x0072f020
+unsigned int CryptoPP::DSABase::MaxDigestLength() const
+{
+	return 0xffffffff;
+}
+
 // HYPOTHESIS: the low two bits of the returned value are flags.
 unsigned long __stdcall fn_00731300(void *memory);
+
+extern char *g_00c7fe34;
+unsigned long __stdcall fn_0072f1c0(char *pool);
+
+unsigned long __stdcall fn_007313f0(char *pool);
+
+#include <malloc.h>
+
+int __stdcall fn_00732150(char *expected, char *block);
+int __stdcall fn_00731450(char *pool, char **state);
+
+// HYPOTHESIS: the state of the heap walk below. [0] is the current entry, [3] is not 0 when
+// it is in use and [4] is its size.
+extern char *g_00c7fe00[9];
+
+// HYPOTHESIS: the argument and the results are those of the C library's _heapwalk.
+// FUNCTION: STARFLEETOP 0x0072f030
+int fn_0072f030(_HEAPINFO *info)
+{
+	if (!g_00c7fe34)
+		return _HEAPEMPTY;
+	if (info && (!info->_pentry || fn_00732150(g_00c7fe34, (char *)info->_pentry)))
+	{
+		if (!info->_pentry)
+			g_00c7fe00[0] = 0;
+		switch (fn_00731450(g_00c7fe34, g_00c7fe00))
+		{
+		case 0:
+			return _HEAPEND;
+		case 1:
+			info->_pentry = (int *)g_00c7fe00[0];
+			info->_size = (size_t)g_00c7fe00[4];
+			info->_useflag = g_00c7fe00[3] != 0;
+			return _HEAPOK;
+		default:
+			return _HEAPBADNODE;
+		}
+	}
+	return _HEAPBADPTR;
+}
+
+// FUNCTION: STARFLEETOP 0x0072f0c0
+unsigned long fn_0072f0c0(unsigned long *first, unsigned long *second)
+{
+	if (!g_00c7fe34)
+		return 0;
+	unsigned long value = fn_007313f0(g_00c7fe34);
+	if (first)
+		*first = value;
+	if (second)
+		*second = value;
+	return value;
+}
+
+// FUNCTION: STARFLEETOP 0x0072f0f0
+int fn_0072f0f0()
+{
+	if (g_00c7fe34)
+		fn_0072f1c0(g_00c7fe34);
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0072f110
 unsigned long fn_0072f110(void *memory)
 {
 	return fn_00731300(memory) & ~3UL;
+}
+
+int __stdcall fn_00731d40(char *pool);
+
+// FUNCTION: STARFLEETOP 0x0072f120
+int fn_0072f120()
+{
+	if (!g_00c7fe34)
+		return -1;
+	return fn_00731d40(g_00c7fe34) ? -2 : -4;
+}
+
+// FUNCTION: STARFLEETOP 0x0072f140
+void fn_0072f140()
+{
+	fn_0072f120();
 }
 
 extern unsigned long g_0088e2b8;
@@ -716,6 +807,12 @@ char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size
 
 void __fastcall fn_0072fe80(char *, unsigned short, unsigned long);
 
+// FUNCTION: STARFLEETOP 0x0072fe30
+void __fastcall fn_0072fe30(unsigned long address, int *result)
+{
+	*result = fn_0072fb10((char *)(address & 0xffff0000) + 0x10, 0);
+}
+
 // FUNCTION: STARFLEETOP 0x0072fe50
 unsigned short __fastcall fn_0072fe50(char *pool, char *page, unsigned long size)
 {
@@ -742,6 +839,18 @@ void __fastcall fn_0072fe80(char *page, unsigned short size, unsigned long bytes
 		block += size;
 	}
 	*(char **)block = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0072fed0
+void __fastcall fn_0072fed0(char *block, int *result)
+{
+	char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+	if (!*(char **)(page + 0x0c))
+		**(unsigned short **)(page + 4) = 1;
+	*(char **)block = *(char **)(page + 0x0c);
+	*(char **)(page + 0x0c) = block;
+	if (!--*(unsigned short *)(page + 8))
+		*result = fn_0072fb10(page, 0);
 }
 
 // HYPOTHESIS: the two links at offsets 2 and 6 form a circular free list.

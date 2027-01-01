@@ -80,6 +80,7 @@ int tESGLance::vfunction136(char param_1)
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004de216
 // FUNCTION: STARFLEETOP 0x004de20a
 // FUNCTION: STARFLEETOP 0x004de200
 tESGLance_Creator g_0092ec98;

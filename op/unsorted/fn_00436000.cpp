@@ -304,6 +304,23 @@ unsigned char tSafeArray<tClassTrackingInfo>::mIsThisIndexValid( unsigned long i
 // tBatterySystem and its constructor's third argument are declared in
 // unsorted/tBatterySystem.h; empty lines keep the line numbers.
 
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration of a static with an empty destructor (0x004bd431); it
+// stands before the next object's initializer, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x00436493
+void fn_00436493()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x0090af50; its name is not known.
+// FUNCTION: STARFLEETOP 0x004364a4
+tMatrix g_0090af50;
+
 
 
 

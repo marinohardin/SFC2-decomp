@@ -529,7 +529,7 @@ void fn_0047da92_owner::fn_0047da92(int a1)
 	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include "unsorted/fn_004d27fa_owner.h"
 
 #include "unsorted/fn_0047dd24_owner.h" // empty lines keep the line numbers
@@ -670,6 +670,7 @@ void fn_0047dd24_owner::fn_0047dd24()
 
 #include "unsorted/tState_SingleCampaignScreen.h"
 
+// FUNCTION: STARFLEETOP 0x0047dd58
 // FUNCTION: STARFLEETOP 0x0047dd4c
 // FUNCTION: STARFLEETOP 0x0047dd42
 tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;

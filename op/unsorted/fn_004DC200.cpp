@@ -8,6 +8,8 @@
 // HYPOTHESIS: a non-virtual tESG2 method (it lies among tESG2's virtuals; tESG2 is 0x508 bytes).
 // The members are tESG2's (unsorted/tESG2.h).
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tESG2.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tAntiDroneRack.h"
@@ -25,6 +27,11 @@ extern float g_007a6da0;	// 1.5f
 
 // HYPOTHESIS: one float for each of the four values slot 151 returns.
 extern float g_008562f4[];
+
+// HYPOTHESIS: a global matrix at 0x0092ec50; its name is not known.
+// FUNCTION: STARFLEETOP 0x004dc1dd
+// FUNCTION: STARFLEETOP 0x004dc1ee
+tMatrix g_0092ec50;
 
 // HYPOTHESIS: the ship slot 33 returns is an entity; its slot 14 returns a float.
 // FUNCTION: STARFLEETOP 0x004dc200

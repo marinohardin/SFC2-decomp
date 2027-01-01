@@ -750,3 +750,52 @@ address	base symbol	new symbol
 0x00735f0c	?fn_00735f0c@@YAHPAX000@Z	___CxxFrameHandler
 0x00735f42	?fn_00735f42@@YAPAXPAX00HK@Z	?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
 0x00735f96	?fn_00735f96@@YAHPAXPAUtCatchGuard_00735f42@@00@Z	?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z
+# The _Erase of the map from IDs to database objects: that map's range erase, 0x007063e0, expands it once and calls it for the right subtree at 0x00706411.
+0x00706fa0	?fn_00706fa0@fn_00706fa0_Tree@@QAEXPAUfn_00706fa0_Node@@@Z	?_Erase@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@PAVtDatabaseObject@2@@std@@U_Kfn@?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@PAVtDatabaseObject@nDatabase@@@4@@std@@IAEXPAU_Node@12@@Z
+# A constructor of the repair record: the start-up code at 0x0056887a makes the 35 records at 0x00c38500 with it, the ones 0x00568f29 applies.
+0x0056867c	??0fn_0056867c_owner@@QAE@HH_N@Z	??0fn_005686b8_owner@@QAE@HHD@Z
+# The repair record's other constructor: the start-up code at 0x0056887a calls it for records of the same array.
+0x00568699	??0fn_00568699_owner@@QAE@_NH0@Z	??0fn_005686b8_owner@@QAE@_NHD@Z
+# Every call (0x006997c0, 0x00699ba0, 0x0069a4c0) pushes the window and takes 4 bytes off the stack.
+0x00699770	?fn_00699770@@YAXXZ	?fn_00699770@@YAXPAUHWND__@@@Z
+# Its one call (0x00699f88) pushes lParam, wParam and the message and takes 12 bytes off the stack.
+0x0069a1f0	?fn_0069a1f0@@YAHPAUHWND__@@I@Z	?fn_0069a1f0@@YAHIIJ@Z
+# The deleting destructor in the vftable that RTTI names WONAPI::SocketThread, 0x006d1f80, calls it; the compiler's own destructor gives the same bytes.
+0x006d16d0	??1fn_006d16d0_thread@@UAE@XZ	??1SocketThread@WONAPI@@UAE@XZ
+# The library's form for a tree's iterators takes the iterator category as a fourth argument, and the call at 0x006d191f pushes one.
+0x006d4160	?_Distance@std@@YAXViterator@?$_Tree@Vfn_006d4160_elem@@V1@U_Kfn@?$set@Vfn_006d4160_elem@@U?$less@Vfn_006d4160_elem@@@std@@V?$allocator@Vfn_006d4160_elem@@@3@@std@@U?$less@Vfn_006d4160_elem@@@4@V?$allocator@Vfn_006d4160_elem@@@4@@1@0AAI@Z	?_Distance@std@@YAXViterator@?$_Tree@Vfn_006d4160_elem@@V1@U_Kfn@?$set@Vfn_006d4160_elem@@U?$less@Vfn_006d4160_elem@@@std@@V?$allocator@Vfn_006d4160_elem@@@3@@std@@U?$less@Vfn_006d4160_elem@@@4@V?$allocator@Vfn_006d4160_elem@@@4@@1@0AAIUbidirectional_iterator_tag@1@@Z
+# It stores the vftable 0x007b9ec8, whose first slot is the deleting destructor of WONAPI::TimeoutOp (RTTI).
+0x006e0950	??0fn_006e0700_elem@@QAE@PAVfn_006e0520_owner@@@Z	??0TimeoutOp@WONAPI@@QAE@PAVfn_006e0520_owner@@@Z
+# The destructor of tStats' map of shared memory by name, 0x00712da0, expands this once and calls it for the right subtree.
+0x00713370	?dc_EraseSubtree@fn_00713370_Tree@@QAEXPAUfn_00713370_Node@@@Z	?_Erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVtSharedMemoryInfo@tStats@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVtSharedMemoryInfo@tStats@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVtSharedMemoryInfo@tStats@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVtSharedMemoryInfo@tStats@@@2@@std@@IAEXPAU_Node@12@@Z
+# The library's form for a tree's iterators takes the iterator category as a fourth argument, and the call in 0x00727890 pushes one.
+0x0072d3b0	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAI@Z	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAIUbidirectional_iterator_tag@1@@Z
+# The SDK library's mInit of this class has the same code; the three public initializers call it.
+0x006b4090	?fn_006b4090@tDDSurfMgr@@QAE_NHHHHH_N0HPAUHWND__@@H@Z	?mInit@tDDSurfMgr@@IAEEIIIIIEEIPAX0@Z
+# The SDK library names this slot of the class (+0x184) mDrawPolygon and gives its signature; the sibling view (0x006ab410) has the same code as the library under that name.
+0x006b1050	?vfunction98@tSWView3D@@UAE_NHHHE@Z	?mDrawPolygon@tSWView3D@@MAEEHHHE@Z
+# The library streambuf's _Gndec, which its pbackfail (0x00403640) calls: the count of the get area up by one, its pointer down by one.
+0x00404014	?fn_00404014@fn_00404014_Counters@@QAEHXZ	?_Gndec@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ
+# The library template _Addfac( locale, facet* ) of <xlocale>: a lock, then the locale's own _Addfac (0x0074c78e) with the id and category of the facet, which 0x00404a0c passes.
+0x00406419	?fn_00406419@@YA?AVlocale@std@@V12@H@Z	?_Addfac@std@@YA?AVlocale@1@V21@PAV?$codecvt@DDH@1@@Z
+# The destructor of tPrimitiveSphere with its base's expanded into it: its deleting destructor (0x004ec28d) and the exit destructors of two of its globals (0x004ec24f, 0x004fe13e) call it.
+0x004ec26a	??1tSphere@@UAE@XZ	??1tPrimitiveSphere@@UAE@XZ
+# The map the network commands are counted in, whose two static objects 0x00459a74 makes, is not the map<int, int> of the chat controller (0x005fb00a): the executable has a tree destructor of its own for each (0x0045cb07, called by the map's destructor 0x0045a0d7; 0x005fb033, called by 0x005f8375). The key is long here, as 0x0045cade reads it.
+0x00459c26	?fn_00459c26@@YAXPAV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@PAU_iobuf@@@Z	?fn_00459c26@@YAXPAV?$map@JHU?$less@J@std@@V?$allocator@H@2@@std@@PAU_iobuf@@@Z
+0x0045cabb	??0?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAE@ABU?$less@H@1@ABV?$allocator@H@1@@Z	??0?$map@JHU?$less@J@std@@V?$allocator@H@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@H@1@@Z
+# Members of the library's streams that stood under placeholder classes. Each has the body the library's header gives, compiled from it exactly, and the library's own code calls each as that member: the constructor of iostream from the stringstream's (0x00402d88), _Tidy from the string buffer's destructor (0x00403a44), its _Init from its constructor (0x0040411e), the stream buffer's _Init from the constructors of the string and file buffers (0x0040411e, 0x004041d0), sgetc from istream::get (0x00702a10) and from snextc.
+0x004040a4	??0fn_004040a4_Iostream@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z
+0x004041b2	?fn_004041b2@fn_004041b2_Obj@@QAEXXZ	?_Tidy@?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXXZ
+0x004048dd	?fn_004048dd@fn_004048dd_Buf@@QAEXPADHH@Z	?_Init@?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXPBDIH@Z
+0x00404b1c	?fn_00404b1c@fn_00404b1c_Streambuf@@QAEXXZ	?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXXZ
+0x00402cc1	?fn_00402cc1@fn_00402bb6_Streambuf@@QAEHXZ	?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
+0x00402cdf	?fn_00402cdf@fn_00402bb6_Streambuf@@QAEHXZ	?snextc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
+# Two library templates by their own names, with the header's bodies: _Ungetc, which the file buffer's pbackfail (0x00403640) calls, and the _Save of the codecvt facet, which use_facet (0x00406355) calls.
+0x0040608b	?fn_0040608b@@YA_NPBEPAXI@Z	?_Ungetc@std@@YA_NABDPAU_iobuf@@I@Z
+0x0040678d	?fn_0040678d@@YAPAVfn_00402b90_Obj@@PAV1@@Z	?_Save@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAPAV?$codecvt@DDH@2@PAV32@@Z
+# The library's _Construct of the value of the tree of 0x006dbcb0: it makes a copy at the pointer when that is not null.
+0x006de100	?fn_006de100@@YAXPAUfn_006dbcb0_Value@@ABU1@@Z	?_Construct@std@@YAXPAUfn_006dbcb0_Value@@ABU2@@Z
+# The comparison by which the maps keyed by nSwitch::tUniqueName order their nodes (std::less calls the key's operator<), and the _Insert and the iterator's _Dec of such a map, which the map's insert 0x0072a490 calls and whose bodies are the library's.
+0x00715c00	?fn_00715c00@fn_00715c00_key@@QBE_NABU1@@Z	??MtUniqueName@nSwitch@@QBE_NABV01@@Z
+0x0072bbe0	?fn_0072bbe0@fn_0072bbe0_tree@@QAE?AViterator@1@PAUnode@1@0ABU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@@Z	?_Insert@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@2@@Z
+0x0072be90	?fn_0072be90@fn_0072be90_Iterator@@QAEXXZ	?_Dec@iterator@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@QAEXXZ

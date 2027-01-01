@@ -30,6 +30,13 @@
 extern float g_007b01d8;
 extern float g_007b01e4;
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e978; its name is not known.
+// FUNCTION: STARFLEETOP 0x00520a8f
+// FUNCTION: STARFLEETOP 0x00520aa0
+g_0096d858_Owner g_0096e978;
+
 // FUNCTION: STARFLEETOP 0x00520ab2
 tAIUnitData::Entry::Entry(int a, int b, int c, float d, float e, char f)
 {

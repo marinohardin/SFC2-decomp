@@ -16,6 +16,22 @@ float fn_004baeb1(float x);
 
 static const float kFloatToInt = 12582912.0f;	// 0x007aa878
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004ffde3
+void fn_004ffde3()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004ffdf4
+tMatrix g_00966950;
+
 // FUNCTION: STARFLEETOP 0x004ffe06
 tFx_Phaser::tFx_Phaser( tBmpSurf *bmp )
 {

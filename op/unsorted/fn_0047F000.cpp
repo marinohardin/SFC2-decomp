@@ -252,7 +252,7 @@ void c_0047f439_Owner::fn_0047f4ff()
     gObject_0090b730.fn_0060ca42(0);
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 extern const char g_00843190[];
 extern const char g_00844538[];
@@ -320,6 +320,7 @@ namespace tState_Namespace_SingleCampaignSelector
 {
 
 // HYPOTHESIS: the state object at 0x00914190; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047f716
 // FUNCTION: STARFLEETOP 0x0047f70a
 // FUNCTION: STARFLEETOP 0x0047f700
 tState_SingleCampaignSelector g_00914190;
@@ -351,6 +352,12 @@ void fn_0047f77c()
 {
     atexit(fn_004bd431);
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00915548, built as the identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047f78d
+tMatrix g_00915548;
 
 // HYPOTHESIS: the pointer kept at 0x00915540 to the static skirmish state (type unknown here).
 extern void *g_00915540;

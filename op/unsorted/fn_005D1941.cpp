@@ -178,13 +178,20 @@ int fn_005d1c89_owner::fn_005d1c89(int a1)
 
 
 
+// The third timer's callback.
+// FUNCTION: STARFLEETOP 0x005d1c91
+void tInfoCtlrS::fn_005d1c91( int32u context )
+{
+	((fn_005d1c4c_owner*)this)->fn_005d1c4c();
+}
+
 // FUNCTION: STARFLEETOP 0x005d1c99
 int fn_005d1c99_owner::fn_005d1c99(int a1)
 {
 	return fn_005d1941(a1);
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "Common/Log/LogStream.h"
 

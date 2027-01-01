@@ -16,7 +16,7 @@
 
 // HYPOTHESIS: a std::string at 0x00c391e8 holding the name of the arrow's control; 0x005eae34
 // and 0x005eae4a pass it on.
-extern std::string g_00c391e8;
+#include "unsorted/g_00c391e8_Owner.h"
 
 // HYPOTHESIS: the number at +0x14 indexes 56-byte records at +0x4, each drawn from as a
 // fn_005e1cfb_owner.
@@ -41,13 +41,13 @@ bool tMovementArrow::fn_005eae11()
 // FUNCTION: STARFLEETOP 0x005eae34
 void tMovementArrow::fn_005eae34()
 {
-	fn_004d3331( g_00c391e8.c_str() );
+	fn_004d3331( g_00c391e8_Owner::g_00c391e8.c_str() );
 }
 
 // FUNCTION: STARFLEETOP 0x005eae4a
 void tMovementArrow::fn_005eae4a()
 {
-	fn_004d3340( g_00c391e8.c_str() );
+	fn_004d3340( g_00c391e8_Owner::g_00c391e8.c_str() );
 }
 
 #include "unsorted/fn_005eae60_owner.h"
@@ -123,7 +123,7 @@ void tMovementArrow::fn_005eaefb()
 	field_5c->fn_004c40f4( 100.0f );
 	field_5c->vfunction41( 0.0f );
 	field_5c->vfunction42();
-	fn_004d3331( g_00c391e8.c_str() );
+	fn_004d3331( g_00c391e8_Owner::g_00c391e8.c_str() );
 }
 
 // FUNCTION: STARFLEETOP 0x005eaf58

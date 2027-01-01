@@ -8,6 +8,12 @@
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector<nDatabase::tID>::~vector();
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00557693 _$E17
+fn_004bd431_Object g_00557693_object;
+
 // FUNCTION: STARFLEETOP 0x0055769f
 nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsResponse::tScrapShipsResponse( int32 param_1 )
 	: tResponse( param_1 )

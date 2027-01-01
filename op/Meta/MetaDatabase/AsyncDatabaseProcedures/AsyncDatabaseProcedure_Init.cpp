@@ -15,17 +15,17 @@
 #include "unsorted/tCampaignInfo.h"
 #include <fstream>
 #include "unsorted/fn_00404230_open.h"	// MATCH-ONLY: the claimed basic_filebuf::open
-// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
-// units that instantiate them.
-template< typename tnResult >
-tCallback<tnResult>::~tCallback()
-{}
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00573e82 _$E25
+fn_004bd431_Object g_00573e82_object;
 
+// The SDK's template bodies, left by Common/Callback.h and Common/MemberCallback.h to their users.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback() {}
 template< typename tnMemberClass, typename tnResult >
 tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
-	fpMemberClass( pMemberClass ),
-	fpMemberFunction( pMemberFunction )
-{}
+	fpMemberClass( pMemberClass ), fpMemberFunction( pMemberFunction ) {}
 // The original's assertions record the validates on lines 34, 35 and 82.
 // FUNCTION: STARFLEETOP 0x00573e8e
 nAsyncDatabaseProcedure::tInit::tInit( tAsyncDatabase* pDB, void* relay ) : tAsyncDatabaseProcedure( pDB ),

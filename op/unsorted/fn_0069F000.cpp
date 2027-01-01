@@ -5,6 +5,11 @@
 // ~tD3DViewSurfMgr (0x0069f350) is in unsorted/tD3DViewMgr.cpp, which expands it.
 
 #include "unsorted/tAsset.h"
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix; its name is not known.
+// FUNCTION: STARFLEETOP 0x0069f390
+tMatrix g_00c7c0c8;
 
 // HYPOTHESIS: the linker folded several functions that return 0 into this address; the symbol
 // table files it under tAsset, whose vftable holds it in slot 3.

@@ -1,12 +1,30 @@
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the tree's insert is called, never emitted here
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the lookup's single-element erase is the copy in unsorted/fn_006F98A0.cpp (0x006f9ad0)
 #include "Common/DataStore/Streamable.h"
 #include "Common/Crypto/CRC32.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include <typeinfo.h>
+// MATCH-ONLY: the lookup's insert (0x006f98a0) is there too; VC6 still emits the library's copy of it here.
+typedef nDataStore::tStreamable::iObjectIDInfoLookup::_Imp fn_006f98a0_tree;
+template<> fn_006f98a0_tree::_Pairib fn_006f98a0_tree::insert( const value_type& _V );
 namespace nDataStore
 {
+// FUNCTION: STARFLEETOP 0x006f8b00
+tStreamable::tCRCFailed::tCRCFailed( const std::string& toObject, const std::string& forObject, const char* file, int32 lineNumber )
+: tBaseException( "tStreamable::tCRCFailed", file, lineNumber )
+{
+	try
+	{
+		fToObject = toObject;
+		fForObject = forObject;
+	}
+	catch( ... )
+	{
+	}
+}
 // The destructor is implicit (base and member destructors); the vftable brings both in.
 // FUNCTION: STARFLEETOP 0x006f8cb0 ??_GtCRCFailed@tStreamable@nDataStore@@UAEPAXI@Z
 
@@ -121,7 +139,7 @@ nDataStore::tInput& operator>>( nDataStore::tInput& input, tStreamable& object )
 
 	return input;
 }
-#line 125
+#line 143
 // MATCH-ONLY: defined here, not in address order; placed earlier it changes the copy constructor.
 // FUNCTION: STARFLEETOP 0x006f8d90
 // FUNCTION: STARFLEETOP 0x006f8d70

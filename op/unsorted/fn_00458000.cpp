@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Tiger/tbasicfile.h"
 #include "unsorted/tObject_0092deb4.h"
 
@@ -41,11 +43,22 @@ struct fn_004584d9_Header
 
 
 
+// HYPOTHESIS: a global tMatrix at 0x0090b680; its name is not known.
+// FUNCTION: STARFLEETOP 0x0045847b
+// FUNCTION: STARFLEETOP 0x0045848c
+tMatrix g_0090b680;
+
 // FUNCTION: STARFLEETOP 0x0045849e
 fn_0045849e_Object::fn_0045849e_Object()
 {
     m00 = 0;
     m08 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004584a8
+fn_0045849e_Object::~fn_0045849e_Object()
+{
+    fn_004584ad();
 }
 
 // FUNCTION: STARFLEETOP 0x004584ad
@@ -157,6 +170,7 @@ int fn_0045849e_Object::fn_004586b6()
         return m08->mEOF();
     return 1;
 }
+// FUNCTION: STARFLEETOP 0x004586ea
 // FUNCTION: STARFLEETOP 0x004586de
 // FUNCTION: STARFLEETOP 0x004586d4
 fn_0045849e_Object g_0090b670;

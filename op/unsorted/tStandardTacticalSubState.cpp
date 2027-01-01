@@ -42,6 +42,8 @@ char *tStandardTacticalSubState::vfunction4()
 }
 
 // HYPOTHESIS: the global sub-state; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bca65
+// FUNCTION: STARFLEETOP 0x004bca59
 // FUNCTION: STARFLEETOP 0x004bc9bd
 tStandardTacticalSubState g_0091a1d8;
 

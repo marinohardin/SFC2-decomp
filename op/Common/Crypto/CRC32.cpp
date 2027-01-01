@@ -1,3 +1,6 @@
+#include <windows.h>
+#include <string>
+
 #include "Common/Crypto/CRC32.h"
 
 // FUNCTION: STARFLEETOP 0x006fd970
@@ -26,4 +29,42 @@ int32u tCRC32::UpdateCRC( int32u crc_accum, const char *data_blk_ptr, int32 data
 		crc_accum = ( crc_accum << 8 ) ^ fTable[ i ];
 	}
 	return crc_accum;
+}
+
+// FUNCTION: STARFLEETOP 0x006fd9f0
+int32u tCRC32::CalcFileCRC( const std::string& fileName, int32u nSeed )
+{
+	if( fileName.empty() )
+		return 0;
+
+	HANDLE hFile = CreateFileA( fileName.c_str(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL );
+	if( hFile == INVALID_HANDLE_VALUE )
+		return 0;
+
+	DWORD fileSize = GetFileSize( hFile, NULL );
+	DWORD totalRead = 0;
+	DWORD bytesRead = 0;
+	int32u crc = nSeed;
+	char buffer[ kCRCBufferSize ];
+
+	while( ReadFile( hFile, buffer, kCRCBufferSize, &bytesRead, NULL ) && bytesRead > 0 )
+	{
+		totalRead += bytesRead;
+		crc = UpdateCRC( crc, buffer, bytesRead );
+	}
+	CloseHandle( hFile );
+
+	if( totalRead != fileSize )
+		return 0;
+	return crc;
+}
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fdb00
+void fn_006fdb00()
+{
+	atexit( fn_004bd431 );
 }

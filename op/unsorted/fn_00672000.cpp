@@ -7,6 +7,7 @@
 #include <mmsystem.h>
 
 #include "unsorted/tScrollBar.h"	// fn_00672870
+#include "Tiger/tstring.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -177,14 +178,249 @@ void fn_006721f0_tree::fn_006721f0()
 	destroy();
 }
 
+#include "unsorted/fn_00678ea0_tree.h"
+#include "unsorted/fn_00556ae8_tree.h"
+#include "unsorted/fn_00558136_tree.h"
+
+
+
+
+
+
+
+
+
+
+class tConnector;
+
+// HYPOTHESIS: the map of the connectors by name (0x00c68b98), which 0x00671d80 fills.
+typedef std::map<tString, tConnector *, less_ss> fn_00671d80_map;
+
+// MATCH-ONLY: the library's members that the original calls out of line, declared as specializations,
+// so that VC6 calls them and emits no copy of them.
+namespace std
+{
+template<> inline void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V );	// 0x00672800
+}
+template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
+template<> fn_00671d80_map::_Imp::iterator fn_00671d80_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00672530
+template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
+
+// MATCH-ONLY: the library's _Insert, which the original expands once in 0x006722c0 and calls
+// (0x00672530) elsewhere in it, as in 0x00627a80. The rotations are the bodies every tree shares,
+// and those, _Buynode and _Construct are called by the names they are claimed under.
+struct fn_006722c0_access : public fn_006373b0_tree
+{
+	void	rotateLeft( _Nodeptr _X ) { ( (fn_00556ae8_tree*)this )->fn_00556fd0( (fn_00556ae8_tree::node*)_X ); }
+	void	rotateRight( _Nodeptr _X ) { ( (fn_00558136_tree*)this )->fn_00558526( (fn_00558136_tree::node*)_X ); }
+	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+	{
+		_Nodeptr _Z = _Buynode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		std::_Construct( (fn_00671d80_map::value_type*)&_Value( _Z ), *(const fn_00671d80_map::value_type*)&_V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateLeft( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateRight( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateRight( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateLeft( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( iterator( _Z ) );
+	}
+};
+
+// The library's insert of the connectors' map, with the first _Insert expanded.
+// MATCH-ONLY: written as a specialization, so that the members the original shares between its trees
+// are called by the names their addresses have; its own _Insert is 0x00672530.
+
+
+
+// FUNCTION: STARFLEETOP 0x006722c0
+template<> fn_00671d80_map::_Imp::_Pairib fn_00671d80_map::_Imp::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( *(iterator*)&( (fn_006722c0_access*)this )->insertNode( (fn_006722c0_access::_Nodeptr)_X, (fn_006722c0_access::_Nodeptr)_Y, *(const fn_006722c0_access::value_type*)&_V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	else
+		( (fn_00684120_tree::iterator&)_P )._Dec();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the insert above. Not a function of
+// the original.
+struct fn_emit_006722c0 : public fn_00671d80_map::_Imp { void use( const value_type& value ); };
+#pragma inline_depth( 0 )
+void fn_emit_006722c0::use( const value_type& value ) { insert( value ); }
+#pragma inline_depth()
+
 // HYPOTHESIS: the _Min of a tree: a node starts with its left pointer and has its nil flag at
 // +0x11; the node's value type is not known.
+#include "unsorted/fn_006724f0_pair.h"
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006724f0
+inline pair<fn_006dc5c0_tree::iterator, bool>::pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2 ) : first( _V1 ), second( _V2 )
+{
+}
+}
+
 // FUNCTION: STARFLEETOP 0x00672510
 char **fn_00672510(char **node)
 {
 	while (!(*node)[0x11])
 		node = (char **)*node;
 	return node;
+}
+
+// The library's _Insert (<xtree>) of the connectors' map, which the insert above calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Construct is called
+// by the name it is claimed under.
+
+
+// FUNCTION: STARFLEETOP 0x00672530
+template<> fn_00671d80_map::_Imp::iterator fn_00671d80_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	std::_Construct( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
 }
 
 // The tree is in unsorted/fn_00672780_tree.h; empty lines keep the line numbers.
@@ -242,6 +478,27 @@ fn_00672780_node* fn_00672780_tree::fn_006727b0(const unsigned long& key)
 
 // HYPOTHESIS: the scalar deleting destructor of the value in the tree of fn_006721f0_tree, a
 // tString first (its implicit destructor is 0x004bd853); written as a member, as its caller uses it.
+class tCoopThread;
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006727e0
+template<> inline void _Construct( tCoopThread **_P, tCoopThread *const& _V )
+{
+	new ((void *)_P) tCoopThread*( _V );
+}
+}
+
+// The library's _Construct of the map's value.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00672800
+template<> inline void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V )
+{
+	new ( (void*)_P ) fn_00671d80_map::value_type( _V );
+}
+}
+
 // FUNCTION: STARFLEETOP 0x00672850
 void* fn_00672850_type::fn_00672850( unsigned int flags )
 {
@@ -319,38 +576,39 @@ void fn_006728d0()
 //
 //
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00672910
+void fn_00672910()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x00672950
+// FUNCTION: STARFLEETOP 0x00672940
 // FUNCTION: STARFLEETOP 0x00672930
 tTigerQ3BltPart g_00c68c68;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672950 is not defined in a unit yet.
-void fn_00672950();
-
-// FUNCTION: STARFLEETOP 0x00672940
-void fn_00672940()
-{
-	atexit(fn_00672950);
-}
-
+// HYPOTHESIS: 0x00672990 differs only in the name of its jump's target: the harness knows 0x00672a30
+// as another class's destructor too (bodies folded into one address).
+// FUNCTION: STARFLEETOP 0x00672990
+// FUNCTION: STARFLEETOP 0x00672980
 // FUNCTION: STARFLEETOP 0x00672970
 tQBoxRectListEx g_00c68c10;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00672990 is not defined in a unit yet.
-void fn_00672990();
-
-// FUNCTION: STARFLEETOP 0x00672980
-void fn_00672980()
-{
-	atexit(fn_00672990);
-}
-
+// FUNCTION: STARFLEETOP 0x006729d0
+// FUNCTION: STARFLEETOP 0x006729c0
 // FUNCTION: STARFLEETOP 0x006729b0
 tSysMemSurf g_00c68ba8;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006729d0 is not defined in a unit yet.
-void fn_006729d0();
-
-// FUNCTION: STARFLEETOP 0x006729c0
-void fn_006729c0()
+// MATCH-ONLY: makes VC6 emit the pair constructor (0x006724f0) and the two _Construct copies, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006724f0( const fn_006dc5c0_tree::iterator& where, tCoopThread** thread, fn_00671d80_map::value_type* value )
 {
-	atexit(fn_006729d0);
+	std::pair<fn_006dc5c0_tree::iterator, bool> result( where, true );
+	std::_Construct( thread, *thread );
+	std::_Construct( value, *value );
 }
+#pragma inline_depth()

@@ -52,14 +52,14 @@ void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_
 		_Refcnt( _Ptr ) = _FROZEN;
 }
 
-// HYPOTHESIS: the timer table's tree with the insert of the map around it; its _Insert is
-// 0x006e4360.
-class fn_006dc090_Tree : public fn_0060ac82_tree
-{
-public:
-	_Pairib insert( const node::value& _V );
-	_Pairib fn_006dc090( const node::value& _V );
-};
+#include "unsorted/fn_006dc090_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 inline fn_0060ac82_tree::_Pairib fn_006dc090_Tree::insert( const node::value& _V )
 {
@@ -103,18 +103,90 @@ fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 	return ( _Pairib( _Ans.first, _Ans.second ) );
 }
 
+#define FN_006D6B60_TREE_NO_DESTROY	// MATCH-ONLY: the erases need none of the destructor's helpers
+#include "unsorted/fn_006d6b60_tree.h"
+#include "unsorted/fn_006dc150_tree.h"
+#include "unsorted/fn_006dd3e0_Tree.h"
+
+// MATCH-ONLY: the iterator's _Inc, by the shared copy the original calls (0x00613c70).
+template<> inline void fn_006dc150_tree::iterator::_Inc()
+{
+	( (fn_00613c70_tree::iterator *)this )->_Inc();
+}
+
+// MATCH-ONLY: the single-element erase the original shares between its trees, 0x006dcfd0, given a
+// node of another tree.
+struct fn_006dc150_shared : public fn_006d6b60_tree
+{
+	void eraseNode( void* node ) { fn_006dcfd0( iterator( (_Nodeptr)node ) ); }
+};
+
+// The library's range erase (<xtree>) of a map of words, with the subtree erase (0x006dd3e0)
+// expanded once.
+// FUNCTION: STARFLEETOP 0x006dc150
+template<> fn_006dc150_tree::iterator fn_006dc150_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			( (fn_006dc150_shared *)this )->eraseNode( ( _F++ )._Mynode() );
+		return ( _F );
+	}
+	else
+	{
+		_Nodeptr _X = _Root();
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			( (fn_006dd3e0_Tree *)this )->fn_006dd3e0( (fn_006dd3e0_Node *)_Right( _Y ) );
+			_Y = _Left( _Y );
+			_Freenode( _X );
+		}
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
 #include "unsorted/fn_006dd420_tree.h"
 extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set< fn_006dbcb0_Value >::_Kfn, std::less< fn_006dbcb0_Value >, std::allocator< fn_006dbcb0_Value > >;	// MATCH-ONLY: emitted by unsorted/fn_006DD000.cpp
+#include "unsorted/fn_006dbcb0_Value_less.h"
+namespace std { template<> void _Construct( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V ); }	// MATCH-ONLY: called (0x006de100), never emitted here
+// MATCH-ONLY: the iterator's _Dec, by the copy the original calls (0x006dde20).
+template<> void std::map< std::string, std::string >::_Imp::iterator::_Dec();
+template<> inline void fn_006dd420_tree::iterator::_Dec()
+{
+	( (std::map< std::string, std::string >::_Imp::iterator *)this )->_Dec();
+}
+
+// The library's insert of one value (<map>), with the tree's (<xtree>) expanded.
+// MATCH-ONLY: on the tree whose _Insert (0x006dd980) the original calls.
+// FUNCTION: STARFLEETOP 0x006dc200
+template<> std::map< std::string, std::string >::_Pairib std::map< std::string, std::string >::insert( const value_type& _X )
+{
+	fn_006dd420_tree::_Pairib _Ans = ( (fn_006dd420_tree *)&_Tr )->insert( (const fn_006dbcb0_Value&)_X );
+	return ( _Pairib( (const iterator&)_Ans.first, _Ans.second ) );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the two members above; not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc150( fn_006dc150_tree& tree, const fn_006dc150_tree::iterator& first, const fn_006dc150_tree::iterator& last,
+	std::map< std::string, std::string >& map, const std::map< std::string, std::string >::value_type& value )
+{
+	tree.erase( first, last );
+	map.insert( value );
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the library's range erase of that tree, with the subtree erase (0x006dd800)
 // inlined once.
 // MATCH-ONLY: written as a member of a derived class, with that loop spelled out, because VC6
 // emits no unused inline member.
-class fn_006dc2f0_Tree : public fn_006dd420_tree
-{
-public:
-	iterator fn_006dc2f0( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dc2f0_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dc2f0
 fn_006dc2f0_Tree::iterator fn_006dc2f0_Tree::fn_006dc2f0( iterator _F, iterator _L )
@@ -247,11 +319,11 @@ void fn_006dc4c0_owner::fn_006dc4c0()
 
 // HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d34a0 erases one element of; the subtree erase is
 // 0x006dd840. A second copy of 0x006d3880.
-class fn_006dc510_Tree : public fn_006d34a0_tree
-{
-public:
-	iterator fn_006dc510( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dc510_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dc510
 fn_006dc510_Tree::iterator fn_006dc510_Tree::fn_006dc510( iterator _F, iterator _L )
@@ -308,6 +380,22 @@ fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator 
 		_Root() = _Nil, _Size = 0;
 		_Lmost() = _Head, _Rmost() = _Head;
 		return ( begin() );
+	}
+}
+
+// The library's tree iterator increment (<xtree>), the copy the trees with 4-byte values share.
+// FUNCTION: STARFLEETOP 0x006dc680
+template<> void fn_006dc680_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
 	}
 }
 
@@ -783,9 +871,6 @@ char* fn_006dcf50( char* _U, const char* _V, unsigned int _N )
 			*_U = *_V;
 	return ( _S );
 }
-
-#define FN_006D6B60_TREE_NO_DESTROY	// MATCH-ONLY: the erase needs none of the destructor's helpers
-#include "unsorted/fn_006d6b60_tree.h"
 
 // The library's single-element tree erase (<xtree>), for the tree of the map 0x006d6b60 destroys.
 // FUNCTION: STARFLEETOP 0x006dcfd0

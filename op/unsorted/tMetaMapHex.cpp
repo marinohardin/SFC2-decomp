@@ -21,12 +21,12 @@ tThreadState *fn_005d4c97();
 // HYPOTHESIS: returns the settings the HexValues lists are read from; the name is not known.
 tSettings *fn_005d481f();
 
-// HYPOTHESIS: the values read once from the HexValues settings and a flag that they are read;
-// their names and where they are defined are not known.
+// HYPOTHESIS: a flag that the HexValues settings are read (into static members of tMetaMapHex);
+// its name and where it is defined are not known.
 extern bool g_00c3849c;
-extern std::vector< long > g_00c38488;
-extern std::vector< long > g_00c38470;
-extern std::vector< float > g_00c38460;
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005391b0
 tMetaMapHex::tMetaMapHex( bool param_1 )

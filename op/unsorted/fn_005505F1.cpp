@@ -2,13 +2,15 @@
 // Evidence:  marker (original file unknown)
 
 #include <string>
+#include <stdlib.h>
 
 #include "unsorted/fn_005505f1_Record.h"
 
+void fn_004bd431();
 
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x005505e5
+void fn_005505e5() { atexit( fn_004bd431 ); }
 
 
 

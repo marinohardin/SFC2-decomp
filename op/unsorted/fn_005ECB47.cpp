@@ -16,12 +16,44 @@ template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0
     reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
 }
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005ecb1a
+void fn_005ecb1a()
+{
+    atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x005ecb2b
+tMatrix g_00c393c0;
+
+// HYPOTHESIS: static members of classes not identified (their destructors are guarded).
+class g_00c393b0_Owner
+{
+public:
+    static std::string g_00c393b0;
+};
+
+class g_00c39398_Owner
+{
+public:
+    static std::string g_00c39398;
+};
+
+// FUNCTION: STARFLEETOP 0x005ecb86
 // FUNCTION: STARFLEETOP 0x005ecb7a
 // FUNCTION: STARFLEETOP 0x005ecb47
-std::string g_00c393b0 = "Briefing_Timer_A";
+std::string g_00c393b0_Owner::g_00c393b0 = "Briefing_Timer_A";
+// FUNCTION: STARFLEETOP 0x005ecbec
 // FUNCTION: STARFLEETOP 0x005ecbe0
 // FUNCTION: STARFLEETOP 0x005ecbad
-std::string g_00c39398 = "Briefing_Timer_B";
+std::string g_00c39398_Owner::g_00c39398 = "Briefing_Timer_B";
 
 #include "unsorted/fn_005eccbb_Object.h"
 // The declaration that stood here is in that header; the blank lines keep this unit's
@@ -93,8 +125,8 @@ void fn_005eccbb_Object::fn_005ecd58()
     if ( buffer )
     {
         fn_004d3278( (long)buffer, 0, 0, 0, 0, 800, 600 );
-        fn_004d3278( (long)g_00c393b0.c_str(), 0, 0, 0, 0, 800, 600 );
-        fn_004d3278( (long)g_00c39398.c_str(), 0, 0, 0, 0, 800, 600 );
+        fn_004d3278( (long)g_00c393b0_Owner::g_00c393b0.c_str(), 0, 0, 0, 0, 800, 600 );
+        fn_004d3278( (long)g_00c39398_Owner::g_00c39398.c_str(), 0, 0, 0, 0, 800, 600 );
     }
     field_0 = buffer;
 }
@@ -108,8 +140,8 @@ void fn_005eccbb_Object::fn_005ecde8()
     if ( buffer )
     {
         fn_004d3306( (long)buffer );
-        fn_004d3306( (long)g_00c393b0.c_str() );
-        fn_004d3306( (long)g_00c39398.c_str() );
+        fn_004d3306( (long)g_00c393b0_Owner::g_00c393b0.c_str() );
+        fn_004d3306( (long)g_00c39398_Owner::g_00c39398.c_str() );
     }
     field_0 = buffer;
 }

@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: fPixFmt's atexit destructor calls it
 #include <math.h>
 #include "unsorted/tSWView3D.h"
 #include "unsorted/tClut.h"
@@ -17,7 +18,7 @@ extern char g_00c7c56c;
 extern unsigned long g_00c7c54c;    // the bits a sum's channels overflow into
 
 // FUNCTION: STARFLEETOP 0x006b1050
-bool tSWView3D::vfunction98(int a, int b, int c, unsigned char d)
+unsigned char tSWView3D::mDrawPolygon(int a, int b, int c, unsigned char d)
 {
 	if (c < 0 || c >= 0x1000 || !field_5fb0)
 		return false;
@@ -98,7 +99,7 @@ static __forceinline unsigned long PointColor(tView3DExt::tPolyVtx &v, const tGL
 // HYPOTHESIS: not exact by the two pixel stores: the original computes the row address in ecx
 // with the surface bits in eax, and loads the colour's low word before it adds the two.
 // FUNCTION: STARFLEETOP 0x006b1230
-bool tSWView3D::vfunction100(int mode, int count)
+unsigned char tSWView3D::mDrawPoints(int mode, int count)
 {
 	if (mode)
 		return false;
@@ -168,7 +169,7 @@ bool tSWView3D::vfunction100(int mode, int count)
 // the loops hold the depth in a register and spill the count); that union for the colour alone
 // (86.3%). Counting up to dx and dy gives the same loops as counting them down.
 // FUNCTION: STARFLEETOP 0x006b1660
-bool tSWView3D::vfunction99(int mode)
+unsigned char tSWView3D::mDrawLine(int mode)
 {
 	if (mode)
 		return false;
@@ -367,6 +368,21 @@ bool tSWView3D::vfunction99(int mode)
 	}
 	return true;
 }
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c7c5b0, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x006b1bd0
+tMatrix g_00c7c5b0;
+
+// MATCH-ONLY: the manifest tool reads a global's definition only without a parenthesis.
+#define CLUT_PIX_FMT_ID ( (tGLPixFmt::ePixFmtID)2 )
+
+// HYPOTHESIS: the original registers the atexit destructor (0x006b1c10) inside the initializer; VC6
+// emits the registration as a function of its own here.
+// FUNCTION: STARFLEETOP 0x006b1bf0
+tGLPixFmt tClut::fPixFmt = CLUT_PIX_FMT_ID;
 
 // FUNCTION: STARFLEETOP 0x006b1c30
 tClut *tClut::mNew( const tGLRgbQuad *param_1 )

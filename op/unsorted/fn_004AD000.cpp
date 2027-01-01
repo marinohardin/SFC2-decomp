@@ -6,6 +6,8 @@
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tObject_0096ed60.h"
+#include <math.h>
+#include <stdlib.h>
 #include <float.h>
 #include <list>
 #include "unsorted/fn_00510a85_object.h"
@@ -214,7 +216,38 @@ void fn_00510a85_object::fn_004adc89()
 	queue->erase( queue->begin(), queue->end() );
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for the matrix below, whose destructor is empty
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x004adcb2
+void fn_004adcb2()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00918a90; its name is not known.
+// FUNCTION: STARFLEETOP 0x004adcc3
+tMatrix g_00918a90;
+
+extern const float g_007a13a0;
+extern const double g_007a1398;
+extern const double g_007a13a8;
+extern const double g_007977c8;
+
+// HYPOTHESIS: an angle computed from four constants; its name is not known.
+// FUNCTION: STARFLEETOP 0x004adcda
+double g_00918a88 = g_007a13a0 * g_007977c8 * g_007a13a8 * g_007a1398;
+
+// HYPOTHESIS: the tangent of the angle above; its name is not known.
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00918a80_VALUE tan( g_00918a88 )
+// FUNCTION: STARFLEETOP 0x004adcfe
+double g_00918a80 = g_00918a80_VALUE;
+
 // HYPOTHESIS: the one camera manager; its name is not known.
+// FUNCTION: STARFLEETOP 0x004add37
 // FUNCTION: STARFLEETOP 0x004add2b
 // FUNCTION: STARFLEETOP 0x004add21
 tCameraMgrEx g_00918890;

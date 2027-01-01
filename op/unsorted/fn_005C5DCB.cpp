@@ -14,6 +14,17 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005c5dbf
+void fn_005c5dbf()
+{
+	atexit( fn_004bd431 );
+}
+
 // MATCH-ONLY: the cast reaches the callback under the name its own unit claims it with.
 // FUNCTION: STARFLEETOP 0x005c5dcb
 nAsyncTimeProcedures::tRSVP::tRSVP( void* relay ) :

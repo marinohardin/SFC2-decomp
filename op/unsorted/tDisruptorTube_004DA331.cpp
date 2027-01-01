@@ -184,6 +184,7 @@ int tDisruptorTube::fn_004da651(int step, float range)
 	return damage;
 }
 
+// FUNCTION: STARFLEETOP 0x004da7db
 // FUNCTION: STARFLEETOP 0x004da7cf
 // FUNCTION: STARFLEETOP 0x004da7c5
 tDisruptor1_Creator g_Disruptor1_Creator;

@@ -1,5 +1,8 @@
 #include <windows.h>
 #include <stdlib.h>
+#include <math.h>
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "Source/entity/entity_physical.h"
 #include "Tiger/tcrandsequence.h"
 #include "unsorted/fn_00432316_owner.h"
@@ -237,6 +240,26 @@ void tState_Tactical::fn_004b94e3(tGLSurface *surface, int param_2)
 	fn_004b71af((int *)&rect);
 	dc.mTextOut(rect.left, rect.top, text, -1, 1);
 }
+
+// HYPOTHESIS: a global tMatrix at 0x00919ff0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b9767
+// FUNCTION: STARFLEETOP 0x004b9778
+tMatrix g_00919ff0;
+
+extern const double g_007a1700;
+extern const double g_007a13a8;
+extern const double g_007977c8;
+
+// HYPOTHESIS: half the field of view in radians; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b978f
+double g_00919fe8 = g_007a170c * g_007977c8 * g_007a13a8 * g_007a1700;
+
+// HYPOTHESIS: the tangent of the angle above; its name is not known.
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00919fe0_VALUE tan( g_00919fe8 )
+// FUNCTION: STARFLEETOP 0x004b97b3
+double g_00919fe0 = g_00919fe0_VALUE;
 
 // Fits the 3D view into a rectangle: clips it to field_1e0, keeps the result in field_1f0, sets the
 // viewport and the projection, and places the texts along the bottom edge. Returns false when there

@@ -3,10 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #include <list>
 #include <set>
 #include <new>
-
 #include "unsorted/fn_004832b3_elem.h"
 #include "unsorted/tListIterator_004cf9b3.h"
 

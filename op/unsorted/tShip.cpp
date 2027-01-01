@@ -13,7 +13,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "unsorted/tShip.h"
 #include "unsorted/tSpecEntry.h"

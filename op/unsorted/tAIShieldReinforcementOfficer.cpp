@@ -18,12 +18,12 @@ extern float g_007959c8;
 
 // HYPOTHESIS: the six 12-byte records at 0x0096e5c8 and the 0x48-byte object built from
 // pointers to them; neither has a name in the exe. The object's destructor is 0x004afa40.
-struct fn_00524933_Entry
-{
-	int field_0x0[3];
-};
+#include "unsorted/fn_0051a96a_Holder.h"
 
-extern fn_00524933_Entry g_0096e5c8[6];
+
+
+
+
 
 #include "unsorted/fn_00524933.h"
 
@@ -47,7 +47,7 @@ tAIShieldReinforcementOfficer::tAIShieldReinforcementOfficer(int aShipID)
 	fn_00524933_Entry *entries[6];
 	for (int i = 0; i < 6; i++)
 	{
-		entries[i] = &g_0096e5c8[i];
+		entries[i] = (fn_00524933_Entry *)&g_0096e5c8[i];
 	}
 	*(fn_00524933 **)((char *)this + 0x20) = new fn_00524933(entries, 6);
 }

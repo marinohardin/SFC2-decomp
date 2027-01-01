@@ -25,6 +25,17 @@ const char *fn_0060e0cf( short aIndex );
 extern tEntityMgr g_008e1060;
 extern fn_0040a621_List g_008949a0;
 
+// MATCH-ONLY: reads a value for 0x0045a112, which never sets the values before it sends them. It
+// loads two of them, each on its own from the same address, as when each read has an array of its
+// own. With the index by reference the index gets edi and gNetControl's address ebx, as in the
+// original; with arrays in the function itself the two registers are exchanged.
+// HYPOTHESIS: three values, by the room on the stack; what the original had here is not known.
+inline int fn_inline_value( const int &index )
+{
+	int values[3];
+	return values[index];
+}
+
 // FUNCTION: STARFLEETOP 0x0045a0f1
 void fn_0045a0f1_owner::fn_0045a0f1()
 {
@@ -39,8 +50,6 @@ void fn_0045a0f1_owner::fn_0045a0f1()
 
 // Sends a player the message that creates each ship of the local team's list, then the one that
 // names the session's script.
-// HYPOTHESIS: differs only in two registers: the original keeps gNetControl's address in ebx and
-// the index in edi, and here they are the other way round.
 // FUNCTION: STARFLEETOP 0x0045a112
 void fn_004587a5_Object::fn_0045a112( int aPlayer )
 {
@@ -51,11 +60,6 @@ void fn_004587a5_Object::fn_0045a112( int aPlayer )
 		std::vector<int> *ships = gObject_0090be60->fn_00426f1a( gObject_0092deb4->vfunction33() );
 		if( ships )
 		{
-			// The original never sets these values before it sends them.
-			// HYPOTHESIS: two arrays that share their place on the stack, as each is loaded on its
-			// own from the same address; three values each, by the room there.
-			int values1[3];
-			int values2[3];
 			int index = 0;
 			for( std::vector<int>::iterator it = ships->begin(); it != ships->end(); ++it )
 			{
@@ -73,8 +77,8 @@ void fn_004587a5_Object::fn_0045a112( int aPlayer )
 					msg.field_0x44 = ship->fTeam;
 					msg.field_0x4c = ship->vfunction44();
 					strcpy( msg.field_0x74, ship->vfunction42() );
-					msg.field_0x274 = values1[index];
-					msg.field_0x48 = values2[index];
+					msg.field_0x274 = fn_inline_value( index );
+					msg.field_0x48 = fn_inline_value( index );
 					msg.field_0x27c = ( (fn_00419be0_owner *)ship )->fn_00419be0();
 					specs.fn_00408ff5( &msg.field_0x24, 2 );
 					gNetControl.mQueueMsg( &msg, 0xd, aPlayer, -1, 0.0 );

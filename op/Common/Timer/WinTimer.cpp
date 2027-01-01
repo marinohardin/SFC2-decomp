@@ -112,3 +112,56 @@ void __stdcall tWinTimer::WinTimerCallback( unsigned int timerId, unsigned int m
 		}
 	}
 }
+
+#line 117 "WinTimer.cpp"
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070f9e0
+void fn_0070f9e0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070fa10
+void fn_0070fa10()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070fa40
+void fn_0070fa40()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070fa70
+void fn_0070fa70()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070faa0
+void fn_0070faa0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070fad0
+void fn_0070fad0()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x0070fb00
+void fn_0070fb00()
+{
+	atexit( fn_004bd431 );
+}

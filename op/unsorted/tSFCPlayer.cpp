@@ -77,14 +77,14 @@ class tNotifiee;
 // instantiation whose constructor the exe's other callers name.
 
 // tObject_004cf9b3 is in unsorted/tObject_004cf9b3.h; empty lines keep the line numbers.
-
-
-
-
-
-
-
-
+#include "unsorted/fn_004d1fcf_owner.h"
+// MATCH-ONLY: the set's tree destructor is claimed as fn_004d1fcf_owner's (0x004d1b97); the set's
+// own, below, calls it by that name.
+typedef std::set<tNotifiee *>::_Imp fn_004d1b97_tree;
+template<> inline fn_004d1b97_tree::~_Tree()
+{
+	( (fn_004d1fcf_owner *)this )->fn_004d1b97();
+}
 
 
 
@@ -546,6 +546,10 @@ tSFCPlayer::~tSFCPlayer()
 
 // The default constructor closure of the arrays' sets: VC6 generates it, with no source line.
 // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAEXXZ
+
+// The destructor of the arrays' sets, which the constructor and the destructor hand to the vector
+// iterators.
+// FUNCTION: STARFLEETOP 0x004cf9c6 ??1?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004cfb31
 void tSFCPlayer::vfunction2(tSFCStream &s, unsigned mode)

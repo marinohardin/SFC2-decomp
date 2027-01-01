@@ -494,6 +494,17 @@ void fn_0073a2a0()
 	}
 }
 
+extern void (__cdecl *g_0088ebc0)( int code );
+
+// FUNCTION: STARFLEETOP 0x0073a3a8
+extern "C" void __cdecl _amsg_exit( int code )
+{
+	if ( g_00c7fed4 == 1 )
+		fn_00745df0();
+	fn_00745e29( code );
+	g_0088ebc0( 255 );
+}
+
 // FUNCTION: STARFLEETOP 0x0073a3cd
 void fn_0073a3cd( int error )
 {

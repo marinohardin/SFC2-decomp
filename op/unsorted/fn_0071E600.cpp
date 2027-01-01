@@ -6,11 +6,12 @@
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_0074d41f_Object.h"
 #include <vector>
+#include <ios>
 
 extern "C" int atexit(void (*func)(void));
 
-// MATCH-ONLY: declared only, so that the library's _Construct stays a call (0x006f89e0).
-namespace std { template<> void _Construct( unsigned char* _P, const unsigned char& _V ); }
+
+
 
 // The library's vector::insert( iterator, const T& ) for bytes.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as the
@@ -30,20 +31,14 @@ void fn_0071e600_use( std::vector< unsigned char >* v, const unsigned char& valu
 	(v->*insert)( v->end(), value );
 }
 
-// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb1; its name is not known.
-// FUNCTION: STARFLEETOP 0x0071e7b0
-fn_0074d41f_Object g_00c7fdb1;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071e7d0 is not defined in a unit yet.
-void fn_0071e7d0();
-
+// HYPOTHESIS: a global at 0x00c7fdb1, a std::ios_base::Init by what it calls; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071e7d0
 // FUNCTION: STARFLEETOP 0x0071e7c0
-void fn_0071e7c0()
-{
-	atexit(fn_0071e7d0);
-}
+// FUNCTION: STARFLEETOP 0x0071e7b0
+std::ios_base::Init g_00c7fdb1;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdb0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071e810
 // FUNCTION: STARFLEETOP 0x0071e800
 // FUNCTION: STARFLEETOP 0x0071e7f0
 fn_0074d8ad_Object g_00c7fdb0;

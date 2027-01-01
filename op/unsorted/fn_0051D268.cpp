@@ -2,6 +2,12 @@
 #include <functional>
 #include "unsorted/fn_0051cb7d_element.h"
 #include "unsorted/tAIAdmiral.h"
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e8a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051d25c
+// FUNCTION: STARFLEETOP 0x0051d50f
+g_0096d858_Owner g_0096e8a0;
 
 // The library's _Sort (<algorithm>) for the records 0x0051bfdc sorts, called by 0x0051d1af.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -89,6 +95,19 @@ struct fn_0051d530_Record {
     long m0c;
     fn_0051d530_Record(long a, long b, long c);
 };
+
+#include "unsorted/fn_0096e7c8_Object.h"
+#include "unsorted/fn_0051d5d9_Holder.h"
+
+// MATCH-ONLY: written inline here so that the global's initializer jumps to 0x0051d592, which is
+// claimed as an ordinary member of the holder.
+inline fn_0096e7c8_Object::fn_0096e7c8_Object()
+{
+	((fn_0051d5d9_Holder*)this)->fn_0051d592();
+}
+
+// FUNCTION: STARFLEETOP 0x0051d526
+fn_0096e7c8_Object g_0096e7c8;
 
 // FUNCTION: STARFLEETOP 0x0051d530
 fn_0051d530_Record::fn_0051d530_Record(long a, long b, long c)

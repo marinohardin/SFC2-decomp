@@ -13,6 +13,7 @@ void tPhaserXBank::fn_004e6461()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004e64b8
 // FUNCTION: STARFLEETOP 0x004e64ac
 // FUNCTION: STARFLEETOP 0x004e64a2
 tPhX_Creator g_PhX_Creator;

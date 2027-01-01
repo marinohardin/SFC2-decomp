@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_00571a58_owner.h"
@@ -56,6 +58,11 @@ public:
 };
 
 }
+
+// HYPOTHESIS: a global matrix at 0x009132d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047bc73
+// FUNCTION: STARFLEETOP 0x0047bc84
+tMatrix g_009132d0;
 
 // FUNCTION: STARFLEETOP 0x0047bc96
 char *tState_Namespace_Setup::tState_Setup::vfunction13()
@@ -219,13 +226,16 @@ bool tState_Namespace_Setup::tState_Setup::fn_0047c08a()
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x0047c116
 // FUNCTION: STARFLEETOP 0x0047c10a
 // FUNCTION: STARFLEETOP 0x0047c100
 tState_Namespace_Setup::tState_Setup g_009132a8;
 
-// The implicit destructor. Its scalar deleting destructor (0x0047c17b) belongs to another unit.
+// The implicit destructor and, below, its scalar deleting destructor.
 // FUNCTION: STARFLEETOP 0x0047c120 ??1tState_Setup@tState_Namespace_Setup@@UAE@XZ
 
 // HYPOTHESIS: the implicit constructor too; it lies among the functions VC6 emits after the
 // global's initializer, not in source order.
 // FUNCTION: STARFLEETOP 0x0047c155 ??0tState_Setup@tState_Namespace_Setup@@QAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0047c17b ??_GtState_Setup@tState_Namespace_Setup@@UAEPAXI@Z

@@ -31,6 +31,7 @@ namespace WONAPI { class Thread
 
 		void fn_start();
 		void fn_stop();
+		void fn_006d16a0();	// HYPOTHESIS: a slot of the vftable
 
 		Event m_event;
 		unsigned long m_thread;
@@ -40,7 +41,9 @@ namespace WONAPI { class Thread
 }
 
 #ifdef WONAPI_THREAD_DESTRUCTOR_BODIES	// MATCH-ONLY: for the unit whose original expands them
+// FUNCTION: STARFLEETOP 0x006e0b50
 inline WONAPI::Event::~Event() { ::CloseHandle( m_handle ); }
+// FUNCTION: STARFLEETOP 0x006f2690
 inline WONAPI::Thread::~Thread() {}
 #endif
 

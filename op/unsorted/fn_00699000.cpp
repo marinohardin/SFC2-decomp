@@ -1,5 +1,5 @@
 // Unit:      unsorted/fn_00699000.cpp
-// Functions: 0x00699660 to 0x00699b92, 9 in op/UNITS.tsv
+// Functions: 0x00699660 to 0x00699ba0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
@@ -73,9 +73,9 @@ void fn_006996e0()
 	}
 }
 
-// Takes back what 0x006996e0 did.
+// Takes back what 0x006996e0 did. The window is not used.
 // FUNCTION: STARFLEETOP 0x00699770
-void fn_00699770()
+void fn_00699770( HWND window )
 {
 	BOOL old;
 
@@ -210,12 +210,12 @@ int fn_006997c0( HINSTANCE instance, char *commandLine, int show )
 			}
 
 			fn_00699b30();
-			( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+			fn_00699770( (HWND)g_00c69d08 );
 			return 0;
 		}
 		catch ( ... )
 		{
-			( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+			fn_00699770( (HWND)g_00c69d08 );
 			throw;
 		}
 	}
@@ -245,4 +245,199 @@ void fn_00699b30()
 			}
 		}
 	}
+}
+
+extern int g_00c69fd4;	// HYPOTHESIS: the window's GWL_ID value while it has its frame
+extern int g_00c69fd8;	// HYPOTHESIS: a screen saver may start while it is set
+extern int g_00c69fe0;	// HYPOTHESIS: set while the application itself changes the window's size
+
+int fn_0069a170();
+void fn_0069a190();
+int fn_0069a1f0( UINT message, WPARAM wParam, LPARAM lParam );
+int fn_0069a230( unsigned int key );
+int fn_0069a440( unsigned int key );
+
+// The window procedure: hands the mouse, the keys and the window's state to the application.
+// 0x00699770 does not read the window it is given; 0x0069a1f0 takes the message and its two
+// parameters, as the calls below show.
+// FUNCTION: STARFLEETOP 0x00699ba0
+LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM lParam )
+{
+	fn_0069a170_Object *object;
+
+	if ( message >= WM_MOUSEFIRST && message <= WM_MBUTTONDBLCLK )
+	{
+		POINT point;
+		point.x = (short)LOWORD( lParam );
+		point.y = (short)HIWORD( lParam );
+		int event;	// the original leaves it unset for any other message
+		switch ( message )
+		{
+			case WM_MOUSEMOVE:		event = 1;	break;
+			case WM_LBUTTONDOWN:	event = 2;	break;
+			case WM_LBUTTONUP:		event = 3;	break;
+			case WM_LBUTTONDBLCLK:	event = 4;	break;
+			case WM_RBUTTONDOWN:	event = 8;	break;
+			case WM_RBUTTONUP:		event = 9;	break;
+			case WM_RBUTTONDBLCLK:	event = 10;	break;
+			case WM_MBUTTONDOWN:	event = 5;	break;
+			case WM_MBUTTONUP:		event = 6;	break;
+			case WM_MBUTTONDBLCLK:	event = 7;	break;
+		}
+
+		int flags = 0;
+		if ( wParam & MK_CONTROL )
+			flags |= 8;
+		if ( wParam & MK_SHIFT )
+			flags |= 0x10;
+		if ( wParam & MK_LBUTTON )
+			flags |= 1;
+		if ( wParam & MK_RBUTTON )
+			flags |= 4;
+		if ( wParam & MK_MBUTTON )
+			flags |= 2;
+
+		object = (fn_0069a170_Object *)fn_0040c28c();
+		if ( !g_00c69fd0 && object && object->vfunction18( point.x, point.y, flags, event ) )
+			return 0;
+		return DefWindowProc( window, message, wParam, lParam );
+	}
+
+	switch ( message )
+	{
+		case WM_CREATE:
+			g_00c69d08 = (int)window;
+			g_00c69fd4 = GetWindowLong( window, GWL_ID );
+			return fn_0069a170() ? 0 : -1;
+
+		case WM_PAINT:
+			fn_0069a190();
+			return 0;
+
+		case WM_SIZE:
+			if ( wParam == SIZE_RESTORED )
+			{
+				g_00c69fc0 = LOWORD( lParam );
+				g_00c69fc8 = HIWORD( lParam );
+			}
+			break;
+
+		case WM_SETFOCUS:
+			object = (fn_0069a170_Object *)fn_0040c28c();
+			if ( object )
+				object->vfunction22();
+			break;
+
+		case WM_KILLFOCUS:
+			object = (fn_0069a170_Object *)fn_0040c28c();
+			if ( object )
+				object->vfunction23();
+			break;
+
+		case WM_ACTIVATE:
+			if ( LOWORD( wParam ) != WA_INACTIVE && HIWORD( wParam ) == 0 )
+			{
+				if ( !g_00c69fe4 )
+				{
+					g_00c69fe4 = 1;
+					object = (fn_0069a170_Object *)fn_0040c28c();
+					if ( object )
+						object->vfunction21( 1 );
+				}
+			}
+			else
+			{
+				if ( g_00c69fe4 )
+				{
+					g_00c69fe4 = 0;
+					object = (fn_0069a170_Object *)fn_0040c28c();
+					if ( object )
+						object->vfunction21( 0 );
+				}
+			}
+			break;
+
+		case WM_ACTIVATEAPP:
+			g_00c69e14 = wParam != 0;
+			break;
+
+		case WM_SYSKEYDOWN:
+			if ( wParam != VK_F10 )
+				break;
+			// F10 is handled as any other key.
+		case WM_KEYDOWN:
+			object = (fn_0069a170_Object *)fn_0040c28c();
+			if ( !object || g_00c69fd0 )
+				return 0;
+			if ( object->vfunction14() )
+			{
+				int key = fn_0069a230( wParam );
+				if ( key && object->vfunction15( key ) )
+					return 0;
+			}
+			else
+			{
+				int key = fn_0069a440( wParam );
+				if ( key && object->vfunction17( key ) )
+					return 0;
+			}
+			break;
+
+		case WM_CHAR:
+			object = (fn_0069a170_Object *)fn_0040c28c();
+			if ( !object || g_00c69fd0 )
+				return 0;
+			if ( object->vfunction14() )
+				return object->vfunction16( wParam );
+			if ( object->vfunction17( wParam ) )
+				return 0;
+			break;
+
+		case WM_GETMINMAXINFO:
+			if ( !g_00c69fe0 )
+			{
+				MINMAXINFO *info = (MINMAXINFO *)lParam;
+				info->ptMaxSize.x = g_00c69fcc;
+				info->ptMaxSize.y = g_00c69fbc;
+				info->ptMaxPosition.x = 0;
+				info->ptMaxPosition.y = 0;
+				info->ptMaxTrackSize.x = g_00c69fcc;
+				info->ptMaxTrackSize.y = g_00c69fbc;
+				info->ptMinTrackSize.x = g_00c69fcc;
+				info->ptMinTrackSize.y = g_00c69fbc;
+				return 0;
+			}
+			break;
+
+		case WM_COMMAND:
+			if ( fn_0069a1f0( message, wParam, lParam ) )
+				return 0;
+			break;
+
+		case WM_PALETTECHANGED:
+			if ( (HWND)wParam == window )
+				break;
+			// Another window changed the palette: draw again.
+		case WM_QUERYNEWPALETTE:
+			object = (fn_0069a170_Object *)fn_0040c28c();
+			if ( !g_00c69fd0 && object )
+				object->vfunction9();
+			InvalidateRect( window, NULL, FALSE );
+			break;
+
+		case WM_SYSCOMMAND:
+			if ( wParam == SC_SCREENSAVE && !g_00c69fd8 )
+				return 0;
+			break;
+
+		case WM_DESTROY:
+			fn_00699770( window );
+			PostQuitMessage( 0 );
+			return 0;
+
+		case WM_CLOSE:
+			DestroyWindow( window );
+			return 0;
+	}
+	return DefWindowProc( window, message, wParam, lParam );
 }

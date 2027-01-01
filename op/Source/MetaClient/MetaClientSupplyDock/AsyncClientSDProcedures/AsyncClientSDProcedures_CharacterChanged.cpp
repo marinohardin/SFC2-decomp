@@ -14,21 +14,21 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncClientSupplyDockProcedures;
 
+#include "Tiger/tvectormath.h"
 
+extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: the atexit registration of a global whose destructor is the one folded at
+// 0x004bd431; the global is not identified.
+void fn_004bd431();
 
+// FUNCTION: STARFLEETOP 0x005f4507
+void fn_005f4507()
+{ atexit(fn_004bd431); }
 
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: a global matrix at 0x00c397d8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f4518
+tMatrix g_00c397d8;
 
 
 // FUNCTION: STARFLEETOP 0x005f452a

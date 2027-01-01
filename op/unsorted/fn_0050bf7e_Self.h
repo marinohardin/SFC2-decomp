@@ -4,9 +4,12 @@
 #ifndef fn_0050bf7e_Self_h
 #define fn_0050bf7e_Self_h 1
 
-struct fn_0050bf7e_Self
+#include "unsorted/fn_0052486f_Owner.h"
+
+// HYPOTHESIS: the flag and its constructor (0x0052486f) are those of fn_0052486f_Owner: the four
+// timers' initializers call it.
+struct fn_0050bf7e_Self : fn_0052486f_Owner
 {
-	bool	m00;
 	float	m04;
 	float	m08;
 };

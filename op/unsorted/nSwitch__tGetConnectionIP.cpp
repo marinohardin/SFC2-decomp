@@ -21,6 +21,11 @@ nSwitch::tGetConnectionIP::tGetConnectionIP( const tAddress& address, int32 para
 {
 }
 
+// The deleting destructor of the request; the compiler generates it. The destructor it calls is
+// 0x00714750.
+
+// FUNCTION: STARFLEETOP 0x007267d0 ??_GtGetConnectionIP@nSwitch@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x007267f0
 nSwitch::tGetConnectionIP::tGetConnectionIP()
 {
@@ -44,4 +49,14 @@ inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
 void nSwitch::tGetConnectionIP::StreamIn( nDataStore::tInput& input )
 {
 	input >> field_0c >> field_54 >> field_58;
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x00726b90
+void fn_00726b90()
+{
+	atexit( fn_004bd431 );
 }

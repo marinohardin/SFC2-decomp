@@ -1840,6 +1840,13 @@ unsigned char twStandardSoundChannel::mSet3DSoundPosition( tPoint3* position )
 	return kTrue;
 }
 
+#line 1844 "twSound.cpp"
+// HYPOTHESIS: a global tMatrix at 0x00c64740, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x00644950
+tMatrix g_00c64740;
+#line 1924 "twSound.cpp"
+
 // FUNCTION: STARFLEETOP 0x00644970
 unsigned char twStandardSoundChannel::mSet3DSoundOrientation( tPoint3* orientation )
 {
@@ -2010,6 +2017,23 @@ long twSoundPart::mDuplicateSoundChannel( long channel )
 	}
 	mReleaseControl();
 	return handle;
+}
+
+// HYPOTHESIS: only the word this sets is known. The body is shared with other one-word setters.
+namespace CryptoPP { class Fork
+{
+public:
+	void SelectOutPort( unsigned int port );
+
+	char			m00[8];
+	unsigned int	m08;
+};
+}
+
+// FUNCTION: STARFLEETOP 0x006454d0
+void CryptoPP::Fork::SelectOutPort( unsigned int port )
+{
+	m08 = port;
 }
 
 // MATCH-ONLY: the #line directives set the original's line numbers (2419, 2436), as for mDuplicateSoundChannel above.

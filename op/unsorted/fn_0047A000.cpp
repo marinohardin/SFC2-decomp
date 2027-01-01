@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 #include "Common/Log/LogStream.h"
 #include "Switch/Switch.h"

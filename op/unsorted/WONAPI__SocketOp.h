@@ -37,33 +37,88 @@ namespace WONAPI { template< class T > class SmartPtr
 		}
 #endif
 		T* get() const { return m_value; }
+#if defined( WONAPI_SMARTPTR_RELEASE_EXPANDED )	// MATCH-ONLY: 0x006e1490 and 0x006e1520 expand the release
 		~SmartPtr()
 		{
 			if( m_value )
-				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+			{
+				fn_0046de63_Object* value = reinterpret_cast< fn_0046de63_Object* >( m_value );
+				if( ::InterlockedDecrement( reinterpret_cast< LONG* >( value ) + 1 ) <= 0 )
+					delete value;
+			}
 		}
+#elif defined( WONAPI_SOCKETOP_DTOR_EXPANDED )	// MATCH-ONLY: the body of 0x0046de63, expanded in 0x006cfc00
+		~SmartPtr()
+		{
+			if( m_value )
+				fn_release( reinterpret_cast< fn_0046de63_Object* >( m_value ) );
+		}
+		static void fn_release( fn_0046de63_Object* object )
+		{
+			if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )
+				delete object;
+		}
+#else
+		~SmartPtr()
+		{
+			if( m_value )
+#ifdef FN_0046DE63_CALLED	// MATCH-ONLY: for unsorted/fn_006D2000.cpp: the const one is expanded, the other called
+				reinterpret_cast< const fn_0046de63_Object* >( m_value )->fn_0046de63();
+#else
+				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
+#endif
+		}
+#endif
 
 	private:
 		T* m_value;
 	};
 }
 
-// The exe's RTTI gives it a base of its own (WONAPI::RefCount), kept here in the unnamed bytes.
-namespace WONAPI { class AsyncOp
-	{
+#ifdef WONAPI_ASYNCOP_MEMBERS	// MATCH-ONLY: for the unit of the constructor, which needs the base and members
+#ifndef WONAPI_REFCOUNT_COUNT
+#define WONAPI_REFCOUNT_COUNT
+#endif
+#include "unsorted/tWONMemberCallback.h"
+#include "unsorted/fn_006e0aa0_section.h"
+#endif
+
+// The exe's RTTI gives it the base WONAPI::RefCount.
+// MATCH-ONLY: only the unit of the constructor sees that base. For the others the count is in the
+// unnamed bytes: a base, even an empty one, swaps two reloads in 0x005d6617.
+#ifdef WONAPI_ASYNCOP_MEMBERS
+#define AsyncOp AsyncOp : public WONAPI::RefCount
+#endif
+namespace WONAPI { class AsyncOp {
+#undef AsyncOp
 	public:
 		AsyncOp();	// 0x006e03d0
 		virtual ~AsyncOp();	// 0x006e0440
 
 	private:
+#ifdef WONAPI_ASYNCOP_MEMBERS
+		fn_006e0aa0_section field_08;
+#else
 		char field_04[ 0x20 - 0x04 ];
+#endif
 
 	public:
 		// HYPOTHESIS: 0x005d7ed9 assigns it the connection's member at +0x128 through 0x005d91cc.
+#ifdef WONAPI_ASYNCOP_MEMBERS
+		fn_006e0440_ref field_20;
+#else
 		fn_005d91cc_object field_20;
+#endif
 
 	private:
+#ifdef WONAPI_ASYNCOP_MEMBERS
+		// HYPOTHESIS: the types and meaning; the constructor stores these values.
+		unsigned long field_24;
+		unsigned long field_28;
+		long field_2c;
+#else
 		char field_24[ 0x30 - 0x24 ];
+#endif
 
 	public:
 		// HYPOTHESIS: the dword 0x005d8ab2 tests before it queues its work item; type and meaning
@@ -71,22 +126,41 @@ namespace WONAPI { class AsyncOp
 		long field_30;
 
 	private:
+#ifdef WONAPI_ASYNCOP_MEMBERS
+		bool field_34;
+		// HYPOTHESIS: a counted pointer; the constructor zeroes it.
+		fn_006e0440_ref field_38;
+#else
 		char field_34[ 0x3c - 0x34 ];
+#endif
 	};
 }
 
-// HYPOTHESIS: the buffer at +0x54 of a receive operation; only its destructor's name is known.
+// HYPOTHESIS: the buffer at +0x54 of a receive operation. Its members are those of tObject_006e3240
+// (tObject_006e3240.h), the name under which the other members of this class are claimed.
 namespace WONAPI { class WriteBuffer
 	{
 	public:
 		// HYPOTHESIS: the parameter's type; its callers pass 4, the size of the length in front.
 		WriteBuffer( unsigned char param_1 );	// 0x006e3280
-		~WriteBuffer();	// 0x006e32d0
+#ifdef THREAD_NO_STEPS_OR_STACK_WORK	// MATCH-ONLY: set by fn_005D6000.cpp; virtual swaps two reloads in 0x005d6617
+		~WriteBuffer();
+#else
+		virtual ~WriteBuffer();	// 0x006e32d0
+#endif
 
+#ifdef WONAPI_WRITEBUFFER_MEMBERS	// MATCH-ONLY: set by fn_006E3000.cpp, which defines the two above
+		unsigned char m04;
+		unsigned long m08;
+		unsigned long m0c;
+		char* m10;
+#else
 	private:
-		char field_00[ 0x14 ];
+		char field_04[ 0x10 ];
+#endif
 	};
 }
+
 
 // HYPOTHESIS: the 12 bytes at +0x54 of a send operation, built over the data by 0x006e16c0.
 namespace WONAPI { class fn_006e16c0_object
@@ -107,12 +181,32 @@ namespace WONAPI { class fn_006e16c0_object
 namespace WONAPI { class fn_006dc760_object
 	{
 	public:
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: the body of 0x006dc760, expanded in 0x006cf0e0
+		fn_006dc760_object( fn_0046de63_Object* value ) :
+			m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
+		{
+		}
+		fn_0046de63_Object* get() const { return m_value; }
+#else
 		fn_006dc760_object( fn_0046de63_Object* value );	// 0x006dc760
+#endif
 		~fn_006dc760_object()
 		{
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: the body of 0x0046de63, expanded in 0x006cf1c0
+			if( m_value )
+				fn_release( m_value );
+#else
 			if( m_value )
 				m_value->fn_0046de63();
+#endif
 		}
+#ifdef WONAPI_SOCKETOP_DTOR_EXPANDED
+		static void fn_release( fn_0046de63_Object* object )
+		{
+			if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )
+				delete object;
+		}
+#endif
 
 	private:
 		fn_0046de63_Object* m_value;
@@ -195,6 +289,21 @@ typedef char fn_005d6617_pad1;
 typedef char fn_005d6617_pad2;
 typedef char fn_005d6617_pad3;
 
+// MATCH-ONLY: the vftables of the operations below by address, stored by the constructors' own statements: a
+// unit that expands these constructors otherwise emits the vftables, and with them a speed-built copy of the
+// claimed deleting destructors 0x005d8013, 0x005d82d1, 0x005d8326 and 0x005d7c44.
+#ifdef WONAPI_VFTABLES_BY_ADDRESS
+extern const void* const g_007b4b48[];
+extern const void* const g_007b4b80[];
+extern const void* const g_007b4b64[];
+extern const void* const g_007b4b04[];
+namespace WONAPI { class __declspec( novtable ) SocketOp; class __declspec( novtable ) SendBytesOp; }
+namespace WONAPI { class __declspec( novtable ) SendMsgOp; class __declspec( novtable ) RecvMsgOp; }
+#define WONAPI_STORE_VFTABLE( address ) *reinterpret_cast< const void* const** >( this ) = address
+#else
+#define WONAPI_STORE_VFTABLE( address )
+#endif
+
 // The classes below declare no destructor: the original's store no vftable.
 // HYPOTHESIS: what each smart pointer points at.
 // 0x005d7d05 is SocketOp's: SendBytesOp's destructor calls it, and SocketOp is SendBytesOp's base
@@ -203,11 +312,15 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	{
 	public:
 		SocketOp( long param_1 );	// 0x005d7fc3
+#ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: set by unsorted/fn_006D0000.cpp alone
+		void fn_006d12c0();
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SocketOp( fn_0046de63_Object* socket ) :
 			field_3c( false ),
 			field_4c( socket )
 		{
+			WONAPI_STORE_VFTABLE( g_007b4b48 );
 			for( int i = 0; i < 3; i++ )
 			{
 				field_50[ i ] = false;
@@ -225,6 +338,7 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 			field_3c( false ),
 			field_4c( socket )
 		{
+			WONAPI_STORE_VFTABLE( g_007b4b48 );
 			for( int i = 0; i < 3; i++ )
 			{
 				field_50[ i ] = false;
@@ -234,8 +348,18 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 #endif
 		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
 		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
+// MATCH-ONLY: WONAPI_SOCKETOP_DTOR_EXPANDED is set by unsorted/fn_006CF000.cpp, whose 0x006cf1c0
+// expands this destructor, and by unsorted/fn_006D4000.cpp for the counted pointer's.
+#if ( defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) && !defined( WONAPI_SOCKETOP_DTOR_EXPANDED ) ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
 		virtual ~SocketOp();	// 0x005d7d05
+#endif
+#ifdef WONAPI_SOCKETOP_FN_005D800E	// MATCH-ONLY: declared only for the unit that defines it
+		void fn_005d800e();
+#endif
+
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: set by the units that claim them
+		void fn_006d1270();	// HYPOTHESIS: a slot of the vftable
+		void fn_006d12c0();	// HYPOTHESIS: a slot of the vftable
 #endif
 
 	protected:
@@ -257,6 +381,7 @@ inline WONAPI::SocketOp::SocketOp( long param_1 ) :
 	field_3c( false ),
 	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
 {
+	WONAPI_STORE_VFTABLE( g_007b4b48 );
 	for( int i = 0; i < 3; i++ )
 	{
 		field_50[ i ] = false;
@@ -293,20 +418,16 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 #ifdef WONAPI_SOCKETOP_DTOR_DECLARED	// MATCH-ONLY: as in SocketOp
 		virtual ~ConnectOp();
 #endif
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		// HYPOTHESIS: slots of the vftable; which ones is not known.
+		int fn_006cf260();
+		int fn_006cf270();
+#endif
 
 	private:
 		fn_006cf290_object field_54;
 	};
 }
-
-#ifdef WONAPI_VFTABLES_BY_ADDRESS
-// MATCH-ONLY: the vftables of SendBytesOp and RecvMsgOp by address, stored by the constructors' own
-// statements: a unit that expands these constructors otherwise emits the vftables, and with them a
-// speed-built copy of the claimed deleting destructors 0x005d82d1 and 0x005d7c44.
-extern const void* const g_007b4b80[];
-extern const void* const g_007b4b04[];
-namespace WONAPI { class __declspec( novtable ) SendBytesOp; class __declspec( novtable ) RecvMsgOp; }
-#endif
 
 namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 	{
@@ -315,12 +436,17 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendBytesOp();	// 0x005d82ed
 #endif
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		int fn_006d1120();	// HYPOTHESIS: a slot of the vftable
+		int fn_006d1140();	// a slot of the vftable
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SendBytesOp( fn_0046de63_object* data, fn_0046de63_Object* socket ) :
 			SocketOp( socket ),
 			field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
 			field_60( reinterpret_cast< SendMsgOp* >( data ) )
 		{
+			WONAPI_STORE_VFTABLE( g_007b4b80 );
 			field_50[ 1 ] = true;
 		}
 
@@ -331,11 +457,12 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 			field_54( 0, 0 ),
 			field_60( 0 )
 		{
+			WONAPI_STORE_VFTABLE( g_007b4b80 );
 			field_50[ 1 ] = true;
 		}
 #endif
 
-	private:
+	protected:	// 0x006d11e0, a member of SendMsgOp, uses both
 		fn_006e16c0_object field_54;
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )
 		SmartPtr< SendMsgOp > field_60;
@@ -353,11 +480,13 @@ inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 
 	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
 	field_60( reinterpret_cast< fn_0046de63_Object* >( data ) )
 {
-#ifdef WONAPI_VFTABLES_BY_ADDRESS
-	*reinterpret_cast< const void* const** >( this ) = g_007b4b80;
-#endif
+	WONAPI_STORE_VFTABLE( g_007b4b80 );
 	field_50[ 1 ] = true;
 }
+#endif
+
+#if defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
+class tObject_006e15b0;
 #endif
 
 namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
@@ -370,14 +499,28 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 			SendBytesOp( socket ),
 			field_64( reinterpret_cast< SendMsgOp* >( data ) )
 		{
+			WONAPI_STORE_VFTABLE( g_007b4b64 );
+		}
+#endif
+#if defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
+		// MATCH-ONLY: the body of 0x005d8845 as an overload: 0x005d80e1 expands it and 0x005d870f, in
+		// the same unit, calls the other.
+		SendMsgOp( tObject_006e15b0* data, long param_2 ) :
+			SendBytesOp( 0, param_2 ),
+			field_64( reinterpret_cast< SendMsgOp* >( data ) )
+		{
+			WONAPI_STORE_VFTABLE( g_007b4b64 );
 		}
 #endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendMsgOp();	// 0x005d8342
 #endif
+#ifdef WONAPI_SOCKETOP_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		int fn_006d11e0();	// a slot of the vftable
+#endif
 
 	private:
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_POINTER_DECLARED )
 		SmartPtr< SendMsgOp > field_64;
 #else
 		SmartPtr< fn_0046de63_Object > field_64;
@@ -393,9 +536,7 @@ inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 
 	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
 	field_60( reinterpret_cast< SendMsgOp* >( data ) )
 {
-#ifdef WONAPI_VFTABLES_BY_ADDRESS
-	*reinterpret_cast< const void* const** >( this ) = g_007b4b80;
-#endif
+	WONAPI_STORE_VFTABLE( g_007b4b80 );
 	field_50[ 1 ] = true;
 }
 
@@ -403,6 +544,7 @@ inline WONAPI::SendMsgOp::SendMsgOp( fn_0046de63_object* data, long param_2 ) :
 	SendBytesOp( 0, param_2 ),
 	field_64( reinterpret_cast< fn_0046de63_Object* >( data ) )
 {
+	WONAPI_STORE_VFTABLE( g_007b4b64 );
 }
 #endif
 
@@ -414,11 +556,20 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )	// MATCH-ONLY: as in SocketOp
+#ifdef WONAPI_SMALL_MEMBERS	// MATCH-ONLY: as in SocketOp
+		long fn_006d0cd0();
+#ifndef WONAPI_RECVMSGOP_MEMBERS	// declared with those below
+		int fn_006d0880();
+#endif
+		// HYPOTHESIS: makes another operation with the same length and socket.
+		RecvBytesOp* fn_006d06f0();
+#endif
+#if ( defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED ) ) && !defined( WONAPI_RECVBYTESOP_DTOR_IMPLICIT )	// MATCH-ONLY: as in SocketOp
 		virtual ~RecvBytesOp();	// 0x005d7c9c
 #endif
 #ifdef WONAPI_RECVMSGOP_MEMBERS
 		int fn_006d07f0();	// a slot of the vftable, called directly
+		int fn_006d0880();	// a slot of the vftable, called directly
 
 	protected:
 #else
@@ -442,11 +593,9 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 	public:
 		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 )
 		{
-#ifdef WONAPI_VFTABLES_BY_ADDRESS
-			*reinterpret_cast< const void* const** >( this ) = g_007b4b04;
-#endif
+			WONAPI_STORE_VFTABLE( g_007b4b04 );
 		}
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_RECVMSGOP_DTOR_DECLARED )	// MATCH-ONLY: as in SocketOp; the last is set by unsorted/fn_006DE000.cpp alone
 		virtual ~RecvMsgOp();	// 0x005d7c60
 #endif
 		// HYPOTHESIS: makes a new receive operation over the same object at +0x4c.
@@ -457,8 +606,10 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		// HYPOTHESIS: members of this class: they use the message at +0x9c and the dword after it.
 		// HYPOTHESIS: returns its own reference to a byte block; the class it belongs to.
 		tRef_006e15b0 fn_006ced70();
+		int fn_006d0e80();	// a slot of the vftable
 		int fn_006d0ed0();
 		int fn_006d1030();
+		int fn_006d10f0();
 #endif
 
 	private:

@@ -60,20 +60,21 @@ void fn_0071e990_class::fn_0071ea00( tSmartPtr< tRefCount > object )
 	}
 }
 
-// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb5; its name is not known.
-// FUNCTION: STARFLEETOP 0x0071eaa0
-fn_0074d41f_Object g_00c7fdb5;
+// The global at 0x00c7fdb5 is the one <iostream> defines in every unit that includes it. Only <ios>
+// is included, so that no second copy of the global after it is emitted.
+#include <ios>
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eac0 is not defined in a unit yet.
-void fn_0071eac0();
-
+// FUNCTION: STARFLEETOP 0x0071eac0
 // FUNCTION: STARFLEETOP 0x0071eab0
-void fn_0071eab0()
-{
-	atexit(fn_0071eac0);
-}
+// FUNCTION: STARFLEETOP 0x0071eaa0
+static std::ios_base::Init _Ios_init;
+
+
+
+
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7fdb4; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071eb00
 // FUNCTION: STARFLEETOP 0x0071eaf0
 // FUNCTION: STARFLEETOP 0x0071eae0
 fn_0074d8ad_Object g_00c7fdb4;

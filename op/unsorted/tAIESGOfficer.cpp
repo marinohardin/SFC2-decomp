@@ -24,28 +24,22 @@ const float g_007af768 = 0.1875f;
 
 // The class is in unsorted/tAIESGOfficer.h; empty lines keep the line numbers.
 #include "unsorted/tAIESGOfficer.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x00511bad
+void fn_00511bad()
+{
+	atexit( fn_004bd431 );
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: a matrix at 0x0096d738 that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x00511bbe
+tMatrix g_0096d738;
 
 // FUNCTION: STARFLEETOP 0x00511bd0
 tAIESGOfficer::tAIESGOfficer(int aPowerParam, int aOfficerParam)

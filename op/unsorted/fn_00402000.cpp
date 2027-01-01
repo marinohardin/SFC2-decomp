@@ -1,6 +1,9 @@
 #include <ios>
 #include <string>
 #include <string.h>
+#include <streambuf>
+// Declared ahead of the first use of streambuf's vtable; defined below in address order.
+template<> inline std::basic_streambuf<char, std::char_traits<char> >::~basic_streambuf();
 #include "unsorted/fn_00404230_open.h"
 
 // The library's `vbase destructor' of std::ifstream (it matches the SDK libraries' copy).
@@ -447,6 +450,7 @@ void fn_004026ec_Owner::fn_004027c8(fn_004026ec_Entry* e, fn_004026ec_Dest* d, i
 
 #include "unsorted/tFighterSpecMgr.h"
 
+// FUNCTION: STARFLEETOP 0x0040297d
 // FUNCTION: STARFLEETOP 0x00402971
 // FUNCTION: STARFLEETOP 0x00402967
 tFighterSpecMgr g_fn_00402967_Obj;
@@ -635,8 +639,8 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
     if (_Ok && 0 < _N)
         {int _M = (unsigned char)_D;
         _TRY_IO_BEGIN
-        int _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cc1();
-        for (; ; _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cdf())
+        int _C = rdbuf()->sgetc();
+        for (; ; _C = rdbuf()->snextc())
             if (_C == -1)
                 {_St |= eofbit;
                 break;}
@@ -657,15 +661,15 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
 }
 
 // FUNCTION: STARFLEETOP 0x00402cc1
-int fn_00402bb6_Streambuf::fn_00402cc1()
+template<> std::streambuf::int_type std::streambuf::sgetc()
 {
-    return (*m1c != 0 && *m1c < *m1c + *m2c ? (int)**m1c : fn_underflow());
+    return (gptr() != 0 && gptr() < egptr() ? std::char_traits<char>::to_int_type(*gptr()) : underflow());
 }
 
 // FUNCTION: STARFLEETOP 0x00402cdf
-int fn_00402bb6_Streambuf::fn_00402cdf()
+template<> std::streambuf::int_type std::streambuf::snextc()
 {
-    return (((std::streambuf*)this)->sbumpc() == -1 ? -1 : fn_00402cc1());
+    return (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), sbumpc()) ? std::char_traits<char>::eof() : sgetc());
 }
 
 #include "unsorted/fn_00402cf9_Vec.h"
@@ -750,6 +754,145 @@ void fn_00402d77_Obj::fn_00402d77(const std::string& a)
 {
     m0.insert(m0.end(), 1, a);
 }
+
+// The library's string stream and stream buffer members that this unit holds.
+#include "unsorted/fn_00402fe2_sstream.h"
+// Declared ahead of the first use of stringbuf's vtable; defined below in address order.
+template<> inline int std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::overflow(int _C);
+
+// MATCH-ONLY: each is written out as the library header writes it, so that its claim has a line of
+// its own; fn_emit_00402d88 makes this unit emit them.
+// FUNCTION: STARFLEETOP 0x00402d88
+template<>
+inline std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::basic_stringstream(int _W)
+    : std::basic_iostream<char, std::char_traits<char> >(&_Sb), _Sb(_W)
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00402dfe
+template<>
+inline std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_stringstream()
+{
+}
+
+// The library's stream buffer destructor, written as the header writes it.
+// FUNCTION: STARFLEETOP 0x004039b6
+// FUNCTION: STARFLEETOP 0x00402e5d
+template<>
+inline std::basic_streambuf<char, std::char_traits<char> >::~basic_streambuf()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00402e75
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::uflow()
+{
+    return (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), underflow())
+        ? std::char_traits<char>::eof() : std::char_traits<char>::to_int_type(*_Gninc()));
+}
+
+// FUNCTION: STARFLEETOP 0x00402e92
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::xsgetn(char* _S, int _N)
+{
+    int _C;
+    int _M, _Size;
+    for (_Size = 0; 0 < _N; )
+        if (gptr() != 0 && 0 < (_M = egptr() - gptr()))
+        {
+            if (_N < _M)
+                _M = _N;
+            std::char_traits<char>::copy(_S, gptr(), _M);
+            _S += _M, _Size += _M, _N -= _M, gbump(_M);
+        }
+        else if (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), _C = uflow()))
+            break;
+        else
+            *_S++ = std::char_traits<char>::to_char_type(_C), ++_Size, --_N;
+    return (_Size);
+}
+
+// FUNCTION: STARFLEETOP 0x00402f06
+template<>
+inline int std::basic_streambuf<char, std::char_traits<char> >::xsputn(const char* _S, int _N)
+{
+    int _M, _Size;
+    for (_Size = 0; 0 < _N; )
+        if (pptr() != 0 && 0 < (_M = epptr() - pptr()))
+        {
+            if (_N < _M)
+                _M = _N;
+            std::char_traits<char>::copy(pptr(), _S, _M);
+            _S += _M, _Size += _M, _N -= _M, pbump(_M);
+        }
+        else if (std::char_traits<char>::eq_int_type(std::char_traits<char>::eof(), overflow(std::char_traits<char>::to_int_type(*_S))))
+            break;
+        else
+            ++_S, ++_Size, --_N;
+    return (_Size);
+}
+
+// FUNCTION: STARFLEETOP 0x004039fd
+// FUNCTION: STARFLEETOP 0x00402fa8
+template<>
+inline std::basic_iostream<char, std::char_traits<char> >::~basic_iostream()
+{
+}
+
+// The string buffer's overflow (0x00402fe2) is in unsorted/fn_00402fe2_sstream.h, which every unit that
+// sees <sstream> includes; the empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: exists only to make this unit emit the functions claimed above; not a function of
+// the original.
+#pragma inline_depth( 0 )
+void fn_emit_00402d88()
+{
+    std::stringstream stream;
+}
+#pragma inline_depth()
 
 
 

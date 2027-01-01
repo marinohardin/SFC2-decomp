@@ -4,10 +4,16 @@
 #if !defined( fn_005c72c4_tree_h )
 #define fn_005c72c4_tree_h
 
-// HYPOTHESIS: the tree's key type; 0x00715c00 is its ordering, its members are not recovered.
+#include "unsorted/nSwitch__tUniqueName.h"
+
+// HYPOTHESIS: the tree's value, whose key is a unique name: 0x00715c00, the order of its keys, is the
+// operator< of that class. Its other members are not recovered.
 struct fn_00715c00_key
 {
-	bool fn_00715c00(const fn_00715c00_key &_X) const;
+	bool fn_00715c00(const fn_00715c00_key &_X) const
+	{
+		return (*(const nSwitch::tUniqueName *)this < *(const nSwitch::tUniqueName *)&_X);
+	}
 };
 
 // HYPOTHESIS: the tree insert(_V) of unsorted/fn_005BC000.cpp's fn_005bc5a0_tree, for another

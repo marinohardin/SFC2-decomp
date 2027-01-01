@@ -12,6 +12,10 @@
 // before this function (0x00712f20).
 typedef std::map<std::string, tStats::tSharedMemoryInfo*>::_Imp fn_00712f90_tree;
 
+// MATCH-ONLY: its subtree erase (0x00713370), declared as a specialization, so that VC6 calls it and
+// emits no copy of it.
+template<> void fn_00712f90_tree::_Erase( _Nodeptr _X );
+
 // HYPOTHESIS: the library's single-element tree erase, for that tree: the node it frees holds a string
 // and four more bytes, and the value's destructor is the table's for this pair (0x006f96b0).
 // One inline definition for the units that use the map; unsorted/fn_00712F20.cpp emits the copy the claim is scored on.

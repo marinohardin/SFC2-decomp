@@ -6,7 +6,7 @@
 #define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: the copy at 0x00535998
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp
 #include <string>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <vector>
 #include "unsorted/tClientCharacter.h"
 #include "unsorted/tSpecEntry.h"

@@ -729,3 +729,24 @@ const char** c_0045dece_iterator::fn_005f7efa()
 //
 //
 //
+
+// The library's length check of that queue (_Xlen).
+// FUNCTION: STARFLEETOP 0x005f7f20
+void fn_005f77c6_object::FUN_005f7f20()
+{
+	_THROW( std::length_error, "deque<T> too long" );
+}
+
+// The library's length check of that queue (_Xlen).
+// FUNCTION: STARFLEETOP 0x005f7f7a
+void fn_005f7961_object::FUN_005f7f7a()
+{
+	_THROW( std::length_error, "deque<T> too long" );
+}
+
+// The library's length check of that queue (_Xlen).
+// FUNCTION: STARFLEETOP 0x005f7fd4
+void fn_005f7a6a_object::FUN_005f7fd4()
+{
+	_THROW( std::length_error, "deque<T> too long" );
+}

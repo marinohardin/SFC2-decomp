@@ -39,6 +39,17 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b2db0
+void fn_005b2db0()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005b2dbc
 nAsyncMapProcedures::tRequestMapData::tRequestMapData( void* MapCtlrS ) :
 	fpMapCtlrS( (tMapCtlrS*)MapCtlrS )

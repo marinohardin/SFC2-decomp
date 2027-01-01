@@ -14,20 +14,20 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncClientSupplyDockProcedures;
 
+#include "Tiger/tvectormath.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005f4886
+void fn_005f4886()
+{ atexit(fn_004bd431); }
 
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: a global tMatrix at 0x00c398b0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f4897
+tMatrix g_00c398b0;
 
 
 

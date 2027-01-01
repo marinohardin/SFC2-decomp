@@ -7,7 +7,7 @@
 #include "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate.h"
 
 typedef nStoredProcedureArguments::tGetAllLoggedOnAICharactersForUpdate tRequest_00596524;
-
+// FUNCTION: STARFLEETOP 0x00596508
 // FUNCTION: STARFLEETOP 0x00596524
 nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate::~tGetLoggedOnAICharactersAnyForUpdate()
 {

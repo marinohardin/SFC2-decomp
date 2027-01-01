@@ -802,8 +802,8 @@ public:
 	void fn_004adc89();
 };
 #include <list>
-extern std::list<int> g_0090db38;	// MATCH-ONLY: its initializer (0x00469bbd) is the list's own,
-#define g_0090db38 (*(fn_0090db38_owner *)&g_0090db38)	// and these methods are called on it.
+#include "unsorted/g_0090db38_Owner.h"	// MATCH-ONLY: its initializer (0x00469bbd) is the list's own,
+#define g_0090db38 (*(fn_0090db38_owner *)&g_0090db38_Owner::g_0090db38)	// and these methods are called on it.
 // FUNCTION: STARFLEETOP 0x0046a63f
 bool fn_0046a63f(tGameState *state)
 {

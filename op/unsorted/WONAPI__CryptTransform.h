@@ -7,6 +7,8 @@
 #include "unsorted/WONAPI__SocketOp.h"
 
 // Names of the two classes from the exe's RTTI. HYPOTHESIS: their slots and the member's type.
+class tRef_006e15b0;
+
 namespace WONAPI { class MsgTransform
 	{
 	public:
@@ -18,6 +20,9 @@ namespace WONAPI { class CryptTransform : public WONAPI::MsgTransform
 	{
 	public:
 		CryptTransform( fn_0046de63_Object* crypt ) : m_crypt( crypt ) {}
+		// HYPOTHESIS: the return type.
+		virtual int fn_006db930( tRef_006e15b0& message );
+		virtual int fn_006db920( tRef_006e15b0& message );
 
 	private:
 		SmartPtr< fn_0046de63_Object > m_crypt;

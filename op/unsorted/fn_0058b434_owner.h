@@ -25,8 +25,8 @@ public:
 	~fn_0058b434_owner();
 
 	// HYPOTHESIS: the parameter and return types; 0x0058b957 calls the two and tests al.
-	bool fn_0058b568( const std::string& param_1 );
-	bool fn_0058b75f( const std::string& param_1 );
+	bool fn_0058b568( const std::string& fileName );
+	bool fn_0058b75f( const std::string& fileName );
 	void fn_0058b957( const std::string& param_1, const std::string& param_2 );
 	int fn_0058b9d6( long param_1 );
 	// HYPOTHESIS: the three are this class's because they step the entries at +4 by 0x304 bytes;

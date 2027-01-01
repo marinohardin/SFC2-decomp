@@ -19,6 +19,16 @@ extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* thread, i
 
 unsigned long __stdcall fn_0050a745(void* param);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a guarded static of a common header; its object is not known.
+// FUNCTION: STARFLEETOP 0x0050a704
+void fn_0050a704()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: the parameter is the thread's start argument; the symbol table's prototype is not trusted.
 // FUNCTION: STARFLEETOP 0x0050a710
 int fn_0050a710(void* param)

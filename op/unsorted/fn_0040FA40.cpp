@@ -10,6 +10,18 @@
 
 bool fn_0040fb3f(std::string &program);
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0040fa34
+void fn_0040fa34()
+{
+	atexit(fn_004bd431);
+}
+
 // Opens an address in the web browser registered for HTML files.
 // FUNCTION: STARFLEETOP 0x0040fa40
 bool fn_0040fa40(const std::string &name, unsigned short n)

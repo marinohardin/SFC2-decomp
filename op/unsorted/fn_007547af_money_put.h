@@ -20,6 +20,7 @@ template<> class money_put<char, fn_007547af_Iter> : public locale::facet
 {
 public:
 	explicit money_put(size_t refs = 0) : locale::facet(refs) { _Init(_Locinfo()); }
+	money_put(const _Locinfo& info, size_t refs = 0) : locale::facet(refs) { _Init(info); }
 	static size_t __cdecl _Getcat() { return _LC_MONETARY; }
 	static locale::id id;
 	virtual ~money_put() {}

@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tMaulerBeam.h"
 #include "unsorted/fn_0040ce21_type.h"
 
@@ -5,6 +7,11 @@ extern const float g_007a7d2c;
 extern const float g_007a7d30;
 
 int __cdecl fn_00453c60(const char* name, int a2, int a3);
+
+// HYPOTHESIS: a global matrix at 0x0092ee70; its name is not known.
+// FUNCTION: STARFLEETOP 0x004e156e
+// FUNCTION: STARFLEETOP 0x004e157f
+tMatrix g_0092ee70;
 
 // FUNCTION: STARFLEETOP 0x004e1591
 tMaulerBeam::tMaulerBeam(int param_1, fn_004e1e99_arg* param_2)
@@ -31,8 +38,16 @@ unsigned tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int a
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
-// HYPOTHESIS: table consumed by the object at offset 0x148.
-extern unsigned char g_0092eeb4[];
+extern const float g_007a7d14;
+extern const float g_007a7d18;
+extern const float g_007a7d1c;
+
+// MATCH-ONLY: the manifest tool reads no brace in a claimed definition.
+#define g_0092eeb4_VALUE { g_007a7d14, g_007a7d18, g_007a7d1c }
+
+// HYPOTHESIS: table consumed by the object at offset 0x148: the upper ends of the three ranges.
+// FUNCTION: STARFLEETOP 0x004e169c
+float g_0092eeb4[3] = g_0092eeb4_VALUE;
 
 // FUNCTION: STARFLEETOP 0x004e16bb
 void tMaulerBeam::vfunction148()

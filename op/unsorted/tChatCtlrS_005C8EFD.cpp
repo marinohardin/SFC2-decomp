@@ -3,7 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include <string.h>
 
@@ -67,6 +67,17 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 {}
 
 typedef tMemberCallback<tChatCtlrS, int32u> fn_005c8efd_callback;
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005c8ef1
+void fn_005c8ef1()
+{
+	atexit( fn_004bd431 );
+}
 
 // The class by the vftable it stores (0x007b4548, RTTI).
 // FUNCTION: STARFLEETOP 0x005c8efd

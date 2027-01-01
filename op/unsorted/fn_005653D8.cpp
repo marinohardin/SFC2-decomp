@@ -20,6 +20,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 using namespace nAsyncDatabaseProcedure;
 
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x005653cc _$E17
+fn_004bd431_Object g_005653cc_object;
+
 // FUNCTION: STARFLEETOP 0x005653d8
 tAsyncDatabaseProcedure_GetMetaMapHexForUpdate::tAsyncDatabaseProcedure_GetMetaMapHexForUpdate( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
 {

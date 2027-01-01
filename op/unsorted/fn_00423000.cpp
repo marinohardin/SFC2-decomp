@@ -370,6 +370,7 @@ void fn_004232aa_List::fn_00423405(int* node)
 #include "unsorted/tEntityControlShip_Creator.h"
 
 // HYPOTHESIS: the creator of ship controllers at 0x008e0f38; its name is not known.
+// FUNCTION: STARFLEETOP 0x00423455
 // FUNCTION: STARFLEETOP 0x00423449
 // FUNCTION: STARFLEETOP 0x0042343f
 tEntityControlShip_Creator g_008e0f38;

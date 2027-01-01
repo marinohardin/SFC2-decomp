@@ -3,10 +3,17 @@
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the stream buffer's members are called, never emitted here
+#include "unsorted/fn_005b6086_istream.h"	// MATCH-ONLY: read, put and flush are called, never emitted here
+#include <windows.h>
+#undef GetCurrentTime	// windows.h defines it as GetTickCount(); tDateAndTime has a member of that name
 #include "Common/BaseTypes.h"
 #include <xutility>
 // MATCH-ONLY: StreamIn calls the library's byte copy (0x006f89c0) instead of expanding it.
 namespace std { byte* copy( const byte* _F, const byte* _L, byte* _X ); }
+#define VECTOR_BYTE_FOLDED_DESTRUCTOR	// MATCH-ONLY: ReadDatabaseInfo destroys its buffer through 0x00571a7a
+#define VECTOR_BYTE_INLINE_RANGE_INSERT	// MATCH-ONLY: StreamOut expands the library's range insert
+#include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: declares reserve only (0x0053bbc7)
 #include "Common/Object.h"
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Exceptions/OutOfBounds.h"
@@ -18,9 +25,22 @@ namespace std { byte* copy( const byte* _F, const byte* _L, byte* _X ); }
 #include "Common/DateAndTime.h"
 #include "Common/Database/Database.h"
 #include "Common/Database/FileDatabaseMgr.h"
-
-#include <string>
-#include <vector>
+// MATCH-ONLY: the library's copy of these elements (0x0070aa60) is called, not expanded.
+namespace std
+{
+nDatabase::tFileDatabaseMgr::tDatabaseInfo* copy( nDatabase::tFileDatabaseMgr::tDatabaseInfo* _F,
+    nDatabase::tFileDatabaseMgr::tDatabaseInfo* _L, nDatabase::tFileDatabaseMgr::tDatabaseInfo* _X );
+}
+#include "unsorted/fn_00576edb_vector.h"
+#include "unsorted/fn_004034a5_filebuf.h"	// MATCH-ONLY: the file buffer's members are called, never emitted here
+#include "unsorted/fn_00709d90_stream.h"
+// MATCH-ONLY: the stream members that the functions below call, declared only: the game's copies are the
+// ones built for size (0x00403e72, 0x00404374, 0x004041d0, 0x00404230, 0x004034a5).
+template<> std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf(FILE* _F);
+template<> std::filebuf::~filebuf();
+template<> std::filebuf* std::filebuf::open(const char* _S, std::ios_base::openmode _M);
+template<> std::basic_istream<char, std::char_traits<char> >::basic_istream(std::streambuf* _S, bool _Isstd);
+std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);	// the library's operator>>, by its claimed name
 
 namespace nDatabase
 {
@@ -52,20 +72,29 @@ void tFileDatabaseMgr::tDatabaseInfo::StreamIn(nDataStore::tInput& input)
 // source line of their own: the dynamic initializer, the atexit registration and the atexit
 // destructor. The destructors (0x00708420, 0x00708580, 0x007086e0) are reached only through
 // atexit and are not yet in the function list, so only the first two are claimed.
+// FUNCTION: STARFLEETOP 0x00708420
 // FUNCTION: STARFLEETOP 0x00708410
 // FUNCTION: STARFLEETOP 0x00708330
 const std::string tFileDatabaseMgr::kDatabaseInfoFileName = "db.info";
 
 // The original's inlined basic_string::_Grow has no _FROZEN reference-count test and no
 // decrement before _Tidy, unlike the toolchain's <xstring>; 0x00708330 differs the same way.
+// FUNCTION: STARFLEETOP 0x00708580
 // FUNCTION: STARFLEETOP 0x00708570
 // FUNCTION: STARFLEETOP 0x00708490
 const std::string tFileDatabaseMgr::kDatabaseVersionFileName = "version.info";
 
 // Same inlined basic_string::_Grow difference as 0x00708330 and 0x00708490.
+// FUNCTION: STARFLEETOP 0x007086e0
 // FUNCTION: STARFLEETOP 0x007086d0
 // FUNCTION: STARFLEETOP 0x007085f0
 const std::string tFileDatabaseMgr::kDatabaseSaveDirectory = "\\saves";
+
+// FUNCTION: STARFLEETOP 0x00708740
+tFileDatabaseMgr::tFileDatabaseMgr(std::string path)
+    : fField04(path), fField50(NULL)
+{
+}
 
 // The inlined basic_string::_Tidy lacks the toolchain's _FROZEN test (as at 0x00708330).
 // FUNCTION: STARFLEETOP 0x00708800
@@ -73,6 +102,73 @@ const std::string tFileDatabaseMgr::kDatabaseSaveDirectory = "\\saves";
 tFileDatabaseMgr::~tFileDatabaseMgr()
 {
     delete fField50;
+}
+
+// FUNCTION: STARFLEETOP 0x00708940
+void tFileDatabaseMgr::SetPath(const std::string& path)
+{
+    fField54.clear();
+    fField14 = path;
+
+    std::string saveDirectory = fField14 + kDatabaseSaveDirectory;
+    std::string pattern = saveDirectory + "\\*.*";
+
+    CreateDirectoryA(saveDirectory.c_str(), NULL);
+
+    WIN32_FIND_DATAA findData;
+    HANDLE find = FindFirstFileA(pattern.c_str(), &findData);
+    if (find != INVALID_HANDLE_VALUE)
+    {
+        // HYPOTHESIS: built but not used; the original constructs and destroys it here.
+        tDatabaseInfo info;
+
+        do
+        {
+            if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+                && strcmp(findData.cFileName, ".") != 0
+                && strcmp(findData.cFileName, "..") != 0)
+            {
+                std::string name = saveDirectory + "\\" + findData.cFileName;
+                AddDBInfo(name);
+            }
+        } while (FindNextFileA(find, &findData));
+
+        FindClose(find);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00708be0
+void tFileDatabaseMgr::AddDBInfo(const std::string& name)
+{
+    tDatabaseInfo info;
+    if (ReadDatabaseInfo(name, &info))
+    {
+        fField54.push_back(info);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00708ca0
+std::string tFileDatabaseMgr::GetVersionInfo(const std::string& path)
+{
+    std::string filename;
+    if (path.empty())
+    {
+        filename = fField14 + "\\" + kDatabaseVersionFileName;
+    }
+    else
+    {
+        filename = path + "\\" + kDatabaseVersionFileName;
+    }
+
+    std::ifstream file(filename.c_str(), std::ios::in | std::ios::binary);
+    if (file.fail())
+    {
+        return "";
+    }
+
+    std::string version;
+    fn_00404f00(file, version);
+    return version;
 }
 
 // FUNCTION: STARFLEETOP 0x00708fc0
@@ -129,7 +225,7 @@ tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 
     return fField50;
 }
-#line 132
+#line 229
 
 // FUNCTION: STARFLEETOP 0x00709580
 tDatabase* tFileDatabaseMgr::Load(int32 index)
@@ -141,6 +237,26 @@ tDatabase* tFileDatabaseMgr::Load(int32 index)
     }
 
     return NULL;
+}
+
+// FUNCTION: STARFLEETOP 0x007095b0
+void tFileDatabaseMgr::Save(const std::string& name)
+{
+    // The assertion below carries its line number, 248, into the code: keep it on that line of
+    // this file. Its text gives the member's name, fCurDB.
+
+    validate(fCurDB);
+
+    fCurDB->Flush();
+
+    std::string saveDirectory = fField14 + kDatabaseSaveDirectory + "\\" + name;
+    CopyDirectory(fField14, saveDirectory);
+
+    fField24.fField0c = name;
+    fField24.fField1c.SetToCurrentTime();
+
+    WriteDatabaseInfo(fField24, saveDirectory);
+    WriteVersionInfo(saveDirectory);
 }
 
 // FUNCTION: STARFLEETOP 0x00709740
@@ -160,6 +276,35 @@ void tFileDatabaseMgr::Delete(int32 index)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x007098c0
+void tFileDatabaseMgr::FilterName(std::string* name)
+{
+    for (std::string::iterator it = name->begin(); it != name->end(); ++it)
+    {
+        if ((byte)*it < ' ')
+        {
+            *it = '_';
+        }
+        else
+        {
+            switch (*it)
+            {
+            case '"':
+            case '*':
+            case '/':
+            case ':':
+            case '<':
+            case '>':
+            case '?':
+            case '\\':
+            case '|':
+                *it = '_';
+                break;
+            }
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00709a10
 void tFileDatabaseMgr::CloseCurDB()
 {
@@ -168,6 +313,214 @@ void tFileDatabaseMgr::CloseCurDB()
         delete fField50;
         fField50 = NULL;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x00709a30
+const std::vector<tFileDatabaseMgr::tDatabaseInfo>& tFileDatabaseMgr::GetListOfDatabases(bool flag)
+{
+    if (flag)
+    {
+        SetPath(fField14);
+    }
+
+    return fField54;
+}
+
+// Skips an entry whose only attribute is the directory one; the copy of any other directory just fails.
+// FUNCTION: STARFLEETOP 0x00709d90
+void tFileDatabaseMgr::CopyDirectory(const std::string& from, const std::string& to)
+{
+    CreateDirectoryA(to.c_str(), NULL);
+
+    std::stringstream pattern;
+    ::operator<<(pattern, from) << "\\*.*";
+
+    WIN32_FIND_DATAA findData;
+    HANDLE find = FindFirstFileA(pattern.str().c_str(), &findData);
+    if (find != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            if (findData.dwFileAttributes & ~FILE_ATTRIBUTE_DIRECTORY)
+            {
+                std::stringstream source;
+                ::operator<<(source, from) << "\\" << findData.cFileName;
+
+                std::stringstream destination;
+                ::operator<<(destination, to) << "\\" << findData.cFileName;
+
+                CopyFileA(source.str().c_str(), destination.str().c_str(), FALSE);
+                fn_00709d90_budget((const int*)this); fn_00709d90_budget((const int*)this);
+                fn_00709d90_budget((const int*)this); fn_00709d90_budget((const int*)this);
+            }
+        } while (FindNextFileA(find, &findData));
+
+        FindClose(find);
+    }
+}
+
+} // namespace nDatabase
+
+// The SDK's inline functions of the buffer and its reader, expanded into the function below as in
+// the original.
+inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+{
+	fBuffer.reserve( initSize );
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
+	fInputFlags( fDefaultInputFlags ),
+	fCleanUpBuffer( false ),
+	fGetPos( 0 ),
+	fBuffer( buffer )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", ".\\DataStore\\DataStoreInput.cpp", 43 );
+		failed.ReportException();
+	}
+}
+
+inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewFlags )
+{
+	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
+}
+
+namespace nDatabase
+{
+
+// Reads the information file of a save directory.
+// FUNCTION: STARFLEETOP 0x0070a1b0
+bool tFileDatabaseMgr::ReadDatabaseInfo(const std::string& path, tDatabaseInfo* info)
+{
+    std::string filename = path + "\\" + kDatabaseInfoFileName;
+
+    std::ifstream file(filename.c_str(), std::ios::in | std::ios::binary);
+    if (file.fail())
+    {
+        return false;
+    }
+
+    nDataStore::tBuffer buffer;
+    file >> buffer;
+
+    nDataStore::tInput input(&buffer);
+    input.AddFlags(nDataStore::tInput::kReadVersion | nDataStore::tInput::kReadCRC, true);
+    input >> *info;
+
+    return true;
+}
+
+} // namespace nDatabase
+
+// The SDK's inline functions of the writer, expanded into the function below as in the original.
+inline nDataStore::tOutput::tOutput( int32u initSize ) :
+	fOutputFlags( fDefaultOutputFlags ),
+	fCleanUpBuffer( true ),
+	fBuffer( new tBuffer( initSize ) )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", ".\\DataStore\\DataStoreOutput.cpp", 33 );
+		failed.ReportException();
+	}
+}
+
+// HYPOTHESIS: the early return, as in tInput::Close of unsorted/fn_00714380.cpp. The compiler merges the
+// two clears of fBuffer, but counts both; with one fewer 0x0070a480 does not keep zero in ebx.
+inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
+{
+	tBuffer* buffer = fBuffer;
+	if( fBuffer != NULL )
+	{
+		if( cleanUpBuffer )
+		{
+			delete buffer;
+			fBuffer = NULL;
+			return NULL;
+		}
+		fBuffer = NULL;
+	}
+	return buffer;
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline void nDataStore::tOutput::AddFlags( iOutputFlags newFlags, bool replaceNewFlags )
+{
+	fOutputFlags = replaceNewFlags ? newFlags : ( fOutputFlags | newFlags );
+}
+
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
+{
+	return fBuffer;
+}
+
+namespace nDatabase
+{
+
+// MATCH-ONLY: leaves no code. Its call in 0x0070a480 takes the share of VC6's inline budget that keeps
+// _Tidy (0x005da20a) a call at the end while the stream's ~basic_ios is expanded, as in the original;
+// what used that budget there is not recovered.
+inline int fn_0070a480_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6];
+}
+
+// Writes the information file of a save directory.
+// FUNCTION: STARFLEETOP 0x0070a480
+void tFileDatabaseMgr::WriteDatabaseInfo(const tDatabaseInfo& info, const std::string& path)
+{
+    std::string filename = path + "\\" + kDatabaseInfoFileName;
+
+    std::ofstream dbInfoFile(filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    // MATCH-ONLY: the original's assertion carries line 451 of this unit; its text gives the stream's name.
+#line 451
+    validate(!dbInfoFile.fail());
+
+    nDataStore::tOutput output;
+    output.AddFlags(nDataStore::tOutput::kOutputVersion | nDataStore::tOutput::kOutputCRC, true);
+    output << info;
+    dbInfoFile << *output.GetBuffer();
+    fn_0070a480_budget((const int*)this);
+}
+#line 497
+
+// MATCH-ONLY: the library's string inserter, as the out-of-line copy (0x00404e8a) has it. A second one
+// beside that of fn_00709d90_stream.h, because this function expands the string's operator[].
+inline std::ostream& fn_0070a720_insert(std::ostream& stream, const std::string& text)
+{
+    for (size_t i = 0; i < text.size(); ++i)
+    {
+        if (stream.rdbuf()->sputc(text[i]) == EOF)
+            break;
+    }
+    return stream;
+}
+
+// Writes the version file of a save directory: one line, the string that the constructor was given.
+// FUNCTION: STARFLEETOP 0x0070a720
+void tFileDatabaseMgr::WriteVersionInfo(const std::string& path)
+{
+    std::string filename = path + "\\" + kDatabaseVersionFileName;
+
+    std::ofstream dbVersionFile(filename.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
+    // MATCH-ONLY: the original's assertion carries line 466 of this unit; its text gives the stream's name.
+#line 466
+    validate(!dbVersionFile.fail());
+#line 521
+
+    std::string version = fField04;
+    std::endl(fn_0070a720_insert(dbVersionFile, version));
 }
 
 } // namespace nDatabase

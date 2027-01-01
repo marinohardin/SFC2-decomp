@@ -117,4 +117,7 @@ void tCentralObjectDirectory::fn_007232f0( const nDataStore::tBuffer* buffer )
 	tSwitch::fn_00713b20()->fn_00714000( message.vfunction8().Get(), ( (tString&)message ).mStrLen(), (const nDataStore::tStreamable*)output.GetBuffer() );
 }
 
+// The destructor of the request for a unique name; the compiler generates it.
+// FUNCTION: STARFLEETOP 0x00723630 ??1tFindUniqueName@nSwitch@@UAE@XZ
+
 }

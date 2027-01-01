@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <winsock2.h>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include "Common/MemberCallback.h"
 #include "Common/Thread/Thread.h"
@@ -80,6 +80,9 @@ template<> inline WONAPI::SmartPtr< WONAPI::AsyncOp >::~SmartPtr()
 {
 	reinterpret_cast< fn_005d6a66_value* >( this )->fn_005d6a66();
 }
+
+// The deleting destructor, emitted with the vftable that the constructor below stores.
+// FUNCTION: STARFLEETOP 0x005d8326 ??_GSendMsgOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x005d8845
 WONAPI::SendMsgOp::SendMsgOp( fn_0046de63_object* data, long param_2 ) :
@@ -324,3 +327,19 @@ void fn_005d8fe9()
 {
 	atexit(fn_004bd431);
 }
+
+#define WONAPI_SERVEROP_DTOR_DECLARED
+#define SERVERREQUESTOP_ON_SERVEROP
+#include "unsorted/WONAPI__ServerOp.h"
+#include "unsorted/fn_006d4b60_owner.h"
+
+// FUNCTION: STARFLEETOP 0x005d9088
+// FUNCTION: STARFLEETOP 0x005d8ff5
+inline WONAPI::ServerRequestOp::~ServerRequestOp()
+{
+}
+
+// MATCH-ONLY: makes VC6 emit the destructor of ServerRequestOp and its deleting form, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_005d8ff5( WONAPI::ServerRequestOp* op ) { op->ServerRequestOp::~ServerRequestOp(); }
+#pragma inline_depth()

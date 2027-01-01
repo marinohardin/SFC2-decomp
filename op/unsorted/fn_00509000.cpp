@@ -1,6 +1,7 @@
 #define tvectormath_all_members	// for tPoint3::operator/ and tMatrix::mMult
 #include <malloc.h>
 #include <math.h>
+#include <stdlib.h>
 #include "Tiger/tvectormath.h"
 #include "unsorted/tApp3dBase.h"	// tView3D
 
@@ -29,6 +30,21 @@ static __forceinline void drawVertex(tView3D *view, const fn_005096fb_Box &verte
 	view->mVtxColor(vertex.m0c.x, vertex.m0c.y, vertex.m0c.z);
 	view->mVtxCoord(vertex.m00.x, vertex.m00.y, vertex.m00.z);
 }
+
+// The destructor the atexit stubs of the library's statics register: it only returns.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a library static's exit destructor; which static
+// is not known.
+// FUNCTION: STARFLEETOP 0x005090a4
+void fn_005090a4()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x00967b78; its name is not known.
+// FUNCTION: STARFLEETOP 0x005090b5
+tMatrix g_00967b78;
 
 // Draws a line of points as a strip two quads wide, facing the camera: bright along the middle and
 // a tenth of that at both edges. Width, colour and brightness run from the first point to the last.

@@ -15,6 +15,10 @@ struct c_00684c00_Element
 	unsigned int field_00_0 : 29;
 	unsigned int field_00_29 : 1;
 
+#ifdef c_00684c00_from_words	// MATCH-ONLY: only the initializer at 0x006867c0 builds one from a word
+	c_00684c00_Element() {}
+	c_00684c00_Element( unsigned int word ) { *(unsigned int*)this = word; }
+#endif
 	bool fn_IsSet() const { return field_00_29; }	// HYPOTHESIS: an inline test; name unknown
 };
 
@@ -25,6 +29,15 @@ class c_00684c00
 {
 public:
 	c_00684c00();	// 0x00684c00
+#ifdef c_00684c00_from_words	// MATCH-ONLY: only the initializer at 0x006867c0 expands it
+	// HYPOTHESIS: a constructor from a table of words, expanded into the initializer of 0x00c69308.
+	c_00684c00( const unsigned int *words )
+	{
+		for ( int i = 0; i < 4; i++ )
+			for ( int j = 0; j < 3; j++ )
+				field_00[ i ][ j ] = *words++;
+	}
+#endif
 #ifdef c_00684c00_destructor	// MATCH-ONLY: only the asset factory's unwind states call one
 	~c_00684c00();
 #endif

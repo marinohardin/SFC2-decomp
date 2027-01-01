@@ -22,9 +22,9 @@ public:
 	virtual bool vfunction4();
 };
 
-// The owner of the one switch, at 0x00c7fd88; the name is in an assertion's text.
-// HYPOTHESIS: its scope is not known.
-extern std::auto_ptr<nSwitch::tSwitch> fSwitch;
+// The owner of the one switch, at 0x00c7fd88.
+#include "unsorted/g_00c7fd88_Owner.h"
+
 
 // HYPOTHESIS: the object at +0xb4 of the switch, seen through its slot 21 only; the slot takes a
 // name and a word and builds the address it returns (tObjectDirectory::fn_slot21 has this shape).
@@ -75,8 +75,8 @@ bool nSwitch::tSwitch::fn_00713de0()
 	{
 		if( fn_00713b20()->f_dc.Get() == NULL || ( (fn_00713da0_object*)fn_00713b20()->f_dc.Get() )->vfunction4() )
 		{
-			delete fSwitch.release();
-			fSwitch = std::auto_ptr<tSwitch>( NULL );
+			delete g_00c7fd88_Owner::fSwitch.release();
+			g_00c7fd88_Owner::fSwitch = std::auto_ptr<tSwitch>( NULL );
 			return true;
 		}
 	}

@@ -449,13 +449,13 @@ private:
 // MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) and Done (0x0072cae0) the original shares,
 // folded, with the directory's own wrappers; the evidence names only this one.
 typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > iJobs;
-
+template<> tSingleAccessWrapper< std::list< tJobManager::tJob > >::iPtr tSingleAccessWrapper< std::list< tJobManager::tJob > >::Lock();
 // MATCH-ONLY: the map's iterator step, by the copy the original calls.
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
 {
 	( (fn_00725570_owner*)this )->fn_00725570();
 }
-
+template<> std::pair< std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::iterator, bool > std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::insert( const value_type& _X );	// 0x0072a490
 // MATCH-ONLY: names the folded Done (0x0072cae0) by the symbol the evidence has for it.
 typedef std::vector< fn_0072dd20_entry > iMessages;
 template<> inline tAccessPointer< iMessages, tSingleAccessWrapper< iMessages > >::~tAccessPointer()

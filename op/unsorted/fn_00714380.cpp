@@ -69,6 +69,12 @@ void nSwitch::tSwitch::fn_00714380( void* message )
 	( (tObjectDirectory*)( (tSFCStream&)f_b4 ).mGetVersionNumber() )->fn_slot12( new tAddress( assign.field_10 ) );
 }
 
+// The destructor of the request with the central directory's ID; the compiler generates it.
+// FUNCTION: STARFLEETOP 0x00714500 ??1tAssignCentralDirectoryID@nSwitch@@UAE@XZ
+
+// Its deleting destructor, which the vftable holds.
+// FUNCTION: STARFLEETOP 0x00714550 ??_GtAssignCentralDirectoryID@nSwitch@@UAEPAXI@Z
+
 // MATCH-ONLY: the pointer 0x00714190 returns and the string 0x0059a17e returns, under names of their
 // own whose destructors 0x00714570 expands; under their own names the unit would emit copies of the
 // two destructors (0x005d8703, 0x005f762d) unlike the original's. The two view classes declare the
@@ -111,6 +117,9 @@ void nSwitch::tSwitch::fn_00714570( void* message )
 	fn_00714020( &request.field_0c, request.field_54, &response );
 }
 
+// The request's destructor; the compiler generates it.
+// FUNCTION: STARFLEETOP 0x00714750 ??1tGetConnectionIP@nSwitch@@UAE@XZ
+
 // HYPOTHESIS: the handler for message type 3: gives the switch directory the answer to a request for
 // a connection's IP address. The message is the data store buffer the reader takes.
 // FUNCTION: STARFLEETOP 0x007147f0
@@ -134,3 +143,6 @@ void nSwitch::tSwitch::fn_00714900( void* message )
 
 	fn_00714020( &ping.field_0c, 5, &tPong() );
 }
+
+// The destructor of the ping; the compiler generates it.
+// FUNCTION: STARFLEETOP 0x00714a40 ??1tPing@nSwitch@@UAE@XZ

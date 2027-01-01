@@ -3,6 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include <math.h>
 
 #include "unsorted/tState_Tactical.h"
@@ -64,6 +65,20 @@ struct fn_004b05f8_bounds
 
 #define MAX( a, b ) ( ( a ) > ( b ) ? ( a ) : ( b ) )
 #define MIN( a, b ) ( ( a ) < ( b ) ? ( a ) : ( b ) )
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for the matrix below, whose destructor is empty
+// (the lone `ret` at 0x004bd431). Written as a function: tMatrix declares no destructor here.
+// FUNCTION: STARFLEETOP 0x004afff3
+void fn_004afff3()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00919960; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b0004
+tMatrix g_00919960;
 
 // FUNCTION: STARFLEETOP 0x004b0016
 void fn_004b05f8_owner::fn_004b0016( float *rgb )

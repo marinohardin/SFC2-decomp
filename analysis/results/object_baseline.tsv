@@ -143,8 +143,6 @@ copy	-	??1tBasicFile@@UAE@XZ
 copy	-	??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z
 copy	-	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
 copy	-	??_GConnectOp@WONAPI@@UAEPAXI@Z
-copy	-	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
-copy	-	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
 # Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in some units and for size in the claiming
 # ones. The attempt for each symbol: exe_copy_baseline.tsv, same symbol.
 copy	-	??1?$tInterlockedScalar@_N@@UAE@XZ
@@ -156,3 +154,43 @@ copy	-	??_GtNotifier@@UAEPAXI@Z
 # fn_00723000: 0x007232f0 (exact) calls the claimed copy (0x0056027f) at its first exit and expands it at its end. Declared only:
 # it falls to 6.29%. With the claim's own body: still emitted, 6.58%.
 copy	-	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
+# Accepted 2026-12-31 (Wave 29): what the copies of exe_copy_baseline.tsv of the same date differ in, and four of other kinds.
+# basic_stringbuf(int) 0x0040411e: one unit calls the library's locale constructor, the claiming one 0x00404184 by its claimed name.
+# ~RefCount 0x006d2860: declared only, 0x005d53f3 falls to 8.24%. overflow 0x0068eed0 and sgetc 0x00402cc1: declared only, still emitted.
+# do_decimal_point 0x007168e0: the same code, padded to 16 bytes in its speed-built unit; declared only, one unit of 67 stops emitting it.
+copy	-	??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z
+copy	-	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z
+copy	-	??0?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@H@Z
+copy	-	??0tBuffer@nDataStore@@QAE@K@Z
+copy	-	??0tID@nDatabase@@QAE@ABV01@@Z
+copy	-	??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+copy	-	??1?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ
+copy	-	??1?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAE@XZ
+copy	-	??1?$deque@VtWork@tThreadPool@@V?$allocator@VtWork@tThreadPool@@@std@@@std@@QAE@XZ
+copy	-	??1?$list@PAVtThread@@V?$allocator@PAVtThread@@@std@@@std@@QAE@XZ
+copy	-	??1?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@QAE@XZ
+copy	-	??1AsyncOpWithTracker@WONAPI@@UAE@XZ
+copy	-	??1RecvBytesOp@WONAPI@@UAE@XZ
+copy	-	??1RefCount@WONAPI@@UAE@XZ
+copy	-	??1ServerOp@WONAPI@@UAE@XZ
+copy	-	??1ServerRequestOp@WONAPI@@UAE@XZ
+copy	-	??1SocketOp@WONAPI@@UAE@XZ
+copy	-	??1fn_006ed560_object@@QAE@XZ
+copy	-	??1logic_error@std@@UAE@XZ
+copy	-	??_D?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+copy	-	??_G?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
+copy	-	??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
+copy	-	??_G?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAEPAXI@Z
+copy	-	??_GServerRequestOp@WONAPI@@UAEPAXI@Z
+copy	-	??_GtBuffer@nDataStore@@UAEPAXI@Z
+copy	-	??_GtButton@@UAEPAXI@Z
+copy	-	?Done@?$tAccessPointer@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@V?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@@@QAEXXZ
+copy	-	?Lock@?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@QAE?AV?$tAccessPointer@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@V?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJob@tJobManager@@@std@@@std@@@@@@XZ
+copy	-	?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z
+copy	-	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z
+copy	-	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z
+copy	-	?do_decimal_point@?$numpunct@D@std@@MBEDXZ
+copy	-	?overflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z
+copy	-	?peek@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ
+copy	-	?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
+copy	-	?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z

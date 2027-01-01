@@ -34,6 +34,13 @@ void fn_0052090a_use()
     new std::list<int>;
 }
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e930; its name is not known.
+// FUNCTION: STARFLEETOP 0x00520943
+// FUNCTION: STARFLEETOP 0x00520954
+g_0096d858_Owner g_0096e930;
+
 #include "unsorted/tAIData.h"
 
 // FUNCTION: STARFLEETOP 0x00520966

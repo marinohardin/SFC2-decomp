@@ -61,7 +61,7 @@ extern tEntityMgr g_008e1060;
 // last one; a plain copy stores y before z, and the message's vtable after both.
 
 // FUNCTION: STARFLEETOP 0x0060eaca
-void tMissionMap::fn_0060eaca(int kind, tMapPoint aSquare)	// for kObjectAsteroid; also sends kind 11, the dust cloud
+void tMissionMap::dc_SendCreateAsteroidAndDustCloud(int kind, tMapPoint aSquare)	// for kObjectAsteroid; also sends kind 11, the dust cloud
 {
 	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
@@ -80,7 +80,7 @@ void tMissionMap::fn_0060eaca(int kind, tMapPoint aSquare)	// for kObjectAsteroi
 }
 
 // FUNCTION: STARFLEETOP 0x0060eb88
-void tMissionMap::fn_0060eb88(int param_1, tMapPoint aSquare)	// for kObjectBlackHole
+void tMissionMap::dc_SendCreateBlackHole(int param_1, tMapPoint aSquare)	// for kObjectBlackHole
 {
 	tPoint3 location = dc_ConvertSquareToLocation(aSquare);
 	tPoint3 point;
@@ -252,7 +252,7 @@ void tMissionMap::dc_SendCreateShip(std::string aName, tMapPoint aSquare)
 }
 
 // FUNCTION: STARFLEETOP 0x0060f17f
-void tMissionMap::fn_0060f17f(int param_1, tMapPoint aSquare)	// for kObjectSun
+void tMissionMap::dc_SendCreateSun(int param_1, tMapPoint aSquare)	// for kObjectSun
 {
 	fInfo->field_06++;
 	tPoint3 location = dc_ConvertSquareToLocation(aSquare);

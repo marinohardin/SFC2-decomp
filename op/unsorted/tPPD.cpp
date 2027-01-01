@@ -1,5 +1,13 @@
+#define tvectormath_destructor	// MATCH-ONLY: the global matrix registers an empty destructor at exit
+#include "Tiger/tvectormath.h"
 #include "unsorted/tPPD.h"
 #include "unsorted/fn_0040ce21_type.h"
+
+// HYPOTHESIS: a global matrix at 0x0092f1d0; its name is not known. Its empty destructor is the lone
+// `ret` at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x004ea5b4
+// FUNCTION: STARFLEETOP 0x004ea5c5
+tMatrix g_0092f1d0;
 
 // FUNCTION: STARFLEETOP 0x004ea5d7
 unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)

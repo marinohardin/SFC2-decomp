@@ -5,6 +5,7 @@
 
 #include "unsorted/tSphere.h"
 #include "unsorted/tPrimitiveSphere.h"
+#include "unsorted/g_0092f2d0_Owner.h"
 
 float fn_005050e2( float value );
 
@@ -16,12 +17,13 @@ float fn_005050e2( float value );
 float g_0092f450[4] = g_0092f450_VALUE;
 
 // HYPOTHESIS: the sphere every ADD blast draws; its name is not known.
+// FUNCTION: STARFLEETOP 0x004ec24f
 // FUNCTION: STARFLEETOP 0x004ec243
 // FUNCTION: STARFLEETOP 0x004ec239
-tPrimitiveSphere g_0092f2d0;
+tPrimitiveSphere g_0092f2d0_Owner::g_0092f2d0;
 
+// The base's destructor, expanded; the store of this class's own vftable is dropped.
 // FUNCTION: STARFLEETOP 0x004ec26a
-tSphere::~tSphere()
+tPrimitiveSphere::~tPrimitiveSphere()
 {
-    vfunction3();
 }

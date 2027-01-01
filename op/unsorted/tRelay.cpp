@@ -41,6 +41,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d3b70
+void fn_005d3b70()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005d3b7c
 tRelay::tRelay() :
 	field_b8( fn_005d4c97()->DefaultThreadObjectUse() ),

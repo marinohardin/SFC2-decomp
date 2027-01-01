@@ -9,6 +9,17 @@
 #include "unsorted/tListBox_BigChat_Session.h"
 #include "unsorted/tListBox_Chat_Session.h"
 #include "unsorted/c_00c690d0_Object.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+typedef tVisObject *(*fn_00683b30_factory)();
+bool fn_00683b30( const char *name, fn_00683b30_factory factory );
+
+tListBox_Base *fn_004be165( void );
+tListBox_Base *fn_004be1ca( void );
+tListBox_Base *fn_004be67d( void );
+tListBox_Base *fn_004be6e2( void );
 
 // HYPOTHESIS: looks up what a name identifies (0x00675ec0 follows tCastMgr's constructor).
 int fn_00675ec0( const tString &name );
@@ -27,6 +38,14 @@ void fn_004be0d0( void )
 	}
 }
 
+// HYPOTHESIS: a static initializer that registers the factory below under its name; it stores
+// nothing, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004be153
+void fn_004be153()
+{
+	fn_00683b30( "chatmsgbox", (fn_00683b30_factory)fn_004be165 );
+}
+
 // HYPOTHESIS: this and 0x004be1ca, 0x004be67d and 0x004be6e2 each make a chat list box of one class.
 // FUNCTION: STARFLEETOP 0x004be165
 tListBox_Base *fn_004be165( void )
@@ -34,10 +53,25 @@ tListBox_Base *fn_004be165( void )
 	return new tListBox_BigChat;
 }
 
+// HYPOTHESIS: the same registration for the big session chat list box.
+// FUNCTION: STARFLEETOP 0x004be1b8
+void fn_004be1b8()
+{
+	fn_00683b30( "sessionChatmsgbox2", (fn_00683b30_factory)fn_004be1ca );
+}
+
 // FUNCTION: STARFLEETOP 0x004be1ca
 tListBox_Base *fn_004be1ca( void )
 {
 	return new tListBox_BigChat_Session;
+}
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (0x004bd431); the object has no other claimed piece, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004be233
+void fn_004be233()
+{
+	atexit( fn_004bd431 );
 }
 
 // FUNCTION: STARFLEETOP 0x004be23f
@@ -158,10 +192,24 @@ int fn_004be5e0( tString *text, int width )
 	return -1;
 }
 
+// HYPOTHESIS: the same registration for the chat list box.
+// FUNCTION: STARFLEETOP 0x004be66b
+void fn_004be66b()
+{
+	fn_00683b30( "chatmsgbox", (fn_00683b30_factory)fn_004be67d );
+}
+
 // FUNCTION: STARFLEETOP 0x004be67d
 tListBox_Base *fn_004be67d( void )
 {
 	return new tListBox_Chat;
+}
+
+// HYPOTHESIS: the same registration for the session chat list box.
+// FUNCTION: STARFLEETOP 0x004be6d0
+void fn_004be6d0()
+{
+	fn_00683b30( "sessionChatmsgbox", (fn_00683b30_factory)fn_004be6e2 );
 }
 
 // FUNCTION: STARFLEETOP 0x004be6e2

@@ -98,3 +98,13 @@ unsigned char tTigerQ3BltPart::fn_00694530( int arg1, int arg2, int width, int h
 	}
 	return 1;
 }
+
+// HYPOTHESIS: a global with an empty destructor and no constructor; the original code shows
+// only its exit registration, so neither its class nor its name is known.
+struct g_006945b0_Type
+{
+	~g_006945b0_Type() {}
+};
+
+// FUNCTION: STARFLEETOP 0x006945b0 _$E15
+g_006945b0_Type g_006945b0;

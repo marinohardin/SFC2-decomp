@@ -3,15 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
 #include <windows.h>
 #include <list>
 #include <string>
 #include <stdio.h>
 #include <sys/utime.h>
-
 #define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_RECVBYTESOP_DTOR_IMPLICIT	// MATCH-ONLY: 0x006d0760 is claimed by symbol
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
+#define WONAPI_SMALL_MEMBERS
 #include "unsorted/WONAPI__SocketOp.h"
 #define FN_006D0110_OWNER_MEMBERS
 #include "unsorted/fn_006d0110_owner.h"
@@ -26,7 +29,12 @@
 #include "unsorted/tWONMemberCallback.h"
 
 #include "unsorted/WONAPI__ParamCompletion.h"
-
+#include "unsorted/WONAPI__RecvCRMsgOp.h"
+#include "unsorted/fn_006cdd30_owner.h"
+#include "unsorted/fn_006cdf80_owner.h"
+#include "unsorted/fn_006e3730_object.h"
+#define WONAPI_QUEUESOCKET_POLYMORPHIC	// MATCH-ONLY: see WONAPI__QueueSocket.h
+#include "unsorted/WONAPI__QueueSocket.h"
 
 
 
@@ -245,12 +253,74 @@ void fn_006d0110_owner::fn_006d0270()
 		reinterpret_cast< tObject_006e3000_shared* >( field_60 )->m28 );
 }
 
+// MATCH-ONLY: the library's clear of the waiting operations, with the element's deleting destructor
+// under its shared name (0x006e3730).
+class fn_006d03e0_queue : public std::list< tCallback< long >* >
+{
+public:
+	void clear_refs()
+	{
+		iterator _F = begin();
+		iterator _L = end();
+		while( _F != _L )
+			erase_ref( _F++ );
+	}
+	void erase_ref( iterator _P )
+	{
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		reinterpret_cast< fn_006e3730_object* >( &_Acc::_Value( _S ) )->fn_006e3730( 0 );
+		_Freenode( _S );
+		--_Size;
+	}
+};
+
+// Ends the receive operation, the running one and every waiting one, and closes the socket.
+// FUNCTION: STARFLEETOP 0x006d03e0
+void WONAPI::QueueSocket::fn_006d03e0()
+{
+	fn_006e0530_lock lock( &field_08.field_00 );
+	fn_006d0270_ref& receiving = reinterpret_cast< fn_006d0270_ref& >( field_5c );
+	if( receiving.get() )
+	{
+		receiving.get()->field_20 = reinterpret_cast< fn_0046de63_object* >( field_54.get() );
+		receiving.mPtr->fn_006e0520();
+		receiving.assign( 0 );
+	}
+	fn_006d0270_ref& running = reinterpret_cast< fn_006d0270_ref& >( field_60 );
+	if( running.get() )
+	{
+		running.get()->field_20 = reinterpret_cast< fn_0046de63_object* >( field_50.get() );
+		running.mPtr->fn_006e0520();
+		fn_006d0110_assign( reinterpret_cast< fn_0046de63_object*& >( field_60 ), 0 );
+		fn_006d0110_assign( reinterpret_cast< fn_0046de63_object*& >( field_50 ), 0 );
+	}
+	fn_006d03e0_queue& waiting = reinterpret_cast< fn_006d03e0_queue& >( field_64 );
+	for( fn_006d03e0_queue::iterator it = waiting.begin(); it != waiting.end(); ++it )
+		reinterpret_cast< fn_006e0520_owner* >( *it )->fn_006e0520();
+	waiting.clear_refs();
+	AsyncSocket::fn_006ce960();
+}
+
+// Closes the socket and lets the four completions go.
+// FUNCTION: STARFLEETOP 0x006d0500
+void WONAPI::QueueSocket::fn_006d0500()
+{
+	fn_006e0530_lock lock( &field_08.field_00 );
+	fn_006ce960();
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_4c ), 0 );
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_50 ), 0 );
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_54 ), 0 );
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_58 ), 0 );
+}
+
 // MATCH-ONLY: the original expands this constructor below; its out-of-line copy (0x005d7fc3) is
 // claimed in Meta/WON/WONInterSwitchConnection.cpp.
 inline WONAPI::SocketOp::SocketOp( long param_1 ) :
 	field_3c( false ),
 	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
-{
+{	WONAPI_STORE_VFTABLE( g_007b4b48 );
 	for( int i = 0; i < 3; i++ )
 	{
 		field_50[ i ] = false;
@@ -269,6 +339,14 @@ WONAPI::RecvBytesOp::RecvBytesOp( long param_1, fn_0046de63_Object* param_2 ) :
 	field_88[ 0 ] = 0;
 	reinterpret_cast< long& >( field_88[ 4 ] ) = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006d06f0
+WONAPI::RecvBytesOp* WONAPI::RecvBytesOp::fn_006d06f0()
+{
+	return new WONAPI::RecvBytesOp( field_6c[ 0 ], field_4c.get() );
+}
+
+// FUNCTION: STARFLEETOP 0x006d0760 ??_GRecvBytesOp@WONAPI@@UAEPAXI@Z
 
 #include "unsorted/fn_006d0780_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
@@ -291,7 +369,41 @@ void fn_006d0780_owner::fn_006d0780( fn_0046de63_object* object, long value )
 
 int fn_0075a656( const char* name, struct _utimbuf* times );
 
-// HYPOTHESIS: the owner is unknown: a file being written, its name and the time to give it.
+// HYPOTHESIS: the counted pointer the operation holds.
+class fn_006d0b00_ref
+{
+public:
+	// HYPOTHESIS: from an object that is there; 0x006d0880 takes this reference with no test for null.
+	fn_006d0b00_ref( fn_0046de63_object& object ) :
+		m_00( ( ::InterlockedIncrement( &object.m04 ), &object ) )
+	{
+	}
+	fn_006d0b00_ref( fn_0046de63_object* object ) :
+		m_00( object ? ( ::InterlockedIncrement( &object->m04 ), object ) : 0 )
+	{
+	}
+	~fn_006d0b00_ref()
+	{
+		if( m_00 )
+			fn_006d0110_ref::release( m_00 );
+	}
+
+	fn_0046de63_object* m_00;
+};
+
+// HYPOTHESIS: only the slot and the member the bytes show. It declares no destructor: the
+// original's stores no vftable.
+namespace WONAPI { class RecvChunkOp : public WONAPI::AsyncOp
+	{
+	public:
+		RecvChunkOp( fn_0046de63_object& receiver ) : field_3c( receiver ) {}
+		void fn_006d0ad0();
+
+		fn_006d0b00_ref field_3c;	// the receive operation it was made by
+	};
+}
+
+// HYPOTHESIS: WONAPI::RecvBytesOp under a second name, with the members its functions show.
 class fn_006d0b70_owner
 {
 public:
@@ -301,13 +413,120 @@ public:
 	char field_00[ 0x54 ];
 	tObject_006e3240 field_54;	// the bytes received so far
 	tRef_006e15b0 field_68;	// the block they are handed out in
-	char field_6c[ 0x74 - 0x6c ];
+	unsigned long field_6c;	// the number of bytes to receive, or 0
+	unsigned long field_70;	// the number received
 	FILE* field_74;
 	std::string field_78;
-	char field_88;
+	bool field_88;	// adds to the file
 	bool field_89;
 	long field_8c;
+	fn_0046de63_object* field_90;	// the completion of the RecvChunkOp
+	unsigned long field_94;	// the bytes from one RecvChunkOp to the next
+	unsigned long field_98;	// the bytes since the last one
 };
+
+// Opens the file when only its name is given, and starts to receive.
+// FUNCTION: STARFLEETOP 0x006d07f0
+int WONAPI::RecvBytesOp::fn_006d07f0()
+{
+	fn_006d0b70_owner* self = reinterpret_cast< fn_006d0b70_owner* >( this );
+	self->field_70 = 0;
+	self->field_98 = 0;
+	self->field_89 = false;
+	if( !self->field_74 && !self->field_78.empty() )
+	{
+		self->field_74 = fopen( self->field_78.c_str(), self->field_88 ? "a+b" : "wb" );
+		if( !self->field_74 )
+			return 0x186a7;
+		self->field_89 = true;
+	}
+	if( self->field_6c > 0 && !self->field_74 )
+		self->field_54.FUN_006e3320( self->field_6c );
+	return fn_006d0880();
+}
+
+// HYPOTHESIS: inline members of the buffer in the original.
+inline char* fn_data( const tObject_006e3240& buffer ) { return buffer.m10; }
+inline unsigned long fn_length( const tObject_006e3240& buffer ) { return buffer.m0c; }
+inline unsigned long fn_capacity( const tObject_006e3240& buffer ) { return buffer.m08; }
+// HYPOTHESIS: an inline member of the operation in the original.
+inline int fn_mode( const fn_006e0520_owner* op ) { return op->m2c; }
+
+// Receives until the bytes asked for are there, the other side closes or the time is up.
+// FUNCTION: STARFLEETOP 0x006d0880
+int WONAPI::RecvBytesOp::fn_006d0880()
+{
+	fn_006d0b70_owner* self = reinterpret_cast< fn_006d0b70_owner* >( this );
+	fn_006e0520_owner* op = reinterpret_cast< fn_006e0520_owner* >( this );
+	char data[ 1024 ];
+	for( ;; )
+	{
+		reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce6a0( op->fn_006e0920() );
+		int result;
+		int received;
+		{
+			// HYPOTHESIS: a variable of its own; it shares its stack slot with the chunk below.
+			int count = 0;
+			if( self->field_6c > 0 && !self->field_74 )
+			{
+				result = reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce800(
+					fn_data( self->field_54 ) + fn_length( self->field_54 ),
+					fn_capacity( self->field_54 ) - fn_length( self->field_54 ), &count );
+				received = count;
+				if( received > 0 )
+					self->field_54.FUN_006e3390( received );
+			}
+			else
+			{
+				result = reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce800( data, sizeof( data ), &count );
+				received = count;
+				if( received > 0 )
+				{
+					if( self->field_74 )
+					{
+						if( fwrite( data, 1, received, self->field_74 ) != received )
+							return self->fn_006d0bf0( 0x186a8 );
+					}
+					else
+						self->field_54.FUN_006e33b0( data, received );
+				}
+			}
+		}
+		self->field_70 += received;
+		if( received > 0 && self->field_90 )
+		{
+			self->field_98 += received;
+			if( self->field_98 > self->field_94 )
+			{
+				fn_006d0b00_ref chunk( reinterpret_cast< fn_0046de63_object* >(
+					new WONAPI::RecvChunkOp( *reinterpret_cast< fn_0046de63_object* >( this ) ) ) );
+				fn_006e0520_owner* chunkOp = reinterpret_cast< fn_006e0520_owner* >( chunk.m_00 );
+				fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( chunkOp->m20 ), self->field_90 );
+				chunkOp->fn_006e07f0( fn_mode( op ), 0 );
+				self->field_98 %= self->field_94;
+			}
+		}
+		if( ( self->field_6c == 0 && result == 0x186af ) || ( self->field_6c != 0 && self->field_70 == self->field_6c ) )
+			return self->fn_006d0bf0( 0 );
+		if( result == 0x186a1 )
+		{
+			if( op->fn_006e0920() == 0 )
+				return 0x186a1;
+		}
+		else if( result != 0 )
+			return result;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006d0ad0
+void WONAPI::RecvChunkOp::fn_006d0ad0()
+{
+	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x006d0ae0 ??_GRecvChunkOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006d0b00 ??1RecvChunkOp@WONAPI@@UAE@XZ
 
 // Closes the file and sets its times.
 // FUNCTION: STARFLEETOP 0x006d0b70
@@ -341,7 +560,66 @@ long fn_006d0b70_owner::fn_006d0bf0( long result )
 	return fn_006d0b70( result );
 }
 
-// MATCH-ONLY: the counted pointer 0x006ced70 returns, with its release expanded as in the original.
+// FUNCTION: STARFLEETOP 0x006d0cd0
+long WONAPI::RecvBytesOp::fn_006d0cd0()
+{
+	fn_006d12c0();
+	return reinterpret_cast< fn_006d0b70_owner* >( this )->fn_006d0b70( field_30 );
+}
+
+// MATCH-ONLY: reaches slot 4 of an operation's vftable.
+class fn_006d0cf0_slots
+{
+public:
+	virtual void fn_vfunction0();
+	virtual void fn_vfunction1();
+	virtual void fn_vfunction2();
+	virtual void fn_vfunction3();
+	virtual void fn_vfunction4();
+};
+
+// FUNCTION: STARFLEETOP 0x006d0cf0
+void WONAPI::RecvCRMsgOp::fn_006d0cf0()
+{
+	reinterpret_cast< tObject_006e3240& >( field_54 ).FUN_006e3240();
+	fn_006d0110_assign_expanded( reinterpret_cast< fn_0046de63_object*& >( field_68 ), 0 );
+	reinterpret_cast< fn_006d0cf0_slots* >( this )->fn_vfunction4();
+}
+
+// Receives up to a CR LF and hands out what came before it.
+// FUNCTION: STARFLEETOP 0x006d0d30
+int WONAPI::RecvCRMsgOp::fn_006d0d30()
+{
+	fn_006e0520_owner* op = reinterpret_cast< fn_006e0520_owner* >( this );
+	fn_006d0b70_owner* self = reinterpret_cast< fn_006d0b70_owner* >( this );	// the same members up to +0x68
+	for( ;; )
+	{
+		reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce6a0( op->fn_006e0920() );
+		char character;
+		int result = reinterpret_cast< fn_006cdf80_owner* >( field_4c.get() )->fn_006ce800( &character, 1, 0 );
+		if( result == 0 )
+		{
+			self->field_54.FUN_006e33f0( character );
+			if( character == '\n' && fn_length( self->field_54 ) >= 2 &&
+				fn_data( self->field_54 )[ fn_length( self->field_54 ) - 2 ] == '\r' )
+			{
+				fn_data( self->field_54 )[ fn_length( self->field_54 ) - 2 ] = 0;
+				self->field_54.FUN_006e3370( fn_length( self->field_54 ) - 1 );
+				self->field_68 = self->field_54.FUN_006e3570();
+				return 0;
+			}
+		}
+		else if( result == 0x186a1 )
+		{
+			if( op->fn_006e0920() == 0 )
+				return 0x186a1;
+		}
+		else
+			return result;
+	}
+}
+
+// MATCH-ONLY: the counted pointer 0x006ced70 returns,with its release expanded as in the original.
 // The returned object's address is passed by hand: with the function's own return type VC6 makes a
 // temporary and copies it.
 class fn_006d0ed0_ref
@@ -359,6 +637,21 @@ public:
 
 	tObject_006e15b0* m_00;
 };
+
+// Reads the size of the message's length field and starts to receive that field.
+// FUNCTION: STARFLEETOP 0x006d0e80
+int WONAPI::RecvMsgOp::fn_006d0e80()
+{
+	field_a0 = 1;
+	long size = static_cast< unsigned char >( reinterpret_cast< fn_006cdd30_owner* >( field_4c.get() )->fn_006cdd30() );
+	field_6c[ 0 ] = size;
+	if( size != 1 && size != 2 && size != 4 )
+		return 0x186b2;
+	int result = fn_006d07f0();
+	if( result == 0 )
+		return fn_006d0ed0();
+	return result;
+}
 
 // Reads the length in front of a message and receives the rest of it.
 // The two returns of a result share the release's tail: with the error returned from an else VC6

@@ -291,6 +291,7 @@ float fn_004dda7b()
 // itself; a second variable for the owner; a reference to *it; an inline helper for the two loops.
 // Only a local copy of *it moves the owner to memory, but it takes ebx in the last loop itself.
 
+// FUNCTION: STARFLEETOP 0x004ddcc5
 // FUNCTION: STARFLEETOP 0x004ddcb9
 // FUNCTION: STARFLEETOP 0x004ddcaf
 tESG_Creator g_ESG_Creator;

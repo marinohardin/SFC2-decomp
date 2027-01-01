@@ -208,6 +208,12 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b48c5()
     field_1c->fn_00714020(field_4c.Get(), 0xf, &request);
 }
 
+// FUNCTION: STARFLEETOP 0x005b4932
+void nAsyncMapProcedures::tTurnBreak::fn_005b4932( const nDataStore::tBuffer* buffer )
+{
+    fn_005b493a();
+}
+
 // FUNCTION: STARFLEETOP 0x005b493a
 void nAsyncMapProcedures::tTurnBreak::fn_005b493a()
 {
@@ -216,6 +222,12 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b493a()
 
     nStoredProcedureArguments::tMoveAIRequest request((nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580(5));
     field_1c->fn_00714020(field_4c.Get(), 0x10, &request);
+}
+
+// FUNCTION: STARFLEETOP 0x005b49a3
+void nAsyncMapProcedures::tTurnBreak::fn_005b49a3( const nDataStore::tBuffer* buffer )
+{
+    fn_005b49ab();
 }
 
 // FUNCTION: STARFLEETOP 0x005b49ab

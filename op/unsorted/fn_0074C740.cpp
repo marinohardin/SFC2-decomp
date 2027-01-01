@@ -72,7 +72,8 @@ namespace std
 {
 template<> const num_get<char, istreambuf_iterator<char, char_traits<char> > >& use_facet( const locale&, const num_get<char, istreambuf_iterator<char, char_traits<char> > >*, bool );
 template<> const codecvt<char, char, int>& use_facet( const locale&, const codecvt<char, char, int>*, bool );
-template<> void numpunct<char>::_Init( const _Locinfo& );	// 0x0040683e
+template<> void numpunct<char>::_Init( const _Locinfo& );	template<> string numpunct<char>::do_grouping() const;	// 0x0040683e, 0x0075020e
+template<> char numpunct<char>::do_decimal_point() const;	// 0x007168e0
 }
 const fn_0074c811_NumPut& fn_0041a7d6( const std::locale&, const fn_0074c811_NumPut*, bool );
 const std::numpunct<char>& fn_004060d8( const std::locale&, const std::numpunct<char>*, bool );

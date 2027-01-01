@@ -329,3 +329,13 @@ template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type&
 			(fn_0061b7f0_sharedInsert::nodeptr)_Y, *(const fn_0061b7f0_sharedInsert::value_type *)&_V ), true );
 	return _Pairib( _P, false );
 }
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is empty (0x004bd431); neither
+// the global nor its class is identified.
+// FUNCTION: STARFLEETOP 0x0061ba40
+void fn_0061ba40()
+{
+	atexit( fn_004bd431 );
+}

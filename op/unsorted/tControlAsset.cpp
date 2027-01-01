@@ -5,13 +5,13 @@
 
 // tControlAsset's destructor is inline in unsorted/c_00678500_members.h, which the derived
 // assets' units expand.
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #define TCONTROLASSET_VFUNCTION4
 #include "unsorted/tAsset.h"
 #include <map>
 #define c_00678500_calls 1	// MATCH-ONLY: see unsorted/c_00678500_inline.h
 #include "unsorted/c_00678500_members.h"
 #include "unsorted/fn_0067c580_Record.h"
-
 
 
 
@@ -291,7 +291,7 @@ inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* 
 	if( !root->isnil )
 	{
 		node* n = _Buynode( where, root->color );
-		std::_Construct( &n->value, root->value );
+		std::_Construct( (fn_0067c4d0_value*)&n->value, (const fn_0067c4d0_value&)root->value );
 		n->left = m_nil;
 		n->right = m_nil;
 		if( newroot == m_nil )

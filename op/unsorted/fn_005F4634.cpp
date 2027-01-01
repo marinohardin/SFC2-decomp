@@ -5,6 +5,18 @@
 
 #include "Tiger/tvectormath.h"
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global whose destructor is the one folded at
+// 0x004bd431; the global is not identified.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005f4628
+void fn_005f4628()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x005f4634 _$E2
 
 // HYPOTHESIS: a global matrix at 0x00c39820; its name is not known.

@@ -14,6 +14,15 @@
 #include "unsorted/tNetControl.h"
 #include "Tiger/tstring.h"
 #include <string.h>
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
+#include "unsorted/fn_00469c0a_owner.h"
+#include "unsorted/g_0090db38_Owner.h"
+
+// HYPOTHESIS: a global tMatrix at 0x0090dfc0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00469937
+// FUNCTION: STARFLEETOP 0x00469948
+tMatrix g_0090dfc0;
 
 // HYPOTHESIS: the low byte of the count of nested pauses; the callers test it as a flag.
 // FUNCTION: STARFLEETOP 0x0046995a
@@ -70,24 +79,48 @@ void fn_0090db88_owner::fn_00469979(int param_1)
 	}
 }
 
+#include "unsorted/fn_00469c0a_owner.h"
+
+// HYPOTHESIS: the message queue at 0x0090dbb0; its constructor follows.
+// FUNCTION: STARFLEETOP 0x00469a09
+fn_00469c0a_owner g_fn_00469c0a_owner;
+
+// HYPOTHESIS: the constructor of the message queue; only its 32 messages are constructed, by
+// their inline constructor.
+// FUNCTION: STARFLEETOP 0x00469a13
+fn_00469c0a_owner::fn_00469c0a_owner()
+	: m_queue()
+{
+}
+
+// HYPOTHESIS: the object at 0x0090db88; its constructor follows.
+// FUNCTION: STARFLEETOP 0x00469a3a
+fn_0090db88_owner g_0090db88;
+
+// FUNCTION: STARFLEETOP 0x00469a44
+fn_0090db88_owner::fn_0090db88_owner()
+{
+	m_00 = 0;
+	m_04 = 0;
+	m_08 = 0;
+	m_0c = 0;
+	m_10 = 0;
+	m_14 = 0;
+	m_18 = -1;
+	m_1c = 0;
+	m_20 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00469a84
 // FUNCTION: STARFLEETOP 0x00469a78
 // FUNCTION: STARFLEETOP 0x00469a6e
 tTigerQ3Glue g_0090db70;
 
 // HYPOTHESIS: a global string at 0x0090db48; its name is not known.
+// FUNCTION: STARFLEETOP 0x00469aae
+// FUNCTION: STARFLEETOP 0x00469aa2
 // FUNCTION: STARFLEETOP 0x00469a98
 tString g_0090db48;
-
-extern "C" int atexit(void (*func)(void));
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00469aae is not defined in a unit yet.
-void fn_00469aae();
-
-// FUNCTION: STARFLEETOP 0x00469aa2
-void fn_00469aa2()
-{
-	atexit(fn_00469aae);
-}
 
 // Reads the command line's network options.
 // FUNCTION: STARFLEETOP 0x00469ab8
@@ -116,18 +149,12 @@ bool fn_00469ab8(tString *a)
 	return false;
 }
 
-// HYPOTHESIS: a global list at 0x0090db38; its name is not known.
-// FUNCTION: STARFLEETOP 0x00469bbd
-std::list<int> g_0090db38;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00469bef is not defined in a unit yet.
-void fn_00469bef();
-
+// HYPOTHESIS: a global list at 0x0090db38; its name is not known. Its guarded destructor shows a
+// static member.
+// FUNCTION: STARFLEETOP 0x00469bef
 // FUNCTION: STARFLEETOP 0x00469be3
-void fn_00469be3()
-{
-	atexit(fn_00469bef);
-}
+// FUNCTION: STARFLEETOP 0x00469bbd
+std::list<int> g_0090db38_Owner::g_0090db38;
 
 #include "unsorted/fn_00469c0a_owner.h"
 #include "unsorted/tObject_0040ce21.h"

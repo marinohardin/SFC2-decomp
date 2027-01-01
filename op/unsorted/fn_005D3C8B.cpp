@@ -1,15 +1,16 @@
 #include "unsorted/tServerManager.h"
-// The class is in the header above; empty lines keep the line numbers.
+// The class is in the header above.
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d3c7f
+void fn_005d3c7f()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x005d3c8b
 tServerManager::tServerInitInfo::tServerInitInfo(const std::string& name, unsigned char done, unsigned char all)

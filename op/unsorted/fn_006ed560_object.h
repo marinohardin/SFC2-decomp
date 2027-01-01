@@ -35,6 +35,18 @@ public:
 };
 #endif
 
+#ifdef FN_006ED560_OBJECT_EXPANDED_DTOR
+// MATCH-ONLY: a string by its release alone, a call that may throw: 0x006d7740 sets an unwind state for
+// it, and _Tidy is declared throw() in that unit.
+class fn_006ed560_string
+{
+public:
+    ~fn_006ed560_string() { reinterpret_cast<std::string *>(this)->_TidyThrowing(); }
+
+    unsigned long m00[4];
+};
+#endif
+
 // HYPOTHESIS: an object 0x006ed560 (763 bytes, in the SDK's code) fills from a byte buffer
 // and its length; 0x10b4 bytes, built by 0x006ed510, run over a buffer by 0x006ee3d0 and
 // destroyed by 0x005d9e48. Its name and purpose are not known.
@@ -42,7 +54,9 @@ class fn_006ed560_object
 {
 public:
     fn_006ed560_object();
+#ifndef FN_006ED560_OBJECT_EXPANDED_DTOR	// MATCH-ONLY: 0x006d7740 expands the compiler's own
     ~fn_006ed560_object();
+#endif
     bool fn_006ed560(const unsigned char *data, int size);
     void fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex );
     // Encrypts one block of eight bytes.
@@ -66,6 +80,9 @@ public:
 #ifdef FN_006ED560_OBJECT_BYTE_STRINGS	// MATCH-ONLY: for the unit that copies them: strings of bytes, by their empty string (0x007b4be4)
     std::basic_string<unsigned char> m1048;
     fn_006ed560_bytes m1058;
+#elif defined( FN_006ED560_OBJECT_EXPANDED_DTOR )	// MATCH-ONLY: the first string's release is expanded, the second's called
+    std::basic_string<unsigned char> m1048;
+    fn_006ed560_string m1058;
 #else
     std::string m1048;
     std::string m1058;

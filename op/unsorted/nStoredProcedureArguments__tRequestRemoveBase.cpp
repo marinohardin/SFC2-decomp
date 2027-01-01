@@ -11,14 +11,13 @@
 #include "unsorted/tCompressedPosition.h"
 
 #include "unsorted/nStoredProcedureArguments__tRequestRemoveBase.h"
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055e8b3
+void fn_0055e8b3() { atexit( fn_004bd431 ); }
 
 
 
@@ -40,6 +39,7 @@ nStoredProcedureArguments::tRequestRemoveBase::tRequestRemoveBase( const tCompre
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055e8fc
 // FUNCTION: STARFLEETOP 0x0055e966
 nStoredProcedureArguments::tRequestRemoveBase::~tRequestRemoveBase()
 {

@@ -1,8 +1,21 @@
 #include <string>
 #include "Common/MemberCallback.h"
+#include "Tiger/tvectormath.h"
 #include "unsorted/nAsyncClientMessengerProcedures__tAcceptMessage.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00601243
+void fn_00601243()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a global std::string constructed from a literal; its dynamic initializer is this function.
+// FUNCTION: STARFLEETOP 0x00601298
 // FUNCTION: STARFLEETOP 0x0060128c
 // FUNCTION: STARFLEETOP 0x00601259
 std::string g_00c39fe0 = "MessengerRelayNameC";
@@ -13,6 +26,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+
+// HYPOTHESIS: the object is a tMatrix, from the call to mIdentity and the flag stored at +0x41.
+// FUNCTION: STARFLEETOP 0x006012aa
+tMatrix g_00c39f98;
 
 // FUNCTION: STARFLEETOP 0x006012bc
 nAsyncClientMessengerProcedures::tAcceptMessage::tAcceptMessage()

@@ -16,8 +16,11 @@
 class tObject;
 class tSFCStream;
 
-extern std::vector<tObject*> g_00c3abe8;
-extern std::vector<tObject*> g_00c3abd0;
+#include "unsorted/g_00c3abe8_Owner.h"
+#include "unsorted/g_00c3abd0_Owner.h"
+// MATCH-ONLY: the members seen as the library vectors their users call.
+#define g_00c3abe8 (*(std::vector<tObject*>*)&g_00c3abe8_Owner::g_00c3abe8)
+#define g_00c3abd0 (*(std::vector<tObject*>*)&g_00c3abd0_Owner::g_00c3abd0)
 extern int g_00c3ac3c;
 extern void* g_00c3ac40;
 
@@ -232,4 +235,15 @@ void fn_0060e30e(tSFCStream& s, unsigned mode)
 			fn_0040eba7(&name, s, mode, "MissionName");
 		}
 	}
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060e540
+void fn_0060e540()
+{
+	atexit( fn_004bd431 );
 }

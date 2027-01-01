@@ -27,13 +27,13 @@ nDataStore::tOutput& fn_0055e09c( nDataStore::tOutput& output, const std::string
 // The classes are in unsorted/nStoredProcedureArguments__tRequestChatServerInfo__tRequestChatServerInfoResponse.h;
 // empty lines keep the line numbers.
 using namespace nStoredProcedureArguments;
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055dab9
+void fn_0055dab9() { atexit( fn_004bd431 ); }
 
 
 

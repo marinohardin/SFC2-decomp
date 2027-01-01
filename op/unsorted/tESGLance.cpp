@@ -1,6 +1,8 @@
 //	tESGLance.cpp: tESGLance's members (original file unknown).
 // Evidence:  class (functions of this class outside every evidenced unit)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tESGLance.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/fn_0040ce21_type.h"
@@ -29,6 +31,11 @@ void __fastcall fn_004d6fd4(fn_004d77ec_type* table);
 // HYPOTHESIS: declared as the symbol table has 0x0050bfaa. The original loads the 0x148 object
 // into ecx before this call, so it is probably a member of that object.
 void fn_0050bfaa(void);
+
+// HYPOTHESIS: a global matrix at 0x0092eca8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004dddba
+// FUNCTION: STARFLEETOP 0x004dddcb
+tMatrix g_0092eca8;
 
 // FUNCTION: STARFLEETOP 0x004ddddd
 tESGLance::tESGLance(int param_1, fn_004e1e99_arg* param_2)

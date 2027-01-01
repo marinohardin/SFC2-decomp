@@ -1,4 +1,6 @@
 #include "unsorted/tNewsStory.h"
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
 
 extern char g_b00c38458;    // "ASCIICharacterSet"
 
@@ -426,6 +428,13 @@ void _Sort_0( tNewsStory** _F, tNewsStory** _L, fn_005de222_Pred _P, tNewsStory*
 		for (_F += _SORT_MAX; _F != _L; ++_F)
 			_Unguarded_insert(_F, *_F, _P); }
 }
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005deaa0
+void fn_005deaa0()
+{
+	atexit( fn_004bd431 );
+}
 // HYPOTHESIS: the _Sort instance _Sort_0 at 0x005de905 calls; its median and partition
 // helpers follow it at 0x005decc3 and 0x005ded2b.
 // FUNCTION: STARFLEETOP 0x005deaac
@@ -560,6 +569,15 @@ tNewsStory** _Unguarded_partition( tNewsStory** _F, tNewsStory** _L, tNewsStory*
 
 #include <string>
 
-// HYPOTHESIS: a global byte string; this is its dynamic initializer.
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c38b00; its name is not known.
+// FUNCTION: STARFLEETOP 0x005defd6
+tMatrix g_00c38b00;
+
+#include "unsorted/g_00c38af0_Owner.h"
+
+// FUNCTION: STARFLEETOP 0x005df031
+// FUNCTION: STARFLEETOP 0x005df025
 // FUNCTION: STARFLEETOP 0x005deff2
-std::string g_s00c38af0 = "NewsPanel";
+std::string g_00c38af0_Owner::g_s00c38af0 = "NewsPanel";

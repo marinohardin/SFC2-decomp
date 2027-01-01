@@ -1,3 +1,5 @@
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/fn_004e20f4_field2c_type.h"
 #include "unsorted/fn_004e2895_field148_type.h"
@@ -62,6 +64,11 @@ void __cdecl fn_004d8916(int aShipID, int aTargetID, float aRange, int aDamage, 
 void fn_0040e9df(int &aValue, tSFCStream &s, unsigned mode, const char *aText);
 void fn_0040eafc(bool &aValue, tSFCStream &s, unsigned mode, const char *aText);
 void fn_0040eb35(float &aValue, tSFCStream &s, unsigned mode, const char *aText);
+
+// HYPOTHESIS: a global tMatrix at 0x0092f018; its name is not known.
+// FUNCTION: STARFLEETOP 0x004e52f8
+// FUNCTION: STARFLEETOP 0x004e5309
+tMatrix g_0092f018;
 
 // FUNCTION: STARFLEETOP 0x004e531b
 tPhaserXBank::tPhaserXBank(int param_1, fn_004e1e99_arg* param_2)

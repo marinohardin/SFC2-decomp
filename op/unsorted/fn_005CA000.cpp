@@ -111,14 +111,14 @@ struct fn_005ca0ea_callbacks
 
 void fn_005d80e0( void* );
 long __fastcall fn_005c7fb7( tCurrentTime* param_1 );
-// HYPOTHESIS: two callbacks, handed over by address; the first one's parameters are not known.
-void fn_005ca457();
+// HYPOTHESIS: two callbacks, handed over by address; the first one's parameter names are inferred.
+void fn_005ca457( const void* chat, int success );
 void fn_005ca48e( int chat, int a2, const char* nick, void* param );
 // HYPOTHESIS: a C library call that connects to the chat server; parameter types are inferred
 // from the pushes.
 extern "C" long fn_006c2710( const char* server, long port, const char* a3, const char* a4,
 	const char* a5, fn_005ca0ea_callbacks* callbacks,
-	void (*a7)( int, int, const char*, void* ), void (*a8)(), void* param, int a10 );
+	void (*a7)( int, int, const char*, void* ), void (*a8)( const void*, int ), void* param, int a10 );
 
 // Reads the nChat::tServerInfo at +0x7c, whose getters are folded with other classes' and are
 // called by the names they are claimed with.
@@ -221,6 +221,19 @@ void fn_005ca342_owner::fn_005ca342(int a1, int a2, int a3, int a4, int a5)
 
 // HYPOTHESIS: a C library call that changes a chat connection's nick (it formats "NICK :%s").
 extern "C" void fn_006c2750( int chat, const char* nick );
+
+// MATCH-ONLY: declares the specialization defined at 0x005ca5da ahead of its first use.
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<(const void *_X);
+
+// HYPOTHESIS: reports how the connection to the chat server went.
+// FUNCTION: STARFLEETOP 0x005ca457
+void fn_005ca457( const void* chat, int success )
+{
+	if( success )
+		nLog::info << "Chat relay CONNECTED to IRC Server with object: " << chat << nLog::report;
+	else
+		nLog::error << "Chat relay FAILED TO CONNECT to IRC Server with object: " << chat << nLog::report;
+}
 
 // HYPOTHESIS: the chat library's callback for a nick it could not use: tries it again with a number
 // behind it.

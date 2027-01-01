@@ -142,16 +142,16 @@ const std::string& fn_0058b434_owner::fn_0058c2e5( long param_1 )
 
 #undef RETURN_RANDOM_NAME
 
-// HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy
-// constructor (under the _Construct at 0x0058d097); its class and its owner are not recovered.
-class fn_0058c9d1_elem
-{
-public:
-	fn_0058c9d1_elem( const fn_0058c9d1_elem& other );
-	virtual ~fn_0058c9d1_elem();
+#include "unsorted/fn_0058c9d1_elem.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad04[0x300];
-};
+
+
+
+
+
+
+
 
 // The library's vector::reserve for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -193,16 +193,16 @@ void fn_0058caac_use( std::vector< fn_0058caac_elem * >& v, fn_0058caac_elem * v
 	v.push_back( value );
 }
 
-// HYPOTHESIS: an element of 0x138 bytes with a virtual destructor and an out-of-line copy
-// constructor (the _Construct at 0x0058d0c4); its class and its owner are not recovered.
-class fn_0058cabd_elem
-{
-public:
-	fn_0058cabd_elem( const fn_0058cabd_elem& other );
-	virtual ~fn_0058cabd_elem();
+#include "unsorted/fn_0058cabd_elem.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad04[0x134];
-};
+
+
+
+
+
+
+
 
 // The game's out-of-line copy of the library's vector::reserve (<vector>) for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

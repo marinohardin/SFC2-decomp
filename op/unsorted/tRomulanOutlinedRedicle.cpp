@@ -39,6 +39,22 @@ extern tEntityMgr g_008e1060;
 // FUNCTION: STARFLEETOP 0x004a54ce
 tRomulanOutlinedRedicle g_00917ce8;
 
+class tObject_004b2b56_target;
+
+// MATCH-ONLY: a pointer initialised from an address alone is filled in at link time; the
+// original stores it at startup, as VC6 does when an inline function supplies the value.
+static inline tObject_004b2b56_target* fn_emit_004a54ef()
+{
+	return (tObject_004b2b56_target*)&g_00917ce8;
+}
+
+// MATCH-ONLY: the manifest tool reads a global's definition only when it has no parenthesis.
+#define fn_emit_004a54ef_value fn_emit_004a54ef()
+
+// HYPOTHESIS: a pointer to the reticle object, under the name tMyHud3D.cpp reads it by.
+// FUNCTION: STARFLEETOP 0x004a54ef
+tObject_004b2b56_target* gObject_00917ce0 = fn_emit_004a54ef_value;
+
 // FUNCTION: STARFLEETOP 0x004a54fa
 void fn_004a54fa()
 {

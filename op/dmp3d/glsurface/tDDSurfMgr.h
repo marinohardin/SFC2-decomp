@@ -36,7 +36,7 @@ public:
 	virtual tGLSurfMgr *mDispose();    // +0x08 0x0069f180
 	virtual int mRelease();    // +0x0c 0x006a7b00, calls mTrueRelease when the count reaches 0
 	virtual int mGetErrorCode();    // +0x10 0x006454b0, returns field_0004 (an enum of tGLSurfMgr's)
-	virtual unsigned char mEnumDispModes( unsigned char (*)( int, int, int, void * ), void * );    // +0x14 0x006b35c0
+	virtual unsigned char mEnumDispModes( unsigned char (*callback)( int, int, int, void * ), void *context );    // +0x14 0x006b35c0
 	virtual unsigned char mInitFullScreenFlipping( unsigned int, unsigned int, unsigned int, void *, void *, unsigned int );    // +0x18 0x006b36d0
 	virtual unsigned char mInitFullScreenBitBlt( unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *, void * );    // +0x1c 0x006b3700
 	virtual unsigned char mInitWindowed( unsigned int, unsigned int, unsigned int, void *, void * );    // +0x20 0x006b3740
@@ -50,7 +50,9 @@ public:
 	virtual tGLSurface *mCreateSurface( const tGLPixFmt &, unsigned int, unsigned int, unsigned char );    // +0x40 0x006b3bc0
 	virtual ~tDDSurfMgr();    // +0x44 0x006b3440, mDone and then fMaster cleared, inline there
 
-	bool fn_006b4090( int a1, int a2, int a3, int a4, int a5, bool a6, bool a7, int a8, HWND hwnd, int a10 );
+protected:
+	unsigned char mInit( unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned char a6, unsigned char a7, unsigned int a8, void* pWnd, void* a10 );	// 0x006b4090
+public:
 	bool mSetDisplayMode( int width, int height, int bpp );
 	bool mRestoreDisplayMode();
 	bool mInitBuffers( int a1 );
@@ -67,6 +69,7 @@ protected:
 	unsigned char mDDCheck( HRESULT hr, const char* file, int line, const char* format, ... );
 	static LRESULT CALLBACK mWndProcStub( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );    // 0x006b4b90
 	LRESULT __stdcall fn_006b4be0( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );    // called by mWndProcStub
+	static HRESULT WINAPI mEnumDisplayModesCallback( DDSURFACEDESC2 *desc, LPVOID context );    // 0x006b3570
 
 	static tDDSurfMgr *fMaster;    // 0x00c7c600
 	static HWND fHWnd;    // 0x00c7c604

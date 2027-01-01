@@ -10,6 +10,12 @@ template<> std::vector<nDatabase::tID>::~vector();
 
 using namespace nStoredProcedureArguments;
 
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00559191 _$E17
+fn_004bd431_Object g_00559191_object;
+
 // MATCH-ONLY: the cast; the original hands the argument's word to tResponse's constructor.
 // FUNCTION: STARFLEETOP 0x0055919d
 tKillShipsRequest::tKillShipsResponse::tKillShipsResponse( const tKillShipsRequest* pRequest )

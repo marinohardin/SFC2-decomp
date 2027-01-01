@@ -13,6 +13,7 @@ void tFSCookiePart::mDeactivate( void )
 
 // FUNCTION: STARFLEETOP 0x00434dcc ??0twIORequestQueueManager@@QAE@XZ
 
+// FUNCTION: STARFLEETOP 0x00434e2f
 // FUNCTION: STARFLEETOP 0x00434e4b
 tFSCookiePart::~tFSCookiePart( void )
 {

@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include <string.h>
 #include <stdlib.h>
 #include <winsock2.h>
-
 // MATCH-ONLY: the original calls the game's copies of these members of basic_string; none is emitted here.
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
 #define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87
@@ -83,14 +83,46 @@ template<> __declspec(selectany) const std::string::size_type std::string::npos 
 
 
 #include "unsorted/fn_006cf770_owner.h"
+#define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
+#define WONAPI_SOCKETOP_SMALL_MEMBERS
+#define WONAPI_SOCKETOP_DTOR_EXPANDED	// MATCH-ONLY: see WONAPI__SocketOp.h
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006cdf80_owner.h"
+#include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/WONAPI__RecvCRMsgOp.h"
+
+// A new receive operation on the same socket.
+// FUNCTION: STARFLEETOP 0x006cf0e0
+WONAPI::RecvCRMsgOp* WONAPI::RecvCRMsgOp::fn_006cf0e0()
+{
+	return new RecvCRMsgOp( field_4c.get() );
+}
+
+// MATCH-ONLY: the class's vftable, and with it its two implicit destructors, comes out of this unit.
+void fn_emit_006cf1a0( long socket )
+{
+	WONAPI::RecvCRMsgOp op( socket );
+}
+
+// FUNCTION: STARFLEETOP 0x006cf1a0 ??_GRecvCRMsgOp@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006cf1c0 ??1RecvCRMsgOp@WONAPI@@UAE@XZ
 
 
+// Connects the operation's socket to its address.
+// FUNCTION: STARFLEETOP 0x006cf260
+int WONAPI::ConnectOp::fn_006cf260()
+{
+	fn_006cdf80_owner* socket = reinterpret_cast<fn_006cdf80_owner*&>(field_4c);
+	return socket->fn_006ce330(reinterpret_cast<const fn_006ce330_address&>(field_54));
+}
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006cf270
+int WONAPI::ConnectOp::fn_006cf270()
+{
+	fn_006cdf80_owner* socket = reinterpret_cast<fn_006cdf80_owner*&>(field_4c);
+	return socket->fn_006ce4c0(reinterpret_cast<fn_006e0520_owner*>(this)->fn_006e0920());
+}
 
 // FUNCTION: STARFLEETOP 0x006cf290
 fn_006cf290_object::fn_006cf290_object()
@@ -274,10 +306,12 @@ namespace std { class _CRTIMP _Winit
 	};
 }
 
+// FUNCTION: STARFLEETOP 0x006cf7e0
 // FUNCTION: STARFLEETOP 0x006cf7d0
 // FUNCTION: STARFLEETOP 0x006cf7c0
 static std::ios_base::Init _Ios_init;
 
+// FUNCTION: STARFLEETOP 0x006cf820
 // FUNCTION: STARFLEETOP 0x006cf810
 // FUNCTION: STARFLEETOP 0x006cf800
 static std::_Winit _Wios_init;
@@ -288,6 +322,7 @@ static std::_Winit _Wios_init;
 #include "unsorted/fn_006cdde0_owner.h"
 #include "unsorted/tObject_006e3000_shared.h"
 #include "unsorted/tWONMemberCallback.h"
+#define WONAPI_QUEUESOCKET_BUILT	// MATCH-ONLY: see WONAPI__QueueSocket.h
 #include "unsorted/WONAPI__QueueSocket.h"
 #define FN_006D0110_OWNER_MEMBERS
 #include "unsorted/fn_006d0110_owner.h"
@@ -295,19 +330,40 @@ static std::_Winit _Wios_init;
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/sfcstreams.h"
 
+// FUNCTION: STARFLEETOP 0x006cf830
+WONAPI::QueueSocket::QueueSocket( long param_1 ) : AsyncSocket( param_1 )
+{
+}
+
+// MATCH-ONLY: without a function of this file here, the listing files the next one under a header.
+void fn_emit_006cf8b0()
+{
+}
+
+// A new socket with the same argument as this one.
+// FUNCTION: STARFLEETOP 0x006cf8b0
+WONAPI::AsyncSocket* WONAPI::QueueSocket::fn_006cf8b0()
+{
+	return new QueueSocket( field_24 );
+}
+
+// FUNCTION: STARFLEETOP 0x006cf910 ??_GQueueSocket@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006cf930 ??1QueueSocket@WONAPI@@UAE@XZ
+
 // HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
 // members.
 // FUNCTION: STARFLEETOP 0x006cfaa0
 void WONAPI::QueueSocket::fn_006cfaa0( fn_0046de63_object* completion )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	reinterpret_cast<fn_006cee90_ref&>(field_54) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
 // FUNCTION: STARFLEETOP 0x006cfb50
 void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
@@ -315,15 +371,22 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 #define WONAPI_PARAMCOMPLETION_BY_VALUE
 #include "unsorted/WONAPI__ParamCompletion.h"
 
-// Name and vftable (0x007b4bcc) from the exe's RTTI; 0x006cfc90 allocates 0x54 bytes.
-// HYPOTHESIS: the base; the constructor calls SocketOp's.
-namespace WONAPI { class CloseOp : public WONAPI::SocketOp
-	{
-	public:
-		CloseOp( long socket ) : SocketOp( socket ) {}
-		virtual ~CloseOp();
-	};
+// Runs when an operation of the socket ends: hands it to the socket.
+// FUNCTION: STARFLEETOP 0x006cfc00
+void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket )
+{
+	reinterpret_cast< WONAPI::QueueSocket* >( socket.get() )->fn_006cfc90( op.get() );
 }
+
+#include "unsorted/WONAPI__CloseOp.h"
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an operation that has run; slot 5 returns the operation that follows it.
 class fn_006cfc90_operation
@@ -357,7 +420,7 @@ static inline long fn_006cfc90_result( WONAPI::AsyncOp* op )
 // FUNCTION: STARFLEETOP 0x006cfc90
 void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	fn_006d0110_owner* self = reinterpret_cast<fn_006d0110_owner*>(this);
 	bool done = op->field_30 == 0;
 	// MATCH-ONLY: 0x006cdf80 returns a bool; the registers here are the original's when it is called as an int.
@@ -414,13 +477,10 @@ void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
 // FUNCTION: STARFLEETOP 0x006cfee0
 void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
 	fn_006cff90();
 }
-
-// HYPOTHESIS: what runs when a receive operation ends; the parameter is the socket.
-void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
 
 // HYPOTHESIS: the operation's pointer to its socket, as fn_006cee90_ref but for an object that is
 // there: the original takes the new reference with no test for null.
@@ -445,7 +505,7 @@ public:
 // FUNCTION: STARFLEETOP 0x006cff90
 void WONAPI::QueueSocket::fn_006cff90()
 {
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&field_08));
 	if (field_5c == 0 || field_5c->field_30 == 100000)
 		return;
 

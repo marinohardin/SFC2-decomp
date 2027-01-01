@@ -36,7 +36,19 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b07d1
+void fn_005b07d1()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a global std::string at 0x00c38828; its name is not known.
+// FUNCTION: STARFLEETOP 0x005b0826
 // FUNCTION: STARFLEETOP 0x005b081a
 // FUNCTION: STARFLEETOP 0x005b07e7
 std::string g_00c38828 = "MissionRelayNameC";

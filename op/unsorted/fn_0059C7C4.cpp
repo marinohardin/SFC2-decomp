@@ -7,8 +7,14 @@
 
 #include "Common/MemberCallback.h"
 #include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
+#include "unsorted/fn_004bd431_Object.h"
+
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0059c7ae _$E28
+fn_004bd431_Object g_0059c7ae_object;
 
 // HYPOTHESIS: a global std::string at 0x00c387f8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0059c803
 // FUNCTION: STARFLEETOP 0x0059c7f7
 // FUNCTION: STARFLEETOP 0x0059c7c4
 std::string g_00c387f8 = "MissionRelayNameC";

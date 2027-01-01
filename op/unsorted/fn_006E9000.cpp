@@ -9,14 +9,17 @@
 #include <list>
 #include <string>
 #include "unsorted/fn_0046de63_Object.h"
+#include "unsorted/fn_006e87b0_block.h"
+#include "unsorted/WONAPI__GetDirOp.h"
+#include "unsorted/tElement_006dbc40.h"
 
-// HYPOTHESIS: the class is not known; this is its scalar deleting destructor, written as a member.
-class fn_006e9b10_object
-{
-public:
-	void *fn_006e9b10( unsigned int flags );
-	void fn_006e9290();
-};
+namespace WONAPI { template<class T> class SmartPtr; }
+class fn_006dbaf0_Value;
+
+// Takes a directory reply apart (unsorted/fn_006E8000.cpp).
+int fn_006e8820( const void* data, long size, std::list< WONAPI::SmartPtr< fn_006dbaf0_Value > >& entries );
+
+#include "unsorted/fn_006e9590_tree.h"
 
 // HYPOTHESIS: a tree iterator's increment (_Inc); the nil flag is at +0x29 and the tree's value
 // is not known.
@@ -34,18 +37,6 @@ class fn_006e9ac0_owner
 public:
 	void fn_006e9ac0();
 	fn_006e9ac0_node* _Ptr;
-};
-
-// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x1c bytes), whose
-// destructor is 0x006e9290.
-class fn_006e96a0_elem
-{
-public:
-	~fn_006e96a0_elem() { ((fn_006e9b10_object*)this)->fn_006e9290(); }
-	bool operator<( const fn_006e96a0_elem & other ) const { return m_0 < other.m_0; }
-
-	int	m_0;
-	char	m_4[0x18];
 };
 
 // MATCH-ONLY: the iterator's increment is claimed at 0x006e9ac0 under another name; this only
@@ -76,6 +67,28 @@ public:
 
 template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase( iterator _P );
 
+// MATCH-ONLY: the library's _Erase over the node routine claimed at 0x006e9a80 and the value's deleting
+// destructor (0x006e9b10), by the names they are claimed with; 0x006e9190 expands it.
+template<> inline void std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		( (fn_006e9a80_Tree *)this )->fn_006e9a80( (fn_006e9a80_Node *)_Right( _Y ) );
+		_Y = _Left( _Y );
+		( (fn_006e9b10_object *)&_Value( _X ) )->fn_006e9b10( 0 );
+		_Freenode( _X );
+	}
+}
+
+// Empties the list of entries and the tree.
+// HYPOTHESIS: the entries are counted pointers, released through 0x006dbc40.
+// FUNCTION: STARFLEETOP 0x006e9190
+void WONAPI::GetDirOp::fn_006e9190()
+{
+	( (std::list<tElement_006dbc40> *)&field_104 )->clear();
+	( (std::set<fn_006e96a0_elem> *)field_110 )->clear();
+}
+
 // HYPOTHESIS: a counted pointer held in a list; its classes are not known.
 class fn_006e9530_element
 {
@@ -90,35 +103,6 @@ class fn_006e9530_list : public std::list<fn_006e9530_element>
 {
 public:
 	void fn_006e9530();
-};
-
-// HYPOTHESIS: a counted object with its count at +4, released through its virtual destructor.
-class fn_006e9640_counted
-{
-public:
-	virtual ~fn_006e9640_counted();
-
-	LONG mRefCount;
-};
-
-class fn_006e9640_element
-{
-public:
-	static void release( fn_006e9640_counted* object )
-	{
-		if( InterlockedDecrement( &object->mRefCount ) <= 0 )
-			delete object;
-	}
-	~fn_006e9640_element() { if( m_00 ) release( m_00 ); }
-
-	fn_006e9640_counted* m_00;
-};
-
-// HYPOTHESIS: the library's single-element list erase, for a list of those pointers.
-class fn_006e9640_list : public std::list<fn_006e9640_element>
-{
-public:
-	iterator fn_006e9640( iterator _P );
 };
 
 // The library's destructor of that list, with its range erase expanded.
@@ -160,6 +144,15 @@ void fn_006e9b10_object::fn_006e9290()
 	( (fn_006e9290_value *)this )->m_10.~list();
 }
 
+// HYPOTHESIS: the reply is the block of bytes at +0xd8; its entries are appended to the list.
+// FUNCTION: STARFLEETOP 0x006e94f0
+int WONAPI::GetDirOp::fn_006e94f0()
+{
+	const fn_006e87b0_block& reply = *(const fn_006e87b0_block *)&field_80[0xd8 - 0x80];
+	return fn_006e8820( reply.bytes(), reply.size(),
+		*(std::list< WONAPI::SmartPtr< fn_006dbaf0_Value > > *)&field_104 );
+}
+
 // FUNCTION: STARFLEETOP 0x006e9530
 void fn_006e9530_list::fn_006e9530()
 {
@@ -167,13 +160,6 @@ void fn_006e9530_list::fn_006e9530()
 	_Freenode( _Head );
 	_Head = 0, _Size = 0;
 }
-
-// HYPOTHESIS: as 0x006dcc50, the library's range erase for the same tree.
-class fn_006e9590_Tree : public std::set<fn_006e96a0_elem>::_Imp
-{
-public:
-	iterator fn_006e9590( iterator _F, iterator _L );
-};
 
 // FUNCTION: STARFLEETOP 0x006e9590
 fn_006e9590_Tree::iterator fn_006e9590_Tree::fn_006e9590( iterator _F, iterator _L )
@@ -382,6 +368,18 @@ void *fn_006e9b10_object::fn_006e9b10( unsigned int flags )
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of std::ctype<unsigned short>::id, written out: the compiler
+// gives its own copy a stray library line, so it cannot be claimed by symbol. The destructor is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006e9b50
+void fn_006e9b50()
+{
+	atexit( fn_004bd431 );
 }
 
 // The name of a network status code.
@@ -711,4 +709,12 @@ const char* fn_006e9b60( long status )
 
 	sprintf( s_unknown, "%d", status );
 	return s_unknown;
+}
+
+// HYPOTHESIS: the atexit registration of another object file's copy of std::ctype<unsigned short>::id,
+// written out as at 0x006e9b50.
+// FUNCTION: STARFLEETOP 0x006ea9d0
+void fn_006ea9d0()
+{
+	atexit( fn_004bd431 );
 }

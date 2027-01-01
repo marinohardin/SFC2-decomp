@@ -3,6 +3,7 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/fn_0053de56_owner.h"
 
@@ -19,6 +20,17 @@ public:
 
 
 
+
+// The destructor wrapper registered below, claimed in tListBox_News.cpp.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0053de4a
+void fn_0053de4a()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x0053de56
 fn_0053de56_owner& fn_0053de56_owner::fn_0053de56( const fn_0053de56_owner& other )

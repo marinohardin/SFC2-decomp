@@ -125,3 +125,25 @@ void tState_Namespace_ScrollText::tScrollText_SFC::vfunction7( const char* text,
 		}
 	}
 }
+
+extern tState_Namespace_ScrollText::tScrollText_SFC g_00968ff8;
+extern tState_Namespace_ScrollText::tScrollText_SFC g_00968fb0;
+
+// MATCH-ONLY: the original stores these two pointers at run time, which a plain pointer given an
+// address would not; a value that goes through an inline function does.
+inline tScrollText_Base* fn_emit_0050b92e( tScrollText_Base& text )
+{
+	return &text;
+}
+
+// MATCH-ONLY: the initial values are macros because the manifest tool reads a global's definition
+// only when its line holds no brace or parenthesis.
+#define g_0096908c_VALUE fn_emit_0050b92e( g_00968ff8 )
+#define g_00969088_VALUE fn_emit_0050b92e( g_00968fb0 )
+
+// HYPOTHESIS: two of the scrolling texts; the exe gives no names.
+// FUNCTION: STARFLEETOP 0x0050b92e
+tScrollText_Base* g_0096908c = g_0096908c_VALUE;
+
+// FUNCTION: STARFLEETOP 0x0050b93e
+tScrollText_Base* g_00969088 = g_00969088_VALUE;

@@ -79,10 +79,21 @@ public:
 typedef std::vector< fn_005bbd03_elem* > fn_005bbd03_vector;
 
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005b6f7e
+void fn_005b6f7e()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the five vectors hold 4-byte values, all set to -1; the casts name the assign copies
 // and the settings' and the mask count's functions by the classes they are claimed on.
-// HYPOTHESIS: every byte agrees; what differs is one name: the closure passed for m_650 is the
-// folded body 0x0052132e, known under other vectors' names and not under std::vector<tHexPoint>'s.
+// The closure passed for m_650 is 0x0052132e, one body for every vector's; it is claimed under the
+// name of another (unsorted/fn_00521000.cpp).
 // FUNCTION: STARFLEETOP 0x005b6f8a
 tMapCtlrS::tMapCtlrS( void* param_1 ) :
 	m_18( fn_005d4c97()->DefaultThreadObjectUse() ),

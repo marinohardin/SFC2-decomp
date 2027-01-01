@@ -8,6 +8,8 @@
 #include "unsorted/tCastMgr.h"
 #include "unsorted/c_00692f60_Error.h"
 #include "unsorted/fn_0067bfc0_vector.h"
+#define FN_00677940_NO_VOID_VECTOR
+#include "unsorted/fn_00677940_vector.h"
 
 // HYPOTHESIS: element type unknown; 0x34 bytes per element, vector at this+0.
 struct fn_00677b60_Element
@@ -248,6 +250,12 @@ void tCastMgr::fn_006777f0( unsigned int id )
     }
 }
 
+// FUNCTION: STARFLEETOP 0x00677940
+inline unsigned int std::vector<tCoopThread*>::size() const
+{
+    return _First == 0 ? 0 : _Last - _First;
+}
+
 namespace std {
 // The out-of-line element copy construction 0x0067c520 (the library's _Construct).
 void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src );
@@ -416,4 +424,9 @@ tAsset* tAsset::fn_00677d00( unsigned int flags )
 		operator delete( this );
 	return this;
 }
+#pragma inline_depth()
+
+// MATCH-ONLY: makes VC6 emit size, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+unsigned int fn_emit_00677940( const std::vector<tCoopThread*>& threads ) { return threads.size(); }
 #pragma inline_depth()

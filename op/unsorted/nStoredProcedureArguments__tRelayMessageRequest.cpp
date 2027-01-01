@@ -5,14 +5,13 @@
 #include "unsorted/tMetaMessage.h"
 
 #include "unsorted/tRelayMessageRequest.h"
+#include <stdlib.h>
 
+void fn_004bd431();
 
-
-
-
-
-
-
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055f4c8
+void fn_0055f4c8() { atexit( fn_004bd431 ); }
 
 
 
@@ -42,6 +41,7 @@ tMetaMessage::tMetaMessage( const tMetaMessage& other )
 
 // FUNCTION: STARFLEETOP 0x0055f61e ??1tMetaMessage@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x0055f50d
 // FUNCTION: STARFLEETOP 0x0055f664
 nStoredProcedureArguments::tRelayMessageRequest::~tRelayMessageRequest()
 {

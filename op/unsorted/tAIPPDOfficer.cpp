@@ -11,6 +11,13 @@
 
 
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096d978; its name is not known.
+// FUNCTION: STARFLEETOP 0x005139e8
+// FUNCTION: STARFLEETOP 0x005139f9
+g_0096d858_Owner g_0096d978;
+
 // FUNCTION: STARFLEETOP 0x00513a0b
 tAIPPDOfficer::tAIPPDOfficer(int aPowerParam, int aOfficerParam)
 	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x1d)

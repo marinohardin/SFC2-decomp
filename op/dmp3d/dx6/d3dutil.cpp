@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <ddraw.h>
 #include <d3dtypes.h>
+#include "Tiger/tvectormath.h"
 
 // PORT: the compiler's own headers are DirectX 5; the DirectX 6 surface description this unit
 // fills is not vendored, so it is written here from the documented DirectX 6 layout.
@@ -66,3 +67,7 @@ VOID D3DUtil_InitViewport( D3DVIEWPORT2& vp, DWORD dwWidth, DWORD dwHeight )
     vp.dvClipY      = 1.0f;
     vp.dvClipHeight = 2.0f;
 }
+
+// HYPOTHESIS: a global matrix at 0x00c7c258; its name is not known.
+// FUNCTION: STARFLEETOP 0x006a9520
+tMatrix g_00c7c258;

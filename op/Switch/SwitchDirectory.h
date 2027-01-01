@@ -40,7 +40,7 @@ class nSwitch::tInterSwitchConnection : public tRefCount	// named in full, so th
 {
 public:
 	// Name and base from RTTI, vftable 0x007bb810. No destructor is declared: slot 0 (0x0071d5e0)
-	// is a body the linker shares with other classes.
+	// calls the implicit one (0x0071d600).
 	class tInterSwitchHeader : public nDataStore::tStreamable
 	{
 	public:

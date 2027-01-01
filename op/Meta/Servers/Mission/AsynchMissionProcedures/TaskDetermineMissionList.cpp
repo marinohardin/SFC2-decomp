@@ -64,7 +64,7 @@ template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // Defined in unsorted/fn_0057FA67.cpp.
-extern std::string g_00c38790;
+#include "unsorted/g_00c38790_Owner.h"
 
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
@@ -254,7 +254,7 @@ int tTaskDetermineMissionList::fn_00580077()
         if( empire != race && cartel != race )
             index = -2;
         else
-            index = fn_00580146( g_00c38790 );
+            index = fn_00580146( g_00c38790_Owner::g_00c38790 );
     }
     return index;
 }
@@ -319,7 +319,9 @@ void tTaskDetermineMissionList::fn_00580266( int index )
 // reference to the other profile (adds first, one byte longer). Also begin()[j], and begin() + index
 // for the profile at the top with [j] or begin() + j here (each turns only the load at 0x005803f1
 // round); a local reference to the vector (the same as now); a reference to the other profile's
-// field_0c (adds first, three bytes longer).
+// field_0c (adds first, three bytes longer). Also continue for j == index, j declared before
+// numProfiles, and an inline getter for both missions' field_0c (all the same as now); a local pointer
+// to the first profile, and no local for the roll (each turns only the load at 0x005803f1 round).
 // FUNCTION: STARFLEETOP 0x005802a7
 bool tTaskDetermineMissionList::fn_005802a7( int index, int preferred )
 {

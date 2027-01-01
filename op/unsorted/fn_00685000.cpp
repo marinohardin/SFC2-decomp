@@ -15,23 +15,22 @@
 #define TRECT_CTOR_CLAIMED	// MATCH-ONLY: 0x00685a70 is claimed on the constructor (unsorted/tVisObject.h)
 #define TMAINSTAGE_FN_00674A00 1// MATCH-ONLY: 0x00685320 calls slot 48 of the stage
 #include <vector>
-// MATCH-ONLY: the library's class with its members declared only, so that VC6 calls them and emits
-// no copy; the constructor's is the one name of the folded 0x006dbb20.
-namespace std { template<> class vector< unsigned short, allocator< unsigned short > >
-{
-public:
-	explicit vector( const allocator< unsigned short >& al = allocator< unsigned short >() );
-	vector( const vector& x );
-	~vector();
+#include "unsorted/fn_006dbb20_vector.h"
+// The class that stood here is in the header above; the blank lines keep this unit's line numbers.
 
-protected:
-	allocator< unsigned short >	m_allocator;
-	unsigned short	*m_first;
-	unsigned short	*m_last;
-	unsigned short	*m_end;
-};
-}
 
+
+
+
+
+
+
+
+
+
+
+
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 #include "unsorted/tSpriteCntl.h"
 #include "Tiger/tStream.h"
 #include "Tiger/tstring.h"

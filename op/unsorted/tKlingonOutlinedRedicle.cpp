@@ -9,6 +9,7 @@
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_004b2b56_target.h"
 #include "unsorted/tKlingonOutlinedRedicle.h"
 
 const float g_007a0b28 = 64.0f;
@@ -32,6 +33,11 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the object is unnamed; its class is read from the vftable it stores.
 // FUNCTION: STARFLEETOP 0x0049bef9
 tKlingonOutlinedRedicle g_009177c8;
+
+// HYPOTHESIS: the pointer tMyHud3D.cpp reaches the reticle through.
+#define gObject_009177c0_VALUE fn_emit_004b2b56( &g_009177c8 )
+// FUNCTION: STARFLEETOP 0x0049bf1a
+tObject_004b2b56_target *gObject_009177c0 = gObject_009177c0_VALUE;
 
 // FUNCTION: STARFLEETOP 0x0049bf25
 void fn_0049bf25()

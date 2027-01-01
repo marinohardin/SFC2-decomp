@@ -43,6 +43,11 @@ struct fn_0040105e_Vector {
 typedef unsigned char (*fn_0069f510_Callback)(int, int, void *);    // mEnumDispModes' callback (SDK signature)
 class tView3D {
 public:
+	// Which textures a pass draws with (name from the SDK's symbol of 0x0069dcd0). The
+	// enumerators are not known, so none is declared; the values used are 0, 1 and 2.
+	enum eMultipassTextures
+	{
+	};
 	// +0x00 is the virtual destructor (tSWView3D 0x0069f490, tView3DExt 0x006a9e80).
 	virtual ~tView3D();
 	void* scalar_deleting_destructor(unsigned char flags);
@@ -103,7 +108,7 @@ public:
 	virtual unsigned char mEnableZTest(unsigned char);
 	virtual void vfunction52();
 	virtual unsigned char vfunction53();    // +0xd0
-	virtual unsigned char vfunction54(unsigned char);    // +0xd4
+	virtual void mSetupTexture(eMultipassTextures) const;    // +0xd4
 	virtual void mSetCameraMtx(const tMatrix &);
 	virtual const tMatrix &mGetCameraMtx();
 	virtual void mGetCameraPosition(tPoint3 &);

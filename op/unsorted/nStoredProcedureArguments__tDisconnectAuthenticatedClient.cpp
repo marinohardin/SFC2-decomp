@@ -11,6 +11,14 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.h"
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055f6b4
+void fn_0055f6b4() { atexit( fn_004bd431 ); }
+
 // FUNCTION: STARFLEETOP 0x0055f6c0
 nStoredProcedureArguments::tDisconnectAuthenticatedClient::tDisconnectAuthenticatedClient()
 {

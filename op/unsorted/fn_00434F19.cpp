@@ -20,6 +20,30 @@ void fn_00434f19()
 	atexit(fn_00434f25);
 }
 
+#include "Tiger/twClock.h"
+#include "unsorted/tApplication.h"
+extern twClock g_00905ad8;
+
+// HYPOTHESIS: the atexit destructor of the global, written out as the object is defined elsewhere.
+// FUNCTION: STARFLEETOP 0x00434f25
+void fn_00434f25()
+{
+	g_00905ad8.twClock::~twClock();
+}
+
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_00905ad0_Answer
+{
+public:
+	g_00905ad0_Answer() { value = ((tApplication *)&g_00905ad8)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00434f34
+g_00905ad0_Answer g_00905ad0;
+
 // HYPOTHESIS: the global twDebugPart at 0x00905a70; its name is not known.
 // FUNCTION: STARFLEETOP 0x00434f4e
 twDebugPart g_00905a70;
@@ -32,6 +56,26 @@ void fn_00434f58()
 {
 	atexit(fn_00434f64);
 }
+
+// HYPOTHESIS: the atexit destructor of the global, written out as the object is defined elsewhere.
+// FUNCTION: STARFLEETOP 0x00434f64
+void fn_00434f64()
+{
+	g_00905a70.twDebugPart::~twDebugPart();
+}
+
+// MATCH-ONLY: the value is set by an inline constructor, as a definition with an initializer
+// that calls a function cannot be claimed.
+class g_00905a68_Answer
+{
+public:
+	g_00905a68_Answer() { value = ((tApplication *)&g_00905a70)->fn_00637810(); }
+	bool value;
+};
+
+// HYPOTHESIS: what the part answers at startup; its name is not known.
+// FUNCTION: STARFLEETOP 0x00434f73
+g_00905a68_Answer g_00905a68;
 
 // HYPOTHESIS: the global twMemoryPart at 0x00905a30; its name is not known.
 // FUNCTION: STARFLEETOP 0x00434f8d

@@ -1,6 +1,8 @@
 //	tPlasmaDRackTube.cpp: tPlasmaDRackTube, the plasma-D rack.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_destructor	// MATCH-ONLY: the global matrix registers an empty destructor at exit
+#include "Tiger/tvectormath.h"
 #include "unsorted/tPlasmaDRackTube.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/fn_004d703f_Array.h"
@@ -21,6 +23,12 @@ extern const float g_007a8fe8;
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
+
+// HYPOTHESIS: a global matrix at 0x0092f178; its name is not known. Its empty destructor is the lone
+// `ret` at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x004e9adc
+// FUNCTION: STARFLEETOP 0x004e9aed
+tMatrix g_0092f178;
 
 // The marker string and most of the values are tAntiDroneRack's constructor's.
 // MATCH-ONLY: the casts into the padding members the header explains.

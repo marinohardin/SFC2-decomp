@@ -1,0 +1,16 @@
+//	fn_0058cabd_elem.h: shared by unsorted/fn_0058B394.cpp and unsorted/fn_0058C000.cpp.
+#ifndef fn_0058cabd_elem_h
+#define fn_0058cabd_elem_h 1
+
+// HYPOTHESIS: an element of 0x138 bytes with a virtual destructor and an out-of-line copy
+// constructor (the _Construct at 0x0058d0c4); its class and its owner are not recovered.
+class fn_0058cabd_elem
+{
+public:
+	fn_0058cabd_elem( const fn_0058cabd_elem& other );
+	virtual ~fn_0058cabd_elem();
+
+	char	pad04[0x134];
+};
+
+#endif	// fn_0058cabd_elem_h

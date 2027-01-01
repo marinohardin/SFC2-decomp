@@ -352,6 +352,16 @@ tTree_005ea4a1::iterator tTree_005ea4a1::fn_005ea4a1(tNode *x, tNode *y, const t
 	return iterator(z);
 }
 
+#include <stdexcept>
+#include "unsorted/tMetaClientMapPanel.h"
+
+// The deque's report of a length over its limit, as 0x0045e12d.
+// FUNCTION: STARFLEETOP 0x005ea5e5
+void tMetaClientMapSub::fn_005ea5e5()
+{
+	throw std::length_error( "deque<T> too long" );
+}
+
 // HYPOTHESIS: a 0x10-byte member whose copy constructor (0x005e9013) is out of line; its type
 // is not identified.
 class fn_005e9013_member {
@@ -761,11 +771,13 @@ void fn_005eaba8()
 }
 
 #include <string>
+#include "unsorted/g_00c391e8_Owner.h"
 
-// HYPOTHESIS: a std::string global at 0x00c391e8 holding the text "MetaMovementGauge".
+// HYPOTHESIS: a std::string static member at 0x00c391e8 holding the text "MetaMovementGauge".
+// FUNCTION: STARFLEETOP 0x005eabfd
 // FUNCTION: STARFLEETOP 0x005eabf1
 // FUNCTION: STARFLEETOP 0x005eabbe
-std::string g_00c391e8 = "MetaMovementGauge";
+std::string g_00c391e8_Owner::g_00c391e8 = "MetaMovementGauge";
 
 // MATCH-ONLY: exists only to make this unit emit the copy of find_if it claims (0x005ea9ce); not a
 // function of the original.

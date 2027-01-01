@@ -282,6 +282,13 @@ void tAudioFileInfoPart::mFreeAsynchReadInfo(long param_1)
     field_2c->fn_Free(param_1);
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global tMatrix at 0x00c66978, from the call to mIdentity and the flag stored at
+// +0x41; its name is not known.
+// FUNCTION: STARFLEETOP 0x00658500
+tMatrix g_00c66978;
+
 // The deleting destructors of the two array templates, emitted with their vtables here.
 // FUNCTION: STARFLEETOP 0x00658520 ??_G?$tSafeArray@VtBasicAudioFile@@@@UAEPAXI@Z
 

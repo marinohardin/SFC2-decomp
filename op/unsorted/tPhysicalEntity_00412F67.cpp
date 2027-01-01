@@ -3,6 +3,22 @@
 
 #include "Source/entity/entity_physical.h"
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00412f44
+void fn_00412f44()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0b10; its name is not known.
+// FUNCTION: STARFLEETOP 0x00412f55
+tMatrix g_008e0b10;
+
 // FUNCTION: STARFLEETOP 0x00412f67
 tPhysicalEntity::tPhysicalEntity()
 {

@@ -6,7 +6,7 @@
 #define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: this unit must emit no copy of the single-node erase (0x0060ac82)
 #include "unsorted/fn_0060a9f6_map.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include <vector>
 

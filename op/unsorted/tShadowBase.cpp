@@ -1,5 +1,7 @@
 //	tShadowBase.cpp: shadow-class construction and tShadowBase/tShadowPlayer methods; original file unknown.
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tEntityMgr.h"
 #include "Tiger/tstring.h"
@@ -23,6 +25,11 @@ extern const char *g_0084fe30[18];
 extern const char *g_0084fdcc[25];
 extern const char *g_00850040[];
 extern const char *g_0084fe78[4];
+
+// HYPOTHESIS: a global tMatrix at 0x00917e30; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a6f1a
+// FUNCTION: STARFLEETOP 0x004a6f2b
+tMatrix g_00917e30;
 
 // The original leaves the ship unset when the weapon has no owner: it reads the variable's stack
 // slot, which VC6 shares with the parameter.

@@ -1,6 +1,8 @@
 //	tState_Namespace_Race__tState_PersonalCampaignSetup.cpp: tState_Namespace_Race::tState_PersonalCampaignSetup.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tValueBase.h"
 
 // MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
@@ -94,6 +96,11 @@ struct fn_00477c6e_list : public fn_00571b81_vector
 	fn_00477c6e_list( const fn_00571b81_vector &x ) : fn_00571b81_vector( x ) {}
 	~fn_00477c6e_list() { ( (fn_005717f7_vector *)this )->~fn_005717f7_vector(); }
 };
+
+// HYPOTHESIS: a global tMatrix at 0x00910cd0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00477a4a
+// FUNCTION: STARFLEETOP 0x00477a5b
+tMatrix g_00910cd0;
 
 // FUNCTION: STARFLEETOP 0x00477a6d
 tState_PersonalCampaignSetup::tState_PersonalCampaignSetup()

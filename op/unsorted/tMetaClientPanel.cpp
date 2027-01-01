@@ -33,6 +33,23 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+#include "Tiger/tvectormath.h"
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060755b
+void fn_0060755b()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x00c3a4e8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060756c
+tMatrix g_00c3a4e8;
+
 // FUNCTION: STARFLEETOP 0x0060757e
 // HYPOTHESIS: the object fn_00607d61 returns is the panel manager.
 tMetaClientPanel::tMetaClientPanel() :

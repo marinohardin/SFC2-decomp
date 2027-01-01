@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include <string>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005d6a72_list.h"
@@ -20,12 +21,12 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: a class derived from that list that owns a lock at +0xc.
-class fn_004bd1ee_object : public fn_005d6a72_list
-{
-public:
-	tOptex m0c;
-};
+#include "unsorted/fn_004bd1ee_object.h"
+
+
+
+
+
 
 // MATCH-ONLY: empty body; the bytes are only the implicit member construction.
 // FUNCTION: STARFLEETOP 0x004bd03d
@@ -111,9 +112,21 @@ void fn_emit_004bd187(c_auto_ptr<fn_004bd1ee_object>* p, const c_auto_ptr<fn_004
 	*p = *q;
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global with an empty destructor (the lone
+// `ret` at 0x004bd431); the object is not known, so it is written as a function.
+// FUNCTION: STARFLEETOP 0x004bd238
+void fn_004bd238()
+{
+	atexit( fn_004bd431 );
+}
+
+// FUNCTION: STARFLEETOP 0x004bd28d
 // FUNCTION: STARFLEETOP 0x004bd281
 // FUNCTION: STARFLEETOP 0x004bd24e
 std::string g_0091f8d0 = "MetaNewsText";
+// FUNCTION: STARFLEETOP 0x004bd2e3
 // FUNCTION: STARFLEETOP 0x004bd2d7
 // FUNCTION: STARFLEETOP 0x004bd2a4
 std::string g_0091f8c0 = "MetaNewsTextSlider";

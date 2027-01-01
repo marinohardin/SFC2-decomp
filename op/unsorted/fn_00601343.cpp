@@ -1,4 +1,4 @@
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 // The object 0x00607d61 returns; empty lines keep the line numbers.
@@ -73,7 +73,19 @@ void nAsyncClientMessengerProcedures::tAcceptMessage::fn_00601557( const std::st
 	fn_005a616c_class().fn_005a616c( stream.str(), 0, 3, 3, 0 );
 }
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00601607
+void fn_00601607()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a second global std::string built from the same literal; its dynamic initializer is this function.
+// FUNCTION: STARFLEETOP 0x0060165c
 // FUNCTION: STARFLEETOP 0x00601650
 // FUNCTION: STARFLEETOP 0x0060161d
 std::string g_00c39ff0 = "MessengerRelayNameC";

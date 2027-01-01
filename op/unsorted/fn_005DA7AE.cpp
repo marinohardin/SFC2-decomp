@@ -5,20 +5,24 @@
 
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005da821_owner.h"
+#include "unsorted/tPresence.h"
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 // HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.
 void fn_006b9e20( void* object );
 
+struct fn_006b9c80_object;
+int fn_006b9c80( fn_006b9c80_object** handle );
+
 // HYPOTHESIS: a free function on the same object; the callback's arguments are not recovered.
 int fn_006b9e50( void* object, const char* name, int, void (*callback)(), void* context );
-void fn_005daf1c();
+void fn_005daf1c( void* handle, const fn_005dad90_argument* value, void* context );
 int fn_006b9d90( void* object, const char* nickname, const char* email, const char* password, int, int, void (*callback)(), void* context );
-void fn_005daf0a();
+void fn_005daf0a( void* handle, const long* value, void* context );
 int fn_006b9d00( void* object, const char*, const char*, const char*, int, int, void (*callback)(), void* context );
-void fn_005daef8();
+void fn_005daef8( void* handle, const long* value, void* context );
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tPresence.cpp, for 0x005da825; the header cannot
 // define it while unsorted/tClientCharacter.cpp claims its out-of-line copy (0x00429a18).
@@ -83,7 +87,7 @@ void fn_005da821_owner::fn_005da825( const std::string& email, const std::string
 	m_1c = nickname;
 	m_2c = password;
 
-	int result = fn_006b9e50( m_04, email.c_str(), 0, fn_005daf1c, this );
+	int result = fn_006b9e50( m_04, email.c_str(), 0, (void (*)())fn_005daf1c, this );
 	if (result != 0)
 		fn_005dabfa( "Email address is not valid.\n" );
 
@@ -120,7 +124,7 @@ void fn_005da821_owner::fn_005da976( const std::string& email, const std::string
 		fn_005dabfa( "Email address does not appear to be valid.\n" );
 	else if (fn_005dac19( email ))
 	{
-		int result = fn_006b9d90( m_04, nickname.c_str(), email.c_str(), password.c_str(), 1, 0, fn_005daf0a, this );
+		int result = fn_006b9d90( m_04, nickname.c_str(), email.c_str(), password.c_str(), 1, 0, (void (*)())fn_005daf0a, this );
 		if (result != 0)
 			fn_005dabfa( "Unable to create account.  Please try again later.\n" );
 	}
@@ -200,7 +204,7 @@ void fn_005da821_owner::fn_005dad90( void* unused, const fn_005dad90_argument* v
 	{
 		if (m_08 == 1)
 		{
-			int result = fn_006b9d00( m_04, m_2c.c_str(), m_0c.c_str(), m_1c.c_str(), 1, 0, fn_005daef8, this );
+			int result = fn_006b9d00( m_04, m_2c.c_str(), m_0c.c_str(), m_1c.c_str(), 1, 0, (void (*)())fn_005daef8, this );
 			if (result != 0)
 			{
 				if (result == 2)
@@ -212,4 +216,11 @@ void fn_005da821_owner::fn_005dad90( void* unused, const fn_005dad90_argument* v
 	}
 	else
 		fn_005dabfa( "The email supplied is not valid.\n" );
+}
+
+// The callback that the constructor (0x005da53f) gives the object at +0x68.
+// FUNCTION: STARFLEETOP 0x005daed9
+void tPresence::fn_005daed9( unsigned long context )
+{
+	fn_006b9c80( (fn_006b9c80_object**)m04 );
 }

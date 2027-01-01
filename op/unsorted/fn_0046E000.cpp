@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include <string>
 
 // The specializations defined further down, declared before their first use.
@@ -145,6 +147,10 @@ void fn_0046ed41()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a global matrix at 0x00910660; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046ed52
+tMatrix g_00910660;
 
 // MATCH-ONLY: a helper that is never called; it uses the two specializations above, so that VC6
 // emits them: with inlining off, so that it calls the constructor instead of expanding it.

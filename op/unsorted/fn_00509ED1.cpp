@@ -3,6 +3,9 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <math.h>
+#include <stdlib.h>
+
 #define tvectormath_all_members	// mInverseTransform(tPoint3 &)
 #include "Tiger/tvectormath.h"
 #include "unsorted/fn_0050a25d_objg00967c68.h"
@@ -14,6 +17,47 @@ extern float g_00968cd4;	// HYPOTHESIS: one over the depth range, the fade per u
 extern float g_00968cd8;	// HYPOTHESIS: the farthest depth of a speck
 extern double g_00968ce0;	// HYPOTHESIS: the slope of the view's edge
 extern tMatrix gMatrix_00968cf0;	// HYPOTHESIS: an identity matrix
+
+// The destructor the atexit stubs of the library's statics register: it only returns.
+void fn_004bd431();
+
+extern const float g_007aadd8;
+extern const double g_007aadd0;
+extern const float g_007aaddc;
+extern const float g_007aade0;
+extern const double gObject_007a13a8;	// 1 / 180
+extern const double gObject_007977c8;	// 0.5
+
+// HYPOTHESIS: the atexit registration of a library static's exit destructor; which static
+// is not known.
+// FUNCTION: STARFLEETOP 0x00509e40
+void fn_00509e40()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x00968cf0; its name is not known.
+// FUNCTION: STARFLEETOP 0x00509e51
+tMatrix gMatrix_00968cf0;
+
+// HYPOTHESIS: half of an angle given in degrees, in radians; its name is not known.
+// FUNCTION: STARFLEETOP 0x00509e68
+double g_00968ce8 = g_007aadd8 * gObject_007977c8 * gObject_007a13a8 * g_007aadd0;
+
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00968ce0_VALUE tan(g_00968ce8)
+// HYPOTHESIS: the slope of the view's edge, the tangent of the angle above.
+// FUNCTION: STARFLEETOP 0x00509e8c
+double g_00968ce0 = g_00968ce0_VALUE;
+
+// HYPOTHESIS: the farthest depth of a speck.
+// FUNCTION: STARFLEETOP 0x00509eaa
+float g_00968cd8 = g_007aaddc + g_007aade0;
+
+// HYPOTHESIS: one over the depth range, the fade per unit of depth.
+// FUNCTION: STARFLEETOP 0x00509ec2
+float g_00968cd4 = 1.0f / g_007aade0;
 
 // Places every speck at random in the view, once.
 // FUNCTION: STARFLEETOP 0x00509ed1
@@ -38,6 +82,8 @@ void fn_0050a25d_objg00967c68::fn_00509ed1(tView3D *view)
 // Draws the specks as points that fade with depth; one that left the view is placed again.
 // HYPOTHESIS: two instructions differ: the original loads the aspect and multiplies it by the
 // widened depth, this build loads the widened depth and multiplies it by the aspect.
+// Tried: the widened depth in a local set inside the condition (36%), the two limits in locals as
+// well (28%), the widened depth from an inline function (29%; with (double)aspect, the same 99.49%).
 // FUNCTION: STARFLEETOP 0x00509f99
 void fn_0050a25d_objg00967c68::fn_00509f99(tView3D *view)
 {

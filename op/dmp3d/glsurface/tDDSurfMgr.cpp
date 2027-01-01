@@ -750,10 +750,10 @@ unsigned char tDDSurfMgr::mDDCheck(HRESULT hr, const char* file, int line, const
 }
 
 // FUNCTION: STARFLEETOP 0x006b4090
-bool tDDSurfMgr::fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bool a7, int a8, HWND hwnd, int a10)
+unsigned char tDDSurfMgr::mInit(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned char a6, unsigned char a7, unsigned int a8, void* pWnd, void* a10)
 {
+    HWND hwnd = (HWND)pWnd;
     mDone();
-
     if (!IsWindow(hwnd))
     {
         field_0004 = 0xc;
@@ -822,7 +822,7 @@ bool tDDSurfMgr::fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bo
     return true;
 }
 
-// The out-of-line copy is the one the unwind funclet of fn_006b4090 calls.
+// The out-of-line copy is the one the unwind funclet of mInit calls.
 // FUNCTION: STARFLEETOP 0x006b4350
 inline t00c7c608Guard::~t00c7c608Guard()
 {

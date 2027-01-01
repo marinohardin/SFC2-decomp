@@ -4,17 +4,16 @@
 // Profile:   game-release (harness/units.json)
 
 #define WONAPI_TRACKER_DTOR_DECLARED
-#include "unsorted/WONAPI__AsyncOpWithTracker.h"
+#include "unsorted/WONAPI__ServerOp.h"
 
-// HYPOTHESIS: the bases and members, from the destructor's calls; only the two smart pointers'
-// offsets are recovered.
-namespace WONAPI { class ServerOp : public WONAPI::AsyncOpWithTracker
-	{
-	private:
-		SmartPtr< fn_0046de63_Object > field_80;
-		SmartPtr< fn_0046de63_Object > field_84;
-	};
-}
+// WONAPI::ServerOp is in WONAPI__ServerOp.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // The implicit destructor, emitted by the helper at the end.
 // FUNCTION: STARFLEETOP 0x005d90a4 ??1ServerOp@WONAPI@@UAE@XZ

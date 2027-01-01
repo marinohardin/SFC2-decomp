@@ -51,24 +51,21 @@ float fn_00541a1a_owner::fn_00541a1a() const
 	return field_48 * 100.0f;
 }
 
-extern "C" int atexit(void (*func)(void));
+// HYPOTHESIS: the class that holds the list; the guard in its exit destructor shows that the list is
+// a static data member. The class's name is not known.
+class g_00c384b8_Owner
+{
+public:
+	static std::vector< fn_00544725_elem > g_00c384b8;
+};
 
 // HYPOTHESIS: the list that every character with flag 2 shares; its name is not known.
-// FUNCTION: STARFLEETOP 0x00541a2e
-std::vector< fn_00544725_elem > g_00c384b8;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00541a57 is not defined in a unit yet.
-void fn_00541a57();
-
+// FUNCTION: STARFLEETOP 0x00541a57
 // FUNCTION: STARFLEETOP 0x00541a4b
-void fn_00541a4b()
-{
-	atexit(fn_00541a57);
-}
+// FUNCTION: STARFLEETOP 0x00541a2e
+std::vector< fn_00544725_elem > g_00c384b8_Owner::g_00c384b8;
 
-// HYPOTHESIS: the list that every character with flag 2 shares, whether the starting prestige has
-// been read, and its value; their names are not known.
-extern std::vector< fn_00544725_elem > g_00c384b8;
+// HYPOTHESIS: whether the starting prestige has been read, and its value; their names are not known.
 extern bool g_00c384cc;
 extern long g_00c384d0;
 
@@ -93,7 +90,7 @@ tServCharacter::tServCharacter( bool param_1 )
 
 	if( fn_005433e8() )
 	{
-		field_5c.SetPointer( &g_00c384b8 );
+		field_5c.SetPointer( &g_00c384b8_Owner::g_00c384b8 );
 		field_138 = 0;
 		field_13c = 0;
 	}

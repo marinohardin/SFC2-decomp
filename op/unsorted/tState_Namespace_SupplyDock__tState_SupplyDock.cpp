@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <map>
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -22,6 +22,23 @@
 #include "unsorted/c_00447bbb.h"
 #include "unsorted/c_004280f1.h"
 #include "unsorted/tShip.h"
+#include "Tiger/tvectormath.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004848d9
+void fn_004848d9()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global matrix at 0x00915740; its name is not known.
+// FUNCTION: STARFLEETOP 0x004848ea
+tMatrix g_00915740;
 
 // HYPOTHESIS: declared free, as the symbol table has it; 0x00485137 loads the state into ecx
 // before the call, so the original's is a member.
@@ -46,7 +63,7 @@ typedef void (*fn_005d80e0_NoArg)();
 #include "unsorted/c_00546027.h"
 #include "unsorted/tObject_0090b730.h"
 
-struct fn_0060810e_entry;
+#include "unsorted/fn_0060810e_entry.h"
 fn_0060810e_entry *fn_00607dce();
 long __fastcall fn_005c7fb3(char *param_1);
 extern fn_004023bb_Object g_008930f8;
@@ -61,8 +78,46 @@ extern char g_0084bb04[];
 extern char g_0084bafc[];
 extern char g_0084baf4[];
 extern char g_0084badc[];
-// HYPOTHESIS: a table handed to fn_004d31ed; its type is not known.
-extern char g_0084b5d8[];
+// HYPOTHESIS: the names of the ships' radio group, of three ship buttons and of three repair
+// buttons; they are variables, so VC6 fills the table below at startup. The strings are those the
+// supply dock panel gives the same ids; the original's variable names are not known.
+const char* g_0084b5a4 = "MetaSpacedockRadio";
+const char* g_0084b5b4[3] = { "RC_Ship_1", "RC_Ship_2", "RC_Ship_3" };
+const char* g_0084b5c0[3] = { "SD_Repair_Ship_1", "SD_Repair_Ship_2", "SD_Repair_Ship_3" };
+
+// MATCH-ONLY: the manifest reads a global's definition only on one line and without braces.
+// HYPOTHESIS: the first id is static data, which the initializer does not store; 0x11003 is the
+// id 0x00484da0 sets after it shows the group.
+#define SUPPLY_DOCK_ENTRIES \
+{ \
+	{ 0x11003, g_0084b5a4 }, \
+	{ 0x11004, g_0084b5b4[0] }, { 0x11005, g_0084b5b4[1] }, { 0x11006, g_0084b5b4[2] }, \
+	{ 0x1100a, g_0084b5c0[0] }, { 0x1100b, g_0084b5c0[1] }, { 0x1100c, g_0084b5c0[2] }, \
+	{ 0x11010, "Admin_Current2" }, { 0x11011, "Admin_Max" }, \
+	{ 0x11012, "Admin_Item_Cost" }, { 0x11013, "Admin_Total_Cost" }, \
+	{ 0x11023, "FighterType1" }, { 0x11024, "FighterType2" }, \
+	{ 0x11025, "FighterType3" }, { 0x11026, "FighterType4" }, \
+	{ 0x11017, "Fighter_Current_1" }, { 0x11018, "Fighter_Current_2" }, \
+	{ 0x11019, "Fighter_Current_3" }, { 0x1101a, "Fighter_Current_4" }, \
+	{ 0x1101b, "Fighter_Cost_1" }, { 0x1101c, "Fighter_Cost_2" }, \
+	{ 0x1101d, "Fighter_Cost_3" }, { 0x1101e, "Fighter_Cost_4" }, \
+	{ 0x1101f, "Fighter_Total_1" }, { 0x11020, "Fighter_Total_2" }, \
+	{ 0x11021, "Fighter_Total_3" }, { 0x11022, "Fighter_Total_4" }, \
+	{ 0x11037, "Missiles_Current" }, { 0x11038, "Missiles_Max" }, \
+	{ 0x11039, "Missiles_Item_Cost" }, { 0x1103a, "MissilesTotal_Cost" }, \
+	{ 0x11043, "Missile_Type" }, { 0x11044, "Missile_Speed" }, { 0x11045, "Missile_Reloads" }, \
+	{ 0x11046, "Marines_Current" }, { 0x11047, "Marines_Max" }, \
+	{ 0x11048, "Marines_Item_Cost" }, { 0x11049, "MarinesTotal_Cost" }, \
+	{ 0x1104c, "Mines_Current" }, { 0x1104d, "mines_Max" }, \
+	{ 0x1104e, "Mines_Item_Cost" }, { 0x1104f, "MinesTotal_Cost" }, \
+	{ 0x11052, "Parts_Current" }, { 0x11053, "Parts_Max" }, \
+	{ 0x11054, "Parts_Item_Cost" }, { 0x11055, "PartsTotal_Cost" }, \
+	{ 0x7fffffff, 0 } \
+}
+
+// HYPOTHESIS: the screen's table of widget ids and names; the original's name is not known.
+// FUNCTION: STARFLEETOP 0x00484901
+fn_0060810e_entry g_0084b5d8[] = SUPPLY_DOCK_ENTRIES;
 // HYPOTHESIS: a name pointer near g_00878970, handed to fn_004d3551 with the panel's name.
 extern const char *g_00878974;
 

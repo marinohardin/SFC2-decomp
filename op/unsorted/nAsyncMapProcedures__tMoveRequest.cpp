@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nAsyncMapProcedures__tMoveRequest.h"
-
+// FUNCTION: STARFLEETOP 0x005b051a
 // FUNCTION: STARFLEETOP 0x005b0536
 nAsyncMapProcedures::tMoveRequest::~tMoveRequest()
 {

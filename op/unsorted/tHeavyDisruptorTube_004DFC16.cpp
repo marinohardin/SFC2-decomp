@@ -86,6 +86,7 @@ int tHeavyDisruptorTube::vfunction136(char param_1)
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004dfe85
 // FUNCTION: STARFLEETOP 0x004dfe79
 // FUNCTION: STARFLEETOP 0x004dfe6f
 tHeavyDisruptor_Creator g_HeavyDisruptor_Creator;

@@ -72,6 +72,49 @@ void fn_emit_007500cd::emit( fn_0075076e_Iter out, std::ios_base& stream, const 
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x00750209
+template<> inline unsigned short std::numpunct<unsigned short>::do_decimal_point() const
+{
+	return _Dp;
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_00750209 : std::numpunct<unsigned short>
+{
+	unsigned short emit() const;
+};
+
+#pragma inline_depth( 0 )
+unsigned short fn_emit_00750209::emit() const
+{
+	typedef std::numpunct<unsigned short> tFacet;
+	return this->tFacet::do_decimal_point();
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: declared here so that the string's _Tidy is called, as the original does; defined below.
+template<> inline void std::string::_Tidy( bool _Built ) throw();
+
+// FUNCTION: STARFLEETOP 0x0075020e
+template<> std::string std::numpunct<char>::do_grouping() const
+{
+	return string_type( _Gr );
+}
+
+// MATCH-ONLY: VC6 emits the specialization above only where it is called.
+struct fn_emit_0075020e : std::numpunct<char>
+{
+	std::string emit() const;
+};
+
+#pragma inline_depth( 0 )
+std::string fn_emit_0075020e::emit() const
+{
+	typedef std::numpunct<char> tFacet;
+	return this->tFacet::do_grouping();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00750244
 template<> std::basic_string<unsigned short> std::_Mpunct<unsigned short>::do_negative_sign() const
 {
@@ -93,6 +136,28 @@ template<> inline std::money_base::pattern std::_Mpunct<wchar_t>::do_neg_format(
 }
 
 #include "unsorted/fn_00750292_time_get.h"	// 0x00750292 to 0x00750503
+
+// FUNCTION: STARFLEETOP 0x00750585
+template<> std::ctype<wchar_t>::~ctype()
+{
+	if( _Ctype._Delfl )
+		free( (void*)_Ctype._Table );
+}
+
+// FUNCTION: STARFLEETOP 0x007505f7
+// FUNCTION: STARFLEETOP 0x00750613
+template<> std::numpunct<wchar_t>::~numpunct()
+{
+	delete[] _Gr;
+	delete[] _Nf;
+	delete[] _Nt;
+}
+
+// MATCH-ONLY: Constructing the facet makes VC6 emit its vftable and deleting destructor.
+void fn_emit_00750613( void* storage, const std::_Locinfo& info )
+{
+	new ( storage ) std::numpunct<wchar_t>( info );
+}
 
 // FUNCTION: STARFLEETOP 0x0075065b
 template<> std::messages<wchar_t>::~messages()
@@ -401,7 +466,7 @@ int __cdecl std::num_get<wchar_t, fn_007507c1_Iter>::_Getffld( char* text,
 }
 
 // FUNCTION: STARFLEETOP 0x00750edb
-char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
+inline char* std::num_put<wchar_t, fn_0075076e_Iter>::_Ffmt( char* buffer, char length, std::ios_base::fmtflags flags )
 {
 	char* p = buffer;
 	*p++ = '%';
@@ -483,3 +548,9 @@ void fn_emit_0075067e( void* storage )
 
 #include "unsorted/fn_0074eedb_narrow.h"
 #include "unsorted/fn_007514e3_init.h"
+
+// MATCH-ONLY: makes VC6 emit _Ffmt, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+struct fn_emit_00750edb : std::num_put<wchar_t, fn_0075076e_Iter> { static char* use( char* buffer, std::ios_base::fmtflags flags ) { return _Ffmt( buffer, 0, flags ); } };
+char* fn_emit_00750edb_use( char* buffer, std::ios_base::fmtflags flags ) { return fn_emit_00750edb::use( buffer, flags ); }
+#pragma inline_depth()

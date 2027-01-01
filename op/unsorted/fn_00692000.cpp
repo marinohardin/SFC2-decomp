@@ -177,6 +177,7 @@ void fn_0068ff60_Root::fn_006926e0( tDir dir )
 #include <memory>
 
 #include "unsorted/fn_00692720_vector.h"
+#include "unsorted/fn_00692700_vector.h"
 
 
 
@@ -189,6 +190,15 @@ void fn_0068ff60_Root::fn_006926e0( tDir dir )
 
 
 
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00692700
+unsigned int vector< CryptoPP::PolynomialMod2 >::size() const
+{
+	return _First == 0 ? 0 : _Last - _First;
+}
+}
 
 // FUNCTION: STARFLEETOP 0x00692720
 fn_00692720_vector::entry *fn_00692720_vector::fn_00692720( const entry *first, const entry *last, entry *dest )
@@ -232,6 +242,27 @@ inline void fn_006927e0_Clip( tGLRectI &to, int left, int top, int right, int bo
 		to.right = right;
 	if ( to.bottom > bottom )
 		to.bottom = bottom;
+}
+
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00692790
+template<> inline void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V )
+{
+	new ((void *)_P) pair<const long, long>( _V );
+}
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006927d0
+void fn_006927d0()
+{
+	atexit( fn_004bd431 );
 }
 
 // Draws a text at a position, clipped to the surface and to the area.
@@ -371,7 +402,16 @@ tFontDraw::eFontDrawFmt fn_00692e50( int font )
 
 #include "Tiger/tsay.h"
 
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00692eb0
+void fn_00692eb0()
+{
+	atexit( fn_004bd431 );
+}
+
 // The say that other units' warnings go through, built with the default target.
+// FUNCTION: STARFLEETOP 0x00692ef0
 // FUNCTION: STARFLEETOP 0x00692ee0
 // FUNCTION: STARFLEETOP 0x00692ed0
 tSay g_00c693a0;
@@ -395,8 +435,21 @@ c_00692f60_Error::c_00692f60_Error( const tString &text, short a )
 // HYPOTHESIS: the parameter types follow what is passed to it here (body: fn_00693000.cpp).
 int fn_00693020( char *a, char *b, int c );
 
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00692fe0
+void fn_00692fe0()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x00692ff0
 void fn_00692ff0( tString &a, tString &b, int c )
 {
 	fn_00693020( a.mOSString(), b.mOSString(), c );
 }
+
+// MATCH-ONLY: makes VC6 emit the _Construct, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00692790( std::pair<const long, long>* value ) { std::_Construct( value, *value ); }
+#pragma inline_depth()

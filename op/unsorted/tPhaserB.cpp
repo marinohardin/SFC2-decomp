@@ -1,6 +1,8 @@
 //	tPhaserB.cpp: tPhaserB's members from 0x004e4c0f to 0x004e4fda (original file unknown).
 // Evidence:  class (functions of this class outside every evidenced unit)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tPhaserB.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
@@ -8,6 +10,11 @@
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_0092deb4.h"
+
+// HYPOTHESIS: a global tMatrix at 0x0092efc0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004e4bec
+// FUNCTION: STARFLEETOP 0x004e4bfd
+tMatrix g_0092efc0;
 
 // FUNCTION: STARFLEETOP 0x004e4c0f
 tPhaserB::tPhaserB(int param_1, fn_004e1e99_arg* param_2)

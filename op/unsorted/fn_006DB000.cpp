@@ -3,9 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
-#define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
+#define FN_0046DE63_EXPANDED_6	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release, 0x006db340 also calls it
 #include "unsorted/fn_006db000_string.h"
-
 
 
 
@@ -157,6 +157,7 @@
 
 #include <list>
 #include <set>
+#include "unsorted/fn_006dbb20_vector.h"
 
 #include "unsorted/fn_006dbcb0_Value.h"
 #include "unsorted/fn_006e0520_owner.h"
@@ -170,17 +171,17 @@
 #include "unsorted/fn_006de910_owner.h"
 #include "unsorted/fn_006deec0_owner.h"
 
-// Name and base from the exe's RTTI. The class declares no destructor.
-// HYPOTHESIS: what the smart pointer points at.
-namespace WONAPI { class LightGetCertOp : public WONAPI::AsyncOp
-	{
-	public:
-		LightGetCertOp() {}
+#include "unsorted/WONAPI__LightGetCertOp.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	private:
-		SmartPtr< fn_0046de63_Object > field_3c;
-	};
-}
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_006db040_owner.h"
 // The classes are in the header above; empty lines keep the line numbers.
@@ -259,8 +260,127 @@ void fn_006db040_owner::fn_006db260()
 	}
 }
 
+#define WONAPI_PEERAUTHOP_MEMBERS
+#include "unsorted/WONAPI__PeerAuthOp.h"
+#include "unsorted/fn_006cdd30_owner.h"
+#include "unsorted/fn_006ceb80_owner.h"
+#include "unsorted/fn_006d6780_owner.h"
+#include "unsorted/fn_006db870_owner.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/tObject_006e3240.h"
+
+// MATCH-ONLY: the pointer's destructor over the release that has an address of its own (0x0046de63):
+// 0x006db340 calls it in two places and expands it in the third.
+template<> inline fn_006d4b60_ref< fn_0046de63_Object >::~fn_006d4b60_ref()
+{
+	if( m_00 )
+		m_00->fn_0046de63();
+}
+
+// HYPOTHESIS: a received block's data and length, or nothing where there is no block.
+inline const void* fn_006db340_data( const tRef_006e15b0& block )
+{
+	return block.get() ? block.get()->m08 : 0;
+}
+
+inline unsigned long fn_006db340_size( const tRef_006e15b0& block )
+{
+	return block.get() ? block.get()->m0c : 0;
+}
+
+// MATCH-ONLY: nothing, for 0x006db340, as in 0x006da080. VC6 shares its limit on inlining among the
+// calls still to come; these make it call the release where the first answer's error ends the function,
+// and expand it in the later places, as the original does.
+inline void fn_006db340_nothing()
+{
+}
+
+// Opens the session and waits for each step: connects, sends the first message, takes the answer and
+// sends the last message. When the other side refuses the certificates it gets new ones and starts
+// again, once.
+// HYPOTHESIS: the classes in the casts are this one, its base, its socket and its store under other
+// names; the casts call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006db340
+void WONAPI::PeerAuthOp::fn_006db340()
+{
+	fn_006e0520_owner* self = reinterpret_cast< fn_006e0520_owner* >( this );
+	fn_006de910_owner* times = reinterpret_cast< fn_006de910_owner* >( this );
+
+	field_8c = reinterpret_cast< fn_006cdd30_owner* >( field_80.get() )->fn_006cdd30();
+	if( field_88 != 0 )
+		reinterpret_cast< fn_006e7f40_ref& >( field_b4 ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >(
+			reinterpret_cast< fn_006d6780_owner* >( field_84.get() )->fn_006d6780().get() ) );
+	if( self->m2c == 1 )
+	{
+		reinterpret_cast< fn_006db040_owner* >( this )->fn_006db260();
+		return;
+	}
+	if( field_88 != 0 && field_b4->fn_006d7360( 30 ) )
+	{
+		field_b0 = reinterpret_cast< fn_006d4b60_owner* >( field_84.get() )->fn_006d5240( self->fn_006e0920() );
+		if( field_b0 != 0 )
+		{
+			self->fn_006e0530( 100048 );
+			return;
+		}
+		reinterpret_cast< fn_006e7f40_ref& >( field_b4 ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >(
+			reinterpret_cast< fn_006d6780_owner* >( field_84.get() )->fn_006d6780().get() ) );
+	}
+	for( int tries = 0; tries < 2; tries++ )
+	{
+		if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006ceb80(
+			field_9c, times->fn_006de940() ) ) )
+			return;
+		if( field_88 == 0 )
+		{
+			self->fn_006e0530( 0 );
+			return;
+		}
+		tRef_006e15b0 message = field_b8.fn_006da560( field_b4.operator->(), field_88, field_8c );
+		if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cedb0(
+			reinterpret_cast< fn_0046de63_object* >( message.get() ), times->fn_006de970() ) ) )
+			return;
+		tRef_006e15b0 received;
+		if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cee90(
+			reinterpret_cast< fn_006cee90_ref& >( received ), times->fn_006de9a0() ) ) )
+			return;
+		int result = field_b8.fn_006da6f0( fn_006db340_data( received ), fn_006db340_size( received ), message );
+		if( tries != 0 || ( result != -4 && result != -19 ) )
+		{
+			if( self->fn_006dae50( result ) )
+				return;
+			if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cedb0(
+				reinterpret_cast< fn_0046de63_object* >( message.get() ), times->fn_006de970() ) ) )
+				return;
+			if( self->fn_006dae50( reinterpret_cast< fn_006ceb80_owner* >( field_80.get() )->fn_006cee90(
+				reinterpret_cast< fn_006cee90_ref& >( received ), times->fn_006de9a0() ) ) )
+				return;
+			if( self->fn_006dae50( field_b8.fn_006da6f0( fn_006db340_data( received ), fn_006db340_size( received ), message ) ) )
+				return;
+			reinterpret_cast< fn_006db870_owner* >( this )->fn_006db870();
+			return;
+		}
+		field_b8.fn_006d9b10();
+		field_b0 = reinterpret_cast< fn_006d4b60_owner* >( field_84.get() )->fn_006d5240( self->fn_006e0920() );
+		if( field_b0 != 0 )
+		{
+			self->fn_006e0530( 100048 );
+			return;
+		}
+		reinterpret_cast< fn_006e7f40_ref& >( field_b4 ).fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >(
+			reinterpret_cast< fn_006d6780_owner* >( field_84.get() )->fn_006d6780().get() ) );
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+		fn_006db340_nothing();
+	}
+}
+
 // The two classes are in this header; empty lines keep the line numbers.
 #include "unsorted/WONAPI__CryptTransform.h"
+#include "unsorted/fn_006d7a50_owner.h"
 
 
 
@@ -276,20 +396,19 @@ void fn_006db040_owner::fn_006db260()
 
 
 
+#include "unsorted/fn_006db870_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// HYPOTHESIS: the class; only the offsets and the calls on this are recovered.
-class fn_006db870_owner
-{
-public:
-	void fn_006db870();
 
-	char	pad00[0x80];
-	fn_006d0110_owner*	m_80;
-	char	pad84[0x88 - 0x84];
-	int	m_88;
-	char	pad8c[0x2230 - 0x8c];
-	WONAPI::SmartPtr< fn_0046de63_Object >	m_2230;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006db870
 void fn_006db870_owner::fn_006db870()
@@ -298,6 +417,27 @@ void fn_006db870_owner::fn_006db870()
 		m_80->fn_006cdd40( new WONAPI::CryptTransform( m_2230.get() ) );
 	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
 }
+
+// The base's inline destructor, by the vftable it stores.
+// FUNCTION: STARFLEETOP 0x006db900 ??_GMsgTransform@WONAPI@@UAEPAXI@Z
+
+// HYPOTHESIS: the object the transform counts is the session of 0x006d7a50; the casts call it there.
+// FUNCTION: STARFLEETOP 0x006db920
+int WONAPI::CryptTransform::fn_006db920( tRef_006e15b0& message )
+{
+	return reinterpret_cast< fn_006d7a50_owner* >( m_crypt.get() )->fn_006d7c70( message );
+}
+
+// FUNCTION: STARFLEETOP 0x006db930
+int WONAPI::CryptTransform::fn_006db930( tRef_006e15b0& message )
+{
+	return reinterpret_cast< fn_006d7a50_owner* >( m_crypt.get() )->fn_006d7a50( message );
+}
+
+// The transform's implicit destructors: the counted pointer's release, then the base.
+// FUNCTION: STARFLEETOP 0x006db940 ??_GCryptTransform@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006db960 ??1CryptTransform@WONAPI@@UAE@XZ
 
 // The library's erase, with _Freeze, the traits' move, _Grow and _Tidy expanded.
 // FUNCTION: STARFLEETOP 0x006db9e0
@@ -336,6 +476,13 @@ void fn_emit_006dbaf0( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
 	new WONAPI::SmartPtr< fn_006dbaf0_Value >( other );
 }
 #pragma inline_depth()
+
+// The library's vector constructor, the one body the linker shares between vectors.
+// FUNCTION: STARFLEETOP 0x006dbb20
+inline std::vector< unsigned short, std::allocator< unsigned short > >::vector( const std::allocator< unsigned short >& al )
+	: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 )
+{
+}
 
 // The constructor of the set whose tree 0x006dc2f0 erases from.
 // HYPOTHESIS: the element.
@@ -482,3 +629,8 @@ void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_
 {
 	_Eos( _N );
 }
+
+// MATCH-ONLY: makes VC6 emit the vector constructor, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006dbb20( void* where, const std::allocator< unsigned short >& al ) { new( where ) std::vector< unsigned short, std::allocator< unsigned short > >( al ); }
+#pragma inline_depth()

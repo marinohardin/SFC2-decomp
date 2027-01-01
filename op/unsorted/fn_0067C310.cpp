@@ -97,6 +97,15 @@ void fn_0067c460( fn_006791d0_vector::entry* dest, fn_006791d0_vector::entry* sr
 }
 
 namespace std {
+// The library's _Construct of the value of a tree keyed by tString (fn_00678ea0_tree.h).
+// FUNCTION: STARFLEETOP 0x0067c4d0
+template<> void _Construct( fn_0067c4d0_value* _P, const fn_0067c4d0_value& _V )
+{
+	new ( (void*)_P ) fn_0067c4d0_value( _V );
+}
+}
+
+namespace std {
 // The out-of-line element copy construction 0x0067c520 (the library's _Construct).
 // FUNCTION: STARFLEETOP 0x0067c520
 void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src )
@@ -181,6 +190,17 @@ template<> CryptoPP::ProjectivePoint* std::vector<CryptoPP::ProjectivePoint>::er
 #include "unsorted/fn_0067c740_vector.h"
 
 
+#include "unsorted/fn_0067aef0_vector.h"
+
+// The library's size() of 0x14-byte elements (<vector>), read through fn_0067aef0_vector's layout.
+// FUNCTION: STARFLEETOP 0x0067c710
+unsigned int std::vector<CryptoPP::EC2NPoint>::size() const
+{
+	const fn_0067aef0_vector* v = (const fn_0067aef0_vector*)this;
+	return v->m_first == 0 ? 0 : v->m_last - v->m_first;
+}
+
+
 
 
 
@@ -201,10 +221,6 @@ fn_0067c740_vector::entry* fn_0067c740_vector::fn_0067c740( entry* first, entry*
 		fn_0067ca90( dest, first );
 	return dest;
 }
-
-#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
-#include "Common/Database/Database.h"
-#include "unsorted/fn_0067aef0_vector.h"
 
 // MATCH-ONLY: the library vector's helpers that insert expands, written out: the element copy is
 // the call to 0x0067ca90, and size() is expanded here where fn_0067aef0_vector's is a call.
@@ -278,6 +294,16 @@ void fn_0067ca90( fn_0067c740_vector::entry* dest, fn_0067c740_vector::entry* sr
 	new ( (tGroupCell*)dest ) tGroupCell( *(tGroupCell*)src );
 }
 
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global not identified; the destructor it pushes is the
+// empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0067cae0
+void fn_0067cae0()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x0067caf0
 fn_0067caf0_Object& fn_0067caf0_Object::fn_0067caf0( const fn_0067caf0_Object& x )
 {
@@ -288,15 +314,15 @@ fn_0067caf0_Object& fn_0067caf0_Object::fn_0067caf0( const fn_0067caf0_Object& x
 	return *this;
 }
 
-// HYPOTHESIS: a global tString at 0x00c692a8; its name is not known.
-// FUNCTION: STARFLEETOP 0x0067cb30
-tString g_00c692a8;
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0067cb50 is not defined in a unit yet.
-void fn_0067cb50();
-
-// FUNCTION: STARFLEETOP 0x0067cb40
-void fn_0067cb40()
+// HYPOTHESIS: a static tString member at 0x00c692a8 (its destructor is guarded); neither the
+// class nor the name is known.
+class g_00c692a8_Owner
 {
-	atexit(fn_0067cb50);
-}
+public:
+	static tString g_00c692a8;
+};
+
+// FUNCTION: STARFLEETOP 0x0067cb50
+// FUNCTION: STARFLEETOP 0x0067cb40
+// FUNCTION: STARFLEETOP 0x0067cb30
+tString g_00c692a8_Owner::g_00c692a8;

@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tRealitiveFlightPath.h"
 #include "unsorted/fn_00527b07_Holder.h"
@@ -5,11 +7,26 @@
 // HYPOTHESIS: the shared cleanup registered at exit, as at 0x005fbc4c.
 void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x005260ba
+void fn_005260ba()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x005260cb
+tMatrix g_0096ebd0;
+
 // FUNCTION: STARFLEETOP 0x00526101
 void fn_00526101()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00526116
+tMatrix g_0096ec18;
 
 // FUNCTION: STARFLEETOP 0x00526128
 fn_00526128_Type* fn_00526128_Type::fn_00526128()
@@ -273,6 +290,9 @@ extern "C" double asin(double);
 
 // HYPOTHESIS: the original keeps heading in the stack slot of the last argument and first in a
 // slot of its own; here the two are the other way round, which moves three more locals.
+// Tried: first declared after heading, first set to result at the top, and the index copied to an
+// int (all the same as now); a first of its own in each branch (32.70%: the returns no longer merge);
+// a reference to m898[index] (36.43%: the address then includes the 0x898).
 // FUNCTION: STARFLEETOP 0x0052687f
 float tRealitiveFlightPath::fn_0052687f(float a, float b, unsigned char index)
 {

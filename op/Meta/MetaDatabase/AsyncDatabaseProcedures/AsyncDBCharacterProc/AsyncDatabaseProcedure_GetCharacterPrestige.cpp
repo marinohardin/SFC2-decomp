@@ -17,10 +17,10 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 using namespace nAsyncDatabaseProcedure;
 
 // The original's assertion records the validate on line 30.
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00561c52 _$E17
+fn_004bd431_Object g_00561c52_object;
 
 
 

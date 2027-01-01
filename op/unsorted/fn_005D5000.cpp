@@ -3,7 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define WONAPI_REFCOUNT_COUNT	// MATCH-ONLY: see unsorted/tWONMemberCallback.h
 #include <memory>
+#include "unsorted/WONAPI__ServerContext.h"
 #include "Common/Settings.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tShip.h"
@@ -112,11 +114,19 @@ struct fn_005d6ad5_owner { std::auto_ptr<fn_005d4ee3_class>& fn_005d6ad5(
 	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw(); };
 
 #include "unsorted/fn_005d6b1f_object.h"
-// MATCH-ONLY: the pointer's destructor is called by the name its address is claimed with (0x005d6b1f).
-template<> inline std::auto_ptr<fn_005d4ee3_class>::~auto_ptr() { ( (fn_005d6b1f_object*)this )->fn_005d6b1f_object::~fn_005d6b1f_object(); }
+#include "unsorted/g_00c38958_Owner.h"
+// The pointer and its destructor's specialization are in the header above.
 
 // HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
-extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
+
+
+// FUNCTION: STARFLEETOP 0x005d5377
+WONAPI::ServerContext::ServerContext()
+	: field_08( true )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005d53f3 ??_GRefCount@WONAPI@@UAEPAXI@Z
 
 // HYPOTHESIS: a member of a critical section's wrapper, which deletes the section; neither the
 // class nor its callers are known.
@@ -134,12 +144,17 @@ void fn_005d5410_section::fn_005d5410()
 	::DeleteCriticalSection( &field_00 );
 }
 
+// The class declares no destructor: both of these are the compiler's.
+// FUNCTION: STARFLEETOP 0x005d5418 ??_GServerContext@WONAPI@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005d5439 ??1ServerContext@WONAPI@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x005d5643
 fn_005d4ee3_class *fn_005d5643()
 {
-	if ( g_00c38958.get() == 0 )
-		( (fn_005d6ad5_owner*)&g_00c38958 )->fn_005d6ad5( std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class ) );
-	return g_00c38958.get();
+	if ( g_00c38958_Owner::g_00c38958.get() == 0 )
+		( (fn_005d6ad5_owner*)&g_00c38958_Owner::g_00c38958 )->fn_005d6ad5( std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class ) );
+	return g_00c38958_Owner::g_00c38958.get();
 }
 
 tSettings *fn_005d481f();

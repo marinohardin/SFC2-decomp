@@ -1,6 +1,10 @@
 #include <new>
 
 #include "unsorted/tGDISurface.h"
+#include "unsorted/tGDISurfMgr.h"
+#include "unsorted/tOSDisplayMgr.h"
+
+extern tOSDisplayMgr &gOSDisplayMgr;    // 0x00c7c680
 
 // HYPOTHESIS: tGLPixFmt's destructor is inline in the original, which stores its vtable
 // (0x007959d8) here; tGLPixFmt.h only declares it, so this body calls it.
@@ -65,4 +69,59 @@ unsigned char tGDISurface::mGetPaletteEntries( unsigned long start, unsigned lon
 	}
 
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006b2860
+unsigned char tGDISurfMgr::mEnumDispModes( unsigned char (*callback)( int, int, int, void * ), void *data )
+{	if ( !gOSDisplayMgr.mInit() )
+		return 0;
+
+	return gOSDisplayMgr.mEnumDispModes( callback, data );
+}
+
+// FUNCTION: STARFLEETOP 0x006b2890
+unsigned char tGDISurfMgr::mInitFullScreenBitBlt( unsigned int kBitDepth, unsigned int kWidth, unsigned int kHeight, unsigned int kBackWidth, unsigned int kBackHeight, void *pWnd, void * )
+{
+	mDone();
+
+	if ( !IsWindow( (HWND)pWnd ) )
+	{
+		field_0004 = 12;
+		return 0;
+	}
+
+	HWND desktop = GetDesktopWindow();
+	HDC hDC = GetDC( desktop );
+	unsigned int screenWidth = GetDeviceCaps( hDC, HORZRES );
+	unsigned int screenHeight = GetDeviceCaps( hDC, VERTRES );
+	unsigned int screenBitDepth = GetDeviceCaps( hDC, BITSPIXEL );
+	ReleaseDC( desktop, hDC );
+
+	if ( screenWidth != kWidth || screenHeight != kHeight )
+	{
+		if ( !gOSDisplayMgr.mInit() )
+		{
+			field_0004 = 6;
+			return 0;
+		}
+
+		unsigned char modeSet = gOSDisplayMgr.mSetDispMode( kWidth, kHeight, kBitDepth );
+		if ( !modeSet )
+			modeSet = gOSDisplayMgr.mSetDispMode( kWidth, kHeight, screenBitDepth );
+		if ( !modeSet )
+		{
+			field_0004 = 6;
+			return modeSet;
+		}
+	}
+
+	if ( mInitBackBuffer( kBitDepth, kBackWidth, kBackHeight ) )
+	{
+		field_0004 = 0;
+		field_0010 = (HWND)pWnd;
+		return 1;
+	}
+
+	mDone();
+	return 0;
 }

@@ -238,26 +238,28 @@ struct fn_004255b5_vector
 
 	void fn_00425ed6(unsigned int* first, unsigned int* last);
 };
-extern fn_004255b5_vector g_008f5188;
+#include "unsorted/g_008f5188_Owner.h"
 
-// FUNCTION: STARFLEETOP 0x00425463
-void fn_00425463()
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00425436
+void fn_00425436()
 {
-	char c;
-	g_008f5188.fAlloc = c;
-	g_008f5188.fFirst = 0;
-	g_008f5188.fLast = 0;
-	g_008f5188.fEnd = 0;
+	atexit( fn_004bd431 );
 }
 
-// HYPOTHESIS: the atexit call for the global set up by fn_00425463; the destructor at 0x0042548c is not yet identified.
-extern void fn_0042548c();
+// HYPOTHESIS: a global matrix at 0x008f5198; its name is not known.
+// FUNCTION: STARFLEETOP 0x00425447
+tMatrix g_008f5198;
 
+// FUNCTION: STARFLEETOP 0x0042548c
 // FUNCTION: STARFLEETOP 0x00425480
-void fn_00425480()
-{
-	atexit(fn_0042548c);
-}
+// FUNCTION: STARFLEETOP 0x00425463
+fn_005717f7_vector g_008f5188_Owner::g_008f5188;
 
 // HYPOTHESIS: a singly linked list of nodes (id +0, next +4, two words at +8 and +0xc); this
 // removes the node with the given id unless it is unchanged and no force was asked for.
@@ -419,7 +421,7 @@ extern char __fastcall fn_004260fa(tEntity*);
 std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, float r)
 {
 	static tObject_0040ce21 s("Round up the usual suspects?");
-	((std::vector<tObject *> &)g_008f5188).clear();
+	((std::vector<tObject *> &)g_008f5188_Owner::g_008f5188).clear();
 	unsigned int col0, row0, col1, row1;
 	// HYPOTHESIS: the corners are points; only their x and y are used.
 	tPoint3 low(aPoint.x - r, aPoint.y - r, 0.0f);
@@ -432,9 +434,9 @@ std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, fl
 			(((fn_004255b5_class*)this)->*(void (fn_004255b5_class::*)(unsigned int, unsigned int, tPoint3, float))&fn_004255b5_class::fn_004256b1)(col, row, aPoint, r);
 		}
 	}
-	fn_00425f71(g_008f5188.fFirst, g_008f5188.fLast, 0);
-	fn_00425f08(&g_008f5188, g_008f5188.fFirst, g_008f5188.fLast);
-	return (std::vector<tPhysicalEntity *> *)&g_008f5188;
+	fn_00425f71(((fn_004255b5_vector &)g_008f5188_Owner::g_008f5188).fFirst, ((fn_004255b5_vector &)g_008f5188_Owner::g_008f5188).fLast, 0);
+	fn_00425f08((fn_004255b5_vector *)&g_008f5188_Owner::g_008f5188, ((fn_004255b5_vector &)g_008f5188_Owner::g_008f5188).fFirst, ((fn_004255b5_vector &)g_008f5188_Owner::g_008f5188).fLast);
+	return (std::vector<tPhysicalEntity *> *)&g_008f5188_Owner::g_008f5188;
 }
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.
@@ -449,7 +451,7 @@ void fn_004255b5_class::fn_004256b1(unsigned int col, unsigned int row, fn_00412
 	if (list != 0) {
 		for (void** n = *list; n != 0; n = (void**)n[1]) {
 			if (g_008e1060.mGetDistanceFromEntityToPoint((tEntity*)n[0], *(const tPoint3*)&p) <= r)
-				((fn_00571a58_owner*)&g_008f5188)->fn_00571a69((int)n);
+				((fn_00571a58_owner*)&g_008f5188_Owner::g_008f5188)->fn_00571a69((int)n);
 		}
 	}
 }
@@ -742,6 +744,7 @@ char fn_004255b5_class::fn_00425def(tEntity* e, tPoint3 a, tPoint3 b, float r, f
 }
 
 // HYPOTHESIS: the 10-byte function is the dynamic initializer of a global of this table type.
+// FUNCTION: STARFLEETOP 0x00425ecc
 // FUNCTION: STARFLEETOP 0x00425ec0
 // FUNCTION: STARFLEETOP 0x00425eb6
 fn_0042556b_table g_fn_0042556b_table;
@@ -819,6 +822,15 @@ void fn_00425f71(unsigned int* first, unsigned int* last, int depth)
 		for (first += 16; first != last; ++first)
 			fn_00425f71_insert(first, *first);
 	}
+}
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00425fe3
+void fn_00425fe3()
+{
+	atexit( fn_004bd431 );
 }
 
 // FUNCTION: STARFLEETOP 0x00425fef

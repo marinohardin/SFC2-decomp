@@ -112,7 +112,7 @@ void tMissionMap::dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a
 		}
 		break;
 	case kObjectBlackHole:
-		fn_0060eb88(object.m_field4, square);
+		dc_SendCreateBlackHole(object.m_field4, square);
 		break;
 	case kObjectFissure:
 		dc_SendCreateFissure(object.m_field4, square);
@@ -127,7 +127,7 @@ void tMissionMap::dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a
 		dc_SendCreateWormHole(object.m_field4, square);
 		break;
 	case kObjectSun:
-		fn_0060f17f(object.m_field4, square);
+		dc_SendCreateSun(object.m_field4, square);
 		break;
 	case kObjectPlanet:
 		// HYPOTHESIS: an empty member the linker folded with others, under its claimed name.
@@ -138,7 +138,7 @@ void tMissionMap::dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a
 		}
 		break;
 	case kObjectAsteroid:
-		fn_0060eaca(object.m_field4, square);
+		dc_SendCreateAsteroidAndDustCloud(object.m_field4, square);
 		break;
 	case kObjectDustCloud:
 		dc_SendCreateDustCloud(object.m_field4, square);
@@ -180,4 +180,15 @@ tMapPoint tMissionMap::dc_FindObject(const fn_005298b0_Object& aObject)
 	square.x = -1;
 	square.y = -1;
 	return square;
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0060f5f2
+void fn_0060f5f2()
+{
+	atexit( fn_004bd431 );
 }

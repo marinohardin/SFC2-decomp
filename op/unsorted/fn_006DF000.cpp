@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #include <windows.h>
 #include <list>
 #include <map>
 #include <memory>
-
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR
 #include "unsorted/WONAPI__SocketOp.h"
@@ -22,8 +22,8 @@
 
 #include "unsorted/fn_006e7f40_ref.h"
 #include "unsorted/WONAPI__BlockingSocket.h"
-
-
+#include "unsorted/fn_006d4b60_owner.h"
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 
 
@@ -184,6 +184,73 @@ int fn_006de910_owner::fn_006df630()
 			return 0x186d4;
 		}
 	}
+}
+
+// Runs the request: takes the addresses, connects to one after another, and sends and receives until
+// the operation's own steps have ended or the time is up.
+// HYPOTHESIS: this class and fn_006de910_owner are the same object; the members read here are declared
+// on the second.
+// FUNCTION: STARFLEETOP 0x006df6d0
+void WONAPI::ServerRequestOp::fn_006df6d0()
+{
+	typedef std::list< fn_006cf290_object > iAddresses;
+
+	fn_006de910_owner* owner = reinterpret_cast<fn_006de910_owner*>(this);
+	owner->m_cc = 0x186a4;
+	if (owner->m_d0.mPtr)
+		reinterpret_cast<fn_006de3a0_owner*>(owner->m_d0.mPtr)->fn_006de4b0(reinterpret_cast<iAddresses&>(owner->m_9c));
+	if (reinterpret_cast<iAddresses&>(owner->m_9c).empty()) {
+		fn_006e0530(0x186d2);
+		return;
+	}
+	reinterpret_cast<iAddresses::iterator&>(owner->m_a8) = reinterpret_cast<iAddresses&>(owner->m_9c).begin();
+	owner->m_b0 = false;
+	owner->m_b1 = false;
+	if (owner->m_88 != 0 && !owner->m_84) {
+		fn_006e0530(0x186d3);
+		return;
+	}
+	if (m2c == 1) {
+		owner->fn_006df130();
+		return;
+	}
+	while (owner->fn_006df130()) {
+		while (true) {
+			int result;
+			do
+				result = owner->fn_006df3b0();
+			while (result == 0x186d5);
+			if (result == 0x186d4)
+				break;
+			do
+				result = owner->fn_006df630();
+			while (result == 0x186d6);
+			if (result == 0x186d4 || result == 0x186d7)
+				break;
+			if (result != 0x186d5) {
+				owner->fn_006deb50(result);
+				return;
+			}
+		}
+		if (fn_006e0920() <= 0) {
+			fn_006e0530(0x186a1);
+			return;
+		}
+	}
+}
+
+// HYPOTHESIS: ends the request: tells the socket at +0x80 to close, then drops it and the pointer
+// at +0xac. The classes they point at are those 0x006df130 gives them.
+// FUNCTION: STARFLEETOP 0x006df7d0
+void WONAPI::ServerRequestOp::fn_006df7d0()
+{
+	reinterpret_cast<WONAPI::AsyncOpWithTracker*>(this)->fn_006e1580();
+	fn_006d4b60_ref<fn_006d03e0_object>& socket = reinterpret_cast<fn_006d4b60_ref<fn_006d03e0_object>&>(field_80);
+	if (socket.get()) {
+		socket.get()->vfunction2();
+		socket.clear();
+	}
+	reinterpret_cast<fn_006d4b60_ref<fn_0046de63_Object>&>(field_ac).clear();
 }
 
 // The library's erase and insert (<list>), as 0x006df850 expands them.
@@ -502,6 +569,118 @@ int fn_006dfc10_vector::fn_006dfc10()
 	return (m_first == 0 ? 0 : m_end - m_first);
 }
 
+
+
+
+// MATCH-ONLY: the library functions the insert below calls, by the names the symbol table has for the
+// copies the original shares; whole-class specializations that only declare, as in
+// unsorted/fn_0067aef0_vector.h, so that VC6 calls them and emits none.
+class tCoopThread;
+namespace CryptoPP { struct EC2NPoint; }
+namespace std
+{
+template<> class vector< CryptoPP::EC2NPoint > { public: unsigned int size() const; };	// 0x0067c710
+template<> class vector< fn_006cf290_object >
+{
+public:
+	typedef fn_006cf290_object* iterator;
+	typedef unsigned int size_type;
+
+	iterator insert( iterator _P, const fn_006cf290_object& _X );	// 0x006dfc40
+
+protected:
+	void _Ufill( iterator _F, size_type _N, const fn_006cf290_object& _X );	// 0x006e0220
+};
+template<> class vector< tCoopThread* >
+{
+public:
+	typedef tCoopThread** iterator;
+
+protected:
+	void _Destroy( iterator _F, iterator _L );	// 0x006dfe40
+};
+template<> void _Construct( fn_006cf290_object* _P, const fn_006cf290_object& _V );	// 0x006e0250
+}
+typedef std::vector< fn_006cf290_object > fn_006dfc40_addresses;
+typedef std::vector< tCoopThread* > fn_006dfc40_pointers;
+
+struct fn_006dfc40_fill : public fn_006dfc40_addresses
+{
+	void fillRange( void* _F, unsigned int _N, const void* _X ) { _Ufill( (iterator)_F, _N, *(const fn_006cf290_object*)_X ); }
+};
+struct fn_006dfc40_destroy : public fn_006dfc40_pointers
+{
+	void destroyRange( void* _F, void* _L ) { _Destroy( (iterator)_F, (iterator)_L ); }
+};
+
+// The library's insert of one value and of _M values (<vector>), as 0x006dfc40 expands them.
+// MATCH-ONLY: on the vector of 0x14-byte elements by which the unit knows its copy of a range
+// (0x006dfe50). The first _Ucopy, the first _Ufill and all but the last size() are expanded.
+struct fn_006dfc40_open : public fn_006dfc10_vector
+{
+	typedef fn_006dfc10_elem* iterator;
+	typedef unsigned int size_type;
+
+	__forceinline size_type fn_size() const { return ( m_first == 0 ? 0 : m_last - m_first ); }
+	__forceinline static void fn_construct( iterator _P, const fn_006dfc10_elem& _X )
+	{
+		std::_Construct( (fn_006cf290_object*)_P, (const fn_006cf290_object&)_X );
+	}
+	__forceinline static iterator fn_ucopy( iterator _F, iterator _L, iterator _P )
+	{
+		for ( ; _F != _L; ++_P, ++_F )
+			fn_construct( _P, *_F );
+		return ( _P );
+	}
+	__forceinline static void fn_ufill( iterator _F, size_type _N, const fn_006dfc10_elem& _X )
+	{
+		for ( ; 0 < _N; --_N, ++_F )
+			fn_construct( _F, _X );
+	}
+	__forceinline void fn_insert( iterator _P, size_type _M, const fn_006dfc10_elem& _X )
+	{
+		if ( m_end - m_last < _M )
+		{
+			size_type _N = fn_size() + ( _M < fn_size() ? fn_size() : _M );
+			iterator _S = std::_Allocate( (ptrdiff_t)_N, (fn_006dfc10_elem*)0 );
+			iterator _Q = fn_ucopy( m_first, _P, _S );
+			fn_ufill( _Q, _M, _X );
+			fn_006dfe50( _P, m_last, _Q + _M );
+			( (fn_006dfc40_destroy*)this )->destroyRange( m_first, m_last );
+			operator delete( m_first );
+			m_end = _S + _N;
+			m_last = _S + ( (std::vector< CryptoPP::EC2NPoint >*)this )->size() + _M;
+			m_first = _S;
+		}
+		else if ( m_last - _P < _M )
+		{
+			fn_006dfe50( _P, m_last, _P + _M );
+			( (fn_006dfc40_fill*)this )->fillRange( m_last, _M - ( m_last - _P ), &_X );
+			std::fill( _P, m_last, _X );
+			m_last += _M;
+		}
+		else if ( 0 < _M )
+		{
+			fn_006dfe50( m_last - _M, m_last, m_last );
+			std::copy_backward( _P, m_last - _M, m_last );
+			std::fill( _P, _P + _M, _X );
+			m_last += _M;
+		}
+	}
+	__forceinline iterator fn_insert( iterator _P, const fn_006dfc10_elem& _X )
+	{
+		size_type _O = _P - m_first;
+		fn_insert( _P, 1, _X );
+		return ( m_first + _O );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x006dfc40
+template<> inline std::vector< fn_006cf290_object >::iterator std::vector< fn_006cf290_object >::insert( iterator _P, const fn_006cf290_object& _X )
+{
+	return ( (iterator)( (fn_006dfc40_open*)this )->fn_insert( (fn_006dfc10_elem*)_P, (const fn_006dfc10_elem&)_X ) );
+}
+
 // HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy), which
 // returns the end of what it made: the original holds dest in eax, the return register.
 // FUNCTION: STARFLEETOP 0x006dfe50
@@ -607,4 +786,9 @@ void fn_006dff00_open::fn_006dff00_use( const fn_006e0270_Value& value )
 {
 	_Insert( _Nil, _Head, value );
 }
+#pragma inline_depth()
+
+// MATCH-ONLY: makes VC6 emit the insert, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006dfc40( std::vector< fn_006cf290_object >& addresses, const fn_006cf290_object& address ) { addresses.insert( 0, address ); }
 #pragma inline_depth()

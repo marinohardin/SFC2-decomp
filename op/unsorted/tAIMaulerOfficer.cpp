@@ -15,6 +15,13 @@ extern float g_007af944;	// 2.0f
 extern float g_007af948;	// 1.0f
 extern float g_007af94c;	// 0.5f
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096d858; its name is not known.
+// FUNCTION: STARFLEETOP 0x005129e0
+// FUNCTION: STARFLEETOP 0x005129f1
+g_0096d858_Owner g_0096d858;
+
 // FUNCTION: STARFLEETOP 0x00512a03
 tAIMaulerOfficer::tAIMaulerOfficer(int aPowerParam, int aOfficerParam)
 	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x20)

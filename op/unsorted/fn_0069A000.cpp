@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,9 +57,9 @@ void fn_0069a190()
 	EndPaint( (HWND)g_00c69d08, &paint );
 }
 
-// Hands a menu or accelerator command to the application. The first argument is not used.
+// Hands a menu or accelerator command to the application. The first and last arguments are not used.
 // FUNCTION: STARFLEETOP 0x0069a1f0
-int fn_0069a1f0( HWND window, WPARAM wParam )
+int fn_0069a1f0( UINT message, WPARAM wParam, LPARAM lParam )
 {
 	if ( !g_00c69fd0 )
 	{
@@ -164,7 +165,7 @@ extern DWORD g_00c69fe8;	// the window's style
 
 bool fn_0040135f();
 void fn_006996e0();
-void fn_00699770();
+void fn_00699770( HWND window );
 void fn_00699b30();
 LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM lParam );
 int fn_006997c0( HINSTANCE instance, char *commandLine, int show );
@@ -267,12 +268,12 @@ int fn_0069a4c0( HINSTANCE instance, char *commandLine, int show )
 		}
 
 		fn_00699b30();
-		( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+		fn_00699770( (HWND)g_00c69d08 );
 		return 0;
 	}
 	catch ( ... )
 	{
-		( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+		fn_00699770( (HWND)g_00c69d08 );
 		( (fn_0069a170_Object *)fn_0040c28c() )->vfunction4();
 		fn_00699b30();
 		return 1;
@@ -500,8 +501,72 @@ char fn_0069ac50(unsigned int param_1)
 	return GetKeyState( key ) < 0;
 }
 
+// HYPOTHESIS: only the constructor (0x0069ae90) is declared; the object's name is not known.
+class t3DTableInitializer
+{
+public:
+	t3DTableInitializer();
+};
+
+// FUNCTION: STARFLEETOP 0x0069ae80
+t3DTableInitializer g_00c69ff8;
+
+// The sine of every angle, 0x2000 to the full circle, and a quarter more for the cosine.
+extern float gSinCosTable[];
 // The tangent of every angle, 0x2000 to the full circle.
 extern float gTangentTable[];
+
+// The processor's versions of the vector routines; null for the plain code.
+extern void (*BestTransform)(float *, float *, float *);	// STARFLEETOP 0x00c69ff0
+extern void (*BestMult)(float *, float *, float *);	// STARFLEETOP 0x00c69ff4
+extern void (*BestSqrt)(float, float &);	// STARFLEETOP 0x00c74008
+extern void (*BestInverseTransform3x3)(float *, float *, float *);	// STARFLEETOP 0x00c74058
+
+extern "C" int CPU_Identify(char* vendor, int* family, int* cpuModel, int* stepping, char* name);
+extern "C" void M3DK6_Mat4TransformVec4( const float *matrix, const float *v, float *result );
+extern "C" void M3DK6_Mat4InvTransform3x3Vec3( const float *matrix, const float *v, float *result );
+void ThreeDMult(float *, float *, float *);
+void ThreeDSquareRoot(float, float &);
+void IntelSquareRoot(float, float &);
+
+// Fills the tables a quarter turn at a time and chooses the routines for the processor.
+// FUNCTION: STARFLEETOP 0x0069ae90
+t3DTableInitializer::t3DTableInitializer()
+{
+	for ( int i = 0; i < 0x801; i++ )
+	{
+		const double angle = i * ( 1.0f / 0x800 ) * ( 3.14159265358979323846 / 2.0 );
+		const float sine = sin( angle );
+		gSinCosTable[0x1000 - i] = gSinCosTable[0x2000 + i] = gSinCosTable[i] = sine;
+		gSinCosTable[0x1000 + i] = gSinCosTable[0x2000 - i] = -sine;
+		const float tangent = tan( angle );
+		gTangentTable[0x1000 + i] = gTangentTable[i] = tangent;
+		gTangentTable[0x1000 - i] = gTangentTable[0x2000 - i] = -tangent;
+	}
+	// MATCH-ONLY: the cast, without which VC6 moves the call's first arguments in front of the stores.
+	gTangentTable[0x800] = gTangentTable[0x1800] = (float)( gTangentTable[0x7ff] * 1024.0f );
+	gTangentTable[0x2000] = 0.0f;
+
+	char vendor[16];
+	char name[128];
+	int family;
+	int cpuModel;
+	int stepping;
+	if ( CPU_Identify( vendor, &family, &cpuModel, &stepping, name ) & 0x200 )
+	{
+		BestSqrt = ThreeDSquareRoot;
+		BestInverseTransform3x3 = (void (*)(float *, float *, float *))M3DK6_Mat4InvTransform3x3Vec3;
+		BestTransform = (void (*)(float *, float *, float *))M3DK6_Mat4TransformVec4;
+		BestMult = ThreeDMult;
+	}
+	else
+	{
+		BestSqrt = IntelSquareRoot;
+		BestInverseTransform3x3 = 0;
+		BestTransform = 0;
+		BestMult = 0;
+	}
+}
 
 // The angle of the direction (x, y), 0x2000 to the full circle: a binary search of the quadrant's
 // part of the tangent table.

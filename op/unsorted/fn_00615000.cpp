@@ -341,8 +341,8 @@ public:
 	}
 };
 
-// HYPOTHESIS: every byte agrees; the one difference is the name of the callee 0x006141b0, claimed as
-// ~fn_006141b0_class, where a library match names it ~twVolume.
+// The record it deletes is destroyed by 0x006141b0, ~fn_006141b0_class; ~twVolume, which has the
+// same form, is 0x00620ee0.
 // FUNCTION: STARFLEETOP 0x00615a00
 void fn_0060f950_Object::fn_00615a00( unsigned long player )
 {

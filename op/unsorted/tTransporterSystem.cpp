@@ -1,6 +1,8 @@
 // Unit:      unsorted/tTransporterSystem.cpp
 // Evidence:  class (RTTI .?AVtTransporterSystem@@, vtable 0x0079e448; original file unknown)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tTransporterSystem.h"
 #include "unsorted/tBatterySystem.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
@@ -17,6 +19,11 @@ void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, ch
 inline tValueBase::tValueBase()
 {
 }
+
+// HYPOTHESIS: a global tMatrix at 0x0090b5b8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00455b35
+// FUNCTION: STARFLEETOP 0x00455b46
+tMatrix g_0090b5b8;
 
 // FUNCTION: STARFLEETOP 0x00455b58
 tTransporterSystem::tTransporterSystem(int param_1, int param_2, fn_004364b6_param3* param_3, int param_4)

@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdlib.h>
 #include "unsorted/tState_Namespace_LoadSave__tState_Load.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tGLDC.h"
@@ -12,6 +13,16 @@ void fn_0046aa58();
 
 // HYPOTHESIS: the state's name, a writable character array in the original's data.
 extern char g_00846bac[];
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431); the object is not known and it has no initializer of its own.
+// FUNCTION: STARFLEETOP 0x0046b46b
+void fn_0046b46b()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x0046b477
 char *tState_Namespace_LoadSave::tState_Load::vfunction13()
@@ -75,6 +86,7 @@ void tState_Namespace_LoadSave::tState_Load::vfunction6(int param_1)
 }
 
 // HYPOTHESIS: the one object of the state; its name is not known.
+// FUNCTION: STARFLEETOP 0x0046b5f6
 // FUNCTION: STARFLEETOP 0x0046b5ea
 // FUNCTION: STARFLEETOP 0x0046b5e0
 tState_Namespace_LoadSave::tState_Load g_0090e080;

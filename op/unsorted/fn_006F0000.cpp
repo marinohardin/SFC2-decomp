@@ -18,7 +18,7 @@
 // HYPOTHESIS: packs the bytes into count words.
 void dc_PackBytesIntoWords( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
 
-extern WONAPI::BigInteger g_00c7f388;	// HYPOTHESIS: the number zero
+#include "unsorted/g_00c7f388_Owner.h"
 
 // Verifies a signature, the pair first and second, of a value with the public numbers.
 // FUNCTION: STARFLEETOP 0x006f00d0
@@ -26,7 +26,7 @@ bool fn_006eed00_Object::fn_006f00d0( const WONAPI::BigInteger& value, const WON
 {
 	try
 	{
-		if ( first.fn_006ed3a0( g_00c7f388 ) != 0 )
+		if ( first.fn_006ed3a0( g_00c7f388_Owner::g_00c7f388 ) != 0 )
 		{
 			WONAPI::BigInteger u1 = m_0x118.fn_006ed110( second, m_0xd8, m_0x178, m_0x198 );
 			WONAPI::BigInteger u2 = m_0x138.fn_006ed110( first, m_0xd8, m_0x178, m_0x198 );

@@ -150,6 +150,7 @@ void tState_Upsell::vfunction15( c_0046aa10_message *param_1 )
 
 }
 
+// FUNCTION: STARFLEETOP 0x0048957e
 // FUNCTION: STARFLEETOP 0x00489572
 // FUNCTION: STARFLEETOP 0x00489568
 tState_Namespace_Upsell::tState_Upsell g_00915c48;
@@ -167,3 +168,6 @@ tState_Upsell::tState_Upsell()
 }
 
 }
+
+// The deleting destructor is emitted with the vftable.
+// FUNCTION: STARFLEETOP 0x004895f4 ??_GtState_Upsell@tState_Namespace_Upsell@@UAEPAXI@Z

@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 #include <string>
 #include <vector>
 // MATCH-ONLY: the appends, written as the units that claim them write them (0x00406003, 0x0040ed42).
@@ -560,6 +560,13 @@ void fn_005fae90(int a1, int a2, int a3, int a4, fn_005fa766_owner * a5)
 void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
 {
 	a3->fn_005fa8b1(a1, a2);
+}
+
+// HYPOTHESIS: the word the chat library hands back is the controller, which 0x005f97fd passes.
+// FUNCTION: STARFLEETOP 0x005faebb
+void fn_005faebb( int chat, int a2, const char* nick, void* param )
+{
+	( (tMetaClientChatCtlrC*)param )->fn_005fa96e( chat, a2, nick );
 }
 
 // FUNCTION: STARFLEETOP 0x005faed1

@@ -64,9 +64,13 @@ class tGFEntry : public tGFItem
 {
 public:
 	// The enumerator names are the exe's assertion texts (eGFEntryType_String, eGFEntryType_Int,
-	// eGFEntryType_Float); their values are not known.
+	// eGFEntryType_Float), the values those the tSettings::GetValue overloads compare with
+	// (0x006f7640, 0x006f7730, 0x006f75d0).
 	enum eGFEntryType
 	{
+		eGFEntryType_Int = 0,
+		eGFEntryType_Float = 1,
+		eGFEntryType_String = 2
 	};
 
 	tGFEntry( std::string name, std::string value, eGFEntryType type );
@@ -80,7 +84,7 @@ public:
 	virtual eGFItemType GetType();															// slot 6
 	virtual eGFEntryType GetEntryType();													// slot 11
 
-	std::string Set( std::string value, std::string type, eGFEntryType entryType );
+	std::string Set( std::string name, std::string value, eGFEntryType type );
 	std::string Set( std::string value, eGFEntryType entryType );
 	std::string GetEntryValue( eGFEntryType* type );
 	// The game's copy 0x00548c4f takes both out-arguments (ret 0xc); the SDK library's symbol

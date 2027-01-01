@@ -12,6 +12,13 @@
 
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
 #include "unsorted/nStoredProcedureArguments__tKillPreparedMissionRequest__tKillPreparedMissionResponse.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x00550daf
+void fn_00550daf() { atexit( fn_004bd431 ); }
 
 // FUNCTION: STARFLEETOP 0x00550dbb
 nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionResponse::tKillPreparedMissionResponse( int32 param_1 )
@@ -24,6 +31,8 @@ nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionRequ
 {
 	fObjectVersion = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00550e0e ??_GtKillPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00550e2a ??1tKillPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 

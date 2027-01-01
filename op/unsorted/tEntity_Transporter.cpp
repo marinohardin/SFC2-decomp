@@ -38,6 +38,22 @@ extern const double g_00797390;
 extern const double g_00797398;
 extern double g_00c7c148;    // HYPOTHESIS: the current time
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x0041becb
+void fn_0041becb()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x008e0e58; its name is not known.
+// FUNCTION: STARFLEETOP 0x0041bedc
+tMatrix g_008e0e58;
+
 // FUNCTION: STARFLEETOP 0x0041beee
 tEntity_Transporter::tEntity_Transporter(tID aID, tID aOtherID)
 	: field_0x90(fn_00508076((float)(g_00797398 * g_00797390))),

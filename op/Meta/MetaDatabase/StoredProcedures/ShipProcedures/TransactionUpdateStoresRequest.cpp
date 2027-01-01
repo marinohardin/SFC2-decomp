@@ -15,6 +15,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
+#include <stdlib.h>
 
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0048333e).
 template<> std::vector<tShip>::~vector();
@@ -50,6 +51,12 @@ template<> inline void std::_Tree<std::string, std::pair<const std::string, floa
 {
 	( (fn_00559047_Tree*)this )->fn_00558f64( (const fn_00559047_Tree&)_X );
 }
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0055aba5
+void fn_0055aba5() { atexit( fn_004bd431 ); }
 
 namespace nStoredProcedureArguments
 {
@@ -169,7 +176,7 @@ std::string tShipNames::fn_0055b087( const std::string& shipClass )
 	}
 	return "";
 }
-#line 173
+#line 179
 
 // FUNCTION: STARFLEETOP 0x0055b12f
 double* tStoresItemRates::fGetRateAddress( fStoresRateNode* itRate )
@@ -179,7 +186,7 @@ double* tStoresItemRates::fGetRateAddress( fStoresRateNode* itRate )
 	validate( itRate != fItemRates.end() );
 	return &itRate->fRate;
 }
-#line 183
+#line 189
 
 // FUNCTION: STARFLEETOP 0x0055b183
 int* tStoresStates::fn_0055b183( fStoresStateNode* itStores )

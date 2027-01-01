@@ -6,8 +6,19 @@
 #include "unsorted/tSFCAppConnector.h"
 #include "unsorted/fn_004bf6b9_owner.h"
 
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x004caca3
+void fn_004caca3()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: the global connector; its name is not known. Other units declare the address as a
 // fn_004bf6b9_owner, which describes the same layout.
+// FUNCTION: STARFLEETOP 0x004cada0
 // FUNCTION: STARFLEETOP 0x004cad94
 // FUNCTION: STARFLEETOP 0x004cad8a
 tSFCAppConnector g_009254f8;

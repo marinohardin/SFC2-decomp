@@ -25,6 +25,17 @@ class tChatRelayS;
 
 // The class is in the header above; empty lines keep the line numbers.
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005cb3b9
+void fn_005cb3b9()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005cb3c5
 tChatWatchdog::tChatWatchdog()
 	: tServerWatchdog( "ChatServer", typeid( tChatRelayS ) )

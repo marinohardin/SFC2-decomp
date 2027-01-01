@@ -6,7 +6,7 @@
 #include <vector>
 // std::find, for the tail of twCoopThreadPart::mCoopRun.
 #include <algorithm>
-
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 // HYPOTHESIS: field names are ours; the layout (16 bytes: id, thread, text,
 // param) comes from the two format strings DumpEventLog prints them with.
 struct twThreadEvent

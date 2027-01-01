@@ -2,6 +2,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tHeavyPhotonTube.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tIndividualShipSystem.h"
@@ -16,6 +18,11 @@ extern const float g_008567c8;
 extern const float g_008567d4;
 extern const float g_008567dc;
 extern const float g_008567e0;
+
+// HYPOTHESIS: a global matrix at 0x0092edb8; its name is not known.
+// FUNCTION: STARFLEETOP 0x004dff5c
+// FUNCTION: STARFLEETOP 0x004dff6d
+tMatrix g_0092edb8;
 
 // FUNCTION: STARFLEETOP 0x004dff7f
 unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)

@@ -8,20 +8,20 @@
 #include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 
 // The step value 0x004c06c3 initializes (unsorted/fn_004C0409.cpp).
-extern tMinMaxFloat g_00925028;
+#include "unsorted/g_00925028_Owner.h"
 
 // FUNCTION: STARFLEETOP 0x004c136d
 tVoiceVolBar::tVoiceVolBar()
 {
-	g_00925028.vfunction6( 0.0f, 100.0f );
-	g_00925028.vfunction3( (float)g_0084b47c->vfunction20() );
+	g_00925028_Owner::g_00925028.vfunction6( 0.0f, 100.0f );
+	g_00925028_Owner::g_00925028.vfunction3( (float)g_0084b47c->vfunction20() );
 }
 
 // FUNCTION: STARFLEETOP 0x004c13e1
 // FUNCTION: STARFLEETOP 0x004c13fd
 tVoiceVolBar::~tVoiceVolBar()
 {
-	g_00925028.fn_00671520();
+	g_00925028_Owner::g_00925028.fn_00671520();
 }
 
 // The adjustor thunk of the deleting destructor, in the second base's vftable.

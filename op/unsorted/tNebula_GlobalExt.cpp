@@ -11,8 +11,8 @@
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: the six preset colours, three floats each.
-extern tPoint3 g_00967ab8[6];
+// HYPOTHESIS: the five preset colours; 0x00508f6c lets a preset of 5 through, one past the end.
+extern tPoint3 g_00967ab8[5];
 // HYPOTHESIS: an identity matrix (set as both the camera and the model matrix).
 extern tMatrix g_00967b30;
 // HYPOTHESIS: the depth of the backdrop, which also scales its squares.

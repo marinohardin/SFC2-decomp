@@ -291,3 +291,15 @@ tTexFace *tD3DViewMgr::fn_006a8930( int index, tTexFormat *fmt, int width, int h
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006a8e20
+tGLSurface *tD3DViewMgr::mGetTexture( int handle )
+{
+	int index = handle - 1;
+	if ( (unsigned int)index >= 0x1000 )
+		return 0;
+	tTexSlot *slot = slots[index];
+	if ( slot )
+		return (tGLSurface *)&slot->face;
+	return 0;
+}

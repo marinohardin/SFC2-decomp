@@ -22,6 +22,14 @@
 
 
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431; nothing names it.
+// FUNCTION: STARFLEETOP 0x0054e6cb
+void fn_0054e6cb() { atexit( fn_004bd431 ); }
+
 // FUNCTION: STARFLEETOP 0x0054e6d7
 nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tHexPoint param_3, long param_4, long param_5, long param_6, bool param_7 )
 	: nSwitch::tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_2c( param_4 ), field_30( param_5 ), field_34( param_6 ), field_38( param_7 )
@@ -33,6 +41,7 @@ nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054e766
 // FUNCTION: STARFLEETOP 0x0054e7b9
 nStoredProcedureArguments::tProcessBattleRequest::~tProcessBattleRequest()
 {

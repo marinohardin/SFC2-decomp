@@ -2,6 +2,7 @@
 // Functions: 0x005e0eaa to 0x005e0f0d (op/UNITS.tsv); original file unknown.
 
 #include <string>
+#include "Tiger/tvectormath.h"
 #include "Common/MemberCallback.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tRequestLogonInformation.h"
 
@@ -12,10 +13,26 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005e0e94
+void fn_005e0e94()
+{
+	atexit( fn_004bd431 );
+}
+
 // HYPOTHESIS: a global std::string at 0x00c38cf8; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e0ee9
 // FUNCTION: STARFLEETOP 0x005e0edd
 // FUNCTION: STARFLEETOP 0x005e0eaa
 std::string g_00c38cf8 = "MetaViewPortHandlerNameC";
+
+// HYPOTHESIS: a global tMatrix at 0x00c38cb0; its name is not known.
+// FUNCTION: STARFLEETOP 0x005e0efb
+tMatrix g_00c38cb0;
 
 // FUNCTION: STARFLEETOP 0x005e0f0d
 nAsyncClientMapProcedures::tRequestLogonInformation::tRequestLogonInformation( void* relay ) :

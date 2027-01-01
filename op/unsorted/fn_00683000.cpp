@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include "unsorted/fn_006353f0_tree.h"
 #include "unsorted/fn_00684500_Tree.h"
 #include "Tiger/tStream.h"
 #include "unsorted/c_00678500_assign.h"
-
 void fn_00676a00( unsigned short* p );
 
 // MATCH-ONLY: the library tree's members that the original calls out of line, by the names their
@@ -17,7 +17,7 @@ template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X );	// 0x00613b70
 template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
 template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
-template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
+
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V );	// 0x00683590
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Lbound( const tString& _Kv ) const;	// 0x00684790
 
@@ -41,12 +41,12 @@ namespace std
 template<> void _Construct( std::pair< const tString, fn_00683b30_factory >* _P, const std::pair< const tString, fn_00683b30_factory >& _V );	// 0x00684890
 }
 
+
+
 // Files a control factory under a name; false when the name is taken.
 // MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
 // epilogue out twice, as in the original, and further down it shares one. The tree is made without
 // the map around it, so that its _Init is expanded.
-// HYPOTHESIS: 99.96%; every byte agrees and only the name of the insert at 0x00683ef0 differs. The
-// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
 // FUNCTION: STARFLEETOP 0x00683b30
 bool fn_00683b30( const char *name, fn_00683b30_factory factory )
 {
@@ -331,15 +331,15 @@ struct fn_00683590_access : public fn_006373b0_tree
 	}
 };
 
-// MATCH-ONLY: the plain insert that 0x00683590 calls, by its address.
-struct fn_00683590_insert : public fn_006373b0_tree
-{
-	_Pairib	fn_00682c10( const value_type& _V );
-};
+// MATCH-ONLY: the plain insert that 0x00683590 calls, by its address (unsorted/fn_00682000.cpp).
+#include "unsorted/fn_00683590_insert.h"
+
+
+
 
 // The library's insert next to a given place, for the map of names and values.
-// HYPOTHESIS: 99.98%; every byte agrees and only the name of the insert at 0x00682c10 differs. The
-// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
+
+
 // MATCH-ONLY: written as a specialization: it hands _Insert the head where op/xtree has other nodes,
 // and leaves the empty tree to the plain insert.
 // FUNCTION: STARFLEETOP 0x00683590
@@ -350,12 +350,12 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 	else if ( _P == begin() )
 	{
 		if ( key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
-			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const value_type*)0 ) );
+			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V, (const fn_0067c4d0_value*)0 ) );
 	}
 	else if ( _P == end() )
 	{
 		if ( key_compare( _Key( _Rmost() ), _Kfn()( _V ) ) )
-			return ( _Insert( _Nil, _Rmost(), _V ) );
+			return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Nil, _Rmost(), _V ) );
 	}
 	else
 	{
@@ -365,9 +365,9 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 			&& key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
 		{
 			if ( _Right( _S._Mynode() ) == _Nil )
-				return ( _Insert( _Nil, _S._Mynode(), _V ) );
+				return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Nil, _S._Mynode(), _V ) );
 			else
-				return ( _Insert( _Head, _P._Mynode(), _V ) );
+				return ( ( (fn_00683590_insert*)this )->fn_00682ed0( _Head, _P._Mynode(), _V ) );
 		}
 	}
 	return ( ( (fn_00683590_insert*)this )->fn_00682c10( _V ).first );
@@ -491,6 +491,17 @@ public:
 };
 
 extern fn_00683e20_tree* g_00c69304;
+
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
+// destructor are empty, both folded into 0x004bd431.
+// FUNCTION: STARFLEETOP 0x00683b20
+void fn_00683b20()
+{
+	atexit( fn_004bd431 );
+}
 
 // The control factory filed under a name, or 0.
 // FUNCTION: STARFLEETOP 0x00683d00

@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
+#define WONAPI_SERVERREQUESTOP_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see WONAPI__ServerRequestOp.h
+// The deleting destructor of ServerOp (0x006de8f0) is claimed by symbol, so ServerOp keeps its implicit destructor here.
+#define WONAPI_VFTABLES_BY_ADDRESS	// MATCH-ONLY: 0x006deef0 stores the vftable of RecvMsgOp by address: no copy of 0x005d7c44 from here
 #include <new>
 #define FN_0046DE63_EXPANDED_4	// MATCH-ONLY: 0x006ded20 expands the release twice and calls it twice
 #include "unsorted/fn_006d3290_tree.h"
@@ -11,25 +14,23 @@
 #include "unsorted/fn_006dbcb0_Value.h"
 #include "unsorted/fn_006de330_type.h"
 #include "unsorted/fn_006de350_type.h"
-
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006de910_owner.h"
-
+#define WONAPI_RECVMSGOP_DTOR_DECLARED	// MATCH-ONLY: 0x006deef0 expands the constructor; another unit defines the destructor
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006de100 calls these three, which other units define
 #define XSTRING_OUT_OF_LINE_ERASE
 #define XSTRING_OUT_OF_LINE_GROW
 #include <list>
-#include "Common/Database/Database.h"
-
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/fn_006cf770_owner.h"
 #include "unsorted/fn_006dbd80_Value.h"
 #include "unsorted/fn_006e0530_lock.h"
 #include "unsorted/fn_006dc5c0_tree.h"	// above every function, or VC6 expands begin()
-
-
-
-
+#define WONAPI_TRACKER_SLOT_DECLARED
+#define WONAPI_SOCKETOP_DTOR_DECLARED	// as below: this header includes WONAPI__SocketOp.h first
+#define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#define FN_005D9200_OBJECT_CONSTRUCTOR
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 // HYPOTHESIS: the tree's value as a pair of a key and a counted pointer.
 struct fn_006de0c0_ref
@@ -103,12 +104,12 @@ struct fn_006de100_pair
 	std::wstring second;
 };
 
-// HYPOTHESIS: the library's _Construct(pointer, value).
+namespace std {	// the library's _Construct( pointer, value ), which 0x006dd980 calls
 // FUNCTION: STARFLEETOP 0x006de100
-void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V )
+template<> void _Construct( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V )
 {
 	new ((void*)_P) fn_006de100_pair( (const fn_006de100_pair&)_V );
-}
+} }
 
 // The counted pointer whose constructor 0x006dc760 is defined in unsorted/fn_006DC000.cpp.
 // MATCH-ONLY: a specialization that only declares, so that this unit emits no copy of that
@@ -192,10 +193,10 @@ void* fn_006de350_type::fn_006de350(unsigned int flags)
 	return this;
 }
 
-// The library's _Construct at 0x006e0250, by the name the symbol evidence gives it.
-// HYPOTHESIS: the original's element is another type; the list's nodes hold 20 bytes, tBlock 0x28.
-typedef nDatabase::tStreamDatabaseStorage::tBlock fn_006e0250_block;
-namespace std { template<> void _Construct( fn_006e0250_block* _P, const fn_006e0250_block& _V ); }
+// The library's _Construct at 0x006e0250.
+// MATCH-ONLY: declared as a specialization, so that this unit calls it and emits no copy.
+
+namespace std { template<> void _Construct( fn_006cf290_object* _P, const fn_006cf290_object& _V ); }
 
 // The list's insert of one element (<list>).
 // MATCH-ONLY: _Buynode spelled out, as at 0x006dcd00, and _Construct called by that name.
@@ -209,7 +210,7 @@ template<> inline std::list< fn_006cf290_object >::iterator std::list< fn_006cf2
 	_Acc::_Prev( _S ) = _N;
 	_S = _Acc::_Prev( _S );
 	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
-	std::_Construct( (fn_006e0250_block*)&_Acc::_Value( _S ), (const fn_006e0250_block&)_X );
+	std::_Construct( &_Acc::_Value( _S ), _X );
 	++_Size;
 	return ( iterator( _S ) );
 }
@@ -295,6 +296,18 @@ public:
 
 
 
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its destructor is the empty
+// one at 0x004bd431. Defining such a global puts an empty initializer piece, which has no address
+// here, before the registration in the stack, so the registration is written out.
+// FUNCTION: STARFLEETOP 0x006de390
+void fn_006de390()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x006de3a0
 bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 {
@@ -321,12 +334,15 @@ bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 
 // MATCH-ONLY: the library functions 0x006de4b0 calls, by the names the symbol table has for the
 // copies the original shares; declared as specializations, so that this unit emits none of them.
-class tCoopThread;
-typedef std::vector< fn_006e0250_block > fn_006de4b0_blocks;
+class tCoopThread; namespace CryptoPP { struct EC2NPoint; }
+namespace std { template<> class vector< CryptoPP::EC2NPoint > { public: unsigned int size() const; }; }	// 0x0067c710
 typedef std::vector< tCoopThread* > fn_006de4b0_pointers;
-typedef std::vector< fn_006cf290_object > fn_006de4b0_vector;
-template<> fn_006de4b0_blocks::size_type fn_006de4b0_blocks::size() const;	// 0x0067c710
-template<> fn_006de4b0_blocks::iterator fn_006de4b0_blocks::insert( iterator _P, const fn_006e0250_block& _X );	// 0x006dfc40
+struct fn_006de4b0_address : public fn_006cf290_object {};	// MATCH-ONLY: the element by a second name, for the members that are expanded
+typedef std::vector< fn_006de4b0_address > fn_006de4b0_vector;
+typedef std::vector< CryptoPP::EC2NPoint > fn_006de4b0_points;
+// The class of addresses declares its insert only: the library's would emit a copy here.
+namespace std { template<> class vector< fn_006cf290_object > { public: fn_006cf290_object* insert( fn_006cf290_object* _P, const fn_006cf290_object& _X ); }; }	// 0x006dfc40
+typedef std::vector< fn_006cf290_object > fn_006dfc40_vector;
 template<> void fn_006de4b0_pointers::_Destroy( iterator _F, iterator _L );	// 0x006dfe40
 namespace std { template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L, int* ); }	// 0x006e0290
 
@@ -355,11 +371,15 @@ template<> __forceinline void fn_006de4b0_vector::_Destroy( iterator _F, iterato
 }
 template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::size() const
 {
-	return ( (const fn_006de4b0_blocks*)this )->size();
+	return ( (const fn_006de4b0_points*)this )->size();
 }
 template<> __forceinline fn_006de4b0_vector::size_type fn_006de4b0_vector::capacity() const
 {
 	return ( (fn_006dfc10_vector*)this )->fn_006dfc10();
+}
+template<> __forceinline void fn_006de4b0_vector::push_back( const fn_006de4b0_address& _X )
+{
+	( (fn_006dfc40_vector*)this )->insert( end(), _X );
 }
 template<> __forceinline void fn_006de4b0_vector::reserve( size_type _N )
 {
@@ -374,10 +394,10 @@ template<> __forceinline void fn_006de4b0_vector::reserve( size_type _N )
 		_First = _S;
 	}
 }
-template<> __forceinline fn_006de4b0_vector::iterator fn_006de4b0_vector::insert( iterator _P, const fn_006cf290_object& _X )
-{
-	return ( (iterator)( (fn_006de4b0_blocks*)this )->insert( (fn_006e0250_block*)_P, (const fn_006e0250_block&)_X ) );
-}
+
+
+
+
 
 int* __stdcall fn_005d6b3c( int* a, int* b );
 
@@ -403,7 +423,7 @@ public:
 		_Acc::_Prev( _S ) = ( this->*buynode.member )( _S, _Acc::_Prev( _S ) );
 		_S = _Acc::_Prev( _S );
 		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
-		std::_Construct( (fn_006e0250_block*)&_Acc::_Value( _S ), (const fn_006e0250_block&)_X );
+		std::_Construct( &_Acc::_Value( _S ), _X );
 		++_Size;
 		return ( iterator( _S ) );
 	}
@@ -442,15 +462,15 @@ void fn_006de3a0_owner::fn_006de4b0( std::list< fn_006cf290_object >& addresses 
 	fn_006e0530_lock lock( &m_0c );
 	if ( m_08 )
 	{
-		std::vector< fn_006cf290_object > shuffled;
+		fn_006de4b0_vector shuffled;
 		shuffled.reserve( m_38.size() );
 		for ( std::list< fn_006cf290_object >::iterator it = m_38.begin(); it != m_38.end(); ++it )
-			shuffled.push_back( *it );
+			shuffled.push_back( (const fn_006de4b0_address&)*it );
 		srand( time( 0 ) );
-		std::random_shuffle( shuffled.begin(), shuffled.end() );
+		std::random_shuffle( (fn_006cf290_object*)shuffled.begin(), (fn_006cf290_object*)shuffled.end() );
 		( (fn_006de4b0_map&)m_24 ).clearAll();
 		( (fn_006de4b0_list&)m_38 ).clearAll();
-		for ( std::vector< fn_006cf290_object >::iterator next = shuffled.begin(); next != shuffled.end(); ++next )
+		for ( fn_006de4b0_vector::iterator next = shuffled.begin(); next != shuffled.end(); ++next )
 			( (fn_006de4b0_map&)m_24 )[ *next ] = ( (fn_006de4b0_list&)m_38 ).insertAt( m_38.end(), *next );
 		m_08 = false;
 	}
@@ -467,6 +487,26 @@ void fn_006de3a0_owner::fn_006de710( const fn_006cf290_object& address )
 	m_38.erase( where->second );
 	where->second = ( (fn_006de710_list&)m_38 ).append( where->first );
 }
+
+#include "unsorted/WONAPI__ServerOp.h"
+
+// FUNCTION: STARFLEETOP 0x006de820
+WONAPI::ServerOp::ServerOp() :
+	field_90( 60000 ),
+	field_94( 60000 ),
+	field_98( 60000 )
+{
+}
+
+// HYPOTHESIS: a slot of this class's vftable that refuses; the parameters' types are not known.
+// FUNCTION: STARFLEETOP 0x006de8e0
+bool WONAPI::AsyncOpWithTracker::fn_006de8e0( long a1, long a2 )
+{
+	return false;
+}
+
+// The implicit deleting destructor, emitted with the vftable that the constructor stores.
+// FUNCTION: STARFLEETOP 0x006de8f0 ??_GServerOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x006de910
 void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
@@ -521,6 +561,18 @@ void fn_006de910_owner::fn_006dea00()
 	m_98 = 20000;
 	m_cc = 0x186a4;
 	m_c8 = false;
+}
+
+#define WONAPI_SERVERREQUESTOP_MEMBERS
+#include "unsorted/WONAPI__ServerRequestOp.h"
+
+// HYPOTHESIS: fn_006de910_owner and fn_006deaf0_object are this class and its argument's; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006dea40
+WONAPI::ServerRequestOp::ServerRequestOp( fn_0046de63_Object* param_1 )
+{	WONAPI_STORE_SERVERREQUESTOP_VFTABLE	// MATCH-ONLY: see WONAPI__ServerRequestOp.h
+	reinterpret_cast< fn_006de910_owner* >( this )->fn_006dea00();
+	reinterpret_cast< fn_006de910_owner* >( this )->fn_006deaf0( reinterpret_cast< fn_006deaf0_object* >( param_1 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x006deaf0
@@ -621,4 +673,70 @@ void fn_006deec0_owner::fn_006deec0(int a1, int a2)
 {
 	fn_006d0110_owner* target = m_80;
 	target->fn_006d0110(fn_006e13f0(a1, 1), a2);
+}
+
+// Goes on with the request when one of the operations it started has ended: 1 is a message received,
+// 2 a session opened with the peer.
+// HYPOTHESIS: fn_006de910_owner, fn_006deec0_owner and fn_006e0520_owner are this class; the casts
+// call the members where they are claimed.
+// FUNCTION: STARFLEETOP 0x006deef0
+bool WONAPI::ServerRequestOp::fn_006deef0( WONAPI::AsyncOp* op, int kind )
+{
+	long error = op->field_30;
+	if ( error == 0x186a2 )
+	{
+		reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0520();
+		return true;
+	}
+	if ( error != 0 )
+	{
+		if ( kind == 2 && error == 0x186d0 )
+		{
+			field_cc = static_cast< WONAPI::PeerAuthOp* >( op )->field_b0;
+			reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0x186d8 );
+			return true;
+		}
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+		return true;
+	}
+	switch ( kind )
+	{
+	case 2:
+		reinterpret_cast< fn_006cefc0_ref& >( field_ac ) = static_cast< WONAPI::PeerAuthOp* >( op )->field_2230;
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006df3b0();
+		break;
+	case 1:
+		{
+			WONAPI::RecvMsgOp* receive = dynamic_cast< WONAPI::RecvMsgOp* >( op );
+			if ( receive )
+			{
+				reinterpret_cast< fn_006cefc0_ref& >( field_d8 ) = receive->fn_005d86d8().get();
+				if ( reinterpret_cast< fn_006de910_owner* >( this )->fn_006df560() )
+					reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+				else
+				{
+					try
+					{
+						int result = reinterpret_cast< fn_006de910_owner* >( this )->fn_vfunction5();
+						if ( result == 0x186d4 )
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+						else if ( result == 0x186d5 )
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006df3b0();
+						else if ( result == 0x186d6 )
+							reinterpret_cast< fn_006deec0_owner* >( this )->fn_006deec0( reinterpret_cast< int >( new WONAPI::RecvMsgOp( 0, 0 ) ), reinterpret_cast< fn_006de910_owner* >( this )->fn_006de9a0() );
+						else
+							reinterpret_cast< fn_006de910_owner* >( this )->fn_006deb50( result );
+					}
+					catch ( ... )
+					{
+						reinterpret_cast< fn_006de910_owner* >( this )->fn_006df130();
+					}
+				}
+			}
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
 }

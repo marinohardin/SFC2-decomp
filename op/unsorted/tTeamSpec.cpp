@@ -4,6 +4,17 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tTeamSpec.h"
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x00529b76
+void fn_00529b76()
+{
+	atexit( fn_004bd431 );
+}
 
 // FUNCTION: STARFLEETOP 0x00529b9e ??0tStrength@@QAE@ABV0@@Z
 

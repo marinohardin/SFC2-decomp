@@ -5,6 +5,22 @@ extern long g_00857f40;
 
 float fn_005050e2( float value );
 
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x004ff0b5
+void fn_004ff0b5()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x004ff0c6
+tMatrix g_009666e8;
+
 // The Organian texture's 32 frames, six to a row: left, top, right and bottom in pixels of a
 // 256 by 256 image, turned into texture coordinates.
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition

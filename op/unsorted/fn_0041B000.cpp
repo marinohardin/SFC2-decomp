@@ -17,6 +17,25 @@ extern "C" int atexit(void (*func)(void));
 extern fn_00402b90_Obj* g_008e0dc0;
 void fn_0041b2a1();
 
+// Defined in fn_00404000.cpp (0x00404ece).
+template<> std::streambuf::int_type std::streambuf::sputc( char _C );
+
+// The library's ostreambuf_iterator<char>::operator=. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0041b232
+template<> inline std::ostreambuf_iterator<char, std::char_traits<char> >& std::ostreambuf_iterator<char, std::char_traits<char> >::operator=( char _X )
+{
+	if ( !_Sbuf || std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), _Sbuf->sputc( _X ) ) )
+		_Failed = true;
+	return *this;
+}
+// MATCH-ONLY: never called; taking its address makes this unit emit the operator above.
+typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041b232_Iter;
+typedef fn_0041b232_Iter& ( fn_0041b232_Iter::*fn_0041b232_Assignment )( char );
+fn_0041b232_Assignment fn_emit_0041b232()
+{
+	return &fn_0041b232_Iter::operator=;
+}
+
 // HYPOTHESIS: the facet registration of 0x0040678d, for another library-owned facet.
 // FUNCTION: STARFLEETOP 0x0041b253
 fn_00402b90_Obj* fn_0041b253(fn_00402b90_Obj* p)
@@ -78,6 +97,10 @@ extern const float g_0079727c;
 int fn_0040fe6c(const char *name);
 // HYPOTHESIS: the callback the spark trait takes its matrix from; it is given the piece.
 tMatrix *fn_0041b51e(void *aPiece);
+
+// HYPOTHESIS: a global matrix at 0x008e0dc8; its name is not known.
+// FUNCTION: STARFLEETOP 0x0041b374
+tMatrix g_008e0dc8;
 
 // HYPOTHESIS: a 0x1c-byte corner of a mesh; the first member is the number of its point.
 struct tCorner_0041b386
@@ -148,6 +171,12 @@ void tEntity_ShipPiece::fn_0041b386()
 		trait->vfunction5(0x1000, (tPoint3 *)fn_0041b51e, (float *)this);
 		vfunction19(trait);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0041b51e
+tMatrix *fn_0041b51e(void *aPiece)
+{
+	return &((tEntity_ShipPiece *)aPiece)->field_0xe8;
 }
 
 #include "unsorted/tETrait_PlasmaVent.h"

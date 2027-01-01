@@ -8,6 +8,18 @@
 #include "unsorted/fn_005298A6.h"
 // The classes are declared there; empty lines keep the line numbers.
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0052989a
+void fn_0052989a()
+{
+	atexit( fn_004bd431 );
+}
+
 // FUNCTION: STARFLEETOP 0x005298a6
 fn_005298a6_Object::fn_005298a6_Object()
 	: m_field0(0), m_field4(0)

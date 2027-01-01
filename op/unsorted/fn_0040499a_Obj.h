@@ -10,7 +10,6 @@ class fn_0040499a_Obj
 {
 public:
     void fn_0040499a(char** _P, int _M);
-    void fn_00404b1c();
     char pad0[0x0c];
     char** m0c;
     char** m10;

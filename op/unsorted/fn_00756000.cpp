@@ -14,6 +14,7 @@ template<class _E> class collate;
 template<> const collate<char>& use_facet(const locale&, const collate<char>*, bool);
 }
 #include <locale>
+template<> int std::collate<char>::do_compare(const char*, const char*, const char*, const char*) const; template<> long std::collate<char>::do_hash(const char*, const char*) const;	// 0x00754458, 0x00754565
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_00406540_Iter.h"
 #include "unsorted/fn_00402b90_Obj.h"
@@ -33,6 +34,8 @@ fn_00402b90_Obj* fn_00756ae1(fn_00402b90_Obj* facet);
 #include "unsorted/fn_007545f7_money_get.h"
 #include "unsorted/fn_00754586_facets.h"
 #include "unsorted/fn_00754a9f_time_get.h"
+// The constructor at 0x00756733, defined below.
+template<> std::collate<char>::collate(size_t refs);
 // HYPOTHESIS: the allocation and virtual table identify the locale facet.
 // The registration at 0x007568bf supplies the fallback for the classic locale.
 namespace std
@@ -223,6 +226,13 @@ template<> const std::time_put<char, std::ostreambuf_iterator<char, std::char_tr
 	}
 	return *static_cast<const std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >*>(facet);
 }
+}
+
+// FUNCTION: STARFLEETOP 0x00756733
+template<> std::collate<char>::collate(size_t refs)
+	: std::locale::facet(refs)
+{
+	_Init(std::_Locinfo());
 }
 
 // HYPOTHESIS: the table at 0x007bd930 identifies the narrow messages facet.

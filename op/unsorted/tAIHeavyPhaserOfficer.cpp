@@ -10,12 +10,22 @@ extern tEntityMgr g_008e1060;
 
 // The class is in unsorted/tAIHeavyPhaserOfficer.h; empty lines keep the line numbers.
 #include "unsorted/tAIHeavyPhaserOfficer.h"
+#include <stdlib.h>
+#include "Tiger/tvectormath.h"
 
+void fn_004bd431();
 
+// HYPOTHESIS: the atexit registration of a global whose empty destructor is folded to 0x004bd431;
+// no code names the object or its class.
+// FUNCTION: STARFLEETOP 0x0051263c
+void fn_0051263c()
+{
+	atexit( fn_004bd431 );
+}
 
-
-
-
+// HYPOTHESIS: a matrix at 0x0096d7c8 that starts as identity; no unit reads it by name yet.
+// FUNCTION: STARFLEETOP 0x0051264d
+tMatrix g_0096d7c8;
 
 // FUNCTION: STARFLEETOP 0x0051265f
 tAIHeavyPhaserOfficer::tAIHeavyPhaserOfficer(int aPowerParam, int aOfficerParam)

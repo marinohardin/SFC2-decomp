@@ -5,6 +5,7 @@
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/twDLLMgrBase.h"
 #include "dmp3d/common/texBmp.h"
+#include "Tiger/tvectormath.h"
 
 // HYPOTHESIS: the name of the global at 0x00c7c190.
 extern twDLLMgrBase gDLLMgr;
@@ -53,6 +54,10 @@ unsigned char tTexBmp::mUnlock( void )
 	return true;
 }
 
+// HYPOTHESIS: a global matrix at 0x00c7c1a0; its name is not known.
+// FUNCTION: STARFLEETOP 0x006a6570
+tMatrix g_00c7c1a0;
+
 // Looks for the view DLLs in the default folders, then in a dmp3d folder beside the current one,
 // then in \work\dmp3d.
 // FUNCTION: STARFLEETOP 0x006a65d0
@@ -85,6 +90,20 @@ unsigned char twView3DMgrDLL::mEnumerate( unsigned char (*param_1)( tView3DInfo 
 {
 	g_00c7c1e4 = param_1;
 	return gDLLMgr.mEnumerate( g_00884b34, EnumCallback, param_2, g_00884b30, tView3D_GetVersion() );
+}
+
+// FUNCTION: STARFLEETOP 0x006a66d0
+unsigned char EnumCallback( twDLLMgrBase::tDLLInfo *info, void *data )
+{
+	tView3DInfo *view = (tView3DInfo *)info->field_114;
+	if( view != 0 )
+	{
+		int id = info->field_108;
+		view->field_010c = info;
+		view->field_0104 = id;
+		return g_00c7c1e4( view, data );
+	}
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x006a6710

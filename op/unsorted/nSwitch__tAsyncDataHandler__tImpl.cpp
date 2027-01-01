@@ -9,7 +9,7 @@
 #include <new>
 #include <list>
 #include <vector>
-
+template<> void std::vector< unsigned long >::insert( iterator _P, size_type _M, const unsigned long& _X );	// 0x0071b780
 #include "Common/Callback.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Switch/AsyncDataHandlerImpl.h"

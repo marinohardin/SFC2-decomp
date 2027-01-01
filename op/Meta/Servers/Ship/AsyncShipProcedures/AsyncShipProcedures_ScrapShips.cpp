@@ -16,11 +16,11 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 // Empty lines keep the validate on the original's line, 30.
 
+#include "unsorted/fn_004bd431_Object.h"
 
-
-
-
-
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x00588d1f _$E17
+fn_004bd431_Object g_00588d1f_object;
 
 
 // FUNCTION: STARFLEETOP 0x00588d2b

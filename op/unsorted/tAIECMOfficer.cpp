@@ -23,6 +23,13 @@ bool tAIECMOfficer::vfunction3()
 	return false;
 }
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e2a8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00515653
+// FUNCTION: STARFLEETOP 0x00515664
+g_0096d858_Owner g_0096e2a8;
+
 // FUNCTION: STARFLEETOP 0x00515676
 tAIECMOfficer::tAIECMOfficer(int aShipID)
 	: tAIOfficer(aShipID), field_0x24(0), field_0x25(0), field_0x4c(true)

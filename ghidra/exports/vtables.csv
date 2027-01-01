@@ -2819,7 +2819,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bb6b0,nSwitch::tAddress,vftable,0,00716bc0,nSwitch::tAddress::scalar_deleting_destructor
 007bb6b0,nSwitch::tAddress,vftable,1,007183c0,nSwitch::tAddress::vfunction2
 007bb6b0,nSwitch::tAddress,vftable,2,007181a0,nSwitch::tAddress::vfunction3
-007bb668,nSwitch::tAssignCentralDirectoryID,vftable,0,00714550,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bb668,nSwitch::tAssignCentralDirectoryID,vftable,0,00714550,nSwitch::tAssignCentralDirectoryID::`scalar_deleting_destructor'
 007bb668,nSwitch::tAssignCentralDirectoryID,vftable,1,00725e10,nSwitch::tAssignCentralDirectoryID::vfunction2
 007bb668,nSwitch::tAssignCentralDirectoryID,vftable,2,00726010,nSwitch::tAssignCentralDirectoryID::vfunction3
 007bb658,nSwitch::tAssignSwitchID,vftable,0,00714aa0,nSwitch::tPong::scalar_deleting_destructor
@@ -2911,7 +2911,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bb7b8,nSwitch::tDataHandler,vftable,8,0071d1e0,tThread::GetCallstack
 007bb7b8,nSwitch::tDataHandler,vftable,9,0071d1f0,nSwitch::tDataHandler::vfunction10
 007bb7b8,nSwitch::tDataHandler,vftable,10,0071c8a0,nSwitch::tDataHandler::scalar_deleting_destructor
-007bbb30,nSwitch::tFindUniqueName,vftable,0,0072eb20,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bbb30,nSwitch::tFindUniqueName,vftable,0,0072eb20,nSwitch::tFindUniqueName::`scalar_deleting_destructor'
 007bbb30,nSwitch::tFindUniqueName,vftable,1,0072ebd0,nSwitch::tFindUniqueName::vfunction2
 007bbb30,nSwitch::tFindUniqueName,vftable,2,0072ebf0,nSwitch::tFindUniqueName::vfunction3
 007bbb30,nSwitch::tFindUniqueName,vftable,3,00716800,nSwitch::tRequestWithResponse::vfunction4
@@ -2923,7 +2923,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bb984,nSwitch::tFindUniqueName::tResponse,vftable,0,007236e0,nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor
 007bb984,nSwitch::tFindUniqueName::tResponse,vftable,1,0072ea70,nSwitch::tUniqueNameReplaced::vfunction2
 007bb984,nSwitch::tFindUniqueName::tResponse,vftable,2,0072eaa0,nSwitch::tUniqueNameReplaced::vfunction3
-007bba38,nSwitch::tGetConnectionIP,vftable,0,007267d0,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bba38,nSwitch::tGetConnectionIP,vftable,0,007267d0,nSwitch::tGetConnectionIP::`scalar_deleting_destructor'
 007bba38,nSwitch::tGetConnectionIP,vftable,1,00726840,nSwitch::tGetConnectionIP::vfunction2
 007bba38,nSwitch::tGetConnectionIP,vftable,2,00726a50,nSwitch::tGetConnectionIP::vfunction3
 007bba28,nSwitch::tGetConnectionIP::tResponse,vftable,0,007261a0,nSwitch::tGetConnectionIP::tResponse::scalar_deleting_destructor
@@ -2945,7 +2945,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bb820,nSwitch::tInterSwitchConnection,vftable,13,00737f86,tSfcMouseMgr::vfunction2
 007bb820,nSwitch::tInterSwitchConnection,vftable,14,0071e2d0,nSwitch::tInterSwitchConnection::vfunction15
 007bb820,nSwitch::tInterSwitchConnection,vftable,15,0071e590,nSwitch::tInterSwitchConnection::vfunction16
-007bb810,nSwitch::tInterSwitchConnection::tInterSwitchHeader,vftable,0,0071d5e0,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bb810,nSwitch::tInterSwitchConnection::tInterSwitchHeader,vftable,0,0071d5e0,nSwitch::tInterSwitchConnection::tInterSwitchHeader::`scalar_deleting_destructor'
 007bb810,nSwitch::tInterSwitchConnection::tInterSwitchHeader,vftable,1,0071d6b0,nDatabase::tDatabaseObject::StreamOut
 007bb810,nSwitch::tInterSwitchConnection::tInterSwitchHeader,vftable,2,0071d8b0,nDatabase::tDatabaseObject::StreamIn
 007bb8a0,nSwitch::tInvalidSwitchID,vftable,0,00705d10,nSwitch::tInvalidSwitchID::scalar_deleting_destructor
@@ -3002,7 +3002,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bba68,nSwitch::tObjectDirectory,vftable_for_tDataHandler,30,0072a110,nSwitch::tObjectDirectory::vfunction31_for_tDataHandler
 007bba68,nSwitch::tObjectDirectory,vftable_for_tDataHandler,31,007296c0,nSwitch::tObjectDirectory::vfunction32_for_tDataHandler
 007bba58,nSwitch::tPacket,vftable,0,007270c0,nSwitch::tPacket::scalar_deleting_destructor
-007bba48,nSwitch::tPing,vftable,0,00726ce0,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bba48,nSwitch::tPing,vftable,0,00726ce0,nSwitch::tPing::`scalar_deleting_destructor'
 007bba48,nSwitch::tPing,vftable,1,00726d50,nSwitch::tPing::vfunction2
 007bba48,nSwitch::tPing,vftable,2,00726d70,nSwitch::tPing::vfunction3
 007bb678,nSwitch::tPong,vftable,0,00714aa0,nSwitch::tPong::scalar_deleting_destructor
@@ -3076,7 +3076,7 @@ vtable_address,class,vtable_name,slot,function_address,function
 007bb688,nSwitch::tUniqueName,vftable,0,00714f10,nSwitch::tUniqueName::scalar_deleting_destructor
 007bb688,nSwitch::tUniqueName,vftable,1,00715ed0,nSwitch::tUniqueName::vfunction2
 007bb688,nSwitch::tUniqueName,vftable,2,00715cd0,nSwitch::tUniqueName::vfunction3
-007bbb20,nSwitch::tUniqueNameClosed,vftable,0,0072e800,"std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'"
+007bbb20,nSwitch::tUniqueNameClosed,vftable,0,0072e800,nSwitch::tUniqueNameClosed::`scalar_deleting_destructor'
 007bbb20,nSwitch::tUniqueNameClosed,vftable,1,00726d50,nSwitch::tPing::vfunction2
 007bbb20,nSwitch::tUniqueNameClosed,vftable,2,00726d70,nSwitch::tPing::vfunction3
 007bb964,nSwitch::tUniqueNameReplaced,vftable,0,00723090,nSwitch::tUniqueNameReplaced::scalar_deleting_destructor

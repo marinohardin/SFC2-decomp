@@ -7,11 +7,16 @@
 //	declared as a specialization. Include it before any other header that names the vector. The
 //	members with bodies act as the library's. A unit whose original expands reserve or the range
 //	insert defines VECTOR_BYTE_INLINE_RESERVE or _RANGE_INSERT; one that defines clear or _Destroy
-//	itself, VECTOR_BYTE_OWN_CLEAR or _OWN_DESTROY.
+//	itself, VECTOR_BYTE_OWN_CLEAR or _OWN_DESTROY. One whose original calls the folded destructor
+//	(0x00571a7a) defines VECTOR_BYTE_FOLDED_DESTRUCTOR; the folded constructor (0x006dbb20),
+//	VECTOR_BYTE_FOLDED_CONSTRUCTOR, after it has declared the vector that constructor is named for.
 #if !defined( fn_00428430_vector_h )
 #define fn_00428430_vector_h
 
 #include <vector>
+#ifdef VECTOR_BYTE_FOLDED_DESTRUCTOR
+#include "unsorted/fn_005717f7_vector.h"
+#endif
 
 // The two declarations of DataStoreBuffer.h are members of this class.
 #define DATASTORE_INLINE_BUFFER_INSERT
@@ -35,14 +40,26 @@ public:
 	typedef _A::pointer iterator;
 	typedef _A::const_pointer const_iterator;
 
+#ifdef VECTOR_BYTE_FOLDED_CONSTRUCTOR	// MATCH-ONLY: the linker folded it with the vector of 16-bit words' one
+	explicit vector( const _A& _Al = _A() )
+	{
+		typedef vector< unsigned short, std::allocator< unsigned short > > _Words;
+		( (_Words*)this )->_Words::vector( (const std::allocator< unsigned short >&)_Al );
+	}
+#else
 	explicit vector( const _A& _Al = _A() ) : allocator( _Al ), _First( 0 ), _Last( 0 ), _End( 0 ) {}
+#endif
 	vector( const _Myt& _X );
+#ifdef VECTOR_BYTE_FOLDED_DESTRUCTOR	// MATCH-ONLY: the linker folded it with the one claimed on fn_005717f7_vector
+	~vector() { ( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector(); }
+#else
 	~vector()
 	{
 		_Destroy( _First, _Last );
 		allocator.deallocate( _First, _End - _First );
 		_First = 0, _Last = 0, _End = 0;
 	}
+#endif
 
 #ifdef VECTOR_BYTE_INLINE_ASSIGN	// MATCH-ONLY: set by the unit whose 0x00715500 expands the assignment
 	// _Destroy_elements is the library's _Destroy: that unit's own _Destroy names a folded copy.

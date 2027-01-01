@@ -152,3 +152,22 @@ bool tBtnBase::vfunction31( c_tListBox_Base_Event *event )
 	fn_0067cf70( (c_tObjBase_Field4C *)g_00c69100.fn_00677380( image ), ( (unsigned int)field_40 >> 1 ) & 1 );
 	return true;
 }
+
+// HYPOTHESIS: a global whose destructor does nothing (the linker folded it into 0x004bd431) and
+// that has no constructor; neither its address nor its class is known.
+class fn_00698e40_Object
+{
+public:
+	~fn_00698e40_Object() {}
+};
+
+// The registration alone has an address: the initializer is only a jump to it.
+// FUNCTION: STARFLEETOP 0x00698e40 _$E4
+
+static fn_00698e40_Object g_00698e40_object;
+
+extern unsigned int dc_g_bucketCapacity;	// 0x00884024
+
+// HYPOTHESIS: a global of no known name; it starts as a copy of the bucket capacity.
+// FUNCTION: STARFLEETOP 0x00698e60
+unsigned g_00c69cfc = dc_g_bucketCapacity;

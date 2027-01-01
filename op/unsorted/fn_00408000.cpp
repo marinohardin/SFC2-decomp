@@ -168,8 +168,8 @@ char *tShipSpecManager::fn_0040849b(char *path, int *size)
 }
 
 // The names of the first and of the last column (unsorted/fn_00407000.cpp).
-extern std::string g_008931b0;
-extern std::string g_00893198;
+#include "unsorted/g_008931b0_Owner.h"
+#include "unsorted/g_00893198_Owner.h"
 
 // HYPOTHESIS: the ship list columns, 0x38 bytes each, and their number.
 extern fn_00406c05_Obj g_008931c8[];
@@ -184,7 +184,9 @@ extern tMetaClientMapQueue g_008930f8;
 // keeps this in edi and the field size 0x400 in ebx, this build the other way round. The harness
 // also knows the two calls of 0x004067db as std::string::compare, not by the name of its claim.
 // Tried, same score: one condition for the two continues, the inline step described below, one more
-// library header. Lower: 0x00407d98 inside that inline step, and an inline step for the checksum.
+// library header, an inline step around 0x004083c7, one counter for both loops, a local for
+// columns[i]. Lower: 0x00407d98 inside that inline step, an inline step for the checksum, the copy's
+// count as a conditional expression, and buffer set before text.
 // FUNCTION: STARFLEETOP 0x004085c2
 long tShipSpecManager::fn_004085c2(char *path)
 {
@@ -207,10 +209,10 @@ long tShipSpecManager::fn_004085c2(char *path)
 		if (strlen(field) == 0)
 			continue;
 		// The casts make the string's inline compare name 0x004067db as its claim does.
-		if (!started && ((fn_004067db_String *)&g_008931b0)->compare(field) != 0)
+		if (!started && ((fn_004067db_String *)&g_008931b0_Owner::g_008931b0)->compare(field) != 0)
 			continue;
 		started = true;
-		if (((fn_004067db_String *)&g_00893198)->compare(field) == 0)
+		if (((fn_004067db_String *)&g_00893198_Owner::g_00893198)->compare(field) == 0)
 		{
 			ended = true;
 			text = fn_004083c7(field, text, sizeof(field), &remaining, '\n');

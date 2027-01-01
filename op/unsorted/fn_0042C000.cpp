@@ -843,18 +843,44 @@ template<> void tSingleAccessWrapper<std::vector<int> >::Delete()
 }
 
 #include <string>
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the empty cleanup at 0x004bd431 for a library static.
+// FUNCTION: STARFLEETOP 0x0042cc4b
+void fn_0042cc4b()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a static data member (its destructor is guarded); its class is not known.
+class g_008f5330_Owner
+{
+public:
+	static std::string g_008f5330;
+};
 
 // HYPOTHESIS: a global std::string at 0x008f5330 initialised from the literal at 0x0083e2a8; its
 // users and name are not identified.
+// FUNCTION: STARFLEETOP 0x0042cca0
 // FUNCTION: STARFLEETOP 0x0042cc94
 // FUNCTION: STARFLEETOP 0x0042cc61
-std::string g_008f5330 = "@";
+std::string g_008f5330_Owner::g_008f5330 = "@";
+
+// HYPOTHESIS: a static data member (its destructor is guarded); its class is not known.
+class g_008f5318_Owner
+{
+public:
+	static std::string g_008f5318;
+};
 
 // HYPOTHESIS: a global std::string at 0x008f5318 initialised from the literal at 0x0083e2ac; its
 // users and name are not identified.
+// FUNCTION: STARFLEETOP 0x0042cd06
 // FUNCTION: STARFLEETOP 0x0042ccfa
 // FUNCTION: STARFLEETOP 0x0042ccc7
-std::string g_008f5318 = "@@";
+std::string g_008f5318_Owner::g_008f5318 = "@@";
 
 #include "unsorted/fn_00404230_open.h"
 
@@ -964,7 +990,7 @@ fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
 {
 }
 
-#include <sstream>
+#include "unsorted/fn_00402fe2_sstream.h"
 
 // HYPOTHESIS: an unidentified class whose member 0x0042d079 returns a string by value.
 #include "unsorted/fn_0042cfd9_Class.h"

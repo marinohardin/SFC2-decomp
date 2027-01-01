@@ -1,5 +1,7 @@
 // Functions: 0x0043d9c7 to 0x0043da0f, original file unknown.
 
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tSubSensor.h"
 
 
@@ -11,6 +13,11 @@
 
 
 
+
+// HYPOTHESIS: a global tMatrix at 0x0090b238; its name is not known.
+// FUNCTION: STARFLEETOP 0x0043d9a4
+// FUNCTION: STARFLEETOP 0x0043d9b5
+tMatrix g_0090b238;
 
 // FUNCTION: STARFLEETOP 0x0043d9c7
 void fn_0043d9c7_Object::fn_0043d9c7(int param_1)

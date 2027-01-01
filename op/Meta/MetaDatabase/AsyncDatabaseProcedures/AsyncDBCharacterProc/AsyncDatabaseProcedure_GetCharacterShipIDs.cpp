@@ -18,10 +18,10 @@ using namespace nAsyncDatabaseProcedure;
 
 // The original's assertion records the validate on line 30.
 
-
-
-
-
+#include "unsorted/fn_004bd431_Object.h"
+// HYPOTHESIS: a global object that nothing else refers to; its name is not known.
+// FUNCTION: STARFLEETOP 0x0056262b _$E17
+fn_004bd431_Object g_0056262b_object;
 
 
 // FUNCTION: STARFLEETOP 0x00562637

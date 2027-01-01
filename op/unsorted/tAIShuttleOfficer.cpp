@@ -179,6 +179,13 @@ bool fn_0051b071(fn_0051b071_Object *aList, int aValue);
 bool fn_0051b0a4(tObject_0042496f *aShip, unsigned short aCount);
 bool fn_0051b112(tObject_0042496f *aShip);
 
+#include "unsorted/g_0096d858_Owner.h"
+
+// HYPOTHESIS: a global at 0x0096e658; its name is not known.
+// FUNCTION: STARFLEETOP 0x0051ae13
+// FUNCTION: STARFLEETOP 0x0051ae24
+g_0096d858_Owner g_0096e658;
+
 // HYPOTHESIS: converts a plain shuttle into a sensor decoy (kind 3) when the target has drones or
 // a weapon of type 0 to 7, and into a scatter pack (kind 2) when the ship has six drones to load.
 // FUNCTION: STARFLEETOP 0x0051ae36

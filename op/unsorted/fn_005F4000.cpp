@@ -10,6 +10,7 @@ extern "C" int atexit(void (*func)(void));
 #include "unsorted/fn_005f3c4f_tree.h"
 #include "unsorted/fn_005f3dfb_tree.h"
 #include "unsorted/fn_00557334_map.h"
+#include "Tiger/tvectormath.h"
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
 // without it the build stores an unwind state the original does not.
@@ -28,13 +29,13 @@ void fn_005f3c4f_tree::fn_005f410b(fn_005f3c4f_node* root)
 	}
 }
 
-// The library's _Construct at 0x0059f5cb, by the name the SDK's libraries give it.
-// HYPOTHESIS: this tree's node value is 0x14 bytes, more than that pair, so its real type is
-// another one that begins with a database ID.
+// The library's _Construct at 0x0059f5cb, by the element type it is claimed with.
+// HYPOTHESIS: this tree's node value is another 0x14-byte type that begins with a database ID; the
+// linker folded its copy with that one.
 #include <utility>
-namespace nDatabase { class tDatabaseObject; }
-typedef std::pair<const nDatabase::tID, nDatabase::tDatabaseObject*> fn_0059f5cb_pair;
-namespace std { void _Construct( fn_0059f5cb_pair* _P, const fn_0059f5cb_pair& _V ); }
+
+struct fn_0059ed42_elem;	// unsorted/fn_0059ed42_elem.h
+namespace std { void _Construct( fn_0059ed42_elem* _P, const fn_0059ed42_elem& _V ); }
 
 // HYPOTHESIS: the tree's _Insert.
 // FUNCTION: STARFLEETOP 0x005f4143
@@ -46,7 +47,7 @@ fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f4143(fn_005f3dfb_node* x, fn_005f3
 	z->parent = y;
 	z->left = m_nil;
 	z->right = m_nil;
-	std::_Construct((fn_0059f5cb_pair*)&z->value, (const fn_0059f5cb_pair&)value);
+	std::_Construct((fn_0059ed42_elem*)&z->value, (const fn_0059ed42_elem&)value);
 	++m_size;
 	if (y == m_head || x != m_nil || value < y->value)
 	{
@@ -237,3 +238,7 @@ void fn_005f4406()
 {
 	atexit(fn_004bd431);
 }
+
+// HYPOTHESIS: a global matrix at 0x00c39790; its name is not known.
+// FUNCTION: STARFLEETOP 0x005f4417
+tMatrix g_00c39790;

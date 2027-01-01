@@ -98,9 +98,9 @@ void fn_005fc416();
 void fn_005fc430();
 
 extern fn_004bf6b9_owner g_009254f8;
-extern std::string g_s00c39a48;
-extern std::string g_s00c39a58;
-extern std::string g_s00c39a70;
+#include "unsorted/g_00c39a70_Owner.h"
+
+
 
 // MATCH-ONLY: 0x005fc416 and 0x005fc430 are claimed as free functions; the original passes them
 // the panel in ecx, as members, so the casts do.
@@ -114,10 +114,10 @@ void tMetaClientChatPanel::fn_slot18( void )
 
 	if( reinterpret_cast< fn_005fc7bc_owner* >( this )->fn_005fc7bc() )
 	{
-		fn_004d31ed( g_s00c39a70.c_str(), 1, 0, 800, 600 );
+		fn_004d31ed( g_00c39a70_Owner::g_s00c39a70.c_str(), 1, 0, 800, 600 );
 		tVisObject* list = (tVisObject*) g_009254f8.fn_004cb602( 0x10c00 );
 		field_e4 = dynamic_cast< tListBox_Base* >( list );
-		field_e0 = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_s00c39a70.c_str(), (long) g_s00c39a58.c_str() );
+		field_e0 = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39a70_Owner::g_s00c39a70.c_str(), (long) g_00c39a70_Owner::g_s00c39a58.c_str() );
 		reinterpret_cast< tVarButtonGroup* >( field_e0 )->fn_004b54ba();
 		field_e0->vfunction24( tString( "" ) );
 
@@ -146,7 +146,7 @@ void fn_005fc416()
 void fn_005fc430()
 {
 	fn_00607d61()->dc_GetMapPanel()->fn_005e5ee7( 1 );
-	fn_004d31ed( g_s00c39a48.c_str(), 1, 0, 800, 600 );
+	fn_004d31ed( g_00c39a70_Owner::g_s00c39a48.c_str(), 1, 0, 800, 600 );
 	fn_004be0d0();
 }
 

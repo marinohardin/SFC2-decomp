@@ -10,8 +10,19 @@
 class fn_0046de63_Object
 {
 public:
+#ifdef FN_0046DE63_OBJECT_COUNT	// MATCH-ONLY: for the unit whose 0x006d7740 expands the constructor
+	fn_0046de63_Object() : fRefCount( 0 ) {}
+#endif
+#ifdef FN_0046DE63_OBJECT_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x006d79d0 expands it
+	virtual ~fn_0046de63_Object() {}
+#else
 	virtual ~fn_0046de63_Object();
-#if defined( FN_0046DE63_EXPANDED_4 )	// MATCH-ONLY: a result, for a fourth such unit
+#endif
+#if defined( FN_0046DE63_EXPANDED_6 )	// MATCH-ONLY: a result and const, for a sixth such unit
+	int fn_0046de63() const;
+#elif defined( FN_0046DE63_EXPANDED_5 )	// MATCH-ONLY: another result, for a fifth such unit
+	long fn_0046de63();
+#elif defined( FN_0046DE63_EXPANDED_4 )	// MATCH-ONLY: a result, for a fourth such unit
 	int fn_0046de63();
 #elif defined( FN_0046DE63_EXPANDED_3 )	// MATCH-ONLY: const volatile, for a third such unit
 	void fn_0046de63() const volatile;
@@ -19,6 +30,9 @@ public:
 	void fn_0046de63() volatile;
 #elif defined( FN_0046DE63_EXPANDED )	// MATCH-ONLY: const gives the copy such a unit emits a name of its own
 	void fn_0046de63() const;
+#ifdef FN_0046DE63_CALLED	// MATCH-ONLY: set by unsorted/fn_006D2000.cpp alone, which also calls it
+	void fn_0046de63();
+#endif
 #else
 	void fn_0046de63();
 #endif
@@ -30,7 +44,25 @@ private:
 	LONG fRefCount;
 };
 
-#if defined( FN_0046DE63_EXPANDED_4 )	// MATCH-ONLY: the same body for the fourth unit
+#if defined( FN_0046DE63_EXPANDED_6 )	// MATCH-ONLY: the same body for the sixth unit
+inline int fn_0046de63_Object::fn_0046de63() const
+{
+	if( ::InterlockedDecrement( const_cast< LONG* >( &fRefCount ) ) <= 0 )
+	{
+		delete const_cast< fn_0046de63_Object* >( this );
+	}
+	return 0;
+}
+#elif defined( FN_0046DE63_EXPANDED_5 )	// MATCH-ONLY: the same body for the fifth unit
+inline long fn_0046de63_Object::fn_0046de63()
+{
+	if( ::InterlockedDecrement( &fRefCount ) <= 0 )
+	{
+		delete this;
+	}
+	return 0;
+}
+#elif defined( FN_0046DE63_EXPANDED_4 )	// MATCH-ONLY: the same body for the fourth unit
 inline int fn_0046de63_Object::fn_0046de63()
 {
 	if( ::InterlockedDecrement( &fRefCount ) <= 0 )

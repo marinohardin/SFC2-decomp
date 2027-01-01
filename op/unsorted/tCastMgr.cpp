@@ -2,6 +2,7 @@
 // Functions: 0x00675db0 to 0x00677010, 12 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+#define TGENERICBMPASSET_OUT_OF_LINE_DESTRUCTOR 1	// MATCH-ONLY: this unit emits no copy of 0x0067c310
 #define c_00684c00_destructor 1	// MATCH-ONLY: the factory's unwind states call one
 #define tStaticTextAsset_constructor 1	// MATCH-ONLY: the factory expands it
 #define TSTREAM_SWAP_CONSTRUCTOR 1	// MATCH-ONLY: 0x00676250 builds a tFileStream
@@ -20,7 +21,6 @@ inline tBoundAsset::tBoundAsset() { field_5E = 0; field_5C = 0; }	// MATCH-ONLY:
 // The classes are in unsorted/tCastMgr.h; empty lines keep the line numbers.
 inline tBoundAsset::~tBoundAsset() {}	// MATCH-ONLY: tGenericRectAsset's implicit destructor (0x0067c130) expands it
 inline tStaticTextAsset::tStaticTextAsset() {}	// the factory expands it; no copy of its own is known
-
 
 
 
@@ -141,6 +141,7 @@ int fn_00675ec0( const tString& name )
 	return (*it).second;
 }
 
+// FUNCTION: STARFLEETOP 0x00675f60
 // FUNCTION: STARFLEETOP 0x00675f50
 // FUNCTION: STARFLEETOP 0x00675f40
 tString g_00c690d8;

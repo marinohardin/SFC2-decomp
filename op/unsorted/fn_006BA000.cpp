@@ -35,6 +35,16 @@ void fn_006bfa60(void **connection, fn_006bf930_request *request);
 int fn_006ba0d0(void **connection, int *profile, void *param);
 int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void *param);
 
+// FUNCTION: STARFLEETOP 0x006ba0d0
+int fn_006ba0d0(void **connection, int *profile, void *param)
+{
+	profile[2] = 0;
+	profile[4] = 0;
+	profile[5] = 0;
+	profile[6] = 0;
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x006ba0f0
 int fn_006ba0f0(void **connection)
 {

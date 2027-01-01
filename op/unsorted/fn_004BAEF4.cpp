@@ -2,6 +2,8 @@
 // Functions: 0x004baef4 to 0x004baf7a, 2 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
+#define tvectormath_destructor
+#include "Tiger/tvectormath.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tAIHelmOfficer.h"
@@ -21,6 +23,11 @@ extern tScrollText_Base* g_0096908c;
 extern int gValue_0090b670;
 extern int g_0090bf08;	// HYPOTHESIS: the game speed setting, 1 to 11 (g_0090bed8's member at +0x30)
 extern const unsigned char g_007a1738[4];	// HYPOTHESIS: the text's colour
+
+// HYPOTHESIS: a global tMatrix at 0x0091a040; its name is not known.
+// FUNCTION: STARFLEETOP 0x004baed1
+// FUNCTION: STARFLEETOP 0x004baee2
+tMatrix g_0091a040;
 
 // fn_0045d3ad_Object_m34 is in unsorted/fn_0045d3ad_Object.h; empty lines keep the line numbers.
 

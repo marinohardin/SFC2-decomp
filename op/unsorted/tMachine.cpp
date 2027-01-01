@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include <new>
 #define TMACHINE_SPELLED_DELETING_DESTRUCTOR	// MATCH-ONLY: declares the member defined below
 #define TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: the members as the destructor expands them
@@ -14,7 +15,6 @@
 #include "unsorted/tPushBtnBase.h"
 #include "unsorted/tUIActionBase.h"
 #include "Tiger/tsay.h"
-
 extern c_00c690d0_Object *g_00c690d0;
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
@@ -55,6 +55,42 @@ c_tMachine_Field04::~c_tMachine_Field04()
 {
 }
 
+// MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
+// 0x0067ecc0 has it expanded.
+template<> inline void fn_0067ecc0_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+// The library's iterator::operator++( int ) (<xtree>), of the map of states.
+// FUNCTION: STARFLEETOP 0x0067ecc0
+template<> fn_0067ecc0_tree::iterator fn_0067ecc0_tree::iterator::operator++( int )
+{
+	iterator _Tmp = *this;
+	_Inc();
+	return ( _Tmp );
+}
+
+extern "C" int atexit( void (*func)( void ) );
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global that is not identified; its initializer and its
+// destructor are empty, both folded into 0x004bd431.
+// FUNCTION: STARFLEETOP 0x0067ed40
+void fn_0067ed40()
+{
+	atexit( fn_004bd431 );
+}
+
 // Takes the asset's description and keeps a copy of its string as a plain character array.
 // FUNCTION: STARFLEETOP 0x0067ed50
 void tMachine::fn_0067ed50( const c_00678500 &desc )
@@ -68,6 +104,15 @@ void tMachine::fn_0067ed50( const c_00678500 &desc )
 	}
 	else
 		field_54 = 0;
+}
+
+void fn_0067efb0( int id, int arg );
+
+// HYPOTHESIS: the callback takes three arguments and uses the last two; the table's symbol has two.
+// FUNCTION: STARFLEETOP 0x0067ef90
+void fn_0067ef90( int unused, int id, int arg )
+{
+	fn_0067efb0( id, arg );
 }
 
 // FUNCTION: STARFLEETOP 0x0067efb0
@@ -123,7 +168,7 @@ bool tMachine::fn_0067f010( tVisGroup *group, int *data )
 
 
 extern c_00c692fc_Object *g_00c692fc;
-void fn_0067ef90( int id, int arg );
+void fn_0067ef90( int unused, int id, int arg );
 
 // The code starts with a table of big-endian offsets, one for each event.
 inline int fn_0067f090_read( const unsigned char *p )

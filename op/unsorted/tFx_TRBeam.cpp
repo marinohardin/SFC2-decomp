@@ -1,6 +1,8 @@
 //	tFx_TRBeam.cpp: tFx_TRBeam, a beam's effect.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#include <stdlib.h>
+
 #include "unsorted/tFx_TRBeam.h"
 #include "unsorted/tFx_ESGLance.h"
 #include "unsorted/tApp3dBase.h"
@@ -15,6 +17,21 @@ static const float kFloatToInt = 12582912.0f;	// 0x007aacf0
 // FUNCTION: STARFLEETOP 0x004ec3e8 ??1tFx_TRBeam@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004ed97d ??_GtFx_TRBeam@@UAEPAXI@Z
+
+// The destructor the atexit stubs of the library's statics register: it only returns.
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a library static's exit destructor; which static
+// is not known.
+// FUNCTION: STARFLEETOP 0x005080f2
+void fn_005080f2()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a global matrix at 0x00967a60; its name is not known.
+// FUNCTION: STARFLEETOP 0x00508103
+tMatrix g_00967a60;
 
 // FUNCTION: STARFLEETOP 0x00508115
 tFx_TRBeam::tFx_TRBeam()

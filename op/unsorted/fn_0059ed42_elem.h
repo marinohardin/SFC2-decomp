@@ -30,15 +30,13 @@ typedef std::vector< fn_0059f326_elem > fn_0059f326_vector;
 
 // MATCH-ONLY: the library's _Construct and _Destroy for this element, sent to the names the tree
 // gives their out-of-line copies (0x0059f5cb and the destructor 0x00485d3d).
-namespace nDatabase { class tDatabaseObject; }
-typedef std::pair<const nDatabase::tID, nDatabase::tDatabaseObject*> fn_0059f5cb_pair;
 namespace std
 {
-void _Construct( fn_0059f5cb_pair* _P, const fn_0059f5cb_pair& _V );
+void _Construct( fn_0059ed42_elem* _P, const fn_0059ed42_elem& _V );
 
 template<> inline void _Construct( fn_0059f326_elem* _P, const fn_0059f326_elem& _V )
 {
-	_Construct( (fn_0059f5cb_pair*)_P, (const fn_0059f5cb_pair&)_V );
+	_Construct( (fn_0059ed42_elem*)_P, (const fn_0059ed42_elem&)_V );
 }
 
 template<> inline void _Destroy( fn_0059f326_elem* _P )

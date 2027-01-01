@@ -3,7 +3,532 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <map>
+
+#include "Common/Database/Database.h"
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_0070d680_tree.h"
+
 extern "C" int atexit(void (*func)(void));
+
+typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::_Imp fn_0070d560_tree;
+
+// MATCH-ONLY: the library's members below are written out as specializations so that each claim
+// has a line of its own; inline, so that other units may emit their own copies.
+#include "unsorted/fn_0070d180_erase.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0070d560
+template<> inline fn_0070d560_tree::_Pairii fn_0070d560_tree::equal_range( const nDatabase::tID& _Kv )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _U = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Kv, _Key( _X ) ) )
+			_U = _X, _X = _Left( _X );
+		else
+			_X = _Right( _X );
+	_X = _Root();
+	_Nodeptr _L = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_L = _X, _X = _Left( _X );
+	return ( _Pairii( iterator( _L ), iterator( _U ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0070d5e0
+template<> inline void fn_0070d560_tree::_Erase( _Nodeptr _X )
+{
+	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		_Destval( &_Value( _X ) );
+		_Freenode( _X );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0070d620
+template<> inline void fn_0070d560_tree::_Init()
+{
+	_Nil = _Buynode( 0, _Black );
+	_Isnil( _Nil ) = true;
+	_Left( _Nil ) = 0, _Right( _Nil ) = 0;
+	_Head = _Buynode( _Nil, _Red );
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
+}
+
+// MATCH-ONLY: taking the addresses makes this unit emit the inline members.
+typedef fn_0070d560_tree::iterator ( fn_0070d560_tree::*fn_0070d180_member )( fn_0070d560_tree::iterator );
+
+fn_0070d180_member fn_emit_0070d180()
+{
+	return &fn_0070d560_tree::erase;
+}
+
+typedef fn_0070d560_tree::_Pairii ( fn_0070d560_tree::*fn_0070d560_member )( const nDatabase::tID& );
+
+fn_0070d560_member fn_emit_0070d560()
+{
+	return &fn_0070d560_tree::equal_range;
+}
+
+// MATCH-ONLY: taking the addresses, which only a derived class may, makes this unit emit the other
+// two inline members above.
+struct fn_0070d560_access : public fn_0070d560_tree
+{
+	typedef void ( fn_0070d560_tree::*tErase )( _Nodeptr );
+	typedef void ( fn_0070d560_tree::*tInit )();
+
+	static tErase fn_emit_0070d5e0();
+	static tInit fn_emit_0070d620();
+};
+
+fn_0070d560_access::tErase fn_0070d560_access::fn_emit_0070d5e0()
+{
+	return &fn_0070d560_access::_Erase;
+}
+
+fn_0070d560_access::tInit fn_0070d560_access::fn_emit_0070d620()
+{
+	return &fn_0070d560_access::_Init;
+}
+
+#include "unsorted/fn_0070d6d0_insert.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/fn_0070d9d0_insert.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0070dc20
+template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Min( _Nodeptr _P )
+{
+	while ( !_Isnil( _Left( _P ) ) )
+		_P = _Left( _P );
+	return ( _P );
+}
+
+// FUNCTION: STARFLEETOP 0x0070dc40
+template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Buynode( _Nodeptr _Parg, char _Carg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof ( _Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_Isnil( _S ) = false;
+	return ( _S );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0070dcd0
+template<> inline void fn_0070d560_tree::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
+namespace std
+{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0070dd90
+template<> inline void _Construct( pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >* _P,
+	const pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >& _V )
+{
+	new ( (void*)_P ) pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0070ddd0
+template<> inline void _Distance( fn_0070d560_tree::iterator _F, fn_0070d560_tree::iterator _L, unsigned int& _N,
+	bidirectional_iterator_tag )
+{
+	for ( ; _F != _L; ++_F )
+		++_N;
+}
+}
+
+// MATCH-ONLY: taking the addresses makes this unit emit the inline members and functions above.
+struct fn_0070dc20_access : public fn_0070d560_tree
+{
+	typedef _Nodeptr ( *tMin )( _Nodeptr );
+	typedef _Nodeptr ( fn_0070d560_tree::*tBuynode )( _Nodeptr, char );
+
+	static tMin fn_emit_0070dc20();
+	static tBuynode fn_emit_0070dc40();
+
+	typedef iterator ( fn_0070d560_tree::*tInsert )( _Nodeptr, _Nodeptr, const value_type& );
+
+	static tInsert fn_emit_0070d9d0();
+};
+
+fn_0070dc20_access::tInsert fn_0070dc20_access::fn_emit_0070d9d0()
+{
+	return &fn_0070dc20_access::_Insert;
+}
+
+fn_0070dc20_access::tMin fn_0070dc20_access::fn_emit_0070dc20()
+{
+	return &fn_0070dc20_access::_Min;
+}
+
+fn_0070dc20_access::tBuynode fn_0070dc20_access::fn_emit_0070dc40()
+{
+	return &fn_0070dc20_access::_Buynode;
+}
+
+typedef void ( fn_0070dc60_vector::*fn_0070d6d0_member )( fn_0070dc60_vector::iterator, fn_0070dc60_vector::size_type,
+	const nDatabase::tStreamDatabaseStorage::tBlock& );
+
+fn_0070d6d0_member fn_emit_0070d6d0()
+{
+	return &fn_0070dc60_vector::insert;
+}
+
+struct fn_0070dc60_access : public fn_0070dc60_vector
+{
+	typedef iterator ( fn_0070dc60_vector::*tUcopy )( const_iterator, const_iterator, iterator );
+	typedef void ( fn_0070dc60_vector::*tUfill )( iterator, size_type, const nDatabase::tStreamDatabaseStorage::tBlock& );
+
+	static tUcopy fn_emit_0070dc60();
+	static tUfill fn_emit_0070dca0();
+};
+
+fn_0070dc60_access::tUcopy fn_0070dc60_access::fn_emit_0070dc60()
+{
+	return &fn_0070dc60_access::_Ucopy;
+}
+
+fn_0070dc60_access::tUfill fn_0070dc60_access::fn_emit_0070dca0()
+{
+	return &fn_0070dc60_access::_Ufill;
+}
+
+typedef void ( fn_0070d560_tree::iterator::*fn_0070dcd0_member )();
+
+fn_0070dcd0_member fn_emit_0070dcd0()
+{
+	return &fn_0070d560_tree::iterator::_Dec;
+}
+
+#pragma inline_depth( 0 )
+void fn_emit_0070dd30( nDatabase::tStreamDatabaseStorage::tBlock* first,
+	nDatabase::tStreamDatabaseStorage::tBlock* last, nDatabase::tStreamDatabaseStorage::tBlock* result )
+{
+	std::copy( first, last, result );
+}
+
+// MATCH-ONLY: these calls make this unit emit the three inline functions above, which nothing
+// else here calls out of line.
+void fn_emit_0070dd70( nDatabase::tStreamDatabaseStorage::tBlock* where,
+	const nDatabase::tStreamDatabaseStorage::tBlock& value )
+{
+	std::_Construct( where, value );
+}
+
+void fn_emit_0070dd90( std::pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >* where,
+	const std::pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >& value )
+{
+	std::_Construct( where, value );
+}
+
+void fn_emit_0070ddd0( fn_0070d560_tree::iterator first, fn_0070d560_tree::iterator last, unsigned int& count )
+{
+	std::_Distance( first, last, count, std::bidirectional_iterator_tag() );
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: and the increment, defined in the header above.
+typedef void ( fn_0070d560_tree::iterator::*fn_0070d680_member )();
+
+fn_0070d680_member fn_emit_0070d680()
+{
+	return &fn_0070d560_tree::iterator::_Inc;
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

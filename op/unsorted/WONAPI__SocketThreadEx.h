@@ -10,6 +10,7 @@
 #include "unsorted/WONAPI__Thread.h"
 
 namespace WONAPI { class AsyncSocket; }	// in unsorted/fn_006D1000.cpp
+class fn_006d2360_object;	// in unsorted/fn_006D2000.cpp
 
 // HYPOTHESIS: a member that makes and deletes its critical section.
 class fn_006d1ad0_section
@@ -26,7 +27,13 @@ namespace WONAPI { class SocketThread : public WONAPI::Thread
 	{
 	public:
 		SocketThread() {}
+#ifndef WONAPI_SOCKETTHREAD_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: unsorted/fn_006D1000.cpp expands the compiler's own
 		virtual ~SocketThread();	// 0x006d1f80 deletes through it
+#endif
+		// HYPOTHESIS: the next three slots; only the call of the last, with 1000, is known.
+		virtual void fn_vfunction3();
+		virtual void fn_vfunction4();
+		virtual void fn_vfunction5( DWORD timeout );
 
 		fn_006d1ad0_section field_18;
 	};
@@ -75,16 +82,35 @@ public:
 	int m_capacity;
 };
 
-// HYPOTHESIS: as the array above, with the destructor 0x006d1e60.
+// The two instantiations share one body each (0x006d1e50, 0x006d2a20).
+template<> fn_006d1e50_array< unsigned int >::fn_006d1e50_array();
+template<> fn_006d1e50_array< unsigned int >::~fn_006d1e50_array();
+
+// HYPOTHESIS: a set of sockets for select() that grows; its destructor is 0x006d1e60. The memory is
+// the count and the sockets, as a fd_set has them (0x006d24f0).
 class fn_006d1e60_array
 {
 public:
 	fn_006d1e60_array();
 	~fn_006d1e60_array();
 
-	void* m_data;
-	unsigned int m_count;
+	void assign( const fn_006d1e50_array< unsigned int >& sockets )
+	{
+		int capacity = sockets.m_capacity;
+		if( m_capacity < capacity )
+		{
+			delete[] m_data;
+			m_data = new unsigned int[ capacity + 1 ];
+			m_set = reinterpret_cast< fd_set* >( m_data );
+			m_capacity = capacity;
+		}
+		memcpy( m_set->fd_array, sockets.m_data, sockets.m_count * sizeof( unsigned int ) );
+		m_set->fd_count = sockets.m_count;
+	}
+
 	int m_capacity;
+	unsigned int* m_data;
+	fd_set* m_set;
 };
 
 namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
@@ -92,6 +118,11 @@ namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
 	public:
 		SocketThreadEx();
 		virtual ~SocketThreadEx();	// 0x006d1fa0
+		void fn_006d2110( fn_006d2360_object* object );	// a slot of the vftable
+		void fn_006d2350( fn_006d2360_object* object );
+		void fn_006d24d0();
+		void fn_006d24f0( unsigned long timeout );	// a slot of the vftable
+		void fn_006d27e0();	// a slot of the vftable
 
 		fn_006d1e90_object field_30[ 3 ];
 		fn_006d1e50_array< unsigned int > field_6c[ 3 ];

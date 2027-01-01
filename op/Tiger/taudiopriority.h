@@ -103,7 +103,7 @@ class tAudioFileClass
 		virtual		void	vfunction5	( void );
 		virtual		void	vfunction6	( void );
 		virtual		void	vfunction7	( void );
-		virtual		void	vfunction8	( void );
+		virtual		void	vfunction8	( long );	// 0x00663650
 		// Slots 9 and 11 to 13 from the exe's vtable at 0x007b759c and the SDK library symbols.
 		virtual		double	mGetAtmostOneCanPlayPerThisNumberOfMicroseconds	( void );
 		virtual		void	vfunction10	( void );

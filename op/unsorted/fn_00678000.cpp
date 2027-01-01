@@ -3,10 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #include "unsorted/tCastMgr.h"
 #include "Tiger/tstring.h"
 #include <utility>
-
 // HYPOTHESIS: a vector of 0x34-byte elements whose destructor folds with the pair's below.
 class fn_00678040_vector
 {

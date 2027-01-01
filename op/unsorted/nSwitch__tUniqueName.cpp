@@ -3,6 +3,10 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_00402e5d_streambuf.h"	// MATCH-ONLY: the streams' members are called, never emitted here
+#include "unsorted/fn_0041a2f0_ostream.h"
+#define STRINGBUF_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the string buffer's destructor (0x00403a44) is called, never emitted here
+#include "unsorted/fn_0042d292_stringstream.h"
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 #define UNIQUE_NAME_OPTEX fn_004296c8_optex	// MATCH-ONLY: ~tUniqueName expands ~tOptex
@@ -34,7 +38,7 @@ public:
 #include "unsorted/fn_0053f5ad_owner.h"
 #include "unsorted/fn_00715500_Object.h"
 #include "unsorted/fn_00715ac0_object.h"
-#include "unsorted/fn_005c72c4_tree.h"
+
 #include "unsorted/nSwitch__tUniqueName.h"
 
 // MATCH-ONLY: the linker shares one empty body (0x006dfe40) between the _Destroy of every vector of
@@ -196,8 +200,19 @@ struct fn_00715500_access : public nSwitch::tUniqueName
 {
 	friend class fn_00715500_Object;
 	friend class fn_00715ac0_object;
-	friend struct fn_00715c00_key;
+
 };
+
+// MATCH-ONLY: the library's string inserter (0x00404e8a), which 0x00714f30 expands; as in Common/Log/Log.cpp.
+inline std::ostream& fn_emit_00714f30( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->sputc( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
 
 namespace nSwitch
 {
@@ -211,6 +226,20 @@ void* tUniqueName::scalar_deleting_destructor(unsigned char flags)
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
+// MATCH-ONLY: the cast of 0x007134c0's result, as in the copy constructor below.
+// FUNCTION: STARFLEETOP 0x00714f30
+tUniqueName::tUniqueName( const std::string& name, const std::string& text ) :
+	fAccess( ( (tThreadState*)dc_GetSwitchThreadState() )->DefaultThreadObjectUse() )
+{
+	std::stringstream stream;
+	// MATCH-ONLY: leaves no code. The unused inline call takes enough of the compiler's allowance for
+	// inlining that it calls ios_base's constructor (0x006f6b30), as the original does.
+	text.max_size();
+
+	fn_emit_00714f30( fn_emit_00714f30( stream, text ), name );
+	fn_007158e0( stream.str().c_str() );
 }
 
 // MATCH-ONLY: the casts: 0x007134c0 returns the switch's tThreadState (unsorted/fn_00713000.cpp), and
@@ -279,19 +308,19 @@ char fn_00715ac0_object::fn_00715ac0(long v)
 	return false;
 }
 
-// HYPOTHESIS: tUniqueName's operator<, under the class and signature its callers name it by.
-// FUNCTION: STARFLEETOP 0x00715c00
-bool fn_00715c00_key::fn_00715c00(const fn_00715c00_key &_X) const
-{
-	fn_00715500_access* name = (fn_00715500_access*)this;
-	fn_00715500_access* compare = (fn_00715500_access*)&_X;
-	fn_00715ac0_guard guard( (tOptex*)&name->fAccess );
-
-	return ( (const fn_007158e0_vector&)name->field_20 )._Lt( compare->field_20 );
-}
-
 namespace nSwitch
 {
+// The order of the maps keyed by a name.
+// FUNCTION: STARFLEETOP 0x00715c00
+bool tUniqueName::operator<( const tUniqueName& compare ) const
+{
+	fn_00715ac0_guard guard( (tOptex*)&fAccess );
+
+	return ( (const fn_007158e0_vector&)field_20 )._Lt( compare.field_20 );
+}
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00715cd0
 void tUniqueName::StreamIn( nDataStore::tInput& input )

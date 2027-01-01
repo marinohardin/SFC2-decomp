@@ -33,19 +33,23 @@ void fn_0074e55c()
 	throw g_00c80740;
 }
 
+// The library's bad_alloc; the compiler emits these from <new> for the object above.
+// FUNCTION: STARFLEETOP 0x0074e604 ??0bad_alloc@std@@QAE@ABV01@@Z
+
 #include <errno.h>
 #include <locale>
 #include <wchar.h>
 #include "unsorted/fn_00405f77_assign.h"
 #include "unsorted/fn_0055d1a4_string.h"
 #include "unsorted/fn_0074eff0_num_get.h"
-
+template<> std::ctype<unsigned short>::~ctype();	// claimed in unsorted/fn_00750000.cpp
 // The wide string's members at 0x0046eb1e, 0x006e7fa0 and 0x0055d1cb, and truename at 0x007514cc,
 // all defined in other units.
 template<> void std::wstring::_Tidy( bool );
 template<> std::wstring& std::wstring::append( const std::wstring&, size_type, size_type );
 template<> std::wstring& std::wstring::append( size_type, wchar_t );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
+template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const;	// 0x0074fbb7
 
 int fn_0074d2ae(unsigned short value);
 

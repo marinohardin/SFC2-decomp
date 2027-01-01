@@ -10,6 +10,7 @@
 class fn_005d90f6_section
 {
 public:
+	fn_005d90f6_section() { ::InitializeCriticalSection( &field_00 ); }
 	~fn_005d90f6_section() { ::DeleteCriticalSection( &field_00 ); }
 
 	CRITICAL_SECTION field_00;

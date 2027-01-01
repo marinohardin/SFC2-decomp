@@ -664,6 +664,9 @@ public:
 	{
 		return ( find_first_of( _X.c_str(), _P, _X.size() ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_FIND_FIRST_OF	// MATCH-ONLY: 0x0042d2ac, called and never emitted here
+	size_type find_first_of( const _E* _S, size_type _P, size_type _N ) const;
+#else
 	size_type find_first_of( const _E* _S, size_type _P, size_type _N ) const
 	{
 		if ( 0 < _N && _P < _Len )
@@ -675,6 +678,7 @@ public:
 		}
 		return ( npos );
 	}
+#endif
 	size_type find_first_of( const _E* _S, size_type _P = 0 ) const
 	{
 		return ( find_first_of( _S, _P, _Tr::length( _S ) ) );
@@ -687,6 +691,9 @@ public:
 	{
 		return ( find_last_of( _X.c_str(), _P, _X.size() ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_FIND_LAST_OF	// MATCH-ONLY: 0x005315ce, called and never emitted here
+	size_type find_last_of( const _E* _S, size_type _P, size_type _N ) const;
+#else
 	size_type find_last_of( const _E* _S, size_type _P, size_type _N ) const
 	{
 		if ( 0 < _N && 0 < _Len )
@@ -697,6 +704,7 @@ public:
 					break;
 		return ( npos );
 	}
+#endif
 	size_type find_last_of( const _E* _S, size_type _P = npos ) const
 	{
 		return ( find_last_of( _S, _P, _Tr::length( _S ) ) );
@@ -709,6 +717,9 @@ public:
 	{
 		return ( find_first_not_of( _X.c_str(), _P, _X.size() ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_FIND_FIRST_NOT_OF	// MATCH-ONLY: 0x0042d2fd, called and never emitted here
+	size_type find_first_not_of( const _E* _S, size_type _P, size_type _N ) const;
+#else
 	size_type find_first_not_of( const _E* _S, size_type _P, size_type _N ) const
 	{
 		if ( _P < _Len )
@@ -720,6 +731,7 @@ public:
 		}
 		return ( npos );
 	}
+#endif
 	size_type find_first_not_of( const _E* _S, size_type _P = 0 ) const
 	{
 		return ( find_first_not_of( _S, _P, _Tr::length( _S ) ) );

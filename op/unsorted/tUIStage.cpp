@@ -29,6 +29,7 @@ tUIStage* tUIStage::scalar_deleting_destructor( unsigned char flags )
 }
 
 // HYPOTHESIS: a string manager global that does not throw on a failed lookup.
+// FUNCTION: STARFLEETOP 0x004d3d8e
 // FUNCTION: STARFLEETOP 0x004d3d82
 // FUNCTION: STARFLEETOP 0x004d3d75
 tStrMgrCore g_0092e458 = 0;
@@ -39,6 +40,7 @@ extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
 extern const char g_00855798[];
 
 // HYPOTHESIS: the stage object that 0x004d3e88 uses; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d3db8
 // FUNCTION: STARFLEETOP 0x004d3dac
 // FUNCTION: STARFLEETOP 0x004d3da2
 tUIStage g_0092df18;

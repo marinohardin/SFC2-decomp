@@ -1077,8 +1077,8 @@ unsorted/fn_004EBB8D.cpp	0x004ebb8d	0x004ebb8d	1	page	game-release
 unsorted/fn_004EBBD0.cpp	0x004ebbad	0x004ebbd0	3	marker	game-release	
 unsorted/tWeaponMgr__tWeaponCreator.cpp	0x004ebc4b	0x004ebc7e	3	class	game-release	
 unsorted/fn_004EBCE8.cpp	0x004ebcc0	0x004ebd40	4	marker	game-release	
-unsorted/fn_004EC000.cpp	0x004ec1dc	0x004ec26a	5	page	game-release	
-unsorted/tPrimitiveSphere.cpp	0x004ec275	0x004ec28d	2	class	game-release	
+unsorted/fn_004EC000.cpp	0x004ec1dc	0x004ec24f	4	page	game-release	
+unsorted/tPrimitiveSphere.cpp	0x004ec26a	0x004ec28d	3	class	game-release	
 unsorted/fn_004EC2A9.cpp	0x004ec2a9	0x004ec2a9	1	page	game-release	
 unsorted/tFx_ADDBlast.cpp	0x004ec345	0x004ec5f0	10	class	game-release	
 unsorted/tFx_ADDBlast_004EC752.cpp	0x004ec752	0x004ecce5	4	page	game-release	
@@ -2823,7 +2823,7 @@ unsorted/fn_00611000.cpp	0x006111e0	0x00611f90	30	page	sdk-release
 unsorted/fn_00612000.cpp	0x0061233e	0x00612e70	34	page	sdk-release	
 unsorted/fn_00613000.cpp	0x00613240	0x00613f80	28	page	sdk-release	
 unsorted/fn_00614000.cpp	0x006140e0	0x00614120	2	page	sdk-release	
-unsorted/twVolume.cpp	0x006141b0	0x006141b0	1	class	sdk-release	
+unsorted/fn_006141b0_class.cpp	0x006141b0	0x006141b0	1	class	sdk-release	
 unsorted/fn_00614210.cpp	0x00614210	0x00614f10	28	page	sdk-release	
 unsorted/fn_00615000.cpp	0x00615023	0x00615ff0	26	page	sdk-release	
 unsorted/fn_00616000.cpp	0x00616064	0x00616fd0	38	page	sdk-release	
@@ -2847,7 +2847,8 @@ unsorted/fn_006205E0.cpp	0x006205e0	0x00620940	11	page	sdk-release
 unsorted/tDir.cpp	0x00620980	0x00620980	1	class	sdk-release	
 unsorted/fn_006209C0.cpp	0x006209c0	0x00620ab0	3	page	sdk-release	
 unsorted/tPathIterParent.cpp	0x00620b70	0x00620d80	6	class	sdk-release	
-unsorted/fn_00620DD0.cpp	0x00620dd0	0x00620ee0	2	page	sdk-release	
+unsorted/fn_00620DD0.cpp	0x00620dd0	0x00620dd0	1	page	sdk-release	
+unsorted/twVolume.cpp	0x00620ee0	0x00620ee0	1	class	sdk-release	
 unsorted/twDir.cpp	0x00620f40	0x00621100	8	class	sdk-release	
 unsorted/tgDir.cpp	0x006211c0	0x00621210	3	class	sdk-release	
 unsorted/fn_00621000.cpp	0x00621250	0x00621490	3	page	sdk-release	

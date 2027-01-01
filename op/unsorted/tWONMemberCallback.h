@@ -4,13 +4,7 @@
 #ifndef tWONMemberCallback_h
 #define tWONMemberCallback_h 1
 
-namespace WONAPI { class RefCount
-	{
-	public:
-		RefCount() {}
-		virtual ~RefCount() {}
-	};
-}
+#include "unsorted/WONAPI__RefCount.h"
 
 // HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
 template< class tnObject, class tnArgument >
@@ -19,7 +13,9 @@ class tWONMemberCallback : public WONAPI::RefCount
 public:
 	tWONMemberCallback() {}
 	tWONMemberCallback( tnObject* object, void (tnObject::*method)( tnArgument ) ) :
+#ifndef WONAPI_REFCOUNT_COUNT
 		m_count( 0 ),
+#endif
 		m_object( object ),
 		m_method( method )
 	{
@@ -29,7 +25,9 @@ public:
 	void fn_005d8e72( tnArgument argument );
 
 	// HYPOTHESIS: the reference count of RefCount, the object, and the member called on it.
+#ifndef WONAPI_REFCOUNT_COUNT
 	long m_count;
+#endif
 	tnObject* m_object;
 	void (tnObject::*m_method)( tnArgument );
 };

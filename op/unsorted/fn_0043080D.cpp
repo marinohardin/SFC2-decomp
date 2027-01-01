@@ -10,6 +10,19 @@ extern int g_008f59bc;
 
 void fn_00430885( void** block );
 
+#include <stdlib.h>
+
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x00430801
+void fn_00430801()
+{
+	atexit( fn_004bd431 );
+}
+
 // Appends the block to the list whose head and tail the entry holds, and counts it.
 // HYPOTHESIS: the original keeps the zero it compares and stores in edx; this compares with an
 // immediate and clears with and.

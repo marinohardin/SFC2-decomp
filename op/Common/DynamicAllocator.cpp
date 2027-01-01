@@ -5,9 +5,13 @@
 //	still the exe's lifted code.
 //
 
+#define OUT_OF_RANGE_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see unsorted/logic_error.h
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
-#include "Common/DynamicAllocator.h"
-
+#define DYNAMIC_ALLOCATOR_PUBLIC_INFO	// MATCH-ONLY: std::_Unguarded_partition is fn_006FD000.cpp's
+#define LOGIC_ERROR_COPIES_DECLARED	// MATCH-ONLY: the exceptions' copy constructors are called, never emitted here
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' other members are called, never emitted here
+#include "unsorted/fn_006fd030_sort.h"	// MATCH-ONLY: std::sort's _Sort as the original has it
+#include "unsorted/fn_006fcc80_vector.h"	// Common/DynamicAllocator.h, and the list's vector members of fn_006FC000.cpp
 #include <string.h>
 #include <algorithm>
 // FUNCTION: STARFLEETOP 0x006fc490
@@ -15,7 +19,6 @@ tAllocatedClass::tAllocatedClass() : fAllocID( -1 ) {}
 // FUNCTION: STARFLEETOP 0x006fc4a0
 // FUNCTION: STARFLEETOP 0x006fc4c0
 tAllocatedClass::~tAllocatedClass() {}
-
 // FUNCTION: STARFLEETOP 0x006fc4d0
 int32 tAllocatedClass::operator==( const type_info& type )
 {
@@ -24,10 +27,8 @@ int32 tAllocatedClass::operator==( const type_info& type )
 	{
 		valid = typeid( this ) == type;
 	}
-
 	return valid;
 }
-
 // FUNCTION: STARFLEETOP 0x006fc500
 int32 tDynamicAllocator::tAllocatorInfo::operator<( const tAllocatorInfo& allocInfo ) const
 {

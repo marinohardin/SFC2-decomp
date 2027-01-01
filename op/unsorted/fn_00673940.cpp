@@ -1,3 +1,4 @@
+#define XTREE_OUT_OF_LINE_INSERT	// MATCH-ONLY: the trees' inserts are called (0x00627a80), never emitted here
 #define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR
 #include "unsorted/tSysMemSurf.h"
 #include "Tiger/tpart.h"
@@ -6,7 +7,6 @@
 #include "unsorted/c_tMouseOverBtn_00673ae0_Owner.h"
 #include "unsorted/tConnectManager.h"
 #include "unsorted/tControl.h"
-
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 // MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980).
@@ -28,6 +28,17 @@ unsigned char tSysMemSurf::mRestore()
 iTruth	tPart::mIsCommon( tPart* otherPart )
 {
 	return (otherPart==this);
+}
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x006739a0
+void fn_006739a0()
+{
+	atexit(fn_004bd431);
 }
 
 // FUNCTION: STARFLEETOP 0x006739b0

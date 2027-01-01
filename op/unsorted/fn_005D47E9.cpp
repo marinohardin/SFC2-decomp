@@ -18,36 +18,33 @@
 
 
 extern "C" int atexit(void (*func)(void));
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-extern char g_00c388f8;
-extern int g_00c388fc;
+void fn_004bd431();
 
-class fn_005d47e9_owner
+// HYPOTHESIS: the atexit registration of a global whose initializer is not identified; its
+// destructor is the empty one at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d47d3
+void fn_005d47d3()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a static member, for its destructor tests a guard byte; the class that declares it is not
+// known.
+class g_00c388f8_Owner
 {
 public:
-	void fn_005d47e9();
+	static std::auto_ptr<tServerSettings> g_00c388f8;	// 0x00c388f8
 };
 
-// FUNCTION: STARFLEETOP 0x005d47e9
-void fn_005d47e9_owner::fn_005d47e9()
-{
-	g_00c388f8 = 0;
-	g_00c388fc = 0;
-}
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005d4804 is not defined in a unit yet.
-void fn_005d4804();
-
+// FUNCTION: STARFLEETOP 0x005d4804
 // FUNCTION: STARFLEETOP 0x005d47f8
-void fn_005d47f8()
-{
-	atexit(fn_005d4804);
-}
-// HYPOTHESIS: the two globals above are one std::auto_ptr (owner flag, then the pointer).
+// FUNCTION: STARFLEETOP 0x005d47e9
+std::auto_ptr<tServerSettings> g_00c388f8_Owner::g_00c388f8;
+
 // FUNCTION: STARFLEETOP 0x005d481f
 tSettings *fn_005d481f()
 {
-	if ( reinterpret_cast<std::auto_ptr<tServerSettings> &>( g_00c388f8 ).get() == 0 )
-		reinterpret_cast<std::auto_ptr<tServerSettings> &>( g_00c388f8 ) = std::auto_ptr<tServerSettings>( new tServerSettings );
-	return reinterpret_cast<std::auto_ptr<tServerSettings> &>( g_00c388f8 ).get();
+	if ( g_00c388f8_Owner::g_00c388f8.get() == 0 )
+		g_00c388f8_Owner::g_00c388f8 = std::auto_ptr<tServerSettings>( new tServerSettings );
+	return g_00c388f8_Owner::g_00c388f8.get();
 }

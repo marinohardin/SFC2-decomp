@@ -770,6 +770,13 @@ extern "C" void __cdecl srand(unsigned int seed)
 	*(unsigned int*)(fn_0073c023() + 0x14) = seed;
 }
 
+// FUNCTION: STARFLEETOP 0x007385eb
+extern "C" int __cdecl rand()
+{
+	unsigned char* data = fn_0073c023();
+	return ((*(unsigned long*)(data + 0x14) = *(unsigned long*)(data + 0x14) * 214013L + 2531011L) >> 16) & 0x7fff;
+}
+
 int fn_0073867c(int value);
 
 // FUNCTION: STARFLEETOP 0x0073860d

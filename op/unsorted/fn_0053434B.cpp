@@ -26,8 +26,24 @@ long fn_0053434b_object::fn_0053434b() const
     return field_44;
 }
 
+#include "Tiger/tvectormath.h"
+
+void fn_004bd431();
+
+// HYPOTHESIS: the atexit registration of a global; 0x004bd431 is its destructor wrapper.
+// FUNCTION: STARFLEETOP 0x00534364
+void fn_00534364()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: a matrix that starts as identity; its name is not known.
+// FUNCTION: STARFLEETOP 0x00534375
+tMatrix g_00c2f420;
+
 // HYPOTHESIS: a global tString at 0x00c2f3f8; its name is not known. The compiler generates
 // its dynamic initializer (0x00534391, a tail call to the constructor) from this definition.
+// FUNCTION: STARFLEETOP 0x005343a7
 // FUNCTION: STARFLEETOP 0x0053439b
 // FUNCTION: STARFLEETOP 0x00534391
 tString g_00c2f3f8;

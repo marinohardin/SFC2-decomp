@@ -18,7 +18,7 @@
 
 
 
-
+// FUNCTION: STARFLEETOP 0x005a5880
 // FUNCTION: STARFLEETOP 0x005a589c
 nAsyncNewsProcedures::tRequestNews::~tRequestNews()
 {

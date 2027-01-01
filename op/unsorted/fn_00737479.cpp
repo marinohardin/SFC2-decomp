@@ -6,6 +6,32 @@
 // HYPOTHESIS: the fourth argument selects the unsigned conversion.
 unsigned long fn_007374ca(const char* text, char** end, int base, int flags);
 
+extern "C" __declspec(dllimport) void __stdcall RaiseException(unsigned long code, unsigned long flags,
+	unsigned long count, const unsigned long* arguments);
+
+// HYPOTHESIS: the exception record handed to the system, its three arguments last.
+struct fn_00737479_record
+{
+	unsigned long code;
+	unsigned long flags;
+	void* record;
+	void* address;
+	unsigned long count;
+	unsigned long magic;
+	void* object;
+	const void* info;
+};
+
+// FUNCTION: STARFLEETOP 0x00737479
+extern "C" void __stdcall _CxxThrowException(void* object, _ThrowInfo* info)
+{
+	static const fn_00737479_record pattern = { 0xe06d7363, 1, 0, 0, 3, 0x19930520, 0, 0 };
+	fn_00737479_record thrown = pattern;
+	thrown.object = object;
+	thrown.info = info;
+	RaiseException(thrown.code, thrown.flags, thrown.count, (const unsigned long*)&thrown.magic);
+}
+
 // FUNCTION: STARFLEETOP 0x007374b3
 extern "C" long __cdecl strtol(const char* text, char** end, int base)
 {
@@ -330,6 +356,26 @@ char* __cdecl strchr(const char* string, int character)
 		pop ebx
 		ret
 	}
+}
+
+int fn_0073d60c(FILE* stream, const char* format, va_list args);
+int fn_0073c1e1(int ch, FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x0073787c
+extern "C" int __cdecl sprintf(char* text, const char* format, ...)
+{
+	FILE stream;
+	va_list args;
+	va_start(args, format);
+	stream._flag = 0x42;
+	stream._ptr = stream._base = text;
+	stream._cnt = 0x7fffffff;
+	int result = fn_0073d60c(&stream, format, args);
+	if (--stream._cnt >= 0)
+		*stream._ptr = 0;
+	else
+		fn_0073c1e1(0, &stream);
+	return result;
 }
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.

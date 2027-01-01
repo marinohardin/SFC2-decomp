@@ -4,11 +4,24 @@
 #ifndef fn_0045d3ad_Object_h
 #define fn_0045d3ad_Object_h 1
 
+#ifdef FN_0045D3AD_OBJECT_DESTRUCTOR
+void fn_005d80e0( void * );
+#endif
+
 // HYPOTHESIS: the symbol table gives these member functions no class; only the members used here
 // are declared, and their types are read from the accesses.
 class fn_0045d3ad_Object {
 public:
 	fn_0045d3ad_Object();
+#ifdef FN_0045D3AD_OBJECT_DESTRUCTOR
+	// MATCH-ONLY: only the unit of the global object declares it. It jumps to the empty function
+	// at 0x005d80e0, which takes its object in ecx.
+	~fn_0045d3ad_Object()
+	{
+		typedef void (__fastcall *fn_005d80e0_Call)( void * );
+		((fn_005d80e0_Call)fn_005d80e0)( this );
+	}
+#endif
 	void fn_0045d34b(float value);
 	void fn_0045d3ad();
 	void fn_0045d3d9();

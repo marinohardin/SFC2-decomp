@@ -3,12 +3,29 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tvectormath.h"
 #include "unsorted/tVarImageBtn.h"
 #include "unsorted/tButtonAsset.h"
 #include "unsorted/tUIStage.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 
 extern tUIStage g_0092e4a0;
+
+extern "C" int atexit(void (*func)(void));
+void fn_004bd431();
+
+// HYPOTHESIS: the exit registration VC6 writes for a global object with an empty destructor
+// (the lone `ret` at 0x004bd431). Written as a function: the object's empty initializer has no
+// address of its own, so the definition cannot carry the claim.
+// FUNCTION: STARFLEETOP 0x004d4dc1
+void fn_004d4dc1()
+{
+	atexit( fn_004bd431 );
+}
+
+// HYPOTHESIS: a global tMatrix at 0x0092ea28; its name is not known.
+// FUNCTION: STARFLEETOP 0x004d4dd2
+tMatrix g_0092ea28;
 
 // HYPOTHESIS: 0x004d4687 returns the asset's id; tUIStage.h declares it with another type.
 // FUNCTION: STARFLEETOP 0x004d4de4

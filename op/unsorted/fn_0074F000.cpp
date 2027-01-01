@@ -20,6 +20,7 @@ int fn_0074d2ae(unsigned short value);
 template<> void std::wstring::_Tidy( bool );
 template<> std::wstring& std::wstring::assign( const std::wstring&, size_type, size_type );
 template<> std::wstring& std::wstring::append( size_type, wchar_t );
+template<> std::wstring& std::wstring::assign( const wchar_t*, size_type );
 template<> void std::wstring::resize( size_type );
 template<> std::wstring std::numpunct<wchar_t>::truename() const;
 template<> fn_0074f786_Iter& std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> >::operator=( wchar_t );
@@ -231,6 +232,121 @@ fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_It
 	return _Rep( out, fill, padding );
 }
 
+// MATCH-ONLY: the linker folded the wide num_put's _Ifmt with the narrow one (0x0041af43), so it is
+// called by that name.
+template<> char* std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_Ifmt( char*, char, std::ios_base::fmtflags );
+struct fn_0074f939_Format : std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >
+{
+	static char* make( char* format, char type, std::ios_base::fmtflags flags )
+	{
+		return _Ifmt( format, type, flags );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x0074f939
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, long value ) const
+{
+	char text[64];
+	char format[6];
+	// MATCH-ONLY: the conversion keeps the result in a temporary first, as the original does.
+	return fn_0074f786_Iter( _Iput( out, stream, fill, text, sprintf( text, fn_0074f939_Format::make( format, 'd', stream.flags() ), value ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074f991
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, unsigned long value ) const
+{
+	char text[64];
+	char format[6];
+	return fn_0074f786_Iter( _Iput( out, stream, fill, text, sprintf( text, fn_0074f939_Format::make( format, 'u', stream.flags() ), value ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074f9e9
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, double value ) const
+{
+	char text[76];
+	char format[8];
+	std::streamsize precision = stream.precision() <= 0 && !( stream.flags() & std::ios_base::fixed ) ? 6 : stream.precision();
+	int shown = 36 < precision ? 36 : precision;
+	return fn_0074f786_Iter( _Fput( out, stream, fill, text, precision - shown,
+		sprintf( text, _Ffmt( format, 0, stream.flags() ), shown, value ) ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0074fa67
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, long double value ) const
+{
+	char text[76];
+	char format[8];
+	std::streamsize precision = stream.precision() <= 0 && !( stream.flags() & std::ios_base::fixed ) ? 6 : stream.precision();
+	int shown = 36 < precision ? 36 : precision;
+	return fn_0074f786_Iter( _Fput( out, stream, fill, text, precision - shown,
+		sprintf( text, _Ffmt( format, 'L', stream.flags() ), shown, value ) ) );
+}
+
+// HYPOTHESIS: the frame gives the buffer 65 to 68 bytes; 64 and a terminator is the likeliest.
+// FUNCTION: STARFLEETOP 0x0074fae5
+fn_0074f786_Iter std::num_put<wchar_t, fn_0074f786_Iter>::do_put( fn_0074f786_Iter out, std::ios_base& stream, wchar_t fill, const void* value ) const
+{
+	char text[64 + 1];
+	const int count = sprintf( text, "%p", value );
+	size_t padding = stream.width() <= 0 || stream.width() <= count ? 0 : stream.width() - count;
+	std::ios_base::fmtflags adjust = stream.flags() & std::ios_base::adjustfield;
+	if( adjust != std::ios_base::left )
+	{
+		out = _Rep( out, fill, padding );
+		padding = 0;
+	}
+	out = _Putc( out, text, count );
+	stream.width( 0 );
+	return _Rep( out, fill, padding );
+}
+
+// HYPOTHESIS: the separator at +0x0e of the wide numpunct.
+// FUNCTION: STARFLEETOP 0x0074fbb7
+template<> wchar_t std::numpunct<wchar_t>::do_thousands_sep() const
+{
+	return _Ks;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit 0x0074fbb7, an inline member, in this unit.
+class fn_emit_0074fbb7 : public std::numpunct<wchar_t>
+{
+public:
+	typedef std::numpunct<wchar_t> Facet;
+	wchar_t emit() const;
+	std::wstring emitName() const;
+};
+
+#pragma inline_depth(0)
+wchar_t fn_emit_0074fbb7::emit() const
+{
+	return this->Facet::do_thousands_sep();
+}
+
+std::wstring fn_emit_0074fbb7::emitName() const
+{
+	return this->Facet::do_falsename();
+}
+#pragma inline_depth()
+
+// The library's numpunct<wchar_t>::do_falsename.
+// FUNCTION: STARFLEETOP 0x0074fbbc
+template<> std::wstring std::numpunct<wchar_t>::do_falsename() const
+{
+	return std::wstring( _Nf );
+}
+
+// FUNCTION: STARFLEETOP 0x0074fbf2
+template<> std::wstring std::numpunct<wchar_t>::do_truename() const
+{
+	return std::wstring( _Nt );
+}
+
+// FUNCTION: STARFLEETOP 0x0074fc28
+template<> int std::collate<wchar_t>::do_compare( const wchar_t* first1, const wchar_t* last1, const wchar_t* first2, const wchar_t* last2 ) const
+{
+	return std::_Strcoll( first1, last1, first2, last2, &_Coll );
+}
+
 // FUNCTION: STARFLEETOP 0x0074fc6b
 template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* first, const wchar_t* last ) const
 {
@@ -246,6 +362,15 @@ template<> std::wstring std::collate<wchar_t>::do_transform( const wchar_t* firs
 	}
 	text.resize( needed );
 	return text;
+}
+
+// FUNCTION: STARFLEETOP 0x0074fd42
+template<> long std::collate<wchar_t>::do_hash( const wchar_t* first, const wchar_t* last ) const
+{
+	unsigned long value = 0;
+	for( ; first != last; ++first )
+		value = ( value << 8 | value >> 24 ) + *first;
+	return (long)value;
 }
 
 // FUNCTION: STARFLEETOP 0x0074fd64
@@ -351,12 +476,27 @@ void fn_emit_0074f786::emit( fn_0074f786_Iter out, std::ios_base& stream )
 {
 	typedef std::num_put<wchar_t, fn_0074f786_Iter> OutputFacet;
 	this->OutputFacet::do_put( out, stream, 0, true );
+	this->OutputFacet::do_put( out, stream, 0, (const void*)0 );
 }
 
 void fn_emit_0074fc6b::emit( const wchar_t* text )
 {
 	typedef std::collate<wchar_t> CollateFacet;
 	this->CollateFacet::do_transform( text, text );
+	this->CollateFacet::do_compare( text, text, text, text );
+	this->CollateFacet::do_hash( text, text );
+}
+
+// MATCH-ONLY: emits do_truename at 0x0074fbf2.
+struct fn_emit_0074fbf2 : std::numpunct<wchar_t>
+{
+	std::wstring emit() const;
+};
+
+std::wstring fn_emit_0074fbf2::emit() const
+{
+	typedef std::numpunct<wchar_t> NameFacet;
+	return this->NameFacet::do_truename();
 }
 
 void fn_emit_0074fdda::emit( fn_0074eff0_Iter first, std::ios_base& stream, std::ios_base::iostate& state, long double& value, std::wstring& text )
