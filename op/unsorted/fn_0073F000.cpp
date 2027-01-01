@@ -471,3 +471,20 @@ int fn_0073fe36()
 		drive = toupper((unsigned char)path[0]) - '@';
 	return drive;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fe79
+unsigned int fn_0073fe79(unsigned int ch)
+{
+	if (ch > 0xff) {
+		char src[2];
+		unsigned char dst[4];
+		src[0] = (char)(ch >> 8);
+		src[1] = (char)ch;
+		if ((g_00c81c41[(unsigned char)src[0]] & 4) &&
+				fn_0073ebbb(g_00c81d44, LCMAP_LOWERCASE, src, 2, (char *)dst, 2, g_00c81b24, 1))
+			return (dst[0] << 8) + dst[1];
+	} else if ((g_00c81c41[ch] & 0x10) == 0x10) {
+		return g_00c81b40[ch];
+	}
+	return ch;
+}
