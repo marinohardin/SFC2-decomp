@@ -77,3 +77,22 @@ void fn_0073c010(int *data)
 	data[0x50 / 4] = (int)g_0088f698;
 	data[0x14 / 4] = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c023
+int *fn_0073c023()
+{
+	DWORD error = GetLastError();
+	int *data = (int *)TlsGetValue(g_0088f150);
+	if (!data) {
+		data = (int *)calloc(1, 0x74);
+		if (data && TlsSetValue(g_0088f150, data)) {
+			fn_0073c010(data);
+			data[0] = GetCurrentThreadId();
+			data[1] = -1;
+		} else {
+			_amsg_exit(16);
+		}
+	}
+	SetLastError(error);
+	return data;
+}
