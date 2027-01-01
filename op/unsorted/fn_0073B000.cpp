@@ -220,3 +220,10 @@ char *fn_0073b53c(const double *value, char *out, int precision, int upper)
 		return fn_0073b37e(out, precision, upper, parts, 1);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073b620
+void fn_0073b620(char *text, int offset)
+{
+	if (offset)
+		memmove(text + offset, text, strlen(text) + 1);
+}
