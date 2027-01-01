@@ -263,3 +263,22 @@ void fn_0074896a()
 	if (!(g_00c80298 & 4))
 		g_00c80298 = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x007489c0
+BOOL CALLBACK fn_007489c0(LPSTR locale)
+{
+	LCID id = fn_00748d57(locale);
+	char language[120];
+	if (!g_00c802a0(id, g_00c8028c ? 3 : 0x1001, language, sizeof(language))) {
+		g_00c80298 = 0;
+		return TRUE;
+	}
+	if (!stricmp(g_00c80290, language)
+			? (g_00c8028c || fn_00748bd9(id, 1))
+			: (!g_00c8028c && g_00c80288 &&
+				!_strnicmp(g_00c80290, language, g_00c80288) && fn_00748bd9(id, 0))) {
+		g_00c80298 |= 4;
+		g_00c80280 = g_00c8029c = id;
+	}
+	return !(g_00c80298 & 4);
+}
