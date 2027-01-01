@@ -227,11 +227,15 @@ template< class C, class Tr, class A > basic_string< C, Tr, A > __cdecl operator
 // the tracker's address in ebp and the first tree's head in memory, the original the reverse (lea esi,
 // add esi, 24). With the tracker as a member of a class directly on AsyncOp the registers are right and
 // the unwind states wrong; with the tree object as a second base of the tracker VC6 adds a null test.
+// FUNCTION: STARFLEETOP 0x006e5190 ??_GGetMOTDOp@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x006e51b0 ??1GetMOTDOp@WONAPI@@UAE@XZ
 
-// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the original.
+// MATCH-ONLY: exists only to make this unit emit the destructors above, the deleting one by way of the
+// vftable that the copy constructor stores; not a function of the original.
 void fn_emit_006e51b0( WONAPI::GetMOTDOp* op )
 {
+	new WONAPI::GetMOTDOp( *op );
 	op->GetMOTDOp::~GetMOTDOp();
 }
 
