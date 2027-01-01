@@ -121,3 +121,22 @@ int fn_0073f470(int code)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073f495
+int fn_0073f495(unsigned char status)
+{
+	int result;
+	if (status & 0x20)
+		result = 5;
+	else if (status & 8)
+		result = 1;
+	else if (status & 4)
+		result = 2;
+	else if (status & 1)
+		result = 3;
+	else if (status & 2)
+		result = 4;
+	else
+		result = 0;
+	return result;
+}
