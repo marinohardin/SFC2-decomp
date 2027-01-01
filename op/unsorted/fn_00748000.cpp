@@ -79,3 +79,28 @@ void fn_0074800c(char *grouping)
 		grouping++;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0074810e
+int fn_0074810e(char *data)
+{
+	unsigned long locale = g_00c80270;
+	if (!data)
+		return -1;
+	int result = fn_0074b458(1, locale, 0x15, data + 0xc);
+	result |= fn_0074b458(1, locale, 0x14, data + 0x10);
+	result |= fn_0074b458(1, locale, 0x16, data + 0x14);
+	result |= fn_0074b458(1, locale, 0x17, data + 0x18);
+	result |= fn_0074b458(1, locale, 0x18, data + 0x1c);
+	fn_0074800c(*(char **)(data + 0x1c));
+	result |= fn_0074b458(1, locale, 0x50, data + 0x20);
+	result |= fn_0074b458(1, locale, 0x51, data + 0x24);
+	result |= fn_0074b458(0, locale, 0x1a, data + 0x28);
+	result |= fn_0074b458(0, locale, 0x19, data + 0x29);
+	result |= fn_0074b458(0, locale, 0x54, data + 0x2a);
+	result |= fn_0074b458(0, locale, 0x55, data + 0x2b);
+	result |= fn_0074b458(0, locale, 0x56, data + 0x2c);
+	result |= fn_0074b458(0, locale, 0x57, data + 0x2d);
+	result |= fn_0074b458(0, locale, 0x52, data + 0x2e);
+	result |= fn_0074b458(0, locale, 0x53, data + 0x2f);
+	return result;
+}
