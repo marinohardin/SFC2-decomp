@@ -55,6 +55,9 @@ template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std:
 	_Nil = 0;
 }
 
+// The map's value: a compiler-made destructor that jumps to the vector's.
+// FUNCTION: STARFLEETOP 0x005fb11c ??1?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@std@@QAE@XZ
+
 // The game's out-of-line copy of the library's single-element vector insert, for a 16-byte element.
 // HYPOTHESIS: the element is std::string (16 bytes in this library); 0x00404695 is the counted insert.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.

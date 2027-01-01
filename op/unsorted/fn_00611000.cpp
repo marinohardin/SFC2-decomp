@@ -15,6 +15,7 @@
 #include "unsorted/fn_00614330_Owner.h"
 #include "unsorted/fn_00614460_Error.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
+#define CryptoPP_Integer_DESTRUCTOR	// MATCH-ONLY: for 0x00611ea0
 #include "unsorted/Integer.h"
 #include "Common/DataStore/Streamable.h"
 
@@ -672,6 +673,13 @@ long fn_0060f950_Object::fn_00611c30( std::vector< c_004329af_entry >* list, int
 		break;
 	}
 	return 0;
+}
+
+// HYPOTHESIS: the object is destroyed as the string class at 0x0060f640, whose destructor it jumps to.
+// FUNCTION: STARFLEETOP 0x00611ea0
+void CryptoPP::Integer::fn_00611ea0()
+{
+	reinterpret_cast<fn_0060f640_str*>(this)->fn_0060f640_str::~fn_0060f640_str();
 }
 
 // HYPOTHESIS: the two results are DirectPlay's "connecting" and "no connection".

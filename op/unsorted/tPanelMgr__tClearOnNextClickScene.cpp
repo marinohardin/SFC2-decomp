@@ -29,6 +29,12 @@ int tPanelMgr::tClearOnNextClickScene::vfunction1()
 	return ( (bool (*)( long ))fn_004d3306 )( (long)fn_0060a827().c_str() );
 }
 
+// FUNCTION: STARFLEETOP 0x0060a827
+const std::string& tPanelMgr::tClearOnNextClickScene::fn_0060a827() const
+{
+	return field_04;
+}
+
 // FUNCTION: STARFLEETOP 0x0060a82b
 tValue<tListData>::tValue()
 	: m18()

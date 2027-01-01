@@ -198,6 +198,17 @@ struct fn_005f437f_owner
 	tOptex m_04;
 };
 
+#include "Common/Callback.h"
+
+// The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
+// FUNCTION: STARFLEETOP 0x005f4378
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+// MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
+template class tCallback< unsigned long >;
+
 // FUNCTION: STARFLEETOP 0x005f437f
 void __fastcall fn_005f437f(fn_005f437f_owner* owner)
 {
