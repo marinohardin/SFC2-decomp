@@ -89,3 +89,11 @@ DName &DName::fn_0074511d(const DName &other)
 	}
 	return *this;
 }
+
+// FUNCTION: STARFLEETOP 0x00745159
+DName &DName::fn_00745159(char ch)
+{
+	flag4 = flag5 = flag6 = 0;
+	fn_00745266(&ch, 1);
+	return *this;
+}
