@@ -275,3 +275,14 @@ DName fn_00744955()
 {
 	return fn_0074414b(DName(), 0, DName(), 0);
 }
+
+// FUNCTION: STARFLEETOP 0x00744981
+DName fn_00744981(const DName &other)
+{
+	void *storage = g_00c800e0.fn_00744a09(sizeof(DName), 0);
+	DName *name = storage ? ::new (storage) DName : 0;
+	DName result = fn_007433a1(name);
+	DName prefix = fn_00744955();
+	*name = prefix + ' ' + other;
+	return result;
+}
