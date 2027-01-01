@@ -339,17 +339,7 @@ public:
         field_314 = 0;
         field_318 = -1;
     }
-    virtual unsigned char mOpenForRead(const char* name)
-    {
-        mClose();
-        if (field_0 == 0 || !field_0->mOpenForRead(name))
-            return 0;
-        field_30c = 0;
-        field_310 = 0;
-        field_314 = 0;
-        field_318 = -1;
-        return 1;
-    }
+    virtual unsigned char mOpenForRead(const char* name);
     unsigned char mEOF(void)
     {
         return field_30c;
@@ -430,8 +420,7 @@ class tFontMgr {
 public:
     enum eInitStatus { kNotInitialized, kInitialized, kInitFailed };
     // HYPOTHESIS: inline, as the atexit destructor of gFontMgr (0x006702b0) jumps to mDone.
-    ~tFontMgr() { mDone(); }
-    eInitStatus mInit(void);
+    ~tFontMgr() { mDone(); }    eInitStatus mInit(void);
     const tCharInfo* mGetCharInfo(unsigned short c, unsigned long typeface);
     eTypeface mGetTypefacebyName(const tString& name);
     // HYPOTHESIS: an inline member that returns the height (header +0x14) of the table
@@ -537,6 +526,24 @@ tFontMgr::eInitStatus tFontMgr::mInit(void)
     return kInitialized;
 }
 
+
+// FUNCTION: STARFLEETOP 0x00670cc0
+inline unsigned char tTextFontFileIO::mOpenForRead(const char* name)
+{
+    mClose();
+    if (field_0 == 0)
+        return 0;
+    if (!field_0->mOpenForRead(name))
+        return 0;
+    field_30c = 0;
+    field_310 = 0;
+    field_314 = 0;
+    field_318 = -1;
+    return 1;
+}
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x00670d20 ??1tTextFontFileIO@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00670d50
 void tFontMgr::mDone(void)
