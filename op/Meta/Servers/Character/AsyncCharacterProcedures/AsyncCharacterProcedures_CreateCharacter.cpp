@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Meta/Servers/Character/AsyncCharacterProcedures/AsyncCharacterProcedures_CreateCharacter.cpp
-// Functions: 0x0059346b to 0x0059415a, 13 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: shared shutdown callback registered at startup; its original name is unknown.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0059346b
+void fn_0059346b()
+{
+	atexit(fn_004bd431);
+}
