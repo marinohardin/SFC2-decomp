@@ -301,3 +301,12 @@ int fn_0073fa74()
 {
 	return g_00c81b3c ? g_00c81b24 : 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0073fa84
+void fn_0073fa84()
+{
+	if (!g_00c81d54) {
+		fn_0073f69c(-3);
+		g_00c81d54 = 1;
+	}
+}
