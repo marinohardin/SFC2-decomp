@@ -637,3 +637,9 @@ unsigned long _GetCharHeight(unsigned long typeface, unsigned short c)
 {
     return gFontMgr.fn_mGetCharHeight(c, typeface);
 }
+
+// FUNCTION: STARFLEETOP 0x006711b0
+eTypeface _GetTypefacebyName(const tString& name)
+{
+    return gFontMgr.mGetTypefacebyName(name);
+}

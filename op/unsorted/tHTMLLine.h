@@ -51,6 +51,7 @@ public:
 // tTextLine's destructor, while tRulerBreak's deleting destructor calls it out of line; a unit
 // that expands it defines THTMLLINE_INLINE_DESTRUCTOR.
 #ifdef THTMLLINE_INLINE_DESTRUCTOR
+// FUNCTION: STARFLEETOP 0x0068eeb0
 inline tHTMLLine::~tHTMLLine()
 {
 }
