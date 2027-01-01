@@ -379,3 +379,42 @@ void fn_0074a6ca(unsigned short *value, int power, int extended)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0074a746
+int fn_0074a746(int fd, long size)
+{
+	char zeros[4096];
+	int result = 0;
+	long position, end;
+	if ((position = fn_0073c826(fd, 0, FILE_CURRENT)) != -1 &&
+			(end = fn_0073c826(fd, 0, FILE_END)) != -1) {
+		long remaining = size - end;
+		if (remaining > 0) {
+			memset(zeros, 0, sizeof(zeros));
+			int mode = fn_0074b63d(fd, 0x8000);
+			for (;;) {
+				int written = fn_0073c35e(fd, zeros, remaining >= 4096 ? 4096 : remaining);
+				if (written == -1) {
+					if (*fn_00737762() == ERROR_ACCESS_DENIED)
+						errno = EACCES;
+					result = -1;
+					break;
+				}
+				remaining -= written;
+				if (remaining <= 0)
+					break;
+			}
+			fn_0074b63d(fd, mode);
+		} else if (remaining < 0) {
+			fn_0073c826(fd, size, FILE_BEGIN);
+			result = SetEndOfFile((HANDLE)fn_00746c80(fd)) ? 0 : -1;
+			if (result == -1) {
+				errno = EACCES;
+				*fn_00737762() = GetLastError();
+			}
+		}
+		fn_0073c826(fd, position, FILE_BEGIN);
+		return result;
+	}
+	return -1;
+}
