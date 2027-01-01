@@ -343,3 +343,13 @@ void fn_007465b1(unsigned int *value)
 	for (int i = 0; i < 3; ++i)
 		*value++ = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x007465bd
+int fn_007465bd(const unsigned int *value)
+{
+	for (int i = 0; i < 3; ++i) {
+		if (value[i])
+			return 0;
+	}
+	return 1;
+}
