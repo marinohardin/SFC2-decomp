@@ -188,3 +188,15 @@ int fn_00748687(char *table, int hi, char **key)
 	}
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007486df
+void fn_007486df()
+{
+	g_00c8028c = strlen(g_00c80290) == 3;
+	g_00c80284 = strlen(g_00c80294) == 3;
+	g_00c80280 = 0;
+	g_00c80288 = g_00c8028c ? 2 : fn_00748d90(g_00c80290);
+	EnumSystemLocalesA(fn_00748766, LCID_INSTALLED);
+	if (!(g_00c80298 & 0x100) || !(g_00c80298 & 0x200) || !(g_00c80298 & 7))
+		g_00c80298 = 0;
+}
