@@ -279,3 +279,50 @@ int fn_0073b765(Record *e, Frame *frame, void *ctx, void *disp, Info *info, int 
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073b800
+void fn_0073b800(Record *e, Frame *frame, void *ctx, void *disp, Info *info, char nested, int depth, Frame *marker)
+{
+	char rethrow = 0;
+	int state = frame->state;
+	if (state < -1 || state >= info->states)
+		fn_0073c18b();
+	if (e->code == 0xe06d7363 && e->count == 3 && e->magic == 0x19930520 && !e->info) {
+		if (!((Thread *)fn_0073c023())->current)
+			return;
+		e = ((Thread *)fn_0073c023())->current;
+		ctx = ((Thread *)fn_0073c023())->context;
+		rethrow = 1;
+		if (!fn_007469e9(e, 1))
+			fn_0073c18b();
+		if (e->code == 0xe06d7363 && e->count == 3 && e->magic == 0x19930520 && !e->info)
+			fn_0073c18b();
+	}
+	if (e->code == 0xe06d7363 && e->count == 3 && e->magic == 0x19930520) {
+		unsigned i, end;
+		Block *block = fn_007360e6(info, depth, state, &i, &end);
+		for (; i < end; ++i, ++block) {
+			if (block->low > state || state > block->high)
+				continue;
+			Handler *handler = block->handlers;
+			for (int j = block->count; j > 0; --j, ++handler) {
+				List *types = e->info->types;
+				Conversion **item = types->items;
+				for (int k = types->count; k > 0; --k, ++item)
+					if (fn_0073ba5d(handler, *item, e->info)) {
+						fn_0073bb58(e, frame, ctx, disp, info, handler, *item, block, depth, marker, rethrow);
+						goto next;
+					}
+			}
+next:		;
+		}
+		if (nested)
+			fn_0073bedc(e, 1);
+		return;
+	} else if (!nested)
+		fn_0073b9b3(e, frame, ctx, disp, info, state, depth, marker);
+	else
+		fn_0073c12a();
+}
+
+// HYPOTHESIS: separate ordered loads from the catch block. Original qualifiers unknown.
