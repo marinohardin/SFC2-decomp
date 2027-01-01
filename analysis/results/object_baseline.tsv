@@ -157,6 +157,7 @@ copy	-	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
 # Accepted 2026-12-31 (Wave 29): what the copies of exe_copy_baseline.tsv of the same date differ in, and four of other kinds.
 # basic_stringbuf(int) 0x0040411e: one unit calls the library's locale constructor, the claiming one 0x00404184 by its claimed name.
 # ~RefCount 0x006d2860: declared only, 0x005d53f3 falls to 8.24%. overflow 0x0068eed0 and sgetc 0x00402cc1: declared only, still emitted.
+# do_decimal_point 0x007168e0: the same code, padded to 16 bytes in its speed-built unit; declared only, one unit of 67 stops emitting it.
 copy	-	??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z
 copy	-	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDABV?$allocator@D@1@@Z
 copy	-	??0?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@H@Z
@@ -188,6 +189,7 @@ copy	-	?Lock@?$tSingleAccessWrapper@V?$list@VtJob@tJobManager@@V?$allocator@VtJo
 copy	-	?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z
 copy	-	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z
 copy	-	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z
+copy	-	?do_decimal_point@?$numpunct@D@std@@MBEDXZ
 copy	-	?overflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z
 copy	-	?peek@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ
 copy	-	?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ

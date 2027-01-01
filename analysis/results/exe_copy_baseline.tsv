@@ -153,9 +153,6 @@ unsorted/fn_00550000.cpp	??1tMissionSelection@tChooseMissionRequest@nStoredProce
 # Accepted 2026-12-25: built for speed; each equals the copies already listed for its symbol.
 unsorted/fn_00636000.cpp	??0tCookie@@QAE@ABV0@@Z
 unsorted/fn_00636000.cpp	??1tPath@@UAE@XZ
-unsorted/tReconnector.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
-unsorted/tReconnector.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
-unsorted/tReconnector.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 # Accepted 2026-12-25: see the same symbol in object_baseline.tsv.
 Tiger/tgfsys.cpp	??1twPath@@QAE@XZ
 # Accepted 2026-12-25: built for speed; see the same symbols in object_baseline.tsv.
@@ -276,7 +273,6 @@ unsorted/fn_006B2000.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 # nDatabase__tAccessViolationOnNonLockedObject.cpp: the throw that emits 0x00705cd0 names the base copy in its table. Emitted by a plain copy under inline_depth( 0 ) instead: 0x00705cd0 falls from 100 to 54.11 and the base copy is still emitted.
 unsorted/nDatabase__tAccessViolationOnNonLockedObject.cpp	??0tBaseException@nException@@QAE@ABV01@@Z
 # Database.cpp, range erase of the map by allocator (0x007061d0): 176 bytes against 174, one other callee name (fn_00706890 for _Erase). With the library's names expanded: 256 bytes. With _Erase and erase declared only the copy goes and 0x00703b10 is exact, but two calls of 0x00703b10 then name X, claimed as Y.
-Common/Database/Database.cpp	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z
 # vector<byte>::insert: declared only: DatabaseObjectUpdate keeps its scores and still emits both; in CallStack 0x007120a0 falls to 5.84 and it is still emitted.
 Common/Database/DatabaseObjectUpdate.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
 Common/Database/DatabaseObjectUpdate.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
