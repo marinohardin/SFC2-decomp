@@ -105,3 +105,11 @@ void fn_0073ddb3(const char *text, int length, FILE *stream, int *count)
 			break;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0073ddeb
+int fn_0073ddeb(va_list *args)
+{
+	return va_arg(*args, int);
+}
+
+#include <stdarg.h>
