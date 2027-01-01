@@ -299,3 +299,14 @@ int fn_0074646b(const unsigned int *value, int bit)
 			return 0;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x007464b4
+int fn_007464b4(unsigned int *value, int bit)
+{
+	int index = bit / 32;
+	int shift = 31 - bit % 32;
+	int carry = fn_0074a076(value[index], 1U << shift, &value[index]);
+	while (--index >= 0 && carry)
+		carry = fn_0074a076(value[index], 1, &value[index]);
+	return carry;
+}
