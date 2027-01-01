@@ -74,3 +74,13 @@ int fn_0074a076(unsigned int a, unsigned int b, unsigned int *out)
 	*out = sum;
 	return overflow;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a0f5
+void fn_0074a0f5(unsigned int *value)
+{
+	unsigned int low = value[0] >> 31;
+	unsigned int middle = value[1] >> 31;
+	value[0] <<= 1;
+	value[1] = (value[1] << 1) | low;
+	value[2] = (value[2] << 1) | middle;
+}
