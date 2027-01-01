@@ -501,3 +501,9 @@ LONG WINAPI fn_0073caf7(EXCEPTION_POINTERS *info)
 		return g_00c7ffbc(info);
 	return EXCEPTION_CONTINUE_SEARCH;
 }
+
+// FUNCTION: STARFLEETOP 0x0073cb4e
+void fn_0073cb4e()
+{
+	SetUnhandledExceptionFilter(g_00c7ffbc);
+}
