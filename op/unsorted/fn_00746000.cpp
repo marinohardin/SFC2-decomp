@@ -567,3 +567,11 @@ int fn_00746a21(FARPROC p)
 		valid = 0;
 	return valid;
 }
+
+// FUNCTION: STARFLEETOP 0x00746a39
+int fn_00746a39(int fd)
+{
+	if ((unsigned)fd >= (unsigned)g_00c81b20)
+		return 0;
+	return descriptorGroup(fd >> 5)[fd & 31].flags & 0x40;
+}
