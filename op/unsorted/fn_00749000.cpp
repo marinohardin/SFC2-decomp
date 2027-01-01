@@ -90,3 +90,17 @@ int fn_00749e30(int ch, int type, int mask)
 	unsigned char c = (unsigned char)ch;
 	return (g_00c81c41[c] & mask) || (type ? g_0088ebda[c] & type : 0);
 }
+
+// FUNCTION: STARFLEETOP 0x00749e61
+int fn_00749e61(unsigned int threshold)
+{
+	g_00c81a10 = HeapAlloc(g_00c81a18, 0, 0x140);
+	if (!g_00c81a10)
+		return 0;
+	g_00c81a14 = threshold;
+	g_00c81a08 = 0;
+	g_00c81a0c = 0;
+	g_00c81a04 = g_00c81a10;
+	g_00c81a00 = 16;
+	return 1;
+}
