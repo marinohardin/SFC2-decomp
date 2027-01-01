@@ -447,3 +447,11 @@ int fn_007467e7(unsigned short *value, float *result)
 {
 	return fn_00746665(value, result, &g_0088f838);
 }
+
+// FUNCTION: STARFLEETOP 0x007467fd
+int fn_007467fd(double *result, const char *text)
+{
+	unsigned short value[6];
+	fn_00747041(value, &text, text, 0, 0, 0, 0);
+	return fn_007467d1(value, result);
+}
