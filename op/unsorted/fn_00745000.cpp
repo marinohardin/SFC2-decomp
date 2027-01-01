@@ -265,3 +265,47 @@ char *fn_007455f3(char *dest, const char *src, unsigned int count)
 	}
 	return dest;
 }
+
+// FUNCTION: STARFLEETOP 0x00745616
+int fn_00745616(int code, EXCEPTION_POINTERS *exception)
+{
+	int *thread = fn_0073c023();
+	fn_00745754_entry *entry = fn_00745754(code, (fn_00745754_entry *)thread[20]);
+	fn_00745616_handler handler;
+	if (!entry || !(handler = (fn_00745616_handler)entry->field8))
+		return UnhandledExceptionFilter(exception);
+	if (handler == (fn_00745616_handler)5) {
+		entry->field8 = 0;
+		return 1;
+	}
+	if (handler == (fn_00745616_handler)1)
+		return -1;
+	int saved = thread[21];
+	thread[21] = (int)exception;
+	if (entry->field4 == 8) {
+		for (int i = g_0088f710; i < g_0088f710 + g_0088f714; ++i)
+			((fn_00745754_entry *)thread[20])[i].field8 = 0;
+		int oldCode = thread[22];
+		if (entry->key == EXCEPTION_FLT_DIVIDE_BY_ZERO)
+			thread[22] = 0x83;
+		else if (entry->key == EXCEPTION_FLT_INVALID_OPERATION)
+			thread[22] = 0x81;
+		else if (entry->key == EXCEPTION_FLT_OVERFLOW)
+			thread[22] = 0x84;
+		else if (entry->key == EXCEPTION_FLT_UNDERFLOW)
+			thread[22] = 0x85;
+		else if (entry->key == EXCEPTION_FLT_DENORMAL_OPERAND)
+			thread[22] = 0x82;
+		else if (entry->key == EXCEPTION_FLT_INEXACT_RESULT)
+			thread[22] = 0x86;
+		else if (entry->key == EXCEPTION_FLT_STACK_CHECK)
+			thread[22] = 0x8a;
+		((fn_00745616_fp)handler)(8, thread[22]);
+		thread[22] = oldCode;
+	} else {
+		entry->field8 = 0;
+		handler(entry->field4);
+	}
+	thread[21] = saved;
+	return -1;
+}
