@@ -711,3 +711,17 @@ void fn_00746d21(int fd)
 {
 	LeaveCriticalSection(&descriptorGroup(fd >> 5)[fd & 31].lock);
 }
+
+// FUNCTION: STARFLEETOP 0x00746d43
+__int64 fn_00746d43(int fd, __int64 distance, int origin)
+{
+	if ((unsigned)fd < (unsigned)g_00c81b20 && (descriptorGroup(fd >> 5)[fd & 31].flags & 1)) {
+		fn_00746cc2(fd);
+		__int64 result = fn_00746db4(fd, distance, origin);
+		fn_00746d21(fd);
+		return result;
+	}
+	errno = 9;
+	*fn_00737762() = 0;
+	return -1;
+}
