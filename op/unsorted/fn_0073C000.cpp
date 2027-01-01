@@ -1,6 +1,79 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0073C000.cpp
-// Functions: 0x0073c010 to 0x0073cb5b, 27 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+extern char g_0088f698[];
+
+#include <stdlib.h>
+#include <windows.h>
+extern DWORD g_0088f150;
+extern "C" void __cdecl _amsg_exit(int code);
+void fn_0073c010(int *data);
+
+#include <new>
+
+#include <stdio.h>
+#include <errno.h>
+extern unsigned char *g_00c81a20[];
+extern unsigned char g_0088f5c0[];
+__int64 fn_00746d43(int fd, __int64 offset, int origin);
+int fn_00746a39(int fd);
+void fn_0073c4e9(FILE *stream);
+int fn_0073c2f9(int fd, const void *buffer, unsigned int count);
+long fn_0073c7c1(int fd, long offset, int origin);
+
+extern int g_00c81b20;
+unsigned long *fn_00737762();
+void fn_007376e6(unsigned long error);
+long fn_00746c80(int fd);
+void fn_00746cc2(int fd);
+void fn_00746d21(int fd);
+int fn_0073c35e(int fd, const void *buffer, unsigned int count);
+
+long fn_0073c826(int fd, long offset, int origin);
+
+extern int g_00c7fee0;
+
+__int64 fn_00746d43(int fd, __int64 offset, int origin);
+int fn_0074096a(int fd, void *buffer, unsigned int count);
+
+void fn_0073a9ef(FILE *stream);
+void fn_0073aa41(FILE *stream);
+__int64 fn_0073c631(FILE *stream);
+
+__int64 fn_00746d43(int fd, __int64 offset, int origin);
+
+int fn_0073c8c8(FILE *stream, __int64 offset, int origin);
+
+__int64 fn_00746d43(int fd, __int64 offset, int origin);
+__int64 fn_0073c631(FILE *stream);
+int fn_00736d20(FILE *stream);
+
+int fn_0073ca74(int fd);
+
+int fn_00746c01(int fd);
+
+__declspec(noreturn) void fn_0073c12a();
+int fn_00746a21(FARPROC p);
+
+extern LPTOP_LEVEL_EXCEPTION_FILTER g_00c7ffbc;
+
+#include <stdarg.h>
+#include <ctype.h>
+#include <string.h>
+extern unsigned short *g_0088ebd0;
+extern int g_0088eddc;
+extern char g_0088ede0;
+extern void (*g_0088f138)(int, void *, const char *);
+extern const unsigned char g_0088f158[], g_0088f160[];
+int fn_0073a6d1(int ch, int mask);
+int fn_0073d5e8(int *count, FILE *stream);
+void fn_0073d5d1(int ch, FILE *stream);
+int fn_0073d5b7(FILE *stream);
+int fn_0073d580(int ch);
+int fn_00746e39(unsigned short *out, const char *src, unsigned int count);
+
+int fn_0073cb5b(FILE *stream, const unsigned char *format, va_list args);
+
+// FUNCTION: STARFLEETOP 0x0073c010
+void fn_0073c010(int *data)
+{
+	data[0x50 / 4] = (int)g_0088f698;
+	data[0x14 / 4] = 1;
+}
