@@ -561,3 +561,15 @@ useNarrow:
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00745c1e
+void fn_00745c1e(unsigned int *version)
+{
+	*version = 0;
+	IMAGE_DOS_HEADER *image = (IMAGE_DOS_HEADER *)GetModuleHandleA(0);
+	if (image->e_magic == IMAGE_DOS_SIGNATURE && image->e_lfanew) {
+		IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)((char *)image + image->e_lfanew);
+		((unsigned char *)version)[0] = nt->OptionalHeader.MajorLinkerVersion;
+		((unsigned char *)version)[1] = nt->OptionalHeader.MinorLinkerVersion;
+	}
+}
