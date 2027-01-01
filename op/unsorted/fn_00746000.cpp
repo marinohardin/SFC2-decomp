@@ -483,3 +483,17 @@ void fn_00746857(char *out, int count, int *parts)
 	else
 		memmove(out, out + 1, strlen(out + 1) + 1);
 }
+
+// FUNCTION: STARFLEETOP 0x007468ce
+int *fn_007468ce(double value, int *parts, char *digits)
+{
+	_FP80 extended;
+	char converted[28];
+	fn_0074692a(&extended, &value);
+	parts[2] = fn_0074a217(extended, 17, 0, converted);
+	parts[0] = converted[2];
+	parts[1] = *(short *)converted;
+	strcpy(digits, converted + 4);
+	parts[3] = (int)digits;
+	return parts;
+}
