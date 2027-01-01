@@ -73,6 +73,8 @@ public:
 	// HYPOTHESIS: members because 0x00527c91 calls both with its this; the signatures follow that.
 	void fn_00527ccd(class tObject_00423a6a_entity* entity);
 	void fn_00528032();
+	// HYPOTHESIS: a member because 0x00528032 calls it with its this and the address of a leg.
+	void fn_005283f8(fn_00526d57_Element* leg);
 	float field_8;
 	float field_c;
 	long field_10;

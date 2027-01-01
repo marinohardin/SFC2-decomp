@@ -192,6 +192,112 @@ void tShipFlightPath::fn_00527ccd(class tObject_00423a6a_entity* entity)
 	}
 }
 
+#include "unsorted/fn_00527958_Holder.h"
+
+// HYPOTHESIS: a constant object, not a literal: the original negates it at run time.
+const double g_007b03d8 = 0.00001;
+
+// Lays out the legs of the path up to the time field_c: the turn first, in up to six chords of its
+// circle (or in one leg when the ship stands still), then a straight leg for the time that is left.
+// HYPOTHESIS: field_1c of a leg is the radius of the circle and field_20 to field_28 its centre, all
+// floats, by the x87 stores here; the header has them as longs.
+// FUNCTION: STARFLEETOP 0x00528032
+void tShipFlightPath::fn_00528032()
+{
+	float time = 0.0f;
+	short heading = ((fn_00526d57_Element*)field_28)->field_18;
+	tPoint3 position = *(tPoint3*)field_28;
+	float speed = field_8;
+	if ((field_2c < -g_007b03d8 || field_2c > g_007b03d8) && (field_30 < -g_007b03d8 || field_30 > g_007b03d8))
+	{
+		short rate = (short)field_2c;
+		float turnTime = fabs(field_30 / (float)rate);
+		if (speed <= 0.0f)
+		{
+			fn_00526d57_Element leg;
+			leg.fn_00527908();
+			float legTime = turnTime < field_c ? turnTime : field_c;
+			leg.field_10 = legTime;
+			leg.field_14 = 0.0f;
+			*(tPoint3*)&leg = position;
+			leg.field_c = heading;
+			leg.field_1a = rate;
+			leg.field_18 = heading;
+			time = legTime;
+			heading = (short)(heading + rate * legTime);
+			fn_005283f8(&leg);
+		}
+		else
+		{
+			float circumference = 8192.0f / abs(rate) * speed;
+			float radius = circumference / (2 * kPi);
+			float step = turnTime * (1.0f / 6.0f);
+			short turn = fn_inline_Angle(step * speed / radius);
+			short half = (kAngle180 - turn) / 2;
+			short toChord = kAngle90 - half;
+			short side;
+			if (rate < 0)
+			{
+				toChord = -toChord;
+				side = heading - kAngle90;
+				if (side < 0)
+				{
+					side += kAngle360;
+				}
+			}
+			else
+			{
+				side = (heading + kAngle90) & kAngleMask;
+			}
+			float chord = Sine(turn) * radius / Sine(half);
+			for (int i = 0; time < field_c && i < 6; i++)
+			{
+				fn_00526d57_Element leg;
+				leg.fn_00527908();
+				float legTime = field_c - time;
+				if (legTime > step)
+				{
+					legTime = step;
+				}
+				leg.field_10 = legTime;
+				leg.field_18 = heading + toChord;
+				if (leg.field_18 < 0.0f)
+				{
+					leg.field_18 += kAngle360;
+				}
+				leg.field_14 = chord / legTime;
+				*(tPoint3*)&leg = position;
+				leg.field_c = heading;
+				leg.field_1a = rate;
+				*(float*)&leg.field_1c = radius;
+				((tPoint3*)&leg.field_20)->z = position.z;
+				// The original takes the sine for both coordinates.
+				((tPoint3*)&leg.field_20)->x = position.x + Sine(side) * radius;
+				((tPoint3*)&leg.field_20)->y = position.y + Sine(side) * radius;
+				time += legTime;
+				position += *(tPoint3*)((fn_00527958_Holder*)&leg)->fn_00527958();
+				heading = (short)(heading + rate * leg.field_10) & kAngleMask;
+				fn_005283f8(&leg);
+			}
+		}
+	}
+	fn_00526d57_Element last;
+	last.fn_00527908();
+	if ((field_2c > -g_007b03d8 && field_2c < g_007b03d8) || time < field_c)
+	{
+		last.field_10 = field_c - time;
+		last.field_14 = speed;
+		last.field_18 = heading;
+		last.field_1a = 0;
+		*(tPoint3*)&last = position;
+		last.field_c = heading;
+		*(float*)&last.field_1c = 0.0f;
+		*(tPoint3*)&last.field_20 = position;
+		position += *(tPoint3*)((fn_00527958_Holder*)&last)->fn_00527958();
+		fn_005283f8(&last);
+	}
+}
+
 // HYPOTHESIS: the object is a tShipFlightPath (it is drawn with that class's 0x00528698) and the
 // argument is the view; the class and signature here are the ones the callers use.
 // FUNCTION: STARFLEETOP 0x00528532
