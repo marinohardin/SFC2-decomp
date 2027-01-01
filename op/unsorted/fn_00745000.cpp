@@ -322,3 +322,24 @@ fn_00745754_entry *fn_00745754(int key, fn_00745754_entry *table)
 		return 0;
 	return entry;
 }
+
+// FUNCTION: STARFLEETOP 0x0074578e
+unsigned char *fn_0074578e()
+{
+	if (!g_00c81d54)
+		fn_0073fa84();
+	unsigned char *p = g_00c82d84;
+	if (*p == '"') {
+		while (*++p != '"' && *p)
+			if (fn_00749e1f(*p))
+				++p;
+		if (*p == '"')
+			++p;
+	} else {
+		while (*p > ' ')
+			++p;
+	}
+	while (*p && *p <= ' ')
+		++p;
+	return p;
+}
