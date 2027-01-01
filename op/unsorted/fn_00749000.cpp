@@ -55,3 +55,25 @@ int fn_00749b4b(double value)
 		return negative ? 0x20 : 0x40;
 	return negative ? 8 : 0x100;
 }
+
+// FUNCTION: STARFLEETOP 0x00749da2
+char *fn_00749da2(const char *name)
+{
+	char **env = g_00c7ff98;
+	if (!g_00c81d50)
+		return 0;
+	if (!env) {
+		if (!g_00c7ffa0 || fn_0074b5cf())
+			return 0;
+		env = g_00c7ff98;
+	}
+	if (!env || !name)
+		return 0;
+	unsigned int length = strlen(name);
+	for (; *env; env++) {
+		if (strlen(*env) > length && (*env)[length] == '=' &&
+				!fn_0074b590(*env, name, length))
+			return *env + length + 1;
+	}
+	return 0;
+}
