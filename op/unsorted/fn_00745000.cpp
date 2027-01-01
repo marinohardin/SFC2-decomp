@@ -497,3 +497,67 @@ void fn_00745938(unsigned char *cmd, char **argv, char *out, int *argc, int *siz
 		*argv = 0;
 	++*argc;
 }
+
+// FUNCTION: STARFLEETOP 0x00745aec
+char *fn_00745aec()
+{
+	wchar_t *wide = 0;
+	char *narrow = 0;
+	if (!g_00c80218) {
+		wide = GetEnvironmentStringsW();
+		if (wide)
+			{ g_00c80218 = 1; goto useWide; }
+		else {
+			narrow = GetEnvironmentStringsA();
+			if (!narrow)
+				return 0;
+			g_00c80218 = 2;
+			goto useNarrow;
+		}
+	}
+	if (g_00c80218 == 1) {
+useWide:
+		if (!wide && !(wide = GetEnvironmentStringsW()))
+			return 0;
+		wchar_t *end = wide;
+		while (*end) {
+			while (*++end)
+				;
+			++end;
+		}
+		int count = end - wide + 1;
+		int bytes = WideCharToMultiByte(0, 0, wide, count, 0, 0, 0, 0);
+		char *result;
+		if (!bytes || !(result = (char *)malloc(bytes))) {
+			FreeEnvironmentStringsW(wide);
+			return 0;
+		}
+		if (!WideCharToMultiByte(0, 0, wide, count, result, bytes, 0, 0)) {
+			::operator delete(result);
+			result = 0;
+		}
+		FreeEnvironmentStringsW(wide);
+		return result;
+	}
+	if (g_00c80218 == 2) {
+useNarrow:
+		if (!narrow && !(narrow = GetEnvironmentStringsA()))
+			return 0;
+		char *end = narrow;
+		while (*end) {
+			while (*++end)
+				;
+			++end;
+		}
+		int bytes = end - narrow + 1;
+		char *result = (char *)malloc(bytes);
+		if (!result) {
+			FreeEnvironmentStringsA(narrow);
+			return 0;
+		}
+		memcpy(result, narrow, bytes);
+		FreeEnvironmentStringsA(narrow);
+		return result;
+	}
+	return 0;
+}
