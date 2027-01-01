@@ -169,3 +169,22 @@ int fn_0074850a(char *input, unsigned short *ids, char *output)
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00748687
+int fn_00748687(char *table, int hi, char **key)
+{
+	int lo = 0;
+	int result = 1;
+	while (lo <= hi && result) {
+		int mid = (lo + hi) / 2;
+		char *entry = table + mid * 8;
+		result = stricmp(*key, *(const char *const *)entry);
+		if (!result)
+			*key = entry + 4;
+		else if (result < 0)
+			hi = mid - 1;
+		else
+			lo = mid + 1;
+	}
+	return result;
+}
