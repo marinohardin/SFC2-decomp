@@ -472,3 +472,16 @@ int DName::fn_00744d54() const
 			count += p->length();
 	return count;
 }
+
+// FUNCTION: STARFLEETOP 0x00744d7b
+char DName::fn_00744d7b() const
+{
+	fn_0074538f_node *last = 0;
+	if (!fn_00744d09())
+		for (fn_0074538f_node *p = node; p; p = p->next)
+			if (p->length())
+				last = p;
+	if (last)
+		return last->lastChar();
+	return 0;
+}
