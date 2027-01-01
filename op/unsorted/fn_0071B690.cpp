@@ -342,7 +342,7 @@ inline tAccessPointer<tnPtrType,tnPtrGuard>::tAccessPointer( tnPtrType* pointer,
 // manager's list.
 // MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
 // FUNCTION: STARFLEETOP 0x0071bcf0
-template<> tSingleAccessWrapper< std::list< tJobManager::tJob > >::iPtr tSingleAccessWrapper< std::list< tJobManager::tJob > >::Lock()
+template<> inline tSingleAccessWrapper< std::list< tJobManager::tJob > >::iPtr tSingleAccessWrapper< std::list< tJobManager::tJob > >::Lock()
 {
 	fPointerOptex.Enter();
 	return iPtr( fpPointer, this );
@@ -360,3 +360,8 @@ void fn_emit_0071bba0( fn_0071bba0_wrapper* first, fn_0071bef0_wrapper* second )
 	first->~fn_0071bba0_wrapper();
 	second->~fn_0071bef0_wrapper();
 }
+
+// MATCH-ONLY: makes VC6 emit Lock, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_0071bcf0( tSingleAccessWrapper< std::list< tJobManager::tJob > >& jobs ) { jobs.Lock(); }
+#pragma inline_depth()

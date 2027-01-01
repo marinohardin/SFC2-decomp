@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+namespace nSwitch { class __declspec( novtable ) tResponse; }	// MATCH-ONLY: no vftable of the base from here, nor its deleting destructor (0x00716250)
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexUpdateRequest.h"
 
 // MATCH-ONLY: never called; the implicit copy constructor makes this unit emit the vftable,

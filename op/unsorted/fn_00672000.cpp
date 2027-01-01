@@ -200,7 +200,7 @@ typedef std::map<tString, tConnector *, less_ss> fn_00671d80_map;
 // so that VC6 calls them and emits no copy of them.
 namespace std
 {
-template<> void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V );	// 0x00672800
+template<> inline void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V );	// 0x00672800
 }
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
 template<> fn_00671d80_map::_Imp::iterator fn_00671d80_map::_Imp::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00672530
@@ -332,7 +332,7 @@ void fn_emit_006722c0::use( const value_type& value ) { insert( value ); }
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x006724f0
-pair<fn_006dc5c0_tree::iterator, bool>::pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2 ) : first( _V1 ), second( _V2 )
+inline pair<fn_006dc5c0_tree::iterator, bool>::pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2 ) : first( _V1 ), second( _V2 )
 {
 }
 }
@@ -483,7 +483,7 @@ class tCoopThread;
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x006727e0
-void _Construct( tCoopThread **_P, tCoopThread *const& _V )
+template<> inline void _Construct( tCoopThread **_P, tCoopThread *const& _V )
 {
 	new ((void *)_P) tCoopThread*( _V );
 }
@@ -493,7 +493,7 @@ void _Construct( tCoopThread **_P, tCoopThread *const& _V )
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00672800
-template<> void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V )
+template<> inline void _Construct( fn_00671d80_map::value_type* _P, const fn_00671d80_map::value_type& _V )
 {
 	new ( (void*)_P ) fn_00671d80_map::value_type( _V );
 }
@@ -602,3 +602,13 @@ tQBoxRectListEx g_00c68c10;
 // FUNCTION: STARFLEETOP 0x006729c0
 // FUNCTION: STARFLEETOP 0x006729b0
 tSysMemSurf g_00c68ba8;
+
+// MATCH-ONLY: makes VC6 emit the pair constructor (0x006724f0) and the two _Construct copies, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006724f0( const fn_006dc5c0_tree::iterator& where, tCoopThread** thread, fn_00671d80_map::value_type* value )
+{
+	std::pair<fn_006dc5c0_tree::iterator, bool> result( where, true );
+	std::_Construct( thread, *thread );
+	std::_Construct( value, *value );
+}
+#pragma inline_depth()

@@ -77,14 +77,14 @@ class tNotifiee;
 // instantiation whose constructor the exe's other callers name.
 
 // tObject_004cf9b3 is in unsorted/tObject_004cf9b3.h; empty lines keep the line numbers.
-
-
-
-
-
-
-
-
+#include "unsorted/fn_004d1fcf_owner.h"
+// MATCH-ONLY: the set's tree destructor is claimed as fn_004d1fcf_owner's (0x004d1b97); the set's
+// own, below, calls it by that name.
+typedef std::set<tNotifiee *>::_Imp fn_004d1b97_tree;
+template<> inline fn_004d1b97_tree::~_Tree()
+{
+	( (fn_004d1fcf_owner *)this )->fn_004d1b97();
+}
 
 
 

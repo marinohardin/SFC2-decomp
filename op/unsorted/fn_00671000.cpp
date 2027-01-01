@@ -11,6 +11,8 @@
 #include "unsorted/fn_004d1fcf_owner.h"
 #include "unsorted/fn_00672780_tree.h"
 #include "unsorted/tListIterator_004cf9b3.h"
+#include "Common/DataStore/Streamable.h"
+namespace std { template<> void _Construct( pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* _P, const pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>& _V ); }	// MATCH-ONLY: called (0x006fa1b0), never emitted here
 
 // HYPOTHESIS: tNotifier's set, on the tree of fn_004832b3_elem, whose _Erase (0x00450cb5) the
 // original shares with it.

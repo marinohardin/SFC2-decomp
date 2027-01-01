@@ -15,135 +15,135 @@ typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::_Im
 
 // MATCH-ONLY: the library's members below are written out as specializations so that each claim
 // has a line of its own; inline, so that other units may emit their own copies.
-// FUNCTION: STARFLEETOP 0x0070d180
-template<> inline fn_0070d560_tree::iterator fn_0070d560_tree::erase( iterator _P )
-{
-	_Nodeptr _X;
-	_Nodeptr _Y = ( _P++ )._Mynode();
-	_Nodeptr _Z = _Y;
-	if ( _Left( _Y ) == _Nil )
-		_X = _Right( _Y );
-	else if ( _Right( _Y ) == _Nil )
-		_X = _Left( _Y );
-	else
-		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
-	if ( _Y != _Z )
-	{
-		_Parent( _Left( _Z ) ) = _Y;
-		_Left( _Y ) = _Left( _Z );
-		if ( _Y == _Right( _Z ) )
-			_Parent( _X ) = _Y;
-		else
-		{
-			_Parent( _X ) = _Parent( _Y );
-			_Left( _Parent( _Y ) ) = _X;
-			_Right( _Y ) = _Right( _Z );
-			_Parent( _Right( _Z ) ) = _Y;
-		}
-		if ( _Root() == _Z )
-			_Root() = _Y;
-		else if ( _Left( _Parent( _Z ) ) == _Z )
-			_Left( _Parent( _Z ) ) = _Y;
-		else
-			_Right( _Parent( _Z ) ) = _Y;
-		_Parent( _Y ) = _Parent( _Z );
-		std::swap( _Color( _Y ), _Color( _Z ) );
-		_Y = _Z;
-	}
-	else
-	{
-		_Parent( _X ) = _Parent( _Y );
-		if ( _Root() == _Z )
-			_Root() = _X;
-		else if ( _Left( _Parent( _Z ) ) == _Z )
-			_Left( _Parent( _Z ) ) = _X;
-		else
-			_Right( _Parent( _Z ) ) = _X;
-		if ( _Lmost() != _Z )
-			;
-		else if ( _Right( _Z ) == _Nil )
-			_Lmost() = _Parent( _Z );
-		else
-			_Lmost() = _Min( _X );
-		if ( _Rmost() != _Z )
-			;
-		else if ( _Left( _Z ) == _Nil )
-			_Rmost() = _Parent( _Z );
-		else
-			_Rmost() = _Max( _X );
-	}
-	if ( _Color( _Y ) == _Black )
-	{
-		while ( _X != _Root() && _Color( _X ) == _Black )
-			if ( _X == _Left( _Parent( _X ) ) )
-			{
-				_Nodeptr _W = _Right( _Parent( _X ) );
-				if ( _Color( _W ) == _Red )
-				{
-					_Color( _W ) = _Black;
-					_Color( _Parent( _X ) ) = _Red;
-					_Lrotate( _Parent( _X ) );
-					_W = _Right( _Parent( _X ) );
-				}
-				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
-				{
-					_Color( _W ) = _Red;
-					_X = _Parent( _X );
-				}
-				else
-				{
-					if ( _Color( _Right( _W ) ) == _Black )
-					{
-						_Color( _Left( _W ) ) = _Black;
-						_Color( _W ) = _Red;
-						_Rrotate( _W );
-						_W = _Right( _Parent( _X ) );
-					}
-					_Color( _W ) = _Color( _Parent( _X ) );
-					_Color( _Parent( _X ) ) = _Black;
-					_Color( _Right( _W ) ) = _Black;
-					_Lrotate( _Parent( _X ) );
-					break;
-				}
-			}
-			else
-			{
-				_Nodeptr _W = _Left( _Parent( _X ) );
-				if ( _Color( _W ) == _Red )
-				{
-					_Color( _W ) = _Black;
-					_Color( _Parent( _X ) ) = _Red;
-					_Rrotate( _Parent( _X ) );
-					_W = _Left( _Parent( _X ) );
-				}
-				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
-				{
-					_Color( _W ) = _Red;
-					_X = _Parent( _X );
-				}
-				else
-				{
-					if ( _Color( _Left( _W ) ) == _Black )
-					{
-						_Color( _Right( _W ) ) = _Black;
-						_Color( _W ) = _Red;
-						_Lrotate( _W );
-						_W = _Left( _Parent( _X ) );
-					}
-					_Color( _W ) = _Color( _Parent( _X ) );
-					_Color( _Parent( _X ) ) = _Black;
-					_Color( _Left( _W ) ) = _Black;
-					_Rrotate( _Parent( _X ) );
-					break;
-				}
-			}
-		_Color( _X ) = _Black;
-	}
-	_Destval( &_Value( _Y ) );
-	_Freenode( _Y );
-	--_Size;
-	return ( _P );
-}
+#include "unsorted/fn_0070d180_erase.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0070d560
 template<> inline fn_0070d560_tree::_Pairii fn_0070d560_tree::equal_range( const nDatabase::tID& _Kv )
@@ -224,130 +224,130 @@ fn_0070d560_access::tInit fn_0070d560_access::fn_emit_0070d620()
 	return &fn_0070d560_access::_Init;
 }
 
-typedef std::vector<nDatabase::tStreamDatabaseStorage::tBlock> fn_0070dc60_vector;
+#include "unsorted/fn_0070d6d0_insert.h"
 
-// The library's _Construct for one block, which the members below call; defined at 0x0070dd70.
-namespace std
-{
-template<> inline void _Construct( nDatabase::tStreamDatabaseStorage::tBlock* _P,
-	const nDatabase::tStreamDatabaseStorage::tBlock& _V );
-}
 
-// The two members the insert expands; defined at 0x0070dc60 and 0x0070dca0.
-template<> inline fn_0070dc60_vector::iterator fn_0070dc60_vector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
-template<> inline void fn_0070dc60_vector::_Ufill( iterator _F, size_type _N, const nDatabase::tStreamDatabaseStorage::tBlock& _X );
 
-// FUNCTION: STARFLEETOP 0x0070d6d0
-template<> inline void fn_0070dc60_vector::insert( iterator _P, size_type _M, const nDatabase::tStreamDatabaseStorage::tBlock& _X )
-{
-	if ( _End - _Last < _M )
-	{
-		size_type _N = size() + ( _M < size() ? size() : _M );
-		iterator _S = allocator.allocate( _N, (void *)0 );
-		iterator _Q = _Ucopy( _First, _P, _S );
-		_Ufill( _Q, _M, _X );
-		_Ucopy( _P, _Last, _Q + _M );
-		_Destroy( _First, _Last );
-		allocator.deallocate( _First, _End - _First );
-		_End = _S + _N;
-		_Last = _S + size() + _M;
-		_First = _S;
-	}
-	else if ( _Last - _P < _M )
-	{
-		_Ucopy( _P, _Last, _P + _M );
-		_Ufill( _Last, _M - ( _Last - _P ), _X );
-		std::fill( _P, _Last, _X );
-		_Last += _M;
-	}
-	else if ( 0 < _M )
-	{
-		_Ucopy( _Last - _M, _Last, _Last );
-		std::copy_backward( _P, _Last - _M, _Last );
-		std::fill( _P, _P + _M, _X );
-		_Last += _M;
-	}
-}
 
-// The library's _Construct for one pair, which the insert calls; defined at 0x0070dd90.
-namespace std
-{
-template<> inline void _Construct( pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >* _P,
-	const pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >& _V );
-}
 
-// FUNCTION: STARFLEETOP 0x0070d9d0
-template<> inline fn_0070d560_tree::iterator fn_0070d560_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
-{
-	_Nodeptr _Z = _Buynode( _Y, _Red );
-	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	_Consval( &_Value( _Z ), _V );
-	++_Size;
-	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
-	{
-		_Left( _Y ) = _Z;
-		if ( _Y == _Head )
-		{
-			_Root() = _Z;
-			_Rmost() = _Z;
-		}
-		else if ( _Y == _Lmost() )
-			_Lmost() = _Z;
-	}
-	else
-	{
-		_Right( _Y ) = _Z;
-		if ( _Y == _Rmost() )
-			_Rmost() = _Z;
-	}
-	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
-		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
-		{
-			_Y = _Right( _Parent( _Parent( _X ) ) );
-			if ( _Color( _Y ) == _Red )
-			{
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Y ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_X = _Parent( _Parent( _X ) );
-			}
-			else
-			{
-				if ( _X == _Right( _Parent( _X ) ) )
-				{
-					_X = _Parent( _X );
-					_Lrotate( _X );
-				}
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_Rrotate( _Parent( _Parent( _X ) ) );
-			}
-		}
-		else
-		{
-			_Y = _Left( _Parent( _Parent( _X ) ) );
-			if ( _Color( _Y ) == _Red )
-			{
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Y ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_X = _Parent( _Parent( _X ) );
-			}
-			else
-			{
-				if ( _X == _Left( _Parent( _X ) ) )
-				{
-					_X = _Parent( _X );
-					_Rrotate( _X );
-				}
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_Lrotate( _Parent( _Parent( _X ) ) );
-			}
-		}
-	_Color( _Root() ) = _Black;
-	return ( iterator( _Z ) );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/fn_0070d9d0_insert.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0070dc20
 template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Min( _Nodeptr _P )
@@ -367,20 +367,20 @@ template<> inline fn_0070d560_tree::_Nodeptr fn_0070d560_tree::_Buynode( _Nodept
 	return ( _S );
 }
 
-// FUNCTION: STARFLEETOP 0x0070dc60
-template<> inline fn_0070dc60_vector::iterator fn_0070dc60_vector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P )
-{
-	for ( ; _F != _L; ++_P, ++_F )
-		allocator.construct( _P, *_F );
-	return ( _P );
-}
 
-// FUNCTION: STARFLEETOP 0x0070dca0
-template<> inline void fn_0070dc60_vector::_Ufill( iterator _F, size_type _N, const nDatabase::tStreamDatabaseStorage::tBlock& _X )
-{
-	for ( ; 0 < _N; --_N, ++_F )
-		allocator.construct( _F, _X );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0070dcd0
 template<> inline void fn_0070d560_tree::iterator::_Dec()
@@ -400,21 +400,21 @@ template<> inline void fn_0070d560_tree::iterator::_Dec()
 
 namespace std
 {
-// FUNCTION: STARFLEETOP 0x0070dd30
-template<> inline nDatabase::tStreamDatabaseStorage::tBlock* copy( nDatabase::tStreamDatabaseStorage::tBlock* _F,
-	nDatabase::tStreamDatabaseStorage::tBlock* _L, nDatabase::tStreamDatabaseStorage::tBlock* _X )
-{
-	for ( ; _F != _L; ++_X, ++_F )
-		*_X = *_F;
-	return ( _X );
-}
 
-// FUNCTION: STARFLEETOP 0x0070dd70
-template<> inline void _Construct( nDatabase::tStreamDatabaseStorage::tBlock* _P,
-	const nDatabase::tStreamDatabaseStorage::tBlock& _V )
-{
-	new ( (void*)_P ) nDatabase::tStreamDatabaseStorage::tBlock( _V );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0070dd90
 template<> inline void _Construct( pair< const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >* _P,

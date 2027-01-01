@@ -89,6 +89,7 @@ typedef std::map< long, fn_00720ee0_value > fn_00720ee0_index;
 #include "unsorted/fn_00720d50_vector.h"
 #include "unsorted/fn_00722310_elem.h"
 #include "unsorted/tJobManager.h"
+namespace std { template<> void _Construct( pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >* _P, const pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> >& _V ); }	// MATCH-ONLY: called (0x00722470), never emitted here
 
 // MATCH-ONLY: the map's Lock and its pointer's Done are bodies the linker shares; the symbol table
 // names them for the job manager's list.
@@ -352,3 +353,7 @@ void fn_emit_00720fd0( void* tree )
 	new ( tree ) std::map< char, eMapObjectType >::_Imp( std::less< char >(), false, std::allocator< eMapObjectType >() );
 }
 #pragma inline_depth()
+
+// MATCH-ONLY: the smart pointer's destructor, after the functions that call the game's copy: the map's
+// value (0x00720d40), whose destructor VC6 compiles last, expands it, as the claimed copy does.
+inline tSmartPtr<tLanguageTag>::~tSmartPtr() {}

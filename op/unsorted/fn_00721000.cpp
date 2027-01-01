@@ -206,7 +206,7 @@ void fn_emit_00721350( void* use )
 // The library's single-element erase of the language tags' multimap, which the range erase above calls.
 // MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
 // FUNCTION: STARFLEETOP 0x00721380
-template<> fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _P )
+template<> inline fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _P )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( _P++ )._Mynode();

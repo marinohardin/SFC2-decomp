@@ -17,34 +17,34 @@
 #include "unsorted/fn_0042da9a_iterator.h"
 #include "unsorted/fn_005727a2_map.h"
 
-// The library's tree insert, which the original expands in the map's (0x007060e0).
-// MATCH-ONLY: a specialization that calls the node insertion (0x005727a2) and the iterator's step
-// back (0x0042dcfb) by the names their addresses have.
-template<> inline fn_007061d0_tree::_Pairib fn_007061d0_tree::insert( const value_type& _V )
-{
-	typedef iterator (fn_007061d0_tree::*iInsert)( _Nodeptr, _Nodeptr, const value_type& );
-	_Nodeptr _X = _Root();
-	_Nodeptr _Y = _Head;
-	bool _Ans = true;
-	while ( _X != _Nil )
-	{
-		_Y = _X;
-		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
-		_X = _Ans ? _Left( _X ) : _Right( _X );
-	}
-	if ( _Multi )
-		return ( _Pairib( ( this->*(iInsert)&fn_005727a2_map::fn_005727a2 )( _X, _Y, _V ), true ) );
-	iterator _P = iterator( _Y );
-	if ( !_Ans )
-		;
-	else if ( _P == begin() )
-		return ( _Pairib( ( this->*(iInsert)&fn_005727a2_map::fn_005727a2 )( _X, _Y, _V ), true ) );
-	else
-		( (fn_0042da9a_iterator *)&_P )->fn_0042dcfb();
-	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
-		return ( _Pairib( ( this->*(iInsert)&fn_005727a2_map::fn_005727a2 )( _X, _Y, _V ), true ) );
-	return ( _Pairib( _P, false ) );
-}
+// MATCH-ONLY: the tree's insert, which the original expands in the map's (0x007060e0).
+#include "unsorted/fn_007060e0_insert.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -582,7 +582,7 @@ void fn_emit_00706ed0( const fn_007133b0_tree& tree, const nDatabase::tID& id )
 #pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00706f20
-template<> fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatabase::tID& _Kv )
+template<> inline fn_007133b0_tree::_Pairii fn_007133b0_tree::equal_range( const nDatabase::tID& _Kv )
 {
 	_Nodeptr _X = _Root();
 	_Nodeptr _U = _Head;
@@ -699,3 +699,8 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::_Insert( _Nodeptr
 	_Color( _Root() ) = _Black;
 	return ( iterator( _Z ) );
 }
+
+// MATCH-ONLY: makes VC6 emit the equal_range, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00706f20( fn_007133b0_tree& tree, const nDatabase::tID& id ) { tree.equal_range( id ); }
+#pragma inline_depth()

@@ -1,6 +1,7 @@
 // unsorted/tNetControl_00434289.cpp: functions of the 4 KB page at 0x00434289.
 // Evidence:  page (functions with no unit or class evidence; original file unknown)
 
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #define TNETCONTROL_FN_004342EB
 #include "unsorted/tNetControl.h"
 #include "unsorted/c_tNetControl_8CC4_entry.h"
@@ -18,7 +19,6 @@
 #include "unsorted/fn_00430837_owner.h"
 #include "unsorted/fn_00432316_owner.h"
 #include "unsorted/tMetaClientMapPanel.h"
-
 extern tEntityMgr g_008e1060;
 
 unsigned long fn_00432316();

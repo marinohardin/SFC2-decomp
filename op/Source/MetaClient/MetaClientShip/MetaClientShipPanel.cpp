@@ -2,6 +2,7 @@
 // Functions: 0x005f2356 to 0x005f2c39, 8 in op/UNITS.tsv
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #define tMetaClientShipPanel_field_e0_bytes
 #define DATABASEID_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x005f2c39 calls the copy (0x00564909)
 #include "unsorted/tMetaClientShipPanelCreator.h"
@@ -13,7 +14,6 @@
 #include "unsorted/tObject_0090b730.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Timer/Timer.h"
-
 void fn_004d3306( long arg1 );
 bool fn_004d31b2( long arg1, long arg2 );
 

@@ -16,7 +16,7 @@ void fn_004bcf87()
 
 // The class of fn_004bcfd3_class's object under the name the destructor (0x004bd1d1) and the
 // assignment (0x004bd187) are claimed with; both are defined in unsorted/fn_004BD000.cpp.
-class fn_004bd1ee_object;
+#include "unsorted/fn_004bd1ee_object.h"
 template<> c_auto_ptr<fn_004bd1ee_object> &c_auto_ptr<fn_004bd1ee_object>::operator=( const c_auto_ptr<fn_004bd1ee_object> &_Y ) throw();
 template<> c_auto_ptr<fn_004bd1ee_object>::~c_auto_ptr();
 

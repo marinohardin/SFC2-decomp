@@ -3,13 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' members are called, never emitted here
 #include <vector>
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tAddItem.h"
 #include "unsorted/tRemoveItem.h"
 #include "unsorted/tRemoveItem_0060435f.h"
 #include "unsorted/tRemoveItem_00604390.h"
-
 extern "C" int atexit(void (*func)(void));
 
 // The element is in unsorted/fn_00604423_elem.h; empty lines keep the line numbers.

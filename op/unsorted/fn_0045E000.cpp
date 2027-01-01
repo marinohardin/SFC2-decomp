@@ -86,7 +86,7 @@ void fn_0045e01d_object::fn_0045e12d()
 
 // The library's exception classes (unsorted/logic_error.h), emitted here by the throw above.
 // FUNCTION: STARFLEETOP 0x0045e1eb
-void std::logic_error::_Doraise() const
+inline void std::logic_error::_Doraise() const
 {
 	throw *this;
 }
@@ -106,7 +106,7 @@ inline std::length_error::~length_error()
 }
 
 // FUNCTION: STARFLEETOP 0x0045e2fb
-void std::length_error::_Doraise() const
+inline void std::length_error::_Doraise() const
 {
 	throw *this;
 }

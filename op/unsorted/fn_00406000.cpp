@@ -124,7 +124,7 @@ template<> std::codecvt<char, char, int>::codecvt(size_t _R);
 
 namespace std {
 // FUNCTION: STARFLEETOP 0x00406355
-template<> const std::codecvt<char, char, int>& use_facet(const std::locale& _L, const std::codecvt<char, char, int>*, bool _Cfacet)
+template<> inline const std::codecvt<char, char, int>& use_facet(const std::locale& _L, const std::codecvt<char, char, int>*, bool _Cfacet)
 {
     static const std::locale::facet* _Psave = 0;
     std::_Lockit _Lk;
@@ -1006,3 +1006,11 @@ void fn_00406c9b()
 
 // The ship list columns' setters of single fields of a ship's specs.
 #include "unsorted/fn_004075bf_setters.h"
+
+// MATCH-ONLY: makes VC6 emit use_facet, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00406355( std::locale& loc, std::codecvt<char, char, int>* facet )
+{
+	std::use_facet( loc, facet, true );
+}
+#pragma inline_depth()

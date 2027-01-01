@@ -287,7 +287,7 @@ void fn_0068ed40_Vec::fn_0068ed40()
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x0068ed80
-unsigned int vector< tSmartPtr< tLanguageTag > >::capacity() const
+inline unsigned int vector< tSmartPtr< tLanguageTag > >::capacity() const
 {
 	return _First == 0 ? 0 : _End - _First;
 }
@@ -325,3 +325,8 @@ int * fn_0068edd0_owner::fn_0068edd0()
 {
 	return &m_28;
 }
+
+// MATCH-ONLY: makes VC6 emit capacity, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+unsigned int fn_emit_0068ed80( const std::vector< tSmartPtr< tLanguageTag > >& tags ) { return tags.capacity(); }
+#pragma inline_depth()

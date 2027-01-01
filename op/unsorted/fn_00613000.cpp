@@ -56,7 +56,7 @@ fn_00613240_tree::iterator fn_00613240_tree::fn_00613240( const unsigned long& k
 
 // The library's _Erase, under the name the table gives this address.
 // FUNCTION: STARFLEETOP 0x00613280
-template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X )
+template<> inline void fn_0060fd00_imp::_Erase( _Nodeptr _X )
 {
 	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
 	{
@@ -651,4 +651,10 @@ void fn_emit_006135a0( fn_006135a0_tree* tree, const fn_006135a0_tree::value_typ
 {
 	tree->insert( value );
 }
+#pragma inline_depth()
+
+// MATCH-ONLY: makes VC6 emit the _Erase, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+struct fn_emit_00613280 : public fn_0060fd00_imp { void use( _Nodeptr node ); };
+void fn_emit_00613280::use( _Nodeptr node ) { _Erase( node ); }
 #pragma inline_depth()

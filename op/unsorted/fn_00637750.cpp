@@ -38,7 +38,7 @@ template<> inline void _Construct( fn_00637750_map::value_type *_P, const fn_006
 }
 
 // FUNCTION: STARFLEETOP 0x006377b0
-template<> void _Distance( fn_00637750_map::const_iterator _F, fn_00637750_map::const_iterator _L, unsigned int &_N, bidirectional_iterator_tag )
+template<> inline void _Distance( fn_00637750_map::const_iterator _F, fn_00637750_map::const_iterator _L, unsigned int &_N, bidirectional_iterator_tag )
 {
 	for ( ; _F != _L; ++_F )
 		++_N;

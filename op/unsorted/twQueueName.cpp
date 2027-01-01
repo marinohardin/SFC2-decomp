@@ -6,7 +6,16 @@
 #include "unsorted/twIORequest.h"
 
 // FUNCTION: STARFLEETOP 0x00635310
-twQueueName::twQueueName( const twQueueName &other )
+inline twQueueName::twQueueName( const twQueueName &other )
 {
 	f_00 = other.f_00;
 }
+
+// MATCH-ONLY: the constructor above is inline, as the copy in Tiger/twfsys.cpp is; with expansion off, a copy
+// makes this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_00635310( const twQueueName &name )
+{
+	twQueueName copy( name );
+}
+#pragma inline_depth()

@@ -51,12 +51,26 @@ public:
 };
 
 
-template<> inline void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done()
+// MATCH-ONLY: Done (0x0072cae0) is declared only, so that no copy of it is emitted here; where the
+// original expands it, it goes by a name of its own.
+template<> void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done();
+class fn_0072cae0_wrapper : public fn_0071bcf0_wrapper
+{
+public:
+	void ExpandedDone() const { fPointerOptex.Leave(); }
+};
+class fn_0072cae0_pointer : public fn_0071bcf0_wrapper::iPtr
+{
+public:
+	void ExpandedDone();
+};
+
+inline void fn_0072cae0_pointer::ExpandedDone()
 {
 	fn_0071f1d0_guard guard( &fAccess );
 	if( fPointer != NULL )
 	{
-		fPointerGuard->Done();
+		( (const fn_0072cae0_wrapper*)fPointerGuard )->ExpandedDone();
 		fPointer = NULL;
 	}
 }
@@ -73,20 +87,6 @@ template<> inline tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::~tAcc
 }
 
 #include "unsorted/fn_00722760_scalar.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -122,7 +122,7 @@ void nSwitch::tSwitchDirectory::fn_0071f1d0()
 			if( it->Get() )
 				it->Get()->vfunction4();
 		}
-		pipes.Done();
+		( (fn_0072cae0_pointer&)pipes ).ExpandedDone();
 	}
 	if( fpDefaultPipe.Get() )
 		fpDefaultPipe.Get()->vfunction4();
@@ -150,7 +150,7 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 			if( it->Get() )
 				done = it->Get()->vfunction5();
 		}
-		pipes.Done();
+		( (fn_0072cae0_pointer&)pipes ).ExpandedDone();
 	}
 	if( done )
 	{

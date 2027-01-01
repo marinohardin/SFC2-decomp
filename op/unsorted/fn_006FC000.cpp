@@ -4,22 +4,22 @@
 // Profile:   sdk-release (harness/units.json)
 
 // MATCH-ONLY: _Xran calls the game's copies of these members of basic_string; none is emitted here.
+#define OUT_OF_RANGE_VFTABLE_BY_ADDRESS	// MATCH-ONLY: see unsorted/logic_error.h
 #define XSTRING_OUT_OF_LINE_ASSIGN	// 0x00403b49
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
 #define XSTRING_OUT_OF_LINE_GROW	// 0x00403dae
 #define XSTRING_OUT_OF_LINE_TIDY	// 0x005da20a
+#include "unsorted/fn_006fcc80_string.h"	// MATCH-ONLY: the copy constructor that _Xran expands
+#define LOGIC_ERROR_COPIES_DECLARED	// MATCH-ONLY: the exceptions' copy constructors are called, never emitted here
+#include "unsorted/logic_error.h"	// MATCH-ONLY: the exception classes' other members are called, never emitted here
 #include <string>
 
-// MATCH-ONLY: the library's copy constructor, with the call of _Tidy( false ) that the original keeps
-// where the header's _Tidy() is expanded.
-inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& _X )
-	: allocator( _X.allocator )
-{
-	_Tidy( false ), assign( _X, 0, npos );
-}
 
-#include <stdexcept>
+
+
+
+
 
 #define DYNAMIC_ALLOCATOR_PUBLIC_INFO	// MATCH-ONLY: the list's element type is private to tDynamicAllocator
 #include "unsorted/fn_006fcc80_vector.h"

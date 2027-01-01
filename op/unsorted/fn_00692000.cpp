@@ -248,7 +248,7 @@ inline void fn_006927e0_Clip( tGLRectI &to, int left, int top, int right, int bo
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00692790
-template<> void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V )
+template<> inline void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V )
 {
 	new ((void *)_P) pair<const long, long>( _V );
 }
@@ -448,3 +448,8 @@ void fn_00692ff0( tString &a, tString &b, int c )
 {
 	fn_00693020( a.mOSString(), b.mOSString(), c );
 }
+
+// MATCH-ONLY: makes VC6 emit the _Construct, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_00692790( std::pair<const long, long>* value ) { std::_Construct( value, *value ); }
+#pragma inline_depth()

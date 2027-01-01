@@ -3,14 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 #include <ios>
-
 extern "C" int atexit(void (*func)(void));
-
 typedef std::pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo> fn_006fa320_pair;
 
 // HYPOTHESIS: a class whose destructor is the pair's (0x006f96f0, the symbol table's name).
@@ -60,7 +60,7 @@ void fn_emit_006fa190_open::fn_emit_006fa190()
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x006fa1b0
-template<> void _Construct( pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* _P, const pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>& _V )
+template<> inline void _Construct( pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* _P, const pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>& _V )
 {
 	new ( (void *)_P ) pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>( _V );
 }
@@ -130,3 +130,8 @@ tID::tID( int32u objectID )
 }
 
 }
+
+// MATCH-ONLY: makes VC6 emit the _Construct, which is inline as every other unit has it, out of line.
+#pragma inline_depth( 0 )
+void fn_emit_006fa1b0( std::pair<const type_info* const, nDataStore::tStreamable::tObjectIDInfo>* value ) { std::_Construct( value, *value ); }
+#pragma inline_depth()

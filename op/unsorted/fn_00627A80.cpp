@@ -22,7 +22,7 @@
 // so that VC6 calls them and emits no copy of them.
 namespace std
 {
-template<> void _Construct( fn_006373b0_tree::value_type* _P, const fn_006373b0_tree::value_type& _V );	// 0x00627f00
+template<> inline void _Construct( fn_006373b0_tree::value_type* _P, const fn_006373b0_tree::value_type& _V );	// 0x00627f00
 }
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00627cb0
@@ -222,7 +222,7 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _N
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x00627f00
-template<> void _Construct( fn_006373b0_tree::value_type* _P, const fn_006373b0_tree::value_type& _V )
+template<> inline void _Construct( fn_006373b0_tree::value_type* _P, const fn_006373b0_tree::value_type& _V )
 {
 	new ( (void*)_P ) fn_006373b0_tree::value_type( _V );
 }
