@@ -378,3 +378,10 @@ void fn_0073bb58(Record *e, Frame *frame, void *ctx, void *disp, Info *info,
 	if (resume)
 		fn_00735e7b(resume, frame);
 }
+
+// FUNCTION: STARFLEETOP 0x0073bcee
+int fn_0073bcee(const unsigned int **exception)
+{
+	const unsigned int *record = *exception;
+	return record[0] == 0xe06d7363 && record[4] == 3 && record[5] == 0x19930520 && !record[7];
+}
