@@ -194,25 +194,32 @@ void fn_00423232_List::fn_00423232(int* node)
 {
     int* cur = fHead;
     int* last = 0;
-    while (cur != 0) {
-        if (*node == 0 &&*(char*)(cur + 8) == 0) {
-            int* done = cur;
-            fn_004231e9((tObject_0042310b_entry*)cur, (tObject_0042310b_entry*)node);
-            cur = (int*)cur[0xe];
-            ((fn_004232aa_List*)this)->fn_004232aa(done);
-        } else {
-            last = cur;
-            cur = (int*)cur[0xe];
-        }
-    }
-    if (last != 0) {
-        last[0xe] = (int)node;
-        node[0xe] = 0;
-        node[0xf] = (int)last;
-    } else {
+    // MATCH-ONLY: separate the initially empty case so VC6 keeps node in esi.
+    if (cur == 0) {
         fHead = node;
         node[0xe] = 0;
         fHead[0xf] = 0;
+    } else {
+        do {
+            if (*node == 0 && *(char*)(cur + 8) == 0) {
+                int* done = cur;
+                fn_004231e9((tObject_0042310b_entry*)cur, (tObject_0042310b_entry*)node);
+                cur = (int*)cur[0xe];
+                ((fn_004232aa_List*)this)->fn_004232aa(done);
+            } else {
+                last = cur;
+                cur = (int*)cur[0xe];
+            }
+        } while (cur);
+        if (last != 0) {
+            last[0xe] = (int)node;
+            node[0xe] = 0;
+            node[0xf] = (int)last;
+        } else {
+            fHead = node;
+            node[0xe] = 0;
+            fHead[0xf] = 0;
+        }
     }
     if (*node == 1) {
         ((fn_004232ff_Handler*)this)->fn_004232ff((fn_004232ff_request*)node);
