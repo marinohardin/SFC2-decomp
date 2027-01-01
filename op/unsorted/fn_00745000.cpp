@@ -79,3 +79,13 @@ DName &DName::fn_007450a4(int code)
 		fn_007451ed(code);
 	return *this;
 }
+
+// FUNCTION: STARFLEETOP 0x0074511d
+DName &DName::fn_0074511d(const DName &other)
+{
+	if (status != 3 && !other.fn_00744cf5()) {
+		const int &s = other.status;
+		status = s;
+	}
+	return *this;
+}
