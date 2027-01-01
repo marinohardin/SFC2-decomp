@@ -196,3 +196,27 @@ char *fn_0073b495(char *out, int precision, int *parts, char general)
 	}
 	return out;
 }
+
+// FUNCTION: STARFLEETOP 0x0073b53c
+char *fn_0073b53c(const double *value, char *out, int precision, int upper)
+{
+	int parts[4];
+	char digits[24];
+	fn_007468ce(*value, parts, digits);
+	int initial = parts[1] - 1;
+	char *start = out + (parts[0] == '-');
+	fn_00746857(start, precision, parts);
+	int exponent = parts[1] - 1;
+	char changed;
+	if (initial < exponent) changed = 1; else changed = 0;
+	if (!(exponent < -4 || exponent >= precision)) {
+		if (changed != 0) {
+			while (*start++)
+				;
+			start[-2] = 0;
+		}
+		return fn_0073b495(out, precision, parts, 1);
+	} else {
+		return fn_0073b37e(out, precision, upper, parts, 1);
+	}
+}
