@@ -94,3 +94,35 @@ void fn_0074a123(unsigned int *value)
 	value[1] = (value[1] >> 1) | carry2;
 	value[0] = (value[0] >> 1) | carry1;
 }
+
+// FUNCTION: STARFLEETOP 0x0074a150
+void fn_0074a150(const char *digits, unsigned int count, unsigned int *value)
+{
+	unsigned int exponent = 0x404e;
+	value[0] = 0;
+	value[1] = 0;
+	value[2] = 0;
+	for (; count > 0; --count, ++digits) {
+		struct Mantissa { unsigned int limb[3]; };
+		Mantissa temp = *(const Mantissa *)value;
+		fn_0074a0f5(value);
+		fn_0074a0f5(value);
+		fn_0074a097(value, temp.limb);
+		fn_0074a0f5(value);
+		temp.limb[1] = 0;
+		temp.limb[2] = 0;
+		temp.limb[0] = *digits;
+		fn_0074a097(value, temp.limb);
+	}
+	while (!value[2]) {
+		value[2] = value[1] >> 16;
+		value[1] = (value[0] >> 16) | (value[1] << 16);
+		value[0] <<= 16;
+		exponent += (unsigned short)-16;
+	}
+	while (!(value[2] & 0x8000)) {
+		fn_0074a0f5(value);
+		exponent += (unsigned short)-1;
+	}
+	((unsigned short *)value)[5] = exponent;
+}
