@@ -289,3 +289,53 @@ int fn_00747959(char **names)
 	result |= fn_0074b458(1, country, 0x1003, &names[42]);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x00747ca7
+void fn_00747ca7(char **names)
+{
+	if (names) {
+		::operator delete(names[1]);
+		::operator delete(names[2]);
+		::operator delete(names[3]);
+		::operator delete(names[4]);
+		::operator delete(names[5]);
+		::operator delete(names[6]);
+		::operator delete(names[0]);
+		::operator delete(names[8]);
+		::operator delete(names[9]);
+		::operator delete(names[10]);
+		::operator delete(names[11]);
+		::operator delete(names[12]);
+		::operator delete(names[13]);
+		::operator delete(names[7]);
+		::operator delete(names[14]);
+		::operator delete(names[15]);
+		::operator delete(names[16]);
+		::operator delete(names[17]);
+		::operator delete(names[18]);
+		::operator delete(names[19]);
+		::operator delete(names[20]);
+		::operator delete(names[21]);
+		::operator delete(names[22]);
+		::operator delete(names[23]);
+		::operator delete(names[24]);
+		::operator delete(names[25]);
+		::operator delete(names[26]);
+		::operator delete(names[27]);
+		::operator delete(names[28]);
+		::operator delete(names[29]);
+		::operator delete(names[30]);
+		::operator delete(names[31]);
+		::operator delete(names[32]);
+		::operator delete(names[33]);
+		::operator delete(names[34]);
+		::operator delete(names[35]);
+		::operator delete(names[36]);
+		::operator delete(names[37]);
+		::operator delete(names[38]);
+		::operator delete(names[39]);
+		::operator delete(names[40]);
+		::operator delete(names[41]);
+		::operator delete(names[42]);
+	}
+}
