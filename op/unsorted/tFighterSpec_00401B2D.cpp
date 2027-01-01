@@ -5,7 +5,7 @@
 
 #include "unsorted/tFighterSpec.h"
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 int __stdcall fn_00401c57(char *name, char **names, int count, int defaultIndex);
 
 extern char* g_0083e2ec[];

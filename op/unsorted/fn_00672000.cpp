@@ -591,8 +591,6 @@ void fn_00672910()
 // FUNCTION: STARFLEETOP 0x00672930
 tTigerQ3BltPart g_00c68c68;
 
-// HYPOTHESIS: 0x00672990 differs only in the name of its jump's target: the harness knows 0x00672a30
-// as another class's destructor too (bodies folded into one address).
 // FUNCTION: STARFLEETOP 0x00672990
 // FUNCTION: STARFLEETOP 0x00672980
 // FUNCTION: STARFLEETOP 0x00672970

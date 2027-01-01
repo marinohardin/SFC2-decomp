@@ -14,7 +14,7 @@
 
 class fn_004d3ef7_object;
 
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 void fn_004d33d4( long id, tString text );
 

@@ -237,7 +237,7 @@ void fn_004d32ef( long arg1, long arg2, long arg3 );
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_0050c715();
 extern "C" char* __cdecl strcpy( char* aDest, const char* aSource );
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 void fn_004ab4f3( float *rgb );
 void fn_004ab5c6( float *rgb );
 void __fastcall fn_004ab4c3( int *self, int unused, int *other );

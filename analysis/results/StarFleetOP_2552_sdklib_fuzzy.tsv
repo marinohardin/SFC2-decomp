@@ -4383,8 +4383,6 @@ address	size	mangled_name	library	tier	score	notes
 00718680	8	?MaxPlainTextLength@?$CryptoSystemBaseTemplate@VPKCS_EncryptionPaddingScheme@CryptoPP@@VRSAFunction@2@@CryptoPP@@WM@BEIXZ	cryptlibR.lib	exact-short	0.5	cands=1 ctx_agree=0 caller_votes=0.0 ntok=2
 00718ae0	48	??0tBaseException@nException@@QAE@ABV01@@Z	SharedR.lib,ScriptInterfaceR.lib	multi	0.5	ambiguous group of 2 identical-structure addresses: 00718ae0 0071af70
 00719490	240	?GetThreadCount@tThreadPool@@QBEKXZ	SharedR.lib,ScriptInterfaceR.lib	masked	0.9	cands=1 ctx_agree=8 caller_votes=0.0 ntok=88
-00719990	224	?Enter@tOptex@@QAEXXZ	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=6 caller_votes=0.0 ntok=88; libmatch=same
-00719a70	96	?Leave@tOptex@@QAEXXZ	SharedR.lib,ScriptInterfaceR.lib	exact	1.0	cands=1 ctx_agree=4 caller_votes=0.0 ntok=37; libmatch=same
 0071af70	48	??0tBaseException@nException@@QAE@ABV01@@Z	SharedR.lib,ScriptInterfaceR.lib	multi	0.5	ambiguous group of 2 identical-structure addresses: 00718ae0 0071af70
 0071b530	112	??0Filter@CryptoPP@@QAE@ABV01@@Z	cryptlibR.lib	fuzzy	0.697	ratio=0.871 runner_up=0.000 ctx_agree=1 calls=2/3 ntok=31/31
 0071b620	32	?Add@?$MultiplicativeGroup@V?$PolynomialOver@VField@?%D:\Work\Sfc\crypto31\secshare.cpp378418273@@@CryptoPP@@@CryptoPP@@UBEABV?$PolynomialOver@VField@?%D:\Work\Sfc\crypto31\secshare.cpp378418273@@@2@ABV32@0@Z	cryptlibR.lib	multi	0.333	ambiguous group of 3 identical-structure addresses: 00713f90 0071b620 0071b640

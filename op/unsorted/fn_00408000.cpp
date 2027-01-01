@@ -18,7 +18,7 @@
 #include "unsorted/tShipSpecManager.h"
 #include "unsorted/tShipSpecs.h"
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 // HYPOTHESIS: the class of 0x004082c3 is unknown; it hands itself to the ship specs it creates.
 class fn_004082c3_Source

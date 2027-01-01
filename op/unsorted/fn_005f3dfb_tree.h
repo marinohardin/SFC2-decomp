@@ -7,7 +7,9 @@
 #include "Common/Database/DatabaseID.h"
 
 // HYPOTHESIS: a reduced declaration of a unique-key tree of database IDs: a node's links and
-// key, and the tree's header, nil node and multi flag.
+// key, and the tree's header, nil node and multi flag. It is the tree at +0x1a4 of
+// tMetaClientShipPanel: 0x005f2ea0 empties it (0x005f3da6), fills it (0x005f3bf1) and looks an ID up
+// (0x005f3dba) at that one address, and the panel's destructor ends it with 0x005f3c4f.
 struct fn_005f3dfb_node
 {
 	fn_005f3dfb_node* left;
@@ -28,6 +30,8 @@ struct fn_005f3dfb_iterator
 	bool operator==(const fn_005f3dfb_iterator& x) const { return (node == x.node); }
 	bool operator!=(const fn_005f3dfb_iterator& x) const { return (!(*this == x)); }
 	void fn_0042dcfb();
+	void fn_0052aad3();
+	fn_005f3dfb_iterator operator++(int) { fn_005f3dfb_iterator tmp = *this; fn_0052aad3(); return tmp; }
 	fn_005f3dfb_node* node;
 };
 
@@ -41,6 +45,15 @@ struct fn_005f3dfb_result
 class fn_005f3dfb_tree
 {
 public:
+	typedef fn_005f3dfb_iterator iterator;
+
+	// MATCH-ONLY: lets an owner hold the tree as a member; the destructor itself is 0x005f3c4f.
+	~fn_005f3dfb_tree() { fn_005f3c4f(); }
+	void fn_005f3c4f();
+	iterator fn_005f3d32(iterator first, iterator last);	// the range erase
+	void fn_005f3da6();
+	iterator fn_005f3ea0(iterator where);	// the erase of one element
+	void fn_005f410b(fn_005f3dfb_node* root);	// the erase of a subtree
 	fn_005f3dfb_result fn_005f3dfb(const nDatabase::tID& value);
 	// HYPOTHESIS: a map's operator[] over this tree.
 	int& fn_005f3bf1(const nDatabase::tID& key);

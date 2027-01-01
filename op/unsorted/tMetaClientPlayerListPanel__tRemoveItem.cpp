@@ -18,24 +18,24 @@
 
 #include <vector>
 #include "unsorted/tClientCharacter.h"
+#define TMETACLIENTPLAYERLISTPANEL_WITH_ITEMS
 #include "unsorted/tMetaClientPlayerListPanel.h"
 
-// HYPOTHESIS: a tClientCharacter followed by a flag byte, by its copy (0x006042c7) and the
-// assignment inlined in the vector's erase (0x00603e41); the members' names are not known.
-class tMetaClientPlayerListPanel::tAddRemoveItem : public tClientCharacter
-{
-public:
-	tAddRemoveItem(const tAddRemoveItem &other) : tClientCharacter(other), field_f8(other.field_f8) {}
+// tMetaClientPlayerListPanel::tAddRemoveItem is in the header; empty lines keep the line numbers.
 
-	tAddRemoveItem &operator=(const tAddRemoveItem &other)
-	{
-		fn_0042984d(other);
-		field_f8 = other.field_f8;
-		return *this;
-	}
 
-	char field_f8;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The library's vector range erase for this element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

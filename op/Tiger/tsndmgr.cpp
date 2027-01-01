@@ -207,13 +207,13 @@ unsigned char	tAFPlayInfo::mIsThisInThisGroup( long value )
 // MATCH-ONLY: tBasicSoundFileManager is declared in Tiger/tsndmgr.h; the blank lines below hold
 // the place of its former declaration here, so that every function after it keeps its line.
 // tChannelGroup is declared in Tiger/tgSound.h.
-// HYPOTHESIS: tChannelGroupManagerPart is restated here only as far as the functions below need
-// it. Slot 7 of the manager part takes a group index and returns the group, as the SDK library's
-// mGetChannelGroup does.
+// tChannelGroupManagerPart is in its header; the empty lines keep the line numbers.
 
 
 
-class tChannelGroupManagerPart : public tPart { public: /* GenAbstractBinding written out: Test_tChannelGroupManagerPart has its own address in the exe */ static tChannelGroupManagerPart *Search_tChannelGroupManagerPart( void ) { static tChannelGroupManagerPart *partCachePtr = (tChannelGroupManagerPart*) NULL; if (partCachePtr) return partCachePtr; else { for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++) { tChannelGroupManagerPart *bindResult = dynamic_cast< tChannelGroupManagerPart *>(tPart::fStaticPartActivateList[idx] ); if (bindResult) { tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr ); partCachePtr = bindResult; return bindResult; } } throw tPartBindingException(); return (kFalse); } }; static iTruth Test_tChannelGroupManagerPart( void ); virtual unsigned long vfunction6(); virtual tChannelGroup * mGetChannelGroup(unsigned long index); /* HYPOTHESIS: slot 8 takes the group index, by mCloseFile's call once a group has no owners */ virtual void vfunction8(unsigned long index); virtual void vfunction9(); virtual void vfunction10(); /* HYPOTHESIS: slot 11 by mDoDefaultNextAttachment's call (group, handle, file), the SDK library's mAttachFileToChannel signature */ virtual unsigned char mAttachFileToChannel(unsigned long group, unsigned long handle, long file); };
+
+
+#include "unsorted/tChannelGroupManagerPart.h"
 
 
 
@@ -1828,7 +1828,7 @@ void	tBasicSoundFileManager::mCloseFile( long index )
 		{
 			channelGroup->mRemoveOwner();
 			if ( channelGroup->field_24 == 0 )
-				BindPart( tChannelGroupManagerPart )->vfunction8( field_0x10[index].mGetActualChannelGroupIndex() );
+				BindPart( tChannelGroupManagerPart )->mDeleteChannelGroup( field_0x10[index].mGetActualChannelGroupIndex() );
 		}
 		BindPart( tAudioFileInfoPart )->mDeleteSoundFile( field_0x10[index].mGetActualAudioFileIndex() );
 		field_0x10[index].mInit( -1, "", "", "", 22050, 22050, 100, 100, 0.0, 0.0, -1, -1, 0, 0, 0 );

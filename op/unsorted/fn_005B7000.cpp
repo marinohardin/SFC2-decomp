@@ -386,7 +386,7 @@ bool fn_005b76c9_class::fn_005b7ada( tDataFactory* data )
 
 #include "unsorted/fn_004067db_String.h"
 
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 
 // MATCH-ONLY: the first test calls the out-of-line copy of the string's compare (0x005bd3b9) through
 // the stand-in class; the compiler expands the library's own here.

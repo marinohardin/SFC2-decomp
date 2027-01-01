@@ -14,7 +14,7 @@
 class tMetaClientMapQueue;
 extern tMetaClientMapQueue g_008930f8;	// HYPOTHESIS: 0x0040a621 calls 0x0040233b on it
 extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 int __stdcall fn_00408320(char *name, char **names, int count, int defaultIndex);
 extern char* g_0083d2a0[];
 extern char* g_0083d350[];
@@ -24,16 +24,16 @@ extern char* g_0083e2ec[];
 extern char* g_00841ddc[];
 extern char* g_00842038[];
 
-// HYPOTHESIS: the owner is unknown; it holds an array of strings at +0x66c.
-class fn_0040a941_owner
-{
-public:
-	void fn_0040a941(short a1, std::string a2);
-	std::string fn_0040a98a(short a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0040a941_owner.h"
 
-	char	pad00[0x66c];
-	std::string	m_66c[1];
-};
+
+
+
+
+
+
+
 
 #include "unsorted/fn_0040a6c3_owner.h"
 #include "unsorted/fn_00406c05_Source.h"

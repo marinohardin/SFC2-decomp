@@ -153,7 +153,7 @@ void fn_0060d7c6()
 		fn_0060d7d9();
 }
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 short fn_0060ddd3(char* name);
 // HYPOTHESIS: a C runtime function that takes a file name and a permission mode.
 int fn_0073a261(const char* name, int mode);

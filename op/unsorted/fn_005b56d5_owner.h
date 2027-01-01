@@ -16,7 +16,7 @@ public:
 	bool fn_005b56d5( int type );
 	tGFSection* fn_005b5a32( std::string name );
 	bool fn_005b5a9e( void* target, tGFSection* section, void* context );
-	void fn_005b5ae0( void* target, tGFSection* section, void* context );
+	bool fn_005b5ae0( void* target, tGFSection* section, void* context );	// true (0x005b600a) or false (0x005b6010)
 
 	char	pad00[0x2c];
 	tGFSection*	m_2c;

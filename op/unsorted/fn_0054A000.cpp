@@ -183,15 +183,15 @@ int tObject_00543551::fn_0054a61d() const
 	return *(const int *)((const char *)this + 0x13c);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a624_owner
-{
-public:
-	int fn_0054a624();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a624_owner.h"
 
-	char	pad00[0x138];
-	int	m_138;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a624
 int fn_0054a624_owner::fn_0054a624()
@@ -201,16 +201,16 @@ int fn_0054a624_owner::fn_0054a624()
 	return r;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a637_owner
-{
-public:
-	bool fn_0054a637();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a637_owner.h"
 
-	char	pad00[0x138];
-	int	m_138;
-	int	m_13c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a637
 bool fn_0054a637_owner::fn_0054a637()
@@ -266,15 +266,15 @@ void fn_0054a672_owner::fn_0054a672(const std::string & a1)
 	m_158 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a68c_owner
-{
-public:
-	int fn_0054a68c();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a68c_owner.h"
 
-	char	pad00[0x140];
-	int	m_140;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a68c
 int fn_0054a68c_owner::fn_0054a68c()
@@ -284,15 +284,15 @@ int fn_0054a68c_owner::fn_0054a68c()
 	return r;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a69f_owner
-{
-public:
-	int fn_0054a69f();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a69f_owner.h"
 
-	char	pad00[0x140];
-	int	m_140;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a69f
 int fn_0054a69f_owner::fn_0054a69f()
@@ -318,16 +318,16 @@ void fn_0054a6b5_owner::fn_0054a6b5()
 	m_140 = 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a6bd_owner
-{
-public:
-	bool fn_0054a6bd();
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0054a6bd_owner.h"
 
-	char	pad00[0x140];
-	int	m_140;
-	int	m_144;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a6bd
 bool fn_0054a6bd_owner::fn_0054a6bd()

@@ -9,7 +9,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/fn_004d2636_object.h"
 #include "unsorted/fn_00556ab0_Member.h"
-#include "unsorted/fn_005f3c4f_tree.h"
+#include "unsorted/fn_005f3dfb_tree.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tMetaClientCreator.h"
 #include "unsorted/tMetaClientPanel.h"
@@ -53,7 +53,7 @@ struct fn_005f1d27_access : fn_0055dd78_tree
     void fn_Init() { _Init(); }
 };
 
-// MATCH-ONLY: the panel's tree at +0x1a4 (fn_005f3c4f_tree) with the library tree's constructor
+// MATCH-ONLY: the panel's tree at +0x1a4 (fn_005f3dfb_tree) with the library tree's constructor
 // written out, as fn_00556ab0_Member's is; its _Init is folded with the string map's.
 struct fn_005f1d27_tree
 {
@@ -65,7 +65,7 @@ struct fn_005f1d27_tree
     {
         ((fn_005f1d27_access*)this)->fn_Init();
     }
-    ~fn_005f1d27_tree() { ((fn_005f3c4f_tree*)this)->fn_005f3c4f(); }
+    ~fn_005f1d27_tree() { ((fn_005f3dfb_tree*)this)->fn_005f3c4f(); }
 
     tAllocator field_00;
     tCompare field_01;
@@ -149,7 +149,7 @@ protected:
     // HYPOTHESIS: the wrapped class, from 0x005f437f, which ends its object with 0x00556ab0.
     tSingleAccessWrapper<fn_00556ab0_Member> field_17c;
     std::vector<nDatabase::tID> field_194;
-    fn_005f3c4f_tree field_1a4;
+    fn_005f3dfb_tree field_1a4;
 #endif
     nDatabase::tID field_1b8;
     // HYPOTHESIS: a long; only the constructor's store of 0 is seen.

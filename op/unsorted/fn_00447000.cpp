@@ -589,7 +589,7 @@ void tShipSystemMask::fn_00447aa7(tObject_0042496f *ship)
 extern fn_0040a621_List g_008949a0;
 
 // HYPOTHESIS: 0x00409793 builds a ship from its specs.
-tObject_0042496f *fn_00409793(tShipSpecs *specs, int param_2, int param_3, int param_4, int param_5);
+#include "unsorted/fn_00409793.h"
 
 // HYPOTHESIS: fills the mask from a ship built only for that, of the class with this name.
 // FUNCTION: STARFLEETOP 0x00447af2

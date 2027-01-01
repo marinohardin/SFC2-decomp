@@ -714,7 +714,7 @@ private:
 #include "unsorted/fn_005d8703_ptr.h"
 #include "unsorted/fn_007221c0_owner.h"
 #include "unsorted/fn_007226f0_owner.h"
-#include "unsorted/fn_00721100_pair.h"
+#include "unsorted/fn_00720ee0_index.h"
 #define GET_CONNECTION_IP_DESTRUCTOR
 #include "unsorted/nSwitch__tGetConnectionIP.h"
 #define SIMULATOR_AS_POINTER
@@ -747,30 +747,30 @@ private:
 	void* second;
 };
 
-// HYPOTHESIS: a node of the map of requests, with the library's layout.
-struct fn_00720540_node
-{
-	fn_00720540_node*	_Left;
-	fn_00720540_node*	_Parent;
-	fn_00720540_node*	_Right;
-	int32				first;
-	tRefCount*			second;
-	int					_Color;
-};
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The map's node and insert are in the header above; empty lines keep the line numbers.
 // HYPOTHESIS: the map of requests by switch ID.
-class fn_00720540_map
+class fn_00720540_map : public fn_00720ee0_index
 {
 public:
-	// The library's insert, by its address: the symbol table names it for vectors of tDatabaseObject*,
-	// the name of 0x007060e0.
-	std::pair< fn_00720540_node*, bool > fn_00720ee0( const fn_00721100_pair& _X );
-
 	// The library's operator[].
 	tRefCount*& operator[]( const int32& _Kv )
 	{
 		const fn_00721100_pair* pair;
-		fn_00720540_node* _P = ( fn_00720540_pair( _Kv, fn_00720540_null(), pair ), fn_00720ee0( *pair ) ).first;
+		fn_00720ee0_node* _P = ( fn_00720540_pair( _Kv, fn_00720540_null(), pair ), fn_00720ee0( *pair ) ).first;
 		return _P->second;
 	}
 };
@@ -869,8 +869,8 @@ namespace nSwitch
 
 // Asks for the IP address of a switch's connection. The central switch answers from its own list; any
 // other sends the request to it, once per switch, and returns the result that is waited for.
-// HYPOTHESIS: the insert (0x00720ee0) and the smart pointer's destructor (0x005d8703) are called by
-// names of our own: the names the libraries' templates have are used for 0x007060e0 and 0x00729470.
+// HYPOTHESIS: the smart pointer's destructor (0x005d8703) is called by a name of our own: the name the
+// library's template has is used for 0x00729470.
 // The request's destructor is 0x00714750, which slot 0 of its vftable calls.
 // FUNCTION: STARFLEETOP 0x00720540
 fn_005d8703_ptr nSwitch::tSwitchDirectory::fn_00720540( int32u switchID )

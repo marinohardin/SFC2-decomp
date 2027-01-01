@@ -51,7 +51,7 @@ extern const char g_0083b39c[];
 extern const char g_0083b3ac[];
 
 short ArcTangent(float x, float y);
-tObject_0042496f *fn_00409793(tShipSpecs *specs, int param_2, int param_3, int param_4, int param_5);
+#include "unsorted/fn_00409793.h"
 void *fn_0047f79f();
 
 

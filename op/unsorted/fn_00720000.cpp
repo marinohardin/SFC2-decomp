@@ -54,30 +54,7 @@ public:
 
 
 
-// MATCH-ONLY: the map of requests as 0x00720b30 inserts into it (0x00720ee0), specialized with the
-// library's types and that member only, so that it stays a call. The values are of a type of their
-// own: the symbol table names the insert for vectors of tDatabaseObject*, the name 0x00704720 calls
-// 0x007060e0 by.
-class fn_00720ee0_object;
-typedef std::vector< fn_00720ee0_object* > fn_00720ee0_value;
-namespace std
-{
-template<> class map< long, fn_00720ee0_value >
-{
-public:
-	typedef pair< const long, fn_00720ee0_value > value_type;
-	struct _Kfn :
-		public unary_function< value_type, long > {
-		const long& operator()( const value_type& _X ) const { return _X.first; }
-	};
-	typedef _Tree< long, value_type, _Kfn, less< long >, allocator< fn_00720ee0_value > > _Imp;
-	typedef _Imp::iterator iterator;
-
-	pair< iterator, bool > insert( const value_type& _X );
-};
-}
-typedef std::map< long, fn_00720ee0_value > fn_00720ee0_index;
-
+#include "unsorted/fn_00720ee0_index.h"
 #include "Common/Log/LogStream.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/ThreadEvent.h"
@@ -174,7 +151,7 @@ public:
 	// The library's operator[].
 	fn_00720b30_ptr& operator[]( const long& _Kv )
 	{
-		fn_00720ee0_index::iterator _P = ( (fn_00720ee0_index*)this )->insert( (const fn_00720ee0_index::value_type&)fn_00720b30_pair( _Kv, fn_00720b30_ptr() ) ).first;
+		iterator _P = (_Nodeptr)( (fn_00720ee0_index*)this )->fn_00720ee0( (const fn_00721100_pair&)fn_00720b30_pair( _Kv, fn_00720b30_ptr() ) ).first;
 		return (fn_00720b30_ptr&)(*_P).second;
 	}
 	// The library's erase by key.
@@ -296,7 +273,7 @@ template<> void fn_006d40d0_tree::iterator::_Dec();
 class fn_00720ee0_tree : public fn_00613c70_tree
 {
 public:
-	typedef fn_00720ee0_index::iterator iShared;
+	typedef fn_00720ee0_node* iShared;
 	typedef std::pair< iShared, bool > _Pairib;
 
 	static const long& _Key( _Nodeptr _P ) { return (const long&)_Value( _P ).first; }
@@ -331,7 +308,7 @@ public:
 
 // The library's insert( value ) of the map of requests.
 // FUNCTION: STARFLEETOP 0x00720ee0
-std::pair< fn_00720ee0_index::iterator, bool > std::map< long, fn_00720ee0_value >::insert( const value_type& _X )
+std::pair< fn_00720ee0_node*, bool > fn_00720ee0_index::fn_00720ee0( const fn_00721100_pair& _X )
 {
 	fn_00720ee0_tree::_Pairib _Ans = ( (fn_00720ee0_tree*)this )->insert( *(const fn_00720ee0_tree::value_type*)&_X );
 	return fn_00720ee0_tree::_Pairib( _Ans.first, _Ans.second );

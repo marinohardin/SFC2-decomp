@@ -21,24 +21,24 @@ extern "C" char* strncpy( char* destination, const char* source, unsigned int co
 extern "C" int strcmp( const char* first, const char* second );
 #pragma intrinsic( strcmp )
 
-// HYPOTHESIS: the name of a statistic. The four bytes after it are not read or written here.
-class tStats::tStat
-{
-public:
-	tStat( const std::string& name );
-	bool operator==( const std::string& name );
+// tStats::tStat and tStats::tStat32 are in the header; empty lines keep the line numbers.
 
-	char fName[ 0x14 ];
-	int field_14;
-};
 
-class tStats::tStat32 : public tStats::tStat
-{
-public:
-	tStat32( const std::string& name );
 
-	long field_18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00712710
 tStats::tStat::tStat( const std::string& name )

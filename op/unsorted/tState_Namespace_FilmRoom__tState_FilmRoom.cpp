@@ -51,7 +51,7 @@ extern const char *g_008449a4;
 // HYPOTHESIS: passed by address to fn_004d31ed; its type is not known.
 extern char g_00844a20[];
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 char fn_0046a713();
 void fn_0060d7c6();
 // HYPOTHESIS: the argument is the address of a tString, as 0x0060de73 passes it.

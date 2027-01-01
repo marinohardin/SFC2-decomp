@@ -66,7 +66,7 @@ template<> string __cdecl operator+(const string& _L, const char* _R);
 
 // HYPOTHESIS: the free-function form and the types of these two are inferred from the calls;
 // fn_0040503b is declared as in Meta/Servers/Map/MapCtlrS.cpp.
-char fn_0040503b( const std::string& param_1, char* param_2 );
+#include "unsorted/fn_0040503b.h"
 void fn_0070c770( bool param_1 );
 
 // FUNCTION: STARFLEETOP 0x0057669f

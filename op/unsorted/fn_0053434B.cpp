@@ -119,7 +119,7 @@ void fn_0053440f_object::fn_00534454(void* value)
     ((fn_00571a58_owner*)&field_00)->fn_00571a69((int)&value);
 }
 
-int fn_0040f9ea(char *a, char *b);
+#include "unsorted/fn_0040f9ea.h"
 
 // HYPOTHESIS: searches the vector from the back for the entry of the given name (0x0040f9ea
 // compares two strings, 0 when equal) and returns its index, or -1. It is a member of the slot

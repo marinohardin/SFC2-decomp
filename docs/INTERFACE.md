@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`16`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`18`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -139,6 +139,13 @@ Two things are still open:
 
 ## Version history
 
+- `18`: the units around the delayed results of `Switch/AsyncDataHandler.cpp` follow corrected names:
+  0x00719990 and 0x00719a70 are members of the class whose constructor is 0x007197c0, not the SDK's
+  `tOptex::Enter` and `Leave`. `unsorted/fn_007197C0.cpp` takes them and the functions of
+  `unsorted/fn_00719AD0.cpp`, which is gone; `unsorted/tOptex.cpp` keeps 0x0070ee80, and the functions
+  after it, 0x0070eef0 to 0x0070ef90, are in the new `unsorted/fn_0070EEF0.cpp`. All have the
+  `sdk-release` profile; `harness/units.json` and `op/manifest.tsv` follow. A consumer that links the
+  object of a unit takes the new unit from `op/UNITS.tsv`.
 - `17`: the function list gains the code that lay between its rows (`analysis/results/function_corrections.tsv`
   gives each row and the reason): 2,660 functions, most of them pieces the compiler writes for a global
   object (initializer bodies, `atexit` registrations and destructors), unnamed and unclaimed. 15 rows

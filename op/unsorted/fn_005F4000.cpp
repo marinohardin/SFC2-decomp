@@ -7,7 +7,6 @@ extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/fn_00485d3d_value.h"
-#include "unsorted/fn_005f3c4f_tree.h"
 #include "unsorted/fn_005f3dfb_tree.h"
 #include "unsorted/fn_00557334_map.h"
 #include "Tiger/tvectormath.h"
@@ -18,13 +17,13 @@ inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject
 
 // HYPOTHESIS: the subtree erase of the tree of 0x005f3d32; the value sits after the links.
 // FUNCTION: STARFLEETOP 0x005f410b
-void fn_005f3c4f_tree::fn_005f410b(fn_005f3c4f_node* root)
+void fn_005f3dfb_tree::fn_005f410b(fn_005f3dfb_node* root)
 {
-	for (fn_005f3c4f_node* y = root; y != m_nil; root = y)
+	for (fn_005f3dfb_node* y = root; y != m_nil; root = y)
 	{
 		fn_005f410b(y->right);
 		y = y->left;
-		((fn_00485d3d_value*)(root + 1))->~fn_00485d3d_value();
+		((fn_00485d3d_value*)&root->value)->~fn_00485d3d_value();
 		operator delete(root);
 	}
 }
