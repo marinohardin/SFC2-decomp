@@ -323,3 +323,10 @@ void *fn_00744a09_pool::fn_00744a09(unsigned int size, int direct)
 tooLarge:
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00744a90
+DName::DName() throw()
+{
+	node = 0;
+	status = flag4 = flag5 = flag6 = 0;
+}
