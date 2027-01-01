@@ -227,3 +227,12 @@ void fn_0073b620(char *text, int offset)
 	if (offset)
 		memmove(text + offset, text, strlen(text) + 1);
 }
+
+// FUNCTION: STARFLEETOP 0x0073b645
+void fn_0073b645()
+{
+	if (g_0088e900)
+		g_0088e900();
+	fn_0073b74b(g_0083a278, g_0083a290);
+	fn_0073b74b(g_00838000, g_0083a274);
+}
