@@ -77,3 +77,9 @@ char *fn_00749da2(const char *name)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x00749e1f
+int fn_00749e1f(int ch)
+{
+	return fn_00749e30(ch, 0, 4);
+}
