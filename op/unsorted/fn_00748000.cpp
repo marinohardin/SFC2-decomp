@@ -118,3 +118,54 @@ void fn_00748230(char **data)
 		::operator delete(data[9]);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0074850a
+int fn_0074850a(char *input, unsigned short *ids, char *output)
+{
+	if (!g_00c802a0) {
+		if (fn_00748c3b())
+			g_00c802a0 = GetLocaleInfoA;
+		else
+			g_00c802a0 = fn_00748c71;
+	}
+	if (input) {
+		g_00c80290 = input;
+		if (*input)
+			fn_00748687(g_0088fdc0, 64, &g_00c80290);
+		g_00c80294 = input + 64;
+		if (g_00c80294 && *g_00c80294)
+			fn_00748687(g_0088fd08, 22, &g_00c80294);
+		g_00c80298 = 0;
+		if (g_00c80290 && *g_00c80290) {
+			if (g_00c80294 && *g_00c80294)
+				fn_007486df();
+			else
+				fn_0074896a();
+		} else if (g_00c80294 && *g_00c80294) {
+			fn_00748a7d();
+		} else {
+			fn_00748b3a();
+		}
+	} else {
+		fn_00748b3a();
+	}
+	if (!g_00c80298)
+		return 0;
+	int codePage = fn_00748b54(input + 128);
+	if (!codePage || !IsValidCodePage((unsigned short)codePage) ||
+			!IsValidLocale(g_00c80280, LCID_INSTALLED))
+		return 0;
+	if (ids) {
+		ids[0] = (unsigned short)g_00c80280;
+		ids[1] = (unsigned short)g_00c8029c;
+		ids[2] = (unsigned short)codePage;
+	}
+	if (output) {
+		if (!g_00c802a0(g_00c80280, 0x1001, output, 64))
+			return 0;
+		if (!g_00c802a0(g_00c8029c, 0x1002, output + 64, 64))
+			return 0;
+		_itoa(codePage, output + 128, 10);
+	}
+	return 1;
+}
