@@ -242,3 +242,14 @@ fn_00745576_status::fn_00745576_status(int status) throw()
 	code = status;
 	size = status == 2 ? 4 : 0;
 }
+
+// FUNCTION: STARFLEETOP 0x007455e3
+int fn_007455e3(const char *text)
+{
+	int length = 0;
+	while (*text) {
+		++length;
+		++text;
+	}
+	return length;
+}
