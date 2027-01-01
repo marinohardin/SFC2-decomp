@@ -23,6 +23,12 @@ void fn_0048ef3b()
 	atexit(fn_004bd431);
 }
 
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00917040; its original name is unknown.
+// FUNCTION: STARFLEETOP 0x0048ef4c
+tMatrix g_00917040;
+
 // FUNCTION: STARFLEETOP 0x0048ef5e
 bool tArea6Panel::vfunction2( int n )
 {
