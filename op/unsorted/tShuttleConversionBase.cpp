@@ -1,4 +1,6 @@
 #include "unsorted/tShuttleConversionBase.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tShuttleBaySystem.h"
 
 // HYPOTHESIS: the conversion time (the class header records 2.0); the constructor loads it from 0x007a11d8.
 extern float g_007a11d8;
@@ -48,6 +50,34 @@ void tShuttleConversionBase::vfunction5()
 		fn_004aa0ed( field_0c, field_08 );
 		field_14 = 1;
 	}
+}
+
+// HYPOTHESIS: kinds 1 to 4 need only a shuttle bay; kind 0 also a count (slot 103) below slot 105's.
+// FUNCTION: STARFLEETOP 0x004aa1be
+bool fn_004aa1be( tID id, long kind )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f( id );
+	if( ship )
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_0xad4->vfunction89();
+		if( bay )
+		{
+			switch( kind )
+			{
+			case 0:
+				return bay->vfunction104() < bay->vfunction106();
+			case 1:
+				return true;
+			case 2:
+				return true;
+			case 3:
+				return true;
+			case 4:
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x004aa225

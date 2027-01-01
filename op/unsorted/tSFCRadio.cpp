@@ -1,6 +1,17 @@
 #include "unsorted/tSFCRadio.h"
 #include "unsorted/tValueBtn.h"
 #include "unsorted/tFlasher.h"
+#include "unsorted/tVarImageBtn.h"
+
+// MATCH-ONLY: constructs one so that this unit emits the vftable, and with it the two below.
+void fn_emit_004bf086()
+{
+	new tSFCRadio;
+}
+
+// FUNCTION: STARFLEETOP 0x004bf086 ??_GtSFCRadio@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004bf0a2 ??1tSFCRadio@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004bf0e0
 bool tSFCRadio::vfunction31_for_tVisGroup(int *param_1)
@@ -28,6 +39,19 @@ bool tSFCRadio::vfunction31_for_tVisGroup(int *param_1)
 		}
 	}
 	return tRadioGroup::vfunction31_for_tVisGroup(param_1);
+}
+
+// FUNCTION: STARFLEETOP 0x004bf152
+tVarImageBtn *tSFCRadio::fn_004bf152( long arg1 )
+{
+	tString name( (const char *)arg1 );
+	for (tVisObject *child = field_24; child != 0; child = child->field_04)
+	{
+		tVarImageBtn *button = dynamic_cast<tVarImageBtn *>(child);
+		if (button != 0 && name == button->m08)
+			return button;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004bf1d1
