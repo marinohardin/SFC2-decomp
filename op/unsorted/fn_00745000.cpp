@@ -186,3 +186,10 @@ fn_0074538f_node *fn_0074538f_node::fn_0074539c()
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x007453e2
+DName::DName(fn_0074538f_node *head) throw()
+{
+	status = flag4 = flag5 = flag6 = 0;
+	node = head;
+}
