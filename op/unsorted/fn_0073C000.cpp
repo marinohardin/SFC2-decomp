@@ -382,3 +382,21 @@ long fn_0073c7c1(int fd, long offset, int origin)
 	*fn_00737762() = 0;
 	return -1;
 }
+
+// FUNCTION: STARFLEETOP 0x0073c826
+long fn_0073c826(int fd, long offset, int origin)
+{
+	HANDLE file = (HANDLE)fn_00746c80(fd);
+	if (file == INVALID_HANDLE_VALUE) {
+		errno = EBADF;
+		return -1;
+	}
+	DWORD pos = SetFilePointer(file, offset, 0, origin);
+	DWORD error = pos == (DWORD)-1 ? GetLastError() : 0;
+	if (error) {
+		fn_007376e6(error);
+		return -1;
+	}
+	g_00c81a20[fd >> 5][36 * (fd & 31) + 4] &= ~2;
+	return pos;
+}
