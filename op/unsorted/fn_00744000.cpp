@@ -349,3 +349,17 @@ DName::DName(const DName &other)
 	flag6 = other.flag6;
 	node = other.node;
 }
+
+// FUNCTION: STARFLEETOP 0x00744b09
+DName::DName(DName *other)
+{
+	if (other) {
+		void *storage = g_00c800e0.fn_00744a09(sizeof(fn_00745500_ref), 0);
+		node = storage ? ::new (storage) fn_00745500_ref(other) : 0;
+		status = node ? 0 : 3;
+	} else {
+		status = 0;
+		node = 0;
+	}
+	flag4 = flag5 = flag6 = 0;
+}
