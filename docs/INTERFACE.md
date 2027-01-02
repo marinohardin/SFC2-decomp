@@ -146,6 +146,10 @@ Two things are still open:
   after it, 0x0070eef0 to 0x0070ef90, are in the new `unsorted/fn_0070EEF0.cpp`. All have the
   `sdk-release` profile; `harness/units.json` and `op/manifest.tsv` follow. A consumer that links the
   object of a unit takes the new unit from `op/UNITS.tsv`.
+  Five more rows changed. In the function list, 0x00443409 is unnamed (it held the name of a class of
+  Microsoft's library), and 0x00672a10 and 0x00672a30 are `tQBoxRectListEx`'s deleting destructor and
+  destructor, not an SDK file class's; 0x00672a10 is newly claimed. In `op/manifest.tsv`, 0x00683590 and
+  0x00720ee0 are members of helper classes with address names, not of `std::map`, and have new symbols.
 - `17`: the function list gains the code that lay between its rows (`analysis/results/function_corrections.tsv`
   gives each row and the reason): 2,660 functions, most of them pieces the compiler writes for a global
   object (initializer bodies, `atexit` registrations and destructors), unnamed and unclaimed. 15 rows
