@@ -12,6 +12,15 @@ tTransporterButton* fn_004d6da8()
 }
 
 // FUNCTION: STARFLEETOP 0x004d6dfd
-tVarImageBtn::~tVarImageBtn()
+inline tVarImageBtn::~tVarImageBtn()
 {
+}
+
+// MATCH-ONLY: never called; the call kept out of line makes VC6 emit the destructor, which is inline
+// here as in the unit that expands it (TVARIMAGEBTN_INLINE_DESTRUCTOR in tVarImageBtn.h). The pragma
+// stays on, for the button's own destructor calls it too.
+#pragma inline_depth( 0 )
+void fn_emit_004d6dfd( tVarImageBtn* p )
+{
+	p->tVarImageBtn::~tVarImageBtn();
 }

@@ -22,7 +22,7 @@ void tListMember::vfunction7(tListMember *aMember)
 }
 
 // FUNCTION: STARFLEETOP 0x004a0384
-void tNotifiee::fn_004a0384()
+inline void tNotifiee::fn_004a0384()
 {
 	if ( field_0x4 )
 		field_0x4->fn_00671410( this );
@@ -37,3 +37,12 @@ void fn_004a039a_emit()
 }
 
 // FUNCTION: STARFLEETOP 0x004a039a ??_GtNotifiee@@UAEPAXI@Z
+
+// MATCH-ONLY: never called; the call kept out of line makes VC6 emit 0x004a0384, which is inline here
+// as in the units that expand it.
+#pragma inline_depth( 0 )
+void fn_emit_004a0384( tNotifiee* p )
+{
+	p->fn_004a0384();
+}
+#pragma inline_depth()
