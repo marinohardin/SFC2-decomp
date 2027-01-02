@@ -793,12 +793,12 @@ inline void tAIHelmOfficer::fn_0051e613_inline(int aMode)
 // every officer.
 // Order matters here: the dead ship's branch, and the officers' ratings for mode 0, come first in
 // the source although the compiler puts them last; the two tests of distance are separate ifs.
-// HYPOTHESIS: not exact: only the stack slots of some locals differ (distance, mode, target, the
-// near count, the share's numerator, the helm's rating), and one sum adds its terms in the other order.
-// Tried, the same 51 differences each time: the compound assignments in the loop written out;
-// helm, score and defense declared before closeRatio, in the other order; the three ratings scaled
-// in a statement of their own. One variable each for level and score, part and helm, share and
-// defense, which share slots in the original: 55%.
+// HYPOTHESIS: not exact: only stack slots differ (49 operands). The original gives nearCount a slot of
+// its own, shared with the int temporaries of both counts; here it takes the upper half of ratio's,
+// where the original has part and helm. offense and score are two variables: one alone turns the last
+// sum round. No effect on the slots: where the ratings are declared, scaling them apart, the ratio
+// through a local pointer, one int for both counts. part and helm as one variable: limit moves too.
+// share and defense as one: 31%, the sums change order.
 // FUNCTION: STARFLEETOP 0x0051e613
 void tAICaptain::fn_0051e613()
 {
@@ -978,21 +978,20 @@ void tAICaptain::fn_0051e613()
 				ship->field_0xad4->vfunction77()->fn_0043b7fe();
 			}
 		}
-		float helm, score;
-		float defense;
 		for (int heading = 0; heading < 4; heading++)
 		{
 			selector.field_0x4 = 0;
 			selector.field_0x8 = heading;
 			int kind;
-			helm = field_0x3810.fn_00516dc6(0, heading, &kind) * field_0x35ec;
-			score = 0.0f;
-			defense = 0.0f;
+			float helm = field_0x3810.fn_00516dc6(0, heading, &kind) * field_0x35ec;
+			float offense = 0.0f;
+			float defense = 0.0f;
 			if (kind == 2)
 				continue;
+			float score;
 			if (field_0xc8 != -1 && target && kind != 1 && field_0xc4 == field_0xc8)
 			{
-				score = ((tObject_00518f59 *)&field_0x3608)->vfunction6((int *)&selector, field_0xc8) * field_0x35f0;
+				offense = ((tObject_00518f59 *)&field_0x3608)->vfunction6((int *)&selector, field_0xc8) * field_0x35f0;
 				defense =((tObject_00518f59 *)&field_0x37a8)->vfunction6((int *)&selector, field_0xc8) * field_0x35f4;
 			}
 			if (distance > 200.0)
@@ -1018,18 +1017,18 @@ void tAICaptain::fn_0051e613()
 							helm /= 81.0f - distance;
 					}
 					if (closeRatio > 0.75f)
-						score = (score + (double)helm) * 1.5 + defense;
+						score = (offense + (double)helm) * 1.5 + defense;
 					else if (closeRatio > 0.5f)
-						score = (score + (double)helm) * 1.2 + defense;
+						score = (offense + (double)helm) * 1.2 + defense;
 					else if (closeRatio > 0.25f)
-						score = defense + score + helm;
+						score = defense + offense + helm;
 					else
 						score = defense * 2;
 				}
 				else
 				{
 					if (closeRatio > 0.75f)
-						score = helm * 1.5 + defense + score;
+						score = helm * 1.5 + defense + offense;
 					else if (closeRatio > 0.25f)
 						score = defense + helm;
 					else
