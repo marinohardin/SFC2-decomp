@@ -123,6 +123,7 @@ std::string fn_0059a17e_object::fn_0059a17e()
 	return m_14;
 }
 
+#define SFCOP_STATCOUNTER_MEMBER_CTOR	// MATCH-ONLY: see unsorted/tStatTracker.h
 #include "unsorted/tStatTracker.h"
 
 // MATCH-ONLY: specialize the counter's inlined ownership cleanup here so the
@@ -147,11 +148,9 @@ struct fn_0059a1f8_view
 // FUNCTION: STARFLEETOP 0x0059a1cf
 template<class T>
 tStatCounter<T>::tStatCounter( T* p )
-{
 	// MATCH-ONLY: reads the parameter's low byte.
-	field_0.fOwns = *reinterpret_cast<bool*>( &p );
-	if( field_0.fOwns )
-		field_0.fPtr = new T( 0 );
+	: field_0( *reinterpret_cast<bool*>( &p ) )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0059a1f8
