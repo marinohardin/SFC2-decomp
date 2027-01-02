@@ -12,6 +12,23 @@ long fn_004d338b( long arg1 );
 // The panel area 6 shows (0x0048f689 deletes it and stores the next one); the constructor clears it.
 extern tArea6Panel *g_00917084;
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: shared shutdown callback registered at startup; its original name is unknown.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0048ef3b
+void fn_0048ef3b()
+{
+	atexit(fn_004bd431);
+}
+
+#include "Tiger/tvectormath.h"
+
+// HYPOTHESIS: a global matrix at 0x00917040; its original name is unknown.
+// FUNCTION: STARFLEETOP 0x0048ef4c
+tMatrix g_00917040;
+
 // FUNCTION: STARFLEETOP 0x0048ef5e
 bool tArea6Panel::vfunction2( int n )
 {
