@@ -1,11 +1,11 @@
 #include <stdarg.h>
 #include <stdio.h>
 #define TSOUNDPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x004356c9 is made here
+#define TGSOUND_ADJUST_LISTENER_PLAIN	// MATCH-ONLY: see mAdjust3DListener in tgSound.h
 #include "Tiger/tgSound.h"
 #include "Tiger/tvectormath.h"
 extern tSay gSoundSay; static char gSoundFmtStr[32][256]; static long mNumberOfErrors; // gSoundSay HYPOTHESIS: defined in this unit, constructor arguments not recovered; gSoundFmtStr holds errors raised during the sound interrupt, printed later by PrintOutBufferedErrors; mNumberOfErrors HYPOTHESIS: long (compared signed with 32)
 // MATCH-ONLY: tgSound.h now defines ~tChannelAttributes; the lines are kept so line numbers stay.
-
 
 
 // FUNCTION: STARFLEETOP 0x00646240

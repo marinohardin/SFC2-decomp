@@ -670,7 +670,11 @@ public:
     virtual unsigned char mSetGlobalFrequency(float frequency);
     virtual unsigned char mSetGlobalPan(long pan);
     virtual unsigned char mSetGlobalVolume(long volume);
+#ifdef TGSOUND_ADJUST_LISTENER_PLAIN	// MATCH-ONLY: in Tiger/tgSound.cpp the parameter moves a stack slot of 0x00650b70
+    virtual void mAdjust3DListener();
+#else
     virtual unsigned char mAdjust3DListener(t3DListenerProfile* profile);
+#endif
     // The SDK library's symbol for twSoundPart's override gives the signature.
     virtual unsigned char mSet3DListener3DPosition(tPoint3* position);
     virtual unsigned char mSet3DListenerOrientation(tPoint3* forward, tPoint3* up);
