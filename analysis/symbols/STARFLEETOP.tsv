@@ -21804,6 +21804,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006dfc40	function	fn_006dfc40		?insert@?$vector@Vfn_006cf290_object@@V?$allocator@Vfn_006cf290_object@@@std@@@std@@QAEPAVfn_006cf290_object@@PAV3@ABV3@@Z	claim		none
 0x006dfe40	function	fn_006dfe40	tTagInfo	?_Destroy@?$vector@PAVtCoopThread@@V?$allocator@PAVtCoopThread@@@std@@@std@@IAEXPAPAVtCoopThread@@0@Z	add		vtable
 0x006dfe40	folded	fn_006dfe40		?_Destroy@?$vector@GV?$allocator@G@std@@@std@@IAEXPAG0@Z	add		none
+0x006dfe40	folded	fn_006dfe40		?_Destroy@?$vector@VtBlock@tStreamDatabaseStorage@nDatabase@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@std@@@std@@IAEXPAVtBlock@tStreamDatabaseStorage@nDatabase@@0@Z	add		none
 0x006dfe50	function	fn_006dfe50		?fn_006dfe50@fn_006dfc10_vector@@QAEPAVfn_006dfc10_elem@@PBV2@0PAV2@@Z	claim		none
 0x006dfe90	function	fn_006dfe90		??0fn_006dfe90_map@@QAE@ABU?$less@K@std@@ABV?$allocator@K@2@@Z	claim		none
 0x006dff00	function	fn_006dff00		?_Insert@?$_Tree@Ufn_006e0270_Value@@U1@U_Kfn@?$set@Ufn_006e0270_Value@@U?$less@Ufn_006e0270_Value@@@std@@V?$allocator@Ufn_006e0270_Value@@@3@@std@@U?$less@Ufn_006e0270_Value@@@4@V?$allocator@Ufn_006e0270_Value@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABUfn_006e0270_Value@@@Z	claim		none
