@@ -44,14 +44,14 @@ inline tOptex::tGuard::~tGuard()
 // unsorted/fn_005FB000.cpp (0x005fb033, 0x005fb0e4), declared before their first use.
 template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::~_Tree();
 template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::~_Tree();
-template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::~_Tree();
+template<> std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::~_Tree();
 // The range erases those destructors expand to call, as their unit has them (0x005fb14e, 0x005fb1e5).
 #include "unsorted/fn_005fb14e_tree.h"
 #include "unsorted/fn_005fb1e5_erase.h"
 // MATCH-ONLY: keeps this unit from emitting the trees' other members; unsorted/fn_005FB000.cpp holds them.
 extern template class std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >;
 extern template class std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >;
-extern template class std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >;
+extern template class std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >;
 
 // HYPOTHESIS: C functions of the chat library: the first takes the connection, a channel and a
 // message, the second ends the connection.

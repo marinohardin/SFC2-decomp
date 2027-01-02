@@ -20,7 +20,7 @@ template<> inline void std::allocator< fn_00619a00_owner >::construct( pointer _
 {
 	fn_00613d90( (fn_00612b50_vector::entry*)_P, (fn_00612b50_vector::entry*)&_V );
 }
-
+inline void fn_00619750_destroy( fn_00619a00_owner* _F, fn_00619a00_owner* _L ) { for (; _F != _L; ++_F) ( (CryptoPP::Integer*)_F )->fn_00611ea0(); }	// MATCH-ONLY: the insert's _Destroy, by the name 0x00611ea0 is claimed under
 // The library's fill insert for a port is defined below, at 0x00619750.
 template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, size_type _M, const fn_00619a00_owner& _X );
 
@@ -268,7 +268,7 @@ template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, si
 		iterator _Q = _Ucopy( _First, _P, _S );
 		_Ufill( _Q, _M, _X );
 		_Ucopy( _P, _Last, _Q + _M );
-		_Destroy( _First, _Last );
+		fn_00619750_destroy( _First, _Last );
 		allocator.deallocate( _First, _End - _First );
 		_End = _S + _N;
 		_Last = _S + size() + _M;

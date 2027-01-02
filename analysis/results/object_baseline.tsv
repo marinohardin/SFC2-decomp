@@ -194,3 +194,11 @@ copy	-	?overflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z
 copy	-	?peek@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ
 copy	-	?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ
 copy	-	?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z
+copy	-	??0tPoint@@QAE@ABU0@@Z
+copy	-	??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ
+copy	-	??1?$basic_istream@DU?$char_traits@D@std@@@std@@UAE@XZ
+copy	-	??1tInput@nDataStore@@QAE@XZ
+copy	-	??_Gt3DListenerProfile@@UAEPAXI@Z
+copy	-	??_GtDynamicMemoryFreeListViaHandles@@UAEPAXI@Z
+copy	-	?do_put@?$time_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@AAVios_base@2@PBUtm@@DD@Z
+copy	-	?mDispose@tBasicFile@@QAEPAV1@XZ

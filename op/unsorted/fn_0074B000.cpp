@@ -776,7 +776,7 @@ std::runtime_error::runtime_error( const string& what )
 }
 
 // FUNCTION: STARFLEETOP 0x0074bf30
-const char* std::logic_error::what() const
+inline const char* std::logic_error::what() const
 {
 	return _Str.c_str();
 }
@@ -798,3 +798,13 @@ std::runtime_error::runtime_error( const runtime_error& that )
 	: exception( that ), _Str( that._Str )
 {
 }
+
+// MATCH-ONLY: never called; the call kept out of line makes VC6 emit 0x0074bf30, which is inline here
+// as in the library's header.
+#pragma inline_depth( 0 )
+void fn_emit_0074bf30( const std::logic_error* p )
+{
+	typedef std::logic_error tError;
+	p->tError::what();
+}
+#pragma inline_depth()

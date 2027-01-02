@@ -207,7 +207,7 @@ void tPhysicalEntity::vfunction3()
 	int i;
 	tObject_008e1060_slot *slot;
 	tPhysicalEntity *entity;
-	fn_004101d3();
+	tEntity::vfunction3();
 	for (i = 0; i < 16; i++)
 	{
 		slot = gObject_008e1060.fn_slot(i);

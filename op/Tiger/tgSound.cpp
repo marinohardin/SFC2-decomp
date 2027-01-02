@@ -1,6 +1,6 @@
 #include <stdarg.h>
 #include <stdio.h>
-#include <string.h>
+#define TSOUNDPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x004356c9 is made here
 #include "Tiger/tgSound.h"
 #include "Tiger/tvectormath.h"
 extern tSay gSoundSay; static char gSoundFmtStr[32][256]; static long mNumberOfErrors; // gSoundSay HYPOTHESIS: defined in this unit, constructor arguments not recovered; gSoundFmtStr holds errors raised during the sound interrupt, printed later by PrintOutBufferedErrors; mNumberOfErrors HYPOTHESIS: long (compared signed with 32)
@@ -218,7 +218,7 @@ void PrintOutBufferedErrors()
 //
 #include "unsorted/tMemoryPart.h"
 // The deleting destructor the compiler generates for tSoundChannelList is claimed before mIsReady.
-typedef char tSoundChannelList_has_a_vftable[sizeof(tSoundChannelList) >= 4 ? 1 : -1]; // MATCH-ONLY: 0x00650b70's stack slots
+
 
 
 

@@ -95,65 +95,65 @@ union fn_0060ef9c_call
 
 // Puts an object on a square of the map and creates what it stands for.
 // FUNCTION: STARFLEETOP 0x0060f3df
-void tMissionMap::dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a3)
+void tMissionMap::dc_PlaceObject(const tMapObjectType& object, int a2, int a3)
 {
 	tMapPoint square;
 	square.x = (short)a2;
 	square.y = (short)a3;
 	a2 = a2 * 256 + a3;
 	((fn_0052b011_Object &)fInfo->field_238[a2]).fn_0052b011((const fn_0052b011_Object &)object);
-	switch (object.m_field0)
+	switch (object.fObjectType)
 	{
 	case kObjectNebula:
 		{
 			fn_0060ef9c_call call;
 			call.plain = fn_0060ef9c;
-			(this->*call.member)(object.m_field4, square);
+			(this->*call.member)(object.fSubType, square);
 		}
 		break;
 	case kObjectBlackHole:
-		dc_SendCreateBlackHole(object.m_field4, square);
+		dc_SendCreateBlackHole(object.fSubType, square);
 		break;
 	case kObjectFissure:
-		dc_SendCreateFissure(object.m_field4, square);
+		dc_SendCreateFissure(object.fSubType, square);
 		break;
 	case kObjectOrganian:
-		dc_SendCreateOrganian(object.m_field4, square);
+		dc_SendCreateOrganian(object.fSubType, square);
 		break;
 	case kObjectPulsar:
-		dc_SendCreatePulsar(object.m_field4, square);
+		dc_SendCreatePulsar(object.fSubType, square);
 		break;
 	case kObjectWormHole:
-		dc_SendCreateWormHole(object.m_field4, square);
+		dc_SendCreateWormHole(object.fSubType, square);
 		break;
 	case kObjectSun:
-		dc_SendCreateSun(object.m_field4, square);
+		dc_SendCreateSun(object.fSubType, square);
 		break;
 	case kObjectPlanet:
 		// HYPOTHESIS: an empty member the linker folded with others, under its claimed name.
 		// MATCH-ONLY: the original pushes the square whole; that name takes a bool in its place.
 		{
 			int whole = *(int *)&square;
-			((tBattles *)this)->tBattles::SQLFillUpdateStream((std::stringstream *)object.m_field4, (bool &)whole);
+			((tBattles *)this)->tBattles::SQLFillUpdateStream((std::stringstream *)object.fSubType, (bool &)whole);
 		}
 		break;
 	case kObjectAsteroid:
-		dc_SendCreateAsteroidAndDustCloud(object.m_field4, square);
+		dc_SendCreateAsteroidAndDustCloud(object.fSubType, square);
 		break;
 	case kObjectDustCloud:
-		dc_SendCreateDustCloud(object.m_field4, square);
+		dc_SendCreateDustCloud(object.fSubType, square);
 		break;
 	case kObjectCorpse:
-		dc_SendCreateCorpse(object.m_field4, square);
+		dc_SendCreateCorpse(object.fSubType, square);
 		break;
 	case kObjectShipStart:
-		dc_AddShipStart(object.m_field4, square);
+		dc_AddShipStart(object.fSubType, square);
 		break;
 	case kObjectShipEnd:
-		dc_AddShipEnd(object.m_field4, square);
+		dc_AddShipEnd(object.fSubType, square);
 		break;
 	case kObjectAssigned:
-		dc_SendCreateShip(object.m_fieldC, square);
+		dc_SendCreateShip(object.fSpecRecord, square);
 		break;
 	case kObjectIonStorm:
 		{
@@ -166,14 +166,14 @@ void tMissionMap::dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a
 }
 
 // FUNCTION: STARFLEETOP 0x0060f55f
-tMapPoint tMissionMap::dc_FindObject(const fn_005298b0_Object& aObject)
+tMapPoint tMissionMap::dc_FindObject(const tMapObjectType& aObject)
 {
 	tMapPoint square;
 	for (square.y = 0; square.y < fInfo->field_00.x; square.y++)
 	{
 		for (square.x = 0; square.x < fInfo->field_00.y; square.x++)
 		{
-			if (((const fn_005298b0_Object &)fInfo->field_238[square.x * 256 + square.y]).fn_00529937(aObject))
+			if (fInfo->field_238[square.x * 256 + square.y].fn_00529937(aObject))
 				return square;
 		}
 	}

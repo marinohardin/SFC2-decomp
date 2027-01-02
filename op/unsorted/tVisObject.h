@@ -157,8 +157,10 @@ struct tPoint
 
 // The copy is out of line in the exe at 0x004c1d5f (a COMDAT, first emitted by tDropList's unit,
 // where 0x004c1b21 passes a tPoint by value); 0x0068c7e0 and 0x00694980 call it too.
+#ifndef TPOINT_COPY_DECLARED	// MATCH-ONLY: for the units built for speed, whose own copy is padded
 // FUNCTION: STARFLEETOP 0x004c1d5f
 inline tPoint::tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
+#endif
 
 #if defined( TPOINT_CTOR_CLAIMED )
 // FUNCTION: STARFLEETOP 0x005e0d3a

@@ -14,6 +14,9 @@ class tChatChannel : public nDataStore::tStreamable
 {
 public:
 	tChatChannel();
+#ifdef TCHATCHANNEL_DESTRUCTOR	// MATCH-ONLY: declared, so that the unit makes no implicit copy of 0x0055d636
+	virtual ~tChatChannel();
+#endif
 	// MATCH-ONLY: probably the compiler's implicit copy constructor in the original; it is
 	// written out so that it can carry its address (0x0055d699).
 	tChatChannel( const tChatChannel& other );

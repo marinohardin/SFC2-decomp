@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 #include <dsound.h>
-
+#define TWSOUNDPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x0043530d is made here
 #include "Tiger/tsay.h"
 
 // The class is in the header; empty lines keep the line numbers.

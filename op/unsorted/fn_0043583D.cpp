@@ -2,7 +2,7 @@
 // Functions: 0x0043583d to 0x0043590b, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define TWSOUNDPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x0043530d is made here
 #define PART_GLOBAL_OBJECT
 #include "unsorted/tChannelGroupManagerPart.h"
 #include "Tiger/twSoundPart.h"

@@ -47,7 +47,7 @@ tVarImageBtn *tSFCRadio::fn_004bf152( long arg1 )
 	tString name( (const char *)arg1 );
 	for (tVisObject *child = field_24; child != 0; child = child->field_04)
 	{
-		tVarImageBtn *button = dynamic_cast<tVarImageBtn *>(child);
+		tVarImageBtn *button = dynamic_cast<tVarImageBtn *>((tObjBase *)child);
 		if (button != 0 && name == button->m08)
 			return button;
 	}

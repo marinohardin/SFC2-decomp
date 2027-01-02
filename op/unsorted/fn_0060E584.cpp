@@ -40,10 +40,10 @@ tMapInfo::tMapInfo()
 	{
 		for (int j = 0; j < 256; j++)
 		{
-			field_238[i * 256 + j].m_field0 = 0;
-			field_238[i * 256 + j].m_field4 = 0;
-			field_238[i * 256 + j].m_fieldC = "";
-			field_238[i * 256 + j].m_field8 = 0;
+			field_238[i * 256 + j].fObjectType = kObjectEmptySpace;
+			field_238[i * 256 + j].fSubType = 0;
+			field_238[i * 256 + j].fSpecRecord = "";
+			field_238[i * 256 + j].fTacticalMapIcon = kObjectEmptySpace;
 		}
 	}
 }

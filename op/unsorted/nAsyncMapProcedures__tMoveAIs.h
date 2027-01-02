@@ -14,6 +14,7 @@
 #include "unsorted/tServCharacter.h"
 
 #include <vector>
+#include "unsorted/fn_005bb6fc_elem.h"
 
 class fn_005af139_object;
 class fn_005b776b_owner;
@@ -31,6 +32,13 @@ struct fn_005bb6fc_element
 	tHexPoint field_04;
 	int32 field_18[2];
 };
+
+// MATCH-ONLY: the library's destroy of an element calls the destructor by the name 0x005bb6fc is claimed
+// under, on the class of another vector's element; the exe keeps the one body for both.
+template<> inline void std::allocator<fn_005bb6fc_element>::destroy( fn_005bb6fc_element* _P )
+{
+	( (fn_005bb6fc_elem*)_P )->FUN_005bb6fc();
+}
 
 namespace nAsyncMapProcedures { class tMoveAIs : public nSwitch::tAsyncProcedure
 {

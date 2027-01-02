@@ -2,7 +2,7 @@
 // Functions: 0x005c946c to 0x005c9ea3, 17 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define TCHATCHANNEL_DESTRUCTOR	// MATCH-ONLY: the destructor is the copy of 0x0055d636
 #define XSTRING_OUT_OF_LINE_COPY_BUFFER	// MATCH-ONLY: _Copy of basic_string is called, never emitted here
 #include "Common/Thread/Optex.h"
 #include <vector>
