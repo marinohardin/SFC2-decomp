@@ -1256,7 +1256,7 @@ double fn_0073ee0a(int operation, double value, unsigned int control)
 int fn_0073f1a9(int flags, double* result, unsigned int control);
 void fn_0073eef6(_FPIEEE_RECORD* record, unsigned int* control, int flags,
 	int operation, double* operand, double* result);
-int fn_0073f495(int flags);
+int fn_0073f495(unsigned char flags);
 double fn_0073f3c0(int kind, int operation, double first, double second,
 	double result, unsigned int control);
 void fn_0073f448(int kind);

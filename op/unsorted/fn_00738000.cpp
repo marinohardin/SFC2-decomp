@@ -1471,7 +1471,7 @@ int fn_00738d17(unsigned int attributes, const char* path)
 #include <time.h>
 
 char* fn_0073fef4(const char* text, const char* chars);
-int fn_0073fe79(int ch);
+unsigned int fn_0073fe79(unsigned int ch);
 int fn_0073fe36();
 char* fn_0073fd91(char* dest, const char* path, size_t capacity);
 int fn_0073908a(const char* path);
