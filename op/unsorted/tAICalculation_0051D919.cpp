@@ -16,3 +16,13 @@ tAICalculation::tAICalculation( char param_1, long param_2 )
 {
 	fn_0051d9ba( 2 );
 }
+
+// The base's destructor. The constructor's unwind table refers to it, and this unit's copy of the
+// deleting destructor at 0x0051d97a holds its body.
+// MATCH-ONLY: `inline`, so that the deleting destructor inlines it.
+// FUNCTION: STARFLEETOP 0x0051d969
+inline tClientThread::~tClientThread( void )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0051d97a ??_GtClientThread@@UAEPAXI@Z
