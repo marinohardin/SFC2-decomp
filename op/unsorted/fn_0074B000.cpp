@@ -775,6 +775,12 @@ std::runtime_error::runtime_error( const string& what )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0074bf30
+const char* std::logic_error::what() const
+{
+	return _Str.c_str();
+}
+
 // FUNCTION: STARFLEETOP 0x0074bf3d
 void std::runtime_error::_Doraise() const
 {

@@ -90,7 +90,8 @@ int tLogStream::tStreamBuf::overflow( int ch )
 	return xsputn( (const char*)&ch, 1 );
 }
 
-// Unclaimed (0x006fe8a0): the original shares one return-0 body between unrelated classes.
+// The original shares this return-0 body between unrelated classes.
+// FUNCTION: STARFLEETOP 0x006fe8a0
 int tLogStream::tStreamBuf::underflow()
 {
 	return 0;

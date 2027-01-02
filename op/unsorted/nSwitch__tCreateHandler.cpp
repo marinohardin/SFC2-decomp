@@ -1,6 +1,7 @@
 // Unit:      unsorted/nSwitch__tCreateHandler.cpp
 
 #include "unsorted/nSwitch__tUniqueName.h"
+#define CREATE_HANDLER_NAME_MEMBER	// MATCH-ONLY: see the header
 #include "unsorted/tMetaClientCreator.h"
 #include "Switch/Switch.h"
 
@@ -16,6 +17,17 @@ public:
 
 namespace nSwitch
 {
+
+// FUNCTION: STARFLEETOP 0x0071d3f0
+tCreateHandler::tCreateHandler()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0071d430
+tCreateHandler::tCreateHandler(const tUniqueName &name) :
+	m_0x04( name )
+{
+}
 
 // HYPOTHESIS: the 0x30 bytes at +4 are a tUniqueName, the type the second constructor takes;
 // the destructor destroys it.

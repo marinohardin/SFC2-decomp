@@ -15,6 +15,7 @@
 #include "unsorted/fn_00614330_Owner.h"
 #include "unsorted/fn_00614460_Error.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
+#define CryptoPP_Integer_DESTRUCTOR	// MATCH-ONLY: for 0x00611ea0
 #include "unsorted/Integer.h"
 #include "Common/DataStore/Streamable.h"
 
@@ -215,6 +216,8 @@ class fn_00611580_owner : public fn_00619af0_owner
 {
 public:
 	fn_00611580_owner( const fn_00611580_owner& other );
+	void fn_006115a0();	// HYPOTHESIS: the implicit destructor, a jump to the base's
+	fn_00611580_owner* fn_006115b0( unsigned char flags );
 };
 
 // HYPOTHESIS: the compiler's implicit copy constructor, written out.
@@ -222,6 +225,16 @@ public:
 fn_00611580_owner::fn_00611580_owner( const fn_00611580_owner& other )
 	: fn_00619af0_owner( other )
 {
+}
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x006115b0
+fn_00611580_owner* fn_00611580_owner::fn_006115b0( unsigned char flags )
+{
+	fn_006115a0();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x006115d0
@@ -546,10 +559,10 @@ struct fn_00611c30_port
 };
 
 // MATCH-ONLY: the port's deleting destructor, by its address.
-struct fn_00613ed0_port
-{
-	void	fn_00613ed0( unsigned int flags );
-};
+#include "unsorted/fn_00613ed0_port.h"
+
+
+
 
 // MATCH-ONLY: the library's vector of the ports, as far as 0x00611c30 expands it.
 class fn_00611c30_ports
@@ -672,6 +685,13 @@ long fn_0060f950_Object::fn_00611c30( std::vector< c_004329af_entry >* list, int
 		break;
 	}
 	return 0;
+}
+
+// HYPOTHESIS: the object is destroyed as the string class at 0x0060f640, whose destructor it jumps to.
+// FUNCTION: STARFLEETOP 0x00611ea0
+void CryptoPP::Integer::fn_00611ea0()
+{
+	reinterpret_cast<fn_0060f640_str*>(this)->fn_0060f640_str::~fn_0060f640_str();
 }
 
 // HYPOTHESIS: the two results are DirectPlay's "connecting" and "no connection".

@@ -81,6 +81,13 @@ void fn_006fd720_owner::fn_006fd720( bool value )
 	fTreatWindows98As95 = value;
 }
 
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fd750
+void fn_006fd750()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f8ad; its name is not known.
 // FUNCTION: STARFLEETOP 0x006fd790
 // FUNCTION: STARFLEETOP 0x006fd780

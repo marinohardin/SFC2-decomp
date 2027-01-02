@@ -871,15 +871,15 @@ public:
 	}
 };
 
-// HYPOTHESIS: the value of the first tree, fn_0060ac82_tree::node::value, whose constructor
-// (0x006e3ba0) is called out of line here.
-struct fn_006e3ba0_value
-{
-	fn_006e3ba0_value(const unsigned long& _V1, tObject_006dbc40* const& _V2);
+// fn_006e3ba0_value is declared in fn_006e3ba0_value.h; empty lines keep the line numbers.
+#include "unsorted/fn_006e3ba0_value.h"
 
-	unsigned long first;
-	tObject_006dbc40* second;
-};
+
+
+
+
+
+
 
 // The library's map::insert around the second tree's, for a value with the constructor out of line.
 inline fn_006724f0_pair fn_006e2bd0_insert(fn_005d9441_tree& tree, const fn_006e3ca0_pair& value)
