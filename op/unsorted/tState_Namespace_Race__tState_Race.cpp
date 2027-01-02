@@ -241,6 +241,9 @@ void tState_Namespace_Race::tState_Race::vfunction3()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004799ce _$E3
+
 // FUNCTION: STARFLEETOP 0x004799ef
 // FUNCTION: STARFLEETOP 0x004799e3
 // FUNCTION: STARFLEETOP 0x004799d9

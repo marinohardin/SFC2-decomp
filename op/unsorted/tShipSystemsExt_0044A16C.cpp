@@ -143,6 +143,9 @@ void tShipSystemsExt::vfunction19( int param_1, char param_2 )
     static fn_0040ce21_type marker( "WooshKa!" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044a3df _$E15
+
 // FUNCTION: STARFLEETOP 0x0044a3e0
 // HYPOTHESIS: vfunction91's integer is the system in slot 24 of the table at m584; its slot 10
 // adds to the level handed to the value objects and to the member list's slot 28.
@@ -426,6 +429,9 @@ float tShipSystemsExt::vfunction22( float param_1 )
     return m7b0.m18;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044aa6d _$E17
+
 // FUNCTION: STARFLEETOP 0x0044aa6e
 float tShipSystemsExt::vfunction23( float param_1 )
 {
@@ -441,6 +447,9 @@ float tShipSystemsExt::vfunction23( float param_1 )
     vfunction22( scale * param_1 );
     return m768.m18;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044ab18 _$E19
 
 // FUNCTION: STARFLEETOP 0x0044ab19
 void tShipSystemsExt::vfunction174()
@@ -510,6 +519,9 @@ int tShipSystemsExt::vfunction142()
     }
     return total;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044acb4 _$E21
 
 // HYPOTHESIS: as tShipSystemsFighter::fn_004447ce (unsorted/tShipSystemsFighter_004447CE.cpp): the current speed
 // (m78c) and the wanted one (m7b0) are capped to param_1, and the current speed moves toward the
@@ -592,6 +604,9 @@ float tShipSystemsExt::fn_0044ade9( float param_1, float param_2 )
     return left;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044aed2 _$E23
+
 // HYPOTHESIS: param_1 is the energy left to hand out and param_2 the time step: the shield group
 // (slot 28) gives back its level, takes the reinforcement asked for (m7f8) and is charged; the
 // charge goes to m7d4, the reinforcement capacitor to m81c, and the rest is returned.
@@ -653,3 +668,6 @@ float tShipSystemsExt::fn_0044aed3( float param_1, float param_2 )
     value->vfunction3( capacitor );
     return left;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044b08f _$E25

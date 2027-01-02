@@ -51,3 +51,6 @@ void tEntity_HellboreSeeker::vfunction5()
 	}
 	tEntity_Seeker::vfunction5();
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00420571 _$E3

@@ -424,6 +424,9 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 	m98[index] = 1;
 }
 
+// The exit destructor of `gotcha`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0042694f _$E6
+
 #include <string.h>
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tMemoryPart.h"

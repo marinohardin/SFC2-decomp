@@ -75,6 +75,9 @@ void tSciencePanel::vfunction3( int *param_1 )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0048cd34 _$E15
+
 // Shows the state of the ship's probes and of its science officer, and the officer's name.
 // HYPOTHESIS: slot 82 of the ship's systems returns the science officer.
 // FUNCTION: STARFLEETOP 0x0048cd35

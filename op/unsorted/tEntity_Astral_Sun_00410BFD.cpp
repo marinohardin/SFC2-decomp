@@ -111,3 +111,6 @@ void tEntity_Astral_Sun::vfunction67(tEntity_Astral *aOther)
 		tEntity_Astral_Sun::vfunction68((int)aOther);
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00410dc0 _$E12

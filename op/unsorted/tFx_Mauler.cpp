@@ -127,6 +127,9 @@ void tFx_Mauler::fn_004fcc90(class tView3D *view)
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004fd2cf _$E5
+
 // FUNCTION: STARFLEETOP 0x004fd2d0
 void tFx_Mauler::vfunction2(void *a)
 {

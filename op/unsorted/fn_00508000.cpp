@@ -13,3 +13,6 @@ tFx_Transporter *fn_00508076( float value )
 	static tObject_0040ce21 report( "One to beam up Mister Scott" );
 	return new tFx_Transporter( value );
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x005080dc _$E2

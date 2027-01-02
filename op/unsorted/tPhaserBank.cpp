@@ -103,6 +103,9 @@ tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
     fn_004e2895();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e1f60 _$E8
+
 // FUNCTION: STARFLEETOP 0x004e1f61
 unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -132,6 +135,9 @@ unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int a
     }
     return result;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e20d0 _$E10
 
 // FUNCTION: STARFLEETOP 0x004e20f4
 void tPhaserBank::fn_004e20f4()

@@ -211,6 +211,12 @@ void fn_0047c021()
 	fn_0046a62d( "powerup" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0047c088 _$E9
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0047c089 _$E8
+
 // FUNCTION: STARFLEETOP 0x0047c08a
 bool tState_Namespace_Setup::tState_Setup::fn_0047c08a()
 {

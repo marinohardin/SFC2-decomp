@@ -13,3 +13,6 @@ tFx_HeavyPhaser *fn_004f5c13(tPoint3 p, tPoint3 p2)
 	static tObject_0040ce21 report("Post no bills");
 	return new tFx_HeavyPhaser(p, p2);
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f5c77 _$E2

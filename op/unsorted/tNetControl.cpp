@@ -393,7 +393,7 @@ class c_0040ce21
 {
 public:
 	c_0040ce21( const char *s );
-	~c_0040ce21();
+	~c_0040ce21() {}
 };
 
 #include "unsorted/c_008cc580.h"
@@ -437,6 +437,9 @@ void tNetControl::fn_004315ee()
 		field_8D00 = fn_0060f880( 1 );
 	field_8D00->fn_vtbl_64();
 }
+
+// The exit destructor of `s_0040ce21`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004316ce _$E3
 
 // HYPOTHESIS: a global object at 0x0090b670 whose class is unknown; only the method called here.
 class c_0090b670

@@ -59,6 +59,9 @@ void tWeaponsOfficerSystem::fn_0043d1da(bool param_1)
     }
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043d2e7 _$E3
+
 #include "unsorted/fn_0043d2e8_owner.h"
 
 

@@ -150,6 +150,9 @@ void tEntity_Astral_Edge_O_Space::fn_00411cf3(tObject_00413ac3_arg *aObject, tPo
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00411f16 _$E3
+
 // MATCH-ONLY: never called; makes VC6 emit ~tEntity_Astral (0x00411a67), claimed in its header.
 #pragma inline_depth(0)
 void fn_emit_00411a67(tEntity_Astral *aEntity)

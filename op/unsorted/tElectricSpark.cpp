@@ -182,6 +182,9 @@ void tElectricSpark::vfunction2(fn_0040ca18_viewer *param_1, const tMatrix *para
 	param_1->vfunction49(1);
 }
 
+// The exit destructor of `origin`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0040cc09 _$E6
+
 // HYPOTHESIS: a float constant (points per unit of length) at a fixed exe address.
 extern float g_00795bf4;
 

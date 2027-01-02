@@ -58,3 +58,6 @@ void tEntity_Astral_Hypermass::vfunction67(tEntity_Astral *aOther)
 		aOther->vfunction56(velocity + delta);
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004115ee _$E3

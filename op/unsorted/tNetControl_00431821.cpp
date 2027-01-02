@@ -102,6 +102,9 @@ void tNetControl::fn_00431917()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004319bf _$E26
+
 // HYPOTHESIS: opens a session as its host and says whether that worked.
 // FUNCTION: STARFLEETOP 0x004319c0
 bool tNetControl::fn_004319c0()
@@ -152,6 +155,9 @@ bool tNetControl::fn_004319c0()
 		g_p008cc580->vfunction10( "Network", "SessionName", g_008f5b20.fn_0060f6d0() );
 	return true;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00431bf7 _$E28
 
 // HYPOTHESIS: outside modes 1 and 2 it does what fn_00431821 does.
 // FUNCTION: STARFLEETOP 0x00431bf8

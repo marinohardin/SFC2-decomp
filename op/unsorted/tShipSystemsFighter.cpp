@@ -240,6 +240,9 @@ int tShipSystemsFighter::vfunction1()
     return 0;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00444045 _$E20
+
 // FUNCTION: STARFLEETOP 0x0044453c
 // FUNCTION: STARFLEETOP 0x00444558
 tShipSystemsFighter::~tShipSystemsFighter()
@@ -759,6 +762,9 @@ float tShipSystemsFighter::vfunction22( float param_1 )
     return m7e4.m18;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00444722 _$E22
+
 // HYPOTHESIS: the object stored at +0x6ec by the constructor; vfunction23 calls its slot 54
 // (+0xd8) for a float. Neither the type nor its other slots are recovered.
 class fn_00444723_field6ec_type
@@ -838,3 +844,6 @@ float tShipSystemsFighter::vfunction23( float param_1 )
     vfunction22( scale * param_1 );
     return m730.m18;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004447cd _$E24

@@ -19,6 +19,9 @@ unsigned tFusionCannon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004de347 _$E8
+
 int __cdecl fn_00453c60(const char* name, int a2, int a3);
 
 // FUNCTION: STARFLEETOP 0x004de348
@@ -39,6 +42,9 @@ tFusionCannon::tFusionCannon(int param_1, fn_004e1e99_arg* param_2)
 	field_18 = fn_00453c60("Fusion", 26000, 0);
 	vfunction148();
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004de41c _$E10
 
 // FUNCTION: STARFLEETOP 0x004de41d
 void tFusionCannon::vfunction124(int param_1)

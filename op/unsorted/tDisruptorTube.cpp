@@ -16,6 +16,9 @@ unsigned tDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned in
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004d9b1d _$E7
+
 int __cdecl fn_00453c60(const char* name, int a2, int a3);
 
 extern const float g_007a6798;
@@ -36,6 +39,9 @@ tDisruptorTube::tDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
 	vfunction148();
 	field_470 = (unsigned char)field_148.fn_004d7099(g_007a6798);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004d9bf3 _$E9
 
 // FUNCTION: STARFLEETOP 0x004d9bf4
 int tDisruptorTube::vfunction146()

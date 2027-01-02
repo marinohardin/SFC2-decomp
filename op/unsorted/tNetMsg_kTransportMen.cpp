@@ -247,6 +247,9 @@ void tTransporterSystem::fn_00456276()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00456a72 _$E16
+
 // FUNCTION: STARFLEETOP 0x00456a73
 int tTransporterSystem::dc_HasHoldItem(int aID)
 {

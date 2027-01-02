@@ -28,6 +28,9 @@ void tPowerGauge::vfunction42()
 	static tObject_0040ce21 marker( "power plant blows up" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c4885 _$E3
+
 // HYPOTHESIS: the factory of tSystemGauge (the object is 0xc8 bytes).
 // FUNCTION: STARFLEETOP 0x004c4886
 tSystemGauge* fn_004c4886()

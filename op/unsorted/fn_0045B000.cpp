@@ -238,6 +238,9 @@ void fn_004587a5_Object::fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045b6eb _$E23
+
 // It does not read this; 0x0045b26e calls it on itself.
 // FUNCTION: STARFLEETOP 0x0045b6ec
 void fn_004587a5_Object::fn_0045b6ec(int aID, tString *aName, char *aShipName, int aShipID, int a, int b)

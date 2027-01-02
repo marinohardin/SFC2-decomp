@@ -268,6 +268,9 @@ void fn_004bb696()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004bb718 _$E16
+
 // Steps the strength of the player's tractor system: from nothing, or from below the most, to what
 // 0x00454fc9 returns; from the most back to nothing.
 // FUNCTION: STARFLEETOP 0x004bb719

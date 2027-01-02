@@ -49,6 +49,9 @@ int tRepairableShipSystem::vfunction86(int param_1)
     return 0;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043d46c _$E7
+
 // FUNCTION: STARFLEETOP 0x0043d46d
 void tRepairableShipSystem::vfunction89()
 {
@@ -74,6 +77,9 @@ void tRepairableShipSystem::vfunction89()
     else
         field_58 = 0;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043d540 _$E9
 
 // FUNCTION: STARFLEETOP 0x0043d541
 float tRepairableShipSystem::vfunction90(float param_1, int param_2)
@@ -116,6 +122,9 @@ float tRepairableShipSystem::vfunction90(float param_1, int param_2)
     }
     return 0.0f;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043d64a _$E11
 
 // FUNCTION: STARFLEETOP 0x0043d64b
 void tRepairableShipSystem::vfunction88()
@@ -250,6 +259,9 @@ void tRepairableShipSystem::vfunction91(unsigned int param_1, int param_2)
             field_74 = 0;
     }
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043d8b3 _$E13
 
 // FUNCTION: STARFLEETOP 0x0043d8b4
 // HYPOTHESIS: the first argument is the stream, passed to this class as an int; the field

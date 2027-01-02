@@ -526,6 +526,9 @@ void tEntityShip::fn_004156f9(const char *aName)
 	field_1bc = (tObject_00426563_1bc *)new fn_00426141_Class((fn_00426141_Game *)this);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004157ed _$E17
+
 // HYPOTHESIS: asks every system of type 0x15 among indices 0x31 to 0x49 (slot 12 gives the type)
 // through its slot 156; stops with 0 at the first that answers 0.
 // MATCH-ONLY: the system's calls go through the vtable by hand until its class is declared.
@@ -983,6 +986,9 @@ void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004165b6 _$E19
+
 // FUNCTION: STARFLEETOP 0x004165b7
 void tEntityShip::fn_004165b7()
 {
@@ -1051,6 +1057,9 @@ void tEntityShip::vfunction5()
 		gObject_0090be60->fn_004276bf(fTeam, field_1c0.m_5dc, 0);
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0041677c _$E21
 
 // HYPOTHESIS: the explosion of a dying ship: it damages every other entity in range that can be
 // hit. The amount is the science officer's value at 0xb8; under 10 it halves the range.

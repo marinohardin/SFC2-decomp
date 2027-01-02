@@ -465,6 +465,9 @@ void tView3DExt::mGetCameraPosition(tPoint3 &p)
 	field_0x628.mInverseTransform(p, origin);
 }
 
+// The exit destructor of `origin`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x006aa540 _$E4
+
 // FUNCTION: STARFLEETOP 0x006aa550
 void tView3DExt::mSetModelMtx(const tMatrix &m)
 {
@@ -496,6 +499,9 @@ void tView3DExt::mSetModelMtx(const tMatrix &m)
 		}
 	}
 }
+
+// The exit destructor of `origin`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x006aa6b0 _$E6
 
 // FUNCTION: STARFLEETOP 0x006aa6c0
 tMatrix *tView3DExt::vfunction59()

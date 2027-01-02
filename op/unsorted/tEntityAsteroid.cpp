@@ -130,6 +130,9 @@ void tEntity::fn_0041089e(tPoint3 *aPos)
 	fLastPos = fCurrPos;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004108c8 _$E3
+
 // FUNCTION: STARFLEETOP 0x004108c9
 void tEntityAsteroid::vfunction25(tID aID)
 {
@@ -185,3 +188,6 @@ void tEntityAsteroid::vfunction5()
 		}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00410a4c _$E5

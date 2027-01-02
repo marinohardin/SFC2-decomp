@@ -830,6 +830,9 @@ fn_00432c88_Object::fn_00432c88_Object( GUID aGuid, unsigned long aNumber )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00432ccd _$E26
+
 // The inline twin of the constructor above is in fn_00432c88_Object.h; empty lines keep the line numbers.
 
 
@@ -887,3 +890,6 @@ c_00432e26::c_00432e26()
 	memset( field_28, 0, 0x17c - 0x28 );
 	field_17C = 0;
 }
+
+// The exit destructor of `session`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00432f3a _$E28

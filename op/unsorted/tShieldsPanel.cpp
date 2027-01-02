@@ -53,6 +53,9 @@ tShieldsPanel::tShieldsPanel( tBaseWeapon *weapon )
 	fn_00491d91();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491d36 _$E3
+
 // FUNCTION: STARFLEETOP 0x00491d37
 // FUNCTION: STARFLEETOP 0x00491d53
 tShieldsPanel::~tShieldsPanel()
@@ -332,3 +335,18 @@ void tShieldsPanel::vfunction5( int *p )
 	if( changed )
 		vfunction2( 1 );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004926b4 _$E9
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004926b5 _$E8
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004926b6 _$E7
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004926b7 _$E6
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004926b8 _$E5

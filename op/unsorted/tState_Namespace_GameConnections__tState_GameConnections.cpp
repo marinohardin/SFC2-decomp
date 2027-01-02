@@ -296,6 +296,9 @@ bool tState_GameConnections::vfunction2()
 	return true;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0046691a _$E15
+
 // FUNCTION: STARFLEETOP 0x0046691b
 bool tState_GameConnections::vfunction4()
 {
@@ -315,6 +318,9 @@ bool tState_GameConnections::vfunction4()
 	m1e0 = 0;
 	return true;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004669bb _$E17
 
 // FUNCTION: STARFLEETOP 0x0046822d
 void tState_GameConnections::vfunction15(c_0046aa10_message *msg)

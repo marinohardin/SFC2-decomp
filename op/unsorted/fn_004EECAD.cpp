@@ -21,3 +21,6 @@ fn_004eecad_object *fn_004eecad( float value )
 	static fn_0040ce21_type marker( "'Go straight to Hell', Excuse me!" );
 	return new fn_004eecad_object( value );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004eed10 _$E2

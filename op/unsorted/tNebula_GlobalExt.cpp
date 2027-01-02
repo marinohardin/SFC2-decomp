@@ -55,6 +55,9 @@ void tNebula_GlobalExt::fn_00508a52( tView3D *view )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00508b53 _$E15
+
 // FUNCTION: STARFLEETOP 0x00508b54
 void tNebula_GlobalExt::fn_00508b54( tView3D *view )
 {
@@ -121,6 +124,9 @@ void tNebula_GlobalExt::fn_00508b54( tView3D *view )
 		view->mEnableZWriteAndTest( 1 );
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00508f59 _$E17
 
 // FUNCTION: STARFLEETOP 0x00508f5a
 void tNebula_GlobalExt::fn_00508f5a( unsigned char on )

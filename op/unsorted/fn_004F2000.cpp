@@ -26,3 +26,6 @@ fn_004f22ea_object *fn_004f22ea( float value )
 	static fn_004f22ea_static sound( "Slam!!!!!1" );
 	return (fn_004f22ea_object *)new tFx_ESGImpact( value );
 }
+
+// The exit destructor of `sound`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f234d _$E2

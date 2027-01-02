@@ -308,6 +308,9 @@ unsigned tBaseWeapon::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int a
     return tRepairableShipSystem::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004d76f7 _$E3
+
 // FUNCTION: STARFLEETOP 0x004d76f8
 bool tBaseWeapon::fn_004d76f8()
 {

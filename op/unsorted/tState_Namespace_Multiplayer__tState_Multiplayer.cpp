@@ -174,6 +174,9 @@ bool tState_Multiplayer::vfunction2()
 	return true;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0046f15f _$E27
+
 // HYPOTHESIS: declared here until fn_004D3143.h (outside this lane) declares it.
 void fn_004d3455( long arg1 );
 
@@ -1386,6 +1389,9 @@ void tState_Multiplayer::fn_00470e13()
 	}
 	fn_00472356();
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004714b6 _$E37
 
 // HYPOTHESIS: the section and key strings at 0x0083a2fc and 0x00849144 (their text is not recovered).
 extern char g_sz0083a2fc[];

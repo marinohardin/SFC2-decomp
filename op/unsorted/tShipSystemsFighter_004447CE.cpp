@@ -172,3 +172,9 @@ tIndividualShipSystem* tShipSystemsFighter::vfunction55( int param_1, int param_
     vfunction39();
     return system;
 }
+
+// The exit destructor of `officer`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00444d7f _$E16
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00444d80 _$E15

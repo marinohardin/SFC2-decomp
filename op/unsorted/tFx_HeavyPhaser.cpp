@@ -127,6 +127,9 @@ void tFx_HeavyPhaser::fn_004f5568(tView3D *view)
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f5ba9 _$E5
+
 // FUNCTION: STARFLEETOP 0x004f5baa
 void tFx_HeavyPhaser::vfunction2(void *a)
 {

@@ -354,6 +354,9 @@ void tState_PersonalCampaignSetup::vfunction3()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00478300 _$E31
+
 // MATCH-ONLY: 0x00478485 and 0x00460175 read no `this` and are claimed as free functions, but
 // the original passes it in ecx, as to a member.
 // FUNCTION: STARFLEETOP 0x00478301

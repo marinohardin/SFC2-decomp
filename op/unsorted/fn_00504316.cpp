@@ -41,6 +41,9 @@ tFx_Probe *fn_00504339()
 	return new tFx_Probe;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00504398 _$E2
+
 // FUNCTION: STARFLEETOP 0x00504399
 void fn_00504399()
 {

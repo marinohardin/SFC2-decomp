@@ -32,6 +32,9 @@ unsigned tHeavyPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004dffc3 _$E8
+
 int __cdecl fn_00453c60(const char* name, int a2, int a3);
 
 // FUNCTION: STARFLEETOP 0x004dffc4
@@ -49,6 +52,9 @@ tHeavyPhotonTube::tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2)
 	vfunction148();
 	field_470 = (unsigned char)field_148.fn_004d7099(g_007a77d8);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e0093 _$E10
 
 // FUNCTION: STARFLEETOP 0x004e0094
 void tHeavyPhotonTube::vfunction124(int param_1)

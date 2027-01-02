@@ -218,6 +218,9 @@ bool tState_NetSetup::vfunction2()
 	return true;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00475200 _$E3
+
 // FUNCTION: STARFLEETOP 0x00475201
 bool tState_NetSetup::vfunction4()
 {
@@ -238,6 +241,9 @@ bool tState_NetSetup::vfunction4()
 	m1e4 = 0;
 	return true;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004752a8 _$E5
 
 // MATCH-ONLY: never called and never emitted; it only names "numPlayers" before vfunction3 does.
 // vfunction3 uses "Availability" and "numPlayers" five times each. The original keeps "Availability"
@@ -593,6 +599,9 @@ void tState_NetSetup::vfunction3()
 		m0c = 1;
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00476452 _$E7
 
 // FUNCTION: STARFLEETOP 0x00476453
 void tState_NetSetup::vfunction15(c_0046aa10_message *msg)

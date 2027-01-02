@@ -52,12 +52,18 @@ tPhaserA::tPhaserA(int param_1, fn_004e1e99_arg* param_2)
     field_110 = 13;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e4615 _$E8
+
 // FUNCTION: STARFLEETOP 0x004e4616
 unsigned tPhaserA::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     static fn_0040ce21_type marker("tPhaserA::mStreamOutSystemSpecificData");
     return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e465a _$E10
 
 // FUNCTION: STARFLEETOP 0x004e465b
 void tPhaserA::vfunction148()

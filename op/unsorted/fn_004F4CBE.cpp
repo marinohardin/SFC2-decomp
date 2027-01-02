@@ -19,3 +19,6 @@ fn_004f4cbe_object *fn_004f4cbe( float value )
 	static fn_0040ce21_type marker( "Cold Fusion!" );
 	return (fn_004f4cbe_object *)new tFx_FusionCannon( value );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f4d21 _$E2

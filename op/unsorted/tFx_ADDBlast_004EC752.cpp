@@ -114,3 +114,6 @@ tFx_ADDBlast *fn_004ecc82( float aValue )
 	static tObject_0040ce21 report( "Oh my, what will we do" );
 	return new tFx_ADDBlast( aValue );
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ecce5 _$E2

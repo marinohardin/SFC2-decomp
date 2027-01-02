@@ -148,6 +148,9 @@ void tETrait_ElectricSpark::vfunction3(void *a)
 	device->vfunction49(1);
 }
 
+// The exit destructor of `origin`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00536d3c _$E8
+
 // HYPOTHESIS: a float constant (points per unit of length) at a fixed exe address.
 extern float g_00795bf4;
 

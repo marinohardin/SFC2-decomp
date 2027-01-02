@@ -178,3 +178,6 @@ void tEntityShip::fn_00414b47(int param_1)
 		record = 0;
 	field_a54[param_1] = record;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00414b8e _$E18

@@ -83,6 +83,9 @@ tShuttlePanel::tShuttlePanel( tShuttleBaySystem *system )
 	field_d8 = 0;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049283b _$E15
+
 // Fills field_18 and field_38 from the shuttle bay, eight entries each, and keeps the selection on
 // the same kind of shuttle.
 // HYPOTHESIS: not exact: the original zeroes and stores num0, num2, num3, num1, num4 in that order

@@ -88,3 +88,9 @@ void tMultiESGPanel::vfunction5( int *p )
 	}
 	static tObject_0040ce21 marker( "A6 Multi ESG Radius Radio" );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493dff _$E4
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493e00 _$E3

@@ -56,6 +56,9 @@ tPlasmaDRackTube::tPlasmaDRackTube(int param_1, fn_004e1e99_arg* param_2)
 	field_4a0 = 0.0;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e9c06 _$E21
+
 // MATCH-ONLY: the casts; most of the fields it streams lie in the class's padding members.
 // FUNCTION: STARFLEETOP 0x004e9c07
 unsigned tPlasmaDRackTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
@@ -80,6 +83,9 @@ streamFields:
 	fn_0040eac3((unsigned char *)&field_498, s, mode, "fReloadMultiple");
 	return aFlags;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e9cfc _$E23
 
 // HYPOTHESIS: caps the count at +0x478 at the bank count times the int at +0x494.
 // MATCH-ONLY: the casts; +0x478 lies in the class's padding members.

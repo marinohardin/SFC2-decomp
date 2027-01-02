@@ -304,6 +304,9 @@ C_004729a6_ship::~C_004729a6_ship()
 {
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004729a5 _$E24
+
 // FUNCTION: STARFLEETOP 0x004729a6
 C_004729a6::~C_004729a6()
 {
