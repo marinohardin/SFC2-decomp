@@ -26,7 +26,9 @@ static inline fn_00746a62_file *descriptorGroup(int group)
 extern int g_00c81b20;
 extern int g_0088ebc4;
 extern unsigned short *g_0088ebd0;
-extern int g_00c7ffdc, g_00c7ffec, g_0088eddc;
+extern unsigned long g_00c7ffdc;
+extern unsigned int g_00c7ffec;
+extern int g_0088eddc;
 extern LONG g_00c81d4c;
 extern int g_00c81d48;
 void fn_0073b130(int index);
@@ -41,7 +43,6 @@ long fn_00746c80(int fd);
 __int64 fn_00746db4(int fd, __int64 distance, int origin);
 int fn_00746e96(wchar_t *dest, const char *src, unsigned int count);
 
-#include <string.h>
 extern "C" void __cdecl _amsg_exit(int);
 extern int g_0088f71c;
 int fn_0074a076(unsigned int a, unsigned int b, unsigned int *out);
@@ -86,12 +87,7 @@ struct fn_00746146_thread {
 };
 int *fn_0073c023();
 fn_007462c8_entry *fn_007462c8(int key, fn_007462c8_entry *table);
-void fn_0073b130(int);
-void fn_0073b191(int);
 extern "C" __declspec(noreturn) void __cdecl _exit(int);
-
-
-#include <string.h>
 
 int fn_0074646b(const unsigned int *value, int bit);
 int fn_007464b4(unsigned int *value, int bit);

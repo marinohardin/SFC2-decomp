@@ -48,7 +48,7 @@ DName fn_00744016(const DName &prefix, const DName &name,
 
 // FUNCTION: STARFLEETOP 0x0074414b
 DName fn_0074414b(const DName &name, char symbol,
-	const DName &prefix, int thisType)
+	const DName &prefix, int ignoreNames)
 {
 	if (*g_00c800fc) {
 		unsigned code = *g_00c800fc - (*g_00c800fc >= 'A' ? 'A' : 22);
@@ -84,7 +84,7 @@ done:
 			if (!qualifier.fn_00744d09())
 				result = result + ' ' + qualifier;
 			if (code & 16) {
-				if (thisType)
+				if (ignoreNames)
 					goto invalid;
 				if (symbol) {
 					{
@@ -107,7 +107,7 @@ done:
 			}
 			if ((~g_00c8010c & 2)) {
 				if ((code & 12) == 12) {
-					if (!thisType)
+					if (!ignoreNames)
 						result = fn_00743166() + result;
 					else
 						goto invalid;
@@ -124,7 +124,7 @@ done:
 					DName qualified = DName("const ") + result;
 					result = qualified;
 				}
-			if (!thisType) {
+			if (!ignoreNames) {
 				if (!name.fn_00744d09()) {
 					if (!name.flag4 && !prefix.fn_00744d09())
 						{
@@ -148,7 +148,7 @@ invalid:
 			return DName(1);
 		}
 	}
-	if (!thisType) {
+	if (!ignoreNames) {
 		if (!name.fn_00744d09()) {
 			if (!name.flag4 && !prefix.fn_00744d09()) {
 				return (2 + prefix) + ' ' + name;
