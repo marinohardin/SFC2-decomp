@@ -2,7 +2,7 @@
 // Functions: 0x0068bb10 to 0x0068c890, 14 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#define TPOINT_COPY_DECLARED	// MATCH-ONLY: the copy at 0x004c1d5f is called, never emitted here
 #include <stdio.h>
 #include <new>
 #include <vector>
