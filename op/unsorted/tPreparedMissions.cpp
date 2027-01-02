@@ -80,6 +80,8 @@ tPreparedMissions::tPreparedMissions()
 }
 
 // The compiler's own destructor, emitted with the vftable the constructor stores.
+// FUNCTION: STARFLEETOP 0x0053ebb5 ??_GtPreparedMissions@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0053ebd1 ??1tPreparedMissions@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0053ec2d
