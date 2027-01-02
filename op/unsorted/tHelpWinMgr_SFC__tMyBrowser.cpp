@@ -24,3 +24,8 @@ void tBrowser::vfunction24( const tString &s )
 {
     field_68 = s;
 }
+
+// The browser's destructors are the compiler's; the frame's constructor emits the vftable.
+// FUNCTION: STARFLEETOP 0x004c576f ??_GtMyBrowser@tHelpWinMgr_SFC@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004c578b ??1tMyBrowser@tHelpWinMgr_SFC@@UAE@XZ
