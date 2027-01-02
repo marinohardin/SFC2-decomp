@@ -12,6 +12,17 @@ namespace nDataStore
 template<> tInput& operator>>( tInput& input, std::vector< std::string >& value );
 }
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: shared shutdown callback registered at startup; its original name is unknown.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005d37c6
+void fn_005d37c6()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x005d37d2
 tIdiom::tIdiom()
 	: nDataStore::tStreamable( 0 )
