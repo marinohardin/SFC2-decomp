@@ -4,10 +4,8 @@
 
 #include "Tiger/tbasic.h"
 #include "unsorted/MapObject.h"
-#include "unsorted/fn_005298A6.h"
 
 struct tPoint3;
-class tMapObjectType;
 class tMapInfo;
 
 struct tMapPoint
@@ -64,7 +62,7 @@ public:
 	void dc_AddShipEnd(int a1, tMapPoint aSquare);
 	void dc_AddShipStart(int aIndex, tMapPoint aSquare);
 	// The first square holding an object equal to the given one, else (-1, -1).
-	tMapPoint dc_FindObject(const fn_005298b0_Object& aObject);
+	tMapPoint dc_FindObject(const tMapObjectType& aObject);
 	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
 	void dc_SendCreateAsteroidAndDustCloud(int kind, tMapPoint aSquare);
 	void dc_SendCreateBlackHole(int param_1, tMapPoint aSquare);
@@ -82,13 +80,11 @@ public:
 	// HYPOTHESIS: 0x0060d234 calls these two on the map: the first with the map's height and width,
 	// the second with each object of the script's map and its place. The return types are unknown.
 	void fn_0060e7a5(long a1, long a2);
-	void dc_PlaceObject(const fn_005298b0_Object& object, int a2, int a3);
+	void dc_PlaceObject(const tMapObjectType& object, int a2, int a3);
 
 protected:
 	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.
-	// HYPOTHESIS: fn_005298b0_Object is tMapObjectType under a placeholder name: the constructor
-	// 0x0060e67a builds this member with 0x005298d0, which is claimed on that class.
-	fn_005298b0_Object fOffMapEdge;
+	tMapObjectType fOffMapEdge;
 	tMapInfo *fInfo;		// +0x20
 	iTruth fBlackHoleMap;	// +0x24
 	// HYPOTHESIS: at 0x00c3ac8c; tAICaptain's 0x0051feca reads the map size there.
