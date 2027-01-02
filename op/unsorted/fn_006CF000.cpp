@@ -127,10 +127,7 @@ int WONAPI::ConnectOp::fn_006cf270()
 // FUNCTION: STARFLEETOP 0x006cf290
 fn_006cf290_object::fn_006cf290_object()
 {
-	m_00[0] = 0;
-	m_00[1] = 0;
-	m_00[2] = 0;
-	m_00[3] = 0;
+	memset(m_00, 0, sizeof(m_00));
 	m_10 = 0;
 }
 
@@ -154,9 +151,6 @@ fn_006cf290_object::fn_006cf290_object(const std::string &text)
 }
 
 // The address of this machine, or an empty one when its name is not known.
-// HYPOTHESIS: not exact: three epilogues here, one in the original, which keeps the result's address in
-// esi over the call of 0x006cf290; here it stays in edx, which our 0x006cf290 leaves alone and the
-// original's writes (mov edx, eax). A conditional expression (12%) copies the result through a temporary.
 // FUNCTION: STARFLEETOP 0x006cf310
 fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 {
