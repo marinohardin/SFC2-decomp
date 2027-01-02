@@ -45,6 +45,16 @@ const char* tETrait_DoomsdayMouth::vfunction6()
     return g_0085ad18;
 }
 
+// FUNCTION: STARFLEETOP 0x0053646f
+// FUNCTION: STARFLEETOP 0x0053648b
+tETrait_DoomsdayMouth::~tETrait_DoomsdayMouth()
+{
+    if (field_24)
+    {
+        field_24->vfunction10();
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x005364c5
 int tETrait_DoomsdayMouth::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
 {

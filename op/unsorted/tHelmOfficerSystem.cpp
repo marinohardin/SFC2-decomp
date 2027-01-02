@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define FN_OWNER_SLOT79_RESULT_FIELDS	// MATCH-ONLY
 // First: tEntity.h declares tNetMsg as a class, and the first declaration names the symbol.
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/tOfficerSystem.h"
@@ -295,6 +296,9 @@ void tHelmOfficerSystem::fn_0043bdb6(bool param_1)
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043beec _$E15
+
 // MATCH-ONLY: 0x0043beed reads its four factors from constants of its own (0x0079bc2c to 0x0079bc38),
 // not from the pooled ones; the 6.0 of 0x0043bf5e is the pooled one at 0x00797298.
 static const float k_0079bc2c = 6.0f, k_0079bc30 = 5.5f, k_0079bc34 = 4.5f, k_0079bc38 = 4.0f;
@@ -383,6 +387,12 @@ void tHelmOfficerSystem::fn_0043bff8()
 	field_3c = 0.0f;
 	field_40 = 0.0f;
 	field_b4 = 1.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c019
+char fn_owner_slot79_result::fn_0043c019()
+{
+	return field_b1;
 }
 
 // FUNCTION: STARFLEETOP 0x0043c020

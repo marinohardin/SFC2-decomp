@@ -339,17 +339,7 @@ public:
         field_314 = 0;
         field_318 = -1;
     }
-    virtual unsigned char mOpenForRead(const char* name)
-    {
-        mClose();
-        if (field_0 == 0 || !field_0->mOpenForRead(name))
-            return 0;
-        field_30c = 0;
-        field_310 = 0;
-        field_314 = 0;
-        field_318 = -1;
-        return 1;
-    }
+    virtual unsigned char mOpenForRead(const char* name);
     unsigned char mEOF(void)
     {
         return field_30c;
@@ -420,7 +410,6 @@ struct fn_00670dd0_page {
     }
     tCharInfo*      field_0[256];
 };
-
 // HYPOTHESIS: eTypeface's enumerators are not known here; the type is from the exe's symbol.
 enum eTypeface { };
 
@@ -538,6 +527,24 @@ tFontMgr::eInitStatus tFontMgr::mInit(void)
 }
 
 
+// FUNCTION: STARFLEETOP 0x00670cc0
+inline unsigned char tTextFontFileIO::mOpenForRead(const char* name)
+{
+    mClose();
+    if (field_0 == 0)
+        return 0;
+    if (!field_0->mOpenForRead(name))
+        return 0;
+    field_30c = 0;
+    field_310 = 0;
+    field_314 = 0;
+    field_318 = -1;
+    return 1;
+}
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x00670d20 ??1tTextFontFileIO@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00670d50
 void tFontMgr::mDone(void)
 {
@@ -636,4 +643,10 @@ const tCharInfo* _GetCharInfo(unsigned short c, unsigned long typeface)
 unsigned long _GetCharHeight(unsigned long typeface, unsigned short c)
 {
     return gFontMgr.fn_mGetCharHeight(c, typeface);
+}
+
+// FUNCTION: STARFLEETOP 0x006711b0
+eTypeface _GetTypefacebyName(const tString& name)
+{
+    return gFontMgr.mGetTypefacebyName(name);
 }

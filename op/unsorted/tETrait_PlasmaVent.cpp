@@ -1,6 +1,6 @@
+#define tvectormath_all_members	// MATCH-ONLY: 0x005374d0 calls mTransform3x3( out, in )
 #include "unsorted/tETrait_PlasmaVent.h"
 #include "unsorted/tETrait_Creator.h"
-
 #include "unsorted/fn_0069B000.h"
 #include "unsorted/fn_0053735b_Object.h"
 #include "unsorted/tEntityMgr.h"
@@ -52,6 +52,92 @@ const char *tETrait_PlasmaVent::vfunction6()
 // FUNCTION: STARFLEETOP 0x005374c9
 tETrait_PlasmaVent::~tETrait_PlasmaVent()
 {
+}
+
+// HYPOTHESIS: an inline function of the original: the first particle that is not in use, or 0.
+static inline fn_0053735b_Object *fn_inline_005375f6(fn_0053735b_Object *particles)
+{
+	for (int i = 0; i < 180; i++, particles++)
+	{
+		if (particles->m18)
+			return particles;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: a constant (1/60) at its own address just before the class's vftable, not a pooled literal.
+extern const double g_007b0660;
+
+// HYPOTHESIS: the per-frame update: it ages the particles and starts a new one for each 1/60 of a
+// second that passed. The code is complete; only the clock step differs. The original subtracts
+// field_1c80 from now straight from the member and takes its address just for the store; VC6 shares
+// that address here in every form tried (a plain store, a pointer, a reference, a class, volatile).
+// FUNCTION: STARFLEETOP 0x005374d0
+void tETrait_PlasmaVent::vfunction4()
+{
+	tMatrix *matrix;
+
+	if (field_1c88)
+	{
+		matrix = ((fn_005376cc_Callback)field_1c88)(field_1c8c);
+	}
+	else
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24((tEntity *)vfunction8());
+		if (!entity)
+			return;
+		matrix = entity->vfunction28(false);
+	}
+	if (!matrix)
+		return;
+
+	tPoint3 &velocity = *(tPoint3 *)field_1c40;
+	matrix->mTransform3x3(velocity, field_1c34);
+	double now = g_00c7c150;
+	double previous = field_1c80;
+	double *last = &field_1c80;	// MATCH-ONLY: as in the constructor
+	*last = now;
+	double elapsed = now - previous;
+	field_1c30 = 0;
+	for (int i = 0; i < 180; i++)
+	{
+		if (!field_2e0[i].m18)
+		{
+			field_2e0[i].fn_00537399(elapsed, velocity);
+			if (!field_2e0[i].m18)
+				field_10[field_1c30++] = &field_2e0[i];
+		}
+	}
+
+	field_1c60 = (now - field_1c70) * field_1c68;
+	if (field_1c60 >= 1.0)
+	{
+		if (!field_1c30)
+		{
+			((tEntity *)vfunction8())->vfunction20((tObject_00410391_link *)this);
+			vfunction2();
+		}
+		return;
+	}
+
+	// MATCH-ONLY: the literal is added to the member, the constant is loaded before time: each form
+	// gives the original's order of loading in its place only.
+	for (double time = field_1c78 + 1.0 / 60.0; time <= now; time += g_007b0660)
+	{
+		fn_0053735b_Object *particle = fn_inline_005375f6(field_2e0);
+		if (!particle)
+			return;
+		tPoint3 position(
+			frand() * field_1c58 * 0.65f + field_1c4c.x,
+			frand() * field_1c58 * 0.65f + field_1c4c.y,
+			frand() * field_1c58 * 0.65f + field_1c4c.z);
+		matrix->mTransform(position);
+		particle->fn_00537379(&position.x);
+		particle->fn_00537399(now - time, velocity);
+		if (!particle->m18)
+			field_10[field_1c30++] = particle;
+		field_1c78 = time;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005376cc

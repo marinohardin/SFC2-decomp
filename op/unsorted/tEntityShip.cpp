@@ -526,6 +526,9 @@ void tEntityShip::fn_004156f9(const char *aName)
 	field_1bc = (tObject_00426563_1bc *)new fn_00426141_Class((fn_00426141_Game *)this);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004157ed _$E17
+
 // HYPOTHESIS: asks every system of type 0x15 among indices 0x31 to 0x49 (slot 12 gives the type)
 // through its slot 156; stops with 0 at the first that answers 0.
 // MATCH-ONLY: the system's calls go through the vtable by hand until its class is declared.
@@ -983,6 +986,9 @@ void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004165b6 _$E19
+
 // FUNCTION: STARFLEETOP 0x004165b7
 void tEntityShip::fn_004165b7()
 {
@@ -1051,6 +1057,9 @@ void tEntityShip::vfunction5()
 		gObject_0090be60->fn_004276bf(fTeam, field_1c0.m_5dc, 0);
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0041677c _$E21
 
 // HYPOTHESIS: the explosion of a dying ship: it damages every other entity in range that can be
 // hit. The amount is the science officer's value at 0xb8; under 10 it halves the range.
@@ -1364,14 +1373,12 @@ float tEntityShip::vfunction74()
 // three angles turn by their rates (stopping at the helm's angles), and the way is along the heading,
 // with the pushes at 0x8d8 and 0x8e8 added.
 // MATCH-ONLY: the double casts keep VC6 from folding or reordering the products.
-// HYPOTHESIS: not exact: the original passes four floats to 0x004177c8, which is claimed with four
-// ints; it keeps heading at -4 and step at -8 of the frame, this build the other way round; it takes
-// the turn off the FPU before it masks the pitch, and loads the time earlier for the second product.
+// HYPOTHESIS: not exact, for one reason: the original passes four floats (0, 0, 0 and the time) to
+// 0x004177c8, an empty body that is claimed with four ints. With float parameters there, and
+// (0.0f, 0.0f, 0.0f, param_2) in the call below, every byte of this function matches.
 // FUNCTION: STARFLEETOP 0x00416e4f
 void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 {
-	short heading;
-	short *facing = &heading;	// MATCH-ONLY: naming heading first sets the order of the stack slots
 	tPoint3 move(0.0f, 0.0f, 0.0f);
 	float turnRate = vfunction65();
 	float pitchRate = (float)(double)fn_inline_8b0();
@@ -1453,29 +1460,40 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	push.y *= param_2;
 	push.z *= param_2;
 
-	float turn = turnRate * param_2 + field_a80;
+	float turn = (float)(double)(turnRate * param_2) + field_a80;
 	field_a80 = turn - (short)turn;
 	short newHeading = oldHeading + (short)turn;
 
 	turn = (float)(double)(spin.z * param_2) + (float)(double)(rollRate * param_2) + field_a84;
 	field_a84 = turn - (short)turn;
-	short target = (short)(field_0x94 + turn);	// the roll here, the helm's heading below
+	short newRoll = (short)(field_0x94 + turn);
 
 	turn = (float)(double)(spin.x * param_2) + (float)(double)(pitchRate * param_2) + field_a7c;
 	field_a7c = turn - (short)turn;
 	short newPitch = (short)(oldPitch + turn);
 
 	short pitch = newPitch & kAngleMask;
-	heading = newHeading & kAngleMask;
-	short roll = target & kAngleMask;
+	short heading = newHeading & kAngleMask;
+	short roll = newRoll & kAngleMask;
 
-	target = vfunction66(0);
+	short target = vfunction66(0);
 	if (heading != target)
 	{
-		if ((char)(turnRate > 0.0f ? fn_00415450(oldHeading, heading, target) : fn_00415450(heading, oldHeading, target)))
+		if (turnRate > 0.0f)
 		{
-			heading = target;
-			field_a80 = 0.0f;
+			if ((char)fn_00415450(oldHeading, heading, target))
+			{
+				heading = target;
+				field_a80 = 0.0f;
+			}
+		}
+		else
+		{
+			if ((char)fn_00415450(heading, oldHeading, target))
+			{
+				heading = target;
+				field_a80 = 0.0f;
+			}
 		}
 	}
 	if (fField14)
@@ -1483,10 +1501,21 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 		short targetPitch = *(short *)((char *)fField14 + 0x5e) & kAngleMask;
 		if (pitch != targetPitch)
 		{
-			if ((char)(pitchRate > 0.0f ? fn_00415450(oldPitch, pitch, targetPitch) : fn_00415450(pitch, oldPitch, targetPitch)))
+			if (pitchRate > 0.0f)
 			{
-				pitch = targetPitch;
-				field_a7c = 0.0f;
+				if ((char)fn_00415450(oldPitch, pitch, targetPitch))
+				{
+					pitch = targetPitch;
+					field_a7c = 0.0f;
+				}
+			}
+			else
+			{
+				if ((char)fn_00415450(pitch, oldPitch, targetPitch))
+				{
+					pitch = targetPitch;
+					field_a7c = 0.0f;
+				}
 			}
 		}
 	}
@@ -1496,14 +1525,17 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	fn_004177cb(440.0f, 610.0f, 360.0f, param_2);
 	((tEntityControlShip *)this)->tEntityControlShip::fn_004177c8(0, 0, 0, *(int *)&param_2);
 
-	heading = (heading + field_92c) & kAngleMask;
-	fn_00417582(&pitch, facing, &roll, param_2);
+	heading += field_92c;
+	heading &= kAngleMask;
+	fn_00417582(&pitch, &heading, &roll, param_2);
 	heading &= kAngleMask;
 	field_0x92 = pitch;
 	field_0x90 = heading;
 	field_0x94 = roll;
-	move.x = Cosine(heading);
-	move.y = Sine(heading);
+	float x = Cosine(heading);
+	float y = Sine(heading);
+	move.x = x;
+	move.y = y;
 	move = move * realSpeed;
 	move = move * param_2;
 	move = move + push;
@@ -1511,8 +1543,8 @@ void tEntityShip::vfunction73(tPoint3 *param_1, float param_2)
 	if (field_8e8 != field_8f4)
 	{
 		tPoint3 delta = field_900 * param_2;
-		float reach = field_8e8.mLength();
-		reach += delta.mLength();
+		float length = field_8e8.mLength();
+		float reach = length + delta.mLength();
 		if (field_8f4.mLength() > reach)
 		{
 			move = move + delta;

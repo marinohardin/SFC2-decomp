@@ -30,6 +30,9 @@ tHeavyDisruptorTube::tHeavyDisruptorTube(int param_1, fn_004e1e99_arg* param_2)
 	field_110 = 0;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004df714 _$E7
+
 // FUNCTION: STARFLEETOP 0x004df715
 unsigned tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -37,6 +40,9 @@ unsigned tHeavyDisruptorTube::mStreamOutSystemSpecificData(tSFCStream &s, unsign
 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004df759 _$E9
 
 
 // HYPOTHESIS: table consumed by the object at offset 0x148.

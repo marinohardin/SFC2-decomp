@@ -111,6 +111,15 @@ public:
 	tObject_0051e3ac *fn_0051c1f3(int param_1);
 };
 
+// HYPOTHESIS: the ID at +0x1c of an argument, read through an inline getter.
+struct tObject_0052315a_Arg
+{
+	int GetID() const { return m_1c; }
+
+	char m_00[0x1c];
+	int m_1c;
+};
+
 // FUNCTION: STARFLEETOP 0x0052315a
 // HYPOTHESIS: the two arguments are objects whose +0x60 and +0x1c fields are IDs.
 char fn_0090bed4_Object::fn_0052315a(void *param_1, void *param_2, int param_3)
@@ -118,10 +127,10 @@ char fn_0090bed4_Object::fn_0052315a(void *param_1, void *param_2, int param_3)
 	char result = 0;
 	tObject_0051c1f3 *pObject = (tObject_0051c1f3 *) fn_00523543(*(int *) ((char *) param_1 + 0x60));
 	if (pObject != NULL) {
-		tObject_0051e3ac *pCaptain = pObject->fn_0051c1f3(*(int *) ((char *) param_1 + 0x1c));
+		tObject_0051e3ac *pCaptain = pObject->fn_0051c1f3(((tObject_0052315a_Arg *) param_1)->GetID());
 		if (pCaptain != NULL) {
-			int id = *(int *) ((char *) param_2 + 0x1c);
-			result = pCaptain->fn_0051e3ac(id, param_3);
+			tObject_0052315a_Arg *pArg = (tObject_0052315a_Arg *) param_2;
+			result = pCaptain->fn_0051e3ac(pArg->GetID(), param_3);
 		}
 	}
 	return result;
@@ -143,14 +152,14 @@ void fn_0090bed4_Object::fn_00523198()
 }
 
 // HYPOTHESIS: AI flags that 0x00523222 resets; tAICaptain and tAIHelmOfficer read some of them.
-// 0x0096ea1a and 0x0096ea1c are cleared with 16-bit stores, so they are shorts.
+// 0x0096ea1a and 0x0096ea1c are cleared with 16-bit stores, so they are shorts; 0x005277b0 reads the second zero-extended.
 extern bool g_0096ea15;
 extern bool g_0096ea16;
 extern bool g_0096ea17;
 extern bool g_0096ea18;
 extern bool g_0096ea19;
 extern short g_0096ea1a;
-extern short g_0096ea1c;
+extern unsigned short g_0096ea1c;
 extern char g_0085922a;
 extern char g_b0085922b;
 
@@ -549,6 +558,9 @@ tObject_005237d1::tObject_005237d1()
 // through [esi+eax*4]; here the compiler walks a pointer over m_00 and counts down from 4.
 // Tried, still a pointer: an enum index (with operator++ too), m_150 as [4][6], goto and do loops, the
 // loops or the element inline, a volatile or class m_00. Walking all of m_150 (88.60%) uses up edi.
+// Also still a pointer: i or j shared with the last loop, i in a struct, a reference or the
+// parameter, step and limits in variables, a running index for m_150. Only a step or an index the
+// compiler cannot fold keeps the index (i += j - 6, m_00[i & 3]), and each leaves its own code.
 // FUNCTION: STARFLEETOP 0x005237dc
 tObject_005237dc::tObject_005237dc(int aShipID)
 	: m_d8(false)

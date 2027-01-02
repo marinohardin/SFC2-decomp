@@ -161,5 +161,12 @@ void fn_00459c26(std::map<long, int>* counts, FILE* file)
 	fprintf(file, "\n\n");
 }
 
+// The exit-time destructors the compiler makes for the two static maps of 0x00459a74: recent, then
+// total.
+
+// FUNCTION: STARFLEETOP 0x0045a0c3 _$E3
+
+// FUNCTION: STARFLEETOP 0x0045a0cd _$E2
+
 // The library's map destructor, which the two static maps of 0x00459a74 use.
 // FUNCTION: STARFLEETOP 0x0045a0d7 ??1?$map@JHU?$less@J@std@@V?$allocator@H@2@@std@@QAE@XZ

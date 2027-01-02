@@ -17,12 +17,17 @@
 #include "unsorted/tObject_0092deb4.h"
 
 void fn_0046aa58();
+void fn_0046f160();
 int __stdcall FUN_0047301e( int param_1 );
+void fn_004be365();
 void fn_004d32c4( const char *name );
 void fn_004d3306( long arg1 );
 void fn_004d3331( const char *name );
 void fn_004d3340( const char *name );
 long fn_004d338b( long arg1 );
+long fn_004d33a8( long arg1, long arg2 );
+void fn_004d3455( long arg1 );
+void fn_004d346f( const char *name, const char *group );
 void fn_004d34c5( int id, bool enable );
 void fn_004d34e8( long name, long group, char enable );
 void fn_004d35ac( tValueBase *value, const char *name );
@@ -45,6 +50,19 @@ extern long g_008484a0[ 6 ];
 extern const char *g_008485a8[ 6 ];
 extern const char *g_008485c0[ 6 ];
 extern const char *g_008485d8[ 6 ];
+extern const char *g_00847e78;	// HYPOTHESIS: the name of the "HostSettings" control group
+// HYPOTHESIS: control numbers and names, one for each of the six players or of a player's six ships.
+extern long g_008484b8[ 6 ];
+extern long g_008484e8[ 6 ];
+extern long g_00848500[ 6 ];
+extern long g_00848518[ 6 ];
+extern long g_00848530[ 6 ];
+extern long g_00848548[ 6 ];
+extern long g_00848560[ 6 ];
+extern long g_00848578[ 6 ];
+extern long g_00848590[ 6 ];
+extern const char *g_008485f0[ 6 ];
+extern const char *g_00848608[ 6 ];
 
 namespace tState_Namespace_Multiplayer
 {
@@ -112,6 +130,57 @@ void tState_Multiplayer::fn_004715c5( int param_1 )
 	}
 }
 
+// MATCH-ONLY: 0x0046f160 ignores the object 0x004716c1 loads into ecx for it, and is claimed as a
+// plain function; this makes a member of it, so that the call loads it.
+typedef void ( tState_Multiplayer::*fn_004716c1_method )();
+inline fn_004716c1_method fn_004716c1_member( void ( *function )() )
+{
+	union
+	{
+		void ( *function )();
+		fn_004716c1_method member;
+	} cast;
+	cast.function = function;
+	return cast.member;
+}
+
+// HYPOTHESIS: sets the controls of the main screen and empties the help text.
+// FUNCTION: STARFLEETOP 0x004716c1
+void tState_Multiplayer::fn_004716c1()
+{
+	int i;
+	field_1fa0[ 0 ] = 1;
+	gObject_0092deb4->vfunction38( field_21d0 );
+	if ( !field_11 )
+		fn_004d3340( g_00847e78 );
+	else
+	{
+		for ( i = 0; i < 6; i++ )
+		{
+			fn_004d3455( g_00848548[ i ] );
+			fn_004d3455( g_00848560[ i ] );
+			fn_004d3455( g_00848590[ i ] );
+		}
+		if ( fn_004d338b( g_008484a0[ 0 ] ) != 1 )
+		{
+			fn_004d3455( 0x10005 );
+			fn_004d3455( 0x10025 );
+		}
+	}
+	for ( i = 0; i < 6; i++ )
+	{
+		fn_004d346f( g_008485f0[ i ], (const char *)field_0c );
+		fn_004d346f( g_00848608[ i ], (const char *)field_0c );
+	}
+	fn_00470e13();
+	{
+		tString text( "" );
+		field_938 = text;
+	}
+	fn_004be365();
+	( this->*fn_004716c1_member( fn_0046f160 ) )();
+}
+
 // FUNCTION: STARFLEETOP 0x004717da
 bool tState_Multiplayer::fn_004717da()
 {
@@ -135,6 +204,9 @@ bool tState_Multiplayer::fn_004717da()
 	}
 	return true;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004718a1 _$E3
 
 // FUNCTION: STARFLEETOP 0x004718a2
 void tState_Multiplayer::fn_004718a2()
@@ -219,24 +291,6 @@ void fn_00471a9a()
 		fn_004d35bf( name, false );
 	}
 }
-
-extern const char *g_00847e78;	// HYPOTHESIS: the name of the "HostSettings" control group
-// HYPOTHESIS: control numbers and names, one for each of the six players or of a player's six ships.
-extern long g_008484b8[ 6 ];
-extern long g_008484e8[ 6 ];
-extern long g_00848500[ 6 ];
-extern long g_00848518[ 6 ];
-extern long g_00848530[ 6 ];
-extern long g_00848548[ 6 ];
-extern long g_00848560[ 6 ];
-extern long g_00848578[ 6 ];
-extern long g_00848590[ 6 ];
-extern const char *g_008485f0[ 6 ];
-extern const char *g_00848608[ 6 ];
-
-long fn_004d33a8( long arg1, long arg2 );
-void fn_004d3455( long arg1 );
-void fn_004d346f( const char *name, const char *group );
 
 namespace tState_Namespace_Multiplayer
 {

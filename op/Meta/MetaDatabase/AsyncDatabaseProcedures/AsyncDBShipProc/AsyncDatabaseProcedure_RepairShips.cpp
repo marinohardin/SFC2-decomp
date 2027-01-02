@@ -86,6 +86,49 @@ int fn_005686b8_owner::fn_0056882f( int base, char a, char b, int value )
 	return value;
 }
 
+// HYPOTHESIS: the repair records, one per system of a ship or per group of systems, in the order
+// the points are spent (0x00568f29 walks them).
+// MATCH-ONLY: the values are a macro because the manifest tool reads a global's definition only
+// when its line holds no parenthesis.
+#define g_00c38500_VALUE { \
+	fn_005686b8_owner( 14, 0, 100 ), \
+	fn_005686b8_owner( 0, 1, 6 ), \
+	fn_005686b8_owner( 1, 1, 6 ), \
+	fn_005686b8_owner( 2, 1, 6 ), \
+	fn_005686b8_owner( true, 0, 55 ), \
+	fn_005686b8_owner( false, 0, 25 ), \
+	fn_005686b8_owner( 6, 0, 100 ), \
+	fn_005686b8_owner( 7, 0, 100 ), \
+	fn_005686b8_owner( 8, 0, 100 ), \
+	fn_005686b8_owner( 0, 1, 10 ), \
+	fn_005686b8_owner( 1, 1, 10 ), \
+	fn_005686b8_owner( 2, 1, 10 ), \
+	fn_005686b8_owner( true, 0, 100 ), \
+	fn_005686b8_owner( false, 0, 50 ), \
+	fn_005686b8_owner( 21, 0, 100 ), \
+	fn_005686b8_owner( 3, 0, 100 ), \
+	fn_005686b8_owner( 9, 0, 100 ), \
+	fn_005686b8_owner( 4, 0, 100 ), \
+	fn_005686b8_owner( 13, 0, 100 ), \
+	fn_005686b8_owner( 15, 0, 100 ), \
+	fn_005686b8_owner( 16, 0, 100 ), \
+	fn_005686b8_owner( 0, 0, 100 ), \
+	fn_005686b8_owner( 1, 0, 100 ), \
+	fn_005686b8_owner( 2, 0, 100 ), \
+	fn_005686b8_owner( false, 0, 100 ), \
+	fn_005686b8_owner( 5, 0, 100 ), \
+	fn_005686b8_owner( 10, 0, 100 ), \
+	fn_005686b8_owner( 11, 0, 100 ), \
+	fn_005686b8_owner( 12, 0, 100 ), \
+	fn_005686b8_owner( 17, 0, 100 ), \
+	fn_005686b8_owner( 18, 0, 100 ), \
+	fn_005686b8_owner( 19, 0, 100 ), \
+	fn_005686b8_owner( 20, 0, 100 ), \
+	fn_005686b8_owner( 23, 0, 100 ), \
+	fn_005686b8_owner( 24, 0, 100 ) }
+// FUNCTION: STARFLEETOP 0x0056887a
+fn_005686b8_owner g_00c38500[35] = g_00c38500_VALUE;
+
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
 template< typename tnResult >

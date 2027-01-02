@@ -45,6 +45,9 @@ void tEntityShip::fn_004198e0()
 	object->vfunction22((int)(record->field_18 + 1.5f));
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0041994a _$E15
+
 // HYPOTHESIS: a tEntityShip member; when the float at 0x18 of slot 27's record of the object at
 // 0xad4 is above zero, it lowers it by 0.5 and hands it, cut to a whole number, to slot 22.
 // FUNCTION: STARFLEETOP 0x0041994b
@@ -59,6 +62,9 @@ void tEntityShip::fn_0041994b()
 		object->vfunction22((int)(record->field_18 - 0.5f));
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004199c3 _$E17
 
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kDeepScan.h"

@@ -375,7 +375,21 @@ void fn_0060ff40_map::fn_00612950()
 }
 
 #define fn_00612a20_class_INLINE_DESTRUCTOR	// MATCH-ONLY: this unit holds the claimed copy of the destructor (0x00612a20)
+#define fn_00612a20_class_DELETING_DESTRUCTOR	// MATCH-ONLY: this unit defines 0x00612a00
 #include "unsorted/fn_00612a20_class.h"
+
+// MATCH-ONLY: the original calls the destructor here.
+#pragma inline_depth( 0 )
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x00612a00
+fn_00612a20_class* fn_00612a20_class::fn_00612a00( unsigned char flags )
+{
+	this->fn_00612a20_class::~fn_00612a20_class();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+#pragma inline_depth()
 
 
 
@@ -398,10 +412,12 @@ class fn_00612a80_owner
 {
 public:
 	virtual ~fn_00612a80_owner();
+	fn_00612a80_owner* fn_00612aa0( unsigned char flags );
 };
 
+// MATCH-ONLY: __forceinline, so that 0x00612aa0 expands it.
 // FUNCTION: STARFLEETOP 0x00612a80
-fn_00612a80_owner::~fn_00612a80_owner()
+__forceinline fn_00612a80_owner::~fn_00612a80_owner()
 {
 }
 
@@ -410,6 +426,16 @@ fn_00612a80_owner::~fn_00612a80_owner()
 long __stdcall fn_00612a90( long a, long b )
 {
 	return 0;
+}
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x00612aa0
+fn_00612a80_owner* fn_00612a80_owner::fn_00612aa0( unsigned char flags )
+{
+	this->fn_00612a80_owner::~fn_00612a80_owner();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x00612ac0
@@ -665,6 +691,11 @@ template<> inline fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator whe
 void fn_00612a20_use( fn_00612a20_class* object )
 {
 	object->fn_00612a20_class::~fn_00612a20_class();
+}
+// MATCH-ONLY: never called; the same for the inline destructor 0x00612a80.
+void fn_emit_00612a80( fn_00612a80_owner* object )
+{
+	object->fn_00612a80_owner::~fn_00612a80_owner();
 }
 // MATCH-ONLY: never called; uses, so that VC6 emits the library bodies above.
 typedef std::vector< CryptoPP::Integer > fn_00612750_vector;

@@ -404,6 +404,9 @@ tState_Multiplayer::tState_Multiplayer()
 
 }	// namespace tState_Namespace_Multiplayer
 
+// The deleting destructor, which VC6 emits with the class's vftable.
+// FUNCTION: STARFLEETOP 0x004739e8 ??_GtState_Multiplayer@tState_Namespace_Multiplayer@@UAEPAXI@Z
+
 // The destructor is the compiler's own; the global above makes VC6 emit it.
 // FUNCTION: STARFLEETOP 0x00473a04 ??1tState_Multiplayer@tState_Namespace_Multiplayer@@UAE@XZ
 

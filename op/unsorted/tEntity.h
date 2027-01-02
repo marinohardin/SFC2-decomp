@@ -36,7 +36,12 @@ public:
 #include "unsorted/tObject_0090be60.h"
 
 // HYPOTHESIS: the object at +0x14; the destructor (0x0040ffc9) deletes it through slot 0.
-class tObject_0040ffc9_owned { public: virtual ~tObject_0040ffc9_owned(); };
+class tObject_0040ffc9_owned { public: virtual ~tObject_0040ffc9_owned();
+#ifdef TENTITY_OWNED_SLOT2
+	// MATCH-ONLY: declared for the unit of 0x004101ce alone, which calls slot 2.
+	virtual void vfunction2();
+#endif
+};
 // HYPOTHESIS: the object at +0x68, linked through +0x4 and +0x8; vfunction20 (0x00410391)
 // checks that its slot 8 returns the entity and unlinks it before the destructor deletes it.
 // vfunction20 (0x00410391) asks slot 7 for the owning entity, unlinks it through +0x4 and

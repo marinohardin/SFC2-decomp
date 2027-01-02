@@ -12,31 +12,30 @@ typedef int (*Forward)(Record *, Frame *, void *, void *, Info *, int, Frame *, 
 struct Thrown { unsigned flags; void *destroy; Forward forward; List *types; };
 struct Record { unsigned code, flags; void *next, *address; unsigned count, magic; void *object; Thrown *info; };
 struct Thread { char prefix[0x68]; void *translate; Record *current; void *context; };
+struct fn_0073c023_Data;
+struct EHRegistrationNode;
+struct EHExceptionRecord;
+struct _s_FuncInfo;
 int *fn_0073c023();
 void fn_0073c18b();
-__declspec(noreturn) void fn_0073c12a();
+__declspec(noreturn) int fn_0073c12a();
 void fn_0073baba(Frame *,void *,Info *,int);
 void fn_0073b800(Record *,Frame *,void *,void *,Info *,char,int,Frame *);
-int fn_00735fbb(Record *,Frame *,void *,void *,Info *,int,Frame *);
-Block *fn_007360e6(Info *,int,int,unsigned *,unsigned *);
+int _CallSETranslator(EHExceptionRecord *,EHRegistrationNode *,void *,void *,const _s_FuncInfo *,int,EHRegistrationNode *);	// 0x00735fbb
+const int *fn_007360e6(const int *,int,int,unsigned *,unsigned *);
 void fn_0073bb58(Record *,Frame *,void *,void *,Info *,Handler *,Conversion *,Block *,int,Frame *,char);
 void fn_0073bd18(Record *,Frame *,Handler *,Conversion *);
-void __stdcall fn_00735ebd(Frame *,Record *);
+void __stdcall _UnwindNestedFrames(EHRegistrationNode *,EHExceptionRecord *);	// 0x00735ebd
 void *fn_0073bbd3(Record *,Frame *,void *,Info *,void *,int,unsigned);
-void __stdcall fn_00735e7b(void *,Frame *);
+void __stdcall _JumpToContinuation(void *,EHRegistrationNode *);	// 0x00735e7b
 int fn_007469e9(const void *, unsigned int);
-int fn_00746a05(void *,int);
-void *fn_0073bf43(void *,int *);
 #include <string.h>
-void __stdcall fn_00735eb6(void *,void *,void *,int);
 void fn_0073bedc(Record *,char);
 void fn_0073b9b3(Record *,Frame *,void *,void *,Info *,int,int,Frame *);
 int fn_0073ba5d(Handler *,Conversion *,Thrown *);
-void *fn_00735f42(Frame *,Info *,void *,int,unsigned);
-int fn_0073bcee(void *);
-char fn_0073620e();
 
-extern int g_00c7ff10;
+typedef int (*fn_00731340_handler)(unsigned int);
+extern fn_00731340_handler g_00c7ff10;
 
 extern int g_00c80224;
 
@@ -58,14 +57,13 @@ int fn_0073b1b8();
 #include <ctype.h>
 extern int g_0088eddc;
 extern unsigned short *g_0088ebd0;
-int fn_0073a6d1(int ch, int mask);
+extern "C" int __cdecl _isctype(int, int);	// 0x0073a6d1
 extern char g_0088ede0;
 
 int *fn_007468ce(double value, int *parts, char *digits);
 void fn_00746857(char *out, int count, int *parts);
 char *fn_0073b37e(char *out, int precision, int upper, int *parts, char general);
 
-// HYPOTHESIS: All four exits return dest. Private ABI trial only.
 #include <string.h>
 void fn_0073b620(char *text, int offset);
 
@@ -84,10 +82,10 @@ void fn_0073b694(int status, int quick, int returnToCaller);
 
 extern DWORD g_0088f150;
 void fn_0073b107();
-void fn_0073c010(int *data);
+void fn_0073c010(fn_0073c023_Data *data);
 
 // FUNCTION: STARFLEETOP 0x0073b002
-int fn_0073b002()
+fn_00731340_handler fn_0073b002()
 {
 	return g_00c7ff10;
 }
@@ -131,7 +129,7 @@ void fn_0073b21f(char *text)
 	if (tolower(*text) != 'e') {
 		do {
 			++text;
-		} while (g_0088eddc > 1 ? fn_0073a6d1(*text, 4) : g_0088ebd0[*text] & 4);
+		} while (g_0088eddc > 1 ? _isctype(*text, 4) : g_0088ebd0[*text] & 4);
 	}
 	char saved = *text;
 	*text++ = g_0088ede0;
@@ -300,7 +298,7 @@ void fn_0073b800(Record *e, Frame *frame, void *ctx, void *disp, Info *info, cha
 	}
 	if (e->code == 0xe06d7363 && e->count == 3 && e->magic == 0x19930520) {
 		unsigned i, end;
-		Block *block = fn_007360e6(info, depth, state, &i, &end);
+		Block *block = (Block *)fn_007360e6((const int *)info, depth, state, &i, &end);
 		for (; i < end; ++i, ++block) {
 			if (block->low > state || state > block->high)
 				continue;
@@ -325,14 +323,16 @@ next:		;
 		fn_0073c12a();
 }
 
-// HYPOTHESIS: separate ordered loads from the catch block. Original qualifiers unknown.
+// MATCH-ONLY: the volatile reads in 0x0073b9b3 keep the original's two loads from the block, count
+// before handlers.
 // FUNCTION: STARFLEETOP 0x0073b9b3
 void fn_0073b9b3(Record *e, Frame *frame, void *ctx, void *disp, Info *info, int state, int depth, Frame *marker)
 {
-	if (((Thread *)fn_0073c023())->translate && fn_00735fbb(e, frame, ctx, disp, info, depth, marker))
+	if (((Thread *)fn_0073c023())->translate && _CallSETranslator((EHExceptionRecord *)e,
+			(EHRegistrationNode *)frame, ctx, disp, (const _s_FuncInfo *)info, depth, (EHRegistrationNode *)marker))
 		return;
 	unsigned i, end;
-	Block *block = fn_007360e6(info, depth, state, &i, &end);
+	Block *block = (Block *)fn_007360e6((const int *)info, depth, state, &i, &end);
 	for (; i < end; ++i, ++block) {
 		if (state >= block->low && state <= block->high) {
 			int count = ((volatile Block *)block)->count;
@@ -369,14 +369,14 @@ void fn_0073bb58(Record *e, Frame *frame, void *ctx, void *disp, Info *info,
 	if (conv)
 		fn_0073bd18(e, frame, handler, conv);
 	if (!marker)
-		fn_00735ebd(frame, e);
+		_UnwindNestedFrames((EHRegistrationNode *)frame, (EHExceptionRecord *)e);
 	else
-		fn_00735ebd(marker, e);
+		_UnwindNestedFrames((EHRegistrationNode *)marker, (EHExceptionRecord *)e);
 	fn_0073baba(frame, disp, info, block->low);
 	frame->state = block->high + 1;
 	void *resume = fn_0073bbd3(e, frame, ctx, info, handler->code, depth, 0x100);
 	if (resume)
-		fn_00735e7b(resume, frame);
+		_JumpToContinuation(resume, (EHRegistrationNode *)frame);
 }
 
 // FUNCTION: STARFLEETOP 0x0073bcee
@@ -408,7 +408,7 @@ int fn_0073bfbc()
 	int *data = (int *)calloc(1, 0x74);
 	if (!data || !TlsSetValue(g_0088f150, data))
 		return 0;
-	fn_0073c010(data);
+	fn_0073c010((fn_0073c023_Data *)data);
 	data[0] = GetCurrentThreadId();
 	data[1] = -1;
 	return 1;

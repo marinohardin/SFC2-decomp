@@ -748,13 +748,13 @@ tPath tFileSession::mFileSaveDialog( tString &prompt, tString &filter )
 tFSSession::tFSSession()
 {
 }
-
 // FUNCTION: STARFLEETOP 0x0061c470
 tFSSession::tFSSession( const tFSSession &other )
 {
 	*this = other;
 }
 
+// FUNCTION: STARFLEETOP 0x0061c450
 // FUNCTION: STARFLEETOP 0x0061c540
 tFSSession::~tFSSession()
 {

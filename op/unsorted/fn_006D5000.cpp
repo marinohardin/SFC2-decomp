@@ -297,11 +297,35 @@ public:
 	static fn_006eed00_Object g_00c7ed90;
 };
 
+// HYPOTHESIS: a global critical section at 0x00c7ef38 that is made and deleted with its object;
+// the class and the object have no known names.
+class fn_006d5880_section
+{
+public:
+	fn_006d5880_section() { ::InitializeCriticalSection( &m_section ); }
+	~fn_006d5880_section() { ::DeleteCriticalSection( &m_section ); }
+
+	CRITICAL_SECTION m_section;
+};
+
+// HYPOTHESIS: a static member, by the guard on its destructor; its class is not known.
+class g_00c7ef38_Owner
+{
+public:
+	static fn_006d5880_section g_00c7ef38;
+};
+
 // FUNCTION: STARFLEETOP 0x006d5690
 // FUNCTION: STARFLEETOP 0x006d5680
 // FUNCTION: STARFLEETOP 0x006d5660
 fn_006eed00_Object g_00c7ed90_Owner::g_00c7ed90 = g_00888b10;
 
+// MATCH-ONLY: defined before 0x006d56b0: this member takes bit 2 of the guard byte of the one above,
+// as the original does, only when no function body stands between the two definitions.
+// FUNCTION: STARFLEETOP 0x006d58a0
+// FUNCTION: STARFLEETOP 0x006d5890
+// FUNCTION: STARFLEETOP 0x006d5880
+fn_006d5880_section g_00c7ef38_Owner::g_00c7ef38;
 
 // MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte: the original
 // keeps that pointer in the register it read the buffer into, which the header's form does not (nor,
@@ -342,31 +366,6 @@ inline tObject_006d57d0::~tObject_006d57d0()
 
 
 
-
-// HYPOTHESIS: a global critical section at 0x00c7ef38 that is made and deleted with its object;
-// the class and the object have no known names.
-class fn_006d5880_section
-{
-public:
-	fn_006d5880_section() { ::InitializeCriticalSection( &m_section ); }
-	~fn_006d5880_section() { ::DeleteCriticalSection( &m_section ); }
-
-	CRITICAL_SECTION m_section;
-};
-
-// HYPOTHESIS: a static member, by the guard on its destructor; its class is not known.
-class g_00c7ef38_Owner
-{
-public:
-	static fn_006d5880_section g_00c7ef38;
-};
-
-// HYPOTHESIS: 0x006d58a0 differs in one byte: the original tests bit 2 of the guard byte it shares
-// with g_00c7ed90, and this build gives each member a guard byte of its own.
-// FUNCTION: STARFLEETOP 0x006d58a0
-// FUNCTION: STARFLEETOP 0x006d5890
-// FUNCTION: STARFLEETOP 0x006d5880
-fn_006d5880_section g_00c7ef38_Owner::g_00c7ef38;
 
 // FUNCTION: STARFLEETOP 0x006d58c0
 fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0_owner::fn_006d58c0()

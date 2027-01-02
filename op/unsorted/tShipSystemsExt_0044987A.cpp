@@ -40,6 +40,9 @@ int tShipSystemsExt::vfunction1()
     return 0;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004498bb _$E15
+
 // FUNCTION: STARFLEETOP 0x004498bc
 void tShipSystemsExt::vfunction25( char* param_1 )
 {
@@ -115,6 +118,9 @@ void tShipSystemsExt::vfunction24( tObject_004498e2_msg* msg )
         }
     }
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004499ea _$E17
 
 // FUNCTION: STARFLEETOP 0x004499eb
 int tShipSystemsExt::vfunction11( int param_1, int param_2, int param_3 )

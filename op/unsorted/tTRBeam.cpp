@@ -30,6 +30,9 @@ unsigned tTRBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlag
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004eb427 _$E3
+
 // HYPOTHESIS: clears the object at 0x148 and fills it from the beam's single table, as
 // tPhaserXBank's 0x004e558a does.
 // FUNCTION: STARFLEETOP 0x004eb428

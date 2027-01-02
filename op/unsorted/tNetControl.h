@@ -239,7 +239,7 @@ public:
 	// HYPOTHESIS: the next message that has arrived, or 0; its size goes to the argument unless null.
 	const unsigned char *fn_004342eb( unsigned long *aSize );
 	// HYPOTHESIS: sets four values of a player.
-	void fn_004331ba( int aPlayer, int aValue1, int aValue2, int aValue3, int aValue4 );
+	void fn_004331ba( int aPlayer, int aValue1, int aValue2, int aValue3, char aValue4 );
 #endif
 
 	// HYPOTHESIS: field types are from the constructor's stores only; names are unknown.

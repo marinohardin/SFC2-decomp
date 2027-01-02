@@ -139,6 +139,9 @@ void tHelmOfficerSystem::fn_0043c108(float param_1)
 		field_f8 = 1;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043c4e1 _$E15
+
 // HYPOTHESIS: a helm officer's member under the class its callers use.
 // FUNCTION: STARFLEETOP 0x0043c4e2
 float fn_owner_slot79_result::fn_0043c4e2()

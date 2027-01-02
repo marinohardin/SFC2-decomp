@@ -15,16 +15,16 @@
 #include <string.h>
 #include <time.h>
 
-// The compiler's <typeinfo.h> declaration, repeated here so the manifest can see the class.
-class type_info
-{
-public:
-	virtual ~type_info();
-	const char* name() const;
-private:
-	void* _m_data;
-	char _m_d_name[1];
-};
+#include "unsorted/type_info.h"
+
+
+
+
+
+
+
+
+
 
 long fn_0073aaa1( tm* value, int local );
 
@@ -76,7 +76,6 @@ void fn_007376e6( unsigned long error );
 int fn_0073d60c( FILE* stream, const char* format, va_list args );
 int fn_0073c1e1( int ch, FILE* stream );
 
-fn_0073c023_Data* fn_0072ef40( unsigned int count, unsigned int size );
 void fn_0073c010( fn_0073c023_Data* data );
 DWORD __stdcall fn_0073aebd( void* parameter );
 
@@ -753,7 +752,7 @@ char* __cdecl strtok( char* text, const char* delimiters )
 unsigned long fn_0073a7ea( void (__cdecl *entry)( void* ), unsigned int stackSize, void* arg )
 {
 	unsigned long error = 0;
-	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
+	fn_0073c023_Data* data = (fn_0073c023_Data*)calloc( 1, sizeof( fn_0073c023_Data ) );
 	HANDLE thread;
 	if ( !data )
 		goto failed;
@@ -1090,7 +1089,7 @@ unsigned long __cdecl _beginthreadex( void* security, unsigned int stackSize,
 	unsigned (__stdcall *entry)( void* ), void* arg, unsigned int flags, unsigned* id )
 {
 	unsigned long error = 0;
-	fn_0073c023_Data* data = fn_0072ef40( 1, sizeof( fn_0073c023_Data ) );
+	fn_0073c023_Data* data = (fn_0073c023_Data*)calloc( 1, sizeof( fn_0073c023_Data ) );
 	if ( data )
 	{
 		fn_0073c010( data );

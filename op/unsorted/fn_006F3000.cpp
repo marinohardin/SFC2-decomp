@@ -10,6 +10,7 @@
 extern "C" int atexit(void (*func)(void));
 
 void fn_006f3880();
+void fn_006f3890();
 
 // HYPOTHESIS: returns 0, as the original's cleared eax shows; the table's symbol says void.
 // FUNCTION: STARFLEETOP 0x006f3870
@@ -17,6 +18,13 @@ int fn_006f3870()
 {
 	atexit(fn_006f3880);
 	return 0;
+}
+
+// The atexit destructor that 0x006f3870 registers.
+// FUNCTION: STARFLEETOP 0x006f3880
+void fn_006f3880()
+{
+	fn_006f3890();
 }
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f781; its name is not known.

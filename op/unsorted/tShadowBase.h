@@ -43,12 +43,12 @@ public:
 	float get_m2c() const { return m2c; }
 };
 
-// HYPOTHESIS: the value a tValueIntStat holds, 0x10 bytes; its constructor is inline
-// (0x004a7151 stores these four values after tValueBase's constructor).
+// HYPOTHESIS: the value a tValueIntStat holds, 0x10 bytes. tValueIntStat's constructor sets
+// it: with the values set in a constructor here, VC6 stores the vtable last.
 class tInternalStat
 {
 public:
-	tInternalStat() : m00( -1 ), m04( 0xd ), m08( 0 ), m0c( 1.0f ) {}
+	tInternalStat() {}
 
 	long m00;
 	long m04;
@@ -115,11 +115,12 @@ public:
 };
 
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
-// own (0x004a46f8). The constructor is implicit; 0x004a7151 is its out-of-line copy, made for
-// the array in tShadowBase.
+// own (0x004a46f8). The constructor is inline; 0x004a7151 is its out-of-line copy, made for the
+// array in tShadowBase.
 class tValueIntStat : public tValue<tInternalStat>
 {
 public:
+	tValueIntStat();
 	virtual void vfunction2( tInternalStat param_1 );
 	// HYPOTHESIS: three setters, each taking one integer; 0x004a72a0 resets with (-1), (0), (-1).
 	void fn_004cf315( long param_1 );
@@ -130,6 +131,15 @@ public:
 	// HYPOTHESIS: stores a float (the ratio 0x004a808c computes).
 	void fn_004cf32d( float param_1 );
 };
+
+// FUNCTION: STARFLEETOP 0x004a7151
+inline tValueIntStat::tValueIntStat()
+{
+	m18.m00 = -1;
+	m18.m04 = 0xd;
+	m18.m08 = 0;
+	m18.m0c = 1.0f;
+}
 
 // tShadowShip adds slots 3 to 19 to tConnector's three; ten are pure (_purecall, 0x00737f86) and
 // the rest are the shared empty bodies (0x004bd431 `ret`, 0x00401038 `ret 4`, 0x005d6ef4

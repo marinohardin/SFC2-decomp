@@ -268,8 +268,8 @@ public:
 	// HYPOTHESIS: a non-virtual member; its vftable slot, if it has one, is not recovered.
 	void fn_00413a8d(tObject_00413a8d_arg *aObject);
 
-	// HYPOTHESIS: the base entity's override of the same slot (tEntity::vfunction3), called
-	// directly.
+	// MATCH-ONLY: nothing calls it and the exe has no such function; the order of two loads in
+	// 0x00458b0c changes with the count of the declarations.
 	void fn_004101d3();
 	tPoint3 fn_004130d0();
 	tPoint3 fn_004130f1();

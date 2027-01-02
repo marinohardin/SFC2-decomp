@@ -76,6 +76,9 @@ void tShipSystemsFighter::vfunction19( int param_1, char param_2 )
     static fn_0040ce21_type marker( "WooshKa!" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00444eee _$E16
+
 // FUNCTION: STARFLEETOP 0x00444eef
 tBaseWeapon* tShipSystemsFighter::vfunction56( int param_1, int param_2, int param_3, int param_4, int param_5, int param_6 )
 {
@@ -110,6 +113,9 @@ tBaseWeapon* tShipSystemsFighter::vfunction56( int param_1, int param_2, int par
     vfunction39();
     return weapon;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00444fe9 _$E18
 
 // HYPOTHESIS: a weapon range that the ship entity's cloak, if it has one, decides; m6ec is the
 // fighter's entity and the looked-up object is a tEntityShip.

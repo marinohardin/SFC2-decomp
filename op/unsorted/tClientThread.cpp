@@ -10,12 +10,8 @@ bool tClientThread::mUnknown_0c( void )
 	return field_04;
 }
 
-// FUNCTION: STARFLEETOP 0x0051d97a
-// FUNCTION: STARFLEETOP 0x0051d969
-tClientThread::~tClientThread( void )
-{
-}
-
+// The destructor (0x0051d969) and the deleting destructor (0x0051d97a) are claimed in
+// tAICalculation_0051D919.cpp, whose constructor's unwind table refers to them.
 // FUNCTION: STARFLEETOP 0x0051d970
 void tClientThread::mUnknown_04( void )
 {

@@ -7,8 +7,8 @@
 
 #include "unsorted/tMapInfo.h"
 
-
-
+// The implicit destructor of MapObject.h's tMapObjectType, which this unit makes.
+// FUNCTION: STARFLEETOP 0x0046bc45 ??1tMapObjectType@@QAE@XZ
 
 
 

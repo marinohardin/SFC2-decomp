@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define LOGIC_ERROR_CONSTRUCTOR_CLAIMED
 #include "unsorted/logic_error.h"
 #include <algorithm>
 #include <new>
@@ -85,6 +86,11 @@ void fn_0045e01d_object::fn_0045e12d()
 }
 
 // The library's exception classes (unsorted/logic_error.h), emitted here by the throw above.
+// FUNCTION: STARFLEETOP 0x0045e187
+inline std::logic_error::logic_error( const string& message ) : ::exception( "" ), _Str( message )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0045e1eb
 inline void std::logic_error::_Doraise() const
 {

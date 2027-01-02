@@ -56,6 +56,9 @@ void tEntityWayPntMarker::vfunction5()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00410b88 _$E3
+
 // FUNCTION: STARFLEETOP 0x0043fa4a
 int tEntityWayPntMarker::vfunction18()
 {

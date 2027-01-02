@@ -32,12 +32,21 @@ tBaseItemBag::tBaseItemBag()
 
 
 // MATCH-ONLY: inline, because the original inlined this into the deleting destructor and the
-// unit's profile has no auto-inlining. The out-of-line copy at 0066d620 is therefore not emitted.
+// unit's profile has no auto-inlining.
 // FUNCTION: STARFLEETOP 0x0066d5f0
+// FUNCTION: STARFLEETOP 0x0066d620
 inline tBaseItemBag::~tBaseItemBag()
 {
 	mUpdateMasterDestructorInfo(1);
 }
+
+// MATCH-ONLY: a call the compiler may not expand, so that the unit emits the out-of-line copy.
+#pragma inline_depth(0)
+void fn_emit_0066d620(tBaseItemBag *bag)
+{
+	bag->tBaseItemBag::~tBaseItemBag();
+}
+#pragma inline_depth()
 
 
 // FUNCTION: STARFLEETOP 0x0066d630

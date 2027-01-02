@@ -416,26 +416,23 @@ int fn_00733560();
 char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long count, DWORD *ids);
 void fn_00734990(char *pool, unsigned long reserved, unsigned long committed);
 
-char* fn_00733170();
+char* __fastcall fn_00733170(char* pool);
 int __fastcall fn_00732a40(char *pool, int mode);
 
 // HYPOTHESIS: attaches to a shared pool, by its address or by its mapping's name. The shared
 // header keeps the size and address of the mapping at +0x7c and +0x78 of the view, and the pool
 // follows 16 bytes in. The meaning of the third argument is not recovered.
-// MATCH-ONLY: 0x00733170 takes the pool in ecx; its declaration, which the exact callers below
-// share, has no parameter, so the calls here cast it.
 // HYPOTHESIS: not recorded exact because the analysis counts the __except filter and handler
 // (0x007328d3, 0x007328d9) apart and so ends the function 37 bytes early, at 0x00732a0c; every
 // instruction before that agrees, and the two epilogues after it are not compared.
 // FUNCTION: STARFLEETOP 0x00732830
 char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *existed)
 {
-	typedef char *(__fastcall *Find)(char *);
 	HANDLE mapping = 0;
 	char *record = 0;
 	if (param_3)
 		return pool;
-	if (!pool || !(record = ((Find)fn_00733170)(pool)))
+	if (!pool || !(record = fn_00733170(pool)))
 	{
 		if (!name)
 		{
@@ -466,7 +463,7 @@ char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *exi
 			address = *(void **)(view + 0x78);
 			pool = view + 16;
 			UnmapViewOfFile(view);
-			record = ((Find)fn_00733170)(pool);
+			record = fn_00733170(pool);
 			if (record)
 			{
 				CloseHandle(mapping);
@@ -481,7 +478,7 @@ char *__fastcall fn_00732830(char *pool, const char *name, int param_3, int *exi
 			}
 		}
 	}
-	if (!record && !(record = ((Find)fn_00733170)(pool)))
+	if (!record && !(record = fn_00733170(pool)))
 	{
 		record = fn_00732fa0(pool, (unsigned long)mapping);
 		if (!record)
@@ -514,8 +511,7 @@ void __fastcall fn_00735af0(char *pool);
 // FUNCTION: STARFLEETOP 0x00732a40
 int __fastcall fn_00732a40(char *pool, int mode)
 {
-	typedef char *(__fastcall *Find)(char *);
-	char *record = ((Find)fn_00733170)(pool);
+	char *record = fn_00733170(pool);
 	HANDLE mapping = 0;
 	if (record)
 	{
@@ -737,9 +733,6 @@ int __fastcall fn_00732f60(const char *name, char *pool, unsigned long count, DW
 {
 	return 1;
 }
-
-// HYPOTHESIS: the callee returns a pointer to a record; its type is unknown.
-char* __fastcall fn_00733170(char* pool);
 
 // FUNCTION: STARFLEETOP 0x00732f70
 char* __fastcall fn_00732f70(char* pool)

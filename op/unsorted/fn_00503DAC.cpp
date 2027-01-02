@@ -15,6 +15,9 @@ tFx_PPDPulse* fn_00503dac()
 	return new tFx_PPDPulse;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00503e08 _$E2
+
 // The class is in unsorted/tProbeCell.h; empty lines keep the line numbers.
 #include "unsorted/tProbeCell.h"
 

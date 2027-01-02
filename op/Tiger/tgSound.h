@@ -34,14 +34,14 @@ extern tSay gSoundSay;
 class tSoundChannelList : public tDynamicMemoryFreeListViaHandles
 {
 public:
-    virtual ~tSoundChannelList();
+    // The destructor is the compiler's: the deleting destructor (0x0064fbc0) calls the base's.
     virtual tListMemberWithHandle* mGetListMemberWithHandleFromHandle(long handle);
 };
 
 // t3DListenerProfile, which tgSoundPart holds at 0x68, is declared in its own header.
-#ifdef TGSOUND_INLINE_CHANNEL_LIST_DESTRUCTOR // MATCH-ONLY: ~tgSoundPart (0x00435318) expands it
-inline tSoundChannelList::~tSoundChannelList() {}
-#endif
+
+
+
 // The vftable (0x00798f9c) holds tTimerResponse's three slots, then the destructor.
 // HYPOTHESIS: tSoundTimerResponse derives from tTimerResponse and its size is a guess.
 class tSoundTimerResponse
@@ -271,6 +271,10 @@ public:
     virtual unsigned char mGetSoundPartHasNoMoreUseForThis();
     // HYPOTHESIS: slot not recovered either; it may be one of the vfunction(long) slots above.
     virtual void mSetUserData(long userData);
+#ifdef TSOUNDSELECTION_SET_DONE_PLAYING // MATCH-ONLY: only the unit that defines it
+    // HYPOTHESIS: slot not recovered; declared last so that the known slots keep their places.
+    virtual void mSetDonePlaying(void (*callback)(long));
+#endif
     char field_0x4[0x20]; // mSetUserData writes the long at +0x1c
     unsigned char field_0x24;
 };
@@ -399,7 +403,7 @@ public:
     virtual iTruth mAddImmediateCommand(long handle);
     virtual iTruth mAddAttachment(long handle);
     virtual iTruth mAddImmediateNonInterruptCommandCommand(long handle);
-    virtual long mGetUpdateMode();
+    virtual eSoundChannelUpdateMode mGetUpdateMode();
     virtual long mGetAmountThatCanBeAdded();
     virtual void mDone();
     virtual void mInit();
@@ -448,7 +452,11 @@ public:
     virtual void vfunction62(); virtual void vfunction63();
     virtual long mGetUserData();
     virtual void mSetUserData(long userData);
-    virtual long mGetFinishSoundCallback();
+#ifdef TGSOUND_FINISH_FUNCTION	// MATCH-ONLY: unsorted/tSoundChannel.cpp names the callback type; the name moves a stack slot elsewhere
+    virtual tFinishSoundFunction mGetFinishSoundCallback();
+#else
+    virtual void (*mGetFinishSoundCallback())(unsigned long, iTruth);
+#endif
     virtual void mSetFinishSoundCallback(long callback);
     virtual long mGetTotalBytesLeftToPlay();
     virtual double mGetTotalNumberOfSecondsLeftToPlay();
@@ -577,6 +585,8 @@ public:
     tSoundPart() {}
 #ifdef TGSOUND_PART_DESTRUCTORS // MATCH-ONLY: only unsorted/fn_00435318.cpp declares it
     virtual ~tSoundPart() {}
+#elif defined(TSOUNDPART_DESTRUCTOR) // MATCH-ONLY: only unsorted/tSoundPart.cpp declares it
+    virtual ~tSoundPart();
 #endif
     void* scalar_deleting_destructor(unsigned char flags);
     // GenAbstractBinding(tSoundPart) written out: Test_tSoundPart has its own address in the exe.
@@ -660,7 +670,11 @@ public:
     virtual unsigned char mSetGlobalFrequency(float frequency);
     virtual unsigned char mSetGlobalPan(long pan);
     virtual unsigned char mSetGlobalVolume(long volume);
+#ifdef TGSOUND_ADJUST_LISTENER_PLAIN	// MATCH-ONLY: in Tiger/tgSound.cpp the parameter moves a stack slot of 0x00650b70
     virtual void mAdjust3DListener();
+#else
+    virtual unsigned char mAdjust3DListener(t3DListenerProfile* profile);
+#endif
     // The SDK library's symbol for twSoundPart's override gives the signature.
     virtual unsigned char mSet3DListener3DPosition(tPoint3* position);
     virtual unsigned char mSet3DListenerOrientation(tPoint3* forward, tPoint3* up);
@@ -776,6 +790,10 @@ public:
     void* scalar_deleting_destructor(unsigned char flags);
 #ifdef TGSOUNDPART_FN_0043571B
     void fn_0043571b();    // MATCH-ONLY: only unsorted/tgSoundPart.cpp declares it.
+    // MATCH-ONLY: the three below too. HYPOTHESIS: their vtable slots are not known.
+    unsigned char fn_00435784(long handle);
+    void fn_004357d6(double (*function)());
+    double fn_004357a4();
 #endif
     virtual iTruth mIsReady();
     virtual void mActivate();
@@ -951,6 +969,14 @@ public:
     // ("Someone is waiting for control!"). The name is ours.
     int8u fSomeoneIsWaitingForControl;
     unsigned char field_0x12a;
+#ifdef TGSOUNDPART_MGETGLOBALVOLUME // MATCH-ONLY: only unsorted/fn_006B32F0.cpp declares it
+    // HYPOTHESIS: its slot in the vtable is not known; the linker shares its body (0x006b3310).
+    virtual long mGetGlobalVolume();
+#endif
+#ifdef TGSOUNDPART_FN_0043571B
+    // MATCH-ONLY: last, so no other slot moves. HYPOTHESIS: its vtable slot is not known.
+    virtual void mLoadingNowIsOK(unsigned char value);
+#endif
 };
 
 extern tgSoundPart* atgSoundPart;

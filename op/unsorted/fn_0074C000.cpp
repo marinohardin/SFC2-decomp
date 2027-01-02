@@ -6,6 +6,8 @@
 #include <ios>
 #include <new>
 
+// Evidence: the compiler's own <xiosbase>, which <ios> includes, declares the members below.
+
 extern std::ios_base *g_00c802d4[];
 extern unsigned char g_00c802f8[];
 

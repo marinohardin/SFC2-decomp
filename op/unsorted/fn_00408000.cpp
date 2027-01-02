@@ -185,8 +185,9 @@ extern tMetaClientMapQueue g_008930f8;
 // also knows the two calls of 0x004067db as std::string::compare, not by the name of its claim.
 // Tried, same score: one condition for the two continues, the inline step described below, one more
 // library header, an inline step around 0x004083c7, one counter for both loops, a local for
-// columns[i]. Lower: 0x00407d98 inside that inline step, an inline step for the checksum, the copy's
-// count as a conditional expression, and buffer set before text.
+// columns[i], 0x400 as a literal or in a local, a local for 0x00406c05's result. Lower: 0x00407d98
+// inside that inline step, an inline step for the checksum, the copy's count as a conditional
+// expression, and buffer set before text.
 // FUNCTION: STARFLEETOP 0x004085c2
 long tShipSpecManager::fn_004085c2(char *path)
 {

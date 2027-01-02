@@ -188,7 +188,8 @@ typedef int (*fn_00607906_bytes)( unsigned char, unsigned char, unsigned char );
 // claimed with.
 // HYPOTHESIS: not exact: in the first loop the original keeps the topic pointer in ebx and the
 // zero and the colour pointer in edi; the rebuilt code has the two registers the other way round.
-// The instructions are the same.
+// The instructions are the same. Tried without effect: a second variable for the second loop, the
+// colour by index or by a moving pointer, an iterator class, begin() and end(), a do loop.
 // FUNCTION: STARFLEETOP 0x0060556c
 void tMetaClientHelpListPanel::fn_slot18( void )
 {

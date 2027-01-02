@@ -328,6 +328,12 @@ void tSWView3D::mSetViewport(int a, int b, int c, int d)
 	field_1f58 = b + d;
 }
 
+// FUNCTION: STARFLEETOP 0x0069fac0
+const char *tSWView3D::mGetView3DName()
+{
+	return "Software View3D";
+}
+
 // FUNCTION: STARFLEETOP 0x0069fad0
 unsigned long tSWView3D::mGetCaps()
 {

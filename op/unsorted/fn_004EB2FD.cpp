@@ -33,4 +33,7 @@ tTRBeam::tTRBeam(int param_1, fn_004e1e99_arg* param_2)
 	field_110 = 13;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004eb3c6 _$E7
+
 // FUNCTION: STARFLEETOP 0x004eb3c7 ??_GtTRBeam@@UAEPAXI@Z

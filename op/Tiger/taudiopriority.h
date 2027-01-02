@@ -144,8 +144,7 @@ class tClassTrackingInfo
 		virtual		long	mFadeToStop	( void );
 		virtual		unsigned char	mAreWeValid	( void );
 
-		// HYPOTHESIS: inline, from mClose (0x00662540) storing the vtable before operator delete.
-		~tClassTrackingInfo( void ) {}
+		~tClassTrackingInfo( void );
 
 		tClassTrackingInfo( void );
 
@@ -155,6 +154,13 @@ class tClassTrackingInfo
 		long			f10[4];
 		long			f20;
 };
+
+// HYPOTHESIS: inline, from mClose (0x00662540) storing the vtable before operator delete.
+// unsorted/tClassTrackingInfo.cpp emits it.
+// FUNCTION: STARFLEETOP 0x00435998
+inline tClassTrackingInfo::~tClassTrackingInfo( void )
+{
+}
 
 // The slot order follows the exe's vtable at 0x007991e0 (signatures from the SDK library
 // symbols).

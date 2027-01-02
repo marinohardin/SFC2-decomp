@@ -18,7 +18,7 @@ inline std::out_of_range::~out_of_range() throw()
 {
 }
 
-inline const char* std::logic_error::what() const { return _Str.c_str(); }
+// std::logic_error::what is defined in unsorted/fn_0074B000.cpp.
 inline void std::logic_error::_Doraise() const { _RAISE( *this ); }
 
 inline std::length_error::~length_error() {}

@@ -37,18 +37,18 @@ int * fn_0072ede0_owner::fn_0072ede0()
 
 #include <stdlib.h>
 
-extern unsigned char g_0088e2b8;
-extern void *g_00c7fe34;
-void *__stdcall fn_0072fff0(void *heap, unsigned int size, int clear);
+extern unsigned long g_0088e2b8;
+extern char *g_00c7fe34;
+char *__stdcall fn_0072fff0(char *pool, unsigned long size, unsigned long flags);
 int fn_00731340(unsigned int size, int mode);
 
-int __stdcall fn_00730740(void *p);
+int __stdcall fn_00730740(char *block);
 
 // FUNCTION: STARFLEETOP 0x0072eec0
 void __cdecl operator delete(void *p)
 {
 	if (p)
-		fn_00730740(p);
+		fn_00730740((char *)p);
 }
 
 // FUNCTION: STARFLEETOP 0x0072eed0

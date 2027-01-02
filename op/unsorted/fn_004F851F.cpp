@@ -17,6 +17,9 @@ tFx_Hypermass *fn_004f851f()
 	return new tFx_Hypermass;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f857b _$E2
+
 #include "unsorted/tHypermass.h"
 #include <math.h>
 

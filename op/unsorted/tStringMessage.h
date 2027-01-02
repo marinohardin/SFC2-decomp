@@ -52,7 +52,10 @@ class tStringMessage : public C_0060c486
 public:
     tStringMessage(int kind, int entry);
     tStringMessage(int kind, tString &text);
+#ifndef TSTRINGMESSAGE_ON_TLOGMESSAGE
+    // MATCH-ONLY: tStringMessage.cpp sees none: the original's destructor is the compiler's.
     virtual ~tStringMessage();
+#endif
     virtual tString &vfunction1();
     virtual void vfunction4(void *aStream, unsigned aMode);
 #ifndef TSTRINGMESSAGE_ON_TLOGMESSAGE

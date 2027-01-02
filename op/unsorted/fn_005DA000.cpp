@@ -134,9 +134,6 @@ void std::basic_string<C, Tr, A>::_Tidy(bool _Built)
 }
 
 // The library's _Copy; its tail after the catch block starts at 0x005da2a0.
-// HYPOTHESIS: one instruction differs: the store of the end character has its base and index
-// registers the other way round (the original's is [edi+eax]). Tried: _Eos written out, the index
-// first, an integer sum, _Olen declared first, _N in its place.
 // FUNCTION: STARFLEETOP 0x005da242
 template <class C, class Tr, class A>
 void std::basic_string<C, Tr, A>::fn_005da242(unsigned int _N)

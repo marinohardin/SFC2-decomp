@@ -204,4 +204,7 @@ void tState_SelectGame::vfunction3()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0047bc2d _$E3
+
 }

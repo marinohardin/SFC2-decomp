@@ -111,8 +111,9 @@ protected:
 };
 
 // The original loads the line (+4) before it ends the name; this build loads it two instructions
-// later. Tried: the line in a short or long local (moves the load, but costs a stack slot and other
-// registers), the entry read through a struct, the copy in an inline helper (both no change).
+// later. Tried: the line in a short or int local after the loop (moves the load, but costs a stack slot and
+// keeps page in ebx; i reused for the last index does not help), the line read through page->fEntries or no
+// words local (other registers), the entry read through a struct, the copy in an inline helper (no change).
 // FUNCTION: STARFLEETOP 0x0063be00
 void	tPagingMechanism::mClosePage( tPagingBlock* page )
 {

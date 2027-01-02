@@ -36,16 +36,16 @@ template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
 
 
-// HYPOTHESIS: the assignment of the map whose range erase is 0x0055dca2; the comparison byte is
-// at +1 and 0x0055dd16 copies the other tree's nodes.
-struct fn_0055dc6c_map
-{
-	fn_0055dc6c_map& fn_0055dc6c( const fn_0055dc6c_map& other );
-	void fn_0055dd16( const fn_0055dc6c_map& other );
+// The map's class is in its header; empty lines keep the line numbers.
+#include "unsorted/fn_0055dc6c_map.h"
 
-	char m_00;
-	char m_comp;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055dc6c
 fn_0055dc6c_map& fn_0055dc6c_map::fn_0055dc6c( const fn_0055dc6c_map& other )

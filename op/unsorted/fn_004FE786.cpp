@@ -13,3 +13,6 @@ tFx_MineBlast *fn_004fe786( float aValue )
 	static tObject_0040ce21 report( "Oh my, what will we do" );
 	return new tFx_MineBlast( aValue );
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004fe7e9 _$E2

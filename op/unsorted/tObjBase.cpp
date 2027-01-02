@@ -55,6 +55,16 @@ inline bool fn_RectNotEmpty( const tRect *r )
 	return r->left < r->right && r->top < r->bottom;
 }
 
+#include "unsorted/tCastMgr.h"
+
+extern tCastMgr g_00c69100;
+
+// FUNCTION: STARFLEETOP 0x0067cc50
+int tVisObject::fn_0067cc50( int a )
+{
+	return g_00c69100.fn_00675f90( field_48, a );
+}
+
 // FUNCTION: STARFLEETOP 0x0067cc70
 void tObjBase::vfunction9( int left, int top, int right, int bottom )
 {

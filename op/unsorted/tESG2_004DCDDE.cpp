@@ -141,3 +141,6 @@ void tESG2::vfunction39(float param_1)
 	field_3c = count > 0 ? (g_007a6da0 - field_480[0]) / g_007a6da0 * field_38 : 0.0f;
 	fSecondCharge = count > 1 ? (g_007a6da0 - field_480[1]) / g_007a6da0 * field_38 : 0.0f;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004dd1e4 _$E3

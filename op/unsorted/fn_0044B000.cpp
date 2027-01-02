@@ -266,6 +266,9 @@ int* tShipSystemsExt::vfunction157( short param_1 )
     return (int*)&point;
 }
 
+// The exit destructor of `point`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044b6be _$E15
+
 // FUNCTION: STARFLEETOP 0x0044b6bf
 void tShipSystemsExt::vfunction46( int param_1 )
 {
@@ -592,3 +595,6 @@ bool tShipSystemsExt::vfunction145( int param_1, unsigned int param_2, int param
     vfunction177();
     return result;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044c35c _$E17

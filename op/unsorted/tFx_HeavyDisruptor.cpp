@@ -126,6 +126,9 @@ void tFx_HeavyDisruptor::fn_004f4db7(tView3D *view)
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f5426 _$E5
+
 // FUNCTION: STARFLEETOP 0x004f5427
 void tFx_HeavyDisruptor::vfunction2(void *a)
 {

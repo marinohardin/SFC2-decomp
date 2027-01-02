@@ -138,6 +138,9 @@ void tFx_ESGLance::fn_004f250b(tView3D *view)
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f28e2 _$E8
+
 // FUNCTION: STARFLEETOP 0x004f28e3
 void tFx_ESGLance::vfunction2(void *a)
 {

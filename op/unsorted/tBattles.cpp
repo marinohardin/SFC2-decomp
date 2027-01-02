@@ -104,27 +104,28 @@ void tBattles::StreamIn( nDataStore::tInput& input )
 }
 
 #include <time.h>
-#include "unsorted/fn_0053baaf.h"
+#include "Common/Exceptions/BaseException.h"
 // HYPOTHESIS: makes the text of a time for the SQL stream; defined after its caller in this
 // unit (0x005480e3).
 std::string fn_005480e3( time_t value );
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
-// HYPOTHESIS: the function starts at the stub at 0x00547e67 (see above), so the frame setup
-// in the first bytes cannot match until the two addresses are one function.
 // FUNCTION: STARFLEETOP 0x00547e67
 void tBattles::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillInsertStream( SQL );
 
-	*SQL << "'" << fn_005480e3( m_48 ) << "', " << "'" << fn_005480e3( m_4c ) << "', "
+	// MATCH-ONLY: the casts; the exe writes the two races of each hex as ints, and reads the
+	// host's number through a getter it shares with tBaseException.
+	fn_00404e8a( fn_00404e8a( *SQL << "'", fn_005480e3( m_48 ) ) << "', " << "'", fn_005480e3( m_4c ) ) << "', "
 		<< m_208.m_0c.fn_0055f269() << ", " << m_208.m_0c.fn_005e8f21() << ", "
-		<< m_50.GetObjectID() << ", " << m_60 << ", "
+		<< (int32u)( (nException::tBaseException&)m_50 ).tBaseException::GetFile() << ", " << (int32)m_60 << ", "
 		<< m_68.fn_0053a414( 0 ) << ", " << m_68.fn_0053a414( 1 ) << ", "
-		<< m_68.fn_0053a2fc().find( 0 )->second << ", "
-		<< m_68.fn_0053a2fc().find( 1 )->second << ", "
+		<< *(int*)&m_68.fn_0053a2fc().find( 0 )->second << ", "
+		<< *(int*)&m_68.fn_0053a2fc().find( 1 )->second << ", "
 		<< m_138.fn_0053a414( 0 ) << ", " << m_138.fn_0053a414( 1 ) << ", "
-		<< m_138.fn_0053a2fc().find( 0 )->second << ", "
-		<< m_138.fn_0053a2fc().find( 1 )->second << " )";
+		<< *(int*)&m_138.fn_0053a2fc().find( 0 )->second << ", "
+		<< *(int*)&m_138.fn_0053a2fc().find( 1 )->second << " )";
 }
 
 // FUNCTION: STARFLEETOP 0x005480e3

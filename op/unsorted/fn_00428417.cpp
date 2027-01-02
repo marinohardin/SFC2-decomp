@@ -141,11 +141,11 @@ fn_0042874c_Holder::fn_0042874c_Holder( int a, float b, float c )
 }
 
 // HYPOTHESIS: the callee at 0x004d6eb6 is the base class's constructor; nothing names either class.
-struct fn_004d6eb6_Base
-{
-	char pad00[0x14];
-	fn_004d6eb6_Base();
-};
+#include "unsorted/fn_004d6eb6_Base.h"
+
+
+
+
 
 struct fn_00428771_Holder : public fn_004d6eb6_Base
 {
@@ -258,7 +258,8 @@ inline int fn_004288d1_type( const tBaseWeapon *weapon ) { return weapon->fWeapo
 
 // HYPOTHESIS: not exact in one instruction: the store of field_18[j] has its base and index
 // registers the other way round. Tried, same score: the constructor's own class for the table, an
-// inline setter, a local pointer to the array, *( j + array ), a bool array with an unsigned index.
+// inline setter, a local pointer to the array, *( j + array ), a bool array with an unsigned index,
+// one-byte struct elements, a table pointer declared before j, an inline operator[], ( (char *)table )[0x18 + j].
 // FUNCTION: STARFLEETOP 0x004288d1
 void fn_004288d1_Object::fn_004288d1()
 {

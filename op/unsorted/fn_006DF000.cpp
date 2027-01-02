@@ -681,6 +681,34 @@ template<> inline std::vector< fn_006cf290_object >::iterator std::vector< fn_00
 	return ( (iterator)( (fn_006dfc40_open*)this )->fn_insert( (fn_006dfc10_elem*)_P, (const fn_006dfc10_elem&)_X ) );
 }
 
+// The library's _Destroy (<vector>), which does nothing for plain values: one body for every such
+// vector.
+// MATCH-ONLY: written as a specialization so that the claim has a line in this unit.
+namespace std
+{
+template<> inline void vector< unsigned short >::_Destroy( iterator _F, iterator _L );
+
+// FUNCTION: STARFLEETOP 0x006dfe40
+template<> inline void vector< unsigned short >::_Destroy( iterator _F, iterator _L )
+{
+	for (; _F != _L; ++_F)
+		allocator.destroy(_F);
+}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the member above.
+struct fn_006dfe40_words : public std::vector< unsigned short >
+{
+	static void fn_emit_006dfe40( std::vector< unsigned short >* words );
+};
+
+void fn_006dfe40_words::fn_emit_006dfe40( std::vector< unsigned short >* words )
+{
+	void (std::vector< unsigned short >::*destroy)( unsigned short*, unsigned short* ) = &fn_006dfe40_words::_Destroy;
+
+	( words->*destroy )( 0, 0 );
+}
+
 // HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy), which
 // returns the end of what it made: the original holds dest in eax, the return register.
 // FUNCTION: STARFLEETOP 0x006dfe50

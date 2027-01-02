@@ -600,7 +600,7 @@ void tShipSystemMask::fn_00447af2(char *s, int v)
 	bool found = g_008949a0.dc_FindShipSpecs(s, &specs);
 	if (found)
 	{
-		tObject_0042496f *ship = fn_00409793(&specs, -1, 0, v, 0);
+		tObject_0042496f *ship = (tObject_0042496f *)fn_00409793(&specs, -1, false, (char *)v, 0);
 		fn_00447aa7(ship);
 		delete (tObject *) ship;
 	}

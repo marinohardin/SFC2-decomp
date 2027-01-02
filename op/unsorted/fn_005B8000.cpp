@@ -174,11 +174,8 @@ bool fn_005b76c9_class::fn_005b8351( tDataFactory* data )
 }
 
 #include "unsorted/fn_0054af61_owner.h"
-#include "unsorted/fn_005b56d5_owner.h"
 
 // Reads the map's size and its hexes from the map file.
-// HYPOTHESIS: the cast: 0x005b5a32 is claimed on fn_005b56d5_owner, and this calls it on the
-// tDataFactory.
 // MATCH-ONLY: the push_back is called by the name of its out-of-line copy, 0x0054af61.
 // FUNCTION: STARFLEETOP 0x005b8538
 bool fn_005b76c9_class::fn_005b8538( tDataFactory* data )
@@ -189,7 +186,7 @@ bool fn_005b76c9_class::fn_005b8538( tDataFactory* data )
 	tGFSection* entry;
 	int i;
 
-	tGFSection* section = ( (fn_005b56d5_owner*)data )->fn_005b5a32( "Galaxy" );
+	tGFSection* section = data->fn_005b5a32( "Galaxy" );
 
 	section->GetEntry( "Width", &value, NULL );
 	m_40 = atoi( value.c_str() );
@@ -301,6 +298,9 @@ void fn_005b76c9_class::fn_005b8a41( fn_005430ad_owner& character, bool param_2 
 // parameter's slot. The local that explains the word is not known. Tried: a reference to the hex in
 // each block, with one counter or one for each loop (both the same as now); the best hex used without
 // a local (the best index leaves edi, three bytes longer); a return after each stage (ten longer).
+// Also a counter of its own in while( tries-- ), the count of five in a local, a copy of the iterator
+// before each increment as the postfix form keeps, and hex set in the random loop too (all the same
+// as now); bestValue declared before best (one instruction moves as well).
 // FUNCTION: STARFLEETOP 0x005b8bb0
 tHexPoint fn_005b76c9_class::fn_005b8bb0( int param_1 )
 {

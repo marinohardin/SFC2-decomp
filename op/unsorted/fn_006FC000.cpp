@@ -78,3 +78,13 @@ void fn_emit_006fcc80( std::vector< tDynamicAllocator::tAllocatorInfo >* list, c
 
 // MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
 template class tCleanupGlobalPointer< tDynamicAllocator >;
+
+extern "C" int atexit( void ( __cdecl * )() );
+void fn_004bd431();
+
+// HYPOTHESIS: registers the empty destructor at 0x004bd431 for a global not identified.
+// FUNCTION: STARFLEETOP 0x006fd020
+void fn_006fd020()
+{
+	atexit( fn_004bd431 );
+}

@@ -21,14 +21,7 @@ public:
 	tPoint3			field_f8[0x14];
 	short			field_1e8[0x14];
 	short			field_210[0x14];
-	// HYPOTHESIS: fn_005298b0_Object is tMapObjectType under a placeholder name: the constructor
-	// builds the array with 0x005298b0, which is claimed on that class.
-	// MATCH-ONLY: only fn_0060E584.cpp, which defines the constructor, sees that name here.
-#ifdef tMapPoint_constructor
-	fn_005298b0_Object	field_238[0x10000];
-#else
 	tMapObjectType	field_238[0x10000];
-#endif
 };
 
 #endif	// tMapInfo_h

@@ -1,11 +1,11 @@
 #include <stdarg.h>
 #include <stdio.h>
-#include <string.h>
+#define TSOUNDPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x004356c9 is made here
+#define TGSOUND_ADJUST_LISTENER_PLAIN	// MATCH-ONLY: see mAdjust3DListener in tgSound.h
 #include "Tiger/tgSound.h"
 #include "Tiger/tvectormath.h"
 extern tSay gSoundSay; static char gSoundFmtStr[32][256]; static long mNumberOfErrors; // gSoundSay HYPOTHESIS: defined in this unit, constructor arguments not recovered; gSoundFmtStr holds errors raised during the sound interrupt, printed later by PrintOutBufferedErrors; mNumberOfErrors HYPOTHESIS: long (compared signed with 32)
 // MATCH-ONLY: tgSound.h now defines ~tChannelAttributes; the lines are kept so line numbers stay.
-
 
 
 // FUNCTION: STARFLEETOP 0x00646240
@@ -85,8 +85,8 @@ unsigned char tSoundChannelFormat::mDoWeRetainSelections() { unsigned char retai
 
 // FUNCTION: STARFLEETOP 0x00646720
 tSoundCommandList* tSoundChannel::mGetAttachmentsList() { return &field_0xec; }
-// Unclaimed: the original returns eSoundChannelUpdateMode; declaring that moves a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands
-long tSoundChannel::mGetUpdateMode() { return field_0xfc; }
+// FUNCTION: STARFLEETOP 0x00646730
+eSoundChannelUpdateMode tSoundChannel::mGetUpdateMode() { return (eSoundChannelUpdateMode)field_0xfc; }
 
 // FUNCTION: STARFLEETOP 0x00646740
 long tSoundChannel::mGetAmountThatCanBeAdded() { return field_0x168; }
@@ -217,10 +217,10 @@ void PrintOutBufferedErrors()
 // 0x0064fc00, below: the cache (0x008e0b54) and type descriptor (0x0083c608) it uses are tMemoryPart's.
 //
 #include "unsorted/tMemoryPart.h"
-// The scalar deleting destructor the compiler generates from the virtual ~tSoundChannelList is 0x0064fbc0.
-inline tSoundChannelList::~tSoundChannelList()
-{
-}
+// The deleting destructor the compiler generates for tSoundChannelList is claimed before mIsReady.
+
+
+
 
 
 
@@ -3131,7 +3131,7 @@ tgSoundPart::tgSoundPart()
 // descriptor (0x0083c608) of the first Test_ function (0x0064fc00) to tMemoryPart, and the other two
 // are 0x00640580 and 0x00640640.
 
-
+// FUNCTION: STARFLEETOP 0x0064fbc0 ??_GtSoundChannelList@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x0064fbe0
 iTruth tgSoundPart::mIsReady()

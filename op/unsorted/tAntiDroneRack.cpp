@@ -60,6 +60,9 @@ tAntiDroneRack::tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2)
 	vfunction148();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004d8da5 _$E15
+
 // FUNCTION: STARFLEETOP 0x004d8dab
 unsigned tAntiDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -83,6 +86,9 @@ streamFields:
 	fn_0040eac3(&field_494, s, mode, "fReloadMultiple");
 	return aFlags;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004d8ea0 _$E17
 
 // FUNCTION: STARFLEETOP 0x004d8ea1
 void tAntiDroneRack::vfunction102()
@@ -108,6 +114,13 @@ float tAntiDroneRack::vfunction114(unsigned char param_1, int param_2, int param
 		return 0.0f;
 
 	return g_00855ae4[param_1] * g_00855ae8[param_1] * (1.0 / 6);
+}
+
+// The base's body of slot 120, which this unit emits.
+// FUNCTION: STARFLEETOP 0x004d8f50
+float tBaseWeapon::vfunction120(unsigned char)
+{
+	return 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004d8f59

@@ -76,6 +76,9 @@ void fn_0049d76d()
 // product make the change of order come earlier; the first five products then change too.
 // Three arrays of four points move the change two products earlier (99.67%); an inline function around
 // &points[n] or the sum written product first changes nothing; SIZE as an inline function loses the fchs.
+// -SIZE( a ) + SIZE( b ), or an inline function for one mirrored coordinate, gives the same code as here.
+// All 24 products load the point first with an inline function for the whole vertex (99.62%), and with
+// twelve separate points and the time split into two more locals (99.60%, and the points lie elsewhere).
 // FUNCTION: STARFLEETOP 0x0049d798
 void tMirakRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 {

@@ -117,7 +117,7 @@ protected:
 	bool							field_fc;
 	std::map< std::string, int >	field_100;
 	std::map< int, int >			field_114;
-	std::map< int, std::string >	field_128;
+	std::map< int, std::vector< std::string > >	field_128;
 	std::string						field_13c;
 	std::string						field_14c;
 	std::string						field_15c;

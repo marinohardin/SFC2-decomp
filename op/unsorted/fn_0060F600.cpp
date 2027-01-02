@@ -7,6 +7,7 @@ class c_tNetControl_8D00;
 
 extern c_tNetControl_8D00 *g_00c3b628;
 
+#define fn_0060f640_str_DELETING_DESTRUCTOR	// MATCH-ONLY: this unit defines 0x0060f620
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/Integer.h"
 #include <string.h>
@@ -29,8 +30,16 @@ fn_0060f640_str::fn_0060f640_str( const fn_0060f640_str & other )
 	*(CryptoPP::Integer*)this = *(const CryptoPP::Integer*)&other;
 }
 
-// The deleting destructor 0x0060f620 is not claimed: no symbol or name in the evidence says what
-// it is.
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x0060f620
+fn_0060f640_str* fn_0060f640_str::fn_0060f620( unsigned char flags )
+{
+	this->fn_0060f640_str::~fn_0060f640_str();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x0060f6a0
 fn_0060f640_str::~fn_0060f640_str()
 {

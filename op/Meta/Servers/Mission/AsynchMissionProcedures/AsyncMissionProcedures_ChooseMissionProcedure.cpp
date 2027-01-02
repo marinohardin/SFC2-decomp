@@ -254,6 +254,9 @@ void nAsyncMissionProcedures::tChooseMission::fn_00578aaf( const nDataStore::tBu
 	}
 }
 
+// The compiler's implicit copy constructor of tStreamable, called by the copy of the ID above.
+// FUNCTION: STARFLEETOP 0x00578cac ??0tStreamable@nDataStore@@QAE@ABV01@@Z
+
 // Assigns the mission's teams, once; when that leaves places for AI characters it asks the
 // database to create them, otherwise it prepares the mission at once.
 // HYPOTHESIS: the meaning of field_618 (the step has been taken).

@@ -27,6 +27,9 @@ tSensorPanel::tSensorPanel( tSensorGroupSystem *system )
 	fn_00491be7();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491be6 _$E3
+
 // FUNCTION: STARFLEETOP 0x00491be7
 void tSensorPanel::fn_00491be7()
 {

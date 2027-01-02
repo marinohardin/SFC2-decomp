@@ -25,7 +25,7 @@ inline tMinMaxFloat::tMinMaxFloat()
 }
 
 // MATCH-ONLY: inline in the original; 0x004a04a9 calls it, but the body takes a share of VC6's
-// inline budget there. The copy at 0x004a0384 is not claimed.
+// inline budget there. The copy at 0x004a0384 is claimed in unsorted/fn_004A0000.cpp.
 inline void tNotifiee::fn_004a0384()
 {
 	if ( field_0x4 )

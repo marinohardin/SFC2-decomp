@@ -54,6 +54,9 @@ tMissilePanel::tMissilePanel( tDroneRack *rack )
 		delete rackTag;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049086d _$E3
+
 
 // FUNCTION: STARFLEETOP 0x0049086e
 void tMissilePanel::vfunction7()
@@ -82,3 +85,6 @@ void tMissilePanel::vfunction5( int *p )
 		rack->field_478 = 0;
 	static tObject_0040ce21 marker( "A6 Drones Option" );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004908ff _$E5

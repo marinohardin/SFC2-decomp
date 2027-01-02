@@ -11,7 +11,8 @@
 #include "unsorted/Object_004c5b85.h"
 #include "unsorted/fn_00510a85_object.h"
 #include "unsorted/fn_004D3143.h"
-#include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
+#include "unsorted/s_00844ed0_entry.h"
 #include "Tiger/tstring.h"
 
 // HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here
@@ -20,6 +21,7 @@ class tState_HotKeys : public tGameState
 {
 public:
 	tState_HotKeys();
+	virtual bool vfunction2();	// slot 1
 	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
@@ -51,6 +53,65 @@ char *tState_HotKeys::vfunction13()
 
 // HYPOTHESIS: a list of names that a zero ends, one for each binding from 0x10004 on.
 extern const char *g_00845c00[];
+// HYPOTHESIS: 81 controls, each with its group; g_00845c00 follows them.
+extern s_00844ed0_entry g_00845978[ 81 ];
+extern Object_004c5b85 *g_0090e07c;
+extern const char g_00843f64[];	// "Options"
+extern const char g_00846b7c[];	// "OptionsTabs"
+
+// HYPOTHESIS: makes the table of the keys that cannot be bound, each with a zero id, then
+// registers the screen's controls and shows it.
+// FUNCTION: STARFLEETOP 0x0046adfb
+bool tState_HotKeys::vfunction2()
+{
+	if ( !g_0090e07c )
+	{
+		g_0090e07c = new Object_004c5b85;
+		if ( g_0090e07c )
+		{
+			g_0090e07c->fn_004c5c33( '1', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '2', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '3', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '4', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '5', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '6', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '7', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '8', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x10f, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x110, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x111, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x112, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x113, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x114, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x115, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x116, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x117, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x118, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x119, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x108, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x107, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x106, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( 0x105, 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '-', 0, 0, 0, 0 );
+			g_0090e07c->fn_004c5c33( '=', 0, 0, 0, 0 );
+		}
+	}
+
+	int i;
+	for ( i = 0; i < 81; i++ )
+		fn_004d35e3( g_00845978[i].name, g_00845978[i].group, 0 );
+	for ( i = 0; g_00845c00[i] != 0; i++ )
+		fn_004d35ac( new tValueI<tString>, g_00845c00[i] );
+
+	m_14 = g_00843f64;
+	fn_004d31ed( g_00843f64, 1, 0, 640, 480 );
+	fn_004d3564( g_00843f64, g_00846b7c, m_10 );
+	m_14 = 0;
+	fn_0046b363( m_10 );
+	fn_0046b0f7();
+	m_18 = -1;
+	return true;
+}
 
 int fn_0046b18d( int key );
 void fn_004b3055();
@@ -95,7 +156,6 @@ int fn_0046b18d(int key)
 
 // HYPOTHESIS: 81 pairs whose first word is a control's name; g_00845c00 follows them.
 extern const char *g_0084597c[];
-extern const char g_00843f64[];	// "Options"
 
 // FUNCTION: STARFLEETOP 0x0046b1b9
 bool tState_HotKeys::vfunction4()
@@ -110,8 +170,6 @@ bool tState_HotKeys::vfunction4()
 	fn_004d32c4( m_14 );
 	return true;
 }
-
-extern const char g_00846b7c[];	// "OptionsTabs"
 
 char fn_0046a713();
 void fn_004b2fe6();
@@ -179,8 +237,6 @@ void tState_HotKeys::vfunction3()
 		}
 	}
 }
-
-extern Object_004c5b85 *g_0090e07c;
 
 // FUNCTION: STARFLEETOP 0x0046b325
 void tState_HotKeys::vfunction15(c_0046aa10_message *msg)

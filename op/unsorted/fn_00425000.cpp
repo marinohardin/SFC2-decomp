@@ -385,7 +385,7 @@ extern unsigned int* fn_00425f08(fn_004255b5_vector* v, unsigned int* first, uns
 struct fn_0040ce21_object
 {
 	fn_0040ce21_object(const char* s);
-	~fn_0040ce21_object();
+	~fn_0040ce21_object() {}
 	int fPad;
 };
 
@@ -439,6 +439,9 @@ std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, fl
 	return (std::vector<tPhysicalEntity *> *)&g_008f5188_Owner::g_008f5188;
 }
 
+// The exit destructor of `s`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004256b0 _$E13
+
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.
 extern tEntityMgr g_008e1060;
 
@@ -455,6 +458,9 @@ void fn_004255b5_class::fn_004256b1(unsigned int col, unsigned int row, fn_00412
 		}
 	}
 }
+
+// The exit destructor of `s`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00425725 _$E15
 
 // FUNCTION: STARFLEETOP 0x00425726
 tObject_00425726_list *tObject_008f5170::fn_00425726(int32 column, int32 row)

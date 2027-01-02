@@ -2,9 +2,11 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
 #define tvectormath_destructor
+#define TOBJECT_0092DEB4_VFUNCTION94_LONG
 #include "Tiger/tvectormath.h"
 #include "unsorted/tOfficerSystem.h"
 #include "Tiger/tgStrMgr.h"
+#include "unsorted/tObject_0092deb4.h"
 
 void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
 
@@ -107,6 +109,12 @@ void tOfficerSystem::vfunction105(const tString& param_1)
 tString* tOfficerSystem::vfunction106()
 {
     return &field_88;
+}
+
+// FUNCTION: STARFLEETOP 0x0043a520
+void tOfficerSystem::vfunction104()
+{
+    gObject_0092deb4->vfunction94(field_80);
 }
 
 // FUNCTION: STARFLEETOP 0x0043a536

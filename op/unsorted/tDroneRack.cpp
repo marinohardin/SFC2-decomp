@@ -94,6 +94,9 @@ unsigned tDroneRack::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aF
 	return aFlags;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004db076 _$E3
+
 // FUNCTION: STARFLEETOP 0x004db077
 void tDroneRack::fn_004db077(int param_1)
 {

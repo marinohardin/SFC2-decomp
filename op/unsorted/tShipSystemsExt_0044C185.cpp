@@ -549,12 +549,21 @@ done:
 	return result;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044c94f _$E16
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044c950 _$E15
+
 // FUNCTION: STARFLEETOP 0x0044c951
 tIndividualShipSystemList* tShipSystemsExt::vfunction171()
 {
 	static fn_0040ce21_type marker("Ask Beck!");
 	return &m04;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0044c983 _$E18
 
 // HYPOTHESIS: the block at m584 is a table of 0x4a dwords indexed by slot.
 // FUNCTION: STARFLEETOP 0x0044c984

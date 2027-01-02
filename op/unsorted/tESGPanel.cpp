@@ -68,6 +68,12 @@ void tESGPanel::vfunction7()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00490039 _$E4
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049003a _$E3
+
 // FUNCTION: STARFLEETOP 0x0049003b
 void tESGPanel::vfunction5( int *p )
 {
@@ -90,3 +96,9 @@ void tESGPanel::vfunction5( int *p )
 	}
 	static tObject_0040ce21 marker( "A6 ESG Radius Radio" );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004900fe _$E7
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004900ff _$E6

@@ -7,12 +7,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <string.h>
 void fn_007364d0(char *dest, const char *src);
 
 extern int g_00c81d54, g_00c81d50, g_00c7ff8c, g_00c80218;
-extern char *g_00c7fecc, **g_00c7ff98, **g_00c7ff90;
-extern unsigned char *g_00c82d84, *g_00c7ffa8, g_00c80114[260], g_00c81c41[];
+extern char *g_00c7fecc, *g_00c82d84, **g_00c7ff98, **g_00c7ff90;
+extern unsigned char *g_00c7ffa8, g_00c80114[260], g_00c81c41[];
 void fn_0073fa84();
 extern "C" void __cdecl _amsg_exit(int);
 void fn_00745938(unsigned char *, char **, char *, int *, int *);
@@ -84,6 +83,8 @@ DName &DName::fn_007450a4(int code)
 DName &DName::fn_0074511d(const DName &other)
 {
 	if (status != 3 && !other.fn_00744cf5()) {
+		// MATCH-ONLY: 0x0074511d sign-extends the status to an int before it stores
+		// the low four bits; the reference makes that int.
 		const int &s = other.status;
 		status = s;
 	}
@@ -267,7 +268,7 @@ char *fn_007455f3(char *dest, const char *src, unsigned int count)
 }
 
 // FUNCTION: STARFLEETOP 0x00745616
-int fn_00745616(int code, EXCEPTION_POINTERS *exception)
+int fn_00745616(unsigned long code, EXCEPTION_POINTERS *exception)
 {
 	int *thread = fn_0073c023();
 	fn_00745754_entry *entry = fn_00745754(code, (fn_00745754_entry *)thread[20]);
@@ -324,11 +325,11 @@ fn_00745754_entry *fn_00745754(int key, fn_00745754_entry *table)
 }
 
 // FUNCTION: STARFLEETOP 0x0074578e
-unsigned char *fn_0074578e()
+char *fn_0074578e()
 {
 	if (!g_00c81d54)
 		fn_0073fa84();
-	unsigned char *p = g_00c82d84;
+	unsigned char *p = (unsigned char *)g_00c82d84;
 	if (*p == '"') {
 		while (*++p != '"' && *p)
 			if (fn_00749e1f(*p))
@@ -341,7 +342,7 @@ unsigned char *fn_0074578e()
 	}
 	while (*p && *p <= ' ')
 		++p;
-	return p;
+	return (char *)p;
 }
 
 // FUNCTION: STARFLEETOP 0x007457e6
@@ -383,7 +384,7 @@ void fn_0074589f()
 		fn_0073fa84();
 	GetModuleFileNameA(0, (char *)g_00c80114, MAX_PATH);
 	g_00c7ffa8 = g_00c80114;
-	unsigned char *cmd = !*g_00c82d84 ? g_00c80114 : g_00c82d84;
+	unsigned char *cmd = !*g_00c82d84 ? g_00c80114 : (unsigned char *)g_00c82d84;
 	fn_00745938(cmd, 0, 0, &argc, &size);
 	char **argv = (char **)malloc(argc * sizeof(char *) + size);
 	if (!argv)

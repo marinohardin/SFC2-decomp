@@ -26,6 +26,9 @@ tMatrix g_008f58c8;
 // FUNCTION: STARFLEETOP 0x0042f1c9
 tSphere g_008f5890;
 
+// The compiler's deleting destructor of tSphere, emitted with the vftable.
+// FUNCTION: STARFLEETOP 0x0042f1dd ??_GtSphere@@UAEPAXI@Z
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit call for a global; neither the global nor its class is identified.
@@ -35,4 +38,17 @@ void fn_0042f20b();
 void fn_0042f1ff()
 {
 	atexit(fn_0042f20b);
+}
+
+extern char g_008f5889;
+
+// HYPOTHESIS: the atexit destructor of the sphere, written out with its guard bit (0x008f5889).
+// FUNCTION: STARFLEETOP 0x0042f20b
+void fn_0042f20b()
+{
+	if( !( g_008f5889 & 1 ) )
+	{
+		g_008f5889 |= 1;
+		g_008f5890.tSphere::~tSphere();
+	}
 }

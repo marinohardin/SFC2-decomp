@@ -16,6 +16,9 @@ tFx_PPDWave* fn_005032f7()
 	return new tFx_PPDWave;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00503353 _$E2
+
 #include "unsorted/fn_008cc620_object.h"
 
 

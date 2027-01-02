@@ -157,6 +157,9 @@ void fn_004b00bb_owner::fn_004b01ce( tView3D *view )
 	view->mEndPrimitive();
 }
 
+// The exit destructor of `points`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004b0387 _$E6
+
 // Submits a horizontal line, less the parts inside the rectangles.
 // FUNCTION: STARFLEETOP 0x004b0388
 void fn_004b05f8_owner::fn_004b0388( tView3D *view, float x0, float x1, float y )

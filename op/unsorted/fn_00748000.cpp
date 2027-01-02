@@ -5,8 +5,6 @@ int fn_0074b458(int stringValue, unsigned long locale, unsigned long type, void 
 #include <new>
 extern char g_00c7feac[];
 
-const char *fn_007484d0(const char *text, const char *reject);
-
 #include <stdlib.h>
 #include <windows.h>
 extern int (WINAPI *g_00c802a0)(LCID, LCTYPE, LPSTR, int);
@@ -57,11 +55,6 @@ struct LocaleEntry {
  char countryCode[4], field11[8], field1004[8];
 };
 extern const LocaleEntry g_0088f850[];
-
-extern int g_00c7ffdc, g_00c7ffec, g_0088eddc;
-extern unsigned short g_00c80268, g_0088ebda[], *g_0088ebd0, *g_0088ebd4, *g_00c80254, *g_00c80258;
-int fn_00745f7c(DWORD type, const char *src, int length, unsigned short *out, int codePage, LCID locale, int strict);
-int fn_00749bdd(int, unsigned short *, int, unsigned short *, int, int);
 
 // FUNCTION: STARFLEETOP 0x0074800c
 void fn_0074800c(char *grouping)
@@ -120,7 +113,7 @@ void fn_00748230(char **data)
 }
 
 // FUNCTION: STARFLEETOP 0x0074850a
-int fn_0074850a(char *input, unsigned short *ids, char *output)
+int fn_0074850a(const char *input, unsigned short *ids, char *output)
 {
 	if (!g_00c802a0) {
 		if (fn_00748c3b())
@@ -129,10 +122,10 @@ int fn_0074850a(char *input, unsigned short *ids, char *output)
 			g_00c802a0 = fn_00748c71;
 	}
 	if (input) {
-		g_00c80290 = input;
+		g_00c80290 = (char *)input;
 		if (*input)
 			fn_00748687(g_0088fdc0, 64, &g_00c80290);
-		g_00c80294 = input + 64;
+		g_00c80294 = (char *)input + 64;
 		if (g_00c80294 && *g_00c80294)
 			fn_00748687(g_0088fd08, 22, &g_00c80294);
 		g_00c80298 = 0;

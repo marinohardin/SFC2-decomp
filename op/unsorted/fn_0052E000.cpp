@@ -346,15 +346,15 @@ int fn_0052e3a5_owner::fn_0052e41e(const char *aName)
 	return result;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052e645_owner
-{
-public:
-	int fn_0052e645();
+#include "unsorted/fn_0052e645_owner.h"
 
-	char	pad00[0x194];
-	int	m_194;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052e645
 int fn_0052e645_owner::fn_0052e645()
@@ -841,7 +841,7 @@ void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo)
 	case 0x80:
 		if (g_0090b734)
 		{
-			square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[0], aInfo->fInt32[1], aInfo->fInt32[0], ""));
+			square = g_0090b734->dc_FindObject(tMapObjectType((eMapObjectType)aInfo->fInt32[0], aInfo->fInt32[1], (eMapObjectType)aInfo->fInt32[0], ""));
 			aInfo->fGridX = square.x;
 			aInfo->fGridY = square.y;
 		}
@@ -850,7 +850,7 @@ void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo)
 		{
 			int number = 0;
 			int type = fn_00533b80((char)aInfo->fInt32[0], &number);
-			fn_005298b0_Object object(type, number, 0, "");
+			tMapObjectType object((eMapObjectType)type, number, kObjectEmptySpace, "");
 			g_0090b734->dc_PlaceObject(object, aInfo->fGridX, aInfo->fGridY);
 		}
 		return;
@@ -998,10 +998,10 @@ void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo)
 	case 1:
 		if (aInfo->fInt32[0] == 0x80 && aInfo->fShipEntityID == 0)
 		{
-			square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[1], aInfo->fInt32[2], aInfo->fInt32[1], ""));
+			square = g_0090b734->dc_FindObject(tMapObjectType((eMapObjectType)aInfo->fInt32[1], aInfo->fInt32[2], (eMapObjectType)aInfo->fInt32[1], ""));
 			tPoint3 first = g_0090b734->dc_ConvertSquareToLocation(square);
 			float firstRadius = fn_00530736(&first);
-			square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[3], aInfo->fInt32[4], aInfo->fInt32[3], ""));
+			square = g_0090b734->dc_FindObject(tMapObjectType((eMapObjectType)aInfo->fInt32[3], aInfo->fInt32[4], (eMapObjectType)aInfo->fInt32[3], ""));
 			tPoint3 second = g_0090b734->dc_ConvertSquareToLocation(square);
 			aInfo->fFloat[0] = fn_005307a0(first, firstRadius, second, fn_00530736(&second));
 			return;
@@ -1137,7 +1137,7 @@ void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo)
 				else if (aInfo->fGridY < 0)
 				{
 					aInfo->fGridX++;
-					fn_005298b0_Object object(0x12, aInfo->fGridX, 0x12, "");
+					tMapObjectType object(kObjectShipEnd, aInfo->fGridX, kObjectShipEnd, "");
 					square = g_0090b734->dc_FindObject(object);
 					point = g_0090b734->dc_ConvertSquareToLocation(square);
 					found = true;
@@ -1290,7 +1290,7 @@ void __stdcall fn_0052ecf4(tShipSystemsInfo *aInfo)
 				{
 					if (aInfo->fGridX == -1)
 					{
-						square = g_0090b734->dc_FindObject(fn_005298b0_Object(aInfo->fInt32[1], aInfo->fInt32[2], aInfo->fInt32[1], ""));
+						square = g_0090b734->dc_FindObject(tMapObjectType((eMapObjectType)aInfo->fInt32[1], aInfo->fInt32[2], (eMapObjectType)aInfo->fInt32[1], ""));
 						target = g_0090b734->dc_ConvertSquareToLocation(square);
 					}
 					else

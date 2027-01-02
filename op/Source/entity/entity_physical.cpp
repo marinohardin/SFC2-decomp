@@ -207,7 +207,7 @@ void tPhysicalEntity::vfunction3()
 	int i;
 	tObject_008e1060_slot *slot;
 	tPhysicalEntity *entity;
-	fn_004101d3();
+	tEntity::vfunction3();
 	for (i = 0; i < 16; i++)
 	{
 		slot = gObject_008e1060.fn_slot(i);
@@ -508,6 +508,10 @@ void tPhysicalEntity::vfunction4(tObject_00413ac3_arg *aObject)
 		field_0x88->vfunction6(aObject, 0.0f, 0);
 	}
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00413b33 _$E12
+
 // HYPOTHESIS: a counter the matrix cache at 0xdc is checked against; its meaning is not known.
 extern int gValue_00c7c140;
 // FUNCTION: STARFLEETOP 0x00413b34
@@ -708,8 +712,8 @@ bool tPhysicalEntity::vfunction49(tPhysicalEntity *aEntity)
 			tPhysicalEntity *owner = gObject_008e1060.fn_004249c0(aEntity);
 			if (owner->fTeam != fTeam)
 			{
-				// MATCH-ONLY: the copy puts the load of ecx before the push of fTeam. fTeam is still in edx,
-				// not edi: without the owner variable it is in edi, but loaded before the call or with a mov eax.
+				// MATCH-ONLY: the copy puts the load of ecx before the push of fTeam. fTeam is still in edx, not edi: an inline
+				// function returning the owner loads edi before the call (93.64%); one returning its team, after it but with a mov eax.
 				tObject_0090be60 *relations = gObject_0090be60;
 				bool war = relations->fn_00427581(fTeam, aEntity->fTeam) == 6;
 				return war;

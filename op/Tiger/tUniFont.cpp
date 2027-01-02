@@ -10,6 +10,7 @@ extern "C" bool gOverrideItalicFonts;
 
 #include "Tiger/tFontmgr.h"
 
+#define TUNIFONT_DTOR_OUT_OF_LINE // MATCH-ONLY: defined below, for its claim
 #include "Tiger/tUniFont.h"
 
 
@@ -72,6 +73,20 @@ tUniFont::tUniFont(eTypeface face, eFontStyle style, ePointSize size)
     if (!(mFontID & 0xff0000))
         mFontID |= 0x10000;
 }
+
+// MATCH-ONLY: inline, so that the deleting destructor below expands it.
+// FUNCTION: STARFLEETOP 0x0066c390
+inline tUniFont::~tUniFont()
+{
+}
+
+// MATCH-ONLY: a call the compiler may not expand, so that the unit emits the out-of-line copy.
+#pragma inline_depth(0)
+void fn_emit_0066c390(tUniFont* font)
+{
+    font->tUniFont::~tUniFont();
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0066c370
 // HYPOTHESIS: the destructor body is empty; this is the compiler-generated scalar deleting

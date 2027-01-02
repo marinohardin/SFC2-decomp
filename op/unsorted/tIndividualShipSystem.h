@@ -70,6 +70,12 @@ public:
     char fn_0043c019();
     // HYPOTHESIS: returns a float; tTractorSystem's slot 38 (0x004550e7) compares it with 0.25.
     float fn_0043c4e2();
+    // HYPOTHESIS: only the byte 0x0043c019 returns is known.
+    // MATCH-ONLY: a switch, as this header is widely included; set by the unit that defines it.
+#if defined( FN_OWNER_SLOT79_RESULT_FIELDS )
+    char pad00[0xb1];
+    char field_b1;
+#endif
 };
 
 // HYPOTHESIS: the owning ship; vftable slot 43 answers a yes/no question and slot 107 returns
@@ -555,6 +561,7 @@ inline void tIndividualShipSystem::vfunction59(int param_1)
 // Inline (declared in the class): the derived destructors store this class's vftable
 // themselves. The original's one out-of-line copy (0x00439ce8, 11 bytes) follows
 // tHullSystem's constructor (0x00439c49), whose unwind path calls it.
+// FUNCTION: STARFLEETOP 0x00439ce8
 inline tRepairableShipSystem::~tRepairableShipSystem()
 {
 }

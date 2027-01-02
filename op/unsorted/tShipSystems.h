@@ -191,12 +191,23 @@ public:
     virtual void vfunction160( char param_1 ) = 0;
     virtual char vfunction161() = 0;  // HYPOTHESIS: the return type
     virtual void vfunction162( short param_1 ) = 0;
+#ifdef TSHIPSYSTEMS_SPECS_SETTERS	// MATCH-ONLY: only unsorted/fn_00409000.cpp sets it, so that no other unit changes
+    // 0x00409793 passes each a 32-bit value of the ship's specs.
+    virtual void vfunction163( int param_1 ) = 0;
+    virtual void vfunction164( int param_1 ) = 0;
+#else
     virtual void vfunction163() = 0;
     virtual void vfunction164() = 0;
+#endif
     virtual int vfunction165() = 0;
     virtual void vfunction166( int param_1 ) = 0;
+#ifdef TSHIPSYSTEMS_SPECS_SETTERS	// MATCH-ONLY: as above
+    virtual void vfunction167( int param_1 ) = 0;
+    virtual void vfunction168( int param_1 ) = 0;
+#else
     virtual void vfunction167() = 0;
     virtual void vfunction168() = 0;
+#endif
     virtual void vfunction169( int param_1 ) = 0;
 };
 

@@ -1152,14 +1152,14 @@ void tSFCPlayer::vfunction107(int param_1)
 	}
 }
 
-// HYPOTHESIS: the object at 0x0096ed60 is also declared (with another member) inside
-// tEntityMgr.cpp under another name, which this unit may not share; fn_0052daa6 maps the
-// player's (m_84b8, prestige) pair to a rank. To be merged into one declaration.
-class tRankTable_0096ed60
-{
-public:
-	int fn_0052daa6(int param_1, int param_2);
-};
+#include "unsorted/tRankTable_0096ed60.h"
+
+
+
+
+
+
+
 
 extern tRankTable_0096ed60 gObject_0096ed60_rank;
 

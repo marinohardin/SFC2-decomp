@@ -70,6 +70,9 @@ fn_00618950_owner::fn_00618950_owner( const fn_00618850_elem* a1, int a2, const 
 {
 }
 
+// The compiler's implicit destructor of the class of the constructor at 0x00618af0.
+// FUNCTION: STARFLEETOP 0x00618980 ??1fn_00618af0_owner@@UAE@XZ
+
 // Lists the parts of a TCP/IP address: the provider, the host and, unless it is 0, the port.
 // HYPOTHESIS: the class is that of the constructor before it.
 // FUNCTION: STARFLEETOP 0x00618990

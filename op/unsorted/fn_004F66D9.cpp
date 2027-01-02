@@ -21,3 +21,6 @@ fn_004f610f_class *fn_004f66d9()
 	static tObject_0040ce21 report("Sam Itches?");
 	return new fn_004f610f_class;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f6738 _$E2

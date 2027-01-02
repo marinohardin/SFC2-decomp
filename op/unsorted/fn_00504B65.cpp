@@ -14,3 +14,6 @@ tFx_ProximityDetonation* fn_00504b65()
 	static tObject_0040ce21 marker("That was close!");
 	return new tFx_ProximityDetonation;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00504bc1 _$E2

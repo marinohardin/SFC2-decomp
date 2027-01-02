@@ -22,6 +22,9 @@ tFx_Hellbore *fn_004f7799()
 	return new tFx_Hellbore;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f77f5 _$E2
+
 // HYPOTHESIS: the flag is a byte; nothing names it yet.
 extern char g_00934868;
 

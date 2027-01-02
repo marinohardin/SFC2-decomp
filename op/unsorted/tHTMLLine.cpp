@@ -54,4 +54,5 @@ tHTMLLine *tHTMLLine::fn_0068eef0( unsigned char flags )
 #pragma inline_depth( 0 )
 struct fn_emit_0068eed0 : public std::basic_streambuf<char, std::char_traits<char> > { void use(); };
 void fn_emit_0068eed0::use() { typedef std::basic_streambuf<char, std::char_traits<char> > iBase; this->iBase::overflow( 0 ); }
+void fn_emit_0068eeb0( tHTMLLine *line ) { line->tHTMLLine::~tHTMLLine(); }
 #pragma inline_depth()

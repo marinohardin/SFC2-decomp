@@ -2,7 +2,7 @@
 // Functions: 0x0043583d to 0x0043590b, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define TWSOUNDPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x0043530d is made here
 #define PART_GLOBAL_OBJECT
 #include "unsorted/tChannelGroupManagerPart.h"
 #include "Tiger/twSoundPart.h"
@@ -14,6 +14,17 @@
 extern twSoundPart g_00903ba8;
 
 extern "C" int atexit(void (*func)(void));
+
+// The compiler's, with the destructor (unsorted/tDynamicMemoryFreeListViaHandles.h) expanded.
+// FUNCTION: STARFLEETOP 0x004355a5 ??_GtDynamicMemoryFreeListViaHandles@@UAEPAXI@Z
+
+// MATCH-ONLY: never called; the call kept out of line makes VC6 emit the inline destructor.
+#pragma inline_depth( 0 )
+void fn_emit_0043583d( tDynamicMemoryFreeListViaHandles* p )
+{
+	p->tDynamicMemoryFreeListViaHandles::~tDynamicMemoryFreeListViaHandles();
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00435848
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, which no

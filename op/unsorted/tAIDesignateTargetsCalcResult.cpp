@@ -33,8 +33,9 @@ tAIDesignateTargetsCalcResult::tAIDesignateTargetsCalcResult()
 }
 
 // The original declares no destructor: the one at 0x00521cbc stores no vtable pointer, as only
-// VC6's implicit destructor does. Its scalar deleting destructor (0x00521ca0) builds from the same
-// declarations but is left unclaimed: with no destructor definition there is nothing to stack on.
+// VC6's implicit destructor does. It and the scalar deleting destructor are claimed by symbol.
+
+// FUNCTION: STARFLEETOP 0x00521ca0 ??_GtAIDesignateTargetsCalcResult@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00521cbc ??1tAIDesignateTargetsCalcResult@@UAE@XZ
 

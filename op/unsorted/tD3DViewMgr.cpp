@@ -678,6 +678,13 @@ int tGLSurfMgr::mAddRef()
 	return ++field_0008;
 }
 
+// FUNCTION: STARFLEETOP 0x0069f180
+tGLSurfMgr *tGLSurfMgr::mDispose()
+{
+	mRelease();
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0069f1a0
 unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, void *), void *)
 {

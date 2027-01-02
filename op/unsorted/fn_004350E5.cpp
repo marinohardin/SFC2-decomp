@@ -39,6 +39,7 @@ public:
 // FUNCTION: STARFLEETOP 0x00435100
 g_00905a18_Flag g_00905a18;
 
+#define TCOOPTHREADPART_DESTRUCTOR	// MATCH-ONLY: declared, so no implicit copy of 0x00435137 is made here
 #include "Tiger/twCoopThreadPart.h"
 
 // HYPOTHESIS: the game's cooperative thread part, a global at 0x00903d90; its name is not known.

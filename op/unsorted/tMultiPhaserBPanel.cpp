@@ -39,6 +39,9 @@ void tMultiPhaserBPanel::vfunction8()
 	static tObject_0040ce21 marker( "A6 multi phaser" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00495052 _$E3
+
 // FUNCTION: STARFLEETOP 0x00495053
 tBaseWeapon *tMultiPhaserBPanel::vfunction9( int n )
 {
@@ -85,6 +88,12 @@ void tMultiPhaserBPanel::vfunction5( int *p )
 		break;
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049515b _$E6
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049515c _$E5
 
 // FUNCTION: STARFLEETOP 0x0049515d
 void tMultiPhaserBPanel::vfunction7()

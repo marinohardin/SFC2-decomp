@@ -31,3 +31,11 @@ tBasicFile* tFontFileIOBase::mNewBasicFile(void)
         g_00894a18.mInit("assets/fonts.zip");
     return _NewBasicFileZip(&g_00894a18);
 }
+
+extern const char g_0083b3f4[];
+
+// FUNCTION: STARFLEETOP 0x0040aa67
+const char* tFontFileIOBase::mGetFontIndexFilename(void)
+{
+    return g_0083b3f4;
+}

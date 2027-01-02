@@ -37,6 +37,9 @@ void tMultiPlasmaXPanel::vfunction8()
 	static fn_0040ce21_type marker( "A6 multi plasmaX" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00495219 _$E3
+
 // FUNCTION: STARFLEETOP 0x0049521a
 tBaseWeapon *tMultiPlasmaXPanel::vfunction9( int n )
 {
@@ -87,6 +90,12 @@ void tMultiPlasmaXPanel::vfunction5( int *p )
 	}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00495322 _$E6
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00495323 _$E5
 
 // FUNCTION: STARFLEETOP 0x00495324
 void tMultiPlasmaXPanel::vfunction7()

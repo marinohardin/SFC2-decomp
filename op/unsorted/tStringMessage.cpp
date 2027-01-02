@@ -10,6 +10,10 @@ tStringMessage::tStringMessage(int kind, tString &text)
     m_14 = text;
 }
 
+// FUNCTION: STARFLEETOP 0x0060cdff ??_GtStringMessage@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0060ce1b ??1tStringMessage@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0060ce20
 void tStringMessage::vfunction4(void *aStream, unsigned aMode)
 {

@@ -94,6 +94,9 @@ class	tCoopThreadPart : public tThreadPart
 
 		// The original calls it out of line, at 0x004351f8.
 		tCoopThreadPart( void );
+#ifdef TCOOPTHREADPART_DESTRUCTOR	// MATCH-ONLY: for the units that define or call 0x00435137
+		virtual ~tCoopThreadPart( void );
+#endif
 
 		virtual		iTruth	mIsValid	( void );
 		virtual		iTruth	mIsReady	( void );
@@ -137,9 +140,15 @@ class	tCoopThreadPart : public tThreadPart
 		long						fUnknown_000c;
 		tCoopThread					fUnknown_0010[ 100 ];
 		long						fUnknown_1c30;
+#ifdef TCOOPTHREADPART_FOLDED_VECTORS	// MATCH-ONLY: the destructor calls the folded 0x00571a7a
+		fn_005717f7_vector			fUnknown_1c34;
+		fn_005717f7_vector			fUnknown_1c44;
+		fn_005717f7_vector			fUnknown_1c54;
+#else
 		std::vector<tCoopThread*>	fUnknown_1c34;
 		std::vector<tCoopThread*>	fUnknown_1c44;
 		std::vector<tCoopThread*>	fUnknown_1c54;
+#endif
 		tCoopThread*				fUnknown_1c64;
 		tCoopThread*				fUnknown_1c68;
 		// The thread mSwitchTo is switching to.

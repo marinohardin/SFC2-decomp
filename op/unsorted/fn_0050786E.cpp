@@ -15,6 +15,9 @@ tFx_Tractor* fn_0050786e()
 	return new tFx_Tractor;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x005078ca _$E2
+
 #include <stdlib.h>
 #include "Tiger/tvectormath.h"
 

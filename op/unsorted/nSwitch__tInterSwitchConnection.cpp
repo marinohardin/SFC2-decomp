@@ -344,6 +344,7 @@ nSwitch::tInterSwitchConnection::tInterSwitchConnection() :
 
 // HYPOTHESIS: every byte agrees; the difference is the name of a callee. 0x006dfe40 is the empty _Destroy that the vectors of plain values share; the buffers
 // call it for unsigned char, and the symbol table names it for other element types only.
+// FUNCTION: STARFLEETOP 0x0071db30
 // FUNCTION: STARFLEETOP 0x0071db50
 nSwitch::tInterSwitchConnection::~tInterSwitchConnection()
 {

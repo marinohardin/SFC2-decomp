@@ -33,11 +33,15 @@ public:
 	virtual unsigned char	mSeekEnd( long offset );					// +0x30
 
 	// HYPOTHESIS: an inline wrapper; the exe keeps an out-of-line copy at 0x00520990.
+#ifdef TBASICFILE_EMIT_DISPOSE	// MATCH-ONLY: unsorted/fn_00520000.cpp, which claims the copy below
+	tBasicFile				*mDispose( void );
+#else
 	tBasicFile				*mDispose( void )
 	{
 		delete this;
 		return 0;
 	}
+#endif
 
 	// HYPOTHESIS: the static that releases the basic file layer; the analysis matches
 	// 0x00627130 to the SDK library's tBasicFile::mDone.
@@ -64,6 +68,16 @@ public:
 // FUNCTION: STARFLEETOP 0x0050ba1d
 inline tBasicFile::~tBasicFile( void )
 {
+}
+#endif
+
+#ifdef TBASICFILE_EMIT_DISPOSE
+// MATCH-ONLY: out of the class for the claim.
+// FUNCTION: STARFLEETOP 0x00520990
+inline tBasicFile *tBasicFile::mDispose( void )
+{
+	delete this;
+	return 0;
 }
 #endif
 

@@ -34,7 +34,8 @@ public:
 	// FUNCTION: STARFLEETOP 0x0040b0d5
 	GenAbstractBinding( tStrManagerPart );
 
-	// HYPOTHESIS: 0x00435ba2, the destructor's thunk.
+	// MATCH-ONLY: neither exists nor is called: 0x00435ba2 and 0x00435be6 are the destructors VC6 writes for
+	// the class. Without the two declarations it loads the terms of a sum in 0x00458b0c in the other order.
 	void fn_00435ba2();
 	void* scalar_deleting_destructor(unsigned char flags);
 };

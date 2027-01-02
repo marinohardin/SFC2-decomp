@@ -110,6 +110,15 @@ void tPoliticalTensionMatrix::SQLFillUpdateStream( std::stringstream* SQL, bool 
 	*SQL << ", AllyRatio = " << field_0x58 * 100.0f << ", NeutralRatio = " << field_0x5c * 100.0f << " ";
 }
 
+extern char g_0085b458[];
+
+// HYPOTHESIS: the text at 0x0085b458 is probably a literal; it is declared by address.
+// FUNCTION: STARFLEETOP 0x0053b46c
+const char* tPoliticalTensionMatrix::fn_0053b46c() const
+{
+	return g_0085b458;
+}
+
 extern char g_0085b470[];
 
 // HYPOTHESIS: the text at 0x0085b470 is probably a literal; it is declared by address.

@@ -123,19 +123,20 @@ extern tCRandomSequence g_0090be68;
 
 tFx_PPDPulse* fn_00503dac();
 
+// MATCH-ONLY: serves 0x0041d6bf. With the IDs read directly, the address of the float at +0x1c8
+// takes ebx from the shooter; read through an inline function, the shooter keeps it.
+inline tID fn_emit_0041d6bf(const tEntity *aEntity)
+{
+	return aEntity->fID;
+}
+
 // The float at +0x1c8 holds the kind of the pulse (in thousands) and its damage. While the pulse
 // lasts, this moves its effects and sounds; at its end, it deals the damage, split over the shield
 // facing the shooter and the two beside it.
-// HYPOTHESIS: one place differs: the original reads the float at +0x1c8 twice, this once. Read twice
-// (a const float &), its address takes ebx from the shooter, unless the shooter weighs a little more:
-// one more use of it, or both effects at the end called through tFx_Base *& (then the if differs).
-// Also tried with two reads, and the address still takes ebx: a real float member, a volatile second
-// read, damage set first and reduced by -=, a scoped copy of the shooter or a reference to its ID in
-// the last sound block, a variable for each seed, early returns.
 // FUNCTION: STARFLEETOP 0x0041d6bf
 void tEntity_PPDFire::vfunction3()
 {
-	// MATCH-ONLY: the cast of +0x1c8; tEntity_Weapon.h does not yet declare the damage there.
+	// MATCH-ONLY: the casts of +0x1c8; tEntity_Weapon.h does not yet declare the damage there.
 	// The ints at +0x1f0 and +0x29c are the shot's effects.
 	tPhysicalEntity *shooter = (tPhysicalEntity *)g_008e1060.fn_0042496f(field_0x1c4);
 	tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
@@ -144,9 +145,8 @@ void tEntity_PPDFire::vfunction3()
 		// MATCH-ONLY: the duration local gives the original's separate load before the divide.
 		double duration = field_0x1e8;
 		float fraction = (g_0090bef0 - field_0x1e0) / duration;
-		float total = *(float *)field_0x1c8;
-		int kind = total * 0.001f;
-		float damage = total - kind * 1000;
+		int kind = *(float *)field_0x1c8 * 0.001f;
+		float damage = *(float *)field_0x1c8 - kind * 1000;
 		float size;
 		switch (kind)
 		{
@@ -183,7 +183,7 @@ void tEntity_PPDFire::vfunction3()
 					side = 0.0f;
 				}
 				tAngle direction = g_008e1060.fn_004245e1(target, shooter);
-				if (g_008e1060.fn_004235fa(shooter->fID))
+				if (g_008e1060.fn_004235fa(fn_emit_0041d6bf(shooter)))
 				{
 					unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
 
@@ -229,17 +229,17 @@ void tEntity_PPDFire::vfunction3()
 					tPoint3 offset(swing * field_0x290, swing * field_0x294, 0.0f);
 					float scale = (0.5 - fabs(phase)) * 2.0;
 					to += offset + jitter * scale;
-					if (shooter->fID != -1)
+					if (fn_emit_0041d6bf(shooter) != -1)
 					{
 						int &handle = field_0x2a0;
 						if (handle == 0)
-							handle = g_0084b47c->vfunction7(0x1b, shooter->fID);
+							handle = g_0084b47c->vfunction7(0x1b, fn_emit_0041d6bf(shooter));
 					}
-					if (target->fID != -1)
+					if (fn_emit_0041d6bf(target) != -1)
 					{
 						int &handle = field_0x2a4;
 						if (handle == 0)
-							handle = g_0084b47c->vfunction7(0x1b, target->fID);
+							handle = g_0084b47c->vfunction7(0x1b, fn_emit_0041d6bf(target));
 					}
 					size = -size;
 				}
@@ -249,18 +249,18 @@ void tEntity_PPDFire::vfunction3()
 				{
 					((tFx_Base *)field_0x29c)->vfunction12(from, to, field_0x1e8);
 					((tFx_Base *)field_0x29c)->vfunction13();
-					if (shooter->fID != -1 && (!field_0x2a8 || !g_0084b47c->vfunction5(field_0x2a8)))
+					if (fn_emit_0041d6bf(shooter) != -1 && (!field_0x2a8 || !g_0084b47c->vfunction5(field_0x2a8)))
 					{
 						if (field_0x2a8)
 							g_0084b47c->vfunction8(field_0x2a8);
-						tID id = shooter->fID;
+						tID id = fn_emit_0041d6bf(shooter);
 						field_0x2a8 = g_0084b47c->vfunction7(0x1c, id);
 					}
-					if (target->fID != -1 && (!field_0x2b4 || !g_0084b47c->vfunction5(field_0x2b4)))
+					if (fn_emit_0041d6bf(target) != -1 && (!field_0x2b4 || !g_0084b47c->vfunction5(field_0x2b4)))
 					{
 						if (field_0x2b4)
 							g_0084b47c->vfunction8(field_0x2b4);
-						tID id = target->fID;
+						tID id = fn_emit_0041d6bf(target);
 						field_0x2b4 = g_0084b47c->vfunction7(0x1d, id);
 					}
 				}

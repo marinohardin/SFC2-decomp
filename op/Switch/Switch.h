@@ -64,6 +64,9 @@ namespace nSwitch
 		// on no object, and what they return, if anything, is ignored.
 		static void fn_00713b60();
 		static void fn_00713c60( tSmartPtr<tInterSwitchConnection> centralSwitchConnection );
+		// MATCH-ONLY: declared so that these two can allocate the class; the base's slot is pure.
+		// HYPOTHESIS: the body is 0x00714b90, claimed above under its address.
+		virtual void fn_slot5( int32u arg1, int32u arg2 );
 #endif
 		// HYPOTHESIS: puts the handler into the switch and returns its address.
 		tSmartPtr<tAddress> fn_00713f00( tDataHandler* handler );

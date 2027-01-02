@@ -22,6 +22,9 @@ tFx_NatExplosion *fn_004feff3()
 	return new tFx_NatExplosion;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ff04f _$E2
+
 #include <stdlib.h>
 #include "Tiger/tvectormath.h"
 

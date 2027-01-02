@@ -41,3 +41,6 @@ tDroneRack::tDroneRack(int param_1, fn_004e1e99_arg* param_2)
 	vfunction103();
 	vfunction148();
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004dae0d _$E7

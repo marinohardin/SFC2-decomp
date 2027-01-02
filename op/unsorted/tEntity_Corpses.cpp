@@ -133,6 +133,9 @@ void tEntity_Corpses::vfunction5()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004120e9 _$E6
+
 // FUNCTION: STARFLEETOP 0x004120ea
 void tEntity_Corpses::vfunction3()
 {

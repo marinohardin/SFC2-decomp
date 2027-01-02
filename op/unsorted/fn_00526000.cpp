@@ -75,7 +75,6 @@ tRealitiveFlightPath::tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, 
 // HYPOTHESIS: declared as in unsorted/tRealitiveFlightPath.cpp. The words 0x0052628e pushes say that
 // the first two parameters are shorts and the third is a pointer to an int.
 short fn_00524c17(short a, short b, int* c);
-typedef short (*fn_00524c17_Function)(short a, short b, int* c);
 
 // FUNCTION: STARFLEETOP 0x0052628e
 short tRealitiveFlightPath::fn_0052628e(float a)
@@ -89,11 +88,11 @@ short tRealitiveFlightPath::fn_0052628e(float a)
         short angle = fn_005263a3(a, index, id);
         mode = 2;
         if (id == m87c) {
-            return ((fn_00524c17_Function)fn_00524c17)(m896, m898[index].mc + angle, &mode);
+            return fn_00524c17(m896, m898[index].mc + angle, &mode);
         }
         if (id == field_10) {
             short heading = field_38[index].field_1a * elapsed + field_38[index].field_c;
-            return ((fn_00524c17_Function)fn_00524c17)(heading, m898[index].me + angle, &mode);
+            return fn_00524c17(heading, m898[index].me + angle, &mode);
         }
     }
     return 0;
@@ -293,6 +292,9 @@ extern "C" double asin(double);
 // Tried: first declared after heading, first set to result at the top, and the index copied to an
 // int (all the same as now); a first of its own in each branch (32.70%: the returns no longer merge);
 // a reference to m898[index] (36.43%: the address then includes the 0x898).
+// Also: first = 0.0f at the top, and the index copied to an unsigned char (both the same as now); one
+// return at the end, with result set in each branch (18.61%); one variable for the first two branches
+// and another for the third (the returns no longer merge).
 // FUNCTION: STARFLEETOP 0x0052687f
 float tRealitiveFlightPath::fn_0052687f(float a, float b, unsigned char index)
 {

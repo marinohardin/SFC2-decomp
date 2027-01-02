@@ -79,6 +79,9 @@ int __fastcall fn_004b94dc(void *self);
 // Also: prestige as int32u (the same as now); a - b + (int)c in one expression, which does add in
 // ecx, as a - (int32u)b + c does, but calls 0x004b94dc before 0x0054a8c8; `( prestige -= b ) + c`
 // (adds from memory, two bytes shorter); prestige - (int32u)b + c (five bytes longer).
+// Also: `total = prestige; total += maximum`, and `prestige -= (int32u)b` (both the same as now);
+// `prestige = a - b` and then prestige + (int)c (keeps prestige in ebx, one byte longer);
+// prestige - b + (int)c (five bytes longer).
 // FUNCTION: STARFLEETOP 0x0056a9d5
 void nAsyncDatabaseProcedure::tCloseBids::fn_0056a9d5( const nDataStore::tBuffer* pBuffer )
 {

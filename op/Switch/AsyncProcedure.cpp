@@ -4,12 +4,16 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define ASYNC_PROCEDURE_MEMBERS	// MATCH-ONLY: this unit uses the lock and state vector
+#include "Common/Thread/Optex.h"
+// MATCH-ONLY: the Enter that 0x00719580 expands stands on a class that adds nothing to tOptex; 0x00719200 calls the copy at 0x00429717.
+class fn_00719580_optex : public tOptex { public: void Enter(); };
+#define GUARD_ENTER_OPTEX fn_00719580_optex
 #include "unsorted/fn_00429a18_guard.h"
 #include "Switch/AsyncProcedure.h"
 #include "Common/Exceptions/Validate.h"
 
 // The SDK expands these two members here, as in Common/Thread/ResourceGuard.cpp.
-inline void tOptex::Enter()
+inline void fn_00719580_optex::Enter()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
 		if (fUseCriticalSections) {
@@ -53,10 +57,23 @@ using namespace nSwitch;
 // MATCH-ONLY: spell out validate so its expression, file and line agree with
 // the original checks even where the member names are still provisional.
 
+// MATCH-ONLY: fn_00429a18_guard for the function that calls tOptex::Enter instead of expanding it.
+class fn_00719200_guard
+{
+public:
+	fn_00719200_guard( tOptex* optex ) : fOptex( optex ) { Enter(); }
+	~fn_00719200_guard() { if( fNeedToLeave ) fOptex->Leave(); }
+	void Enter() { fNeedToLeave = true; fOptex->Enter(); }
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
 // FUNCTION: STARFLEETOP 0x00719200
 void tAsyncProcedure::fn_00719200( int32 param_1 )
 {
-	fn_00429a18_guard guard( &field_08 );
+	fn_00719200_guard guard( &field_08 );
 	if ( (int8u)vfunction6() )
 	{
 		nException::tValidationFailed failed( "!IsDead()",

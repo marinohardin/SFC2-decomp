@@ -38,6 +38,9 @@ tPhaserAPanel::tPhaserAPanel( tBaseWeapon *weapon )
 	static tObject_0040ce21 marker( "A6 phaserA" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004910cf _$E3
+
 // FUNCTION: STARFLEETOP 0x004910d0
 void tPhaserAPanel::vfunction5( int *p )
 {
@@ -61,6 +64,12 @@ void tPhaserAPanel::vfunction5( int *p )
 		}
 	}
 }
+
+// The exit destructor of `online`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491170 _$E6
+
+// The exit destructor of `offline`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491171 _$E5
 
 // FUNCTION: STARFLEETOP 0x00491172
 void tPhaserAPanel::vfunction7()

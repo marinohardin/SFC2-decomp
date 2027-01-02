@@ -521,6 +521,9 @@ tPoint2 fn_004b14aa(int aIndex)
 	return result;
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004b14da _$E3
+
 // FUNCTION: STARFLEETOP 0x004b14db
 void tMyHud3D::vfunction4(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg *aView)
 {

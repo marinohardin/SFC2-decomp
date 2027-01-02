@@ -17,6 +17,9 @@ tFx_Plasma *fn_005023f9( tBmpSurf *arg )
 	return new tFx_Plasma( arg );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0050245b _$E2
+
 float fn_005050e2( float value );
 
 #include <stdlib.h>

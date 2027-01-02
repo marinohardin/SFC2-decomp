@@ -34,6 +34,10 @@ tESGLancePanel::tESGLancePanel( tBaseWeapon *weapon )
 	field_04 = weapon;
 	static tObject_0040ce21 marker( "A6 ESGLance" );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004913c1 _$E3
+
 // FUNCTION: STARFLEETOP 0x004913c2
 void tESGLancePanel::vfunction5( int *p )
 {
@@ -56,6 +60,12 @@ void tESGLancePanel::vfunction5( int *p )
 	}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491462 _$E6
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491463 _$E5
 
 // FUNCTION: STARFLEETOP 0x00491464
 void tESGLancePanel::vfunction7()

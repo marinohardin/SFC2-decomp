@@ -49,6 +49,9 @@ void tGauge::vfunction1( long param_1 )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c4087 _$E3
+
 // FUNCTION: STARFLEETOP 0x004c4088
 void tGauge::vfunction42()
 {

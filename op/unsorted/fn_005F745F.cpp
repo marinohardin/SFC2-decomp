@@ -528,6 +528,19 @@ inline void fn_005f7afe_fill( fn_005f74a6_entry** dest, unsigned int n, fn_005f7
 	}
 }
 
+#include "unsorted/fn_005d97a8_object.h"
+
+// The library deque's pop at the back: the offset is reset when the last item goes.
+// FUNCTION: STARFLEETOP 0x005f7aeb
+void fn_005d97a8_object::fn_005f7aeb()
+{
+	if (m_size != 0)
+	{
+		if (--m_size == 0)
+			m_0c = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005f7afe
 void fn_005f77c6_object::FUN_005f7afe( unsigned int count )
 {

@@ -252,6 +252,9 @@ void fn_004587a5_Object::fn_0045a837( const char *aMap, const char *aScript, int
 	gNetControl.mQueueMsg(&msg, 40, a, -1, -1.0);	// 40: kSelectMap
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a8e1 _$E33
+
 // MATCH-ONLY: 0x0060cf1a is declared to return nothing; here its result, the map, is kept.
 typedef tMissionMap *(fn_0060ceba_Object::*fn_0060cf1a_map)( int a );
 
@@ -270,6 +273,9 @@ void fn_004587a5_Object::fn_0045a8e2( int a1, int a2, short aIndex )
 	point = ((tMissionMap *)gObject_0090b730.m_04)->dc_GetShipStart(aIndex, &found);
 	gObject_0092deb4->vfunction64(point);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a9c3 _$E35
 
 extern fn_0040a621_List g_008949a0;
 extern tStrMgrCore g_008f5118;
@@ -317,6 +323,9 @@ void fn_004587a5_Object::fn_0045a9c4( const char *aClassName, int aID, int aTeam
 		}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045ac68 _$E37
 
 bool fn_0046a62d( char *name );
 
@@ -619,6 +628,9 @@ void fn_004587a5_Object::fn_0045ad95( const unsigned char *aBuffer )
 			break;
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045b26d _$E39
 
 // MATCH-ONLY: exists only to make this unit emit tCoopThreadPart::Search_tCoopThreadPart
 // (0x0045a7c2, claimed in Tiger/tgthread.h) out of line; not a function of the original.

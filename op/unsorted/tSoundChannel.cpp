@@ -1,3 +1,8 @@
+#include "Tiger/tsay.h"
+// MATCH-ONLY: the typedef is here, not in tgSound.h, where it moves a stack slot in
+// tgSoundPart::mSetNumberOfSoundChannelCommands.
+typedef void (*tFinishSoundFunction)(unsigned long, iTruth);
+#define TGSOUND_FINISH_FUNCTION
 #include "Tiger/tgSound.h"
 
 // MATCH-ONLY: never called; the call makes this unit emit the destructor (0x00646660), which
@@ -49,17 +54,16 @@ void tSoundChannel::mSetUserData(long userData)
     field_0x8c = userData;
 }
 
-// Unclaimed: the original returns void (*)(unsigned long, unsigned char); the callback types
-// declared in tgSound.h (here and in mSetFinishSoundCallback) move a stack slot in
-// tgSoundPart::mSetNumberOfSoundChannelCommands, so the slots are declared long, which gives the
-// same bytes under a symbol that is not the original's.
-long tSoundChannel::mGetFinishSoundCallback()
+// FUNCTION: STARFLEETOP 0x006468f0
+tFinishSoundFunction tSoundChannel::mGetFinishSoundCallback()
 {
-    return (long)field_0x90;
+    return (tFinishSoundFunction)field_0x90;
 }
 
-// Unclaimed: the original takes void (*)(unsigned long, unsigned char); declared long, see
-// the getter above.
+// Unclaimed: the original takes void (*)(unsigned long, unsigned char); the callback types
+// declared in tgSound.h move a stack slot in tgSoundPart::mSetNumberOfSoundChannelCommands,
+// so the slot is declared long, which gives the same bytes under a symbol that is not the
+// original's.
 void tSoundChannel::mSetFinishSoundCallback(long callback)
 {
     field_0x90 = (void (*)(long, iTruth))callback;

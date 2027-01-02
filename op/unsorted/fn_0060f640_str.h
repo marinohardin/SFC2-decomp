@@ -15,6 +15,9 @@ public:
 	// HYPOTHESIS: 0x0060f670, between this class's functions, is its copy constructor.
 	fn_0060f640_str( const fn_0060f640_str & other );
 	virtual ~fn_0060f640_str();
+#ifdef fn_0060f640_str_DELETING_DESTRUCTOR
+	fn_0060f640_str* fn_0060f620( unsigned char flags );	// MATCH-ONLY: for 0x0060f620
+#endif
 	fn_0060f640_str &fn_0060f810( const char * s );
 	const char *fn_0060f6d0();
 	int fn_0060f6e0();	// HYPOTHESIS: zero when the string is empty

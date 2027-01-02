@@ -60,3 +60,9 @@ void tMaulerPanel::vfunction5( int *p )
 		}
 	}
 }
+
+// The exit destructor of `online`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491030 _$E4
+
+// The exit destructor of `offline`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00491031 _$E3

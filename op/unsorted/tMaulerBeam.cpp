@@ -30,6 +30,9 @@ tMaulerBeam::tMaulerBeam(int param_1, fn_004e1e99_arg* param_2)
 	field_470 = 0.0f;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e1651 _$E7
+
 // FUNCTION: STARFLEETOP 0x004e1652
 unsigned tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -37,6 +40,9 @@ unsigned tMaulerBeam::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int a
 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e1696 _$E9
 
 extern const float g_007a7d14;
 extern const float g_007a7d18;

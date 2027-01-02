@@ -70,6 +70,9 @@ public:
 	virtual iTruth mIsReady( void );
 	virtual void mActivate( void );
 
+	// HYPOTHESIS: deletes the request queue manager; it sits in the vftable's slot 5.
+	void fn_00434e14( void );
+
 	tFileSystemCookieManager<twVolume,twDir,twPath>	fFSCookies;		// +0x0c
 };
 

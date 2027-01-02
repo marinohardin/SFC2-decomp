@@ -5,15 +5,15 @@
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tMetaClientMapPanel.h"
 
-// HYPOTHESIS: the owner is unknown; it holds a tHexPoint at +0x10, returned by value; tMetaClientMapQueue::fn_0054b6cf below sets the same member.
-class fn_0054b6b4_owner
-{
-public:
-	tHexPoint fn_0054b6b4() const;
+#include "unsorted/fn_0054b6b4_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0x10];
-	tHexPoint	m_10;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054b6b4
 tHexPoint fn_0054b6b4_owner::fn_0054b6b4() const

@@ -73,6 +73,9 @@ tTransporterPanel::tTransporterPanel( tTransporterSystem *system )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049331d _$E16
+
 // Fills the first eight buttons with the kinds of unit the ship's own transporters hold, and the
 // last four with those the transporters of the second ship hold.
 // FUNCTION: STARFLEETOP 0x0049333a
@@ -192,3 +195,6 @@ void tTransporterPanel::vfunction5( int *p )
 		}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493679 _$E18

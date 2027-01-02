@@ -376,6 +376,9 @@ tPlasmaLauncher::tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2)
     vfunction148();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e7bb7 _$E27
+
 // FUNCTION: STARFLEETOP 0x004e7bb8
 void tPlasmaLauncher::vfunction80()
 {

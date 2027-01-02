@@ -52,8 +52,9 @@ inline void SetRace( fn_00426988_Class *pTeam, int aRace )
 // HYPOTHESIS: the object of a team, made on first use. A new one gets its race from the mission's
 // team, or else from the script's team record: a fixed race, one of a mask, or any but the player's.
 // The header's return type is its callers' view of the object.
-// HYPOTHESIS: not exact: the original keeps the random race in ecx (here edx) and tests it at the
-// end of its first two loops (do ... while, which here moves the player's race out of edi).
+// HYPOTHESIS: not exact: only the place of the shared store of the random race differs. The original
+// has it after the mask's first loop, here it follows the plain rand() % 18. A store per case (a
+// switch, or one in each branch) puts it there, but then the player's race leaves edi for the stack.
 // FUNCTION: STARFLEETOP 0x00426f1a
 std::vector<int> *tObject_0090be60::fn_00426f1a( int aValue )
 {
@@ -100,39 +101,44 @@ std::vector<int> *tObject_0090be60::fn_00426f1a( int aValue )
 					int playerRace = gObject_0092deb4->vfunction39();
 					unsigned int mask = record->m_50;
 					int race;
-					switch( record->m_4c & 0xffff0000 )
+					if( ( record->m_4c & 0xffff0000 ) != 0x10000 )
 					{
-					default:
-						if( mask == 0 )
-							race = rand() % 18;
-						else
+						if( ( record->m_4c & 0xffff0000 ) != 0x70000 )
 						{
-							race = rand() % 18;
-							while( !( mask & ( 1 << race ) ) )
+							if( mask == 0 )
 								race = rand() % 18;
-						}
-						field_0x00[aValue] = race;
-						break;
-					case 0x70000:
-						mask &= ~( 1 << playerRace );
-						if( mask == 0 )
-						{
-							race = rand() % 18;
-							while( race == playerRace )
-								race = rand() % 18;
+							else
+							{
+								int candidate;
+								do
+									candidate = rand() % 18;
+								while( !( mask & ( 1 << candidate ) ) );
+								race = candidate;
+							}
 						}
 						else
 						{
-							race = playerRace;
-							while( !( mask & ( 1 << race ) ) )
-								race = rand() % 18;
+							mask &= ~( 1 << playerRace );
+							if( mask == 0 )
+							{
+								int candidate;
+								do
+									candidate = rand() % 18;
+								while( candidate == playerRace );
+								race = candidate;
+							}
+							else
+							{
+								int candidate = playerRace;
+								while( !( mask & ( 1 << candidate ) ) )
+									candidate = rand() % 18;
+								race = candidate;
+							}
 						}
 						field_0x00[aValue] = race;
-						break;
-					case 0x10000:
-						field_0x00[aValue] = playerRace;
-						break;
 					}
+					else
+						field_0x00[aValue] = playerRace;
 				}
 				SetRace( (fn_00426988_Class *)field_0x54[aValue], field_0x00[aValue] );
 			}

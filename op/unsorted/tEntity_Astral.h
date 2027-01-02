@@ -17,7 +17,7 @@ public:
 	// the work written in the Fissure constructor (unsorted/fn_00411790.cpp); written there,
 	// VC6 keeps it inline.
 	tEntity_Astral() {}
-	virtual ~tEntity_Astral() {}
+	virtual ~tEntity_Astral();
 	virtual int vfunction18() = 0;
 	virtual float vfunction63();
 	virtual float vfunction65();
@@ -29,6 +29,9 @@ public:
 	// No member of its own: at 0x1bc tEntity_Astral_Edge_O_Space has three bytes where the
 	// others have a word.
 };
+
+// FUNCTION: STARFLEETOP 0x00411a67
+inline tEntity_Astral::~tEntity_Astral() {}
 
 typedef char tEntity_Astral_size_is_0x1bc[sizeof(tEntity_Astral) == 0x1bc ? 1 : -1];
 

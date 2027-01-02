@@ -21,6 +21,9 @@ public:
 	virtual iTruth mIsValid( void );
 #endif
 		void* scalar_deleting_destructor(unsigned char flags);
+#ifdef TWSOUNDPART_DESTRUCTOR // MATCH-ONLY: only unsorted/twSoundPart.cpp declares it
+	virtual	~twSoundPart					( void );
+#endif
 					twSoundPart					( void );
 	virtual	unsigned char	mDetermineHardwareCaps	( void );
 	virtual	iTruth	mInitDirectSound			( tInitSoundPartInfo* initInfo );
@@ -28,6 +31,7 @@ public:
 	virtual	long	mDuplicateSoundChannel		( long channel );
 	virtual	long	mAddActiveSoundChannel		( tSoundChannelFormat* format, tSoundChannel::tFillSelectionFunction& fill, tSoundChannel::tSelectionFunction& next, unsigned long userData );
 	virtual	long	mAddSoundChannel			( tSoundChannelFormat* format );
+	virtual	unsigned char	mAdjust3DListener			( t3DListenerProfile* profile );
 	virtual	unsigned char	mSet3DListener3DPosition	( tPoint3* position );
 	virtual	unsigned char	mSet3DListenerOrientation	( tPoint3* forward, tPoint3* up );
 	virtual	unsigned char	mSet3DListenerVelocity	( tPoint3* velocity );

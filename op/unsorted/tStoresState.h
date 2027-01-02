@@ -59,7 +59,7 @@ public:
 		// HYPOTHESIS: slots 1 and 2 (0x004515db, 0x004516b7) are the stream functions.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
-		void fn_0045154e( tMissileInfo *info );
+		tMissileInfo& fn_0045154e( tMissileInfo *info );
 		long fn_004517e1();
 		long fn_0045189f( long count );
 		long fn_00451785( long from, long to, long count );
