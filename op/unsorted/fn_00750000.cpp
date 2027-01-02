@@ -144,6 +144,20 @@ template<> std::ctype<wchar_t>::~ctype()
 		free( (void*)_Ctype._Table );
 }
 
+// FUNCTION: STARFLEETOP 0x007505c1
+template<> inline std::time_put<wchar_t>::~time_put()
+{
+}
+
+// MATCH-ONLY: VC6 emits the destructor above only where it is called.
+#pragma inline_depth( 0 )
+void fn_emit_007505c1( std::time_put<wchar_t>* facet )
+{
+	typedef std::time_put<wchar_t> tFacet;
+	facet->tFacet::~tFacet();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x007505f7
 // FUNCTION: STARFLEETOP 0x00750613
 template<> std::numpunct<wchar_t>::~numpunct()
