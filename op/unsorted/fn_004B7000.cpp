@@ -287,6 +287,40 @@ struct fn_004b7509_Entry
 namespace tState_Namespace_Tactical
 {
 
+// Draws the markers of the entities out of view whose classification has bit 0 set, then once more,
+// with detail 1, that of the last entry 0x004b7509 returned; field_48d says whether there was one.
+// FUNCTION: STARFLEETOP 0x004b7430
+void tState_Tactical::fn_004b7430(tGLSurface *surface)
+{
+	if (g_009186bc <= 0)
+		return;
+	tEntity *own = fn_004b720d();
+	if (!own)
+		return;
+	tPoint3 point;
+	if (!((tCameraMgr *)gObject_00918888)->vfunction7(&point))
+		return;
+	int count = ((int *)&field_44c)[1];
+	fn_004b7509_Entry *entries = *(fn_004b7509_Entry **)&field_44c;
+	fn_004b7509_Entry *found = NULL;
+	for (int i = 0; i < count; i++) {
+		tEntity *entity = entries[i].field_00;
+		if (entity->fClassification & 1) {
+			fn_004b7509_Entry *result = fn_004b7509(surface, entity, &entries[i], point, own, 0);
+			if (result)
+				found = result;
+		}
+	}
+	if (found) {
+		tEntity *entity = found->field_00;
+		tEntity *physical = (tEntity *)g_008e1060.fn_00424a24(entity);
+		fn_004b7509(surface, physical, found, point, own, 1);
+		field_48d = true;
+	} else {
+		field_48d = false;
+	}
+}
+
 // Draws the marker of an entity that is out of view, where the line from the point given to the
 // entity leaves the view: an icon with a bar and the entity's type, and beside it the distance and
 // the speed. Returns the entry when its entity is the one 0x004ad89d reports, else none.
