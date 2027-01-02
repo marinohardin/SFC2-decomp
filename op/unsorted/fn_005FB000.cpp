@@ -44,9 +44,9 @@ template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::o
 }
 
 // The game's out-of-line copy of the library's tree destructor for the tree of 0x005fb259.
-// HYPOTHESIS: the tree's type is 0x005fb259's stand-in; the destructor calls that range erase.
+// HYPOTHESIS: the key is int, as for 0x005fb06b; the destructor calls that range erase.
 // FUNCTION: STARFLEETOP 0x005fb0e4
-template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::~_Tree()
+template<> std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::~_Tree()
 {
 	erase( begin(), end() );
 	_Freenode( _Head );
@@ -108,7 +108,7 @@ template<> inline std::_Tree<int, std::pair<const int, int>, std::map<int, int>:
 // HYPOTHESIS: the tree's type is not known; a map of int to string stands in. 0x005fb6e5 is its _Erase,
 // 0x005fb47a its single-element erase.
 // FUNCTION: STARFLEETOP 0x005fb259
-template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::iterator std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::erase( iterator _F, iterator _L )
+template<> std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::iterator std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::erase( iterator _F, iterator _L )
 {
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
@@ -238,11 +238,11 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 }
 
 // The game's out-of-line copy of the library's single-element tree erase, for the tree of 0x005fb259.
-// HYPOTHESIS: the tree is the stand-in map of int to string; 0x005fb11c is its _Destval, 0x00556fd0
+// HYPOTHESIS: the tree is that of 0x005fb06b; 0x005fb11c is its _Destval, 0x00556fd0
 // and 0x00558526 the rotations, 0x0052aad3 the iterator's increment.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
 // FUNCTION: STARFLEETOP 0x005fb47a
-template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::iterator std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::erase( iterator _P )
+template<> std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::iterator std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::erase( iterator _P )
 {
 	// MATCH-ONLY: the nil node is read from the object (+0x8) and a node's nil flag from +0x21,
 	// where the original's library kept them; the toolchain's xtree has neither.
@@ -370,10 +370,10 @@ template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std:
 }
 
 // The game's out-of-line copy of the library's recursive tree erase, for the tree of 0x005fb259.
-// HYPOTHESIS: the tree is the stand-in map of int to string; 0x005fb11c is its _Destval.
+// HYPOTHESIS: the tree is that of 0x005fb06b; 0x005fb11c is its _Destval.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
 // FUNCTION: STARFLEETOP 0x005fb6e5
-template<> void std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::_Erase( _Nodeptr _X )
+template<> void std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::_Erase( _Nodeptr _X )
 {
 	// MATCH-ONLY: the nil node is read from the object (+0x8), where the original's library kept it.
 	for ( _Nodeptr _Y = _X; _Y != *(_Nodeptr*)( (char*)this + 8 ); _X = _Y )
@@ -806,5 +806,5 @@ template class std::map<int, std::vector<std::string> >;
 // MATCH-ONLY: never called; it instantiates the vector class so VC6 emits the insert specialization at
 // 0x005fb124, without the explicit instantiation's copies of every other member.
 std::vector<std::string>::iterator (std::vector<std::string>::*g_fn_005fb124)( std::vector<std::string>::iterator, const std::string& ) = &std::vector<std::string>::insert;
-template class std::map<int, std::string>;
+template class std::map<int, std::vector<std::string> >;
 template class std::map<std::string, int>;
