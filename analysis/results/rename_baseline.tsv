@@ -825,3 +825,5 @@ address	base symbol	new symbol
 # 0x005faeed and 0x005faf03 pass these an object in ecx: they are members, not __stdcall functions.
 0x005fad0d	?fn_005fad0d@@YGXHHH@Z	?fn_005fad0d@fn_005fad0d_owner@@QAEXHHH@Z
 0x005fad10	?fn_005fad10@@YGXHHHHHH@Z	?fn_005fad10@fn_005fad10_owner@@QAEXHHHHHH@Z
+# 0x00586eae passes the object 0x0058eeca returned in ecx (mov ecx, eax): a member, as its two neighbours are.
+0x0058d41e	?fn_0058d41e@@YG?AVtIdiom@@XZ	?fn_0058d41e@fn_0058d541_owner@@QAE?AVtIdiom@@XZ
