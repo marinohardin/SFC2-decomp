@@ -23,6 +23,12 @@ tCreateHandler::tCreateHandler()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0071d430
+tCreateHandler::tCreateHandler(const tUniqueName &name) :
+	m_0x04( name )
+{
+}
+
 // HYPOTHESIS: the 0x30 bytes at +4 are a tUniqueName, the type the second constructor takes;
 // the destructor destroys it.
 // FUNCTION: STARFLEETOP 0x0071d410

@@ -13,6 +13,7 @@ class tUniqueName;
 struct tCreateHandlerName
 {
     tCreateHandlerName() { ((tUniqueName *)bytes)->tUniqueName::tUniqueName(); }
+    tCreateHandlerName(const tUniqueName &name) { ((tUniqueName *)bytes)->tUniqueName::tUniqueName(name); }
     // The conversions the other bodies' casts of the member use.
     operator tUniqueName *() { return (tUniqueName *)bytes; }
     operator unsigned long() { return (unsigned long)bytes; }

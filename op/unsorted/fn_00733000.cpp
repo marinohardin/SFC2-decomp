@@ -73,6 +73,25 @@ void __fastcall fn_007330b0(char *record)
 	fn_00732390(record);
 }
 
+// HYPOTHESIS: a record starts with its pool's address and links to the next one at +0x10; the
+// records form a ring that g_00c7fe68 points into.
+// FUNCTION: STARFLEETOP 0x00733170
+char* __fastcall fn_00733170(char* pool)
+{
+	char* head = g_00c7fe68;
+	char* record = head;
+	if (record)
+	{
+		do
+		{
+			if (*(char **)record == pool)
+				return record;
+			record = *(char **)(record + 0x10);
+		} while (record != head);
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the handle and initialization flag are stored separately.
 // FUNCTION: STARFLEETOP 0x00733190
 int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
@@ -86,12 +105,11 @@ int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
 	return 1;
 }
 
-char* fn_00733170();
 void __fastcall fn_00733250(char *pool, char *name);
 
 // HYPOTHESIS: creates the pool's named mutex, with a new random name while the name is taken.
-// MATCH-ONLY: 0x00733170 takes the pool in ecx; its declaration, which exact callers in another
-// unit share, has no parameter, so the call here casts it. With a break in place of the goto, the
+// MATCH-ONLY: the cast of 0x00733170 is left from an earlier declaration without a parameter and
+// changes nothing. With a break in place of the goto, the
 // compiler saves esi only around the loop; the original saves it on entry.
 // FUNCTION: STARFLEETOP 0x007331d0
 int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security)
