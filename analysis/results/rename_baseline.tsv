@@ -829,3 +829,5 @@ address	base symbol	new symbol
 0x0058d41e	?fn_0058d41e@@YG?AVtIdiom@@XZ	?fn_0058d41e@fn_0058d541_owner@@QAE?AVtIdiom@@XZ
 # 0x0067de00 passes the fourth argument as a byte (and al, 1; push eax, the upper bits left as they are).
 0x00698b20	?fn_00698b20@tBtnBase@@QAE_NHHHH@Z	?fn_00698b20@tBtnBase@@QAE_NHHHE@Z
+# 0x00526fa0 keeps its own this for the call (mov edi, ecx; mov ecx, edi): a member, not a __stdcall function.
+0x00527012	?fn_00527012@@YGXPAG@Z	?fn_00527012@tRealitiveFlightPath@@QAEXPAG@Z
