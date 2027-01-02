@@ -163,6 +163,7 @@ unsigned long tBasicFileCache::mFileSize( void )
 	return size;
 }
 
+// HYPOTHESIS: the original enters the loop at its test and keeps position in esi; this uses edx.
 // FUNCTION: STARFLEETOP 0x0050bc96
 unsigned char tBasicFileCache::mSeekSet( long position )
 {

@@ -141,6 +141,7 @@ inline ParseTabData::IntNode::IntNode( unsigned long param_1, unsigned long para
 }
 
 // Inline: ~StringNode (0x0050e1f3) holds its body.
+// FUNCTION: STARFLEETOP 0x0050e1b0
 inline ParseTabData::RowColNode::~RowColNode()
 {
 }

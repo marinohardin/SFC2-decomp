@@ -14,7 +14,7 @@
 class tHelpWinMgr_Base
 {
 public:
-    virtual ~tHelpWinMgr_Base() {}
+    virtual ~tHelpWinMgr_Base();	// inline, in tHelpWinMgr_SFC.cpp
 };
 
 class tBasicFile;

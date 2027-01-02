@@ -111,6 +111,15 @@ public:
 	tObject_0051e3ac *fn_0051c1f3(int param_1);
 };
 
+// HYPOTHESIS: the ID at +0x1c of an argument, read through an inline getter.
+struct tObject_0052315a_Arg
+{
+	int GetID() const { return m_1c; }
+
+	char m_00[0x1c];
+	int m_1c;
+};
+
 // FUNCTION: STARFLEETOP 0x0052315a
 // HYPOTHESIS: the two arguments are objects whose +0x60 and +0x1c fields are IDs.
 char fn_0090bed4_Object::fn_0052315a(void *param_1, void *param_2, int param_3)
@@ -118,10 +127,10 @@ char fn_0090bed4_Object::fn_0052315a(void *param_1, void *param_2, int param_3)
 	char result = 0;
 	tObject_0051c1f3 *pObject = (tObject_0051c1f3 *) fn_00523543(*(int *) ((char *) param_1 + 0x60));
 	if (pObject != NULL) {
-		tObject_0051e3ac *pCaptain = pObject->fn_0051c1f3(*(int *) ((char *) param_1 + 0x1c));
+		tObject_0051e3ac *pCaptain = pObject->fn_0051c1f3(((tObject_0052315a_Arg *) param_1)->GetID());
 		if (pCaptain != NULL) {
-			int id = *(int *) ((char *) param_2 + 0x1c);
-			result = pCaptain->fn_0051e3ac(id, param_3);
+			tObject_0052315a_Arg *pArg = (tObject_0052315a_Arg *) param_2;
+			result = pCaptain->fn_0051e3ac(pArg->GetID(), param_3);
 		}
 	}
 	return result;

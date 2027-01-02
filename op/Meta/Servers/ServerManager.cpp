@@ -72,6 +72,13 @@ void tServerManager::fn_005d428b()
 	( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d2a41();
 }
 
+// Whether the switch answers true to 0x00713ed0.
+// FUNCTION: STARFLEETOP 0x005d4488
+bool tServerManager::fn_005d4488()
+{
+	return nSwitch::tSwitch::fn_00713b20()->fn_00713ed0() ? true : false;
+}
+
 // False while the switch's address for a running watchdog passes the test of 0x00717950.
 // HYPOTHESIS: the elements of field_04 are the watchdogs 0x005d3cc3 puts there.
 // FUNCTION: STARFLEETOP 0x005d449a

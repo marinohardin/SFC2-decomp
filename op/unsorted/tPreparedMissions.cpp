@@ -80,6 +80,8 @@ tPreparedMissions::tPreparedMissions()
 }
 
 // The compiler's own destructor, emitted with the vftable the constructor stores.
+// FUNCTION: STARFLEETOP 0x0053ebb5 ??_GtPreparedMissions@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0053ebd1 ??1tPreparedMissions@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0053ec2d
@@ -178,6 +180,18 @@ void tPreparedMissions::SQLFillInsertStream( std::stringstream* SQL, bool lastOn
 
 	// HYPOTHESIS: the casts; the three numbers are written as signed ones (0x0041a2f0).
 	*SQL << (int32s)fNumHumanPlayers << ", " << (int32s)fX << ", " << (int32s)fY << ") ";
+}
+
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053efc7
+void tBuffer::Clear()
+{
+	fn_0053f5ad_owner* bytes = (fn_0053f5ad_owner*)&fBuffer;
+	bytes->fn_0053f5ad( bytes->m_04, bytes->end() );
+}
+
 }
 
 // FUNCTION: STARFLEETOP 0x0053efd6

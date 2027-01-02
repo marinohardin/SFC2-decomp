@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define FN_OWNER_SLOT79_RESULT_FIELDS	// MATCH-ONLY
 // First: tEntity.h declares tNetMsg as a class, and the first declaration names the symbol.
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/tOfficerSystem.h"
@@ -383,6 +384,12 @@ void tHelmOfficerSystem::fn_0043bff8()
 	field_3c = 0.0f;
 	field_40 = 0.0f;
 	field_b4 = 1.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c019
+char fn_owner_slot79_result::fn_0043c019()
+{
+	return field_b1;
 }
 
 // FUNCTION: STARFLEETOP 0x0043c020

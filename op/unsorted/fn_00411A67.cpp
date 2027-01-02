@@ -149,3 +149,11 @@ void tEntity_Astral_Edge_O_Space::fn_00411cf3(tObject_00413ac3_arg *aObject, tPo
 		}
 	}
 }
+
+// MATCH-ONLY: never called; makes VC6 emit ~tEntity_Astral (0x00411a67), claimed in its header.
+#pragma inline_depth(0)
+void fn_emit_00411a67(tEntity_Astral *aEntity)
+{
+	aEntity->tEntity_Astral::~tEntity_Astral();
+}
+#pragma inline_depth()

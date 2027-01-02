@@ -581,6 +581,8 @@ public:
     tSoundPart() {}
 #ifdef TGSOUND_PART_DESTRUCTORS // MATCH-ONLY: only unsorted/fn_00435318.cpp declares it
     virtual ~tSoundPart() {}
+#elif defined(TSOUNDPART_DESTRUCTOR) // MATCH-ONLY: only unsorted/tSoundPart.cpp declares it
+    virtual ~tSoundPart();
 #endif
     void* scalar_deleting_destructor(unsigned char flags);
     // GenAbstractBinding(tSoundPart) written out: Test_tSoundPart has its own address in the exe.
@@ -780,6 +782,10 @@ public:
     void* scalar_deleting_destructor(unsigned char flags);
 #ifdef TGSOUNDPART_FN_0043571B
     void fn_0043571b();    // MATCH-ONLY: only unsorted/tgSoundPart.cpp declares it.
+    // MATCH-ONLY: the three below too. HYPOTHESIS: their vtable slots are not known.
+    unsigned char fn_00435784(long handle);
+    void fn_004357d6(double (*function)());
+    double fn_004357a4();
 #endif
     virtual iTruth mIsReady();
     virtual void mActivate();
@@ -958,6 +964,10 @@ public:
 #ifdef TGSOUNDPART_MGETGLOBALVOLUME // MATCH-ONLY: only unsorted/fn_006B32F0.cpp declares it
     // HYPOTHESIS: its slot in the vtable is not known; the linker shares its body (0x006b3310).
     virtual long mGetGlobalVolume();
+#endif
+#ifdef TGSOUNDPART_FN_0043571B
+    // MATCH-ONLY: last, so no other slot moves. HYPOTHESIS: its vtable slot is not known.
+    virtual void mLoadingNowIsOK(unsigned char value);
 #endif
 };
 

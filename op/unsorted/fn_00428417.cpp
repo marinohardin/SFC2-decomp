@@ -141,11 +141,11 @@ fn_0042874c_Holder::fn_0042874c_Holder( int a, float b, float c )
 }
 
 // HYPOTHESIS: the callee at 0x004d6eb6 is the base class's constructor; nothing names either class.
-struct fn_004d6eb6_Base
-{
-	char pad00[0x14];
-	fn_004d6eb6_Base();
-};
+#include "unsorted/fn_004d6eb6_Base.h"
+
+
+
+
 
 struct fn_00428771_Holder : public fn_004d6eb6_Base
 {

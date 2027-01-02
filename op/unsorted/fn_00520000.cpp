@@ -51,6 +51,12 @@ tAIData::tAIData(char param_1, int param_2)
 
 #include "unsorted/tETrait.h"
 
+#define TBASICFILE_EMIT_DISPOSE	// MATCH-ONLY: see Tiger/tbasicfile.h
+#include "Tiger/tbasicfile.h"
+
+// MATCH-ONLY: a pointer to the member, so that the inline function is emitted in this unit.
+tBasicFile *(tBasicFile::*g_fn_00520990)( void ) = &tBasicFile::mDispose;
+
 // FUNCTION: STARFLEETOP 0x0052099d
 int tETrait::vfunction5( int aMode, tPoint3 *aPoint, float *aValue )
 {

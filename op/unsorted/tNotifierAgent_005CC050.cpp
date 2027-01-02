@@ -32,6 +32,13 @@ void tNotifierAgent::fn_005cc050( const nDatabase::tID& id )
 	fn_005cc7a9( event );
 }
 
+// FUNCTION: STARFLEETOP 0x005cc09f
+void tNotifierAgent::fn_005cc09f( const nSwitch::tUniqueName& name, int32 param_2 )
+{
+	tNotify notify( 0, 0, -1, name, param_2 );
+	fn_005cc7bd( notify );
+}
+
 // FUNCTION: STARFLEETOP 0x005cc106
 void tNotifierAgent::fn_005cc106( const nSwitch::tUniqueName& name, int32 param_2 )
 {

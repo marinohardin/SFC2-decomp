@@ -190,6 +190,12 @@ extern tScrollText_Base* g_0096908c;
 extern const char g_0079e298[];
 extern float g_00795bf0;
 
+// FUNCTION: STARFLEETOP 0x00454851
+void tTractorSystem::fn_00454851()
+{
+    field_124 = vfunction38();
+}
+
 // FUNCTION: STARFLEETOP 0x00454864
 float tTractorSystem::vfunction72()
 {

@@ -30,6 +30,7 @@ public:
 	public:
 		tMapFrame( fn_0046b6ac_Object* owner );
 #ifdef TMAPFRAME_FROM_TOBJBASE
+		virtual void vfunction8( const tRect *area );
 		fn_0046b6ac_Object* field_60;
 #else
 		virtual void vfunction1();

@@ -86,6 +86,8 @@ public:
 // It is not claimed here: its unit (unsorted/tDynamicMemoryFreeListViaHandles.cpp) holds only
 // the forwarders, none of which makes the class's vtable, so the unit emits no deleting
 // destructor.
+// unsorted/fn_0043583D.cpp emits it.
+// FUNCTION: STARFLEETOP 0x0043583d
 inline tDynamicMemoryFreeListViaHandles::~tDynamicMemoryFreeListViaHandles()
 {
 	mClearList();

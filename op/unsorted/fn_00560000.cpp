@@ -5,6 +5,7 @@
 
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBTimeProc/AsyncDatabaseProcedure_GetCurrentTurn.h"
 #include "Common/Callback.h"
+#define DATASTORE_OUT_OF_LINE_INPUT_DESTRUCTOR	// MATCH-ONLY: the copy at 0x00560275 is defined below
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/Validate.h"
 #include "Switch/Switch.h"
@@ -56,6 +57,13 @@ inline tInput::tInput( const tBuffer* buffer ) :
 		nException::tValidationFailed failed( "fBuffer", "..\\..\\Common\\DataStore\\DataStoreInput.cpp", 43 );
 		failed.ReportException();
 	}
+}
+
+// The game's out-of-line copy of the SDK's inline destructor.
+// FUNCTION: STARFLEETOP 0x00560275
+inline tInput::~tInput()
+{
+	Close( fCleanUpBuffer );
 }
 
 // The game's out-of-line copy of the SDK's inline Close.

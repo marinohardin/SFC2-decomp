@@ -400,6 +400,9 @@ const std::string & fn_0054a771_owner::fn_0054a771()
 	return s;
 }
 
+// The atexit destructor of the string above.
+// FUNCTION: STARFLEETOP 0x0054a7c4 _$E25
+
 // The class is in the header below; empty lines keep the line numbers.
 #include "unsorted/fn_0054a7d1_owner.h"
 

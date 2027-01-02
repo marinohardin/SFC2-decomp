@@ -450,6 +450,14 @@ int tObject_0096ed60::fn_0052da93(int a, int rank)
 	return (*(fn_00534950_object **)(m_4c + 4))->fn_00534dfd(a, rank);
 }
 
+#include "unsorted/tRankTable_0096ed60.h"
+
+// FUNCTION: STARFLEETOP 0x0052daa6
+int tRankTable_0096ed60::fn_0052daa6(int param_1, int param_2)
+{
+	return m_50->fn_00534e23(param_1, param_2);
+}
+
 // The code reads its object through ecx; its fields are placed on fn_0052dab9_owner above,
 // since tObject_0096ed60.h places none of them.
 // FUNCTION: STARFLEETOP 0x0052dab9

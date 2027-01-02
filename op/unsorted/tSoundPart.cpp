@@ -1,6 +1,12 @@
 // Unit:      unsorted/tSoundPart.cpp
 
+#define TSOUNDPART_DESTRUCTOR // MATCH-ONLY: see Tiger/tgSound.h
 #include "Tiger/tgSound.h"
+
+// FUNCTION: STARFLEETOP 0x004356c9
+tSoundPart::~tSoundPart()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x004356d4
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, which no

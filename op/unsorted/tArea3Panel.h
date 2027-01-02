@@ -39,6 +39,7 @@ public:
 typedef char tArea3Panel_size_is_0x8[ sizeof( tArea3Panel ) == 0x8 ? 1 : -1 ];
 
 // FUNCTION: STARFLEETOP 0x0048a754
+// FUNCTION: STARFLEETOP 0x0048ac38
 inline tArea3Panel::~tArea3Panel()
 {
 	fn_004d3340(m_psz04);

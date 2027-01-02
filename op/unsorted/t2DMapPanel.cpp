@@ -42,6 +42,7 @@ t2DMapPanel::t2DMapPanel()
 // MATCH-ONLY: the panel has nothing of its own to destroy (0x0048ddcf calls tArea3Panel's
 // destructor directly); declaring it keeps that call out of line, as in the original.
 // FUNCTION: STARFLEETOP 0x0048ddcf
+// FUNCTION: STARFLEETOP 0x0048b2de
 inline t2DMapPanel::~t2DMapPanel()
 {
 }

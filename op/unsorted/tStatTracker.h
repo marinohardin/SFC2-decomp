@@ -16,6 +16,17 @@ template<class T>
 struct fn_0059a1cf_pointer
 {
 	T* get() const { return fPtr; }
+#if defined( SFCOP_STATCOUNTER_MEMBER_CTOR )
+	// MATCH-ONLY: the counter's constructor (0x0059a1cf) builds the member in the member's own
+	// constructor: built in the counter's body, the member's destructor adds an unwind state.
+	fn_0059a1cf_pointer() {}
+	__forceinline fn_0059a1cf_pointer( bool owns )
+		: fOwns( owns )
+	{
+		if( owns )
+			fPtr = new T( 0 );
+	}
+#endif
 #if !defined( SFCOP_STATCOUNTER_EXPANDED )
 	~fn_0059a1cf_pointer()
 	{

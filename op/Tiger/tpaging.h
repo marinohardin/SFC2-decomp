@@ -7,6 +7,11 @@ class tPagingBlock;
 class tPagingMechanism
 {
 public:
+#ifdef TPAGING_INLINE_CONSTRUCTOR
+	// MATCH-ONLY: set by the unit whose constructor of twMemoryPart (0x00434f97) expands it.
+	// HYPOTHESIS: the body; the order of the stores is the one that function shows.
+	tPagingMechanism( void )	{ fTable = 0; fPageCount = 0; fTableSize = 0; fLastPage = 0; }
+#endif
 	virtual	~tPagingMechanism( void )	{ mDeactivate(); }
 	virtual	void*	mNewBlock	( long a, long b, char* c );
 	virtual	void*	mResizeBlock	( void* a, long b );

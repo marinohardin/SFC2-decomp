@@ -7,6 +7,7 @@
 #include "Tiger/tsay.h"
 #include "Tiger/twdebug.h"
 #define TWMEMORYPART_DESTRUCTOR
+#define TPAGING_INLINE_CONSTRUCTOR	// MATCH-ONLY: see Tiger/tpaging.h
 #include "Tiger/twMemoryPart.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -80,3 +81,6 @@ g_00905a68_Answer g_00905a68;
 // HYPOTHESIS: the global twMemoryPart at 0x00905a30; its name is not known.
 // FUNCTION: STARFLEETOP 0x00434f8d
 twMemoryPart g_00905a30;
+
+// The part's compiler-made constructor, emitted for the global above.
+// FUNCTION: STARFLEETOP 0x00434f97 ??0twMemoryPart@@QAE@XZ

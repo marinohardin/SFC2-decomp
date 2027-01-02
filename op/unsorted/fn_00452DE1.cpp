@@ -75,14 +75,14 @@ void fn_00452ea7()
 	atexit( fn_00452eb3 );
 }
 
-// HYPOTHESIS: the global at 0x0090b510 (the flag and the file above are inside it) and its
-// destructor at 0x00452f29; a stand-in for a class whose name is not known.
-class fn_00452f29_owner
-{
-public:
-	void fn_00452f29();
-};
-extern fn_00452f29_owner g_0090b510;
+#include "unsorted/fn_00452f29_owner.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00452eb3
 void fn_00452eb3()

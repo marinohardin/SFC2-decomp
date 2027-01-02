@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tAICalculation.h"
 #include "unsorted/fn_0051d9ef_Object.h"
-
+#include "unsorted/tShipSystemMask.h"
 
 
 
@@ -69,6 +69,12 @@ void tAICalculation::mUnknown_10( void )
 	{
 	}
 	field_0e = true;
+}
+
+// FUNCTION: STARFLEETOP 0x0051da3d
+void tShipSystemMask::fn_0051da3d()
+{
+	field_0x4 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0051da42

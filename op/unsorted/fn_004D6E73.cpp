@@ -8,6 +8,10 @@
 #include "Tiger/tvectormath.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_004d703f_Array.h"
+#include "unsorted/fn_004d6eb6_Base.h"
+#include <string.h>
+// MATCH-ONLY: the original clears the four words with string stores, not a call.
+#pragma intrinsic(memset)
 
 // HYPOTHESIS: one 16-byte record of the table; a new one has three zeros after its value.
 struct fn_004d6f22_Record
@@ -25,6 +29,15 @@ struct fn_004d6f22_Record
 // FUNCTION: STARFLEETOP 0x004d6e67
 // FUNCTION: STARFLEETOP 0x004d6ea4
 tMatrix g_0092ea78;
+
+// HYPOTHESIS: the original forms the words' address before it zeroes eax; here the two are the
+// other way round.
+// FUNCTION: STARFLEETOP 0x004d6eb6
+fn_004d6eb6_Base::fn_004d6eb6_Base()
+{
+    field_00 = 0;
+    memset(field_04, 0, sizeof(field_04));
+}
 
 // FUNCTION: STARFLEETOP 0x004d6ec7
 fn_004e2895_field148_type::fn_004e2895_field148_type()

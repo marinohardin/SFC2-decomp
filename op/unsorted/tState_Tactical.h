@@ -384,6 +384,7 @@ public:
 };
 typedef char tCameraMgr_size_is_0x4[ sizeof( tCameraMgr ) == 0x4 ? 1 : -1 ];
 
+// FUNCTION: STARFLEETOP 0x004af1bc
 inline tCameraMgr::~tCameraMgr()
 {
 }
@@ -527,6 +528,7 @@ typedef char tCamera_TopDownOrthographic_size_is_0x2c[ sizeof( tCamera_TopDownOr
 // MATCH-ONLY: the empty definition stands for the class's implicit destructor, folded there with
 // the other kinds'.
 // FUNCTION: STARFLEETOP 0x004af2b1
+// FUNCTION: STARFLEETOP 0x004af2cd
 inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
 }

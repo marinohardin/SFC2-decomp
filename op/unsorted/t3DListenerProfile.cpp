@@ -118,3 +118,6 @@ double t3DListenerProfile::mGetUnitScaleInMeters()
 {
     return fUnitScaleInMeters;
 }
+
+// The compiler's, with the destructor (unsorted/t3DListenerProfile.h) expanded.
+// FUNCTION: STARFLEETOP 0x004356ac ??_Gt3DListenerProfile@@UAEPAXI@Z

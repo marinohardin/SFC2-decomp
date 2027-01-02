@@ -9,6 +9,19 @@
 #include "unsorted/tChatChannel.h"
 #include <vector>
 
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
+// unsorted/fn_00461000.cpp: the original keeps no unwind state in tChatChannel's destructor.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0055d806_owner
 {
@@ -146,6 +159,9 @@ void fn_0055d609( fn_0055d86e_elem* _P, const fn_0055d86e_elem& _V )
 	new ( (void*)_P ) tChatChannel( *(const tChatChannel*)&_V );
 }
 
+// The compiler's implicit destructor of tChatChannel.
+// FUNCTION: STARFLEETOP 0x0055d636 ??1tChatChannel@@UAE@XZ
+
 // HYPOTHESIS: the compiler's implicit assignment of a tChatChannel, on the stand-in element.
 // FUNCTION: STARFLEETOP 0x0055d656
 fn_0055d86e_elem& fn_0055d86e_elem::fn_0055d656( const fn_0055d86e_elem& other )
@@ -157,8 +173,7 @@ fn_0055d86e_elem& fn_0055d86e_elem::fn_0055d656( const fn_0055d86e_elem& other )
 	return *this;
 }
 
-// The destructor is the compiler's own; the deleting destructor is written out. The destructor
-// (0x0055d636) is not claimed: here it gets an exception frame that the original lacks.
+// The destructor is the compiler's own; the deleting destructor is written out.
 // FUNCTION: STARFLEETOP 0x0055d72a
 tChatChannel* tChatChannel::scalar_deleting_destructor( unsigned char flags )
 {

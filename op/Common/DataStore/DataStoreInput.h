@@ -96,10 +96,13 @@ bool tInput::CheckFlags( iInputFlags flags ) const
 	else
 		return false;
 }
+// MATCH-ONLY: left out where the unit defines the out-of-line copy (0x00560275).
+#ifndef DATASTORE_OUT_OF_LINE_INPUT_DESTRUCTOR
 tInput::~tInput()
 {
 	Close( fCleanUpBuffer );
 }
+#endif
 
 #ifndef DATASTORE_OUT_OF_LINE_GET
 byte tInput::Get()
