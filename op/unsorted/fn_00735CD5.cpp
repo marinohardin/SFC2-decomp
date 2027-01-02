@@ -4,8 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include <excpt.h>
+#include <string.h>
 
 #include "unsorted/TranslatorGuardRN.h"
+#include "unsorted/type_info.h"
 
 void fn_00735d07();
 int fn_0073b1f6();
@@ -13,6 +15,22 @@ void fn_0073b1a6();
 extern int g_00c7fea8;
 typedef int (__cdecl *tExitFunc_00735dbd)(void);
 tExitFunc_00735dbd fn_00735d3f(tExitFunc_00735dbd func);
+
+// FUNCTION: STARFLEETOP 0x00735cd5
+int type_info::operator==( const type_info& rhs ) const
+{
+	return strcmp( rhs._m_d_name + 1, _m_d_name + 1 ) ? 0 : 1;
+}
+
+// The C library's number conversions, and the table its printing and reading code calls them
+// through.
+extern "C" void _cfltcvt();
+extern "C" void _fassign();
+void fn_0073b21f();
+void fn_0073b279();
+void fn_0073b2c7();
+typedef void (*tConversion_00735d07)();
+extern tConversion_00735d07 g_0088f130[6];
 
 // X86-ASSEMBLY: a port to any other processor must replace this function.
 // Does: Prepares the floating-point part of the C library when the program starts: sets up
@@ -35,6 +53,17 @@ extern "C" void _fpmath()
 	fn_0073b1a6();
 	// Forget the errors the floating-point unit has noted so far.
 	__asm fnclex
+}
+
+// FUNCTION: STARFLEETOP 0x00735d07
+void fn_00735d07()
+{
+	g_0088f130[0] = _cfltcvt;
+	g_0088f130[1] = fn_0073b279;
+	g_0088f130[2] = _fassign;
+	g_0088f130[3] = fn_0073b21f;
+	g_0088f130[4] = fn_0073b2c7;
+	g_0088f130[5] = _cfltcvt;
 }
 
 // HYPOTHESIS: the exit table spans these pointers. The helpers take and release lock 13.

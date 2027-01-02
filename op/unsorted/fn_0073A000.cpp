@@ -15,16 +15,16 @@
 #include <string.h>
 #include <time.h>
 
-// The compiler's <typeinfo.h> declaration, repeated here so the manifest can see the class.
-class type_info
-{
-public:
-	virtual ~type_info();
-	const char* name() const;
-private:
-	void* _m_data;
-	char _m_d_name[1];
-};
+#include "unsorted/type_info.h"
+
+
+
+
+
+
+
+
+
 
 long fn_0073aaa1( tm* value, int local );
 
