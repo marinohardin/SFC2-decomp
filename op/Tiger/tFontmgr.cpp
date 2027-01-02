@@ -410,7 +410,6 @@ struct fn_00670dd0_page {
     }
     tCharInfo*      field_0[256];
 };
-
 // HYPOTHESIS: eTypeface's enumerators are not known here; the type is from the exe's symbol.
 enum eTypeface { };
 
@@ -420,7 +419,8 @@ class tFontMgr {
 public:
     enum eInitStatus { kNotInitialized, kInitialized, kInitFailed };
     // HYPOTHESIS: inline, as the atexit destructor of gFontMgr (0x006702b0) jumps to mDone.
-    ~tFontMgr() { mDone(); }    eInitStatus mInit(void);
+    ~tFontMgr() { mDone(); }
+    eInitStatus mInit(void);
     const tCharInfo* mGetCharInfo(unsigned short c, unsigned long typeface);
     eTypeface mGetTypefacebyName(const tString& name);
     // HYPOTHESIS: an inline member that returns the height (header +0x14) of the table
