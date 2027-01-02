@@ -84,6 +84,9 @@ void fn_0050a25d_objg00967c68::fn_00509ed1(tView3D *view)
 // widened depth, this build loads the widened depth and multiplies it by the aspect.
 // Tried: the widened depth in a local set inside the condition (36%), the two limits in locals as
 // well (28%), the widened depth from an inline function (29%; with (double)aspect, the same 99.49%).
+// Also worse: plain depth * 1.4f (28.5%, a float constant); no (float) around the widened depth, or
+// an inline function that returns it as a double (the compiler moves the 1.4 behind the slope);
+// (float)(aspect * widened depth) without (double) (28.5%, the product replaces the widened depth).
 // FUNCTION: STARFLEETOP 0x00509f99
 void fn_0050a25d_objg00967c68::fn_00509f99(tView3D *view)
 {
