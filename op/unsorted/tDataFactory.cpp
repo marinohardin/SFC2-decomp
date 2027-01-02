@@ -30,6 +30,21 @@ tDataFactory::~tDataFactory()
 {
 }
 
+// HYPOTHESIS: clears the members ReadStream fills, then reads; the parameter goes on unchanged to the
+// virtual at slot 4.
+// FUNCTION: STARFLEETOP 0x005b52db
+void tDataFactory::fn_005b52db( const char* param_1 )
+{
+	field_20 = 0;
+	field_24 = 0;
+	field_28 = 0;
+	field_2c = 0;
+	field_30 = 0;
+	field_34 = 0;
+	field_38 = 0;
+	ReadStream( (std::istream*)param_1 );
+}
+
 // Reads the sections, then the data whose place and sizes the first one gives.
 // MATCH-ONLY: the casts reach 0x005b5a9e and 0x005b56d5 by the names they are claimed under.
 // FUNCTION: STARFLEETOP 0x005b5309

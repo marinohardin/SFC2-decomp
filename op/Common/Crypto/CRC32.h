@@ -24,6 +24,8 @@ public:
 // Setup
 	tCRC32();
 	virtual ~tCRC32();
+	// MATCH-ONLY: the compiler's deleting destructor, written out (0x0055fb7e).
+	void* scalar_deleting_destructor( unsigned char flags );
 
 // Operations
 	int32u CalcFileCRC( const std::string& fileName, int32u nSeed = kDefaultSeed );

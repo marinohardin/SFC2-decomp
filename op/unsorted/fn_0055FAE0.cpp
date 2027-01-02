@@ -16,6 +16,24 @@ tVerifyClientRequest::~tVerifyClientRequest()
 {
 }
 
+}
+
+#include "Common/Crypto/CRC32.h"
+
+// MATCH-ONLY: the compiler's deleting destructor of tCRC32, written out: the original's is built for
+// size, and the destructor it calls is in unsorted/tCRC32.cpp, which is built for speed.
+// FUNCTION: STARFLEETOP 0x0055fb7e
+void* tCRC32::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tCRC32::~tCRC32();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+namespace nStoredProcedureArguments
+{
+
 // FUNCTION: STARFLEETOP 0x0055fc09
 void tVerifyClientRequest::StreamOut( nDataStore::tOutput& output ) const
 {
