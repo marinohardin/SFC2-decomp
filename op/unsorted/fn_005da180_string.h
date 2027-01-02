@@ -645,7 +645,14 @@ namespace std
 		}
 		static unsigned int _MaxSizeExpanded() { return (unsigned int)-3; }
 #ifndef FN_005DA180_STRING_FN_006F1000
-		unsigned int max_size() const { return (unsigned int)-3; }
+		// The library's, with its allocator's max_size in it: written as the constant it comes to, it
+		// turns the base and the index of one store in 0x005da242 round.
+		unsigned int max_size() const
+		{
+			unsigned int _N = (unsigned int)-1 / sizeof(C);
+			_N = 0 < _N ? _N : 1;
+			return (_N <= 2 ? 1 : _N - 2);
+		}
 #endif
 		void _Eos(unsigned int _N) { Tr::assign(_Ptr[_Len = _N], C(0)); }
 		unsigned char& _Refcnt(const C* _U) { return (((unsigned char*)_U)[-1]); }
