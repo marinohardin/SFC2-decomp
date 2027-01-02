@@ -2,8 +2,8 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the string read is the out-of-line copy in fn_0042A000.cpp (0x0042a397)
 #include "Common/DataStore/DataStoreInput.h"
+#define TCHATCHANNEL_DESTRUCTOR	// MATCH-ONLY: the destructor is the copy of 0x0055d636
 #include "unsorted/tChatChannel.h"
-
 // FUNCTION: STARFLEETOP 0x0055d699
 tChatChannel::tChatChannel( const tChatChannel& other )
 	: tStreamable( other ), m_0c( other.m_0c ), m_1c( other.m_1c )
