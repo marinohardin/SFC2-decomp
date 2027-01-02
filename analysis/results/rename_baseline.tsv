@@ -839,3 +839,5 @@ address	base symbol	new symbol
 0x00524c17	?fn_00524c17@@YAFHHH@Z	?fn_00524c17@@YAFFFPAH@Z
 # 0x0051959f loads ecx with the object at 0x0096eca8 for the call (mov edi, 0x96eca8; mov ecx, edi), as the other callers do: a member, not a __stdcall function.
 0x00528fbc	?fn_00528fbc@@YGMJJ@Z	?fn_00528fbc@tObject_0096eca8@@QAEMHH@Z
+# Slot 0 of tStrManagerPart's vftable (0x007992e8), named by its type information: the deleting destructor VC6 writes for the class.
+0x00435be6	?scalar_deleting_destructor@tStrManagerPart@@QAEPAXE@Z	??_GtStrManagerPart@@UAEPAXI@Z
