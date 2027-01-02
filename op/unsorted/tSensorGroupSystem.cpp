@@ -123,7 +123,8 @@ void tSensorGroupSystem::fn_0043e0ed(int param_1)
 }
 #include "unsorted/tEntityMgr.h"
 extern tEntityMgr g_008e1060;
-// HYPOTHESIS: not exact: the original keeps entity at [ebp-8] and its vtable in ebx, and the zeros in eax. Tried without effect: one shared shift with continue, inline helpers for the test and the call, int 0, entity declared before the loop.
+
+// Testing entity twice matters: one test around both uses leaves it in ebx and its vtable on the stack.
 // FUNCTION: STARFLEETOP 0x0043e201
 void tSensorGroupSystem::fn_0043e201(float param_1)
 {
@@ -135,19 +136,18 @@ void tSensorGroupSystem::fn_0043e201(float param_1)
         for (int i = 0; i < field_1d9 - 1; i++)
         {
             tPhysicalEntity* entity = (tPhysicalEntity*)g_008e1060.fn_004249d3(field_1e0[i]);
+            bool known = true;
             if (entity != 0)
+                known = entity->vfunction12() == ownerID ? field_18c != 0 : fn_0043eb5f(entity->vfunction12()) != 0;
+            if (entity == 0)
             {
-                bool known = entity->vfunction12() == ownerID ? field_18c != 0 : fn_0043eb5f(entity->vfunction12()) != 0;
-                if (!known && field_1dc > 0.05f && g_0090be9c->fn_004105b4() <= 0.02f)
-                {
-                    field_1dc = 0.0f;
-                    entity->vfunction27(vfunction37(), 0, 100, 0, 0);
-                    field_1e0[i] = field_1e0[i + 1];
-                    field_1e0[i + 1] = -1;
-                }
+                field_1e0[i] = field_1e0[i + 1];
+                field_1e0[i + 1] = -1;
             }
-            else
+            else if (!known && field_1dc > 0.05f && g_0090be9c->fn_004105b4() <= 0.02f)
             {
+                field_1dc = 0.0f;
+                entity->vfunction27(vfunction37(), 0, 100, 0, 0);
                 field_1e0[i] = field_1e0[i + 1];
                 field_1e0[i + 1] = -1;
             }
