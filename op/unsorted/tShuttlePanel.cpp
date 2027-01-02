@@ -85,23 +85,23 @@ tShuttlePanel::tShuttlePanel( tShuttleBaySystem *system )
 
 // Fills field_18 and field_38 from the shuttle bay, eight entries each, and keeps the selection on
 // the same kind of shuttle.
-// HYPOTHESIS: not exact: the original adds n and num4 first in the sum compared with 8, this build
-// adds n last; num0 and num2 swap stack slots, num2 and the loop counters after it ecx and edx.
-// The compiler adds in reverse order of first mention, however the sum is written. Naming n after
-// num4 gives the original's order, but a zero then takes num2's register (86%), chained or not.
+// HYPOTHESIS: not exact: the original zeroes and stores num0, num2, num3, num1, num4 in that order
+// and adds n and num4 first in the sum compared with 8; this build adds n last, and the slots and
+// registers of the five follow. All 120 orders of their definitions were built: this one is best,
+// the original's own gives 92.89%. How the sum is written changes nothing.
 // FUNCTION: STARFLEETOP 0x00492858
 void tShuttlePanel::fn_00492858()
 {
 	int i;
-	int count = 0;
+	int n = 0;
 	for( i = 0; i < 8; i++ )
 	{
 		if( field_b8[i] >= 0 )
-			count++;
+			n++;
 	}
-	if( field_d8 != count )
+	if( field_d8 != n )
 		field_14->fn_004bf1d1();
-	field_d8 = count;
+	field_d8 = n;
 
 	int selected = fn_004d3551( (long)"A6_SHUTTLE", (long)"mShuttleSlots" );
 	int kind;
@@ -122,8 +122,8 @@ void tShuttlePanel::fn_00492858()
 		kind = field_98[selected - 9];
 
 	tShuttleBaySystem *bay = (tShuttleBaySystem *)field_04;
-	int n, num0, num2, num3, num1, num4;
-	n = num4 = num1 = num3 = num2 = num0 = 0;
+	int num2 = 0, num1 = 0, num3 = 0, num4 = 0, num0 = 0;
+	n = 0;
 	if( bay )
 	{
 		num0 = bay->vfunction104();
