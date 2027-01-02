@@ -164,10 +164,13 @@ void fn_00510a85_object::fn_00510b1b()
     fn_00510b46();
 }
 
+// MATCH-ONLY: the range erase is claimed in unsorted/fn_00511000.cpp.
+template<> std::vector<fn_00510f11_record>::iterator std::vector<fn_00510f11_record>::erase( iterator first, iterator last );
+
 // FUNCTION: STARFLEETOP 0x00510b46
 void fn_00510a85_object::fn_00510b46()
 {
-    m0c.fn_00511007(m14);
+    ((std::vector<fn_00510f11_record>*)&m0c)->clear();
 }
 
 // FUNCTION: STARFLEETOP 0x00510b55
