@@ -1,16 +1,11 @@
 #include <math.h>
 int fn_0073f470(int);
-int fn_0073f623(int, int);
+unsigned int fn_0073f623(unsigned int, unsigned int);
 void fn_0073f448(int);
 struct Words { unsigned low, high; };
 struct MathError { int type; char *name; Words arg1, arg2, retval; };
 
-void fn_0073f646(int flags);
 double fn_0073f545(double value, int *exponent);
-extern double g_0088f3d0;
-extern double g_0088f3e0;
-
-int fn_0073f1a9(int flags, double *value, unsigned int control);
 
 #include <errno.h>
 
@@ -22,11 +17,6 @@ double fn_0073f4c2(double value, int exponent);
 
 int fn_0073f4eb(double value);
 
-int fn_0073f623(int value, int mask);
-
-extern unsigned char g_0088f3f8[];
-extern unsigned char g_0088f404[];
-
 #include <windows.h>
 #include <string.h>
 extern int g_00c81b24;
@@ -37,8 +27,6 @@ extern int g_00c7fff8;
 extern int g_00c81b3c;
 extern unsigned short g_00c81b30[6];
 extern unsigned char g_00c81c40[257];
-extern unsigned char g_0088f418[];
-extern unsigned char g_0088f410[];
 void fn_0073b130(int index);
 void fn_0073b191(int index);
 int fn_0073f849(int codePage);
@@ -50,20 +38,18 @@ int fn_0073f69c(int codePage);
 
 extern int g_00c7ffec;
 
-int fn_00745f7c(DWORD type, const char *src, int length, unsigned short *out, int codePage, LCID locale, int strict);
+int fn_00745f7c(DWORD type, const char *src, int length, unsigned short *out, int codePage, int locale, int strict);
 int fn_0073ebbb(LCID locale, DWORD flags, const char *src, int length, char *dst, int size, int codePage, int strict);
 
 extern int g_00c81d54;
 
 char *fn_0073faa0(char *out, const char *src, unsigned int count);
 
-int fn_0073fb3a(const char *left, const char *right);
-
 #include <time.h>
 extern int g_0088f7e8[];
 extern int g_0088f5e4, g_0088f5e8, g_0088f5ec;
 void fn_00740d64();
-int fn_00741019(void *block);
+int fn_00741019(struct tm *time);
 
 #include <direct.h>
 #include <stdlib.h>
@@ -72,20 +58,21 @@ void fn_007376e6(unsigned long error);
 
 #include <ctype.h>
 
-const char *fn_007484d0(const char *text, const char *reject);
+char *fn_007484d0(const char *text, const char *reject);
 
-const char *fn_0073fef4(const char *text, const char *reject);
+char *fn_0073fef4(const char *text, const char *reject);
 
+// MATCH-ONLY: 0x0073f3c0 copies each of its three numbers as two words, as the original does.
 // FUNCTION: STARFLEETOP 0x0073f3c0
-double fn_0073f3c0(int type, int code, Words a, Words b, Words value, int control)
+double fn_0073f3c0(int type, int code, double a, double b, double value, unsigned int control)
 {
 	union { MathError parts; _exception original; } error;
 	MathError &e = error.parts;
 	if (e.name = (char *)fn_0073f470(code)) {
-		e.arg1 = a;
-		e.arg2 = b;
+		e.arg1 = *(Words *)&a;
+		e.arg2 = *(Words *)&b;
 		e.type = type;
-		e.retval = value;
+		e.retval = *(Words *)&value;
 		fn_0073f623(control, 0xffff);
 		if (!_matherr(&error.original))
 			fn_0073f448(type);
@@ -93,9 +80,7 @@ double fn_0073f3c0(int type, int code, Words a, Words b, Words value, int contro
 	}
 	fn_0073f623(control, 0xffff);
 	fn_0073f448(type);
-	union { Words parts; double d; } result;
-	result.parts = value;
-	return result.d;
+	return value;
 }
 
 // FUNCTION: STARFLEETOP 0x0073f448
@@ -166,6 +151,8 @@ int fn_0073f4eb(double value)
 	return 0;
 }
 
+// MATCH-ONLY: the volatile parameter and the volatile read of the result keep the order of the last
+// loads in 0x0073f545: the pointer, the result, then the store.
 // FUNCTION: STARFLEETOP 0x0073f545
 double fn_0073f545(double value, int *volatile exponent)
 {
@@ -297,7 +284,7 @@ void fn_0073f8ef()
 }
 
 // FUNCTION: STARFLEETOP 0x0073fa74
-int fn_0073fa74()
+extern "C" int __cdecl _getmbcp()
 {
 	return g_00c81b3c ? g_00c81b24 : 0;
 }
@@ -350,20 +337,20 @@ char *fn_0073faa0(char *out, const char *src, unsigned int count)
 }
 
 // FUNCTION: STARFLEETOP 0x0073fb3a
-int fn_0073fb3a(const char *left, const char *right)
+extern "C" int __cdecl _mbsicmp(const unsigned char *left, const unsigned char *right)
 {
 	if (!g_00c81b3c)
-		return stricmp(left, right);
+		return stricmp((const char *)left, (const char *)right);
 	fn_0073b130(25);
 	unsigned short a, b, code;
 	unsigned char mapped[4];
 	do {
-		code = (unsigned char)*left++;
+		code = *left++;
 		if (g_00c81c41[(unsigned char)code] & 4) {
 			if (!*left) {
 				a = 0;
 			} else {
-				int n = fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, left - 1, 2,
+				int n = fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, (const char *)left - 1, 2,
 						(char *)mapped, 2, g_00c81b24, 1);
 				if (n == 1)
 					a = mapped[0];
@@ -379,12 +366,12 @@ int fn_0073fb3a(const char *left, const char *right)
 			unsigned int c = code;
 			a = (g_00c81c41[c] & 0x10) == 0x10 ? g_00c81b40[c] : c;
 		}
-		code = (unsigned char)*right++;
+		code = *right++;
 		if (g_00c81c41[(unsigned char)code] & 4) {
 			if (!*right) {
 				b = 0;
 			} else {
-				int n = fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, right - 1, 2,
+				int n = fn_0073ebbb(g_00c81d44, LCMAP_UPPERCASE, (const char *)right - 1, 2,
 						(char *)mapped, 2, g_00c81b24, 1);
 				if (n == 1)
 					b = mapped[0];
@@ -489,8 +476,10 @@ unsigned int fn_0073fe79(unsigned int ch)
 	return ch;
 }
 
+// MATCH-ONLY: the volatile read makes 0x0073fef4 test the character in memory at the loop head, as the
+// original does.
 // FUNCTION: STARFLEETOP 0x0073fef4
-const char *fn_0073fef4(const char *text, const char *reject)
+char *fn_0073fef4(const char *text, const char *reject)
 {
 	if (!g_00c81b3c)
 		return fn_007484d0(text, reject);
@@ -515,5 +504,5 @@ const char *fn_0073fef4(const char *text, const char *reject)
 		++text;
 	}
 	fn_0073b191(25);
-	return *text ? text : 0;
+	return *text ? (char *)text : 0;
 }

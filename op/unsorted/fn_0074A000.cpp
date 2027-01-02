@@ -12,7 +12,6 @@ void fn_0074a150(const char *digits, unsigned int count, unsigned int *value);
 // The fifth word carries the sign and exponent.
 typedef char check_fp80_size[sizeof(_FP80) == 10 ? 1 : -1];
 
-// HYPOTHESIS: All four exits return dest. Private ABI trial only.
 #include <string.h>
 void fn_0074a6ca(unsigned short *value, int power, int extended);
 void fn_0074a4aa(unsigned short *value, const unsigned short *factor);
@@ -26,10 +25,7 @@ extern const unsigned short g_00892370[];
 
 #include <windows.h>
 #include <errno.h>
-extern unsigned char *g_00c81a20[];
-extern int g_00c81b20;
 unsigned long *fn_00737762();
-void fn_007376e6(unsigned long error);
 long fn_00746c80(int fd);
 long fn_0073c826(int fd, long offset, int origin);
 int fn_0073c35e(int fd, const void *buffer, unsigned int count);
@@ -44,8 +40,6 @@ extern "C" char *__cdecl _Getdays(void);
 
 extern "C" char *__cdecl _Getmonths(void);
 
-char **fn_0074a98f();
-
 #include <time.h>
 extern LONG g_00c81d4c;
 extern int g_00c81d48;
@@ -53,16 +47,17 @@ extern int g_00c819f8;
 extern unsigned short *g_0088ebd0;
 void fn_0073b130(int index);
 void fn_0073b191(int index);
-void fn_0074acbb(char code, const struct tm *time, char **dest, unsigned int *remaining, char **names);
+struct fn_0074b189_Strings;
+void fn_0074acbb(char code, const struct tm *time, char **dest, unsigned int *remaining, fn_0074b189_Strings *names);
 
-unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, const struct tm *time, char **names);
+unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, const struct tm *time, void *names);
 
 extern int g_00c819f8, g_00c819fc;
 extern char *g_0088f670[];
 void fn_00740d64();
 void fn_0074b0aa(const char *text, char **dest, unsigned int *remaining);
-void fn_0074b0d1(int number, int width, char **dest, unsigned int *remaining);
-void fn_0074b189(const char *format, const struct tm *time, char **dest, unsigned int *remaining, char **names);
+void fn_0074b0d1(int number, unsigned int width, char **dest, unsigned int *remaining);
+void fn_0074b189(const char *format, const struct tm *time, char **dest, unsigned int *remaining, fn_0074b189_Strings *names);
 
 // FUNCTION: STARFLEETOP 0x0074a076
 int fn_0074a076(unsigned int a, unsigned int b, unsigned int *out)
@@ -139,7 +134,7 @@ int fn_0074a217(_FP80 value, int precision, int flags, char *out)
 		out[2] = '-';
 	else
 		out[2] = ' ';
-	// MATCH-ONLY: The mask leaves a nonnegative short. A switch retains the shared exponent check.
+	// MATCH-ONLY: in 0x0074a217 the mask leaves a nonnegative short. A switch retains the shared exponent check.
 	switch ((short)power) {
 	case 0:
 		if (!mantissa[1] && !mantissa[0]) {
@@ -263,7 +258,7 @@ void fn_0074a4aa(unsigned short *value, const unsigned short *factor)
 	unsigned short power = left + right;
 
 	int i;
-	// MATCH-ONLY: keep the row index distinct from the count and the element cursors.
+	// MATCH-ONLY: in 0x0074a4aa, keep the row index distinct from the count and the element cursors.
 	const volatile int &rowIndex = i;
 	// HYPOTHESIS: the carry follows the two-word sum in a 12-byte accumulator.
 	size_t carryAddress;
@@ -420,7 +415,7 @@ int fn_0074a746(int fd, long size)
 }
 
 // FUNCTION: STARFLEETOP 0x0074abc1
-unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, const struct tm *time, char **names)
+unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, const struct tm *time, void *names)
 {
 	unsigned int remaining = size;
 	int locked;
@@ -431,7 +426,7 @@ unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, cons
 		locked = 1;
 	} else
 		locked = 0;
-	char **selected = names ? names : g_00892158;
+	char **selected = names ? (char **)names : g_00892158;
 	while (remaining > 0 && *format) {
 		if (*format != '%') {
 			if ((g_0088ebd0[(unsigned char)*format] & 0x8000) && remaining > 1) {
@@ -446,7 +441,7 @@ unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, cons
 				g_00c819f8 = 1;
 				++format;
 			}
-			fn_0074acbb(*format, time, &dest, &remaining, selected);
+			fn_0074acbb(*format, time, &dest, &remaining, (fn_0074b189_Strings *)selected);
 			++format;
 		}
 	}
@@ -462,37 +457,37 @@ unsigned int fn_0074abc1(char *dest, unsigned int size, const char *format, cons
 }
 
 // FUNCTION: STARFLEETOP 0x0074acbb
-void fn_0074acbb(char code, const struct tm *time, char **dest, unsigned int *remaining, char **names)
+void fn_0074acbb(char code, const struct tm *time, char **dest, unsigned int *remaining, fn_0074b189_Strings *names)
 {
 	int weekday, week, hour;
 	switch (code) {
 	case 'a':
-		fn_0074b0aa(names[time->tm_wday], dest, remaining);
+		fn_0074b0aa(((char **)names)[time->tm_wday], dest, remaining);
 		break;
 	case 'A':
-		fn_0074b0aa(names[7 + time->tm_wday], dest, remaining);
+		fn_0074b0aa(((char **)names)[7 + time->tm_wday], dest, remaining);
 		break;
 	case 'b':
-		fn_0074b0aa(names[14 + time->tm_mon], dest, remaining);
+		fn_0074b0aa(((char **)names)[14 + time->tm_mon], dest, remaining);
 		break;
 	case 'B':
-		fn_0074b0aa(names[26 + time->tm_mon], dest, remaining);
+		fn_0074b0aa(((char **)names)[26 + time->tm_mon], dest, remaining);
 		break;
 	case 'c':
 		if (g_00c819f8) {
 			g_00c819f8 = 0;
-			fn_0074b189(names[41], time, dest, remaining, names);
+			fn_0074b189(((char **)names)[41], time, dest, remaining, names);
 			if (*remaining) {
 				*(*dest)++ = ' ';
 				--*remaining;
-				fn_0074b189(names[42], time, dest, remaining, names);
+				fn_0074b189(((char **)names)[42], time, dest, remaining, names);
 			}
 		} else {
-			fn_0074b189(names[40], time, dest, remaining, names);
+			fn_0074b189(((char **)names)[40], time, dest, remaining, names);
 			if (*remaining) {
 				*(*dest)++ = ' ';
 				--*remaining;
-				fn_0074b189(names[42], time, dest, remaining, names);
+				fn_0074b189(((char **)names)[42], time, dest, remaining, names);
 			}
 		}
 		break;
@@ -522,8 +517,8 @@ void fn_0074acbb(char code, const struct tm *time, char **dest, unsigned int *re
 		fn_0074b0d1(time->tm_min, 2, dest, remaining);
 		break;
 	case 'p':
-		if (time->tm_hour <= 11) fn_0074b0aa(names[38], dest, remaining);
-		else fn_0074b0aa(names[39], dest, remaining);
+		if (time->tm_hour <= 11) fn_0074b0aa(((char **)names)[38], dest, remaining);
+		else fn_0074b0aa(((char **)names)[39], dest, remaining);
 		break;
 	case 'S':
 		g_00c819fc = g_00c819f8;
@@ -553,14 +548,14 @@ weekNumber:
 	case 'x':
 		if (g_00c819f8) {
 			g_00c819f8 = 0;
-			fn_0074b189(names[41], time, dest, remaining, names);
+			fn_0074b189(((char **)names)[41], time, dest, remaining, names);
 		} else {
-			fn_0074b189(names[40], time, dest, remaining, names);
+			fn_0074b189(((char **)names)[40], time, dest, remaining, names);
 		}
 		break;
 	case 'X':
 		g_00c819f8 = 0;
-		fn_0074b189(names[42], time, dest, remaining, names);
+		fn_0074b189(((char **)names)[42], time, dest, remaining, names);
 		break;
 	case 'y':
 		g_00c819fc = g_00c819f8;

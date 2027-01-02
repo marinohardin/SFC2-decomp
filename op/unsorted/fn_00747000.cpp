@@ -1,18 +1,11 @@
 #include <stdarg.h>
 #include <math.h>
 #include <fpieee.h>
-extern int g_0088ffc8;
+extern "C" int _matherr_flag;	// 0x0088ffc8
 int fn_0073f1a9(int, double *, unsigned);
-int fn_0073f623(int, int);
+unsigned int fn_0073f623(unsigned int, unsigned int);
 void fn_0073f448(int);
 void fn_0073eef6(_FPIEEE_RECORD *, unsigned *, int, int, double *, double *);
-
-extern char g_0088ede0;
-extern int g_0088eddc;
-extern unsigned short *g_0088ebd0;
-int fn_0073a6d1(int ch, int mask);
-void fn_0074a150(const char *digits, unsigned int count, unsigned int *value);
-void fn_0074a6ca(unsigned short *value, int power, int extended);
 
 int fn_00747041(unsigned short *value, const char **end, const char *text,
 	int extended, int scale, int decimals, int allowSign);
@@ -22,10 +15,8 @@ int fn_007475f9(const char *name, int flags, int share, ...);
 #include <windows.h>
 #include <errno.h>
 extern unsigned char *g_00c81a20[];
-extern int g_00c81b20;
 unsigned long *fn_00737762();
 void fn_007376e6(unsigned long error);
-long fn_00746c80(int fd);
 extern int g_00c802b8;
 extern int g_00c7ff78;
 int fn_00746a62();
@@ -51,7 +42,7 @@ extern unsigned short g_00c8027a, g_00c8027c;
 int fn_0074b458(int stringValue, unsigned long locale, unsigned long type, void *out);
 
 // FUNCTION: STARFLEETOP 0x00747512
-void fn_00747512(int op, _exception *e, unsigned short *saved)
+extern "C" void __cdecl _87except(int op, _exception *e, unsigned short *saved)
 {
 	_FPIEEE_RECORD record;
 	unsigned control = *saved;
@@ -76,14 +67,16 @@ void fn_00747512(int op, _exception *e, unsigned short *saved)
 	}
 restore:
 	fn_0073f623(control, 0xffff);
-	if (e->type == 8 || g_0088ffc8 || !_matherr(e))
+	if (e->type == 8 || _matherr_flag || !_matherr(e))
 		fn_0073f448(e->type);
 }
 
 // FUNCTION: STARFLEETOP 0x007475e2
-int fn_007475e2(const char *name, int flags, int mode)
+int fn_007475e2(const char *name, int flags, ...)
 {
-	return fn_007475f9(name, flags, 0x40, mode);
+	va_list args;
+	va_start(args, flags);
+	return fn_007475f9(name, flags, 0x40, va_arg(args, int));
 }
 
 // FUNCTION: STARFLEETOP 0x007475f9

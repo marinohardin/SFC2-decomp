@@ -4,7 +4,8 @@ extern char g_0088f698[];
 #include <windows.h>
 extern DWORD g_0088f150;
 extern "C" void __cdecl _amsg_exit(int code);
-void fn_0073c010(int *data);
+struct fn_0073c023_Data;
+void fn_0073c010(fn_0073c023_Data *data);
 
 #include <new>
 
@@ -49,7 +50,7 @@ int fn_0073ca74(int fd);
 
 int fn_00746c01(int fd);
 
-__declspec(noreturn) void fn_0073c12a();
+__declspec(noreturn) int fn_0073c12a();
 int fn_00746a21(FARPROC p);
 
 extern LPTOP_LEVEL_EXCEPTION_FILTER g_00c7ffbc;
@@ -57,25 +58,12 @@ extern LPTOP_LEVEL_EXCEPTION_FILTER g_00c7ffbc;
 #include <stdarg.h>
 #include <ctype.h>
 #include <string.h>
-extern unsigned short *g_0088ebd0;
-extern int g_0088eddc;
-extern char g_0088ede0;
-extern void (*g_0088f138)(int, void *, const char *);
-extern const unsigned char g_0088f158[], g_0088f160[];
-int fn_0073a6d1(int ch, int mask);
-int fn_0073d5e8(int *count, FILE *stream);
-void fn_0073d5d1(int ch, FILE *stream);
-int fn_0073d5b7(FILE *stream);
-int fn_0073d580(int ch);
-int fn_00746e39(unsigned short *out, const char *src, unsigned int count);
-
-int fn_0073cb5b(FILE *stream, const unsigned char *format, va_list args);
 
 // FUNCTION: STARFLEETOP 0x0073c010
-void fn_0073c010(int *data)
+void fn_0073c010(fn_0073c023_Data *data)
 {
-	data[0x50 / 4] = (int)g_0088f698;
-	data[0x14 / 4] = 1;
+	((int *)data)[0x50 / 4] = (int)g_0088f698;
+	((int *)data)[0x14 / 4] = 1;
 }
 
 // FUNCTION: STARFLEETOP 0x0073c023
@@ -86,7 +74,7 @@ int *fn_0073c023()
 	if (!data) {
 		data = (int *)calloc(1, 0x74);
 		if (data && TlsSetValue(g_0088f150, data)) {
-			fn_0073c010(data);
+			fn_0073c010((fn_0073c023_Data *)data);
 			data[0] = GetCurrentThreadId();
 			data[1] = -1;
 		} else {
@@ -98,26 +86,26 @@ int *fn_0073c023()
 }
 
 // FUNCTION: STARFLEETOP 0x0073c08a
-void fn_0073c08a(int *data)
+void fn_0073c08a(fn_0073c023_Data *data)
 {
 	if (g_0088f150 != TLS_OUT_OF_INDEXES) {
 		if (!data)
-			data = (int *)TlsGetValue(g_0088f150);
+			data = (fn_0073c023_Data *)TlsGetValue(g_0088f150);
 		if (data) {
-			if (data[9])
-				::operator delete((void *)data[9]);
-			if (data[10])
-				::operator delete((void *)data[10]);
-			if (data[12])
-				::operator delete((void *)data[12]);
-			if (data[14])
-				::operator delete((void *)data[14]);
-			if (data[16])
-				::operator delete((void *)data[16]);
-			if (data[17])
-				::operator delete((void *)data[17]);
-			if ((char *)data[20] != g_0088f698)
-				::operator delete((void *)data[20]);
+			if (((int *)data)[9])
+				::operator delete((void *)((int *)data)[9]);
+			if (((int *)data)[10])
+				::operator delete((void *)((int *)data)[10]);
+			if (((int *)data)[12])
+				::operator delete((void *)((int *)data)[12]);
+			if (((int *)data)[14])
+				::operator delete((void *)((int *)data)[14]);
+			if (((int *)data)[16])
+				::operator delete((void *)((int *)data)[16]);
+			if (((int *)data)[17])
+				::operator delete((void *)((int *)data)[17]);
+			if ((char *)((int *)data)[20] != g_0088f698)
+				::operator delete((void *)((int *)data)[20]);
 			::operator delete(data);
 		}
 		TlsSetValue(g_0088f150, 0);
