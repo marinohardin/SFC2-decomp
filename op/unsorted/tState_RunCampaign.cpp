@@ -65,6 +65,8 @@ tState_RunCampaign::tState_RunCampaign()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00479ba2 ??_GtState_RunCampaign@@UAEPAXI@Z
+
 // MATCH-ONLY: the compiler emits the implicit destructor only in a unit that uses it.
 void fn_emit_00479bbe( tState_RunCampaign *state )
 {
