@@ -708,8 +708,8 @@ bool tPhysicalEntity::vfunction49(tPhysicalEntity *aEntity)
 			tPhysicalEntity *owner = gObject_008e1060.fn_004249c0(aEntity);
 			if (owner->fTeam != fTeam)
 			{
-				// MATCH-ONLY: the copy puts the load of ecx before the push of fTeam. fTeam is still in edx,
-				// not edi: without the owner variable it is in edi, but loaded before the call or with a mov eax.
+				// MATCH-ONLY: the copy puts the load of ecx before the push of fTeam. fTeam is still in edx, not edi: an inline
+				// function returning the owner loads edi before the call (93.64%); one returning its team, after it but with a mov eax.
 				tObject_0090be60 *relations = gObject_0090be60;
 				bool war = relations->fn_00427581(fTeam, aEntity->fTeam) == 6;
 				return war;
