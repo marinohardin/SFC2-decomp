@@ -89,7 +89,9 @@ extern char g_00849ad0[];
 // HYPOTHESIS: not exact by one instruction: for the last call of 0x0060ca56 the original still has
 // the address of 0x0090b730 in ebx (mov ecx, ebx), and this build loads it again. With enable set
 // just before or after the first call of 0x004d34c5 the size (578) and everything from the call of
-// 0x0060e124 on are right, but a shared 0 then takes edi from the switch down to the loop.
+// 0x0060e124 on are right, but a shared 0 then takes edi from the switch down to the loop. With
+// enable where it is and the last result of 0x0060ca56 in a local first, ebx keeps the address and
+// all else agrees, but enable moves from edi to the stack.
 // FUNCTION: STARFLEETOP 0x0047b31b
 bool tState_ContCampaign::vfunction2()
 {

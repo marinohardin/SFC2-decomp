@@ -322,11 +322,18 @@ int tShuttleBaySystem::vfunction17()
 // HYPOTHESIS: a float constant at 0x00797058, a fraction the counts are scaled by.
 extern float g_00797058;
 
-// HYPOTHESIS: the code agrees, but the original compares the list's size in memory and places the
-// two blocks for a missing ship and a missing slot 86 result after the call of fn_0044fb1f.
-// Tried without effect on either: the arms in both orders, continue or else, goto, a ternary, and
-// size() by reference, in a variable or negated. With the new expression in the function, size()
-// always goes through a register; only a direct read of the list's count compares in memory.
+// MATCH-ONLY: the list's count by reference. size() returns it by value, and with the new expression
+// in 0x0044ea7e VC6 then loads it into a register; the original compares it in memory.
+class fn_0044ea7e_list : public std::list<int>
+{
+public:
+    size_type& count() { return _Size; }
+};
+
+// HYPOTHESIS: one block is out of place: the original writes the store of 0 for a missing slot 86
+// result after the call of fn_0044fb1f, with a jump back, and this build writes it before the test
+// of info. Tried for that arm without effect: both orders, a ternary, a goto in either direction, a
+// switch, a while, a for, a do block left by break or continue, and the code after it written twice.
 // FUNCTION: STARFLEETOP 0x0044ea7e
 void tShuttleBaySystem::fn_0044ea7e()
 {
@@ -336,7 +343,7 @@ void tShuttleBaySystem::fn_0044ea7e()
         if (((tEntityMgr*)&gObject_008e1060)->fn_0042496f(*it))
             it = field_80.erase(it);
     }
-    if (field_80.size() > 0)
+    if (((fn_0044ea7e_list*)&field_80)->count() > 0)
         return;
     vfunction33_result* owner = field_2c->vfunction108();
     int ownerID = owner->field_1c;
@@ -345,33 +352,37 @@ void tShuttleBaySystem::fn_0044ea7e()
     {
         if (field_3a8[i] != -1)
         {
-            fn_004e2b02_ship_type* ship =
-                (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_3a8[i]);
-            if (ship)
+            // MATCH-ONLY: a block left by break: VC6 then writes the arm of the missing ship and the
+            // one that hands the ship over after the call of fn_0044fb1f, as the original has them.
+            do
             {
+                fn_004e2b02_ship_type* ship =
+                    (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_3a8[i]);
+                if (!ship)
+                {
+                    field_3a8[i] = -1;
+                    field_138[i] = 0;
+                    break;
+                }
                 fn_00439afa_Object* info = new fn_00439afa_Object(ship);
                 fn_004e2b02_ad4_slot86_result* bay = ship->field_ad4->vfunction87();
-                if (bay == 0)
-                    field_138[i] = 0;
-                else
+                if (bay)
                     field_138[i] = bay->vfunction10();
-                if (info && (ship->vfunction24() < g_00797058
+                else
+                    field_138[i] = 0;
+                if (!(info && (ship->vfunction24() < g_00797058
                         || ship->field_ad4->vfunction87()->vfunction10() < info->field_10 * g_00797058)
-                    && !owner->field_5d)
+                    && !owner->field_5d))
                 {
-                    fn_0044fb1f(i, 4);
+                    if (ship->field_ad4->vfunction165() != ownerID)
+                    {
+                        ship->field_ad4->vfunction166(ownerID);
+                        vfunction120(i, field_4cc);
+                    }
+                    break;
                 }
-                else if (ship->field_ad4->vfunction165() != ownerID)
-                {
-                    ship->field_ad4->vfunction166(ownerID);
-                    vfunction120(i, field_4cc);
-                }
-            }
-            else
-            {
-                field_3a8[i] = -1;
-                field_138[i] = 0;
-            }
+                fn_0044fb1f(i, 4);
+            } while (0);
         }
     }
     for (i = 0; i < 32; i++)
