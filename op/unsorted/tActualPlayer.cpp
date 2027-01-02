@@ -260,7 +260,10 @@ void tActualPlayer::vfunction27()
 // HYPOTHESIS: not exact by one call (5 bytes): VC6 merges the call for field_0x604 with the last one
 // of the else arm, and the original keeps both. It keeps both here too when the radio shadows' call
 // names another symbol, so the original probably calls a function of their own that the linker folded
-// into 0x004a68e2; its name is not known.
+// into 0x004a68e2; its name is not known. The function's other if/else pairs fit that: each ends both
+// arms on shadows of one class, and the original merges those calls. Further builds ruled out the
+// spelling: goto, switch, loops, a second test, an inline wrapper, a member pointer, a cast or a
+// qualified call for field_0x604, and a local for field_0x18bc all merge the call as before.
 // FUNCTION: STARFLEETOP 0x004a20ad
 void tActualPlayer::fn_004a20ad( tEntityShip *aShip )
 {
