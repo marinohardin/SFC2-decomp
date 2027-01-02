@@ -301,6 +301,9 @@ void fn_005b76c9_class::fn_005b8a41( fn_005430ad_owner& character, bool param_2 
 // parameter's slot. The local that explains the word is not known. Tried: a reference to the hex in
 // each block, with one counter or one for each loop (both the same as now); the best hex used without
 // a local (the best index leaves edi, three bytes longer); a return after each stage (ten longer).
+// Also a counter of its own in while( tries-- ), the count of five in a local, a copy of the iterator
+// before each increment as the postfix form keeps, and hex set in the random loop too (all the same
+// as now); bestValue declared before best (one instruction moves as well).
 // FUNCTION: STARFLEETOP 0x005b8bb0
 tHexPoint fn_005b76c9_class::fn_005b8bb0( int param_1 )
 {

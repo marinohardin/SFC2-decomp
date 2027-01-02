@@ -626,6 +626,9 @@ struct fn_0052ca57_request
 // this build the other way round; every other instruction agrees.
 // Tried, all the same as now: value4c as a long declared at the top, with and without a first value
 // of 0; as a const long in a block of its own; `flags = 1` for the first flag; true for the last 1.
+// Also: flags declared first, without the first value of value48 (the same registers, other slots);
+// the flags from an inline function (the compiler calls it); no variables for script and turn
+// (27.44%). The cases are in the original's order: its exception states count 0/1, 5, 2/6/7.
 // FUNCTION: STARFLEETOP 0x0052ca57
 void __stdcall fn_0052ca57(fn_0052ca57_request *aRequest, std::string &aResult)
 {

@@ -293,6 +293,9 @@ extern "C" double asin(double);
 // Tried: first declared after heading, first set to result at the top, and the index copied to an
 // int (all the same as now); a first of its own in each branch (32.70%: the returns no longer merge);
 // a reference to m898[index] (36.43%: the address then includes the 0x898).
+// Also: first = 0.0f at the top, and the index copied to an unsigned char (both the same as now); one
+// return at the end, with result set in each branch (18.61%); one variable for the first two branches
+// and another for the third (the returns no longer merge).
 // FUNCTION: STARFLEETOP 0x0052687f
 float tRealitiveFlightPath::fn_0052687f(float a, float b, unsigned char index)
 {

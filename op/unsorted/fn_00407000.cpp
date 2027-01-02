@@ -77,7 +77,10 @@ void fn_004079c2_Obj::fn_004079c2(tSFCStream &s, unsigned char mode)
 // test eax, eax, this build with cmp eax, ebx (ebx is zero). Tried: the assignment inside the
 // condition (same score); the call straight in the condition, also with name declared before the
 // loop, with an inline comparison, or with a local for the checksum. Each of those four gives
-// test eax, eax but leaves edi unused and name on the stack.
+// test eax, eax but leaves edi unused and name on the stack, as do a reference to path and a second
+// local for name or fileName. Closest: a local for mGetName's result (a reference, or a pointer set
+// inside the call) gives test eax, eax and keeps name in edi, but calls mGetName before mCharStr's
+// argument is pushed; the original pushes the zero first.
 // FUNCTION: STARFLEETOP 0x00407a31
 void tShipSpecManager::fn_00407a31( char *dirName, char *fileName )
 {

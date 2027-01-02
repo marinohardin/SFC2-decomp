@@ -34,6 +34,8 @@ void fn_00479149()
 // HYPOTHESIS: one operand differs: the original reads the length through `this` (+0x14). Testing m_0c swaps esi and
 // edi (95.88%), also with any mix of m_0c and a reference, length() == 0, early return, switch, goto, loop, m_d4 as a true
 // fn_004d27fa_owner, a base or a base's member. Only a call left out of line (__forceinline too) to reach m_d4 does not.
+// Nor do these help with m_0c tested: a local const char * for the name, m_138 set as a member of the object at
+// +0xd4 (both 95.88%), an inline function that shows the panel, a reference to m_d4 taken first (both far lower).
 // FUNCTION: STARFLEETOP 0x00479156
 void fn_00478db4_owner::fn_00479156(const std::string &text, const std::string &name)
 {

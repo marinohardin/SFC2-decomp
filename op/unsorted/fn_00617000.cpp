@@ -81,8 +81,9 @@ void fn_006172c0_owner::fn_00617140( std::vector< fn_00613f80_Target* >* pEntrie
 
 // The analysis ends this function inside its catch block, as 0x00616fd0's.
 // MATCH-ONLY: the casts name the shared erase by its one symbol.
-// HYPOTHESIS: all but one register matches: the original passes erase's result through eax, the
-// rebuilt code through ecx.
+// HYPOTHESIS: all but one register matches: the original passes erase's result through eax, ours
+// through ecx. Tried, all ecx: a local for the value, a derived class, inline delete and erase
+// helpers, another loop form, other iterator casts. A copy of the whole pair gives edx.
 // FUNCTION: STARFLEETOP 0x00617210
 void fn_006172c0_owner::fn_00617210( std::map< long, fn_006141b0_class* >* pEntries )
 {

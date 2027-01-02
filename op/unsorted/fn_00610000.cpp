@@ -440,9 +440,8 @@ public:
 
 // HYPOTHESIS: leaves the session: forgets the times and the records of all players, takes the
 // player with the given number out of the group and closes the session.
-// HYPOTHESIS: one thing differs. The original keeps the loop's iterator in the argument's stack slot
-// and the erases' iterators in a local one, the rebuilt code the other way round.
-
+// The else block decides the stack slots: without it the loop's iterator and the erases' iterators
+// change places.
 // FUNCTION: STARFLEETOP 0x00610b80
 long fn_0060f950_Object::fn_00610b80( long number )
 {
@@ -455,20 +454,23 @@ long fn_0060f950_Object::fn_00610b80( long number )
 		fn_00615390( 10000 );
 		return 0x83e;
 	}
-	EnterCriticalSection( &field_198 );
-	( (fn_00610b80_times *)&field_11c )->erase( ( (fn_006104d0_map *)&field_11c )->begin(), ( (fn_006104d0_map *)&field_11c )->end() );
-	LeaveCriticalSection( &field_198 );
-	EnterCriticalSection( &field_180 );
-	// MATCH-ONLY: the increment is the shared _Inc the original calls (0x00613c70).
-	for ( fn_00610b80_records::iterator it = ( (fn_00610b80_records *)&field_80 )->begin(); it != ( (fn_00610b80_records *)&field_80 )->end();
-			( (fn_00613c70_tree::iterator *)&it )->_Inc() )
-		delete ( *it ).second;
-	( (fn_00610b80_map *)&field_80 )->eraseAll( ( (fn_00610b80_map *)&field_80 )->begin(), ( (fn_00610b80_map *)&field_80 )->end() );
-	LeaveCriticalSection( &field_180 );
-	if ( field_138 )
-		( (fn_00616000_DirectPlayHolder *)this )->fn_006160a0( field_18.field_00, player );
-	fn_00615390( player );
-	return 0;
+	else
+	{
+		EnterCriticalSection( &field_198 );
+		( (fn_00610b80_times *)&field_11c )->erase( ( (fn_006104d0_map *)&field_11c )->begin(), ( (fn_006104d0_map *)&field_11c )->end() );
+		LeaveCriticalSection( &field_198 );
+		EnterCriticalSection( &field_180 );
+		// MATCH-ONLY: the increment is the shared _Inc the original calls (0x00613c70).
+		for ( fn_00610b80_records::iterator it = ( (fn_00610b80_records *)&field_80 )->begin(); it != ( (fn_00610b80_records *)&field_80 )->end();
+				( (fn_00613c70_tree::iterator *)&it )->_Inc() )
+			delete ( *it ).second;
+		( (fn_00610b80_map *)&field_80 )->eraseAll( ( (fn_00610b80_map *)&field_80 )->begin(), ( (fn_00610b80_map *)&field_80 )->end() );
+		LeaveCriticalSection( &field_180 );
+		if ( field_138 )
+			( (fn_00616000_DirectPlayHolder *)this )->fn_006160a0( field_18.field_00, player );
+		fn_00615390( player );
+		return 0;
+	}
 }
 
 #include "unsorted/fn_00613be0_vector.h"

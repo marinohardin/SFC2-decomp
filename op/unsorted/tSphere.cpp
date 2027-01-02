@@ -131,9 +131,9 @@ struct fn_0040f15a_Face
 // HYPOTHESIS: not exact by one instruction: at 0x0040f40c the original adds the address of normals
 // and the offset in the other order (lea eax, [edi+ecx]).
 // Tried without effect: normals[vertex] by reference, pointer, vertex + normals, byte or float
-// offset, unsigned index, an inline helper or a copy of normals; mSet or three stores; vertex++ in
-// the index or before the step of columnAngle. Worse: one variable for vertex and base (99.91%),
-// a copy of vertex, or both pointers taken before the first mSet (59.73% each).
+// offset, unsigned or long index, an inline helper or a copy of normals; normals const, in a struct or
+// an array, or declared first; mSet or three stores; vertex++ anywhere. Worse: one variable for vertex
+// and base (99.91%), a copy of vertex, or both pointers taken before the first mSet (59.73% each).
 // FUNCTION: STARFLEETOP 0x0040f15a
 bool tSphere::vfunction2(float radius, int param_2, int param_3, tPoint3 param_4, float param_5)
 {

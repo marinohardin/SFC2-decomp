@@ -322,6 +322,8 @@ void tTaskDetermineMissionList::fn_00580266( int index )
 // field_0c (adds first, three bytes longer). Also continue for j == index, j declared before
 // numProfiles, and an inline getter for both missions' field_0c (all the same as now); a local pointer
 // to the first profile, and no local for the roll (each turns only the load at 0x005803f1 round).
+// Also other declared and then assigned, [j] on a const vector, an inline function that returns the
+// profile, and otherName == name for the compare (all the same as now).
 // FUNCTION: STARFLEETOP 0x005802a7
 bool tTaskDetermineMissionList::fn_005802a7( int index, int preferred )
 {
