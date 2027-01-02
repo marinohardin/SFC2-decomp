@@ -723,6 +723,8 @@ public:
 // that, where this pushes it from memory. A local or an inline reader for the ID gives the load
 // but takes esi from level. With such a local, level keeps esi only when level - rangeLevel gets a
 // variable of its own before strength is ranked, and then the subtraction comes too early.
+// With the local, these leave found in esi as well: the two rankings as inline functions, a second
+// pointer for the cast of found, level *= 6 apart, level assigned the sum, aID reused as the local.
 // FUNCTION: STARFLEETOP 0x0043e911
 char tSensorGroupSystem::fn_0043e911(int aID)
 {
@@ -1181,6 +1183,8 @@ void tSensorGroupSystem::fn_0043eee8()
 // eax), and so needs fewer register copies where dy, dx and adx are computed. Closer in structure,
 // lower in score (87.62%): count = y2 - y1 + 1 where dx is 0 puts x2 in eax, with dy in edx and dx
 // in ecx. With adx = x2 - x1 as well, all three are right, but adx stays in edx, not eax.
+// No change to that from testing x2 - x1 without dx, or dx for stepX; an unsigned dx copied to adx
+// gives the 87.62% form again, and y2 -= y1 in place of dy moves x1 and y1 out of esi and edi.
 // FUNCTION: STARFLEETOP 0x0043f023
 int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f* target)
 {
