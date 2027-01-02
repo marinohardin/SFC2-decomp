@@ -27,7 +27,7 @@
 
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector< nDatabase::tID >::~vector();
-
+namespace std { template<> void _Construct( nDatabase::tID* _P, const nDatabase::tID& _V ); }	// MATCH-ONLY: the copy at 0x0042c986 is called
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
 

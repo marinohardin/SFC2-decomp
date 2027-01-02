@@ -22,7 +22,7 @@
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tShipRelayS.h"
 #include "unsorted/tSpecEntry.h"
-
+#include "unsorted/fn_0041a7d6_use_facet.h"	// MATCH-ONLY: the library's use_facet is called, never emitted here
 // Defined in unsorted/fn_0053F000.cpp.
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
 

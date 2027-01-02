@@ -12,7 +12,7 @@
 #include "unsorted/nAsyncMessengerProcedures__tRelayMessage.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
-
+#include "unsorted/fn_0041a7d6_use_facet.h"	// MATCH-ONLY: the library's use_facet is called, never emitted here
 // MATCH-ONLY: declared only, so that it is called out of line (0x0048333e).
 template<> std::vector<tShip>::~vector();
 

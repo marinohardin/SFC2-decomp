@@ -2,9 +2,9 @@
 // Functions: 0x005b56d5 to 0x005b5ae0, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/fn_00404b5e_ctype.h"	// MATCH-ONLY: use_facet of ctype<char> is called, never emitted here
 #include <stdio.h>
 #include <string>
-
 #include "Common/GenericFile.h"
 
 // The names of the two data types a file can hold; the second is "binary".

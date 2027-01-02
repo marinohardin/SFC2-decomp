@@ -47,6 +47,7 @@ template<> fn_007133b0_tree::_Pairib fn_007133b0_tree::insert( const value_type&
 namespace std
 {
 template<> inline void _Construct( pair<const nDatabase::tID, nDatabase::tDatabaseObject*>* _P, const pair<const nDatabase::tID, nDatabase::tDatabaseObject*>& _V );	// 0x00707310
+template<> void _Distance( fn_007133b0_tree::iterator _F, fn_007133b0_tree::iterator _L, unsigned int& _N );	// 0x007072b0
 }
 template<> std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Pairib std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::insert( const value_type& _X );	// 0x007062f0
 
