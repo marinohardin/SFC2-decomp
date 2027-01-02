@@ -189,17 +189,16 @@ inline short fn_00524c17_down(short from, short to)
 }
 
 // HYPOTHESIS: the signed turn between two headings. The last argument is the address of the way to
-// turn (0 for the shorter one, which is then stored; 1 down, 2 up), or 0; its callers pass an int.
+// turn (0 for the shorter one, which is then stored; 1 down, 2 up), or 0.
 // FUNCTION: STARFLEETOP 0x00524c17
-short fn_00524c17(int a, int b, int c)
+short fn_00524c17(short a, short b, int *way)
 {
-	int *way = (int *)c;
 	short result;
 	a &= 0x1fff;
 	b &= 0x1fff;
-	if ((short)a < 0)
+	if (a < 0)
 		a += 0x2000;
-	if ((short)b < 0)
+	if (b < 0)
 		b += 0x2000;
 	if (way && *way) {
 		if (*way == 2)

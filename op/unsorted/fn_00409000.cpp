@@ -64,10 +64,10 @@ inline void fn_inline_set(tSystemCreationInfo &info, long level, long kind, long
 }
 
 // Makes a ship from its specs: the entity, its name and every system the specs give a level for.
-// HYPOTHESIS: the parameter types are the header's: loadModel is read as a byte and name is a text
-// or 0, which takes the place of an empty random name.
+// name is a text or 0, which takes the place of an empty random name.
+// HYPOTHESIS: loadModel is a bool; it is read as one byte.
 // FUNCTION: STARFLEETOP 0x00409793
-tObject_0042496f *fn_00409793(tShipSpecs *specs, int id, int loadModel, int name, int value)
+tEntityShip *fn_00409793(tShipSpecs *specs, int id, bool loadModel, char *name, int value)
 {
 	tEntityShip *ship = new tEntityShip;
 	ship->fID = id;
@@ -101,7 +101,7 @@ tObject_0042496f *fn_00409793(tShipSpecs *specs, int id, int loadModel, int name
 			tString randomName(g_008f5118.mGetRandStr(className));
 			randomName.mEndStrAt(0x20);
 			if (name && !fn_0040f9ea(randomName.mCharStr(0), (char *)g_0083b344))
-				ship->vfunction43((char *)name);
+				ship->vfunction43(name);
 			else
 				ship->vfunction43(randomName.mCharStr(0));
 		}
@@ -403,11 +403,11 @@ tObject_0042496f *fn_00409793(tShipSpecs *specs, int id, int loadModel, int name
 		systems->vfunction55(0x41, 0x23, (int *)info, 1);
 	}
 
-	if ((char)loadModel)
+	if (loadModel)
 		ship->fn_004156f9(specs->m_38);
 	ship->fn_004199f4();
 	ship->vfunction41((int)specs->m_138);
 	ship->fn_00414d96();
 	g_0084b47c->vfunction4();
-	return (tObject_0042496f *)ship;
+	return ship;
 }

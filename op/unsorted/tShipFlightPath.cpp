@@ -37,10 +37,8 @@ void tShipFlightPath::vfunction2()
 #include "unsorted/tHelmOfficerSystem.h"
 
 short fn_00526ee6(float x, float y);
-short fn_00524c17(int a, int b, int c);
-// HYPOTHESIS: 0x00524c17 through the parameter types its callers pass: two headings, pushed without
-// extension, and the address of the way to turn.
-typedef short (*fn_00524c17_Headings)(short from, short to, int* way);
+// Two headings, which the callers push without extension, and the address of the way to turn.
+short fn_00524c17(short from, short to, int* way);
 
 // HYPOTHESIS: an inline function of the original, by the copy its float parameter leaves on the x87
 // stack; its name is not known.
@@ -115,7 +113,7 @@ void tShipFlightPath::fn_00527ccd(class tObject_00423a6a_entity* entity)
 					short heading = ((fn_00526d57_Element*)field_28)->field_18;
 					short targetHeading = fn_00526ee6(direction.x, direction.y);
 					int way = 0;
-					short turn = ((fn_00524c17_Headings)fn_00524c17)(heading, targetHeading, &way);
+					short turn = fn_00524c17(heading, targetHeading, &way);
 					if ((char)ship->field_ad4->vfunction79()->fn_0043bfc1())
 					{
 						field_2c = (long)ship->vfunction65();
@@ -181,7 +179,7 @@ void tShipFlightPath::fn_00527ccd(class tObject_00423a6a_entity* entity)
 							{
 								bearing += tangentAngle;
 							}
-							field_30 = ((fn_00524c17_Headings)fn_00524c17)(heading, bearing, 0);
+							field_30 = fn_00524c17(heading, bearing, 0);
 							field_2c = wholeRate;
 						}
 					}

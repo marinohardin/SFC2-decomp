@@ -174,11 +174,8 @@ bool fn_005b76c9_class::fn_005b8351( tDataFactory* data )
 }
 
 #include "unsorted/fn_0054af61_owner.h"
-#include "unsorted/fn_005b56d5_owner.h"
 
 // Reads the map's size and its hexes from the map file.
-// HYPOTHESIS: the cast: 0x005b5a32 is claimed on fn_005b56d5_owner, and this calls it on the
-// tDataFactory.
 // MATCH-ONLY: the push_back is called by the name of its out-of-line copy, 0x0054af61.
 // FUNCTION: STARFLEETOP 0x005b8538
 bool fn_005b76c9_class::fn_005b8538( tDataFactory* data )
@@ -189,7 +186,7 @@ bool fn_005b76c9_class::fn_005b8538( tDataFactory* data )
 	tGFSection* entry;
 	int i;
 
-	tGFSection* section = ( (fn_005b56d5_owner*)data )->fn_005b5a32( "Galaxy" );
+	tGFSection* section = data->fn_005b5a32( "Galaxy" );
 
 	section->GetEntry( "Width", &value, NULL );
 	m_40 = atoi( value.c_str() );

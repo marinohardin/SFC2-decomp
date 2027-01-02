@@ -205,8 +205,8 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0b3f( const nDataStor
 		}
 	}
 
-	fn_005a069d( field_80 );
-	fn_005a07b7( field_80 );
+	fn_005a069d( &field_80 );
+	fn_005a07b7( &field_80 );
 	( (fn_005a08cb_owner*)this )->fn_005a08cb( field_90 );
 
 	std::vector< tShip > ships;

@@ -40,6 +40,7 @@ public:
     void fn_00526de4();
     // HYPOTHESIS: a member because 0x0052702f calls it with its this; the angle is pushed unextended.
     void fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading);
+    void fn_00527012(unsigned short* angle);
     short fn_0052628e(float a);
     // 0x00529485 passes its first argument through.
     float fn_00527570(float &a);

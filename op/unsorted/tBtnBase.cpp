@@ -23,7 +23,7 @@ tBtnBase::tBtnBase()
 // FUNCTION: STARFLEETOP 0x00698b00 ??_GtBtnBase@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00698b20
-bool tBtnBase::fn_00698b20( int a, int b, int c, int d )
+bool tBtnBase::fn_00698b20( int a, int b, int c, unsigned char d )
 {
 	bool found = true;
 	int ids[3] = { a, b, c };

@@ -825,3 +825,19 @@ address	base symbol	new symbol
 # 0x005faeed and 0x005faf03 pass these an object in ecx: they are members, not __stdcall functions.
 0x005fad0d	?fn_005fad0d@@YGXHHH@Z	?fn_005fad0d@fn_005fad0d_owner@@QAEXHHH@Z
 0x005fad10	?fn_005fad10@@YGXHHHHHH@Z	?fn_005fad10@fn_005fad10_owner@@QAEXHHHHHH@Z
+# 0x00586eae passes the object 0x0058eeca returned in ecx (mov ecx, eax): a member, as its two neighbours are.
+0x0058d41e	?fn_0058d41e@@YG?AVtIdiom@@XZ	?fn_0058d41e@fn_0058d541_owner@@QAE?AVtIdiom@@XZ
+# 0x0067de00 passes the fourth argument as a byte (and al, 1; push eax, the upper bits left as they are).
+0x00698b20	?fn_00698b20@tBtnBase@@QAE_NHHHH@Z	?fn_00698b20@tBtnBase@@QAE_NHHHE@Z
+# 0x00526fa0 keeps its own this for the call (mov edi, ecx; mov ecx, edi): a member, not a __stdcall function.
+0x00527012	?fn_00527012@@YGXPAG@Z	?fn_00527012@tRealitiveFlightPath@@QAEXPAG@Z
+# ReadStream, a slot of tDataFactory, calls 0x005b5a9e and 0x005b56d5 on its own this, 0x005b8538 calls 0x005b5a32 on its tDataFactory, and 0x005b5ae0 calls a tDataFactory member and 0x005b5a9e on its this. ReadStream passes its stream and two sections.
+0x005b56d5	?fn_005b56d5@fn_005b56d5_owner@@QAE_NH@Z	?fn_005b56d5@tDataFactory@@QAE_NH@Z
+0x005b5a32	?fn_005b5a32@fn_005b56d5_owner@@QAEPAVtGFSection@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b5a32@tDataFactory@@QAEPAVtGFSection@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005b5a9e	?fn_005b5a9e@fn_005b56d5_owner@@QAE_NPAXPAVtGFSection@@0@Z	?fn_005b5a9e@tDataFactory@@QAE_NPAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAVtGFSection@@1@Z
+# All its callers push two words without extending them and the address of an int or 0; the body compares them as words (test ax, ax; cmp ax, cx) and reads and writes an int through the third.
+0x00524c17	?fn_00524c17@@YAFHHH@Z	?fn_00524c17@@YAFFFPAH@Z
+# 0x0051959f loads ecx with the object at 0x0096eca8 for the call (mov edi, 0x96eca8; mov ecx, edi), as the other callers do: a member, not a __stdcall function.
+0x00528fbc	?fn_00528fbc@@YGMJJ@Z	?fn_00528fbc@tObject_0096eca8@@QAEMHH@Z
+# Slot 0 of tStrManagerPart's vftable (0x007992e8), named by its type information: the deleting destructor VC6 writes for the class.
+0x00435be6	?scalar_deleting_destructor@tStrManagerPart@@QAEPAXE@Z	??_GtStrManagerPart@@UAEPAXI@Z

@@ -13,6 +13,7 @@
 class fn_0058d541_owner
 {
 public:
+	tIdiom fn_0058d41e();
 	tIdiom fn_0058d541( std::string name );
 	tIdiom fn_0058d68d( std::string name );
 };

@@ -130,7 +130,7 @@ void fn_004587a5_Object::fn_0045b26e( tNetMsg_kCreateShipFromSpec *aMessage )
 	static tObject_0040ce21 marker("We can Rebuild it, but why?");
 	tShipSpecs specs;
 	specs.fn_00408ff5(&aMessage->field_0x24, 1);
-	tEntityShip *ship = (tEntityShip *)fn_00409793(&specs, aMessage->field_0x20, 1, (int)aMessage->field_0x74, aMessage->field_0x27c);
+	tEntityShip *ship = fn_00409793(&specs, aMessage->field_0x20, true, aMessage->field_0x74, aMessage->field_0x27c);
 	if ((g_008e1060.*GetPlayer(fn_005e8efa))() ==aMessage->field_0x20)
 	{
 		tNetMsg_kReadyToStart msg;

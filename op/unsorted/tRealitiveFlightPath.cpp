@@ -223,12 +223,10 @@ short fn_00526ee6(float x, float y)
 	return 0;
 }
 
-void __stdcall fn_00527012(unsigned short* angle);
 
 // Turns the offset of a point from an origin by an angle, in place (x and y only), and adds the
 // angle to a heading.
-// HYPOTHESIS: the argument names. What differs: the original keeps this across the call to
-// 0x00527012 (mov edi, ecx; mov ecx, edi), so that function is probably a member, not __stdcall.
+// HYPOTHESIS: the argument names.
 // FUNCTION: STARFLEETOP 0x00526fa0
 void tRealitiveFlightPath::fn_00526fa0(tPoint3 origin, short angle, tPoint3* point, unsigned short* heading)
 {
@@ -246,10 +244,10 @@ void tRealitiveFlightPath::fn_00526fa0(tPoint3 origin, short angle, tPoint3* poi
 	}
 }
 
-// HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff; the callee pops its argument and
-// reads no this, so it is written as a __stdcall function.
+// HYPOTHESIS: wraps a 13-bit value (an angle) into 0..0x1fff. A member, though it reads no this:
+// 0x00526fa0 keeps its own this for the call (mov edi, ecx; mov ecx, edi).
 // FUNCTION: STARFLEETOP 0x00527012
-void __stdcall fn_00527012(unsigned short* angle)
+void tRealitiveFlightPath::fn_00527012(unsigned short* angle)
 {
 	if ((short)*angle < 0)
 	{

@@ -2,6 +2,9 @@
 
 #include "unsorted/tSeqScene.h"
 #include "unsorted/tScrollBar.h"
+#include "unsorted/tBtnBase.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+#include "unsorted/tUIStage.h"	// tMainStage
 
 // FUNCTION: STARFLEETOP 0x0067dbc0
 void tSeqScene::fn_0067dbc0()
@@ -68,6 +71,127 @@ public:
 };
 
 extern fn_00674250_Owner *g_00c690d0;
+
+// HYPOTHESIS: one record of the table at +0xdc: what the scene shows at an index now.
+struct fn_0067de00_Entry
+{
+	unsigned short kind;	// 0 nothing, 1 a tObjBase, 2 a tBtnBase, else an object the stage makes
+	unsigned short id;
+	short x;
+	short y;
+	tObjBase *object;
+};
+
+// MATCH-ONLY: the original inlined this setter; it has no address of its own.
+inline void fn_0067de00_SetImages(tBtnBase *button, int id, unsigned char visible)
+{
+	button->field_48 = id;
+	button->fn_00698b20(id, id - 2, id - 1, visible);
+}
+
+// MATCH-ONLY: the original inlined this too: it reads the position before it tests the stage.
+inline tVisObject *fn_0067de00_Make(int id, tVisGroup *group, int x, int y, short order)
+{
+	return g_00c690d0 ? ((tMainStage *)g_00c690d0)->fn_00674840(id, group, x, y, order) : 0;
+}
+
+// Plays one frame: a count, then for each change an index and the four words of its record.
+// Returns the address of the next frame.
+// FUNCTION: STARFLEETOP 0x0067de00
+int tSeqScene::vfunction41(int frame)
+{
+	unsigned char *data = (unsigned char *)frame;
+	unsigned char count = *data++;
+	while (count-- > 0)
+	{
+		unsigned char index = *data++;
+		fn_0067de00_Entry *entry = &((fn_0067de00_Entry *)field_DC)[index];
+		unsigned short oldKind = entry->kind;
+		unsigned short oldId = entry->id;
+		short oldX = entry->x;
+		short oldY = entry->y;
+		tObjBase *object = entry->object;
+		short *words = (short *)data;
+		entry->kind = *words++;
+		entry->id = *words++;
+		entry->x = *words++;
+		entry->y = *words++;
+		data = (unsigned char *)words;
+		short order = (short)(field_44 - index);
+		int id = fn_0067cc50(entry->id);
+		if (object)
+		{
+			if (entry->kind == oldKind)
+			{
+				if (entry->x != oldX || entry->y != oldY)
+					object->vfunction7(field_3C.x + entry->x, field_3C.y + entry->y);
+				switch (entry->kind)
+				{
+				case 1:
+					if (id != oldId)
+						object->fn_0067cf70((c_tObjBase_Field4C *)g_00c69100.fn_00677380(id), 0);
+					break;
+				case 2:
+					if (id != oldId)
+						fn_0067de00_SetImages((tBtnBase *)object, id, true);
+					break;
+				}
+				continue;
+			}
+			vfunction6(object, 1);
+			delete object;
+		}
+		entry->object = 0;
+		switch (entry->kind)
+		{
+		case 0:
+			break;
+		case 1:
+			object = new tObjBase;
+			if (object)
+			{
+				object->field_44 = order;
+				object->vfunction7(field_3C.x + entry->x, field_3C.y + entry->y);
+				vfunction5(object);
+				object->fn_0067cf70((c_tObjBase_Field4C *)g_00c69100.fn_00677380(id), 0);
+			}
+			entry->object = object;
+			break;
+		case 2:
+			object = new tBtnBase;
+			if (object)
+			{
+				object->field_44 = order;
+				object->field_40 &= ~2;
+				object->vfunction7(field_3C.x + entry->x, field_3C.y + entry->y);
+				vfunction5(object);
+				fn_0067de00_SetImages((tBtnBase *)object, id, ((unsigned int)object->field_40 >> 1) & 1);
+			}
+			entry->object = object;
+			break;
+		default:
+			entry->object = fn_0067de00_Make(id, this, entry->x, entry->y, order);
+			break;
+		}
+	}
+
+	tRect bounds(0x7fff, 0x7fff, -0x8000, -0x8000);
+	for (tVisObject *child = field_24; child; child = child->field_04)
+	{
+		if (child->field_34.left < bounds.left)
+			bounds.left = child->field_34.left;
+		if (child->field_34.top < bounds.top)
+			bounds.top = child->field_34.top;
+		if (child->field_34.right > bounds.right)
+			bounds.right = child->field_34.right;
+		if (child->field_34.bottom > bounds.bottom)
+			bounds.bottom = child->field_34.bottom;
+	}
+	// The original compares the corners crosswise, as 0x0067d6a0 does.
+	if (bounds.left != field_34.right || bounds.top != field_34.bottom || bounds.right != field_34.left || bounds.bottom != field_34.top)
+		field_34 = bounds;
+	return (int)data;
+}
 
 // FUNCTION: STARFLEETOP 0x0067e1a0
 void tSeqScene::vfunction44()
