@@ -11,7 +11,7 @@
 extern const char* g_0086fe9c;
 extern const char* g_0086fea0;
 
-#include "unsorted/fn_005b56d5_owner.h"
+
 #include <istream>
 #include "unsorted/tDataFactory.h"
 #include "unsorted/fn_0040503b.h"
@@ -27,32 +27,32 @@ extern const char* g_0086fea0;
 
 
 // FUNCTION: STARFLEETOP 0x005b56d5
-bool fn_005b56d5_owner::fn_005b56d5( int type )
+bool tDataFactory::fn_005b56d5( int type )
 {
 	char text[32];
 
-	if( m_2c ) {
+	if( field_2c ) {
 		switch( type ) {
 		case 0:
-			m_2c->AddEntry( "Data/type", g_0086fe9c, tGFEntry::eGFEntryType( 2 ) );
-			m_2c->vfunction20( "Warning" );
-			m_2c->vfunction21( "Data/Sizes" );
-			m_2c->vfunction21( "Data/Offsets" );
+			field_2c->AddEntry( "Data/type", g_0086fe9c, tGFEntry::eGFEntryType( 2 ) );
+			field_2c->vfunction20( "Warning" );
+			field_2c->vfunction21( "Data/Sizes" );
+			field_2c->vfunction21( "Data/Offsets" );
 			break;
 
 		case 1:
-			m_2c->AddEntry( "Data/type", g_0086fea0, tGFEntry::eGFEntryType( 2 ) );
-			m_2c->AddEntry( "Warning", "Do not manually edit this file.", tGFEntry::eGFEntryType( 2 ) );
-			m_2c->AddEntry( "Data/Offsets/Data", "0", tGFEntry::eGFEntryType( 0 ) );
-			m_2c->AddEntry( "Data/Offsets/Text", "0", tGFEntry::eGFEntryType( 0 ) );
+			field_2c->AddEntry( "Data/type", g_0086fea0, tGFEntry::eGFEntryType( 2 ) );
+			field_2c->AddEntry( "Warning", "Do not manually edit this file.", tGFEntry::eGFEntryType( 2 ) );
+			field_2c->AddEntry( "Data/Offsets/Data", "0", tGFEntry::eGFEntryType( 0 ) );
+			field_2c->AddEntry( "Data/Offsets/Text", "0", tGFEntry::eGFEntryType( 0 ) );
 			sprintf( text, "%d", sizeof( char* ) );
-			m_2c->AddEntry( "Data/Sizes/string", text, tGFEntry::eGFEntryType( 0 ) );
+			field_2c->AddEntry( "Data/Sizes/string", text, tGFEntry::eGFEntryType( 0 ) );
 			sprintf( text, "%d", sizeof( int ) );
-			m_2c->AddEntry( "Data/Sizes/int", text, tGFEntry::eGFEntryType( 0 ) );
+			field_2c->AddEntry( "Data/Sizes/int", text, tGFEntry::eGFEntryType( 0 ) );
 			sprintf( text, "%d", sizeof( float ) );
-			m_2c->AddEntry( "Data/Sizes/float", text, tGFEntry::eGFEntryType( 0 ) );
+			field_2c->AddEntry( "Data/Sizes/float", text, tGFEntry::eGFEntryType( 0 ) );
 			sprintf( text, "%d", sizeof( int ) );
-			m_2c->AddEntry( "Data/Sizes/index", text, tGFEntry::eGFEntryType( 0 ) );
+			field_2c->AddEntry( "Data/Sizes/index", text, tGFEntry::eGFEntryType( 0 ) );
 			break;
 		}
 		return true;
@@ -61,17 +61,17 @@ bool fn_005b56d5_owner::fn_005b56d5( int type )
 }
 
 // FUNCTION: STARFLEETOP 0x005b5a32
-tGFSection* fn_005b56d5_owner::fn_005b5a32( std::string name )
+tGFSection* tDataFactory::fn_005b5a32( std::string name )
 {
-	return m_38 ? m_38->FindSection( name ) : 0;
+	return field_38 ? field_38->FindSection( name ) : 0;
 }
 
 // FUNCTION: STARFLEETOP 0x005b5a9e
-bool fn_005b56d5_owner::fn_005b5a9e( void* target, tGFSection* section, void* context )
+bool tDataFactory::fn_005b5a9e( std::istream* stream, tGFSection* section, tGFSection* context )
 {
 	if( section && context ) {
 		for( tGFSection* child = section->GetFirstSection(); child; child = child->GetNextSection() )
-			fn_005b5ae0( target, child, context );
+			fn_005b5ae0( stream, child, context );
 		return true;
 	}
 	return false;
@@ -81,7 +81,7 @@ bool fn_005b56d5_owner::fn_005b5a9e( void* target, tGFSection* section, void* co
 // the members of a class, once or as often as an array's count says. The original never reads past
 // a text's first character (0x005b5e76): its loop ends only when that character is 0 or EOF.
 // FUNCTION: STARFLEETOP 0x005b5ae0
-bool fn_005b56d5_owner::fn_005b5ae0( void* target, tGFSection* section, void* context )
+bool tDataFactory::fn_005b5ae0( std::istream* stream, tGFSection* section, tGFSection* context )
 {
 	std::string typeName;
 	std::string value;
@@ -93,11 +93,11 @@ bool fn_005b56d5_owner::fn_005b5ae0( void* target, tGFSection* section, void* co
 	if( section && context && section->GetEntry( "type",&typeName, &entryType ) ) {
 		name = section->GetName();
 
-		std::istream* stream = (std::istream*)target;
-		tGFSection* parent = (tGFSection*)context;
+
+		tGFSection* parent = context;
 		int count = 1;
 		bool isArray = false;
-		int typeIndex = ( (tDataFactory*)this )->fn_005b5136( typeName );
+		int typeIndex = fn_005b5136( typeName );
 
 		section->GetEntry( "range",&value, &entryType );
 		{
@@ -108,9 +108,9 @@ bool fn_005b56d5_owner::fn_005b5ae0( void* target, tGFSection* section, void* co
 		}
 		if( fn_0040503b( value, "array" ) ) {
 			isArray = true;
-			*m_14c = 0;
-			stream->read( m_4c, m_3c[0] );
-			count = *m_14c;
+			*field_14c = 0;
+			stream->read( field_4c, field_3c[0] );
+			count = *field_14c;
 			parent = parent->AddSection( name );
 		}
 
@@ -124,18 +124,18 @@ bool fn_005b56d5_owner::fn_005b5ae0( void* target, tGFSection* section, void* co
 			case 0:
 			case 3:
 				entryType = tGFEntry::eGFEntryType_Int;
-				*m_14c = 0;
-				stream->read( m_4c, m_3c[typeIndex] );
-				sprintf( text, "%d", *m_14c );
+				*field_14c = 0;
+				stream->read( field_4c, field_3c[typeIndex] );
+				sprintf( text, "%d", *field_14c );
 				value = text;
 				parent->AddEntry( name, value, entryType );
 				break;
 
 			case 1:
 				entryType = tGFEntry::eGFEntryType_Float;
-				*m_150 = 0;
-				stream->read( m_4c, m_3c[1] );
-				sprintf( text, "%f", *m_150 );
+				*field_150 = 0;
+				stream->read( field_4c, field_3c[1] );
+				sprintf( text, "%f", *field_150 );
 				value = text;
 				parent->AddEntry( name, value, entryType );
 				break;
@@ -143,22 +143,22 @@ bool fn_005b56d5_owner::fn_005b5ae0( void* target, tGFSection* section, void* co
 			case 2:
 				{
 					entryType = tGFEntry::eGFEntryType_String;
-					*m_14c = 0;
-					stream->read( m_4c, m_3c[2] );
-					m_24 = stream->tellg();
-					stream->seekg( m_28 + m_20 + *m_14c );
+					*field_14c = 0;
+					stream->read( field_4c, field_3c[2] );
+					field_24 = stream->tellg();
+					stream->seekg( field_28 + field_20 + *field_14c );
 					char character = stream->peek();
 					value = "";
 					while( character && character != EOF )
 						value += character;
-					stream->seekg( m_24 );
+					stream->seekg( field_24 );
 					parent->AddEntry( name, value, entryType );
 				}
 				break;
 
 			default:
 				{
-					tGFSection* classSection = m_30->FindSection( typeName );
+					tGFSection* classSection = field_30->FindSection( typeName );
 					if( classSection ) {
 						std::string kind;
 						if( classSection->GetEntry( "type", &kind, 0 ) && fn_0040503b( kind, "class" ) )

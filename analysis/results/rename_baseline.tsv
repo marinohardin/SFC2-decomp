@@ -831,3 +831,7 @@ address	base symbol	new symbol
 0x00698b20	?fn_00698b20@tBtnBase@@QAE_NHHHH@Z	?fn_00698b20@tBtnBase@@QAE_NHHHE@Z
 # 0x00526fa0 keeps its own this for the call (mov edi, ecx; mov ecx, edi): a member, not a __stdcall function.
 0x00527012	?fn_00527012@@YGXPAG@Z	?fn_00527012@tRealitiveFlightPath@@QAEXPAG@Z
+# ReadStream, a slot of tDataFactory, calls 0x005b5a9e and 0x005b56d5 on its own this, 0x005b8538 calls 0x005b5a32 on its tDataFactory, and 0x005b5ae0 calls a tDataFactory member and 0x005b5a9e on its this. ReadStream passes its stream and two sections.
+0x005b56d5	?fn_005b56d5@fn_005b56d5_owner@@QAE_NH@Z	?fn_005b56d5@tDataFactory@@QAE_NH@Z
+0x005b5a32	?fn_005b5a32@fn_005b56d5_owner@@QAEPAVtGFSection@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b5a32@tDataFactory@@QAEPAVtGFSection@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005b5a9e	?fn_005b5a9e@fn_005b56d5_owner@@QAE_NPAXPAVtGFSection@@0@Z	?fn_005b5a9e@tDataFactory@@QAE_NPAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAVtGFSection@@1@Z
