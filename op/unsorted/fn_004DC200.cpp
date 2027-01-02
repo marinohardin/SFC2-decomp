@@ -95,6 +95,9 @@ tESG2::tESG2(int param_1, fn_004e1e99_arg* param_2)
 	field_4e0 = 0.0f;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004dc381 _$E8
+
 // FUNCTION: STARFLEETOP 0x004dc382
 // FUNCTION: STARFLEETOP 0x004dc39e
 tESG2::~tESG2()
@@ -179,6 +182,9 @@ unsigned tESG2::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags,
 	}
 	return aFlags;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004dc62c _$E10
 
 // FUNCTION: STARFLEETOP 0x004dc62d
 void tESG2::fn_004dc62d()

@@ -125,3 +125,12 @@ void tMultiDisruptorPanel::vfunction5( int *p )
 	}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493c55 _$E5
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493c56 _$E4
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493c57 _$E3

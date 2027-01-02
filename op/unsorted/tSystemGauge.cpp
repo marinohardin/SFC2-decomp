@@ -24,6 +24,9 @@ void tSystemGauge::vfunction42()
 	static tObject_0040ce21 marker( "coca cola" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c49e4 _$E3
+
 // HYPOTHESIS: the factory registered as "TransGauge" (0x004cb14a).
 // FUNCTION: STARFLEETOP 0x004c49e5
 tVisObject *fn_004c49e5()

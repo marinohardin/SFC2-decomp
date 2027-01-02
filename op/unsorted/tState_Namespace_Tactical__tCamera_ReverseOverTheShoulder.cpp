@@ -137,6 +137,9 @@ void tCamera_ReverseOverTheShoulder::vfunction3( int arg1 )
 	( (tMatrix *) arg1 )->mPostTranslate( 0.0f, -( back - field_10 ), 0.0f );
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004aef08 _$E3
+
 // FUNCTION: STARFLEETOP 0x004aef09
 void tCamera_ReverseOverTheShoulder::vfunction5( float arg1 )
 {

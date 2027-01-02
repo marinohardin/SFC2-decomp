@@ -40,6 +40,9 @@ tHellborePanel::tHellborePanel( tBaseWeapon *weapon )
 	static tObject_0040ce21 marker( "A6 hellbore" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004905bb _$E3
+
 // FUNCTION: STARFLEETOP 0x004905bc
 void tHellborePanel::vfunction7()
 {
@@ -87,3 +90,12 @@ void tHellborePanel::vfunction5( int *p )
 	}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004906f5 _$E7
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004906f6 _$E6
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004906f7 _$E5

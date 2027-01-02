@@ -263,6 +263,12 @@ void tEntityShip::fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTran
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00417ee6 _$E18
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00417ee7 _$E17
+
 // HYPOTHESIS: a member of this class, by the members it reads: it sends units over to the ship given.
 // Kind 0 moves boarding parties, 3 moves engineers or a held item, and 1 and 2 are raids on a weapon or
 // a system, settled by a roll from 1 to 60 and the defenders the target has for its size.

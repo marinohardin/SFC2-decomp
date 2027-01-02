@@ -301,6 +301,9 @@ float tCloakSystem::mDetermineCloakWeaponRange(float range, int param_2)
     return result;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00438606 _$E5
+
 // HYPOTHESIS: double and float constants in the original's read-only data.
 extern double g_0079a148;
 extern float g_007959c8;
@@ -333,6 +336,9 @@ float tCloakSystem::mDetermineCloakSeekingWeaponDamageModifier(int param_1, int 
     }
     return 1.0f;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004386bb _$E7
 
 // FUNCTION: STARFLEETOP 0x004386bc
 // HYPOTHESIS: counts field_90 down by the elapsed time, stopping at zero.

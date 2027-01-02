@@ -21,3 +21,6 @@ tFx_HeavyDisruptor *fn_004f5490()
 	static tObject_0040ce21 report("Whatchu talkin' about Willis?");
 	return new tFx_HeavyDisruptor;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f54ec _$E2

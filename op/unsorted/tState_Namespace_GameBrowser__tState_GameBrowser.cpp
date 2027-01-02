@@ -281,6 +281,9 @@ bool tState_GameBrowser::vfunction4()
 	return true;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0046509f _$E20
+
 // The last branch of the message 0x202 sets the fourth list from itself and leaves the third
 // alone, as the original does.
 // FUNCTION: STARFLEETOP 0x004650a0
@@ -419,6 +422,12 @@ void tState_GameBrowser::vfunction3()
 		fn_00465563();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00465561 _$E23
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00465562 _$E22
+
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
 // It selects the game whose name 0x0052975b answers, shows it and posts the message 0x10002.
 // FUNCTION: STARFLEETOP 0x00465563
@@ -551,6 +560,9 @@ void tState_GameBrowser::fn_00465916()
 	gObject_0092deb4->vfunction10( id, 0, 0 );
 	fn_00469e0c( g_00844c38 );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00465a66 _$E25
 
 // It keeps two numbers of the selected game from its session's record, then reads its settings.
 // FUNCTION: STARFLEETOP 0x00465a67

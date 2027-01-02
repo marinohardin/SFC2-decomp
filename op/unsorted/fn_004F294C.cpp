@@ -21,3 +21,6 @@ tFx_ESGLance *fn_004f294c()
 	static tObject_0040ce21 report("blah");
 	return new tFx_ESGLance;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f29a8 _$E2

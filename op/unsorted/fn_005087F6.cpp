@@ -21,3 +21,6 @@ tFx_TRBeam *fn_005087f6()
 	static tObject_0040ce21 report("insert comment here");
 	return new tFx_TRBeam;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00508852 _$E2

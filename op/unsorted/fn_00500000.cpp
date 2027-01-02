@@ -20,6 +20,9 @@ tFx_Phaser *fn_0050037b( tBmpSurf *arg )
 	return new tFx_Phaser( arg );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x005003da _$E3
+
 float fn_005050e2( float value );
 
 #include <stdlib.h>

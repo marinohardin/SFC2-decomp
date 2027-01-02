@@ -291,6 +291,9 @@ void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfu
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0047ea2d _$E26
+
 // FUNCTION: STARFLEETOP 0x0047ea2e
 bool tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfunction4()
 {

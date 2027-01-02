@@ -21,3 +21,6 @@ tFx_Disruptor *fn_004ee92f()
 	static tObject_0040ce21 report("Go straight to Hell");
 	return new tFx_Disruptor;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ee98b _$E2

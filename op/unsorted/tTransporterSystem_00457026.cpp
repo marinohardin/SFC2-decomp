@@ -76,6 +76,9 @@ void tTransporterSystem::fn_00457026( struct tPoint3 aPoint )
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045721d _$E16
+
 // The library's vector::erase( iterator ) for the transporter's hold items.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0045721e

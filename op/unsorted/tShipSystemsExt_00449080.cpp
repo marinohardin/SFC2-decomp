@@ -108,3 +108,12 @@ tIndividualShipSystem* tShipSystemsExt::vfunction55( int param_1, int param_2, i
     vfunction39();
     return system;
 }
+
+// The exit destructor of `probe`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00449877 _$E18
+
+// The exit destructor of `officer`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00449878 _$E17
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00449879 _$E16

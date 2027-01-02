@@ -576,6 +576,9 @@ void tEntityMgr::fn_00423831()
     }
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004239b9 _$E24
+
 // FUNCTION: STARFLEETOP 0x004239ba
 // HYPOTHESIS: the SDK's mSetPlayerNumber (same signature); player numbers are
 // one-based, and each player's IDs start after the server-controlled block.
@@ -655,6 +658,9 @@ void tEntityMgr::mMakeContectWithAnyPhysicalObject(int32 ContactID)
         }
     }
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00423b3a _$E26
 
 // HYPOTHESIS: a function pointer at 0x008ac574 that stores the square root of
 // its first argument through the second (unsorted/tSfcApp3d.cpp declares it
@@ -791,6 +797,9 @@ iTruth tEntityMgr::mDetectCollision(tEntity *pEntity1, tEntity *pEntity2, iTruth
     }
     return kFalse;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0042402c _$E28
 
 // FUNCTION: STARFLEETOP 0x0042402d
 // HYPOTHESIS: the SDK's mDetectProximityCollision(tEntity*, tEntity*, float,
@@ -929,6 +938,9 @@ iTruth tEntityMgr::mDetectProximityCollision(tEntity *pEntity1, tEntity *pEntity
     return kFalse;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0042452b _$E30
+
 // FUNCTION: STARFLEETOP 0x0042452c
 // HYPOTHESIS: the SDK's mDirectionToPoint(tEntity*, tPoint3), by its signature
 // (an entity and a point by value, a tAngle back; the marker's text is "Where
@@ -951,6 +963,9 @@ tAngle tEntityMgr::mDirectionToPoint(tEntity *From, tPoint3 location)
     return (facing - (ArcTangent(direction.x, direction.y) & 0x1fff)) & 0x1fff;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004245e0 _$E32
+
 // FUNCTION: STARFLEETOP 0x004245e1
 tAngle tEntityMgr::fn_004245e1(tEntity *pFrom, tEntity *pTarget)
 {
@@ -969,6 +984,9 @@ tAngle tEntityMgr::fn_004245e1(tEntity *pFrom, tEntity *pTarget)
     direction.mNormalize();
     return (facing - (ArcTangent(direction.x, direction.y) & 0x1fff)) & 0x1fff;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004246aa _$E34
 
 // FUNCTION: STARFLEETOP 0x004246ab
 // HYPOTHESIS: the SDK's mGetDistanceFromEntities(const tID, const tID): looks
@@ -1015,6 +1033,9 @@ float tEntityMgr::mGetDistanceFromEntities(const tEntity *pEntity1, const tEntit
     return -1.0f;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004247dc _$E36
+
 // FUNCTION: STARFLEETOP 0x004247dd
 // HYPOTHESIS: the SDK's ID overload of mGetDistanceFromEntityToPoint: looks the
 // ID up and passes the entity to the overload that follows it (0x00424801).
@@ -1043,6 +1064,9 @@ float tEntityMgr::mGetDistanceFromEntityToPoint(const tEntity *pEntity, const tP
         return 0.0f;
     return distance;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004248b4 _$E38
 
 // HYPOTHESIS: a dword at 0x0090b670 compared with 1 before the player's ship
 // may change; its meaning is not known.
@@ -1113,6 +1137,9 @@ tObject_00423831_entity *tEntityMgr::fn_0042496f(tID id)
     return (tObject_00423831_entity *)fn_004249c0(mFindID(id));
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004249bf _$E40
+
 // FUNCTION: STARFLEETOP 0x004249c0
 // HYPOTHESIS: the SDK's mCastToPhysical(tEntity *), as the callers above use
 // it; bit 2 of fClassification is taken to mark a physical entity, as bit 4
@@ -1132,6 +1159,9 @@ tObject_00423a6a_entity *tEntityMgr::fn_004249d3(tID id)
     static tObject_0040ce21 marker("Physical objects here.");
     return fn_00424a24(mFindID(id));
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00424a23 _$E42
 
 // FUNCTION: STARFLEETOP 0x00424a24
 // HYPOTHESIS: a cast like mCastToPhysical (0x004249c0); bit 1 of

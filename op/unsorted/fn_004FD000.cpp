@@ -22,6 +22,9 @@ tFx_Mauler *fn_004fd339()
 	return new tFx_Mauler;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004fd395 _$E2
+
 // MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
 // only when its line holds no brace or parenthesis.
 #define g_00946298_VALUE { \

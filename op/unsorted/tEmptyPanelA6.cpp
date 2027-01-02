@@ -27,3 +27,6 @@ tEmptyPanelA6::tEmptyPanelA6()
 	vfunction4();
 	static tObject_0040ce21 marker( "A6 empty" );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0048ff3b _$E3

@@ -9,6 +9,9 @@ unsigned tHellbore::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFl
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e0a4e _$E2
+
 extern const float g_00797558;
 extern const float g_00798018;
 
@@ -30,6 +33,9 @@ tHellbore::tHellbore(int param_1, fn_004e1e99_arg* param_2)
 	field_110 = 2;
 	vfunction148();
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e0b0f _$E4
 
 // FUNCTION: STARFLEETOP 0x004e0b10
 void tHellbore::vfunction124(int param_1)

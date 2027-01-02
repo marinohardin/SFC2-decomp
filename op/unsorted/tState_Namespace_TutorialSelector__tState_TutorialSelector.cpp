@@ -390,4 +390,7 @@ void tState_TutorialSelector::vfunction3()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00488c52 _$E17
+
 }

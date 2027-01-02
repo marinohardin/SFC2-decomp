@@ -180,6 +180,9 @@ bool fn_00469c0a_owner::fn_00469c0a(int *ev)
 	return false;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00469c83 _$E32
+
 // FUNCTION: STARFLEETOP 0x00469c84
 bool fn_00469c0a_owner::fn_00469c84(c_0046aa10_message *msg)
 {

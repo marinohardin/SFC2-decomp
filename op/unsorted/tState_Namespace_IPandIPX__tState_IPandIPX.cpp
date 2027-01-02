@@ -172,6 +172,9 @@ bool tState_IPandIPX::vfunction2()
 	return true;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00473df6 _$E28
+
 // FUNCTION: STARFLEETOP 0x00473df7
 bool tState_IPandIPX::vfunction4()
 {
@@ -188,6 +191,9 @@ bool tState_IPandIPX::vfunction4()
 	field_0xc8 = 0;
 	return true;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00473e86 _$E30
 
 // The object at 0x008e1060 is the tEntityMgr; the byte cleared at +0x14 is its protected fHost, so
 // it is written through the table's view, as in 0x0047685b.
@@ -307,6 +313,12 @@ void tState_IPandIPX::vfunction3()
 	fn_00474e22();
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004741ed _$E33
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004741ee _$E32
+
 // FUNCTION: STARFLEETOP 0x004741ef
 void tState_IPandIPX::vfunction6( int param_1 )
 {
@@ -358,6 +370,9 @@ void tState_IPandIPX::fn_00474222()
 	gObject_008e1060.fField00[0x14] = 0;
 	fn_00469e0c( g_00849210 );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0047435e _$E35
 
 // It keeps two numbers of the selected session from its record and, once per selection, shows the
 // session's settings and its map.

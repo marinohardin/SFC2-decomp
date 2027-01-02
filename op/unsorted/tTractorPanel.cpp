@@ -45,6 +45,9 @@ tTractorPanel::tTractorPanel( tTractorSystem *system )
 	fn_004d3564( "A6_TRACTOR", "mTractorRotate", system->field_14c + 1 );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049300c _$E15
+
 // FUNCTION: STARFLEETOP 0x0049300d
 void tTractorPanel::vfunction6()
 {
@@ -125,3 +128,6 @@ void tTractorPanel::vfunction5( int *p )
 	}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004931c1 _$E17

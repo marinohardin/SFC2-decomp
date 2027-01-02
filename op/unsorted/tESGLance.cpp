@@ -54,6 +54,9 @@ tESGLance::tESGLance(int param_1, fn_004e1e99_arg* param_2)
 	field_110 = 13;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ddea0 _$E8
+
 // FUNCTION: STARFLEETOP 0x004ddea1
 unsigned tESGLance::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -61,6 +64,9 @@ unsigned tESGLance::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFl
 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ddee5 _$E10
 
 // FUNCTION: STARFLEETOP 0x004ddee6
 void tESGLance::vfunction148()

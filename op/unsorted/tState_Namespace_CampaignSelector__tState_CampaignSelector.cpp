@@ -499,6 +499,9 @@ void tState_CampaignSelector::vfunction3()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045f1e3 _$E32
+
 // The casts name 0x0045f368, 0x00460610, 0x0046052c and 0x0046018d by their claims; 0x0045f368 is
 // called with this state in ecx.
 // FUNCTION: STARFLEETOP 0x0045f1e4

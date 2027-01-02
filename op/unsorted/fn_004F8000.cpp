@@ -12,3 +12,6 @@ tFx_Base *fn_004f8057( float a, long id, tPoint3 position, float size )
 	static fn_0040ce21_type marker( "See you in Hell" );
 	return new tFx_HellboreBlast( a, id, position, size );
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004f80da _$E2

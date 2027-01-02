@@ -140,6 +140,9 @@ void tDragBar::vfunction48()
 	static tObject_0040ce21 marker("Wag the dog");
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004bfd71 _$E3
+
 // FUNCTION: STARFLEETOP 0x004bfd72
 void tDragBar::vfunction1( long param_1 )
 {

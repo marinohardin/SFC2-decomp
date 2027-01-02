@@ -124,6 +124,9 @@ bool fn_004587a5_Object::fn_0045884c()
 	return true;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00458927 _$E42
+
 // FUNCTION: STARFLEETOP 0x00458928
 void fn_004587a5_Object::fn_00458928()
 {
@@ -203,6 +206,12 @@ int fn_004587a5_Object::fn_004589a0()
 	}
 	return 0;
 }
+
+// The exit destructor of `zap`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00458b0a _$E45
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00458b0b _$E44
 
 #include <memory>
 
@@ -611,6 +620,39 @@ int fn_004587a5_Object::fn_00458b0c()
 	while (buffer);
 	return 0;
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0dc _$E76
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0dd _$E75
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0de _$E74
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0df _$E73
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e0 _$E71
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e1 _$E70
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e2 _$E69
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e3 _$E68
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e4 _$E67
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e5 _$E66
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0045a0e6 _$E65
 
 // MATCH-ONLY: the atexit destructor of fn_00458b0c's static list of ships, which VC6 generates with
 // no source line.

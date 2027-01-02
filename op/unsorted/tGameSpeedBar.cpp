@@ -48,6 +48,9 @@ void tGameSpeedBar::vfunction37( tAsset *asset )
 	speed->vfunction2( (long)(float)g_009250a0_Owner::g_009250a0 );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c035f _$E4
+
 // FUNCTION: STARFLEETOP 0x004c0360
 void tGameSpeedBar::vfunction55( float value )
 {

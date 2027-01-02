@@ -136,6 +136,9 @@ void tFx_TRBeam::fn_0050816e(class tView3D *view)
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0050878c _$E5
+
 // FUNCTION: STARFLEETOP 0x0050878d
 void tFx_TRBeam::vfunction2(void *a)
 {

@@ -296,6 +296,9 @@ void tHelmOfficerSystem::fn_0043bdb6(bool param_1)
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0043beec _$E15
+
 // MATCH-ONLY: 0x0043beed reads its four factors from constants of its own (0x0079bc2c to 0x0079bc38),
 // not from the pooled ones; the 6.0 of 0x0043bf5e is the pooled one at 0x00797298.
 static const float k_0079bc2c = 6.0f, k_0079bc30 = 5.5f, k_0079bc34 = 4.5f, k_0079bc38 = 4.0f;

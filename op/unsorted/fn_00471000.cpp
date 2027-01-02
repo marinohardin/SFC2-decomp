@@ -205,6 +205,9 @@ bool tState_Multiplayer::fn_004717da()
 	return true;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004718a1 _$E3
+
 // FUNCTION: STARFLEETOP 0x004718a2
 void tState_Multiplayer::fn_004718a2()
 {

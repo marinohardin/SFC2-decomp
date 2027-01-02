@@ -13,3 +13,6 @@ tFx_Photon *fn_00500f26()
 	static tObject_0040ce21 report("Sam Itches?");
 	return new tFx_Photon;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00500f85 _$E2

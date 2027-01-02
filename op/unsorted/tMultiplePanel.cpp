@@ -37,6 +37,9 @@ tMultiplePanel::tMultiplePanel()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493709 _$E3
+
 // FUNCTION: STARFLEETOP 0x0049370a ??_GtMultiplePanel@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00493726
@@ -158,3 +161,12 @@ void tMultiplePanel::vfunction5( int *p )
 		vfunction2( sound );
 	vfunction8();
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493a21 _$E7
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493a22 _$E6
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00493a23 _$E5

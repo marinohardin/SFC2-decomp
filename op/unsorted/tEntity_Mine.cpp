@@ -218,6 +218,12 @@ void tEntity_Mine::vfunction5()
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00412bf2 _$E22
+
+// The exit destructor of `dead`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00412bf3 _$E21
+
 // FUNCTION: STARFLEETOP 0x00412bf4
 void tEntity_Mine::vfunction26(short a1, int a2, int a3, int a4, int a5)
 {

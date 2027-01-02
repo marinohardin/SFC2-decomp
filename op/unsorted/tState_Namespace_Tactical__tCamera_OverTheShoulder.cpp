@@ -216,6 +216,9 @@ void tCamera_OverTheShoulder::vfunction3( int arg1 )
 	field_18 = forward;
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004aeaf4 _$E3
+
 // FUNCTION: STARFLEETOP 0x004aeaf5
 void tCamera_OverTheShoulder::vfunction5( float arg1 )
 {

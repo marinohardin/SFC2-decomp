@@ -22,6 +22,9 @@ unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int a
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e65e9 _$E8
+
 // HYPOTHESIS: a float constant; name not known.
 extern float g_007a8a28;
 
@@ -43,6 +46,9 @@ tPhotonTube::tPhotonTube(int param_1, fn_004e1e99_arg* param_2)
 	vfunction148();
 	field_470 = (unsigned char)field_148.fn_004d7099(g_007a8a28);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e66b9 _$E10
 
 extern tEntityMgr g_008e1060;
 // The first of the seven range bounds, which are floats in a row.

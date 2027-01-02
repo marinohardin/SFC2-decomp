@@ -35,6 +35,9 @@ void tMultiPhaserPanel::vfunction8()
 	static tObject_0040ce21 marker( "A6 multi phaser" );
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049467c _$E3
+
 // The next weapon of types 0x2c to 0x32, giving up after 101 tries.
 // FUNCTION: STARFLEETOP 0x0049467d
 tBaseWeapon *tMultiPhaserPanel::vfunction9( int n )
@@ -85,3 +88,9 @@ void tMultiPhaserPanel::vfunction5( int *p )
 		}
 	}
 }
+
+// The exit destructor of `online`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049478a _$E6
+
+// The exit destructor of `offline`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x0049478b _$E5

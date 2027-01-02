@@ -143,6 +143,9 @@ long fn_004ece80(const char *name, char param_2, long param_3)
 	return handle;
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ecee2 _$E19
+
 // FUNCTION: STARFLEETOP 0x004ecee3
 void fn_004ecee3()
 {
@@ -166,6 +169,9 @@ void fn_004ecee3()
 	}
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ecf66 _$E21
+
 // Advances the effects' clock and keeps the step since the last call.
 // FUNCTION: STARFLEETOP 0x004ecf67
 void fn_004ecf67()
@@ -175,6 +181,9 @@ void fn_004ecf67()
 	g_0092f618 = now - g_0092f61c;
 	g_0092f61c = now;
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ecfb2 _$E23
 
 // FUNCTION: STARFLEETOP 0x004ecfb3
 void fn_004ecfb3(tView3D *view)

@@ -41,6 +41,9 @@ iTruth tEntityControlShip::fn_00422939(tObject_0042310b_entry *entry)
 	return kTrue;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00422a35 _$E3
+
 // HYPOTHESIS: the ship's current position; +0x34 is tEntity's fCurrPos.
 // MATCH-ONLY: tObject_0042496f declares no members, so the offset is written out.
 // FUNCTION: STARFLEETOP 0x00422cba
@@ -80,6 +83,9 @@ void tEntityControlShip::fn_00422d13(int param_1)
 	}
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00422e10 _$E5
+
 // HYPOTHESIS: at most 32 times a second, damages the ship by param_1 with a chance of one in
 // forty for each point of param_1 plus one.
 // FUNCTION: STARFLEETOP 0x00422e11
@@ -100,3 +106,6 @@ void tEntityControlShip::fn_00422e11(int param_1)
 		}
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00422eda _$E7

@@ -33,6 +33,9 @@ tPhaserB::tPhaserB(int param_1, fn_004e1e99_arg* param_2)
     field_110 = 9;
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e4cd1 _$E8
+
 // FUNCTION: STARFLEETOP 0x004e4cd2
 unsigned tPhaserB::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -40,6 +43,9 @@ unsigned tPhaserB::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFla
 
     return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004e4d16 _$E10
 
 // HYPOTHESIS: the per-type table passed with its entry count, of the same kind as
 // tPhaserBank's tables.

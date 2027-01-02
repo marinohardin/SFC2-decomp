@@ -132,6 +132,9 @@ void tFx_Phaser::fn_004ffe39(tView3D *view)
 	}
 }
 
+// The exit destructor of `up`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00500305 _$E5
+
 // Passes its own ecx and argument on to the member above.
 
 

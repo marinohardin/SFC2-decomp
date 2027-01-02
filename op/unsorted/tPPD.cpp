@@ -17,6 +17,9 @@ unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, 
 	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
 }
 
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ea61b _$E7
+
 // HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's and vfunction116's first argument.
 extern unsigned char g_00857508[];
 
@@ -52,6 +55,9 @@ tPPD::tPPD(int param_1, fn_004e1e99_arg* param_2)
 		values.field_49c[i] = 0;
 	}
 }
+
+// The exit destructor of `marker`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004ea711 _$E10
 
 // FUNCTION: STARFLEETOP 0x004ea712
 bool tPPD::fn_004ea712(tPhysicalEntity *aTarget)

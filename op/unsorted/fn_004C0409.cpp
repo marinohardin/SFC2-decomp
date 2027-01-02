@@ -101,6 +101,9 @@ void tMusicVolBar::vfunction55( float value )
 	static tObject_0040ce21 report( "Party time" );
 }
 
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c05f7 _$E13
+
 // HYPOTHESIS: tSoundVolBar's step value (its destructor uses it); name and owner not known.
 // FUNCTION: STARFLEETOP 0x004c0618
 // FUNCTION: STARFLEETOP 0x004c060c
@@ -115,6 +118,9 @@ void tSoundVolBar::vfunction55( float value )
 	g_0084b47c->vfunction17( (int)value );
 	static tObject_0040ce21 report( "rock n roll" );
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c0688 _$E20
 
 extern float g_f0083e7ac;
 
@@ -153,6 +159,9 @@ void tScrollSpeedBar::vfunction55( float value )
 	fn_0050b2ad( value );
 	static tObject_0040ce21 report( "Evelyn Wood" );
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x004c07a2 _$E33
 
 // FUNCTION: STARFLEETOP 0x004c07a3
 tDragBar* fn_004c07a3()

@@ -508,6 +508,10 @@ void tPhysicalEntity::vfunction4(tObject_00413ac3_arg *aObject)
 		field_0x88->vfunction6(aObject, 0.0f, 0);
 	}
 }
+
+// The exit destructor of `report`, which the compiler writes; claimed by its symbol.
+// FUNCTION: STARFLEETOP 0x00413b33 _$E12
+
 // HYPOTHESIS: a counter the matrix cache at 0xdc is checked against; its meaning is not known.
 extern int gValue_00c7c140;
 // FUNCTION: STARFLEETOP 0x00413b34
