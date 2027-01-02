@@ -509,15 +509,17 @@ void fn_005faabe_owner::fn_005faabe(int a1, int a2, int a3, int a4, int a5)
 	}
 }
 
-// HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
+class fn_005fad0d_owner { public: void fn_005fad0d(int, int, int); };
+class fn_005fad10_owner { public: void fn_005fad10(int, int, int, int, int, int); };
+// HYPOTHESIS: a member, as 0x005faeed passes it an object in ecx; its class is not known.
 // FUNCTION: STARFLEETOP 0x005fad0d
-void __stdcall fn_005fad0d(int, int, int)
+void fn_005fad0d_owner::fn_005fad0d(int, int, int)
 {
 }
 
-// HYPOTHESIS: six stack arguments popped by the callee; types unknown.
+// HYPOTHESIS: a member, as 0x005faf03 passes it an object in ecx; its class and types are not known.
 // FUNCTION: STARFLEETOP 0x005fad10
-void __stdcall fn_005fad10(int, int, int, int, int, int)
+void fn_005fad10_owner::fn_005fad10(int, int, int, int, int, int)
 {
 }
 
@@ -575,33 +577,16 @@ void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)
 	a6->fn_005faabe(a1, a2, a3, a4, a5);
 }
 
-// HYPOTHESIS: the original passes a4 as the object of 0x005fad0d (thiscall); that callee's class is unknown, so it is called as claimed.
 // FUNCTION: STARFLEETOP 0x005faeed
-void fn_005faeed(int a1, int a2, int a3, int a4)
+void fn_005faeed(int a1, int a2, int a3, fn_005fad0d_owner *a4)
 {
-	// MATCH-ONLY: the receiver is in ecx and each word stays on the stack.
-	struct Word { int value; };
-	typedef void (__fastcall *Callback)(int, Word, Word, Word);
-	Word w1 = { a1 };
-	Word w2 = { a2 };
-	Word w3 = { a3 };
-	((Callback)fn_005fad0d)(a4, w1, w2, w3);
+	a4->fn_005fad0d(a1, a2, a3);
 }
 
-// HYPOTHESIS: the original passes a7 as the object of 0x005fad10 (thiscall); that callee's class is unknown, so it is called as claimed.
 // FUNCTION: STARFLEETOP 0x005faf03
-void fn_005faf03(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void fn_005faf03(int a1, int a2, int a3, int a4, int a5, int a6, fn_005fad10_owner *a7)
 {
-	// MATCH-ONLY: the receiver is in ecx and each word stays on the stack.
-	struct Word { int value; };
-	typedef void (__fastcall *Callback)(int, Word, Word, Word, Word, Word, Word);
-	Word w1 = { a1 };
-	Word w2 = { a2 };
-	Word w3 = { a3 };
-	Word w4 = { a4 };
-	Word w5 = { a5 };
-	Word w6 = { a6 };
-	((Callback)fn_005fad10)(a7, w1, w2, w3, w4, w5, w6);
+	a7->fn_005fad10(a1, a2, a3, a4, a5, a6);
 }
 
 // HYPOTHESIS: 0x0054814e is a three-byte body the linker shares; only its symbol and two arguments are known.
