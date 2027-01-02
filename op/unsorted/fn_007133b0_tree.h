@@ -17,7 +17,25 @@
 
 // The tree whose iterator's _Inc (0x007133b0) the original shares between its trees.
 typedef std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Imp fn_007133b0_tree;
+#ifdef fn_007133b0_INLINE_INC
+// MATCH-ONLY: the library's _Inc (<xtree>) as an inline specialization, for the unit whose copy of
+// std::_Distance (0x007072b0) expands it.
+template<> inline void fn_007133b0_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+#else
 template<> void fn_007133b0_tree::iterator::_Inc();
+#endif
 template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P );
 template<> void fn_007133b0_tree::_Erase( _Nodeptr _X );
 template<> fn_007133b0_tree::const_iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv ) const;

@@ -9,6 +9,7 @@
 #define fn_007073a0_OPAQUE_INDEX	// MATCH-ONLY: the pair specialized below must not be instantiated yet
 #include "Common/Database/Database.h"
 #include <ios>
+#define fn_007133b0_INLINE_INC	// MATCH-ONLY: see 0x007072b0
 
 namespace nDatabase { class tID; }
 
@@ -67,6 +68,18 @@ template<> void fn_007133b0_tree::iterator::_Dec()
 			_Ptr = _P;
 		_Ptr = _P;
 	}
+}
+
+// HYPOTHESIS: the library's std::_Distance over the iterators of the database's object map.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x007072b0
+template<> void _Distance( fn_007133b0_tree::iterator _F, fn_007133b0_tree::iterator _L, unsigned int& _N )
+{
+	for ( ; _F != _L; ++_F )
+		++_N;
+}
 }
 
 // MATCH-ONLY: the library's templates at 0x00707310 and 0x007073c0 are written as
