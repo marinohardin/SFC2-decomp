@@ -558,6 +558,9 @@ tObject_005237d1::tObject_005237d1()
 // through [esi+eax*4]; here the compiler walks a pointer over m_00 and counts down from 4.
 // Tried, still a pointer: an enum index (with operator++ too), m_150 as [4][6], goto and do loops, the
 // loops or the element inline, a volatile or class m_00. Walking all of m_150 (88.60%) uses up edi.
+// Also still a pointer: i or j shared with the last loop, i in a struct, a reference or the
+// parameter, step and limits in variables, a running index for m_150. Only a step or an index the
+// compiler cannot fold keeps the index (i += j - 6, m_00[i & 3]), and each leaves its own code.
 // FUNCTION: STARFLEETOP 0x005237dc
 tObject_005237dc::tObject_005237dc(int aShipID)
 	: m_d8(false)

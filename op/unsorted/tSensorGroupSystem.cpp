@@ -123,7 +123,8 @@ void tSensorGroupSystem::fn_0043e0ed(int param_1)
 }
 #include "unsorted/tEntityMgr.h"
 extern tEntityMgr g_008e1060;
-// HYPOTHESIS: not exact: the original keeps entity at [ebp-8] and its vtable in ebx, and the zeros in eax. Tried without effect: one shared shift with continue, inline helpers for the test and the call, int 0, entity declared before the loop.
+
+// Testing entity twice matters: one test around both uses leaves it in ebx and its vtable on the stack.
 // FUNCTION: STARFLEETOP 0x0043e201
 void tSensorGroupSystem::fn_0043e201(float param_1)
 {
@@ -135,19 +136,18 @@ void tSensorGroupSystem::fn_0043e201(float param_1)
         for (int i = 0; i < field_1d9 - 1; i++)
         {
             tPhysicalEntity* entity = (tPhysicalEntity*)g_008e1060.fn_004249d3(field_1e0[i]);
+            bool known = true;
             if (entity != 0)
+                known = entity->vfunction12() == ownerID ? field_18c != 0 : fn_0043eb5f(entity->vfunction12()) != 0;
+            if (entity == 0)
             {
-                bool known = entity->vfunction12() == ownerID ? field_18c != 0 : fn_0043eb5f(entity->vfunction12()) != 0;
-                if (!known && field_1dc > 0.05f && g_0090be9c->fn_004105b4() <= 0.02f)
-                {
-                    field_1dc = 0.0f;
-                    entity->vfunction27(vfunction37(), 0, 100, 0, 0);
-                    field_1e0[i] = field_1e0[i + 1];
-                    field_1e0[i + 1] = -1;
-                }
+                field_1e0[i] = field_1e0[i + 1];
+                field_1e0[i + 1] = -1;
             }
-            else
+            else if (!known && field_1dc > 0.05f && g_0090be9c->fn_004105b4() <= 0.02f)
             {
+                field_1dc = 0.0f;
+                entity->vfunction27(vfunction37(), 0, 100, 0, 0);
                 field_1e0[i] = field_1e0[i + 1];
                 field_1e0[i + 1] = -1;
             }
@@ -723,6 +723,8 @@ public:
 // that, where this pushes it from memory. A local or an inline reader for the ID gives the load
 // but takes esi from level. With such a local, level keeps esi only when level - rangeLevel gets a
 // variable of its own before strength is ranked, and then the subtraction comes too early.
+// With the local, these leave found in esi as well: the two rankings as inline functions, a second
+// pointer for the cast of found, level *= 6 apart, level assigned the sum, aID reused as the local.
 // FUNCTION: STARFLEETOP 0x0043e911
 char tSensorGroupSystem::fn_0043e911(int aID)
 {
@@ -1181,6 +1183,8 @@ void tSensorGroupSystem::fn_0043eee8()
 // eax), and so needs fewer register copies where dy, dx and adx are computed. Closer in structure,
 // lower in score (87.62%): count = y2 - y1 + 1 where dx is 0 puts x2 in eax, with dy in edx and dx
 // in ecx. With adx = x2 - x1 as well, all three are right, but adx stays in edx, not eax.
+// No change to that from testing x2 - x1 without dx, or dx for stepX; an unsigned dx copied to adx
+// gives the 87.62% form again, and y2 -= y1 in place of dy moves x1 and y1 out of esi and edi.
 // FUNCTION: STARFLEETOP 0x0043f023
 int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f* target)
 {
