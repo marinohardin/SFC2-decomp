@@ -207,6 +207,10 @@ void tEntity_DirectFire::fn_0041cd78()
 // test, with `elapsed` a float, set through a float cast or cast in a statement of its own, copied
 // first to `fraction`, or divided by `duration * 1.0f`. A float cast of the divisor, local or member,
 // gives fxch, fld st(1), fdivp: the duration stays on the stack in place of the elapsed time.
+// Also fdivp: the quotient stored in the duration's local, or `/=` through a reference to `elapsed`.
+// The original's fdivr st, st(1) comes only when `elapsed` has a second use after the division:
+// `elapsed / duration` and then `elapsed / field_0x1e8` give it, but divide twice and keep the
+// quotient in memory. Both written with the member give one fdiv from memory.
 // FUNCTION: STARFLEETOP 0x0041cf1d
 void tEntity_DirectFire::vfunction3()
 {
