@@ -15,6 +15,9 @@ extern twSoundPart g_00903ba8;
 
 extern "C" int atexit(void (*func)(void));
 
+// The compiler's, with the destructor (unsorted/tDynamicMemoryFreeListViaHandles.h) expanded.
+// FUNCTION: STARFLEETOP 0x004355a5 ??_GtDynamicMemoryFreeListViaHandles@@UAEPAXI@Z
+
 // MATCH-ONLY: never called; the call kept out of line makes VC6 emit the inline destructor.
 #pragma inline_depth( 0 )
 void fn_emit_0043583d( tDynamicMemoryFreeListViaHandles* p )

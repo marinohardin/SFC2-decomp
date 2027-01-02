@@ -14,7 +14,11 @@
 namespace std { class logic_error : public ::exception
 {
 public:
+#ifdef LOGIC_ERROR_CONSTRUCTOR_CLAIMED	// MATCH-ONLY: for unsorted/fn_0045E000.cpp, which defines it (0x0045e187)
+	explicit logic_error( const string& message );
+#else
 	explicit logic_error( const string& message ) : ::exception( "" ), _Str( message ) {}
+#endif
 #ifdef LOGIC_ERROR_COPIES_DECLARED	// MATCH-ONLY: for a unit built for speed that throws one of the three
 	logic_error( const logic_error& that );	// 0x0045e261
 #endif

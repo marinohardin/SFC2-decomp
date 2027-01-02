@@ -89,6 +89,14 @@ class	tThreadPart : public tPart
 		virtual ~tThreadPart( void );
 };
 
+// MATCH-ONLY: ~tCoopThreadPart (0x00435137) expands the destructor; only its unit sets this.
+// unsorted/tThreadPart.cpp holds the claimed definition (0x0043519c).
+#ifdef TTHREADPART_INLINE_DESTRUCTOR
+inline tThreadPart::~tThreadPart( void )
+{
+}
+#endif
+
 #define	GenAbstractBinding(classx)								\
 		static classx *Search_##classx ( void )					\
 		{														\
