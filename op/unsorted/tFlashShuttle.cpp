@@ -1,5 +1,6 @@
 //	tFlashShuttle.cpp
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
+#define TVARIMAGEBTN_INLINE_DESTRUCTOR	// MATCH-ONLY
 #include "unsorted/tFlashShuttle.h"
 
 // FUNCTION: STARFLEETOP 0x004d6b3d
@@ -37,7 +38,7 @@ tFlashShuttle::tFlashShuttle()
 
 // FUNCTION: STARFLEETOP 0x004d6c76 ??_GtFlashShuttle@@UAEPAXI@Z
 
-// HYPOTHESIS: The original inlines ~tVarImageBtn() here. VC6 emits a jump to 0x004d6dfd for this definition.
+// The implicit destructor: it expands ~tFlasher and ~tVarImageBtn.
 // FUNCTION: STARFLEETOP 0x004d6c92 ??1tFlashShuttle@@UAE@XZ
 
 // The adjustor thunks of the deleting destructor, in the other bases' vftables.

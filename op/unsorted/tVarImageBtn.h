@@ -22,7 +22,11 @@ class tVarImageBtn : public tValueBtn
 {
 public:
 	tVarImageBtn();	// 0x004c98c6
+#ifdef TVARIMAGEBTN_INLINE_DESTRUCTOR	// MATCH-ONLY: 0x004d6c92 expands it
+	virtual ~tVarImageBtn() {}
+#else
 	virtual ~tVarImageBtn();	// 0x004d6dfd
+#endif
 	// 0x004d4de4 (slot 47): tRepairBtn's (0x004d69e1) and tShuttleButton's (0x004d6c5f)
 	// overrides call it directly. HYPOTHESIS: the argument's type; both pass an int on.
 	virtual void vfunction48( int arg );
