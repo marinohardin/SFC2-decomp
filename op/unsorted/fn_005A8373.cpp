@@ -4,6 +4,10 @@
 // Profile:   game-release (harness/units.json)
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005c427c_Owner.h"
+#include "Common/Settings.h"
+
+// The server settings accessor used in fn_0058F952.cpp.
+tSettings* fn_005d481f();
 
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
 // claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
@@ -50,50 +54,38 @@ void fn_005c427c_Owner::fn_005a8373()
 #include "unsorted/fn_005a8a34_owner.h"
 // The class is in unsorted/fn_005a8a34_owner.h; empty lines keep the line numbers.
 
+// HYPOTHESIS: the economy settings getters at 0x005a8a34 onward read the
+// fields from +0x20. The two earlier words are in their leading padding.
+// FUNCTION: STARFLEETOP 0x005a83bb
+void fn_005c427c_Owner::fn_005a83bb()
+{
+	tOptex::tGuard guard( &m04 );
+	fn_005a8a34_owner* settings = (fn_005a8a34_owner*)this;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	fn_005d481f()->GetValue( "Economy/General/TurnFrequency", (long*)settings->fn_005a8a34_pad0 );
+	fn_005d481f()->GetValue( "Economy/Auction/Ship/PlayerModifierStep",
+		(long*)( settings->fn_005a8a34_pad0 + 4 ) );
+	fn_005d481f()->GetValue( "Economy/Auction/Ship/BuildBaseEconomicThreshold", &settings->fValue20 );
+	fn_005d481f()->GetValue( "Economy/Auction/Ship/BuildBaseFrequency", &settings->fValue24 );
+	fn_005d481f()->GetValue( "Economy/Auction/Ship/BuildBigShipEconomicThreshold", &settings->fValue28 );
+	fn_005d481f()->GetValue( "Economy/Auction/Ship/BuildBigShipFrequency", &settings->fValue2c );
+	fn_005d481f()->GetValue( "Economy/Auction/Ship/NormalBuildTriesBeforeGiveUp", &settings->fValue30 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/Freighter", &settings->fValue34 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/Frigate", &settings->fValue38 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/Destroyer", &settings->fValue3c );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/LightCruiser", &settings->fValue40 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/WarDestroyer", &settings->fValue44 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/HeavyCruiser", &settings->fValue48 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/NewHeavyCruiser", &settings->fValue4c );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/HeavyBattlecruiser", &settings->fValue50 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/Carrier", &settings->fValue54 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/Dreadnought", &settings->fValue58 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/Battleship", &settings->fValue5c );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/BaseStation", &settings->fValue60 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/BattleStation", &settings->fValue64 );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/Build/StarBase", &settings->fValue68 );
+	guard.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x005a8a34
 long fn_005a8a34_owner::fn_005a8a34()
