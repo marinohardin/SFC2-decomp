@@ -1,8 +1,8 @@
 # Progress
 
-Written by `python3 scripts/progress.py --markdown`; do not edit by hand. Generated 2027-01-01T07:35:30Z.
+Written by `python3 scripts/progress.py --markdown`; do not edit by hand. Generated 2027-01-02T12:20:53Z.
 
-Progress: 87.48% exact, 0.00% functional, 3.13% partial, 0.00% lifted, 4.72% original x86 of .text (3,751,936 bytes); named: 32.70% real symbol, 47.57% with class, of 24,677 functions. Game-only: 91.77% exact, 0.00% functional, 3.34% partial of 3,433,278 bytes; 30.80% real symbol, 45.68% with class, of 23,772 functions.
+Progress: 89.60% exact, 0.00% functional, 3.15% partial, 0.00% lifted, 2.58% original x86 of .text (3,751,936 bytes); named: 34.56% real symbol, 49.16% with class, of 24,677 functions. Game-only: 94.06% exact, 0.00% functional, 3.36% partial of 3,433,278 bytes; 32.68% real symbol, 47.32% with class, of 23,772 functions.
 
 ## Code
 
@@ -10,11 +10,11 @@ One row per ordinary function; its bytes include the EH funclets its EH tables r
 
 | status | functions | bytes | of which funclets | % .text | % code | game fns | game bytes | % game code |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| exact | 23,211 | 3,282,300 | 157,440 | 87.48 | 91.77 | 22,384 | 3,150,710 | 91.77 |
+| exact | 24,081 | 3,361,566 | 160,085 | 89.60 | 93.99 | 23,238 | 3,229,401 | 94.06 |
 | functional | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0.00 |
-| partial | 175 | 117,285 | 2,642 | 3.13 | 3.28 | 171 | 114,581 | 3.34 |
+| partial | 158 | 118,126 | 2,594 | 3.15 | 3.30 | 154 | 115,422 | 3.36 |
 | lifted | 0 | 0 | 0 | 0.00 | 0.00 | 0 | 0 | 0.00 |
-| original-x86 | 1,291 | 177,085 | 7,760 | 4.72 | 4.95 | 1,217 | 167,987 | 4.89 |
+| original-x86 | 438 | 96,978 | 5,163 | 2.58 | 2.71 | 380 | 88,455 | 2.58 |
 | all | 24,677 | 3,576,670 | 167,842 | 95.33 | 100.00 | 23,772 | 3,433,278 | 100.00 |
 
 ## Names
@@ -29,11 +29,11 @@ One tier per function, the first that applies in this order. "Real symbol" is ev
 | manual | 2 | 0.01 | 2 | 0.01 |
 | sdk-fuzzy | 733 | 2.97 | 721 | 3.03 |
 | string | 0 | 0.00 | 0 | 0.00 |
-| claim | 5,045 | 20.44 | 4,824 | 20.29 |
-| rtti-class | 3,670 | 14.87 | 3,538 | 14.88 |
-| none | 12,937 | 52.43 | 12,912 | 54.32 |
-| real symbol | 8,070 | 32.70 | 7,322 | 30.80 |
-| with class | 11,740 | 47.57 | 10,860 | 45.68 |
+| claim | 5,503 | 22.30 | 5,271 | 22.17 |
+| rtti-class | 3,602 | 14.60 | 3,481 | 14.64 |
+| none | 12,547 | 50.84 | 12,522 | 52.68 |
+| real symbol | 8,528 | 34.56 | 7,769 | 32.68 |
+| with class | 12,130 | 49.16 | 11,250 | 47.32 |
 
 Game-only leaves out the functions flagged as library code: crt 180, cryptopp 8, stl 521, wonapi 196. The flag comes from names, so unnamed library code still counts as game code.
 
@@ -117,3 +117,4 @@ Game-only leaves out the functions flagged as library code: crt 180, cryptopp 8,
 - 2027-01-01T03:07:07Z: exact 87.40%, functional 0.00%, partial 3.20%, lifted 0.00% of .text; real symbol 32.71%, with class 47.59% of 24,677 functions; game-only exact 91.71%, functional 0.00%, partial 3.40%
 - 2027-01-01T03:45:42Z: exact 87.40%, functional 0.00%, partial 3.20%, lifted 0.00% of .text; real symbol 32.71%, with class 47.59% of 24,677 functions; game-only exact 91.71%, functional 0.00%, partial 3.40%
 - 2027-01-01T07:35:30Z: exact 87.48%, functional 0.00%, partial 3.13%, lifted 0.00% of .text; real symbol 32.70%, with class 47.57% of 24,677 functions; game-only exact 91.77%, functional 0.00%, partial 3.34%
+- 2027-01-02T12:20:53Z: exact 89.60%, functional 0.00%, partial 3.15%, lifted 0.00% of .text; real symbol 34.56%, with class 49.16% of 24,677 functions; game-only exact 94.06%, functional 0.00%, partial 3.36%
