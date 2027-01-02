@@ -207,7 +207,7 @@ inline void fn_005af5ae_assign( fn_005af201_element* _P, const fn_005af201_eleme
 inline void fn_005af5ae_destroy( fn_005af201_element* _F, fn_005af201_element* _L )
 {
 	for (; _F != _L; ++_F)
-		((fn_005bb6fc_element*)_F)->~fn_005bb6fc_element();
+		((fn_005bb6fc_elem*)_F)->FUN_005bb6fc();
 }
 
 inline fn_005af201_element* fn_005af5ae_ucopy( const fn_005af201_element* _F, const fn_005af201_element* _L, fn_005af201_element* _P )
