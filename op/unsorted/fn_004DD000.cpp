@@ -288,7 +288,7 @@ float fn_004dda7b()
 // Shape that is right: `if (param_1 - spent > 0)` nested twice, not early returns; both lists by
 // index, not a stepped pointer; the weapon's fID in a local; *it read twice.
 // Tried without effect: the declarations at the top or in the loops; continue; mFindID or the table
-// itself; a second variable for the owner; a reference to *it; an inline helper for the two loops.
+// itself; a second variable for the owner; a reference to *it; an inline helper for the two loops, for the contact list or for 0x00427623; one index, count and entity for all loops.
 // Only a local copy of *it moves the owner to memory, but it takes ebx in the last loop itself.
 
 // FUNCTION: STARFLEETOP 0x004ddcc5
