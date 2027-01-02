@@ -75,7 +75,6 @@ tRealitiveFlightPath::tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, 
 // HYPOTHESIS: declared as in unsorted/tRealitiveFlightPath.cpp. The words 0x0052628e pushes say that
 // the first two parameters are shorts and the third is a pointer to an int.
 short fn_00524c17(short a, short b, int* c);
-typedef short (*fn_00524c17_Function)(short a, short b, int* c);
 
 // FUNCTION: STARFLEETOP 0x0052628e
 short tRealitiveFlightPath::fn_0052628e(float a)
@@ -89,11 +88,11 @@ short tRealitiveFlightPath::fn_0052628e(float a)
         short angle = fn_005263a3(a, index, id);
         mode = 2;
         if (id == m87c) {
-            return ((fn_00524c17_Function)fn_00524c17)(m896, m898[index].mc + angle, &mode);
+            return fn_00524c17(m896, m898[index].mc + angle, &mode);
         }
         if (id == field_10) {
             short heading = field_38[index].field_1a * elapsed + field_38[index].field_c;
-            return ((fn_00524c17_Function)fn_00524c17)(heading, m898[index].me + angle, &mode);
+            return fn_00524c17(heading, m898[index].me + angle, &mode);
         }
     }
     return 0;

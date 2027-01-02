@@ -835,3 +835,5 @@ address	base symbol	new symbol
 0x005b56d5	?fn_005b56d5@fn_005b56d5_owner@@QAE_NH@Z	?fn_005b56d5@tDataFactory@@QAE_NH@Z
 0x005b5a32	?fn_005b5a32@fn_005b56d5_owner@@QAEPAVtGFSection@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b5a32@tDataFactory@@QAEPAVtGFSection@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x005b5a9e	?fn_005b5a9e@fn_005b56d5_owner@@QAE_NPAXPAVtGFSection@@0@Z	?fn_005b5a9e@tDataFactory@@QAE_NPAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAVtGFSection@@1@Z
+# All its callers push two words without extending them and the address of an int or 0; the body compares them as words (test ax, ax; cmp ax, cx) and reads and writes an int through the third.
+0x00524c17	?fn_00524c17@@YAFHHH@Z	?fn_00524c17@@YAFFFPAH@Z
