@@ -1,6 +1,7 @@
 #include "unsorted/tSystemGauge.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tTransporterGauge.h"
 
 // FUNCTION: STARFLEETOP 0x004c48bb
 tSystemGauge::tSystemGauge()
@@ -21,6 +22,13 @@ void tSystemGauge::vfunction42()
 	tGauge::vfunction42();
 	( (fn_004c45e5_value *)&field_ac )->vfunction2( field_94 );
 	static tObject_0040ce21 marker( "coca cola" );
+}
+
+// HYPOTHESIS: the factory registered as "TransGauge" (0x004cb14a).
+// FUNCTION: STARFLEETOP 0x004c49e5
+tVisObject *fn_004c49e5()
+{
+	return new tTransporterGauge;
 }
 
 // The adjustor thunk of the deleting destructor, in the second base's vftable.
