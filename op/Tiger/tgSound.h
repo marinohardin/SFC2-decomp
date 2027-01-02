@@ -666,7 +666,7 @@ public:
     virtual unsigned char mSetGlobalFrequency(float frequency);
     virtual unsigned char mSetGlobalPan(long pan);
     virtual unsigned char mSetGlobalVolume(long volume);
-    virtual void mAdjust3DListener();
+    virtual unsigned char mAdjust3DListener(t3DListenerProfile* profile);
     // The SDK library's symbol for twSoundPart's override gives the signature.
     virtual unsigned char mSet3DListener3DPosition(tPoint3* position);
     virtual unsigned char mSet3DListenerOrientation(tPoint3* forward, tPoint3* up);

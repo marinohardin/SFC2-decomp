@@ -2148,7 +2148,7 @@ void twSoundPart::mDone( void )
 	SOUNDSAY(( " -- %s %d\n", __FILE__, __LINE__ ));
 	mReleaseControl();
 }
-#line 2210
+#line 2152
 
 // FUNCTION: STARFLEETOP 0x00645a80
 unsigned char	twSoundPart::mCanWeHandle16BitOutput( void )
@@ -2291,6 +2291,37 @@ unsigned char	twSoundPart::mCreatePrimaryBuffer( void )
 		return kFalse;
 	return kTrue;
 }
+
+// MATCH-ONLY: the #line directives set the original's line number for its __LINE__ (2789) and then put this file's own numbering back.
+// FUNCTION: STARFLEETOP 0x00645c80
+unsigned char	twSoundPart::mAdjust3DListener( t3DListenerProfile* profile )
+{
+	if( field_0x114.field_0x4[2] != 1 )
+		return kFalse;
+#line 2789
+	xAttemptToGainControl( __FILE__, __LINE__, 0, 1 );
+	if( fUnknown_0130 == NULL )
+	{
+		if( mCreatePrimaryBuffer() != kTrue )
+		{
+			mReleaseControl();
+			return kFalse;
+		}
+	}
+	// The changes are deferred until the last call, which applies them all.
+	tPoint3* position = profile->mGet3DPosition();
+	fUnknown_0134->SetPosition( position->x, position->y, position->z, DS3D_DEFERRED );
+	tPoint3* forward = profile->mGetForwardDirection();
+	tPoint3* up = profile->mGetUpDirection();
+	fUnknown_0134->SetOrientation( forward->x, forward->y, forward->z, up->x, up->y, up->z, DS3D_DEFERRED );
+	tPoint3* velocity = profile->mGetVelocity();
+	fUnknown_0134->SetVelocity( velocity->x, velocity->y, velocity->z, DS3D_DEFERRED );
+	fUnknown_0134->SetDistanceFactor( (float)profile->mGetUnitScaleInMeters(), DS3D_IMMEDIATE );
+	field_0x68 = *profile;
+	mReleaseControl();
+	return kTrue;
+}
+#line 2325
 
 // MATCH-ONLY: the #line directive sets the original's line number for its __LINE__ (2824), as for mDuplicateSoundChannel above.
 // FUNCTION: STARFLEETOP 0x00645d90
