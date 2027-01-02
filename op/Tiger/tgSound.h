@@ -452,7 +452,11 @@ public:
     virtual void vfunction62(); virtual void vfunction63();
     virtual long mGetUserData();
     virtual void mSetUserData(long userData);
+#ifdef TGSOUND_FINISH_FUNCTION	// MATCH-ONLY: unsorted/tSoundChannel.cpp names the callback type; the name moves a stack slot elsewhere
+    virtual tFinishSoundFunction mGetFinishSoundCallback();
+#else
     virtual void (*mGetFinishSoundCallback())(unsigned long, iTruth);
+#endif
     virtual void mSetFinishSoundCallback(long callback);
     virtual long mGetTotalBytesLeftToPlay();
     virtual double mGetTotalNumberOfSecondsLeftToPlay();

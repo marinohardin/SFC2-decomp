@@ -509,8 +509,18 @@ void fn_005faabe_owner::fn_005faabe(int a1, int a2, int a3, int a4, int a5)
 	}
 }
 
-class fn_005fad0d_owner { public: void fn_005fad0d(int, int, int); };
-class fn_005fad10_owner { public: void fn_005fad10(int, int, int, int, int, int); };
+class fn_005fad0d_owner
+{
+public:
+	void fn_005fad0d(int, int, int);
+};
+
+class fn_005fad10_owner
+{
+public:
+	void fn_005fad10(int, int, int, int, int, int);
+};
+
 // HYPOTHESIS: a member, as 0x005faeed passes it an object in ecx; its class is not known.
 // FUNCTION: STARFLEETOP 0x005fad0d
 void fn_005fad0d_owner::fn_005fad0d(int, int, int)

@@ -1,3 +1,8 @@
+#include "Tiger/tsay.h"
+// MATCH-ONLY: the typedef is here, not in tgSound.h, where it moves a stack slot in
+// tgSoundPart::mSetNumberOfSoundChannelCommands.
+typedef void (*tFinishSoundFunction)(unsigned long, iTruth);
+#define TGSOUND_FINISH_FUNCTION
 #include "Tiger/tgSound.h"
 
 // MATCH-ONLY: never called; the call makes this unit emit the destructor (0x00646660), which
@@ -48,10 +53,6 @@ void tSoundChannel::mSetUserData(long userData)
 {
     field_0x8c = userData;
 }
-
-// MATCH-ONLY: the typedef is here, not in tgSound.h, where it moves a stack slot in
-// tgSoundPart::mSetNumberOfSoundChannelCommands.
-typedef void (*tFinishSoundFunction)(unsigned long, iTruth);
 
 // FUNCTION: STARFLEETOP 0x006468f0
 tFinishSoundFunction tSoundChannel::mGetFinishSoundCallback()
