@@ -53,7 +53,7 @@ bool fn_emit_0040608b(const char& _C, FILE* _Fi, size_t _N) { return std::_Unget
 class fn_00402b90_Obj;
 fn_00402b90_Obj* fn_0040673f(fn_00402b90_Obj* p);
 template<> void std::numpunct<char>::_Init(const std::_Locinfo& _Lobj);	template<> std::string std::numpunct<char>::do_grouping() const;	// 0x0040683e, 0x0075020e
-template<> char std::numpunct<char>::do_decimal_point() const;	// 0x007168e0
+template<> char std::numpunct<char>::do_decimal_point() const;	template<> std::numpunct<char>::numpunct(size_t _R); template<> std::numpunct<char>::~numpunct();	// 0x007168e0, 0x00406602, 0x00406677
 // HYPOTHESIS: the original is the library's use_facet instantiation for numpunct<char>.
 // FUNCTION: STARFLEETOP 0x004060d8
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet)
@@ -213,9 +213,7 @@ int std::string::compare(const std::string& _X) const
     return (compare(0, _Len, _X.c_str(), _X.size()));
 }
 
-// MATCH-ONLY: never called; it makes VC6 emit 0x0040651e out of line, which the class body defines
-// inline and this unit does not otherwise use. HYPOTHESIS: a caller in the original used it so.
-int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::compare;
+// The pointer that makes VC6 emit this stands after 0x00406677, below.
 
 #include "unsorted/fn_00406540_Iter.h"
 // istreambuf_iterator<char>::equal (0x00406540) is there; empty lines keep the line numbers.
@@ -272,6 +270,27 @@ int fn_004065d3_Codecvt::fn_004065ed(int&, const char* _F1, const char* _L1, siz
         _N = _N2;
     return (int)_N;
 }
+
+// FUNCTION: STARFLEETOP 0x00406602
+template<> std::numpunct<char>::numpunct(size_t _R)
+    : std::locale::facet(_R)
+{
+    _Init(std::_Locinfo());
+}
+
+// FUNCTION: STARFLEETOP 0x0040665b
+// FUNCTION: STARFLEETOP 0x00406677
+template<> std::numpunct<char>::~numpunct()
+{
+    delete[] _Gr;
+    delete[] _Nf;
+    delete[] _Nt;
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x0040651e out of line, which the class body defines
+// inline and this unit does not otherwise use. HYPOTHESIS: a caller in the original used it so.
+// It stands here because the compiler's listing gives the lines after it a library header's name.
+int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::compare;
 
 #include "unsorted/fn_00406887_Base.h"
 
