@@ -62,7 +62,7 @@ public:
 	void fn_00528dad(int aID);
 	// HYPOTHESIS: a distance between two entities; 0x0052008f passes the captain's ship ID
 	// and the ID its current order names.
-	float fn_00528fbc(int aID, int aOtherID);
+	float fn_00528fbc(long aID, long aOtherID);
 	// HYPOTHESIS: the direction from one entity to another; 0x00517f6e subtracts it from 0x2000.
 	short fn_00528ed7(int aID, int aOtherID);
 	// HYPOTHESIS: takes a float by reference and a selector; tAICaptain's 0x005200c8 passes 0.025

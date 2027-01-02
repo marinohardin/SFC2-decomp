@@ -9740,7 +9740,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00528ddb	function	fn_00528ddb		?fn_00528ddb@tObject_0096eca8@@QAEPAVtObject_00528ddb@@HHHD@Z	claim		none
 0x00528e62	function	fn_00528e62		?fn_00528e62@fn_00528a8b_Object@@QAEPAVfn_005288cb_Object@@JPAED@Z	claim		none
 0x00528ed7	function	fn_00528ed7		?fn_00528ed7@tObject_0096eca8@@QAEFHH@Z	claim		none
-0x00528fbc	function	fn_00528fbc		?fn_00528fbc@tObject_0096eca8@@QAEMHH@Z	claim		none
+0x00528fbc	function	fn_00528fbc		?fn_00528fbc@tObject_0096eca8@@QAEMJJ@Z	claim		none
 0x00528fd1	function	fn_00528fd1		?fn_00528fd1@tObject_0096eca8@@QAE_NMHHMPAM@Z	claim		none
 0x00529416	function	fn_00529416		?fn_00529416@tObject_0096eca8@@QAEFMHPAH@Z	claim		none
 0x0052944d	function	fn_0052944d		?fn_0052944d@tObject_0096eca8@@QAEMMPAH@Z	claim		none

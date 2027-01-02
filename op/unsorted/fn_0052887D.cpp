@@ -418,7 +418,7 @@ short tObject_0096eca8::fn_00528ed7(int aID, int aOtherID)
 // The distance between two entities by ID. A member, though it reads no this: 0x0051959f and the
 // other callers load ecx with the object at 0x0096eca8 for the call.
 // FUNCTION: STARFLEETOP 0x00528fbc
-float tObject_0096eca8::fn_00528fbc(int aID, int aOtherID)
+float tObject_0096eca8::fn_00528fbc(long aID, long aOtherID)
 {
     return g_008e1060.mGetDistanceFromEntities(aID, aOtherID);
 }
