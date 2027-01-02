@@ -150,13 +150,13 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a05e4( std::vector<tSh
 
 
 
+
 // Repairs each of the ships that is a base, by the ratio and the minimum in the settings.
-// MATCH-ONLY: the check is validate() written out: its text shows that the original's parameter was
-// a pointer, and the callers here pass a reference.
+// The check compares the argument with 0 and its text is the parameter's name: a pointer.
 // FUNCTION: STARFLEETOP 0x005a069d
-void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a069d( std::vector<tShip>& damagedShips )
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a069d( std::vector<tShip>* damagedShips )
 {
-	if( !&damagedShips )
+	if( !damagedShips )
 	{
 		nException::tValidationFailed failed( "damagedShips", __FILE__, __LINE__ );
 		failed.ReportException();
@@ -168,7 +168,7 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a069d( std::vector<tSh
 	fn_005d481f()->GetValue( "Score/Base/PostBattleMinimumRepair", &minimum );
 	char minimumRepair = minimum;
 
-	for( std::vector< tShip >::iterator it = damagedShips.begin(); it != damagedShips.end(); ++it )
+	for( std::vector< tShip >::iterator it = damagedShips->begin(); it != damagedShips->end(); ++it )
 	{
 		if( (int8u)( (c_00546027*)it )->fn_00546264() )
 			( (c_00546337*)it )->fn_005463cb( ratio, minimumRepair );
@@ -178,12 +178,12 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a069d( std::vector<tSh
 
 
 
+
 // Resupplies each of the ships that is a base, by the ratio and the minimum in the settings.
-// MATCH-ONLY: the check is written out as in 0x005a069d.
 // FUNCTION: STARFLEETOP 0x005a07b7
-void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a07b7( std::vector<tShip>& damagedShips )
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a07b7( std::vector<tShip>* damagedShips )
 {
-	if( !&damagedShips )
+	if( !damagedShips )
 	{
 		nException::tValidationFailed failed( "damagedShips", __FILE__, __LINE__ );
 		failed.ReportException();
@@ -194,7 +194,7 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a07b7( std::vector<tSh
 	long minimum;
 	fn_005d481f()->GetValue( "Score/Base/PostBattleMinimumResupply", &minimum );
 
-	for( std::vector< tShip >::iterator it = damagedShips.begin(); it != damagedShips.end(); ++it )
+	for( std::vector< tShip >::iterator it = damagedShips->begin(); it != damagedShips->end(); ++it )
 	{
 		if( (int8u)( (c_00546027*)it )->fn_00546264() )
 			( (c_00546027*)it )->fn_005465d5( ratio, minimum );
