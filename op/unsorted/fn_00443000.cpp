@@ -234,7 +234,8 @@ int fn_004433a9_Object::fn_0044347d()
 // the frame is 4 bytes larger. Tried, same score: another name for the second object, a block of its
 // own for the first, a for loop in case -2, counters local to the two fill loops, one more header;
 // in case -4 a for loop, i in place of index, one system variable, a block of its own for the
-// object; values[25] declared at the top of the function.
+// object; values[25] declared at the top of the function; every loop with its own i; index, damage
+// and system shared at the top; return in place of break at the end of cases -2 and -4.
 // FUNCTION: STARFLEETOP 0x004434c3
 void tShipSystemManager::fn_004434c3( int param_1, int param_2 )
 {
