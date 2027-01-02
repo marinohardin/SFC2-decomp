@@ -171,6 +171,10 @@ extern fn_0042eb52_Polygon g_00932820[137];
 // stack (53%). Also without effect: 40 orders of the five stores, some 20 loop forms and constant
 // steps, inline setters. Reaching the fields from field_04 on through pointers to a part of the
 // polygon moves the register to start + 8, 0xc or 0x18, in 384 combinations never to the start.
+// Storing the normal's x, y and z one by one, each through the polygon or through a reference to
+// field_08, moves it to start + 4, 8, 0xc, 0x10, 0x14 or 0x18, in 320 combinations never to the
+// start: the way the fields are reached is not the cause. A next pointer and p++ at the top of the
+// round give the start, but then &field_08 takes ebx and j goes to the stack, as with j / 3.
 // FUNCTION: STARFLEETOP 0x004ef881
 void fn_004ef881()
 {
